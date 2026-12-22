@@ -593,7 +593,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10"
       },
       {
-        "pattern": "^3S[A-Z]{4}\\d{7,9}$",
+        "pattern": "^3S(?!ABCM\\d{9}$)[A-Z]{4}\\d{7,9}$",
         "confidence": "high"
       },
       {
@@ -1686,6 +1686,14 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^MK\\d{9}FR$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^FL\\d{9}FR$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^NX\\d{9}FR$",
         "confidence": "low"
       }
     ],
@@ -2868,6 +2876,12 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "itemCodes"
         ]
+      },
+      {
+        "domains": [
+          "track.bpost.be"
+        ],
+        "fragment": "^/search\\?(?:.*&)?itemCode=([^&]+)(?=&|$)"
       }
     ],
     "detectionRules": [
@@ -2919,7 +2933,16 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "austrian-post",
       "recognitionRank": 830
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "post.at"
+        ],
+        "params": [
+          "snr"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^10\\d{20}$",
@@ -3238,7 +3261,17 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "mrw"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.mrw.es"
+        ],
+        "pathPattern": "^/seguimiento_envios/MRW_resultados_consultas\\.asp$",
+        "params": [
+          "envio"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^\\d{12}$",
@@ -6046,6 +6079,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^J[A-Z]\\d{10}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^JTTH\\d{12}$",
+        "confidence": "high"
       }
     ],
     "trackingUrlTemplate": "https://www.jtexpress.ph/track-and-trace?flag=1&waybillNo={trackingNumber}",
@@ -6801,9 +6838,11 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "xpressbees"
+      "adapter": "xpressbees",
+      "recognitionRank": 584,
+      "recognitionServedCountriesOnly": true
     },
-    "trackingUrlTemplate": "https://shipmentv2.xpressbees.com/orders/tracking/{trackingNumber}",
+    "trackingUrlTemplate": "https://www.xpressbees.com/shipment/tracking?awbNo={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -6816,6 +6855,8 @@ export const CARRIER_CAPABILITIES = {
           "xpressbees.com"
         ],
         "params": [
+          "awbNo",
+          "awb",
           "trackid"
         ]
       }
@@ -6823,10 +6864,15 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^[19]\\d{13}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^153\\d{12}$",
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://shipmentv2.xpressbees.com/orders/tracking/",
+    "trackingSearchUrl": "https://www.xpressbees.com/shipment/tracking",
     "helpUrl": "https://www.xpressbees.com/contact-us"
   },
   "j-and-t-cargo": {
@@ -6965,6 +7011,15 @@ export const CARRIER_CAPABILITIES = {
           "tc",
           "pid"
         ]
+      },
+      {
+        "domains": [
+          "dhlparcel.nl"
+        ],
+        "pathPattern": "^/(?:nl|en)/(?:consument|consumer)/[a-z-]+/?$",
+        "params": [
+          "tc"
+        ]
       }
     ],
     "detectionRules": [
@@ -6986,6 +7041,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^MDP[DEGKLMNPQRVWXYZ1-9]{8}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^3SABCM\\d{9}$",
         "confidence": "high"
       }
     ],
@@ -11240,7 +11299,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^NZC\\d{9}$",
-        "confidence": "high"
+        "confidence": "low",
+        "preferred": true
       },
       {
         "pattern": "^0039358094\\d{10}$",
@@ -14470,7 +14530,9 @@ export const CARRIER_CAPABILITIES = {
           "placeholder": "https://receiver.nzcouriers.co.nz/?consignmentid=CU..…",
           "help": "The link in the shipping email names the sender's account, which some parcels need to be found."
         }
-      ]
+      ],
+      "recognitionRank": 589,
+      "recognitionPattern": "^NZC\\d{9}$"
     },
     "trackingUrlTemplate": "https://nzcouriers.co.nz/track?query={trackingNumber}",
     "linkRules": [
@@ -14519,7 +14581,12 @@ export const CARRIER_CAPABILITIES = {
         "query": "(?:^|&)(?:consignmentid|track|query|consignment_id_ref|consignment_id|label_number)=(?:CU\\.\\.)?([^&.]+)(?=[.&]|$)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^NZC\\d{9}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://nzcouriers.co.nz/tools/track-a-parcel/",
     "helpUrl": "https://help.nzcouriers.co.nz/receiving-parcels"
   },
@@ -27291,7 +27358,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Berlin",
     "tracking": {
       "mode": "automatic",
-      "adapter": "eurodis"
+      "adapter": "eurodis",
+      "recognitionRank": 500,
+      "recognitionPattern": "^(?:158|563)\\d{21}$"
     },
     "linkRules": [
       {
@@ -27304,7 +27373,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:158|563)\\d{21}$",
+        "confidence": "low",
+        "lastResort": true
+      }
+    ],
     "trackingSearchUrl": "https://eurodis.com/track-trace",
     "helpUrl": "https://eurodis.com/"
   },
@@ -31427,7 +31502,12 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 757
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^215\\d{7}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://c3xpress.com/",
     "helpUrl": "https://c3xpress.com/Contact"
   },
@@ -34187,8 +34267,12 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^1ST\\d{11}$",
+        "pattern": "^1ST(?!18)\\d{11}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^1ST18\\d{9}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "http://www.firstline56.com/track.php?number={trackingNumber}",
@@ -35057,6 +35141,33 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "maersk-ecommerce",
+      "requirements": [
+        {
+          "field": "dpdPostcode",
+          "validator": "internationalPostcode",
+          "whenTrackingNumber": "^TYP[A-Z]{3}[A-Z0-9]\\d{8}$",
+          "optional": true,
+          "showsMore": true,
+          "readsCountry": true,
+          "label": "Delivery postcode",
+          "type": "text",
+          "help": "TrackYourParcel shows a parcel only with its delivery postcode, or through the shop's link. Without them, other sources are asked.",
+          "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
+          "maxLength": 12,
+          "inputMode": "text",
+          "autoComplete": "postal-code"
+        },
+        {
+          "field": "trackingUrl",
+          "validator": "trackYourParcelUrl",
+          "whenTrackingNumber": "^(?!1M(?=[A-Z0-9]{0,6}[A-Z])[A-Z0-9]{7}\\d{10}$|1MSPX[A-Z]{3}\\d{18}$)[A-Z0-9]{4,40}$",
+          "optional": true,
+          "label": "TrackYourParcel link",
+          "type": "url",
+          "placeholder": "https://www.trackyourparcel.eu/?KC=…",
+          "help": "The shop's link to TrackYourParcel opens the parcel without a postcode."
+        }
+      ],
       "recognitionRank": 501
     },
     "trackingUrlTemplate": "https://www.maersk.com/tracking/parcel/{trackingNumber}",
@@ -35066,6 +35177,22 @@ export const CARRIER_CAPABILITIES = {
           "maersk.com"
         ],
         "path": "^/tracking/parcel/([A-Za-z0-9]{19}|[A-Za-z0-9]{26})/?$"
+      },
+      {
+        "domains": [
+          "trackyourparcel.eu"
+        ],
+        "pathPattern": "^/(?:index\\.php|showparcelinfo\\.asp)?$",
+        "query": "^(?=(?:.*&)?AN=[A-Z0-9]{6,20}(?:&|$))(?:.*&)?KC=([A-Z0-9-]{4,40})(?=&|$)",
+        "keepsCapabilityUrl": true
+      },
+      {
+        "domains": [
+          "trackyourparcel.eu"
+        ],
+        "pathPattern": "^/(?:index\\.php)?$",
+        "query": "^(?=(?:.*&)?country=[A-Z]{3}(?:&|$))(?=(?:.*&)?postcode=[A-Z0-9][A-Z0-9 +-]{2,11}(?:&|$))(?:.*&)?orderref=([A-Z0-9-]{4,40})(?=&|$)",
+        "keepsCapabilityUrl": true
       }
     ],
     "detectionRules": [
@@ -35075,6 +35202,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^1MSPX[A-Z]{3}\\d{18}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^TYP[A-Z]{3}[A-Z0-9]\\d{8}$",
         "confidence": "high"
       }
     ],
@@ -37091,6 +37222,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^3PE\\d{13}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^1ST18\\d{9}$",
         "confidence": "high"
       }
     ],
@@ -41141,7 +41276,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Cairo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "j-and-t-eg",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the phone number",
+          "type": "text",
+          "help": "J&T Express Egypt shows a parcel only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ]
     },
     "trackingUrlTemplate": "https://www.jtexpress-eg.com/trajectoryQuery?waybillNo={trackingNumber}",
     "linkRules": [
@@ -41159,7 +41309,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^JEG\\d{12}$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://www.jtexpress-eg.com/trajectoryQuery"
@@ -57000,8 +57150,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xuchuan International Logistics",
     "aliases": [
       "Xuchuan Logistics",
-      "旭川国际物流",
-      "xcwl.ltd Logistics"
+      "旭川国际物流"
     ],
     "countries": [
       "CN"
@@ -57019,7 +57168,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^XC\\d{10}CN$",
         "confidence": "low"
       }
-    ]
+    ],
+    "noOfficialPage": "down"
   },
   "dk-logistics-ee": {
     "displayName": "DK Logistics",
@@ -63468,7 +63618,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^JPP\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://janapost.kz/en/track-order"
   },
   "janani-express": {
@@ -70073,11 +70228,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dhaka",
     "tracking": {
       "mode": "automatic",
-      "adapter": "biman-bangladesh"
+      "adapter": "biman-bangladesh",
+      "recognitionRank": 136
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.freight.aero/tracking.asp"
+    "detectionRules": [
+      {
+        "pattern": "^997\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://track.champ.aero/BG"
   },
   "gintracom": {
     "displayName": "Gintracom",
@@ -71948,7 +72110,12 @@ export const CARRIER_CAPABILITIES = {
         "detectFromNumber": true
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ES\\d{4}[0-9A-Z]{2}0000[0-9A-Z]{6}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.mbe.es/es/tracking",
     "helpUrl": "https://www.mbe.es/es/faq"
   },
@@ -77377,7 +77544,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^IT\\d{4}[0-9A-Z]{2}0000[0-9A-Z]{6}(?:\\d{2})?$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.mbe.it/it/tracking"
   },
   "meixi": {
@@ -79279,7 +79451,12 @@ export const CARRIER_CAPABILITIES = {
         "fragment": "^/pages/public/trackDetail\\?(?:.*&)?expressNo=([^&]+)(?=&|$)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^GJS\\d{12}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.gjsguojisuyu.jp/ctracking.html"
   },
   "huaxintai": {
@@ -119106,7 +119283,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^QQGYL\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "http://hzyt.rtb56.com/track_query.aspx"
   },
   "quanmin-jiyun": {
@@ -126884,10 +127066,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cathay-cargo",
+      "recognitionRank": 139
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^160\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.cathaycargo.com/en-us/track-and-trace.html",
     "helpUrl": "https://www.cathaycargo.com/en-us/help-and-support/enquiry-form.html"
   },
@@ -130422,10 +130611,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuwait",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kuwait-airways-cargo",
+      "recognitionRank": 132
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^229\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.kuwaitairways.com/en/cargo/tracking",
     "helpUrl": "https://www.kuwaitairways.com/en/cargo/Pages/contactus.aspx"
   },
@@ -132483,12 +132679,20 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Riyadh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "saudia-cargo",
+      "recognitionRank": 137
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.saudiacargo.com/en/digital-services?tab=trackShipment",
-    "helpUrl": "https://www.saudiacargo.com/en/customer-care/contact"
+    "detectionRules": [
+      {
+        "pattern": "^065\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://sal.sa/trackshipment",
+    "helpUrl": "https://www.saudiacargo.com/en/customer-care/contact",
+    "trackingUrlTemplate": "https://sal.sa/trackshipment?trackId={trackingNumber}"
   },
   "sbd-supply-chain": {
     "displayName": "SBD Supply Chain",
@@ -138151,10 +138355,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "vietnam-airlines-cargo",
+      "recognitionRank": 131
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^738\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://track.champ.aero/VN"
   },
   "worldwide-logistics": {
     "displayName": "Worldwide Logistics",
@@ -139107,11 +139319,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Atlantic/Reykjavik",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "icelandair-cargo",
+      "recognitionRank": 135
     },
     "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "https://www.icelandaircargo.is/en/about-us/our-team/"
+    "detectionRules": [
+      {
+        "pattern": "^108\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "helpUrl": "https://www.icelandaircargo.is/en/about-us/our-team/",
+    "trackingSearchUrl": "https://track.champ.aero/FI"
   },
   "javit": {
     "displayName": "Javit",
@@ -154684,11 +154904,27 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Amsterdam",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "air-france-klm-cargo",
+      "browserRecognitionRank": 122
     },
-    "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.afklcargo.com/mycargo/shipment/singlesearch"
+    "linkRules": [
+      {
+        "domains": [
+          "www.afklcargo.com",
+          "afklcargo.com"
+        ],
+        "path": "^/mycargo/shipment/detail/((?:057|074|129)-?\\d{8})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^(?:057|074|129)\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.afklcargo.com/mycargo/shipment/singlesearch",
+    "trackingUrlTemplate": "https://www.afklcargo.com/mycargo/shipment/detail/{trackingNumber}"
   },
   "air-hong-kong": {
     "displayName": "Air Hong Kong",
@@ -154729,10 +154965,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "air-india-cargo"
+      "adapter": "air-india-cargo",
+      "recognitionRank": 141
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^098\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.airindia.com/in/en/track-shipment.html",
     "trackingUrlTemplate": "https://cargo.airindia.com/in/en/track-shipment.html"
   },
@@ -154976,10 +155219,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Baku",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "azerbaijan-airlines-cargo",
+      "recognitionRank": 134
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^771\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://track.champ.aero/J2"
   },
   "badr-airlines-cargo": {
@@ -155372,11 +155622,29 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "etihad-cargo",
+      "browserRecognitionRank": 123
     },
-    "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.etihadcargo.com/en/e-services/shipment-tracking"
+    "linkRules": [
+      {
+        "domains": [
+          "etihadcargo.com"
+        ],
+        "pathPattern": "^/[a-z]{2}(?:-[a-z]{2})?/e-services/shipment-tracking/?$",
+        "params": [
+          "awb"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^607\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.etihadcargo.com/en/e-services/track-shipment",
+    "trackingUrlTemplate": "https://www.etihadcargo.com/en/e-services/shipment-tracking?awb={trackingNumber}"
   },
   "fesco": {
     "displayName": "FESCO",
@@ -155460,11 +155728,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bahrain",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gulf-air-cargo",
+      "recognitionRank": 138
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://ebooking.champ.aero/webtracking/gf/tracking.asp"
+    "detectionRules": [
+      {
+        "pattern": "^072\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://ebooking.champ.aero/webtracking/gf/tracking.asp",
+    "trackingUrlTemplate": "https://ebooking.champ.aero/trace/trace.asp?Carrier=GF&Shipment_text={trackingNumber}&Header=no&Site=GulfAir"
   },
   "hi-fly-cargo": {
     "displayName": "Hi Fly Cargo",
@@ -156665,6 +156941,42 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "helpUrl": "https://www.temu.com/support-center.html"
+  },
+  "kimigo": {
+    "displayName": "Kimigo",
+    "aliases": [
+      "Kimi GO",
+      "KimiGo",
+      "KIMIGO СЕРВИС",
+      "ТОО «КИМИГО СЕРВИС»"
+    ],
+    "countries": [
+      "KZ"
+    ],
+    "color": "#ee515f",
+    "selectable": true,
+    "timezone": "Asia/Almaty",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "kimigo"
+    },
+    "trackingUrlTemplate": "https://mypoint.kz/tracking/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mypoint.kz",
+          "www.mypoint.kz"
+        ],
+        "path": "^/(?:kk/)?tracking/([^/?#]+)/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^JY\\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])S\\d{6}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://mypoint.kz/tracking"
   }
 } as const;
 
@@ -162264,7 +162576,8 @@ export const CARRIER_IDS = [
   "logixtrack",
   "dealfy",
   "melhor-envio",
-  "temu-order"
+  "temu-order",
+  "kimigo"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -3,7 +3,7 @@ title: ZTO Express sekimas: 中通快递 numeriai, būsenos, kontaktai
 description: Sekite ZTO Express (中通快递) siuntą Kinijoje: 12 ir 14 skaitmenų važtaraščiai, ką reiškia 已签收 ir 已代收, ZTO International 771 numeriai, terminai ir 95311.
 slug: zto-express-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Sekite ZTO Express (中通快递, Zhongtong) siuntą žemyninėje Kinijoje įklijuodami jos 12 arba 14 skaitmenų (prasidedantį `7`) važtaraščio numerį (`运单号`) aukščiau esančiame laukelyje arba [kiniškame ZTO sekiklyje](https://www.zto.com/check). 2002 m. gegužės 8 d. Šanchajuje įkurta ZTO (38,52 mlrd. siuntų 2025 m.) pristato siuntas Kinijos viduje, pavyzdžiui, internetinius užsakymus į adresą Kinijoje arba į tarpininko sandėlį, kur `已签收` („Signed for“) reiškia, kad siuntą gavo tarpininkas. Tarptautinės siuntos keliauja per [ZTO International](carrier:zto-international) su `771` numeriais svetainėje ztoglobal.com, o ZTO žemyninės Kinijos karštoji linija yra `95311`.
@@ -38,7 +38,7 @@ Kiekvienas nuskaitymas turi trumpą žingsnio pavadinimą kinų kalba. Peek jį 
 | `已签收` | "Signed for" | Delivered | Kažkas pasirašė už ją (`签收`): jūs, kažkas jūsų vardu arba sandėlis, į kurį ji buvo siųsta. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO pažymėjo problemą. Peek rodo tik žingsnį: visą eilutę turi pačios ZTO sekiklis. |
 
-Kiti žingsniai, tokie kaip grąžinimas ar nukreipimas, Peek išlaiko kiniškus ZTO žodžius.
+Kai kurie nuskaitymai lieka kinų kalba.
 
 **Išsiųsta tarpininkui?** Tada `已签收` reiškia, kad tarpininko sandėlis pasirašė gavęs siuntą ir ZTO dalis baigta: toliau perima paties tarpininko numeris. ZTO taip pat teikia tarptautinio konsolidavimo paslaugą (`中通国际集运`), kuri sandėlyje supakuoja kelias siuntas kartu ir išsiunčia kaip vieną; dėl jos skambinkite 95311 žemyninėje Kinijoje ir prašykite tarptautinio skyriaus.
 

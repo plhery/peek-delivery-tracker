@@ -3,7 +3,7 @@ title: Tracciamento ZTO Express: numeri 中通快递, stati e contatti
 description: Traccia un pacco ZTO Express (中通快递) in Cina: formato dei numeri, significato di 已签收 e degli altri stati, stazioni e armadietti, tempi e numero 95311.
 slug: tracciamento-zto-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 ZTO Express (`中通快递`, Zhongtong) è un corriere espresso cinese fondato a **Shanghai** l'8 maggio 2002; nel 2025 ha movimentato 38,52 miliardi di pacchi. Un numero ZTO Express appartiene di solito a una spedizione interna alla **Cina continentale**, spesso un ordine online (ZTO trasporta i pacchi Taobao dal 2008) diretto a un recapito cinese o al magazzino di uno spedizioniere internazionale. Puoi seguirlo sul [tracker in cinese di ZTO](https://www.zto.com/check) oppure incollare il codice nel riquadro qui sopra. Le spedizioni inviate all'estero dal gruppo viaggiano invece con ZTO International (`中通国际`), che usa codici propri con prefisso `771` su `ztoglobal.com`.
@@ -38,7 +38,7 @@ Ogni scansione porta un breve nome di fase in cinese, che Peek traduce in ingles
 | `已签收` | `Signed for` | «Consegnato» | Qualcuno ha firmato la ricezione (`签收`): tu, un delegato o il magazzino destinatario. |
 | `异常通知` | `Exception notice` | «Da controllare» | ZTO ha registrato un imprevisto. Peek mostra solo la fase; la frase completa è sul tracker di ZTO. |
 
-Altre voci, come resi (`退回件`) o reindirizzamenti, mantengono su Peek la dicitura cinese originale. Approfondisci in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+Alcune scansioni restano in cinese. Approfondisci in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 **Diretto a uno spedizioniere?** In quel caso `已签收` significa che il magazzino dello spedizioniere in Cina ha firmato la consegna e la tratta interna di ZTO Express è conclusa: subentra il numero internazionale dello spedizioniere. ZTO gestisce anche un servizio di consolidamento internazionale (`中通国际集运`) che raggruppa più colli in magazzino per spedirli insieme; nella Cina continentale risponde al `95311` selezionando il reparto internazionale (`95311转国际`).
 

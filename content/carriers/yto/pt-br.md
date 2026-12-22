@@ -3,7 +3,7 @@ title: Rastreio YTO Express: código YT, status e contato
 description: Rastreie sua encomenda YTO Express (圆通): como é o código YT, o que significam os registros em chinês, prazos para o Brasil e a Ásia e como falar com a YTO.
 slug: rastreio-yto-express
 published: 2026-11-03
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 A YTO Express (圆通速递, Yuantong) é uma empresa chinesa de entregas expressas, fundada em Xangai em 2000 e com mais de 5.000 filiais no país. Um código da YTO costuma ser de um pacote que ainda está dentro da China: um pedido do Taobao, do Pinduoduo ou do Douyin, plataformas que a YTO atende, a caminho do armazém de um redirecionador ou da casa de um amigo. Para rastrear, use o [rastreador da YTO](https://www.yto.net.cn/ytoExpress/waybill/search/), que é só em chinês, ou o campo acima. Os envios da YTO para fora da China ficam com a YTO International, que tem rastreador próprio no [ytoglobal.com](https://www.ytoglobal.com/service/?lang=en-us).
@@ -44,7 +44,7 @@ Cada registro no rastreio da YTO tem um nome curto em chinês, um horário da Ch
 | `PDA正常签收扫描` | "Entregue" | Entrega com assinatura (`签收`), registrada no aparelho portátil do entregador. |
 | `退回件扫描` | `Return to the sender started` | Começou a devolução ao remetente. |
 
-As três linhas entre aspas aparecem em português no Peek; as outras da tabela ficam em inglês, e os registros que não estão na tabela, no chinês da YTO. Já o status do pacote vem sempre em português, como "Recebida pela transportadora" ou "Pronta para retirada". Depois de `入柜|入库`, o status passa a "Pronta para retirada"; se o entregador tirar o pacote de lá (`小件员取出`), ele volta a "Em trânsito".
+Algumas leituras ficam em chinês. Já o status do pacote vem sempre em português, como "Recebida pela transportadora" ou "Pronta para retirada". Depois de `入柜|入库`, o status passa a "Pronta para retirada"; se o entregador tirar o pacote de lá (`小件员取出`), ele volta a "Em trânsito".
 
 Se o endereço de entrega for o armazém de um redirecionador, `PDA正常签收扫描` quer dizer que o armazém recebeu seu pacote. Dali em diante, vale o código do próprio redirecionador.
 

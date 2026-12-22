@@ -3,7 +3,7 @@ title: Spåra ZTO Express: 中通快递-nummer, statusar och kontakt
 description: Spåra ett ZTO Express (中通快递)-paket i Kina: 12- och 14-siffriga nummer, vad 已签收 och 已代收 betyder, ZTO International 771, leveranstider och 95311.
 slug: zto-express-spara-paket
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Spåra ett ZTO Express-paket (中通快递, Zhongtong) på det kinesiska fastlandet genom att klistra in dess 12-siffriga eller 14-siffriga (som börjar på `7`) fraktsedelsnummer (`运单号`) i rutan ovan eller på [ZTO:s kinesiska spårning](https://www.zto.com/check). ZTO grundades i Shanghai den 8 maj 2002 (38,52 miljarder paket 2025) och transporterar paket inom Kina, såsom nätbeställningar på väg till en adress i Kina eller till ett speditörslager där `已签收` ("Signed for") betyder att speditören tagit emot det. Internationella sändningar går via [ZTO International](carrier:zto-international) med `771`-nummer på ztoglobal.com, och ZTO:s fastlandstelefon är `95311`.
@@ -38,7 +38,7 @@ Varje skanning har ett kort stegnamn på kinesiska. Peek visar det på engelska:
 | `已签收` | "Signed for" | Delivered | Någon kvitterade det (`签收`): du, någon för din räkning eller lagret det skickades till. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO noterade ett problem. Peek visar bara steget: ZTO:s egen spårning har hela raden. |
 
-Övriga steg, såsom retur eller omdirigering, behåller ZTO:s kinesiska ord i Peek.
+Vissa skanningar förblir på kinesiska.
 
 **Skickat till en speditör?** Då betyder `已签收` att speditörens lager kvitterat paketet och ZTO:s del är avslutad: speditörens eget nummer tar över. ZTO driver även en internationell samlastningstjänst (`中通国际集运`) som packar ihop paket på ett lager och skickar vidare dem som ett; ring 95311 på det kinesiska fastlandet och be om utlandsavdelningen.
 

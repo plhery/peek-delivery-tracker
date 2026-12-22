@@ -3,7 +3,7 @@ title: TopYou śledzenie przesyłki: numer TYZR, statusy
 description: Śledź przesyłkę TopYou (通邮) z Chin: jak wygląda numer TYZR…YQ, co oznaczają angielskie statusy, kto doręcza paczkę w Polsce oraz jak wyglądają opłaty celne.
 slug: topyou-sledzenie
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 TopYou (通邮, Tongyou, także 通邮集团 lub SZTY56) to spółka 深圳市通邮物流科技（集团）股份有限公司 – międzynarodowy operator logistyczny z Shenzhen w Chinach, wysyłający zamówienia internetowe na własnych liniach międzynarodowych i pocztowych. Jeśli chiński sklep nadał twoje zamówienie przez TopYou, numer zaczyna się od TYZ i kończy na YQ: wklej go w pole powyżej. Historia TopYou prowadzi od magazynu w Chinach przez lot i odprawę celną, po czym doręczenie przejmuje lokalny przewoźnik.
@@ -24,7 +24,7 @@ W Peek nie przeszkadzają spacje ani małe litery. Natomiast wyszukiwarka TopYou
 
 ## Statusy śledzenia TopYou: co oznacza każdy z nich
 
-TopYou zapisuje swoje skany po angielsku, a Peek pokazuje je w oryginalnym brzmieniu, poza pięcioma, które pokazuje po polsku: `Carrier received the shipment` jako „Przyjęta przez przewoźnika”, `Shipment arrived at a carrier facility` jako „Dotarła do oddziału przewoźnika”, `Shipment started the customs clearance process at origin` jako „Rozpoczęto odprawę celną eksportową”, `The driver is out for delivery` jako „Wydana do doręczenia” i `Ready For Pickup` jako „Gotowa do odbioru”. W kolejności, w jakiej otrzymuje je paczka:
+TopYou zapisuje swoje skany po angielsku. W kolejności, w jakiej otrzymuje je paczka:
 
 | TopYou pisze | Co to oznacza dla ciebie | Peek pokazuje |
 | --- | --- | --- |

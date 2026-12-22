@@ -3,7 +3,7 @@ title: Śledzenie STO Express: numery 申通快递, statusy i kontakt
 description: Śledź przesyłkę STO Express (申通快递) w Chinach: formaty numerów, znaczenie 签收 i pozostałych skanów STO, punkty odbioru, automaty i kontakt z STO.
 slug: sledzenie-sto-express
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 STO Express (申通快递, Shentong) to chińska firma kurierska założona w 1993 roku, przedstawiająca się jako pierwsze prywatne przedsiębiorstwo kurierskie w Chinach. Numer STO należy zazwyczaj do przesyłki krajowej w Chinach — często zamówienia internetowego jadącego do ciebie, znajomego lub magazynu spedytora. Sprawdzisz ją na [stronie STO](https://www.sto.cn/pc), w polu `查快递` (wyłącznie po chińsku), albo w polu powyżej.
@@ -39,7 +39,7 @@ Każdy skan w śledzeniu STO ma typ po chińsku, godzinę w czasie chińskim (UT
 | `客户签收` | „Dostarczona” | Dostarczona | Ktoś pokwitował odbiór. STO zapisuje to także, gdy pokwituje punkt lub automat. |
 | `签收` | „Dostarczona” | Dostarczona | Pokwitowana. |
 
-Pozostałe typy skanów zachowują w Peek chińskie nazwy STO. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Wymaga uwagi”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz `Returned to the sender`.
+Niektóre skany pozostają po chińsku. Typ wskazujący zwrot (`退回` lub `退件`) wyświetla się jako `Return to the sender started` („Wymaga uwagi”). Późniejsze skany doręczenia dotyczą drogi powrotnej: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` oraz `Returned to the sender`.
 
 **Wysłana do spedytora?** Wtedy `签收` oznacza, że magazyn spedytora pokwitował odbiór i część STO dobiegła końca. Dalej przesyłkę prowadzi numer spedytora.
 

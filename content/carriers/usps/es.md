@@ -3,7 +3,7 @@ title: USPS seguimiento: estados, reintento de entrega y envíos
 description: Sigue tu paquete de USPS: dónde está el número, qué significan sus estados en inglés, cómo pedir un reintento de entrega y qué pasa si el envío va a España.
 slug: usps-seguimiento
 published: 2026-10-22
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 USPS, el U.S. Postal Service, es el correo de Estados Unidos: llega a todas las direcciones del país, y la mayoría de sus servicios de paquetes nacionales incluyen seguimiento gratis. Para seguir un paquete, escribe el número en USPS Tracking, en usps.com o en su versión en español, es.usps.com; también puedes mandarlo por SMS al 28777 o pegarlo en la casilla de arriba. El número te lo da quien envía, normalmente en el correo de envío de la tienda. Esta página te sirve si vives en Estados Unidos y también si estás en España esperando un paquete que viene de allí.
@@ -100,7 +100,7 @@ USPS solo te manda SMS o correos si tú los pediste con un número de seguimient
 
 Peek abre la página de seguimiento de USPS en un navegador en su servidor. Es más lento, y USPS puede rechazarlo; entonces completan los servicios de seguimiento, aunque no siempre tienen todo el historial de USPS. Muestra el estado, cada evento en el mapa y el día previsto de entrega, y te avisa con «Cada escaneo», «Pasos importantes» o «Solo la entrega». La hora de cada evento se lee según el estado donde ocurrió y se muestra en la zona horaria de tu dispositivo. No guarda quién firmó ni las instrucciones de entrega.
 
-Cada evento sale en el inglés de USPS, salvo cuatro, que aparecen en español: `Arrived at USPS Facility` como «Llegada a una instalación del transportista», `Out for Delivery` como «En reparto», `Available for Pickup` como «Listo para recoger» y la entrega, `Delivered`, como «Entregado». Si [UPS](carrier:ups) o [FedEx](carrier:fedex) pasan el paquete a USPS, o un paquete del extranjero llega a Estados Unidos, Peek puede seguirlo en USPS en cuanto USPS muestra movimiento. Si sigues desde España un número postal que acaba en `US`, Peek también puede consultarlo en Correos y pasar a Correos cuando Correos da novedades. El reintento de entrega, Informed Delivery y las reclamaciones se hacen en usps.com.
+Si [UPS](carrier:ups) o [FedEx](carrier:fedex) pasan el paquete a USPS, o un paquete del extranjero llega a Estados Unidos, Peek puede seguirlo en USPS en cuanto USPS muestra movimiento. Si sigues desde España un número postal que acaba en `US`, Peek también puede consultarlo en Correos y pasar a Correos cuando Correos da novedades. El reintento de entrega, Informed Delivery y las reclamaciones se hacen en usps.com.
 
 ## Preguntas sobre el seguimiento de USPS
 

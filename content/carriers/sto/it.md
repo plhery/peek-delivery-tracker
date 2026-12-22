@@ -3,7 +3,7 @@ title: Tracciamento STO Express: numeri 申通快递, stati e contatti
 description: Traccia un pacco STO Express (申通快递) in Cina: formati dei codici, cosa significano 签收 e le altre scansioni STO, stazioni, locker e assistenza.
 slug: tracciamento-sto-express
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 STO Express (申通快递, Shentong) è un corriere espresso cinese fondato nel 1993 che si definisce la prima azienda privata di spedizioni espresse della Cina. Un codice STO appartiene di solito a un pacco che viaggia in Cina, spesso un ordine online diretto a te, a un conoscente o al magazzino di uno spedizioniere. Puoi tracciarlo sul [sito di STO](https://www.sto.cn/pc), nel campo `查快递` (solo in cinese), oppure nella casella qui sopra.
@@ -39,7 +39,7 @@ Ogni scansione nel tracciamento STO ha un tipo in cinese, un orario sull’ora c
 | `客户签收` | «Consegnato» | Consegnato | Qualcuno ha firmato. STO registra questo stato anche quando firma una stazione o un locker. |
 | `签收` | «Consegnato» | Consegnato | Firmato. |
 
-Gli altri tipi di scansione mantengono in Peek il testo cinese di STO. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Da controllare»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
+Alcune scansioni restano in cinese. Un tipo che indica un reso (`退回` o `退件`) appare come `Return to the sender started` («Da controllare»). Le scansioni di consegna successive riguardano il rientro: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` e `Returned to the sender`.
 
 **Inviato a uno spedizioniere?** Allora `签收` significa che il magazzino dello spedizioniere ha firmato per ricezione e il tratto di STO è concluso. Da lì subentra il codice dello spedizioniere.
 

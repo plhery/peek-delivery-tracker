@@ -3,7 +3,7 @@ title: TopYou tracking: codice TYZR, stati e consegna in Italia
 description: Tracking TopYou (通邮) in Italia: codice TYZR…YQ dalla Cina, significato degli stati doganali, consegna finale con GOFO o Poste Italiane e contatti utili.
 slug: topyou-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 TopYou (通邮, Tongyou o SZTY56, *深圳市通邮物流科技（集团）股份有限公司*) è uno spedizioniere internazionale di Shenzhen che gestisce spedizioni dalla Cina verso l'Italia — volo e dogana compresi — prima di passare il pacco a un corriere locale come GOFO o Poste Italiane. Se il tuo codice inizia con `TYZ` e finisce con `YQ` (17 caratteri), incollalo nel box qui sopra per seguire le scansioni e scoprire l'eventuale secondo codice del corriere finale.
@@ -26,7 +26,7 @@ Spazi e minuscole non contano quando incolli il codice in Peek. Sul sito di trac
 
 ## Stati TopYou: cosa vogliono dire
 
-TopYou scrive le scansioni in inglese, e Peek le mostra così come sono, tranne cinque che mostra in italiano: `Carrier received the shipment` come «Preso in carico dal corriere», `Shipment arrived at a carrier facility` come «Arrivato in una sede del corriere», `Shipment started the customs clearance process at origin` come «Sdoganamento all’esportazione avviato», `The driver is out for delivery` come «In consegna» e `Ready For Pickup` come «Pronto per il ritiro». Nell'ordine in cui il pacco le incontra:
+TopYou scrive le scansioni in inglese. Nell'ordine in cui il pacco le incontra:
 
 | TopYou scrive | Cosa vuol dire per te | Stato in Peek |
 | --- | --- | --- |

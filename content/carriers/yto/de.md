@@ -3,7 +3,7 @@ title: YTO Express Sendungsverfolgung: YT-Nummer & Status
 description: Verfolge ein YTO-Express-Paket (圆通): Aufbau der YT-Sendungsnummer, Bedeutung der chinesischen Scans, Zustellung in China, Laufzeiten nach Europa und Kontakt.
 slug: yto-express-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 YTO Express (圆通速递, Yuantong) ist ein im Jahr 2000 in Shanghai gegründeter chinesischer Expressdienst mit mehr als 5.000 Niederlassungen in ganz China. Eine YTO-Nummer gehört meistens zu einem Paket innerhalb Chinas: etwa einer Bestellung von Taobao, Pinduoduo oder Douyin – Plattformen, die YTO beliefert – auf dem Weg zum Lager eines Weiterleitungsdiensts oder zu einer Privatadresse. Verfolgen kannst du sie im [YTO-Tracker](https://www.yto.net.cn/ytoExpress/waybill/search), der ausschließlich auf Chinesisch verfügbar ist, oder direkt im Feld oben. Sendungen von YTO ins Ausland laufen über YTO International mit eigenem Tracker unter [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Jeder Scan in YTOs Tracking-Daten besteht aus einer kurzen chinesischen Bezeichn
 | `PDA正常签收扫描` | „Zugestellt“ | Gegen Empfangsbestätigung (`签收`) übergeben, erfasst auf dem Handgerät des Zustellers. |
 | `退回件扫描` | `Return to the sender started` | Die Rücksendung an den Absender hat begonnen. |
 
-Die drei Zeilen in Anführungszeichen zeigt Peek auf Deutsch an; die übrigen Zeilen der Tabelle bleiben auf Englisch, und nicht aufgeführte Scans erscheinen im chinesischen Original von YTO. Der übergeordnete Paketstatus steht immer auf Deutsch, etwa „Beim Paketdienst eingegangen“ oder „Abholbereit“. Nach `入柜|入库` wechselt der Status auf „Abholbereit“; holt der Zusteller die Sendung wieder heraus (`小件员取出`), springt er zurück auf „Unterwegs“.
+Manche Scans bleiben auf Chinesisch. Der übergeordnete Paketstatus steht immer auf Deutsch, etwa „Beim Paketdienst eingegangen“ oder „Abholbereit“. Nach `入柜|入库` wechselt der Status auf „Abholbereit“; holt der Zusteller die Sendung wieder heraus (`小件员取出`), springt er zurück auf „Unterwegs“.
 
 Lautet die Lieferadresse auf das Lager eines Weiterleitungsdiensts in China, bedeutet `PDA正常签收扫描`, dass das Lager dein Paket quittiert hat. Ab dort übernimmt die eigene Sendungsnummer des Weiterleitungsdiensts.
 

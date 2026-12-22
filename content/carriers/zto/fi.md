@@ -3,7 +3,7 @@ title: ZTO Express -seuranta: 中通快递-numerot, tilat ja tuki
 description: Seuraa ZTO Express (中通快递) -pakettia Kiinassa: 12- ja 14-numeroiset koodit, 已签收 ja 已代收, ZTO International 771 -numerot, toimitusajat ja 95311.
 slug: zto-express-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Seuraa Manner-Kiinassa kulkevaa ZTO Express (中通快递, Zhongtong) -pakettia liittämällä sen 12- tai 14-numeroinen (`7`-alkuinen) rahtikirjanumero (`运单号`) yllä olevaan kenttään tai [ZTO:n kiinalaiseen seurantaan](https://www.zto.com/check). Shanghaissa 8. toukokuuta 2002 perustettu ZTO (38,52 miljardia pakettia vuonna 2025) kuljettaa paketteja Kiinan sisällä, kuten verkkotilauksia kiinalaiseen osoitteeseen tai huolitsijan varastoon, jossa `已签收` ("Signed for") tarkoittaa huolitsijan vastaanottaneen paketin. Kansainväliset lähetykset kulkevat [ZTO Internationalin](carrier:zto-international) kautta `771`-numeroilla osoitteessa ztoglobal.com, ja ZTO:n Manner-Kiinan tukilinja on `95311`.
@@ -38,7 +38,7 @@ Jokaisella skannauksella on lyhyt vaiheen nimi kiinaksi. Peek näyttää sen eng
 | `已签收` | "Signed for" | Delivered | Joku kuittasi sen (`签收`): sinä, joku puolestasi tai varasto, johon se lähetettiin. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO kirjasi ongelman. Peek näyttää vain vaiheen: koko rivi näkyy ZTO:n omassa seurannassa. |
 
-Muut vaiheet, kuten palautus tai uudelleenohjaus, säilyvät Peekissä ZTO:n kiinankielisinä sanoina.
+Osa skannauksista pysyy kiinankielisinä.
 
 **Lähetetty huolitsijalle?** Silloin `已签收` tarkoittaa, että huolitsijan varasto kuittasi sen ja ZTO:n osuus on ohi: huolitsijan oma numero jatkaa tästä. ZTO:lla on myös kansainvälinen yhdistelypalvelu (`中通国际集运`), joka pakkaa paketit yhteen varastossa ja lähettää ne yhtenä eteenpäin; soita sitä varten numeroon 95311 Manner-Kiinassa ja pyydä kansainvälistä palvelua.
 

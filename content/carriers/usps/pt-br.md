@@ -3,7 +3,7 @@ title: Rastreamento USPS: códigos, status, entrega e contato
 description: Rastreie encomendas dos correios dos EUA (USPS): formatos de código, significado dos status em inglês, retirada em agência, extravio e telefone.
 slug: rastreamento-usps
 published: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 O USPS (U.S. Postal Service, serviço postal dos Estados Unidos) entrega em todos os endereços dos EUA, e o rastreamento é gratuito na maioria das modalidades domésticas de encomendas. Você pode digitar o número no USPS Tracking em `usps.com`, enviá-lo por SMS para `28777` (nos EUA) ou colá-lo na caixa acima. O código é enviado pelo remetente, geralmente no e-mail de envio da loja.
@@ -84,7 +84,7 @@ O [Peek](/) identifica o USPS imediatamente para a maioria dos códigos válidos
 
 O Peek abre a página de rastreamento do USPS em navegador no próprio servidor; quando o USPS recusa ou demora, serviços de rastreamento preenchem as informações (embora nem sempre guardem todo o histórico do USPS). O Peek mostra a etapa, cada leitura no mapa, com a hora lida no estado onde ocorreu e mostrada no horário do seu aparelho, e a data prevista de entrega, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega", omitindo nome de quem assinou e instruções de entrega.
 
-As descrições permanecem no inglês do USPS, exceto `Arrived at USPS Facility`, exibida como "Chegou a uma unidade da transportadora", `Out for Delivery`, como "Saiu para entrega", `Available for Pickup`, como "Pronta para retirada", e as entregas, como "Entregue". Quando [UPS](carrier:ups) ou [FedEx](carrier:fedex) repassam um pacote ao USPS, ou quando uma remessa internacional entra nos EUA, o Peek passa a acompanhá-la no USPS assim que surgem novas leituras. Agendamentos de reentrega e o Informed Delivery continuam sendo feitos em `usps.com`.
+Quando [UPS](carrier:ups) ou [FedEx](carrier:fedex) repassam um pacote ao USPS, ou quando uma remessa internacional entra nos EUA, o Peek passa a acompanhá-la no USPS assim que surgem novas leituras. Agendamentos de reentrega e o Informed Delivery continuam sendo feitos em `usps.com`.
 
 ## Perguntas frequentes sobre o rastreamento USPS
 

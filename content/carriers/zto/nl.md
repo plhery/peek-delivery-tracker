@@ -3,7 +3,7 @@ title: ZTO Express pakket volgen (中通快递): nummers, statussen
 description: Volg een ZTO Express-pakket (中通快递) in China: 12- en 14-cijferige nummers, betekenis van 已签收 en 已代收, ZTO International 771 en klantenservice 95311.
 slug: zto-express-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Volg een ZTO Express-pakket (`中通快递`, Zhongtong) op het Chinese vasteland door het 12-cijferige of 14-cijferige (beginnend met `7`) vrachtbriefnummer (`运单号`) in het vak hierboven of op [de Chinese tracker van ZTO](https://www.zto.com/check) in te voeren. ZTO werd op 8 mei 2002 opgericht in Shanghai (38,52 miljard pakketten in 2025) en vervoert pakketten binnen China, zoals onlinebestellingen op weg naar een adres in China of naar het magazijn van een expediteur, waar `已签收` ("Signed for") betekent dat de expediteur het pakket heeft ontvangen. Internationale zendingen lopen via [ZTO International](carrier:zto-international) met `771`-nummers op `ztoglobal.com`, en de Chinese hotline van ZTO is `95311`.
@@ -38,7 +38,7 @@ Elke scan heeft een korte Chinese stapnaam. Omdat de app van Peek niet in het Ne
 | `已签收` | "Signed for" | "Delivered" | Iemand heeft getekend (`签收`): jijzelf, iemand namens jou of het magazijn waarnaar het verzonden is. |
 | `异常通知` | "Exception notice" | "Needs attention" | ZTO meldt een uitzondering. Peek toont alleen de stapnaam; de volledige tekst staat op de tracker van ZTO. |
 
-Overige stappen, zoals een retour of omleiding, blijven in Peek in het Chinees staan.
+Sommige scans blijven in het Chinees.
 
 **Naar een expediteur gestuurd?** Dan betekent `已签收` dat het magazijn van de expediteur voor ontvangst heeft getekend en het ZTO-traject voorbij is: vanaf daar volg je het eigen nummer van de expediteur. ZTO heeft ook een eigen internationale bundeldienst (`中通国际集运`) die pakketten in een magazijn samenvoegt; hiervoor bel je 95311 op het Chinese vasteland en vraag je naar de internationale afdeling.
 

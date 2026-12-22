@@ -3,7 +3,7 @@ title: ZTO Express nyomkövetés: 中通快递 számok, állapotok, 95311
 description: Kövesd ZTO Express (中通快递) csomagodat Kínában: 12 és 14 jegyű fuvarlevelek, 已签收 és 已代收 jelentése, ZTO International 771, idő és 95311.
 slug: zto-express-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Kövesd a kínai szárazföldi ZTO Express (中通快递, Zhongtong) csomagot a 12 számjegyű vagy `7`-essel kezdődő 14 számjegyű fuvarlevélszám (`运单号`) beillesztésével a fenti mezőbe vagy a [ZTO kínai nyomkövetőjébe](https://www.zto.com/check). A 2002. május 8-án Sanghajban alapított ZTO (38,52 milliárd csomag 2025-ben) Kínán belül szállít csomagokat, például kínai címre vagy szállítmányozó raktárába tartó online rendeléseket, ahol a `已签收` ("Signed for") azt jelenti, hogy a szállítmányozó átvette. A nemzetközi küldemények a [ZTO International](carrier:zto-international) rendszerén mennek `771` számokkal a ztoglobal.com oldalon, a ZTO szárazföldi forródrótja pedig a `95311`.
@@ -38,7 +38,7 @@ Minden beolvasásnak rövid kínai lépésneve van. A Peek angolul jeleníti meg
 | `已签收` | "Signed for" | Delivered | Valaki aláírta (`签收`): te, valaki helyetted vagy a raktár, ahová küldték. |
 | `异常通知` | "Exception notice" | Needs attention | A ZTO problémát jegyzett fel. A Peek csak a lépést mutatja: a teljes sor a ZTO saját nyomkövetőjén van. |
 
-Más lépések, például visszaküldés vagy átirányítás, a ZTO kínai szavait őrzik meg a Peekben.
+Néhány szken kínaiul marad.
 
 **Szállítmányozónak küldték?** Akkor a `已签收` azt jelenti, hogy a szállítmányozó raktára aláírta, és a ZTO része véget ért: a szállítmányozó saját száma veszi át. A ZTO nemzetközi gyűjtőszolgáltatást is működtet (`中通国际集运`), amely egy raktárban összecsomagolja a csomagokat és egyként küldi tovább; ehhez hívd a 95311 számot a szárazföldi Kínában, és kérd a nemzetközi részleget.
 

@@ -363,6 +363,7 @@ test('an English page never names the scans Peek leaves in the carrier’s words
   const refused = new RegExp(`${carrierIndex()[0].id}/en\\.md names the scans Peek leaves in the carrier's words`);
   refusesCarriers(says('Times are local. `Delivered` appears in Peek\'s own words, the others as Example Post writes them.'), refused);
   refusesCarriers(says('Scans keep the carrier\'s wording, except `Delivered`.'), refused);
+  refusesCarriers(says('The wordings stay Portuguese, apart from the group\'s English steps, such as "Order created".'), refused);
   const directory = copyCarriers(says('Some scans stay in Chinese, in the carrier\'s own words. `已签收` means the parcel was delivered.'));
   try {
     assert.doesNotThrow(() => readCarriers(directory));

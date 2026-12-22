@@ -3,7 +3,7 @@ title: ZTO Express izsekošana: 中通快递 numuri, statusi, kontakti
 description: Izsekojiet ZTO Express (中通快递) paku Ķīnā: 12 un 14 ciparu pavadzīmes, ko nozīmē 已签收 un 已代收, ZTO International 771 numuri, termiņi un 95311.
 slug: zto-express-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Izsekojiet ZTO Express (中通快递, Zhongtong) paku kontinentālajā Ķīnā, ielīmējot tās 12 ciparu vai 14 ciparu (kas sākas ar `7`) pavadzīmes numuru (`运单号`) lodziņā augstāk vai [ZTO ķīniešu izsekotājā](https://www.zto.com/check). Dibināts Šanhajā 2002. gada 8. maijā (38,52 miljardi paku 2025. gadā), ZTO pārvadā pakas Ķīnas iekšienē, piemēram, tiešsaistes pasūtījumus uz adresi Ķīnā vai uz pārsūtītāja noliktavu, kur `已签收` („Signed for“) nozīmē, ka pārsūtītājs to saņēmis. Starptautiskie sūtījumi iet caur [ZTO International](carrier:zto-international) ar `771` numuriem vietnē ztoglobal.com, un ZTO kontinentālās Ķīnas tālruņa līnija ir `95311`.
@@ -38,7 +38,7 @@ Katram skenējumam ir īss soļa nosaukums ķīniešu valodā. Peek to rāda ang
 | `已签收` | "Signed for" | Delivered | Kāds par to parakstījās (`签收`): jūs, kāds jūsu vietā vai noliktava, uz kuru tā bija nosūtīta. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO atzīmējis problēmu. Peek rāda tikai soli: pilnā rinda ir paša ZTO izsekotājā. |
 
-Citi soļi, piemēram, atgriešana vai pāradresācija, Peek saglabā ZTO ķīniešu vārdus.
+Daži skenējumi paliek ķīniešu valodā.
 
 **Nosūtīts pārsūtītājam?** Tad `已签收` nozīmē, ka pārsūtītāja noliktava parakstījās par saņemšanu un ZTO posms ir beidzies: tālāk pārņem paša pārsūtītāja numurs. ZTO piedāvā arī starptautiskās konsolidācijas pakalpojumu (`中通国际集运`), kas noliktavā sapako pakas kopā un nosūta tālāk kā vienu; par to zvaniet 95311 kontinentālajā Ķīnā un jautājiet starptautisko nodaļu.
 

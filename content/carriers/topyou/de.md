@@ -3,7 +3,7 @@ title: TopYou Sendungsverfolgung: TYZR-Nummer, Status, Zustellung
 description: TopYou (通邮 / SZTY56) Sendungsverfolgung aus China: TYZR…YQ-Nummer, englische Scans, Zusteller in DE/AT/CH (iMile, DHL, DPD, Post) und wen du kontaktierst.
 slug: topyou-sendungsverfolgung
 published: 2026-10-30
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 oder SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, nach eigenen Angaben 2016 in Shenzhen gegründet) ist ein chinesischer Spediteur mit internationalen Linien. Füg deine 17-stellige `TYZR…YQ`-Nummer oben ins Feld ein (oder in Großbuchstaben auf [track.szty56.com](https://track.szty56.com/)), um das Paket von China über Flug und Zoll bis zum Zusteller in Deutschland, Österreich oder der Schweiz (etwa iMile oder DHL in Deutschland, DPD in Österreich oder auf einer Post-Linie die Post) zu verfolgen.
@@ -24,7 +24,7 @@ Leerzeichen und Kleinbuchstaben stören Peek nicht. TopYous eigene Tracking-Seit
 
 ## TopYou Sendungsverfolgung: was die Status bedeuten
 
-TopYou schreibt seine Scans auf Englisch, und so zeigt sie auch Peek, bis auf fünf, die es auf Deutsch zeigt: `Carrier received the shipment` als „Beim Paketdienst eingegangen“, `Shipment arrived at a carrier facility` als „In einem Paketzentrum angekommen“, `Shipment started the customs clearance process at origin` als „Ausfuhrverzollung begonnen“, `The driver is out for delivery` als „In Zustellung“ und `Ready For Pickup` als „Abholbereit“. In der Reihenfolge, in der ein Paket sie bekommt:
+TopYou schreibt seine Scans auf Englisch. In der Reihenfolge, in der ein Paket sie bekommt:
 
 | TopYou schreibt | Was es für dich heißt | Peek zeigt |
 | --- | --- | --- |

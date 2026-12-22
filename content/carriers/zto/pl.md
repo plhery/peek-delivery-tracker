@@ -3,7 +3,7 @@ title: Śledzenie ZTO Express: numery 中通快递, statusy i kontakt
 description: Śledź paczkę ZTO Express (中通快递) w Chinach: format numerów, znaczenie 已签收 i pozostałych statusów, stacje i automaty, czas dostawy oraz infolinia 95311.
 slug: sledzenie-zto-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 ZTO Express (`中通快递`, Zhongtong) to chińska firma kurierska założona w **Szanghaju** 8 maja 2002 r.; w 2025 r. obsłużyła 38,52 mld przesyłek. Numer ZTO Express dotyczy zazwyczaj paczki krążącej na terenie **Chin kontynentalnych** — najczęściej zamówienia internetowego (ZTO doręcza przesyłki z Taobao od 2008 r.) jadącego pod adres w Chinach albo do magazynu spedytora międzynarodowego. Przesyłkę sprawdzisz w [chińskiej wyszukiwarce ZTO](https://www.zto.com/check) lub wklejając numer w polu powyżej. Paczki wysyłane przez grupę za granicę obsługuje ZTO International (`中通国际`) z własnymi numerami zaczynającymi się od `771` na stronie `ztoglobal.com`.
@@ -38,7 +38,7 @@ Każdy skan ma krótką chińską nazwę etapu, którą Peek pokazuje po angiels
 | `已签收` | `Signed for` | „Dostarczona” | Ktoś pokwitował odbiór (`签收`): ty, osoba upoważniona lub magazyn docelowy. |
 | `异常通知` | `Exception notice` | „Wymaga uwagi” | ZTO odnotowało utrudnienie. Peek pokazuje samą nazwę etapu; pełny opis znajduje się w trackerze ZTO. |
 
-Pozostałe wpisy, takie jak zwrot (`退回件`) czy przekierowanie, zachowują w Peek oryginalne chińskie brzmienie. Więcej o ogólnych etapach w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
+Niektóre skany pozostają po chińsku. Więcej o ogólnych etapach w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
 
 **Wysłana do spedytora?** Wtedy `已签收` oznacza, że magazyn spedytora w Chinach pokwitował odbiór i krajowy odcinek ZTO Express dobiegł końca — dalszą drogę za granicę śledzisz pod nowym numerem spedytora. ZTO prowadzi też własną usługę konsolidacji międzynarodowej (`中通国际集运`), łączącą kilka paczek w magazynie w jedną przesyłkę zbiorczą (kontakt w Chinach kontynentalnych pod numerem `95311`, dział międzynarodowy `95311转国际`).
 

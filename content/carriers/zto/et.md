@@ -3,7 +3,7 @@ title: ZTO Express paki jälgimine: 中通快递 numbrid, staatused
 description: Jälgi ZTO Expressi (中通快递) pakki Hiinas: 12- ja 14-kohalised saatelehed, mida tähendavad 已签收 ja 已代收, ZTO Internationali 771 numbrid, ajad ja 95311.
 slug: zto-express-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Jälgi ZTO Expressi (中通快递, Zhongtong) pakki Mandri-Hiinas, kleepides selle 12- või 14-kohalise (`7`-ga algava) saatelehe numbri (`运单号`) ülalolevasse lahtrisse või [ZTO hiinakeelsesse jälgijasse](https://www.zto.com/check). 8. mail 2002 Shanghais asutatud ZTO (38,52 miljardit pakki 2025. aastal) veab pakke Hiina piires, näiteks veebitellimusi Hiina aadressile või edasisaatja lattu, kus `已签收` („Signed for“) tähendab, et edasisaatja võttis selle vastu. Rahvusvahelised saadetised liiguvad [ZTO Internationali](carrier:zto-international) kaudu `771` numbritega aadressil ztoglobal.com ning ZTO Mandri-Hiina infotelefon on `95311`.
@@ -38,7 +38,7 @@ Igal skannimisel on lühike hiinakeelne etapi nimi. Peek näitab seda inglise ke
 | `已签收` | "Signed for" | Delivered | Keegi andis sellele allkirja (`签收`): sina, keegi sinu eest või ladu, kuhu see saadeti. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO märkis probleemi. Peek näitab ainult etappi: täisrida on ZTO enda jälgijas. |
 
-Teised etapid, näiteks tagastus või ümbersuunamine, säilitavad Peekis ZTO hiinakeelsed sõnad.
+Mõned skannid jäävad hiinakeelseks.
 
 **Saadetud edasisaatjale?** Siis tähendab `已签收`, et edasisaatja ladu andis paki kättesaamise kohta allkirja ja ZTO osa on läbi: edasi võtab üle edasisaatja enda number. ZTO pakub ka rahvusvahelist konsolideerimisteenust (`中通国际集运`), mis pakib pakid laos kokku ja saadab ühe pakina edasi; selleks helista Mandri-Hiinas 95311 ja küsi rahvusvahelist teenindust.
 

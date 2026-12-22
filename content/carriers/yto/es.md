@@ -3,7 +3,7 @@ title: Seguimiento YTO Express: números YT, estados y ayuda
 description: Rastrea un paquete de YTO Express (圆通): cómo es el código YT, qué significan sus estados en chino, plazos a España y América y teléfonos de contacto de YTO.
 slug: seguimiento-yto-express
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 YTO Express (圆通速递, Yuantong) es una empresa china de mensajería urgente fundada en Shanghái en el año 2000, con más de 5.000 sucursales repartidas por toda China. Un código de YTO suele corresponder a un paquete que viaja dentro de China: por ejemplo, un pedido de Taobao, Pinduoduo o Douyin —plataformas a las que da servicio YTO— camino del almacén de un transitario o del domicilio de un conocido. Puedes consultarlo en el [rastreador de YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponible únicamente en chino, o pegándolo en el buscador de arriba. Los envíos de YTO fuera de China corren a cargo de YTO International, que dispone de su propio buscador en [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Cada lectura de los datos de seguimiento de YTO incluye un nombre breve en chino
 | `PDA正常签收扫描` | «Entregado» | Entregado con firma (`签收`), anotado en el terminal portátil del repartidor. |
 | `退回件扫描` | `Return to the sender started` | Se ha iniciado la devolución al remitente. |
 
-Las tres filas entre comillas aparecen en español dentro de Peek; las demás filas de la tabla se mantienen en inglés, y cualquier otro escaneo fuera de la tabla se muestra en el chino original de YTO. El estado general del envío sí aparece siempre en español, como «Admitido por el transportista» o «Listo para recoger». Tras `入柜|入库`, el estado pasa a «Listo para recoger»; si el repartidor retira el envío de allí (`小件员取出`), vuelve a «En tránsito».
+Algunos escaneos se quedan en chino. El estado general del envío sí aparece siempre en español, como «Admitido por el transportista» o «Listo para recoger». Tras `入柜|入库`, el estado pasa a «Listo para recoger»; si el repartidor retira el envío de allí (`小件员取出`), vuelve a «En tránsito».
 
 Cuando la dirección corresponde al almacén de un reexpedidor en China, `PDA正常签收扫描` significa que el almacén firmó la recepción de tu paquete. A partir de ese punto pasa a valer el número de seguimiento propio del reexpedidor.
 

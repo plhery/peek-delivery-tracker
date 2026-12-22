@@ -3,7 +3,7 @@ title: STO Express tracking: 申通快递 numbers, statuses, contact
 description: Track an STO Express (申通快递) parcel in China: what its numbers look like, what 签收 and STO's other scans mean, where parcels wait and how to reach STO.
 slug: sto-express-tracking
 published: 2026-11-03
-updated: 2026-12-17
+updated: 2026-12-22
 ---
 
 STO Express (申通快递, Shentong) is a Chinese express company that started in 1993 and calls itself China's first private express company. An STO number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [STO's site](https://www.sto.cn/pc), in the `查快递` (track a parcel) box, which is in Chinese, or in the box above.
@@ -39,7 +39,7 @@ Each scan in STO's tracking has a type in Chinese, a time on China's clock (UTC+
 | `客户签收` | "Delivered" | Delivered | Someone signed for it. STO also records this when a station or locker signs for the parcel. |
 | `签收` | "Delivered" | Delivered | Signed for. |
 
-Other scan types keep STO's Chinese words in Peek. A scan type that names a return (`退回` or `退件`) shows as "Return to the sender started" (Needs attention). Delivery scans after it are the trip back: "Out for delivery back to the sender", "In a parcel locker or station on its way back" and "Returned to the sender".
+Some scans stay in Chinese. A scan type that names a return (`退回` or `退件`) shows as "Return to the sender started" (Needs attention). Delivery scans after it are the trip back: "Out for delivery back to the sender", "In a parcel locker or station on its way back" and "Returned to the sender".
 
 **Sent to a forwarder?** Then `签收` means the forwarder's warehouse signed for it, and STO's part is over. The forwarder's own number takes over from there.
 

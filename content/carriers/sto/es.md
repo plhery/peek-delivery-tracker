@@ -3,7 +3,7 @@ title: Seguimiento STO Express: números 申通快递, estados y contacto
 description: Rastrea un paquete de STO Express (申通快递) en China: formato de sus números, qué significan 签收 y los demás escaneos, puntos de recogida y soporte.
 slug: seguimiento-sto-express
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 STO Express (申通快递, Shentong) es una empresa china de paquetería urgente fundada en 1993 que se define como la primera compañía privada de mensajería urgente de China. Un número STO suele corresponder a un paquete dentro de China, a menudo un pedido online enviado a ti, a un conocido o al almacén de un transitario. Puedes rastrearlo en [la web de STO](https://www.sto.cn/pc), en la casilla `查快递` (solo en chino), o en la casilla de arriba.
@@ -39,7 +39,7 @@ Cada escaneo del seguimiento de STO incluye un tipo en chino, una hora en hora d
 | `客户签收` | «Entregado» | Entregado | Alguien firmó la recepción. STO también registra esto cuando firma una estación o taquilla. |
 | `签收` | «Entregado» | Entregado | Firmado. |
 
-Otros tipos de escaneo mantienen en Peek el texto en chino de STO. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Requiere atención»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y `Returned to the sender`.
+Algunos escaneos se quedan en chino. Un tipo que indique devolución (`退回` o `退件`) aparece como `Return to the sender started` («Requiere atención»). Los escaneos de entrega posteriores corresponden al viaje de vuelta: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` y `Returned to the sender`.
 
 **¿Enviado a un transitario?** Entonces `签收` significa que el almacén del transitario firmó la recepción y el tramo de STO terminó. A partir de ahí toma el relevo el número del transitario.
 

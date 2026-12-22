@@ -3,7 +3,7 @@ title: Seguimento ZTO Express: números 中通快递, estados e apoio
 description: Segue uma encomenda ZTO Express (中通快递) na China: formato dos números, significado de 已签收 e restantes estados, estações e cacifos, prazos e linha 95311.
 slug: seguimento-zto-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 A ZTO Express (`中通快递`, Zhongtong) é uma transportadora expresso chinesa fundada em **Xangai** a 8 de maio de 2002; em 2025 processou 38,52 mil milhões de encomendas. Um número da ZTO Express pertence normalmente a um envio dentro da **China continental**, muitas vezes uma encomenda online (a ZTO transporta pedidos da Taobao desde 2008) a caminho de uma morada na China ou do armazém de um transitário internacional. Podes segui-lo no [localizador em chinês da ZTO](https://www.zto.com/check) ou colar o código na caixa acima. As remessas enviadas para o estrangeiro pelo grupo seguem pela ZTO International (`中通国际`), com números próprios iniciados por `771` em `ztoglobal.com`.
@@ -38,7 +38,7 @@ Cada leitura tem um nome curto de etapa em chinês, que o Peek apresenta em ingl
 | `已签收` | `Signed for` | «Entregue» | Alguém assinou a receção (`签收`): tu, outra pessoa por ti ou o armazém destinatário. |
 | `异常通知` | `Exception notice` | «Precisa de atenção» | A ZTO registou uma ocorrência. O Peek mostra apenas a etapa; a frase completa está no localizador da ZTO. |
 
-Outras etapas, como devoluções (`退回件`) ou reencaminhamentos, mantêm no Peek o texto chinês original. Mais detalhes em [o que significam os estados de seguimento](guide:tracking-statuses).
+Algumas leituras ficam em chinês. Mais detalhes em [o que significam os estados de seguimento](guide:tracking-statuses).
 
 **Enviada para um transitário?** Nesse caso, `已签收` significa que o armazém do transitário na China assinou a receção e o percurso interno da ZTO Express terminou: passa a valer o número internacional do transitário. A ZTO opera também um serviço de consolidação internacional (`中通国际集运`) que junta várias encomendas num armazém antes de as expedir juntas; na China continental, contacta-se pelo `95311` pedindo a linha internacional (`95311转国际`).
 

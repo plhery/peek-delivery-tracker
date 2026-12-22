@@ -3,7 +3,7 @@ title: ZTO Express tracking: 中通快递 numbers, statuses, contact
 description: Track a ZTO Express (中通快递) parcel in China: 12- and 14-digit waybills, what 已签收 and 已代收 mean, ZTO International 771 numbers, transit times and 95311 contact.
 slug: zto-express-tracking
 published: 2026-11-03
-updated: 2026-12-13
+updated: 2026-12-22
 ---
 
 Track a ZTO Express (中通快递, Zhongtong) mainland China parcel by pasting its 12-digit or 14-digit (starting with `7`) waybill (`运单号`) in the box above or on [ZTO's Chinese tracker](https://www.zto.com/check). Founded in Shanghai on 8 May 2002 (38.52 billion parcels in 2025), ZTO carries parcels within China, such as online orders on their way to an address in China or to a forwarder's warehouse, where `已签收` ("Signed for") means the forwarder received it. International shipments go through [ZTO International](carrier:zto-international) with `771` numbers on ztoglobal.com, and ZTO's mainland hotline is `95311`.
@@ -38,7 +38,7 @@ Each scan has a short step name in Chinese. Peek shows it in English:
 | `已签收` | "Signed for" | Delivered | Someone signed for it (`签收`): you, someone for you, or the warehouse it was sent to. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO noted a problem. Peek shows only the step: ZTO's own tracker has the full line. |
 
-Other steps, such as a return or a redirection, keep ZTO's Chinese words in Peek.
+Some scans stay in Chinese.
 
 **Sent to a forwarder?** Then `已签收` means the forwarder's warehouse signed for it and ZTO's part is over: the forwarder's own number takes over. ZTO also runs an international consolidation service (`中通国际集运`), which packs parcels together at a warehouse and sends them on as one; for it, call 95311 in mainland China and ask for international.
 

@@ -3,7 +3,7 @@ title: SpeedPAK suivi : colis eBay, statuts et qui contacter
 description: Suivre un colis eBay SpeedPAK : à quoi ressemble le numéro de 28 caractères, ce que veut dire chaque statut, qui le livre et qui contacter s'il bloque.
 slug: speedpak-suivi
 published: 2026-10-11
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 SpeedPAK est le service d'expédition d'eBay pour les commandes venues de l'étranger, conçu avec la société logistique Orange Connex pour les colis qui partent de Chine. Son numéro compte 28 caractères et commence par ES, EE ou EX : saisis-le sur la page de suivi d'Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), ou colle-le dans le champ ci-dessus. Sur eBay.fr, tu le trouves sous forme de lien à côté de l'objet, dans « Mon eBay », puis « Objets achetés ».
@@ -83,7 +83,7 @@ Le site ne dit pas que ces lignes servent aux destinataires, et elles sont en Ch
 
 ## Suivre un colis SpeedPAK avec Peek
 
-[Peek](/) reconnaît tout de suite un numéro ES, EE ou EX de 28 caractères, car aucun autre transporteur n'utilise cette forme. Tu peux aussi coller un lien d'orangeconnex.com ou d'orangeconnex.cn qui contient le numéro. Il affiche le statut, l'historique avec la ville et le pays de chaque scan, le pays de destination, l'heure de livraison, et le transporteur qui livre avec son numéro. Les lignes restent telles que SpeedPAK les écrit, en anglais et parfois en chinois, sauf `Out for delivery` et `Delivered`, que Peek affiche avec ses propres mots en français. SpeedPAK ne donne ni date de livraison prévue ni point de retrait : Peek ne peut donc pas les afficher.
+[Peek](/) reconnaît tout de suite un numéro ES, EE ou EX de 28 caractères, car aucun autre transporteur n'utilise cette forme. Tu peux aussi coller un lien d'orangeconnex.com ou d'orangeconnex.cn qui contient le numéro. Il affiche le statut, l'historique avec la ville et le pays de chaque scan, le pays de destination, l'heure de livraison, et le transporteur qui livre avec son numéro. SpeedPAK ne donne ni date de livraison prévue ni point de retrait : Peek ne peut donc pas les afficher.
 
 Quand SpeedPAK nomme le transporteur qui livre, Peek peut l'interroger et passer à lui dès qu'il montre des étapes plus récentes. Le colis garde le numéro que tu as ajouté, sa page indique « Livraison par » ce transporteur et donne son numéro, avec un lien vers son suivi. Tant que Peek ne trouve chez ce transporteur que l'annonce du colis, sans scan de sa part, la page indique à la place « Annoncé à …, pas encore reçu ». Ça dépend de ce que SpeedPAK publie, donc pas pour chaque colis.
 

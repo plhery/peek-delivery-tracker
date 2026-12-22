@@ -3,7 +3,7 @@ title: Tracciamento YTO Express: numero YT, stati e consegna
 description: Traccia un pacco YTO Express (圆通): formato del numero YT, significato delle scansioni cinesi, consegna in Cina, tempi verso l'Italia e contatti.
 slug: tracciamento-yto-express
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 YTO Express (圆通速递, Yuantong) è un corriere espresso cinese fondato a Shanghai nel 2000, con oltre 5.000 filiali in tutta la Cina. Un numero YTO appartiene il più delle volte a una spedizione interna in Cina: per esempio un ordine su Taobao, Pinduoduo o Douyin — piattaforme servite da YTO — diretto al magazzino di uno spedizioniere o a un indirizzo locale. Puoi seguirlo sul [tracker di YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponibile solo in cinese, oppure nel riquadro qui sopra. Le spedizioni internazionali di YTO viaggiano invece con YTO International e il relativo tracker su [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Ogni scansione nei dati di YTO riporta una breve dicitura in cinese, un orario s
 | `PDA正常签收扫描` | «Consegnato» | Consegnato contro firma (`签收`), registrato sul terminale portatile del corriere. |
 | `退回件扫描` | `Return to the sender started` | È iniziato il rientro al mittente. |
 
-Le tre voci tra virgolette compaiono in italiano in Peek; le altre righe della tabella restano in inglese, mentre eventuali scansioni non elencate restano nel cinese originale di YTO. Lo stato generale del pacco è sempre in italiano, ad esempio «Preso in carico» o «Pronto per il ritiro». Con `入柜|入库` lo stato passa a «Pronto per il ritiro»; se il corriere estrae di nuovo il pacco (`小件员取出`), torna a «In transito».
+Alcune scansioni restano in cinese. Lo stato generale del pacco è sempre in italiano, ad esempio «Preso in carico» o «Pronto per il ritiro». Con `入柜|入库` lo stato passa a «Pronto per il ritiro»; se il corriere estrae di nuovo il pacco (`小件员取出`), torna a «In transito».
 
 Se l'indirizzo di destinazione è il magazzino in Cina di uno spedizioniere internazionale, `PDA正常签收扫描` indica che quel magazzino ha firmato la ricezione. Da lì in avanti subentra il codice di tracciamento proprio dello spedizioniere.
 

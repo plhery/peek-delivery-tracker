@@ -3,7 +3,7 @@ title: Seguimento YTO Express: número YT, estados e entrega
 description: Segue uma encomenda YTO Express (圆通): formato do número YT, significado das leituras em chinês, entrega na China, prazos para Portugal e contactos.
 slug: seguimento-yto-express
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 A YTO Express (圆通速递, Yuantong) é uma transportadora expresso chinesa fundada em Xangai em 2000, com mais de 5 000 filiais em toda a China. Um número YTO pertence quase sempre a um envio doméstico dentro da China: por exemplo, uma compra na Taobao, Pinduoduo ou Douyin — plataformas servidas pela YTO — a caminho do armazém de um transitário ou de uma morada local. Podes segui-lo no [rastreador da YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponível apenas em chinês, ou na caixa acima. Os envios da YTO para fora da China seguem pela YTO International, que tem o seu próprio rastreador em [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Cada leitura nos dados da YTO traz uma indicação curta em chinês, uma hora no
 | `PDA正常签收扫描` | «Entregue» | Entregue contra assinatura (`签收`), registada no terminal portátil do estafeta. |
 | `退回件扫描` | `Return to the sender started` | Teve início a devolução ao remetente. |
 
-As três linhas entre aspas aparecem em português no Peek; as restantes linhas da tabela mantêm-se em inglês e quaisquer leituras fora da lista surgem no chinês original da YTO. O estado geral da encomenda aparece sempre em português, como «Aceite pela transportadora» ou «Pronta para levantamento». Com `入柜|入库` o estado passa a «Pronta para levantamento»; se o estafeta voltar a tirar a encomenda (`小件员取出`), regressa a «Em trânsito».
+Algumas leituras ficam em chinês. O estado geral da encomenda aparece sempre em português, como «Aceite pela transportadora» ou «Pronta para levantamento». Com `入柜|入库` o estado passa a «Pronta para levantamento»; se o estafeta voltar a tirar a encomenda (`小件员取出`), regressa a «Em trânsito».
 
 Se a morada de entrega for o armazém na China de um transitário internacional, `PDA正常签收扫描` significa que esse armazém assinou a receção. A partir daí, passa a contar o número de seguimento próprio do transitário.
 

@@ -3,7 +3,7 @@ title: TopYou seguimiento: número TYZR, estados y entrega en España
 description: Seguimiento TopYou (通邮) desde China: número TYZR…YQ de 17 caracteres, escaneos en inglés, quién reparte en España, aduanas UE (3 € y 2 €) y reclamaciones.
 slug: topyou-seguimiento
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Para hacer el seguimiento de un paquete de TopYou (通邮, Tongyou, SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, Shenzhen), pega tu número de 17 caracteres (`TYZR`, una letra, diez cifras y `YQ`, o con otra letra en lugar de la `R`) en la casilla de arriba. TopYou cubre el trayecto desde China hasta el vuelo y la aduana de destino y luego entrega el paquete a un transportista local en España (su web puede mostrar ese segundo número, y si es un número postal internacional Peek comprueba Correos). En la web de TopYou escríbelo siempre en mayúsculas.
@@ -26,7 +26,7 @@ En Peek da igual que lo pegues con espacios o en minúsculas. La web de seguimie
 
 ## Estados del seguimiento de TopYou: qué significa cada uno
 
-TopYou escribe sus escaneos en inglés, y Peek los muestra tal cual, salvo cinco que muestra en español: `Carrier received the shipment` como «Admitido por el transportista», `Shipment arrived at a carrier facility` como «Llegada a una instalación del transportista», `Shipment started the customs clearance process at origin` como «Despacho de aduana de exportación iniciado», `The driver is out for delivery` como «En reparto» y `Ready For Pickup` como «Listo para recoger». En el orden en que aparecen:
+TopYou escribe sus escaneos en inglés. En el orden en que aparecen:
 
 | TopYou escribe | Qué significa para ti | Peek muestra |
 | --- | --- | --- |

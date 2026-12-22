@@ -3,7 +3,7 @@ title: Rastreamento ZTO Express: códigos, status e contato
 description: Rastreie encomendas da ZTO Express (中通快递) na China: formatos de código, status como 已签收 explicados, entrega em lockers ou postos e atendimento.
 slug: rastreamento-zto-express
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 A ZTO Express (中通快递, Zhongtong) é uma transportadora chinesa fundada em Xangai em 8 de maio de 2002; em 2025, movimentou 38,52 bilhões de encomendas. Um código ZTO normalmente pertence a um envio dentro da China, muitas vezes um pedido online (a ZTO transporta compras do Taobao desde 2008) rumo ao galpão de um redirecionador ou a um endereço chinês. Consulte o pacote no [rastreador da ZTO](https://www.zto.com/check), em chinês, ou na caixa acima. Encomendas enviadas pelo grupo ao exterior seguem pela [ZTO International](carrier:zto-international), que usa códigos próprios iniciados em 771 e outro rastreador.
@@ -38,7 +38,7 @@ Cada movimentação traz uma etapa curta em chinês. O Peek mostra essa etapa em
 | `已签收` | "Signed for" | Entregue | Alguém assinou o recebimento (`签收`): você, um representante ou o galpão de destino. |
 | `异常通知` | "Exception notice" | Precisa de atenção | A ZTO registrou uma ocorrência. O Peek exibe só a etapa; o próprio rastreador da ZTO traz o texto completo. |
 
-Outras etapas, como devolução ou redirecionamento, mantêm as palavras originais em chinês no Peek.
+Algumas leituras ficam em chinês.
 
 **Enviado para um redirecionador?** Nesse caso, `已签收` significa que o galpão do redirecionador assinou o recebimento e encerrou a parte da ZTO: a partir daí vale o código do próprio redirecionador. A ZTO também oferece um serviço internacional de consolidação (`中通国际集运`), que reúne vários pacotes num armazém e os envia juntos; para esse serviço, ligue para 95311 na China continental e peça o setor internacional.
 

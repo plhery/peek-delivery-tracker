@@ -3,7 +3,7 @@ title: Sledovanie ZTO Express: čísla 中通快递, stavy a kontakt
 description: Sledujte balík ZTO Express (中通快递) v Číne: 12- a 14-miestne čísla, význam 已签收 a 已代收, ZTO International 771, dodacie lehoty a 95311.
 slug: zto-express-sledovanie-zasielky
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Sledujte balík ZTO Express (中通快递, Zhongtong) v pevninskej Číne vložením jeho 12-miestneho alebo 14-miestneho (začínajúceho sa na `7`) čísla nákladného listu (`运单号`) do poľa vyššie alebo v [čínskom sledovaní ZTO](https://www.zto.com/check). Spoločnosť ZTO, založená v Šanghaji 8. mája 2002 (38,52 miliardy balíkov v roku 2025), prepravuje balíky v rámci Číny, napríklad online objednávky na adresu v Číne alebo do skladu špeditéra, kde `已签收` ("Signed for") znamená, že balík prevzal špeditér. Medzinárodné zásielky idú cez [ZTO International](carrier:zto-international) s číslami na `771` na ztoglobal.com a pevninská infolinka ZTO je `95311`.
@@ -38,7 +38,7 @@ Každý sken má krátky čínsky názov kroku. Peek ho zobrazuje po anglicky:
 | `已签收` | "Signed for" | Delivered | Niekto ho podpísal (`签收`): vy, niekto za vás alebo sklad, kam bol poslaný. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO zaznamenala problém. Peek ukazuje len krok: celý riadok je vo vlastnom sledovaní ZTO. |
 
-Ostatné kroky, ako vrátenie alebo presmerovanie, si v Peeku zachovávajú čínske slová ZTO.
+Niektoré skeny zostávajú v čínštine.
 
 **Poslané špeditérovi?** Potom `已签收` znamená, že sklad špeditéra balík podpísal a časť cesty ZTO sa skončila: ďalej preberá vlastné číslo špeditéra. ZTO prevádzkuje aj medzinárodnú konsolidačnú službu (`中通国际集运`), ktorá balíky v sklade spojí a pošle ďalej ako jeden; pre ňu volajte 95311 v pevninskej Číne a požiadajte o medzinárodné oddelenie.
 

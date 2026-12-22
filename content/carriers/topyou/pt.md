@@ -3,7 +3,7 @@ title: TopYou rastreio: número TYZR…YQ, estados e entrega
 description: Segue uma encomenda TopYou (通邮) vinda da China: como é o número TYZR…YQ, o que significam as leituras em inglês, quem entrega em Portugal e a alfândega.
 slug: topyou-rastreio
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 A TopYou (通邮, Tongyou, também 通邮集团 ou SZTY56) é a 深圳市通邮物流科技（集团）股份有限公司, um transitário internacional sediado em Shenzhen, na China, que transporta compras online nas suas próprias linhas internacionais e postais. Se uma loja chinesa expediu a tua encomenda pela TopYou, o número começa por TYZ e acaba em YQ: cola-o na caixa acima. O seguimento da TopYou acompanha o pacote desde o armazém na China até ao voo e à alfândega, passando depois a entrega a uma transportadora local.
@@ -24,7 +24,7 @@ No Peek não faz diferença se colares espaços ou letras minúsculas. Já o sit
 
 ## Estados de seguimento da TopYou: o que significa cada um
 
-A TopYou escreve as suas leituras em inglês, e o Peek mostra-as tal como vêm, exceto cinco, que mostra em português: `Carrier received the shipment` como «Aceite pela transportadora», `Shipment arrived at a carrier facility` como «Chegou a uma instalação da transportadora», `Shipment started the customs clearance process at origin` como «Desalfandegamento de exportação iniciado», `The driver is out for delivery` como «Em distribuição» e `Ready For Pickup` como «Pronta para levantamento». Pela ordem habitual:
+A TopYou escreve as suas leituras em inglês. Pela ordem habitual:
 
 | O que escreve a TopYou | O que significa para ti | O Peek mostra |
 | --- | --- | --- |

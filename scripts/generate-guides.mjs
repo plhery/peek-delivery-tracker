@@ -24,8 +24,8 @@ const LIMITS = { title: 60, description: [110, 165], words: 600, translated: [.6
  * similar pages left as they were: only a translation too short for its English page stops the build.
  */
 const LEANER_ENGLISH = new Set(['a-tu-hora-express', 'china-post', 'fsqh', 'gofo', 'hywl', 'mayiyinfu', 'ozon-logistics', 'pengyou', 'posta-srbije', 'qlgj', 'xinghe-freight', 'ywe']);
-/** Carriers on trial whose page still names the scans Peek leaves in the carrier's words. */
-const NAMES_UNTRANSLATED = new Set(['jcex']);
+/** Carriers of a trial, or its controls, whose page still names the scans Peek leaves in the carrier's words. */
+const NAMES_UNTRANSLATED = new Set(['jcex', 'canada-post']);
 /** Chinese characters are about twice as wide as Latin letters: a search result shows about half as many. */
 const CHINESE_DESCRIPTION = [60, 85];
 
@@ -238,6 +238,10 @@ export function questionMark(language) {
   return language === 'zh' ? '？' : '?';
 }
 
+const CARRIER_LANGUAGE = '(?:English|Chinese|Spanish|French|German|Italian|Polish|Portuguese|Dutch|Russian|Czech|Hungarian|Turkish|Romanian|Greek|Swedish|Danish)';
+/** "in its own words", "as Yodel writes them", "keeps the English wording", "stay in Seur's Spanish". */
+const LEFT_IN_CARRIER_WORDS = new RegExp(String.raw`\b(?:own (?:words|label|sentence)|as \S+(?: \S+)? writes? (?:them|it)|keeps? \S+(?: \S+)? (?:${CARRIER_LANGUAGE}|wording|text|headings)|(?:stays?|remains?) (?:in )?(?:\S+(?: \S+)? )?${CARRIER_LANGUAGE})\b`, 'i');
+
 /**
  * The sentence of an English carrier page that names which scans Peek leaves in the carrier's words, such as
  * "`Delivered` shows in Peek's words, the others as Yodel writes them". Scraper releases translate more scans,
@@ -245,9 +249,9 @@ export function questionMark(language) {
  */
 export function untranslatedScans(source) {
   const lines = source.split('\n').filter((line) => !/^(?:\||- \[|title: )/.test(line));
-  return lines.flatMap((line) => line.split(/(?<=[.!?]) +(?=\S)/)).find((sentence) => sentence.includes('`')
-    && /\b(?:except|only|the others|the rest|other (?:lines|scans|statuses|rows|steps))\b/i.test(sentence)
-    && /\b(?:own words|own label|as \S+(?: \S+)? writes? (?:them|it)|keeps? \S+(?: \S+)? (?:English|Chinese|Spanish|wording|text|headings)|stays? in \S+(?: \S+)? (?:English|Chinese|Spanish))\b/i.test(sentence));
+  return lines.flatMap((line) => line.split(/(?<=[.!?]) +(?=\S)/)).find((sentence) => /[`"“]/.test(sentence)
+    && /\b(?:except|only|apart from|the others|the rest|other (?:lines|scans|statuses|rows|steps))\b/i.test(sentence)
+    && LEFT_IN_CARRIER_WORDS.test(sentence));
 }
 
 /**

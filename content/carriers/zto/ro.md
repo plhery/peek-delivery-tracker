@@ -3,7 +3,7 @@ title: Urmărire ZTO Express: numere 中通快递, statusuri, 95311
 description: Urmărește un colet ZTO Express (中通快递) în China: awb-uri de 12 și 14 cifre, ce înseamnă 已签收 și 已代收, ZTO International 771, timpi și 95311.
 slug: zto-express-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Urmărește un colet ZTO Express (中通快递, Zhongtong) din China continentală lipind numărul său de 12 cifre sau de 14 cifre (începând cu `7`) de scrisoare de transport (`运单号`) în câmpul de mai sus sau în [trackerul chinezesc ZTO](https://www.zto.com/check). Fondată la Shanghai pe 8 mai 2002 (38,52 miliarde de colete în 2025), ZTO transportă colete în interiorul Chinei, precum comenzi online spre o adresă din China sau spre depozitul unui expeditor intermediar, unde `已签收` ("Signed for") înseamnă că expeditorul intermediar l-a primit. Expedierile internaționale merg prin [ZTO International](carrier:zto-international) cu numere `771` pe ztoglobal.com, iar linia telefonică ZTO din China continentală este `95311`.
@@ -38,7 +38,7 @@ Fiecare scanare are un nume scurt de etapă în chineză. Peek îl afișează î
 | `已签收` | "Signed for" | Delivered | Cineva a semnat pentru el (`签收`): tu, altcineva pentru tine sau depozitul către care a fost trimis. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO a notat o problemă. Peek arată doar etapa: trackerul propriu ZTO are linia completă. |
 
-Alte etape, cum ar fi un retur sau o redirecționare, păstrează cuvintele chinezești ale ZTO în Peek.
+Unele scanări rămân în chineză.
 
 **Trimis către un expeditor intermediar (forwarder)?** Atunci `已签收` înseamnă că depozitul expeditorului intermediar a semnat pentru el și partea ZTO s-a încheiat: preia numărul propriu al expeditorului intermediar. ZTO operează și un serviciu de consolidare internațională (`中通国际集运`), care grupează coletele într-un depozit și le trimite mai departe ca unul singur; pentru acesta, sună la 95311 în China continentală și cere departamentul internațional.
 

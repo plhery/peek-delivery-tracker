@@ -3,7 +3,7 @@ title: TopYou suivi colis : numéro TYZR, statuts et livraison
 description: Suivi colis TopYou (通邮, TYZR…YQ) depuis la Chine : statuts en anglais traduits, qui livre (GOFO ou ta poste nationale) en France, Belgique ou Suisse et contact.
 slug: topyou-suivi-colis
 published: 2026-10-30
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Pour le suivi d'un colis TopYou (通邮 / Tongyou / SZTY56, transitaire basé à Shenzhen fondé en 2016), colle ton numéro de 17 caractères commençant par `TYZR` (ou `TYZ…`) et finissant par `YQ` dans le champ ci-dessus — ou en majuscules sur [track.szty56.com](https://track.szty56.com/). TopYou assure l'acheminement depuis la Chine jusqu'à la douane, puis remet le colis à un transporteur de ton pays : en France, par exemple GOFO France ; sur une ligne livrée par une poste, ta poste nationale (La Poste, bpost ou La Poste suisse).
@@ -22,7 +22,7 @@ Espaces et minuscules ne gênent pas Peek. Le site de suivi de TopYou, [track.sz
 
 ## Suivi TopYou : ce que veulent dire les statuts
 
-TopYou écrit ses scans en anglais, et Peek les affiche tels quels, sauf cinq qu'il affiche en français : `Carrier received the shipment` comme « Pris en charge par le transporteur », `Shipment arrived at a carrier facility` comme « Arrivé sur un site du transporteur », `Shipment started the customs clearance process at origin` comme « Dédouanement à l’export commencé », `The driver is out for delivery` comme « En cours de livraison » et `Ready For Pickup` comme « Prêt à être retiré ». Dans l'ordre où un colis les reçoit :
+TopYou écrit ses scans en anglais. Dans l'ordre où un colis les reçoit :
 
 | Ce qu'affiche TopYou | Ce que ça veut dire pour toi | Peek affiche |
 | --- | --- | --- |

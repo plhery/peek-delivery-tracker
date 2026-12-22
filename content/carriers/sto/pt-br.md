@@ -3,7 +3,7 @@ title: Rastreamento STO Express (申通快递): códigos e status
 description: Rastreie uma encomenda STO Express (申通快递) na China: formato dos códigos, significado de 签收 e outros status, onde fica guardada e como falar com a STO.
 slug: rastreamento-sto-express
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 A STO Express (申通快递, Shentong) é uma transportadora expressa chinesa fundada em 1993 que se define como a primeira empresa privada de entregas expressas da China. Um código da STO normalmente pertence a uma encomenda dentro da China, muitas vezes um pedido online a caminho de você, de um conhecido ou do armazém de um agente de cargas. Rastreie no [site da STO](https://www.sto.cn/pc), na caixa `查快递` (rastrear encomenda), que está em chinês, ou no campo acima.
@@ -39,7 +39,7 @@ Cada leitura no rastreamento da STO traz um tipo em chinês, um horário no fuso
 | `客户签收` | "Delivered" | Entregue | Alguém assinou o recebimento. A STO também registra isso quando um posto ou armário assina pela encomenda. |
 | `签收` | "Delivered" | Entregue | Assinada / entregue. |
 
-Outros tipos de leitura mantêm o texto em chinês da STO no Peek. Um tipo que indique devolução (`退回` ou `退件`) aparece como "Return to the sender started" (Precisa de atenção). As movimentações posteriores mostram a viagem de volta: "Out for delivery back to the sender", "In a parcel locker or station on its way back" e "Returned to the sender".
+Algumas leituras ficam em chinês. Um tipo que indique devolução (`退回` ou `退件`) aparece como "Return to the sender started" (Precisa de atenção). As movimentações posteriores mostram a viagem de volta: "Out for delivery back to the sender", "In a parcel locker or station on its way back" e "Returned to the sender".
 
 **Enviada para um agente de cargas?** Então `签收` significa que o armazém do agente de cargas assinou o recebimento, encerrando a parte da STO. A partir daí vale o código próprio do agente de cargas.
 

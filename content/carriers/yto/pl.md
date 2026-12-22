@@ -3,7 +3,7 @@ title: Śledzenie YTO Express: numer YT, statusy i dostawa
 description: Śledź paczkę YTO Express (圆通): jak wygląda numer YT, co oznaczają chińskie skany, doręczenie w Chinach, czas dostawy do Polski i kontakt.
 slug: sledzenie-yto-express
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 YTO Express (圆通速递, Yuantong) to chińska firma kurierska założona w Szanghaju w 2000 roku, dysponująca ponad 5000 oddziałów w całych Chinach. Numer YTO dotyczy najczęściej przesyłki krajowej na terenie Chin – na przykład zamówienia z platform Taobao, Pinduoduo lub Douyin, które YTO obsługuje, jadącego do magazynu spedytora albo pod lokalny adres. Możesz sprawdzić go w [wyszukiwarce YTO](https://www.yto.net.cn/ytoExpress/waybill/search), dostępnej wyłącznie po chińsku, albo w polu powyżej. Przesyłki zagraniczne YTO obsługuje natomiast YTO International z osobną wyszukiwarką na [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Każdy skan w danych YTO zawiera krótki opis po chińsku, godzinę według czas
 | `PDA正常签收扫描` | „Dostarczona” | Wydana za pokwitowaniem (`签收`), zapisanym na terminalu kuriera. |
 | `退回件扫描` | `Return to the sender started` | Rozpoczął się zwrot do nadawcy. |
 
-Trzy wiersze ujęte w cudzysłów Peek wyświetla po polsku; pozostałe pozycje z tabeli pozostają po angielsku, a skany spoza tej listy widnieją w oryginalnym chińskim brzmieniu YTO. Ogólny status przesyłki jest zawsze po polsku, np. „Przyjęta przez przewoźnika” albo „Do odbioru”. Po `入柜|入库` status zmienia się na „Do odbioru”, a gdy kurier wyjmie paczkę z powrotem (`小件员取出`), wraca na „W transporcie”.
+Niektóre skany pozostają po chińsku. Ogólny status przesyłki jest zawsze po polsku, np. „Przyjęta przez przewoźnika” albo „Do odbioru”. Po `入柜|入库` status zmienia się na „Do odbioru”, a gdy kurier wyjmie paczkę z powrotem (`小件员取出`), wraca na „W transporcie”.
 
 Jeżeli adresem dostawy jest magazyn spedytora międzynarodowego w Chinach, `PDA正常签收扫描` oznacza, że ten magazyn pokwitował odbiór paczki. Od tego momentu dalszą drogę śledzisz już pod własnym numerem spedytora.
 

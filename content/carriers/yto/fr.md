@@ -3,7 +3,7 @@ title: Suivi YTO Express : numéro YT, statuts et contacts
 description: Suivez un colis YTO Express (圆通) : format du numéro YT, signification des scans chinois, retrait en Chine, délais vers l'Europe et numéros utiles de YTO.
 slug: suivi-yto-express
 published: 2026-11-18
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 YTO Express (圆通速递, Yuantong) est une société chinoise de transport express fondée à Shanghai en 2000, qui compte plus de 5 000 agences à travers la Chine. Un numéro YTO correspond le plus souvent à un colis circulant à l'intérieur de la Chine : une commande passée sur Taobao, Pinduoduo ou Douyin — des plateformes servies par YTO — en route vers l'entrepôt d'un transitaire ou l'adresse d'un proche. Tu peux le suivre sur [l'outil de suivi de YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponible uniquement en chinois, ou dans le champ ci-dessus. Les envois de YTO hors de Chine relèvent de YTO International, qui dispose de son propre outil sur [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -44,7 +44,7 @@ Chaque scan des données de suivi de YTO comporte un intitulé court en chinois,
 | `PDA正常签收扫描` | « Livré » | Remis contre émargement (`签收`), enregistré sur le terminal portable du livreur. |
 | `退回件扫描` | `Return to the sender started` | Le retour vers l'expéditeur a commencé. |
 
-Les trois lignes entre guillemets s'affichent en français dans Peek ; les autres lignes du tableau restent en anglais, et tout scan absent du tableau apparaît dans le chinois d'origine de YTO. Le statut global du colis, lui, est toujours traduit en français, comme « Pris en charge » ou « Prêt à être retiré ». Après `入柜|入库`, le statut passe à « Prêt à être retiré » ; si le livreur retire le colis (`小件员取出`), il revient à « En transit ».
+Certains scans restent en chinois. Le statut global du colis, lui, est toujours traduit en français, comme « Pris en charge » ou « Prêt à être retiré ». Après `入柜|入库`, le statut passe à « Prêt à être retiré » ; si le livreur retire le colis (`小件员取出`), il revient à « En transit ».
 
 Si l'adresse de destination est l'entrepôt d'un transitaire en Chine, `PDA正常签收扫描` signifie que l'entrepôt a réceptionné ton colis. À partir de là, c'est le numéro propre au transitaire qui prend le relais.
 

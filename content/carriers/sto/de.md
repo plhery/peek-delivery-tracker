@@ -3,7 +3,7 @@ title: STO Express Sendungsverfolgung: 申通快递 Nummern & Status
 description: STO Express (申通快递) Paket in China verfolgen: wie die Nummern aussehen, was 签收 und die STO-Scans bedeuten, Abholstationen und Kontakt zu STO.
 slug: sto-express-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 STO Express (申通快递, Shentong) ist ein 1993 gegründeter chinesischer Expressdienst und bezeichnet sich als Chinas erstes privates Expressunternehmen. Eine STO-Nummer gehört meist zu einem Paket innerhalb Chinas — oft einer Online-Bestellung auf dem Weg zu dir, zu Bekannten oder zum Lager eines Weiterleiters. Du verfolgst sie auf [der STO-Website](https://www.sto.cn/pc) im Feld `查快递` (nur auf Chinesisch) oder direkt im Feld oben.
@@ -39,7 +39,7 @@ Jeder Scan im STO-Tracking trägt einen Typ auf Chinesisch, eine Uhrzeit in chin
 | `客户签收` | „Zugestellt“ | Zugestellt | Jemand hat unterschrieben. STO trägt das auch ein, wenn eine Station oder ein Locker unterschreibt. |
 | `签收` | „Zugestellt“ | Zugestellt | Unterschrieben. |
 
-Andere Scantypen behalten in Peek STOs chinesische Bezeichnung. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Handlungsbedarf“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und `Returned to the sender`.
+Manche Scans bleiben auf Chinesisch. Ein Scantyp mit Rücksendung (`退回` oder `退件`) erscheint als `Return to the sender started` („Handlungsbedarf“). Spätere Zustellscans bilden den Rückweg ab: `Out for delivery back to the sender`, `In a parcel locker or station on its way back` und `Returned to the sender`.
 
 **An einen Weiterleiter geschickt?** Dann bedeutet `签收`, dass das Lager des Weiterleiters unterschrieben hat und STOs Abschnitt beendet ist. Danach übernimmt die eigene Nummer des Weiterleiters.
 

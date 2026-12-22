@@ -3,7 +3,7 @@ title: Suivi ZTO Express : numéros 中通快递, statuts et contact
 description: Suivi colis ZTO Express (中通快递) en Chine : numéros à 12/14 chiffres, différence ZTO International (771), statuts 已签收/已代收, délais, consignes et 95311.
 slug: suivi-zto-express
 published: 2026-11-21
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 ZTO Express (`中通快递`, Zhongtong) est un transporteur chinois fondé à **Shanghai** le 8 mai 2002 (38,52 milliards de colis acheminés en 2025). Un numéro ZTO Express suit en général un colis circulant en **Chine continentale** — souvent un achat Taobao ou en ligne en route vers une adresse chinoise ou vers l'entrepôt d'un transitaire. Suivez-le sur le [traceur chinois de ZTO](https://www.zto.com/check) ou dans le champ ci-dessus ; pour les envois transfrontaliers du groupe, ZTO International (`中通国际`) utilise des numéros en `771` sur `ztoglobal.com`.
@@ -26,7 +26,7 @@ Les espaces ne gênent pas dans Peek. Le traceur officiel de ZTO accepte jusqu'�
 
 ## Statuts de suivi ZTO Express expliqués
 
-Chaque scan comporte un court intitulé d'étape en chinois, que Peek affiche en anglais, sauf deux, qu'il affiche en français :
+Chaque scan comporte un court intitulé d'étape en chinois :
 
 | ZTO écrit | Peek affiche | Étape dans Peek | Ce que cela signifie pour votre colis |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Chaque scan comporte un court intitulé d'étape en chinois, que Peek affiche en
 | `已签收` | `Signed for` | « Livré » | Quelqu'un a réceptionné le colis (`签收`) : vous, un tiers pour vous ou l'entrepôt destinataire. |
 | `异常通知` | `Exception notice` | « À vérifier » | ZTO a signalé une anomalie. Peek n'affiche que le nom de l'étape ; le traceur de ZTO contient la phrase complète. |
 
-Les autres étapes, telles qu'un retour (`退回件`) ou une réexpédition, conservent leur libellé chinois d'origine dans Peek. Plus de repères dans [que signifient les statuts de suivi](guide:tracking-statuses).
+Certains scans restent en chinois. Plus de repères dans [que signifient les statuts de suivi](guide:tracking-statuses).
 
 **Envoi vers un transitaire ?** Dans ce cas, `已签收` signifie que l'entrepôt du transitaire en Chine a réceptionné le colis et que la mission intérieure de ZTO Express est terminée : un nouveau numéro émis par le transitaire prend le relais vers l'étranger. ZTO propose aussi un service de groupage international (`中通国际集运`) qui rassemble plusieurs achats en entrepôt avant expédition groupée ; en Chine continentale, il se joint au `95311` en demandant le service international (`95311转国际`).
 

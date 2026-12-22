@@ -3,7 +3,7 @@ title: ZTO Express Sendungsverfolgung: 中通快递-Nummer und Status
 description: ZTO-Express-Paket (中通快递) in China verfolgen: Aufbau der Sendungsnummern, Bedeutung von 已签收 und weiteren Status, Paketstationen, Laufzeiten und Kontakt.
 slug: zto-express-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 ZTO Express (`中通快递`, Zhongtong) ist ein chinesischer Expressdienst, der am 8. Mai 2002 in **Shanghai** gegründet wurde und 2025 insgesamt 38,52 Milliarden Pakete beförderte. Eine Sendungsnummer von ZTO Express gehört normalerweise zu einem Paket innerhalb **Festlandchinas** – häufig einer Online-Bestellung (seit 2008 transportiert ZTO Taobao-Pakete) auf dem Weg zu einer Adresse in China oder zum Sammellager eines Weiterleiters. Du kannst die Sendung auf dem [chinesischen Tracker von ZTO](https://www.zto.com/check) oder oben im Suchfeld verfolgen. Auslandssendungen der Gruppe laufen über ZTO International (`中通国际`) mit eigenen `771`-Nummern unter `ztoglobal.com`.
@@ -38,7 +38,7 @@ Jeder Scan trägt bei ZTO eine kurze chinesische Phasenbezeichnung, die Peek auf
 | `已签收` | `Signed for` | „Zugestellt“ | Jemand hat quittiert (`签收`): du selbst, eine vertretungsberechtigte Person oder das Empfängerlager. |
 | `异常通知` | `Exception notice` | „Handlungsbedarf“ | ZTO meldet eine Störung. Peek zeigt nur die Kurzbezeichnung; der vollständige Satz steht im ZTO-Tracker. |
 
-Andere Einträge wie Rücksendungen (`退回件`) oder Umleitungen behalten in Peek ihren chinesischen Wortlaut. Mehr zu Versandphasen unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
+Manche Scans bleiben auf Chinesisch. Mehr zu Versandphasen unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
 
 **An einen Weiterleiter adressiert?** Dann bedeutet `已签收`, dass das chinesische Lager des Weiterleiters das Paket angenommen hat und der Inlandsabschnitt von ZTO Express beendet ist – ab dort gilt die neue internationale Sendungsnummer des Weiterleiters. ZTO betreibt zudem einen eigenen internationalen Sammelversand (`中通国际集运`), der mehrere Pakete im Lager bündelt und gemeinsam verschickt (in Festlandchina erreichbar über `95311` mit Weiterleitung zu International, `95311转国际`).
 

@@ -3,7 +3,7 @@ title: Seguimiento de ZTO Express: números 中通快递 y estados
 description: Rastrea un paquete de ZTO Express (中通快递) en China: formato de sus números, qué significan 已签收 y sus estados, estaciones y taquillas, plazos y teléfono 95311.
 slug: seguimiento-zto-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 ZTO Express (`中通快递`, Zhongtong) es una empresa china de mensajería urgente fundada en **Shanghái** el 8 de mayo de 2002; en 2025 gestionó 38.520 millones de paquetes. Un número de ZTO Express suele corresponder a un envío dentro de **China continental**, a menudo una compra online (ZTO transporta pedidos de Taobao desde 2008) rumbo a una dirección en China o al almacén de un transitario internacional. Puedes consultarlo en el [buscador en chino de ZTO](https://www.zto.com/check) o pegarlo en el cuadro de arriba. Los paquetes que el grupo envía al extranjero viajan con ZTO International (`中通国际`), que usa números propios empezados por `771` en `ztoglobal.com`.
@@ -38,7 +38,7 @@ Cada evento lleva un nombre breve de etapa en chino que Peek muestra en inglés,
 | `已签收` | `Signed for` | «Entregado» | Alguien ha firmado la recepción (`签收`): tú, otra persona en tu nombre o el almacén de destino. |
 | `异常通知` | `Exception notice` | «Requiere atención» | ZTO ha anotado un problema. Peek muestra solo la etapa; el buscador de ZTO incluye el texto completo. |
 
-Otras etapas, como devoluciones (`退回件`) o reenvíos, conservan en Peek sus palabras chinas originales. Más información en [qué significan los estados de seguimiento](guide:tracking-statuses).
+Algunos escaneos se quedan en chino. Más información en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
 **¿Va dirigido a un transitario?** Entonces `已签收` indica que el almacén del transitario en China ha firmado la entrega y la parte nacional de ZTO Express ha concluido: a partir de ahí manda el número internacional del transitario. ZTO cuenta también con un servicio propio de consolidación internacional (`中通国际集运`) que agrupa varios paquetes en almacén para enviarlos juntos; en China continental se atiende llamando al `95311` y pidiendo internacional (`95311转国际`).
 

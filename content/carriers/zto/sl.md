@@ -3,7 +3,7 @@ title: ZTO Express sledenje: 中通快递 številke, statusi, stik
 description: Sledite paketu ZTO Express (中通快递) na Kitajskem: 12- in 14-mestni tovorni listi, pomen 已签收 in 已代收, številke ZTO International 771, roki in 95311.
 slug: zto-express-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 Sledite paketu ZTO Express (中通快递, Zhongtong) na celinskem Kitajskem tako, da prilepite njegovo 12-mestno ali 14-mestno (začne se s `7`) številko tovornega lista (`运单号`) v zgornje polje ali v [kitajski sledilnik ZTO](https://www.zto.com/check). ZTO, ustanovljen v Šanghaju 8. maja 2002 (38,52 milijarde paketov leta 2025), prenaša pakete znotraj Kitajske, na primer spletna naročila na naslov na Kitajskem ali v skladišče posrednika, kjer `已签收` („Signed for“) pomeni, da ga je prejel posrednik. Mednarodne pošiljke potekajo prek [ZTO International](carrier:zto-international) s številkami `771` na ztoglobal.com, številka podpore ZTO na celinskem Kitajskem pa je `95311`.
@@ -38,7 +38,7 @@ Vsako skeniranje ima kratko ime koraka v kitajščini. Peek ga prikaže v angle�
 | `已签收` | "Signed for" | Delivered | Nekdo je podpisal zanj (`签收`): vi, nekdo v vašem imenu ali skladišče, kamor je bil poslan. |
 | `异常通知` | "Exception notice" | Needs attention | ZTO je zabeležil težavo. Peek prikaže le korak: celotno vrstico ima lastni sledilnik ZTO. |
 
-Drugi koraki, kot sta vračilo ali preusmeritev, v Peeku ohranijo kitajske besede ZTO.
+Nekateri skeni ostanejo v kitajščini.
 
 **Poslano posredniku?** Tedaj `已签收` pomeni, da je skladišče posrednika podpisalo prevzem in je del ZTO zaključen: naprej prevzame lastna številka posrednika. ZTO upravlja tudi mednarodno storitev konsolidacije (`中通国际集运`), ki pakete združi v skladišču in jih pošlje naprej kot enega; zanjo pokličite 95311 na celinskem Kitajskem in zahtevajte mednarodni oddelek.
 

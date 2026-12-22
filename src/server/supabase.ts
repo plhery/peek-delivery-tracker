@@ -2857,13 +2857,14 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  /** The open support cases, the most recently seen first. */
-  async listOpenTrackingSupportCases(limit: number): Promise<JsonObject[]> {
+  /** The open support cases by id, at most `limit` of them, past the id `after`. */
+  async listOpenTrackingSupportCases(limit: number, after: string | null = null): Promise<JsonObject[]> {
     const params = query({
       select: 'id,tracking_number,configured_carrier,direct_verified_carrier,reasons,last_outcome,last_seen,seen_count',
       fix_status: 'eq.open',
-      order: 'last_seen.desc',
+      order: 'id.asc',
       limit: String(limit),
+      ...(after === null ? {} : { id: `gt.${after}` }),
     });
     return rows(await this.request(`/rest/v1/tracking_support_cases?${params}`));
   }

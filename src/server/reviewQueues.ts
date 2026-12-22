@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { setImmediate as othersTurn } from 'node:timers/promises';
 import { scopedWordingStage, statusMapAnswer, type WordingScope } from 'universal-parcel-scraper/app';
 import manifest from '../../package.json';
 import { isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
@@ -16,8 +17,8 @@ const REPLAY_LEASE_SECONDS = 600;
 const REPLAY_START_DELAY_MS = 60_000;
 /** While another server holds the replay, or after a failure. */
 const REPLAY_RETRY_MS = 5 * 60_000;
-/** The most recently seen open cases one replay reads. */
-export const MAX_REPLAYED_CASES = 500;
+/** How many open cases a replay reads and closes at a time: it reads them all, and lets the server's other work through in between. */
+export const REPLAYED_CASES_AT_ONCE = 100;
 /** The most recently seen open status observations one replay reads. */
 export const MAX_REPLAYED_OBSERVATIONS = 1000;
 /**
@@ -344,7 +345,41 @@ export async function replayReviewQueues(
 ): Promise<'running' | 'done' | ReviewReplaySummary> {
   const claim = await client.claimTrackingReviewRun(version, REPLAY_LEASE_SECONDS);
   if (claim !== 'claimed') return claim;
-  const cases = await client.listOpenTrackingSupportCases(MAX_REPLAYED_CASES);
+  const replayed = { cases: 0, fixed: 0, ignored: 0 };
+  for (let after: string | null = null; ;) {
+    const cases: JsonObject[] = await client.listOpenTrackingSupportCases(REPLAYED_CASES_AT_ONCE, after);
+    const { fixed, ignored } = await replayCases(client, version, cases, now);
+    replayed.cases += cases.length;
+    replayed.fixed += fixed;
+    replayed.ignored += ignored;
+    if (cases.length < REPLAYED_CASES_AT_ONCE) break;
+    after = String(cases.at(-1)!.id);
+    await othersTurn();
+  }
+  const observations = await client.listOpenTrackingStatusObservations(MAX_REPLAYED_OBSERVATIONS);
+  const closed = { mapped: 0, ignored: 0 };
+  for (const closing of statusMapClosings(observations, { mapped: true, version })) {
+    closed[closing.resolution] += await client.closeTrackingStatusObservations(version, closing);
+  }
+  // A carrier adapter composes its wording, and a release that composes it otherwise leaves the
+  // old wording on no parcel: once no check has shown it for UNSEEN_WORDING_EXPIRY_MS, no map is
+  // left to close it. Its row expires, and a sighting reopens it.
+  const expired = await client.expireTrackingStatusObservations(version, new Date(now.getTime() - UNSEEN_WORDING_EXPIRY_MS));
+  const summary = {
+    cases_replayed: replayed.cases, cases_fixed: replayed.fixed, cases_ignored: replayed.ignored, observations_replayed: observations.length,
+    observations_mapped: closed.mapped, observations_ignored: closed.ignored, observations_expired: expired,
+  };
+  await client.finishTrackingReviewRun(version, summary);
+  return summary;
+}
+
+/** Replays some open support cases, and closes those that need no change. Answers how many it marked fixed and ignored. */
+async function replayCases(
+  client: SupabaseServiceClient,
+  version: string,
+  cases: readonly JsonObject[],
+  now: Date,
+): Promise<{ fixed: number; ignored: number }> {
   // A case is closed only as replay read it: a check since may have found a gap the note does not explain.
   const revision = (supportCase: JsonObject) => Object.fromEntries(SUPPORT_CASE_REVISION.map((field) => [field, supportCase[field] ?? null]));
   // No replay fixes a pickup code: it was never a number to track.
@@ -385,21 +420,7 @@ export async function replayReviewQueues(
   });
   const closings = [...pickups, ...finished, ...unseen];
   const ignored = closings.length ? await client.ignoreReplayedTrackingSupportCases(version, closings) : 0;
-  const observations = await client.listOpenTrackingStatusObservations(MAX_REPLAYED_OBSERVATIONS);
-  const closed = { mapped: 0, ignored: 0 };
-  for (const closing of statusMapClosings(observations, { mapped: true, version })) {
-    closed[closing.resolution] += await client.closeTrackingStatusObservations(version, closing);
-  }
-  // A carrier adapter composes its wording, and a release that composes it otherwise leaves the
-  // old wording on no parcel: once no check has shown it for UNSEEN_WORDING_EXPIRY_MS, no map is
-  // left to close it. Its row expires, and a sighting reopens it.
-  const expired = await client.expireTrackingStatusObservations(version, new Date(now.getTime() - UNSEEN_WORDING_EXPIRY_MS));
-  const summary = {
-    cases_replayed: cases.length, cases_fixed: fixed, cases_ignored: ignored, observations_replayed: observations.length,
-    observations_mapped: closed.mapped, observations_ignored: closed.ignored, observations_expired: expired,
-  };
-  await client.finishTrackingReviewRun(version, summary);
-  return summary;
+  return { fixed, ignored };
 }
 
 /** Runs the replay a while after startup, then retries until a server has done it for this version. */

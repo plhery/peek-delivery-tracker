@@ -320,7 +320,7 @@ order by last_seen desc;
 ```
 
 Each server version replays the backlog once, a minute after it starts. It reruns
-detection and the adapter check for the 500 most recently seen open cases, without asking
+detection and the adapter check for every open case, 100 at a time, without asking
 any carrier but counting the one that last tracked the number directly, and marks `fixed`
 each case it finds no gap for, or that its parcel's latest check left without a reason:
 `fix_reference` names the

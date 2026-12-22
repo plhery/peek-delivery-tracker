@@ -3,8 +3,8 @@ import manifest from '../../package.json';
 import * as observability from './observability';
 import {
   deployedVersion,
-  MAX_REPLAYED_CASES,
   MAX_REPLAYED_OBSERVATIONS,
+  REPLAYED_CASES_AT_ONCE,
   replayReviewQueues,
   replaySupportCase,
   ReviewQueueReplay,
@@ -366,12 +366,27 @@ describe('review queue replay', () => {
     const client = fakeClient();
     await expect(replayReviewQueues(client as unknown as SupabaseServiceClient, 'v1')).resolves.toEqual(SUMMARY);
     expect(client.claimTrackingReviewRun).toHaveBeenCalledExactlyOnceWith('v1', 600);
-    expect(client.listOpenTrackingSupportCases).toHaveBeenCalledExactlyOnceWith(MAX_REPLAYED_CASES);
+    expect(client.listOpenTrackingSupportCases).toHaveBeenCalledExactlyOnceWith(REPLAYED_CASES_AT_ONCE, null);
     expect(client.fixReplayedTrackingSupportCases).toHaveBeenCalledExactlyOnceWith('v1', [{
       id: 'case-royal', configured_carrier: 'royal-mail',
       note: 'Replay found no gap: detection names royal-mail with high confidence.',
     }]);
     expect(client.finishTrackingReviewRun).toHaveBeenCalledExactlyOnceWith('v1', SUMMARY);
+  });
+
+  it('reads every open case, some at a time, whatever it closes on the way', async () => {
+    const client = fakeClient();
+    const open = Array.from({ length: REPLAYED_CASES_AT_ONCE * 2 + 3 }, (_, index) => ({
+      id: `case-${String(index).padStart(4, '0')}`, tracking_number: 'RR123456785GB', configured_carrier: 'royal-mail' }));
+    client.listOpenTrackingSupportCases.mockImplementation(async (limit: number, after: string | null) =>
+      open.filter(({ id }) => after === null || id > after).slice(0, limit));
+    client.fixReplayedTrackingSupportCases.mockImplementation(async (_version: string, cases: unknown[]) => cases.length);
+    await expect(replayReviewQueues(client as unknown as SupabaseServiceClient, 'v1')).resolves
+      .toMatchObject({ cases_replayed: open.length, cases_fixed: open.length });
+    expect(client.listOpenTrackingSupportCases.mock.calls.map(([, after]) => after)).toEqual([null, 'case-0099', 'case-0199']);
+    expect(client.fixReplayedTrackingSupportCases.mock.calls.flatMap(([, cases]) => cases.map(({ id }: { id: string }) => id)))
+      .toEqual(open.map(({ id }) => id));
+    expect(client.finishTrackingReviewRun).toHaveBeenCalledOnce();
   });
 
   it("closes the open wording the scraper's carrier maps stage or leave unmapped on purpose", async () => {

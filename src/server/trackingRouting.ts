@@ -840,6 +840,9 @@ function oldLabel(addedAt: unknown, ...results: (CarrierResult | undefined)[]): 
   return newest > 0 && newest < millis(addedAt) - OLD_LABEL_GAP
     && !results.some((result) => result && finished(result));
 }
+/** The countries the catalog places a carrier in; none for one it places in no country. */
+const countriesOf = (carrier: string): readonly string[] =>
+  (CARRIER_DEFINITIONS as Record<string, { countries?: readonly string[] } | undefined>)[carrier]?.countries ?? [];
 /** Stages a carrier's own scan shows on the way to a delivery. */
 const BEFORE_DELIVERY: ReadonlySet<string> = new Set(['registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
 /**
@@ -1436,6 +1439,28 @@ export class TrackingRouter {
     // The carrier's own label for this very number, nothing past it, handed to no one.
     const ownLabel = (carrier: string, value: RoutedResult) => value.sourceCarrierId === carrier && !value.earlierResult
       && resultStage(value.result) === 'registered' && !earlierLeg(carrier, value);
+    // Whether an answer is another parcel's under the same number: it reached a delivery or return a day or more before
+    // the parcel's label was made, with a carrier that detection does not expect for the number and that is not in the
+    // reader's country (a Mondial Relay delivery in France, for a FedEx number booked two days later and looked up in the
+    // US). The label is the filed carrier's, or for a parcel filed under none the one label this check found, and detection
+    // expects its carrier for the number. A history that names the label's carrier too may be the legs before it: `told`
+    // is the provider's that named the answer's carrier. The day covers a clock read in the wrong zone.
+    const finishedBeforeLabel = (result: CarrierResult, named: unknown, told: CarrierResult = result): boolean => {
+      const found = [...labelAnswers];
+      const [carrier, label] = partialDirect?.label ? [partialDirect.carrier, partialDirect.value]
+        : declared === 'unknown' && found.length === 1 ? [found[0][0], found[0][1].value] : [];
+      if (!carrier || !label || !countryHint || !finished(result) || !detectionExpects(number, carrier, countryHint)) return false;
+      const made = Math.min(...(label.result.events ?? [])
+        .map((event) => Date.parse(eventTimestamp(event.time ?? event.local_time) ?? '')).filter((at) => at > 0));
+      const ended = newestScan([result]);
+      if (!Number.isFinite(made) || !ended || ended >= made - DAY) return false;
+      const names = Array.isArray(told.reported_carriers)
+        ? told.reported_carriers.filter((name): name is string => typeof name === 'string') : [];
+      const ids = [named, ...names.map((name) => carrierIdFromName(name))].filter((id): id is string => typeof id === 'string');
+      return ids.length > 0 && !names.some((name) => mayNameCarrier(name, carrier, number))
+        && !ids.some((id) => id === carrier || !countriesOf(id).length || countriesOf(id).includes(countryHint)
+          || detectionExpects(number, id, countryHint));
+    };
     // The parcel's carrier refused its first ask (`first_refused`), and this check settled it: counted by what it gave,
     // or as `sooner` when someone asked for the check before the schedule's came.
     const settleFirstRefusal = (outcome: 'scans' | 'no_scans' | 'refused') => {
@@ -1736,7 +1761,8 @@ export class TrackingRouter {
         if (refusedNumberCode(state.failures[carrier]?.user_error)) delete state.failures[carrier];
         // The carrier's own copy of a reused number's earlier parcel answers without history for
         // this one: it neither confirms the carrier nor serves the parcel, on local clocks either.
-        if (oldLabel(parcel.created_at, value.result, value.earlierResult)) {
+        if (oldLabel(parcel.created_at, value.result, value.earlierResult)
+          || (candidate && !ownInputs && finishedBeforeLabel(value.result, carrier, provider))) {
           report('foreign_history_rejected', carrier);
           markLookup(carrier, 'older_parcel');
           throw new NoHistoryError(carrier, `${carrier} returned an older parcel for this number`);
@@ -2500,8 +2526,6 @@ export class TrackingRouter {
     // parcel under a number like this one (a DHL eCommerce delivery in the US for a Mondial Relay number). A journey
     // still under way may be the leg before the filed carrier's (DPD Germany's before SEUR's), and a parcel filed under
     // no carrier, or under one the catalog places in no country, gives nothing to hold it against.
-    const countriesOf = (carrier: string): readonly string[] =>
-      (CARRIER_DEFINITIONS as Record<string, { countries?: readonly string[] } | undefined>)[carrier]?.countries ?? [];
     const strangersHistory = async (result: CarrierResult): Promise<boolean> => {
       const named = typeof result.discovered_carrier === 'string' ? result.discovered_carrier : undefined;
       const filedIn = countriesOf(universalCarrier);
@@ -2514,6 +2538,9 @@ export class TrackingRouter {
       if (!travelsIn.length || travelsIn.some((country) => hinted.includes(country))) return false;
       return this.options.refuses(named, universalNumber);
     };
+    const anotherParcels = (result: CarrierResult) =>
+      foreignHistory(result, universalCarrier, parcel.created_at, universalNumber, parcel[STORED_EVENT_IDENTITIES])
+      || (universalNumber === number && finishedBeforeLabel(result, result.discovered_carrier));
     const attemptedUniversal = new Set<UniversalSource>();
     // Providers another check still held, or that had been sent their lookups for the hour, when this one had to move
     // on, and when they free up: no rest of theirs.
@@ -2545,7 +2572,7 @@ export class TrackingRouter {
       const prefetched = prefetchedUniversal.get(source) ?? this.options.takePrefetchedUniversal?.(source, universalNumber, providerPostcode);
       if (prefetched) {
         const result = dueOnly(normalizeCarrierResult(prefetched), source);
-        if (result && usable(result) && !foreignHistory(result, universalCarrier, parcel.created_at, universalNumber, parcel[STORED_EVENT_IDENTITIES])
+        if (result && usable(result) && !anotherParcels(result)
           && !await strangersHistory(result)) {
           delete state.failures[source];
           return { result: { ...result, tracking_provider: source }, sourceCarrierId: 'unknown', swissPostReady: null, handoffFallbackErrorType: null };
@@ -2638,7 +2665,7 @@ export class TrackingRouter {
         if (!result) throw new NoHistoryError(source, `${source} relays only rows the carrier holds back or not due yet`);
         if (!usable(result)) throw new TypeError('No usable universal progress');
         // An answer about another parcel is recorded as one without history: the provider does not know this one.
-        if (foreignHistory(result, universalCarrier, parcel.created_at, universalNumber, parcel[STORED_EVENT_IDENTITIES])) {
+        if (anotherParcels(result)) {
           report('foreign_history_rejected', source);
           markLookup(source, 'older_parcel');
           throw new NoHistoryError(source, `${source} returned an older parcel for this number`);

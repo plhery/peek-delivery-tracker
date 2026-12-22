@@ -5445,6 +5445,78 @@ describe('universal preflight and recipient input', () => {
     });
   });
 
+  describe('a delivery older than the parcel\'s label', () => {
+    // A FedEx number booked in the US, which Mondial Relay had given a parcel it delivered in France days before. The
+    // number, wording and clocks are invented.
+    const number = '123456789012';
+    const label = (at = '2026-09-08T10:00:00Z'): RoutedResult => ({ ...directValue('fedex'), result: { status: 'pending', current_stage: 'registered',
+      last_update: at, events: [{ time: at, description: 'Shipment information sent to FedEx', stage: 'registered' }] } });
+    const delivered = (extra: Partial<CarrierResult> = {}, at = '2026-09-05T14:00:00Z'): CarrierResult => ({ status: 'delivered', current_stage: 'delivered',
+      last_update: at, events: [{ time: at, description: 'Colis livré', stage: 'delivered' }, { time: '2026-09-02T09:00:00Z', description: 'En transit', stage: 'in_transit' }],
+      discovered_carrier: 'mondial-relay', reported_carriers: ['Mondial Relay'], ...extra });
+    const booked = (answer: RoutedResult = label(), theirs = delivered()) => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const value = setup();
+      value.recognize.mockImplementation(async (carrier: string) => ({ known: carrier === 'fedex' }));
+      value.recognizeBrowser.mockImplementation(async (carrier: string) => ({ known: carrier === 'fedex' }));
+      value.direct.mockImplementation(async (_parcel, carrier) => {
+        if (carrier === 'fedex') return answer;
+        if (carrier === 'mondial-relay') return { ...directValue('mondial-relay'), result: { ...theirs, discovered_carrier: undefined, reported_carriers: undefined } };
+        throw new NotFoundError(carrier);
+      });
+      return value;
+    };
+    const unfiled = (hint: string | null = 'US') => parcel({ tracking_number: number, created_at: '2026-09-10T11:59:00Z',
+      carrier_data: hint ? { lookup_country_hint: hint } : {} });
+    const directlyAsked = (direct: ReturnType<typeof setup>['direct']) => direct.mock.calls.map(([, carrier]) => carrier);
+
+    it('is another parcel\'s: the label files the one just added', async () => {
+      const { router, direct, universal } = booked();
+      const mark = vi.spyOn(stepRecorder, 'markLookup');
+      universal.mockResolvedValue(delivered());
+      const result = await router.fetch(unfiled(), false);
+      expect(result).toMatchObject({ sourceCarrierId: 'fedex', correction: { carrier: 'fedex' }, result: { current_stage: 'registered' } });
+      expect(result.result.routing).toMatchObject({ confirmed_carrier: 'fedex', failures: { ParcelsApp: { kind: 'no_history' } } });
+      expect(directlyAsked(direct)).not.toContain('mondial-relay');
+      expect(mark).toHaveBeenCalledWith('ParcelsApp', 'older_parcel');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'ParcelsApp' }));
+    });
+
+    it('is so too when its own carrier tells it', async () => {
+      const { router, direct, universal } = booked();
+      universal.mockResolvedValue({ ...thinHistory(), discovered_carrier: 'mondial-relay', reported_carriers: ['Mondial Relay'] });
+      const result = await router.fetch(unfiled(), false);
+      expect(directlyAsked(direct)).toContain('mondial-relay');
+      expect(result.result.current_stage).not.toBe('delivered');
+      expect(result.result.routing).not.toHaveProperty('confirmed_carrier', 'mondial-relay');
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'mondial-relay' }));
+    });
+
+    it('stays out once the parcel is filed under the label\'s carrier and the providers are asked beside it', async () => {
+      const { router, universal } = booked(label('2026-09-07T10:00:00Z'));
+      universal.mockResolvedValue(delivered());
+      const result = await router.fetch(parcel({ carrier: 'fedex', tracking_number: number, created_at: '2026-09-07T11:00:00Z',
+        carrier_data: { lookup_country_hint: 'US' } }), false);
+      expect(universal).toHaveBeenCalled();
+      expect(result).toMatchObject({ sourceCarrierId: 'fedex', result: { current_stage: 'registered' } });
+      expect(result.correction).toBeUndefined();
+    });
+
+    it.each([
+      ['ended less than a day before the label', delivered({}, '2026-09-07T14:00:00Z'), label(), 'US'],
+      ['names the label\'s carrier too', delivered({ reported_carriers: ['Mondial Relay', 'FedEx'] }), label(), 'US'],
+      ['is of a carrier in the reader\'s country', delivered(), label(), 'FR'],
+      ['meets a reader whose country is not known', delivered(), label(), null],
+      ['has no dated label to hold it against', delivered(), { ...label(), result: { ...label().result, last_update: null, events: [] } }, 'US'],
+    ] as const)('stands when it %s', async (_case, answer, own, hint) => {
+      const { router, universal } = booked(own as RoutedResult, answer);
+      universal.mockResolvedValue(answer);
+      const result = await router.fetch(unfiled(hint), false);
+      expect(result.result.current_stage).toBe('delivered');
+      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
+    });
+  });
+
   it('reuses a matching history before acquiring an upstream lease', async () => {
     const value = setup();
     value.router.options.takePrefetchedUniversal = vi.fn((source) => source === 'Ship24' ? { ...history(), discovered_carrier: 'dhl-express' } : undefined);

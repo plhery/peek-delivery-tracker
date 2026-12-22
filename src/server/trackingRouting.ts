@@ -16,7 +16,7 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
+import { recordChecksumRejection, recordFirstRefusal, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
@@ -191,6 +191,13 @@ export interface RoutingState extends JsonObject {
    * if it fails too (`defer`). Its carrier's interval still counts, and `slot_minute` stays.
    */
   early_recheck?: true;
+  /**
+   * The parcel's own carrier met its first ask with a rate limit of its own, nothing having answered for the parcel
+   * yet: while `due`, a scheduled check asks it again at `next_check_at`, whatever the parcel's cadence and the
+   * carrier's interval, which would leave a new parcel empty for hours. The carrier's rest still puts that check off
+   * (`paced_turn`). Once per parcel: `due` ends for good when the carrier is asked again or a source answers.
+   */
+  first_refused?: { carrier: string; due: boolean };
   /** A carrier that knows the number but cannot track it without the user's input. */
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
@@ -1429,7 +1436,15 @@ export class TrackingRouter {
     // The carrier's own label for this very number, nothing past it, handed to no one.
     const ownLabel = (carrier: string, value: RoutedResult) => value.sourceCarrierId === carrier && !value.earlierResult
       && resultStage(value.result) === 'registered' && !earlierLeg(carrier, value);
+    // The parcel's carrier refused its first ask (`first_refused`), and this check settled it: counted by what it gave,
+    // or as `sooner` when someone asked for the check before the schedule's came.
+    const settleFirstRefusal = (outcome: 'scans' | 'no_scans' | 'refused') => {
+      if (!state.first_refused?.due) return;
+      state.first_refused = { ...state.first_refused, due: false };
+      recordFirstRefusal(state.first_refused.carrier, scheduled ? outcome : 'sooner');
+    };
     const persistResult = (value: RoutedResult, provider: string, withoutProgress = false): RoutedResult => {
+      settleFirstRefusal(hasRoutingProgress(value.result) ? 'scans' : 'no_scans');
       if (state.failures[provider]) report('provider_recovered', provider);
       delete state.failures[provider];
       // The carrier a handoff asked answered with its own scans in the same lookup, maybe under its own
@@ -1913,6 +1928,8 @@ export class TrackingRouter {
     if (changed) { delete state.failures[declared]; report('manual_carrier_change', declared); }
     const primary = !changed && state.confirmed_number === number && state.confirmed_carrier
       ? state.confirmed_carrier : declared;
+    // Nothing has answered for the parcel, and its own carrier has not failed for it yet.
+    const firstAsk = !state.first_refused && !state.failures[primary] && !state.last_success_at && !state.last_event_at;
     // The wait an older release's answer set while a provider serves the parcel ends: this
     // release's adapter may date the scans it gave on local clocks. A carrier whose lookup can
     // open a browser keeps it, and a failure's own retry time still holds.
@@ -2992,6 +3009,20 @@ export class TrackingRouter {
     // checks wait for the earliest, a day at most, rather than ask nobody hourly until then.
     const turn = nextTurn();
     if (turn > millis(state.next_check_at)) state.quiet_until = iso(Math.min(turn, now().getTime() + DAY));
+    // The parcel's own carrier refused its first ask with a 429: it is asked again once its wait is over, an hour at
+    // most (`first_refused`). Asked again, it settles that whatever it says; a check made sooner, which its wait or its
+    // pacing left without it, keeps the turn.
+    const contacted = attemptedDirect.has(primary) && !pacedDirect.has(primary);
+    const limited = state.failures[primary]?.kind === 'rate_limited';
+    const free = Math.max(millis(state.next_check_at), millis(state.quiet_until), millis(state.failures[primary]?.retry_at));
+    if (state.first_refused?.due && contacted) settleFirstRefusal(limited ? 'refused' : 'no_scans');
+    else if (limited && free - now().getTime() <= HOUR && (state.first_refused?.due || (firstAsk && contacted))) {
+      state.next_check_at = iso(free);
+      if (firstAsk) {
+        state.first_refused = { carrier: primary, due: true };
+        recordFirstRefusal(primary, 'due');
+      }
+    }
     report(namingRests ? 'naming_spaced' : 'all_providers_unavailable', preferred ?? 'none');
     return defer();
   }

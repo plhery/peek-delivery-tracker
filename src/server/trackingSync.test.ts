@@ -6039,6 +6039,24 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
+  it.each([
+    // Royal Mail refused the parcel's first ask at 10:20 for 15 minutes: it is asked again at 10:35, and not when its
+    // own interval of an hour or the parcel's hour comes round.
+    { due: true, last: '10:20:15', time: '10:30:00', checked: 0 },
+    { due: true, last: '10:20:15', time: '10:35:00', checked: 1 },
+    { due: false, last: '10:20:15', time: '10:35:00', checked: 0 },
+    // A refresh by hand ran since.
+    { due: true, last: '10:36:15', time: '10:40:00', checked: 0 },
+  ])('asks a carrier that refused a new parcel\'s first check again as its wait ends: $checked checks at $time', async ({ due, last, time, checked }) => {
+    const client = fakeClient([{ id: 'refused', user_id: 'a', one_off: false, carrier: 'royal-mail', current_stage: 'pending', tracking_number: 'TEST1234',
+      created_at: '2026-09-09T10:20:00.000Z', last_synced_at: `2026-09-09T${last}Z`, sync_status: 'waiting',
+      carrier_data: { routing: { version: 1, configured_carrier: 'royal-mail', rules: catalogRules(), consecutive_failures: 0,
+        next_check_at: '2026-09-09T10:35:00.000Z', slot_minute: 20, first_refused: { carrier: 'royal-mail', due } } } }]);
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
+  });
+
   // The longest due first: the lookup someone opened since 00:05, the account's parcel with an alert on
   // since 00:48, and the lookup nobody opened since 05:48.
   it.each([
@@ -11170,6 +11188,39 @@ describe('TrackingSyncService', () => {
       carrier_data: { routing: { consecutive_failures: 1, early_recheck: true } } });
     expect(client.completeSyncAttempt).toHaveBeenCalledWith(expect.any(String), expect.anything(),
       expect.arrayContaining([expect.objectContaining({ step: 'fetch', status: 'failed', details: expect.objectContaining({ early_recheck: true }) })]));
+  });
+
+  it('checks a new parcel its carrier refused, and no provider knows, again as the refusal\'s wait ends, once', async () => {
+    let now = new Date('2026-09-10T12:00:00Z');
+    let parcel: JsonObject = { id: 'refused', user_id: 'a', one_off: false, carrier: 'royal-mail', tracking_number: 'TEST1234', current_stage: 'pending',
+      created_at: '2026-09-10T11:59:00.000Z', sync_status: 'pending', last_synced_at: null, carrier_data: {} };
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    client.listActivePackages.mockImplementation(async () => [parcel]);
+    const adapter = { fetch: vi.fn().mockRejectedValue(new RateLimitedError('Royal Mail')),
+      fetchUniversal: vi.fn(async (source: string) => { throw new NotFoundError(source); }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    const saved = () => { parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] as JsonObject }; };
+    await expect(service.syncPackage(parcel, { trigger: 'added' })).resolves.toMatchObject({ waiting: 1 });
+    saved();
+    expect(parcel).toMatchObject({ sync_status: 'waiting', sync_error: null,
+      carrier_data: { routing: { next_check_at: '2026-09-10T12:15:00.000Z', first_refused: { carrier: 'royal-mail', due: true } } } });
+    expect(client.completeSyncAttempt).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ outcome: 'waiting' }),
+      expect.arrayContaining([expect.objectContaining({ step: 'fetch', details: expect.objectContaining({ disposition: 'unannounced', early_recheck: true }) })]));
+    now = new Date('2026-09-10T12:10:00Z');
+    await expect(service.sync()).resolves.toMatchObject({ checked: 0 });
+    now = new Date('2026-09-10T12:15:00Z');
+    await expect(service.sync()).resolves.toMatchObject({ checked: 1, waiting: 1 });
+    saved();
+    expect(adapter.fetch).toHaveBeenCalledTimes(2);
+    // Refused again, it keeps Royal Mail's usual hour.
+    now = new Date('2026-09-10T12:35:00Z');
+    await expect(service.sync()).resolves.toMatchObject({ checked: 0 });
+    now = new Date('2026-09-10T13:40:00Z');
+    await expect(service.sync()).resolves.toMatchObject({ checked: 1 });
+    expect(adapter.fetch).toHaveBeenCalledTimes(3);
   });
 
   it('preserves progressed shipment data when a carrier later reports not found', async () => {

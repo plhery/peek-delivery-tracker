@@ -43,7 +43,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 30;
+const RUNTIME_VERSION = 31;
 
 interface PrometheusRuntime {
   version: number;
@@ -70,6 +70,7 @@ interface PrometheusRuntime {
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
   rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
+  firstRefusalTotal: Counter<'carrier' | 'outcome'>;
   handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
@@ -273,6 +274,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'carrier_rate_limit_waits_total',
       help: 'Checks that left a parcel\'s carrier unasked for the parcel\'s own wait after that carrier\'s rate limit, by carrier and check (scheduled or asked: opened, added, refreshed).',
       labelNames: ['carrier', 'check'] as const,
+      registers: [registry],
+    }),
+    firstRefusalTotal: new Counter({
+      name: 'first_check_refusals_total',
+      help: 'Parcels whose own carrier refused their first check for its rate limit and are asked again at the end of its wait (due), and what the check that settled each gave (scans, no_scans, refused, or sooner when someone asked for it first), by carrier.',
+      labelNames: ['carrier', 'outcome'] as const,
       registers: [registry],
     }),
     handoverOriginFinalTotal: new Counter({
@@ -845,6 +852,15 @@ export function recordRestDeferred(carrier: string): void {
  */
 export function recordRateLimitAwaited(carrier: string, scheduled: boolean): void {
   count(runtime.rateLimitAwaitedTotal, 'carrier_rate_limit_waits_total', { carrier, check: scheduled ? 'scheduled' : 'asked' });
+}
+
+/**
+ * A parcel's own carrier refused its first check for its rate limit (`first_refused` in trackingRouting.ts): `due` when
+ * the check that asks it again is set, then what the check that settled it gave: `scans`, `no_scans`, `refused` again,
+ * or `sooner` for one someone asked for before the schedule's.
+ */
+export function recordFirstRefusal(carrier: string, outcome: 'due' | 'scans' | 'no_scans' | 'refused' | 'sooner'): void {
+  count(runtime.firstRefusalTotal, 'first_check_refusals_total', { carrier, outcome });
 }
 
 /**

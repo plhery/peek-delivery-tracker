@@ -72,7 +72,7 @@ import {
 import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
-import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
+import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
 import { newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
@@ -586,7 +586,12 @@ function sharedAnswers(checks: ParcelLookups | undefined): JsonObject {
 /** Which tiers a deferred lookup gave up on, as provider ids and failure kinds only. */
 function deferredFetchDetails(error: RoutingDeferred): JsonObject {
   return { providers_attempted: error.attempted, provider_failures: providerFailureSummary(error.routing.failures) ?? '',
-    ...(error.routing.early_recheck ? { early_recheck: true } : {}) };
+    ...broughtForward(error.routing) };
+}
+
+/** Marks a missed check that brought the parcel's next one forward, to `next_check_at`. */
+function broughtForward(routing: RoutingState): JsonObject {
+  return routing.early_recheck || routing.first_refused?.due ? { early_recheck: true } : {};
 }
 
 export function isTrackingSyncDue(parcel: JsonObject, now: Date): boolean {
@@ -726,7 +731,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   if (parcel.sync_status === 'unsupported' && requiresAmazonAccount(String(parcel.carrier), String(parcel.tracking_number ?? ''))) return Infinity;
   const deferred = Date.parse(String(routingState(parcel).next_check_at ?? ''));
   const after = Number.isFinite(deferred) ? deferred : 0;
-  if (awaitsPacedTurn(parcel)) return after;
+  if (awaitsPacedTurn(parcel) || awaitsRefusedCarrier(parcel)) return after;
   const refresh = refreshLimit(parcel);
   if (!refresh) return after;
   const lastChecked = Date.parse(String(parcel.last_synced_at ?? ''));
@@ -758,6 +763,17 @@ function awaitsPacedTurn(parcel: JsonObject): boolean {
 function awaitsEarlyRecheck(parcel: JsonObject): boolean {
   const routing = routingState(parcel);
   return routing.early_recheck === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
+}
+
+/**
+ * Whether the parcel's own carrier refused its first ask with a rate limit of its own (`first_refused`) and no check has
+ * run since its wait ended (`next_check_at`): it is due then, whatever its cadence and its carrier's interval, which
+ * spaces the asks a carrier answers.
+ */
+function awaitsRefusedCarrier(parcel: JsonObject): boolean {
+  const routing = routingState(parcel);
+  return routing.first_refused?.due === true
+    && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
 
 /** Whether the first carrier error in the chain is an inconclusive answer, such as a national post's miss. */
@@ -1164,7 +1180,7 @@ function cadenceDue(
   // Every source a scheduled check may ask still waits its turn: it would ask nobody. Opening one of
   // the parcel's links still checks it as before.
   if (!opened && quietUntil(parcel) > now.getTime()) return false;
-  if (awaitsPacedTurn(parcel) || awaitsEarlyRecheck(parcel)) return true;
+  if (awaitsPacedTurn(parcel) || awaitsRefusedCarrier(parcel) || awaitsEarlyRecheck(parcel)) return true;
   const unseen = unseenFor(parcel, now);
   if (oneOff && unseen !== null && (unfollowed || unseen >= UNSEEN_HOURLY_MS)) {
     // A carrier recognition asked gave no answer (its outage): a lookup someone follows is checked at that
@@ -3570,7 +3586,7 @@ export class TrackingSyncService {
             .filter((source) => withdrawals(parcel)[source] == null && audit.answeredWithoutHistory(source)) : [];
           const withdrawn = gone.length > 0;
           audit.record('fetch', 'succeeded', performance.now() - fetchStartedAt, {
-            disposition: 'unannounced', ...sharedAnswers(checks), ...(withdrawn ? { scans_withdrawn_by: gone.join(',') } : {}),
+            disposition: 'unannounced', ...(error instanceof RoutingDeferred ? broughtForward(error.routing) : {}), ...sharedAnswers(checks), ...(withdrawn ? { scans_withdrawn_by: gone.join(',') } : {}),
           });
           audit.skip('normalize', 'unannounced');
           audit.skip('persist_events', 'unannounced');

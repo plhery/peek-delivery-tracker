@@ -543,7 +543,11 @@ throttled one early. A carrier's own 429 is the carrier's state, not the parcel'
 15 minutes, or the longer wait the carrier names, however many failures it met before, and the 429
 adds none to its count, so a busy afternoon's 429s don't leave it unasked for hours once they stop.
 A check that leaves a carrier unasked for that wait logs `rate_limit_awaited` and counts it in
-`carrier_rate_limit_waits_total` ([OBSERVABILITY.md](OBSERVABILITY.md)). Royal Mail's API turns away
+`carrier_rate_limit_waits_total` ([OBSERVABILITY.md](OBSERVABILITY.md)). When the 429 met the parcel's first ask of
+its own carrier and nothing has answered for the parcel yet, a scheduled check asks that carrier again as that wait
+ends, whatever the parcel's cadence and the carrier's interval, so a new parcel doesn't stay empty for hours
+(`routing.first_refused`). It does so once per parcel, for a wait of an hour at most: refused again, the parcel keeps
+its usual cadence. `first_check_refusals_total` counts these parcels and what the second ask gave. Royal Mail's API turns away
 a share of every caller's reads in its busy hours, so each of its own 429s also rests it: scheduled
 checks leave it for 2 minutes, or the wait it names, 15 minutes at most, as they leave USPS during a
 rest (below), and an answer meanwhile does not end that rest.

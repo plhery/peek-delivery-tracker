@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 import { CARRIER_CATALOG } from 'universal-parcel-scraper';
+import { drawingsRoot, drawnFiles, guideDrawings } from './generate-guide-drawings.mjs';
 import { carrierLocalesModule, carriersModule, checkDated, guidesModule, readCarrierIndex, readCarriers, readGuides } from './generate-guides.mjs';
 import { SUPPORTED_LOCALES } from '../src/lib/locale.ts';
 
@@ -97,8 +98,22 @@ test('every guide is complete in every language, and the list the app links is c
 });
 
 test('every guide has a picture', async () => {
-  const scenes = readFileSync(fileURLToPath(new URL('../src/guides/scenes.tsx', import.meta.url)), 'utf8');
-  for (const { id } of readGuides()) assert.match(scenes, new RegExp(`['"]?${id}['"]?: \\{ tone:`), `src/guides/scenes.tsx draws no picture for ${id}`);
+  const drawings = await guideDrawings();
+  for (const { id } of readGuides()) assert.ok(drawings.has(`${id}.svg`), `src/guides/scenes.tsx draws no picture for ${id}`);
+  assert.deepEqual(drawnFiles(), [...drawings.keys()].sort(), 'public/guide-pictures misses a drawing or holds an old one. Run npm run guide-drawings.');
+  for (const [name, drawing] of drawings) assert.equal(readFileSync(path.join(drawingsRoot, name), 'utf8'), drawing, `public/guide-pictures/${name} is stale. Run npm run guide-drawings.`);
+});
+
+test('a drawing’s file holds every tone, class and id it names', async () => {
+  for (const [name, drawing] of await guideDrawings()) {
+    const named = (pattern) => new Set([...drawing.matchAll(pattern)].map(([, value]) => value));
+    const set = named(/(--[\w-]+)\s*:/g);
+    for (const tone of named(/var\((--[\w-]+)/g)) assert.ok(set.has(tone), `${name} has no ${tone}`);
+    const ids = named(/ id="([^"]+)"/g);
+    for (const id of named(/url\(#([^)]+)\)/g)) assert.ok(ids.has(id), `${name} has no #${id}`);
+    for (const motion of named(/animation: ([\w-]+)/g)) assert.ok(drawing.includes(`@keyframes ${motion}{`), `${name} has no ${motion}`);
+    assert.doesNotMatch(drawing, /https?:(?!\/\/www\.w3\.org\/2000\/svg")/, `${name} asks for something elsewhere`);
+  }
 });
 
 test('a guide missing in one language is refused', () => {

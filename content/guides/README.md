@@ -9,11 +9,12 @@ and the landing's footer links them. An address that names a guide by its id ins
 - Each id is a folder with one file per language: `en.md`, `de.md`, `fr.md`, `it.md`,
   `es.md`, `pt.md` and `pl.md`.
 - Each id has a picture in [`src/guides/scenes.tsx`](../../src/guides/scenes.tsx). It
-  holds no words, so every language shares it.
+  holds no words, so every language shares it. `npm run guide-drawings` writes the file the pages
+  show, `public/guide-pictures/<id>.svg`: run it after adding or changing a picture, or Pip's drawing.
 
 After adding or changing a guide, run `npm run guides`. It checks every file and rewrites
 the list the app links ([`src/generated/guides.ts`](../../src/generated/guides.ts)).
-`npm run test:scripts` fails while a guide is incomplete or that list is stale.
+`npm run test:scripts` fails while a guide is incomplete, or that list or a picture's file is stale.
 
 ## A guide's file
 

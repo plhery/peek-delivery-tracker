@@ -6,6 +6,7 @@ import { PIP_FRAME, type PipMood, type PipSide } from '../components/map/pipGeom
  * The guides' pictures: one drawing per guide, with Pip in it. They hold no
  * words, so every language shares them, and they take the page's tones, so
  * they follow its light or dark appearance. The kraft itself stays kraft.
+ * `npm run guide-drawings` writes each as the file the pages show.
  */
 const WIDTH = 640;
 const HEIGHT = 300;
@@ -1674,12 +1675,35 @@ const SCENES: Record<string, { tone: string; draw: () => ReactNode }> = {
 /** The ids that have a picture of their own. Every guide must. */
 export const GUIDE_SCENES = Object.keys(SCENES);
 
-/** A guide's picture. With a `label` it is an image to read out; without one it decorates a link that already names the guide. */
-export function GuideScene({ id, label }: { id: string; label?: string }) {
+/**
+ * A guide's drawing, for the file `npm run guide-drawings` makes of it. A page shows that file (`GuideScene`):
+ * drawn in the page itself, it would be sent twice, as its markup and as the data React reads.
+ */
+export function GuideDrawing({ id }: { id: string }) {
   const scene = SCENES[id];
-  if (!scene) return null;
-  return <svg className="guide-scene" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} fill="none" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+  return <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT} fill="none">
     <rect width={WIDTH} height={HEIGHT} fill={`var(--${scene.tone}-soft)`} />
     {scene.draw()}
   </svg>;
+}
+
+/**
+ * A guide's picture, in the page's light or dark appearance: `guides.css` shows one of the two. Pip keeps still for a
+ * reader who asked for less motion, which a file is not told of itself. Each look has a query of its own beside its
+ * `#`: Chromium draws every picture of one address, whatever follows the `#`, as the first of them on the page.
+ * With a `label` it is an image to read out, at the top of its guide; without one it decorates a link that already
+ * names the guide, and loads as the reader nears it.
+ */
+export function GuideScene({ id, label }: { id: string; label?: string }) {
+  const scene = SCENES[id];
+  if (!scene) return null;
+  const file = (look?: string) => `/guide-pictures/${id}.svg${look ? `?${look}#${look}` : ''}`;
+  const picture = (appearance: 'light' | 'dark', moving: string, still: string) => <picture className={`guide-scene guide-scene--${appearance}`}>
+    <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+    <img src={moving} alt={label ?? ''} width={WIDTH} height={HEIGHT} style={{ background: `var(--${scene.tone}-soft)` }} loading={label ? undefined : 'lazy'} decoding="async" />
+  </picture>;
+  return <>
+    {picture('light', file(), file('still'))}
+    {picture('dark', file('dark'), file('dark-still'))}
+  </>;
 }

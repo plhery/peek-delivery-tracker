@@ -13,7 +13,7 @@ import { GuideFrame } from './GuideFrame';
 import { GuideIndex } from './GuideIndex';
 import { GuidePage } from './GuidePage';
 import { parseGuide } from './markdown';
-import { GUIDE_SCENES, GuideScene } from './scenes';
+import { GUIDE_SCENES, GuideDrawing, GuideScene } from './scenes';
 
 const analytics = vi.hoisted(() => ({ trackScreen: vi.fn(), startAnalytics: vi.fn(async () => undefined) }));
 vi.mock('../lib/analytics', () => analytics);
@@ -43,7 +43,8 @@ describe('a guide’s page', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Held at customs' })).toBeVisible();
     expect(screen.getByText('Updated 9 November 2026')).toHaveAttribute('datetime', '2026-11-09');
     expect(screen.getByText(/1 min read/)).toBeVisible();
-    expect(screen.getByRole('img', { name: 'Pip waits at a barrier.' })).toBeVisible();
+    // Once in the light tones and once in the dark ones: the style sheet shows one of them.
+    expect(screen.getAllByRole('img', { name: 'Pip waits at a barrier.' }).map((picture) => picture.getAttribute('src'))).toEqual(['/guide-pictures/customs.svg', '/guide-pictures/customs.svg?dark#dark']);
     expect(screen.getByRole('link', { name: 'Guides' })).toHaveAttribute('href', '/guides');
     expect(document.querySelector('.guide-lead')).toHaveTextContent(/^The lead, with a link/);
     // Another guide in the guide's language, the tracker, and a page elsewhere in a new tab.
@@ -150,7 +151,12 @@ describe('the guides’ own page', () => {
     expect(within(cards[0]).getByText('Held at customs')).toBeVisible();
     expect(within(cards[0]).getByText('About customs.')).toBeVisible();
     // The picture decorates a link that already says where it leads.
-    expect(cards[0].querySelector('svg.guide-scene')).toHaveAttribute('aria-hidden', 'true');
+    const pictures = [...cards[0].querySelectorAll('.guide-scene img')];
+    expect(pictures).toHaveLength(2);
+    for (const picture of pictures) {
+      expect(picture).toHaveAttribute('alt', '');
+      expect(picture).toHaveAttribute('loading', 'lazy');
+    }
   });
 });
 
@@ -209,9 +215,7 @@ describe('what stands around a guides page', () => {
 
 describe('the guides’ pictures', () => {
   it.each(GUIDE_SCENES)('draws %s with Pip in it, and no words of any language', (id) => {
-    const markup = renderToStaticMarkup(<GuideScene id={id} label="What the picture shows" />);
-    expect(markup).toContain('role="img"');
-    expect(markup).toContain('aria-label="What the picture shows"');
+    const markup = renderToStaticMarkup(<GuideDrawing id={id} />);
     // Pip's kraft, and nothing written but digits and the letters of a tracking number.
     expect(markup).toContain('--pip-front-left:#DDBD96');
     expect(markup).toContain('stop-color="#DDBC95"');
@@ -219,7 +223,15 @@ describe('the guides’ pictures', () => {
     for (const word of words) expect(word).toMatch(/^[A-Z0-9]+$/);
   });
 
-  it('draws nothing for a guide without a picture', () => {
+  it('shows a drawing as its file, never in the page itself, and still for a reader who asked for less motion', () => {
+    const { container } = render(<GuideScene id="customs" label="What the picture shows" />);
+    expect(container.querySelector('svg')).toBeNull();
+    expect([...container.querySelectorAll('source')].map((source) => [source.media, source.getAttribute('srcset')])).toEqual([
+      ['(prefers-reduced-motion: reduce)', '/guide-pictures/customs.svg?still#still'], ['(prefers-reduced-motion: reduce)', '/guide-pictures/customs.svg?dark-still#dark-still'],
+    ]);
+  });
+
+  it('shows nothing for a guide without a picture', () => {
     expect(renderToStaticMarkup(<GuideScene id="no-such-guide" />)).toBe('');
   });
 });

@@ -67,7 +67,10 @@ test('the landing’s foot lists the guides out of sight, opens the list in plac
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   expect(path(page)).toBe(listed[0]);
   await expect(page).toHaveTitle(`${title} — Peek`);
-  await expect(page.locator('.guide__picture > svg')).toBeVisible();
+  // Its picture, in the page's appearance alone.
+  const picture = page.locator('.guide__picture img:visible');
+  await expect(picture).toHaveCount(1);
+  expect(await picture.evaluate(async (image: HTMLImageElement) => { await image.decode(); return image.naturalWidth; })).toBeGreaterThan(0);
   expect(await overflowing(page)).toEqual([]);
 
   // The guide leads back to the tracker.

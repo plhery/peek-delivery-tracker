@@ -49,6 +49,7 @@
     "support": "node scripts/generate-privacy.mjs support",
     "accessibility": "node scripts/generate-privacy.mjs accessibility",
     "guides": "node scripts/generate-guides.mjs && node scripts/generate-landing-carriers.mjs",
+    "guide-drawings": "node scripts/generate-guide-drawings.mjs",
     "widget-template": "node scripts/generate-widget-template.mjs",
     "ios:resources": "node scripts/generate-ios-resources.mjs",
     "parse:golden": "node scripts/parse-golden.mjs",

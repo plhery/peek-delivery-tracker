@@ -12,9 +12,16 @@ a.guide__crumb:hover { color: var(--ink); }
 .guide__meta { margin: 16px 0 0; color: var(--ink-soft); font-size: 13px; }
 .guide__picture { max-width: 760px; margin: 30px 0 0; border-radius: 28px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow); }
 
-/* A picture is one drawing at any width. The app's rule for icons in links must not reach it. */
-.guide-scene, .guide-scene svg { stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
-.guide-scene { display: block; width: 100%; height: auto; }
+/* A picture is one drawing at any width, there once in the light tones and once in the dark ones: the appearance shows
+   its own. A lazy picture that is not shown is not fetched. */
+.guide-scene { display: block; }
+.guide-scene img { display: block; width: 100%; height: auto; }
+.guide-scene--dark, :root[data-appearance="dark"] .guide-scene--light { display: none; }
+:root[data-appearance="dark"] .guide-scene--dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="system"] .guide-scene--light { display: none; }
+  :root[data-appearance="system"] .guide-scene--dark { display: block; }
+}
 
 .guide__columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 56px; margin-top: 28px; }
 .guide-contents { align-self: start; margin-bottom: 30px; padding: 18px 20px; border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); font-size: 14px; }

@@ -113,13 +113,14 @@ const settled = (outcome: KeepOutcome['outcome']) => outcome === 'kept' || outco
 
 /**
  * Keeps one parcel link in the signed-in account. The device's name becomes
- * the parcel's label, and the device's copy goes once the account has the parcel.
+ * the parcel's label, its shop goes along, and the device's copy goes once the
+ * account has the parcel.
  */
 export async function keepParcelLink(id: string, auth: ApiAuth, signal?: AbortSignal): Promise<KeepOutcome> {
   const recent = recentFor(id);
   const [result] = await claimParcelLinks([{
     id, key: recent?.key, label: recent?.name, note: recent?.note, muted: linkNote(id).muted || undefined,
-    archived: recent?.archivedAt ? true : undefined,
+    archived: recent?.archivedAt ? true : undefined, shop: recent?.shop,
   }], auth, signal);
   const outcome: KeepOutcome = {
     id,

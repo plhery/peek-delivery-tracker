@@ -18,7 +18,7 @@ import {
 } from './pending';
 import * as keptNotes from './keptNotes';
 import { noteLink } from './deviceNotes';
-import { archiveRecent, forgetAllRecents, markRecentDelivered, noteParcel, recentFor, rememberParcel, renameParcel } from './recents';
+import { archiveRecent, forgetAllRecents, markRecentDelivered, noteParcel, recentFor, rememberParcel, renameParcel, shopParcel } from './recents';
 
 const mocks = vi.hoisted(() => ({
   claim: vi.fn(),
@@ -141,6 +141,15 @@ describe('keeping after sign-in', () => {
     expect(mocks.claim).toHaveBeenCalledWith([{ id: LINK_ID, key: OWNER_KEY, label: null, note: 'Door code 4812' }], auth, undefined);
     expect(handed).toHaveBeenCalledWith(LINK_ID, 'p1', auth);
     expect(recentFor(LINK_ID)).toBeNull();
+  });
+
+  it('sends the shop the device knows with the claim', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    shopParcel(LINK_ID, 'Lamp Shop');
+    rememberPendingKeep(LINK_ID);
+    mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }]);
+    await keepPendingParcel(auth);
+    expect(mocks.claim).toHaveBeenCalledWith([{ id: LINK_ID, key: OWNER_KEY, label: null, shop: 'Lamp Shop' }], auth, undefined);
   });
 
   it('asks the account to keep quiet and archived, in the claim itself, a parcel that was so on this device', async () => {

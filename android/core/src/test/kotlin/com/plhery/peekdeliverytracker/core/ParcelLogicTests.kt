@@ -851,6 +851,27 @@ class ParcelLogicTests {
         assertTrue(CarrierCatalog.gs1CheckDigitHolds("92830571946203817465"))
         assertFalse(CarrierCatalog.gs1CheckDigitHolds("92830571946203817468"))
         assertTrue(localizer.text("link.notTracking.orderReference").contains("shop’s order number"))
+        // Shapes only a parcel's own note reads (src/peek/lookup/reading.test.ts has the same numbers): AliExpress's 82
+        // without Canada Post's check digit, TikTok Shop's in Brazil, Pinduoduo's date and 15 digits, IKEA and its order
+        // number, and the 19 digits of Taobao or Douyin, which name no shop.
+        assertEquals(NonTrackingShape.Order(shop = "aliexpress"), CarrierCatalog.nonTrackingShape("8214567890123456"))
+        assertNull(CarrierCatalog.nonTrackingShape("8214567890123457"))
+        assertEquals(NonTrackingShape.Order(shop = "tiktok"), CarrierCatalog.nonTrackingShape("586075287702374196"))
+        assertNull(CarrierCatalog.nonTrackingShape("596075287702374196"))
+        assertEquals(NonTrackingShape.Order(shop = "pinduoduo"), CarrierCatalog.nonTrackingShape("200425485232476830887"))
+        assertNull(CarrierCatalog.nonTrackingShape("201325485232476830887"))
+        assertNull(CarrierCatalog.nonTrackingShape("200425485232000830887"))
+        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.nonTrackingShape("IKEA1592863459"))
+        assertEquals(NonTrackingShape.Order(shop = "ikea"), CarrierCatalog.nonTrackingShape("IKEA15928634590010"))
+        assertNull(CarrierCatalog.nonTrackingShape("IKEA159286345900"))
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("5113812345678906727"))
+        assertEquals(NonTrackingShape.OrderReference, CarrierCatalog.nonTrackingShape("6949590647158888888"))
+        assertNull(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        for ((shop, name) in listOf("ikea" to "IKEA", "pinduoduo" to "Pinduoduo")) {
+            assertEquals(
+                localizer.text("link.notTracking.order", mapOf("shop" to name)), NonTrackingShape.orderNote(shop, localizer, AppLanguage.En),
+            )
+        }
         assertEquals(NonTrackingShape.Short, CarrierCatalog.nonTrackingShape("10293"))
         assertNull(CarrierCatalog.nonTrackingShape("99945719832294617"))
         assertNull(CarrierCatalog.nonTrackingShape("12345678"))

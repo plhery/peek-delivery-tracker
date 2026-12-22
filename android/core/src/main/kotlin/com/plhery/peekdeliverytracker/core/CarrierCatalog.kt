@@ -1602,6 +1602,7 @@ class CarrierCatalog private constructor(
         val storedOrders: List<StoredOrder>,
         val sheinPackage: Pattern? = null,
         val orderReference: OrderReference? = null,
+        val unansweredOrders: List<UnansweredOrder> = emptyList(),
         val numberWords: String,
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
@@ -1621,6 +1622,10 @@ class CarrierCatalog private constructor(
         /** A shop's order reference: `pattern`, unless its last digit is the check digit `unlessCheckDigit` names. */
         @Serializable
         class OrderReference(val pattern: String, val unlessCheckDigit: String? = null)
+
+        /** A shop's order number, or one no shop is named for, that only a parcel's own note tells. */
+        @Serializable
+        class UnansweredOrder(val shop: String? = null, val pattern: String, val unlessCheckDigit: String? = null)
 
         @Serializable
         class Shape(val source: String, val flags: String)
@@ -2251,6 +2256,15 @@ class CarrierCatalog private constructor(
             return matches(normalized, rule.pattern) && !(rule.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized))
         }
 
+        /** The order number or reference `unansweredOrders` in `shared/reading.json` finds in a normalized number no
+         * carrier answered for (`unansweredShape` in src/peek/lookup/reading.ts). */
+        private fun unansweredOrder(normalized: String): NonTrackingShape? {
+            val rule = readingRules?.unansweredOrders?.firstOrNull {
+                matches(normalized, it.pattern) && !(it.unlessCheckDigit == "gs1" && gs1CheckDigitHolds(normalized))
+            } ?: return null
+            return rule.shop?.let(NonTrackingShape::Order) ?: NonTrackingShape.OrderReference
+        }
+
         /** Whether the last of `digits` is the GS1 check digit of the others: from the right, weights 3, 1, 3, 1…, and
          * (10 − sum mod 10) mod 10. */
         internal fun gs1CheckDigitHolds(digits: String): Boolean {
@@ -2538,6 +2552,7 @@ class CarrierCatalog private constructor(
             if (shop != null) return NonTrackingShape.Order(shop)
             if (sheinPackagePattern?.let { matches(normalized, it) } == true) return NonTrackingShape.SheinPackage
             if (isOrderReference(normalized)) return NonTrackingShape.OrderReference
+            unansweredOrder(normalized)?.let { return it }
             if (isContainerNumber(normalized)) return NonTrackingShape.Container
             catalog.mistypedNumber(normalized)?.let { return it }
             return if (normalized.characterCount < 8) NonTrackingShape.Short else null

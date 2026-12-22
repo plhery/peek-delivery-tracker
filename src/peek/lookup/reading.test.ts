@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   carrierNumberInText, checkDigitTrouble, codeFollowsOtherLabel, isContainerNumber, labelledCodesInText, labelledNumbersInText, looksLikeNumber,
-  nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName,
+  nonTrackingNote, nonTrackingShape, numbersInText, readText, shopName, unansweredShape,
 } from './reading';
 import type { Translate } from '../../lib/messages';
-import { isPickupCode, normalizeTrackingNumber } from '../../lib/carriers';
+import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../../lib/carriers';
 import rules from '../../../shared/reading.json';
 
 // Every number here is fictional.
@@ -382,6 +382,67 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingShape(number)).toEqual(shape);
   });
 
+  it.each([
+    // Synthetic numbers of the shapes only a parcel's own note reads, but for the public ones shared/reading.json cites.
+    // AliExpress's 82: with the GS1 check digit Canada Post's numbers hold, or a digit fewer or more, it isn't one.
+    ['8214567890123456', { kind: 'order', shop: 'aliexpress' }],
+    ['8214567890123457', null],
+    ['821456789012345', null],
+    ['82145678901234567', null],
+    // TikTok Shop's in Brazil.
+    ['586075287702374196', { kind: 'order', shop: 'tiktok' }],
+    ['596075287702374196', null],
+    ['58607528770237419', null],
+    // Pinduoduo's: a date and 15 digits. A month or a day no calendar has isn't one, nor is Australia Post's 000.
+    ['200425485232476830887', { kind: 'order', shop: 'pinduoduo' }],
+    ['201325485232476830887', null],
+    ['200432485232476830887', null],
+    ['200425485232000830887', null],
+    ['20042548523247683088', null],
+    // IKEA and its order number, alone or with four digits more.
+    ['IKEA1592863459', { kind: 'order', shop: 'ikea' }],
+    ['IKEA15928634590010', { kind: 'order', shop: 'ikea' }],
+    ['IKEA159286345900', null],
+    ['IKEA0592863459', null],
+    ['1592863459', null],
+    // Taobao's or Douyin's 19 digits name no shop; OCA's four zeros after the fifth digit leave a number alone.
+    ['5113812345678906727', { kind: 'orderReference' }],
+    ['6949590647158888888', { kind: 'orderReference' }],
+    ['6949500007158888888', null],
+    ['5213812345678906727', null],
+    ['511381234567890672', null],
+  ])('reads %s as an order number only on the parcel no carrier answered for', (number, shape) => {
+    expect(unansweredShape(number)).toEqual(shape);
+    // A text's reader takes it for a number to look up all the same.
+    expect(nonTrackingShape(number)).toBeNull();
+  });
+
+  it('gives an order number’s note to no number a carrier’s own rule or check digit claims', () => {
+    // Made-up digits, the same on every run.
+    let seed = 7;
+    const digits = (length: number) => Array.from({ length }, () => (seed = (seed * 48271) % 2147483647) % 10).join('');
+    const starts = [['82', 14], ['58', 16], ['261', 18], ['IKEA1', 9], ['IKEA1', 13], ['51', 17], ['69', 17]] as const;
+    let noted = 0;
+    for (const [start, length] of starts) {
+      for (let count = 0; count < 400; count += 1) {
+        const number = start + digits(length);
+        if (!['order', 'orderReference'].includes(unansweredShape(number)?.kind ?? '')) continue;
+        noted += 1;
+        const { confidence, candidates } = detectCarrierMatch(number);
+        expect(confidence, number).not.toBe('high');
+        expect(candidates.filter((carrier) => ['australia-post', 'canada-post', 'oca'].includes(carrier)), number).toEqual([]);
+      }
+    }
+    expect(noted).toBeGreaterThan(2000);
+  });
+
+  it('keeps what a text reads as an order number, too', () => {
+    expect(unansweredShape('576123456789012345')).toEqual({ kind: 'order', shop: 'tiktok' });
+    expect(unansweredShape('92830571946203817468')).toEqual({ kind: 'orderReference' });
+    expect(unansweredShape('10293')).toEqual({ kind: 'short' });
+    expect(unansweredShape('1Z999AA10123456784')).toBeNull();
+  });
+
   it('says where the tracking number is for each shape', () => {
     const t = ((key: string, values?: Record<string, string>) => `${key}${values?.shop ? `:${values.shop}` : ''}`) as Translate;
     expect(nonTrackingNote({ kind: 'order', shop: 'aliexpress' }, t)).toBe('link.notTracking.order:AliExpress');
@@ -393,6 +454,8 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingNote({ kind: 'order', shop: 'tiktok' }, t)).toBe('link.notTracking.tiktok');
     expect(shopName('tiktok', 'de')).toBe('TikTok Shop');
     expect(nonTrackingNote({ kind: 'order', shop: 'douglas' }, t)).toBe('link.notTracking.order:Douglas');
+    expect(nonTrackingNote({ kind: 'order', shop: 'pinduoduo' }, t)).toBe('link.notTracking.order:Pinduoduo');
+    expect(nonTrackingNote({ kind: 'order', shop: 'ikea' }, t)).toBe('link.notTracking.order:IKEA');
     expect(nonTrackingNote({ kind: 'order', shop: 'amazon' }, t, 'pt-br')).toBe('link.notTracking.order:Amazon');
     expect(nonTrackingNote({ kind: 'sheinPackage' }, t)).toBe('link.notTracking.sheinPackage');
     expect(nonTrackingNote({ kind: 'orderReference' }, t)).toBe('link.notTracking.orderReference');

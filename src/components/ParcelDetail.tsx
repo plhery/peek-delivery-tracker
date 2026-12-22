@@ -96,7 +96,7 @@ import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import type { ApiAuth } from '../lib/apiClient';
 import type { GivenPostcode } from '../lib/postcodeMemory';
 import { createAccountFeedback, createAccountShare, demoAccountShare } from '../peek/links';
-import { nonTrackingNote, nonTrackingShape } from '../peek/lookup/reading';
+import { nonTrackingNote, unansweredShape } from '../peek/lookup/reading';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from '../peek/parcel/Feedback';
 import { carrierHelp, NoteCard, quietNote } from '../peek/parcel/Details';
 import { markable } from '../lib/markedDelivery';
@@ -273,7 +273,7 @@ export function ParcelDetail({
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
   // "Tracking added" event every saved parcel starts with is no answer.
   const shape = !inputPrompt && !likely && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
-    && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+    && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
   // A shop's order number's note, a Shein package number's and an order reference's are counted once as they show for
   // the parcel, by shop, never with the number.
   const hint = shape?.kind === 'sheinPackage' ? 'parcel-shein-package-hint'

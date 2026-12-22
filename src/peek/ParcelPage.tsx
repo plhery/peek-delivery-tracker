@@ -80,7 +80,7 @@ import { announceKeepOutcome, onKeepOutcome, usePendingKeep, type KeepOutcome } 
 import { archiveRecent, markRecentDelivered, recentFor, renameParcel } from './recents';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles } from './noteFiles';
 import { GuestNote } from './parcel/GuestNote';
-import { nonTrackingNote, nonTrackingShape } from './lookup/reading';
+import { nonTrackingNote, unansweredShape } from './lookup/reading';
 import { closeParcelLink, forgetParcelLinkOpener, leaveParcelLink, openLanding, parcelLinkOpener, parcelLinkURL, PIP_TRANSITION_NAME } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { usePeekSession } from './session';
@@ -335,7 +335,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // Or a number that looks like a shop's order number or a shipping container's, or is shorter than tracking numbers
   // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
   const shape = !carrierKnown && !placeholder && !present && !likely && parcel.trackingNumber
-    ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+    ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
   // The owner may take the number to another carrier: from the ••• menu at any time, and with a button of its own when
   // the page says to, as for a number its carrier refuses, still doesn't know after two days or doesn't show.
   const canChooseCarrier = owner && !sample && !frozen && !present && !!parcel.trackingNumber;

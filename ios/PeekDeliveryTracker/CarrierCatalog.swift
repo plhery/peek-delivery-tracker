@@ -285,7 +285,7 @@ enum NonTrackingShape: Equatable, Sendable {
         case missing, extra
     }
 
-    /// The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee, temu or tiktok.
+    /// The shop by its id in `shared/reading.json`, such as amazon.
     case order(shop: String)
     /// Shein's package number: the carrier's tracking number is on the order in Shein's app.
     case sheinPackage
@@ -311,7 +311,7 @@ enum NonTrackingShape: Equatable, Sendable {
     /// The shop by the name the app writes.
     static let shopNames = [
         "amazon": "Amazon", "aliexpress": "AliExpress", "mercadolibre": "Mercado Libre", "shein": "Shein", "shopee": "Shopee",
-        "temu": "Temu", "tiktok": "TikTok Shop", "douglas": "Douglas",
+        "temu": "Temu", "tiktok": "TikTok Shop", "douglas": "Douglas", "pinduoduo": "Pinduoduo", "ikea": "IKEA",
     ]
 
     /// The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil.
@@ -2622,6 +2622,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let pattern: String
             let unlessCheckDigit: String?
         }
+        /// A shop's order number, or one no shop is named for, that only a parcel's own note tells.
+        struct UnansweredOrder: Decodable {
+            let shop: String?
+            let pattern: String
+            let unlessCheckDigit: String?
+        }
         struct Shape: Decodable {
             let source: String
             let flags: String
@@ -2634,6 +2640,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let storedOrders: [StoredOrder]
         let sheinPackage: Pattern?
         let orderReference: CheckedPattern?
+        let unansweredOrders: [UnansweredOrder]?
         let numberWords: String
         let lookalikes: Lookalikes
         let candidates: [Shape]
@@ -2682,6 +2689,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func isOrderReference(_ normalized: String) -> Bool {
         guard let orderReference, matches(normalized, pattern: orderReference.pattern) else { return false }
         return !(orderReference.unlessCheckDigit.flatMap { checksumPasses($0, normalized) } ?? false)
+    }
+
+    /// The order number or reference `unansweredOrders` in `shared/reading.json` finds in a normalized number no carrier
+    /// answered for (`unansweredShape` in src/peek/lookup/reading.ts).
+    private static func unansweredOrder(_ normalized: String) -> NonTrackingShape? {
+        readingRules?.unansweredOrders?.first { rule in
+            matches(normalized, pattern: rule.pattern)
+                && !(rule.unlessCheckDigit.flatMap { checksumPasses($0, normalized) } ?? false)
+        }.map { rule in rule.shop.map { .order(shop: $0) } ?? .orderReference }
     }
 
     /// The shapes of a number in a text, as the shared engine tries them (`TRACKING_CANDIDATE_PATTERNS`).
@@ -2983,6 +2999,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if let pattern = sheinPackagePattern, matches(normalized, pattern: pattern) { return .sheinPackage }
         if isOrderReference(normalized) { return .orderReference }
+        if let order = unansweredOrder(normalized) { return order }
         if isContainerNumber(normalized) { return .container }
         if let mistyped = catalog.mistypedNumber(normalized) {
             return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal,

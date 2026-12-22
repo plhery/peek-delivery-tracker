@@ -216,13 +216,21 @@ function gs1CheckDigitHolds(digits: string): boolean {
 const isOrderReference = (normalized: string) => ORDER_REFERENCE.test(normalized)
   && !(rules.orderReference.unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized));
 
+/**
+ * Order numbers only a parcel's own note tells from tracking numbers, once no carrier answered for one. A text's reader
+ * doesn't leave them out (`nonTrackingShape`): one an email or an assistant gives as a tracking number is looked up.
+ */
+const UNANSWERED_ORDERS = rules.unansweredOrders.map(({ shop, pattern, unlessCheckDigit }) => ({
+  shop: shop as StoredOrderShop | null, pattern: new RegExp(pattern), unlessCheckDigit,
+}));
+
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
-export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok' | 'douglas';
+export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok' | 'douglas' | 'pinduoduo' | 'ikea';
 
 /** Shops by the name a page writes. */
 export const SHOP_NAMES: Record<StoredOrderShop, string> = {
   amazon: 'Amazon', aliexpress: 'AliExpress', mercadolibre: 'Mercado Libre', shein: 'Shein', shopee: 'Shopee', temu: 'Temu',
-  tiktok: 'TikTok Shop', douglas: 'Douglas',
+  tiktok: 'TikTok Shop', douglas: 'Douglas', pinduoduo: 'Pinduoduo', ikea: 'IKEA',
 };
 
 /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */
@@ -387,6 +395,17 @@ export function nonTrackingShape(normalized: string): NonTrackingShape | null {
   if (isOrderReference(normalized)) return { kind: 'orderReference' };
   if (isContainerNumber(normalized)) return { kind: 'container' };
   return mistypedNumber(normalized) ?? (normalized.length < SHORTEST_TRACKING_NUMBER ? { kind: 'short' } : null);
+}
+
+/**
+ * What a parcel's own note says of a number no carrier answered for: `nonTrackingShape`'s, or a shop's order number by
+ * a shape that keeps no text's number from being looked up (`unansweredOrders`).
+ */
+export function unansweredShape(normalized: string): NonTrackingShape | null {
+  const order = UNANSWERED_ORDERS.find(({ pattern, unlessCheckDigit }) => pattern.test(normalized)
+    && !(unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized)));
+  if (order) return order.shop ? { kind: 'order', shop: order.shop } : { kind: 'orderReference' };
+  return nonTrackingShape(normalized);
 }
 
 /** What a parcel says about its number's shape, where it would say that no carrier knows the number yet. */

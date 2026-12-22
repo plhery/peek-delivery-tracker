@@ -62,6 +62,34 @@
     "pattern": "^92[0-9]{18}$",
     "unlessCheckDigit": "gs1"
   },
+  "unansweredOrders": [
+    {
+      "shop": "aliexpress",
+      "shape": "16 digits that start 82, the counter after storedOrders' 80 and 81, as an order kept under AliExpress and readers' unanswered lookups show it. One whose last digit is the GS1 check digit of the others, as Canada Post's 16 digits are, is left alone.",
+      "pattern": "^82[0-9]{14}$",
+      "unlessCheckDigit": "gs1"
+    },
+    {
+      "shop": "tiktok",
+      "shape": "TikTok Shop's order ids in Brazil and Mexico: 18 digits that start 58, as a Brazilian seller's tool quotes one (github.com/dimarquesmachado-sys/Mover-Pedidos-Aguardando-x-Atendido/pull/456).",
+      "pattern": "^58[0-9]{16}$"
+    },
+    {
+      "shop": "pinduoduo",
+      "shape": "The order's date (YYMMDD) and 15 digits, as its orders are written (200425-485232476830887, www.dingdanxia.com/doc/146/86). Three zeros from the 13th digit are an Australia Post article number's.",
+      "pattern": "^2[0-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])(?![0-9]{6}000)[0-9]{15}$"
+    },
+    {
+      "shop": "ikea",
+      "shape": "IKEA and its order number, 10 digits of one rising counter that start 1 (IKEA/1592863459, web.archive.org/web/20260520073929/https://my.gw-world.com/trackntrace/-/search/IKEA/1592863459), often with 4 more.",
+      "pattern": "^IKEA1[0-9]{9}(?:[0-9]{4})?$"
+    },
+    {
+      "shop": null,
+      "shape": "19 digits that start 51, as Taobao's orders (tousu.sina.com.cn/complaint/view/17397453637), or 69, as Douyin's (developer.aliyun.com/article/1768033): no shop is named. OCA's have 0000 after the 5th digit.",
+      "pattern": "^(?:51|69)(?![0-9]{3}0000)[0-9]{17}$"
+    }
+  ],
   "numberWords": "track|parcel|shipment|sendung|paket|suivi|colis|tracciamento|spedizione|pacco|seguimiento|env[ií]o|paquete|seguimento|encomenda|rastre(?:io|amento)|pacote|śledzeni|przesyłk|paczk|трек|отслеж|посылк|отправлени|відстеж|посилк|відправленн|运单|快递|物流|包裹|跟踪|追踪",
   "lookalikes": {
     "digitForLetter": {

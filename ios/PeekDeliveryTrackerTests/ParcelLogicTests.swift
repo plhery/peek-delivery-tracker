@@ -963,6 +963,26 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(CarrierCatalog.nonTrackingShape("93830571946203817468"))
         XCTAssertEqual(localizer.text("link.notTracking.orderReference"),
                        "This looks like a shop’s order number, not a tracking number. The tracking number is in the shipping email or on the order page.")
+        // Shapes only a parcel's own note reads (src/peek/lookup/reading.test.ts has the same numbers): AliExpress's 82
+        // without Canada Post's check digit, TikTok Shop's in Brazil, Pinduoduo's date and 15 digits, IKEA and its order
+        // number, and the 19 digits of Taobao or Douyin, which name no shop.
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("8214567890123456"), .order(shop: "aliexpress"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("8214567890123457"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("586075287702374196"), .order(shop: "tiktok"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("596075287702374196"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("200425485232476830887"), .order(shop: "pinduoduo"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("201325485232476830887"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("200425485232000830887"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("IKEA1592863459"), .order(shop: "ikea"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("IKEA15928634590010"), .order(shop: "ikea"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("IKEA159286345900"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("5113812345678906727"), .orderReference)
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("6949590647158888888"), .orderReference)
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("6949500007158888888"))
+        XCTAssertEqual(NonTrackingShape.orderNote("ikea", localizer: localizer),
+                       localizer.text("link.notTracking.order", ["shop": "IKEA"]))
+        XCTAssertEqual(NonTrackingShape.orderNote("pinduoduo", localizer: localizer),
+                       localizer.text("link.notTracking.order", ["shop": "Pinduoduo"]))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("10293"), .short)
         XCTAssertNil(CarrierCatalog.nonTrackingShape("99945719832294617"))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("12345678"))

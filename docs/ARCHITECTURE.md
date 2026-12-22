@@ -1922,8 +1922,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   delivery date leave it out.
 - Estimates appear only while a parcel is on its way. They are hidden after delivery, a
   failed attempt, pickup readiness or a return, and whenever they are in the past. Out for
-  delivery already says the parcel comes today, so the apps, notifications and Live
-  Activities then show only the hours a carrier gives for today, never a day. A
+  delivery already says the parcel comes today, so the apps and notifications then show
+  only the hours a carrier gives for today, never a day. A
   notification reads an estimate in the timezone the account saved, or else, when the
   estimate states its UTC offset, on that offset, today included; or else in Zurich's.
 - A carrier's window of several days (`expected_delivery_from` to `expected_delivery`)

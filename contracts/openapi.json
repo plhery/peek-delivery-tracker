@@ -4688,6 +4688,10 @@
         {
           "pattern": "^CNSGS\\d{10}$",
           "confidence": "low"
+        },
+        {
+          "pattern": "^SPNDD\\d{8}$",
+          "confidence": "low"
         }
       ],
       "trackingUrlTemplate": "https://www.singpost.com/track-items?tracknumber={trackingNumber}",
@@ -6384,7 +6388,7 @@
       ],
       "detectionRules": [
         {
-          "pattern": "^(?:AMI|BAL|BGS|BSI|DEL|FLO|FMP|GLA|LUA|MY[ENS]|SDL|SHO|SPO|SRT|TEL)[CPR]\\d{10}$",
+          "pattern": "^(?:AMI|BAL|BGS|BSI|DEL|FLO|FMP|GLA|LUA|MY[ENS]|SDL|SHO|SPO|SR[ST]|TEL)[CPR]\\d{10}$",
           "confidence": "high"
         },
         {
@@ -12159,7 +12163,17 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^CEV\\d{7}$",
+          "confidence": "high"
+        },
+        {
+          "pattern": "^OV\\d{8}$",
+          "confidence": "low",
+          "preferred": true
+        }
+      ],
       "trackingSearchUrl": "https://www.cevalogistics.com/en/ceva-trak",
       "helpUrl": "https://www.cevalogistics.com/en/contact-us"
     },
@@ -15656,7 +15670,7 @@
       ],
       "detectionRules": [
         {
-          "pattern": "^SF\\d{9,12}[A-Z]{3}$",
+          "pattern": "^SF(?:\\d{9,12}[A-Z]{3}|\\d{10}[A-Z]{1,2})$",
           "confidence": "high"
         },
         {
@@ -33997,7 +34011,7 @@
         "mode": "automatic",
         "adapter": "jcex",
         "recognitionRank": 651,
-        "recognitionPattern": "^\\d{10}DH$"
+        "recognitionPattern": "^(?:JCY)?\\d{10}DH$"
       },
       "trackingUrlTemplate": "https://track.jcex.com/?nums={trackingNumber}",
       "linkRules": [
@@ -34015,6 +34029,10 @@
         {
           "pattern": "^JCZ\\d{10}(?:DH|IN)$",
           "confidence": "high"
+        },
+        {
+          "pattern": "^JCY\\d{10}DH$",
+          "confidence": "low"
         },
         {
           "pattern": "^JC(?:E[A-Z]{2}|B)\\d{10}YQ$",
@@ -43459,10 +43477,16 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "shunbang-express"
+        "adapter": "shunbang-express",
+        "recognitionRank": 582
       },
       "linkRules": [],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^SBEAA\\d{10}YQ$",
+          "confidence": "low"
+        }
+      ],
       "trackingSearchUrl": "https://www.shunbang.vip/"
     },
     "syd": {
@@ -49686,7 +49710,7 @@
       "detectionRules": [
         {
           "pattern": "^BEST\\d{14}$",
-          "confidence": "low"
+          "confidence": "high"
         }
       ],
       "trackingSearchUrl": "https://www.bestfulfillpacket.com/track"
@@ -54116,7 +54140,12 @@
           "query": "^(?=(?:.*&)?tid=137(?:&|$))(?:.*&)?key=([^&]+)(?=&|$)"
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^RF1\\d{11}$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "https://www.runforint.com/index.php?m=home&c=Lists&a=index&tid=137",
       "helpUrl": "https://www.runforint.com/index.php?m=home&c=Lists&a=index&tid=107"
     },
@@ -54835,7 +54864,7 @@
       "detectionRules": [
         {
           "pattern": "^DPE\\d{11}$",
-          "confidence": "low"
+          "confidence": "high"
         }
       ],
       "trackingSearchUrl": "https://client.duopudaexpress.com/track_query.aspx",
@@ -57708,6 +57737,14 @@
         },
         {
           "pattern": "^FXLP\\d{10}DH$",
+          "confidence": "high"
+        },
+        {
+          "pattern": "^STK\\d{10}EX$",
+          "confidence": "high"
+        },
+        {
+          "pattern": "^STKQ\\d{10}DH$",
           "confidence": "high"
         }
       ],
@@ -66980,6 +67017,10 @@
         {
           "pattern": "^SUY\\d{11}$",
           "confidence": "low"
+        },
+        {
+          "pattern": "^BEN\\d{8}BEN$",
+          "confidence": "high"
         }
       ],
       "trackingUrlTemplate": "http://119.29.253.160:8082/trackIndex.htm?documentCode={trackingNumber}",
@@ -68496,7 +68537,8 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "rm-logistics"
+        "adapter": "rm-logistics",
+        "recognitionRank": 581
       },
       "linkRules": [
         {
@@ -68509,7 +68551,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^FK\\d{13}TM$",
+          "confidence": "low"
+        }
+      ],
       "trackingUrlTemplate": "http://129.211.2.64:8082/trackIndex.htm?documentCode={trackingNumber}",
       "trackingSearchUrl": "http://129.211.2.64:8082/trackIndex.htm"
     },
@@ -68930,7 +68977,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^TM0\\d{12}$",
+          "confidence": "high"
+        }
+      ],
       "trackingUrlTemplate": "http://114.132.187.44:8082/trackIndex.htm?documentCode={trackingNumber}",
       "trackingSearchUrl": "http://114.132.187.44:8082/trackIndex.htm"
     },
@@ -69095,7 +69147,12 @@
         "adapter": "xingyou"
       },
       "linkRules": [],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^XY\\d{10}PQ$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "http://xygyl.rtb56.com/track_query.aspx"
     },
     "yitu": {
@@ -69134,7 +69191,7 @@
       "detectionRules": [
         {
           "pattern": "^Y\\d{12}T$",
-          "confidence": "low"
+          "confidence": "high"
         }
       ],
       "trackingUrlTemplate": "http://ytgyl.rtb56.com/track_query.aspx",
@@ -69169,7 +69226,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^YP\\d{10}KD$",
+          "confidence": "high"
+        }
+      ],
       "trackingUrlTemplate": "http://www.yuanpeng56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
       "trackingSearchUrl": "http://www.yuanpeng56.com:8082/trackIndex.htm"
     },
@@ -70189,7 +70251,12 @@
       },
       "trackingUrlTemplate": "https://oms.anserx.com/tracking?nos={trackingNumber}",
       "linkRules": [],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^DOR\\d{10}CN$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "https://oms.anserx.com/tracking"
     },
     "huiyu": {
@@ -72718,7 +72785,8 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "huayutong"
+        "adapter": "huayutong",
+        "recognitionRank": 591
       },
       "linkRules": [
         {
@@ -72731,7 +72799,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^JCY\\d{10}DH$",
+          "confidence": "low"
+        }
+      ],
       "trackingUrlTemplate": "http://szhyt.rtb56.com/track_query.aspx",
       "trackingSearchUrl": "http://szhyt.rtb56.com/track_query.aspx"
     },
@@ -73410,7 +73483,12 @@
         "adapter": "austway"
       },
       "linkRules": [],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^AXP\\d{7}$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "https://api.austway-cargo.cn/tracking.html"
     },
     "topest": {
@@ -81562,7 +81640,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^LXGYL\\d{10}CN$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "https://api.szlxgyl.com/index/tracknumber/track"
     },
     "make-fly": {
@@ -110995,7 +111078,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^SNX\\d{11}$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "http://www.szsnx.com:8082/trackIndex.htm"
     },
     "shoplazza-logistics": {

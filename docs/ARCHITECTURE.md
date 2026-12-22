@@ -1751,8 +1751,8 @@ number, which no carrier tracks.
   does (`return_state`), whatever the scan's stage. From the first such scan until the parcel is back (`returned`), is
   delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without
   an expected day, Peek AI, steps ahead, a pickup point or the town it was addressed to. The web and the apps say "Return in
-  progress" in place of the stage, keep the parcel among the active ones and quote that scan; notifications and the
-  assistants say it too, but a gift still wrapped does not. A carrier that never tells when the parcel is back is `returned` from the start
+  progress" in place of the stage, keep the parcel among the active ones and quote that scan on its card and its owner's
+  page; notifications and the assistants say it too, but a gift still wrapped does not. A carrier that never tells when the parcel is back is `returned` from the start
   ([`returnInProgress.ts`](../src/server/returnInProgress.ts)).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the

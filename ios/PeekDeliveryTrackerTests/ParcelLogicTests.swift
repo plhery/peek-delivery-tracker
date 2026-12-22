@@ -2868,6 +2868,18 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(short.returnStart)
         XCTAssertNil(localizer.parcelReturningSince(short, now: now))
 
+        // Only its label so far, by a carrier that writes its route ahead: it waits neither for its sender nor for the
+        // written delivery.
+        var label = makeParcel(id: id, events: [event(id, .registered, "2026-12-01T10:00:00Z")])
+        label.carrier = .gzyl
+        label.writtenAheadBy = .gzyl
+        label.writtenAheadEvents = [PlannedTrackingEvent(description: "Delivered", stage: .delivered, occurredAt: "2026-12-02T07:00:00Z")]
+        XCTAssertTrue(label.awaitingHandover(now: now))
+        XCTAssertTrue(label.writtenDelivery)
+        label.returnScan = label.trackingEvents[0].id
+        XCTAssertFalse(label.awaitingHandover(now: now))
+        XCTAssertFalse(label.writtenDelivery)
+
         // Back with its sender, or delivered after all, it says so.
         for (stage, status) in [(TrackingStage.returned, "Returned to sender"), (.delivered, "Delivered")] {
             var ended = back

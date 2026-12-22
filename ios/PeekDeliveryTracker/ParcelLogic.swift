@@ -589,8 +589,9 @@ extension Parcel {
     var hasMappedPlace: Bool { GeneratedTrack.without(trackingEvents).contains { $0.place != nil } }
 
     /// Whether the carrier has only ever announced the parcel, its first label at least a day ago: the sender made the
-    /// label and still has the parcel. The carrier has nothing more to say until they hand it over.
+    /// label and still has the parcel. The carrier has nothing more to say until they hand it over. None on its way back.
     func awaitingHandover(now: Date = Date()) -> Bool {
+        guard !returnInProgress else { return false }
         let carrierEvents = trackingEvents.filter { $0.stage != .pending }
         guard !carrierEvents.isEmpty, carrierEvents.allSatisfy({ $0.stage == .registered }),
               let first = carrierEvents.compactMap({ DateParser.date($0.occurredAt) }).min() else { return false }
@@ -609,10 +610,10 @@ extension Parcel {
     }
 
     /// Whether the carrier that writes the parcel's route ahead (`writtenAheadBy`) shows on its site a delivery it wrote
-    /// in advance whose time has come (`writtenAheadEvents`), while no scan says the parcel arrived or went back: the
+    /// in advance whose time has come (`writtenAheadEvents`), while no scan says the parcel arrived or goes back: the
     /// reader is told it is no real scan, and to ask the seller if nothing came, as for a scheduled delivery.
     var writtenDelivery: Bool {
-        writtenAheadBy != nil && currentStage != .delivered && currentStage != .returned
+        writtenAheadBy != nil && currentStage != .delivered && currentStage != .returned && !returnInProgress
             && (writtenAheadEvents ?? []).contains { $0.stage == .delivered }
     }
 

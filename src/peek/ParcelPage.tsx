@@ -359,7 +359,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     flagSaysWritten ? null : writtenStep ? writtenAheadPlanLine(parcel, writtenStep, t, languageTag) : writtenOnly ? writtenAheadLine(parcel, t) : null,
     // Once Peek stopped checking it on its own, the card's flag says so too.
     !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
-    writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
+    // On its way back, none of what a parcel on its way to its reader waits for.
+    returnInProgress(parcel) ? null
+      : writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))

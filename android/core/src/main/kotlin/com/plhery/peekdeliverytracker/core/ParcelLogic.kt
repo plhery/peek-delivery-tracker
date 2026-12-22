@@ -736,9 +736,10 @@ val Parcel.hasMappedPlace: Boolean get() = GeneratedTrack.without(trackingEvents
 
 /**
  * Whether the carrier has only ever announced the parcel, its first label at least a day ago: the sender made the
- * label and still has the parcel. The carrier has nothing more to say until they hand it over.
+ * label and still has the parcel. The carrier has nothing more to say until they hand it over. None on its way back.
  */
 fun Parcel.awaitingHandover(now: Instant = AppClock.now()): Boolean {
+    if (returnInProgress) return false
     val carrierEvents = trackingEvents.filter { it.stage != TrackingStage.Pending }
     if (carrierEvents.isEmpty() || !carrierEvents.all { it.stage == TrackingStage.Registered }) return false
     val first = carrierEvents.mapNotNull { DateParser.date(it.occurredAt) }.minOrNull() ?: return false
@@ -761,12 +762,12 @@ val Parcel.scheduledDelivery: Boolean
 
 /**
  * Whether the carrier that writes the parcel's route ahead (`writtenAheadBy`) shows on its site a delivery it wrote in
- * advance whose time has come (`writtenAheadEvents`), while no scan says the parcel arrived or went back: the reader is
+ * advance whose time has come (`writtenAheadEvents`), while no scan says the parcel arrived or goes back: the reader is
  * told it is no real scan, and to ask the seller if nothing came, as for a scheduled delivery.
  */
 val Parcel.writtenDelivery: Boolean
     get() = writtenAheadBy != null && currentStage != TrackingStage.Delivered && currentStage != TrackingStage.Returned &&
-        writtenAheadEvents.orEmpty().any { it.stage == TrackingStage.Delivered }
+        !returnInProgress && writtenAheadEvents.orEmpty().any { it.stage == TrackingStage.Delivered }
 
 /**
  * Whether the carrier writes the parcel's whole timeline in advance (`writtenAheadBy`) and nothing past the order's

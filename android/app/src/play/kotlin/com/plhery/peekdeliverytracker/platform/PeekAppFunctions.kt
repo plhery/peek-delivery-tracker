@@ -253,8 +253,9 @@ data class ParcelSummary(
     /** Its latest scan as the carrier words it. */
     val statusText: String?,
     /**
-     * Why it needs the user, if it does: sync_error, failed_attempt, customs_tax_id, customs_duties, customs_documents,
-     * ready_for_pickup, customs, exception, generated, stalled or not_announced.
+     * Why it needs the user, if it does: returning (on its way back to its sender), sync_error, failed_attempt,
+     * customs_tax_id, customs_duties, customs_documents, ready_for_pickup, customs, exception, generated, stalled or
+     * not_announced.
      */
     val needsAttention: String?,
     /** The day it is expected, as the carrier or Peek gives it (ISO 8601), if known. */

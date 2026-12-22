@@ -1428,6 +1428,18 @@ class ParcelLogicTests {
         assertNull(short.returnStart)
         assertNull(localizer.parcelReturningSince(short, now))
 
+        // Only its label so far, by a carrier that writes its route ahead: it waits neither for its sender nor for the
+        // written delivery.
+        val label = makeParcel(id, events = listOf(event(id, TrackingStage.Registered, "2026-12-01T10:00:00Z"))).copy(
+            carrier = CarrierId.Gzyl, writtenAheadBy = CarrierId.Gzyl,
+            writtenAheadEvents = listOf(PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-12-02T07:00:00Z")),
+        )
+        assertTrue(label.awaitingHandover(now))
+        assertTrue(label.writtenDelivery)
+        val labelBack = label.copy(returnScan = label.trackingEvents.first().id)
+        assertFalse(labelBack.awaitingHandover(now))
+        assertFalse(labelBack.writtenDelivery)
+
         // Back with its sender, or delivered after all, it says so.
         for ((stage, status) in listOf(TrackingStage.Returned to "Returned to sender", TrackingStage.Delivered to "Delivered")) {
             val ended = back.copy(trackingEvents = back.trackingEvents + event(id, stage, "2026-12-03T09:00:00Z"))

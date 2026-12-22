@@ -829,6 +829,17 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 
+  it('no longer waits for its sender to hand it over once its return is in progress', async () => {
+    const label = scan('registered', 40);
+    await shown(view([label]));
+    expect(within(card()).getByText('The sender hasn’t handed it to DHL yet.')).toBeVisible();
+    cleanup();
+
+    await shown(view([label], { returnScan: label.id }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Return in progress' })).toBeVisible();
+    expect(within(card()).queryByText('The sender hasn’t handed it to DHL yet.')).toBeNull();
+  });
+
   it('says a held return is still scanned on its way back, stays returned and keeps its alerts', async () => {
     await shown(view([...journey, scan('returned', 3), scan('in_transit', 1)], { returnHeld: true }));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();

@@ -1338,8 +1338,9 @@ export class TrackingRouter {
     const providerNamed = (carrier: string) => carrier !== declared && carrier === state.discovered_carrier
       && !(state.confirmed_carrier === carrier && state.confirmed_number === number);
     // The parcel's own carrier, asked on a refresh before the wait its last "not found" set is over: whoever refreshes
-    // often knows the parcel is on its way. Finding nothing again, it keeps that wait and its count, and the check is
-    // no new failure, so refreshes put no scheduled check off.
+    // often knows the parcel is on its way. When it finds nothing again, or answers nothing of the number (a bot check,
+    // a rate limit, a lost connection), it keeps that wait and its count, and the check is no new failure, so refreshes
+    // put no scheduled check off and bring none forward.
     let askedEarly: string | undefined;
     let nothingEarly = false;
     const fail = (provider: string, error: unknown, universalSource = false): Failure => {
@@ -1421,7 +1422,7 @@ export class TrackingRouter {
         ...(passing ? { passing: true as const } : {}),
         retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
           : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
-      if (provider === askedEarly && previous && (kind === 'not_found' || kind === 'no_history')) {
+      if (provider === askedEarly && previous && kind !== 'input_required' && kind !== 'invalid_input') {
         nothingEarly = true;
         failure.count = previous.count;
         failure.retry_at = iso(Math.max(now().getTime() + retryAfterMs, millis(previous.retry_at)));
@@ -1688,7 +1689,7 @@ export class TrackingRouter {
     const attempted = () => attemptedDirect.size - pacedDirect.size - probeContacts + attempts;
     const defer = (stale = !recent(), awaitsCarrier = false): never => {
       const contacts = attempted();
-      // A cooldown-only check supplies no new evidence of failure, nor does a carrier asked early that still knows nothing.
+      // A cooldown-only check supplies no new evidence of failure, nor does a carrier asked early that told nothing new.
       const missed = contacts - (nothingEarly ? 1 : 0) > 0;
       const first = missed && state.consecutive_failures === 0;
       if (missed) state.consecutive_failures = Math.min(20, state.consecutive_failures + 1);

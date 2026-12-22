@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { InvalidInputError, RateLimitedError } from 'universal-parcel-scraper';
+import { ChallengeError, InvalidInputError, RateLimitedError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { UpstreamHttpError } from 'universal-parcel-scraper/node';
 import { catalogRules, quietUntil, RoutingDeferred, routingState, TrackingRouter } from './trackingRouting';
@@ -554,12 +554,35 @@ describe('a refresh by hand of a parcel its carrier does not know yet', () => {
     expect(missedCheck.routing.consecutive_failures).toBe(4);
   });
 
-  it('records any other failure as usual', async () => {
+  it.each<[string, () => Error, string]>([
+    ['a rate limit', () => new UpstreamHttpError('La Poste', 429), 'rate_limited'],
+    ['a bot check', () => new ChallengeError('La Poste', 'challenged'), 'verification'],
+    ['a lost connection', () => new Error('reset'), 'transport'],
+  ])('leaves them as they were when it meets %s, which says nothing of the number', async (_, error, kind) => {
+    for (const streak of [4, 0]) {
+      const run = setup();
+      run.direct.mockRejectedValue(error());
+      const parcel = pending();
+      ((parcel.carrier_data as JsonObject).routing as JsonObject).consecutive_failures = streak;
+      const missedCheck = await missed(refresh(run), parcel);
+      expect(run.direct).toHaveBeenCalledTimes(1);
+      expect(kept(missedCheck)).toMatchObject({ count: 4, kind, retry_at: HELD });
+      expect(missedCheck.routing.consecutive_failures).toBe(streak);
+    }
+  });
+
+  it('waits longer when the carrier asks for it', async () => {
     const run = setup();
-    run.direct.mockRejectedValue(new UpstreamHttpError('La Poste', 429));
-    const limited = await missed(refresh(run), pending());
-    expect(kept(limited)).toMatchObject({ kind: 'rate_limited' });
-    expect(limited.routing.consecutive_failures).toBe(5);
+    run.direct.mockRejectedValue(new RateLimitedError('La Poste', 6 * HOUR, 'busy'));
+    expect(kept(await missed(refresh(run), pending()))).toMatchObject({ count: 4, retry_at: '2026-09-10T17:00:00.000Z' });
+  });
+
+  it('records what the carrier says of the number as usual', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(new InvalidInputError('La Poste', 'Invalid La Poste tracking number'));
+    const refused = await missed(refresh(run), pending());
+    expect(kept(refused)).toMatchObject({ count: 5, kind: 'invalid_input' });
+    expect(refused.routing.consecutive_failures).toBe(5);
   });
 
   it.each([

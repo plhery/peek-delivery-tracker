@@ -70,8 +70,17 @@ function describe(error: unknown): string {
 }
 
 async function recordedNames(client: Client): Promise<string[]> {
-  const table = await client.query<{ present: boolean }>("select to_regclass('public.applied_migrations') is not null as present");
-  if (!table.rows[0].present) return [];
+  const table = await client.query<{ present: boolean; started: boolean }>(
+    "select to_regclass('public.applied_migrations') is not null as present, to_regclass('public.packages') is not null as started");
+  if (!table.rows[0].present) {
+    // The first migration creates the parcels and a later one the records: between the two, nothing says what was applied.
+    if (table.rows[0].started) {
+      throw new Stop("The database has Peek's tables but no public.applied_migrations, which records the migrations applied, so"
+        + ' nothing was applied. If this is a first install that was cut short, start again from an empty database. If it holds'
+        + ' parcels, keep it: restore public.applied_migrations from the backup it came from.');
+    }
+    return [];
+  }
   return (await client.query<{ name: string }>('select name from public.applied_migrations')).rows.map((row) => row.name);
 }
 
@@ -213,11 +222,17 @@ export async function run(options: RunOptions): Promise<ExitCode> {
     return EXIT.failed;
   }
 
-  const client = new Client({
-    connectionString: options.databaseUrl,
-    application_name: 'peek-migrate',
-    connectionTimeoutMillis: options.connectTimeoutMs ?? 10_000,
-  });
+  let client: Client;
+  try {
+    client = new Client({
+      connectionString: options.databaseUrl,
+      application_name: 'peek-migrate',
+      connectionTimeoutMillis: options.connectTimeoutMs ?? 10_000,
+    });
+  } catch {
+    fail('MIGRATION_DATABASE_URL is not a URL: a password\'s /, ?, #, @ and % are written percent-encoded (%2F, %3F, %23, %40, %25).');
+    return EXIT.failed;
+  }
   // A connection lost between queries is reported by the query that follows.
   client.on('error', () => undefined);
   let current = '';

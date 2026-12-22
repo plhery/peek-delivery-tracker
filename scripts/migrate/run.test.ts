@@ -42,6 +42,20 @@ describe('migrate without a database', () => {
     }
   });
 
+  it('says so, without the URL, when MIGRATION_DATABASE_URL cannot be read', async () => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'migrate-'));
+    try {
+      writeFileSync(path.join(directory, '20990101000000_first.sql'), 'select 1;\n');
+      const databaseUrl = 'postgresql://migrator:s3cret/pass@127.0.0.1:1/postgres';
+      const { code, output } = await migrate({ databaseUrl, migrationsDir: directory });
+      expect(code).toBe(EXIT.failed);
+      expect(output).toMatch(/^! MIGRATION_DATABASE_URL is not a URL: .*percent-encoded/);
+      expect(output).not.toMatch(/s3cret|127\.0\.0\.1/);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   it('fails when the folder holds no migrations', async () => {
     const directory = mkdtempSync(path.join(tmpdir(), 'migrate-'));
     try {
@@ -104,6 +118,20 @@ ${record('20990101000000_records')}`);
     expect(output).toContain("Applied: 0 of this image's 4 migrations.");
     expect(output).toContain('Pending (4):\n  20990101000000_records\n  20990102000000_second\n  20990103000000_late  (after its server)\n');
     expect(await exists('public.applied_migrations')).toBe(false);
+  });
+
+  it('applies nothing to a database with parcels and no record of its migrations, and says what may have happened', async () => {
+    await peer.query('create table public.packages (id integer)');
+    try {
+      for (const mode of ['apply', 'after-server', 'status'] as const) {
+        const { code, output } = await migrate({ ...options(), mode });
+        expect(code).toBe(EXIT.failed);
+        expect(output).toMatch(/^! The database has Peek's tables but no public\.applied_migrations/);
+      }
+      expect(await exists('public.things')).toBe(false);
+    } finally {
+      await peer.query('drop table public.packages');
+    }
   });
 
   it('stops before the migration that follows its server, and applies it with --after-server', async () => {

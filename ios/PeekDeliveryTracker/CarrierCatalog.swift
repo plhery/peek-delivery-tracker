@@ -2185,15 +2185,17 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some
     /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
     /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped, and five letters,
-    /// ten digits and YO one with its Q typed as O; JD000030 and
+    /// ten digits, Y and another letter one with that letter typed for its Q, unless it opens with the code of a
+    /// forwarder whose waybills end in letters of their own (FEI, UTECP, WNB, YTTGJ, ZLX), which only an O is
+    /// read for; JD000030 and
     /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a zero after OMG
     /// before thirteen digits is the letter O of an OMGO waybill; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S, or with ATMS
     /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
     /// leading zeros;
-    /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits and YO
-    /// one whose YQ was read as YO; a letter O among a YWE
+    /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits, Y
+    /// and another letter one with that letter read for its Q; a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three
     /// zeros and a one is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1
     /// check digit holds; a
@@ -2239,7 +2241,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             withTemplate: ""
         )
         let read = pastedTwice(typed) ?? typed
-        let compact = matches(read, pattern: "^[A-Z]{5}[0-9O]{10}(QY|YO)$") ? String(read.dropLast(2)) + "YQ" : read
+        let compact = matches(read, pattern: "^([A-Z]{5}[0-9O]{10}(QY|YO)|(?!FEI|UTECP|WNB|YTTGJ|ZLX)[A-Z]{5}[0-9O]{10}Y[A-Z])$")
+            ? String(read.dropLast(2)) + "YQ" : read
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
         // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
@@ -2282,7 +2285,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
         if matches(compact, pattern: "^SWENC[0-9]{12}YQ$") { return "SWECN" + compact.dropFirst(5) }
-        if matches(compact, pattern: "^SWECN[0-9]{12}YO$") { return String(compact.prefix(17)) + "YQ" }
+        if matches(compact, pattern: "^SWECN[0-9]{12}Y[A-PR-Z]$") { return String(compact.prefix(17)) + "YQ" }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
             let digits = compact.dropFirst(3)
             if digits.contains("O") || digits.contains("J") {

@@ -1883,11 +1883,12 @@ class CarrierCatalog private constructor(
          * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
-         * and others) with its last two letters swapped, and five letters, ten digits and YO one with its Q typed as O; JD000030 and eighteen digits is a DHL licence plate typed
+         * and others) with its last two letters swapped, and five letters, ten digits, Y and another letter one with that letter typed for its Q, unless it opens with
+         * the code of a forwarder whose waybills end in letters of their own (FEI, UTECP, WNB, YTTGJ, ZLX), which only an O is read for; JD000030 and eighteen digits is a DHL licence plate typed
          * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
          * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS, its A or its S, or with ATMS for AMTS, gets it back; a letter O among a TopYou TYZR waybill's ten
-         * digits is a zero, and a letter O before eight digits its two leading zeros; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits and YO one whose YQ was read as YO; a letter O among a YWE waybill's
+         * digits is a zero, and a letter O before eight digits its two leading zeros; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits, Y and another letter one with that letter read for its Q; a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three zeros and a one
          * is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1 check digit holds; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
@@ -1909,7 +1910,7 @@ class CarrierCatalog private constructor(
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
             val read = pastedTwice(typed) ?: typed
-            val compact = if (matches(read, "^[A-Z]{5}[0-9O]{10}(QY|YO)$")) read.dropLast(2) + "YQ" else read
+            val compact = if (matches(read, "^([A-Z]{5}[0-9O]{10}(QY|YO)|(?!FEI|UTECP|WNB|YTTGJ|ZLX)[A-Z]{5}[0-9O]{10}Y[A-Z])$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
             // A label can print a number's last digit in brackets, as PIN AG's registered letters: "000000000000(0)".
@@ -1943,7 +1944,7 @@ class CarrierCatalog private constructor(
             }
             if (matches(compact, "^TYZR[A-Z]O[0-9]{8}YQ$")) return compact.substring(0, 5) + "00" + compact.substring(6)
             if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)
-            if (matches(compact, "^SWECN[0-9]{12}YO$")) return compact.substring(0, 17) + "YQ"
+            if (matches(compact, "^SWECN[0-9]{12}Y[A-PR-Z]$")) return compact.substring(0, 17) + "YQ"
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
                 return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
             }

@@ -182,7 +182,48 @@ begin
 end;
 $$;
 
--- So does a generic postal gap the filed carrier's outage left undecided; a check's start leaves an open case that
+-- A fixed case opens again once, when a later check ends with its shape unsettled.
+do $$
+declare
+  context jsonb := '{"configured_carrier":"synthetic-carrier", "reasons":[]}';
+  unsettled jsonb := '{"outcome":"updated", "source_carrier":"unknown", "support_gap_reason":"ambiguous_shape"}';
+  case_id uuid;
+begin
+  case_id := public.record_tracking_support_observation('REOPENTEST1234', context, unsettled,
+    '2026-12-18T10:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b1');
+  update public.tracking_support_cases set fix_status = 'fixed', fix_reference = 'synthetic-fix', fixed_at = '2026-12-18T12:00:00Z'
+  where id = case_id;
+  -- A check that ended before the fix, one an outage left undecided, one's start, another reason and the Add sheet.
+  perform public.record_tracking_support_observation('REOPENTEST1234', context, unsettled,
+    '2026-12-18T11:59:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b2');
+  perform public.record_tracking_support_observation('REOPENTEST1234', context, unsettled || '{"support_gap_undecided":true}',
+    '2026-12-18T13:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b3');
+  perform public.record_tracking_support_observation('REOPENTEST1234', context || '{"reasons":["unknown_shape"]}', '{}',
+    '2026-12-18T14:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b4');
+  perform public.record_tracking_support_observation('REOPENTEST1234', context,
+    unsettled || '{"support_gap_reason":"no_direct_adapter"}', '2026-12-18T15:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b5');
+  perform public.record_tracking_support_observation('REOPENTEST1234', '{"reasons":["ambiguous_shape","recognition_unknown"]}', '{}',
+    '2026-12-18T16:00:00Z', 'detection:reopen');
+  assert (select fix_status = 'fixed' and reopened_at is null from public.tracking_support_cases where id = case_id),
+    'Only a check that ends with the shape unsettled opens a fixed case again';
+  perform public.record_tracking_support_observation('REOPENTEST1234', context, unsettled,
+    '2026-12-18T17:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b6');
+  assert (select fix_status = 'open' and reopened_at = '2026-12-18T17:00:00Z'::timestamptz and 'ambiguous_shape' = any(reasons)
+    from public.tracking_support_cases where id = case_id), 'A later check with the shape unsettled opens the case again';
+  -- Closed a second time, it stays closed: the carrier answers one check in two.
+  update public.tracking_support_cases set fix_status = 'fixed', fixed_at = '2026-12-18T18:00:00Z' where id = case_id;
+  perform public.record_tracking_support_observation('REOPENTEST1234', context, unsettled,
+    '2026-12-18T19:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b7');
+  assert (select fix_status = 'fixed' from public.tracking_support_cases where id = case_id), 'A case opens again once';
+  -- Direct progress still verifies it.
+  perform public.record_tracking_support_observation('REOPENTEST1234', context,
+    '{"outcome":"updated", "source_carrier":"synthetic-carrier", "support_lookup_number":"REOPENTEST1234", "support_direct_progress":true}',
+    '2026-12-18T20:00:00Z', 'attempt:a7100000-0000-4000-8000-0000000000b8');
+  assert (select fix_status = 'verified' from public.tracking_support_cases where id = case_id);
+end;
+$$;
+
+-- A generic postal gap the filed carrier's outage left undecided opens no case either; a check's start leaves an open case that
 -- reason, and only a check's end that no longer reports it takes it off.
 do $$
 declare

@@ -355,8 +355,11 @@ A fix the replay cannot see is marked by hand: set `fix_status = 'fixed'`, `fixe
 to its deployment time and `fix_reference` to the commit or release. Either way, a later
 successful direct check with accepted, timestamped progress for that same number promotes
 it to `verified`. Provider answers, thin results, preserved older summaries and a
-different handoff number cannot verify a fix. Use `ignored` with a note for a case that
-needs no change; future sightings still accumulate.
+different handoff number cannot verify a fix. A `fixed` case opens again when a later check
+of its parcel leaves its shape unknown or ambiguous with no carrier's lookup failing: once
+(`reopened_at`), since a carrier that answers one check in two would otherwise open and
+close it with each version. The hourly review lists it in the window it opened again. Use
+`ignored` with a note for a case that needs no change; future sightings still accumulate.
 
 ## Reader feedback
 

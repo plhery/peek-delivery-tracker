@@ -5,6 +5,7 @@ begin;
 do $$
 declare
   unknown jsonb := '{"configured_carrier":"unknown","reasons":["unknown_shape"]}';
+  unsettled jsonb := '{"outcome":"updated","source_carrier":"unknown","support_gap_reason":"ambiguous_shape"}';
 begin
   -- The start of a number, then the whole number: the second case repeats the first, which saving the whole
   -- number closes. The repeat is then a case of its own.
@@ -43,6 +44,12 @@ begin
   from unnest(array['REVIEWTIMEOUT01', 'REVIEWSTILL0002']) as number;
   assert (select count(*) from public.tracking_support_cases where tracking_number in ('REVIEWTIMEOUT01', 'REVIEWSTILL0002')
     and configured_carrier = 'unknown' and direct_verified_carrier = 'yunda') = 2, 'setup: Yunda tracked both';
+  -- A case fixed days ago that a check of the window opened again.
+  perform public.record_tracking_support_observation('REVIEWAGAIN1234', '{"configured_carrier":"gls-germany","reasons":[]}',
+    unsettled, '2025-12-20T10:00:00Z', 'attempt:review-7');
+  update public.tracking_support_cases set fix_status = 'fixed', fixed_at = '2025-12-21T10:00:00Z' where tracking_number = 'REVIEWAGAIN1234';
+  perform public.record_tracking_support_observation('REVIEWAGAIN1234', '{"configured_carrier":"gls-germany","reasons":[]}',
+    unsettled, '2025-12-31T14:00:00Z', 'attempt:review-8');
 end;
 $$;
 commit;

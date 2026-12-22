@@ -381,7 +381,7 @@ where e.created_at >= :since and e.created_at < :upto and e.stage = 'delivered'
   and p.current_stage <> 'delivered'
 order by e.created_at desc;
 
-\echo '== Support cases: opened in the window, or held until then, and still open with a reason'
+\echo '== Support cases: opened in the window, held until then or opened again in it, and still open with a reason'
 \echo '   repeats: cases of the same number typed again with a character more or less, counted under the first'
 \echo '   same_shape: for each of the patterns in turn, other numbers of that shape filed in the 30 days before the window'
 with cases as (
@@ -396,7 +396,7 @@ with cases as (
   -- A case held for a carrier recognition asks only through a browser waits until its hold ends.
   -- One whose parcel's latest check left no reason, its carrier having confirmed the number, needs
   -- no work: the next release's replay marks it fixed (reviewQueues.ts).
-  where coalesce(held_until, first_seen) >= :since and coalesce(held_until, first_seen) < :upto and fix_status = 'open'
+  where coalesce(reopened_at, held_until, first_seen) >= :since and coalesce(reopened_at, held_until, first_seen) < :upto and fix_status = 'open'
     and cardinality(reasons) > 0
     -- One whose filed carrier tracked the number is in the next list. So is one whose check began under no carrier, as
     -- the check of a number saved when recognition could not tell its carrier in time does, once that check filed its
@@ -433,7 +433,7 @@ select direct_verified_carrier as carrier, detection_carrier as detected, array_
        sum((select count(*) from public.tracking_support_cases r where r.duplicate_of = c.id and r.fix_status = 'open')) as repeats,
        array_to_string((array_agg(distinct private.tracking_number_pattern(tracking_number)))[1:3], '; ') as patterns
 from public.tracking_support_cases c
-where coalesce(held_until, first_seen) >= :since and coalesce(held_until, first_seen) < :upto and fix_status = 'open'
+where coalesce(reopened_at, held_until, first_seen) >= :since and coalesce(reopened_at, held_until, first_seen) < :upto and fix_status = 'open'
   and cardinality(reasons) > 0
   and (direct_verified_carrier = configured_carrier
     or (coalesce(configured_carrier, 'unknown') in ('unknown', 'intl-post') and exists (

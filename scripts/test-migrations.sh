@@ -652,6 +652,11 @@ if [[ "$(awk '/^unknown\|-\|unknown_shape\|/' <<< "$support" | cut -d '|' -f 5-6
   echo "support cases: cases|repeats = '$(awk '/^unknown\|-\|unknown_shape\|/' <<< "$support" | cut -d '|' -f 5-6)'" >&2
   exit 1
 fi
+# A case of an earlier day is listed in the window it opened again.
+if [[ "$(awk '/^gls-germany\|/' <<< "$support" | cut -d '|' -f 3-5)" != "ambiguous_shape|carriers|1" ]]; then
+  echo "a case opened again: '$(grep '^gls-germany|' <<< "$support")'" >&2
+  exit 1
+fi
 # A case whose filed carrier tracked the number is listed apart: nothing waits on it.
 learn=$(awk '/^== Shapes detection could learn/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
   | awk '/^paack\|/' | cut -d '|' -f 3-5)

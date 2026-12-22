@@ -1420,7 +1420,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 894,
-      "recognitionPattern": "^FV\\d{8}$"
+      "recognitionPattern": "^(?:FV\\d{8}|\\d{10})$"
     },
     "trackingUrlTemplate": "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition={trackingNumber}",
     "linkRules": [
@@ -1447,8 +1447,13 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "mondial-relay"
       },
       {
-        "pattern": "^(?:\\d{8}|\\d{10}|\\d{12})$",
+        "pattern": "^(?:\\d{8}|\\d{12})$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^\\d{10}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^FV\\d{8}$",
@@ -1656,7 +1661,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^(?:X[MNRSUW]|PC|ZM)\\d{12}[0-9A-Z]$",
+        "pattern": "^(?:X[MNRSUW]|FZ|PC|ZM)\\d{12}[0-9A-Z]$",
         "confidence": "high",
         "checksum": "chronopost"
       },
@@ -5683,6 +5688,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^PX\\d{10}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^PUH\\d{13}$",
+        "confidence": "high"
       },
       {
         "pattern": "^(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$",
@@ -30567,7 +30576,8 @@ export const CARRIER_CAPABILITIES = {
   "next-level-delivery": {
     "displayName": "Next Level",
     "aliases": [
-      "NextLevel"
+      "NextLevel",
+      "NextLevel Delivery"
     ],
     "countries": [
       "BG",
@@ -30586,7 +30596,10 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sofia",
     "tracking": {
       "mode": "automatic",
-      "adapter": "next-level-delivery"
+      "adapter": "next-level-delivery",
+      "recognitionRank": 292,
+      "recognitionPattern": "^1000\\d{9}$",
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://nextlevel.delivery/track?awb={trackingNumber}",
     "linkRules": [
@@ -30600,7 +30613,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^1000\\d{9}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://nextlevel.delivery/",
     "helpUrl": "https://nextlevel.delivery/contacts"
   },
@@ -34479,6 +34497,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^ZHPHD\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{6}ML$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^ZHPHD(?:\\d{11}|\\d{13})ML$",
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "http://www.techlinksz.cn/trajectory"
@@ -37627,14 +37649,6 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^GZXH\\d{10}YQ$",
-        "confidence": "high"
-      },
-      {
-        "pattern": "^GZXH\\d{10}Y$",
-        "confidence": "high"
-      },
-      {
-        "pattern": "^GZXH\\d{10}Y[A-PR-Z]$",
         "confidence": "high"
       },
       {
@@ -58026,6 +58040,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^STKQ\\d{10}DH$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^(?:NUDE|XLWL)(?:\\d{9}|\\d{11})EXP?$",
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://xylships.com/",
@@ -78352,10 +78370,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Zurich",
     "tracking": {
       "mode": "automatic",
-      "adapter": "swiss-worldcargo"
+      "adapter": "swiss-worldcargo",
+      "recognitionRank": 143
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^724\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://offerandorder.swissworldcargo.com/app/offerandorder/"
   },
   "trailer-bridge": {
@@ -82806,10 +82831,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "tap-cargo"
+      "adapter": "tap-cargo",
+      "recognitionRank": 142
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^047\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.tapcargo.com/pt"
   },
   "td-truck": {

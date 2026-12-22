@@ -11496,6 +11496,142 @@
     ]
   },
   {
+    "input": "047-06445692",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tap-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "tap-cargo"
+    ],
+    "asked": [
+      "tap-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "047-06663952",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tap-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "tap-cargo"
+    ],
+    "asked": [
+      "tap-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "047-30205070",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tap-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "tap-cargo"
+    ],
+    "asked": [
+      "tap-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "047-30722156",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tap-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "old-dominion",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "tap-cargo"
+    ],
+    "asked": [
+      "tap-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "047-35191295",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tap-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "tap-cargo"
+    ],
+    "asked": [
+      "tap-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "0479107272836",
     "carrier": "unknown",
     "confidence": "low",
@@ -15469,6 +15605,7 @@
       "yunda",
       "korea-post",
       "econt",
+      "next-level-delivery",
       "ozon-logistics",
       "paquetexpress"
     ]
@@ -15484,6 +15621,7 @@
       "yunda",
       "korea-post",
       "econt",
+      "next-level-delivery",
       "ozon-logistics",
       "paquetexpress"
     ]
@@ -15498,6 +15636,7 @@
       "yunda",
       "korea-post",
       "econt",
+      "next-level-delivery",
       "ozon-logistics",
       "paquetexpress"
     ]
@@ -15537,6 +15676,7 @@
       "yunda",
       "korea-post",
       "econt",
+      "next-level-delivery",
       "ozon-logistics",
       "paquetexpress"
     ]
@@ -16214,6 +16354,7 @@
       "yunda",
       "korea-post",
       "econt",
+      "next-level-delivery",
       "ozon-logistics",
       "paquetexpress"
     ]
@@ -83172,6 +83313,63 @@
     ]
   },
   {
+    "input": "724-79128976",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "swiss-worldcargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "old-dominion",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "preferred": [
+      "swiss-worldcargo"
+    ],
+    "asked": [
+      "swiss-worldcargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "724-86765442",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "swiss-worldcargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "preferred": [
+      "swiss-worldcargo"
+    ],
+    "asked": [
+      "swiss-worldcargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "72402550",
     "carrier": "unknown",
     "confidence": "low",
@@ -116712,6 +116910,14 @@
     ]
   },
   {
+    "input": "FZ999999999999E",
+    "carrier": "chronopost",
+    "confidence": "high",
+    "candidates": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "FZNO70",
     "carrier": "unknown",
     "confidence": "none",
@@ -118605,7 +118811,15 @@
     ]
   },
   {
-    "input": "GZXH9999999980Y",
+    "input": "GZXH9999999960YZ",
+    "carrier": "xinghe-freight",
+    "confidence": "high",
+    "candidates": [
+      "xinghe-freight"
+    ]
+  },
+  {
+    "input": "GZXH9999999970Y",
     "carrier": "xinghe-freight",
     "confidence": "high",
     "candidates": [
@@ -118614,14 +118828,6 @@
   },
   {
     "input": "GZXH9999999980YQ",
-    "carrier": "xinghe-freight",
-    "confidence": "high",
-    "candidates": [
-      "xinghe-freight"
-    ]
-  },
-  {
-    "input": "GZXH9999999980YZ",
     "carrier": "xinghe-freight",
     "confidence": "high",
     "candidates": [
@@ -130930,6 +131136,14 @@
     ]
   },
   {
+    "input": "NUDE999999980EX",
+    "carrier": "xyl-ships",
+    "confidence": "high",
+    "candidates": [
+      "xyl-ships"
+    ]
+  },
+  {
     "input": "NUDE9999999980EX",
     "carrier": "xyl-ships",
     "confidence": "high",
@@ -134491,6 +134705,14 @@
     "confidence": "high",
     "candidates": [
       "pickupp-sg"
+    ]
+  },
+  {
+    "input": "PUH9999999999999",
+    "carrier": "poczta-polska",
+    "confidence": "high",
+    "candidates": [
+      "poczta-polska"
     ]
   },
   {
@@ -148953,6 +149175,14 @@
     ]
   },
   {
+    "input": "XLWL99999999980EXP",
+    "carrier": "xyl-ships",
+    "confidence": "high",
+    "candidates": [
+      "xyl-ships"
+    ]
+  },
+  {
     "input": "XM5PQ00000038",
     "carrier": "unknown",
     "confidence": "low",
@@ -151561,7 +151791,23 @@
     ]
   },
   {
+    "input": "ZHPHD26010199980ML",
+    "carrier": "techlink",
+    "confidence": "high",
+    "candidates": [
+      "techlink"
+    ]
+  },
+  {
     "input": "ZHPHD260101999980ML",
+    "carrier": "techlink",
+    "confidence": "high",
+    "candidates": [
+      "techlink"
+    ]
+  },
+  {
+    "input": "ZHPHD2601019999980ML",
     "carrier": "techlink",
     "confidence": "high",
     "candidates": [

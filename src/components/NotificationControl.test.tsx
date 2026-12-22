@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
@@ -241,5 +241,50 @@ describe('NotificationControl', () => {
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     }, apiAuth);
     expect(await screen.findByText('Preferences saved')).toBeInTheDocument();
+  });
+
+  it('says “Preferences saved” of the choice that was saved alone, and opens again on it', async () => {
+    vi.mocked(inspectPushState).mockResolvedValue({ kind: 'enabled', publicKey: 'public' });
+    const apiAuth = { userId: 'user-1', getAccessToken: vi.fn().mockResolvedValue('token') };
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl apiAuth={apiAuth} />);
+    await user.click(await screen.findByRole('button', { name: 'Notifications enabled' }));
+    await user.click(await screen.findByRole('radio', { name: /important steps/i }));
+    await user.click(screen.getByRole('button', { name: 'Save preferences' }));
+    expect(await screen.findByText('Preferences saved')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: /every scan/i }));
+    expect(screen.queryByText('Preferences saved')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await user.click(screen.getByRole('button', { name: 'Notifications enabled' }));
+    expect(screen.getByRole('radio', { name: /important steps/i })).toBeChecked();
+    expect(saveNotificationPreferences).toHaveBeenCalledOnce();
+  });
+
+  it('asks again when it is opened again after the settings could not be loaded', async () => {
+    vi.mocked(inspectPushState).mockRejectedValueOnce(new Error('offline')).mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValue({ kind: 'prompt', publicKey: 'public' });
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl />);
+    await act(async () => undefined);
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(await screen.findByText('Open these settings again to retry.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    expect(await screen.findByRole('switch', { name: 'Notifications' })).toBeVisible();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('says how to allow notifications once they were refused, not to open the settings again', async () => {
+    vi.mocked(inspectPushState).mockResolvedValueOnce({ kind: 'prompt', publicKey: 'public' }).mockResolvedValue({ kind: 'blocked' });
+    vi.mocked(enablePushNotifications).mockRejectedValue(new Error('Notifications were not allowed'));
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl />);
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    await user.click(await screen.findByRole('switch', { name: 'Notifications' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Notifications are blocked. Allow them in your browser’s site settings.');
+    expect(screen.queryByText('Open these settings again to retry.')).toBeNull();
   });
 });

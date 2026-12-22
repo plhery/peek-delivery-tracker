@@ -52,6 +52,8 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Opening the sheet again after an error asks again.
+  const [attempt, setAttempt] = useState(0);
   // The saved preferences are the account's shared copy; the radios hold a draft until it is saved.
   const preferences = useNotificationPreferences(apiAuth);
   const [draft, setDraft] = useState<EventPreset | null>(null);
@@ -65,20 +67,38 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
   // Safari on an iPhone or iPad notifies only from the Home Screen; the app, signed in to the same account, needs none.
   const install = state?.kind === 'install';
   const closeButton = useRef<HTMLButtonElement>(null);
-  const [dialog, close] = useSheetDialog<HTMLElement>(open, () => setOpen(false), closeButton);
+  const [dialog, close] = useSheetDialog<HTMLElement>(open, () => {
+    setOpen(false);
+    // A choice not saved is left: the sheet opens again on what the account has.
+    setDraft(null);
+    setPreferencesNotice(null);
+  }, closeButton);
 
   useEffect(() => {
     void inspectPushState(apiAuth).then(setState).catch((reason: unknown) => {
       setError(userErrorMessage(reason, t, 'notifications.error.unavailable'));
     });
-  }, [apiAuth, t]);
+  }, [apiAuth, t, attempt]);
 
   useEffect(() => {
     if (!apiAuth) return;
     void loadNotificationPreferences(apiAuth).catch((reason: unknown) => {
       setError(userErrorMessage(reason, t, 'notifications.error.preferences'));
     });
-  }, [apiAuth, t]);
+  }, [apiAuth, t, attempt]);
+
+  function show() {
+    if (error) {
+      setError(null);
+      setAttempt((count) => count + 1);
+    }
+    setOpen(true);
+  }
+
+  function choose(next: EventPreset) {
+    setDraft(next);
+    setPreferencesNotice(null);
+  }
 
   async function enable() {
     if (!state || state.kind !== 'prompt') return;
@@ -168,7 +188,7 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
         type="button"
         className={`${variant === 'row' ? 'settings-row' : 'icon-button'} notification-button${enabled ? ' notification-button--enabled' : ''}`}
         aria-label={enabled ? t('notifications.enabledButton') : t('notifications.button')}
-        onClick={() => setOpen(true)}
+        onClick={show}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
@@ -225,21 +245,21 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
                   <PreferenceOption
                     value="all"
                     selected={preset}
-                    onChange={setDraft}
+                    onChange={choose}
                     title={t('alerts.preset.all')}
                     description={t('notifications.preset.allDescription')}
                   />
                   <PreferenceOption
                     value="important"
                     selected={preset}
-                    onChange={setDraft}
+                    onChange={choose}
                     title={t('alerts.preset.important')}
                     description={t('notifications.preset.importantDescription')}
                   />
                   <PreferenceOption
                     value="delivery-day"
                     selected={preset}
-                    onChange={setDraft}
+                    onChange={choose}
                     title={t('alerts.preset.delivery')}
                     description={t('notifications.preset.deliveryDayDescription')}
                   />
@@ -341,7 +361,7 @@ function PreferenceOption({
 }
 
 function copyFor(state: PushState | null, hasError: boolean, t: Translate): string {
-  if (hasError) return t('notifications.state.retry');
+  if (hasError && !state) return t('notifications.state.retry');
   switch (state?.kind) {
     case 'enabled': return t('notifications.state.enabled');
     case 'unsupported': return t('notifications.state.unsupported');

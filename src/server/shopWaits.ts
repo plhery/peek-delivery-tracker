@@ -390,9 +390,10 @@ export async function followShopLinksSafely(...args: Parameters<typeof followSho
 
 /**
  * Links no wait keeps. A mailing tool's redirect counts another click of the reader's at each check: one that led to a
- * platform's page waits for that page. Amazon's short link opens a shipped parcel's Share tracking page or none.
+ * platform's page waits for that page. Amazon's short link opens a shipped parcel's Share tracking page or none, and
+ * ShipStation's link holds its parcel's number itself: asking again says nothing new.
  */
-const NEVER_WAITS: ReadonlySet<string> = new Set(['redirect', 'amazon']);
+const NEVER_WAITS: ReadonlySet<string> = new Set(['redirect', 'amazon', 'shipstation']);
 
 /** Whether a wait may keep a link of the platform. */
 export function waitsFor(platform: string): boolean {

@@ -10,7 +10,7 @@ vi.mock('./parcelsFromText', () => ({
 }));
 
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
-import { checkShopWaits, followShopLinks, keepShopWaits, resetShopWaitPauses, shopPageLink, shopWaitResponse, waitableLinks } from './shopWaits';
+import { checkShopWaits, followShopLinks, keepShopWaits, resetShopWaitPauses, shopPageLink, shopWaitResponse, waitableLinks, waitsFor } from './shopWaits';
 
 // Made-up order keys.
 const LINK = 'https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd';
@@ -354,7 +354,8 @@ describe('a link that named parcels', () => {
       [{ trackingNumber: PARCEL.trackingNumber, carrier: 'dhl', outcome: 'known', packageId: 'p2' }], '', { now: NOW });
     expect(calls.find(({ method, path }) => method === 'PATCH' && path.includes('id=eq.w9'))?.body).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', numbers: [PARCEL.trackingNumber] });
     expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('parcel_orders') && path.includes('id=eq.o9'))).toBe(true);
-    // A mailing tool's redirect, or Amazon's short link, is never kept.
+    // A mailing tool's redirect, Amazon's short link, or ShipStation's, which holds its number itself, is never kept.
+    expect(['redirect', 'amazon', 'shipstation', 'parcelpanel'].filter(waitsFor)).toEqual(['parcelpanel']);
     const none = service(() => { throw new Error('not asked'); });
     await followShopLinks(none.client, USER, [{ link: { platform: 'amazon', url: 'https://a.co/d/0aB1cD2e' }, parcels: [PARCEL] }], [], '');
     expect(none.calls).toEqual([]);

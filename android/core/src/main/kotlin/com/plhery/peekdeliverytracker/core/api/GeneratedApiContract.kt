@@ -12596,6 +12596,7 @@ enum class ShopPlatform(val rawValue: String) {
     @SerialName("shipup") Shipup("shipup"),
     @SerialName("karla") Karla("karla"),
     @SerialName("track123") Track123("track123"),
+    @SerialName("shipstation") Shipstation("shipstation"),
     ;
 
     companion object {

@@ -172620,9 +172620,10 @@
           "amazon",
           "shipup",
           "karla",
-          "track123"
+          "track123",
+          "shipstation"
         ],
-        "description": "The platform that runs a shop's tracking page: `shopify` is a Shopify shop's order page, `amazon` Amazon's short link to a Share tracking page (`a.co/d/…`), which no wait keeps. An app that knows no such platform leaves the wait out."
+        "description": "The platform that runs a shop's tracking page: `shopify` is a Shopify shop's order page, `amazon` Amazon's short link to a Share tracking page (`a.co/d/…`), which no wait keeps, nor `shipstation`'s, which holds its parcel's number itself. An app that knows no such platform leaves the wait out."
       },
       "ShopLinkFailure": {
         "type": "string",

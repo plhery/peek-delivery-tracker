@@ -12703,6 +12703,7 @@ enum ShopPlatform: String, Codable, CaseIterable, Hashable, Sendable, Identifiab
     case shipup
     case karla
     case track123
+    case shipstation
 
     var id: String { rawValue }
 }

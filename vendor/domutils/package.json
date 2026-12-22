@@ -1,0 +1,18 @@
+{
+  "name": "domutils",
+  "version": "4.1.2",
+  "description": "The released domutils with the node checks cheerio's select engine still takes from it.",
+  "private": true,
+  "type": "module",
+  "license": "BSD-2-Clause",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "domhandler": "^5.0.3",
+    "domutils-released": "npm:domutils@4.1.2"
+  }
+}

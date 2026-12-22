@@ -134,6 +134,41 @@ describe('reading the field', () => {
     expect(read('In order to follow it: N12345678')).toEqual([['N12345678', 'dtdc']]);
   });
 
+  it('reads a number its check digit proves after an order label', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    expect(read('Track your order: 1Z999AA10123456784')).toEqual([['1Z999AA10123456784', 'ups']]);
+    expect(read('Verfolge deine Bestellung: 00340434161094042557')).toEqual([['00340434161094042557', 'dhl']]);
+    expect(read('Suivre ma commande : RR123456785FR')).toEqual([['RR123456785FR', 'la-poste']]);
+    // A digit off, it is no more certain than any order's number.
+    expect(read('Your order RR123456786FR has shipped')).toEqual([]);
+  });
+
+  it('reads the number after a tracking label that names the order', () => {
+    const read = (text: string) => [...numbersInText(text), ...labelledNumbersInText(text)].map(({ normalized }) => normalized);
+    for (const label of ['The tracking number for your order:', 'Your tracking number for this order is', 'Tracking code of order:',
+      'Numéro de suivi de votre commande :', 'Le numéro de suivi de votre commande est', 'Sendungsnummer zu Ihrer Bestellung:',
+      'Die Trackingnummer deiner Bestellung lautet', 'Número de seguimiento de tu pedido:', 'Numero di tracciamento del tuo ordine:',
+      'Codice di tracciamento dell’ordine:', 'Código de rastreio do seu pedido:', 'Trackingnummer van je bestelling:',
+      'Numer przesyłki Twojego zamówienia:', 'Трек-номер вашего заказа:']) {
+      // A shape one carrier claims without a check digit, and one that only a label tells from an order's number.
+      expect(read(`${label} N12345678`), label).toEqual(['N12345678']);
+      expect(read(`${label} 01234567890123`), label).toEqual(['01234567890123']);
+    }
+    expect(read('Track & trace-code van je bestelling: N12345678')).toEqual(['N12345678']);
+    expect(codeFollowsOtherLabel('Tracking code for your order: AB12CD', 'AB12CD')).toBe(false);
+    // The order's own number, after its word or a label of its own.
+    expect(read('Tracking number for order N12345678: 1Z999AA10123456784')).toEqual(['1Z999AA10123456784']);
+    for (const label of ['Tracking number and order', 'Tracking number and your order', 'Numéro de suivi et numéro de commande',
+      'Número de seguimiento y número de pedido', 'Código de rastreio e número do pedido', 'Numero di tracciamento e numero ordine',
+      'Sendungsnummer und Ihre Bestellung', 'Numer przesyłki i numer zamówienia', 'Trackingnummer en je bestelling']) {
+      expect(read(`${label}: N12345678`), label).toEqual([]);
+      expect(read(`${label}: 01234567890123`), label).toEqual([]);
+      expect(codeFollowsOtherLabel(`${label}: AB12CD`, 'AB12CD'), label).toBe(true);
+    }
+    expect(read('Tracking code / Order number: N12345678')).toEqual([]);
+    expect(read('Suivi de votre commande : N12345678')).toEqual([]);
+  });
+
   it('reads no number after a phone label', () => {
     const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
     // Made-up German phone numbers, area code, slash and number, in NACEX's four digits, a slash and eight.

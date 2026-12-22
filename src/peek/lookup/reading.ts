@@ -49,8 +49,6 @@ const PERCENT_ESCAPE = /%[0-9A-F]{2}/gi;
  * is gone. One inside a word ("VIR_TR", "utm_source") stays.
  */
 const EDGE_UNDERSCORE = /(?<![\p{L}\p{N}_])_+(?=[\p{L}\p{N}])|(?<=[\p{L}\p{N}])_+(?![\p{L}\p{N}_])/gu;
-/** A line's words: without its links, and without the underscores that mark its words' edges. */
-const lineWords = (line: string) => line.replace(LINK, ' ').replace(EDGE_UNDERSCORE, (marks) => ' '.repeat(marks.length));
 /**
  * A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
  * commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
@@ -60,6 +58,33 @@ const ORDER_WORDS = String.raw`orders?|ordre|bestellung|bestelling|bestell|beste
 const ORDER_NUMBER_WORDS = String.raw`numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\.?º|id|ref|reference|č|номер|szám`;
 const ORDER_LABEL = new RegExp(String.raw`(?<![\p{L}0-9])(?:(?:${ORDER_NUMBER_WORDS})[\s.]*(?:(?:de|du|del|do|da|di|of)\s+|d['’]\s*)?)?`
   + String.raw`(?:${ORDER_WORDS})(?:s?(?:nummer|nr|numero|szám))?(?:[\s.\-/]*(?:${ORDER_NUMBER_WORDS})(?![\p{L}]))*[\s.]*[:#]?\s*$`, 'iu');
+/** A tracking number's label, in the door's languages: words for tracking with one for its number. */
+const TRACKING_NUMBER_WORDS = [
+  String.raw`track(?:ing)?[\s-]*(?:numbers?|no\.?|nr\.?|codes?|id)`,
+  String.raw`(?:sendungs(?:verfolgungs)?|tracking|zendings?|track\s*(?:&|and|en)\s*trace)[\s-]*(?:nummer|nr\.?|code)`,
+  String.raw`(?:num[ée]ro|n[°º]|code)\s+de\s+suivi`,
+  String.raw`(?:n[úu]mero|c[óo]digo|n[°º])\s+de\s+(?:seguimiento|rastreo|gu[íi]a|env[íi]o|rastreio|rastreamento|seguimento)`,
+  String.raw`(?:numero|codice)\s+(?:di\s+)?(?:tracciamento|tracking|spedizione)`,
+  String.raw`numer\s+(?:śledzenia|przesyłki)`,
+  String.raw`трек(?:инг)?[\s-]?(?:номер|код)`, String.raw`номер\s+(?:для\s+)?отслеживания`,
+].join('|');
+/**
+ * A tracking number's label that names the order it is for: "Tracking number for your order:", "Numéro de suivi de votre
+ * commande :", "Die Sendungsnummer Ihrer Bestellung lautet". The number after it is the parcel's. The order's own number
+ * may follow its word instead ("Tracking number for order 12345: …"), or a second label ("Tracking code and order:"),
+ * and both stay as written.
+ */
+const TRACKING_LABEL_OF_ORDER = new RegExp(String.raw`(?<![\p{L}\d])(${TRACKING_NUMBER_WORDS})`
+  + String.raw`(?:\s+(?!(?:and|or|und|oder|et|ou|y|o|e|i|en|lub|и|или|${ORDER_NUMBER_WORDS})(?!\p{L}))\p{L}{1,10}){0,3}\s+(?:\p{L}{1,4}['’])?`
+  + String.raw`(?:${ORDER_WORDS})(?=\s*[:：]|\s+(?:is|est|es|ist|lautet|è|é|jest)\s)`, 'giu');
+/** A line whose tracking number's label no longer names its order (TRACKING_LABEL_OF_ORDER). */
+const withoutLabelsOrder = (line: string) => line.replace(TRACKING_LABEL_OF_ORDER, '$1');
+/**
+ * A line's words: without its links, without the underscores that mark its words' edges, and without the order a
+ * tracking number's label names.
+ */
+const lineWords = (line: string) => withoutLabelsOrder(line.replace(LINK, ' ')
+  .replace(EDGE_UNDERSCORE, (marks) => ' '.repeat(marks.length)));
 /** Whether the number starting at `index` of a line follows an order's label on it (ORDER_LABEL). */
 function followsOrderLabel(line: string, index: number): boolean {
   return ORDER_LABEL.test(line.slice(Math.max(0, index - 48), index));
@@ -75,6 +100,10 @@ const PHONE_LABEL = new RegExp(String.raw`(?<![\p{L}\d])(?:(?:t[eé]l(?:[eé]fon
 /** Whether the number starting at `index` of a line follows a phone's label on it (PHONE_LABEL). */
 function followsPhoneLabel(line: string, index: number): boolean {
   return PHONE_LABEL.test(line.slice(Math.max(0, index - 32), index));
+}
+/** Whether a number's check digit adds up for the one carrier its shape names: hardly any shop's own number passes. */
+function checkDigitProves(number: string, detection: CarrierDetection): boolean {
+  return detection.confidence === 'high' && checksumRule(detection, detection.carrier as CarrierId, normalizeTrackingNumber(number)) !== null;
 }
 /** Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's, an order's or a phone's. */
 const followsOtherLabel = (line: string, index: number) => followsTaxLabel(line, index) || followsOrderLabel(line, index)
@@ -404,9 +433,10 @@ const CANDIDATE_PATTERNS = TRACKING_CANDIDATE_PATTERNS.map((pattern) => new RegE
  * rest of one an email's text wrapped onto the next line. A number after a
  * tax or company-number label ("VAT: BE0123456789") or inside a bank
  * account's IBAN is a business's, which Amazon's shape also fits, one
- * after an order's label is the shop's order number, one after a
- * phone's label ("T: 0421/38475926") is the phone's, and a US state with
- * its ZIP+4 ("IL 62704-1234 US") is an address.
+ * after an order's label is the shop's order number unless its check
+ * digit proves it the carrier's ("Track your order: 1Z999AA10123456784"),
+ * one after a phone's label ("T: 0421/38475926") is the phone's, and a US
+ * state with its ZIP+4 ("IL 62704-1234 US") is an address.
  */
 export function numbersInText(text: string): NumberInText[] {
   const found = new Map<string, NumberInText>();
@@ -438,9 +468,11 @@ export function numbersInText(text: string): NumberInText[] {
     for (const pattern of CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(pattern)) {
         const candidate = hit[0].trim();
-        if (!/\d/.test(candidate) || followsOtherLabel(prose, hit.index)) continue;
+        if (!/\d/.test(candidate)) continue;
+        const ordered = followsOrderLabel(prose, hit.index);
+        if (!ordered && followsOtherLabel(prose, hit.index)) continue;
         const detected = detection(candidate);
-        if (detected?.confidence !== 'high') continue;
+        if (detected?.confidence !== 'high' || (ordered && !checkDigitProves(candidate, detected))) continue;
         const index = hit.index, end = index + hit[0].length;
         // A shape inside another certain one is the same number read twice.
         if (!candidates.some((other) => index < other.end && end > other.index)) candidates.push({ index, end, text: candidate, detection: detected });
@@ -630,7 +662,7 @@ const ACCOUNT_LABEL = new RegExp(String.raw`(?<![\p{L}\d])(?:(?:n[°º]|num[eé]
  */
 export function codeFollowsOtherLabel(text: string, normalized: string): boolean {
   const printed = new RegExp(String.raw`(?<![A-Za-z0-9])${[...normalized].map(literal).join('[\\s.-]?')}(?![A-Za-z0-9])`, 'gi');
-  for (const line of text.split(/\r?\n/)) {
+  for (const line of text.split(/\r?\n/).map(withoutLabelsOrder)) {
     for (const found of line.matchAll(printed)) {
       if (followsOtherLabel(line, found.index) || ACCOUNT_LABEL.test(line.slice(Math.max(0, found.index - LABEL_REACH), found.index))) return true;
     }

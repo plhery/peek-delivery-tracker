@@ -682,7 +682,7 @@ final class ParcelLinkTests: XCTestCase {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         var now = Date(timeIntervalSince1970: 1_790_000_000)
-        let link = ParcelLinkRoute(id: linkID, name: "Moon lamp")
+        let link = ParcelLinkRoute(id: linkID, name: "Moon lamp", shop: "amazon.fr")
         let store = ParcelLinkStore(defaults: defaults, now: { now }, read: { _, _ in nil })
 
         store.open(link)

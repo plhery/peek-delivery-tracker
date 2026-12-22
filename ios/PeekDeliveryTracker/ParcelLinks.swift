@@ -335,6 +335,7 @@ final class ParcelLinkStore: ObservableObject {
     private struct Pending: Codable {
         let id: String
         let name: String?
+        var shop: String? = nil
         var note: String? = nil
         var from: String? = nil
         let receivedAt: Date
@@ -463,7 +464,7 @@ final class ParcelLinkStore: ObservableObject {
     /// opens it again once someone is signed in.
     func rememberForSignIn() {
         guard let route else { return }
-        let pending = Pending(id: route.id, name: route.name, note: route.note, from: route.from, receivedAt: now())
+        let pending = Pending(id: route.id, name: route.name, shop: route.shop, note: route.note, from: route.from, receivedAt: now())
         if let data = try? JSONEncoder().encode(pending) { defaults.set(data, forKey: storageKey) }
     }
 
@@ -481,7 +482,7 @@ final class ParcelLinkStore: ObservableObject {
             defaults.removeObject(forKey: storageKey)
             return nil
         }
-        return ParcelLinkRoute(id: pending.id, name: pending.name, note: pending.note, from: pending.from)
+        return ParcelLinkRoute(id: pending.id, name: pending.name, shop: pending.shop, note: pending.note, from: pending.from)
     }
 
     /// Acts on how keeping the parcel ended. An added parcel closes the sheet, and the list shows it.

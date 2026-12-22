@@ -498,7 +498,8 @@ function fedexOptionRequest(row: JsonObject): boolean {
  * stated instant (not the provider's UTC label, not a stage seen without a time, not a day alone: DHL's own scans
  * of the delivery's day, which a provider's delivery at that day's midnight would otherwise precede), not ahead of
  * its check and after every delivery or return the parcel shows, then gives the stage. The delivery stays, as the
- * hand-over it was. FedEx's delivery option request is no such scan (`fedexOptionRequest`).
+ * hand-over it was. FedEx's delivery option request is no such scan (`fedexOptionRequest`), nor is another source's
+ * copy of a scan the answer lists itself: in the same stage within its minute, or whole hours off (`misdatedCopies`).
  */
 function siblingLead(
   answer: readonly JsonObject[], stored: readonly JsonObject[], earlierId: string | null, now: Date, storedAhead: ReadonlySet<string>,
@@ -509,13 +510,17 @@ function siblingLead(
   if (ends.some((end) => !Number.isFinite(end))) return null;
   const sources = new Set(answer.map(scanSource));
   const listed = new Set(answer.map((event) => String(event.provider_event_id)));
+  const misdated = misdatedCopies(answer, stored, now.getTime());
+  const timed = answer.filter((event) => !(isRecord(event.raw_data) && event.raw_data.observed_without_provider_timestamp === true));
+  const copied = (row: JsonObject) => misdated.has(String(row.provider_event_id))
+    || timed.some((event) => event.stage === row.stage && Math.abs(at(event) - at(row)) < 60_000);
   const candidates = stored.filter((row) => {
     const source = scanSource(row);
     return source !== null && !sources.has(source) && source !== earlierId && !listed.has(String(row.provider_event_id))
       && MOVING_STAGES.has(String(row.stage)) && !fedexOptionRequest(row)
       && row.observed_without_provider_timestamp !== true && row.time_zone_basis !== 'label'
       && scanDay(row) === null && Number.isFinite(at(row)) && !datedAfterCheck(row.occurred_at, 'UTC', now)
-      && !storedAhead.has(scanKey(row.time, row.description)) && ends.every((end) => at(row) > end);
+      && !storedAhead.has(scanKey(row.time, row.description)) && ends.every((end) => at(row) > end) && !copied(row);
   });
   return candidates.sort((left, right) => at(right) - at(left))[0] ?? null;
 }

@@ -2958,8 +2958,10 @@ describe('TrackingSyncService', () => {
       let saved: JsonObject = { id: 'handed-on', carrier: 'gls-de', tracking_number: 'TEST20481360', current_stage: 'pending',
         created_at: '2026-12-14T10:40:00Z' };
       return async (at: string, answer: CarrierResult) => {
-        vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: [answer.tracking_provider as '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
-        const adapter = { fetch: vi.fn().mockRejectedValue(new Error('down')), fetchUniversal: vi.fn().mockResolvedValue(answer) };
+        vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: [(answer.tracking_provider ?? '17TRACK') as '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+        const down = vi.fn().mockRejectedValue(new Error('down'));
+        const told = vi.fn().mockResolvedValue(answer);
+        const adapter = answer.tracking_provider ? { fetch: down, fetchUniversal: told } : { fetch: told, fetchUniversal: down };
         await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
           .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
@@ -2991,6 +2993,34 @@ describe('TrackingSyncService', () => {
       const before = parcel();
       await before('2026-12-14T10:40:00Z', following({ ...sorted, time: '2026-12-11T20:00:00Z' }));
       expect(await before('2026-12-14T16:40:00Z', handedOver)).toMatchObject({ current_stage: 'delivered' });
+    });
+
+    it('keeps the delivery after a provider\'s copy of a scan the carrier lists after it', async () => {
+      const list = [
+        { time: '2026-12-15T11:20:00Z', description: 'Round closed at the depot', stage: 'in_transit', location: 'Example Town' },
+        { time: '2026-12-15T11:02:00Z', description: 'Delivered', stage: 'delivered', location: 'Example Town' },
+        { time: '2026-12-15T08:10:00Z', description: 'Out for delivery', stage: 'out_for_delivery', location: 'Example Town' }];
+      const own: CarrierResult = { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: list[0]!.time, events: list };
+      const check = parcel();
+      expect(await check('2026-12-15T12:00:00Z', { ...own, tracking_provider: '17TRACK' })).toMatchObject({ current_stage: 'delivered' });
+      expect(await check('2026-12-16T12:00:00Z', own)).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
+    });
+
+    it('takes the carrier\'s delivery although a provider\'s clock, hours ahead, dates an earlier scan after it', async () => {
+      const at = (time: string, hours = 0) => new Date(Date.parse(time) + hours * 3_600_000).toISOString().replace('.000Z', 'Z');
+      const before = (hours: number, places: string[] = []) => [
+        ['2026-12-11T10:00:13Z', 'In transit', 'in_transit'], ['2026-12-11T01:00:13Z', 'In transit', 'in_transit'],
+        ['2026-12-10T08:00:13Z', 'Parcel accepted', 'accepted']].map(([time, description, stage], index) => ({ time: at(time!, hours), description,
+        stage, ...(places[index] ? { location: places[index] } : {}) }));
+      const provider = before(8, ['Example Town', 'Example Hub', 'Example Hub']);
+      const own = [{ time: '2026-12-11T13:00:13Z', description: 'Delivered', stage: 'delivered' }, ...before(0)];
+      const check = parcel();
+      expect(await check('2026-12-11T18:02:00Z', { status: 'in_transit', current_stage: 'in_transit', tracking_provider: '17TRACK',
+        last_status_text: 'In transit', last_update: provider[0]!.time, events: provider })).toMatchObject({ current_stage: 'in_transit' });
+      for (const time of ['2026-12-11T21:02:00Z', '2026-12-12T09:02:00Z']) {
+        expect(await check(time, { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: own[0]!.time, events: own }))
+          .toMatchObject({ current_stage: 'delivered' });
+      }
     });
 
     it('keeps the delivery after FedEx\'s delivery option request, which moves nothing', async () => {

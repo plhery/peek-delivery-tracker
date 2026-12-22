@@ -3401,6 +3401,11 @@ extension CarrierCatalogTests {
         // An I or a V typed for the Y before those zeros.
         XCTAssertEqual(CarrierCatalog.normalize("TIZRB0099999999YQ"), "TYZRB0099999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"), "TYZRB0099999999YQ")
+        // A 4PX number typed without its last N gets it back when its check digit holds.
+        XCTAssertEqual(CarrierCatalog.normalize("4PX3001521662170C"), "4PX3001521662170CN")
+        XCTAssertEqual(CarrierCatalog.normalize("4px 3001 5216 6217 0c"), "4PX3001521662170CN")
+        XCTAssertEqual(CarrierCatalog.normalize("4PX3001521662171C"), "4PX3001521662171C")
+        XCTAssertEqual(CarrierCatalog.normalize("4PX3001521662170"), "4PX3001521662170")
         // The word a copy button said beside a number is no part of it.
         XCTAssertEqual(CarrierCatalog.normalize("01234567890128COPIED"), "01234567890128")
         XCTAssertEqual(CarrierCatalog.normalize("rr 123 456 785 de copied"), "RR123456785DE")

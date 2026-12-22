@@ -2208,6 +2208,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
     /// leading zeros; an I or a V for the Y of its TYZRB before those zeros is that Y;
+    /// 4PX, thirteen digits and C is a 4PX number typed without its last N, which it gets back when its GS1 check digit holds;
     /// a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right
     /// (`withLettersRight`); a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three
@@ -2301,6 +2302,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
         if matches(compact, pattern: "^T[IV]ZRB00[0-9]{8}YQ$") { return "TYZRB" + compact.dropFirst(5) }
+        if matches(compact, pattern: "^4PX[0-9]{13}C$"), hasGs1CheckDigitInDigits(compact) { return compact + "N" }
         if let lettersRight = withLettersRight(compact) { return lettersRight }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
             let digits = compact.dropFirst(3)

@@ -3189,6 +3189,11 @@ class CarrierCatalogTests {
         // An I or a V typed for the Y before those zeros.
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("TIZRB0099999999YQ"))
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"))
+        // A 4PX number typed without its last N gets it back when its check digit holds.
+        assertEquals("4PX3001521662170CN", CarrierCatalog.normalize("4PX3001521662170C"))
+        assertEquals("4PX3001521662170CN", CarrierCatalog.normalize("4px 3001 5216 6217 0c"))
+        assertEquals("4PX3001521662171C", CarrierCatalog.normalize("4PX3001521662171C"))
+        assertEquals("4PX3001521662170", CarrierCatalog.normalize("4PX3001521662170"))
         // The word a copy button said beside a number is no part of it.
         assertEquals("01234567890128", CarrierCatalog.normalize("01234567890128COPIED"))
         assertEquals("RR123456785DE", CarrierCatalog.normalize("rr 123 456 785 de copied"))

@@ -40,7 +40,7 @@ Ustaw w aplikacji pocztowej regułę, która przekaże e-mail na twój adres Pee
 :::steps
 - Wybierz swoją pocztę | W sekcji „Twoja poczta”: Gmail, Outlook, iCloud, Yahoo albo „Inna”. Peek zaczyna od tej, do której należy adres e-mail twojego konta.
 - Wybierz języki | W sekcji „Języki, w których piszą do ciebie sklepy i przewoźnicy” wybierz spośród dziesięciu. Na start Peek zaznacza swój język, język twojej przeglądarki i angielski.
-- Skopiuj słowa | Dla Gmaila Peek tworzy wyszukiwanie do wklejenia w filtrze: „Kopiuj wyszukiwanie”. Dla pozostałych pokazuje kilka słów do wyszukania w temacie: „Dotknij słowa, aby je skopiować”.
+- Skopiuj słowa | Dla Gmaila Peek tworzy wyszukiwanie do wklejenia w filtrze: „Kopiuj wyszukiwanie”. Dla pozostałych pokazuje kilka słów do wyszukania w temacie: „Stuknij słowo, aby je skopiować”.
 - Utwórz regułę | Wykonaj kroki, które Peek pokazuje dla twojej poczty, z przekazywaniem na twój adres Peek. W Gmailu, Outlooku i iCloud robi się to na komputerze.
 :::
 

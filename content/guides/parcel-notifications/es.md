@@ -55,7 +55,7 @@ Sin cuenta, las notificaciones nunca llevan el nombre ni el número del paquete,
 
 Porque en iPhone y iPad una pestaña del navegador no puede recibirlas: Peek tiene que estar en tu pantalla de inicio y abrirse desde ahí. Como dice Peek, «El iPhone solo envía notificaciones de los sitios de tu pantalla de inicio». El equipo de WebKit de Apple explica cómo pide permiso una app web de la pantalla de inicio: solo cuando tocas para suscribirte.
 
-Peek puede ofrecerte primero su app, «Notificaciones en la app Peek», con «Obtener»; sin cuenta añade «Sin necesidad de cuenta. Este paquete viene contigo». Para seguir en el navegador, selecciona «Ver los pasos», debajo. Los pasos de Peek dependen de tu navegador:
+Peek puede ofrecerte primero su app, «Notificaciones en la app Peek», con «Obtener»; sin cuenta añade «No hace falta cuenta. Este paquete viene contigo». Para seguir en el navegador, selecciona «Ver los pasos», debajo. Los pasos de Peek dependen de tu navegador:
 
 :::steps
 - Abre el menú Compartir | Safari 27 o posterior en iPhone: toca el menú de página (⋯) en la barra de direcciones y luego «Compartir». Chrome y Firefox en iPhone o iPad: toca «Compartir» en la barra de direcciones. Otros navegadores, versiones anteriores de Safari y Safari en iPad: abre el menú «Compartir» de tu navegador.

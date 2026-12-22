@@ -156,6 +156,6 @@ Il pacco forse non è ancora stato scansionato, il codice può essere di un altr
 - [Normattiva: Codice del consumo, art. 61](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art61) – 30 giorni, termine supplementare, rimborso
 - [Normattiva: Codice del consumo, art. 63](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art63) – passaggio del rischio
 - [Fedlex: Codice delle obbligazioni, art. 185](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_185) – utili e rischi in Svizzera
-- [Peek: home page](https://peektracker.com/it) – «Controllato ogni 10 min» e «Ogni 2 min il giorno di consegna»
+- [Peek: home page](https://peektracker.com/it) – «Controllato anche ogni 10 min» e «Ogni 2 min il giorno di consegna»
 - [Peek: Routing (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – nessuna nuova scansione quando tutte le fonti rispondono senza, scansioni trovate conservate; attesa del corriere per nome; dopo due giorni di codice sconosciuto, la richiesta di controllarlo (non se Peek capisce che il corriere ha registrato la spedizione senza scansioni), poi, in un account, controlli 3 e 7 giorni dopo l'aggiunta e nessuno dopo 14 (letto il 21 dicembre 2026)
 :::

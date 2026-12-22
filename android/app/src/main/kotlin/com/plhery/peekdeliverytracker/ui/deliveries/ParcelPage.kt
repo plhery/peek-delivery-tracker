@@ -448,6 +448,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         }
         RoundOverCounted(state, parcel)
         CollectByCounted(state, parcel)
+        ReturningCounted(parcel, state.source::action)
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
@@ -541,8 +542,8 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
 }
 
 /**
- * What the carrier says the parcel waits on ([CarrierSaysNote]), where its last scan does ([carrierWaits]) and says
- * something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
+ * What the carrier says the parcel waits on, or why it goes back ([CarrierSaysNote]), where a scan does ([carrierSays])
+ * and says something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
  * finding who has the parcel, as its status says. On the reader's own parcel the note offers to mark it delivered
  * (`link.quietHaveIt`), counted once for each opening of the page it shows on, and as it is tapped.
  */
@@ -551,7 +552,7 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val now = LocalNow.current()
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
-    val words = carrierWaits(parcel)?.quotedWords
+    val words = carrierSays(parcel)?.quotedWords
     if (words != null) {
         val carrier = LocalCarrierIdentities.current?.displayName(parcel.activeTrackingCarrier, language)
         if (carrier != null) CarrierSaysNote(words, carrier, Modifier.testTag(PAGE_CARRIER_SAYS))

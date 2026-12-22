@@ -2388,6 +2388,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
                 .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
+                .countsReturning(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi))
                 .countsShopBadge(parcel, shop: shop)
@@ -2522,7 +2523,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 // The card is one tap target, so the drawing takes no touches of its own.
                 RouteEngraving(
                     atlas: atlas, route: ParcelRoute(parcel: parcel, atlas: atlas, language: localizer.language),
-                    stage: parcel.currentStage, identity: identity, peek: false,
+                    stage: parcel.currentStage, returning: parcel.returnInProgress, identity: identity, peek: false,
                     insets: EdgeInsets(top: 40, leading: 16, bottom: 28, trailing: 16), floor: 140
                 )
                 .frame(height: 160)
@@ -2611,10 +2612,11 @@ private struct ExperimentalParcelPassCard: View {
     private var past: Bool { !arrived && (parcel.currentStage?.isFinal == true || parcel.isArchived) }
     /// The words under the top row keep clear of the route.
     private var clearance: CGFloat { drawsRoute ? CardRoute.clearance : 0 }
-    /// Customs and a pickup say all they need in the status line; after a missed delivery or a problem, or while customs asks
-    /// the reader for something, the carrier waits on the reader.
+    /// Customs, a pickup and a return in progress say all they need in the status line; after a missed delivery or a problem,
+    /// or while customs asks the reader for something, the carrier waits on the reader, but not while it takes the parcel back.
     private var actionNeeded: Bool {
-        parcel.currentEvent?.recipientAction != nil || parcel.currentStage == .failedAttempt || parcel.currentStage == .exception
+        !parcel.returnInProgress
+            && (parcel.currentEvent?.recipientAction != nil || parcel.currentStage == .failedAttempt || parcel.currentStage == .exception)
     }
     /// The carrier's site down tells why no update comes, unless the carrier waits on the reader.
     private var outage: String? {
@@ -2623,7 +2625,8 @@ private struct ExperimentalParcelPassCard: View {
                               ["carrier": catalog.info(for: outage.carrier, language: localizer.language).displayName])
     }
     private var flag: String? {
-        let carrierIssue = !actionNeeded && [TrackingStage.customs, .readyForPickup].contains { $0 == parcel.currentStage }
+        let carrierIssue = parcel.returnInProgress
+            || (!actionNeeded && [TrackingStage.customs, .readyForPickup].contains { $0 == parcel.currentStage })
         if let notice, !carrierIssue, outage == nil { return notice }
         if let outage { return outage }
         return parcel.updateFailed && !frozen ? localizer.text("attention.sync_error") : nil
@@ -2656,6 +2659,7 @@ private struct ExperimentalParcelPassCard: View {
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
                 .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
+                .countsReturning(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen))
                 // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
@@ -4358,7 +4362,7 @@ private struct ExperimentalArchivedParcelRow: View {
         } label: {
             HStack(spacing: 10) {
                 if !large {
-                    Image(systemName: parcel.currentStage?.metadata.symbol ?? "shippingbox.fill")
+                    Image(systemName: parcel.lookStage?.metadata.symbol ?? "shippingbox.fill")
                         .font(.subheadline)
                         .foregroundStyle(tint)
                         .frame(width: 28)
@@ -4462,6 +4466,14 @@ extension View {
     func countsCollectBy(_ parcel: Parcel, shown: Bool) -> some View {
         onAppear { CollectByShown.count(parcel.id, shown) }
             .onChange(of: shown) { _, now in CollectByShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page saying that its return is in progress (`Parcel.returnInProgress`): once a day for
+    /// each parcel (`ReturningShown`), as the web and Android count theirs.
+    func countsReturning(_ parcel: Parcel) -> some View {
+        let returning = parcel.returnInProgress
+        return onAppear { ReturningShown.count(parcel.id, returning) }
+            .onChange(of: returning) { _, now in ReturningShown.count(parcel.id, now) }
     }
 
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`

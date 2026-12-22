@@ -8,11 +8,12 @@ import java.time.Instant
 // From ParcelLinkSheet.swift, the words of a shared parcel's card. The sheet is the app's.
 
 /**
- * Where a shared parcel waits and until when, when it is expected, or the day it arrived. It is a line of its own, so it
- * starts with a capital.
+ * Where a shared parcel waits and until when, when it is expected, or the day it arrived or its return started. It is a
+ * line of its own, so it starts with a capital.
  */
 fun Localizer.sharedParcelDetail(parcel: Parcel, now: Instant = AppClock.now()): String? {
-    val day = parcelCompletionDate(parcel, now) ?: parcelExpectedDay(parcel, now) ?: parcelCollectBy(parcel, now)
+    val day = parcelCompletionDate(parcel, now) ?: parcelReturningSince(parcel, now) ?: parcelExpectedDay(parcel, now)
+        ?: parcelCollectBy(parcel, now)
     val line = listOfNotNull(parcel.pickupPlace, day).joinToString(" · ")
     val first = line.characterPrefix(1)
     return (first.uppercase(language.locale) + line.substring(first.length)).nonEmpty

@@ -49,9 +49,9 @@ import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.currentEvent
-import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.displayDate
 import com.plhery.peekdeliverytracker.core.isFinal
+import com.plhery.peekdeliverytracker.core.lookStage
 import com.plhery.peekdeliverytracker.core.metadata
 import com.plhery.peekdeliverytracker.core.orderStatus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -338,7 +338,7 @@ fun ArchivedParcelRow(
         if (!large) {
             Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
                 PeekSymbol(
-                    parcel.currentStage?.metadata?.symbol ?: "shippingbox.fill",
+                    parcel.lookStage?.metadata?.symbol ?: "shippingbox.fill",
                     font = type.subheadline,
                     tint = colors.resolve(ExperimentalPalette.tint(parcel)),
                 )

@@ -429,6 +429,22 @@ extension Parcel {
         return waits ? carrier : nil
     }
 
+    /// Whether the parcel is on its way back to its sender (`returnScan`): its carrier announced the return and has not
+    /// brought it back yet. The app says "Return in progress" in place of its stage, and it stays among the active
+    /// parcels, as on the web and Android.
+    var returnInProgress: Bool {
+        guard returnScan != nil, let currentStage else { return false }
+        return !currentStage.isFinal
+    }
+
+    /// The scan that started the return the parcel is on, where its history holds it.
+    var returnStart: TrackingEvent? {
+        returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
+    }
+
+    /// The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts.
+    var lookStage: TrackingStage? { returnInProgress ? .returned : currentStage }
+
     var displayStatus: ParcelDisplayStatus {
         if !hasCarrierUpdate && syncStatus == .error && numberToCheck {
             return ParcelDisplayStatus(key: "status.checkNumber", tone: .warning, syncing: false)
@@ -463,6 +479,7 @@ extension Parcel {
         guard let currentStage else {
             return ParcelDisplayStatus(key: "status.unannounced", tone: .normal, syncing: false)
         }
+        if returnInProgress { return ParcelDisplayStatus(key: "stage.returning", tone: .warning, syncing: false) }
         return ParcelDisplayStatus(
             key: currentStage.localizationKey,
             tone: currentStage.metadata.tone,
@@ -481,6 +498,8 @@ extension Parcel {
     var updateFailed: Bool { syncStatus == .error && !numberToCheck && awaitedCarrier == nil }
 
     func attention(now: Date = Date()) -> ParcelAttention? {
+        // On its way back to its sender, whatever its newest scan says.
+        if returnInProgress { return .returning }
         // The carrier waits on the recipient until a later scan says it moved on.
         if let action = currentEvent?.recipientAction { return ParcelAttention(action) }
         switch currentStage {
@@ -553,15 +572,16 @@ extension Parcel {
     /// only such a parcel first. One out for delivery on a day gone by, with no scan since, is not on its way any more,
     /// though it is flagged for no update only once its round has ended.
     func isOnDeliveryRound(now: Date = Date()) -> Bool {
-        guard currentStage == .outForDelivery else { return false }
+        guard currentStage == .outForDelivery, !returnInProgress else { return false }
         guard let ends = deliveryRoundDayEnd else { return true }
         return now < ends
     }
 
     /// The stage a widget's row marks the parcel with at `now`: in transit again once the day of its round is over with
-    /// no scan since (`isOnDeliveryRound`), where the list's status is that of being out for delivery.
+    /// no scan since (`isOnDeliveryRound`), where the list's status is that of being out for delivery, and a return's from
+    /// the day it starts (`lookStage`).
     func widgetStage(now: Date = Date()) -> TrackingStage? {
-        currentStage == .outForDelivery && !isOnDeliveryRound(now: now)
+        returnInProgress ? lookStage : currentStage == .outForDelivery && !isOnDeliveryRound(now: now)
             && displayStatus.key == TrackingStage.outForDelivery.localizationKey ? .inTransit : currentStage
     }
 
@@ -611,9 +631,9 @@ extension Parcel {
     /// the card's flag and the page name its stage and day as the carrier's plan, not a scan
     /// (`Localizer.writtenAheadStepFlag`, `Localizer.writtenAheadPlanLine`), the progress rail draws it dashed, and the
     /// history shows the written steps open. Every carrier that writes its route ahead alike, as on the web
-    /// (`writtenAheadStep`). Open parcels only.
+    /// (`writtenAheadStep`). Open parcels only, and none on its way back.
     var writtenAheadStep: PlannedTrackingEvent? {
-        guard writtenAheadBy != nil, !isArchived, let written = writtenAheadEvents, !written.isEmpty else { return nil }
+        guard writtenAheadBy != nil, !isArchived, !returnInProgress, let written = writtenAheadEvents, !written.isEmpty else { return nil }
         let current = currentStage
         if current == .delivered || current == .returned { return nil }
         // A status seen at a check carries the check's time, not the carrier's.
@@ -906,6 +926,11 @@ final class ShownOnceADay {
 /// load.
 @MainActor let CollectByShown = ShownOnceADay("parcel-collect-by-shown")
 
+/// Counts `parcel-returning-shown` as a card or a parcel's page says its return is in progress
+/// (`Parcel.returnInProgress`): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load and Android while it runs.
+@MainActor let ReturningShown = ShownOnceADay("parcel-returning-shown")
+
 /// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
 /// not real scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the app runs, as the web counts
 /// it on a page load and Android while it runs.
@@ -964,6 +989,8 @@ extension Parcel {
 @MainActor let PeekAiDoubtShown = ShownOnceADay("peek-ai-doubt-shown")
 
 enum ParcelAttention: String, Sendable {
+    /// On its way back to its sender, which the status line says already.
+    case returning
     case syncError = "sync_error"
     case failedAttempt = "failed_attempt"
     case customsTaxID = "customs_tax_id"
@@ -982,7 +1009,7 @@ enum ParcelAttention: String, Sendable {
         }
     }
 
-    var localizationKey: String { "attention.\(rawValue)" }
+    var localizationKey: String { self == .returning ? "stage.returning" : "attention.\(rawValue)" }
 
     /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
     /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is

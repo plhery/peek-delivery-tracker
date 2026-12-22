@@ -67,6 +67,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
+import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.WorldAtlas
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
@@ -808,6 +809,42 @@ class LivePassTest {
         assertFalse(exists(PAGE_COLLECT_BY))
         assertEquals(0, source.actions.count { it == "parcel-collect-by-shown" })
         CollectByShown.reset()
+    }
+
+    // A return in progress.
+
+    /**
+     * As ParcelCard.test.tsx and ParcelDetail.test.tsx: from the scan that started its return until it is back, a parcel's
+     * card and page say "Return in progress", the page since when and whom to ask, with no estimate, and quote that scan.
+     */
+    @Test
+    fun aReturnInProgressIsNamedOnItsCardAndItsPageCountedOnce() {
+        ReturningShown.reset()
+        val parcels = DemoCards.parcels().map { parcel ->
+            if (!parcel.label.startsWith("Moon lamp")) return@map parcel
+            val latest = parcel.trackingEvents.maxBy { DateParser.date(it.occurredAt)!! }
+            val start = latest.copy(
+                id = UUID.randomUUID(), stage = TrackingStage.Exception, description = "Refused by the recipient",
+                occurredAt = DateParser.isoString(DateParser.date(latest.occurredAt)!!.plusSeconds(60)),
+            )
+            val moving = latest.copy(id = UUID.randomUUID(), stage = TrackingStage.InTransit, occurredAt = DateParser.isoString(DateParser.date(latest.occurredAt)!!.plusSeconds(120)))
+            parcel.copy(trackingEvents = parcel.trackingEvents + start + moving, returnScan = start.id, expectedDelivery = "2026-11-04")
+        }
+        show(parcels = parcels)
+        assertEquals(1, compose.onAllNodes(hasText("Return in progress", substring = true), useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-returning-shown" })
+        open("Moon lamp")
+        val lamp = parcels.first { it.label.startsWith("Moon lamp") }
+        node(PAGE_DATE).assertTextEquals(requireNotNull(Localizer(AppLanguage.En, variant = "android").parcelReturningSince(lamp, CAPTURED)))
+        assertTrue(textExists("is taking it back to the sender. Contact the sender about a refund or a new delivery."))
+        assertTrue(exists(PAGE_CARRIER_SAYS))
+        assertTrue(textExists("Refused by the recipient"))
+        assertFalse(textExists("Needs attention"))
+        assertFalse(textExists("Expected: "))
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-returning-shown" })
+        ReturningShown.reset()
     }
 
     // The quiet note.

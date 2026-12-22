@@ -374,6 +374,7 @@ private fun stillAhead(parcel: Parcel, time: Instant): Boolean {
  * alone, or the appearance changing, shows at once. The steps past `stage`'s up to `written`'s, the stage a carrier's
  * route written in advance reaches ([com.plhery.peekdeliverytracker.core.writtenAheadStep]), are dashed in `tint` at
  * 45 %, 4 on and 3 off, never filled: no real scan. TalkBack reads it as one element: "Delivery progress", and the step.
+ * Of a parcel on its way back to its sender (`returning`) the rail stops where the parcel was, and says so.
  */
 @Composable
 fun JourneyRail(
@@ -383,6 +384,7 @@ fun JourneyRail(
     compact: Boolean = false,
     empty: Boolean = false,
     written: TrackingStage? = null,
+    returning: Boolean = false,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -393,7 +395,7 @@ fun JourneyRail(
     val label = localizer.text("native.deliveryProgress")
     val step = localizer.text(
         "progress.step",
-        mapOf("step" to current + 1, "total" to steps, "stage" to localizer.text(stage?.localizationKey ?: "status.pending")),
+        mapOf("step" to current + 1, "total" to steps, "stage" to localizer.text(if (returning) "stage.returning" else stage?.localizationKey ?: "status.pending")),
     )
     val rest = colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.15f)
     val drawn = remember { RailStep(current) }

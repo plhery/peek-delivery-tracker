@@ -4,11 +4,12 @@ extension ParcelRoute {
     /// A parcel's route, with the town it is addressed to when the server placed one (for its owner alone): "To Lyon,
     /// 340 km to go". Else, once the parcel is in the country of the town where the account's parcels are usually
     /// delivered, that town, which the server names for the owner alone and the map heads for as an estimate: "Usually
-    /// delivered near Lyon". Else its destination country when the carrier gave one.
+    /// delivered near Lyon". Else its destination country when the carrier gave one. One on its way back to its sender
+    /// heads for none of them.
     init(parcel: Parcel, atlas: WorldAtlas, language: AppLanguage) {
         let name = { (code: String) in TrackingLocation.countryName(code, language: language) }
         let near = ExtensionLocalizer(languageCode: language.rawValue).text("map.usualPlace")
-        let destination = parcel.destinationPlace.map { RoutePlace($0) }
+        let destination = parcel.returnInProgress ? nil : parcel.destinationPlace.map { RoutePlace($0) }
             ?? parcel.usualPlace.map { RoutePlace($0, estimate: near.replacingOccurrences(of: "{{place}}", with: $0.name)) }
             ?? parcel.carrierData?.destinationCountry.flatMap { code in
                 atlas.label(of: code).map { RoutePlace.country(code, name: name(code), at: $0) }
@@ -22,6 +23,8 @@ struct RouteEngraving: View {
     let atlas: WorldAtlas
     let route: ParcelRoute
     let stage: TrackingStage?
+    /// On its way back to its sender (`Parcel.returnInProgress`): Pip worries, whatever the stage.
+    var returning = false
     let identity: CarrierVisualIdentity
     /// Off on the Next up card, which is one tap target in a scrolling list.
     var peek = true
@@ -50,7 +53,7 @@ struct RouteEngraving: View {
             // The parcel's dot pulses until the journey is over.
             live: stage != .delivered && stage != .returned,
             // Pip keeps below the top row of the parcel's page, and of Next up alike, so both show the same picture.
-            pip: PipMood(stage: stage).map { PipRequest(mood: $0, ceiling: ceiling, floor: floor) },
+            pip: PipMood(stage: returning ? .returned : stage).map { PipRequest(mood: $0, ceiling: ceiling, floor: floor) },
             fades: true, insets: EdgeInsets(top: insets.top + room, leading: insets.leading, bottom: insets.bottom, trailing: insets.trailing),
             covered: covered, buttons: buttons, language: localizer.language
         )
@@ -91,6 +94,8 @@ struct ParcelMapScreen: View {
     let atlas: WorldAtlas
     let route: ParcelRoute
     let stage: TrackingStage?
+    /// On its way back to its sender (`Parcel.returnInProgress`): Pip worries, whatever the stage.
+    var returning = false
     /// The carrier's colour marks where the parcel is now.
     let accent: Color
 
@@ -122,7 +127,7 @@ struct ParcelMapScreen: View {
                     atlas: atlas, route: route, mode: mode, palette: .map(accent: accent, in: colorScheme), sites: true, interactive: true, night: time,
                     live: stage != .delivered && stage != .returned,
                     // Pip came along from the card. Here he keeps clear of what lies over the map: the summary and the button that closes it.
-                    pip: PipMood(stage: stage).map { PipRequest(mood: $0, inset: true) },
+                    pip: PipMood(stage: returning ? .returned : stage).map { PipRequest(mood: $0, inset: true) },
                     // The route keeps clear of the sides the system holds too: the Dynamic Island on an iPhone on its side, the cover's status bar.
                     insets: EdgeInsets(
                         top: safe.top + closeTop + 48, leading: safe.leading,

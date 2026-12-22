@@ -103,9 +103,9 @@ extension Parcel {
     private static let notDue: Set<TrackingStage> = [.delivered, .returned, .readyForPickup, .failedAttempt]
 
     /// Peek AI's estimate while it holds, and while the parcel is still on its way: a copy kept from before a scan that
-    /// delivered it, or an archived parcel, says none.
+    /// delivered it, an archived parcel or one on its way back says none.
     func shownPeekAi(at now: Date = Date()) -> PeekAi? {
-        if isArchived { return nil }
+        if isArchived || returnScan != nil { return nil }
         if let stage = currentStage, Self.notDue.contains(stage) { return nil }
         return peekAi?.current(at: now)
     }

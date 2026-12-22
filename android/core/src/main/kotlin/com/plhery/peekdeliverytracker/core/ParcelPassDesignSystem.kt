@@ -41,7 +41,7 @@ object ExperimentalPalette {
     val roseSurface = Brand.color(light = "#FADDE7", dark = "#331D27")
     val ochreSurface = Brand.color(light = "#FFEBAB", dark = "#2F220E")
 
-    fun surface(parcel: Parcel): AdaptiveColor = when (parcel.currentStage) {
+    fun surface(parcel: Parcel): AdaptiveColor = when (parcel.lookStage) {
         TrackingStage.Delivered -> deliveredSurface
         TrackingStage.Customs, TrackingStage.Exception, TrackingStage.FailedAttempt, TrackingStage.ReadyForPickup,
         TrackingStage.Returned,
@@ -51,7 +51,7 @@ object ExperimentalPalette {
         else -> transitSurface
     }
 
-    fun tint(parcel: Parcel): AdaptiveColor = when (tintHex(parcel.currentStage)) {
+    fun tint(parcel: Parcel): AdaptiveColor = when (tintHex(parcel.lookStage)) {
         deliveredHex -> delivered
         pickupHex -> pickup
         ochreHex -> ochre

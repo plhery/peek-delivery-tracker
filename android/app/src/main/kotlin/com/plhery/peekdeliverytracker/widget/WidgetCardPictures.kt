@@ -46,6 +46,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
+import com.plhery.peekdeliverytracker.core.lookStage
 import com.plhery.peekdeliverytracker.ui.draw.drawMapDrawings
 import com.plhery.peekdeliverytracker.ui.draw.phoneLocales
 import com.plhery.peekdeliverytracker.ui.map.MapSceneRequest
@@ -104,7 +105,7 @@ class WidgetCardPictures(
                         route(parcel, identity, world, frame, dark, language, scale, distanceUnit)
                     } else {
                         // With no route to draw, Pip still stands where he would be.
-                        lonePip(PipMood(parcel.currentStage) ?: PipMood.Look, identity, frame, dark, scale)
+                        lonePip(PipMood(parcel.lookStage) ?: PipMood.Look, identity, frame, dark, scale)
                     }
                     if (!write(drawn, picture.file(card, dark, folder))) return@withContext false
                     yield()
@@ -136,7 +137,7 @@ class WidgetCardPictures(
         val stage = parcel.currentStage
         val request = MapSceneRequest(
             atlas, route, route.defaultMode(stage), MapPalette.tint(identity.ink, identity.surface), MapLabels.Ends, sites = false,
-            showsContext = false, night = null, pip = PipMood(stage)?.let { PipRequest(it, ceiling = frame.ceiling, floor = frame.floor) },
+            showsContext = false, night = null, pip = PipMood(parcel.lookStage)?.let { PipRequest(it, ceiling = frame.ceiling, floor = frame.floor) },
             quiet = false, insets = frame.insets, covered = null, buttons = null, language = language, width = frame.size.width,
             height = frame.size.height, dark = dark, highContrast = false, detail = null, distanceUnit = distanceUnit,
         )

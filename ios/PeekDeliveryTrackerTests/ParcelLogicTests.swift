@@ -2816,6 +2816,82 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(delivered.roundOverDay(now: later))
     }
 
+    /// As src/lib/stages.test.ts, parcelStatus.test.ts and parcelPriority.test.ts: from the scan that started its return
+    /// (`return_scan`) until it is back, a parcel says "Return in progress", whatever its newest scan.
+    @MainActor
+    func testAParcelOnItsWayBackSaysItsReturnIsInProgress() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        let start = event(id, .exception, "2026-12-01T10:00:00Z")
+        let moving = event(id, .outForDelivery, "2026-12-02T08:00:00Z")
+        var back = makeParcel(id: id, events: [event(id, .inTransit, "2026-11-30T10:00:00Z"), start, event(id, .inTransit, "2026-12-02T08:00:00Z")])
+        back.expectedDelivery = "2026-12-04"
+        let now = try XCTUnwrap(DateParser.date("2026-12-03T12:00:00Z"))
+        XCTAssertFalse(back.returnInProgress)
+        XCTAssertNotNil(localizer.parcelDeliveryEstimate(back, now: now))
+        back.returnScan = start.id
+
+        XCTAssertTrue(back.returnInProgress)
+        XCTAssertTrue(back.isActive)
+        XCTAssertEqual(back.returnStart?.id, start.id)
+        XCTAssertEqual(back.lookStage, .returned)
+        XCTAssertEqual(localizer.parcelStatus(back, now: now), "Return in progress")
+        XCTAssertEqual(back.displayStatus.tone, .warning)
+        XCTAssertEqual(back.attention(now: now), .returning)
+        XCTAssertEqual(back.notice(now: now)?.text(for: back, localizer, now: now), "Return in progress")
+        XCTAssertNil(localizer.parcelDeliveryEstimate(back, now: now), "Nothing is expected at its reader's any more")
+        XCTAssertEqual(localizer.parcelPageDate(back, frozen: false, now: now)?.text, "On its way back since Tue 1 Dec")
+        XCTAssertEqual(localizer.sharedParcelDetail(back, now: now), "On its way back since Tue 1 Dec")
+        XCTAssertEqual(localizer.widgetStatus(back, now: now), "Return in progress")
+        XCTAssertEqual(back.widgetStage(now: now), .returned)
+        XCTAssertNil(ParcelOrganizer.nextDelivery(from: [back], now: now))
+        XCTAssertEqual(ParcelOrganizer.sections(from: [back], now: now).filter { !$0.parcels.isEmpty }.map(\.kind), [.attention])
+        localizer.language = .de
+        XCTAssertEqual(localizer.parcelStatus(back, now: now), "Rücksendung läuft")
+        localizer.language = .en
+
+        // A problem on the way back is still the return, and nobody takes the parcel out for delivery.
+        back.trackingEvents.append(event(id, .failedAttempt, "2026-12-02T18:00:00Z"))
+        XCTAssertEqual(back.attention(now: now), .returning)
+        var out = back
+        out.trackingEvents = [start, moving]
+        XCTAssertFalse(out.isOnDeliveryRound(now: now))
+        XCTAssertEqual(localizer.widgetStatus(out, now: now), "Return in progress")
+
+        // Without the scan in its history it says the same, but not since when.
+        var short = back
+        short.returnScan = UUID()
+        XCTAssertEqual(localizer.parcelStatus(short, now: now), "Return in progress")
+        XCTAssertNil(short.returnStart)
+        XCTAssertNil(localizer.parcelReturningSince(short, now: now))
+
+        // Back with its sender, or delivered after all, it says so.
+        for (stage, status) in [(TrackingStage.returned, "Returned to sender"), (.delivered, "Delivered")] {
+            var ended = back
+            ended.trackingEvents.append(event(id, stage, "2026-12-03T09:00:00Z"))
+            XCTAssertFalse(ended.returnInProgress)
+            XCTAssertEqual(localizer.parcelStatus(ended, now: now), status)
+        }
+
+        // A parcel read through a link keeps it.
+        let shared = Parcel(shared: PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-11-29T08:00:00Z",
+            returnScan: start.id, syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
+            trackingEvents: back.trackingEvents
+        ))
+        XCTAssertTrue(shared.returnInProgress)
+    }
+
+    /// As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel.
+    @MainActor
+    func testAReturnInProgressCountsAsShown() throws {
+        XCTAssertEqual(ReturningShown.action, "parcel-returning-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(ReturningShown.action))
+    }
+
     /// As src/lib/roundOverShown.ts: a card or a page showing a round that is over counts once a day for each parcel.
     @MainActor
     func testARoundThatIsOverCountsAsShownOnceADayForEachParcel() throws {

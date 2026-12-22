@@ -646,9 +646,10 @@ private struct SharedParcelCard: View {
                         Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadLine != nil))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
-                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-                    if !gift, parcel.heldReturn {
-                        Text(localizer.text("parcel.returnUnderWay",
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
+                    // progress sends the reader to the sender.
+                    if !gift, parcel.heldReturn || parcel.returnInProgress {
+                        Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
@@ -673,7 +674,9 @@ private struct SharedParcelCard: View {
                 }
             }
             ExperimentalJourneyRail(stage: parcel.currentStage, written: gift ? nil : parcel.writtenAheadStep?.stage,
+                                    returning: parcel.returnInProgress,
                                     tint: identity.ink.opacity(0.45), compact: true)
+                .countsReturning(parcel)
         }
         .padding(18)
         .coordinateSpace(.named(Self.cardSpace))
@@ -683,7 +686,8 @@ private struct SharedParcelCard: View {
             let marked = delivery != nil || shop != nil
             if let atlas, let route, !marked || lowerMarks != nil, let refreshButton, let globeButton {
                 // The status is written over the bottom of the map, so Pip stays above it.
-                RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, identity: identity, floor: 160 + room,
+                RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, returning: parcel.returnInProgress,
+                               identity: identity, floor: 160 + room,
                                covered: marked ? lowerMarks : nil, buttons: refreshButton.union(globeButton), room: room)
                     .frame(height: 176 + room)
                     .clipShape(UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous))
@@ -708,7 +712,7 @@ private struct SharedParcelCard: View {
             if let atlas {
                 ParcelMapScreen(
                     atlas: atlas, route: ParcelRoute(parcel: parcel, atlas: atlas, language: localizer.language),
-                    stage: parcel.currentStage, accent: identity.ink
+                    stage: parcel.currentStage, returning: parcel.returnInProgress, accent: identity.ink
                 )
                 .environmentObject(localizer)
             }
@@ -724,7 +728,7 @@ private struct SharedParcelCard: View {
 extension Localizer {
     /// Where a shared parcel waits and until when, when it is expected, or the day it arrived.
     func sharedParcelDetail(_ parcel: Parcel, now: Date = Date()) -> String? {
-        let day = parcelCompletionDate(parcel, now: now) ?? parcelExpectedDay(parcel, now: now) ?? parcelCollectBy(parcel, now: now)
+        let day = parcelCompletionDate(parcel, now: now) ?? parcelReturningSince(parcel, now: now) ?? parcelExpectedDay(parcel, now: now) ?? parcelCollectBy(parcel, now: now)
         return capitalized([parcel.pickupPlace, day].compactMap { $0 }.joined(separator: " · ")).nonEmpty
     }
 

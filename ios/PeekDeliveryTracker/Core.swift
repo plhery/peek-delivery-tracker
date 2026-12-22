@@ -1254,7 +1254,7 @@ final class Localizer: ObservableObject {
     /// The status a widget's row gives the parcel at `now`: in transit again once the day of its round is over with no
     /// scan since (`Parcel.widgetStage`), else the list's.
     func widgetStatus(_ parcel: Parcel, now: Date = Date()) -> String {
-        parcel.widgetStage(now: now) == parcel.currentStage ? parcelStatus(parcel, now: now) : text(TrackingStage.inTransit.localizationKey)
+        parcel.returnInProgress || parcel.widgetStage(now: now) == parcel.currentStage ? parcelStatus(parcel, now: now) : text(TrackingStage.inTransit.localizationKey)
     }
 
     /// A day as a sentence takes it, as the web's `localizedDatePhrase` does: "yesterday", "today" and "tomorrow" alone,
@@ -1285,11 +1285,17 @@ final class Localizer: ObservableObject {
         return deliveryWindow(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
-    /// The date under the status on a parcel's page: the day it ended, else the window still to come, which says it is
+    /// "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it.
+    func parcelReturningSince(_ parcel: Parcel, now: Date = Date()) -> String? {
+        guard let day = parcel.returnStart?.displayDate else { return nil }
+        return text("link.returningSince", ["date": deliveryDate(day, now: now)])
+    }
+
+    /// The date under the status on a parcel's page: the day it ended or its return started, else the window still to come, which says it is
     /// expected ("Expected: Wed 23 Dec"), as a bare day would read as the day the parcel came, else, quieter (`passed`),
     /// when it was expected. A copy no longer updated (`frozen`) has no estimate left to give, nor a day it was expected.
     func parcelPageDate(_ parcel: Parcel, frozen: Bool, now: Date = Date()) -> (text: String, passed: Bool)? {
-        if let ended = parcelCompletionDate(parcel, now: now) { return (ended, false) }
+        if let day = parcelCompletionDate(parcel, now: now) ?? parcelReturningSince(parcel, now: now) { return (day, false) }
         if !frozen, let window = parcelDeliveryWindow(parcel, now: now) { return (text("detail.expected", ["date": window]), false) }
         // Not beside a delivery round that is over, which names its day and says no delivery was recorded since.
         guard !frozen, !parcel.roundOver(now: now), let passed = parcelPassedEstimate(parcel, now: now) else { return nil }
@@ -1336,7 +1342,7 @@ final class Localizer: ObservableObject {
     /// The carrier's estimate while the parcel is on its way and the estimate's last day has not passed.
     private func liveEstimate(_ parcel: Parcel, now: Date) -> (value: String, date: Date)? {
         guard let value = parcel.expectedDelivery,
-              parcel.currentStage?.isFinal != true,
+              parcel.currentStage?.isFinal != true, !parcel.returnInProgress,
               parcel.currentStage != .readyForPickup, parcel.currentStage != .failedAttempt,
               parcel.currentStage != .exception,
               let date = DateParser.deliveryDate(value) else { return nil }

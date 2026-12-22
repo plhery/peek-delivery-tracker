@@ -55,7 +55,7 @@ enum DeliveryWidgetPictures {
         let identity = CarrierVisualIdentity.of(parcel.displayedCarrier, language: localizer.language)
         var shown: [String] = [
             "\(version)", parcel.id.uuidString, identity.name, identity.family, identity.colors.joined(separator: ","),
-            localizer.language.rawValue, "\(scale)", parcel.currentStage?.rawValue ?? "", parcel.carrierData?.destinationCountry ?? "",
+            localizer.language.rawValue, "\(scale)", parcel.lookStage?.rawValue ?? "", parcel.carrierData?.destinationCountry ?? "",
         ]
         if let town = parcel.destinationPlace { shown.append("\(town)") }
         if let town = parcel.usualPlace { shown.append("usual \(town)") }
@@ -87,7 +87,7 @@ enum DeliveryWidgetPictures {
                 if placed, let atlas {
                     let route = RouteEngraving(
                         atlas: atlas, route: ParcelRoute(parcel: parcel, atlas: atlas, language: localizer.language),
-                        stage: parcel.currentStage, identity: identity, peek: false, insets: frame.insets, ceiling: frame.ceiling,
+                        stage: parcel.currentStage, returning: parcel.returnInProgress, identity: identity, peek: false, insets: frame.insets, ceiling: frame.ceiling,
                         floor: frame.floor
                     )
                     .environment(\.distanceUnit, unit)
@@ -98,7 +98,7 @@ enum DeliveryWidgetPictures {
                     guard write(route, dark: dark, localizer: localizer, to: file) else { return false }
                 } else {
                     // With no route to draw, Pip still stands where it would be.
-                    let pip = LonePip(mood: PipMood(stage: parcel.currentStage) ?? .look, identity: identity, frame: frame)
+                    let pip = LonePip(mood: PipMood(stage: parcel.lookStage) ?? .look, identity: identity, frame: frame)
                     guard write(pip, dark: dark, localizer: localizer, to: file) else { return false }
                 }
                 await Task.yield()

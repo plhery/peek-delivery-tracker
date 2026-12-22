@@ -251,7 +251,7 @@ object DeliveryWidgetPictures {
         val identity = CarrierVisualIdentity.of(parcel.displayedCarrier, language = localizer.language)
         val shown = listOf(
             "$version", parcel.id.uuidString, identity.name, identity.family, identity.colors.joinToString(","), localizer.language.rawValue,
-            "$scale", parcel.currentStage?.rawValue ?: "", parcel.carrierData?.destinationCountry ?: "",
+            "$scale", parcel.lookStage?.rawValue ?: "", parcel.carrierData?.destinationCountry ?: "",
         ) + listOfNotNull(parcel.destinationPlace?.toString(), parcel.usualPlace?.let { "usual $it" }, localizer.distanceUnit.takeIf { it == DistanceUnit.Miles }?.code) +
             parcel.trackingEvents.map { "${it.stage.rawValue} ${it.occurredAt} ${it.location ?: ""} ${it.place?.toString() ?: ""}" }
         val digest = MessageDigest.getInstance("SHA-256").digest(shown.joinToString("\n").toByteArray(Charsets.UTF_8))

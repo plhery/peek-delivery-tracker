@@ -509,6 +509,20 @@ val Parcel.awaitedCarrier: CarrierId?
         return if (waits) carrier else null
     }
 
+/**
+ * Whether the parcel is on its way back to its sender ([Parcel.returnScan]): its carrier announced the return and has not
+ * brought it back yet. The app says "Return in progress" in place of its stage, and it stays among the active parcels, as
+ * on the web and the iPhone.
+ */
+val Parcel.returnInProgress: Boolean get() = returnScan != null && currentStage?.isFinal == false
+
+/** The scan that started the return the parcel is on, where its history holds it. */
+val Parcel.returnStart: TrackingEvent?
+    get() = if (returnInProgress) trackingEvents.firstOrNull { it.id == returnScan } else null
+
+/** The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts. */
+val Parcel.lookStage: TrackingStage? get() = if (returnInProgress) TrackingStage.Returned else currentStage
+
 val Parcel.displayStatus: ParcelDisplayStatus
     get() {
         if (!hasCarrierUpdate && syncStatus == SyncStatus.Error && numberToCheck) {
@@ -542,6 +556,7 @@ val Parcel.displayStatus: ParcelDisplayStatus
             return ParcelDisplayStatus(key, ParcelTone.Normal, syncing = false)
         }
         val currentStage = currentStage ?: return ParcelDisplayStatus("status.unannounced", ParcelTone.Normal, syncing = false)
+        if (returnInProgress) return ParcelDisplayStatus("stage.returning", ParcelTone.Warning, syncing = false)
         return ParcelDisplayStatus(currentStage.localizationKey, currentStage.metadata.tone, syncing = false)
     }
 
@@ -558,6 +573,8 @@ fun Parcel.notice(now: Instant = AppClock.now()): ParcelAttention? {
 val Parcel.updateFailed: Boolean get() = syncStatus == SyncStatus.Error && !numberToCheck && awaitedCarrier == null
 
 fun Parcel.attention(now: Instant = AppClock.now()): ParcelAttention? {
+    // On its way back to its sender, whatever its newest scan says.
+    if (returnInProgress) return ParcelAttention.Returning
     // The carrier waits on the recipient until a later scan says it moved on.
     currentEvent?.recipientAction?.let { return ParcelAttention(it) }
     when (currentStage) {
@@ -633,6 +650,12 @@ object RoundOverShown : ShownOnceADay("parcel-round-over-shown")
 object CollectByShown : ShownOnceADay("parcel-collect-by-shown")
 
 /**
+ * Counts `parcel-returning-shown` as a card or a parcel's page says its return is in progress ([Parcel.returnInProgress]):
+ * at most once a day for each parcel while the app runs, as the web counts it on a page load.
+ */
+object ReturningShown : ShownOnceADay("parcel-returning-shown")
+
+/**
  * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
  * not real scans ([writtenAheadOnly]): at most once a day for each parcel while the app runs, as the web counts it on a
  * page load (`useWrittenAheadShown`).
@@ -693,19 +716,20 @@ val Parcel.deliveryRoundDayEnd: Instant?
  * flagged for no update only once its round has ended.
  */
 fun Parcel.isOnDeliveryRound(now: Instant = AppClock.now()): Boolean {
-    if (currentStage != TrackingStage.OutForDelivery) return false
+    if (currentStage != TrackingStage.OutForDelivery || returnInProgress) return false
     val ends = deliveryRoundDayEnd ?: return true
     return now < ends
 }
 
 /**
  * The stage a widget's row marks the parcel with at `now`: in transit again once the day of its round is over with no
- * scan since ([isOnDeliveryRound]), where the list's status is that of being out for delivery.
+ * scan since ([isOnDeliveryRound]), where the list's status is that of being out for delivery, and a return's from the day
+ * it starts ([lookStage]).
  */
 fun Parcel.widgetStage(now: Instant = AppClock.now()): TrackingStage? =
     if (currentStage == TrackingStage.OutForDelivery && !isOnDeliveryRound(now) &&
         displayStatus.key == TrackingStage.OutForDelivery.localizationKey
-    ) TrackingStage.InTransit else currentStage
+    ) TrackingStage.InTransit else lookStage
 
 /** Whether the map has a place to draw: a generated track's are left out. */
 val Parcel.hasMappedPlace: Boolean get() = GeneratedTrack.without(trackingEvents).any { it.place != null }
@@ -767,12 +791,13 @@ val Parcel.checksStopped: Boolean get() = !checksStoppedAt.isNullOrEmpty()
  * from the parcel's stage, as the web's `writtenAheadStep`. Readers expect to see the parcel move, so the card's flag and
  * the page name its stage and day as the carrier's plan, no scan ([Localizer.writtenAheadPlanFlag],
  * [Localizer.writtenAheadPlanLine]), the journey rail runs on dashed to it, and the history shows the written steps open.
- * The stage stays the scans'. Open parcels only. Two steps at the same time: the later one in the list.
+ * The stage stays the scans'. Open parcels only, and none on its way back. Two steps at the same time: the later one in
+ * the list.
  */
 val Parcel.writtenAheadStep: PlannedTrackingEvent?
     get() {
         val written = writtenAheadEvents.orEmpty()
-        if (writtenAheadBy == null || isArchived || written.isEmpty()) return null
+        if (writtenAheadBy == null || isArchived || returnInProgress || written.isEmpty()) return null
         val stage = currentStage
         if (stage == TrackingStage.Delivered || stage == TrackingStage.Returned) return null
         // A status seen at a check carries the check's time, not the carrier's.
@@ -1074,6 +1099,8 @@ object GeneratedTrack {
 }
 
 enum class ParcelAttention(val rawValue: String) {
+    /** On its way back to its sender, which the status line says already. */
+    Returning("returning"),
     SyncError("sync_error"),
     FailedAttempt("failed_attempt"),
     CustomsTaxId("customs_tax_id"),
@@ -1086,7 +1113,7 @@ enum class ParcelAttention(val rawValue: String) {
     Stalled("stalled"),
     NotAnnounced("not_announced");
 
-    val localizationKey: String get() = "attention.$rawValue"
+    val localizationKey: String get() = if (this == Returning) "stage.returning" else "attention.$rawValue"
 
     /**
      * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its current scan as a short

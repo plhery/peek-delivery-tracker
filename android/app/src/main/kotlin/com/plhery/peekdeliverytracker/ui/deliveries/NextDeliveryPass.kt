@@ -49,6 +49,7 @@ import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
+import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
 import com.plhery.peekdeliverytracker.core.updateFailed
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -221,7 +222,7 @@ fun NextDeliveryPass(
             // The card is one tap target, so the drawing takes no touches of its own.
             RouteEngraving(
                 atlas = atlas, route = rememberParcelRoute(parcel, atlas, language), stage = parcel.currentStage,
-                identity = identity, language = language,
+                returning = parcel.returnInProgress, identity = identity, language = language,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(160.dp)

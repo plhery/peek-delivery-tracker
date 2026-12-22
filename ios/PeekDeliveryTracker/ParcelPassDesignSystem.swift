@@ -25,7 +25,7 @@ enum ExperimentalPalette {
     static let ochreSurface = Brand.color(light: "#FFEBAB", dark: "#2F220E")
 
     static func surface(for parcel: Parcel) -> Color {
-        switch parcel.currentStage {
+        switch parcel.lookStage {
         case .delivered: deliveredSurface
         case .customs, .exception, .failedAttempt, .readyForPickup, .returned: pickupSurface
         case .outForDelivery: ochreSurface
@@ -35,7 +35,7 @@ enum ExperimentalPalette {
     }
 
     static func tint(for parcel: Parcel) -> Color {
-        let hex = tintHex(for: parcel.currentStage)
+        let hex = tintHex(for: parcel.lookStage)
         return Brand.color(light: hex[0], dark: hex[1])
     }
 
@@ -301,6 +301,8 @@ struct ExperimentalJourneyRail: View {
     /// The stage the carrier's route written in advance reaches past the scans (`Parcel.writtenAheadStep`): the steps on
     /// to it are dashed, never filled, as no real scan.
     var written: TrackingStage? = nil
+    /// On its way back to its sender (`Parcel.returnInProgress`): the rail stops where the parcel was, and says so.
+    var returning = false
     let tint: Color
     var compact = false
     /// Nothing has started: every step is empty, as for an order no carrier has yet.
@@ -350,7 +352,7 @@ struct ExperimentalJourneyRail: View {
             localizer.text("progress.step", [
                 "step": current + 1,
                 "total": TrackingStage.core.count,
-                "stage": localizer.text(stage?.localizationKey ?? "status.pending"),
+                "stage": localizer.text(returning ? "stage.returning" : stage?.localizationKey ?? "status.pending"),
             ])
         )
     }

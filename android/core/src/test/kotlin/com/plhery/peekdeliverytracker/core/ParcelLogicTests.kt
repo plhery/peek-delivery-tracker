@@ -1381,6 +1381,85 @@ class ParcelLogicTests {
         assertTrue(CollectByShown.action in AnalyticsCatalog.bundled!!.actions)
     }
 
+    /**
+     * As src/lib/stages.test.ts, parcelStatus.test.ts and parcelPriority.test.ts: from the scan that started its return
+     * (`return_scan`) until it is back, a parcel says "Return in progress", whatever its newest scan.
+     */
+    @Test
+    fun aParcelOnItsWayBackSaysItsReturnIsInProgress() {
+        val localizer = Localizer(AppLanguage.En)
+        val id = UUID.randomUUID()
+        val start = event(id, TrackingStage.Exception, "2026-12-01T10:00:00Z")
+        val moving = event(id, TrackingStage.InTransit, "2026-12-02T08:00:00Z")
+        val now = Instant.parse("2026-12-03T12:00:00Z")
+        val before = makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, "2026-11-30T10:00:00Z"), start, moving))
+            .copy(expectedDelivery = "2026-12-04")
+        assertFalse(before.returnInProgress)
+        assertNotNull(localizer.parcelDeliveryEstimate(before, now))
+        val back = before.copy(returnScan = start.id)
+
+        assertTrue(back.returnInProgress)
+        assertTrue(back.isActive)
+        assertEquals(start.id, back.returnStart?.id)
+        assertEquals(TrackingStage.Returned, back.lookStage)
+        assertEquals("Return in progress", localizer.parcelStatus(back, now))
+        assertEquals(ParcelTone.Warning, back.displayStatus.tone)
+        assertEquals(ParcelAttention.Returning, back.attention(now))
+        assertEquals("Return in progress", back.notice(now)?.label(back, localizer, now))
+        assertNull("Nothing is expected at its reader's any more", localizer.parcelDeliveryEstimate(back, now))
+        assertEquals("On its way back since Tue 1 Dec", localizer.parcelReturningSince(back, now))
+        assertEquals("On its way back since Tue 1 Dec", localizer.sharedParcelDetail(back, now))
+        assertEquals("Return in progress", localizer.widgetStatus(back, now))
+        assertEquals(TrackingStage.Returned, back.widgetStage(now))
+        assertNull(ParcelOrganizer.nextDelivery(listOf(back), now))
+        assertEquals(listOf(ParcelSectionKind.Attention), ParcelOrganizer.sections(listOf(back), now).filter { it.parcels.isNotEmpty() }.map { it.kind })
+        assertEquals("Rücksendung läuft", Localizer(AppLanguage.De).parcelStatus(back, now))
+
+        // A problem on the way back is still the return, and nobody takes the parcel out for delivery.
+        val problem = back.copy(trackingEvents = back.trackingEvents + event(id, TrackingStage.FailedAttempt, "2026-12-02T18:00:00Z"))
+        assertEquals(ParcelAttention.Returning, problem.attention(now))
+        val out = back.copy(trackingEvents = listOf(start, event(id, TrackingStage.OutForDelivery, "2026-12-02T08:00:00Z")))
+        assertFalse(out.isOnDeliveryRound(now))
+        assertEquals("Return in progress", localizer.widgetStatus(out, now))
+
+        // Without the scan in its history it says the same, but not since when.
+        val short = back.copy(returnScan = UUID.randomUUID())
+        assertEquals("Return in progress", localizer.parcelStatus(short, now))
+        assertNull(short.returnStart)
+        assertNull(localizer.parcelReturningSince(short, now))
+
+        // Back with its sender, or delivered after all, it says so.
+        for ((stage, status) in listOf(TrackingStage.Returned to "Returned to sender", TrackingStage.Delivered to "Delivered")) {
+            val ended = back.copy(trackingEvents = back.trackingEvents + event(id, stage, "2026-12-03T09:00:00Z"))
+            assertFalse(ended.returnInProgress)
+            assertEquals(status, localizer.parcelStatus(ended, now))
+        }
+
+        // A parcel read through a link keeps it.
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, createdAt = "2026-11-29T08:00:00Z",
+                returnScan = start.id, syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(), notificationsMuted = false,
+                trackingEvents = back.trackingEvents,
+            ),
+        )
+        assertTrue(shared.returnInProgress)
+    }
+
+    /** As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel. */
+    @Test
+    fun aReturnInProgressCountsOnceADay() {
+        ReturningShown.reset()
+        val zone = ZoneId.of("Europe/Paris")
+        val first = UUID.randomUUID()
+        val morning = java.time.LocalDate.of(2026, 12, 5).atTime(9, 0).atZone(zone).toInstant()
+        assertTrue(ReturningShown.action in AnalyticsCatalog.bundled!!.actions)
+        assertTrue(ReturningShown.take(first, morning, zone))
+        assertFalse(ReturningShown.take(first, morning.plusSeconds(10 * 3_600), zone))
+        assertTrue(ReturningShown.take(first, morning.plusSeconds(86_400), zone))
+        ReturningShown.reset()
+    }
+
     /** Sent out late on 5 August UTC, its round ending at midnight on the carrier's clock, ten hours east. */
     private fun outForDeliveryOnAugustFifth(): Parcel {
         val id = UUID.randomUUID()

@@ -95,6 +95,8 @@ import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.refusedPostcode
+import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.returnStart
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.shopPageReason
@@ -294,7 +296,7 @@ internal fun LivePassCard(
             ) {
                 // The title is written over the bottom of the map, so Pip stays above it.
                 RouteEngraving(
-                    atlas = atlas, route = engraved, stage = parcel.currentStage, identity = branding, language = language,
+                    atlas = atlas, route = engraved, stage = parcel.currentStage, returning = parcel.returnInProgress, identity = branding, language = language,
                     modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = frames.covered,
                     buttons = buttons, room = metrics.routeRoom, entrance = if (reduceMotion) null else Motion.easeOut(0.5),
                 )
@@ -521,7 +523,7 @@ internal fun LivePassCard(
                 // An estimate says it is expected, as a bare day would read as the day the parcel came. A copy Peek no longer
                 // updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A date Peek AI doubts takes
                 // its "?".
-                val completion = localizer.parcelCompletionDate(parcel, now)
+                val completion = localizer.parcelCompletionDate(parcel, now) ?: localizer.parcelReturningSince(parcel, now)
                 val estimate = if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)
                 val date = completion ?: estimate?.let { localizer.text("detail.expected", mapOf("date" to it)) }
                 if (date != null) {
@@ -567,10 +569,11 @@ internal fun LivePassCard(
             parcel.writtenAheadBy?.takeIf { !parcel.isArchived && !frozen && parcel.writtenDelivery }?.let { writer ->
                 EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), askOnly = writtenAhead != null)
             }
-            // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-            if (!parcel.isArchived && !frozen && parcel.heldReturn) {
+            // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in progress
+            // sends the reader to the sender.
+            if (!parcel.isArchived && !frozen && (parcel.heldReturn || parcel.returnInProgress)) {
                 Text(
-                    localizer.text("parcel.returnUnderWay", mapOf("carrier" to displayed)),
+                    localizer.text(if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay", mapOf("carrier" to displayed)),
                     color = secondary,
                     style = type.caption.sfLines(),
                 )
@@ -584,7 +587,7 @@ internal fun LivePassCard(
                 ParcelFlag(localizer.text("attention.generated"), "exclamationmark.triangle")
                 Text(localizer.text("link.generated", mapOf("carrier" to displayed)), color = secondary, style = type.caption.sfLines())
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage)
+            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage, returning = parcel.returnInProgress)
         }
     }
 }
@@ -943,9 +946,16 @@ private fun PostcodeNote(text: String, button: String?, modifier: Modifier, acti
     }
 }
 
-/** The scan after which the carrier waits on the reader ([waitsOnReader]), while the parcel isn't archived. */
+/** The scan after which the carrier waits on the reader ([waitsOnReader]), while the parcel isn't archived nor on its way back. */
 internal fun carrierWaits(parcel: Parcel): TrackingEvent? =
-    parcel.currentEvent?.takeIf { !parcel.isArchived && it.waitsOnReader() }
+    parcel.currentEvent?.takeIf { !parcel.isArchived && !parcel.returnInProgress && it.waitsOnReader() }
+
+/**
+ * The scan whose words the page quotes: the one the carrier waits on the reader for ([carrierWaits]), or, on a return in
+ * progress, the one that started it, which says why.
+ */
+internal fun carrierSays(parcel: Parcel): TrackingEvent? =
+    if (parcel.returnInProgress) parcel.returnStart?.takeIf { !parcel.isArchived } else carrierWaits(parcel)
 
 /**
  * Where the card's buttons and the delivering carrier's mark stand on it, in points from its top leading corner, which

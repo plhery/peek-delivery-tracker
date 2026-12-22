@@ -778,10 +778,10 @@ class Localizer(
 
     /**
      * The status a widget's row gives the parcel at `now`: in transit again once the day of its round is over with no
-     * scan since ([widgetStage]), else the list's.
+     * scan since ([widgetStage]), else the list's, a return in progress among them.
      */
     fun widgetStatus(parcel: Parcel, now: Instant = AppClock.now()): String =
-        if (parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel, now) else text(TrackingStage.InTransit.localizationKey)
+        if (parcel.returnInProgress || parcel.widgetStage(now) == parcel.currentStage) parcelStatus(parcel, now) else text(TrackingStage.InTransit.localizationKey)
 
     /** "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it ([writtenAheadOnly]). */
     fun writtenAheadLine(carrier: CarrierId): String =
@@ -902,7 +902,7 @@ class Localizer(
         val value = parcel.expectedDelivery ?: return null
         val stage = parcel.currentStage
         if (stage?.isFinal == true || stage == TrackingStage.ReadyForPickup || stage == TrackingStage.FailedAttempt ||
-            stage == TrackingStage.Exception
+            stage == TrackingStage.Exception || parcel.returnInProgress
         ) return null
         val date = DateParser.deliveryDate(value) ?: return null
         val zone = ZoneId.systemDefault()
@@ -937,6 +937,12 @@ class Localizer(
         val zone = ZoneId.systemDefault()
         val today = now.atZone(zone).toLocalDate()
         return date.atZone(zone).toLocalDate() == today || parcel.currentEvent?.displayDate?.atZone(zone)?.toLocalDate() == today
+    }
+
+    /** "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. */
+    fun parcelReturningSince(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        val day = parcel.returnStart?.displayDate ?: return null
+        return text("link.returningSince", mapOf("date" to deliveryDate(day, now)))
     }
 
     fun parcelCompletionDate(parcel: Parcel, now: Instant = AppClock.now()): String? {

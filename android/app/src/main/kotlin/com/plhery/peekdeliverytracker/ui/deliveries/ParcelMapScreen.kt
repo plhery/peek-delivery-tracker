@@ -106,7 +106,8 @@ import kotlin.math.max
  * view is selected, and either brings it back; the view shown brings it back too (A-G14). TalkBack hears the map as
  * one image named by its ends, as VoiceOver does, with nothing to adjust, reaches it through `mapFocus`, and hears the
  * views as a group, "Map view" as it comes to them, the one shown selected. Up close it draws the rivers, lakes,
- * built-up areas, roads and towns of the detail tiles, read as it needs them ([rememberWorldDetail]).
+ * built-up areas, roads and towns of the detail tiles, read as it needs them ([rememberWorldDetail]). On a parcel on its
+ * way back to its sender (`returning`) Pip worries, whatever the stage.
  */
 @Composable
 internal fun ParcelMapScreen(
@@ -119,6 +120,7 @@ internal fun ParcelMapScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     mapFocus: AccessibilityFocus? = null,
+    returning: Boolean = false,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -174,7 +176,7 @@ internal fun ParcelMapScreen(
                     interactive = true, night = time, live = stage != TrackingStage.Delivered && stage != TrackingStage.Returned,
                     // Pip came along from the card. Here he keeps clear of what lies over the map: the summary and the
                     // button that closes it.
-                    pip = PipMood(stage)?.let { PipRequest(it, inset = true) },
+                    pip = PipMood(if (returning) TrackingStage.Returned else stage)?.let { PipRequest(it, inset = true) },
                     insets = layout.insets, recenter = recenter, language = language, detail = detail,
                     onFreeChange = { free = it },
                 )

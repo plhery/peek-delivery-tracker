@@ -3013,7 +3013,7 @@ class ParcelStore(
         /** How a widget's row marks the parcel at `now` ([widgetStage]). */
         private fun widgetRowStage(parcel: Parcel, localizer: Localizer, now: Instant): DeliveryWidgetStage {
             val stage = parcel.widgetStage(now)
-            val key = if (stage == parcel.currentStage) parcel.displayStatus.key else TrackingStage.InTransit.localizationKey
+            val key = if (parcel.returnInProgress || stage == parcel.currentStage) parcel.displayStatus.key else TrackingStage.InTransit.localizationKey
             val status = localizer.widgetStatus(parcel, now)
             return DeliveryWidgetStage.of(stage, status, localizer.widgetShortStatus(key, status))
         }

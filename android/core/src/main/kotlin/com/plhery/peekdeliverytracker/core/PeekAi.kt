@@ -114,10 +114,10 @@ private val notDue = setOf(TrackingStage.Delivered, TrackingStage.Returned, Trac
 
 /**
  * Peek AI's estimate for a parcel while it holds, and while the parcel is still on its way: a copy kept from before a
- * scan that delivered it, or an archived parcel, says none.
+ * scan that delivered it, an archived parcel or one on its way back says none.
  */
 fun parcelPeekAi(parcel: Parcel, now: Instant = AppClock.now()): PeekAi? {
-    if (parcel.isArchived || parcel.currentStage in notDue) return null
+    if (parcel.isArchived || parcel.returnScan != null || parcel.currentStage in notDue) return null
     return currentPeekAi(parcel.peekAi, now)
 }
 

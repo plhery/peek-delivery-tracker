@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.returnInProgress
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -38,7 +39,8 @@ import kotlinx.coroutines.async
  * below its top row, `buttons` its buttons over the top, and `room` how much lower the route starts below a second
  * carrier's mark. Its camera flies to a new frame (A-AN46), as a scan, a refresh, the text size or the language frames
  * it anew. With `peek`, two fingers zoom it closer until they lift (A-G13); off on Next up, which is one tap target in
- * a scrolling list. The dot pulses only while it is [running], which a picture whose story is stopped turns off.
+ * a scrolling list. The dot pulses only while it is [running], which a picture whose story is stopped turns off. On a
+ * parcel on its way back to its sender (`returning`) Pip worries, whatever the stage.
  * Decorative.
  */
 @Composable
@@ -58,6 +60,7 @@ fun RouteEngraving(
     peek: Boolean = true,
     entrance: FiniteAnimationSpec<Float>? = null,
     running: Boolean = true,
+    returning: Boolean = false,
 ) {
     WorldMapView(
         atlas = atlas, route = route, mode = route.defaultMode(stage),
@@ -66,7 +69,7 @@ fun RouteEngraving(
         // The parcel's dot pulses until the journey is over.
         live = running && stage != TrackingStage.Delivered && stage != TrackingStage.Returned,
         // Pip keeps below the top row of the parcel's page, and of Next up alike, so both show the same picture.
-        pip = PipMood(stage)?.let { PipRequest(it, ceiling = ceiling, floor = floor) },
+        pip = PipMood(if (returning) TrackingStage.Returned else stage)?.let { PipRequest(it, ceiling = ceiling, floor = floor) },
         fades = true, insets = insets.copy(top = insets.top + room), covered = covered, buttons = buttons, language = language,
         entrance = entrance,
     )
@@ -162,13 +165,14 @@ internal object WorldAtlases {
 }
 
 /**
- * `ParcelRoute(parcel:atlas:language:)`, the same object for as long as the parcel's scans, its destination and the
- * language stay the same, across cards and recompositions, so its map's picture is found again ([MapScenes]).
+ * `ParcelRoute(parcel:atlas:language:)`, the same object for as long as the parcel's scans, its destination, its return and
+ * the language stay the same, across cards and recompositions, so its map's picture is found again ([MapScenes]).
  */
 @Composable
 fun rememberParcelRoute(parcel: Parcel, atlas: WorldAtlas, language: AppLanguage): ParcelRoute {
     val key = ParcelRoutes.Key(
-        parcel.trackingEvents, parcel.carrierData?.destinationCountry, parcel.destinationPlace, parcel.usualPlace, language, atlas,
+        parcel.trackingEvents, parcel.carrierData?.destinationCountry, parcel.destinationPlace, parcel.usualPlace,
+        parcel.returnInProgress, language, atlas,
     )
     return remember(key) { ParcelRoutes.of(key, parcel) }
 }
@@ -179,6 +183,7 @@ internal object ParcelRoutes {
         val destination: String?,
         val town: EventPlace?,
         val usualTown: EventPlace?,
+        val returning: Boolean,
         val language: AppLanguage,
         val atlas: WorldAtlas,
     )

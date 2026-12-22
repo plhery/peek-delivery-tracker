@@ -138,6 +138,7 @@ import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.reason
+import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
@@ -1022,6 +1023,7 @@ private fun SharedParcelCard(
     val checksStopped = if (gift) null else localizer.checksStoppedText(parcel)
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
+    ReturningCounted(parcel, source::action)
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()
     val doubt = localizer.parcelPeekAiDoubt(parcel, showPeekAi, now())
@@ -1074,7 +1076,7 @@ private fun SharedParcelCard(
             ) {
                 // The status is written over the bottom of the map, so Pip stays above it.
                 RouteEngraving(
-                    atlas = atlas, route = engraved, stage = parcel.currentStage, identity = identity, language = language,
+                    atlas = atlas, route = engraved, stage = parcel.currentStage, returning = parcel.returnInProgress, identity = identity, language = language,
                     modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = frames.covered,
                     buttons = frames.buttons, room = metrics.routeRoom, entrance = if (reduceMotion) null else Motion.easeOut(0.5),
                 )
@@ -1199,10 +1201,14 @@ private fun SharedParcelCard(
                     parcel.writtenAheadBy?.takeIf { !gift && parcel.writtenDelivery }?.let { writer ->
                         EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), textAlign = textAlign, askOnly = writtenAhead != null)
                     }
-                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-                    if (!gift && parcel.heldReturn) {
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
+                    // progress sends the reader to the sender.
+                    if (!gift && (parcel.heldReturn || parcel.returnInProgress)) {
                         Text(
-                            localizer.text("parcel.returnUnderWay", mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language))),
+                            localizer.text(
+                                if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay",
+                                mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language)),
+                            ),
                             color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
                         )
                     }
@@ -1236,14 +1242,14 @@ private fun SharedParcelCard(
                 // Without a route to draw, the kraft parcel keeps the card company, its carrier's label on its side.
                 if (!placed && !arrived && !large) SmallPip(Modifier.size(width = 84.dp, height = Dp.Unspecified).testTag(LINK_PIP), label = label)
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage)
+            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage, returning = parcel.returnInProgress)
         }
     }
     if (atlas != null && route != null) {
         FullScreenCover(visible = showingMap, onDismiss = { showingMap = false }, paneTitle = localizer.text("map.open"), id = "linkMap") {
             ParcelMapScreen(
-                atlas = atlas, route = route, stage = parcel.currentStage, accent = identity.ink, hinge = null, levelHinge = null,
-                onClose = { showingMap = false },
+                atlas = atlas, route = route, stage = parcel.currentStage, returning = parcel.returnInProgress, accent = identity.ink,
+                hinge = null, levelHinge = null, onClose = { showingMap = false },
             )
         }
     }

@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.plhery.peekdeliverytracker.core.currentStage
+import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -119,7 +120,7 @@ private fun ParcelMapCover(
     ) {
         ParcelMapScreen(
             atlas = atlas, route = rememberParcelRoute(parcel, atlas, language), stage = parcel.currentStage,
-            accent = identity.ink, hinge = hinge, levelHinge = levelHinge, onClose = { close() }, mapFocus = mapFocus,
+            returning = parcel.returnInProgress, accent = identity.ink, hinge = hinge, levelHinge = levelHinge, onClose = { close() }, mapFocus = mapFocus,
         )
     }
 }

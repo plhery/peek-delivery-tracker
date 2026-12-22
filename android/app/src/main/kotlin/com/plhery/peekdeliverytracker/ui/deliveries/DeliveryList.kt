@@ -98,7 +98,9 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
+import com.plhery.peekdeliverytracker.core.ReturningShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
+import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.shopStoppedBanners
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
@@ -1100,6 +1102,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
     CollectByCounted(state, parcel)
+    ReturningCounted(parcel, state.source::action)
     PeekAiCounted(state, shown, peekAi)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
@@ -1132,6 +1135,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
     CollectByCounted(state, parcel)
+    ReturningCounted(parcel, state.source::action)
     // One just delivered keeps the flag it showed as it was until it lets it go, a moment later, so that the card's new
     // height moves the cards under it rather than jumping them (`unflagged`); under Reduce Motion it goes at once.
     var unflagged by remember(parcel.id) { mutableStateOf(arrived) }
@@ -1176,6 +1180,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
     CollectByCounted(state, parcel)
+    ReturningCounted(parcel, state.source::action)
     when {
         item.kind == ParcelSectionKind.Delivered -> {
             val place = state.cardPlace(parcel.id)
@@ -1420,6 +1425,19 @@ internal fun CollectByCounted(state: DeliveriesState, parcel: Parcel) {
     val shown = !state.source.isFrozen(parcel) && localizer.parcelCollectBy(parcel, now()) != null
     LaunchedEffect(parcel.id, shown) {
         if (shown && CollectByShown.take(parcel.id, now())) state.source.action(CollectByShown.action)
+    }
+}
+
+/**
+ * Counts a card or a parcel's page saying that its return is in progress ([returnInProgress]): once a day for each parcel
+ * ([ReturningShown]), as the web and the iPhone count theirs.
+ */
+@Composable
+internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
+    val now = LocalNow.current
+    val returning = parcel.returnInProgress
+    LaunchedEffect(parcel.id, returning) {
+        if (returning && ReturningShown.take(parcel.id, now())) action(ReturningShown.action)
     }
 }
 

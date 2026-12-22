@@ -234,7 +234,7 @@ struct ParcelDetailView: View {
             if let parcel, let atlas {
                 ParcelMapScreen(
                     atlas: atlas, route: ParcelRoute(parcel: parcel, atlas: atlas, language: localizer.language),
-                    stage: parcel.currentStage, accent: identity(parcel).ink
+                    stage: parcel.currentStage, returning: parcel.returnInProgress, accent: identity(parcel).ink
                 )
                 .environmentObject(localizer)
             }
@@ -688,6 +688,7 @@ struct ParcelDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
                     .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
+                    .countsReturning(parcel)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
                     .countsPeekAiDoubt(parcel, shown: doubted)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
@@ -712,9 +713,10 @@ struct ParcelDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("parcel.estimates")
                     }
-                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-                    if !parcel.isArchived, !frozen, parcel.heldReturn {
-                        Text(localizer.text("parcel.returnUnderWay",
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
+                    // progress sends the reader to the sender.
+                    if !parcel.isArchived, !frozen, parcel.heldReturn || parcel.returnInProgress {
+                        Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -732,6 +734,7 @@ struct ParcelDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     ExperimentalJourneyRail(stage: parcel.currentStage, written: frozen ? nil : parcel.writtenAheadStep?.stage,
+                                            returning: parcel.returnInProgress,
                                             tint: branding.ink.opacity(0.45), compact: true)
                 })
             }
@@ -744,7 +747,8 @@ struct ParcelDetailView: View {
                 if let atlas, let route, !marked || lowerMarks != nil, buttonRow != nil,
                    !typeSize.isAccessibilitySize || headerHeight > 0 {
                     // The title is written over the bottom of the map, so Pip stays above it.
-                    RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, identity: branding, floor: 160 + room + lower,
+                    RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, returning: parcel.returnInProgress,
+                                   identity: branding, floor: 160 + room + lower,
                                    covered: marked ? lowerMarks : nil, buttons: buttonRow, room: room + lower)
                         .frame(height: 176 + room + lower)
                         .clipShape(UnevenRoundedRectangle(topLeadingRadius: 18, topTrailingRadius: 18))
@@ -782,7 +786,7 @@ struct ParcelDetailView: View {
                 if let waitingAt {
                     pickupPointCard(waitingAt, identity: branding)
                 }
-                if let words = carrierWaits(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                if let words = carrierSays(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                     carrierSaysNote(words, carrier: carrier.displayName)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
@@ -1022,9 +1026,15 @@ struct ParcelDetailView: View {
     /// After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
     /// the page says so and quotes it.
     private func carrierWaits(_ parcel: Parcel) -> TrackingEvent? {
-        guard !parcel.isArchived, let event = parcel.currentEvent,
+        guard !parcel.isArchived, !parcel.returnInProgress, let event = parcel.currentEvent,
               event.recipientAction != nil || [.failedAttempt, .exception].contains(event.stage) else { return nil }
         return event
+    }
+
+    /// The scan whose words the page quotes: the one the carrier waits on the reader for, or, on a return in progress, the
+    /// one that started it, which says why.
+    private func carrierSays(_ parcel: Parcel) -> TrackingEvent? {
+        parcel.returnInProgress ? (parcel.isArchived ? nil : parcel.returnStart) : carrierWaits(parcel)
     }
 
     private func carrierSaysNote(_ words: String, carrier: String) -> some View {

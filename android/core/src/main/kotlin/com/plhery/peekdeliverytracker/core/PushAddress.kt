@@ -8,6 +8,8 @@ import com.plhery.peekdeliverytracker.core.api.PushRelayRequest
 import com.plhery.peekdeliverytracker.core.api.PushRelayRequestTransport
 import com.plhery.peekdeliverytracker.core.api.PushRelayResponse
 import com.plhery.peekdeliverytracker.core.api.PushSubscriptionKeys
+import java.net.URI
+import java.net.URISyntaxException
 
 /**
  * Where the service sends this phone's notifications, as the stores keep it in the one string they call the device's
@@ -51,6 +53,40 @@ data class PushAddress(
 
         /** Whether two addresses name the same phone to the service: one token, however it is reached. */
         fun sameDevice(left: String, right: String): Boolean = of(left).token.equalsCanonically(of(right).token)
+
+        /**
+         * Whether the service may be able to send to a distributor's endpoint. It takes only HTTPS on a public host
+         * (`unifiedPushEndpoint`, src/server/validation.ts), so it refuses one on the reader's own network, as that of
+         * a ntfy at home. One this can't tell of is left to the service.
+         */
+        fun reachable(endpoint: String): Boolean {
+            val url = try {
+                URI(endpoint)
+            } catch (_: URISyntaxException) {
+                return true
+            }
+            if (!url.scheme.equals("https", ignoreCase = true)) return false
+            val host = url.host?.removeSuffix(".")?.lowercase() ?: return true
+            // Of IPv6, the public internet is 2000::/3.
+            if (host.startsWith("[")) return (host.drop(1).substringBefore(':').toIntOrNull(16) ?: 0) and 0xe000 == 0x2000
+            val labels = host.split('.')
+            val numbers = labels.map { it.toIntOrNull() ?: return labels.size > 1 && labels.last() !in PRIVATE_SUFFIXES }
+            if (numbers.size != 4) return false
+            val (first, second) = numbers
+            return when (first) {
+                0, 10, 127 -> false
+                100 -> second !in 64..127
+                169 -> second != 254
+                172 -> second !in 16..31
+                192 -> second != 168
+                else -> first < 224
+            }
+        }
+
+        /** Top-level names that never leave the network they are asked in (`PRIVATE_SUFFIXES`, src/server/publicAddress.ts). */
+        private val PRIVATE_SUFFIXES = setOf(
+            "localhost", "local", "internal", "localdomain", "lan", "home", "corp", "intranet", "arpa", "onion", "test", "invalid", "example",
+        )
     }
 }
 

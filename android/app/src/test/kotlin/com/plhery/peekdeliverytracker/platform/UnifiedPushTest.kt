@@ -26,6 +26,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
+import org.unifiedpush.android.connector.data.PublicKeySet
+import org.unifiedpush.android.connector.data.PushEndpoint
 import org.unifiedpush.android.connector.data.PushMessage
 import java.util.UUID
 
@@ -139,6 +141,21 @@ class UnifiedPushTest {
         shadowOf(context.getSystemService(NotificationManager::class.java)).setNotificationsEnabled(true)
         address(tokens)
         assertEquals(WorkInfo.State.ENQUEUED, inboxCheck())
+    }
+
+    /** A ntfy at home: the service refuses its address, so the phone stays on its inbox rather than on a way that brings nothing. */
+    @Test
+    fun aDistributorOnTheReadersOwnNetworkLeavesThePhoneOnItsInbox() {
+        address(UnifiedPushTokens(context))
+        val route = context.getSharedPreferences("push-route", Context.MODE_PRIVATE)
+        val service = Robolectric.buildService(PeekPushService::class.java).create().get()
+        fun given(url: String) = service.onNewEndpoint(PushEndpoint(url, PublicKeySet("B".repeat(87), "C".repeat(22)), false), "default")
+
+        given("https://push.example.com/up/1")
+        assertEquals("https://push.example.com/up/1", route.getString("endpoint", null))
+        given("http://192.168.1.20/up/1")
+        assertNull(route.getString("endpoint", null))
+        assertEquals("inbox", PushRoute.address(context).text.substringBefore(' '))
     }
 
     @Test

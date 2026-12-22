@@ -92,7 +92,7 @@ internal object PushRoute {
 
     /**
      * The phone's address now, its installation token made the first time: Peek's relay's endpoint where the reader
-     * turned it on ([relay]) and it made one, else the distributor's, else the inbox.
+     * turned it on ([relay]) and it made one, else the distributor's where the service can send to it, else the inbox.
      */
     @Synchronized
     fun address(context: Context, relay: Boolean = PushRelay.chosen(context)): PushAddress {
@@ -107,7 +107,7 @@ internal object PushRoute {
             distributorState.value = null
             return PushAddress(token, NativePushTransport.Unifiedpush, relayed, PushSubscriptionKeys(p256dh = relayP256dh, auth = relayAuth))
         }
-        val endpoint = preferences.getString(ENDPOINT, null)
+        val endpoint = preferences.getString(ENDPOINT, null)?.takeIf(PushAddress::reachable)
         val p256dh = preferences.getString(P256DH, null)
         val auth = preferences.getString(AUTH, null)
         // `getAckDistributor` also tells the service an uninstalled distributor's registration is gone (onUnregistered).
@@ -218,9 +218,12 @@ internal object PushRoute {
     fun existingAddress(context: Context): PushAddress? =
         preferences(context).getString(INSTALLATION, null)?.let { address(context) }
 
-    /** The distributor's new endpoint, which the stores register in place of the inbox or the endpoint before. */
+    /**
+     * The distributor's new endpoint, which the stores register in place of the inbox or the endpoint before. One the
+     * service can't send to is as none.
+     */
     fun endpointChanged(context: Context, endpoint: PushEndpoint) {
-        val keys = endpoint.pubKeySet ?: return lost(context)
+        val keys = endpoint.pubKeySet?.takeIf { PushAddress.reachable(endpoint.url) } ?: return lost(context)
         preferences(context).edit {
             putString(ENDPOINT, endpoint.url)
             putString(P256DH, keys.pubKey)

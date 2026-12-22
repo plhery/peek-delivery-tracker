@@ -317,6 +317,22 @@ class APIClientTests {
         assertFalse(PushAddress.sameDevice("inbox ${"A".repeat(43)}", "inbox ${"D".repeat(43)}"))
     }
 
+    /** The hosts of the service's own tests (publicAddress.test.ts). */
+    @Test
+    fun anEndpointTheServiceCannotSendToIsKnownOnThePhone() {
+        for (host in listOf("ntfy.sh", "push.example.com", "up.my-server.eu", "xn--bcher-kva.de", "8.8.8.8", "172.32.0.1", "100.128.0.1", "[2606:4700:4700::1111]")) {
+            assertTrue(host, PushAddress.reachable("https://$host/up/1?x=1"))
+            assertTrue(host, PushAddress.reachable("https://$host:8443/up/1"))
+            assertFalse(host, PushAddress.reachable("http://$host/up/1"))
+        }
+        for (host in listOf(
+            "localhost", "printer.local", "db.internal", "nas.lan", "router.home", "box.home.arpa", "intranet", "LOCALHOST.",
+            "127.0.0.1", "10.1.2.3", "192.168.1.20", "172.16.0.9", "100.100.1.1", "169.254.1.1", "[::1]", "[fd00::1]", "[fe80::1]",
+        )) assertFalse(host, PushAddress.reachable("https://$host/up/1"))
+        // Left to the service: a name this phone's parser doesn't read.
+        assertTrue(PushAddress.reachable("https://bücher.de/up/1"))
+    }
+
     @Test
     fun aDetectionGoesUnsignedFromAnInstallationThatCannotSign() = runTest {
         val transport = serving(jsonResponse(200, """{"trackingNumber":"SYNTHETIC123","carrier":"dhl","recognized":["dhl","ups"]}"""))

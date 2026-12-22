@@ -1897,7 +1897,7 @@ describe('TrackingSyncService', () => {
     expect(absorbed.deleted).toEqual(['nacex:observed']);
   });
 
-  it('drops the stage change it saw without a time in words the carrier no longer gives, once a scan of that stage dates it', async () => {
+  it('lets the scan that dates it take over a stage change it saw without a time in words the carrier no longer gives', async () => {
     const client = fakeClient();
     // The scraper now words the scan the earlier check saw otherwise.
     const answer: CarrierResult = { status: 'exception', current_stage: 'exception', last_status_text: 'Contact the agency',
@@ -1912,8 +1912,34 @@ describe('TrackingSyncService', () => {
     await service.syncPackage({ id: 'reworded', carrier: 'nacex', tracking_number: '0000/00000000', current_stage: 'exception',
       [STORED_EVENT_IDENTITIES]: [observed, scan] });
     const [, , rows, , deleted] = client.applyTrackingSync.mock.calls.at(-1)! as unknown as [JsonObject, JsonObject, JsonObject[], string[], string[]];
-    expect(rows.map((row) => [row.occurred_at, row.description])).toContainEqual(['2026-10-19T12:00:00Z', 'Contact the agency']);
-    expect(deleted).toEqual(['nacex:observed']);
+    expect(rows.map((row) => [row.provider_event_id, row.occurred_at, row.description]))
+      .toContainEqual(['nacex:observed', '2026-10-19T12:00:00Z', 'Contact the agency']);
+    expect(deleted).toEqual([]);
+  });
+
+  it('dates a delivery its first check saw without a time in place, in the words of the scan the carrier gives later', async () => {
+    // The carrier's summary words the delivery otherwise than its scan, and moves before the scan is listed.
+    const round = { time: '2026-12-01T09:00:00+01:00', description: 'With the driver', stage: 'out_for_delivery' };
+    const answer = (...events: NonNullable<CarrierResult['events']>): CarrierResult => ({ status: 'delivered', current_stage: 'delivered',
+      last_status_text: 'Delivered', last_update: String(events[0]!.time), events });
+    const check = async (at: string, reply: CarrierResult, values: JsonObject, stored: JsonObject[]) => {
+      const client = fakeClient();
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(reply) }, null, () => new Date(at));
+      await service.syncPackage({ id: 'dated-delivery', carrier: 'gofo-fr', tracking_number: 'GFFR00000000000001', ...values, [STORED_EVENT_IDENTITIES]: stored });
+      const [, saved, rows, , deleted] = client.applyTrackingSync.mock.calls.at(-1)! as unknown as [JsonObject, JsonObject, JsonObject[], string[], string[]];
+      return { saved, rows, deleted };
+    };
+    const first = await check('2026-12-01T12:00:00Z', answer(round), { current_stage: 'out_for_delivery' }, []);
+    const seen = first.rows.find((row) => row.stage === 'delivered')!;
+    expect(seen).toMatchObject({ occurred_at: '2026-12-01T12:00:00.000Z', description: 'Delivered',
+      raw_data: { observed_without_provider_timestamp: true } });
+    // The next day's check brings the scan. Its row is the one the delivery was announced from, and an archived parcel stays so.
+    const next = await check('2026-12-02T12:00:00Z', answer({ time: '2026-12-01T11:20:00+01:00', description: 'Handed to the recipient', stage: 'delivered' }, round),
+      { current_stage: 'delivered', carrier_data: first.saved.carrier_data as JsonObject, archived_at: '2026-12-01T20:00:00Z' }, first.rows);
+    expect(next.rows.filter((row) => row.stage === 'delivered').map((row) => [row.provider_event_id, row.occurred_at, row.description]))
+      .toEqual([[seen.provider_event_id, '2026-12-01T10:20:00Z', 'Handed to the recipient']]);
+    expect(next.deleted).toEqual([]);
+    expect(next.saved).not.toHaveProperty('archived_at');
   });
 
   it('consumes new-add query context before fetching and never repeats it on refresh', async () => {

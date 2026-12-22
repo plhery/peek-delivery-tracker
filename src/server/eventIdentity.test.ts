@@ -2766,11 +2766,21 @@ describe('a stage change the sync saw without a time', () => {
     expect(dating([clocked], [dated({ occurred_at: '2026-09-22T18:10:00Z' })])).toEqual([]);
   });
 
-  it('goes in words its source no longer gives, once the newest scan before it is of its stage', () => {
+  it('is the newest scan before it, of its stage, in words its source no longer gives', () => {
     const reworded = (values: JsonObject = {}) => dated({ description: 'Order data received', ...values });
-    expect(dating([reworded()])).toEqual([['dpd-uk:observed', 'absorbed']]);
+    // The scan takes the row over, so the change is not announced again.
+    expect(dating([reworded()])).toEqual([['dpd-uk:observed', 'dpd-uk:registered']]);
     expect(dating([reworded({ provider_event_id: 'dpd-uk:booked', occurred_at: '2026-09-20T10:00:00Z', description: 'Label printed' }), reworded()]))
+      .toEqual([['dpd-uk:observed', 'dpd-uk:registered']]);
+    // Stored already, holding another row, dated by its day alone or one of two at that instant: the sighting goes.
+    expect(dating([reworded()], [sighting, reworded()])).toEqual([['dpd-uk:observed', 'absorbed']]);
+    expect(dating([reworded()], [sighting], { ...none, reused: new Map([['dpd-uk:registered', 'unknown:copy']]) }))
       .toEqual([['dpd-uk:observed', 'absorbed']]);
+    expect(dating([reworded({ time: undefined, local_time: '2026-09-22' })])).toEqual([['dpd-uk:observed', 'absorbed']]);
+    expect(dating([reworded(), reworded({ provider_event_id: 'dpd-uk:again', description: 'Booked' })])).toEqual([['dpd-uk:observed', 'absorbed']]);
+    // One scan takes one row over.
+    expect(dating([reworded()], [sighting, { ...sighting, provider_event_id: 'dpd-uk:observed-again' }]))
+      .toEqual([['dpd-uk:observed', 'dpd-uk:registered'], ['dpd-uk:observed-again', 'absorbed']]);
     const left = (events: JsonObject[], stored: JsonObject[] = [sighting]) => dating(events, stored).length;
     // The answer still gives its words, in another row or stage.
     expect(left([reworded(), dated({ provider_event_id: 'dpd-uk:again', stage: 'accepted', occurred_at: '2026-10-20T17:00:00Z' })])).toBe(0);

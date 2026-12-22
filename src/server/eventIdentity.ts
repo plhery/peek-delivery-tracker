@@ -2200,7 +2200,7 @@ export interface DatedObservations {
  * stored sighting's row over, so it is not announced again; the row then
  * holds the scan as any row of that source does. Otherwise the sighting is
  * absorbed, or left out of the batch. A stored sighting in words its source
- * no longer gives is absorbed by the scan of its stage before it.
+ * no longer gives is the scan of its stage before it, in the same way.
  *
  * A universal provider's copy dated by its day alone is the carrier's own
  * timed scan of that step (`toldOnDay`), one to one: a scan new to the parcel
@@ -2234,6 +2234,13 @@ export function datedObservations(
   const rows = stored.filter((row) => dates(row) && !held.has(identity(row)));
   const sightings = [...stored, ...events.filter((event) => !storedIds.has(identity(event)))]
     .filter((row) => observedOnly(row) && !['', 'app'].includes(sourceOf(identity(row))) && wordingOf(row) !== '');
+  // Whether a scan takes the stored sighting's row over. One dated by its day alone keeps its own row: a later check
+  // finds a row by its time.
+  const takesOver = (row: JsonObject, id: string) => {
+    const scan = identity(row);
+    return !batchIds.has(id) && batchIds.has(scan) && !storedIds.has(scan) && !matches.reused.has(scan) && !matches.skipped.has(scan)
+      && !dated.reused.has(scan) && timeOf(row) !== '' && [sourceOf(scan), UNIVERSAL].includes(sourceOf(id));
+  };
   for (const sighting of sightings) {
     const id = identity(sighting);
     const clocked = /T\d{2}:\d{2}/.test(localTimeOf(sighting));
@@ -2251,11 +2258,7 @@ export function datedObservations(
     // A sighting the batch writes again is left out, so its stored row can go.
     if (batchIds.has(id)) dated.skipped.add(id);
     if (!kept) continue;
-    // A scan dated by its day alone keeps its own row: a later check finds a row by its time.
-    if (!batchIds.has(id) && batchIds.has(scan) && !storedIds.has(scan) && !matches.reused.has(scan) && !matches.skipped.has(scan)
-      && !dated.reused.has(scan) && timeOf(matching[0]!) !== '' && [sourceOf(scan), UNIVERSAL].includes(sourceOf(id))) {
-      dated.reused.set(scan, id);
-    }
+    if (takesOver(matching[0]!, id)) dated.reused.set(scan, id);
     else dated.absorbed.add(id);
   }
   // A carrier's scan dated by its day, its wall clock in no zone (`clockDay`), is the scan a later
@@ -2319,8 +2322,10 @@ export function datedObservations(
     if (row && dayCopy(row)) dated.absorbed.add(id);
   }
   // A stored sighting whose words its source's answer no longer lists, as when the scraper rewords a
-  // status, goes once a scan of that answer holds the change it saw: the answer's newest scan dated
-  // before it, from its universal provider if it has one, is of its stage and code.
+  // status or a carrier's summary words a delivery otherwise than its scan (GOFO), is the scan of that
+  // answer that holds the change it saw: the answer's newest scan dated before it, from its universal
+  // provider if it has one, is of its stage and code. One such scan takes the row over, as above, so
+  // the change is not announced again. Otherwise the sighting goes.
   const taken = new Set(dated.reused.values());
   for (const sighting of stored) {
     const id = identity(sighting);
@@ -2331,7 +2336,9 @@ export function datedObservations(
     const before = answer.filter((scan) => dates(scan) && instantOf(scan) <= instantOf(sighting));
     const newest = Math.max(...before.map(instantOf));
     const last = before.filter((scan) => instantOf(scan) === newest);
-    if (last.length > 0 && last.every((scan) => stageOf(scan) === stageOf(sighting) && codesAgree(scan, sighting))) dated.absorbed.add(id);
+    if (last.length === 0 || !last.every((scan) => stageOf(scan) === stageOf(sighting) && codesAgree(scan, sighting))) continue;
+    if (last.length === 1 && takesOver(last[0]!, id)) dated.reused.set(identity(last[0]!), id);
+    else dated.absorbed.add(id);
   }
   return dated;
 }

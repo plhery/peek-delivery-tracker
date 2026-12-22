@@ -901,6 +901,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^8926\\d{11}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^(?:420\\d{5}(?:\\d{4})?)?9[23]61\\d{18}$",
         "confidence": "low"
       },
@@ -8843,6 +8847,15 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "trackingNumber"
         ]
+      },
+      {
+        "domains": [
+          "sledenje.posta.si"
+        ],
+        "pathPattern": "^/(?:default\\.aspx)?$",
+        "params": [
+          "tn"
+        ]
       }
     ],
     "detectionRules": [
@@ -11367,6 +11380,7 @@ export const CARRIER_CAPABILITIES = {
       "SZ Anjun",
       "Shenzhen Anjun Logistics",
       "安骏物流",
+      "安骏快递",
       "深圳市安骏物流有限公司",
       "Anjun Express"
     ],
@@ -16673,8 +16687,7 @@ export const CARRIER_CAPABILITIES = {
       "駝飛俠",
       "XZG",
       "QYEXP",
-      "Asus International",
-      "YLE"
+      "Asus International"
     ],
     "countries": [
       "CN"
@@ -143214,19 +143227,44 @@ export const CARRIER_CAPABILITIES = {
   },
   "cla": {
     "displayName": "CLA",
-    "color": "#333333",
+    "color": "#ffcc00",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cla"
     },
-    "linkRules": [],
-    "detectionRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.claexpress.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^YLE\\d{12}$",
+        "confidence": "high"
+      }
+    ],
     "countries": [
       "CN"
     ],
-    "helpUrl": "https://www.claexpress.com/contact.html"
+    "helpUrl": "https://www.claexpress.com/contact.html",
+    "aliases": [
+      "CLA Express",
+      "YLE",
+      "GDYLWL",
+      "亚龙国际货运",
+      "亚龙速运",
+      "广州亚龙国际货运代理有限公司"
+    ],
+    "trackingUrlTemplate": "http://www.claexpress.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "https://www.claexpress.com/query.html"
   },
   "clicklink": {
     "displayName": "ClickLink",

@@ -87802,6 +87802,25 @@
     ]
   },
   {
+    "input": "892699999999995",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fedex",
+      "dhl-ecommerce",
+      "brt",
+      "yunda",
+      "ozon-logistics"
+    ],
+    "preferred": [
+      "fedex"
+    ],
+    "asked": [
+      "brt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "893050028378893",
     "carrier": "unknown",
     "confidence": "low",
@@ -141727,6 +141746,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "YLE999999999970",
+    "carrier": "cla",
+    "confidence": "high",
+    "candidates": [
+      "cla"
+    ]
   },
   {
     "input": "YLEAA1999999980YQ",

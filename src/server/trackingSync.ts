@@ -404,6 +404,7 @@ interface HandoffKeep {
   earlier?: (earlier: EarlierInOutage) => void;
   handoffPostcode?: (mark: HandoffPostcodeMark) => void;
   askedAt?: (carrier: string, number: string) => number;
+  partnerFailed?: (error: unknown) => void;
 }
 
 /** Further than any clock read a zone away (UTC−12 to UTC+14) can put one scan from another. */
@@ -3402,10 +3403,12 @@ export class TrackingSyncService {
         return isRecord(probe) && probe.carrier === carrier && typeof probe.number === 'string'
           && normalizeTrackingNumber(probe.number) === normalizeTrackingNumber(asked) ? Date.parse(String(probe.at)) || 0 : 0;
       };
+      const partnerErrors = new Set<unknown>();
       const keep: HandoffKeep = { probe: (probe: JsonObject) => { lookupProbe = probe; },
         earlier: (earlier: EarlierInOutage) => { outage.earlier = earlier; },
         handoffPostcode: (mark: HandoffPostcodeMark) => { lookupHandoffPostcode = mark; },
-        askedAt: (carrier: string, asked: string) => Math.max(routerAsked(carrier, asked), probeAsked(carrier, asked)) };
+        askedAt: (carrier: string, asked: string) => Math.max(routerAsked(carrier, asked), probeAsked(carrier, asked)),
+        partnerFailed: (error: unknown) => { partnerErrors.add(error); } };
       // A check nobody asked for of a number nobody has answered, an account's for a day or a lookup's
       // that left the schedule, contacts one provider at most.
       const sparse = !askedFor(context)
@@ -3420,6 +3423,7 @@ export class TrackingSyncService {
             direct: (candidate, carrier) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context), lookupCountry, keep),
             handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context),
               lookupCountry, keep, origin),
+            failedAtPartner: (error) => partnerErrors.has(error),
             universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
               () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
             ...(checks ? { reusedUniversal: (source: UniversalSource, number: string, postcode: string | null, timezone: string | null, carrier: string | null) =>
@@ -4593,7 +4597,8 @@ export class TrackingSyncService {
     // What the lookup hands the check beside its answer: the delivery probe it made, the earlier carrier's
     // follow-up made while the delivery carrier failed, and what the delivery carrier made of the postcode it
     // was asked with (accountPostcode.ts). askedAt: when the router or a probe last asked a carrier about a
-    // number, as epoch milliseconds, zero when neither did.
+    // number, as epoch milliseconds, zero when neither did. partnerFailed: told of the error thrown when the carrier
+    // that failed is the one the parcel was handed to.
     keep: HandoffKeep = {},
     // A provider's answer for a parcel filed under a carrier with no adapter of its own, which
     // stands in for the origin's: only the delivery carrier it names is asked.
@@ -4641,6 +4646,7 @@ export class TrackingSyncService {
       try {
         answer = await delivery;
       } catch (error) {
+        if (activeCarrier !== carrierId) keep.partnerFailed?.(error);
         // The delivery carrier failing stops no follow-up: the earlier carrier is asked as it would have been, its
         // stored scans judging whether the delivery carrier still only announces the parcel, and the check saves
         // that carrier's new scans beside the failure.

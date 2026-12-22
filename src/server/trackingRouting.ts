@@ -1033,6 +1033,8 @@ export class TrackingRouter {
      * parcel over, else the provider's answer with the probe's marker.
      */
     handoff?: (parcel: JsonObject, carrier: string, origin: CarrierResult) => Promise<RoutedResult>;
+    /** Whether a `direct` lookup failed at the carrier the parcel was handed to, not at the one it names. */
+    failedAtPartner?: (error: unknown) => boolean;
     // postcode is the parcel's stored delivery postcode, if the user supplied
     // one; ParcelsApp submits it with its direct lookup.
     // timezone is the parcel carrier's catalog zone; when that is UTC, the zone
@@ -1368,9 +1370,11 @@ export class TrackingRouter {
         if (!state.provider_input_needed && !providerInput && !answeredInField) recordProviderInput(provider, 'asked');
         state.provider_input_needed = { provider, field: 'dpdPostcode', ...(postcode ? { refused_postcode: postcode } : {}) };
       }
+      // What the carrier it was handed to answers says nothing of the postcode the filed one wants or was sent.
+      const filedAnswered = !universalSource && provider === declared && !this.options.failedAtPartner?.(error);
       // The filed carrier asks for the delivery postcode it lists for the number (PostNL's for a 3S
       // parcel sent within the Netherlands): its owner is offered it while other sources track the parcel.
-      if (!universalSource && kind === 'input_required' && provider === declared && !parcel.dpd_postcode
+      if (filedAnswered && kind === 'input_required' && !parcel.dpd_postcode
         && activeRequirements(provider, number).some(({ field }) => field === 'postcode') && !needsUnaskedInput(provider, number)) {
         if (state.input_needed?.carrier !== provider) report('carrier_input_needed', provider);
         state.input_needed = { carrier: provider, field: 'dpdPostcode' };
@@ -1379,7 +1383,7 @@ export class TrackingRouter {
       // with it while the parcel is moving (PostNL's domestic tracker answers a wrong postcode as an unknown
       // barcode). A carrier that finds the parcel by its number alone and only shows more with the postcode
       // (DPD) has lost the number, not refused the postcode. The owner is told, as DPD's own flag tells them.
-      const postcodeAsked = !universalSource && provider === declared && postcode
+      const postcodeAsked = filedAnswered && postcode
         ? activeRequirements(provider, number).filter(({ field }) => field === 'postcode') : [];
       if (postcodeAsked.length > 0 && !passing
         && (kind === 'input_required' || kind === 'invalid_input'

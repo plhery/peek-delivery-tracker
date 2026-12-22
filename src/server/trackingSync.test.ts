@@ -7155,6 +7155,36 @@ describe('TrackingSyncService', () => {
     }
   });
 
+  it('does not lay the partner\'s miss, or its wish for a postcode, on the carrier the parcel is filed under', async () => {
+    const now = new Date('2026-12-10T12:00:00Z');
+    const number = '123456789012';
+    const handedTo = (carrier: string, partnerNumber: string, dpd_postcode: string | null): JsonObject => ({ id: 'handed', user_id: 'owner',
+      carrier: 'dhl', tracking_number: number, dpd_postcode, created_at: '2026-10-01T00:00:00Z', current_stage: 'in_transit',
+      last_synced_at: '2026-12-10T06:00:00Z', sync_status: 'ok', carrier_data: {
+        original_carrier: 'dhl', original_tracking_number: number, active_tracking_carrier: carrier,
+        active_tracking_number: partnerNumber, handed_over_at: '2026-10-05T06:00:00Z',
+        events: [{ time: '2026-12-09T06:00:00Z', description: 'In transit', stage: 'in_transit', provider_event_id: 'partner:1' }],
+        routing: { version: 1, configured_carrier: 'dhl', failures: {}, confirmed_carrier: 'dhl', confirmed_number: number,
+          confirmed_postcode: dpd_postcode, last_success_at: '2026-12-10T06:00:00Z', last_event_at: '2026-12-09T06:00:00Z' } } });
+    const routingAfter = async (parcel: JsonObject, error: Error) => {
+      const client = { ...fakeClient(), accountPostcodes: vi.fn().mockResolvedValue([]),
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: null }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+      const adapter = { fetch: vi.fn().mockRejectedValue(error), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('UPU', 'No history')) };
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now).syncPackage(parcel);
+      return { asked: adapter.fetch.mock.calls.map((call) => call[0]), routing: client.updatePackage.mock.calls.at(-1)![1].carrier_data.routing };
+    };
+    // Swiss Post, sent no postcode, finds nothing: DHL, which nobody asked, refused none.
+    const missed = await routingAfter(handedTo('swiss-post', '990000000000000001', '10115'), new NoHistoryError('Swiss Post', 'No history'));
+    expect(missed.asked).toEqual(['swiss-post']);
+    expect(missed.routing.failures).toHaveProperty('dhl');
+    expect(missed.routing).not.toHaveProperty('postcode_refused');
+    // PostNL wants a postcode: DHL needs none.
+    const wanted = await routingAfter(handedTo('spring-gds', '3SABCD000000001', null), new InputRequiredError('PostNL', 'postcode'));
+    expect(wanted.asked).toEqual(['spring-gds']);
+    expect(wanted.routing).not.toHaveProperty('input_needed');
+  });
+
   it('keeps the lookup country for the origin post a parcel filed under no carrier is asked about', async () => {
     const delivery: CarrierResult = { status: 'out_for_delivery', current_stage: 'out_for_delivery',
       last_update: '2026-01-12T09:42:00Z', events: [

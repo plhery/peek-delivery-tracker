@@ -1061,6 +1061,7 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   own refusal is, until the carrier answers or the owner changes the postcode (`routing.postcode_refused`).
   Its first refusal in a row of the postcode it answered with for the number is a passing one: it is
   asked again in 15 minutes and nothing is flagged. A second in a row is flagged.
+  A miss of the carrier the parcel was handed to, or its wish for a postcode, flags nothing.
   Before the parcel's first scan the list then says it wasn't found with that postcode, not that it waits for the carrier.
   A carrier that finds the parcel by its number alone and only shows more with the postcode
   (DPD) finding no parcel has lost the number, which is no refusal. A lookup without an account shows the request

@@ -66,9 +66,9 @@ final class CrashReportsTests: XCTestCase {
         XCTAssertNil(CrashReports.keptExceptionValue("Application tried to present a nil modal view controller on target <X: 0x1>."))
     }
 
-    func testKeepsTheNameOfOneOfFivePopoversAndNoOtherTag() throws {
+    func testKeepsTheNameOfAListedPopoverAndNoOtherTag() throws {
         XCTAssertEqual(Set(CrashReports.Popover.allCases.map(\.rawValue)),
-                       ["delete-parcel", "delete-order", "delete-card", "passport-bubble", "friend-bubble"])
+                       ["delete-parcel", "delete-order", "delete-card", "passport-bubble", "friend-bubble", "filters", "share"])
         for popover in CrashReports.Popover.allCases {
             let event = crash(value: "Signal 6, Code 0")
             event.tags = ["popover": popover.rawValue, "tracking_number": "1Z999AA10123456784"]

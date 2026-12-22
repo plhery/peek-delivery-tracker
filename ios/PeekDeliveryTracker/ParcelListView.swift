@@ -1441,7 +1441,11 @@ private struct DeliveryListView: View {
             Spacer(minLength: 0)
             // Sorting stands beside the search rather than inside it, as on the web; a dot says the list isn't in its
             // usual order or shows only some parcels.
-            Button { searchFocused = false; showingFilters = true } label: {
+            Button {
+                searchFocused = false
+                if sheetsAsForms { CrashReports.opens(.filters) }
+                showingFilters = true
+            } label: {
                 Image(systemName: "line.3.horizontal.decrease")
                     .font(.body.weight(.regular))
                     // The tools keep to their 44-point squares: past the first accessibility size their symbols would

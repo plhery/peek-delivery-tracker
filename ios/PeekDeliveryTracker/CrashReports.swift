@@ -5,7 +5,7 @@ import UIKit
 #endif
 
 /// Reports the app's crashes to Sentry, and nothing else: on the launch after a crash, its trace, the device model,
-/// the OS and app versions, and which of five popovers opened last (`Popover`). The app never hands Sentry a parcel or
+/// the OS and app versions, and which popover opened last (`Popover`). The app never hands Sentry a parcel or
 /// an account, and `scrubbed` drops what the SDK gathers beyond those fields. See docs/OBSERVABILITY.md.
 enum CrashReports {
     static let dsnInfoKey = "SDTCrashReportsDSN"
@@ -74,6 +74,8 @@ enum CrashReports {
         /// The question before a parcel or an order is deleted, off its page's menu or off its card.
         case deleteParcel = "delete-parcel", deleteOrder = "delete-order", deleteCard = "delete-card"
         case passportBubble = "passport-bubble", friendBubble = "friend-bubble"
+        /// The list's filters beside an open parcel, and an iPad's share sheet off the Share button.
+        case filters, share
     }
 
     static let popoverTag = "popover"

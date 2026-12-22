@@ -102,6 +102,7 @@ struct ParcelShareSheet: View {
         controller.completionWithItemsHandler = { _, shared, _, error in handedOut(shared, error) }
         controller.popoverPresentationController?.sourceView = button
         controller.popoverPresentationController?.sourceRect = button.bounds
+        CrashReports.opens(.share)
         top.present(controller, animated: true)
         #endif
     }

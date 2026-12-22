@@ -1030,7 +1030,7 @@
   "widget.stage.pending": "Добавлена",
   "widget.stage.ready_for_pickup": "К выдаче",
   "widget.stage.registered": "Оформлена",
-  "widget.stage.returned": "Возвращена",
+  "widget.stage.returned": "Вернулась",
   "widget.stage.returning": "Едет назад",
   "friends.invitationTitle": "{{name}} приглашает вас в друзья",
   "friends.invitationGeneric": "Приглашение для вас",

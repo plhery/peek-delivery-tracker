@@ -15,7 +15,7 @@ Isto é tudo o que muda quando inicias sessão:
 | --- | --- | --- |
 | Onde ficam as tuas encomendas | No dispositivo que as pesquisou («Guardadas apenas neste navegador.» no site) | No site, no iPhone, no iPad, no Mac e no Android, onde quer que inicies sessão |
 | Quanto tempo fica uma encomenda | 30 dias depois da entrega ou da devolução, ou 90 dias sem novidades | Até eliminares a encomenda ou a conta; arquivá-la só a esconde |
-| Quantas encomendas | 100 na lista de um navegador | 50 ativas e 500 no total |
+| Quantas encomendas | 100 na lista de um navegador | 100 ativas e 500 no total |
 | Encomendas novas por dia | No site, algumas pesquisas por dia para cada rede, e depois «Já não há pesquisas por hoje» | Um limite diário para adicionar encomendas |
 | [Notificações](guide:parcel-notifications) | No site, «Notificar-me» na página de uma encomenda e depois, se quiseres, todas as encomendas desse navegador. Nas apps, Definições › «Notificações» escolhe as atualizações de cada encomenda do dispositivo, e o sino de uma encomenda desliga as dela | Definições › «Notificações» cobre todas as encomendas e pode enviar-te um e-mail quando uma chega |
 | [Adicionar encomendas por e-mail](guide:add-parcels-by-email), [assistentes de IA](guide:ai-assistants) | Não disponíveis | Definições › «Adicionar encomendas por e-mail»; «Assistentes», só no site |
@@ -112,7 +112,7 @@ Para adicionares o Peek ao ecrã principal de um iPhone e receberes notificaçõ
 - [Peek: preferências](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – aspeto, formato da hora, unidades, Peek IA, o que fica no navegador
 - [Peek: definições do iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – as Definições sem conta, a sua página Notificações, «Neste dispositivo», o botão da conta
 - [Peek: definições do Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – o mesmo no Android
-- [Peek: limites (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 encomendas ativas e 500 no total, os limites diários
+- [Peek: limites (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 encomendas ativas e 500 no total, os limites diários
 - [Peek: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – cada etiqueta citada aqui
 - [Peek: README (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dez idiomas, unidades em Automático, sem anúncios
 :::

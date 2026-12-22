@@ -15,7 +15,7 @@ Here is everything that changes when you sign in:
 | --- | --- | --- |
 | Where your parcels are | On the device that looked them up ("Kept in this browser only." on the website) | On the website, iPhone, iPad, Mac and Android, wherever you sign in |
 | How long a parcel stays | 30 days after delivery or return, or 90 days without news | Until you delete it or the account; archiving only hides it |
-| How many parcels | 100 in a browser's list | 50 active and 500 in all |
+| How many parcels | 100 in a browser's list | 100 active and 500 in all |
 | New parcels a day | On the website, a few lookups a day for each network, then "No lookups left for today" | A daily allowance for adding parcels |
 | [Notifications](guide:parcel-notifications) | On the website, "Notify me" on a parcel's page, then every parcel in that browser if you like. In the apps, Settings › "Notifications" sets which updates every parcel on the device gets, and a parcel's bell turns its own off | Settings › "Notifications" covers every parcel, and can email you when one arrives |
 | [Add parcels by email](guide:add-parcels-by-email), [AI assistants](guide:ai-assistants) | Not offered | Settings › "Add parcels by email"; "Assistants", on the website only |
@@ -112,7 +112,7 @@ To add Peek to an iPhone's Home Screen for notifications, see [parcel delivery n
 - [Peek: preferences](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – appearance, time format, units, Peek AI, what stays in the browser
 - [Peek: iPhone settings](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Settings without an account, its Notifications page, "On this device", the account button
 - [Peek: Android settings](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – the same on Android
-- [Peek: limits](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 active and 500 parcels, the daily allowances
+- [Peek: limits](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 active and 500 parcels, the daily allowances
 - [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – every label quoted here
 - [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – ten languages, units on Automatic, no ads
 :::

@@ -15,7 +15,7 @@ Esto es todo lo que cambia al iniciar sesión:
 | --- | --- | --- |
 | Dónde están tus paquetes | En el dispositivo que los buscó («Guardados solo en este navegador.» en la web) | En la web, el iPhone, el iPad, el Mac y Android, allí donde inicies sesión |
 | Cuánto tiempo se queda un paquete | 30 días tras su entrega o devolución, o 90 días sin novedades | Hasta que elimines el paquete o la cuenta; archivarlo solo lo oculta |
-| Cuántos paquetes | 100 en la lista de un navegador | 50 activos y 500 en total |
+| Cuántos paquetes | 100 en la lista de un navegador | 100 activos y 500 en total |
 | Paquetes nuevos al día | En la web, unas pocas búsquedas al día por cada red, y luego «No quedan búsquedas por hoy» | Un cupo diario para añadir paquetes |
 | [Notificaciones](guide:parcel-notifications) | En la web, «Notificarme» en la página de un paquete y luego, si quieres, todos los paquetes de ese navegador. En las apps, Ajustes › «Notificaciones» elige las novedades de cada paquete del dispositivo, y la campana de un paquete apaga las suyas | Ajustes › «Notificaciones» cubre todos los paquetes y puede avisarte por correo cuando llega uno |
 | [Añadir paquetes por correo](guide:add-parcels-by-email), [asistentes de IA](guide:ai-assistants) | No se ofrecen | Ajustes › «Añadir paquetes por correo»; «Asistentes», solo en la web |
@@ -112,7 +112,7 @@ Para añadir Peek a la pantalla de inicio de un iPhone y recibir notificaciones,
 - [Peek: preferencias](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – apariencia, formato de hora, unidades, Peek IA, lo que se queda en el navegador
 - [Peek: ajustes del iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – los Ajustes sin cuenta, su página Notificaciones, «En este dispositivo», el botón de la cuenta
 - [Peek: ajustes de Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – lo mismo en Android
-- [Peek: límites (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 paquetes activos y 500 en total, los cupos diarios
+- [Peek: límites (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 paquetes activos y 500 en total, los cupos diarios
 - [Peek: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – cada etiqueta citada aquí
 - [Peek: README (en inglés)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – diez idiomas, unidades en Automático, sin anuncios
 :::

@@ -68,10 +68,10 @@ end;
 $$;
 reset role;
 
--- Orders count against the parcels' limit (50 open): an account with 49 open parcels keeps one order, then neither
+-- Orders count against the parcels' limit (100 open): an account with 99 open parcels keeps one order, then neither
 -- another order nor another parcel; the order's number then takes its place.
 insert into public.packages (user_id, tracking_number, carrier)
-select '19000000-0000-0000-0000-000000000073', 'XF' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 49) as n;
+select '19000000-0000-0000-0000-000000000073', 'XF' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 99) as n;
 set local role service_role;
 do $$
 declare
@@ -90,17 +90,17 @@ begin
   exception when sqlstate 'P0001' then null;
   end;
   perform public.add_account_order_number(owner, kept.id, 'XD000000000025', '', 'xdp', null, 'AB1 2CD');
-  if (select count(*) from public.packages where user_id = owner and archived_at is null) <> 50 then
+  if (select count(*) from public.packages where user_id = owner and archived_at is null) <> 100 then
     raise exception 'The order''s number did not take its place in the limit';
   end if;
 end;
 $$;
 reset role;
 
--- An archived order leaves the 50 open parcels and stays in the 500 in all: an account with 49 open parcels archives
--- its order and keeps another; the first can't come back until a place is free, and an archived one is kept at 50.
+-- An archived order leaves the 100 open parcels and stays in the 500 in all: an account with 99 open parcels archives
+-- its order and keeps another; the first can't come back until a place is free, and an archived one is kept at 100.
 insert into public.packages (user_id, tracking_number, carrier)
-select '19000000-0000-0000-0000-000000000074', 'XG' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 49) as n;
+select '19000000-0000-0000-0000-000000000074', 'XG' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 99) as n;
 set local role service_role;
 do $$
 declare
@@ -142,7 +142,7 @@ reset role;
 
 -- With 497 parcels and 3 orders, one of them archived, the account holds its 500: no order, archived or not.
 insert into public.packages (user_id, tracking_number, carrier, archived_at)
-select '19000000-0000-0000-0000-000000000074', 'XH' || lpad(n::text, 12, '0'), 'xdp', now() from generate_series(1, 448) as n;
+select '19000000-0000-0000-0000-000000000074', 'XH' || lpad(n::text, 12, '0'), 'xdp', now() from generate_series(1, 398) as n;
 set local role service_role;
 do $$
 begin

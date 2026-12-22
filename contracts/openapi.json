@@ -160609,7 +160609,7 @@
       },
       "post": {
         "operationId": "createParcelOrder",
-        "description": "Keeps an order that has no tracking number yet, under its title. Given the shop's number for it (`shop_order`), an order the account keeps already under that number is answered instead, with what it lacked filled in, and counts nothing new. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all with the archived ones; one kept `archived` needs room in the 500 alone. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
+        "description": "Keeps an order that has no tracking number yet, under its title. Given the shop's number for it (`shop_order`), an order the account keeps already under that number is answered instead, with what it lacked filled in, and counts nothing new. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 100 open parcels and orders, or 500 in all with the archived ones; one kept `archived` needs room in the 500 alone. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
         "requestBody": {
           "required": true,
           "content": {
@@ -160798,7 +160798,7 @@
       ],
       "post": {
         "operationId": "restoreParcelOrder",
-        "description": "Brings an archived order back to the list: 409 once the account holds 50 open parcels and orders.",
+        "description": "Brings an archived order back to the list: 409 once the account holds 100 open parcels and orders.",
         "responses": {
           "200": {
             "description": "The order, back on the list",

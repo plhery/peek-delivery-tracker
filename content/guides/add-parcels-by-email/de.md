@@ -78,7 +78,7 @@ Sieh unter „Letzte E-Mails“ nach: Bei jeder E-Mail steht, was sie bewirkt ha
 | „Warten, bis der Shop verschickt“ | Ihr Link zur Tracking-Seite des Shops nennt noch kein Paket. Peek fügt das Paket hinzu, sobald der Shop verschickt |
 | „Keine Versandmail: nicht gelesen“ | Der Betreff hat in keiner Sprache ein Versandwort, sie kommt nicht von einem Paketdienst, und kein Link darin nennt ein Paket: ein Newsletter, eine Rechnung. Peek liest nur ihre Links und speichert nichts davon. Mehrere hintereinander stehen in einer Zeile |
 | „Nicht gelesen: Tageslimit erreicht“ | Ein Tageslimit ist erreicht: bei den E-Mails an deine Adresse (pro Tag nach UTC) oder bei den Paketen, die dein Konto hinzufügt, per E-Mail oder von Hand. Ab der Hälfte des E-Mail-Limits zeigt die Seite, wie viele du verbraucht hast |
-| „Nicht hinzugefügt: Deine Sendungen sind voll“ | Dein Konto hat 50 aktive Pakete, 500 mit den archivierten |
+| „Nicht hinzugefügt: Deine Sendungen sind voll“ | Dein Konto hat 100 aktive Pakete, 500 mit den archivierten |
 
 Zwei Fälle hinterlassen keine Zeile: Eine E-Mail über 1 MB wird abgelehnt, und du bekommst auf Englisch zurück: „This email is too large for Peek. Forward the shipping email alone.“ (Diese E-Mail ist zu groß für Peek. Leite nur die Versandmail weiter.) Und E-Mails an eine alte oder ausgeschaltete Adresse werden kommentarlos verworfen.
 

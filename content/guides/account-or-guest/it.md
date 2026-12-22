@@ -15,7 +15,7 @@ Ecco tutto ciò che cambia quando accedi:
 | --- | --- | --- |
 | Dove sono i tuoi pacchi | Sul dispositivo che li ha cercati («Conservati solo in questo browser.» sul sito) | Sul sito, su iPhone, iPad, Mac e Android, ovunque accedi |
 | Quanto resta un pacco | 30 giorni dopo la consegna o il reso, o 90 giorni senza novità | Finché non elimini il pacco o l'account; archiviarlo lo nasconde soltanto |
-| Quanti pacchi | 100 nella lista di un browser | 50 attivi e 500 in tutto |
+| Quanti pacchi | 100 nella lista di un browser | 100 attivi e 500 in tutto |
 | Nuovi pacchi al giorno | Sul sito, alcune ricerche al giorno per ogni rete, poi «Ricerche finite per oggi» | Una quota giornaliera per aggiungere pacchi |
 | [Notifiche](guide:parcel-notifications) | Sul sito, «Avvisami» sulla pagina di un pacco, poi, se vuoi, ogni pacco di quel browser. Nelle app, Impostazioni › «Notifiche» sceglie gli aggiornamenti di ogni pacco del dispositivo, e la campanella di un pacco spegne i suoi | Impostazioni › «Notifiche» vale per tutti i pacchi, e può mandarti un'e-mail quando ne arriva uno |
 | [Aggiungere pacchi via email](guide:add-parcels-by-email), [assistenti IA](guide:ai-assistants) | Non disponibile | Impostazioni › «Aggiungi pacchi via e-mail»; «Assistenti», solo sul sito |
@@ -112,7 +112,7 @@ Per aggiungere Peek alla schermata Home di un iPhone e ricevere le notifiche, ve
 - [Peek: preferenze](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – aspetto, formato dell'ora, unità, Peek IA, cosa resta nel browser
 - [Peek: impostazioni su iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – le Impostazioni senza account, la loro pagina Notifiche, «Su questo dispositivo», il pulsante dell'account
 - [Peek: impostazioni su Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – lo stesso su Android
-- [Peek: limiti (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 pacchi attivi e 500 in tutto, le quote giornaliere
+- [Peek: limiti (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 pacchi attivi e 500 in tutto, le quote giornaliere
 - [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – ogni etichetta citata qui
 - [Peek: README (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dieci lingue, unità su Automatico, niente pubblicità
 :::

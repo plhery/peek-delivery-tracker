@@ -78,7 +78,7 @@ Vê em «Últimos e-mails»: cada e-mail diz o que fez.
 | «À espera de que a loja a envie» | A ligação para a página de seguimento da loja ainda não indica nenhuma encomenda. O Peek adiciona a encomenda assim que a loja a enviar |
 | «Não é um e-mail de envio: não lido» | O assunto não tem nenhuma palavra de envio em nenhuma língua, não vem de uma transportadora e nenhuma ligação nele indica uma encomenda: uma newsletter, uma fatura. O Peek só lê as ligações e não guarda nada dele. Vários seguidos ocupam uma linha |
 | «Não lido: limite de hoje atingido» | Foi atingido um limite diário: o de e-mails para o teu endereço (por dia UTC) ou o de encomendas que a tua conta adiciona, por e-mail ou à mão. A partir de metade do limite de e-mails, a página mostra quantos já usaste |
-| «Não adicionada: as tuas entregas estão cheias» | A tua conta tem 50 encomendas ativas, 500 contando com as arquivadas |
+| «Não adicionada: as tuas entregas estão cheias» | A tua conta tem 100 encomendas ativas, 500 contando com as arquivadas |
 
 Dois casos não deixam linha: um e-mail com mais de 1 MB é recusado, e recebes de volta, em inglês, «This email is too large for Peek. Forward the shipping email alone» (este e-mail é demasiado grande para o Peek; reencaminha só o e-mail de envio); o correio enviado para um endereço antigo ou desativado é descartado sem aviso.
 

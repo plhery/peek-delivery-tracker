@@ -15,7 +15,7 @@ Das alles ändert sich, wenn du dich anmeldest:
 | --- | --- | --- |
 | Wo deine Pakete sind | Auf dem Gerät, das sie abgefragt hat („Nur in diesem Browser gespeichert.“ auf der Website) | Auf der Website, auf iPhone, iPad, Mac und Android, überall, wo du dich anmeldest |
 | Wie lange ein Paket bleibt | 30 Tage nach Zustellung oder Rücksendung oder 90 Tage ohne Neuigkeiten | Bis du es oder das Konto löschst; Archivieren blendet es nur aus |
-| Wie viele Pakete | 100 in der Liste eines Browsers | 50 aktive und 500 insgesamt |
+| Wie viele Pakete | 100 in der Liste eines Browsers | 100 aktive und 500 insgesamt |
 | Neue Pakete pro Tag | Auf der Website ein paar Abfragen pro Tag und Netzwerk, dann „Für heute sind die Abfragen aufgebraucht“ | Ein Tageskontingent zum Hinzufügen von Paketen |
 | [Benachrichtigungen](guide:parcel-notifications) | Auf der Website „Sag mir Bescheid“ auf der Seite eines Pakets, danach auf Wunsch für jedes Paket in diesem Browser. In den Apps legt Einstellungen › „Mitteilungen“ fest, welche Aktualisierungen jedes Paket auf dem Gerät bekommt, und die Glocke eines Pakets schaltet seine eigenen ab | Einstellungen › „Mitteilungen“ gilt für jedes Paket und kann dir eine E-Mail schicken, wenn eines ankommt |
 | [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“; „Assistenten“, nur auf der Website |
@@ -112,7 +112,7 @@ Wie du Peek für Benachrichtigungen auf den Home-Bildschirm eines iPhones legst,
 - [Peek: Präferenzen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – Darstellung, Zeitformat, Einheiten, Peek AI, was im Browser bleibt
 - [Peek: Einstellungen auf dem iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Einstellungen ohne Konto, ihre Seite „Mitteilungen“, „Auf diesem Gerät“, der Konto-Knopf
 - [Peek: Einstellungen unter Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – dasselbe unter Android
-- [Peek: Grenzen (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 aktive und 500 Pakete, die Tageskontingente
+- [Peek: Grenzen (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 aktive und 500 Pakete, die Tageskontingente
 - [Peek: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – jede hier zitierte Beschriftung
 - [Peek: README (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – zehn Sprachen, Einheiten auf Automatisch, keine Werbung
 :::

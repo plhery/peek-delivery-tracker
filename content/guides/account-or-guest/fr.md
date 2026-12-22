@@ -15,7 +15,7 @@ Voici tout ce qui change quand tu te connectes :
 | --- | --- | --- |
 | Où sont tes colis | Sur l'appareil qui les a recherchés (« Gardés dans ce navigateur uniquement. » sur le site) | Sur le site, sur iPhone, iPad, Mac et Android, partout où tu te connectes |
 | Combien de temps un colis reste | 30 jours après la livraison ou le retour, ou 90 jours sans nouvelles | Jusqu'à ce que tu le supprimes, lui ou le compte ; l'archiver ne fait que le masquer |
-| Combien de colis | 100 dans la liste d'un navigateur | 50 actifs et 500 en tout |
+| Combien de colis | 100 dans la liste d'un navigateur | 100 actifs et 500 en tout |
 | Nouveaux colis par jour | Sur le site, quelques recherches par jour pour chaque réseau, puis « Plus de recherches pour aujourd’hui » | Un quota quotidien pour ajouter des colis |
 | [Notifications](guide:parcel-notifications) | Sur le site, « Préviens-moi » sur la page d'un colis, puis, si tu veux, chaque colis de ce navigateur. Dans les apps, Réglages › « Notifications » choisit les mises à jour de chaque colis de l'appareil, et la cloche d'un colis coupe les siennes | Réglages › « Notifications » couvre tous les colis, et peut t'envoyer un e-mail quand l'un d'eux arrive |
 | [Ajouter des colis par e-mail](guide:add-parcels-by-email), [assistants IA](guide:ai-assistants) | Pas proposé | Réglages › « Ajouter des colis par e-mail » ; « Assistants », sur le site seulement |
@@ -112,7 +112,7 @@ Pour ajouter Peek à l'écran d'accueil d'un iPhone et recevoir ses notification
 - [Peek : préférences](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – apparence, format de l'heure, unités, Peek IA, ce qui reste dans le navigateur
 - [Peek : réglages sur iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – les Réglages sans compte, leur page Notifications, « Sur cet appareil », le bouton du compte
 - [Peek : réglages sur Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – la même chose sur Android
-- [Peek : limites (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 colis actifs et 500 en tout, les quotas quotidiens
+- [Peek : limites (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 colis actifs et 500 en tout, les quotas quotidiens
 - [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – chaque libellé cité ici
 - [Peek : README (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dix langues, unités sur Automatique, pas de pub
 :::

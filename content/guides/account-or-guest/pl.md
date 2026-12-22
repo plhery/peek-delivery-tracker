@@ -15,7 +15,7 @@ Oto wszystko, co zmienia się po zalogowaniu:
 | --- | --- | --- |
 | Gdzie są twoje przesyłki | Na urządzeniu, które je wyszukało („Zapisane tylko w tej przeglądarce.” na stronie internetowej) | Na stronie internetowej, iPhonie, iPadzie, Macu i Androidzie, wszędzie tam, gdzie się zalogujesz |
 | Jak długo zostaje przesyłka | 30 dni po doręczeniu lub zwrocie albo 90 dni bez nowych informacji | Dopóki nie usuniesz jej albo konta; archiwizacja tylko ją ukrywa |
-| Ile przesyłek | 100 na liście w przeglądarce | 50 aktywnych i 500 łącznie |
+| Ile przesyłek | 100 na liście w przeglądarce | 100 aktywnych i 500 łącznie |
 | Nowe przesyłki dziennie | Na stronie internetowej kilka wyszukiwań dziennie na każdą sieć, potem „Na dziś nie ma już wyszukiwań” | Dzienny limit dodawania przesyłek |
 | [Powiadomienia](guide:parcel-notifications) | Na stronie internetowej „Powiadom mnie” na stronie przesyłki, a potem, jeśli chcesz, wszystkie przesyłki w tej przeglądarce. W aplikacjach Ustawienia › „Powiadomienia” ustalają, jakie aktualizacje dostaje każda przesyłka na urządzeniu, a dzwonek przesyłki wyłącza jej własne | Ustawienia › „Powiadomienia” obejmują wszystkie przesyłki i mogą wysłać ci e-maila, gdy któraś dotrze |
 | [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem”; „Asystenci”, tylko na stronie internetowej |
@@ -112,7 +112,7 @@ Każdy ma „Preferencje”, z kontem lub bez, na stronie internetowej i w aplik
 - [Peek: preferencje](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Preferences.tsx) – wygląd, format czasu, jednostki, Peek AI, co zostaje w przeglądarce
 - [Peek: ustawienia na iPhonie](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Ustawienia bez konta, ich strona „Powiadomienia”, „Na tym urządzeniu”, przycisk konta
 - [Peek: ustawienia na Androidzie](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/settings/SettingsSheet.kt) – to samo na Androidzie
-- [Peek: limity](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 50 aktywnych i 500 przesyłek łącznie, dzienne limity
+- [Peek: limity](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/DEPLOYMENT.md) – 100 aktywnych i 500 przesyłek łącznie, dzienne limity
 - [Peek: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – każda cytowana tu etykieta
 - [Peek: README](https://github.com/plhery/peek-delivery-tracker/blob/main/README.md) – dziesięć języków, jednostki ustawione na Automatycznie, brak reklam
 :::

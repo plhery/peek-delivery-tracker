@@ -162,7 +162,7 @@ reset role;
 
 -- A restore counts against the active-parcel limit, as the owner's own restore does.
 insert into public.packages (user_id, tracking_number, carrier)
-select '19000000-0000-0000-0000-000000000054', 'XE' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 49) as n;
+select '19000000-0000-0000-0000-000000000054', 'XE' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 99) as n;
 update public.packages set archived_at = now() where tracking_number = 'XD000000000013';
 insert into public.packages (user_id, tracking_number, carrier) values ('19000000-0000-0000-0000-000000000054', 'XE999999999999', 'xdp');
 set local role service_role;

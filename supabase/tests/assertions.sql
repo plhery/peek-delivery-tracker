@@ -1593,7 +1593,7 @@ declare
   quota_blocked boolean := false;
   restore_blocked boolean := false;
 begin
-  for item in 1..50 loop
+  for item in 1..100 loop
     perform test_support.add_parcel(
       'QUOTA' || lpad(item::text, 4, '0'),
       '',
@@ -1604,7 +1604,7 @@ begin
   end loop;
 
   begin
-    perform test_support.add_parcel('QUOTA0051', '', 'unknown', null, null);
+    perform test_support.add_parcel('QUOTA0101', '', 'unknown', null, null);
   exception when sqlstate 'P0001' then
     quota_blocked := true;
   end;
@@ -1620,12 +1620,12 @@ begin
   );
 
   -- Free one active slot and consume it with another parcel. Restoring the
-  -- archived parcel must not create a 51st active parcel.
+  -- archived parcel must not create a 101st active parcel.
   perform public.set_owned_package_archived(
     (select id from public.packages where tracking_number = 'QUOTA0001'),
     true
   );
-  perform test_support.add_parcel('QUOTA0051', '', 'unknown', null, null);
+  perform test_support.add_parcel('QUOTA0101', '', 'unknown', null, null);
 
   begin
     perform public.set_owned_package_archived(
@@ -1647,7 +1647,7 @@ begin
 
   -- Once a slot is available, restoring the archived parcel succeeds.
   perform public.set_owned_package_archived(
-    (select id from public.packages where tracking_number = 'QUOTA0051'),
+    (select id from public.packages where tracking_number = 'QUOTA0101'),
     true
   );
   perform public.set_owned_package_archived(

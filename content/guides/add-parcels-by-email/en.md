@@ -78,7 +78,7 @@ Look under "Recent emails": each email says what it did.
 | "Waiting for the shop to ship" | Its link to the shop's tracking page names no parcel yet. Peek adds the parcel once the shop ships |
 | "Not a shipping email: not read" | Its subject has no shipping word in any language, it doesn't come from a carrier, and no link in it names a parcel: a newsletter, a bill. Peek reads only its links and keeps nothing of it. Several in a row take one line |
 | "Not read: today’s limit is reached" | A daily limit was reached: on emails to your address (by UTC day), or on parcels your account adds, by email or by hand. From half the email limit, the page shows how many you've used |
-| "Not added: your deliveries are full" | Your account holds 50 active parcels, 500 with archived ones |
+| "Not added: your deliveries are full" | Your account holds 100 active parcels, 500 with archived ones |
 
 Two cases leave no line: an email over 1 MB is refused, and you get back "This email is too large for Peek. Forward the shipping email alone."; mail sent to an old or turned-off address is dropped without a word.
 

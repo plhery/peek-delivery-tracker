@@ -517,7 +517,7 @@ begin
   -- Quota: the third account's box is full.
   insert into public.packages (user_id, tracking_number, carrier)
   select 'c1000000-0000-4000-8000-000000000003', 'ONEOFFFULL' || to_char(n, 'FM0000'), 'unknown'
-  from generate_series(1, 50) as n;
+  from generate_series(1, 100) as n;
   answer := public.create_one_off_parcel('ONEOFFKEEP0004', 'unknown', null, null, key_a);
   perform set_config('parcel_test.quota_link', answer#>>'{link,id}', true);
 

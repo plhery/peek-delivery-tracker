@@ -55,7 +55,7 @@ Key server modules:
   so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
   exported with them, the apps read it from `/api/orders` alone, and an assistant's
   `list_parcels` lists it apart, as `orders`. It counts against the
-  account's parcel limit: an open one among the 50 open parcels, an archived one only among the 500 in all.
+  account's parcel limit: an open one among the 100 open parcels, an archived one only among the 500 in all.
   It is archived, restored and deleted as a parcel is (`/api/orders/{id}/archive`, `/restore`, `DELETE`); an
   archived one (`archived_at`) leaves `/api/orders` unless `include=archived` asks for it. Its number, added at `/api/orders/{id}/number`, goes through Add's
   own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and

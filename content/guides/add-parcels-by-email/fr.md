@@ -78,7 +78,7 @@ Regarde sous « Derniers e-mails » : chaque e-mail indique ce qu'il a donné.
 | « En attente de l’expédition par la boutique » | Son lien vers la page de suivi de la boutique ne nomme encore aucun colis. Peek ajoute le colis dès que la boutique l'expédie |
 | « Pas un e-mail d’expédition : non lu » | Son objet ne contient de mot d'expédition dans aucune langue, il ne vient pas d'un transporteur, et aucun lien ne nomme un colis : une newsletter, une facture. Peek ne lit que ses liens et n'en garde rien. Plusieurs à la suite tiennent sur une ligne |
 | « Non lu : limite du jour atteinte » | Une limite quotidienne est atteinte : sur les e-mails envoyés à ton adresse (par jour UTC), ou sur les colis que ton compte ajoute, par e-mail ou à la main. À partir de la moitié de la limite d'e-mails, la page affiche combien tu en as utilisé |
-| « Non ajouté : tes livraisons sont pleines » | Ton compte contient 50 colis actifs, 500 avec les colis archivés |
+| « Non ajouté : tes livraisons sont pleines » | Ton compte contient 100 colis actifs, 500 avec les colis archivés |
 
 Deux cas ne laissent aucune ligne : un e-mail de plus de 1 Mo est refusé, et tu reçois en retour, en anglais, « This email is too large for Peek. Forward the shipping email alone. » (cet e-mail est trop lourd pour Peek ; transfère l'e-mail d'expédition seul) ; et le courrier envoyé à une ancienne adresse ou à une adresse désactivée est supprimé sans un mot.
 

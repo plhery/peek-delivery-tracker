@@ -78,7 +78,7 @@ Zajrzyj do sekcji „Ostatnie e-maile”: przy każdym e-mailu widać, z jakim s
 | „Czekamy, aż sklep wyśle paczkę” | Link do strony śledzenia sklepu nie wymienia jeszcze żadnej przesyłki. Peek doda przesyłkę, gdy sklep ją wyśle |
 | „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, e-mail nie pochodzi od przewoźnika i żaden link w nim nie wskazuje przesyłki: newsletter, rachunek. Peek czyta tylko jego linki i niczego z niego nie przechowuje. Kilka z rzędu zajmuje jeden wiersz |
 | „Nie przeczytano: dzisiejszy limit wyczerpany” | Osiągnięto dzienny limit: e-maili na twój adres (według doby UTC) albo przesyłek dodawanych przez twoje konto, e-mailem lub ręcznie. Od połowy limitu e-maili strona pokazuje, ile już wykorzystano |
-| „Nie dodano: lista dostaw jest pełna” | Twoje konto ma 50 aktywnych przesyłek, 500 razem z zarchiwizowanymi |
+| „Nie dodano: lista dostaw jest pełna” | Twoje konto ma 100 aktywnych przesyłek, 500 razem z zarchiwizowanymi |
 
 Dwa przypadki nie zostawiają wiersza: e-mail większy niż 1 MB zostaje odrzucony, a ty dostajesz z powrotem odpowiedź po angielsku: „This email is too large for Peek. Forward the shipping email alone” (ten e-mail jest za duży dla Peek; przekaż sam e-mail o wysyłce); poczta wysłana na stary lub wyłączony adres przepada bez słowa.
 

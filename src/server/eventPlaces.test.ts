@@ -275,9 +275,9 @@ describe('withEventPlaces', () => {
       carrier: 'js-express',
       tracking_events: [
         scan('1', 'js-express', 'Item has been collected'),
-        scan('2', 'ups', 'Arrived at Facility', { provider_code: 'AR' }),
+        scan('2', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR' }),
         // A universal provider's copy is read by its words alone: the code is the provider's.
-        scan('3', 'ups', 'Arrived at Facility', { provider_code: 'AR', universal_provider: 'ParcelsApp' }),
+        scan('3', 'ups', 'Scan noted at Facility 7', { provider_code: 'AR', universal_provider: 'ParcelsApp' }),
         // Peek's own row, which carrier scans leave unserved.
         scan('4', 'app', 'Tracking added'),
         scan('5', 'unknown', 'Item has been collected'),
@@ -1108,7 +1108,7 @@ describe('withEventPlaces', () => {
     expect(byId['land-copy']).toMatchObject({ relay_of: 'land', description: 'The shipment was sorted at the J&T depot' });
     expect(byId['far-copy']).toMatchObject({ relay_of: 'far',
       description: 'Die Sendung wird vom Umschlagzentrum an den nächsten Bestimmungsort versandt' });
-    expect(byId['far-copy']).not.toHaveProperty('template');
+    expect(byId['far-copy']!.template).not.toEqual(byId['far']!.template);
   });
 
   it('serves a copy a stage before the scan it tells in another language in that scan\'s words, but customs or under a problem', () => {

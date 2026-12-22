@@ -1624,7 +1624,7 @@
   "assistants.setup.chatgpt.add": "Selecione {{install}} e depois {{connect}}.",
   "assistants.setup.chatgpt.use": "Depois digite @ em uma nova conversa e escolha o Peek.",
   "assistants.setup.chatgpt.server.lead": "O plugin do Peek para o ChatGPT só se conecta ao peektracker.com, então não está disponível em um servidor auto-hospedado.",
-  "assistants.setup.chatgpt.server.who": "Em um workspace Business, Enterprise ou Edu, um administrador ainda pode adicionar o endereço acima no chatgpt.com como servidor MCP personalizado.",
+  "assistants.setup.chatgpt.server.who": "Em um espaço de trabalho Business, Enterprise ou Edu, um administrador ainda pode adicionar o endereço acima no chatgpt.com como servidor MCP personalizado.",
   "assistants.setup.gemini.lead": "No gemini.google.com, adicione o endereço acima como app personalizado.",
   "assistants.setup.gemini.who": "No gemini.google.com, com o Gemini em inglês. Nos EUA, para adultos que fizeram login com uma Conta do Google pessoal e com “Keep Activity” ativado; em outros países, pelo “Developer Mode” do Gemini. Depois, o Peek também funciona no app Gemini.",
   "assistants.setup.gemini.open": "Abra {{settings}} e depois {{apps}}.",

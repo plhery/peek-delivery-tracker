@@ -27,7 +27,7 @@ Ativa as notificações como acima: as três opções incluem a entrega, que apa
 
 Quando ficas a saber depende de quando o Peek voltar a verificar. Nas suas próprias palavras: «Com as notificações ativadas, as encomendas são verificadas de hora a hora, de dia e de noite, e até de 10 em 10 minutos no dia da entrega. Caso contrário, de poucas em poucas horas. Ao abrires o Peek, são verificadas de novo, e depois até de 10 em 10 minutos enquanto as acompanhas». [A que horas são entregues as encomendas](guide:delivery-times) e [porque é que o seguimento deixa de atualizar](guide:tracking-not-updating) explicam com mais pormenor.
 
-No Android, a versão do Google Play precisa dos serviços do Google Play para as notificações. A versão do F-Droid usa uma app UnifiedPush como o ntfy, se tiveres uma; caso contrário, «O Peek procura novidades cerca de 15 em 15 minutos, por isso uma notificação pode chegar com algum atraso». A app para Android está em [peektracker.com/android](https://peektracker.com/android).
+No Android, a versão do Google Play precisa dos serviços do Google Play para as notificações. A versão do F-Droid usa uma app UnifiedPush como o ntfy, se tiveres uma; caso contrário, «O Peek procura novidades mais ou menos de 15 em 15 minutos, por isso uma notificação pode chegar com algum atraso». A app para Android está em [peektracker.com/android](https://peektracker.com/android).
 
 ## De que atualizações me pode avisar o Peek?
 

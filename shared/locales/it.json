@@ -1378,7 +1378,7 @@
   "native.pasteLead": "Incolla un numero, un link o un’intera e-mail.",
   "door.verification.title": "Una rapida verifica del browser",
   "door.verification.body": "La verifica non è stata completata. Esegui il controllo se appare, poi riprova. Il tuo numero è ancora qui.",
-  "door.verification.blocked": "Un blocco o la tua rete ha fermato il controllo: consenti challenges.cloudflare.com o prova un’altra rete, poi riprova.",
+  "door.verification.blocked": "Un ad blocker o la tua rete ha fermato il controllo: consenti challenges.cloudflare.com o prova un’altra rete, poi riprova.",
   "door.verification.unrecognized": "Il controllo non ha riconosciuto questo browser: disattiva la VPN o le estensioni per la privacy, poi riprova.",
   "door.verification.app.title": "Seguilo nell’app Peek",
   "door.verification.app.body": "Di solito l’app non ha bisogno di questa verifica.",
@@ -1402,8 +1402,8 @@
   "note.edit": "Modifica la nota",
   "note.title": "La tua nota",
   "note.private": "La vedi solo tu, anche quando condividi il pacco.",
-  "note.guestWeb": "Salvata solo in questo browser. Accedendo passa al tuo account; cancellare i dati del browser la elimina.",
-  "note.guestApp": "Salvata solo su questo dispositivo. Accedendo passa al tuo account.",
+  "note.guestWeb": "Salvata solo in questo browser. Se accedi, passa al tuo account; cancellare i dati del browser la elimina.",
+  "note.guestApp": "Salvata solo su questo dispositivo. Se accedi, passa al tuo account.",
   "note.placeholder": "Cosa c’è dentro, un numero d’ordine, un codice del portone…",
   "note.field": "Nota per questo pacco",
   "note.fieldNamed": "Nota per {{name}}",
@@ -2078,6 +2078,6 @@
   "server.useAnother": "Usa un altro server",
   "server.found": "{{name}} trovato",
   "server.olderBadge": "Va aggiornato",
-  "server.crashReports": "Invia i rapporti sugli arresti a Peek",
+  "server.crashReports": "Invia i rapporti sugli arresti anomali a Peek",
   "server.crashReportsHint": "Vanno allo sviluppatore di Peek per correggere l’app, non a chi gestisce questo server."
 }

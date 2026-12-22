@@ -557,6 +557,15 @@ function ownerLanguage(parcel: JsonObject): string | null {
 }
 
 /**
+ * A delivery partner's status alone that dates the delivery and nothing else (GLS without the recipient's postcode),
+ * dated by it: the origin's scans are compared with that time, and the partner closes the parcel.
+ */
+function datedByDelivery(result: CarrierResult): CarrierResult {
+  return result.summary_only === true && !result.last_update && !result.events?.length && resultStage(result) === 'delivered'
+    && typeof result.delivered_at === 'string' ? { ...result, last_update: result.delivered_at } : result;
+}
+
+/**
  * The stage a delivery partner's answer shows: its summary's, else its newest dated scan's that
  * declares a stage or whose wording reads as one. A partner can leave its newest scans unstaged,
  * with no summary, while the scans before them show it holding the parcel; a scan no rule reads
@@ -4845,8 +4854,8 @@ export class TrackingSyncService {
           misses: previousProbe && (withheld || originUpdate === previousProbe.origin_update) ? misses + 1 : 1 };
         origin.delivery_probe = probe;
         try {
-          const delivery = normalizeCarrierResult(await confirmationLookup(() => this.fetchHandoff(checks, parcel, carrierId,
-            candidate.carrier, candidate.number, language, metadata, keep)));
+          const delivery = datedByDelivery(normalizeCarrierResult(await confirmationLookup(() => this.fetchHandoff(checks, parcel, carrierId,
+            candidate.carrier, candidate.number, language, metadata, keep))));
           const originTime = latestResultTime(origin, carrierId);
           const watermark = Math.max(originTime, latestResultTime(metadata, carrierId),
             Date.parse(routingState(parcel).last_event_at || '') || 0);

@@ -9147,6 +9147,28 @@ describe('TrackingSyncService', () => {
     expect(await refresh('2026-09-13T04:10:00Z', 'refresh')).toEqual(['la-poste', 'swiftx']);
   });
 
+  it.each([
+    ['closes the parcel with the delivery it dates', { delivered_at: '2026-09-10T11:13:00+02:00' }, true],
+    // The number's earlier parcel: GLS uses its numbers again.
+    ['leaves the parcel with the origin when the delivery is older than its scans', { delivered_at: '2026-09-08T11:13:00+02:00' }, false],
+    ['leaves the parcel with the origin without a date', {}, false],
+  ])('a partner that gives its status alone %s', async (_, delivered, closes) => {
+    const client = fakeClient();
+    const now = new Date('2026-09-10T12:00:00Z');
+    const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => carrier === 'gls-at'
+      ? { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: null, timezone: 'Europe/Vienna',
+        summary_only: true, events: [], ...delivered }
+      : { status: 'in_transit', delivery_carrier: 'gls-at', delivery_tracking_number: '12345678901', last_update: '2026-09-09T10:00:00+02:00',
+        timezone: 'Europe/Paris', events: [{ time: '2026-09-09T10:00:00+02:00', description: 'In transit', stage: 'in_transit' }] }) };
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now)
+      .syncPackage({ id: 'to-austria', carrier: 'la-poste', tracking_number: 'LX123456785FR', current_stage: 'in_transit' });
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['la-poste', 'gls-at']);
+    const saved = client.updatePackage.mock.calls.at(-1)![1];
+    expect(saved.current_stage).toBe(closes ? 'delivered' : 'in_transit');
+    const rows = client.insertEvents.mock.calls.flatMap((call) => call[0] as JsonObject[]);
+    expect(rows.filter((row) => row.stage === 'delivered').map((row) => row.occurred_at)).toEqual(closes ? ['2026-09-10T09:13:00Z'] : []);
+  });
+
   it('counts a probe made while the origin post cannot answer toward the gap before the next', async () => {
     const client = fakeClient();
     let now = new Date('2026-09-10T10:00:00Z');

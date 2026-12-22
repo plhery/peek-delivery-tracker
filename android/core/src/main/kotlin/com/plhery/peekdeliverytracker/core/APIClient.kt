@@ -716,7 +716,8 @@ class DeliveryApiClient(
                 val query = ids.joinToString(",") { it.uuidString }
                 val response = request("/api/sync/jobs?ids=$query", SyncJobListResponse.serializer())
                 session.checkGeneration(generation)
-                if (response.jobs.map { it.id }.toSet() != ids.toSet()) throw DeliveryApiError.InvalidResponse()
+                // A check the service no longer has, its parcel deleted meanwhile, has ended too.
+                pending.removeAll(ids.toSet() - response.jobs.map { it.id }.toSet())
                 for (job in response.jobs) {
                     if (job.status == SyncJobStatus.Failed || (job.result?.errors ?: 0) > 0) {
                         job.error?.let { throw DeliveryApiError.Service(it) }

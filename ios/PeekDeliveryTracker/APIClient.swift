@@ -525,9 +525,8 @@ final class DeliveryAPIClient {
                 let query = ids.map(\.uuidString).joined(separator: ",")
                 let response: SyncJobListResponse = try await request("/api/sync/jobs?ids=\(query)")
                 try session.checkGeneration(generation)
-                guard Set(response.jobs.map(\.id)) == Set(ids) else {
-                    throw DeliveryAPIError.invalidResponse
-                }
+                // A check the service no longer has, its parcel deleted meanwhile, has ended too.
+                pending.subtract(Set(ids).subtracting(response.jobs.map(\.id)))
                 for job in response.jobs {
                     if job.status == .failed || (job.result?.errors ?? 0) > 0 {
                         if let error = job.error { throw DeliveryAPIError.service(error) }

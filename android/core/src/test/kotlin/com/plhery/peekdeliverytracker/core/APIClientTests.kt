@@ -656,7 +656,8 @@ class APIClientTests {
             mapOf(first to listOf("succeeded"), second to listOf("failed")) to ("service(Carrier unavailable)" to listOf(listOf(first, second))),
             mapOf(first to listOf("failedSilently"), second to listOf("succeeded")) to ("refreshFailed" to listOf(listOf(first, second))),
             mapOf(first to listOf("errors"), second to listOf("succeeded")) to ("refreshFailed" to listOf(listOf(first, second))),
-            mapOf(second to listOf("succeeded")) to ("invalidResponse" to listOf(listOf(first, second))),
+            // The first one's parcel was deleted: its check is gone, and the other is still waited for.
+            mapOf(second to listOf("running", "succeeded")) to ("ok kotlin.Unit" to listOf(listOf(first, second), listOf(second))),
             mapOf(first to listOf("limited", "succeeded"), second to listOf("succeeded")) to
                 ("ok kotlin.Unit" to listOf(listOf(first, second), listOf(first, second))),
         )

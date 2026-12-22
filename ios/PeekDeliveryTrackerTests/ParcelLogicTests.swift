@@ -6693,6 +6693,27 @@ extension SessionIsolationTests {
         XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "synthetic-token")
     }
 
+    /// A parcel deleted while its check runs takes the check with it: the service leaves that one out, and the others
+    /// are still waited for.
+    @MainActor func testACheckGoneWithItsParcelHasEndedAndTheOthersAreStillWaitedFor() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let client = DeliveryAPIClient(configuration: configuration, session: session, transport: transport)
+        let kept = UUID(), gone = UUID()
+        nonisolated(unsafe) var asked: [Set<String>] = []
+        SessionTestURLProtocol.handler = { request, complete in
+            let ids = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "ids" }?.value ?? ""
+            asked.append(Set(ids.split(separator: ",").map(String.init)))
+            let job = SyncJobResponse(id: kept, status: asked.count < 2 ? .running : .succeeded, requestedAt: "2026-12-20T09:00:00Z")
+            complete(.success((200, try! JSONEncoder.deliveryTracker.encode(SyncJobListResponse(jobs: [job])))))
+        }
+        try await client.waitForJobs([kept, gone])
+        XCTAssertEqual(asked, [[kept.uuidString, gone.uuidString], [kept.uuidString]])
+    }
+
     @MainActor func testFailedAccountDeletionKeepsWatchingTheNextChecks() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

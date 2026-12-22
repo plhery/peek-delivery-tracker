@@ -1131,7 +1131,6 @@ object ParcelOrganizer {
     ): List<Parcel> {
         val trimmed = query.trimmingWhitespacesAndNewlines().lowercase()
         val compact = trimmed.replace(separators, "")
-        val today = dayKey(now)
         val matching = parcels
             .filter { parcel ->
                 if (trimmed.isEmpty()) return@filter true
@@ -1146,19 +1145,29 @@ object ParcelOrganizer {
                     ParcelStatusFilter.All -> true
                     ParcelStatusFilter.Active -> parcel.isActive
                     ParcelStatusFilter.Attention -> parcel.isActive && parcel.attention(now) != null
-                    ParcelStatusFilter.Today -> parcel.isActive && parcel.expectedDayKey == today
+                    ParcelStatusFilter.Today -> parcel.isActive && comesToday(parcel, now)
                     ParcelStatusFilter.Delivered -> !parcel.isArchived && parcel.isDelivered
                     ParcelStatusFilter.Archived -> parcel.isArchived
                 }
             }
             .filter { carrier == null || it.carrier == carrier }
-        return sorted(matching, sort, catalog)
+        return sorted(matching, sort, now, catalog)
     }
 
+    /**
+     * Whether a parcel comes today: its carrier expects it then, or it is on today's round, whichever day its estimate
+     * named.
+     */
+    private fun comesToday(parcel: Parcel, now: Instant): Boolean =
+        parcel.expectedDayKey == dayKey(now) || parcel.isOnDeliveryRound(now)
+
     /** Reads each parcel's sort fields once, instead of twice per comparison. */
-    fun sorted(parcels: List<Parcel>, by: ParcelSort, catalog: CarrierCatalog = CarrierCatalog.shared): List<Parcel> {
+    fun sorted(
+        parcels: List<Parcel>, by: ParcelSort, now: Instant = AppClock.now(), catalog: CarrierCatalog = CarrierCatalog.shared,
+    ): List<Parcel> {
         val collator = caseInsensitiveCollator()
-        return parcels.map { SortKey(it, by, catalog, collator) }
+        val today = dayKey(now)
+        return parcels.map { SortKey(it, by, today, catalog, collator) }
             .sortedWith { left, right -> if (left.precedes(right)) -1 else if (right.precedes(left)) 1 else 0 }
             .map { it.parcel }
     }
@@ -1192,7 +1201,7 @@ object ParcelOrganizer {
         for (parcel in candidates) {
             val candidate = Candidate(
                 urgency(parcel), parcel.trackingEvents.any { it.place != null },
-                SortKey(parcel, ParcelSort.Eta, CarrierCatalog.shared, collator),
+                SortKey(parcel, ParcelSort.Eta, today, CarrierCatalog.shared, collator),
             )
             if (next == null || less(candidate, next)) next = candidate
         }
@@ -1200,13 +1209,10 @@ object ParcelOrganizer {
     }
 
     fun sections(from: List<Parcel>, now: Instant = AppClock.now()): List<ParcelSection> {
-        val today = dayKey(now)
         val active = from.filter { it.isActive }.map { it to it.attention(now) }
         val attention = active.filter { it.second != null }.map { it.first }
-        // A parcel on today's round comes today, whichever day its estimate named.
-        val comesToday = { parcel: Parcel -> parcel.expectedDayKey == today || parcel.isOnDeliveryRound(now) }
-        val arrivingToday = active.filter { it.second == null && comesToday(it.first) }.map { it.first }
-        val onTheWay = active.filter { it.second == null && !comesToday(it.first) }.map { it.first }
+        val arrivingToday = active.filter { it.second == null && comesToday(it.first, now) }.map { it.first }
+        val onTheWay = active.filter { it.second == null && !comesToday(it.first, now) }.map { it.first }
         val archived = sortPastParcels(from.filter { it.isArchived })
         val values = listOf(
             ParcelSectionKind.Attention to attention,
@@ -1226,10 +1232,13 @@ object ParcelOrganizer {
     private class SortKey(
         val parcel: Parcel,
         val sort: ParcelSort,
+        today: String,
         catalog: CarrierCatalog,
         private val collator: Comparator<String>,
     ) {
-        val expected: String = if (sort == ParcelSort.Eta) parcel.expectedDayKey ?: "9999-99-99" else ""
+        /** The day the parcel is expected. None comes last, and so does one before `today`, which the card no longer shows. */
+        val expected: String =
+            if (sort == ParcelSort.Eta) parcel.expectedDayKey?.takeIf { it >= today } ?: "9999-99-99" else ""
         val updated: String =
             if (sort == ParcelSort.Eta || sort == ParcelSort.Updated) parcel.currentEvent?.occurredAt ?: parcel.createdAt else ""
         val carrierName: String = if (sort == ParcelSort.Carrier) catalog.info(parcel.carrier).displayName else ""

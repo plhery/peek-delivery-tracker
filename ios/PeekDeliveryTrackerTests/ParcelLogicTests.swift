@@ -2424,6 +2424,32 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(listed.map(\.label), ["soon", "zulu", "alpha", "date"])
     }
 
+    func testADayThatHasPassedSortsAsNoneThoughItsCarrierStillNamesIt() throws {
+        let now = ISO8601DateFormatter().date(from: "2026-08-05T12:00:00Z")!
+        let passed = sortParcel("passed", moved: "2026-08-01T09:00:00Z", expected: "2026-08-03")
+        let undated = sortParcel("undated", moved: "2026-08-02T09:00:00Z", expected: nil)
+        let due = sortParcel("due", moved: "2026-08-01T09:00:00Z", expected: "2026-08-07")
+
+        let listed = ParcelOrganizer.visible([passed, undated, due], query: "", status: .all, carrier: nil, sort: .eta, now: now)
+        XCTAssertEqual(listed.map(\.label), ["due", "undated", "passed"])
+    }
+
+    func testArrivingTodayAsAFilterKeepsWhatIsOnTodaysRound() throws {
+        let now = ISO8601DateFormatter().date(from: "2026-08-05T12:00:00Z")!
+        var out = sortParcel("out", moved: "2026-08-05T06:00:00Z", expected: "2026-08-07")
+        out.trackingEvents[0].stage = .outForDelivery
+        out.deliveryRoundEndsAt = "2026-08-05T22:00:00Z"
+        var over = out
+        over.deliveryRoundEndsAt = "2026-08-04T22:00:00Z"
+        let due = sortParcel("due", moved: "2026-08-04T09:00:00Z", expected: "2026-08-05")
+
+        func today(_ parcels: [Parcel]) -> [String] {
+            ParcelOrganizer.visible(parcels, query: "", status: .today, carrier: nil, sort: .eta, now: now).map(\.label)
+        }
+        XCTAssertEqual(Set(today([out, due])), ["out", "due"], "The filter keeps what the list has under Arriving today")
+        XCTAssertEqual(today([over]), [], "The round is over: it did not come")
+    }
+
     func testAParcelWithoutAScanMovedWhenItWasAdded() {
         let scanned = sortParcel("scanned", moved: "2026-08-03T09:00:00Z", expected: "2026-08-08")
         var unscanned = sortParcel("unscanned", moved: nil, expected: "2026-08-08")

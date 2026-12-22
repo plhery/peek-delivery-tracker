@@ -51,6 +51,30 @@ class ParcelSortTests {
     }
 
     @Test
+    fun aDayThatHasPassedSortsAsNoneThoughItsCarrierStillNamesIt() {
+        val passed = parcel("passed", TrackingStage.InTransit, moved = "2026-08-01T09:00:00Z").copy(expectedDelivery = "2026-08-03")
+        val undated = parcel("undated", TrackingStage.InTransit, moved = "2026-08-02T09:00:00Z")
+        val due = parcel("due", TrackingStage.InTransit, moved = "2026-08-01T09:00:00Z").copy(expectedDelivery = "2026-08-07")
+
+        assertEquals(
+            listOf("due", "undated", "passed"),
+            names(ParcelOrganizer.visible(listOf(passed, undated, due), "", ParcelStatusFilter.All, null, ParcelSort.Eta, NOW)),
+        )
+    }
+
+    @Test
+    fun arrivingTodayAsAFilterKeepsWhatIsOnTodaysRound() {
+        val out = parcel("out", TrackingStage.OutForDelivery, moved = "2026-08-05T06:00:00Z")
+            .copy(expectedDelivery = "2026-08-07", deliveryRoundEndsAt = "2026-08-05T22:00:00Z")
+        val due = parcel("due", TrackingStage.InTransit, moved = "2026-08-04T09:00:00Z").copy(expectedDelivery = "2026-08-05")
+        fun today(vararg parcels: Parcel) =
+            names(ParcelOrganizer.visible(parcels.toList(), "", ParcelStatusFilter.Today, null, ParcelSort.Eta, NOW))
+
+        assertEquals("The filter keeps what the list has under Arriving today", setOf("out", "due"), today(out, due).toSet())
+        assertEquals("The round is over: it did not come", emptyList<String>(), today(out.copy(deliveryRoundEndsAt = "2026-08-04T22:00:00Z")))
+    }
+
+    @Test
     fun aParcelWithoutAScanMovedWhenItWasAdded() {
         // The web's `currentEvent(...)?.occurredAt ?? createdAt`.
         val scanned = parcel("scanned", TrackingStage.InTransit, moved = "2026-08-03T09:00:00Z").copy(expectedDelivery = "2026-08-08")

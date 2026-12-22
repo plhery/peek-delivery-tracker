@@ -1018,7 +1018,6 @@ enum ParcelOrganizer {
     ) -> [Parcel] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let compact = trimmed.replacingOccurrences(of: "[\\s.-]", with: "", options: .regularExpression)
-        let today = dayKey(now)
         let matching = parcels
             .filter { parcel in
                 guard !trimmed.isEmpty else { return true }
@@ -1034,18 +1033,25 @@ enum ParcelOrganizer {
                 case .all: true
                 case .active: parcel.isActive
                 case .attention: parcel.isActive && parcel.attention(now: now) != nil
-                case .today: parcel.isActive && parcel.expectedDayKey == today
+                case .today: parcel.isActive && comesToday(parcel, now: now)
                 case .delivered: !parcel.isArchived && parcel.isDelivered
                 case .archived: parcel.isArchived
                 }
             }
             .filter { carrier == nil || $0.carrier == carrier }
-        return sorted(matching, by: sort, catalog: catalog)
+        return sorted(matching, by: sort, now: now, catalog: catalog)
+    }
+
+    /// Whether a parcel comes today: its carrier expects it then, or it is on today's round, whichever day its estimate
+    /// named.
+    private static func comesToday(_ parcel: Parcel, now: Date) -> Bool {
+        parcel.expectedDayKey == dayKey(now) || parcel.isOnDeliveryRound(now: now)
     }
 
     /// Reads each parcel's sort fields once, instead of twice per comparison.
-    static func sorted(_ parcels: [Parcel], by sort: ParcelSort, catalog: CarrierCatalog = .shared) -> [Parcel] {
-        parcels.map { SortKey($0, sort: sort, catalog: catalog) }
+    static func sorted(_ parcels: [Parcel], by sort: ParcelSort, now: Date = Date(), catalog: CarrierCatalog = .shared) -> [Parcel] {
+        let today = dayKey(now)
+        return parcels.map { SortKey($0, sort: sort, today: today, catalog: catalog) }
             .sorted { $0.precedes($1) }
             .map(\.parcel)
     }
@@ -1065,7 +1071,7 @@ enum ParcelOrganizer {
         }
         let next = candidates
             .map { (urgency: urgency($0), placed: $0.trackingEvents.contains { $0.place != nil },
-                    key: SortKey($0, sort: .standard, catalog: .shared)) }
+                    key: SortKey($0, sort: .standard, today: today, catalog: .shared)) }
             .min { left, right in
                 if left.urgency != right.urgency { return left.urgency < right.urgency }
                 // Next up draws the parcel's route: of two due the same day, the one with places to draw goes first.
@@ -1076,13 +1082,10 @@ enum ParcelOrganizer {
     }
 
     static func sections(from parcels: [Parcel], now: Date = Date()) -> [ParcelSection] {
-        let today = dayKey(now)
         let active = parcels.filter(\.isActive).map { (parcel: $0, attention: $0.attention(now: now)) }
         let attention = active.filter { $0.attention != nil }.map(\.parcel)
-        // A parcel on today's round comes today, whichever day its estimate named.
-        let comesToday = { (parcel: Parcel) in parcel.expectedDayKey == today || parcel.isOnDeliveryRound(now: now) }
-        let arrivingToday = active.filter { $0.attention == nil && comesToday($0.parcel) }.map(\.parcel)
-        let onTheWay = active.filter { $0.attention == nil && !comesToday($0.parcel) }.map(\.parcel)
+        let arrivingToday = active.filter { $0.attention == nil && comesToday($0.parcel, now: now) }.map(\.parcel)
+        let onTheWay = active.filter { $0.attention == nil && !comesToday($0.parcel, now: now) }.map(\.parcel)
         let archived = sortPastParcels(parcels.filter(\.isArchived))
         let values: [(ParcelSectionKind, [Parcel])] = [
             (.attention, attention),
@@ -1098,14 +1101,15 @@ enum ParcelOrganizer {
     private struct SortKey {
         let parcel: Parcel
         let sort: ParcelSort
+        /// The day the parcel is expected. None comes last, and so does one before `today`, which the card no longer shows.
         let expected: String
         let updated: String
         let carrierName: String
 
-        init(_ parcel: Parcel, sort: ParcelSort, catalog: CarrierCatalog) {
+        init(_ parcel: Parcel, sort: ParcelSort, today: String, catalog: CarrierCatalog) {
             self.parcel = parcel
             self.sort = sort
-            expected = sort == .eta ? parcel.expectedDayKey ?? "9999-99-99" : ""
+            expected = sort == .eta ? parcel.expectedDayKey.flatMap { $0 < today ? nil : $0 } ?? "9999-99-99" : ""
             updated = sort == .eta || sort == .updated
                 ? parcel.currentEvent?.occurredAt ?? parcel.createdAt
                 : ""

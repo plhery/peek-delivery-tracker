@@ -77,6 +77,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private(set) var automaticFailure: Error?
     /// What the site's lines became in Peek, by key: those added from earlier lists, then from this one.
     @Published private(set) var became: [String: ShopImport] = [:]
+    /// The site's lines deleted from Peek before this read, by key (`Holding.gone`).
+    private var gone: Set<String> = []
     /// The list shows what the site's last read found, kept on this device, without a page (`show`).
     private(set) var fromKept = false
     /// Why a line ticked couldn't be added, under the list, until the next Add.
@@ -213,6 +215,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     private func read(_ holding: Holding, _ adder: Adder?) async -> ShopReadResultRequestOutcome? {
         became = holding.added
+        gone = Set(holding.gone.keys)
         let began = now()
         // What the site's last read found here: Amazon's reads don't do again what it settles.
         let before = imports?.kept(account, site: site.site)
@@ -379,11 +382,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     }
 
     /// The lines of `list` this read adds by itself (`ShopReading.automatic`, against the lines this device showed the
-    /// reader, `seen`, less those added: a line in Peek wasn't left out, so the packages of an order kept without a
-    /// number are added as they ship) that aren't in Peek yet: none added from this read or an earlier one, nor one that
-    /// numbers an order kept without a number, which waits for the next read where it couldn't.
+    /// reader, `seen`, less those added, deleted since or not: such a line wasn't left out, so the packages of an order
+    /// kept without a number are added as they ship) that aren't in Peek yet: none added from this read or an earlier
+    /// one, nor one that numbers an order kept without a number, which waits for the next read where it couldn't.
     private func pending(_ list: ShopPickList, seen: Set<String>) -> [(pick: ShopPick, order: ShopPickOrder)] {
-        ShopReading.automatic(list, seen: seen.subtracting(became.keys)).filter { line in
+        ShopReading.automatic(list, seen: seen.subtracting(became.keys).subtracting(gone)).filter { line in
             !done.contains(line.pick.key) && became[line.pick.key] == nil && !numbering.contains(line.pick.key)
         }
     }
@@ -420,6 +423,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         fromKept = true
         readAt = kept.readAt
         became = holding.added
+        gone = Set(holding.gone.keys)
         progress = 1
         state = listed(ShopReading.pickList(kept.orders, readings: kept.readings, inPeek: holding.inPeek, shop: rules.name,
                                             added: holding.added, shares: kept.shares, gone: holding.gone))

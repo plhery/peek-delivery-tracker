@@ -652,8 +652,7 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.linesLeft(added, parcels: [kettleParcel, filtersParcel], orders: nil), whole)
     }
 
-    /// A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself; nor are the other
-    /// packages of its order.
+    /// A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself.
     func testALineDeletedFromPeekIsOfferedAgainAndNeverAddedByItself() throws {
         let (kettle, filters, lamp) = ("402-0000000-0000001/SynthShip01/0", "402-0000000-0000001/SynthShip02/0",
                                        "402-0000000-0000002/SynthShip03/0")
@@ -669,7 +668,7 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(pick.pickable)
         XCTAssertFalse(pick.ticked)
         XCTAssertEqual(automatic(gone: [filters: became]), [lamp])
-        // Its order ships it under another key, or ships another package: still the reader's to add.
+        // Its order may have shipped it under another key: still the reader's to add.
         let other = [ "402-0000000-0000001/SynthShip09/0": became ]
         XCTAssertEqual(automatic(gone: other), [lamp])
         XCTAssertEqual(automatic(added: [kettle: became], gone: other), [lamp])
@@ -687,6 +686,43 @@ final class ShopReadingTests: XCTestCase {
         // Added again by its number (an email, by hand), it is in Peek like any other.
         let again = ShopReading.pickList(orders, readings: read, inPeek: ["1Z999AA10123456784"], shop: "Amazon", gone: [filters: became])
         XCTAssertEqual(again.picks.first { $0.key == filters }?.kind, .inPeek)
+    }
+
+    /// Another package of an order one of whose parcels was deleted is new as any other while one of the order is in
+    /// Peek, or once each one deleted was delivered, by its Track page or the orders page; it is the reader's to add
+    /// while one was deleted on its way. The one deleted never comes back by itself.
+    func testAnotherPackageOfAnOrderAParcelOfWasDeletedFrom() {
+        let (kettle, filters, lamp) = ("402-0000000-0000001/SynthShip01/0", "402-0000000-0000001/SynthShip02/0",
+                                       "402-0000000-0000002/SynthShip03/0")
+        let cord = ShopReaderPackage(order: "402-0000000-0000001", shipment: "SynthShip04", index: "0", stage: "in_transit")
+        var orders = orders
+        orders[0].packages?.append(cord)
+        let became = ShopImport(parcel: UUID())
+        func automatic(kettle stage: String?, box: String? = nil, added: [String: ShopImport] = [:], gone: [String],
+                       order: Bool = false) -> [String] {
+            var (orders, read) = (orders, read)
+            orders[0].packages?[0].stage = box
+            read[kettle]?.stage = stage
+            if stage == nil && box != nil { read[kettle] = nil }
+            read[cord.key] = ShopReaderParcel(order: cord.order, shipment: cord.shipment, index: "0", stage: "in_transit",
+                                              number: "1Z999AA10123456792", carrier: "UPS")
+            var lines = Dictionary(uniqueKeysWithValues: gone.map { ($0, became) })
+            if order { lines[ShopReading.orderKey(cord.order)] = ShopImport(order: UUID()) }
+            return ShopReading.automatic(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon",
+                                                              added: added, gone: lines), seen: []).map(\.pick.key)
+        }
+        // One is still in Peek, whatever became of the deleted one.
+        XCTAssertEqual(automatic(kettle: "in_transit", added: [filters: became], gone: [kettle]), [cord.key, lamp])
+        XCTAssertEqual(automatic(kettle: "delivered", added: [kettle: became], gone: [filters]), [cord.key, lamp])
+        // All deleted once delivered, as the Track page or the orders page says, an order Peek kept before it shipped too.
+        XCTAssertEqual(automatic(kettle: "delivered", gone: [kettle]), [filters, cord.key, lamp])
+        XCTAssertEqual(automatic(kettle: nil, box: "delivered", gone: [kettle]), [filters, cord.key, lamp])
+        XCTAssertEqual(automatic(kettle: "delivered", gone: [kettle], order: true), [filters, cord.key, lamp])
+        // One deleted on its way, alone or beside a delivered one, or that the shop says nothing of.
+        XCTAssertEqual(automatic(kettle: "in_transit", gone: [kettle]), [lamp])
+        XCTAssertEqual(automatic(kettle: "delivered", gone: [kettle, filters]), [lamp])
+        XCTAssertEqual(automatic(kettle: nil, gone: [kettle]), [lamp])
+        XCTAssertEqual(automatic(kettle: "returned", gone: [kettle]), [lamp])
     }
 
     /// A read's screen shows the packages on their way, in Peek or not, then the orders not shipped yet, those kept

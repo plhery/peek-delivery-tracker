@@ -377,7 +377,7 @@ class ShopReadingTests {
         assertEquals(ShopLinesLeft(added), shopLinesLeft(added, both, null))
     }
 
-    /** A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself; nor are the other packages of its order. */
+    /** A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself. */
     @Test
     fun aLineDeletedFromPeekIsOfferedAgainAndNeverAddedByItself() {
         val kettle = "402-0000000-0000001/SynthShip01/0"
@@ -391,7 +391,7 @@ class ShopReadingTests {
         assertFalse(picks.getValue(filters).ticked)
         assertTrue(picks.getValue(lamp).ticked)
         assertEquals(listOf(lamp), shopAutomatic(list, emptySet()).map { it.first.key })
-        // Its order ships it under another key, or ships another package: still the reader's to add.
+        // Its order may have shipped it under another key: still the reader's to add.
         val rekeyed = shopPickList(orders, read, emptySet(), "Amazon", gone = mapOf("402-0000000-0000001/SynthShip09/0" to became()))
         assertEquals(listOf(lamp), shopAutomatic(rekeyed, emptySet()).map { it.first.key })
         val beside = shopPickList(orders, read, emptySet(), "Amazon", mapOf(kettle to became()), gone = mapOf("402-0000000-0000001/SynthShip09/0" to became()))
@@ -409,6 +409,46 @@ class ShopReadingTests {
         // Added again by its number (an email, by hand), it is in Peek like any other.
         val again = shopPickList(orders, read, setOf(shopNumber("1Z999AA10123456784")), "Amazon", gone = mapOf(filters to became()))
         assertEquals(ShopPick.Kind.InPeek, again.picks.single { it.key == filters }.kind)
+    }
+
+    /**
+     * Another package of an order one of whose parcels was deleted is new as any other while one of the order is in Peek,
+     * or once each one deleted was delivered, by its Track page or the orders page; it is the reader's to add while one
+     * was deleted on its way. The one deleted never comes back by itself.
+     */
+    @Test
+    fun anotherPackageOfAnOrderAParcelOfWasDeletedFrom() {
+        val kettle = "402-0000000-0000001/SynthShip01/0"
+        val filters = "402-0000000-0000001/SynthShip02/0"
+        val lamp = "402-0000000-0000002/SynthShip03/0"
+        val cord = ShopReaderPackage(order = "402-0000000-0000001", shipment = "SynthShip04", index = "0", stage = "in_transit")
+        val became = ShopImport(parcel = UUID.randomUUID().toString())
+        fun automatic(
+            stage: String?, vararg gone: String, box: String? = null, added: Map<String, ShopImport> = emptyMap(), order: Boolean = false,
+        ): List<String> {
+            val packages = orders[0].packages!!
+            val listed = listOf(orders[0].copy(packages = listOf(packages[0].copy(stage = box)) + packages.drop(1) + cord)) + orders.drop(1)
+            val pages = read.toMutableMap()
+            if (stage == null && box != null) pages -= kettle else pages[kettle] = pages.getValue(kettle).copy(stage = stage)
+            pages[cord.key] = ShopReaderParcel(
+                order = cord.order, shipment = cord.shipment, index = "0", stage = "in_transit", number = "1Z999AA10123456792", carrier = "UPS",
+            )
+            val lines = gone.associateWith { became } +
+                if (order) mapOf(shopOrderKey(cord.order) to ShopImport(order = UUID.randomUUID().toString())) else emptyMap()
+            return shopAutomatic(shopPickList(listed, pages, emptySet(), "Amazon", added, gone = lines), emptySet()).map { it.first.key }
+        }
+        // One is still in Peek, whatever became of the deleted one.
+        assertEquals(listOf(cord.key, lamp), automatic("in_transit", kettle, added = mapOf(filters to became)))
+        assertEquals(listOf(cord.key, lamp), automatic("delivered", filters, added = mapOf(kettle to became)))
+        // All deleted once delivered, as the Track page or the orders page says, an order Peek kept before it shipped too.
+        assertEquals(listOf(filters, cord.key, lamp), automatic("delivered", kettle))
+        assertEquals(listOf(filters, cord.key, lamp), automatic(null, kettle, box = "delivered"))
+        assertEquals(listOf(filters, cord.key, lamp), automatic("delivered", kettle, order = true))
+        // One deleted on its way, alone or beside a delivered one, or that the shop says nothing of.
+        assertEquals(listOf(lamp), automatic("in_transit", kettle))
+        assertEquals(listOf(lamp), automatic("delivered", kettle, filters))
+        assertEquals(listOf(lamp), automatic(null, kettle))
+        assertEquals(listOf(lamp), automatic("returned", kettle))
     }
 
     @Test

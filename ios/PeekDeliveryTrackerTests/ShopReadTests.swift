@@ -1180,6 +1180,23 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])
     }
 
+    /// An order kept before it shipped, whose first package was deleted once delivered: the next one, new to the reader,
+    /// is added by itself, and the deleted one isn't.
+    func testThePackageThatShipsAfterADeletedOneArrivedIsAddedByItself() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let own = ShopReading.orderKey("402-0000000-0000001")
+        let keys = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders)).map(\.key)
+        imports.saw(account, site: "amazon.fr", keys: [own, keys[0]])
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        let added = Added()
+        _ = await read.run(ShopRead.Holding(gone: [own: ShopImport(order: UUID()), keys[0]: ShopImport(parcel: UUID())]),
+                           with: added.adder)
+        XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
+        XCTAssertEqual(read.automatic, [keys[1], keys[2]])
+        let kettle = try XCTUnwrap(try list(read).picks.first { $0.key == keys[0] })
+        XCTAssertTrue(kettle.pickable && !read.ticked(kettle))
+    }
+
     /// What a read on opening found: the lines it added by itself and those it couldn't, none once the reader was shown
     /// them, nor for a delivered line. The parcel list's line says what the reads added across their sites, named after
     /// the first that added some; else, with failures only, what they couldn't add.

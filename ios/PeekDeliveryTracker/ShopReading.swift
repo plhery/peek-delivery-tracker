@@ -157,8 +157,8 @@ struct ShopPick: Equatable, Identifiable {
     /// The share link the shop gave for it (Amazon's own delivery, Temu's packages): the parcel is added by it, and
     /// Peek's server follows it.
     var share: String? = nil
-    /// Deleted from Peek after it was added (`ShopLinesLeft.gone`), or of an order that was: only the reader adds it
-    /// again.
+    /// Deleted from Peek after it was added (`ShopLinesLeft.gone`), or of an order that was before all of it arrived
+    /// (`ShopReading.pickList`): only the reader adds it.
     var deleted = false
 
     var id: String { key }
@@ -627,9 +627,10 @@ enum ShopReading {
     /// shop gave a share link for (`shares`, by key) is on its way, with or without a number.
     ///
     /// A line deleted from Peek (`gone`, by key, which `added` is without) can be picked again but isn't ticked
-    /// (`ShopPick.deleted`), and nor is a line not in Peek of an order one of whose parcels was deleted, whatever its
-    /// key: the shop may give the package another as it ships. An order deleted before it had a number counts so too,
-    /// until one of its packages is in Peek.
+    /// (`ShopPick.deleted`). Another package of its order, never in Peek itself, is new as any other while a package of
+    /// the order is in Peek, archived or not, or once the shop says that each one deleted was delivered: many delete a
+    /// parcel because it arrived. Else it isn't ticked either: a parcel was deleted on its way, the order before it had
+    /// a number, or the shop no longer lists the deleted line, whose key it may have changed as the package shipped.
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
                          shop: String, added: [String: ShopImport] = [:], shares: [String: String] = [:],
                          gone: [String: ShopImport] = [:]) -> ShopPickList {
@@ -675,8 +676,18 @@ enum ShopReading {
                 }
             }
             let deleted = (order.order ?? "").isEmpty ? [:] : gone.filter { $0.key.hasPrefix(own) }
-            let whole = deleted.values.contains { $0.parcel != nil }
-                || !deleted.isEmpty && !picks.contains { $0.kind == .inPeek }
+            let parcels = Set(deleted.filter { $0.value.parcel != nil }.keys)
+            let whole: Bool
+            if deleted.isEmpty {
+                whole = false
+            } else if !parcels.isSubset(of: packages.map(\.key)) {
+                whole = true
+            } else if picks.contains(where: { $0.kind == .inPeek }) || added.keys.contains(where: { $0.hasPrefix(own) }) {
+                whole = false
+            } else {
+                let arrived = packages.filter { ((readings[$0.key] ?? $0.said)?.trackingStage ?? $0.trackingStage) == .delivered }
+                whole = parcels.isEmpty || !parcels.isSubset(of: arrived.map(\.key))
+            }
             for index in picks.indices where picks[index].pickable && (whole || gone[picks[index].key] != nil) {
                 picks[index].deleted = true
             }

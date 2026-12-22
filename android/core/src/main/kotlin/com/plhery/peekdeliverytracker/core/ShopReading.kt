@@ -711,7 +711,10 @@ data class ShopPick(
      * Peek's server follows it.
      */
     val share: String? = null,
-    /** Deleted from Peek after it was added ([ShopLinesLeft.gone]), or of an order that was: only the reader adds it again. */
+    /**
+     * Deleted from Peek after it was added ([ShopLinesLeft.gone]), or of an order that was before all of it arrived
+     * ([shopPickList]): only the reader adds it.
+     */
     val deleted: Boolean = false,
 ) {
     enum class Kind {
@@ -770,9 +773,10 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * key) is on its way, with or without a number.
  *
  * A line deleted from Peek ([gone], by key, which [added] is without) can be picked again but isn't ticked
- * ([ShopPick.deleted]), and nor is a line not in Peek of an order one of whose parcels was deleted, whatever its key: the
- * shop may give the package another as it ships. An order deleted before it had a number counts so too, until one of its
- * packages is in Peek.
+ * ([ShopPick.deleted]). Another package of its order, never in Peek itself, is new as any other while a package of the
+ * order is in Peek, archived or not, or once the shop says that each one deleted was delivered: many delete a parcel
+ * because it arrived. Else it isn't ticked either: a parcel was deleted on its way, the order before it had a number, or
+ * the shop no longer lists the deleted line, whose key it may have changed as the package shipped.
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
@@ -826,7 +830,16 @@ fun shopPickList(
             }
         }
         val deleted = if (order.order.isNullOrEmpty()) emptyMap() else gone.filterKeys { it.startsWith(orderKey) }
-        val whole = deleted.values.any { it.parcel != null } || deleted.isNotEmpty() && picks.none { it.kind == ShopPick.Kind.InPeek }
+        val parcels = deleted.filterValues { it.parcel != null }.keys
+        val whole = when {
+            deleted.isEmpty() -> false
+            !packages.map { it.key }.containsAll(parcels) -> true
+            picks.any { it.kind == ShopPick.Kind.InPeek } || added.keys.any { it.startsWith(orderKey) } -> false
+            else -> {
+                val arrived = packages.filter { ((readings[it.key] ?: it.said)?.trackingStage ?: it.trackingStage) == TrackingStage.Delivered }
+                parcels.isEmpty() || !arrived.map { it.key }.containsAll(parcels)
+            }
+        }
         val marked = picks.map { if (it.pickable && (whole || it.key in gone)) it.copy(deleted = true) else it }
         ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), marked, order.orderStage)
     }.filter { it.picks.isNotEmpty() }

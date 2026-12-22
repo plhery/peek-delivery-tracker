@@ -249,6 +249,9 @@ internal class ShopRead(
     /** What the site's lines became in Peek, by key: those added from earlier lists and still there, then from this one. */
     val became = mutableStateMapOf<String, ShopImport>()
 
+    /** The site's lines deleted from Peek before this read, by key ([DeliveriesSource.shopLinesLeft]). */
+    private var gone: Set<String> = emptySet()
+
     /** The list shows what the site's last read found, kept on this device, without a page ([show]). */
     var fromKept = false
         private set
@@ -381,6 +384,7 @@ internal class ShopRead(
         val pages = opened.size
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         became.putAll(added)
+        this.gone = gone.keys
         val followed = source.parcels.value.filter { it.syncStatus == SyncStatus.Unsupported && it.shop?.site == site.site }.map { it.id }.toSet()
         // A parcel added by its share link and still to come has its Track page read again: the server shows what it
         // says, and takes the number it shows while it holds none, an outside carrier's or the shop's own.
@@ -520,11 +524,12 @@ internal class ShopRead(
     /**
      * The lines of [list] this read adds by itself ([shopAutomatic], against the lines this device showed the reader,
      * [seen]) that aren't in Peek yet: none added from this read or an earlier one, nor one that numbers an order kept
-     * without a number, which waits for the next read where it couldn't. A line added already wasn't left out: the
-     * packages of an order kept before it shipped are added as they ship, though the reader was shown its line.
+     * without a number, which waits for the next read where it couldn't. A line added already, deleted since or not,
+     * wasn't left out: the packages of an order kept before it shipped are added as they ship, though the reader was shown
+     * its line.
      */
     private fun pending(list: ShopPickList, seen: Set<String>): List<Pair<ShopPick, ShopPickOrder>> =
-        shopAutomatic(list, seen - became.keys).filter { (pick) -> pick.key !in done && pick.key !in became && pick.key !in numbering }
+        shopAutomatic(list, seen - became.keys - gone).filter { (pick) -> pick.key !in done && pick.key !in became && pick.key !in numbering }
 
     /**
      * Adds by itself the lines of [list] the reader was never shown that are on their way or not shipped yet ([pending]),
@@ -567,6 +572,7 @@ internal class ShopRead(
         readAt = kept.readAt
         val (added, gone) = source.shopLinesLeft(account, site.site)
         became.putAll(added)
+        this.gone = gone.keys
         progress = 1f
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares, gone))

@@ -839,6 +839,26 @@ class ShopReadTest {
     }
 
     /**
+     * An order kept before it shipped, whose first package was deleted once delivered: the next one, new to the reader, is
+     * added by itself, and the deleted one isn't.
+     */
+    @Test
+    fun thePackageThatShipsAfterADeletedOneArrivedIsAddedByItself() {
+        with(ShopImports(defaults)) {
+            order(account, "amazon.fr", "$KETTLE/", UUID(0, 96))
+            parcel(account, "amazon.fr", key(KETTLE, "S1"), UUID(0, 97))
+            saw(account, "amazon.fr", setOf("$KETTLE/", key(KETTLE, "S1")))
+        }
+        val pages = FakeShop.pages()
+        val delivered = pages.getValue(track(KETTLE, "S1")).replace(""""stage":"in_transit"""", """"stage":"delivered"""")
+        read(pages + (track(KETTLE, "S1") to delivered))
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertNull(tick(tea))
+        unfoldDelivered()
+        assertEquals(ToggleableState.Off, tick(kettle))
+    }
+
+    /**
      * An orders page the reader doesn't understand is read again, in case the shop is still building it, and fails once
      * its time is up; Try again reads afresh.
      */

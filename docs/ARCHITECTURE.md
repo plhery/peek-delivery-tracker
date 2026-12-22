@@ -1050,10 +1050,12 @@ Key server modules:
     nor is a delivered package: those wait in the list for the reader. A read in Settings
     fills its list in as it reads each Track page, saying how many parcels it found so far.
   - A line whose parcel was deleted from Peek can be ticked again, and no read adds it by
-    itself, nor any other package of its order, one shipped later included. A parcel is
-    deleted only once the whole list was read and it isn't there, archived ones and the
-    parcel it was joined into counted (`shopLinesLeft`, `ShopReading.linesLeft`): a list that
-    didn't load deletes nothing. Added again by hand, it is a line like any other.
+    itself. Another package of its order, one shipped later included, is added as any other
+    while a package of the order is in Peek, or once the shop says that each one deleted was
+    delivered; else it is the reader's to add. A parcel is deleted only once the whole list
+    was read and it isn't there, archived ones and the parcel it was joined into counted
+    (`shopLinesLeft`, `ShopReading.linesLeft`): a list that didn't load deletes nothing. Added
+    again by hand, it is a line like any other.
     The list shows what the read found, drawn as the parcel list's cards, under "3 Amazon
     packages added" where it added some, on their way first, then not shipped yet: a package
     in Peek, added now or before, as its parcel's own card, its name in Peek over the items as

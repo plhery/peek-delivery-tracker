@@ -51,6 +51,15 @@ data class ParcelShareWords(
             from = ParcelLinkWords.clean(from, limit = ParcelLinkWords.fromLimit) ?: "",
         )
 
+    /** These words with what was changed in others, from `before` to `after`. */
+    fun changed(before: ParcelShareWords, after: ParcelShareWords): ParcelShareWords = ParcelShareWords(
+        name = if (after.name == before.name) name else after.name,
+        note = if (after.note == before.note) note else after.note,
+        from = if (after.from == before.from) from else after.from,
+        early = if (after.early == before.early) early else after.early,
+        shop = if (after.shop == before.shop) shop else after.shop,
+    )
+
     /** What is being typed, kept within what a link may carry. Spaces stay until the words are cleaned. */
     val limited: ParcelShareWords
         get() = copy(note = limit(note, ParcelLinkWords.noteLimit), from = limit(from, ParcelLinkWords.fromLimit))
@@ -316,6 +325,12 @@ class ParcelShareModel(
     /** What the device holds for this parcel's link, as far as this sheet knows. */
     private var remembered: ParcelShareWords? = null
 
+    /** The words the sheet opened with when the link could not be read, until it is; null once it has been. */
+    private var unread: ParcelShareWords? = null
+
+    /** The switches flipped while there is no link here. */
+    private var flipped: Map<Field, Boolean> = emptyMap()
+
     private fun publishSwitches() {
         shownState.value = shown
         savingState.value = saving.keys
@@ -348,12 +363,30 @@ class ParcelShareModel(
         try {
             val current = client.current()
             if (!currentCoroutineContext().isActive) return
+            unread = null
             if (current != null) adopt(current) else notes.forget(parcelId)
         } catch (error: Exception) {
             if (!currentCoroutineContext().isActive) return
             words = notes.words(parcelId) ?: words
+            unread = words
         }
         loading = false
+    }
+
+    /**
+     * Reads a link the sheet opened without, before anything is sent for it: a gift's link stays one, with its words, and
+     * only what was changed here since goes on it. Answers the switches flipped meanwhile, which are still to be saved.
+     */
+    private suspend fun readUnread(): Map<Field, Boolean> {
+        val before = unread ?: return emptyMap()
+        val current = client.current()
+        unread = null
+        if (current == null) return emptyMap()
+        val typed = words
+        words = ParcelShareWords()
+        adopt(current)
+        words = words.changed(before = before, after = typed)
+        return flipped
     }
 
     /** Flips a switch. With a link it is saved at once; without one it is what the next link will show. */
@@ -366,6 +399,7 @@ class ParcelShareModel(
         }
         if (link == null) {
             settings = next
+            flipped = flipped + (field to value)
             return
         }
         saving = saving + (field to value)
@@ -422,7 +456,10 @@ class ParcelShareModel(
         if (working) return false
         working = true
         failureKey = null
+        var late = emptyMap<Field, Boolean>()
         try {
+            late = readUnread()
+            saving = saving + late
             var request = shown
             if (request.gift) {
                 val clean = carried
@@ -444,6 +481,7 @@ class ParcelShareModel(
             failureKey = failureKey(error)
             return false
         } finally {
+            saving = saving.filterNot { (field, value) -> late[field] == value }
             working = false
         }
     }

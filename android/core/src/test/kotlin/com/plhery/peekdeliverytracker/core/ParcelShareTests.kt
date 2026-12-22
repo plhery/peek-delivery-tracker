@@ -755,6 +755,52 @@ class ParcelShareTests {
     }
 
     @Test
+    fun aLinkTheSheetCouldNotReadKeepsItsGiftAndItsWords() = runTest {
+        val service = Service()
+        val gift = ParcelShare(
+            id = linkId, showNumber = false, gift = true, createdAt = "2026-10-01T08:00:00.000Z",
+            giftWords = GiftWords(name = "New sneakers", note = "Enjoy the trails", from = "Sam", early = true),
+        )
+        service.link = gift
+        service.failure = SocketTimeoutException()
+
+        // Nothing was changed: the link handed out is the gift's, as it was.
+        val sheet = model(service, defaults = MemoryDefaults())
+        sheet.load()
+        assertNull(sheet.addressToHandOut())
+        assertEquals("error.connection", sheet.failureKey)
+        service.failure = null
+        assertEquals("https://peektracker.com/p/$linkId", sheet.addressToHandOut())
+        assertEquals(gift, service.link)
+        assertTrue(sheet.shown.gift)
+        assertEquals(ParcelShareWords(name = true, note = "Enjoy the trails", from = "Sam", early = true), sheet.words)
+
+        // What was changed before the link was read goes on it, and the rest stays.
+        service.failure = SocketTimeoutException()
+        val edited = model(service, defaults = MemoryDefaults())
+        edited.load()
+        edited.set(ParcelShareModel.Field.ShowNumber, to = true)
+        edited.words = edited.words.copy(from = "Alex")
+        service.failure = null
+        edited.addressToHandOut()
+        assertEquals(true, service.link?.showNumber)
+        assertEquals(true, service.link?.gift)
+        assertEquals(GiftWords(name = "New sneakers", note = "Enjoy the trails", from = "Alex", early = true), service.link?.giftWords)
+        assertFalse(edited.savingChanges)
+
+        // A gift turned off here is one no longer.
+        service.failure = SocketTimeoutException()
+        val plain = model(service, defaults = MemoryDefaults())
+        plain.load()
+        plain.set(ParcelShareModel.Field.Gift, to = true)
+        plain.set(ParcelShareModel.Field.Gift, to = false)
+        service.failure = null
+        plain.addressToHandOut()
+        assertEquals(false, service.link?.gift)
+        assertFalse(plain.shown.gift)
+    }
+
+    @Test
     fun stoppingForgetsTheWordsAndSharingAgainMakesANewLink() = runTest {
         val defaults = MemoryDefaults()
         val notes = ParcelShareNotes(defaults)

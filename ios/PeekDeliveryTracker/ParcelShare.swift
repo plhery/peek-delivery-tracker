@@ -18,6 +18,13 @@ struct ParcelShareWords: Codable, Equatable, Sendable {
                          from: ParcelLinkWords.clean(from, limit: ParcelLinkWords.fromLimit) ?? "", early: early)
     }
 
+    /// These words with what was changed in others, from `before` to `after`.
+    func changed(from before: ParcelShareWords, to after: ParcelShareWords) -> ParcelShareWords {
+        ParcelShareWords(name: after.name == before.name ? name : after.name, shop: after.shop == before.shop ? shop : after.shop,
+                         note: after.note == before.note ? note : after.note, from: after.from == before.from ? from : after.from,
+                         early: after.early == before.early ? early : after.early)
+    }
+
     /// What is being typed, kept within what a link may carry. Spaces stay until the words are cleaned.
     var limited: ParcelShareWords {
         ParcelShareWords(name: name, shop: shop, note: Self.limit(note, to: ParcelLinkWords.noteLimit),
@@ -203,6 +210,10 @@ final class ParcelShareModel: ObservableObject {
     private let baseURL: URL
     /// What the device holds for this parcel's link, as far as this sheet knows.
     private var remembered: ParcelShareWords?
+    /// The words the sheet opened with when the link could not be read, until it is; nil once it has been.
+    private var unread: ParcelShareWords?
+    /// The switches flipped while there is no link here.
+    private var flipped: [Field: Bool] = [:]
 
     init(parcelID: UUID, name: String?, shop: String? = nil, client: Client, notes: ParcelShareNotes = ParcelShareNotes(),
          baseURL: URL = AppConfiguration.current.apiBaseURL) {
@@ -244,12 +255,28 @@ final class ParcelShareModel: ObservableObject {
         do {
             let current = try await client.current()
             guard !Task.isCancelled else { return }
+            unread = nil
             if let current { adopt(current) } else { notes.forget(parcelID) }
         } catch {
             guard !Task.isCancelled else { return }
             words = notes.words(for: parcelID) ?? words
+            unread = words
         }
         loading = false
+    }
+
+    /// Reads a link the sheet opened without, before anything is sent for it: a gift's link stays one, with its words, and
+    /// only what was changed here since goes on it. Answers the switches flipped meanwhile, which are still to be saved.
+    private func readUnread() async throws -> [Field: Bool] {
+        guard let before = unread else { return [:] }
+        let current = try await client.current()
+        unread = nil
+        guard let current else { return [:] }
+        let typed = words
+        words = ParcelShareWords()
+        adopt(current)
+        words = words.changed(from: before, to: typed)
+        return flipped
     }
 
     /// Flips a switch. With a link it is saved at once; without one it is what the next link will show.
@@ -260,7 +287,11 @@ final class ParcelShareModel: ObservableObject {
         case .showNumber: next.showNumber = value
         case .gift: next.gift = value
         }
-        guard link != nil else { settings = next; return }
+        guard link != nil else {
+            settings = next
+            flipped[field] = value
+            return
+        }
         saving[field] = value
         do {
             adopt(try await client.share(next))
@@ -311,8 +342,14 @@ final class ParcelShareModel: ObservableObject {
         guard !working else { return false }
         working = true
         failureKey = nil
-        defer { working = false }
+        var late: [Field: Bool] = [:]
+        defer {
+            for (field, value) in late where saving[field] == value { saving[field] = nil }
+            working = false
+        }
         do {
+            late = try await readUnread()
+            saving.merge(late) { _, new in new }
             var request = shown
             if request.gift {
                 let clean = carried

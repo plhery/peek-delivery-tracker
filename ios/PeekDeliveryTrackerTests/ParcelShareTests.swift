@@ -705,6 +705,53 @@ final class ParcelShareTests: XCTestCase {
         XCTAssertNil(notes.words(for: parcelID))
     }
 
+    @MainActor func testALinkTheSheetCouldNotReadKeepsItsGiftAndItsWords() async {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = Service()
+        let gift = ParcelShare(id: linkID, showNumber: false, gift: true, createdAt: "2026-10-01T08:00:00.000Z",
+                               giftWords: GiftWords(name: "New sneakers", note: "Enjoy the trails", from: "Sam", early: true))
+        service.link = gift
+        service.failure = URLError(.timedOut)
+
+        // Nothing was changed: the link handed out is the gift's, as it was.
+        let sheet = model(service, defaults: defaults)
+        await sheet.load()
+        let refused = await sheet.addressToHandOut()
+        XCTAssertNil(refused)
+        XCTAssertEqual(sheet.failureKey, "error.connection")
+        service.failure = nil
+        let address = await sheet.addressToHandOut()
+        XCTAssertEqual(address?.absoluteString, "https://peektracker.com/p/\(linkID)")
+        XCTAssertEqual(service.link, gift)
+        XCTAssertTrue(sheet.shown.gift)
+        XCTAssertEqual(sheet.words, ParcelShareWords(name: true, note: "Enjoy the trails", from: "Sam", early: true))
+
+        // What was changed before the link was read goes on it, and the rest stays.
+        service.failure = URLError(.timedOut)
+        let edited = model(service, defaults: defaults)
+        await edited.load()
+        await edited.set(.showNumber, to: true)
+        edited.words.from = "Alex"
+        service.failure = nil
+        _ = await edited.addressToHandOut()
+        XCTAssertEqual(service.link?.showNumber, true)
+        XCTAssertEqual(service.link?.gift, true)
+        XCTAssertEqual(service.link?.giftWords, GiftWords(name: "New sneakers", note: "Enjoy the trails", from: "Alex", early: true))
+        XCTAssertFalse(edited.savingChanges)
+
+        // A gift turned off here is one no longer.
+        service.failure = URLError(.timedOut)
+        let plain = model(service, defaults: defaults)
+        await plain.load()
+        await plain.set(.gift, to: true)
+        await plain.set(.gift, to: false)
+        service.failure = nil
+        _ = await plain.addressToHandOut()
+        XCTAssertEqual(service.link?.gift, false)
+        XCTAssertFalse(plain.shown.gift)
+    }
+
     @MainActor func testStoppingForgetsTheWordsAndSharingAgainMakesANewLink() async {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }

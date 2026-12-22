@@ -30,7 +30,8 @@
 .settings-mini-screen--system { background: linear-gradient(90deg,#f2f4eb 50%,#1f1c17 50%); }
 .settings-mini-screen--system i { background: linear-gradient(90deg,#dce2d1 50%,#433f38 50%); }
 .refined-settings .language-control--account { padding: 5px 13px; min-height: 54px; border-top: 1px solid var(--line); }
-.refined-settings .language-control--account > span { font-weight: 400; }
+/* On a narrow phone the label wraps first, down to its longest word (never cut: overflow is visible), then the value gives way. */
+.refined-settings .language-control--account > span { flex-shrink: 1000; overflow: visible; font-weight: 400; }
 .refined-settings .settings-mark { border-top: 1px solid var(--line); padding: 10px 13px; }
 .settings-mark__text { display: grid; gap: 2px; flex: 1; }
 .settings-mark__text small { color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
@@ -43,7 +44,7 @@
 .settings-postcode__forget svg { width: 16px; height: 16px; }
 .settings-postcode__forget:disabled { opacity: .5; cursor: default; }
 .settings-postcode__note { color: var(--ink-soft); font-size: 11px; }
-.refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); padding-right: 0; font-size: 12px; max-width: 76%; text-overflow: ellipsis; }
+.refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); min-width: 0; padding-inline: 0; font-size: 12px; max-width: 76%; text-overflow: ellipsis; }
 .settings-back { display: flex; gap: 6px; align-items: center; background: transparent; color: var(--ink-soft); padding: 0; min-height: 44px; font-size: 12px; }
 .settings-back > span { font-size: 23px; font-weight: 300; }
 .settings-description { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; overflow-wrap: anywhere; }

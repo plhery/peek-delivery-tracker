@@ -57,6 +57,42 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn(subject, subject)).toBe('');
   });
 
+  it.each([
+    ['Example Shop has chosen Bpost for the delivery of your parcel – Set your delivery preference', 'Example Shop'],
+    ['Fwd: EXAMPLE SHOP has chosen bpost for the delivery of your parcel', 'Example Shop'],
+    // The shop's name as it writes it, in small letters too, and its web address.
+    ['Fw: examplia. a choisi Bpost pour la livraison de votre colis', 'examplia'],
+    ['www.example-shop.be a choisi bpost pour la livraison de votre colis', 'example-shop.be'],
+    ['De Kleine Winkel heeft Bpost gekozen voor de levering van je pakket', 'De Kleine Winkel'],
+    ['Example hat sich für bpost entschieden', 'Example'],
+  ])('reads the shop that chose the carrier: "%s"', (subject, shop) => {
+    expect(shopNamedIn(subject, '', ['bpost'])).toBe(shop);
+  });
+
+  it.each([
+    'Your sender has chosen bpost for the delivery of your parcel',
+    "L'expéditeur a choisi bpost pour la livraison de votre colis",
+    'The shop has chosen bpost for the delivery of your parcel',
+    'Votre colis : le vendeur a choisi bpost',
+    'Alex a choisi un point relais',
+    'Alex has chosen bpostal codes',
+    'Example heeft bpost gebeld',
+  ])('reads no shop that chose the carrier in "%s"', (subject) => {
+    expect(shopNamedIn(subject, '', ['bpost'])).toBe('');
+  });
+
+  it('reads a marketplace seller written in small letters, and no other small word there', () => {
+    const post = ['Royal Mail'];
+    expect(shopNamedIn('Your parcel from examplia is on its way', '', post)).toBe('examplia');
+    expect(shopNamedIn('Fwd: Your parcel from example_shop-99 will arrive today', '', post)).toBe('example_shop-99');
+    // A name the email writes with capitals comes first.
+    expect(shopNamedIn('Your parcel from examplia is on its way', 'Sender: Example Shop', post)).toBe('Example Shop');
+    for (const word of ['abroad', 'yesterday', 'your seller', 'today', 'retailer', '2026', 'us']) {
+      expect(shopNamedIn(`Your parcel from ${word} is on its way`, '', post), word).toBe('');
+    }
+    expect(shopNamedIn('Paket von gestern ist unterwegs', '', post)).toBe('');
+  });
+
   it('reads the shop beside the number or after the sender\'s label in the body', () => {
     expect(shopNamedIn('Zugestellt', 'Zugestellt\nDie Sendungsnummer 4612345678 von Example Shop AG wurde zugestellt.')).toBe('Example Shop');
     expect(shopNamedIn('Livré', 'Livré\nLe bordereau N° 4612345678 de Example Shop a été livré.')).toBe('Example Shop');
@@ -223,6 +259,11 @@ describe('a shop that signs as its team', () => {
     // Its service desk, after the name.
     ['Example Service', 'service@mail.example.de', 'Example'],
     ['Example-Support', 'help@example.com', 'Example'],
+    // The mailbox of its shipping emails, after the name.
+    ['Example Shipping Notifications', 'transaction@example.com', 'Example'],
+    ['Example-Versandbenachrichtigungen', 'transaction@example.com', 'Example'],
+    ['Example Shop Order Updates', 'orders@example-shop.com', 'Example Shop'],
+    ["Exemple Notifications d'expédition", 'transaction@exemple.fr', 'Exemple'],
     // A shop that signs with its web address, from that domain.
     ['example-shop.ch customer service', 'service@mail.example-shop.ch', 'example-shop.ch'],
     ['Kundenservice www.example-shop.de', 'info@example-shop.de', 'example-shop.de'],
@@ -241,6 +282,7 @@ describe('a shop that signs as its team', () => {
     ['Team Example', 'news@mailer.invalid'],
     ['Kundenservice Example', 'news@mailer.invalid'],
     ['Example Service', 'news@mailer.invalid'],
+    ['Example Shipping Notifications', 'news@mailer.invalid'],
     ['example-shop.ch customer service', 'news@mailer.invalid'],
     ['Team Example', ''],
     // A word that only starts like a prefix ("The").

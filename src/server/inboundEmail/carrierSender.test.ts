@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
-import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, shortCodeCarriersNamed } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, helpDeskShop, shortCodeCarriersNamed } from './carrierSender';
 import { readInboundMail } from './mail';
-import { mailReading, readText } from './receive';
+import { loggedSender, mailReading, readText } from './receive';
 import { shopNamedIn } from './shopName';
 
 describe('the carriers a sender goes by the name of', () => {
@@ -81,6 +81,10 @@ describe('the carriers an email address writes for', () => {
     expect(reading.carriers).toEqual([]);
     expect(reading.label).toBe('');
     expect(trackingNumbersInText(readText(mail, reading), reading.carriers)[0]?.match.carrier).toBe('ups');
+    // The account's list of emails names the desk, never them.
+    expect(loggedSender(mail, reading.label)).toBe('example-shop');
+    expect(helpDeskShop('support@zendesk.com')).toBe('zendesk.com');
+    expect(helpDeskShop('support@example-shop.com')).toBeNull();
   });
 
   it('takes a common word a carrier\'s site is named after for that carrier on its own domain only', () => {

@@ -86,6 +86,23 @@ const THANKED = new RegExp(String.raw`(?<![\p{L}])(?:`
   + String.raw`|obrigad[oa]\s+(?:por\s+comprar|pela\s+sua\s+(?:compra|encomenda)|pelo\s+seu\s+pedido)\s+(?:na|no|em)`
   + String.raw`|dzi[eę]kujemy\s+za\s+(?:zakupy|zakup|zam[oó]wienie)\s+(?:w|na)(?:\s+sklepie)?`
   + String.raw`)\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
+ * "Example Shop has chosen bpost for the delivery of your parcel", "Example a choisi bpost pour la livraison de votre
+ * colis", "Example heeft bpost gekozen": a carrier's email that opens with the shop, before the carrier's own name.
+ */
+const SHOP_CHOSE = new RegExp(String.raw`^\s*(?:\p{L}{1,8}\s*:\s*)*(?!\s)([^\n]{1,${MOST_NAME_LENGTH}}?)\s+`
+  + String.raw`(?:has\s+chosen|chose|a\s+choisi|koos(?:\s+voor)?|heeft(?:\s+voor)?(?=.*\sgekozen)|hat(?:\s+sich\s+f[üu]r)?(?=.*\s(?:gew[äa]hlt|entschieden))|ha\s+scelto|ha\s+elegido)`
+  + String.raw`\s+(?!\s)([^\n]+)`, 'iu');
+/** The words that name a sender without saying who it is: "The sender has chosen", "L'expéditeur a choisi". */
+const SOME_SENDER = new RegExp(String.raw`^(?:(?:the|le|la|les|der|die|das|de|het|il|el)\s+|l['’]\s?)?`
+  + String.raw`(?:${SENDER_LABELS}|shop|store|seller|merchant|retailer|webshop|boutique|marchand|commer[cç]ant|vendeur|h[äa]ndler|verk[äa]ufer|winkel|verkoper|negozio|venditore|tienda|vendedor)$`, 'iu');
+/**
+ * "Your parcel from example_99 is on its way": a post passes on a marketplace seller's name, one word in small letters.
+ * Only in English, and only the words that stand there without naming anybody are left out: in other languages a small
+ * word is an adverb ("Paket von heute").
+ */
+const FROM_HANDLE = /(?<![\p{L}])your\s+(?:parcel|package|shipment|delivery|order)\s+from\s+(\p{Ll}[\p{Ll}\d._-]{2,}[\p{Ll}\d_-])\s+(?:is|was|has|will)(?![\p{L}])/iu;
+const NO_HANDLE = new Set(['abroad', 'overseas', 'home', 'work', 'here', 'there', 'earlier', 'yesterday', 'last', 'someone', 'somebody', 'them', 'customs', 'warehouse']);
 /** The marks a mail app's text writes around a word in bold or italics: "*Example Shop*", "_Example_". */
 const EMPHASIS = /(^|\s)[*_]+(?=\S)|(?<=\S)[*_]+(?=\s|$)/gu;
 const A_PARCEL_WORD = new RegExp(`^(?:${PARCEL_WORDS})$`, 'iu');
@@ -325,11 +342,18 @@ function domainOnly(sender: string, origin: string): boolean {
 const CUSTOMER_SERVICE = String.raw`kunden(?:service|betreuung|dienst|support)|customer\s+(?:service|care|support)|service\s+clients?|service\s+client[eè]le`
   + String.raw`|servizio\s+clienti|atenci[oó]n\s+al\s+cliente|klantenservice|obs[lł]uga\s+klienta`;
 
+/** A shop's mailbox for its shipping emails: "Example Shipping Notifications", "Example-Versandbenachrichtigungen". */
+const NOTICE_NAMES = String.raw`(?:(?:shipping|shipment|delivery|dispatch|order|tracking)\s+)?(?:notifications?|updates?|alerts?|confirmations?)`
+  + String.raw`|(?:versand|liefer|bestell|sendungs)-?(?:benachrichtigung(?:en)?|best[äa]tigung(?:en)?|info(?:s|rmationen)?|updates?)|benachrichtigung(?:en)?`
+  + String.raw`|notifications?\s+(?:d['’]\s?(?:envoi|exp[ée]dition)|de\s+(?:livraison|commande))|notifiche(?:\s+di\s+(?:spedizione|consegna))?|notificaciones(?:\s+de\s+env[ií]o)?`
+  + String.raw`|(?:verzend|bestel)(?:meldingen|updates?|bevestiging(?:en)?)|meldingen`;
+
 /**
  * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example"), its
- * customer service ("Kundenbetreuung Example") or its service desk ("Example Service") is the shop. Only when its
- * address's domain holds the rest of the name and not the team or service word: "Team Example" writing from
- * teamexample.com and "Example Service" from exampleservice.com are shops of those names.
+ * customer service ("Kundenbetreuung Example"), its service desk ("Example Service") or its shipping emails' mailbox
+ * ("Example Shipping Notifications") is the shop. Only when its address's domain holds the rest of the name and not the
+ * team or service word: "Team Example" writing from teamexample.com and "Example Service" from exampleservice.com are
+ * shops of those names.
  */
 const TEAM_NAMES = [
   /^(?:(?:the|your|dein|ihr|euer|das|het|jouw|uw)\s+)?(.+?)(?:\s+|-)team$/iu,
@@ -337,6 +361,7 @@ const TEAM_NAMES = [
   new RegExp(String.raw`^(?:${CUSTOMER_SERVICE})(?:\s+(?:von|de|du|di|of))?\s+(.+)$`, 'iu'),
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${CUSTOMER_SERVICE})$`, 'iu'),
   /^(.+?)(?:\s+|-)(?:service|support)$/iu,
+  new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${NOTICE_NAMES})$`, 'iu'),
 ];
 
 function withoutTeam(sender: string, origin: string): string {
@@ -375,6 +400,27 @@ export function fromMemberRelay(origin: string): boolean {
 const MEMBER_RELAY = /^members\.ebay\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
 
 /**
+ * The shop a carrier's subject says chose the carrier (SHOP_CHOSE), as the subject writes it, small letters too: it
+ * stands between the subject's start and the carrier's own name, so all of it is the name.
+ */
+function shopThatChose(subject: string, own: readonly string[]): string {
+  const found = SHOP_CHOSE.exec(subject);
+  if (!found || !own.some((carrier) => new RegExp(String.raw`^\P{L}*${carrier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\p{L}\p{N}])`, 'iu').test(found[2]!))) return '';
+  const name = found[1]!.replace(EMPHASIS, '$1').trim();
+  const words = name.split(/\s+/);
+  if (words.length > MOST_NAME_WORDS || !/\p{L}/u.test(name) || NOT_A_NAME.test(words[0]!) || SOME_SENDER.test(name)
+    || words.some((word) => A_PARCEL_WORD.test(word)) || /[:;!?|•<>]/.test(name)) return '';
+  return WEB_ADDRESS.exec(name)?.[1] ?? tidy(name);
+}
+
+/** The marketplace seller a carrier's subject names in small letters (FROM_HANDLE), as it is written. */
+function sellersHandle(subject: string): string {
+  const word = FROM_HANDLE.exec(subject)?.[1] ?? '';
+  return word === word.toLowerCase() && !NO_HANDLE.has(word) && !NOT_A_NAME.test(word) && !A_PARCEL_WORD.test(word)
+    && !SOME_SENDER.test(word) ? word : '';
+}
+
+/**
  * The shop a carrier's email says it carries for, or empty. `carrierNames` are the carrier's own names, which its
  * emails also write where a shop's would stand ("Your DHL Express shipment"), whole or by their first words ("Your DPD
  * parcel" from DPD Germany).
@@ -384,6 +430,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
   const body = text.slice(0, MOST_TEXT_LENGTH);
   const own = carrierNames.map((name) => name.toLowerCase()).filter(Boolean);
   const candidates = [
+    () => shopThatChose(title, own),
     () => named(PARCEL_FROM, title),
     () => named(YOUR_PARCEL, title, true),
     () => named(YOUR_PARCEL_FROM, body),
@@ -393,6 +440,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(SENDER_LABEL, body),
     () => named(SENDER_AND_NUMBER_LABEL, body),
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),
+    () => sellersHandle(title),
   ];
   for (const candidate of candidates) {
     const name = candidate();

@@ -113,6 +113,16 @@ export function helpDeskAddress(address: string): boolean {
   return !!found && HELP_DESKS.has(found.domain);
 }
 
+/**
+ * The shop a help desk's address answers for, by the name its desk goes by ("example-shop" for
+ * support@example-shop.zendesk.com), or the help desk's own domain. Null for any other address.
+ */
+export function helpDeskShop(address: string): string | null {
+  if (!helpDeskAddress(address)) return null;
+  const domain = (address.split('@')[1] ?? '').toLowerCase();
+  return domain.slice(0, -site(domain)!.domain.length - 1).split('.').at(-1) || domain;
+}
+
 /** The carriers whose own site a link leads to, as their emails' addresses do (carriersOfAddress): a parcel's page there. */
 export function carriersOfLink(link: string): readonly CarrierId[] {
   const name = host(link);

@@ -16,7 +16,7 @@ import { captureOperationalError, errorType, logOperationalEvent } from '../obse
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
-import { carrierNames, carriersNamed, carriersOfAddress, helpDeskAddress, site } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, helpDeskAddress, helpDeskShop, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -258,6 +258,14 @@ function senderShop(mail: InboundMail): string {
 }
 
 /**
+ * Who the account's list of emails says wrote one: the shop its parcels are named after, else the sender. A help desk's
+ * email goes by the desk's name, never by the name of whoever answered.
+ */
+export function loggedSender(mail: InboundMail, label: string): string {
+  return helpDeskShop(mail.origin) ?? (label || mail.sender);
+}
+
+/**
  * The carriers an email from none of their sites writes for: those it goes by the name of, once its numbers are all
  * theirs. A group's name ("DPD", as a marketplace relays the carrier's email) stands for its units whose numbers the
  * email gives (DPD Germany's). A shop that shares a carrier's name keeps it for the parcels other carriers bring.
@@ -429,7 +437,7 @@ export async function receiveInboundMail(
     return finish('forwarding');
   }
   const ignored = async (reason: string) => {
-    await service.recordInboundMail(userId, 'ignored', 0, null, senderShop(mail));
+    await service.recordInboundMail(userId, 'ignored', 0, null, loggedSender(mail, senderShop(mail)));
     return finish('ignored', reason);
   };
   // A ride or meal receipt is about no parcel, whatever its subject: its links' tokens are never read as numbers.
@@ -455,7 +463,7 @@ export async function receiveInboundMail(
   const deleted = additions.filter(({ outcome }) => outcome === 'deleted').length;
   recordInboundEmailDeletedNumbers(result, deleted);
   if (linksOnly && result === 'none') return ignored('links');
-  await service.recordInboundMail(userId, result, added, null, label || mail.sender);
+  await service.recordInboundMail(userId, result, added, null, loggedSender(mail, label));
   if (linksOnly ? added > 0 : result !== 'limited' && result !== 'full') await keep(service, userId, raw);
   return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted, checked, deleted);
 }

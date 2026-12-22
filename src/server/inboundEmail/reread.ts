@@ -8,7 +8,7 @@ import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { parcelDeliveryCarriers } from './parcelDelivery';
 import { fromNoParcelSender } from './senders';
-import { addFromMail, emailPostcode, mailReading, readText } from './receive';
+import { addFromMail, emailPostcode, loggedSender, mailReading, readText } from './receive';
 import { shortCodeNumber, shortCodeVerdict } from './shortCodes';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -93,7 +93,7 @@ export async function rereadKeptMail(
     const { additions, result } = await addFromMail(service, kept.userId, mail, reading, kept.receivedAt);
     if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
     const added = additions.filter(({ outcome }) => outcome === 'added').length;
-    if (result === 'added' || result === 'named') await service.recordInboundMail(kept.userId, result, added, null, reading.label || mail.sender);
+    if (result === 'added' || result === 'named') await service.recordInboundMail(kept.userId, result, added, null, loggedSender(mail, reading.label));
     return report({ read, applied: true, result, numbers: additions.map(addedNumber) });
   }
 

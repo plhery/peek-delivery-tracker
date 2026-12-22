@@ -57141,9 +57141,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "brt",
       "yunda",
+      "brt",
       "ozon-logistics"
+    ],
+    "preferred": [
+      "yunda"
     ],
     "asked": [
       "brt"
@@ -57199,6 +57202,22 @@
       "dpd-ie",
       "jadlog",
       "nationex"
+    ]
+  },
+  {
+    "input": "435999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "yunda",
+      "brt",
+      "ozon-logistics"
+    ],
+    "preferred": [
+      "yunda"
+    ],
+    "asked": [
+      "brt"
     ]
   },
   {
@@ -58590,6 +58609,22 @@
       "dpd-nl",
       "dpd-de",
       "chronopost"
+    ]
+  },
+  {
+    "input": "465999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "yunda",
+      "brt",
+      "ozon-logistics"
+    ],
+    "preferred": [
+      "yunda"
+    ],
+    "asked": [
+      "brt"
     ]
   },
   {
@@ -96660,6 +96695,14 @@
     ]
   },
   {
+    "input": "AEMYA000777470",
+    "carrier": "ninja-van",
+    "confidence": "high",
+    "candidates": [
+      "ninja-van"
+    ]
+  },
+  {
     "input": "AENM9999999980",
     "carrier": "unknown",
     "confidence": "low",
@@ -99159,8 +99202,13 @@
   {
     "input": "BAINT000290023984465",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "intelcom"
+    ],
+    "asked": [
+      "intelcom"
+    ]
   },
   {
     "input": "BALP1000006675",
@@ -99967,6 +100015,17 @@
     "asked": [
       "belpost",
       "chronopost"
+    ]
+  },
+  {
+    "input": "BP9999999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "jrt"
+    ],
+    "asked": [
+      "jrt"
     ]
   },
   {
@@ -110540,6 +110599,14 @@
     "candidates": []
   },
   {
+    "input": "FZRUS9999999999YQ",
+    "carrier": "fanzhirun",
+    "confidence": "high",
+    "candidates": [
+      "fanzhirun"
+    ]
+  },
+  {
     "input": "G0000512000433544",
     "carrier": "unknown",
     "confidence": "low",
@@ -113973,9 +114040,11 @@
   },
   {
     "input": "HR200026347135",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "intime-hr",
+    "confidence": "high",
+    "candidates": [
+      "intime-hr"
+    ]
   },
   {
     "input": "HRBC9999999980",
@@ -120369,6 +120438,14 @@
     ]
   },
   {
+    "input": "LWMY1584499174874963968",
+    "carrier": "ninja-van",
+    "confidence": "high",
+    "candidates": [
+      "ninja-van"
+    ]
+  },
+  {
     "input": "LWPBJB0110600409YQ",
     "carrier": "cj-packet",
     "confidence": "high",
@@ -121614,6 +121691,14 @@
   },
   {
     "input": "MHI280P016364521",
+    "carrier": "mhi",
+    "confidence": "high",
+    "candidates": [
+      "mhi"
+    ]
+  },
+  {
+    "input": "MHI999SHP999999980",
     "carrier": "mhi",
     "confidence": "high",
     "candidates": [
@@ -123797,6 +123882,17 @@
     ]
   },
   {
+    "input": "NVMYVSI0N000005913",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ninja-van"
+    ],
+    "asked": [
+      "ninja-van"
+    ]
+  },
+  {
     "input": "NVSGBEDBP03784ADPL",
     "carrier": "unknown",
     "confidence": "low",
@@ -125148,12 +125244,9 @@
   },
   {
     "input": "PC999999999998W",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
@@ -140996,6 +141089,14 @@
     ]
   },
   {
+    "input": "XM999999999997B",
+    "carrier": "chronopost",
+    "confidence": "high",
+    "candidates": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "XM9AAAA999999",
     "carrier": "unknown",
     "confidence": "low",
@@ -141018,12 +141119,9 @@
   },
   {
     "input": "XN9999999999017",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
@@ -141113,23 +141211,17 @@
   },
   {
     "input": "XR999999999997A",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
   {
-    "input": "XR9999999999980",
-    "carrier": "unknown",
-    "confidence": "low",
+    "input": "XR9999999999988",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
@@ -141149,6 +141241,14 @@
       "chronopost"
     ],
     "asked": [
+      "chronopost"
+    ]
+  },
+  {
+    "input": "XS999999999996Q",
+    "carrier": "chronopost",
+    "confidence": "high",
+    "candidates": [
       "chronopost"
     ]
   },
@@ -141261,12 +141361,9 @@
   },
   {
     "input": "XU999999999999P",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
@@ -141323,12 +141420,9 @@
   },
   {
     "input": "XW9999999999960",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "chronopost",
+    "confidence": "high",
     "candidates": [
-      "chronopost"
-    ],
-    "asked": [
       "chronopost"
     ]
   },
@@ -143646,6 +143740,14 @@
     "confidence": "low",
     "candidates": [
       "z-leading"
+    ]
+  },
+  {
+    "input": "ZM999999999999H",
+    "carrier": "chronopost",
+    "confidence": "high",
+    "candidates": [
+      "chronopost"
     ]
   },
   {

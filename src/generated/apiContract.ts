@@ -121,9 +121,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.app.planzer.ch"
         ],
-        "params": [
-          "deliveryNumber"
-        ]
+        "query": "(?:^|&)deliveryNumber=(44\\d{16})(?=&|$)"
       }
     ],
     "detectionRules": [
@@ -1612,7 +1610,8 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "chronopost.fr",
           "chronotrace.chronopost.fr",
-          "chronoshop2shop.fr"
+          "chronoshop2shop.fr",
+          "chronofresh.fr"
         ],
         "params": [
           "listeNumerosLT",
@@ -1655,6 +1654,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^(?:(?:PZ|XR|XT|XU|XW|XY)\\d{9}[A-Z]{2}|[A-Z]{2}\\d{9}(?:RV|VF))$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^(?:X[MNRSUW]|PC|ZM)\\d{12}[0-9A-Z]$",
+        "confidence": "high",
+        "checksum": "chronopost"
       },
       {
         "pattern": "^XN\\d{12}[0-9A-Z]?$",
@@ -2735,6 +2739,17 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "number"
         ]
+      },
+      {
+        "domains": [
+          "inpost.co.uk",
+          "yodel.co.uk"
+        ],
+        "params": [
+          "parcel_code",
+          "parcel_id"
+        ],
+        "path": "^/track(?:ing)?/([A-Za-z0-9]{10,30})/?$"
       }
     ],
     "detectionRules": [
@@ -4889,6 +4904,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
+        "pattern": "^4(?:3[45]|65)\\d{12}$",
+        "confidence": "low",
+        "preferred": true
+      },
+      {
         "pattern": "^\\d{13}(?:\\d{2})?$",
         "confidence": "low"
       }
@@ -5431,7 +5451,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^(?:NJV|SED)MY\\d{19}$",
+        "pattern": "^(?:(?:LW|NJV|SED)MY\\d{19}|AEMYA\\d{9})$",
         "confidence": "high"
       }
     ],
@@ -6334,6 +6354,16 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "reference"
         ]
+      },
+      {
+        "domains": [
+          "dpd.co.uk",
+          "dpdlocal.co.uk"
+        ],
+        "pathPattern": "^/(?:service/tracking|v1/track)/?$",
+        "params": [
+          "parcel"
+        ]
       }
     ],
     "detectionRules": [
@@ -6505,12 +6535,22 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^BAIN[A-Z]\\d{15}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^SE2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?=\\d{0,3}[A-Z])[0-9A-Z]{4}$",
         "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://dragonflyshipping.ca/en/track-your-package/",
-    "helpUrl": "https://dragonflyshipping.ca/en/support/"
+    "helpUrl": "https://dragonflyshipping.ca/en/support/",
+    "namedOnlyRules": [
+      {
+        "pattern": "^[A-Z]{5}\\d{15}$",
+        "confidence": "low"
+      }
+    ]
   },
   "lbc-express": {
     "displayName": "LBC Express",
@@ -17012,7 +17052,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^UP\\d{16}(?:P\\d)?$",
+        "pattern": "^[BU]P\\d{16}(?:P\\d)?$",
         "confidence": "low"
       }
     ],
@@ -35585,7 +35625,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^MHI\\d{3}(?:W\\d{12}|WBB\\d{9}|P\\d{9}|\\d{12})$",
+        "pattern": "^MHI\\d{3}(?:W\\d{12}|WBB\\d{9}|(?:SH)?P\\d{9}|\\d{12})$",
         "confidence": "high"
       }
     ],
@@ -56576,7 +56616,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HR20\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.in-time.hr/pracenje",
     "helpUrl": "https://www.in-time.hr/podrska"
   },
@@ -60458,10 +60503,11 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "gls-info.nl"
         ],
-        "pathPattern": "^/tracking(?:/ttlink)?/?$",
+        "pathPattern": "^/(?:tracking(?:/ttlink)?/?)?$",
         "params": [
           "parcelNo",
-          "NDOC"
+          "NDOC",
+          "trackid"
         ]
       }
     ],
@@ -60481,7 +60527,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.gls-info.nl/tracking",
-    "helpUrl": "https://gls-group.com/NL/nl/veelgestelde-vragen/"
+    "helpUrl": "https://gls-group.com/NL/nl/veelgestelde-vragen/",
+    "postcodeTrackingUrlTemplate": "https://www.gls-info.nl/tracking?trackid={trackingNumber}&zipcode={postcode}"
   },
   "akropost": {
     "displayName": "Akropost",
@@ -116069,6 +116116,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Fanzhirun International",
     "aliases": [
       "FZR",
+      "Fzrexp",
       "帆之润国际物流",
       "合肥帆之润国际物流有限公司"
     ],
@@ -116094,7 +116142,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^FZR[A-Z]{2}\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "http://fzr.rtb56.com/track_query.aspx"
   },
   "guangzhou-hongshitong": {

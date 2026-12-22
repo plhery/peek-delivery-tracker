@@ -251,6 +251,15 @@ describe('the strip in Peek AI’s sheet', () => {
     expect(peekAiStripSpoken(strip, 'DPD', words())).toBe('Days, likeliest first: Thu 26, Wed 25, Fri 27, Tue 24. DPD’s date: Fri 27');
   });
 
+  it('sets the days it says apart in Chinese and Russian, which a list of units runs together', () => {
+    const said = (locale: Locale, messages: unknown, languageTag: string) => {
+      const wording = inLanguage(locale, messages, languageTag);
+      return peekAiStripSpoken(peekAiStrip(NO_DATE, wording)!, 'DPD', wording);
+    };
+    expect(said('zh', zh, 'zh-CN').split('、')).toHaveLength(4);
+    expect(said('ru', ru, 'ru-RU').split(': ')[1].split(', ')).toHaveLength(4);
+  });
+
   it('shows the hours out for delivery two to a cell, the past ones faded and unshaded', () => {
     // 15:30 on the parcel's clock, the one its hours are on (+01:00).
     const strip = peekAiStrip(BY_TIME, words({ now: Date.parse('2026-11-24T14:30:00Z') }))!;

@@ -39,10 +39,11 @@ object Icu {
     val lists: ListJoiner = packages.firstNotNullOfOrNull { IcuLists.from("$it.text") } ?: ListJoiner { names, _ -> names.joinToString(", ") }
 
     /**
-     * Lists of short units, as the web's `Intl.ListFormat` with `type: 'unit', style: 'short'` writes them ("Wed 25, Thu
-     * 26"): ICU's typed `ListFormatter` where the phone has it (Android 13 on), else the plain list ([lists]).
+     * Lists at their shortest, as the iPhone's `.list(type: .and, width: .narrow)` and the web's `Intl.ListFormat` with
+     * `style: 'narrow'` write them ("Wed 25, Thu 26"): ICU's typed `ListFormatter` where the phone has it (Android 13
+     * on), else the plain list ([lists]).
      */
-    val unitLists: ListJoiner = packages.firstNotNullOfOrNull { IcuLists.from("$it.text", units = true) } ?: lists
+    val narrowLists: ListJoiner = packages.firstNotNullOfOrNull { IcuLists.from("$it.text", narrow = true) } ?: lists
 
     /** Time zones' names, which Foundation's `TimeZone.localizedName(for:locale:)` reads from ICU. */
     val zoneNames: ZoneNamer = packages.firstNotNullOfOrNull { IcuZoneNames.from(it) } ?: JdkZoneNames
@@ -146,20 +147,20 @@ fun interface ListJoiner {
 
 /**
  * ICU's `ListFormatter` (android.icu.text, com.ibm.icu.text), found by name: its standard list ("A, B and C"), or with
- * `units` its short list of units, which its `Type` and `Width` name.
+ * `narrow` its shortest one, which its `Type` and `Width` name.
  */
-internal class IcuLists private constructor(packageName: String, units: Boolean) : ListJoiner {
+internal class IcuLists private constructor(packageName: String, narrow: Boolean) : ListJoiner {
     private val formatterClass = Class.forName("$packageName.ListFormatter")
     private val instance: (Locale) -> Any
 
     init {
-        if (units) {
+        if (narrow) {
             val type = Class.forName("$packageName.ListFormatter\$Type")
             val width = Class.forName("$packageName.ListFormatter\$Width")
             val getInstance = formatterClass.getMethod("getInstance", Locale::class.java, type, width)
-            val unitsType = type.enumConstants.first { (it as Enum<*>).name == "UNITS" }
-            val short = width.enumConstants.first { (it as Enum<*>).name == "SHORT" }
-            instance = { locale -> getInstance.invoke(null, locale, unitsType, short) }
+            val and = type.enumConstants.first { (it as Enum<*>).name == "AND" }
+            val narrowest = width.enumConstants.first { (it as Enum<*>).name == "NARROW" }
+            instance = { locale -> getInstance.invoke(null, locale, and, narrowest) }
         } else {
             val getInstance = formatterClass.getMethod("getInstance", Locale::class.java)
             instance = { locale -> getInstance.invoke(null, locale) }
@@ -173,8 +174,8 @@ internal class IcuLists private constructor(packageName: String, units: Boolean)
         format.invoke(formatters.getOrPut(locale) { instance(locale) }, names) as String
 
     companion object {
-        fun from(packageName: String, units: Boolean = false): IcuLists? = try {
-            IcuLists(packageName, units)
+        fun from(packageName: String, narrow: Boolean = false): IcuLists? = try {
+            IcuLists(packageName, narrow)
         } catch (_: ReflectiveOperationException) {
             null
         } catch (_: LinkageError) {

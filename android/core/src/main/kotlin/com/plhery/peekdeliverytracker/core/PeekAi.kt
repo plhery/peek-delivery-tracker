@@ -494,8 +494,8 @@ fun peekAiShades(cells: List<Pair<Double, Boolean>>): List<Int> {
 
 /**
  * The strip as TalkBack reads it, which its shades and ring show: the shaded cells still to come, likeliest first, then
- * the carrier's, "Days, likeliest first: Thu 26, Wed 25, Fri 27, Tue 24. DPD’s date: Fri 27", the cells listed as the
- * language lists units, with the language's own colon and full stop, as the iPhone's. Empty where it shows neither.
+ * the carrier's, "Days, likeliest first: Thu 26, Wed 25, Fri 27, Tue 24. DPD’s date: Fri 27", with the language's own
+ * list, colon and full stop, as the iPhone's. Empty where it shows neither.
  */
 fun Localizer.peekAiStripSpoken(strip: PeekAiStrip, carrier: String): String {
     fun named(cell: PeekAiCell) = listOf(cell.over, cell.main).filter { it.isNotEmpty() }.joinToString(" ")
@@ -511,7 +511,7 @@ fun Localizer.peekAiStripSpoken(strip: PeekAiStrip, carrier: String): String {
     return listOfNotNull(
         ranked.takeIf { it.isNotEmpty() }?.let {
             text(if (strip.kind == PeekAiStrip.Kind.Hours) "peekAi.sheet.hoursByChance" else "peekAi.sheet.daysByChance") + colon +
-                Icu.unitLists.join(it, language.locale)
+                Icu.narrowLists.join(it, language.locale)
         },
         ringed?.let { text("peekAi.sheet.carrierDate", mapOf("carrier" to carrier)) + colon + named(it) },
     ).joinToString(stop)

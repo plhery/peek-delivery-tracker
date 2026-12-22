@@ -466,6 +466,21 @@ class PeekAiTests {
         assertFalse(heard, heard.contains(": ") || heard.contains(". "))
     }
 
+    /** Each day stands apart from the next: a list of units ran them together in Chinese and in Russian. */
+    @Test
+    fun setsTheDaysItSaysApartInEveryLanguage() {
+        for (language in AppLanguage.entries) {
+            val copy = Localizer(language)
+            val strip = requireNotNull(copy.peekAiStrip(noDate, now))
+            val days = strip.cells.map { "${it.over} ${it.main}" }
+            val spoken = copy.peekAiStripSpoken(strip, "DPD")
+            val between = days.sortedBy(spoken::indexOf).zipWithNext { day, next ->
+                spoken.substring(spoken.indexOf(day) + day.length, spoken.indexOf(next))
+            }
+            assertTrue("$language: $spoken", between.isNotEmpty() && between.all { it.isNotBlank() })
+        }
+    }
+
     @Test
     fun writesA12HourTimeOverTwoLinesItsDayPeriodWhole() {
         assertEquals("10:00\nAM", peekAiStackedClock("10:00 AM"))

@@ -341,7 +341,7 @@ export function peekAiStripSpoken(strip: { kind: 'days' | 'hours'; cells: PeekAi
   const ranked = strip.cells.filter((cell) => cell.level > 0).sort((a, b) => b.chance - a.chance).map(named);
   const ringed = strip.cells.find((cell) => cell.carrier);
   return [
-    ranked.length ? `${t(strip.kind === 'hours' ? 'peekAi.sheet.hoursByChance' : 'peekAi.sheet.daysByChance')}: ${new Intl.ListFormat(languageTag, { style: 'short', type: 'unit' }).format(ranked)}` : '',
+    ranked.length ? `${t(strip.kind === 'hours' ? 'peekAi.sheet.hoursByChance' : 'peekAi.sheet.daysByChance')}: ${new Intl.ListFormat(languageTag, { style: 'narrow' }).format(ranked)}` : '',
     ringed ? `${t('peekAi.sheet.carrierDate', { carrier })}: ${named(ringed)}` : '',
   ].filter(Boolean).join('. ');
 }

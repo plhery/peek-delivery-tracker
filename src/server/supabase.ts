@@ -3108,7 +3108,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     }
 
     const params = query({
-      // The reason too: a reader's check takes over one a link queued (below).
+      // The reason too: a reader's check takes over one a link or a release queued (below).
       select: 'id,user_id,package_id,kind,state,priority,requested_at,started_at,reason',
       dedupe_key: `eq.${dedupeKey}`,
       limit: '1',
@@ -3133,8 +3133,10 @@ export class SupabaseServiceClient extends SupabaseClient {
     }
     if (!existing[0]) throw new SupabaseError('The durable sync job could not be queued');
     // Asking for a check already queued behind others, such as a release's re-check, moves it up.
-    // A reader's check takes over one a link queued, which is dropped once the parcel is not due.
-    const claims = reason !== null && reason !== 'opened' && existing[0].reason === 'opened';
+    // A check someone asks for takes over one a link or a release queued: the link's is dropped once the parcel is not
+    // due, and a release's asks no carrier before its interval and shows no "checking" mark.
+    const yielding = ['opened', 'release'];
+    const claims = reason !== null && !yielding.includes(reason) && yielding.includes(String(existing[0].reason));
     if (existing[0].state === 'queued' && (Number(existing[0].priority) < priority || claims)) {
       const raised = rows(await this.request(`/rest/v1/sync_jobs?${query({ id: `eq.${existing[0].id}`, state: 'eq.queued' })}`, {
         method: 'PATCH', body: { priority: Math.max(priority, Number(existing[0].priority)), ...(claims ? { reason } : {}) },

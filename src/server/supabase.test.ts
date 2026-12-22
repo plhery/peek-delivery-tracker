@@ -596,7 +596,7 @@ describe('one-off parcels and their links', () => {
     expect(request).toHaveBeenCalledTimes(4);
   });
 
-  it('gives a queued check to the reader who asks for it, unless they only opened its link', async () => {
+  it('gives a queued check, a release\'s too, to the reader who asks for it, unless they only opened its link', async () => {
     const client = service();
     // The queued job in the way: the insert finds its key taken, a read answers with the columns
     // its select names alone, as the database does, and an update guarded by its state applies.
@@ -616,12 +616,13 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[2][1]).toMatchObject({ method: 'PATCH', body: { priority: -5 } });
     expect(request.mock.calls[2][1]!.body).not.toHaveProperty('reason');
     const opened = { ...release, priority: -5, reason: 'opened' };
-    for (const reason of ['added', 'changed', 'refresh'] as const) {
-      request.mockReset().mockImplementation(table(opened));
-      // Filing a postcode, adding or claiming the parcel takes over the check its link queued, at
-      // the same priority, guarded by the job's state, so its check is not dropped as the link's.
+    for (const reason of ['added', 'changed', 'refresh'] as const) for (const queued of [opened, release]) {
+      request.mockReset().mockImplementation(table(queued));
+      // Filing a postcode, adding, claiming or refreshing the parcel takes over the check its link or a release queued,
+      // at the lookup's priority, guarded by the job's state, so its check is not dropped as the link's, nor paced as
+      // the release's.
       await expect(client.enqueueSyncJob({ packageId: 'package-1', reason })).resolves
-        .toEqual({ row: { ...opened, reason }, queued: false });
+        .toEqual({ row: { ...queued, priority: -5, reason }, queued: false });
       const [path, options] = request.mock.calls[2]!;
       expect(Object.fromEntries(params(path))).toEqual({ id: 'eq.job', state: 'eq.queued' });
       expect(options).toMatchObject({ method: 'PATCH', body: { priority: -5, reason } });

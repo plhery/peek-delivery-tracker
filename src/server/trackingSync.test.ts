@@ -2478,7 +2478,9 @@ describe('TrackingSyncService', () => {
           .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
         const attempt = client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject;
-        return { ...saved, stages: [...store.rows.values()].map((row) => row.stage), anomalies: attempt.anomaly_codes } as JsonObject;
+        const rows = [...store.rows.values()];
+        return { ...saved, stages: rows.map((row) => row.stage), anomalies: attempt.anomaly_codes,
+          places: rows.filter((row) => row.stage === 'delivered').map((row) => row.location) } as JsonObject;
       };
     };
 
@@ -2514,6 +2516,44 @@ describe('TrackingSyncService', () => {
         { time: '2026-10-03T08:00:00+02:00', description: 'In restituzione al mittente', stage: 'returned' }));
       expect(sentBack).toMatchObject({ current_stage: 'returned', carrier_data: { return_followed_until: '2026-10-06T18:00:00.000Z' } });
       expect(sentBack.carrier_data).not.toHaveProperty('delivery_followed_until');
+    });
+
+    it('stores once a delivery its carrier tells with its place in one answer and without it in another', async () => {
+      const told = (seconds: string, location?: string): CarrierResult => ({ ...delivered, last_update: `2026-10-01T11:40:${seconds}+02:00`,
+        events: [{ ...delivery[0]!, time: `2026-10-01T11:40:${seconds}+02:00`, provider_code: 'D', ...(location ? { location } : {}) }, ...delivery.slice(1)] });
+      for (const [first, then] of [[told('54', 'Example Town'), told('00')], [told('00'), told('54', 'Example Town')]] as const) {
+        const check = parcel();
+        await check('2026-10-01T10:00:00Z', first);
+        const again = await check('2026-10-02T10:10:00Z', then);
+        expect(again.places).toEqual(['Example Town']);
+      }
+    });
+
+    it('asks again within the hour for the time of a delivery read without one, then daily', async () => {
+      // The carrier's summary says delivered before its scan is listed.
+      const untimed: CarrierResult = { status: 'delivered', current_stage: 'delivered', last_status_text: 'Consegnata',
+        last_update: null, events: delivery.slice(1) };
+      const onItsRound: CarrierResult = { ...untimed, status: 'out_for_delivery', current_stage: 'out_for_delivery',
+        last_status_text: 'In consegna', last_update: delivery[1]!.time };
+      const check = parcel();
+      await check('2026-10-01T08:00:00Z', onItsRound);
+      const first = await check('2026-10-01T10:00:00Z', untimed);
+      expect(first).toMatchObject({ current_stage: 'delivered', carrier_data: { delivery_untimed_at: '2026-10-01T10:00:00.000Z' } });
+      expect(isOpenedParcelSyncDue(first, new Date('2026-10-01T10:20:00Z'))).toBe(false);
+      expect(isOpenedParcelSyncDue(first, new Date('2026-10-01T11:10:00Z'))).toBe(true);
+      // The checks in between failed: daily once 3 hours have passed.
+      expect(isOpenedParcelSyncDue(first, new Date('2026-10-01T13:10:00Z'))).toBe(false);
+      const scanned = await check('2026-10-01T11:10:00Z', delivered);
+      expect((scanned.stages as string[]).filter((stage) => stage === 'delivered')).toHaveLength(1);
+      expect(scanned.carrier_data).toMatchObject({ delivery_followed_until: expect.any(String) });
+      expect(scanned.carrier_data).not.toHaveProperty('delivery_untimed_at');
+      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-01T12:20:00Z'))).toBe(false);
+      expect(isOpenedParcelSyncDue(scanned, new Date('2026-10-02T11:20:00Z'))).toBe(true);
+      // A carrier that gives its status alone has no scan to wait for.
+      const alone = parcel();
+      await alone('2026-10-01T08:00:00Z', onItsRound);
+      expect((await alone('2026-10-01T10:00:00Z', { ...untimed, events: [], summary_only: true })).carrier_data)
+        .not.toHaveProperty('delivery_untimed_at');
     });
 
     it('leaves the schedule a week after the delivery\'s scan, and follows no delivery older than that', async () => {

@@ -197,6 +197,8 @@ const QUIET_LAST_MILE_MINUTES = 5;
 const LAST_MILE_BACKOFF_MS = 15 * 60_000;
 /** How long a carrier a provider named and the check did not ask keeps the parcel due at every run. */
 const NAMED_CARRIER_DUE_MS = 15 * 60_000;
+/** A delivery its carrier reported without a time is checked hourly for its scan this long at most (`awaitsDeliveryTime`). */
+const DELIVERY_TIME_AWAITED_MS = 3 * 60 * 60_000;
 /**
  * A parcel out for delivery with a delivery window keeps the regular cadence
  * until this long before the window opens.
@@ -1258,6 +1260,8 @@ function cadenceDue(
   // late in one window is not followed by another as the next opens.
   const minimum = minimumMinutes(parcel, now);
   if (minimum && now.getTime() < lastChecked + minimum * 60_000 - RUN_SPREAD_MS) return false;
+  // Its own carrier calls it delivered without saying when: hourly for a moment, as the scan with the time follows.
+  if (!archived && awaitsDeliveryTime(parcel, now)) return lastChecked < hourStart;
   // Archived, daily around the clock, as is a delivery its carrier may yet dispute or scan the parcel again after.
   if (archived || unconfirmedDelivery(parcel, now) || followedDelivery(parcel, now)) {
     return lastChecked < hourStart - 23 * HOUR_MS;
@@ -1443,6 +1447,24 @@ function unconfirmedDelivery(parcel: JsonObject, now: Date): boolean {
 function followedDelivery(parcel: JsonObject, now: Date): boolean {
   const until = isRecord(parcel.carrier_data) ? Date.parse(String(parcel.carrier_data.delivery_followed_until ?? '')) : Number.NaN;
   return parcel.current_stage === 'delivered' && until > now.getTime();
+}
+
+/**
+ * A delivery the parcel's own carrier just reported without its time (`delivery_untimed_at`, when the check read it),
+ * so its row holds the check's time: GOFO's summary says delivered minutes before its scan does. It is checked hourly
+ * until an answer is saved, DELIVERY_TIME_AWAITED_MS at most, then as any other delivery.
+ */
+function awaitsDeliveryTime(parcel: JsonObject, now: Date): boolean {
+  const since = isRecord(parcel.carrier_data) ? now.getTime() - Date.parse(String(parcel.carrier_data.delivery_untimed_at ?? '')) : Number.NaN;
+  return followedDelivery(parcel, now) && since >= 0 && since < DELIVERY_TIME_AWAITED_MS;
+}
+
+/** Whether the newest delivery among a parcel's rows has no time of its carrier's, only the check's. */
+function untimedDelivery(rows: readonly JsonObject[]): boolean {
+  const newest = rows.filter((row) => row.stage === 'delivered' && Number.isFinite(Date.parse(String(row.occurred_at ?? ''))))
+    .sort((left, right) => Date.parse(String(right.occurred_at)) - Date.parse(String(left.occurred_at)))[0];
+  return newest?.observed_without_provider_timestamp === true
+    || (isRecord(newest?.raw_data) && newest.raw_data.observed_without_provider_timestamp === true);
 }
 
 /**
@@ -4303,7 +4325,14 @@ export class TrackingSyncService {
         const deliveryFollowed = previousStage === 'delivered' ? previousData.delivery_followed_until
           : typeof result.tracking_provider === 'string' ? undefined : deliveryFollowedUntil(rowsOnceSaved(), now);
         if ((values.current_stage ?? previousStage) === 'delivered' && typeof deliveryFollowed === 'string'
-          && Date.parse(deliveryFollowed) > now.getTime()) carrierData.delivery_followed_until = deliveryFollowed;
+          && Date.parse(deliveryFollowed) > now.getTime()) {
+          carrierData.delivery_followed_until = deliveryFollowed;
+          // Read without its time: the next check comes within the hour (`awaitsDeliveryTime`), then daily. An answer
+          // that is the carrier's status alone never has one.
+          if (previousStage !== 'delivered' && result.summary_only !== true && untimedDelivery(rowsOnceSaved())) {
+            carrierData.delivery_untimed_at = now.toISOString();
+          }
+        }
         // A parcel collected from its pickup point keeps the point once the carrier stops naming it.
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),
           fetched.correction?.carrier ?? carrierId, [...stored, ...events]);

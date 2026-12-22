@@ -520,6 +520,54 @@ describe('the share sheet of an account’s parcel', () => {
     expect(toggle('Wrap as a gift')).not.toBeChecked();
   });
 
+  it('sends only the switches changed while the link’s state could not be read, so a gift’s link stays a gift', async () => {
+    // The link is a gift's, with words this device keeps: the read that would say so failed.
+    noteLink(LINK_ID, { share: { name: true, note: 'Happy birthday!', from: 'Sam' } });
+    const kept = link({ gift: true });
+    const client = account(new ParcelLinkError('offline'));
+    client.share.mockImplementation(async (_parcel, changes = {}) => ({ ...kept, ...changes }));
+    const user = userEvent.setup();
+    const copied = clipboard();
+    render(<AccountShareSheet parcel={parcel} client={client} onClose={() => undefined} />);
+    const copy = await screen.findByRole('button', { name: 'Copy' });
+    await waitFor(() => expect(copy).toBeEnabled());
+    await user.click(toggle('Show the full number'));
+    await user.click(toggle('Show its name'));
+    await user.click(copy);
+    // The answer says it is a gift's: its words go with it, by the one switch changed alone.
+    await waitFor(() => expect(client.share.mock.calls.map(([, changes]) => changes)).toEqual([
+      { showNumber: true }, { giftWords: { name: 'New sneakers', note: 'Happy birthday!', from: 'Sam' } },
+    ]));
+    // A gift's link never carries its name.
+    expect(copied).toHaveBeenCalledWith(ADDRESS);
+    await waitFor(() => expect(toggle('Wrap as a gift')).toBeChecked());
+  });
+
+  it.each([
+    ['this device keeps', true, [] as string[]],
+    ['the server alone keeps', false, []],
+    ['this device keeps, its name shown', true, ['Show its name']],
+    ['this device keeps, wrapped again', true, ['Wrap as a gift']],
+  ])('keeps the gift’s words %s when its link could not be read', async (_case, noted, switches) => {
+    const words = { name: null, note: 'Happy birthday!', from: 'Sam' };
+    if (noted) noteLink(LINK_ID, { share: { name: false, note: words.note, from: words.from } });
+    let live = link({ gift: true, giftWords: words });
+    const client = account(new ParcelLinkError('offline'));
+    client.share.mockImplementation(async (_parcel, changes = {}) => live = { ...live, ...changes });
+    const user = userEvent.setup();
+    clipboard();
+    render(<AccountShareSheet parcel={parcel} client={client} onClose={() => undefined} />);
+    const copy = await screen.findByRole('button', { name: 'Copy' });
+    await waitFor(() => expect(copy).toBeEnabled());
+    for (const name of switches) await user.click(toggle(name));
+    await user.click(copy);
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'From' })).toHaveValue('Sam'));
+    expect(linkNote(LINK_ID).share).toMatchObject({ note: 'Happy birthday!', from: 'Sam' });
+    await user.click(copy);
+    await waitFor(() => expect(client.share).toHaveBeenCalledTimes(3));
+    expect(live).toMatchObject({ gift: true, giftWords: { ...words, name: switches.includes('Show its name') ? 'New sneakers' : null } });
+  });
+
   it('says nothing about how long the link works: a link from an account works for as long as it is shared', async () => {
     render(<AccountShareSheet parcel={parcel} client={account()} onClose={() => undefined} />);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Share…' })).toBeEnabled());

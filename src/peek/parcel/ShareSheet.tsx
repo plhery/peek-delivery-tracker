@@ -4,7 +4,7 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import type { FromShop, ParcelWithEvents } from '../../types';
 import { shopReason } from '../../lib/shopShown';
-import { noteLink, useLinkNote, type ShareWords } from '../deviceNotes';
+import { linkNote, noteLink, useLinkNote, type ShareWords } from '../deviceNotes';
 import {
   cleanLinkText,
   MAX_GIFT_FROM_LENGTH,
@@ -28,6 +28,17 @@ const NO_WORDS: ShareWords = { name: false, note: '', from: '' };
 const sharedWords = (gift: NonNullable<ParcelLinkChanges['giftWords']>): ShareWords => ({
   name: !!gift.name, ...(gift.shop ? { shop: true } : {}), note: gift.note ?? '', from: gift.from ?? '', ...(gift.early ? { early: true } : {}),
 });
+
+/** A gift's words as its link carries them: the parcel's name and shop when their switches are on. */
+const giftWordsOf = (words: ShareWords, name: string | null, shop: FromShop | null): NonNullable<ParcelLinkChanges['giftWords']> => ({
+  name: words.name && name ? name : null, note: cleanLinkText(words.note, MAX_GIFT_NOTE_LENGTH), from: cleanLinkText(words.from, MAX_GIFT_FROM_LENGTH),
+  ...(words.shop && shop ? { shop: shop.name } : {}),
+  ...(words.early ? { early: true } : {}),
+});
+
+/** What `next` changes of `before`. */
+const changesOf = <T extends object>(before: T, next: T) => Object.fromEntries(Object.entries(next)
+  .filter(([key, value]) => value !== before[key as keyof T])) as Partial<T>;
 
 interface Settings { showNumber: boolean; gift: boolean }
 
@@ -63,8 +74,8 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
   onWords: (words: ShareWords) => void;
   /** Saves a switch. A rejection puts the switch back and says so. */
   onChange: (changes: Settings) => Promise<void>;
-  /** The link to hand out, made now when there is none yet. */
-  onLink: (giftWords?: ParcelLinkChanges['giftWords']) => Promise<string>;
+  /** The link to hand out, made now when there is none yet, and whether it is a gift's. */
+  onLink: (giftWords?: ParcelLinkChanges['giftWords']) => Promise<Pick<ParcelShare, 'id' | 'gift'>>;
   onStop: () => Promise<void>;
   /** Absent where sharing again simply makes a new link. */
   onAgain?: () => Promise<void>;
@@ -137,12 +148,8 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
   }
 
   const handOut = (how: 'share' | 'copy') => run(async () => {
-    const protectedWords = shown.gift ? {
-      name: carried.name, note: cleanLinkText(carried.note, MAX_GIFT_NOTE_LENGTH), from: cleanLinkText(carried.from, MAX_GIFT_FROM_LENGTH),
-      ...(carried.shop ? { shop: carried.shop } : {}),
-      ...(words.early ? { early: true } : {}),
-    } : undefined;
-    const url = parcelShareURL(await onLink(protectedWords), shown.gift ? {} : carried);
+    const link = await onLink(shown.gift ? giftWordsOf(words, name, shop) : undefined);
+    const url = parcelShareURL(link.id, link.gift ? {} : carried);
     if (how === 'share') {
       const outcome = await shareParcelLink(url);
       if (outcome === 'copied') setSaid('link.copied');
@@ -266,7 +273,7 @@ export function LinkShareSheet({ linkId, ownerKey, view, name, shop, worksUntil,
     }, 'parcel-link-share-change')}
     onLink={async (giftWords) => {
       if (giftWords) await save({ giftWords }, 'parcel-link-share-change');
-      return linkId;
+      return { id: linkId, gift: link.gift === true };
     }}
     onStop={() => save({ shared: false }, 'parcel-link-share-stop')}
     onAgain={() => save({ shared: true }, 'parcel-link-share-change')}
@@ -286,9 +293,13 @@ export function AccountShareSheet({ parcel, client, onClose }: {
   onClose: () => void;
 }) {
   const { t } = useI18n();
-  const [state, setState] = useState<{ link: ParcelShare | null; loading: boolean; stopped: boolean }>({ link: null, loading: true, stopped: false });
+  // `unread`: the link's state could not be read, so the parcel may have one whose switches this sheet doesn't show.
+  const [state, setState] = useState<{ link: ParcelShare | null; loading: boolean; stopped: boolean; unread?: boolean }>({ link: null, loading: true, stopped: false });
   // What the next link will show, chosen before there is one.
   const [chosen, setChosen] = useState<Settings>({ showNumber: false, gift: false });
+  // The switches and words the owner changed, all that is sent while the state is unread: a gift's link stays one, with its words.
+  const [changed, setChanged] = useState<Partial<Settings>>({});
+  const [edited, setEdited] = useState<Partial<ShareWords>>({});
   const [draft, setDraft] = useState<ShareWords>(NO_WORDS);
   const noted = useLinkNote(state.link?.id ?? null).share;
   const words = state.link ? noted ?? (state.link.giftWords ? sharedWords(state.link.giftWords) : draft) : draft;
@@ -302,17 +313,25 @@ export function AccountShareSheet({ parcel, client, onClose }: {
       if (link) setChosen({ showNumber: link.showNumber, gift: link.gift });
     }, () => {
       // Without an answer the sheet offers what it can: sharing makes or finds the link.
-      if (!disposed) setState({ link: null, loading: false, stopped: false });
+      if (!disposed) setState({ link: null, loading: false, stopped: false, unread: true });
     });
     return () => { disposed = true; };
   }, [client, parcel.id]);
 
-  async function share(settings: Settings & Pick<ParcelLinkChanges, 'giftWords'>): Promise<ParcelShare> {
-    const link = await client.share(parcel, settings);
+  function took(link: ParcelShare, kept: ShareWords): ParcelShare {
     setState({ link, loading: false, stopped: false });
     setChosen({ showNumber: link.showNumber, gift: link.gift });
-    if (!noted) noteLink(link.id, { share: words });
+    if (!noted) noteLink(link.id, { share: kept });
     return link;
+  }
+
+  const share = async (settings: Settings & Pick<ParcelLinkChanges, 'giftWords'>) => took(await client.share(parcel, settings), words);
+
+  /** Shares a link that could not be read: its answer says whether it is a gift's, and the words it had, which only those edited replace. */
+  async function shareUnread(): Promise<ParcelShare> {
+    const link = await client.share(parcel, changed);
+    const kept = { ...linkNote(link.id).share ?? (link.giftWords ? sharedWords(link.giftWords) : NO_WORDS), ...edited };
+    return took(link.gift ? await client.share(parcel, { giftWords: giftWordsOf(kept, name, parcel.fromShop ?? null) }) : link, kept);
   }
 
   return <ShareSheetView
@@ -327,9 +346,20 @@ export function AccountShareSheet({ parcel, client, onClose }: {
     name={name}
     shop={parcel.fromShop ?? null}
     words={words}
-    onWords={(next) => { if (state.link) noteLink(state.link.id, { share: next }); else setDraft(next); }}
-    onChange={async (next) => { if (state.link) await share(next); else setChosen(next); }}
-    onLink={async (giftWords) => (giftWords ? await share({ ...chosen, giftWords }) : state.link ?? await share(chosen)).id}
+    onWords={(next) => {
+      if (state.link) return noteLink(state.link.id, { share: next });
+      setEdited((before) => ({ ...before, ...changesOf(words, next) }));
+      setDraft(next);
+    }}
+    onChange={async (next) => {
+      if (state.link) return void await share(next);
+      setChanged((before) => ({ ...before, ...changesOf(chosen, next) }));
+      setChosen(next);
+    }}
+    onLink={async (giftWords) => {
+      if (state.unread) return shareUnread();
+      return giftWords ? share({ ...chosen, giftWords }) : state.link ?? share(chosen);
+    }}
     onStop={async () => {
       await client.stop(parcel.id);
       setDraft(words);

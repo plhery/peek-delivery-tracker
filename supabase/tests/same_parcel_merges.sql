@@ -598,4 +598,21 @@ begin
 end;
 $$;
 
+-- The merged parcel's own order link, which its kept parcel did not take, went with the day: Undo puts the parcel back
+-- without it.
+do $$
+begin
+  if exists (select 1 from public.shop_waits where id = '5a000000-0000-4000-8000-0000000001a4') then
+    raise exception 'The link of the merged parcel is still there: this proves nothing';
+  end if;
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000183') is distinct from '5a000000-0000-4000-8000-000000000184' then
+    raise exception 'A merge whose order link went could not be undone';
+  end if;
+  if pg_temp.shop('5a000000-0000-4000-8000-000000000184') <> 'Other shop|-|-|delivered|09'
+      or pg_temp.shop('5a000000-0000-4000-8000-000000000183') <> 'Own shop|-|1a3|-|-' then
+    raise exception 'Undo without the order link gave %', pg_temp.shop('5a000000-0000-4000-8000-000000000184');
+  end if;
+end;
+$$;
+
 rollback;

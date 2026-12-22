@@ -376,8 +376,9 @@ service held about the parcel at that moment (stage, the carrier's status line, 
 as its timeline shows them, each marked `under` when the timeline shows it as a line under another row, the carrier the page says writes the timeline in advance, and
 the newest steps it wrote that the page shows greyed).
 A row names no account, link or device. A note may follow its reason within the hour and
-replaces the row; a tracking number takes twenty answers a day. Rows are deleted 90 days
-after they were given, by the scheduled sync's maintenance pass.
+replaces the row's words, which opens an answer closed before them again; a tracking number
+takes twenty answers a day. Rows are deleted 90 days after they were given, by the scheduled
+sync's maintenance pass.
 
 Review what readers reported:
 

@@ -68,6 +68,19 @@ begin
     raise exception 'Replacing an answer must not add a row';
   end if;
 
+  -- Closed meanwhile, it stays closed when the same words come again, and opens again with new ones.
+  update public.parcel_feedback set reviewed_at = now(), review_note = 'Routed to adapters by the watcher (test)', outcome = 'late'
+  where id = first_id;
+  perform pg_temp.answer(first_id, 'FEEDBACKTEST0001', 'wrong', '{"reasons": ["status", "steps"], "note": "Arrived on Monday"}');
+  if (select f.reviewed_at is null or f.outcome is distinct from 'late' from public.parcel_feedback as f where f.id = first_id) then
+    raise exception 'The same words must leave a closed answer closed';
+  end if;
+  perform pg_temp.answer(first_id, 'FEEDBACKTEST0001', 'wrong', '{"reasons": ["status", "steps"], "note": "Arrived on Tuesday"}');
+  if (select f.reviewed_at is not null or f.outcome is not null or f.review_note is null from public.parcel_feedback as f where f.id = first_id) then
+    raise exception 'New words must open a closed answer again and keep its review note';
+  end if;
+  perform pg_temp.answer(first_id, 'FEEDBACKTEST0001', 'wrong', '{"reasons": ["status", "steps"], "note": "Arrived on Monday"}');
+
   -- An id cannot be moved to another parcel or another answer, nor reused after an hour.
   if pg_temp.answer(first_id, 'FEEDBACKTEST0002', 'wrong', '{"reasons": ["status"]}') <> 'closed'
       or pg_temp.answer(first_id, 'FEEDBACKTEST0001', 'right') <> 'closed' then

@@ -1264,10 +1264,11 @@ final class DeliveredHolding {
 }
 
 extension Parcel {
-    /// The parcel as it stood on its way, before its delivery: its journal without the final scans.
+    /// The parcel as it stood on its way, before its delivery: its journal without the final scans, nor its owner's mark.
     var onItsWay: Parcel {
         var parcel = self
         parcel.trackingEvents.removeAll { $0.stage.isFinal }
+        parcel.markedDeliveredAt = nil
         return parcel
     }
 }

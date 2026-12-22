@@ -153,6 +153,10 @@ class ParcelLogicListTests {
         assertEquals(tea, held.next?.id)
         assertEquals(DeliveryCardKind.OnTheWay, held.kind(of = pen))
         assertEquals(DeliveryCardKind.Past, held.changing(into = layout(now))[tea]?.becomes)
+        // One its owner marked as delivered meanwhile, in the assistant or on another device, arrives the same way.
+        val marked = shown.toMutableList().also { it[0] = it[0].copy(markedDeliveredAt = ago(1.0)) }
+        assertEquals(listOf(tea), record.arrivals(marked, at = Instant.now()).map { it.id })
+        assertEquals(TrackingStage.OutForDelivery, marked[0].onItsWay.currentStage)
         // Until its postmark lands it still counts as on its way: a list that goes out of view before then, as one
         // opening a parcel's page at launch does, catches up again.
         record.seen(now, holding = hold.unstamped)

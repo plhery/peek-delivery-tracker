@@ -4104,6 +4104,11 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(held.next?.id, tea)
         XCTAssertEqual(held.kind(of: pen), .onTheWay)
         XCTAssertEqual(held.changing(into: layout(now))[tea]?.becomes, .past)
+        // One its owner marked as delivered meanwhile, in the assistant or on another device, arrives the same way.
+        var marked = shown
+        marked[0].markedDeliveredAt = ago(1)
+        XCTAssertEqual(record.arrivals(in: marked, at: Date()).map(\.id), [tea])
+        XCTAssertEqual(marked[0].onItsWay.currentStage, .outForDelivery)
         // Until its postmark lands it still counts as on its way: a list that goes out of view before then, as one
         // opening a parcel's page at launch does, catches up again.
         record.seen(now, holding: hold.unstamped)

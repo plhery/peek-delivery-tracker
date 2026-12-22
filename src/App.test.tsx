@@ -1645,6 +1645,62 @@ describe('App', () => {
     expect(window.location.search).toBe('');
   });
 
+  it.each([['archive', /archive parcel/i], ['restore', /restore/i]] as const)('closes the page of a merged parcel, opened by a notification sent before the merge, on %s', async (change, name) => {
+    const merged: ParcelWithEvents = {
+      id: 'kept-parcel',
+      trackingNumber: '993412345699999980',
+      label: 'Merged tea',
+      carrier: 'swiss-post',
+      createdAt: '2026-07-15T08:00:00Z',
+      syncStatus: 'ok',
+      mergedParcel: { id: 'former-parcel', trackingNumber: 'RR123436785FI', at: '2026-07-18T08:00:00Z', reason: 'carrier' },
+      ...change === 'restore' && { archivedAt: '2026-07-20T08:00:00Z' },
+      events: [],
+    };
+    const repo: ParcelRepo = {
+      mode: 'api',
+      list: vi.fn().mockResolvedValue([merged]),
+      add: vi.fn(),
+      rename: vi.fn(),
+      remove: vi.fn().mockResolvedValue(undefined),
+      restore: vi.fn().mockResolvedValue(merged),
+      refresh: vi.fn().mockResolvedValue([merged]),
+      refreshParcel: vi.fn().mockResolvedValue(merged),
+    };
+    window.history.replaceState({}, '', '/?parcel=former-parcel');
+    const user = userEvent.setup();
+    renderApp(repo);
+    const detail = await screen.findByRole('dialog', { name: 'Merged tea' });
+    if (change === 'archive') await user.click(within(detail).getByLabelText('Parcel actions'));
+    await user.click(within(detail).getByRole('button', { name }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Merged tea' })).not.toBeInTheDocument());
+    expect(window.location.search).toBe('');
+  });
+
+  it('lets the list be pulled to refresh when the address names a parcel that is gone', async () => {
+    const parcel: ParcelWithEvents = {
+      id: 'parcel-left', trackingNumber: '993412345699999980', label: 'Still here', carrier: 'swiss-post',
+      createdAt: '2026-07-15T08:00:00Z', syncStatus: 'ok', events: [],
+    };
+    const repo: ParcelRepo = {
+      mode: 'api',
+      list: vi.fn().mockResolvedValue([parcel]),
+      add: vi.fn(),
+      rename: vi.fn(),
+      remove: vi.fn(),
+      refresh: vi.fn().mockResolvedValue([parcel]),
+      refreshParcel: vi.fn().mockResolvedValue(parcel),
+    };
+    window.history.replaceState({}, '', '/?parcel=deleted-elsewhere');
+    renderApp(repo);
+    const card = await screen.findByText('Still here');
+    fireEvent.touchStart(card, { touches: [{ clientX: 120, clientY: 100, identifier: 1 }] });
+    fireEvent.touchMove(card, { touches: [{ clientX: 120, clientY: 165, identifier: 1 }] });
+    fireEvent.touchMove(card, { touches: [{ clientX: 120, clientY: 290, identifier: 1 }] });
+    fireEvent.touchEnd(card, { touches: [] });
+    await waitFor(() => expect(repo.refresh).toHaveBeenCalledTimes(1));
+  });
+
   it('opens parcel details as a browser history entry', async () => {
     const user = userEvent.setup();
     renderApp();

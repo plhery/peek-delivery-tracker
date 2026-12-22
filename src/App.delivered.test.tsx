@@ -142,6 +142,13 @@ describe('a parcel delivered since the list was last shown', () => {
     await waitFor(() => expect(document.querySelector('.parcel-section--past [data-parcel-id="tea"]')).toBeInTheDocument());
     expect(document.querySelector('[data-arrived]')).toBeNull();
   });
+
+  it('turns to Delivered on the list an address shows whose parcel is gone', async () => {
+    window.history.replaceState({}, '', '/?parcel=gone');
+    renderApp();
+    await waitFor(() => expect(tea(active())).toHaveAccessibleName(/^Tea — Delivered/));
+    expect(tea(active())!.closest('.parcel-card-swipe')).toHaveAttribute('data-arrived');
+  });
 });
 
 describe('a parcel delivered while the list was out of view', () => {

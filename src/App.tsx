@@ -464,7 +464,7 @@ export default function App({
   const hasCustomView = searched || filtered;
   // A parcel delivered since the list was last shown keeps its place until its card leaves for the past deliveries,
   // even one delivered while the list was out of view, but for the demo's.
-  const delivered = useDeliveredHold(parcels, tab === 'deliveries' && !loading && !openParcelId && !adding && !hasCustomView, deliveriesPage,
+  const delivered = useDeliveredHold(parcels, tab === 'deliveries' && !loading && !openParcel && !adding && !hasCustomView, deliveriesPage,
     DELIVERY_CARDS, mode === 'demo' ? undefined : ON_THE_WAY.deliveries);
   const listed = delivered.arranged;
   const visibleParcels = useMemo(
@@ -548,7 +548,7 @@ export default function App({
 
   async function handleArchive(parcel: ParcelWithEvents) {
     await changeList(() => removeParcel(parcel.id));
-    if (openParcelId === parcel.id) closeParcelDetail();
+    if (openParcel?.id === parcel.id) closeParcelDetail();
     setUndoError(null);
     setUndoing(false);
     setUndoItem({ kind: 'parcel', parcel });
@@ -556,7 +556,7 @@ export default function App({
 
   async function handleDelete(parcel: ParcelWithEvents) {
     await changeList(() => deleteParcel(parcel.id));
-    if (openParcelId === parcel.id) closeParcelDetail();
+    if (openParcel?.id === parcel.id) closeParcelDetail();
     forgetUndo(parcel.id);
     setRefreshNotice({ mark: 'success', text: t('app.deletedToast', {
       name: parcel.label || t('common.parcel'),
@@ -596,7 +596,7 @@ export default function App({
   async function handleRestore(parcel: ParcelWithEvents) {
     await changeList(() => restoreParcel(parcel.id));
     forgetUndo(parcel.id);
-    if (openParcelId === parcel.id) closeParcelDetail();
+    if (openParcel?.id === parcel.id) closeParcelDetail();
   }
 
   async function undoArchive() {
@@ -742,7 +742,7 @@ export default function App({
           </div>
         )}
 
-        <PullToRefresh hidden={tab !== 'deliveries'} enabled={!loading && !refreshing && !refreshAnimating && !adding && !openParcelId} onRefresh={() => refreshOutcome(refresh())}>
+        <PullToRefresh hidden={tab !== 'deliveries'} enabled={!loading && !refreshing && !refreshAnimating && !adding && !openParcel} onRefresh={() => refreshOutcome(refresh())}>
         {/* The reader's own list, the one place a search marks its matches and shows a note's words. */}
         <ListSearch.Provider value={searched ? query : ''}>
         <div ref={deliveriesPage} className="deliveries-page">
@@ -986,7 +986,7 @@ export default function App({
           key={apiAuth.userId}
           apiAuth={apiAuth}
           eligible={tab === 'deliveries' && parcels.length > 0 && !loading && !error
-            && !authenticationRequired && !adding && !openParcelId && !cardPage && !parcelBurst
+            && !authenticationRequired && !adding && !openParcel && !cardPage && !parcelBurst
             && !undoItem && !refreshNotice}
         />
       )}

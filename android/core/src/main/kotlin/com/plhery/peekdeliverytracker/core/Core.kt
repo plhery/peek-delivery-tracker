@@ -611,8 +611,9 @@ class Localizer(
 
     internal fun deliveryWallClock(value: String): String {
         if (use24HourTime) return value
-        val hour = value.take(2).toInt()
-        val minute = value.takeLast(2).toInt()
+        // A time the server left out is shown as it came: nothing.
+        val hour = value.take(2).toIntOrNull() ?: return value
+        val minute = value.takeLast(2).toIntOrNull() ?: return value
         if (hour == 24 && minute == 0) return clockTime(0, 0)
         return if (hour < 24 && minute < 60) clockTime(hour, minute) else value
     }

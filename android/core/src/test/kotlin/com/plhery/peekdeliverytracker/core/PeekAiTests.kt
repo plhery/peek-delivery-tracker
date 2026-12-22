@@ -466,6 +466,16 @@ class PeekAiTests {
         assertFalse(heard, heard.contains(": ") || heard.contains(". "))
     }
 
+    /** An answer without the time it went out: the card keeps its sentence, on either clock. */
+    @Test
+    fun aTimeTheServerLeftOutIsWrittenAsNothing() {
+        for (clock in listOf(ClockPreference.TwelveHour, ClockPreference.TwentyFourHour)) {
+            val copy = Localizer(AppLanguage.En, clockPreference = clock)
+            assertEquals("", copy.deliveryWallClock(""))
+            assertEquals("9h", copy.deliveryWallClock("9h"))
+        }
+    }
+
     /** Each day stands apart from the next: a list of units ran them together in Chinese and in Russian. */
     @Test
     fun setsTheDaysItSaysApartInEveryLanguage() {

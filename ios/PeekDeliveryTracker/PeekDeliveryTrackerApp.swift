@@ -308,6 +308,15 @@ struct RootView: View {
         case .add(let trackingInput): MenuBarRequests.send(.add(.paste(trackingInput))); return
         default: break
         }
+        #else
+        // On a launch, or from another tab, the deliveries may not be there yet: the widget's parcel or Add waits for
+        // them, and its list is their tab.
+        switch NativeRoute(url: url) {
+        case .parcel(let parcelID): AppDelegate.openParcel(parcelID); return
+        case .add(let trackingInput): TrackLinks.send(TrackLinkRoute(trackingInput: trackingInput, counted: false)); return
+        case .parcels: selectedTab = 0
+        default: break
+        }
         #endif
         if let link = ParcelLinkRoute(url: url) { links.open(link) }
         else if case .friend(let friendID) = NativeRoute(url: url), session.user != nil { friendsActivity.reveal(friendID) }

@@ -120,6 +120,8 @@ struct PassportView: View {
         // time appears, disappears and appears again, which would take its news away before it lands.
         .onChange(of: isSelected, initial: true) { was, selected in
             if selected { appear() } else if was { leave() }
+            // The deliveries come forward for a notification with nothing left over them.
+            if !selected { showingAccount = false }
         }
         // A stamp or a country earned while the passport is open lands there and then.
         .onChange(of: news.unseen.map(\.seen)) { if visible { takeFresh() } }

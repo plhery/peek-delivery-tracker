@@ -273,9 +273,13 @@ struct TrackLinkRoute: Equatable {
     /// What Add opens with: the number decoded and trimmed, as long as a share's text at most; empty when the link
     /// names none. A `%` that starts no escape is part of the text.
     let trackingInput: String
+    /// Whether Add counts it (`TrackLinkAdd`): the site's link, not the app's own (`peekdeliverytracker://add`), which the
+    /// site counts as it is followed.
+    let counted: Bool
 
-    init(trackingInput: String) {
+    init(trackingInput: String, counted: Bool = true) {
         self.trackingInput = trackingInput
+        self.counted = counted
     }
 
     init?(
@@ -289,7 +293,7 @@ struct TrackLinkRoute: Equatable {
         let fragment = components.percentEncodedFragment
         guard fragment != nil || components.percentEncodedQuery == nil else { return nil }
         let text = fragment.map { $0.removingPercentEncoding ?? $0 } ?? ""
-        trackingInput = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(ShareInbox.textLimit))
+        self.init(trackingInput: String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(ShareInbox.textLimit)))
     }
 }
 

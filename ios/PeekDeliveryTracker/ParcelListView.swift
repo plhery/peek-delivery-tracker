@@ -80,10 +80,12 @@ struct ParcelListView: View {
             guard shows != showsFirstOpen else { return }
             if before == now { showsFirstOpen = shows } else { withAnimation(reduceMotion ? nil : .smooth(duration: 0.55)) { showsFirstOpen = shows } }
         }
-        // Text shared into Peek, or a link to a number, opens Add on the deliveries, which come forward for it from any
-        // tab, even before they were ever shown, and take it once they appear.
-        .onAppear { if ShareInbox.isPending() || TrackLinks.isPending { selection = 0 } }
+        // Text shared into Peek, or a link to a number, opens Add on the deliveries, and a notification or the widget
+        // opens its parcel there. They come forward for it from any tab, even before they were ever shown, and take it
+        // once they appear.
+        .onAppear { if ShareInbox.isPending() || TrackLinks.isPending || AppDelegate.pendingParcelID != nil { selection = 0 } }
         .onReceive(NotificationCenter.default.publisher(for: .didOpenTrackLink)) { _ in selection = 0 }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenParcelNotification)) { _ in selection = 0 }
         .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in
             if ShareInbox.isPending() { selection = 0 }
         }
@@ -121,7 +123,7 @@ struct ParcelListView: View {
 
             Tab(localizer.text("friends.title"), systemImage: "person.2.fill", value: 2) {
                 Group {
-                    if session.isGuest { FriendsSignedOutView() } else { FriendsView() }
+                    if session.isGuest { FriendsSignedOutView(isSelected: selection == 2) } else { FriendsView(isSelected: selection == 2) }
                 }
                     .environment(\.keyboardInFront, inFront(2))
             }
@@ -2225,15 +2227,15 @@ private struct DeliveryListView: View {
         showingAdd = true
     }
 
-    /// A link to a number: Add, over the list it reveals the new parcel on, in front from any tab, filled with the
-    /// number, or empty when the link names none.
+    /// A link to a number, or the app's own link to Add: Add, over the list it reveals the new parcel on, in front from
+    /// any tab, filled with the number, or empty when the link names none.
     private func consumeTrackLink() {
         guard let link = TrackLinks.consume() else { return }
         showList()
         if let number = link.trackingInput.nonEmpty {
             let draft = SharedParcelDraft(trackingInput: number)
             sharedDraft = draft
-            trackLinkAdd.shown(draft)
+            if link.counted { trackLinkAdd.shown(draft) }
         } else {
             sharedDraft = nil
         }
@@ -2304,18 +2306,8 @@ private struct DeliveryListView: View {
 
     #if os(iOS)
     private func handleURL(_ url: URL) {
-        switch NativeRoute(url: url) {
-        case .parcel(let parcelID):
-            show(parcelID)
-        case .parcels:
-            showList()
-        case .friend, .link: break // RootView owns Friends navigation and the links' notifications.
-        case .add(let trackingInput):
-            sharedDraft = SharedParcelDraft(trackingInput: trackingInput)
-            showingAdd = true
-        case nil:
-            break
-        }
+        // RootView keeps a parcel or Add for the list (`AppDelegate.openParcel`, `TrackLinks`), and owns the rest.
+        if NativeRoute(url: url) == .parcels { showList() }
     }
     #endif
 }

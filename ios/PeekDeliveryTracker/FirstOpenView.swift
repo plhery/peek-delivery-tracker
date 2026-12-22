@@ -1160,6 +1160,8 @@ struct DeviceAccountRow: View {
 
 /// Friends compare passports between accounts: without one, the tab says what it is for.
 struct FriendsSignedOutView: View {
+    /// Whether its tab is the one chosen: leaving it closes what it opened over it.
+    var isSelected = true
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The title keeps its size until the largest text sizes, then grows with them.
@@ -1197,6 +1199,7 @@ struct FriendsSignedOutView: View {
             .toolbar { AccountToolbarItem { showingAccount = true } }
             .sheet(isPresented: $showingAccount) { AccountView().formOnPad() }
             .unlockSheet($unlock)
+            .onChange(of: isSelected) { _, selected in if !selected { showingAccount = false; unlock = nil } }
         }
     }
 }

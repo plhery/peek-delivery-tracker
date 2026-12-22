@@ -8457,6 +8457,46 @@ extension ParcelLogicTests {
     }
 }
 
+extension ParcelLogicTests {
+    /// The parcel of a notification or of the widget, asked for while Passport or Friends is in front, brings the
+    /// deliveries forward with its page, also before they were ever shown.
+    @MainActor func testAParcelAskedForFromAnotherTabBringsTheDeliveriesForward() async throws {
+        let suite = "asked-parcel-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: Localizer(),
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        await store.load()
+        let parcel = try XCTUnwrap(store.parcels.first)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        defer { _ = AppDelegate.consumePendingParcelID() }
+        for tab in [1, 2] {
+            let choice = TabChoice(tab)
+            let host = UIHostingController(rootView: ChosenTab(choice: choice)
+                .environmentObject(session)
+                .environmentObject(store)
+                .environmentObject(Localizer())
+                .environmentObject(FriendInvitationStore(defaults: defaults))
+                .environmentObject(FriendsActivityStore())
+                .environmentObject(ParcelLinkStore(defaults: defaults, configuration: demo)))
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true; window.rootViewController = nil }
+            for _ in 0..<500 where !choice.shown { try await Task.sleep(for: .milliseconds(20)) }
+            XCTAssertTrue(choice.shown)
+            XCTAssertEqual(choice.tab, tab)
+            AppDelegate.openParcel(parcel.id)
+            for _ in 0..<100 where choice.tab != 0 { try await Task.sleep(for: .milliseconds(20)) }
+            XCTAssertEqual(choice.tab, 0, "Asked for on tab \(tab), the parcel waits out of sight")
+        }
+    }
+}
+
 /// Text that the share extension saves once the app's own window has heard of a share.
 @MainActor private final class SharingText {
     var draft: SharedParcelDraft?
@@ -8470,12 +8510,14 @@ extension ParcelLogicTests {
 /// The tab in front, as the app keeps it, that a test can change.
 @MainActor private final class TabChoice: ObservableObject {
     @Published var tab: Int
+    /// Whether the app's tabs came up, which hear what is asked of them from then on.
+    var shown = false
     init(_ tab: Int) { self.tab = tab }
 }
 
 private struct ChosenTab: View {
     @ObservedObject var choice: TabChoice
-    var body: some View { ParcelListView(selection: $choice.tab) }
+    var body: some View { ParcelListView(selection: $choice.tab).onAppear { choice.shown = true } }
 }
 
 // A delivery its owner marked (`marked_delivered_at`): a delivered step made from the row, never a scan.

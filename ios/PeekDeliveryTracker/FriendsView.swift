@@ -16,6 +16,8 @@ struct FriendsView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// The intro's title keeps its size until the largest text sizes, then grows with them.
     @ScaledMetric(relativeTo: .title) private var titleSize: CGFloat = 26
+    /// Whether its tab is the one chosen: leaving it closes what it opened over it.
+    var isSelected = true
     @StateObject private var model = FriendsStore()
     @State private var showingAccount = false
     @State private var visible = false
@@ -93,6 +95,7 @@ struct FriendsView: View {
             if let seed = activity.arrivalSnapshot { model.seed(seed) }
         }
         .onDisappear { visible = false; panel = nil; openFriend = nil; noticeKey = nil; arrivingID = nil; model.clear() }
+        .onChange(of: isSelected) { _, selected in if !selected { showingAccount = false; panel = nil; unlock = nil } }
         // Signed in over the demo (`UnlockSheet`): the account's friends, not the demo's. The activity's new presentation
         // reads them.
         .onChange(of: session.user?.id) { _, _ in

@@ -251,6 +251,11 @@ describe('tracking support context', () => {
     expect(trackingSupportContext('PT1234567890', 'amazon-logistics')).toMatchObject({ detection_carrier: 'amazon-logistics', reasons: [] });
   });
 
+  it('records no direct-adapter gap for a carrier with no tracker of its own, but any other gap', () => {
+    expect(trackingSupportContext('YHC123456789012CN', 'tiptop')).toMatchObject({ detection_carrier: 'tiptop', reasons: [] });
+    expect(trackingSupportContext('ZZTEST1234', 'tiptop').reasons).toEqual(['unknown_shape']);
+  });
+
   it('records a wrong selected carrier separately from the ambiguous shape', () => {
     expect(trackingSupportContext('HL123456789RV', 'dhl')).toMatchObject({
       detection_candidates: ['chronopost'], reasons: ['ambiguous_shape', 'carrier_mismatch'],

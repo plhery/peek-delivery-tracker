@@ -18,6 +18,12 @@ import type { JsonObject } from './types';
 const DETECTED_AS: Readonly<Record<string, string>> = { 'amazon-shipping': 'amazon-logistics' };
 
 /**
+ * Carriers with no tracker of their own for an adapter to read, so none is due: the tracking box on TipTop's site
+ * posts to ChinaParcels' universal tracker (https://www.tiptop56.com), and the universal providers answer its numbers.
+ */
+const NO_TRACKER: ReadonlySet<string> = new Set(['tiptop']);
+
+/**
  * Capture a detection gap before a successful provider can hide it.
  * `answeredBy` is the carrier that tracked this number directly: the parcel's
  * own carrier, or the local carrier its origin handed the parcel to. Either
@@ -46,8 +52,8 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     reasons.push('generic_postal');
   }
   // A link-only carrier has no adapter by design: Peek reads its parcels from the shop's link (Amazon's own delivery
-  // through the order's), so none is due.
-  if (!['unknown', 'intl-post'].includes(configuredCarrier) && !directCarrier(configuredCarrier)
+  // through the order's), so none is due. Nor is one for a carrier without a tracker (`NO_TRACKER`).
+  if (!['unknown', 'intl-post'].includes(configuredCarrier) && !directCarrier(configuredCarrier) && !NO_TRACKER.has(configuredCarrier)
     && CARRIER_DEFINITIONS[configuredCarrier as CarrierId]?.tracking.mode !== 'link-only') {
     reasons.push('no_direct_adapter');
   }

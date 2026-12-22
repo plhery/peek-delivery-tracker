@@ -8592,6 +8592,8 @@ extension ParcelLogicTests {
         let previousLanguage = localizer.language
         defer { localizer.language = previousLanguage }
         localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
         let choice = TabChoice(1)
         let friend = FriendCard(id: UUID(), nickname: "Mila", stats: FriendStats(deliveredCount: 0, stamps: []))
         let host = UIHostingController(rootView: StampsTab(choice: choice, friend: friend).environmentObject(localizer))
@@ -8599,10 +8601,11 @@ extension ParcelLogicTests {
         window.rootViewController = host
         window.isHidden = false
         defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+        let stamp = { self.accessibilityElements(host.view).first { $0.accessibilityLabel?.hasPrefix(localizer.text(FriendStamp.first.titleKey)) == true } }
+        for _ in 0..<200 where stamp() == nil { try await Task.sleep(for: .milliseconds(50)) }
         // A bubble asked for before the tab has settled never opens.
         try await Task.sleep(for: .seconds(1))
-        let stamp = accessibilityElements(host.view).first { $0.accessibilityLabel?.hasPrefix(localizer.text(FriendStamp.first.titleKey)) == true }
-        XCTAssertTrue(try XCTUnwrap(stamp, "\(accessibilityLabels(host.view))").accessibilityActivate())
+        XCTAssertTrue(try XCTUnwrap(stamp(), "\(accessibilityLabels(host.view))").accessibilityActivate())
         for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertNotNil(host.presentedViewController, "The bubble is open")
         try await Task.sleep(for: .seconds(1))

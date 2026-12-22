@@ -1571,7 +1571,7 @@
           "confidence": "low"
         },
         {
-          "pattern": "^(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}FR$",
+          "pattern": "^(?!(?:EL|PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}FR$",
           "confidence": "high",
           "checksum": "s10"
         }
@@ -1621,6 +1621,11 @@
         {
           "pattern": "^(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?:JB|JF|TS)$",
           "confidence": "high"
+        },
+        {
+          "pattern": "^EL\\d{9}FR$",
+          "confidence": "high",
+          "checksum": "s10"
         },
         {
           "pattern": "^\\d{14}[0-9A-Z]$",
@@ -4494,6 +4499,11 @@
         {
           "pattern": "^FPX[A-Z]{2}\\d{10}$",
           "confidence": "low"
+        },
+        {
+          "pattern": "^616873\\d{8}$",
+          "confidence": "low",
+          "preferred": true
         }
       ],
       "trackingUrlTemplate": "https://track.4px.com/#/result/0/{trackingNumber}",
@@ -8228,6 +8238,10 @@
         },
         {
           "pattern": "^\\d{18}$",
+          "confidence": "low"
+        },
+        {
+          "pattern": "^61\\d{12}$",
           "confidence": "low"
         }
       ],
@@ -156265,6 +156279,38 @@
       ],
       "trackingSearchUrl": "https://melhorrastreio.com.br/",
       "helpUrl": "https://melhorenvio.com.br/blog/sobre-nos/melhor-rastreio/"
+    },
+    "temu-order": {
+      "displayName": "Temu order",
+      "displayNames": {
+        "en": "Temu",
+        "de": "Temu",
+        "fr": "Temu",
+        "it": "Temu",
+        "es": "Temu",
+        "pt": "Temu",
+        "pl": "Temu"
+      },
+      "color": "#fb7701",
+      "selectable": false,
+      "timezone": "UTC",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "temu-order",
+        "requirements": [
+          {
+            "field": "trackingUrl",
+            "validator": "temuShareUrl",
+            "label": "Temu tracking link",
+            "type": "url",
+            "placeholder": "https://share.temu.com/…",
+            "help": "In the Temu app, open the parcel’s tracking, tap Share and copy the link."
+          }
+        ]
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "helpUrl": "https://www.temu.com/support-center.html"
     }
   }
 }

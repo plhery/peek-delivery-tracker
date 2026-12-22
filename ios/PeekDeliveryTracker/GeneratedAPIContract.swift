@@ -5610,6 +5610,7 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let logixtrack = CarrierID(rawValue: "logixtrack")
     static let dealfy = CarrierID(rawValue: "dealfy")
     static let melhorEnvio = CarrierID(rawValue: "melhor-envio")
+    static let temuOrder = CarrierID(rawValue: "temu-order")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -11151,6 +11152,7 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .logixtrack,
         .dealfy,
         .melhorEnvio,
+        .temuOrder,
     ]
 
     init(from decoder: Decoder) throws {

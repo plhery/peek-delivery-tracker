@@ -51,6 +51,13 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerStatusText('Out for delivery, 010-0000-0000', 'out_for_delivery')).toBe('Out for delivery');
   });
 
+  it('keeps a scan its carrier gave no words for, which the apps name by its stage', () => {
+    const wordless = scan('out_for_delivery', '');
+    expect(viewerScan(wordless, values)).toBe(wordless);
+    expect(viewerScan(scan('in_transit', '', '12 Example Street, Example Town'), values)).toEqual({ ...scan('in_transit', '', null), place: null });
+    expect(redactedScans([wordless], () => 'Out for delivery', values)).toEqual([wordless]);
+  });
+
   it('replaces a delivery\'s words without the common scan they were, which a reader of another language reads instead', () => {
     const template = { id: 'delivered_mailbox', language: 'de' };
     const reworded = viewerScan({ ...scan('delivered', 'Paket wurde hinterlegt in: Briefkasten'), template });

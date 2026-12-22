@@ -158,7 +158,8 @@ export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = 
   const moved = shown !== null && shown.location !== scan.location;
   const reworded = delivered && scan.description !== VIEWER_DELIVERY_DESCRIPTION;
   const description = delivered ? VIEWER_DELIVERY_DESCRIPTION : withoutPhones(scan.description);
-  if (!description) return null;
+  // Words that were a phone number alone. A scan its carrier gave no words for (`''`, which the apps name by its stage) stays.
+  if (!description && scan.description) return null;
   if (description === scan.description && !moved) return scan;
   return {
     ...(reworded ? withoutTemplate(scan) : scan),

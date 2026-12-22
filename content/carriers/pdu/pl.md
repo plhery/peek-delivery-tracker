@@ -3,7 +3,7 @@ title: Śledzenie PDU: kody Parcel Delivery Union, statusy i pomoc
 description: Śledź przesyłkę zagraniczną PDU (Parcel Delivery Union / 友递联): formaty numerów, statusy tranzytu i ostatniej mili, odprawa celna i kontakty.
 slug: sledzenie-pdu
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 **PDU** (*Parcel Delivery Union*, prowadzona przez *Shanghai Youdilian Technology Co., Ltd.*, po chińsku *友递联科技*) to założony w 2022 roku operator inteligentnej logistyki transgranicznej z siedzibą w Szanghaju ([pduni.com](https://www.pduni.com/)). Prowadząc własne oddziały i lokalne huby operacyjne w ponad 10 krajach Ameryki Północnej, Europy, Afryki i Azji, PDU zapewnia sklepom e-commerce i producentom kompleksową odprawę celną, odbiór, zagraniczne doręczenie ostatniej mili oraz obsługę pobrań (COD). Przesyłkę sprawdzisz na angielskim portalu PDU pod adresem [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) lub wklejając numer śledzenia w pole powyżej.
@@ -68,7 +68,7 @@ Oficjalne dane kontaktowe opublikowane na [PDU Waybill Inquiry](https://www.pdun
 
 Gdy wpiszesz 12-znakowy kod `..PD` (`MX48291736PD` lub `CO73918462PD`, wymyślone), [Peek](/) pyta kolejno Colis Privé i PDU (w Chinach najpierw PDU) i wyświetla „PDU ma tę przesyłkę.”, gdy tracker PDU ją rozpozna. Jeśli Twój numer PDU ma inny format od 6 do 40 znaków, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie przesyłki i wybierz **PDU** (wyszukanie „Parcel Delivery Union” lub „友递联” też go znajduje).
 
-Peek czyta tracker PDU i wyświetla etap („Zarejestrowana”, „W transporcie”, „W doręczeniu”, „Wymaga uwagi”, „Zwrócona nadawcy”, „Dostarczona”), opis skanu bez prefiksu lokalnego przewoźnika (`Entregado`, nie `ENT,Entregado`), miejscowość oraz godzinę doręczenia. Kody stanu PDU wyznaczają etap i nie pojawiają się w żadnej aplikacji Peek. PDU podaje czas każdego skanu z przesunięciem UTC albo w czasie pekińskim, a Peek wyświetla je w czasie Twojego urządzenia. Tracker PDU nie podaje szacowanej daty doręczenia.
+Peek czyta tracker PDU i wyświetla etap („Zarejestrowana”, „W transporcie”, „W doręczeniu”, „Wymaga uwagi”, „Zwrócona nadawcy”, „Dostarczona”), każdy skan z miejscowością oraz godzinę doręczenia. Kody stanu PDU wyznaczają etap i nie pojawiają się w żadnej aplikacji Peek. PDU podaje czas każdego skanu z przesunięciem UTC albo w czasie pekińskim, a Peek wyświetla je w czasie Twojego urządzenia. Tracker PDU nie podaje szacowanej daty doręczenia.
 
 Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut; w dniu, gdy PDU pokazuje `Salida a Ruta`, co 2 minuty od godz. 6:00 czasu najnowszego skanu, dopóki tracker PDU odpowiada. W pozostałym czasie Peek sprawdza co godzinę. Po 12 godzinach wyłącznie na etapie „Zarejestrowana” lub „Przyjęta przez przewoźnika” albo po dwóch dniach bez zmian sprawdza co godzinę, a po siedmiu dniach na „Zarejestrowana” — co 6 godzin. Gdy tracker PDU nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę, co 3 godziny po spokojnym dniu i nawet co 15 minut w dniu, w którym przesyłka jest w doręczeniu, dopóki masz ją otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

@@ -3,7 +3,7 @@ title: Vinted Go tracking: statuses, lockers and who to contact
 description: Track a Vinted Go parcel (VGS or 16-digit number): locker & parcel shop pickup (7 calendar days), English statuses, 25-day missing rule and locker support.
 slug: vinted-go-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 Track a Vinted Go parcel by pasting your `VGS`, 16-digit or `UW` tracking number on [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) or in the box above. Vinted Go (Vinted's own parcel network across France, Belgium, the Netherlands, Spain, Portugal and Finland) delivers to lockers, parcel shops and neighbourhood points — holding parcels for 7 calendar days once ready — while all missing-parcel claims (after 25 business days) go through Vinted support.
@@ -89,7 +89,7 @@ As read on 18 December 2026, Vinted Go gives buyers no email address or contact 
 
 ## Tracking a Vinted Go parcel with Peek
 
-[Peek](/) reads Vinted Go's own tracking directly, with no account or postcode: each scan with its time in Vinted Go's own words, such as `Ready to collect at the locker`, the town of each sorting centre and a headline of its own ("Ready for pickup", "Delivered"). It names the locker or parcel shop the parcel waits at, then when and where you picked it up, leaving out neighbourhood points. While Vinted Go's own tracker answers, "Open the Vinted Go website" opens the parcel on `vintedgo.com`. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, weight, service name, sender name, recipient name, pickup address, opening hours, pick-up deadline or notices. A parcel heading back to the seller shows "Returned to sender".
+[Peek](/) reads Vinted Go's own tracking directly, with no account or postcode: each scan with its time, the town of each sorting centre and a headline of its own ("Ready for pickup", "Delivered"). It names the locker or parcel shop the parcel waits at, then when and where you picked it up, leaving out neighbourhood points. While Vinted Go's own tracker answers, "Open the Vinted Go website" opens the parcel on `vintedgo.com`. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, weight, service name, sender name, recipient name, pickup address, opening hours, pick-up deadline or notices. A parcel heading back to the seller shows "Returned to sender".
 
 Peek names Vinted Go straight away for a number starting `VGS` followed by 13 or 14 digits, or when you paste a `vintedgo.com` tracking link. Type a 16-digit number starting `17` or `18` that passes a Luhn check and Peek asks Vinted Go and [DHL eCommerce](carrier:dhl-ecommerce) (plus [Correos Express](carrier:correos-express) and [Canada Post](carrier:canada-post) when the digits fit their check too, and [TNT](carrier:tnt) once those and the tracking services miss it); if none knows it yet, the parcel shows "Probably Vinted Go" and "Waiting for Vinted Go’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan Peek shows "Vinted Go still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 

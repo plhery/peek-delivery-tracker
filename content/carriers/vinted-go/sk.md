@@ -3,7 +3,7 @@ title: Sledovanie Vinted Go: stavy, boxy a podpora
 description: Sledujte balík Vinted Go (VGS alebo 16 číslic): vyzdvihnutie v boxe a výdajni (7 kalendárnych dní), anglické stavy, pravidlo 25 dní a podpora pri boxe.
 slug: vinted-go-sledovanie-zasielok
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Balík Vinted Go môžete sledovať ťuknutím na tlačidlo sledovania v konverzácii vašej objednávky na Vinted alebo vložením kódu `VGS` či 16-ciferného sledovacieho čísla na [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) alebo do poľa vyššie. Vinted Go (vlastná balíková sieť Vinted vo Francúzsku, Belgicku, Holandsku, Španielsku, Portugalsku a Fínsku) doručuje do výdajných boxov, výdajných miest a susedských bodov — kde balíky po pripravení čakajú 7 kalendárnych dní — zatiaľ čo všetky reklamácie stratených balíkov (po 25 pracovných dňoch) aj vrátenie peňazí rieši podpora Vinted.
@@ -88,7 +88,7 @@ Vinted varuje, že phishing prichádza aj cez SMS; jeho francúzsky pomocník v�
 
 ## Sledovanie balíka Vinted Go cez Peek
 
-[Peek](/) číta vlastné sledovanie Vinted Go bez účtu aj bez PSČ: každý sken s jeho časom v znení Vinted Go, napríklad `Ready to collect at the locker`, mesto každého triediaceho centra a vlastný nadpis („Ready for pickup“, „Delivered“). Uvádza názov boxu alebo výdajného miesta, kde balík čaká, a potom kedy a kde ste ho vyzdvihli, nie však susedské body. Adresa, otváracie hodiny a lehota na vyzdvihnutie zostávajú na stránke Vinted Go a neexistuje predpokladaný deň doručenia. Balík na ceste späť k predajcovi ukazuje „Returned to sender“.
+[Peek](/) číta vlastné sledovanie Vinted Go bez účtu aj bez PSČ: každý sken s jeho časom, mesto každého triediaceho centra a vlastný nadpis („Ready for pickup“, „Delivered“). Uvádza názov boxu alebo výdajného miesta, kde balík čaká, a potom kedy a kde ste ho vyzdvihli, nie však susedské body. Adresa, otváracie hodiny a lehota na vyzdvihnutie zostávajú na stránke Vinted Go a neexistuje predpokladaný deň doručenia. Balík na ceste späť k predajcovi ukazuje „Returned to sender“.
 
 Peek pomenuje Vinted Go okamžite pri čísle začínajúcom na `VGS`. Ak zadáte samotné 16-ciferné číslo, opýta sa Peek Vinted Go a DHL eCommerce (pri niektorých číslach aj ďalších dopravcov), či ho poznajú, uvedie Vinted Go, keď ho pozná, a na TNT sa opýta až vtedy, keď ho nepozná žiaden z nich; pri kóde `UW` sa pýta Vinted Go. Inak stlačte „Change“ a vyberte „Vinted Go“, alebo vložte sledovací odkaz z vintedgo.com, ktorý Vinted Go označí hneď.
 

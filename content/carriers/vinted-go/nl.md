@@ -3,7 +3,7 @@ title: Vinted Go-pakket volgen: status, locker en afhaalcode
 description: Volg je Vinted Go-pakket in Nederland of België: waar je het trackingnummer vindt, wat de statussen betekenen, hoelang een locker het bewaart en wie je helpt.
 slug: vinted-go-pakket-volgen
 published: 2026-10-25
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Vinted Go is de eigen verzenddienst van Vinted. De verkoper geeft het pakket af in een pakketautomaat, pakketwinkel of buurtpunt, en jij haalt het op bij een ander punt. Vinted Go werkt in Nederland, België en vier andere Europese landen. Je volgt je pakket in de chat van je bestelling op Vinted met de knop 'Pakket volgen', op de [trackingpagina van Vinted Go](https://vintedgo.com/nl/tracking?country=nl&region=europe) of in het veld hierboven.
@@ -33,7 +33,7 @@ Niet met Vinted Go verstuurd? De gids over [Vinted-bestellingen volgen](guide:vi
 
 In de chat op Vinted zie je vooral de status van je bestelling: 'verzonden' zodra de eerste trackinggegevens binnenkomen, 'Afgeleverd' zodra je het pakket hebt opgehaald. Bij Vinted Go is een pakket dus pas afgeleverd als je het uit de locker of de winkel hebt meegenomen, niet als het daar alleen ligt.
 
-De trackingpagina van Vinted Go is er in het Nederlands, maar Peek leest de Engelse versie en toont die zinnen letterlijk. Dit zijn de meldingen, ongeveer in de volgorde waarin je ze ziet:
+De trackingpagina van Vinted Go is er in het Nederlands, maar Peek leest de Engelse versie. Dit zijn de meldingen, ongeveer in de volgorde waarin je ze ziet:
 
 | Vinted Go schrijft (Engels) | Wat het voor jou betekent |
 | --- | --- |
@@ -105,7 +105,7 @@ Zo stond het op 25 oktober 2026 op de Nederlandstalige pagina's van Vinted en Vi
 
 ## Je Vinted Go-pakket volgen met Peek
 
-[Peek](/) leest de tracking van Vinted Go rechtstreeks, zonder account of postcode. Je ziet elke scan met zijn tijd in de Engelse woorden van Vinted Go, de plaats van elk sorteercentrum en een kop van Peek zelf, zoals 'Ready for pickup' of 'Delivered'. Ligt je pakket klaar, dan noemt Peek de pakketautomaat of pakketwinkel, en na het ophalen waar en wanneer je het ophaalde; buurtpunten noemt Peek niet. Het adres, de openingstijden en de uiterste afhaaldatum zie je alleen bij Vinted Go, en een verwachte bezorgdag geeft Vinted Go niet. Gaat het pakket terug naar de verkoper, dan wordt de kop 'Returned to sender'.
+[Peek](/) leest de tracking van Vinted Go rechtstreeks, zonder account of postcode. Je ziet elke scan met zijn tijd, de plaats van elk sorteercentrum en een kop van Peek zelf, zoals 'Ready for pickup' of 'Delivered'. Ligt je pakket klaar, dan noemt Peek de pakketautomaat of pakketwinkel, en na het ophalen waar en wanneer je het ophaalde; buurtpunten noemt Peek niet. Het adres, de openingstijden en de uiterste afhaaldatum zie je alleen bij Vinted Go, en een verwachte bezorgdag geeft Vinted Go niet. Gaat het pakket terug naar de verkoper, dan wordt de kop 'Returned to sender'.
 
 Een nummer dat met VGS begint, herkent Peek meteen als Vinted Go. Bij 16 cijfers die met 17 of 18 beginnen, vraagt Peek aan Vinted Go en DHL eCommerce (bij sommige nummers ook aan andere vervoerders) of ze het nummer kennen, en kiest Vinted Go als dat het pakket kent. Kent geen van hen het nummer, dan vraagt Peek het als laatste aan TNT. Een code met UW vraagt Peek bij Vinted Go na. Noemt Peek Vinted Go niet, druk dan op 'Change' en kies Vinted Go, of plak de trackinglink van vintedgo.com: daaraan herkent Peek Vinted Go meteen.
 

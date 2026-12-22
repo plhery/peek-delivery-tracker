@@ -3,7 +3,7 @@ title: Vinted Go -paketin seuranta: koodit, automaatit ja apu
 description: Seuraa Vinted Go -pakettia Suomessa ja Euroopassa: seurantakoodit, tilojen merkitykset, 7 päivän noutoaika, noutokoodi ja miten toimit ongelmatilanteissa.
 slug: vinted-go-seuranta
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 Vinted Go on Vintedin oma toimituspalvelu, joka kuljettaa Vintedissä myytyjä paketteja pakettiautomaateista, pakettipisteistä ja naapuripisteistä toisiin noutopaikkoihin sekä tietyillä alueilla kotiovelle. Voit seurata pakettia suoraan Vintedin tilauskeskustelusta tai syöttämällä seurantakoodin [Vinted Gon seurantasivulle](https://vintedgo.com/en/tracking) tai yllä olevaan hakukenttään.
@@ -83,7 +83,7 @@ Vinted Go ei tarjoa ostajille sähköpostiosoitetta tai yhteydenottolomaketta yl
 
 [Peek](/) tunnistaa `VGS`-alkuiset koodit suoraan Vinted Go -lähetyksiksi ("Detected carrier"), samoin `vintedgo.com`-seurantalinkit. Pelkän 16-numeroisen `17`- tai `18`-alkuisen koodin (kun tarkistusnumero täsmää) kohdalla Peek kysyy ensin Vinted Golta ja DHL eCommercelta (sekä tietyissä numeroissa muilta yhtiöiltä) ja nimeää Vinted Gon, kun se tunnistaa paketin; `UW`-koodin se tarkistaa Vinted Golta. Jos oikea kuljettaja ei löydy heti, napauta "Change" tai pakettinäkymässä "Change carrier" ja valitse Vinted Go — Peek seuraa yli 5 500 kuljetusyhtiötä.
 
-Peek hakee tapahtumat suoraan Vinted Gon seurannasta ilman tiliä tai postinumeroa ja näyttää tilan ("Label created", "Received by carrier", "In transit", "Ready for pickup", "Delivered", "Returned to sender"), tapahtumatekstit Vinted Gon sanoin, lajittelukeskusten paikkakunnat sekä noutoautomaatin tai -pisteen nimen (ei kuitenkaan naapuripisteitä). Noutopaikan katuosoite, aukioloajat ja noutoajan päättymispäivä jäävät Vinted Gon omalle sivulle, eikä Vinted Go anna arvioitua toimituspäivää tai painoa. Jos Vinted Go luovuttaa paketin toiselle verkolle uudella koodilla (tai jos 16-merkkisen `UW`-koodin viimeiset 13 merkkiä vastaavat Poste Italianen koodia), Peek voi seurata pakettia myös siellä, jos se lukee kyseisen verkon seurantaa suoraan; Poste Italianen koodin se seuraa siellä heti, kun Postella on tuorein tapahtuma.
+Peek hakee tapahtumat suoraan Vinted Gon seurannasta ilman tiliä tai postinumeroa ja näyttää tilan ("Label created", "Received by carrier", "In transit", "Ready for pickup", "Delivered", "Returned to sender"), lajittelukeskusten paikkakunnat sekä noutoautomaatin tai -pisteen nimen (ei kuitenkaan naapuripisteitä). Noutopaikan katuosoite, aukioloajat ja noutoajan päättymispäivä jäävät Vinted Gon omalle sivulle, eikä Vinted Go anna arvioitua toimituspäivää tai painoa. Jos Vinted Go luovuttaa paketin toiselle verkolle uudella koodilla (tai jos 16-merkkisen `UW`-koodin viimeiset 13 merkkiä vastaavat Poste Italianen koodia), Peek voi seurata pakettia myös siellä, jos se lukee kyseisen verkon seurantaa suoraan; Poste Italianen koodin se seuraa siellä heti, kun Postella on tuorein tapahtuma.
 
 Vinted Golle merkitty paketti, jota Vinted Go ei vielä tunne, näyttää "Waiting for Vinted Go", ja Peek jatkaa tarkistamista. Jos Vinted Go ei tunne numeroa kahden päivän kuluttuakaan eikä mikään muu ole vastannut siitä, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Peek-tilillä numero tarkistetaan sen jälkeen uudelleen vain 3 ja 7 päivän kuluttua lisäämisestä eikä enää 14 päivän jälkeen, ellei pakettia päivitetä manuaalisesti tai sen linkkiä avata.
 

@@ -3,7 +3,7 @@ title: Vinted Go nyomkövetés: állapotok, automaták és segítség
 description: Vinted Go csomag követése (VGS vagy 16 számjegy): automata és csomagpont (7 naptári nap), angol állapotok, 25 napos szabály és automata-támogatás.
 slug: vinted-go-nyomkovetes
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Kövesd nyomon a Vinted Go csomagodat a Vinted-rendelés beszélgetésében található nyomkövetés gombra koppintva, vagy illeszd be a `VGS` illetve 16 számjegyű nyomkövetési számodat a [vintedgo.com/en/tracking](https://vintedgo.com/en/tracking) oldalra vagy a fenti mezőbe. A Vinted Go (a Vinted saját csomaghálózata Franciaországban, Belgiumban, Hollandiában, Spanyolországban, Portugáliában és Finnországban) automatákba, csomagpontokra és környékbeli átvevőhelyekre kézbesít — a csomagokat az átvételre kész állapottól 7 naptári napig őrzi —, miközben minden elveszett csomagra vonatkozó igényt (25 munkanap után) és visszatérítést a Vinted ügyfélszolgálata kezel.
@@ -88,7 +88,7 @@ A Vinted figyelmeztet, hogy adathalászat SMS-ben is érkezik; francia súgója 
 
 ## Vinted Go csomag követése a Peekkel
 
-A [Peek](/) a Vinted Go saját nyomkövetését olvassa, fiók és irányítószám nélkül: minden szkennelést az idejével együtt a Vinted Go saját szavaival, például `Ready to collect at the locker`, minden válogatóközpont városát és egy saját főcímet („Ready for pickup”, „Delivered”). Megnevezi az automatát vagy csomagpontot, ahol a csomag várakozik, majd azt is, mikor és hol vetted át, a környékbeli pontokat azonban nem. A cím, a nyitvatartás és az átvételi határidő a Vinted Go oldalán marad, és nincs várható kézbesítési nap. Az eladóhoz visszaforduló csomag a „Returned to sender” állapotot mutatja.
+A [Peek](/) a Vinted Go saját nyomkövetését olvassa, fiók és irányítószám nélkül: minden szkennelést az idejével együtt, minden válogatóközpont városát és egy saját főcímet („Ready for pickup”, „Delivered”). Megnevezi az automatát vagy csomagpontot, ahol a csomag várakozik, majd azt is, mikor és hol vetted át, a környékbeli pontokat azonban nem. A cím, a nyitvatartás és az átvételi határidő a Vinted Go oldalán marad, és nincs várható kézbesítési nap. Az eladóhoz visszaforduló csomag a „Returned to sender” állapotot mutatja.
 
 A Peek azonnal Vinted Go-ként azonosítja a `VGS` kezdetű számot. Ha csak a 16 számjegyű számot írod be, a Peek megkérdezi a Vinted Go-t és a DHL eCommerce-et (egyes számoknál más fuvarozókat is), hogy ismerik-e, Vinted Go-t nevez meg, ha az ismeri, és a TNT-t csak akkor kérdezi meg, ha egyikük sem ismeri; egy `UW` kódnál a Vinted Go-t kérdezi. Máskülönben nyomd meg a „Change” gombot és válaszd a „Vinted Go” lehetőséget, vagy illeszd be a vintedgo.com nyomkövetési linket, amely azonnal Vinted Go-t mutat.
 

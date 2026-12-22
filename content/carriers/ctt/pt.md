@@ -3,7 +3,7 @@ title: CTT rastreio: números, estados, levantamento e contactos
 description: Rastreio CTT: onde está o código de envio, o que quer dizer cada estado, prazos para levantar, taxas de alfândega, reclamações e contactos dos CTT.
 slug: ctt-rastreio
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Os CTT – Correios de Portugal são o correio nacional, com um serviço expresso, o CTT Expresso. Para seguir uma encomenda, escreve o código de envio no «Seguir objeto» do [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) ou na app CTT, ou cola-o na caixa no topo desta página. O código chega-te por SMS ou email dos CTT, num aviso em papel na caixa do correio, ou pelo remetente.
@@ -92,7 +92,7 @@ O [Peek](/) mostra os CTT como «CTT Portugal». Reconhece logo os códigos de e
 
 Mostra o estado, o código de estado dos CTT e as 20 leituras mais recentes num mapa, com um local aproximado (o centro ou o ponto). Não guarda o remetente (o nome do destinatário, quando os CTT o dão, aparece em «Destinatário» só a quem adicionou a encomenda, nunca numa ligação partilhada), nem mostra uma data de entrega prevista. As horas são lidas na hora de Lisboa, na dos Açores para moradas e ilhas dos Açores e na do país de destino para leituras de um correio estrangeiro, e mostradas no fuso horário do teu dispositivo.
 
-Os números de 22 e 25 algarismos (`00`, quatro algarismos, `00` e 14 algarismos, mais `001` nos de 25) vão para a CTT Express, que o Peek lista à parte, mesmo quando é o Seguir objeto que os segue. Para esses, mostra o histórico sem locais, o dia de entrega previsto, o peso, a hora de entrega e os estados em espanhol, como `El envío fue entregado correctamente`.
+Os números de 22 e 25 algarismos (`00`, quatro algarismos, `00` e 14 algarismos, mais `001` nos de 25) vão para a CTT Express, que o Peek lista à parte, mesmo quando é o Seguir objeto que os segue. Para esses, mostra o histórico sem locais, o dia de entrega previsto, o peso e a hora de entrega.
 
 Com a encomenda aberta ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, ou de 2 em 2 quando a encomenda sai para entrega (nesse dia, a partir das 6h00, hora local, e enquanto for o próprio seguimento dos CTT a responder; só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. Pode enviar-te notificações conforme escolheres: «Todos os registos», «Passos importantes» ou «Só a entrega». Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Não consegue acelerar a encomenda nem reclamar por ti.
 

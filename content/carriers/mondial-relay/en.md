@@ -3,7 +3,7 @@ title: Mondial Relay tracking: statuses in English and pickup
 description: Track a Mondial Relay parcel in English: 8-digit shipment number and postcode, French status meanings, 5-day Point Relais and locker pickup, and contacts.
 slug: mondial-relay-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-22
 ---
 
 Mondial Relay (part of the InPost group) delivers parcels to Points Relais, lockers and homes in France, Belgium, the Netherlands and Luxembourg, while Spain and Portugal operate as InPost. Track a parcel on [Mondial Relay's Belgian tracking page](https://www.mondialrelay.be/fr-be/suivi-de-colis/) with your 8-digit shipment number and delivery postcode, or paste the number in the box above; below are English translations of its French statuses, 5-day pickup deadlines and customer service contacts.
@@ -75,7 +75,7 @@ For France, see the contact page on Mondial Relay's French site. As read on mond
 
 An 8-digit number also needs the "Delivery postcode": type the number alone, then the postcode in its field. Peek compares it with the recipient's as typed, in any country's format, but a Portuguese one needs all seven digits (1234-567, hyphen optional). A wrong one reads as not found. It's sent to Mondial Relay and, when needed, to tracking services.
 
-Peek shows Mondial Relay's French wordings as written, except the common ones, which it shows in English (`Colis en préparation chez l'expéditeur` as "The sender is preparing the parcel", `En cours de livraison` as "Out for delivery", `Disponible dans votre Point Relais` as "Ready for pickup", `Retiré par le destinataire` as "Collected by the recipient" and `Colis livré au destinataire` as "Delivered"), and each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. While the parcel waits, it shows the Point Relais or locker's name and address; it shows the recipient's name under "Recipient" only if you're signed in to a Peek account (never on a shared link), and doesn't show the pickup code from Mondial Relay's tracking.
+Peek shows each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. Some scans stay in French, in Mondial Relay's own words. While the parcel waits, it shows the Point Relais or locker's name and address; it shows the recipient's name under "Recipient" only if you're signed in to a Peek account (never on a shared link), and doesn't show the pickup code from Mondial Relay's tracking.
 
 While Mondial Relay's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Mondial Relay scans the parcel out for delivery, from 6 a.m. Paris time, those 10-minute checks step up to every 5 minutes, as each one opens Mondial Relay's website in a browser, and return to the regular pace once Peek has stored no new scan for 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

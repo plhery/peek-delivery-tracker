@@ -3,7 +3,7 @@ title: CMT Express tracking: CMT codes, Shenzhen hub & contacts
 description: Track a CMT Express (诚贸通) cross-border parcel from China: 15-character CMT codes, Shenzhen hub scans, local carrier handoffs and contacts.
 slug: cmt-express-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 CMT Express (*Shenzhen Chengmaotong Supply Chain Co., Ltd.*, Chinese *深圳诚贸通供应链有限公司*) is a Shenzhen-based international logistics and supply-chain forwarder handling air, ocean and land freight forwarding, international express, Guangzhou small-parcel lines, customs brokerage and fulfilment to destinations worldwide, with express products through DHL, UPS, FedEx, TNT and USPS. You can look up a shipment on [CMT Express's English tracking portal](https://tms.cmtexpress.com.cn/en/trackIndex.htm) or [cmtexpress.com.cn/en/](https://www.cmtexpress.com.cn/en/), or paste your code into the box above.
@@ -60,7 +60,7 @@ As read on 18 December 2026, CMT Express publishes these details on [cmtexpress.
 
 If you ever need to choose CMT Express manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `诚贸通` or `CMT` finds it too). Peek can track 6 to 40 letters and digits at CMT Express; for any other number it says "CMT Express doesn’t issue numbers like this one". Filed under CMT Express before its first scan, a parcel shows "Waiting for CMT Express"; if CMT Express still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
-Peek reads CMT Express's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the platform's own English wording (`The electronic cargo information has been received` for `货物电子信息已经收到`), the place without warehouse shorthand like `SZ.`, and the destination country. While CMT Express's own tracker answers, "Open the CMT Express website" opens the parcel on CMT Express's tracker.
+Peek reads CMT Express's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the place without warehouse shorthand like `SZ.`, and the destination country. While CMT Express's own tracker answers, "Open the CMT Express website" opens the parcel on CMT Express's tracker.
 
 When CMT files the parcel under another number than the one you entered, Peek shows it under "CMT Express tracks this as". CMT gives scan times without a zone: Peek dates them on Beijing time (`Asia/Shanghai`) and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. When CMT gives the delivery carrier's number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek shows no expected delivery date, weight or proof of delivery, and leaves out customer references, names, addresses, postcodes and payment details.
 

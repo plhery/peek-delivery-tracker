@@ -3,7 +3,7 @@ title: Tracciamento PDU: codici Parcel Delivery Union e aiuto
 description: Traccia un pacco internazionale PDU (Parcel Delivery Union / 友递联): formati codice, stati di transito e consegna, dogana e contatti a Shanghai.
 slug: tracciamento-pdu
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 **PDU** (*Parcel Delivery Union*, gestito da *Shanghai Youdilian Technology Co., Ltd.*, in cinese *友递联科技*) è un operatore di logistica intelligente transfrontaliera con sede a Shanghai fondato nel 2022 ([pduni.com](https://www.pduni.com/)). Con filiali dirette e hub operativi locali in oltre 10 paesi tra Nord America, Europa, Africa e Asia, PDU offre a commercianti e-commerce e produttori sdoganamento end-to-end, ritiro, consegna finale all’estero e incasso in contrassegno (COD). Puoi controllare una spedizione sul portale inglese PDU su [pduni.com/MV/en/customer-services/waybill-inquiry](https://www.pduni.com/MV/en/customer-services/waybill-inquiry) o incollare il numero di tracciamento nel riquadro qui sopra.
@@ -68,7 +68,7 @@ Recapiti ufficiali pubblicati su [PDU Waybill Inquiry](https://www.pduni.com/MV/
 
 Quando inserisci un codice `..PD` da 12 caratteri (`MX48291736PD` o `CO73918462PD`, inventati), [Peek](/) interroga a turno Colis Privé e PDU (prima PDU in Cina) e mostra «PDU ha questo pacco.» non appena il tracker PDU lo riconosce. Se il tuo codice PDU usa un altro formato da 6 a 40 caratteri, tocca «Cambia» in fase di aggiunta oppure «Cambia corriere» nella schermata del pacco e seleziona **PDU** (anche cercare «Parcel Delivery Union» o «友递联» lo trova).
 
-Peek legge il tracker PDU e mostra la fase («Etichetta creata», «In transito», «In consegna», «Da controllare», «Restituito al mittente», «Consegnato»), il testo della scansione privo del codice del corriere locale davanti (`Entregado`, non `ENT,Entregado`), la località e l’ora di consegna. I codici stato PDU impostano la fase e restano esclusi da tutte le app Peek. PDU indica ogni orario di scansione con il suo scarto da UTC, altrimenti con l’ora di Pechino, e Peek li mostra con l’ora del tuo dispositivo. Il tracker PDU non fornisce una data di consegna stimata.
+Peek legge il tracker PDU e mostra la fase («Etichetta creata», «In transito», «In consegna», «Da controllare», «Restituito al mittente», «Consegnato»), ogni scansione con la località e l’ora di consegna. I codici stato PDU impostano la fase e restano esclusi da tutte le app Peek. PDU indica ogni orario di scansione con il suo scarto da UTC, altrimenti con l’ora di Pechino, e Peek li mostra con l’ora del tuo dispositivo. Il tracker PDU non fornisce una data di consegna stimata.
 
 Mentre tieni il pacco aperto in Peek, o il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti; nel giorno in cui PDU mostra `Salida a Ruta`, ogni 2 minuti dalle 6:00 sull’orologio dell’ultima scansione finché il tracciamento PDU risponde. Altrimenti Peek controlla ogni ora. Dopo 12 ore con solo «Etichetta creata» o «Preso in carico», o dopo due giorni senza novità, controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando il tracciamento PDU non risponde e Peek segue il pacco solo tramite servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo una giornata ferma e fino a ogni 15 minuti nel giorno in cui il pacco è in consegna, mentre hai il pacco aperto o le notifiche attive. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

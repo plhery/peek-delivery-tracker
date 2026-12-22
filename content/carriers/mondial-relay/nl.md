@@ -3,7 +3,7 @@ title: Mondial Relay-pakket volgen: Afhaalpunt, status, klachten
 description: Volg uw Mondial Relay-pakket in Nederland of België: wat de statussen betekenen, hoelang het Afhaalpunt het bewaart, wie klaagt en hoe u Mondial Relay bereikt.
 slug: mondial-relay-pakket-volgen
 published: 2026-10-25
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 Mondial Relay is een Franse pakketdienst die pakketten aflevert in Afhaalpunten (winkels in uw buurt), in Pakketautomaten en soms aan huis. U volgt uw pakket op [mondialrelay.nl](https://www.mondialrelay.nl/mijn-mondial-relay-pakket-volgen/) of, in België, op [mondialrelay.be](https://www.mondialrelay.be/nl-be/mijn-mondial-relay-pakje-opvolgen/) met het pakketnummer en de postcode van het afleveradres, of u plakt het nummer in het veld hierboven. Ligt uw pakket klaar, dan krijgt u een e-mail of sms van Mondial Relay.
@@ -26,7 +26,7 @@ Ook andere vervoerders gebruiken nummers van 8, 10, 12 of 14 cijfers. Noemt de w
 
 ## Wat de statussen betekenen
 
-De trackingpagina van Mondial Relay is in het Nederlands, maar Peek leest de Franse versie en toont die zinnen letterlijk, behalve de gangbaarste, die Peek in het Engels toont: `Colis en préparation chez l'expéditeur` als "The sender is preparing the parcel", `En cours de livraison` als "Out for delivery", `Disponible dans votre Point Relais` als "Ready for pickup", `Retiré par le destinataire` als "Collected by the recipient" en `Colis livré au destinataire` als "Delivered". Dit ziet u het vaakst, ongeveer in deze volgorde:
+De trackingpagina van Mondial Relay is in het Nederlands, maar Peek leest de Franse versie. Dit ziet u het vaakst, ongeveer in deze volgorde:
 
 | Mondial Relay schrijft (Frans) | Wat het voor u betekent |
 | --- | --- |

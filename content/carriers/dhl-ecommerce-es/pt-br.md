@@ -3,7 +3,7 @@ title: Rastreamento DHL eCommerce Ibéria: status e ServicePoints
 description: Rastreie encomendas DHL eCommerce na Espanha ou Portugal: significado dos status, entregas não realizadas, ServicePoints, CTT Express e danos ou extravios.
 slug: dhl-ecommerce-iberia-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 A DHL eCommerce Ibéria (DHL eCommerce Iberia, anteriormente DHL Parcel Iberia — nome que ainda aparece em alguns locais) é a rede de encomendas da DHL na Espanha e em Portugal. Cole o código na caixa acima para rastrear; na página da encomenda, "Abrir o site de DHL eCommerce Iberia" leva ao mesmo envio no próprio rastreador da DHL. O código vem da loja remetente.
@@ -24,7 +24,7 @@ Se o e-mail da loja indicar [Mondial Relay](carrier:mondial-relay) ou [GLS Spain
 
 ## Status de rastreamento da DHL eCommerce explicados
 
-O Peek solicita à DHL os textos em inglês, embora algumas movimentações ainda venham em espanhol, como `Llegada a`, `Tránsito en`, `Salida de` e `Entregado`. Os principais, na ordem em que a encomenda os recebe:
+O Peek solicita à DHL os textos em inglês, embora algumas movimentações ainda venham em espanhol. Os principais, na ordem em que a encomenda os recebe:
 
 | A DHL diz | O que significa para você |
 | --- | --- |
@@ -73,7 +73,7 @@ Para duas letras, 7 dígitos e `0` (exceto códigos `AD…` e `QR…`, que o Pee
 
 Links de envio da página da DHL eCommerce Iberia em espanhol, português ou inglês (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` ou `ModifyMyShipment`) também podem ser colados e apontam direto para DHL eCommerce Iberia independentemente do formato (qualquer código postal no link é descartado, pois não é necessário).
 
-As movimentações da DHL não trazem fuso horário: o Peek interpreta pelo relógio do local e lista o histórico próprio da DHL. Quando a resposta da DHL traz um código da CTT Express, o Peek também consulta a [CTT Express](carrier:ctt-express) e passa a acompanhá-la assim que surgir movimentação tão recente quanto a última da DHL. Os status preservam o inglês da DHL, exceto `Delivered` e `Out for delivery`, que aparecem com o texto do próprio Peek. O Peek pode avisar quando o status muda. Não há data prevista nem horário exato de entrega exibidos para a DHL eCommerce Iberia.
+As movimentações da DHL não trazem fuso horário: o Peek interpreta pelo relógio do local e lista o histórico próprio da DHL. Quando a resposta da DHL traz um código da CTT Express, o Peek também consulta a [CTT Express](carrier:ctt-express) e passa a acompanhá-la assim que surgir movimentação tão recente quanto a última da DHL. O Peek pode avisar quando o status muda. Não há data prevista nem horário exato de entrega exibidos para a DHL eCommerce Iberia.
 
 ## Perguntas sobre o rastreamento da DHL eCommerce
 

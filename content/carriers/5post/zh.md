@@ -3,7 +3,7 @@ title: 5Post 俄罗斯包裹追踪：单号、Pyaterochka 自提与状态
 description: 追踪俄罗斯 5Post（FivePost / X5）包裹：Avito P 单号与订单号格式、俄语状态代码含义、自提柜与超市收银台取件及客服。
 slug: 5post-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 5Post（*5Пост* / *FivePost*，由 X5 集团运营）是俄罗斯电商包裹、个人寄递与履约网络，依托 **51** 座分拣中心，将网购订单与 Avito Delivery 包裹派送至遍布俄罗斯 **4,950** 个城镇的 **25,700** 多个自提柜（*постаматы*）及 **Pyaterochka**（«Пятёрочка»）与 **Perekrestok**（«Перекрёсток»）超市收银台自提点（[fivepost.ru](https://fivepost.ru/)）。5Post 与超过 1,000 家线上零售商及平台合作——包括 Avito Delivery 和跨境 AliExpress 订单——同时运营门到门快递与零担/整车货运。
@@ -56,7 +56,7 @@ updated: 2026-11-26
 
 将你的 `P` 开头单号、商家订单号或 `fivepost.ru/tracking?id=...` 链接粘贴至 [Peek](/)。对于 `P` 单号，Peek 会询问 Colis Privé 与 5Post（在俄罗斯优先 5Post），确认后显示“5Post 有这个包裹的记录。”对于 14 位订单号 Peek 从不认定 5Post：请在添加时点击“更换”，或在包裹页点击“更换快递公司”并选择 5Post。粘贴 5Post 链接则会直接归入 5Post。
 
-Peek 通过开源的 [universal-parcel-scraper 5Post 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/5post)读取 5Post 访客追踪，并在网络出错后重试。页面会显示每条扫描的俄语原文、仓库扫描注明的分拣中心或枢纽（`РЦ ...`、`ХАБ ...`）、到达自提点或自提柜后的取件点名称与地址，以及你的取件时间。5Post 每条扫描均附带 UTC 时区偏移，Peek 会按你设备的本地时钟展示。保管截止日期、付款详情、门店营业时间、发件人姓名与包裹件数只在 5Post 的网站和应用上提供。
+Peek 通过开源的 [universal-parcel-scraper 5Post 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/5post)读取 5Post 访客追踪，并在网络出错后重试。页面会显示每条扫描、仓库扫描注明的分拣中心或枢纽（`РЦ ...`、`ХАБ ...`）、到达自提点或自提柜后的取件点名称与地址，以及你的取件时间。部分扫描记录会保留 5Post 的俄语原文。5Post 每条扫描均附带 UTC 时区偏移，Peek 会按你设备的本地时钟展示。保管截止日期、付款详情、门店营业时间、发件人姓名与包裹件数只在 5Post 的网站和应用上提供。
 
 Peek 会准确映射 5Post 的状态代码，确保 `DELIVERED` 不会误触发送货上门的“已签收”通知：**已生成面单**（`INFORMATION_RECEIVED`）、**已揽收**（`PROCESS_WITHDRAWN`）、**运输中**（仓库处理、发出、空运段与清关后转运）、**清关中**（报关资料要求、清关中与待缴税）、**派送中**（`RECEIVED_BY_COURIER`）、**派送未成功**（`RETURNING_BY_COURIER`）、**待取件**（`DELIVERED` — `Доставлен в пункт выдачи`）、**已签收**（`DONE` — `Получен`）、**已退回寄件人**（`RETURNED_TO_...` 及除 `UNCLAIMED_READY_FOR_REPICKUP` 外的 `UNCLAIMED_...` 代码，后者保持运输中）以及**需要留意**（`LOST`、`CANCELLED`、`CUSTOMS_CLEARANCE_REJECTED` 与登记错误）。
 

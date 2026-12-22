@@ -3,7 +3,7 @@ title: DHL eCommerce Iberia Sendungsverfolgung: Status & Paketshops
 description: DHL eCommerce Iberia (Spanien & Portugal) verfolgen: Nummernformate, Statusbedeutungen, ServicePoints, Übergabe an CTT Express und Hilfe bei Lieferproblemen.
 slug: dhl-ecommerce-iberia-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 DHL eCommerce Iberia (früher DHL Parcel Iberia) ist das Paketnetz von DHL für Spanien und Portugal ; im Rahmen des Gemeinschaftsunternehmens mit CTT übernimmt [CTT Express](carrier:ctt-express) in Spanien Zustellungen an Verbraucher. Füge deine Sendungsnummer oder deinen DHL-Tracking-Link oben ein, um alle Status, ServicePoint-Abholungen und Übergaben direkt zu verfolgen.
@@ -24,7 +24,7 @@ Nennt die Versandmail des Shops bei einer 10-stelligen Nummer [Mondial Relay](ca
 
 ## Bedeutung der DHL-eCommerce-Sendungsstatus
 
-Peek ruft bei DHL die englischen Texte ab, doch einzelne Scans kommen weiterhin auf Spanisch, etwa `Llegada a`, `Tránsito en`, `Salida de` und `Entregado`. Die üblichen Status in typischer Reihenfolge:
+Peek ruft bei DHL die englischen Texte ab, doch einzelne Scans kommen weiterhin auf Spanisch. Die üblichen Status in typischer Reihenfolge:
 
 | DHL meldet | Bedeutung für dich |
 | --- | --- |

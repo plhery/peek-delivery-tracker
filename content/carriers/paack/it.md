@@ -3,7 +3,7 @@ title: Paack tracking: tracciare pacco, codice postale e stati
 description: Traccia un pacco Paack in Italia: numero d'ordine e codice postale, significato degli stati, fasce orarie, PaackGo Point, assistenza via chat e Colis Privé.
 slug: paack-tracking
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 Paack consegna gli ordini dei negozi online nell'ultimo miglio, a domicilio o in un punto di ritiro PaackGo Point, in oltre 50 città tra Italia, Spagna, Francia e Portogallo (oltre ai pacchi britannici di [Evri](carrier:evri) International). Sulla [pagina di tracciamento Paack](https://paack.co/shipments/tracking?lng=it) inserisci **numero d'ordine** e **codice postale** di consegna, oppure incolla il numero qui sopra, scegli Paack e aggiungi il CAP. Paack controlla i due dati in coppia: se uno è errato, non mostra nulla.
@@ -27,7 +27,7 @@ Se il negozio indica Paack come corriere, il codice va cercato su Paack qualunqu
 
 ## Stati del tracking Paack: cosa significano
 
-Paack riassume il percorso in quattro tappe (dati ricevuti, centro di distribuzione Paack, in consegna, consegnato) e nella cronologia aggiunge i passaggi intermedi. Peek li mostra in italiano, lasciando in inglese tre righe tecniche:
+Paack riassume il percorso in quattro tappe (dati ricevuti, centro di distribuzione Paack, in consegna, consegnato) e nella cronologia aggiunge i passaggi intermedi. Peek li mostra con parole sue:
 
 | Stato su Peek | Cosa significa per te |
 | --- | --- |
@@ -36,7 +36,7 @@ Paack riassume il percorso in quattro tappe (dati ricevuti, centro di distribuzi
 | `In transito` | Il pacco è nella rete Paack, non ancora uscito in consegna. |
 | `Courier assigned` | Corriere assegnato alla consegna; ricompare prima di ogni nuovo tentativo. |
 | `In consegna` | Sul mezzo del corriere per la consegna nella fascia oraria indicata. |
-| `Delivery attempt failed`, `Problema di consegna` | Non consegnato: destinatario assente, oppure PaackGo Point chiuso, pieno o che ha rifiutato il collo. |
+| `Tentativo di consegna non riuscito`, `Problema di consegna` | Non consegnato: destinatario assente, oppure PaackGo Point chiuso, pieno o che ha rifiutato il collo. |
 | `New delivery attempt scheduled` | Nuovo tentativo fissato nella nuova fascia mostrata. Se registrato nello stesso istante del tentativo fallito, fa parte di quel passaggio e Peek non lo ripete. |
 | `Pronto per il ritiro` | Ti aspetta al PaackGo Point; la pagina di Paack indica l'ultimo giorno utile. |
 | `Consegnato` | Consegnato a domicilio o ritirato al PaackGo Point. |
@@ -74,7 +74,7 @@ Dal centro assistenza italiano Paack (novembre 2026):
 
 Inserisci quindi «Codice postale di consegna» (facoltativo solo per i numeri `PK`; un CAP presente nel link non viene usato). I CAP già usati compaiono sotto il campo («Usa …»), anche in «Cambia corriere». Il CAP va a Paack e, se serve, ai servizi di tracciamento; se numero e CAP non combaciano, l'ordine appare sconosciuto. Peek mette il codice in maiuscolo togliendo spazi, punti e trattini: se non esce nulla, prova anche il codice invariato sul sito Paack.
 
-Vedi stato, cronologia e finestra prevista nell'ora locale di consegna (o primo e ultimo giorno su finestre di più giorni; ora delle Canarie per i CAP spagnoli `35` e `38`), mentre gli eventi sono nel tuo fuso («Orari nel tuo fuso orario: …» su peektracker.com, su iPhone e su Android). Al PaackGo Point Peek mostra «Pronto per il ritiro» con nome e indirizzo (predisposto dal codice Paack, non ancora visto dal vivo), mai codice di ritiro, QR o scadenza; il ritiro appare come «Consegnato». Paack non fornisce luoghi di scansione né corrieri successivi. Per un `PK` senza CAP la cronologia viene da Evri International (in inglese, con luoghi e peso, senza fascia oraria); con il CAP Peek interroga prima la pagina Paack per orari esatti e fascia, passando a Evri se Paack non trova la coppia. Il nome del negozio è omesso e il tuo indirizzo non viene mostrato; il tuo nome compare sotto «Destinatario» nella pagina del tuo pacco, mai su un link condiviso. A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, o fino a ogni 2 minuti il giorno di consegna dalle 6:00 locali o mezz'ora prima della fascia finché risponde Paack o Evri (solo via servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Può inviarti avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Controlla ogni ora dopo due giorni senza novità o 12 ore su «Etichetta creata» o «Preso in carico», e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
+Vedi stato, cronologia e finestra prevista nell'ora locale di consegna (o primo e ultimo giorno su finestre di più giorni; ora delle Canarie per i CAP spagnoli `35` e `38`), mentre gli eventi sono nel tuo fuso («Orari nel tuo fuso orario: …» su peektracker.com, su iPhone e su Android). Al PaackGo Point Peek mostra «Pronto per il ritiro» con nome e indirizzo (predisposto dal codice Paack, non ancora visto dal vivo), mai codice di ritiro, QR o scadenza; il ritiro appare come «Consegnato». Paack non fornisce luoghi di scansione né corrieri successivi. Per un `PK` senza CAP la cronologia viene da Evri International (con luoghi e peso, senza fascia oraria); con il CAP Peek interroga prima la pagina Paack per orari esatti e fascia, passando a Evri se Paack non trova la coppia. Il nome del negozio è omesso e il tuo indirizzo non viene mostrato; il tuo nome compare sotto «Destinatario» nella pagina del tuo pacco, mai su un link condiviso. A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, o fino a ogni 2 minuti il giorno di consegna dalle 6:00 locali o mezz'ora prima della fascia finché risponde Paack o Evri (solo via servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Può inviarti avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Controlla ogni ora dopo due giorni senza novità o 12 ore su «Etichetta creata» o «Preso in carico», e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 
 ## Domande frequenti sul tracking Paack
 
@@ -88,7 +88,7 @@ Paack mostra l'ordine solo a chi inserisce sia il numero d'ordine (o etichetta) 
 
 ### Cosa succede se Paack riprogramma la consegna?
 
-Riprova il giorno seguente o al primo giorno lavorativo utile. Peek mostra `Delivery attempt failed` e la nuova fascia; una riprogrammazione registrata nello stesso istante non viene duplicata, mentre una successiva appare come `New delivery attempt scheduled` (`Problema di consegna` se il PaackGo Point era chiuso, pieno o ha rifiutato il collo).
+Riprova il giorno seguente o al primo giorno lavorativo utile. Peek mostra `Tentativo di consegna non riuscito` e la nuova fascia; una riprogrammazione registrata nello stesso istante non viene duplicata, mentre una successiva appare come `New delivery attempt scheduled` (`Problema di consegna` se il PaackGo Point era chiuso, pieno o ha rifiutato il collo).
 
 ### Quanto tempo impiega Paack per consegnare?
 

@@ -3,7 +3,7 @@ title: CTT tracking: numbers, statuses and pickup in Portugal
 description: Track a CTT Portugal parcel (Seguir objeto): PT tracking numbers, status meanings, Locky & Loja CTT pickup deadlines, EU customs fees and CTT contact number.
 slug: ctt-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 CTT (CTT – Correios de Portugal) is Portugal's national postal service, alongside its express division CTT Expresso (separate from Spanish-run [CTT Express](carrier:ctt-express)). Track a postal or express parcel on [ctt.pt's Seguir objeto](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (available in English), in the CTT app, or by pasting the number in the box above. The tracking code arrives by CTT SMS or email, on a paper notice, or from the sender.
@@ -95,7 +95,7 @@ Filed under CTT Portugal before its first scan, a parcel shows "Waiting for CTT 
 
 Peek shows the status and scan history with a rough place (depot or point) on a map. While CTT Portugal's own tracker answers, "Open the CTT Portugal website" opens the parcel on ctt.pt. It drops the sender (the recipient's name, when CTT gives it, shows under "Recipient" only in the Peek account that added the parcel, never on a shared link), and Peek shows no expected delivery date. Times are read on Lisbon time, or Azores time for the islands, and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-[CTT Express](carrier:ctt-express) is listed separately in Peek: 25-digit codes of `00`, four digits, `00`, 14 digits and `001` (`0048290048291736051428001`, invented) are named CTT Express straight away, while some 22-digit codes of the same shape without `001` are named CTT Express straight away and the others (`0048290048291736051428`, invented) are asked of [TIPSA](carrier:tipsa), [Austrian Post](carrier:austrian-post) and CTT Express together (when TIPSA is among several that know it, Peek names TIPSA). Under CTT Express, Peek shows history without places, the expected delivery day, weight, delivery time and Spanish wordings such as `El envío fue entregado correctamente`.
+[CTT Express](carrier:ctt-express) is listed separately in Peek: 25-digit codes of `00`, four digits, `00`, 14 digits and `001` (`0048290048291736051428001`, invented) are named CTT Express straight away, while some 22-digit codes of the same shape without `001` are named CTT Express straight away and the others (`0048290048291736051428`, invented) are asked of [TIPSA](carrier:tipsa), [Austrian Post](carrier:austrian-post) and CTT Express together (when TIPSA is among several that know it, Peek names TIPSA). Under CTT Express, Peek shows history without places, the expected delivery day, weight and delivery time.
 
 While CTT Portugal's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day CTT scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

@@ -152,6 +152,9 @@ class ShopLaterReadTest {
             run(source, { read -> page(read, ::answer).also { page = it } }, { now })
             val tracks = page.loads.mapNotNull { Uri.parse(it).getQueryParameter("shipmentId")?.drop(1)?.toInt() }
             val sent = source.shopImportFake.readings.mapNotNull { (id) -> orders.firstOrNull { it.parcel == id }?.n }
+            // A package the read added is in Peek from then on.
+            val added = ShopImports(defaults).of(account, "amazon.fr")
+            orders = orders.map { if (it.parcel == null) it.copy(parcel = added[key(it.n)]?.parcelId) else it }
             val counted = source.actions.indices.filter { source.actions[it] == "shop-import-read-time" }.map { "${source.spots[it]} ${source.reasons[it]}" }
             return Read(page.loads.size - tracks.size, tracks, sent.sorted(), counted.singleOrNull())
         }
@@ -211,13 +214,13 @@ class ShopLaterReadTest {
         val second = shop.read()
         assertEquals(3 to listOf(29, 30, 1, 2, 3, 4, 5, 6, 7, 101), second.lists to second.tracks)
         assertEquals(listOf(1, 2, 3, 4, 5, 6, 7, 29, 30), second.sent)
-        // The rest at the next read, then nothing, and three hours on those read first again.
+        // The rest at the next read, then nothing, and three hours on those read first again, the new one now in Peek too.
         shop.now += Duration.ofMinutes(10)
         shop.read().let { assertEquals(1 to listOf(8, 9, 10), it.lists to it.tracks) }
         shop.now += Duration.ofMinutes(10)
         assertEquals(emptyList<Int>(), shop.read().tracks)
         shop.now += SHOP_PAGE_AGAIN - Duration.ofMinutes(20)
-        assertEquals(listOf(1, 2, 3, 4, 5, 6, 7, 29, 30), shop.read().tracks)
+        assertEquals(listOf(101, 1, 2, 3, 4, 5, 6, 7, 29, 30), shop.read().tracks)
     }
 
     /**

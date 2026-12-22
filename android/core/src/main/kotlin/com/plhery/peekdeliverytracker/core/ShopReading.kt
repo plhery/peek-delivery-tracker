@@ -345,7 +345,8 @@ data class ShopTrackPlan(
  *   what the page said, which one just added, or a send that failed, still owes it.
  * - Then the packages not in Peek, newest first, those the orders page says were delivered last: [MOST_NEW_PAGES] pages
  *   stay for those still to come. One the last read listed without trying its page isn't opened once delivered, unless
- *   an order in Peek waits for its number.
+ *   an order in Peek waits for its number, or its parcel was deleted from Peek since ([gone], by key), which the list
+ *   offers again.
  * - One whose page told nothing waits [SHOP_PAGE_AGAIN] while the orders page says the same, and isn't opened again once
  *   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read, after
  *   the others; one delivered, [SHOP_PAGE_AGAIN] later.
@@ -358,6 +359,7 @@ fun trackPlan(
     phone: Set<UUID> = emptySet(),
     parcels: List<Parcel> = emptyList(),
     waiting: List<ParcelOrder> = emptyList(),
+    gone: Set<String> = emptySet(),
     now: Instant,
 ): ShopTrackPlan {
     val inPeek = parcels.associateBy { it.id }
@@ -424,7 +426,7 @@ fun trackPlan(
             id != null -> if (id in phone) skip(box)
             done(box) || waits(box) -> skipped++
             box.trackingStage != TrackingStage.Delivered || numbers(box) -> new += box
-            box.key in before && last?.pages?.get(box.key)?.at == null && last?.readings?.get(box.key) == null -> skipped++
+            box.key in before && box.key !in gone && last?.pages?.get(box.key)?.at == null && last?.readings?.get(box.key) == null -> skipped++
             else -> delivered += box
         }
     }
@@ -709,6 +711,8 @@ data class ShopPick(
      * Peek's server follows it.
      */
     val share: String? = null,
+    /** Deleted from Peek after it was added ([ShopLinesLeft.gone]), or of an order that was: only the reader adds it again. */
+    val deleted: Boolean = false,
 ) {
     enum class Kind {
         /** On its way: ticked. */
@@ -731,7 +735,7 @@ data class ShopPick(
     val pickable: Boolean get() = kind == Kind.OnTheWay || kind == Kind.Delivered || kind == Kind.NotShipped
 
     /** Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it ([shopAutomatic]). */
-    val ticked: Boolean get() = kind == Kind.OnTheWay || kind == Kind.NotShipped
+    val ticked: Boolean get() = !deleted && (kind == Kind.OnTheWay || kind == Kind.NotShipped)
 }
 
 /** An order of the pick list: its day, items and its packages' lines. */
@@ -764,6 +768,11 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * wasn't read is in Peek; another whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is
  * left for the next read, and so is an order left with none. A package the shop gave a share link for ([shares], by
  * key) is on its way, with or without a number.
+ *
+ * A line deleted from Peek ([gone], by key, which [added] is without) can be picked again but isn't ticked
+ * ([ShopPick.deleted]), and nor is a line not in Peek of an order one of whose parcels was deleted, whatever its key: the
+ * shop may give the package another as it ships. An order deleted before it had a number counts so too, until one of its
+ * packages is in Peek.
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
@@ -772,6 +781,7 @@ fun shopPickList(
     shop: String,
     added: Map<String, ShopImport> = emptyMap(),
     shares: Map<String, String> = emptyMap(),
+    gone: Map<String, ShopImport> = emptyMap(),
 ): ShopPickList {
     val made = orders.map { order ->
         val packages = order.packages.orEmpty()
@@ -815,7 +825,10 @@ fun shopPickList(
                 )
             }
         }
-        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), picks, order.orderStage)
+        val deleted = if (order.order.isNullOrEmpty()) emptyMap() else gone.filterKeys { it.startsWith(orderKey) }
+        val whole = deleted.values.any { it.parcel != null } || deleted.isNotEmpty() && picks.none { it.kind == ShopPick.Kind.InPeek }
+        val marked = picks.map { if (it.pickable && (whole || it.key in gone)) it.copy(deleted = true) else it }
+        ShopPickOrder(order.order, order.placed?.let(::day), order.items.orEmpty(), marked, order.orderStage)
     }.filter { it.picks.isNotEmpty() }
     return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
 }

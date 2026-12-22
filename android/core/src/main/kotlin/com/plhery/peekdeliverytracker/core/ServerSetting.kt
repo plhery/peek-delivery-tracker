@@ -114,7 +114,8 @@ object ServerSetting {
 
     /**
      * The app's configuration on the chosen server. Another server signs in with its own Supabase and the methods its
-     * page offers, never with Apple, which Android doesn't offer; its links are its own alone.
+     * page offers, never with Apple: deleting an account revokes Apple's tokens with the key of the app's own team. Its
+     * links are its own alone.
      */
     fun configuration(builtIn: AppConfiguration, choice: ServerChoice?): AppConfiguration {
         if (choice == null || isBuiltIn(choice.origin, builtIn)) return builtIn

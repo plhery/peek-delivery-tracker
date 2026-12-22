@@ -652,6 +652,7 @@ class SessionIsolationTests {
         store.load()
         val ids = store.parcels.map { it.id }
         assertEquals(now, store.listReadAt)
+        assertTrue(store.listIsWhole)
 
         // /maintenance.json too: before the edge is in front, nothing says whether the maintenance was announced.
         transport.respond("error code: 1033", status = 530)
@@ -662,6 +663,8 @@ class SessionIsolationTests {
         assertNull(relaunched.errorMessage)
         assertFalse(relaunched.authenticationRequired)
         assertEquals(now, relaunched.listReadAt)
+        // A saved list isn't all there is: a parcel missing from it wasn't deleted.
+        assertFalse(relaunched.listIsWhole)
         assertNotNull(session.user)
         assertNotNull(persistence.data)
         runCurrent()

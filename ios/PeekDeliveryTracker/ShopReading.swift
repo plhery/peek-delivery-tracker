@@ -157,6 +157,9 @@ struct ShopPick: Equatable, Identifiable {
     /// The share link the shop gave for it (Amazon's own delivery, Temu's packages): the parcel is added by it, and
     /// Peek's server follows it.
     var share: String? = nil
+    /// Deleted from Peek after it was added (`ShopLinesLeft.gone`), or of an order that was: only the reader adds it
+    /// again.
+    var deleted = false
 
     var id: String { key }
 
@@ -165,7 +168,7 @@ struct ShopPick: Equatable, Identifiable {
 
     /// Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it
     /// (`ShopReading.automatic`).
-    var ticked: Bool { kind == .onTheWay || kind == .notShipped }
+    var ticked: Bool { !deleted && (kind == .onTheWay || kind == .notShipped) }
 }
 
 /// An order of the pick list: its day, items and its packages' lines.
@@ -455,13 +458,14 @@ enum ShopReading {
     ///   again what the page said, which one just added, or a send that failed, still owes it.
     /// - Then the packages not in Peek, newest first, those the orders page says were delivered last: `mostNewPages`
     ///   pages stay for those still to come. One the last read listed without trying its page isn't opened once
-    ///   delivered, unless an order in Peek waits for its number.
+    ///   delivered, unless an order in Peek waits for its number, or its parcel was deleted from Peek since (`gone`, by
+    ///   key), which the list offers again.
     /// - One whose page told nothing waits `pageAgain` while the orders page says the same, and isn't opened again once
     ///   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read,
     ///   after the others; one delivered, `pageAgain` later.
     static func trackPlan(_ orders: [ShopReaderOrder], last: ShopReadKept? = nil, added: [String: ShopImport] = [:],
                           shared: Set<String> = [], phone: Set<UUID> = [], parcels: [Parcel] = [],
-                          waiting kept: [ParcelOrder] = [], now: Date = Date()) -> ShopTrackPlan {
+                          waiting kept: [ParcelOrder] = [], gone: Set<String> = [], now: Date = Date()) -> ShopTrackPlan {
         let inPeek = Dictionary(parcels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let before = Dictionary((last?.orders ?? []).flatMap { $0.packages ?? [] }.map { ($0.key, $0) },
                                 uniquingKeysWith: { first, _ in first })
@@ -528,7 +532,8 @@ enum ShopReading {
                 plan.skipped += 1
             } else if box.trackingStage != .delivered || numbers(box) {
                 new.append(box)
-            } else if before[box.key] != nil && last?.pages?[box.key]?.at == nil && last?.readings[box.key] == nil {
+            } else if before[box.key] != nil, !gone.contains(box.key), last?.pages?[box.key]?.at == nil,
+                      last?.readings[box.key] == nil {
                 plan.skipped += 1
             } else {
                 delivered.append(box)
@@ -620,15 +625,21 @@ enum ShopReading {
     /// added as a parcel whose page wasn't read is in Peek; another whose page wasn't read this time (past
     /// `mostTrackPages`, or it didn't answer) is left for the next read, and so is an order left with none. A package the
     /// shop gave a share link for (`shares`, by key) is on its way, with or without a number.
+    ///
+    /// A line deleted from Peek (`gone`, by key, which `added` is without) can be picked again but isn't ticked
+    /// (`ShopPick.deleted`), and nor is a line not in Peek of an order one of whose parcels was deleted, whatever its
+    /// key: the shop may give the package another as it ships. An order deleted before it had a number counts so too,
+    /// until one of its packages is in Peek.
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
-                         shop: String, added: [String: ShopImport] = [:], shares: [String: String] = [:]) -> ShopPickList {
+                         shop: String, added: [String: ShopImport] = [:], shares: [String: String] = [:],
+                         gone: [String: ShopImport] = [:]) -> ShopPickList {
         let made = orders.map { order -> ShopPickOrder in
             let packages = order.packages ?? []
             let own = orderKey(order.order)
             let waiting = { (key: String) -> ShopPick.Kind in
                 added[key] != nil || added[own]?.order != nil ? .inPeek : .notShipped
             }
-            let picks: [ShopPick]
+            var picks: [ShopPick]
             if packages.isEmpty {
                 let kind: ShopPick.Kind = order.nothing == true ? .nothing : waiting(own)
                 picks = [ShopPick(key: own, kind: kind, index: 1, of: 1, carrier: nil, byShop: false,
@@ -662,6 +673,12 @@ enum ShopReading {
                         status: reading.text ?? box.status, stage: stage, items: items, reading: read, share: share
                     )
                 }
+            }
+            let deleted = (order.order ?? "").isEmpty ? [:] : gone.filter { $0.key.hasPrefix(own) }
+            let whole = deleted.values.contains { $0.parcel != nil }
+                || !deleted.isEmpty && !picks.contains { $0.kind == .inPeek }
+            for index in picks.indices where picks[index].pickable && (whole || gone[picks[index].key] != nil) {
+                picks[index].deleted = true
             }
             return ShopPickOrder(order: order.order, placed: order.placed.flatMap(day), items: order.items ?? [], picks: picks,
                                  stage: order.stage.flatMap(OrderStage.init(rawValue:)))
@@ -699,6 +716,30 @@ enum ShopReading {
 
     /// The key of an order's own line, which stands for it while it has no package: its number and a slash.
     static func orderKey(_ order: String?) -> String { "\(order ?? "")/" }
+
+    /// What the lines `added` from a site's lists are now, against the `parcels` and the `orders` kept without a number
+    /// in Peek, those archived among them: a line whose parcel or order is no longer there was deleted for good, on this
+    /// device or another. A parcel merged into another stands as that one, and an order that got its number as its
+    /// package's line. Nil for a list that wasn't read, as one that failed to load or the one this device saved: nothing
+    /// missing from it was deleted.
+    static func linesLeft(_ added: [String: ShopImport], parcels: [Parcel]?, orders: [ParcelOrder]?) -> ShopLinesLeft {
+        guard let parcels else { return ShopLinesLeft(here: added) }
+        let ids = Set(parcels.flatMap {
+            [$0.id, $0.carrierData?.mergedPackageID, $0.carrierData?.originalPackageID].compactMap { $0 }
+        })
+        let packages = added.filter { $0.value.parcel.map(ids.contains) == true }
+        // The numbers of the orders one of whose packages is in Peek.
+        let order = { (key: String) in key.prefix { $0 != "/" } }
+        let shipped = Set(packages.keys.map(order)).subtracting([""])
+        let kept = orders.map { Set($0.map(\.id)) }
+        let here = added.filter { key, line in
+            if packages[key] != nil { return true }
+            guard line.parcel == nil else { return false }
+            guard let kept else { return true }
+            return line.order.map(kept.contains) == true || shipped.contains(order(key))
+        }
+        return ShopLinesLeft(here: here, gone: added.filter { here[$0.key] == nil })
+    }
 
     /// The lines of `list` that a read adds by itself, with their orders: those ticked as the list opens (on their way,
     /// or an order not shipped yet) that this device never showed the reader (`seen`, by key), nor their order's own
@@ -931,6 +972,14 @@ struct ShopDescription: Equatable {
     var shop: String
 }
 
+/// What a site's lines added from its lists are now (`ShopReading.linesLeft`), by key.
+struct ShopLinesLeft: Equatable {
+    /// Those still in Peek.
+    var here: [String: ShopImport]
+    /// Those whose parcel or order the reader deleted from Peek since, with what they had become.
+    var gone: [String: ShopImport] = [:]
+}
+
 /// What a read of a site found, as the shop reader answered it, kept on this device to show its list again without
 /// reading (`ShopRead.show`): its orders, the Track pages read and the share links the shop gave, by package, and when.
 struct ShopReadKept: Codable, Equatable {
@@ -943,6 +992,18 @@ struct ShopReadKept: Codable, Equatable {
     var pages: [String: ShopPageSeen]? = nil
     /// When a read of Amazon last read all the orders pages it reads (`ShopReading.older`); nil where one of them failed.
     var wholeAt: Date? = nil
+    /// The lines deleted from Peek before this read (`ShopLinesLeft.gone`), which it read as those not in Peek.
+    var gone: Set<String>? = nil
+
+    /// Whether this read can't offer a line deleted from Peek since (`gone`, by key): it left the page of a package in
+    /// Peek closed, or has no share link for one only the phone could follow without it (`shop` being the shop's name).
+    func misses(_ gone: Set<String>, shop: String) -> Bool {
+        orders.flatMap { $0.packages ?? [] }.contains { box in
+            guard gone.contains(box.key), self.gone?.contains(box.key) != true, box.track != nil, box.said == nil else { return false }
+            guard let reading = readings[box.key] else { return true }
+            return shares[box.key] == nil && ShopReading.shares(reading, key: box.key, shop: shop, inPeek: [], added: [:])
+        }
+    }
 }
 
 /// A package's Track page, as the reads of its site saw it (`ShopReading.trackPlan`).

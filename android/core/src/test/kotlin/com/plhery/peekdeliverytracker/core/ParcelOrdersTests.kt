@@ -345,6 +345,32 @@ class ParcelOrdersTests {
         assertEquals(listOf(shoes), store.orders(reader))
     }
 
+    /** An account's orders are all there are once read, and stay so past a read that fails; before, one missing may just not be read yet. */
+    @Test
+    fun theOrdersAreWholeOnceRead() = runTest {
+        val client = FakeClient().apply {
+            orders = listOf(shoes)
+            failure = IllegalStateException("offline")
+        }
+        val store = ParcelOrdersStore(client)
+        assertEquals(null, store.wholeOrders(reader))
+        store.show(reader)
+        store.read(reader)
+        assertEquals(null, store.wholeOrders(reader))
+        client.failure = null
+        store.read(reader)
+        assertEquals(listOf(shoes), store.wholeOrders(reader))
+        assertEquals(null, store.wholeOrders(OrdersOwner.Account(UUID(0, 12))))
+        client.failure = IllegalStateException("offline")
+        store.read(reader)
+        assertEquals(listOf(shoes), store.wholeOrders(reader))
+
+        // A guest's are this phone's own.
+        val guest = ParcelOrdersStore(client, DeviceOrders(MemoryDefaults()))
+        guest.show(OrdersOwner.Device)
+        assertEquals(emptyList<ParcelOrder>(), guest.wholeOrders(OrdersOwner.Device))
+    }
+
     @Test
     fun theOrdersAShopLinkGaveJoinTheListAtOnceAndOnlyOnce() = runTest {
         val store = ParcelOrdersStore(FakeClient().apply { orders = listOf(shoes) })

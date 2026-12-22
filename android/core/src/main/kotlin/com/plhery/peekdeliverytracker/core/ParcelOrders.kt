@@ -320,8 +320,8 @@ class ParcelOrdersStore(
     private val now: () -> Instant = AppClock::now,
     private val moved: (from: UUID, to: UUID) -> Unit = { _, _ -> },
 ) {
-    /** Whose orders were last shown, and the orders. */
-    data class Shown(val owner: OrdersOwner, val orders: List<ParcelOrder>)
+    /** Whose orders were last shown, the orders, and whether they are all there are: an account's once read. */
+    data class Shown(val owner: OrdersOwner, val orders: List<ParcelOrder>, val whole: Boolean = false)
 
     private val shownState = MutableStateFlow<Shown?>(null)
 
@@ -334,6 +334,9 @@ class ParcelOrdersStore(
 
     /** The orders [owner] has, as last read or changed; none for anyone else. */
     fun orders(owner: OrdersOwner?): List<ParcelOrder> = shownState.value.orders(owner)
+
+    /** All the orders [owner] has, so that one missing was deleted or got its number; null until they were read. */
+    fun wholeOrders(owner: OrdersOwner?): List<ParcelOrder>? = shownState.value?.takeIf { it.owner == owner && it.whole }?.orders
 
     private val undoState = MutableStateFlow<ParcelOrder?>(null)
 
@@ -375,7 +378,7 @@ class ParcelOrdersStore(
         undoState.value = null
         shownState.value = when (owner) {
             is OrdersOwner.Account -> Shown(owner, emptyList())
-            OrdersOwner.Device -> device?.let { Shown(owner, deviceState.value) }
+            OrdersOwner.Device -> device?.let { Shown(owner, deviceState.value, whole = true) }
             null -> null
         }
     }
@@ -400,7 +403,7 @@ class ParcelOrdersStore(
             return
         }
         if (started != generation || read != reads) return
-        shownState.value = Shown(owner, next.filter { it.id !in gone })
+        shownState.value = Shown(owner, next.filter { it.id !in gone }, whole = true)
     }
 
     /**

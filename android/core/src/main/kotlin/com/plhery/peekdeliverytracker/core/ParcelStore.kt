@@ -353,6 +353,17 @@ class ParcelStore(
     val listReadAtFlow: StateFlow<Instant?> = listReadAtState.asStateFlow()
 
     /**
+     * Whether [parcels] are all there are, archived ones too, so that one missing was deleted: an account's once read from
+     * the service since it opened, not those this phone saved; a guest's while each link it keeps has its parcel.
+     */
+    val listIsWhole: Boolean
+        get() = when {
+            isDemo -> true
+            isGuest -> device.unlistedCount == 0
+            else -> session.isAuthenticated && listReadAt != null && !showingSavedParcels && !usingCachedData
+        }
+
+    /**
      * Signed out, the parcels of this phone's own kept by their key alone, their saved copy lost and not read again yet
      * ([DeviceParcels.unlistedCount]): Settings offers Forget all for them too, and counts them. Taken each time the
      * list is set, the same list again included.

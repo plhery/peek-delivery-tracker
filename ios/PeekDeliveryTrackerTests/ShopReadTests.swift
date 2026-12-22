@@ -538,7 +538,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(kept[lamp.key], ShopImport(order: added.orders[0].id))
         XCTAssertTrue(imports.of(account, site: "amazon.de").isEmpty)
 
-        // The next read offers nothing of it again, even where the parcel has left Peek since, and says it is all in Peek.
+        // The next read offers nothing of it again, and says it is all in Peek.
         // The parcels Peek follows without the phone need no Track page: only the lamp's is opened.
         let nextPage = AnswerPage(Self.pages())
         let next = read(nextPage)
@@ -1057,6 +1057,77 @@ final class ShopReadTests: XCTestCase {
             XCTAssertTrue(again.orders.isEmpty)
             XCTAssertNil(ShopFind.of(next, seen: imports.seen(account, site: "amazon.fr")))
         }
+    }
+
+    /// The parcels a read added, deleted since: the next read and the list shown again offer them, not ticked and not in
+    /// Peek, and add none by itself; added again by the reader, one is in Peek like any other.
+    func testAParcelDeletedFromPeekIsOfferedAgainAndNotAddedByItself() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let first = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await first.run(ShopRead.Holding(), with: Added().adder)
+        let (filters, lamp) = (first.list!.onTheWay[0].picks[1], first.list!.onTheWay[1].picks[0])
+        // Both left Peek before the reader was even shown the list.
+        let left = ShopReading.linesLeft(imports.of(account, site: "amazon.fr"), parcels: [], orders: [])
+        XCTAssertEqual(Set(left.gone.keys), [filters.key, lamp.key])
+        let holding = ShopRead.Holding(added: left.here, gone: left.gone)
+        let next = read(AnswerPage(Self.pages()), imports: imports)
+        let added = Added()
+        let outcome = await next.run(holding, with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertTrue(next.automatic.isEmpty)
+        XCTAssertTrue(added.parcels.isEmpty && added.orders.isEmpty)
+        XCTAssertNil(ShopFind.of(next, seen: []))
+        let list = try list(next)
+        let picks = list.picks.filter { [filters.key, lamp.key].contains($0.key) }
+        XCTAssertEqual(picks.map(\.kind), [.onTheWay, .notShipped])
+        XCTAssertFalse(picks.contains(where: next.ticked))
+
+        let kept = try XCTUnwrap(imports.kept(account, site: "amazon.fr"))
+        XCTAssertEqual(kept.gone, [filters.key, lamp.key])
+        let shown = read(AnswerPage(Self.pages()), imports: imports)
+        shown.show(kept, holding)
+        XCTAssertEqual(try self.list(shown), list)
+
+        // The kettle, delivered, was left out all along: the reader adds the filters back alone.
+        next.tick(picks[0], true)
+        _ = await next.add(list, with: added.adder)
+        XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
+        let back = ShopReading.linesLeft(imports.of(account, site: "amazon.fr"), parcels: added.parcels.map(\.parcel), orders: [])
+        XCTAssertEqual(back.here, [filters.key: ShopImport(parcel: added.parcels[0].parcel.id)])
+        XCTAssertEqual(Set(back.gone.keys), [lamp.key])
+        let later = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await later.run(ShopRead.Holding(added: back.here, gone: back.gone), with: Added().adder)
+        XCTAssertEqual(try self.list(later).picks.first { $0.key == filters.key }?.kind, .inPeek)
+    }
+
+    /// With nothing left but parcels deleted, the list offers them and doesn't say that all is in Peek.
+    func testOnlyDeletedParcelsLeftArentAllInPeek() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let keys = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders)).map(\.key)
+        let became = ShopImport(parcel: UUID())
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        let outcome = await read.run(ShopRead.Holding(added: [keys[1]: became, keys[2]: ShopImport(order: UUID())], gone: [keys[0]: became]),
+                                     with: Added().adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(try list(read).picks.filter(\.pickable).map(\.key), [keys[0]])
+    }
+
+    /// A package whose number came into Peek by hand is kept as its line's, so that once deleted no read adds it.
+    func testAParcelAddedByHandAndDeletedIsntAddedByAReadEither() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let mine = Parcel(id: UUID(), trackingNumber: "1Z999AA10123456784", label: "Filtres", carrier: .ups,
+                          createdAt: "2026-12-08T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let first = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await first.run(ShopRead.Holding(inPeek: [mine.trackingNumber], parcels: [mine]), with: Added().adder)
+        let filters = first.list!.onTheWay[0].picks[1].key
+        XCTAssertEqual(imports.of(account, site: "amazon.fr")[filters], ShopImport(parcel: mine.id))
+        let left = ShopReading.linesLeft(imports.of(account, site: "amazon.fr"), parcels: [], orders: nil)
+        XCTAssertEqual(Set(left.gone.keys), [filters])
+        let added = Added()
+        let next = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await next.run(ShopRead.Holding(added: left.here, gone: left.gone), with: added.adder)
+        XCTAssertTrue(added.parcels.isEmpty)
+        XCTAssertEqual(try list(next).picks.first { $0.key == filters }?.kind, .onTheWay)
     }
 
     /// A line the read can't add by itself stays in its list, ticked, with why; the day's lookups spent stop the rest.

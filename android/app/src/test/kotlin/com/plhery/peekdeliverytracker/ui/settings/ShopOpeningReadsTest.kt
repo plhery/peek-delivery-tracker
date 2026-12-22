@@ -250,6 +250,23 @@ class ShopOpeningReadsTest {
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-shown"))
     }
 
+    /** A parcel the reader deleted isn't added back while the app is closed, nor told of. */
+    @Test
+    fun aParcelDeletedIsntAddedBackWhileTheAppIsClosed() {
+        closed(ago = Duration.ofHours(25))
+        readInBackground()
+        assertEquals(2, source.additions.size)
+        source.parcels.value = source.parcels.value.filterNot { it.trackingNumber == CARRIER_NUMBER }
+        val later = AppClock.now().plus(Duration.ofHours(25))
+        AppClock.source = { later }
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(2, source.shopImportFake.results.size)
+        assertEquals(2, source.additions.size)
+        assertEquals(3, counted("shop-import-auto-add").size)
+        assertEquals(0, source.shopFinds.added)
+        assertEquals(0, source.shopFinds.fresh)
+    }
+
     /** Lines a read couldn't add make no notification: they wait in the list's line, and the next read tries them again. */
     @Test
     fun linesThatCouldntBeAddedMakeNoNotification() {

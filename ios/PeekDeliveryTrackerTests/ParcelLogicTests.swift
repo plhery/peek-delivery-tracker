@@ -4891,6 +4891,7 @@ final class SessionIsolationTests: XCTestCase {
         respond(list)
         await store.load()
         let readAt = try XCTUnwrap(store.listReadAt)
+        XCTAssertTrue(store.listIsWhole)
 
         // /maintenance.json too: before the edge is in front, nothing says whether the maintenance was announced.
         nonisolated(unsafe) var asked: [String] = []
@@ -4905,6 +4906,8 @@ final class SessionIsolationTests: XCTestCase {
         XCTAssertNil(relaunched.errorMessage)
         XCTAssertFalse(relaunched.authenticationRequired)
         XCTAssertEqual(try XCTUnwrap(relaunched.listReadAt).timeIntervalSince1970, readAt.timeIntervalSince1970, accuracy: 1)
+        // A saved list isn't all there is: a parcel missing from it wasn't deleted.
+        XCTAssertFalse(relaunched.listIsWhole)
         XCTAssertNotNil(session.user)
         XCTAssertNotNil(persistence.data)
         await waitUntil { asked.contains("/maintenance.json") }

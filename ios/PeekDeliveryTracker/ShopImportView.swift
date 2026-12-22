@@ -178,18 +178,19 @@ struct ShopImportPage: View {
 
     /// A site's row tapped (`shop-import-site-open`, by site): the list its last read found on this device, shown again
     /// against what Peek holds now, its lines seen; where some of it can be added, it counts as a pick list shown. A site
-    /// with none kept, or nothing in it, is read.
+    /// with none kept, or nothing in it, is read, and so is one whose last read can't offer a parcel deleted since.
     private func openSite(_ rules: ShopImportRules, _ site: ShopImportSite) {
         DeliveryAnalytics.shared.action("shop-import-site-open", reason: site.site)
         queue = []
-        guard let kept = imports.kept(account, site: site.site),
+        let holding = ShopRead.holding(parcels, account: account, site: site.site, imports: imports)
+        guard let kept = imports.kept(account, site: site.site), !kept.misses(Set(holding.gone.keys), shop: rules.name),
               let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else {
             startRead(rules, site)
             return
         }
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
                             sendsPages: false)
-        read.show(kept, ShopRead.holding(parcels, account: account, site: site.site, imports: imports))
+        read.show(kept, holding)
         guard read.state != .nothing else {
             startRead(rules, site)
             return

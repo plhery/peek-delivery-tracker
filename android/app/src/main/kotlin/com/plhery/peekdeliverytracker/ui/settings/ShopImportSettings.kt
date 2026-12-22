@@ -179,12 +179,13 @@ internal fun ShopImportPages(
         if (reading == null) queue.clear()
     }
     // A site's row: the list its last read found on this device, shown again against what Peek holds now; a site with
-    // none kept, or nothing in it, is read.
+    // none kept, or nothing in it, is read, and so is one whose last read can't offer a parcel deleted since.
     val openSite = { rules: ShopImportRules, site: ShopImportSite ->
         source.action("shop-import-site-open", reason = site.site)
         queue.clear()
         val kept = source.shopImports.kept(account, site.site)
-        val shown = kept?.let { make(rules, site) }?.also { it.show(kept, source) }
+        val misses = kept?.misses(source.shopLinesLeft(account, site.site).gone.keys, rules.name) == true
+        val shown = kept?.takeIf { !misses }?.let { make(rules, site) }?.also { it.show(kept, source) }
         if (shown == null || shown.state == ShopReadState.Nothing) read(rules, listOf(site)) else reading = shown
     }
     val next = {

@@ -133,6 +133,9 @@ interface DeliveriesSource {
     /** `store.listReadAt`: when the parcels shown were last read from the server, for the maintenance notice. */
     val listReadAt: StateFlow<Instant?>
 
+    /** `store.listIsWhole`: the parcels are all there are, so that one missing was deleted. */
+    val listIsWhole: Boolean
+
     /**
      * `store.load(showSpinner: true)`: the account's parcels (or this phone's, for a guest) asked for again, the first
      * load's spinner showing while there are none to show.
@@ -687,6 +690,7 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val usingCachedData get() = container.parcels.usingCachedDataFlow
     override val serverDown get() = container.parcels.serverDownFlow
     override val listReadAt get() = container.parcels.listReadAtFlow
+    override val listIsWhole get() = container.parcels.listIsWhole
 
     override suspend fun reload() = container.parcels.load(showSpinner = true)
 

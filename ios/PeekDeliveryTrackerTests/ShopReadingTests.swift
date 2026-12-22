@@ -189,6 +189,36 @@ final class ShopReadingTests: XCTestCase {
             .open.map(\.shipment), ["S3"])
     }
 
+    /// A delivered package the last read left closed, its parcel being in Peek, has its page opened once that parcel is
+    /// deleted, so that the list can offer it again; the list kept from that read can't.
+    func testADeliveredPackageDeletedFromPeekHasItsPageReadOnce() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let soon = now.addingTimeInterval(600)
+        let (mine, other) = (box(1, delivered: true), box(2, delivered: true))
+        let all = listing([mine, other])
+        var last = ShopReadKept(readAt: now, orders: all, readings: [:], pages: [:])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, now: soon).open, [])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, gone: [mine.key], now: soon).open.map(\.shipment), ["S1"])
+        XCTAssertTrue(last.misses([mine.key], shop: "Amazon"))
+        XCTAssertFalse(last.misses([], shop: "Amazon"))
+        XCTAssertFalse(last.misses([box(3).key], shop: "Amazon"), "Not on the list")
+        // The next read opened the page, or found it told nothing: it isn't opened again.
+        let said = ShopReaderParcel(order: mine.order, shipment: "S1", index: "0", stage: "delivered", number: "1Z999AA10123456784", carrier: "UPS")
+        let next = ShopReadKept(readAt: soon, orders: all, readings: [mine.key: said], pages: [mine.key: ShopPageSeen(at: soon)], gone: [mine.key])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: next, gone: [mine.key], now: soon).open, [])
+        XCTAssertFalse(next.misses([mine.key], shop: "Amazon"))
+        last.gone = [mine.key]
+        XCTAssertFalse(last.misses([mine.key], shop: "Amazon"))
+        // One still to come that only the phone could follow needs its share link, which a read of a parcel in Peek
+        // doesn't ask for.
+        let coming = box(4)
+        let moving = ShopReaderParcel(order: coming.order, shipment: "S4", index: "0", stage: "in_transit", number: "TBA312345678901", carrier: "Amazon")
+        var listed = ShopReadKept(readAt: now, orders: listing([coming]), readings: [coming.key: moving])
+        XCTAssertTrue(listed.misses([coming.key], shop: "Amazon"))
+        listed.shares = [coming.key: "https://amzn.eu/d/synth"]
+        XCTAssertFalse(listed.misses([coming.key], shop: "Amazon"))
+    }
+
     /// An open parcel the server follows by its share link: its page is opened where it never was, once the server or
     /// the orders page has a stage the page didn't, three hours after the last time, and at each read while the outside
     /// carrier's number is missing. One only the phone follows, at each read.
@@ -571,7 +601,7 @@ final class ShopReadingTests: XCTestCase {
         let all = list()
         let (kettle, filters) = (all.onTheWay[0].picks[0], all.onTheWay[0].picks[1])
         let lamp = all.onTheWay[1].picks[0]
-        // The kettle was added as a parcel, which has left Peek since; the lamp's order was kept without a number.
+        // The kettle was added as a parcel; the lamp's order was kept without a number.
         let added = [kettle.key: ShopImport(parcel: UUID()), lamp.key: ShopImport(order: UUID())]
         let later = ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: added)
         XCTAssertEqual(later.picks.map(\.kind), [.inPeek, .onTheWay, .inPeek, .nothing])
@@ -586,6 +616,77 @@ final class ShopReadingTests: XCTestCase {
         // A parcel's line kept as one doesn't keep its order's other lines.
         let parcel = [ShopReading.orderKey("402-0000000-0000002"): ShopImport(parcel: UUID())]
         XCTAssertEqual(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: parcel).onTheWay[1].picks[0].kind, .notShipped)
+    }
+
+    /// A line whose parcel is no longer in Peek was deleted, whichever way it left the list: not one archived or merged
+    /// into another, nor an order that got its number, nor anything while the list isn't read.
+    func testALineAddedIsGoneOnceItsParcelIsDeleted() {
+        let (kettle, filters, lamp) = ("402-0000000-0000001/SynthShip01/0", "402-0000000-0000001/SynthShip02/0",
+                                       "402-0000000-0000002/SynthShip03/0")
+        var filtersParcel = parcel(.inTransit)
+        filtersParcel.archivedAt = "2026-12-14T10:00:00Z"
+        let kettleParcel = parcel(.delivered)
+        let lampOrder = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z")
+        let added = [kettle: ShopImport(parcel: kettleParcel.id), filters: ShopImport(parcel: filtersParcel.id),
+                     lamp: ShopImport(order: lampOrder.id)]
+        let whole = ShopLinesLeft(here: added)
+        XCTAssertEqual(ShopReading.linesLeft(added, parcels: [kettleParcel, filtersParcel], orders: [lampOrder]), whole)
+        // The kettle was deleted, then the lamp's order too.
+        XCTAssertEqual(Set(ShopReading.linesLeft(added, parcels: [filtersParcel], orders: [lampOrder]).gone.keys), [kettle])
+        let left = ShopReading.linesLeft(added, parcels: [filtersParcel], orders: [])
+        XCTAssertEqual(left, ShopLinesLeft(here: [filters: added[filters]!], gone: [kettle: added[kettle]!, lamp: added[lamp]!]))
+        // Merged into another parcel, or the other into it, it stands.
+        for data in [CarrierData(mergedPackageID: kettleParcel.id), CarrierData(originalPackageID: kettleParcel.id)] {
+            var one = parcel(.delivered)
+            one.carrierData = data
+            XCTAssertEqual(ShopReading.linesLeft(added, parcels: [filtersParcel, one], orders: [lampOrder]), whole)
+        }
+        // An order that got its number is its package's line now, until that parcel is deleted.
+        let line = ShopReading.orderKey("402-0000000-0000001")
+        let numbered = added.merging([line: ShopImport(order: UUID())]) { mine, _ in mine }
+        XCTAssertEqual(Set(ShopReading.linesLeft(numbered, parcels: [kettleParcel, filtersParcel], orders: []).gone.keys), [lamp])
+        XCTAssertEqual(ShopReading.linesLeft(numbered, parcels: [], orders: []), ShopLinesLeft(here: [:], gone: numbered))
+        // A list that wasn't read deleted nothing.
+        XCTAssertEqual(ShopReading.linesLeft(added, parcels: nil, orders: nil), whole)
+        XCTAssertEqual(ShopReading.linesLeft(added, parcels: nil, orders: []), whole)
+        XCTAssertEqual(ShopReading.linesLeft(added, parcels: [kettleParcel, filtersParcel], orders: nil), whole)
+    }
+
+    /// A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself; nor are the other
+    /// packages of its order.
+    func testALineDeletedFromPeekIsOfferedAgainAndNeverAddedByItself() throws {
+        let (kettle, filters, lamp) = ("402-0000000-0000001/SynthShip01/0", "402-0000000-0000001/SynthShip02/0",
+                                       "402-0000000-0000002/SynthShip03/0")
+        func automatic(_ orders: [ShopReaderOrder]? = nil, inPeek: Set<String> = [], added: [String: ShopImport] = [:],
+                       gone: [String: ShopImport]) -> [String] {
+            ShopReading.automatic(ShopReading.pickList(orders ?? self.orders, readings: read, inPeek: inPeek, shop: "Amazon",
+                                                       added: added, gone: gone), seen: []).map(\.pick.key)
+        }
+        let became = ShopImport(parcel: UUID())
+        let list = ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", gone: [filters: became])
+        let pick = try XCTUnwrap(list.picks.first { $0.key == filters })
+        XCTAssertEqual(pick.kind, .onTheWay)
+        XCTAssertTrue(pick.pickable)
+        XCTAssertFalse(pick.ticked)
+        XCTAssertEqual(automatic(gone: [filters: became]), [lamp])
+        // Its order ships it under another key, or ships another package: still the reader's to add.
+        let other = [ "402-0000000-0000001/SynthShip09/0": became ]
+        XCTAssertEqual(automatic(gone: other), [lamp])
+        XCTAssertEqual(automatic(added: [kettle: became], gone: other), [lamp])
+        // An order deleted before it shipped: nothing of it is added by itself, unless one of its packages is in Peek.
+        let order = [ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: UUID())]
+        XCTAssertEqual(automatic(gone: order), [lamp])
+        XCTAssertEqual(automatic(added: [kettle: became], gone: order), [filters, lamp])
+        // The lines of orders the shop numbers nothing of go by their own keys.
+        let unnumbered = orders.map { order in
+            var order = order
+            order.order = nil
+            return order
+        }
+        XCTAssertEqual(automatic(unnumbered, gone: [filters: became]), [lamp])
+        // Added again by its number (an email, by hand), it is in Peek like any other.
+        let again = ShopReading.pickList(orders, readings: read, inPeek: ["1Z999AA10123456784"], shop: "Amazon", gone: [filters: became])
+        XCTAssertEqual(again.picks.first { $0.key == filters }?.kind, .inPeek)
     }
 
     /// A read's screen shows the packages on their way, in Peek or not, then the orders not shipped yet, those kept

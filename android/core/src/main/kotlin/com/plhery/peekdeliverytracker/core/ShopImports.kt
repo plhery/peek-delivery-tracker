@@ -1,6 +1,8 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import java.time.Instant
 import java.util.UUID
 import kotlinx.serialization.KSerializer
@@ -34,6 +36,36 @@ data class ShopImport(
     val orderId: UUID? get() = order?.let(::uuid)
 }
 
+/** What a site's lines added from its lists are now ([shopLinesLeft]), by key. */
+data class ShopLinesLeft(
+    /** Those still in Peek. */
+    val here: Map<String, ShopImport>,
+    /** Those whose parcel or order the reader deleted from Peek since, with what they had become. */
+    val gone: Map<String, ShopImport> = emptyMap(),
+)
+
+/**
+ * What the lines [added] from a site's lists are now, against the [parcels] and the [orders] kept without a number in
+ * Peek, those archived among them: a line whose parcel or order is no longer there was deleted for good, on this phone
+ * or another device. A parcel merged into another stands as that one, and an order that got its number as its package's
+ * line. Null for a list that wasn't read, as one that failed to load or the one this phone saved: nothing missing from it
+ * was deleted.
+ */
+fun shopLinesLeft(added: Map<String, ShopImport>, parcels: List<Parcel>?, orders: List<ParcelOrder>?): ShopLinesLeft {
+    if (parcels == null) return ShopLinesLeft(added)
+    val ids = parcels.flatMap { listOfNotNull(it.id, it.carrierData?.mergedPackageId, it.carrierData?.originalPackageId) }.toSet()
+    val kept = orders?.map { it.id }?.toSet()
+    val packages = added.filterValues { it.parcelId in ids }.keys
+    val here = added.filter { (key, line) ->
+        key in packages || line.parcel == null && (kept == null || line.orderId in kept || packages.any { shopSameOrder(it, key) })
+    }
+    return ShopLinesLeft(here, added - here.keys)
+}
+
+/** Whether the lines [one] and [other], by key, are of one order whose number the shop gives. */
+private fun shopSameOrder(one: String, other: String): Boolean =
+    one.substringBefore('/').let { it.isNotEmpty() && it == other.substringBefore('/') }
+
 /**
  * What a read of a site found, as the shop reader answered it, kept on this device to show its list again without
  * reading ([ShopImports.kept]): its orders, the Track pages read and the share links
@@ -52,7 +84,19 @@ data class ShopReadKept(
     val pages: Map<String, ShopPageSeen>? = null,
     /** When a read of Amazon last read all the orders pages it reads ([shopOlder]); null where one of them failed. */
     @Serializable(with = IsoInstantSerializer::class) val wholeAt: Instant? = null,
-)
+    /** The lines deleted from Peek before this read ([ShopLinesLeft.gone]), which it read as those not in Peek. */
+    val gone: Set<String>? = null,
+) {
+    /**
+     * Whether this read can't offer a line deleted from Peek since ([gone], by key): it left the page of a package in
+     * Peek closed, or has no share link for one only the phone could follow without it ([shop] being the shop's name).
+     */
+    fun misses(gone: Set<String>, shop: String): Boolean = orders.flatMap { it.packages.orEmpty() }.any { box ->
+        if (box.key !in gone || box.key in this.gone.orEmpty() || box.track == null || box.said != null) return@any false
+        val reading = readings[box.key] ?: return@any true
+        box.key !in shares && shopShares(reading, box.key, shop, emptySet(), emptyMap())
+    }
+}
 
 /** A package's Track page, as the reads of its site saw it ([trackPlan]). */
 @Serializable

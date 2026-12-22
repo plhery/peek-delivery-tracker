@@ -1123,8 +1123,10 @@ final class ParcelOrderTests: XCTestCase {
 
         try await session.verifyCode(email: "test@example.test", code: "123456")
         XCTAssertTrue(store.keepsOrders)
+        XCTAssertNil(store.wholeOrders, "Not read yet: one missing wasn't deleted")
         await store.loadOrders()
         XCTAssertEqual(store.orders, [Self.order(Self.first, label: "Desk lamp", note: "Nordic store")])
+        XCTAssertEqual(store.wholeOrders, store.orders)
         XCTAssertEqual(requests.last?.method, "GET")
 
         // Kept from Add: on the list at once, after the others, named as typed.
@@ -1177,10 +1179,12 @@ final class ParcelOrderTests: XCTestCase {
         ParcelOrderTestURLProtocol.handler = { _ in (500, Data()) }
         await store.loadOrders()
         XCTAssertEqual(store.orders.map(\.id), [Self.second])
+        XCTAssertEqual(store.wholeOrders, store.orders)
 
         // Signing out forgets them.
         session.forceSignOut()
         XCTAssertEqual(store.orders, [])
+        XCTAssertNil(store.wholeOrders)
         XCTAssertFalse(store.keepsOrders)
     }
 

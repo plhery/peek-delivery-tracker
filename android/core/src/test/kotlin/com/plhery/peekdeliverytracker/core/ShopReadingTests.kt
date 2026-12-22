@@ -343,6 +343,74 @@ class ShopReadingTests {
         assertEquals(ShopPick.Kind.InPeek, shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon", kept).picks.single().kind)
     }
 
+    /**
+     * A line whose parcel is no longer in Peek was deleted, whichever way it left the list: not one archived or merged
+     * into another, nor an order that got its number, nor anything while the list isn't read.
+     */
+    @Test
+    fun aLineAddedIsGoneOnceItsParcelIsDeleted() {
+        val kettle = "402-0000000-0000001/SynthShip01/0"
+        val filters = "402-0000000-0000001/SynthShip02/0"
+        val lamp = "402-0000000-0000002/SynthShip03/0"
+        val (kettleId, filtersId, lampId) = List(3) { UUID.randomUUID() }
+        val added = mapOf(kettle to ShopImport(parcel = kettleId.toString()), filters to ShopImport(parcel = filtersId.toString()), lamp to ShopImport(order = lampId.toString()))
+        val lampOrder = ParcelOrder(id = lampId, label = "Lampe", createdAt = "2026-12-12T10:00:00Z")
+        val both = listOf(makeParcel(kettleId), makeParcel(filtersId).copy(archivedAt = "2026-12-14T10:00:00Z"))
+        assertEquals(ShopLinesLeft(added), shopLinesLeft(added, both, listOf(lampOrder)))
+        // The kettle was deleted, then the lamp's order too.
+        assertEquals(setOf(kettle), shopLinesLeft(added, both.drop(1), listOf(lampOrder)).gone.keys)
+        val left = shopLinesLeft(added, both.drop(1), emptyList())
+        assertEquals(setOf(filters), left.here.keys)
+        assertEquals(added - filters, left.gone)
+        // Merged into another parcel, or the other into it, it stands.
+        for (data in listOf(CarrierData(mergedPackageId = kettleId), CarrierData(originalPackageId = kettleId))) {
+            val one = makeParcel(UUID.randomUUID()).copy(carrierData = data)
+            assertEquals(ShopLinesLeft(added), shopLinesLeft(added, both.drop(1) + one, listOf(lampOrder)))
+        }
+        // An order that got its number is its package's line now, until that parcel is deleted.
+        val line = shopOrderKey("402-0000000-0000001") to ShopImport(order = UUID.randomUUID().toString())
+        assertEquals(setOf(lamp), shopLinesLeft(added + line, both, emptyList()).gone.keys)
+        assertEquals(added.keys + line.first, shopLinesLeft(added + line, emptyList(), emptyList()).gone.keys)
+        // A list that wasn't read deleted nothing.
+        assertEquals(ShopLinesLeft(added), shopLinesLeft(added, null, null))
+        assertEquals(ShopLinesLeft(added), shopLinesLeft(added, null, emptyList()))
+        assertEquals(ShopLinesLeft(added), shopLinesLeft(added, both, null))
+    }
+
+    /** A parcel deleted from Peek is a line to pick again, not ticked, which no read adds by itself; nor are the other packages of its order. */
+    @Test
+    fun aLineDeletedFromPeekIsOfferedAgainAndNeverAddedByItself() {
+        val kettle = "402-0000000-0000001/SynthShip01/0"
+        val filters = "402-0000000-0000001/SynthShip02/0"
+        val lamp = "402-0000000-0000002/SynthShip03/0"
+        fun became() = ShopImport(parcel = UUID.randomUUID().toString())
+        val list = shopPickList(orders, read, emptySet(), "Amazon", gone = mapOf(filters to became()))
+        val picks = list.picks.associateBy { it.key }
+        assertEquals(ShopPick.Kind.OnTheWay, picks.getValue(filters).kind)
+        assertTrue(picks.getValue(filters).pickable)
+        assertFalse(picks.getValue(filters).ticked)
+        assertTrue(picks.getValue(lamp).ticked)
+        assertEquals(listOf(lamp), shopAutomatic(list, emptySet()).map { it.first.key })
+        // Its order ships it under another key, or ships another package: still the reader's to add.
+        val rekeyed = shopPickList(orders, read, emptySet(), "Amazon", gone = mapOf("402-0000000-0000001/SynthShip09/0" to became()))
+        assertEquals(listOf(lamp), shopAutomatic(rekeyed, emptySet()).map { it.first.key })
+        val beside = shopPickList(orders, read, emptySet(), "Amazon", mapOf(kettle to became()), gone = mapOf("402-0000000-0000001/SynthShip09/0" to became()))
+        assertEquals(ShopPick.Kind.InPeek, beside.picks.single { it.key == kettle }.kind)
+        assertEquals(listOf(lamp), shopAutomatic(beside, emptySet()).map { it.first.key })
+        // An order deleted before it shipped: nothing of it is added by itself, unless one of its packages is in Peek.
+        val order = mapOf(shopOrderKey("402-0000000-0000001") to ShopImport(order = UUID.randomUUID().toString()))
+        assertEquals(listOf(lamp), shopAutomatic(shopPickList(orders, read, emptySet(), "Amazon", gone = order), emptySet()).map { it.first.key })
+        val readded = shopPickList(orders, read, emptySet(), "Amazon", mapOf(kettle to became()), gone = order)
+        assertEquals(listOf(filters, lamp), shopAutomatic(readded, emptySet()).map { it.first.key })
+        // Another order's lines, or those of orders the shop numbers nothing of, go by their own keys.
+        val unnumbered = orders.map { it.copy(order = null) }
+        val other = shopPickList(unnumbered, read, emptySet(), "Amazon", gone = mapOf(filters to became()))
+        assertEquals(listOf(lamp), shopAutomatic(other, emptySet()).map { it.first.key })
+        // Added again by its number (an email, by hand), it is in Peek like any other.
+        val again = shopPickList(orders, read, setOf(shopNumber("1Z999AA10123456784")), "Amazon", gone = mapOf(filters to became()))
+        assertEquals(ShopPick.Kind.InPeek, again.picks.single { it.key == filters }.kind)
+    }
+
     @Test
     fun theReadsScreenShowsWhatIsOnItsWayThenNotShippedAndFoldsTheDeliveredOnes() {
         val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
@@ -652,6 +720,36 @@ class ShopReadingTests {
         // Three hours later the page that told nothing is tried again; a new status line does it at once.
         assertEquals(listOf("S3", "S5"), trackPlan(all, last, now = now.plus(SHOP_PAGE_AGAIN)).open.shipments())
         assertEquals(listOf("S3"), trackPlan(listing(box(3, status = "Arrive demain")), last, now = soon).open.shipments())
+    }
+
+    /**
+     * A delivered package the last read left closed, its parcel being in Peek, has its page opened once that parcel is
+     * deleted, so that the list can offer it again; the list kept from that read can't.
+     */
+    @Test
+    fun aDeliveredPackageDeletedFromPeekHasItsPageReadOnce() {
+        val mine = box(1, delivered = true)
+        val other = box(2, delivered = true)
+        val all = listing(mine, other)
+        val last = ShopReadKept(now, all, emptyMap(), pages = emptyMap())
+        val soon = now.plusSeconds(600)
+        assertEquals(emptyList<String>(), trackPlan(all, last, now = soon).open.shipments())
+        assertEquals(listOf("S1"), trackPlan(all, last, gone = setOf(mine.key), now = soon).open.shipments())
+        assertTrue(last.misses(setOf(mine.key), "Amazon"))
+        assertFalse(last.misses(emptySet(), "Amazon"))
+        assertFalse("Not on the list", last.misses(setOf(box(3).key), "Amazon"))
+        // The next read opened the page, or found it told nothing: it isn't opened again.
+        val said = ShopReaderParcel(order = mine.order, shipment = "S1", index = "0", stage = "delivered", number = "1Z999AA10123456784", carrier = "UPS")
+        val next = ShopReadKept(soon, all, mapOf(mine.key to said), pages = mapOf(mine.key to ShopPageSeen(at = soon)), gone = setOf(mine.key))
+        assertEquals(emptyList<String>(), trackPlan(all, next, gone = setOf(mine.key), now = soon).open.shipments())
+        assertFalse(next.misses(setOf(mine.key), "Amazon"))
+        assertFalse(last.copy(gone = setOf(mine.key)).misses(setOf(mine.key), "Amazon"))
+        // One still to come that only the phone could follow needs its share link, which a read of a parcel in Peek doesn't ask for.
+        val coming = box(4)
+        val moving = ShopReaderParcel(order = coming.order, shipment = "S4", index = "0", stage = "in_transit", number = "TBA312345678901", carrier = "Amazon")
+        val listed = ShopReadKept(now, listing(coming), mapOf(coming.key to moving))
+        assertTrue(listed.misses(setOf(coming.key), "Amazon"))
+        assertFalse(listed.copy(shares = mapOf(coming.key to "https://amzn.eu/d/synth")).misses(setOf(coming.key), "Amazon"))
     }
 
     /**

@@ -740,6 +740,104 @@ class ShopReadTest {
         assertFalse(exists(SHOP_READ))
     }
 
+    /** Takes the parcels of [numbers] out of Peek for good, as Delete permanently does. */
+    private fun delete(vararg numbers: String) {
+        source.parcels.value = source.parcels.value.filterNot { it.trackingNumber in numbers }
+        settle()
+    }
+
+    /**
+     * The tea and the kettle, added by a read, then deleted for good: the site's row and the next read list them again,
+     * not ticked and not in Peek, and add neither by itself; ticked, one is added and is in Peek like any other.
+     */
+    @Test
+    fun aParcelDeletedFromPeekIsOfferedAgainAndNotAddedByItself() {
+        read(FakeShop.pages())
+        press(SHOP_READ_DONE)
+        delete(CARRIER_NUMBER, AMAZON_NUMBER)
+
+        tap(shopImportSiteOpenTag("amazon.fr"))
+        assertEquals("The kept list is shown", 1, source.shopPages.made.size)
+        for (line in listOf(kettle, tea)) assertEquals(ToggleableState.Off, tick(line))
+        assertNull(tick(notebook))
+        press(SHOP_READ_DONE)
+
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertTrue(exists(SHOP_READ_PICK))
+        assertTrue(shows(localizer.text("shopImport.pick.title")))
+        for (line in listOf(kettle, tea)) {
+            assertEquals(ToggleableState.Off, tick(line))
+            assertFalse(heard(line), heard(line).endsWith(localizer.text("shopImport.pick.inPeek")))
+        }
+        assertEquals(3, counted("shop-import-auto-add").size)
+        assertEquals(2, source.additions.size)
+
+        tap(tea)
+        assertEquals("Add 1 parcel", words(SHOP_READ_ADD))
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertNull(tick(tea))
+        assertTrue(heard(tea).endsWith(localizer.text("shopImport.pick.inPeek")))
+        assertEquals(ToggleableState.Off, tick(kettle))
+        assertEquals(3, counted("shop-import-auto-add").size)
+    }
+
+    /** With nothing left but the parcels deleted, the list offers them and doesn't say that all is in Peek; one archived is. */
+    @Test
+    fun onlyDeletedParcelsLeftArentAllInPeek() {
+        val pages = FakeShop.pages()
+        read(pages) { shopImports.saw(account, "amazon.fr", setOf(key(LAMP, "S4"))) }
+        unfoldDelivered()
+        tap(SHOP_READ_ALL)
+        press(SHOP_READ_ADD)
+        source.parcels.value = source.parcels.value.map { if (it.trackingNumber == CARRIER_NUMBER) it.copy(archivedAt = "2026-12-14T10:00:00Z") else it }
+        delete(LAMP_NUMBER)
+
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertTrue(exists(SHOP_READ_PICK))
+        assertFalse(exists(SHOP_READ_ALL_IN_PEEK))
+        assertFalse(shows(localizer.text("shopImport.allInPeek.title")))
+        assertNull("Archived", tick(kettle))
+        unfoldDelivered()
+        assertEquals(ToggleableState.Off, tick(lamp))
+        assertEquals(ShopReadResultRequestOutcome.Read, source.shopImportFake.results.last().second)
+        press(SHOP_READ_DONE)
+    }
+
+    /** While the parcels aren't read, or only the list this phone saved shows, a line added stays in Peek. */
+    @Test
+    fun aParcelMissingFromAListThatIsntWholeIsntDeleted() {
+        read(FakeShop.pages())
+        press(SHOP_READ_DONE)
+        source.listIsWhole = false
+        delete(CARRIER_NUMBER, AMAZON_NUMBER)
+        tap(shopImportSiteOpenTag("amazon.fr"))
+        for (line in listOf(kettle, tea)) {
+            assertNull(tick(line))
+            assertTrue(heard(line).endsWith(localizer.text("shopImport.pick.inPeek")))
+        }
+    }
+
+    /** A package whose number came into Peek by hand, once deleted, isn't added by the next read either. */
+    @Test
+    fun aParcelAddedByHandAndDeletedIsntAddedByAReadEither() {
+        val mine = DemoCards.parcels().first().copy(id = UUID(0, 98), trackingNumber = CARRIER_NUMBER)
+        read(FakeShop.pages()) { parcels.value = parcels.value + mine }
+        assertNull(tick(kettle))
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        press(SHOP_READ_DONE)
+        delete(CARRIER_NUMBER)
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertEquals(ToggleableState.Off, tick(kettle))
+        assertEquals(listOf(AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+    }
+
     /**
      * An orders page the reader doesn't understand is read again, in case the shop is still building it, and fails once
      * its time is up; Try again reads afresh.

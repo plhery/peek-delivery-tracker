@@ -51,6 +51,8 @@ final class ParcelStore: ObservableObject {
     @Published private(set) var orders: [ParcelOrder] = []
     /// Counts the changes made to the account's orders: a read that began before one is set aside.
     private var orderChanges = 0
+    /// The account's orders were read since it opened.
+    private var ordersRead = false
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
     @Published private(set) var refreshOutcome: RefreshOutcome?
@@ -375,6 +377,7 @@ final class ParcelStore: ObservableObject {
         parcels = saved ?? (session.isDemo ? demo.list() : session.isGuest ? deviceList() : [])
         shopWaits = .opening(demo: session.isDemo)
         orders = ordersOnDevice ? deviceOrders.load() : []
+        ordersRead = false
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
         // On screen without a check, its parcels show one the first read brings a moment later.
         if let saved { observeChecks(saved) }
@@ -812,8 +815,20 @@ final class ParcelStore: ObservableObject {
         let generation = session.generation
         let changes = orderChanges
         guard let read = try? await api.orders(), generation == session.generation, changes == orderChanges else { return }
+        ordersRead = true
         if orders != read { orders = read }
     }
+
+    /// Whether `parcels` are all there are, archived ones too, so that one missing was deleted: an account's once read
+    /// from the service since it opened, not those this iPhone saved; a guest's while each link it keeps has its parcel.
+    var listIsWhole: Bool {
+        if isDemo { return true }
+        if isGuest { return device.unlisted == 0 }
+        return session.isAuthenticated && listReadAt != nil && !showingSavedParcels && !usingCachedData
+    }
+
+    /// All the orders, so that one missing was deleted or got its number; nil until they were read.
+    var wholeOrders: [ParcelOrder]? { ordersOnDevice || (keepsAccountOrders && ordersRead) ? orders : nil }
 
     /// Keeps an order named as Add's name field holds it, and answers it: it shows on the list at once, after the
     /// others. A guest's stays on this iPhone, named as the web's front door names one; a name that is a link, or no room

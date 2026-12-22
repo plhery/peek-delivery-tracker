@@ -37,7 +37,8 @@ enum ShopReadState: Equatable {
 /// An orders or Track page the reader doesn't understand
 /// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
 /// after they have loaded. A sign-in or check page stops it. A read that may add (`run(_:with:)`) adds by itself the
-/// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`). It ends
+/// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`), but none
+/// the reader deleted from Peek since it was added, which the list offers again (`ShopPick.deleted`). It ends
 /// with the list of what it found, or why there is none (`state`), and what the server is told (`outcome`), with the
 /// census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's site,
 /// and nothing leaves the device during a read but what it moves on in Peek: what it adds, an order kept without a
@@ -176,8 +177,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         /// The parcels in Peek the phone follows from the site (the shop's own delivery, as Amazon's), by number as
         /// `inPeek` holds them.
         var followed: [String: UUID] = [:]
-        /// The site's lines added from earlier lists, by key.
+        /// The site's lines added from earlier lists and still in Peek, by key.
         var added: [String: ShopImport] = [:]
+        /// Those deleted from Peek since (`ShopReading.linesLeft`).
+        var gone: [String: ShopImport] = [:]
         /// The orders kept without a number, waiting for one.
         var waiting: [ParcelOrder] = []
         /// The site's lines added as parcels that take the number their Track pages show, by key (`ShopReading.numberWaits`).
@@ -254,7 +257,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var plan = ShopTrackPlan()
         if amazon {
             plan = ShopReading.trackPlan(orders, last: earlier, added: holding.added, shared: Set(pageReads.keys), phone: phone,
-                                         parcels: holding.parcels, waiting: holding.waiting, now: began)
+                                         parcels: holding.parcels, waiting: holding.waiting,
+                                         gone: Set(holding.gone.keys), now: began)
         } else {
             plan.open = ShopReading.trackPages(orders, settled: ShopReading.settled(holding.added, followed: phone)
                 .subtracting(pageReads.keys))
@@ -273,14 +277,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         // The shop is asked for the links its orders page gives, from the page the read is on.
         let carrier = rules.shareCarrier.map(CarrierID.init(rawValue:))
         let asking = carrier.map {
-            ShopReading.listedShares(orders, carrier: $0, added: holding.added, seen: imports?.seen(account, site: site.site) ?? [],
+            ShopReading.listedShares(orders, carrier: $0, added: holding.added,
+                                     seen: (imports?.seen(account, site: site.site) ?? []).union(holding.gone.keys),
                                      parcels: holding.parcels, guest: holding.guest, now: readAt)
         } ?? []
         let steps = pages + asking.count + tracks.count
         // The list as far as the read has come, once the orders pages are read, then as each Track page is.
         func fill() {
             partial = ShopReading.pickList(orders, readings: plan.earlier.merging(readings) { _, read in read },
-                                           inPeek: holding.inPeek, shop: rules.name, added: holding.added, shares: shares)
+                                           inPeek: holding.inPeek, shop: rules.name, added: holding.added, shares: shares,
+                                           gone: holding.gone)
         }
         fill()
         for (index, wanted) in asking.enumerated() {
@@ -335,7 +341,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         adder?.readTime(site.site, Self.readTime(later: before != nil, now().timeIntervalSince(began), lists: pages,
                                                  opened: asks, skipped: plan.skipped))
         let shown = plan.earlier.merging(readings) { _, read in read }
-        var kept = ShopReadKept(readAt: readAt, orders: orders, readings: shown, shares: shares)
+        var kept = ShopReadKept(readAt: readAt, orders: orders, readings: shown, shares: shares, gone: Set(holding.gone.keys))
         if amazon {
             kept.wholeAt = wholeAt
             kept.pages = ShopReading.pages(orders, plan: plan, opened: seen, failed: failed, last: earlier,
@@ -343,7 +349,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
         imports?.keep(account, site: site.site, kept)
         let list = ShopReading.pickList(orders, readings: shown, inPeek: holding.inPeek, shop: rules.name,
-                                        added: holding.added, shares: shares)
+                                        added: holding.added, shares: shares, gone: holding.gone)
         if let adder {
             // What the parcels in Peek hear is what this read's pages said, those off the orders pages too.
             let unlisted = plan.unlisted.map { ShopReaderOrder(order: $0.order, packages: [$0]) }
@@ -353,6 +359,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             await number(list, holding, adder)
             await sendShared(said, orders, pageReads, waiting: Set(holding.numberWaits.keys), adder)
             await describe(list, holding, adder)
+            adopt(list, holding)
         }
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         let found = listed(list) == .picking(list)
@@ -415,7 +422,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         became = holding.added
         progress = 1
         state = listed(ShopReading.pickList(kept.orders, readings: kept.readings, inPeek: holding.inPeek, shop: rules.name,
-                                            added: holding.added, shares: kept.shares))
+                                            added: holding.added, shares: kept.shares, gone: holding.gone))
+    }
+
+    /// Keeps, as if added from the list, each line of `list` found in Peek by its number alone, the parcel having come by
+    /// hand or from an email: once the reader deletes it, no read adds it by itself.
+    private func adopt(_ list: ShopPickList, _ holding: Holding) {
+        for pick in list.picks where pick.kind == .inPeek && became[pick.key] == nil {
+            guard let parcel = ShopReading.parcel(pick, added: became, parcels: holding.parcels) else { continue }
+            keep(pick.key, parcel.id)
+        }
     }
 
     /// Writes on the parcels in Peek of `list` the shop's name where one names none (`ShopReading.description`). Each
@@ -877,9 +893,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         for parcel in parcels.parcels where parcel.syncStatus == .unsupported && parcel.shop?.site == site {
             followed[ShopReading.number(parcel.trackingNumber)] = parcel.id
         }
-        let added = imports.of(account, site: site)
+        let left = ShopReading.linesLeft(imports.of(account, site: site), parcels: parcels.listIsWhole ? parcels.parcels : nil,
+                                         orders: parcels.wholeOrders)
+        let added = left.here
         return Holding(inPeek: Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) }), followed: followed,
-                       added: added, waiting: parcels.orders,
+                       added: added, gone: left.gone, waiting: parcels.orders,
                        numberWaits: ShopReading.numberWaits(added, parcels: parcels.parcels),
                        pageReads: ShopReading.pageReads(added, parcels: parcels.parcels), parcels: parcels.parcels,
                        guest: parcels.isGuest)

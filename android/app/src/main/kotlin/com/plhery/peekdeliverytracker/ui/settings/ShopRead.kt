@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
 import com.plhery.peekdeliverytracker.core.SHOP_SHARED
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_QUALITY
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_WIDTH
+import com.plhery.peekdeliverytracker.core.ShopLinesLeft
 import com.plhery.peekdeliverytracker.core.ShopListedShare
 import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickList
@@ -59,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.shopCarrier
 import com.plhery.peekdeliverytracker.core.shopDescription
 import com.plhery.peekdeliverytracker.core.shopKeptByNumber
 import com.plhery.peekdeliverytracker.core.shopLabel
+import com.plhery.peekdeliverytracker.core.shopLinesLeft
 import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopNumberRequest
 import com.plhery.peekdeliverytracker.core.shopNumberTakes
@@ -125,6 +127,10 @@ internal fun DeliveriesSource.shopReadEnded(account: UUID, read: ShopRead, outco
     }
 }
 
+/** What [account]'s lines added from [site]'s lists are now, against the parcels and the orders in Peek ([shopLinesLeft]). */
+internal fun DeliveriesSource.shopLinesLeft(account: UUID, site: String): ShopLinesLeft =
+    shopLinesLeft(shopImports.of(account, site), parcels.value.takeIf { listIsWhole }, parcelOrders.wholeOrders(session.value.ordersOwner))
+
 /** [picture] as the JPEG a page sent carries: at quality 60, lower where that is more than the server takes; else null. */
 internal fun shopSampleJpeg(picture: Bitmap): ByteArray? {
     for (quality in listOf(SHOP_SAMPLE_QUALITY, 40, 20)) {
@@ -189,7 +195,8 @@ internal sealed interface ShopSendState {
  * carrier's first scan, for a package to add and for a parcel already in Peek. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
  * sign-in or check page stops it. A read adds by itself the packages on their way and the orders not shipped yet that
- * this device never showed the reader ([automatic]). It ends with the list of what it found, or why there is none
+ * this device never showed the reader ([automatic]), but none the reader deleted from Peek since it was added, which the
+ * list offers again ([ShopPick.deleted]). It ends with the list of what it found, or why there is none
  * ([state]), and what the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone
  * during a read but what it moves on in Peek: what it adds, an order kept without a number takes the first one its
  * packages show, and the parcels it finds in Peek are given their shop and items ([describe]). What each line added
@@ -239,7 +246,7 @@ internal class ShopRead(
     var readAt: Instant = now()
         private set
 
-    /** What the site's lines became in Peek, by key: those added from earlier lists, then from this one. */
+    /** What the site's lines became in Peek, by key: those added from earlier lists and still there, then from this one. */
     val became = mutableStateMapOf<String, ShopImport>()
 
     /** The list shows what the site's last read found, kept on this device, without a page ([show]). */
@@ -346,7 +353,7 @@ internal class ShopRead(
         stopped(first)?.let { return it }
         if (first.page != ORDERS || first.understood != true) return end(ShopReadState.Failed, ShopReadResultRequestOutcome.NotUnderstood)
         val orders = first.orders.orEmpty().toMutableList()
-        val added = imports.of(account, site.site)
+        val (added, gone) = source.shopLinesLeft(account, site.site)
         // The next orders pages, while the shop has more: one that fails or isn't understood ends them, and so does one
         // that joins the last read's list, whose older orders then stand ([shopOlder]).
         val opened = mutableSetOf(start)
@@ -381,7 +388,7 @@ internal class ShopRead(
         val numberTakes = shopNumberTakes(added, source.parcels.value)
         val pageReads = shopPageReads(added, source.parcels.value) + numberWaits
         val plan = if (amazon) {
-            trackPlan(orders, earlier, added, pageReads.keys, followed, source.parcels.value, waiting(source), began)
+            trackPlan(orders, earlier, added, pageReads.keys, followed, source.parcels.value, waiting(source), gone.keys, began)
         } else {
             ShopTrackPlan(trackPages(orders, shopSettled(added, followed) - pageReads.keys))
         }
@@ -399,11 +406,11 @@ internal class ShopRead(
         // The shop is asked for the links its orders page gives, from the page the read is on.
         val carrier = rules.shareCarrier?.let(::CarrierId)
         val asking = carrier?.let {
-            shopListedShares(orders, it, added, source.parcels.value, readAt, imports.seen(account, site.site), source.isGuest)
+            shopListedShares(orders, it, added, source.parcels.value, readAt, imports.seen(account, site.site) + gone.keys, source.isGuest)
         }.orEmpty()
         val steps = pages + asking.size + tracks.size
         // The list as far as the read has come, once the orders pages are read, then as each Track page is.
-        val fill = { partial = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares) }
+        val fill = { partial = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares, gone) }
         fill()
         for ((index, wanted) in asking.withIndex()) {
             progress = (pages + index).toFloat() / steps
@@ -456,12 +463,12 @@ internal class ShopRead(
             account, site.site,
             if (amazon) {
                 val kept = shopPagesSeen(orders, plan, seen, earlier, added, source.parcels.value, readAt, failed)
-                ShopReadKept(readAt, orders, shown, shares, kept, wholeAt)
+                ShopReadKept(readAt, orders, shown, shares, kept, wholeAt, gone.keys)
             } else {
-                ShopReadKept(readAt, orders, shown, shares)
+                ShopReadKept(readAt, orders, shown, shares, gone = gone.keys)
             },
         )
-        val list = shopPickList(orders, shown, inPeek, rules.name, added, shares)
+        val list = shopPickList(orders, shown, inPeek, rules.name, added, shares, gone)
         val waiting = waiting(source)
         // The orders this device kept from a list, then those kept elsewhere (the assistant, another device) under the
         // shop's order number of one of the list's: the package shipped gives each its number, not a parcel beside it.
@@ -487,6 +494,7 @@ internal class ShopRead(
         refresh(source, said)
         sendShared(source, said, orders, pageReads, numberTakes.keys)
         describe(source, list, added)
+        adopt(source, list)
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         val found = listed(list) is ShopReadState.Picking
         addAutomatic(source, list)
@@ -557,11 +565,22 @@ internal class ShopRead(
     fun show(kept: ShopReadKept, source: DeliveriesSource) {
         fromKept = true
         readAt = kept.readAt
-        val added = imports.of(account, site.site)
+        val (added, gone) = source.shopLinesLeft(account, site.site)
         became.putAll(added)
         progress = 1f
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
-        state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares))
+        state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares, gone))
+    }
+
+    /**
+     * Keeps, as if added from the list, each line of [list] found in Peek by its number alone, the parcel having come by
+     * hand or from an email: once the reader deletes it, no read adds it by itself.
+     */
+    private fun adopt(source: DeliveriesSource, list: ShopPickList) {
+        for (pick in list.picks) {
+            if (pick.kind != ShopPick.Kind.InPeek || pick.key in became) continue
+            shopParcel(pick, became, source.parcels.value)?.let { keep(pick.key, it.id) }
+        }
     }
 
     /**

@@ -145,6 +145,7 @@ class FakeDeliveries(
     override val usingCachedData = MutableStateFlow(false)
     override val serverDown = MutableStateFlow<MaintenanceNotice?>(null)
     override val listReadAt = MutableStateFlow<Instant?>(null)
+    override var listIsWhole = true
 
     /** How many times the list asked for the parcels again (`store.load(showSpinner: true)`). */
     var reloads = 0

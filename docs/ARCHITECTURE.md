@@ -1747,10 +1747,10 @@ number, which no carrier tracks.
   wins: a row that says delivered or returned, or any scan after the mark, takes it away.
   - An account's mark is `packages.marked_delivered_at`, set and taken back by its owner
     alone (`PUT`/`DELETE /api/packages/{id}/delivered`, `set_owned_package_delivered`),
-    served on the owner's routes only. The database drops it as such a row is stored, and
-    serving leaves out one made after it (`servedMark`). A marked parcel has no passed
-    estimate, delivery round or Peek AI estimate, and is archived as a delivered one is,
-    counted from the mark.
+    served on the owner's routes only, and counted on the card their friends see. The
+    database drops it as such a row is stored, and serving leaves out one made after it
+    (`servedMark`). A marked parcel has no passed estimate, delivery round or Peek AI
+    estimate, and is archived as a delivered one is, counted from the mark.
   - A guest's mark stays on the device beside the link (`markedDeliveredAt`,
     `src/peek/recents.ts`), dropped when an answer's scans overtake it. Keeping the link in
     an account marks the parcel there.

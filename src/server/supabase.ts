@@ -74,10 +74,11 @@ const PACKAGE_SELECT = `${PACKAGE_COLUMNS},${PACKAGE_EVENTS}`;
 /**
  * What a shared Passport is worked out from (`withSharedPassports` in friends.ts): the parcel's account, its scans
  * as `PACKAGE_SELECT` reads them and the columns serving them reads (eventPlaces.ts: the number, carrier and carrier
- * data, which tell the scans shown, their places and the rows shown under others). Its name, status, postcode,
- * archive date and the rest of what only the owner's apps show are left out: a shared Passport counts none of them.
+ * data, which tell the scans shown, their places and the rows shown under others), and its owner's mark of delivery,
+ * which their own Passport counts. Its name, status, postcode, archive date and the rest of what only the owner's apps
+ * show are left out: a shared Passport counts none of them.
  */
-const PASSPORT_PACKAGE_SELECT = `id,user_id,tracking_number,carrier,carrier_data,${PACKAGE_EVENTS}`;
+const PASSPORT_PACKAGE_SELECT = `id,user_id,tracking_number,carrier,carrier_data,marked_delivered_at,${PACKAGE_EVENTS}`;
 /**
  * The columns the schedule reads, `one_off` among them: a lookup without an account leaves the
  * schedule once nobody has answered for its number (unseenLookup.ts).

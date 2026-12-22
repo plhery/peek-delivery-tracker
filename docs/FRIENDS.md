@@ -18,6 +18,8 @@ Three switches control:
 - **"A parcel arrived this week"**, off for a new profile: a coarse signal with no parcel
   or exact time.
 
+Both count a parcel its owner marked as delivered, as the owner's own Passport does.
+
 Nothing else crosses the boundary: no parcel names or contents, tracking numbers, carriers,
 places finer than a country, emails, photos, active shipments or ids.
 

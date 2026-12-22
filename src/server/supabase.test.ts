@@ -1675,9 +1675,9 @@ describe('Friends passports', () => {
     const client = service();
     const row = (index: number, user_id: string, extra: JsonObject = {}): JsonObject => ({
       id: `5d000000-0000-4000-a000-${String(index).padStart(12, '0')}`, user_id, tracking_number: `SYNTHETIC${index}`, label: 'Private purchase',
-      carrier: 'swiss-post', sync_status: 'ok', dpd_postcode: '0000', carrier_data: {}, archived_at: null, tracking_events: [], ...extra,
+      carrier: 'swiss-post', sync_status: 'ok', dpd_postcode: '0000', carrier_data: {}, archived_at: null, marked_delivered_at: null, tracking_events: [], ...extra,
     });
-    const packages = [row(1, owner, { archived_at: '2026-09-01T00:00:00Z' }), row(2, friend, { tracking_number: 'TESTDELIVERED01' }), row(3, parcel), row(4, owner)];
+    const packages = [row(1, owner, { archived_at: '2026-09-01T00:00:00Z', marked_delivered_at: '2026-08-31T00:00:00Z' }), row(2, friend, { tracking_number: 'TESTDELIVERED01' }), row(3, parcel), row(4, owner)];
     const request = vi.spyOn(client, 'request').mockImplementation(postgrestTables({ packages }, 1000));
     const parcels = await client.passportParcels([owner, friend, owner, former]);
     expect(request).toHaveBeenCalledOnce();
@@ -1686,8 +1686,9 @@ describe('Friends passports', () => {
     expect(read.has('archived_at')).toBe(false);
     expect([...parcels].map(([account, list]) => [account, list.map(({ id }) => id)]))
       .toEqual([[owner, [packages[0]!.id, packages[3]!.id]], [friend, [packages[1]!.id]], [former, []]]);
-    // The parcel's account and what serving its scans reads, not its name, status, postcode or archive date.
-    expect(Object.keys(parcels.get(owner)![0]!).sort()).toEqual(['carrier', 'carrier_data', 'id', 'tracking_events', 'tracking_number', 'user_id']);
+    // The parcel's account, what serving its scans reads and its owner's mark, not its name, status, postcode or archive date.
+    expect(Object.keys(parcels.get(owner)![0]!).sort()).toEqual(['carrier', 'carrier_data', 'id', 'marked_delivered_at', 'tracking_events', 'tracking_number', 'user_id']);
+    expect(parcels.get(owner)![0]!.marked_delivered_at).toBe('2026-08-31T00:00:00Z');
     // The scans as the owner's apps read them, a review demo parcel's included.
     const owned = user();
     const ownerRequest = vi.spyOn(owned, 'request').mockResolvedValue([]);

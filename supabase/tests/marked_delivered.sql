@@ -77,4 +77,35 @@ begin
 end;
 $$;
 
+-- A friend's card counts the mark as an arrival at its moment, and a carrier's delivery at its scan's.
+do $$
+declare
+  owner constant uuid := '73000000-0000-4000-8000-000000000001';
+  parcel constant uuid := '73000000-0000-4000-8000-000000000011';
+  arrived jsonb;
+begin
+  insert into public.friend_profiles (user_id, nickname, share_stats, share_arrival) values (owner, 'Alex', true, true);
+  delete from public.tracking_events where package_id = parcel;
+  insert into public.tracking_events (package_id, stage, description, occurred_at, provider_event_id)
+    values (parcel, 'in_transit', 'Departed', now() - interval '60 days', 'ups:4');
+  update public.packages set current_stage = 'in_transit', marked_delivered_at = null where id = parcel;
+  if private.friend_card(owner)->'arrivedThisWeek' is distinct from 'false' then raise exception 'A parcel on its way arrived'; end if;
+  update public.packages set marked_delivered_at = now() where id = parcel;
+  if private.friend_card(owner)->'arrivedThisWeek' is distinct from 'true' then raise exception 'A marked parcel did not arrive'; end if;
+  update public.packages set marked_delivered_at = now() - interval '30 days' where id = parcel;
+  if private.friend_card(owner)->'arrivedThisWeek' is distinct from 'false' then raise exception 'A mark of last month arrived this week'; end if;
+  update public.packages set current_stage = 'returned', marked_delivered_at = now() where id = parcel;
+  if private.friend_card(owner)->'arrivedThisWeek' is distinct from 'false' then raise exception 'A returned parcel arrived'; end if;
+  -- Its carrier logs one more scan of the round after the delivery: the parcel stays delivered.
+  insert into public.tracking_events (package_id, stage, description, occurred_at, provider_event_id)
+    values (parcel, 'delivered', 'Delivered', now() - interval '1 second', 'ups:5'), (parcel, 'out_for_delivery', 'Round closed', now(), 'ups:6');
+  update public.packages set current_stage = 'delivered', marked_delivered_at = null where id = parcel;
+  arrived := private.friend_card(owner)->'arrivedThisWeek';
+  -- The second before now is last week's in the first second of a Monday, UTC.
+  if arrived is distinct from to_jsonb(now() - interval '1 second' >= date_trunc('week', now() at time zone 'UTC') at time zone 'UTC') then
+    raise exception 'A delivered parcel with a later scan did not arrive';
+  end if;
+end;
+$$;
+
 rollback;

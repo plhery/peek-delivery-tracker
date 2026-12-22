@@ -93,6 +93,18 @@ describe('Friends privacy boundary', () => {
     expect((await (await call()).json()).friends[0].stats).not.toHaveProperty('countries');
   });
 
+  it('counts a parcel its owner marked as delivered, as their own Passport does, until its carrier has the last word', async () => {
+    vi.spyOn(SupabaseUserClient.prototype, 'request').mockResolvedValue(storedSnapshot);
+    const marked = (scans: Array<[string, string, string?]>) => ({ ...stored(0, scans), marked_delivered_at: '2026-08-13T10:00:00Z' });
+    const read = vi.mocked(SupabaseServiceClient.prototype.passportParcels);
+    read.mockResolvedValue(new Map([[owner, [marked([['accepted', '2026-08-10T10:00:00Z'], ['in_transit', '2026-08-12T10:00:00Z']])]]]));
+    const body = await (await call()).json();
+    expect(body.friends[0].stats).toMatchObject({ deliveredCount: 1, averageDays: 3 });
+    expect(JSON.stringify(body)).not.toMatch(/marked|2026-/);
+    read.mockResolvedValue(new Map([[owner, [marked([['accepted', '2026-08-10T10:00:00Z'], ['returned', '2026-08-12T10:00:00Z']])]]]));
+    expect((await (await call()).json()).friends[0].stats).toMatchObject({ deliveredCount: 0 });
+  });
+
   it('counts a code that is also a state toward a friend\'s stamps only where the server placed the scan', async () => {
     vi.spyOn(SupabaseUserClient.prototype, 'request').mockResolvedValue(storedSnapshot);
     vi.mocked(SupabaseServiceClient.prototype.passportParcels).mockResolvedValue(new Map([[owner, [

@@ -13558,7 +13558,29 @@ export const CARRIER_CAPABILITIES = {
       "MX",
       "CO",
       "IT",
-      "CN"
+      "CN",
+      "AT",
+      "BH",
+      "DE",
+      "DO",
+      "ES",
+      "GB",
+      "GT",
+      "HN",
+      "HU",
+      "JO",
+      "KW",
+      "LB",
+      "MK",
+      "NZ",
+      "OM",
+      "PE",
+      "PL",
+      "QA",
+      "SK",
+      "SV",
+      "TR",
+      "ZA"
     ],
     "color": "#0032a0",
     "selectable": true,
@@ -13592,6 +13614,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^49\\d{12}$",
+        "confidence": "low",
+        "preferred": true
+      },
+      {
+        "pattern": "^3(?:6[67]|7[18]|80)\\d{10}$",
         "confidence": "low",
         "preferred": true
       },
@@ -125252,7 +125279,17 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.dpd.com/be/en/receiving/track-trace/",
-    "helpUrl": "https://www.dpd.com/be/en/contact/"
+    "helpUrl": "https://www.dpd.com/be/en/contact/",
+    "countries": [
+      "CZ",
+      "EE",
+      "HR",
+      "LT",
+      "LU",
+      "LV",
+      "SI",
+      "SK"
+    ]
   },
   "jiayou": {
     "displayName": "JiaYou Express",

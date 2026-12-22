@@ -3,7 +3,7 @@ title: 4PX spårning: nummer, statusar och vem du kontaktar
 description: Spåra ett 4PX-paket från Kina: hur ett 4PX-nummer ser ut, vad varje status betyder, vem som levererar sista biten och vem du frågar vid stopp.
 slug: 4px-spara-paket
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) är ett gränsöverskridande logistikföretag med bas i Shenzhen, Kina, som skickar paket utomlands åt näthandlare och lämnar över dem till en transportör i ditt land för sista sträckan. Spåra numret på 4PX egen webbplats, [track.4px.com](https://track.4px.com/), eller i rutan ovan. Numret kommer från butiken eller marknadsplatsen där du handlade, i leveransuppgifterna för din order.
@@ -74,7 +74,7 @@ Avläst 11 oktober 2026 listar 4PX spårningssajt en enda kontakt för alla unde
 
 [Peek](/) känner igen ett `4PX…CN`-nummer direkt. För ett LP-nummer som slutar på CN visar appen "Checking tracking services…" och sedan "4PX has this parcel." när 4PX känner till det; annars väljer du transportören med "Change". En länk från track.4px.com med `#/result/0/` och numret läses som 4PX oavsett vilket nummer den innehåller, så den fungerar även för det lokala "Tracking No.". Beställningar med flera paket går till universella spårningstjänster.
 
-Peek läser 4PX på engelska och visar statusen, historiken med platsen för varje skanning på en karta, leveranstid, destinationsland och den lokala transportören med dess nummer, när den transportören finns i Peeks lista (till exempel USPS). Paketet kan då följas där så snart det visar nyare framsteg. `Out for delivery`, `Delivery attempt unsuccessful` och en rad med bara `In transit` visas med Peeks egna ord, övriga rader som 4PX skriver dem. 4PX anger inget beräknat leveransdatum eller vikt.
+Peek läser 4PX på engelska och visar statusen, historiken med platsen för varje skanning på en karta, leveranstid, destinationsland och den lokala transportören med dess nummer, när den transportören finns i Peeks lista (till exempel USPS). Paketet kan då följas där så snart det visar nyare framsteg. 4PX anger inget beräknat leveransdatum eller vikt.
 
 Skanningstider läses i 4PX tidszoner, och en skanning utan tidszon efter platsens lokala klocka, och visas i din enhets tidszon. Medan du har paketet öppet, eller på leveransdagen med aviseringar påslagna, kontrollerar Peek upp till var 10:e minut, och upp till varannan minut från kl. 6:00 lokal tid den dag paketet går ut för leverans, så länge 4PX egen spårning svarar; annars en gång i timmen. Via spårningstjänster är det varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut på leveransdagen under samma villkor. När en annan transportör tar över leveransen följer Peek sedan den utdelande transportörens takt. Appen kan avisera om varje skanning, bara viktiga steg eller "Delivery only". Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek en gång i timmen, och var 6:e timme efter sju dagar utan nyheter i "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Peek kan inte kontakta 4PX eller butiken åt dig.
 

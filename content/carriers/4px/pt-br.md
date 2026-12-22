@@ -3,7 +3,7 @@ title: Rastreamento 4PX: códigos, status, alfândega e contato
 description: Rastreie encomendas 4PX Express da China no Brasil: formato dos códigos 4PX e LP...CN, significado dos status em inglês, entrega local e suporte.
 slug: rastreamento-4px
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 A 4PX (*递四方速递*, *4PX Express Co., Ltd.*) é uma empresa chinesa de logística internacional sediada em Shenzhen que despacha encomendas para lojas online e as entrega a uma transportadora local no país de destino para a última milha. Você pode acompanhar o envio no site da própria 4PX, em [track.4px.com](https://track.4px.com/), ou colando o código na caixa acima. O número é informado pela loja ou marketplace nos detalhes de envio do pedido.
@@ -74,7 +74,7 @@ A 4PX não lista contatos locais para destinatários no Brasil, Europa ou Estado
 
 O [Peek](/) reconhece códigos `4PX…CN` imediatamente. Para códigos `LP` terminados em `CN`, o app exibe "Consultando serviços de rastreamento…" e depois "4PX está com esta encomenda." assim que a 4PX confirma; se a 4PX não o conhecer, escolha a transportadora em "Trocar". Links de `track.4px.com` contendo `#/result/0/` e o código são identificados como 4PX independentemente do formato, inclusive para o "Tracking No." local. Pedidos com múltiplos volumes seguem pelos serviços globais de rastreamento.
 
-O Peek lê a 4PX em inglês e exibe a etapa, o histórico com o local de cada leitura no mapa, a hora da entrega, o país de destino e a transportadora local com seu número, quando essa parceira faz parte da lista do Peek (como o USPS). O acompanhamento então passa para ela assim que registra progresso mais recente. `Out for delivery`, `Delivery attempt unsuccessful` e uma linha que diz só `In transit` aparecem traduzidos nas etapas do Peek; demais linhas mantêm o texto da 4PX. A 4PX não informa data prevista de entrega nem peso.
+O Peek lê a 4PX em inglês e exibe a etapa, o histórico com o local de cada leitura no mapa, a hora da entrega, o país de destino e a transportadora local com seu número, quando essa parceira faz parte da lista do Peek (como o USPS). O acompanhamento então passa para ela assim que registra progresso mais recente. A 4PX não informa data prevista de entrega nem peso.
 
 Os horários respeitam os fusos da 4PX (ou do local quando ausente) e aparecem no horário do seu aparelho. Enquanto você mantém a encomenda aberta, ou no dia da entrega com alertas ativados, o Peek verifica atualizações até a cada 10 minutos — e até a cada 2 minutos a partir das 6h no horário local no dia em que sai para entrega, enquanto o rastreador próprio da 4PX responde; fora disso, checa de hora em hora. Pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega enquanto o pacote estiver aberto ou com alertas ligados. Quando outra transportadora assume a entrega, o Peek segue o ritmo dela. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a 4PX nem a loja em seu nome.
 

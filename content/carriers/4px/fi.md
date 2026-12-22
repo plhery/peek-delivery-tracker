@@ -3,7 +3,7 @@ title: 4PX-seuranta: numerot, tilat ja yhteystiedot
 description: Seuraa 4PX-pakettia Kiinasta: miltä 4PX-numero näyttää, mitä kukin tila tarkoittaa, kuka hoitaa loppujakelun ja keneen ottaa yhteyttä viiveessä.
 slug: 4px-paketin-seuranta
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) on Shenzhenissä Kiinassa toimiva rajat ylittävä logistiikkayhtiö, joka kuljettaa verkkokauppiaiden paketteja ulkomaille ja luovuttaa ne kohdemaan kuljetusyhtiölle loppujakelua varten. Seuraa numeroa 4PX:n omalla sivulla osoitteessa [track.4px.com](https://track.4px.com/) tai yllä olevassa kentässä. Numeron saat verkkokaupalta tai markkinapaikalta, josta ostit, tilauksesi toimitustiedoista.
@@ -74,7 +74,7 @@ Tarkistettu 11. lokakuuta 2026: 4PX:n seurantasivusto ilmoittaa kaikille yhden y
 
 [Peek](/) tunnistaa `4PX…CN`-numeron heti. CN-päätteisellä LP-numerolla sovellus näyttää tekstin "Checking tracking services…" ja sitten "4PX has this parcel.", kun 4PX tuntee sen; jos ei, valitse kuljetusyhtiö painikkeella "Change". Linkki osoitteesta track.4px.com, jossa on `#/result/0/` ja numero, luetaan 4PX:nä riippumatta numeron muodosta, joten se toimii myös paikalliselle "Tracking No." -numerolle. Usean paketin tilaukset menevät yleisten seurantapalveluiden kautta.
 
-Peek lukee 4PX:ää englanniksi ja näyttää tilan, historian ja kunkin skannauksen sijainnin kartalla, toimitusajan, kohdemaan sekä paikallisen kuljetusyhtiön numeroineen, kun kyseinen yhtiö on Peekin listalla (esimerkiksi USPS). Pakettia voidaan silloin seurata siellä heti, kun se näyttää tuoreempaa etenemistä. `Out for delivery`, `Delivery attempt unsuccessful` ja rivi, jossa lukee pelkkä `In transit`, näkyvät Peekin omilla ilmaisuilla; muut rivit sellaisina kuin 4PX ne kirjoittaa. 4PX ei anna arvioitua toimituspäivää tai painoa.
+Peek lukee 4PX:ää englanniksi ja näyttää tilan, historian ja kunkin skannauksen sijainnin kartalla, toimitusajan, kohdemaan sekä paikallisen kuljetusyhtiön numeroineen, kun kyseinen yhtiö on Peekin listalla (esimerkiksi USPS). Pakettia voidaan silloin seurata siellä heti, kun se näyttää tuoreempaa etenemistä. 4PX ei anna arvioitua toimituspäivää tai painoa.
 
 Skannausajat luetaan 4PX:n aikavyöhykkeissä — ilman aikavyöhykettä oleva skannaus paikkakunnan kellon mukaan — ja näytetään laitteesi aikavyöhykkeessä. Kun paketti on sinulla auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tilan jopa 10 minuutin välein, ja sinä päivänä, jona paketti lähtee jakeluun, klo 6:00 paikallista aikaa alkaen jopa 2 minuutin välein, kunhan 4PX:n oma seuranta vastaa; muulloin tunnin välein. Seurantapalveluiden kautta tahti on kerran tunnissa, hiljaisen vuorokauden jälkeen 3 tunnin välein ja toimituspäivänä samalla ehdolla jopa 15 minuutin välein. Kun toinen kuljetusyhtiö ottaa jakelun hoitaakseen, Peek siirtyy jakeluyhtiön tahtiin. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vaihtoehdolla "Delivery only". Kahden päivän hiljaisuuden jälkeen (12 tunnin jälkeen, jos paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Se ei voi ottaa puolestasi yhteyttä 4PX:ään tai kauppaan.
 

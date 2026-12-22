@@ -3,7 +3,7 @@ title: Hermes tracking: German statuses explained in English
 description: Track a Hermes parcel in Germany: where the number is, what Hermes's German statuses mean in English, ParcelShops, missed deliveries and how to reach Hermes.
 slug: hermes-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-22
 ---
 
 Hermes Germany is the Otto Group's Hamburg-based parcel carrier, focused on deliveries within Germany. Track a parcel with its Sendungsnummer (tracking number) on [myhermes.de](https://www.myhermes.de/empfangen/sendungsverfolgung/), in German only, or paste the number in the box above. The sender has the number; Hermes's own emails reach you if the sender passed on your email address.
@@ -79,7 +79,7 @@ Hermes lists no customer-service phone line, hours or chat; the head-office numb
 
 Typed in the box on this page, a number is asked of Hermes Germany first, even one that fits none of the shapes above, unless Peek recognises it at once as another carrier's number. If Hermes Germany alone knows it, Peek names Hermes Germany; if another carrier knows it too, you choose yours (except on a `022` 14-digit number passing Hermes's check, where Hermes Germany wins). Picked by hand with "Change", Peek accepts 8 to 20 letters and digits (with at least one digit); Hermes's own web form asks for 14 to 20. myhermes.de links can be pasted; no postcode is needed.
 
-Peek shows the status, history, expected day (with Hermes's time window when it gives one), sending shop and delivery time. At a ParcelShop it shows "Ready for pickup" with the shop's name and address, and "Picked up at" once collected. It drops your name, address and booked preferences. Each scan keeps Hermes's own sentence, which Peek asks for in English, though some lines stay German and `Die Sendung wurde erfolgreich zugestellt.` shows as "Delivered"; delivery to a neighbour, or pickup at a ParcelShop, counts as delivered. A parcel in a Hermes Box shows "Ready for pickup" until you take it out with its pickup TAN. Hermes names places only inside its sentences: Peek reads the depot, destination region or country, or the ParcelShop's town from them and shows it on the map.
+Peek shows the status, history, expected day (with Hermes's time window when it gives one), sending shop and delivery time. At a ParcelShop it shows "Ready for pickup" with the shop's name and address, and "Picked up at" once collected. It drops your name, address and booked preferences. Some scans stay in German, in Hermes's own words. Delivery to a neighbour, or pickup at a ParcelShop, counts as delivered. A parcel in a Hermes Box shows "Ready for pickup" until you take it out with its pickup TAN. Hermes names places only inside its sentences: Peek reads the depot, destination region or country, or the ParcelShop's town from them and shows it on the map.
 
 While Hermes's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Hermes scans the parcel out for delivery, from 6 a.m. German time — or from half an hour before Hermes's time window opens — those 10-minute checks step up to every 2 minutes; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

@@ -3,7 +3,7 @@ title: Śledzenie Hermes Niemcy: statusy po polsku i doręczenie
 description: Śledzenie przesyłek Hermes Germany (myHermes) po polsku: numer nadania, tłumaczenie statusów, doręczenie do Polski, brak cła w UE i reklamacje.
 slug: sledzenie-hermes
 published: 2026-11-18
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Hermes Germany (*myHermes*, *Hermes Borderguru*) to niemiecki przewoźnik paczkowy z grupy Otto (*Otto Group*) obsługujący zakupy z niemieckich sklepów i wysyłki do Polski. Wklej numer nadania (*Sendungsnummer*) w polu powyżej w [Peek](/) lub sprawdź go na niemieckiej stronie `myhermes.de`, aby zobaczyć polski etap przesyłki, godziny w swojej strefie czasowej oraz ewentualne przekazanie polskiemu partnerowi.
@@ -26,7 +26,7 @@ Wybrane przesyłki — takie jak usługa przewozu bagażu *Hermes Gepäckversand
 
 ## Statusy śledzenia Hermes wyjaśnione po polsku
 
-Strona `myhermes.de` działa wyłącznie po niemiecku; gdy sprawdzasz paczkę po polsku, Peek pobiera z systemu Hermes Germany komunikaty w języku angielskim, choć pojedyncze wpisy pozostają po niemiecku. Poniżej znajdziesz oryginalne komunikaty z historii oraz odpowiadający im etap w Peek:
+Strona `myhermes.de` działa wyłącznie po niemiecku, a Peek pobiera z Hermes Germany wersję angielską. Poniżej znajdziesz oryginalne komunikaty z historii oraz odpowiadający im etap w Peek:
 
 | Komunikat Hermes | Etap w Peek | Co to oznacza dla odbiorcy |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Tylko w Wielkiej Brytanii, gdzie dawny Hermes UK działa od marca 2022 roku jako
 
 ### Dlaczego statusy Hermes są po angielsku lub po niemiecku?
 
-Strona `myhermes.de` działa wyłącznie po niemiecku, natomiast Peek pobiera angielską wersję opisów (część wpisów zostaje po niemiecku) i tłumaczy główny etap przesyłki na język polski („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Dostarczona”). Trzy częste wpisy Peek też pokazuje po polsku: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` jako „Otrzymano dane przesyłki”, `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` jako „Wydana do doręczenia, planowo dzisiaj”, a `Die Sendung wurde erfolgreich zugestellt.` jako „Dostarczona”.
+Strona `myhermes.de` działa wyłącznie po niemiecku, a Peek pobiera angielską wersję opisów. Niektóre wpisy pozostają po angielsku lub niemiecku, w brzmieniu Hermes.
 
 ### Czy za paczkę Hermes z Niemiec do Polski płaci się cło?
 

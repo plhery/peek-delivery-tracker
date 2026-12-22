@@ -3,7 +3,7 @@ title: Rastreamento Hermes Alemanha: estados explicados e entrega
 description: Segue uma encomenda Hermes Germany (myHermes) em português: formatos do número de seguimento, estados traduzidos, entrega em Portugal, alfândega e Peek.
 slug: rastreamento-hermes
 published: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 A Hermes Germany (também apresentada como *myHermes* ou *Hermes Borderguru*) é a transportadora alemã de encomendas do grupo Otto (*Otto Group*). Para seguires uma compra expedida da Alemanha, podes consultar o site alemão `myhermes.de` ou colar o código na caixa acima no [Peek](/) para leres a etapa atual em português e as horas no teu fuso horário.
@@ -26,7 +26,7 @@ O serviço de bagagem *Hermes Gepäckversand* (Deutsche Bahn) e referências de 
 
 ## Estados de rastreamento da Hermes explicados em português
 
-O portal `myhermes.de` está apenas em alemão; em português, o Peek pede à Hermes Germany as frases oficiais em inglês, embora algumas linhas permaneçam em alemão:
+O portal `myhermes.de` está apenas em alemão; o Peek pede à Hermes Germany a versão inglesa. Estas são as mensagens:
 
 | Mensagem da Hermes | Etapa no Peek | O que significa |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Apenas no Reino Unido, onde a Hermes UK passou a [Evri](carrier:evri) em março 
 
 ### Porque é que as leituras aparecem em inglês ou em alemão?
 
-Para português, o Peek pede à Hermes Germany os textos dos eventos em inglês (algumas linhas ficam em alemão) e traduz a etapa principal para português. Três linhas frequentes aparecem também em português: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` como «Dados do envio recebidos», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` como «Em distribuição, entrega prevista para hoje» e `Die Sendung wurde erfolgreich zugestellt.` como «Entregue».
+A Hermes Germany escreve as suas mensagens em alemão e em inglês, e o Peek pede a versão inglesa. Algumas leituras ficam em inglês ou em alemão, com as palavras da Hermes.
 
 ### Como seguir móveis enviados pela Hermes na Alemanha?
 

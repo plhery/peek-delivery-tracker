@@ -3,7 +3,7 @@ title: 4PX rastreio: números, estados e contacto em Portugal
 description: Rastreio 4PX em Portugal: como é um número 4PX, o que quer dizer cada estado, quem faz a entrega final e a quem perguntar quando a encomenda parece parada.
 slug: 4px-rastreio
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 A 4PX (递四方速递, 4PX Express Co., Ltd.) é uma empresa de logística transfronteiriça de Shenzhen, na China: envia para o estrangeiro as encomendas de lojas online e entrega-as a uma transportadora do país de destino, que faz a última parte do caminho. Podes seguir o número no site da 4PX, [track.4px.com](https://track.4px.com/), ou colá-lo na caixa no topo desta página. O número vem da loja ou da plataforma onde compraste, nos dados de envio da encomenda.
@@ -82,7 +82,7 @@ A 4PX não publica nenhum contacto para quem recebe em Portugal nem noutro país
 
 O [Peek](/) reconhece logo um número `4PX…CN`. Com um número LP terminado em CN, mostra «A verificar serviços de seguimento…» e depois «4PX tem esta encomenda.» quando a 4PX o conhece; se não, escolhe tu a transportadora em «Alterar». Uma ligação do track.4px.com com `#/result/0/` e o número é lida como 4PX seja qual for o número, por isso serve também para o número local. As encomendas com vários volumes vão para serviços universais de seguimento.
 
-O Peek lê a 4PX em inglês e mostra o estado, o histórico com o local de cada leitura num mapa, a hora de entrega, o país de destino e, quando a reconhece na sua lista (os USPS, por exemplo), a transportadora local com o número dela. A encomenda pode então passar a ser seguida aí, depois de lá aparecerem leituras mais recentes. `Out for delivery`, `Delivery attempt unsuccessful` e uma linha que diz só `In transit` aparecem com as palavras do Peek; o resto, como a 4PX escreve. O Peek não mostra data de entrega prevista nem peso.
+O Peek lê a 4PX em inglês e mostra o estado, o histórico com o local de cada leitura num mapa, a hora de entrega, o país de destino e, quando a reconhece na sua lista (os USPS, por exemplo), a transportadora local com o número dela. A encomenda pode então passar a ser seguida aí, depois de lá aparecerem leituras mais recentes. O Peek não mostra data de entrega prevista nem peso.
 
 As horas são lidas nos fusos horários da 4PX (as de uma leitura sem fuso, na hora do local onde foi feita) e mostradas no fuso horário do teu dispositivo. Enquanto tens a encomenda aberta, ou no dia da entrega com as notificações ativas, o Peek verifica até de 10 em 10 minutos, até de 2 em 2 quando a encomenda sai para entrega (nesse dia, a partir das 6h00, hora local, e enquanto for o próprio seguimento da 4PX a responder; através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos no dia da entrega enquanto a encomenda estiver aberta ou com notificações ativas); fora disso, de hora a hora. Pode enviar-te notificações de todas as leituras, só dos passos importantes ou «Só a entrega». Quando outra transportadora fica com a entrega, o Peek segue o ritmo da que entrega a encomenda. Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e a cada 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Não pode contactar a 4PX nem a loja por ti.
 

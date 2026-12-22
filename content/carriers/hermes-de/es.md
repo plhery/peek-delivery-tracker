@@ -3,7 +3,7 @@ title: Hermes seguimiento: paquetes de Alemania a España
 description: Seguimiento Hermes Germany de Alemania a España: número H/14 cifras, estados en alemán e inglés, socio local (Internat. Versandpartner), 6–8 días y contacto.
 slug: hermes-seguimiento
 published: 2026-10-23
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Hermes Germany (grupo Otto, sede en Hamburgo) reparte dentro de Alemania y entrega paquetes en España a través de un socio local (*Systempartner*). Sigue tu envío pegando el *Sendungsnummer* (myhermes.de acepta de 14 a 20 letras y cifras) en la casilla de arriba o en [myhermes.de](https://www.myhermes.de/empfangen/sendungsverfolgung/) — debajo explicamos los estados, cómo ver al repartidor en España, plazos y reclamaciones.
@@ -24,7 +24,7 @@ Las formas que conoce Peek (ejemplos inventados):
 
 ## Estados de Hermes: qué significa cada uno
 
-myhermes.de muestra el historial (Sendungsverlauf) en alemán. Peek pide a Hermes la versión inglesa, así que en Peek verás los mismos pasos con el texto inglés de Hermes, y alguno en alemán, salvo tres frecuentes, que salen en español: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` como «Datos del envío recibidos», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` como «En reparto, entrega prevista hoy» y `Die Sendung wurde erfolgreich zugestellt.` como «Entregado». Estos son los de un envío internacional:
+myhermes.de muestra el historial (Sendungsverlauf) en alemán, y Peek pide a Hermes la versión inglesa. Estos son los pasos de un envío internacional:
 
 | Hermes dice | Qué significa para ti |
 | --- | --- |

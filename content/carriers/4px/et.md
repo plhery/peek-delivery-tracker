@@ -3,7 +3,7 @@ title: 4PX jälgimine: numbrid, staatused ja kontakt
 description: Jälgi 4PX pakki Hiinast: milline 4PX number välja näeb, mida iga staatus tähendab, kes tarnib viimase miili ja kellelt küsida, kui jälgimine seisab.
 slug: 4px-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) on Shenzhenis Hiinas asuv piiriülene logistikaettevõte, mis saadab veebimüüjate pakke välismaale ja annab need viimase miili tarneks üle sinu riigi vedajale. Jälgi numbrit 4PX enda saidil [track.4px.com](https://track.4px.com/) või ülaltoodud kastis. Number tuleb poest või platvormilt, kust sa ostsid, sinu tellimuse tarneandmete alt.
@@ -74,7 +74,7 @@ Kontrollitud 11. oktoobril 2026: 4PX jälgimissait näitab kõigile ühte kontak
 
 [Peek](/) tunneb `4PX…CN`-numbri kohe ära. CN-iga lõppeva LP-numbri puhul näitab rakendus „Checking tracking services…“ ja seejärel „4PX has this parcel.“, kui 4PX seda teab; kui ei, vali vedaja nupuga „Change“. Link lehelt track.4px.com kujul `#/result/0/` koos numbriga loetakse 4PX-iks sõltumata numbrist, nii et see töötab ka kohaliku „Tracking No.“ jaoks. Mitmest pakist koosnevad tellimused lähevad universaalsetesse jälgimisteenustesse.
 
-See loeb 4PX-i inglise keeles ja kuvab staatuse, ajaloo iga skaneeringu asukohaga kaardil, tarneaja, sihtriigi ning kohaliku vedaja koos tema numbriga, kui see vedaja on Peeki nimekirjas (näiteks USPS). Siis saab pakki seal jälgida niipea, kui seal ilmub uuem edenemine. `Out for delivery`, `Delivery attempt unsuccessful` ja rida, kus on ainult `In transit`, ilmuvad Peeki enda sõnastuses; muud read nii, nagu 4PX neid kirjutab. 4PX ei anna eeldatavat tarnekuupäeva ega kaalu.
+See loeb 4PX-i inglise keeles ja kuvab staatuse, ajaloo iga skaneeringu asukohaga kaardil, tarneaja, sihtriigi ning kohaliku vedaja koos tema numbriga, kui see vedaja on Peeki nimekirjas (näiteks USPS). Siis saab pakki seal jälgida niipea, kui seal ilmub uuem edenemine. 4PX ei anna eeldatavat tarnekuupäeva ega kaalu.
 
 Skaneerimise kellaajad loetakse 4PX ajavööndites — ilma ajavööndita skaneering selle asukoha kella järgi — ja kuvatakse sinu seadme ajavööndis. Kui sul on pakk avatud või tarnepäeval teavitused sisse lülitatud, kontrollib Peek kuni iga 10 minuti järel, ning päeval, mil pakk läheb tarnele, alates kell 6:00 kohaliku aja järgi kuni iga 2 minuti järel, niikaua kui 4PX enda jälgimine vastab; muul ajal kord tunnis. Jälgimisteenuste kaudu on see kord tunnis, pärast vaikset päeva iga 3 tunni järel ja tarnepäeval samal tingimusel kuni iga 15 minuti järel. Kui tarne võtab üle teine vedaja, järgib Peek seejärel tarniva vedaja tempot. See võib sind teavitada igast skaneeringust, ainult olulistest sammudest või valikuga „Delivery only“. Pärast kaht päeva ilma uudisteta (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis, ja pärast seitset päeva ilma uudisteta staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See ei saa sinu eest 4PX-i ega poega ühendust võtta.
 

@@ -3,7 +3,7 @@ title: 4PX traccia pacco: numero, stati e chi consegna
 description: Traccia un pacco 4PX dalla Cina: com'è fatto il numero, cosa vogliono dire gli stati in inglese, chi consegna in Italia e a chi chiedere se si ferma.
 slug: 4px-traccia-pacco
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) è un'azienda di logistica di Shenzhen, in Cina, che spedisce all'estero i pacchi dei venditori online e li affida a un corriere del tuo Paese per l'ultimo tratto. Puoi tracciare il numero sul sito di 4PX, [track.4px.com](https://track.4px.com/), oppure nel box qui sopra. Il numero te lo dà il negozio o il marketplace dove hai comprato, nei dettagli di spedizione dell'ordine.
@@ -74,7 +74,7 @@ All'11 ottobre 2026 il sito di tracciamento di 4PX indica un solo contatto per t
 
 [Peek](/) riconosce subito un numero `4PX…CN`. Per un numero LP che finisce con CN, mostra «Verifica dei servizi di tracciamento…» e poi «4PX ha questo pacco.» se 4PX lo conosce; altrimenti scegli tu il corriere con «Cambia». Un link di track.4px.com con `#/result/0/` e il numero viene letto come 4PX qualunque numero contenga, quindi anche con un «Tracking No.» locale a cui 4PX risponde. Gli ordini con più colli passano ai servizi di tracking universali.
 
-Legge 4PX in inglese e mostra lo stato, la cronologia con il luogo di ogni scansione su una mappa, l'ora della consegna, il Paese di destinazione e il corriere locale con il suo numero, quando quel corriere è tra quelli di Peek (USPS, per esempio). Può allora seguire il pacco da lui appena mostra passi più recenti. `Out for delivery`, `Delivery attempt unsuccessful` e una riga che dice solo `In transit` compaiono con le parole di Peek, in italiano; le altre righe come le scrive 4PX. 4PX non dà una data di consegna prevista né il peso.
+Legge 4PX in inglese e mostra lo stato, la cronologia con il luogo di ogni scansione su una mappa, l'ora della consegna, il Paese di destinazione e il corriere locale con il suo numero, quando quel corriere è tra quelli di Peek (USPS, per esempio). Può allora seguire il pacco da lui appena mostra passi più recenti. 4PX non dà una data di consegna prevista né il peso.
 
 Gli orari delle scansioni sono letti nei fusi orari di 4PX, o sull'ora del luogo per una scansione senza fuso orario, e mostrati nel fuso orario del tuo dispositivo. Mentre hai il pacco aperto, o nel giorno della consegna con le notifiche attive, il controllo avviene fino a ogni 10 minuti, fino a ogni 2 quando il pacco è in consegna (il giorno stesso, dalle 6.00 ora locale e finché risponde il tracking di 4PX; tramite i soli servizi di tracciamento: ogni ora, ogni 3 ore dopo una giornata senza novità e fino a ogni 15 minuti il giorno della consegna a pacco aperto o con notifiche attive); altrimenti, ogni ora. Peek può mandarti notifiche: per ogni scansione, solo per i passaggi importanti o «Solo la consegna». Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco. Dopo due giorni senza novità, o dopo 12 ore se il pacco è ancora su «Etichetta creata» o «Preso in carico», Peek controlla solo una volta all'ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Non può contattare 4PX o il negozio al posto tuo.
 

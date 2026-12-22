@@ -3,7 +3,7 @@ title: 4PX pakket volgen: nummers, statussen en contact
 description: Volg een 4PX-pakket uit China: hoe een 4PX-nummer eruitziet, wat elke status betekent, wie de laatste mijl bezorgt en wie je vraagt bij vertraging.
 slug: 4px-pakket-volgen
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) is een grensoverschrijdend logistiek bedrijf uit Shenzhen, China, dat pakketten voor webverkopers naar het buitenland verstuurt en ze voor de laatste mijl overdraagt aan een vervoerder in jouw land. Volg het nummer op de eigen site van 4PX, [track.4px.com](https://track.4px.com/), of in het vak hierboven. Het nummer komt van de webshop of marktplaats waar je hebt gekocht, in de verzendgegevens van je bestelling.
@@ -74,7 +74,7 @@ Gelezen op 11 oktober 2026 vermeldt de trackingsite van 4PX één contactpunt vo
 
 [Peek](/) herkent een `4PX…CN`-nummer direct. Bij een LP-nummer dat eindigt op CN toont de app "Checking tracking services…" en daarna "4PX has this parcel." zodra 4PX het kent; zo niet, kies dan de vervoerder via "Change". Een link van track.4px.com met `#/result/0/` en het nummer wordt als 4PX ingelezen ongeacht welk nummer erin staat, dus het werkt ook voor het lokale "Tracking No.". Bestellingen uit meerdere pakketten gaan via universele trackingdiensten.
 
-Peek leest 4PX in het Engels uit en toont de status, de geschiedenis met de plaats van elke scan op een kaart, het bezorgtijdstip, het land van bestemming en de lokale vervoerder met zijn nummer, als die vervoerder in de lijst van Peek staat (zoals USPS). Het pakket kan dan daar worden gevolgd zodra die nieuwere voortgang toont. `Out for delivery`, `Delivery attempt unsuccessful` en een regel met alleen `In transit` verschijnen in de eigen bewoordingen van Peek; andere regels zoals 4PX ze schrijft. 4PX geeft geen verwachte bezorgdatum of gewicht.
+Peek leest 4PX in het Engels uit en toont de status, de geschiedenis met de plaats van elke scan op een kaart, het bezorgtijdstip, het land van bestemming en de lokale vervoerder met zijn nummer, als die vervoerder in de lijst van Peek staat (zoals USPS). Het pakket kan dan daar worden gevolgd zodra die nieuwere voortgang toont. 4PX geeft geen verwachte bezorgdatum of gewicht.
 
 Scantijden worden gelezen in de tijdzones van 4PX, of bij een scan zonder tijdzone in de lokale tijd van die plaats, en weergegeven in de tijdzone van jouw apparaat. Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, en vanaf 6:00 lokale tijd op de dag waarop het pakket uitgaat voor bezorging tot elke 2 minuten, zolang de eigen tracker van 4PX antwoordt; anders elk uur. Via trackingdiensten is dat elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op de bezorgdag onder dezelfde voorwaarde. Zodra een andere vervoerder de bezorging overneemt, volgt Peek het tempo van de bezorgende vervoerder. Je kunt meldingen krijgen bij elke scan, alleen belangrijke stappen of "Delivery only". Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Peek kan geen contact opnemen met 4PX of de webshop namens jou.
 

@@ -3,7 +3,7 @@ title: Tracking Hermes Germania: stati spiegati, consegna e dogana
 description: Traccia un pacco Hermes Germany (myHermes) in italiano: formati del numero di spedizione, significato degli stati, consegna in Italia o Svizzera, dogana e Peek.
 slug: tracking-hermes
 published: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-22
 ---
 
 Hermes Germany (indicato anche come *myHermes* o *Hermes Borderguru*) è il corriere pacchi tedesco del gruppo Otto (*Otto Group*). Per seguire un ordine partito dalla Germania puoi usare il sito tedesco `myhermes.de` oppure incollare il codice nel riquadro qui sopra su [Peek](/) per leggere subito lo stato in italiano e gli orari nel tuo fuso orario.
@@ -26,7 +26,7 @@ Il servizio bagagli *Hermes Gepäckversand* (Deutsche Bahn) e i riferimenti a 14
 
 ## Stati del tracking Hermes spiegati in italiano
 
-Il sito `myhermes.de` è in tedesco; per chi legge in italiano, Peek richiede a Hermes Germany i testi ufficiali in inglese, anche se alcune righe restano in tedesco:
+Il sito `myhermes.de` è in tedesco; Peek ne chiede la versione inglese. Ecco i messaggi:
 
 | Messaggio di Hermes | Fase in Peek | Significato pratico |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Solo nel Regno Unito, dove Hermes UK è diventato [Evri](carrier:evri) nel marzo
 
 ### Perché le scansioni di Hermes sono in inglese o in tedesco?
 
-Per chi legge in italiano Peek chiede a Hermes Germany i testi degli eventi in inglese (alcune righe restano in tedesco) e traduce la fase principale in italiano. Tre righe frequenti compaiono anche in italiano: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` come «Dati della spedizione ricevuti», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` come «In consegna, prevista per oggi» e `Die Sendung wurde erfolgreich zugestellt.` come «Consegnato».
+Hermes Germany scrive i suoi messaggi in tedesco e in inglese, e Peek chiede la versione inglese. Alcune scansioni restano in inglese o in tedesco, con le parole di Hermes.
 
 ### Come seguo mobili spediti con Hermes in Germania?
 

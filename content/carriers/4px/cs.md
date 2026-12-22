@@ -3,7 +3,7 @@ title: Sledování 4PX: čísla, stavy a na koho se obrátit
 description: Sledujte balík 4PX z Číny: jak vypadá číslo 4PX, co znamená každý stav, kdo doručuje poslední míli a koho se ptát, když sledování stojí.
 slug: 4px-sledovani-zasilek
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-22
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) je přeshraniční logistická společnost se sídlem v Šen-čenu v Číně, která odesílá balíky do zahraničí pro internetové prodejce a předává je dopravci ve vaší zemi k doručení na poslední míli. Číslo sledujte na vlastním webu 4PX, [track.4px.com](https://track.4px.com/), nebo v poli výše. Číslo pochází z obchodu nebo tržiště, kde jste nakoupili, v údajích o dopravě vaší objednávky.
@@ -74,7 +74,7 @@ Podle stavu z 11. října 2026 uvádí sledovací web 4PX v sekci Help, Contact 
 
 [Peek](/) rozpozná číslo ve tvaru `4PX…CN` okamžitě. U čísla LP končícího na CN aplikace ukáže „Checking tracking services…“ a následně „4PX has this parcel.“, jakmile ho 4PX zná; pokud ne, vyberte dopravce tlačítkem „Change“. Odkaz z track.4px.com s `#/result/0/` a číslem se čte jako 4PX bez ohledu na to, jaké číslo obsahuje, takže funguje i pro místní „Tracking No.“. Objednávky s více balíky jdou přes univerzální sledovací služby.
 
-Peek čte 4PX v angličtině a zobrazuje stav, historii s místem každého skenu na mapě, čas doručení, cílovou zemi i místního dopravce s jeho číslem, pokud je tento dopravce v seznamu Peeku (například USPS). Balík pak lze sledovat tam, jakmile ukáže novější posun. `Out for delivery`, `Delivery attempt unsuccessful` a řádek, kde stojí jen `In transit`, se zobrazují vlastními slovy Peeku; ostatní řádky tak, jak je píše 4PX. 4PX neposkytuje očekávané datum doručení ani hmotnost.
+Peek čte 4PX v angličtině a zobrazuje stav, historii s místem každého skenu na mapě, čas doručení, cílovou zemi i místního dopravce s jeho číslem, pokud je tento dopravce v seznamu Peeku (například USPS). Balík pak lze sledovat tam, jakmile ukáže novější posun. 4PX neposkytuje očekávané datum doručení ani hmotnost.
 
 Časy skenů se čtou v časových pásmech 4PX — sken bez pásma podle hodin daného místa — a zobrazují se v časovém pásmu vašeho zařízení. Dokud máte balík otevřený, nebo v den doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, a v den, kdy balík vyjede k doručení, od 6:00 místního času až každé 2 minuty, dokud vlastní systém 4PX odpovídá; jinak každou hodinu. Přes sledovací služby je to každou hodinu, po dni klidu každé 3 hodiny a v den doručení za stejné podmínky až každých 15 minut. Jakmile doručení převezme jiný dopravce, Peek pokračuje tempem doručujícího dopravce. Může upozorňovat na každý sken, jen na důležité kroky nebo volbou „Delivery only“. Po dvou dnech bez novinek (po 12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Nemůže za vás kontaktovat 4PX ani obchod.
 

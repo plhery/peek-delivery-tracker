@@ -256,10 +256,22 @@ android {
             // Every test runs in one JVM, and an iPad-sized screenshot compares images of 20 MB and more: Gradle's
             // default 512 MB runs out.
             it.maxHeapSize = "2g"
+            // Robolectric unpacks a folder for each test and deletes them only as the JVM exits, 10 seconds at most: a full
+            // run left thousands in the computer's temporary folder. Each run has a folder of its own, emptied before it
+            // and after it.
+            val unpacked = it.temporaryDir.resolve("unpacked")
+            it.jvmArgumentProviders.add(TemporaryFolder(unpacked))
+            it.doFirst { unpacked.deleteRecursively(); unpacked.mkdirs() }
+            it.doLast { unpacked.deleteRecursively() }
             // A failed test's message shows in the build's log, CI's included, not only in its report.
             it.testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
         }
     }
+}
+
+/** The JVM's temporary folder, whose path is no input of the tests: the build cache serves every checkout. */
+class TemporaryFolder(@get:Internal val folder: File) : CommandLineArgumentProvider {
+    override fun asArguments() = listOf("-Djava.io.tmpdir=${folder.path}")
 }
 
 kotlin {

@@ -28,7 +28,7 @@ import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent 
 import { errorType, logOperationalEvent } from './observability';
 import { providerCopyScans } from './providerCopies';
 import { checkVapidKeys, pushSettings } from './pushSettings';
-import { copyTellsProblem, lateScans, providerTwins, relayCopies, relayRepeats } from './relayCopies';
+import { copyTellsProblem, deliveriesToldByDay, lateScans, providerTwins, relayCopies, relayRepeats } from './relayCopies';
 import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
@@ -1056,7 +1056,8 @@ function copiedScans(rows: readonly JsonObject[]): [scan: string, copy: string][
  * a handed-over parcel's late scans (relayCopies.ts), the universal
  * copies its timeline leaves out (providerCopies.ts) or shows under another
  * provider's row of the scan stored before (`twinRepeats`), the carrier's row of
- * a scan such a copy told before in its stage (`copiedScans`), a carrier's repeats
+ * a scan such a copy told before in its stage (`copiedScans`), a delivery another
+ * source told before by its day alone (`deliveriesToldByDay`), a carrier's repeats
  * of a scan it had sent (scanRepeats.ts), its notices in the stage of the
  * scan before them (stageNotices.ts) and a source's scans stored after a newer
  * one of its own (`storedLate`). Copies are looked for only in
@@ -1143,10 +1144,10 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     ...copies.keys(),
     ...notices.keys(),
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);
-  const copiedFirst = copiedScans(copied);
+  const toldFirst = [...copiedScans(copied), ...relayed.flatMap(deliveriesToldByDay)];
   const known: KnownScans = (batch) => {
     const waiting = new Set(batch.map((event) => stringField(event, 'event_id')).filter(Boolean));
-    const told = copiedFirst.flatMap(([scan, copy]) => waiting.has(scan) && !waiting.has(copy) ? [scan] : []);
+    const told = toldFirst.flatMap(([scan, copy]) => waiting.has(scan) && !waiting.has(copy) ? [scan] : []);
     const scans = batch.length ? recent.get(stringField(batch[0]!, 'package_id')) : undefined;
     if (!scans) return told.length ? new Set([...always, ...told]) : always;
     return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),

@@ -162,7 +162,8 @@ Key server modules:
   the newer one doesn't, nor a universal provider's copy the
   timeline leaves out: of a parcel with a confirmed carrier that holds a provider's row,
   its rows are read once to find them (`src/server/providerCopies.ts`), nor the carrier's
-  row of a scan such a copy told before in its stage, nor
+  row of a scan such a copy told before in its stage, nor a delivery told with its hour once
+  another source told it by that day alone, nor
   a provider's row the timeline shows as one step with another provider's row of the scan
   stored before it (`providerTwins`). A scheduled run sends a
   parcel's notifications right after its check, without waiting for the parcels after it.

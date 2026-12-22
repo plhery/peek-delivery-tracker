@@ -450,6 +450,46 @@ it.each(['web', 'native'] as const)('records the carrier\'s row of a scan a prov
   expect(await dispatched('sorted')).toEqual(['sorted']);
 });
 
+it.each(['web', 'native'] as const)('announces once a delivery one carrier dates by its day alone and the other then tells with its hour, for %s', async (channel) => {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const clock = clocks('2026-12-18T18:10:25Z');
+  const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clock.apns);
+  const service = channel === 'web' ? new WebPushNotificationService(client, '', '', '', clock.web) : apns;
+  const send = vi.spyOn(service, 'send').mockResolvedValue();
+  if (channel === 'web') vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  else vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
+  const pending = channel === 'web' ? vi.spyOn(client, 'listPendingPushNotifications') : vi.spyOn(client, 'listPendingNativePushNotifications');
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-12-08T08:00:00Z']]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', '2026-12-18T14:13:00Z']]));
+  const day = {
+    id: 'day', stage: 'delivered', provider_event_id: 'ceska-posta:day', occurred_at: '2026-12-17T23:00:01Z',
+    created_at: '2026-12-18T14:50:00Z', local_time: '2026-12-18',
+  };
+  const timed = {
+    id: 'timed', stage: 'delivered', provider_event_id: 'yunexpress:timed', occurred_at: '2026-12-18T14:13:00Z',
+    created_at: '2026-12-18T18:10:00Z', time: '2026-12-18T15:13:00+01:00',
+  };
+  const dispatched = async (scans: readonly (Omit<typeof day, 'local_time'> & { local_time?: string })[], ...ids: string[]) => {
+    vi.mocked(client.relayScans).mockResolvedValue([{
+      id: 'pkg', carrier: 'yunexpress', carrier_data: { original_carrier: 'yunexpress', active_tracking_carrier: 'ceska-posta' }, tracking_events: scans,
+    }]);
+    pending.mockResolvedValueOnce(scans.filter(({ id }) => ids.includes(id)).map(({ id, occurred_at, created_at }) => ({
+      subscription_id: 'sub', device_id: 'device', package_id: 'pkg', event_id: id, stage: 'delivered', occurred_at, event_created_at: created_at,
+    })));
+    send.mockClear();
+    await service.dispatch();
+    return send.mock.calls.map(([event]) => event.event_id);
+  };
+  expect(await dispatched([day, timed], 'timed')).toEqual([]);
+  // A device that still waits for both is told once, with the hour.
+  expect(await dispatched([day, timed], 'day', 'timed')).toEqual(['timed']);
+  // Of another day by its own calendar, or from the source that gave the day, it is news.
+  expect(await dispatched([{ ...day, local_time: '2026-12-17' }, timed], 'timed')).toEqual(['timed']);
+  expect(await dispatched([{ ...day, provider_event_id: 'yunexpress:day' }, timed], 'timed')).toEqual(['timed']);
+});
+
 it.each([
   ['web', false], ['native', false], ['web', true], ['native', true],
 ] as const)('announces once a delivery the earlier carrier and a provider standing in for the delivery carrier tell in one check, for %s, told by the delivery carrier before: %s', async (channel, told) => {

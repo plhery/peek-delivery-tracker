@@ -581,7 +581,7 @@ function calendarDay(row: JsonObject): string | null {
 }
 
 /** A row of the day a scan is dated by alone, whose own clock says more than that day. */
-function clockedThatDay(scan: JsonObject, row: JsonObject): boolean {
+export function clockedThatDay(scan: JsonObject, row: JsonObject): boolean {
   const day = dayOf(scan);
   return day !== null && !dayAlone(row) && calendarDay(row) === day && !MIDNIGHT.test(timeOf(row).trim());
 }

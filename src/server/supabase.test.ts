@@ -1576,8 +1576,10 @@ describe('notification reads', () => {
     expect(page.get('id')).toBe('in.(package-1,package-2)');
     // A parcel no carrier handed over may hold the rows of the carrier it was filed under before a correction.
     expect(page.has('carrier_data->>original_carrier')).toBe(false);
-    // With the words: a copy in the scan's words, or a universal row repeating one, pairs only by them.
-    expect(page.get('select')).toContain('tracking_events(id,stage,description,location,occurred_at,created_at,provider_event_id)');
+    // With the words: a copy in the scan's words, or a universal row repeating one, pairs only by them. With the time as
+    // the carrier gave it: a delivery dated by its day alone is told again with its hour.
+    expect(page.get('select')).toContain('tracking_events(id,stage,description,location,occurred_at,created_at,provider_event_id,'
+      + 'time:raw_data->>time,local_time:raw_data->>local_time)');
   });
 
   it('reads the scans of parcels with a confirmed carrier only when they hold a universal provider\'s row', async () => {

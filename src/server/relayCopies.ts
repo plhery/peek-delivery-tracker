@@ -73,7 +73,7 @@
  */
 import { CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 import { trackingPlace } from 'universal-parcel-scraper/app';
-import { clockDay, placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan, scanDay } from './eventIdentity';
+import { clockDay, clockedThatDay, placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan, scanDay } from './eventIdentity';
 import { scanLanguage } from './scanLanguage';
 import { scanSource } from './scanRepeats';
 import { isRecord, type JsonObject } from './types';
@@ -472,6 +472,20 @@ export function relayRepeats(row: JsonObject, hidden: ReadonlyMap<string, Readon
     for (const id of [scan, ...copies]) if (!news.has(id)) repeats.add(id);
   }
   return repeats;
+}
+
+/**
+ * The deliveries told with their hour after another source had told them by their day alone (a delivery Česká pošta
+ * dates by its day, then YunExpress to the minute), each with that source's row. The day is the later row's own
+ * calendar's (`clockedThatDay`). The scans need their `time`, `local_time` and `created_at`.
+ */
+export function deliveriesToldByDay(row: JsonObject): [timed: string, day: string][] {
+  const deliveries = (Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [])
+    .filter((event) => event.stage === 'delivered' && !['', 'app'].includes(source(event)));
+  const stored = (event: JsonObject) => Date.parse(String(event.created_at));
+  return deliveries.flatMap((timed) => deliveries
+    .filter((day) => source(day) !== source(timed) && stored(day) < stored(timed) && clockedThatDay(day, timed))
+    .slice(0, 1).map((day): [string, string] => [String(timed.id), String(day.id)]));
 }
 
 /**

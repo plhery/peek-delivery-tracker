@@ -5022,6 +5022,21 @@ class DeviceParcelTests {
         assertEquals("CN", last.stampOrigin)
     }
 
+    @Test
+    fun theSampleJourneysAlertsTellTheHoursOnTheReadersClock() {
+        fun alerts(language: AppLanguage, clock: ClockPreference) =
+            (1..FirstOpenJourney.steps).map { FirstOpenJourney.ping(it, Localizer(language, clockPreference = clock)) }
+        assertEquals(
+            listOf(null, null, null, "Out for delivery · today, 13:00–17:00", "Delivered · Kiosk im Hauptbahnhof, 18:05"),
+            alerts(AppLanguage.En, ClockPreference.TwentyFourHour),
+        )
+        assertEquals(
+            listOf(null, null, null, "Out for delivery · today, 1:00 PM–5:00 PM", "Delivered · Kiosk im Hauptbahnhof, 6:05 PM"),
+            alerts(AppLanguage.En, ClockPreference.TwelveHour),
+        )
+        assertEquals("已签收 · Kiosk im Hauptbahnhof, 下午6:05", alerts(AppLanguage.Zh, ClockPreference.TwelveHour).last())
+    }
+
     /** The iPhone's `Localizer()` on an English device. */
     @Test
     fun theSampleOpensOnItsWholeStory() {

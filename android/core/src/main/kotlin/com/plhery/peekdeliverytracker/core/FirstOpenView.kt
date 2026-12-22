@@ -160,10 +160,11 @@ object FirstOpenJourney {
         else -> 2.7
     }
 
-    /** The alert that lands with a scan worth one. */
+    /** The alert that lands with a scan worth one, its hours on the reader's clock. */
     fun ping(step: Int, localizer: Localizer): String? = when (step) {
-        4 -> "${localizer.text("stage.out_for_delivery")} · ${localizer.text("time.today")}, 13:00–17:00"
-        5 -> "${localizer.text("stage.delivered")} · $kiosk, 18:05"
+        4 -> "${localizer.text("stage.out_for_delivery")} · ${localizer.text("time.today")}, " +
+            "${localizer.deliveryWallClock("13:00")}–${localizer.deliveryWallClock("17:00")}"
+        5 -> "${localizer.text("stage.delivered")} · $kiosk, ${localizer.deliveryWallClock("18:05")}"
         else -> null
     }
 

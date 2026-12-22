@@ -62,7 +62,7 @@ export function AppJourney({ header, body, paused, onOpen }: {
   paused: boolean;
   onOpen: () => void;
 }) {
-  const { t, locale } = useI18n();
+  const { t, locale, languageTag, use24HourTime } = useI18n();
   const picture = useRef<HTMLDivElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const live = useLive(picture);
@@ -101,7 +101,7 @@ export function AppJourney({ header, body, paused, onOpen }: {
         <div className="door-app__stack door-app__pings">
           <span className="door-app__ping" />
           {STEPS.map((at) => {
-            const ping = appJourneyPing(at, t);
+            const ping = appJourneyPing(at, { t, languageTag, use24HourTime });
             return ping && <span key={at} className="door-app__ping" data-on={at === step || undefined}><Icon name="bell" />{ping}</span>;
           })}
         </div>

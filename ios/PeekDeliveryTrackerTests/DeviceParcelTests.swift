@@ -4223,6 +4223,20 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(last.stampOrigin, "CN")
     }
 
+    func testTheSampleJourneysAlertsTellTheHoursOnTheReadersClock() {
+        let suite = "PeekDeliveryTracker.SampleClock.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var system = true
+        let localizer = Localizer(defaults: defaults, systemUses24HourTime: { system })
+        XCTAssertEqual(FirstOpenJourney.ping(step: 4, localizer: localizer), "Out for delivery · today, 13:00–17:00")
+        XCTAssertEqual(FirstOpenJourney.ping(step: 5, localizer: localizer), "Delivered · Kiosk im Hauptbahnhof, 18:05")
+        system = false
+        localizer.systemChanged()
+        XCTAssertEqual(FirstOpenJourney.ping(step: 4, localizer: localizer), "Out for delivery · today, 1:00 PM–5:00 PM")
+        XCTAssertEqual(FirstOpenJourney.ping(step: 5, localizer: localizer), "Delivered · Kiosk im Hauptbahnhof, 6:05 PM")
+    }
+
     func testTheSampleOpensOnItsWholeStory() {
         let localizer = Localizer()
         let delivered = FirstOpenJourney.delivered(localizer: localizer, now: Date(timeIntervalSince1970: 1_800_000_000))

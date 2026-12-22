@@ -383,6 +383,8 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 /* The bubble grows out of the stamp it explains, and goes back into it. */
 .passport-bubble:popover-open[data-positioned="true"] { opacity: 1; scale: 1; transition: opacity .18s ease-out, scale .42s cubic-bezier(.3,1.3,.45,1); }
 .passport-bubble:focus { outline: none; }
+/* An older browser would lay every closed bubble over the page, unseen, and take the taps meant for the stamps. */
+@supports not selector(:popover-open) { .passport-bubble { display: none; } }
 .passport-bubble h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
 .passport-bubble p { font-size: 13px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink-soft); margin: 0; }
 

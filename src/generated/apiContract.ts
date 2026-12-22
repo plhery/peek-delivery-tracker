@@ -1917,6 +1917,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^[A-Z]{4}\\d{2}(?!\\d{4}$)[A-Z0-9]{4}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^[A-Z]{3}_\\d{6}$",
+        "confidence": "low"
       }
     ],
     "aliases": [
@@ -13139,7 +13143,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^TH\\d{4}[0-9A-Z]{6,7}[A-Z]$",
+        "pattern": "^TH\\d{4}[0-9A-Z]{6,7}[A-Z]\\d?$",
         "confidence": "low"
       }
     ],
@@ -13920,13 +13924,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jakarta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "jne"
+      "adapter": "jne",
+      "recognitionRank": 588
     },
     "linkRules": [],
     "detectionRules": [
       {
         "pattern": "^JT\\d{11}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^TKP\\d{10}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.jne.co.id/tracking-package",
@@ -19861,8 +19870,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://web.promptxpress.lk/PublicTracking/TrackingStatus",
-    "trackingUrlTemplate": "https://web.promptxpress.lk/PublicTracking/TrackingStatus?trackingNo={trackingNumber}",
-    "helpUrl": "https://promptxpress.lk/ContactUs.aspx"
+    "trackingUrlTemplate": "https://web.promptxpress.lk/PublicTracking/TrackingStatus?trackingNo={trackingNumber}"
   },
   "pronto-lanka": {
     "displayName": "Pronto Lanka",
@@ -21234,7 +21242,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^YH\\d{10}CN$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.cse.ru/mow/track/",
     "helpUrl": "https://www.cse.ru/mow/faq/"
   },
@@ -23282,8 +23295,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://pullmancargo.cl/seguimiento",
-    "helpUrl": "https://pullmancargo.cl/contacto"
+    "trackingSearchUrl": "https://pullmancargo.cl/seguimiento"
   },
   "tealca": {
     "displayName": "Tealca",
@@ -23528,8 +23540,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm",
-    "helpUrl": "http://mayiyinfu.com.cn/contact.html"
+    "trackingSearchUrl": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm"
   },
   "cttyex": {
     "displayName": "CTTYEX",
@@ -24827,11 +24838,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Argentina/Buenos_Aires",
     "tracking": {
       "mode": "automatic",
-      "adapter": "ocasa",
-      "recognitionRank": 797
+      "adapter": "ocasa"
     },
-    "trackingUrlTemplate": "https://tracking.ocasa.com/Tracking/index?client=&airbillnumber={trackingNumber}&i=18&url=ocasa",
+    "trackingUrlTemplate": "https://tracking.ocasa.com/seguimiento?numero={trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "tracking.ocasa.com"
+        ],
+        "params": [
+          "numero"
+        ],
+        "path": "^/seguimiento/([^/?#]+)/?$"
+      },
       {
         "domains": [
           "tracking.ocasa.com"
@@ -24848,7 +24867,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://tracking.ocasa.com/TrackingOnline/index"
+    "trackingSearchUrl": "https://tracking.ocasa.com/seguimiento"
   },
   "opt-nc": {
     "displayName": "OPT-NC",
@@ -34621,8 +34640,7 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^MYH\\d{9}CN$",
         "confidence": "high"
       }
-    ],
-    "helpUrl": "https://jecship.com/contact/"
+    ]
   },
   "yypost": {
     "displayName": "YYpost",
@@ -35127,8 +35145,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://120.77.149.241:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://120.77.149.241:8082/trackIndex.htm",
-    "helpUrl": "http://szpy56.com/lxwm/"
+    "trackingSearchUrl": "http://120.77.149.241:8082/trackIndex.htm"
   },
   "pin-ag": {
     "displayName": "PIN AG",
@@ -36295,6 +36312,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^VEHO[A-Z]{3}\\d{9}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^REI\\d{13}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://track.shipveho.com/",
@@ -36676,8 +36697,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.boyuangyl.com/",
-    "helpUrl": "https://www.boyuangyl.com/lianxiwomen/"
+    "trackingSearchUrl": "https://www.boyuangyl.com/"
   },
   "asigna": {
     "displayName": "Asigna",
@@ -37011,7 +37031,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "3pe-express"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^3PE\\d{13}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.3peex.com/tracking.html",
     "helpUrl": "https://www.3peex.com/contact.html"
   },
@@ -39718,8 +39743,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.lbtxkd.com/search_kj.aspx",
-    "helpUrl": "https://www.lbtxkd.com/Contact.aspx?ClassID=23"
+    "trackingSearchUrl": "https://www.lbtxkd.com/search_kj.aspx"
   },
   "linear-logistics": {
     "displayName": "Linear Logistics",
@@ -45391,8 +45415,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://oms.showl.com/tracking",
-    "helpUrl": "https://www.showl.com/contact/"
+    "trackingSearchUrl": "https://oms.showl.com/tracking"
   },
   "sumxpress": {
     "displayName": "Sumxpress",
@@ -63772,7 +63795,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tracking.transexpress.lk/tracking",
+    "trackingSearchUrl": "https://tracking.transexpress.lk/",
     "helpUrl": "https://transexpress.lk/about-us/our-company/contact/"
   },
   "turbo-eg": {
@@ -66485,7 +66508,6 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://starintlship.top/waybill-tracking/",
-    "helpUrl": "https://starintlship.top/contact/",
     "trackingUrlTemplate": "https://starintlship.top/waybill-tracking/?action=track&tracknumbers={trackingNumber}"
   },
   "jetspeed": {
@@ -67637,8 +67659,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://47.111.22.87:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://47.111.22.87:8082/trackIndex.htm",
-    "helpUrl": "https://finmaship.com/contact/"
+    "trackingSearchUrl": "http://47.111.22.87:8082/trackIndex.htm"
   },
   "flow-progressive-logistics": {
     "displayName": "Flow Progressive Logistics",
@@ -70155,11 +70176,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Panama",
     "tracking": {
       "mode": "automatic",
-      "adapter": "copa-airlines-cargo"
+      "adapter": "copa-airlines-cargo",
+      "recognitionRank": 124
     },
     "trackingUrlTemplate": "https://copa.smartkargo.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^230\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://copa.smartkargo.com/FrmAWBTracking.aspx"
   },
   "daytona-express": {
@@ -71024,8 +71052,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.qlgj168.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.qlgj168.com:8082/trackIndex.htm",
-    "helpUrl": "http://qlgj168.com/kfzx.aspx"
+    "trackingSearchUrl": "http://www.qlgj168.com:8082/trackIndex.htm"
   },
   "coretrails": {
     "displayName": "Coretrails",
@@ -76701,9 +76728,19 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "epaka"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "epaka.pl",
+          "www.epaka.pl"
+        ],
+        "pathPattern": "^/sledzenie-przesylek/(?:[a-z0-9-]+/)?(?!(?:paczka48|pocztex24)/?$)(?=[^/]*\\d)[^/]{6,40}/?$",
+        "path": "^/sledzenie-przesylek/(?:[a-z0-9-]+/)?(?!(?:paczka48|pocztex24)/?$)((?=[^/]*\\d)[^/]{6,40})/?$"
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.epaka.pl/sledzenie-przesylek"
+    "trackingSearchUrl": "https://www.epaka.pl/sledzenie-przesylek",
+    "trackingUrlTemplate": "https://www.epaka.pl/sledzenie-przesylek/{trackingNumber}"
   },
   "esoway": {
     "displayName": "ESOWAY",
@@ -80960,8 +80997,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://grtexp.nextsls.com/tracking/app#/tracking",
-    "helpUrl": "https://www.china-grt.com/contact.html"
+    "trackingSearchUrl": "https://grtexp.nextsls.com/tracking/app#/tracking"
   },
   "hanbang": {
     "displayName": "Hanbang Supply Chain",
@@ -120149,8 +120185,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "https://www.belizepostalservice.gov.bz/"
+    "detectionRules": []
   },
   "bermuda-post": {
     "displayName": "Bermuda Post Office",
@@ -126150,11 +126185,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Bogota",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "avianca-cargo",
+      "recognitionRank": 126
     },
     "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "https://www.aviancacargo.com/eng/cus/contact.aspx"
+    "detectionRules": [
+      {
+        "pattern": "^729\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "helpUrl": "https://www.aviancacargo.com/eng/cus/contact.aspx",
+    "trackingSearchUrl": "https://cargoapps.aviancacargo.com/#/e-tracking"
   },
   "avianca-cargo-mexico": {
     "displayName": "Avianca Cargo México",
@@ -126355,8 +126398,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "http://www.bdtpost.com/contact.html"
+    "detectionRules": []
   },
   "bee-win": {
     "displayName": "Bee Win",
@@ -126492,7 +126534,6 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://szjd.kingtrans.net/WebTrack",
-    "helpUrl": "http://www.binuologistics.com/zh/about.aspx?classid=0107",
     "trackingUrlTemplate": "http://szjd.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "bluestar-global-logistics": {
@@ -129990,8 +130031,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://jupitercourier.co.in/track",
-    "helpUrl": "https://jupitercourier.co.in/contact-us"
+    "trackingSearchUrl": "https://jupitercourier.co.in/track"
   },
   "jwtnl": {
     "displayName": "JWTNL",
@@ -134320,11 +134360,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "virgin-atlantic-cargo",
+      "recognitionRank": 129
     },
     "linkRules": [],
-    "detectionRules": [],
-    "helpUrl": "https://www.virginatlanticcargo.com/gb/en/contact-us.html"
+    "detectionRules": [
+      {
+        "pattern": "^932\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "helpUrl": "https://www.virginatlanticcargo.com/gb/en/contact-us.html",
+    "trackingSearchUrl": "https://myvs.virginatlanticcargo.com/app/offerandorder/"
   },
   "virgin-australia-cargo": {
     "displayName": "Virgin Australia Cargo",
@@ -136197,7 +136245,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "http://abe.oms.goto56.com/guest-track?companyId=1895399876775129089",
-    "helpUrl": "http://www.abeexp.com/page159"
+    "helpUrl": "http://www.abeexp.com/contact.html"
   },
   "acs-worldwide-express": {
     "displayName": "ACS Worldwide Express",
@@ -154420,10 +154468,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Mexico_City",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "aeromexico-cargo",
+      "recognitionRank": 128
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^139\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://amcargo.aeromexico.com/track",
     "helpUrl": "https://amcargo.aeromexico.com/contact"
   },
@@ -155854,10 +155909,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Manila",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "philippine-airlines-cargo",
+      "recognitionRank": 127
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^079\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.pal.com.ph/Tracking/AWB"
   },
   "philippine-span-asia-carrier": {
@@ -156218,11 +156280,27 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Chicago",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "united-airlines-cargo",
+      "recognitionRank": 123
     },
-    "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.unitedcargo.com/en/us/track"
+    "linkRules": [
+      {
+        "domains": [
+          "www.unitedcargo.com",
+          "unitedcargo.com"
+        ],
+        "pathPattern": "^/[a-z]{2}/[a-z]{2}/track/awb/(016-\\d{8})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^016\\d{7}[0-6]$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.unitedcargo.com/en/us/track",
+    "helpUrl": "https://www.unitedcargo.com/en/us/learn/FAQs.html"
   },
   "utair-cargo": {
     "displayName": "Utair Cargo",

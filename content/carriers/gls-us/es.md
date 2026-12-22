@@ -3,7 +3,7 @@ title: Seguimiento GLS US (GSO): números, estados y entregas
 description: Sigue un paquete de GLS US (también GSO): formato SH, qué significa cada escaneo, días de entrega, firmas, ausencias y contacto.
 slug: seguimiento-gls-us
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 GLS US (General Logistics Systems US, Inc.) es la empresa de paquetería de GLS Group en Estados Unidos, con reparto en el oeste del país. El catálogo de Peek también la conoce como GLS USA, GLS United States, General Logistics Systems US, GSO y Golden State Overnight, la empresa adquirida por GLS en 2016. Para seguir un paquete de GLS US, pega su número en el recuadro superior o introdúcelo en [la página de seguimiento de GLS US](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -88,7 +88,7 @@ En la [página de soporte al cliente de GLS US](https://gls-group.com/US/en/supp
 
 En un paquete ya añadido, usa «Cambiar transportista». Peek consulta a GLS US solo con números de 5 a 20 letras y dígitos.
 
-**Qué ves.** Peek consulta el rastreador de GLS US solo con el número: sin cuenta ni código ZIP. Muestra el estado, cada escaneo con ciudad y estado en el mapa y, cuando GLS US lo proporciona, el día previsto de entrega hasta entregarse o devolverse. En tu propia ficha muestra el nombre del destinatario que da GLS US (en «Destinatario») y termina la ruta de tu mapa en la ciudad de entrega; los enlaces compartidos no muestran ninguno de los dos. No muestra quién firmó, la firma, la prueba de entrega ni la referencia del remitente. Peek no transfiere paquetes de GLS US a otro transportista. Si GLS US agrupa varios envíos bajo un número, Peek sigue el del escaneo más reciente. «Abrir la web de GLS US», en la ficha del paquete, abre el número en el rastreador estadounidense de GLS.
+**Qué ves.** Peek consulta el rastreador de GLS US solo con el número: sin cuenta ni código ZIP. Muestra el estado, cada escaneo con ciudad y estado en el mapa y, cuando GLS US lo proporciona, el día previsto de entrega hasta entregarse o devolverse. En tu propia ficha muestra el nombre del destinatario que da GLS US (en «Destinatario») y termina la ruta de tu mapa en la ciudad de entrega; los enlaces compartidos no muestran ninguno de los dos. No muestra la firma, la prueba de entrega ni la referencia del remitente. Peek no transfiere paquetes de GLS US a otro transportista. Si GLS US agrupa varios envíos bajo un número, Peek sigue el del escaneo más reciente. «Abrir la web de GLS US», en la ficha del paquete, abre el número en el rastreador estadounidense de GLS.
 
 **Horarios.** GLS US facilita las horas sin zona horaria. Peek usa la hora de la ciudad del escaneo o, si no la reconoce, la del estado (la principal si tiene más de una). Sin ciudad ni estado, usa el huso del escaneo previo más cercano o del siguiente; en última instancia, hora del Pacífico. Peek muestra cada hora en la zona horaria de tu dispositivo.
 

@@ -3,7 +3,7 @@ title: FedEx tracking: numbers, statuses and missed deliveries
 description: Track a FedEx parcel by 12-, 15-, 20- or 22-digit number: Delivery exception, Clearance delay and other statuses, customs fees and lost-parcel rights.
 slug: fedex-tracking
 published: 2026-10-13
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Track a FedEx parcel by pasting your 12-digit, 15-digit, 20-digit FedEx Ground Economy or 22-digit tracking number (or a `fedex.com` tracking link) in the box above, or look it up directly on `fedex.com`. Below you'll find what scans such as `Delivery exception` and `Clearance delay` mean, how UK and Ireland import charges work, and your 30-day rights if an online order doesn't arrive.
@@ -79,7 +79,7 @@ After 24 hours at "Label created" with nothing past it, Peek says "The sender ha
 
 Peek shows the status, each scan with its place and the time FedEx gives it (in your device's time zone, with the history ending in "Times are in your time zone:" and its name), the route through those places on a map, the expected delivery day or delivery window, the delivered time and, while the parcel waits, the FedEx location's name and address when FedEx gives them.
 
-When FedEx returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when FedEx gives a delivery address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links). Peek shows no signer's name, shipper details, weight, dimensions or service options. Scans show in FedEx's English; on a shared link, the delivered scan reads just "Delivered".
+When FedEx returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when FedEx gives a delivery address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links). Peek shows no shipper details, weight, dimensions or service options. On a shared link, the delivered scan reads just "Delivered".
 
 While FedEx's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day FedEx scans the parcel out for delivery, from 6 a.m. local time (with a delivery window FedEx gives, from 30 minutes before it opens), Peek checks up to every 5 minutes, as each check opens `fedex.com` in a browser; without a delivery window, it returns to the regular pace once Peek has stored no new scan for 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
 

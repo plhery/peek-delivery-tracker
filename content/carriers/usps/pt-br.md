@@ -3,7 +3,7 @@ title: Rastreamento USPS: códigos, status, entrega e contato
 description: Rastreie encomendas dos correios dos EUA (USPS): formatos de código, significado dos status em inglês, retirada em agência, extravio e telefone.
 slug: rastreamento-usps
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 O USPS (U.S. Postal Service, serviço postal dos Estados Unidos) entrega em todos os endereços dos EUA, e o rastreamento é gratuito na maioria das modalidades domésticas de encomendas. Você pode digitar o número no USPS Tracking em `usps.com`, enviá-lo por SMS para `28777` (nos EUA) ou colá-lo na caixa acima. O código é enviado pelo remetente, geralmente no e-mail de envio da loja.
@@ -82,7 +82,7 @@ Os canais oficiais divulgados em `usps.com` são:
 
 O [Peek](/) identifica o USPS imediatamente para a maioria dos códigos válidos de 22 dígitos, códigos de 26 dígitos iniciados por `92` e códigos de barras `420` (removendo automaticamente o prefixo do ZIP). Para formatos compartilhados (`9261`, `9361` ou 20 dígitos), o Peek consulta primeiro outras transportadoras prováveis e serviços de rastreamento, abrindo o USPS por último. Links de `usps.com` também funcionam.
 
-O Peek abre a página de rastreamento do USPS em navegador no próprio servidor; quando o USPS recusa ou demora, serviços de rastreamento preenchem as informações (embora nem sempre guardem todo o histórico do USPS). O Peek mostra a etapa, cada leitura no mapa, com a hora lida no estado onde ocorreu e mostrada no horário do seu aparelho, e a data prevista de entrega, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega", omitindo nome de quem assinou e instruções de entrega.
+O Peek abre a página de rastreamento do USPS em navegador no próprio servidor; quando o USPS recusa ou demora, serviços de rastreamento preenchem as informações (embora nem sempre guardem todo o histórico do USPS). O Peek mostra a etapa, cada leitura no mapa, com a hora lida no estado onde ocorreu e mostrada no horário do seu aparelho, e a data prevista de entrega, com alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega", omitindo as instruções de entrega.
 
 Quando [UPS](carrier:ups) ou [FedEx](carrier:fedex) repassam um pacote ao USPS, ou quando uma remessa internacional entra nos EUA, o Peek passa a acompanhá-la no USPS assim que surgem novas leituras. Agendamentos de reentrega e o Informed Delivery continuam sendo feitos em `usps.com`.
 

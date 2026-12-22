@@ -3,7 +3,7 @@ title: Seguimiento Poste Italiane: códigos 1UW y 3UW y estados
 description: Rastrear un paquete de Poste Italiane en España: cómo es el código de envío (1UW, 3UW, 8UW, 5P), qué significan los estados italianos, plazos y contacto.
 slug: seguimiento-poste-italiane
 published: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Poste Italiane es el operador postal público de Italia y reparte también, mediante sus redes Crono y SDA, compras en tiendas online italianas, Vinted o eBay. Puedes seguir tu envío en «Cerca Spedizioni» dentro de poste.it (antiguo Dove Quando), en la app Poste Italiane o pegando el código arriba. En envíos de Italia a España, poste.it muestra los pasos hasta el centro de cambio internacional; en códigos postales terminados en `IT`, el reparto pasa después al operador español.
@@ -32,7 +32,7 @@ Algunos formatos se comparten: `5P` con once cifras que cumplen el control de Co
 
 ## Estados de Poste Italiane en italiano
 
-Cada lectura muestra una frase en italiano de la *Legenda degli stati di spedizione*, que Peek reproduce tal cual:
+Cada lectura muestra una frase en italiano de la *Legenda degli stati di spedizione*:
 
 | Mensaje de Poste Italiane | Significado |
 | --- | --- |
@@ -86,9 +86,9 @@ Consultado en poste.it el 16 de noviembre de 2026:
 
 Los códigos de 12 cifras que pasan el dígito de control de Poste Italiane se consultan a Poste Italiane y a los demás transportistas que usan esa forma, entre ellos [BRT](carrier:brt) cuando buscas desde Italia; si solo Poste Italiane lo conoce, Peek la nombra, y si otro transportista también lo conoce, eliges tú. Escribir una forma compartida en el cuadro de esta página consulta también a Poste Italiane al instante, o puedes elegir Poste Italiane con «Cambiar» o «Cambiar transportista». Los enlaces de seguimiento de poste.it y sda.it que llevan el código también funcionan.
 
-Peek consulta Poste Italiane directamente (y recurre a un navegador cuando hace falta), mostrando el estado, los 20 escaneos más recientes con su oficina de correos o localidad en el mapa, el día previsto de entrega cuando Poste lo indica y los cargos de importación cuando Poste los lista. Los textos permanecen en el italiano de Poste, con horas exactas en tu propia zona horaria; el historial termina con «Horas en tu zona horaria: …».
+Peek consulta Poste Italiane directamente (y recurre a un navegador cuando hace falta), mostrando el estado, los 20 escaneos más recientes con su oficina de correos o localidad en el mapa, el día previsto de entrega cuando Poste lo indica y los cargos de importación cuando Poste los lista. Las horas exactas aparecen en tu propia zona horaria; el historial termina con «Horas en tu zona horaria: …».
 
-Cuando Poste indica una dirección de entrega, su localidad cierra la ruta en el mapa para quien añadió el paquete (oculta en enlaces compartidos); «Destinatario» aparece solo con sesión iniciada en una cuenta de Peek, nunca en enlaces compartidos ni sin cuenta. Peek omite el remitente, el peso, la oficina de recogida y quién firmó. Un código desconocido y otro demasiado antiguo para seguirlo figuran ambos como no encontrados. Cuando los escaneos de Poste muestran un número postal válido de 13 caracteres terminado en `IT` (como `RR…IT`, `CW…IT` o `ZC…IT`) rumbo al extranjero, Peek también lo consulta en el transportista que entrega allí, como Royal Mail, USPS o DHL, y cambia a ese transportista cuando tiene escaneos más recientes.
+Cuando Poste indica una dirección de entrega, su localidad cierra la ruta en el mapa para quien añadió el paquete (oculta en enlaces compartidos); «Destinatario» aparece solo con sesión iniciada en una cuenta de Peek, nunca en enlaces compartidos ni sin cuenta. Peek omite el remitente y el peso. Un código desconocido y otro demasiado antiguo para seguirlo figuran ambos como no encontrados. Cuando los escaneos de Poste muestran un número postal válido de 13 caracteres terminado en `IT` (como `RR…IT`, `CW…IT` o `ZC…IT`) rumbo al extranjero, Peek también lo consulta en el transportista que entrega allí, como Royal Mail, USPS o DHL, y cambia a ese transportista cuando tiene escaneos más recientes.
 
 Mientras responde el propio rastreador de Poste Italiane, Peek comprueba cada hora, y hasta cada 30 minutos mientras tienes el paquete abierto en Peek o el día de entrega con notificaciones activadas; esas comprobaciones pasan a cada 10 minutos a partir de las 6:00 hora italiana el día en que sale a reparto. Tras una comprobación fallida espera una hora (actualizar a mano espera lo mismo). Solo a través de servicios de seguimiento, Peek comprueba cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos el día de reparto mientras lo tienes abierto o con notificaciones activadas. Cuando un transportista en el extranjero toma el relevo, se aplica su ritmo.
 

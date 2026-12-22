@@ -3,7 +3,7 @@ title: Rastreamento J&T Express UK: códigos JTUK e status
 description: Rastreie encomendas da J&T Express UK no Reino Unido: formato JTUK de 16 caracteres, status explicados, taxas de importação, atrasos e suporte.
 slug: rastreamento-jt-express-uk
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A J&T Express UK realiza entregas de encomendas no Reino Unido. Se uma loja despachou seu pedido com a J&T, o código começa por `JTUK`: cole-o na caixa acima ou consulte no rastreador da própria J&T em www.jtexpress.uk/tracking. Quem fornece o número é a loja, no e-mail de envio ou na página do pedido. Como o Peek não conseguiu ler o site da J&T Express UK, esta página se baseia no que o código do Peek conhece sobre o rastreador da J&T e em fontes oficiais britânicas.
@@ -41,7 +41,7 @@ O rastreador da J&T mostra cada movimentação com horário e uma frase, sem cid
 
 Frases fora desta tabela seguem as regras gerais do Peek; uma frase desconhecida aparece como a J&T a escreveu e conta como "Em trânsito", exceto se a encomenda já saiu para entrega ou avançou além disso (quando a etapa anterior se mantém).
 
-Se uma frase terminar com telefone de atendimento ou convite para ligar, o Peek remove esse trecho. Também descarta trechos entre parênteses, telefones e o nome de quem assinou, recebeu ou retirou a encomenda, ou de entregador, motorista, destinatário ou remetente, mantendo o restante.
+Se uma frase terminar com telefone de atendimento ou convite para ligar, o Peek remove esse trecho.
 
 ## Entrega da J&T Express UK: o que o rastreamento indica
 
@@ -79,7 +79,7 @@ Comece sempre pela loja que contratou o envio (ou pelo suporte do pedido no mark
 
 O [Peek](/) identifica a J&T Express UK na hora por um código `JTUK` ("Transportadora detectada") e consulta o rastreador da própria J&T só com o número, sem código postal nem conta. Links de www.jtexpress.uk/tracking com `?q=` seguido do código também funcionam (com outro formato no link, o Peek lê como se tivesse sido colado sozinho). Para outros códigos, cole mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Num código `JT` de 13 dígitos, o Peek consulta a J&T Express China para quem está na China; nos outros países, exibe "Consultando serviços de rastreamento…" enquanto verifica. Selecionar J&T Express UK em "Trocar" para outro padrão exibe "não emite códigos como este".
 
-O Peek exibe o status, cada leitura com horário exato e a hora da entrega. Como a J&T envia o instante exato de cada leitura, o Peek converte com precisão para o fuso do seu dispositivo o ano todo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. Os textos ficam no inglês da J&T; sem cidade, previsão ou peso informados pela J&T, não há mapa, e o comprovante de entrega é omitido. O botão "Abrir o site de J&T Express UK" na tela da encomenda abre o código no rastreador da J&T.
+O Peek exibe o status, cada leitura com horário exato e a hora da entrega. Como a J&T envia o instante exato de cada leitura, o Peek converte com precisão para o fuso do seu dispositivo o ano todo; em peektracker.com e nos apps de iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome do fuso. Sem cidade, previsão ou peso informados pela J&T, não há mapa, e o comprovante de entrega é omitido. O botão "Abrir o site de J&T Express UK" na tela da encomenda abre o código no rastreador da J&T.
 
 Até a primeira leitura da J&T, o Peek continua consultando e exibe "Aguardando J&T Express UK" (ou pede revisão após dois dias sem registro). Quando o rastreador da própria J&T está indisponível ou não conhece o código, consulta serviços de rastreamento e mostra o histórico nas palavras deles.
 

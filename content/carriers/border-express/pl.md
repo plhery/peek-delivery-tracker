@@ -3,7 +3,7 @@ title: Śledzenie Border Express (BEX): numery przesyłek i statusy
 description: Śledź przesyłkę Border Express (BEX) w Australii: wygląd numerów przesyłek i kodów kreskowych z etykiet, znaczenie statusów oraz śledzenie w Peek.
 slug: sledzenie-border-express
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Border Express, w skrócie BEX, to przewoźnik, którego katalog Peek wymienia wyłącznie w Australii. Jeśli sklep internetowy wysłał zamówienie przez Border Express, numerem do śledzenia jest numer przesyłki (*consignment number*): wklej go w polu powyżej. Sklep podaje go w e-mailu wysyłkowym lub na stronie zamówienia. Własnym narzędziem śledzenia Border Express jest Quick Track w BEX Online (`bexonline.borderexpress.com.au`). Ponieważ Peek nie mógł sprawdzić strony internetowej Border Express na potrzeby tego opisu, poniższe informacje pochodzą z tego, co kod Peek wie o tym trackerze.
@@ -54,7 +54,7 @@ Ta strona nie podaje zasad prób doręczenia, awiz, pozostawiania bez podpisu, o
 
 **Częściowo dostarczona.** Porównaj otrzymane rzeczy z zamówieniem. Reszta przesyłki jest jeszcze w drodze, a tracker Border Express pokazuje skany poszczególnych sztuk, których Peek nie wyświetla.
 
-**Dostarczona, ale nic nie przyszło.** Sprawdź okolice adresu i zapytaj sąsiadów. Tracker Border Express podaje nazwisko osoby, która podpisała odbiór; Peek go nie pokazuje. Następnie skontaktuj się ze sklepem. Więcej w [dostarczona, ale nieotrzymana](guide:delivered-not-received).
+**Dostarczona, ale nic nie przyszło.** Sprawdź okolice adresu i zapytaj sąsiadów. Tracker Border Express podaje nazwisko osoby, która podpisała odbiór. Następnie skontaktuj się ze sklepem. Więcej w [dostarczona, ale nieotrzymana](guide:delivered-not-received).
 
 **Zaginiona, uszkodzona lub zwrócona.** Przewóz przez Border Express zlecił sklep, więc to sklep prosisz o zwrot pieniędzy lub nową paczkę. Zobacz [zaginione przesyłki](guide:lost-parcel), [uszkodzone przesyłki](guide:damaged-parcel) i [zwrócona nadawcy](guide:returned-to-sender).
 
@@ -74,7 +74,7 @@ Link śledzenia Border Express też działa i natychmiast wskazuje Border Expres
 
 **Kody kreskowe z etykiet.** Ponieważ tracker Border Express ich nie przyjmuje, Peek wylicza z kodu numer przesyłki: cztery litery, następnie 11 cyfr po `BX` bez początkowych zer (zachowując co najmniej sześć cyfr) i z odrzuceniem ostatnich 3 cyfr numeru sztuki. Na ekranie przesyłki numer ten figuruje pod „Border Express śledzi przesyłkę pod numerem”, a „Otwórz stronę przewoźnika Border Express” otwiera Quick Track od razu pod tym numerem. Jeśli Border Express go tak nie znajdzie, użyj numeru przesyłki z e-maila sklepu.
 
-**Co widzisz.** Peek pokazuje status, każdy datowany etap z miejscowością i stanem, przewidywany dzień doręczenia aż do dostawy oraz godzinę doręczenia. Pomija pasek postępu, datę nadania, liczbę sztuk oraz skany pojedynczych etykiet, miejscowość nadawcy i nazwisko podpisującego; nie pokazuje wagi ani potwierdzenia odbioru. Każdy etap zachowuje strefę czasową swojego stanu, dzięki czemu etapy ze stanów w różnych strefach układają się we właściwej kolejności i wyświetlają w twojej strefie („Godziny w twojej strefie czasowej:”).
+**Co widzisz.** Peek pokazuje status, każdy datowany etap z miejscowością i stanem, przewidywany dzień doręczenia aż do dostawy oraz godzinę doręczenia. Pomija pasek postępu, datę nadania, liczbę sztuk, skany pojedynczych etykiet i miejscowość nadawcy; nie pokazuje wagi ani potwierdzenia odbioru. Każdy etap zachowuje strefę czasową swojego stanu, dzięki czemu etapy ze stanów w różnych strefach układają się we właściwej kolejności i wyświetlają w twojej strefie („Godziny w twojej strefie czasowej:”).
 
 **Jak często.** Dopóki masz przesyłkę otwartą w Peek — lub w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje bezpośrednio Border Express nawet co 10 minut, a od 6:00 czasu stanu jej ostatniego etapu w dniu zeskanowania w doręczenie nawet co 2 minuty, dopóki tracker Border Express odpowiada; poza tym, oraz po dwóch dniach bez wiadomości (12 godzin przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”), co godzinę; po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin. Jeśli tracker Border Express jest nieosiągalny, Peek pyta usługi śledzenia (co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia) i pokazuje ich zapis ich własnymi słowami. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać alerty „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie z Border Express ani ze sklepem.
 

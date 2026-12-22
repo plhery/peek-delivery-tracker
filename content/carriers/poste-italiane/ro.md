@@ -3,7 +3,7 @@ title: Poste Italiane urmărire: numere, statusuri și ridicare
 description: Urmărește un colet Poste Italiane: formate de coduri, traducerea statusurilor italiene, livrare ratată și Punto Poste, taxe vamale și telefon.
 slug: poste-italiane-urmarire-colet
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane este poșta națională a Italiei, cu sediul la Roma, care livrează colete interne din magazinele italiene, precum și trimiteri internaționale care sosesc în Italia. Lipește codul de urmărire („codice spedizione”) în caseta de mai sus, introdu-l în „Cerca Spedizioni” pe poste.it sau verifică-l în aplicația Poste Italiane — codul apare pe chitanța expeditorului sau în e-mailul de expediere al magazinului.
@@ -27,7 +27,7 @@ Multe formate sunt comune mai multor curieri. Un cod `5P` format doar din cifre 
 
 ## Ce înseamnă statusurile de urmărire Poste Italiane
 
-Urmărirea Poste și legenda sa de statusuri există doar în italiană: poste.it afișează o etichetă scurtă și o propoziție pentru fiecare scanare, iar Peek afișează propozițiile exact așa cum le scrie Poste.
+Urmărirea Poste și legenda sa de statusuri există doar în italiană: poste.it afișează o etichetă scurtă și o propoziție pentru fiecare scanare.
 
 | Formularea Poste | Ce înseamnă pentru tine |
 | --- | --- |
@@ -86,9 +86,9 @@ Canalele Poste, așa cum figurau pe poste.it la 11 octombrie 2026:
 
 Codurile de 12 cifre care trec cifra de control a Poste Italiane sunt verificate la Poste Italiane și la ceilalți curieri care folosesc acest format, printre care și [BRT](carrier:brt) când cauți din Italia; dacă doar Poste Italiane îl cunoaște, Peek o numește, iar dacă îl cunoaște și alt curier, îl alegi pe al tău. Introducerea unui format comun în caseta de pe această pagină întreabă direct și Poste Italiane, sau poți alege Poste Italiane din „Change” ori „Change carrier”. Funcționează și linkurile de urmărire de pe poste.it și sda.it care conțin codul.
 
-Peek citește Poste Italiane direct (și recurge la un browser când este nevoie), afișând statusul, cele mai recente 20 de scanări cu oficiul poștal sau localitatea pe o hartă, ziua estimată de livrare când Poste indică una și taxele de import când Poste le afișează. Formulările rămân în italiana Poste, cu ore exacte în fusul tău orar; istoricul se încheie cu „Times are in your time zone: …”.
+Peek citește Poste Italiane direct (și recurge la un browser când este nevoie), afișând statusul, cele mai recente 20 de scanări cu oficiul poștal sau localitatea pe o hartă, ziua estimată de livrare când Poste indică una și taxele de import când Poste le afișează. Orele exacte apar în fusul tău orar; istoricul se încheie cu „Times are in your time zone: …”.
 
-Când Poste oferă o adresă a destinatarului, localitatea acesteia încheie ruta pe hartă pentru proprietarul coletului (ascunsă pe linkurile partajate); „Recipient” apare doar când ești conectat la un cont Peek, niciodată pe linkurile partajate sau fără cont. Peek nu afișează expeditorul, greutatea, oficiul de ridicare și cine a semnat. Un cod necunoscut și unul prea vechi pentru a fi urmărit apar amândouă ca negăsite. Când scanările Poste arată un număr poștal valid de 13 caractere care se termină în `IT` (precum `RR…IT`, `CW…IT` sau `ZC…IT`) mergând în străinătate, Peek îl verifică și la curierul care livrează acolo, cum ar fi Royal Mail, USPS sau DHL, și trece la acel curier când acesta are scanări mai noi.
+Când Poste oferă o adresă a destinatarului, localitatea acesteia încheie ruta pe hartă pentru proprietarul coletului (ascunsă pe linkurile partajate); „Recipient” apare doar când ești conectat la un cont Peek, niciodată pe linkurile partajate sau fără cont. Peek nu afișează expeditorul și greutatea. Un cod necunoscut și unul prea vechi pentru a fi urmărit apar amândouă ca negăsite. Când scanările Poste arată un număr poștal valid de 13 caractere care se termină în `IT` (precum `RR…IT`, `CW…IT` sau `ZC…IT`) mergând în străinătate, Peek îl verifică și la curierul care livrează acolo, cum ar fi Royal Mail, USPS sau DHL, și trece la acel curier când acesta are scanări mai noi.
 
 Cât timp trackerul propriu al Poste Italiane răspunde, Peek verifică din oră în oră și cel mult o dată la 30 de minute cât timp ai coletul deschis în Peek sau în ziua livrării cu notificările pornite; aceste verificări cresc la o dată la 10 minute de la ora 6:00 ora Italiei în ziua în care este în curs de livrare. După o verificare eșuată așteaptă o oră (reîmprospătarea manuală așteaptă la fel). Doar prin servicii de urmărire, Peek verifică din oră în oră, la fiecare 3 ore după o zi liniștită și cel mult o dată la 15 minute în ziua livrării cât timp îl ai deschis sau cu notificările pornite. Odată ce preia un curier din străinătate, se aplică ritmul acestuia.
 

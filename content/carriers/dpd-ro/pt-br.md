@@ -3,7 +3,7 @@ title: Rastreamento DPD Romania: status, Smart Control e contato
 description: Rastreie uma encomenda DPD Romania: código AWB de 11 dígitos, significado dos status em romeno e inglês, Smart Control, armários, prazos e atendimento.
 slug: dpd-romania-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A DPD Romania (Dynamic Parcel Distribution S.A.) é a transportadora do grupo Geopost na Romênia, ativa no país desde 2008, com sede em Mogoșoaia, Ilfov. Cada encomenda recebe um código próprio de conhecimento de transporte (waybill): você pode consultá-lo no rastreador da DPD em tracking.dpd.ro, que tem versão em inglês, pelo link Smart Control no SMS de entrega da DPD ou na caixa acima.
@@ -90,7 +90,7 @@ A DPD não informa se os atendentes falam inglês.
 
 Cole o código AWB de 11 dígitos no [Peek](/). Outras transportadoras usam o mesmo formato, então o Peek consulta primeiro as mais prováveis conforme o seu país (região do celular ou local de acesso na web). Na Romênia, ele consulta a DPD Romania primeiro e mostra "DPD Romania está com esta encomenda." quando ela reconhece o código. Em outros países, consulta outras transportadoras e serviços de rastreamento antes da DPD Romania, exibindo o nome dela assim que o código é encontrado. Se aparecer "ainda não encontrada · o Peek continua verificando", toque em "Trocar" e escolha DPD Romania, ou use "Trocar transportadora" em uma encomenda já adicionada. Cole o código mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Links de tracking.dpd.ro ou services.dpd.ro/tracking com `shipmentNumber=`, e de dpd.com/ro/ ou dpdgroup.com/ro/ com `parcelNumber=`, também funcionam.
 
-O Peek solicita à DPD o rastreamento em inglês e mostra a etapa, o histórico nos termos da DPD com cidade (e país) de cada leitura, a data prevista enquanto está em trânsito — incluindo a faixa horária quando a mensagem Predict traz uma — e o horário da entrega. Ele omite quem recebeu, a assinatura e o código de devolução; a DPD não fornece peso nem remetente.
+O Peek solicita à DPD o rastreamento em inglês e mostra a etapa, o histórico nos termos da DPD com cidade (e país) de cada leitura, a data prevista enquanto está em trânsito — incluindo a faixa horária quando a mensagem Predict traz uma — e o horário da entrega. Ele omite a assinatura e o código de devolução; a DPD não fornece peso nem remetente.
 
 Quando a DPD repassa o trecho final para a [ACS Courier](carrier:acs-courier), como no Chipre, ela informa a ACS e o código da ACS. Se esse código tiver dez dígitos, como os comprovantes da ACS, o Peek consulta a ACS e passa a acompanhá-la assim que ela tiver uma leitura tão recente quanto a última da DPD. Até lá, ou se o formato for outro, o Peek segue pela DPD, mas o cartão já exibe a ACS e o código dela.
 

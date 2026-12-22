@@ -3,7 +3,7 @@ title: Śledzenie Planzer: znaczenie statusów i kontakt
 description: Śledź paczkę Planzer w Szwajcarii i Liechtensteinie: gdzie znaleźć numer, dlaczego Shipped oznacza doręczoną paczkę, punkty Parcel shop i kontakt.
 slug: sledzenie-planzer
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Planzer Paket (na angielskich stronach Planzer Parcel) to usługa paczkowa szwajcarskiej grupy Planzer, doręczająca przesyłki do 30 kg w Szwajcarii i Liechtensteinie. Numer śledzenia znajdziesz w e-mailu lub SMS-ie zatytułowanym „A delivery is on its way to you” od sklepu albo Planzer. Zawarty w nim link otwiera portal odbiorcy Planzer; możesz też wkleić numer w pole powyżej.
@@ -82,7 +82,7 @@ Kanały publikowane na stronach Planzer Paket i Quickpac:
 
 ## Śledzenie paczki Planzer w Peek
 
-[Peek](/) od razu rozpoznaje 20-cyfrowy numer zaczynający się od `91346097` lub link tracking.app.planzer.ch z parametrem `deliveryNumber=`, wyświetlając status, historię, przewidywany termin, godzinę doręczenia, kraj docelowy, łączną wagę (gdy wszystkie paczki ją podają) oraz wymiary pojedynczej paczki. Jeśli Planzer podaje odbiorcę, Peek pokazuje ci też jego imię i nazwisko pod „Odbiorca” oraz, dopóki paczka jest w drodze, miejscowość docelową na mapie; osoba, której udostępnisz paczkę, nie widzi ani jednego, ani drugiego, a nazwisko osoby, która podpisała odbiór, pozostaje prywatne: żadna aplikacja go nie pokazuje. `Shipped` wyświetla się poprawnie jako dostarczona.
+[Peek](/) od razu rozpoznaje 20-cyfrowy numer zaczynający się od `91346097` lub link tracking.app.planzer.ch z parametrem `deliveryNumber=`, wyświetlając status, historię, przewidywany termin, godzinę doręczenia, kraj docelowy, łączną wagę (gdy wszystkie paczki ją podają) oraz wymiary pojedynczej paczki. Jeśli Planzer podaje odbiorcę, Peek pokazuje ci też jego imię i nazwisko pod „Odbiorca” oraz, dopóki paczka jest w drodze, miejscowość docelową na mapie; osoba, której udostępnisz paczkę, nie widzi ani jednego, ani drugiego. `Shipped` wyświetla się poprawnie jako dostarczona.
 
 Dla 13-cyfrowego numeru na `99990` Peek prosi o pełny współdzielony link z trackandtrace.planzergroup.com (wraz z `accessKey`) i odczytuje dotychczasowe etapy z godzinami oraz przewidywaną datą.
 

@@ -3,7 +3,7 @@ title: Śledzenie LinHan International: numery LHGJ i statusy
 description: Śledź paczkę LinHan International z Shenzhen: format LHGJ, znaczenie skanów i dlaczego godziny podawane są według czasu pekińskiego.
 slug: sledzenie-linhan
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, Shenzhen LinHan International Logistics Co., Ltd.) to spedytor z Shenzhen w Chinach, który wysyła drogą lotniczą paczki sprzedawców internetowych z Chin i przekazuje je agentowi w kraju odbiorcy do odprawy celnej i doręczenia. Numery zaczynają się od `LHGJ`: wpisz swój na stronie śledzenia LinHan, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), lub w polu powyżej.
@@ -93,7 +93,7 @@ Strona główna LinHan, wyłącznie po chińsku, kończy się sekcją 联系我�
 
 [Peek](/) rozpoznaje numer LinHan po samym kształcie (`LHGJ`, osiem cyfr i `CD`), którego nie używa żaden inny przewoźnik w katalogu, i od razu pokazuje „Wykryty przewoźnik”. Można też wkleić link śledzenia LinHan z parametrem `nos=` i numerem.
 
-Peek odczytuje stronę LinHan i pokazuje status, każdy skan z miastem (gdy podane) oraz kraj docelowy. Wydziela miasto z treści opisu jako lokalizację i pomija kody pocztowe. Zduplikowane wiersze wyświetlają się raz. Jeśli wiersz doręczenia LinHan podaje, kto pokwitował (`Delivered, signed by …`), nazwisko zostaje w tym wierszu i nie pojawia się nigdzie indziej; udostępniony link pokazuje ten wiersz bez niego. Peek czyta każdą godzinę według czasu pekińskiego (UTC+8), tak jak zapisuje ją tracker, i przelicza na twoją strefę czasową („Godziny w twojej strefie czasowej:”).
+Peek odczytuje stronę LinHan i pokazuje status, każdy skan z miastem (gdy podane) oraz kraj docelowy. Wydziela miasto z treści opisu jako lokalizację i pomija kody pocztowe. Zduplikowane wiersze wyświetlają się raz. Wiersz doręczenia LinHan może podawać, kto pokwitował (`Delivered, signed by …`); udostępniony link pokazuje ten wiersz bez nazwiska. Peek czyta każdą godzinę według czasu pekińskiego (UTC+8), tak jak zapisuje ją tracker, i przelicza na twoją strefę czasową („Godziny w twojej strefie czasowej:”).
 
 Część wierszy klasyfikuje się inaczej, niż mogłaby sugerować treść: `Order information received` to „Zarejestrowana”; `Internationaliy Package received at processing center` i `Accepted at logistics carrier Regional Destination Facility` pozostają w „W transporcie”, bez nowego nadania; oba wpisy celne trafiają do „W urzędzie celnym”; `package is on the way` pozostaje w „W transporcie”, bo nie oznacza doręczenia dziś.
 

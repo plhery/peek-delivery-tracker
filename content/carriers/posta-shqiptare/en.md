@@ -3,7 +3,7 @@ title: Posta Shqiptare tracking: Albanian Post numbers and statuses
 description: Track a Posta Shqiptare (Albanian Post) parcel or EMS item: 13-character AL codes, Albanian-to-English statuses, customs above €22, delivery times and phone.
 slug: posta-shqiptare-tracking
 published: 2026-11-02
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Posta Shqiptare (Albanian Post) is Albania's national post, running 533 post offices for domestic and international mail, parcels and EMS. Enter your 13-character tracking number (ending in `AL` for items posted in Albania, or the sending post's code for inbound mail) in the "Gjurmo objektin" box on [postashqiptare.al](https://www.postashqiptare.al/), in the e-Posta app, or in the box above. Below: English translations of Posta Shqiptare's Albanian statuses, customs rules above €22, and how to chase a delayed item.
@@ -96,7 +96,7 @@ A parcel coming to Albania under another post's number (`RR739402812CN`, invente
 
 Until Posta Shqiptare lists a first scan on a parcel filed under Posta Shqiptare, Peek shows "Waiting for Posta Shqiptare"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. While Posta Shqiptare's tracker answers, "Open the Posta Shqiptare website" opens the item on `eposta.postashqiptare.al`.
 
-Peek shows each line in Posta Shqiptare's wording, and a scan abroad with the country's name in English. It drops an office name that holds a postcode, and anything after a delivery's wording that could name who took the item. Peek shows no expected delivery date, weight, service name, pickup point or proof of delivery. Peek reads Posta Shqiptare's own lines on Albanian time, works out the clock of the lines from abroad from the place they name or the scans around them, and shows every time in your device's time zone; the history ends with "Times are in your time zone:" and its name.
+Peek shows each line in Posta Shqiptare's wording, and a scan abroad with the country's name in English. It drops an office name that holds a postcode. Peek shows no expected delivery date, weight, service name, pickup point or proof of delivery. Peek reads Posta Shqiptare's own lines on Albanian time, works out the clock of the lines from abroad from the place they name or the scans around them, and shows every time in your device's time zone; the history ends with "Times are in your time zone:" and its name.
 
 When you track from another country, Peek also asks your country's post with the same `AL` number: [USPS](carrier:usps), [Royal Mail](carrier:royal-mail) ([Parcelforce](carrier:parcelforce) for a number starting with `E`), [An Post](carrier:an-post), [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post), [NZ Post](carrier:nz-post), [DHL](carrier:dhl) in Germany, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) in Greece and others. It switches to that post once it shows a scan no older than Posta Shqiptare's newest, and keeps Posta Shqiptare's history. From Kosovo, Montenegro or Turkey, it asks no other post.
 

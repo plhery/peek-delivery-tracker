@@ -3,7 +3,7 @@ title: DayOne（DOT）中国发运追踪：单号、状态与末端派送商
 description: 追踪中国发出的 DayOne（DayOneTrack）DOT 包裹：DOT0/DOT1 单号格式、中英文状态含义、燕文与当地邮政交接及延迟排查。
 slug: dayone-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 DayOne 是一家从中国为网店代发订单的履约仓库。它本身并非快递公司——它自述为“订单履约仓库，而非快递派送服务商”（"the order fulfillment warehouse, not a courier delivery service provider"）。实际运输由其他物流公司完成，而 DayOne 自家的追踪网站 [DayOneTrack](https://www.dayonetrack.com/)（支持中英文）会汇总展示它们的扫描记录。你可在该网站查询 `DOT` 单号，或将单号粘贴到上方输入框中。单号由商家随订单发货信息提供。
@@ -100,7 +100,7 @@ DayOne 追踪页面未提供电话号码、在线客服、联系表单或办公�
 
 对于 `DOT0` 和 `DOT1` 单号，Peek 均直接读取 DayOne 自己的追踪页，展示状态、每条带地点的扫描、目的地国家与签收时间。
 
-当 DayOne 为扫描提供时区偏移时，Peek 会直接沿用；未提供时则按扫描地点或相邻记录推断时区（提示已抵达目的国后按收件国时区），并统一转换为你设备的本地时间显示。Peek 会过滤掉邮编、签收人姓名以及商家的 `Reference Number`。DayOne 不提供预计送达日期或重量。
+当 DayOne 为扫描提供时区偏移时，Peek 会直接沿用；未提供时则按扫描地点或相邻记录推断时区（提示已抵达目的国后按收件国时区），并统一转换为你设备的本地时间显示。Peek 会过滤掉邮编以及商家的 `Reference Number`。DayOne 不提供预计送达日期或重量。
 
 虽然 DayOne 网页不直接显示末端承运商单号，但其底层接口有时会返回该单号。此时 Peek 也会同步查询对应公司——例如对国际邮政单号（2 位字母 + 9 位数字 + 2 位字母）查询本国邮政（如 Royal Mail、USPS、Canada Post、An Post 或 Australia Post），或查询唯一匹配该单号格式的承运商（如 `YT` 单号对应 YunExpress）。一旦对方出现不早于 DayOne 最新记录的扫描，Peek 便切换至该承运商继续跟进，在 `DOT` 单号旁并列展示其单号，并完整保留 DayOne 历史。
 

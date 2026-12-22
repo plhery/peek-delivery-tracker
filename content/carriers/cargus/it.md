@@ -3,7 +3,7 @@ title: Tracciamento Cargus: numero AWB, stati e SHIP & GO
 description: Traccia un pacco Cargus in Romania: da dove arriva l’AWB, significato degli stati, punti SHIP & GO, locker, consegne mancate e contatti.
 slug: tracciamento-cargus
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Cargus è un corriere romeno che consegna pacchi da oltre 30 anni, con una propria rete di punti SHIP & GO e locker. Traccia un pacco con il numero AWB sulla [pagina Track your parcel di cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), nell’app Cargus Mobile o incollandolo nella casella qui sopra. L’AWB arriva di solito dal negozio via e-mail o SMS.
@@ -84,7 +84,7 @@ Gli orari possono cambiare nei giorni festivi. Cargus non indica un contatto ded
 
 Peek interroga il servizio alla base dell’app Cargus, che conosce alcuni pacchi che il sito dichiara non trovati, ed elenca ogni scansione con data, ora, città e, se ha un altro nome, contea. Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek lo controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6:00, ora della Romania, nel giorno in cui Cargus lo scansiona `With courier`, finché risponde il tracker di Cargus (solo tramite servizi di tracciamento, ogni ora, ogni 3 ore dopo una giornata senza novità e fino a ogni 15 minuti quel giorno). Dopo due giorni senza novità (12 ore finché resta su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Se il pacco resta quattro giorni senza una nuova riga su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da …» con il giorno di quella riga e un link «Chiedi aiuto a Cargus». Le notifiche possono seguire «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Cargus non fornisce la data di consegna prevista, quindi Peek non ne mostra alcuna, e non indica quale punto SHIP & GO o locker custodisce il pacco: è riportato nell’avviso di Cargus.
 
-Non mostra giorno previsto di consegna, punto di ritiro né peso, e omette chi ha firmato, il PIN di consegna, il riferimento del mittente e il numero di colli.
+Non mostra giorno previsto di consegna, punto di ritiro né peso, e omette il PIN di consegna, il riferimento del mittente e il numero di colli.
 
 ## Domande sul tracciamento Cargus
 

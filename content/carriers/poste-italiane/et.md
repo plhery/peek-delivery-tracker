@@ -3,7 +3,7 @@ title: Poste Italiane jälgimine: koodid, staatused ja kättesaamine
 description: Jälgi Poste Italiane pakki: jälgimiskoodide kujud, itaaliakeelsete staatuste tõlked, nurjunud tarne ja Punto Poste, tollimaksud ning telefon.
 slug: poste-italiane-paki-jalgimine
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane on Itaalia riiklik postiteenus peakontoriga Roomas, mis toimetab kohale nii Itaalia poodide siseriiklikke pakke kui ka Itaaliasse saabuvaid rahvusvahelisi saadetisi. Kleebi oma jälgimiskood („codice spedizione“) ülaltoodud kasti, sisesta see poste.it lehel jaotisse „Cerca Spedizioni“ või kontrolli seda Poste Italiane rakenduses — kood on saatja kviitungil või poe lähetuskirjas.
@@ -27,7 +27,7 @@ Paljud kujud on mitme vedaja vahel jagatud. Ainult numbritest koosnev `5P`-kood 
 
 ## Mida Poste Italiane jälgimisstaatused tähendavad
 
-Poste jälgimine ja selle staatuste selgitus on olemas ainult itaalia keeles: poste.it näitab iga skänni kohta lühikest silti ja lauset, ning Peek näitab lauseid nii, nagu Poste need kirjutab.
+Poste jälgimine ja selle staatuste selgitus on olemas ainult itaalia keeles: poste.it näitab iga skänni kohta lühikest silti ja lauset.
 
 | Poste sõnastus | Mida see sinu jaoks tähendab |
 | --- | --- |
@@ -86,9 +86,9 @@ Poste kanalid, nagu need olid poste.it lehel 11. oktoobril 2026:
 
 Kaheteistkümnekohalised koodid, mis läbivad Poste Italiane kontrollnumbri, küsitakse Poste Italianelt ja teistelt seda kuju kasutavatelt vedajatelt, nende seas [BRT](carrier:brt), kui otsid Itaaliast; kui ainult Poste Italiane seda tunneb, nimetab Peek selle, ja kui ka teine vedaja tunneb, valid sina. Jagatud kuju sisestamine selle lehe kasti küsib samuti kohe Poste Italianelt, või saad valida Poste Italiane nupuga „Change“ või „Change carrier“. Töötavad ka poste.it ja sda.it jälgimislingid, mis koodi sisaldavad.
 
-Peek loeb Poste Italianet otse (ja kasutab vajadusel brauserit), näidates staatust, 20 uusimat skaneeringut koos postkontori või linnaga kaardil, eeldatavat tarnepäeva, kui Poste selle annab, ning imporditasusid, kui Poste need esitab. Sõnastused jäävad Poste itaalia keelde koos täpsete kellaaegadega sinu ajavööndis; ajalugu lõpeb reaga „Times are in your time zone: …“.
+Peek loeb Poste Italianet otse (ja kasutab vajadusel brauserit), näidates staatust, 20 uusimat skaneeringut koos postkontori või linnaga kaardil, eeldatavat tarnepäeva, kui Poste selle annab, ning imporditasusid, kui Poste need esitab. Täpsed kellaajad on sinu ajavööndis; ajalugu lõpeb reaga „Times are in your time zone: …“.
 
-Kui Poste annab saaja aadressi, lõpetab selle linn paki omaniku jaoks teekonna kaardil (jagatud linkidel peidetud); „Recipient“ kuvatakse ainult Peeki kontole sisse logituna, mitte kunagi jagatud linkidel ega ilma kontota. Peek jätab välja saatja, kaalu, kättesaamiskontori ja allkirjastaja. Tundmatu kood ja jälgimiseks liiga vana kood näidatakse mõlemad leidmata jäänuna. Kui Poste skaneeringud näitavad välismaale suunduvat kehtivat 13-kohalist `IT`-lõpulist postinumbrit (nt `RR…IT`, `CW…IT` või `ZC…IT`), kontrollib Peek seda ka seal kohaletoimetava vedaja juures (nt Royal Mail, USPS või DHL) ja lülitub sellele ümber, kui seal on uuemad skaneeringud.
+Kui Poste annab saaja aadressi, lõpetab selle linn paki omaniku jaoks teekonna kaardil (jagatud linkidel peidetud); „Recipient“ kuvatakse ainult Peeki kontole sisse logituna, mitte kunagi jagatud linkidel ega ilma kontota. Peek jätab välja saatja ja kaalu. Tundmatu kood ja jälgimiseks liiga vana kood näidatakse mõlemad leidmata jäänuna. Kui Poste skaneeringud näitavad välismaale suunduvat kehtivat 13-kohalist `IT`-lõpulist postinumbrit (nt `RR…IT`, `CW…IT` või `ZC…IT`), kontrollib Peek seda ka seal kohaletoimetava vedaja juures (nt Royal Mail, USPS või DHL) ja lülitub sellele ümber, kui seal on uuemad skaneeringud.
 
 Kuni Poste Italiane enda jälgija vastab, kontrollib Peek kord tunnis ja kuni iga 30 minuti järel, kui pakk on Peekis avatud või tarnepäeval teavitustega; päeval, mil pakk on kohaletoimetamisel, tihenevad need kontrollid alates kell 6 Itaalia aja järgi iga 10 minuti peale. Ebaõnnestunud kontrolli järel ootab Peek tunni (käsitsi värskendamine ootab sama kaua). Ainult jälgimisteenuste kaudu kontrollib Peek kord tunnis, pärast vaikset päeva iga 3 tunni järel ja kohaletoimetamise päeval kuni iga 15 minuti järel, kui pakk on avatud või teavitused sees. Kui välismaine vedaja võtab paki üle, kehtib tema tempo.
 

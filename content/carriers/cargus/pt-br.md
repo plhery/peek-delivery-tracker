@@ -3,7 +3,7 @@ title: Rastreamento Cargus: código AWB, status e SHIP & GO
 description: Rastreie encomendas da Cargus na Romênia: onde achar o AWB, significado dos status, pontos SHIP & GO, lockers, entregas não realizadas e contatos.
 slug: cargus-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Cargus é uma transportadora romena que entrega encomendas há mais de 30 anos, com sua própria rede de pontos SHIP & GO e lockers. Rastreie sua encomenda pelo número AWB na página [Track your parcel de cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), no aplicativo Cargus Mobile ou colando o código na caixa acima. O AWB normalmente chega enviado pela loja por e-mail ou SMS.
@@ -84,7 +84,7 @@ O [Peek](/) não identifica um AWB da Cargus apenas pelos dígitos. Ao consultar
 
 O Peek consulta o serviço usado pelo app da Cargus — que conhece algumas encomendas que o site dá como não encontradas — e exibe cada etapa com data, hora, cidade e condado quando distinto, mantendo o texto original (majoritariamente inglês, com alguns trechos em romeno). Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, consulta até a cada 10 minutos — e a cada 2 minutos a partir das 6h (horário da Romênia) no dia em que aparecer `With courier`, enquanto o rastreador da Cargus responder (apenas por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Se ficar quatro dias sem atualização em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde …" com link "Pedir ajuda a Cargus". Notificações podem seguir "Cada movimentação", "Etapas importantes" ou "Só a entrega". Como a Cargus não informa data prevista nem qual ponto SHIP & GO ou locker guarda o volume, o Peek não os exibe (confira o aviso da Cargus).
 
-Não mostra data prevista, ponto de retirada nem peso, omitindo também quem assinou, PIN de retirada, referência do remetente e quantidade de volumes.
+Não mostra data prevista, ponto de retirada nem peso, omitindo também PIN de retirada, referência do remetente e quantidade de volumes.
 
 ## Perguntas sobre o rastreamento da Cargus
 

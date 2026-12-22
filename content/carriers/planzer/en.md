@@ -3,7 +3,7 @@ title: Planzer tracking: what each status means and what to do
 description: Track a Planzer parcel in Switzerland: where the number is, why Shipped means delivered, parcel shops, missed deliveries and how to reach Planzer.
 slug: planzer-tracking
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Planzer Paket (Planzer Parcel on its English pages) is the Swiss Planzer group's parcel service, delivering senders' parcels of up to 30 kg in Switzerland and Liechtenstein. Your tracking number is in the email or SMS titled "A delivery is on its way to you", from the shop or from Planzer. Its link opens Planzer's recipient portal, or paste the number in the box above.
@@ -82,7 +82,7 @@ As listed on Planzer Paket's and Quickpac's pages:
 
 ## Tracking a Planzer parcel with Peek
 
-[Peek](/) recognises a 20-digit number starting 91346097, or a tracking.app.planzer.ch link with `deliveryNumber=`, and shows the status, history, expected delivery, delivery time and destination country, the total weight when every parcel states one and the dimensions for a single parcel. When Planzer names the recipient, you also see that name under "Recipient" and, while the parcel is on its way, the destination town on the map; someone you share the parcel with sees neither, and the name of whoever signed stays private: no app shows it. `Shipped` appears as delivered.
+[Peek](/) recognises a 20-digit number starting 91346097, or a tracking.app.planzer.ch link with `deliveryNumber=`, and shows the status, history, expected delivery, delivery time and destination country, the total weight when every parcel states one and the dimensions for a single parcel. When Planzer names the recipient, you also see that name under "Recipient" and, while the parcel is on its way, the destination town on the map; someone you share the parcel with sees neither. `Shipped` appears as delivered.
 
 For a 13-digit number starting 99990, it asks for the complete shared link (trackandtrace.planzergroup.com/shared/…, including its accessKey), then reads the steps reached so far with their times and an expected date.
 

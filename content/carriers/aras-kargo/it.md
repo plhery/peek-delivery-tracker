@@ -3,7 +3,7 @@ title: Tracciamento Aras Kargo: numeri e stati in italiano
 description: Traccia un pacco Aras Kargo: formato del numero a 13 cifre, significato in italiano di stati turchi come TESLİMAT ŞUBESİNDE e seguito con Peek.
 slug: tracciamento-aras-kargo
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Aras Kargo (scritto anche Aras Cargo) è un corriere turco. Il suo tracker, come letto da Peek, scrive ogni passaggio in turco. Il negozio o il mittente ti fornisce il codice di tracciamento: incollalo nel riquadro in alto. Il sito di tracciamento di Aras Kargo è kargotakip.araskargo.com.tr. Le tabelle qui sotto spiegano gli stati turchi in italiano.
@@ -61,7 +61,7 @@ Il tracker scrive le due righe con `SUBE` senza caratteri turchi, esattamente co
 
 **Reindirizzamento.** `YÖNLENDİRİLDİ` indica che il pacco è stato inoltrato a un’altra filiale. Aras indica il motivo e Peek lo aggiunge tra parentesi dopo la parola. Peek mostra «In transito».
 
-Questi ultimi due tipi di riga riportano solo la data, senza orario. Il tracker di Aras può mostrare anche una nota libera del corriere accanto a un mancato recapito: Peek la omette. Altri dettagli sulle fasi in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+Questi ultimi due tipi di riga riportano solo la data, senza orario. Il tracker di Aras può mostrare anche una nota libera del corriere accanto a un mancato recapito. Altri dettagli sulle fasi in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 ## Consegna Aras Kargo in Turchia
 
@@ -81,7 +81,7 @@ Un pacco parte dalla filiale Aras di accettazione (`ÇIKIŞ ŞUBESİNDE`), passa
 
 **Nessun aggiornamento per giorni.** Dopo quattro giorni senza nuove scansioni su un pacco in movimento, Peek mostra nella tua lista il giorno dell’ultima scansione («Nessun aggiornamento da …») e nella scheda «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Aras Kargo» alla sua pagina contatti solo in quell’avviso. Nel fine settimana i pacchi restano spesso fermi. Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating).
 
-**Segnato come consegnato ma non arrivato.** Chiedi a vicini e familiari. Il tracker di Aras indica, oscurato, chi ha ritirato il pacco (`Teslim Alan`): Peek non mostra questo nome, quindi controllalo sul tracker di Aras. Poi contatta il negozio e Aras. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
+**Segnato come consegnato ma non arrivato.** Chiedi a vicini e familiari. Il tracker di Aras indica, oscurato, chi ha ritirato il pacco (`Teslim Alan`). Poi contatta il negozio e Aras. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 
 **Perso o restituito.** Peek non mappa ancora una dicitura specifica di reso su Aras. Poiché la spedizione è stata prenotata dal negozio, chiedi prima al negozio un rimborso o una nuova spedizione. Vedi [pacco smarrito](guide:lost-parcel) e [restituito al mittente](guide:returned-to-sender).
 
@@ -101,7 +101,7 @@ Per un ordine online chiedi prima al negozio che ha prenotato il trasporto. In P
 
 Aggiunto senza corriere, un pacco mostra «Nessuna cronologia di tracciamento per ora» mentre Peek continua a interrogare corrieri e servizi di tracciamento. Se un servizio di tracciamento indica Aras Kargo come unico corriere con passaggi datati, Peek lo associa ad Aras.
 
-**Cosa mostra Peek.** Lo stato attuale, ogni movimento con orario e luogo (filiale o centro di smistamento e provincia), i giorni di consegna mancata, i reindirizzamenti, la data di consegna prevista, l’orario e la filiale di consegna, nonché il nome oscurato del destinatario mostrato nel riepilogo, ma non quello di chi ha ricevuto il pacco (`Teslim Alan`). Esclude il nome in chiaro nascosto nella pagina, il mittente, il codice di consegna, la verifica d’identità, i dati di pagamento e fattura, volume e numero di colli, barra di avanzamento, note libere e scheda SMS. Peek legge gli orari di Aras sull’ora turca e li converte nel tuo fuso orario (la cronologia termina con «Orari nel tuo fuso orario:» seguito dal nome). Il link «Apri il sito Aras Kargo» apre il numero direttamente sul tracker di Aras.
+**Cosa mostra Peek.** Lo stato attuale, ogni movimento con orario e luogo (filiale o centro di smistamento e provincia), i giorni di consegna mancata, i reindirizzamenti, la data di consegna prevista, l’orario e la filiale di consegna, nonché il nome oscurato del destinatario mostrato nel riepilogo. Esclude il nome in chiaro nascosto nella pagina, il mittente, il codice di consegna, la verifica d’identità, i dati di pagamento e fattura, volume e numero di colli, barra di avanzamento e scheda SMS. Peek legge gli orari di Aras sull’ora turca e li converte nel tuo fuso orario (la cronologia termina con «Orari nel tuo fuso orario:» seguito dal nome). Il link «Apri il sito Aras Kargo» apre il numero direttamente sul tracker di Aras.
 
 Quando il tracker di Aras non è raggiungibile, Peek interroga servizi di tracciamento e mostra la cronologia che restituiscono, con le loro parole.
 

@@ -3,7 +3,7 @@ title: Border Express tracking: consignment numbers and statuses
 description: Track a Border Express (BEX) parcel in Australia: what its consignment numbers and label barcodes look like, what each status means and how Peek follows it.
 slug: border-express-tracking
 published: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Border Express, or BEX, is a carrier that Peek's catalog lists in Australia only. If an online shop sent your order with Border Express, the number to track is its consignment number: paste it in the box above. The shop gives it in its shipping email or on your order page. Border Express's own tracker is Quick Track on BEX Online, at bexonline.borderexpress.com.au. Peek couldn't check Border Express's website for this page, so what follows is what Peek's code knows about that tracker.
@@ -54,7 +54,7 @@ This page gives no rules for delivery attempts, cards, safe drop, collecting fro
 
 **Partially delivered.** Check what came against your order. The rest of the consignment is still on its way, and Border Express's tracker shows each item's scans, which Peek leaves out.
 
-**Delivered, but nothing came.** Look around your address and ask the neighbours. Border Express's tracker shows the name of whoever signed for the parcel, which Peek leaves out. Then ask the shop. More in [delivered but not received](guide:delivered-not-received).
+**Delivered, but nothing came.** Look around your address and ask the neighbours. Border Express's tracker shows the name of whoever signed for the parcel. Then ask the shop. More in [delivered but not received](guide:delivered-not-received).
 
 **Lost, damaged or returned.** The shop booked Border Express, so the shop is the one to ask for a refund or a new parcel. See [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
 
@@ -74,7 +74,7 @@ A tracking link from Border Express works too and names Border Express at once (
 
 **Label barcodes.** Border Express's tracker doesn't take them, so Peek works the consignment number out of the barcode: the four letters, then the 11 digits after BX without the zeros in front, kept to at least six digits. The last 3 digits, the item number, drop out. The parcel's page shows that number under "Border Express tracks this as". The "Open the Border Express website" link opens Border Express's tracker with that consignment number too. If Border Express doesn't find the parcel by it, use the consignment number from the shop's email.
 
-**What you see.** Peek shows the status, each step with its suburb and state, the expected delivery day until delivery, and the time of delivery. It leaves out the progress bar, the despatch date, the number of items and each item's scans, the sender's town and postcode, your postcode and the name of whoever signed; while the parcel is on its way, your map shows the town it's going to. Peek shows no weight or proof of delivery for Border Express. Each step carries the clock of its state, so steps in states on different time zones fall in the right order.
+**What you see.** Peek shows the status, each step with its suburb and state, the expected delivery day until delivery, and the time of delivery. It leaves out the progress bar, the despatch date, the number of items and each item's scans, and the sender's town and postcode; while the parcel is on its way, your map shows the town it's going to. Peek shows no weight or proof of delivery for Border Express. Each step carries the clock of its state, so steps in states on different time zones fall in the right order.
 
 **How often.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. on the clock of the state of its latest step on the day Border Express scans the parcel out for delivery, while Border Express's own tracker answers; otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), hourly, and every 6 hours after seven days at "Label created" with nothing new. If Border Express's tracker can't be reached, Peek asks tracking services instead (hourly, every 3 hours after a quiet day and up to every 15 minutes on that day) and shows what they hold, in their words. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Border Express or the shop for you.
 

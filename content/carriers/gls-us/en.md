@@ -3,7 +3,7 @@ title: GLS US tracking (GSO): numbers, statuses and delivery
 description: Track a GLS US parcel, also listed as GSO: what its SH number looks like, what each scan means, delivery days, signatures, missed deliveries and contacts.
 slug: gls-us-tracking
 published: 2026-11-13
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 GLS US (General Logistics Systems US, Inc.) is GLS Group's parcel company in the United States, delivering across the Western U.S. Peek's catalog also knows it as GLS USA, GLS United States, General Logistics Systems US, GSO and Golden State Overnight, the company GLS bought in 2016. To track a GLS US parcel, paste its number in the box above or enter it on [GLS's US tracking page](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -88,7 +88,7 @@ On GLS US's [customer support page](https://gls-group.com/US/en/support/customer
 
 On a parcel you've already added, use "Change carrier". Peek asks GLS US only about numbers of 5 to 20 letters and digits.
 
-**What you see.** Peek asks GLS US's tracker by the number alone: no account and no ZIP code. It shows the status, each scan with its town and state on a map, and, when GLS US's tracker gives one, the expected delivery day until the parcel is delivered or returned. On your own parcel page it shows the recipient's name GLS US gives (under "Recipient") and ends your map's route at the delivery town; shared links show neither. It doesn't show who signed, the signature, the proof of delivery or the shipper's reference. Peek's code hands GLS US parcels over to no other carrier. If GLS US files several shipments under one number, Peek follows the one with the newest scan. "Open the GLS US website", on the parcel's page, opens the number on GLS's US tracker.
+**What you see.** Peek asks GLS US's tracker by the number alone: no account and no ZIP code. It shows the status, each scan with its town and state on a map, and, when GLS US's tracker gives one, the expected delivery day until the parcel is delivered or returned. On your own parcel page it shows the recipient's name GLS US gives (under "Recipient") and ends your map's route at the delivery town; shared links show neither. It doesn't show the signature, the proof of delivery or the shipper's reference. Peek's code hands GLS US parcels over to no other carrier. If GLS US files several shipments under one number, Peek follows the one with the newest scan. "Open the GLS US website", on the parcel's page, opens the number on GLS's US tracker.
 
 **Times.** GLS US gives each scan's time without a time zone. Peek reads it on the clock of the scan's town or, when it doesn't know the town, on that of the scan's state (the main one where a state has more than one). For a scan that names no town or state, it uses the clock of the closest earlier scan it can place, else of the closest later one; failing both, Pacific time. Peek shows every time in your device's time zone.
 

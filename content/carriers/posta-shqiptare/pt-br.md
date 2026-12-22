@@ -3,7 +3,7 @@ title: Rastreamento Posta Shqiptare: códigos AL, status e ajuda
 description: Rastreie encomendas ou EMS da Posta Shqiptare (Correios da Albânia): formato do código AL, significado dos status em albanês, alfândega e contato de suporte.
 slug: posta-shqiptare-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Posta Shqiptare (Correios da Albânia) é o serviço postal nacional da Albânia, com 533 agências distribuídas pelo país. Ela opera correspondências e encomendas dentro da Albânia, vindas do exterior e enviadas para outros países, incluindo EMS. Rastreie um objeto na caixa "Gjurmo objektin" (rastrear objeto) em [postashqiptare.al](https://www.postashqiptare.al/) ou no aplicativo e-Posta, ou cole o código na caixa acima. Em compras on-line, peça o código ao vendedor.
@@ -95,7 +95,7 @@ Códigos terminados em `AL` que começam por outra letra, como `U` ou `V`, não 
 
 Encomendas destinadas à Albânia com código de outro correio ficam registradas sob aquele correio, e o Peek não consulta a Posta Shqiptare automaticamente. Para acompanhá-las no rastreador da Posta Shqiptare, abra a encomenda, toque em "Trocar transportadora" e escolha Posta Shqiptare: o Peek mantém o histórico enquanto consulta.
 
-O Peek exibe cada linha com a redação original da Posta Shqiptare e identifica leituras no exterior pelo nome do país em inglês. Ele remove nomes de agências que incluam código postal e qualquer trecho após o texto de entrega que possa revelar quem recebeu. Não exibe data estimada de entrega, pois a Posta Shqiptare não fornece essa informação. O Peek interpreta as leituras próprias da Posta Shqiptare no horário da Albânia e determina o fuso das leituras no exterior pelo local informado ou pelas leituras vizinhas.
+O Peek exibe cada linha com a redação original da Posta Shqiptare e identifica leituras no exterior pelo nome do país em inglês. Ele remove nomes de agências que incluam código postal. Não exibe data estimada de entrega, pois a Posta Shqiptare não fornece essa informação. O Peek interpreta as leituras próprias da Posta Shqiptare no horário da Albânia e determina o fuso das leituras no exterior pelo local informado ou pelas leituras vizinhas.
 
 Quando você rastreia de outro país, o Peek também consulta o correio local com o mesmo código `AL`: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) para códigos iniciados por `E`), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) na Alemanha, [Poste Italiane](carrier:poste-italiane), ELTA na Grécia e outros. Assim que esse correio apresenta uma leitura não anterior à mais recente da Posta Shqiptare, o Peek passa para ele preservando o histórico albanês. A partir de Kosovo, Montenegro ou Turquia, não consulta nenhum outro correio.
 

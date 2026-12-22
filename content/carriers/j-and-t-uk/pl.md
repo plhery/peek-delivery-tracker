@@ -3,7 +3,7 @@ title: Śledzenie J&T Express UK: numery JTUK i statusy
 description: Śledź paczkę J&T Express UK: jak wygląda numer JTUK, co oznaczają kolejne statusy, cło w Wielkiej Brytanii i co zrobić w razie opóźnienia lub zaginięcia.
 slug: sledzenie-jt-express-uk
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 J&T Express UK doręcza przesyłki w Wielkiej Brytanii. Jeśli sklep wysłał zamówienie przez J&T, numer śledzenia zaczyna się od `JTUK`: wklej go w pole powyżej albo sprawdź w śledzeniu J&T na www.jtexpress.uk/tracking. Numer podaje sklep w e-mailu o wysyłce lub na stronie zamówienia. Ponieważ Peek nie mógł odczytać strony internetowej J&T Express UK, ten poradnik opiera się na tym, co kod Peek wie o śledzeniu J&T, oraz na oficjalnych źródłach brytyjskich.
@@ -41,7 +41,7 @@ Na peektracker.com numer `JTUK` krótszy lub dłuższy o jeden znak otrzymuje ko
 
 Zdanie spoza tej tabeli podlega ogólnym regułom Peek: nierozpoznane wyświetla się w brzmieniu J&T i liczy jako „W transporcie”, chyba że paczka jest już w doręczeniu lub dalej – wtedy status nie ulega zmianie.
 
-Jeśli zdanie kończy się numerem obsługi klienta lub zachętą do telefonu, Peek tę część pomija. Usuwa też tekst w nawiasach, numery telefonów oraz nazwiska osób podpisujących, odbierających, kurierów, kierowców, odbiorców i nadawców, zostawiając resztę.
+Jeśli zdanie kończy się numerem obsługi klienta lub zachętą do telefonu, Peek tę część pomija.
 
 ## Doręczenie J&T Express UK: co mówi śledzenie
 
@@ -79,7 +79,7 @@ Zacznij od sklepu, który zamówił dostawę, albo skorzystaj z pomocy na stroni
 
 [Peek](/) od razu rozpoznaje J&T Express UK po numerze `JTUK` („Wykryty przewoźnik”) i pyta śledzenie J&T samym numerem, bez kodu pocztowego ani konta. Działa też link www.jtexpress.uk/tracking z parametrem `?q=` i numerem; jeśli zawiera inny typ numeru, Peek odczytuje go jak wklejony osobno. Jeśli masz inny numer niż `JTUK`, wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Dla 13-cyfrowego numeru `JT` Peek pyta [J&T Express China](carrier:j-and-t-cn), jeśli jesteś w Chinach; gdzie indziej wyświetla „Sprawdzanie usług śledzenia…” podczas sprawdzania. Ręczny wybór J&T Express UK przez „Zmień” dla innego kształtu nie pomoże: Peek poinformuje, że „nie wydaje takich numerów”.
 
-Peek pokazuje status, każdy skan z dokładną godziną i godzinę doręczenia. J&T zwraca każdy skan jako dokładny moment, więc Peek wyświetla godziny w strefie czasowej twojego urządzenia latem i zimą; na peektracker.com oraz w aplikacjach na iPhone’a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Skany pozostają po angielsku, w brzmieniu J&T. Ponieważ J&T nie podaje miejsca, przewidywanej daty ani wagi, Peek nie wyświetla mapy. Strona J&T może zawierać potwierdzenie doręczenia, które Peek pomija. „Otwórz stronę przewoźnika J&T Express UK” na stronie paczki otwiera twój numer w śledzeniu J&T.
+Peek pokazuje status, każdy skan z dokładną godziną i godzinę doręczenia. J&T zwraca każdy skan jako dokładny moment, więc Peek wyświetla godziny w strefie czasowej twojego urządzenia latem i zimą; na peektracker.com oraz w aplikacjach na iPhone’a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Ponieważ J&T nie podaje miejsca, przewidywanej daty ani wagi, Peek nie wyświetla mapy. Strona J&T może zawierać potwierdzenie doręczenia, które Peek pomija. „Otwórz stronę przewoźnika J&T Express UK” na stronie paczki otwiera twój numer w śledzeniu J&T.
 
 Dopóki J&T nie zeskanuje przesyłki, Peek dalej pyta z opisem „Oczekiwanie na przewoźnika J&T Express UK” (lub po dwóch dniach prosi o sprawdzenie numeru). Gdy śledzenie J&T jest niedostępne lub nie zna numeru, Peek pyta usługi śledzenia i pokazuje ich historię w ich brzmieniu.
 

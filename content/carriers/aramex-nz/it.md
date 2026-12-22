@@ -3,7 +3,7 @@ title: Tracciamento Aramex Nuova Zelanda: numeri e stati
 description: Traccia un pacco Aramex New Zealand (ex Fastway): formato del codice, stati in italiano, consegna mancata, zone rurali, depositi e contatti.
 slug: tracciamento-aramex-nuova-zelanda
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Aramex New Zealand, già Fastway Couriers, è una rete di corrieri in franchising che consegna pacchi per negozi da Kaitaia a Bluff. Puoi tracciare un pacco con il suo numero d’etichetta su [aramex.co.nz](https://www.aramex.co.nz/tools/track/) oppure incollandolo nel riquadro in alto. Il negozio crea l’etichetta, quindi trovi il numero nell’email di spedizione o nella pagina dell’ordine.
@@ -87,7 +87,7 @@ La pagina Contact di Aramex New Zealand non elenca numeri nazionali, linee 0800 
 
 [Peek](/) legge direttamente il tracciamento di Aramex New Zealand. Un codice `MX` seguito da 10 cifre (come `MX4829173654`) individua subito Aramex New Zealand («Corriere rilevato»). Gli altri formati a 12 caratteri sono condivisi con Aramex Australia e Colis Privé, quindi Peek li interroga insieme e mostra chi ha il pacco; se entrambe le reti Aramex lo conoscono, Peek ti chiede quale scegliere. Un codice con lettera e cifra (`A94829173654`) non viene proposto automaticamente: incolla il link di aramex.co.nz con `?l=` seguito dal numero (funzionano anche i vecchi link fastway.co.nz) o seleziona Aramex New Zealand manualmente. Il lungo codice SSCC (`00` e 18 cifre) non funziona: usa il numero d’etichetta.
 
-Peek mostra stato, deposito di ogni scansione su mappa e giorno previsto quando sono noti entrambi i depositi e la data non è passata. `In transit with our freight partners` compare come «In consegna». Esclude punto di ritiro, indirizzo, orari, codice ritiro, firmatario, foto o firma, istruzioni e riferimenti.
+Peek mostra stato, deposito di ogni scansione su mappa e giorno previsto quando sono noti entrambi i depositi e la data non è passata. `In transit with our freight partners` compare come «In consegna». Esclude orari, codice ritiro, foto o firma, istruzioni e riferimenti.
 
 Per i pacchi rurali passati a NZ Post con etichetta NZ Post, Peek mostra «Consegna con NZ Post» e può seguirli lì mantenendo le scansioni di Aramex. Le scansioni nazionali sono lette sull’ora di Auckland e mostrate nel tuo fuso orario (la cronologia termina con «Orari nel tuo fuso orario:» seguito dal nome); quelle dall’estero senza fuso sono lette sull’ora del luogo (o di un fuso del paese).
 

@@ -3,7 +3,7 @@ title: Rastreio Aramex Australia: códigos, status e contatos
 description: Rastreie encomendas Aramex Australia (antiga Fastway): formato do código, significado dos status, entregas não realizadas, atrasos e telefones locais.
 slug: aramex-australia-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A Aramex Australia, anteriormente chamada Fastway Couriers, é uma rede franqueada de entregas que transporta encomendas para lojas australianas. Rastreie sua encomenda com o número da etiqueta em [aramex.com.au](https://www.aramex.com.au/tools/track/) ou colando o código na caixa acima. O número é fornecido pela loja que enviou o pedido: procure no e-mail de confirmação de envio ou na página do pedido.
@@ -86,7 +86,7 @@ A página de contato da Aramex não divulga telefone nacional, e-mail para desti
 
 O [Peek](/) lê o rastreador da própria Aramex Australia. Como o formato de 12 caracteres é compartilhado com Aramex New Zealand e Colis Privé, ele consulta as três ao mesmo tempo — priorizando Aramex Australia na Austrália — e indica qual tem o pacote; se ambas as redes Aramex o reconhecerem, você escolhe em "Trocar". Etiquetas iniciadas por letra seguida de dígito não são sugeridas como Aramex: cole o link de aramex.com.au ou selecione "Aramex Australia" em "Trocar". Links antigos de fastway.com.au também funcionam. O Peek não sugere Aramex para códigos SSCC longos do remetente, mas se tiver 20 dígitos começando por `00` você pode selecionar "Aramex Australia" em "Trocar": o Peek então acompanha a encomenda e mostra a etiqueta da própria Aramex sob "Aramex Australia rastreia com o código".
 
-O Peek exibe o status e o dia previsto. Ele omite o ponto de retirada e seu endereço, horários de funcionamento, código de retirada, assinante, foto/comprovante de assinatura, instruções de entrega e referências.
+O Peek exibe o status e o dia previsto. Ele omite horários de funcionamento, código de retirada, foto/comprovante de assinatura, instruções de entrega e referências.
 
 Como os horários da Aramex não informam fuso, o Peek interpreta cada leitura no relógio do local (ou da leitura vizinha / horário de Sydney se faltar local), exibe o histórico no mapa e pode notificar mudanças de status.
 

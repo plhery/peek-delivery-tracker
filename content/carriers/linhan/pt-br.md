@@ -3,7 +3,7 @@ title: Rastreamento LinHan International: códigos LHGJ e status
 description: Rastreie uma encomenda LinHan International vinda de Shenzhen: formato do código LHGJ, significado de cada status e por que os horários usam Pequim.
 slug: linhan-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A LinHan International (深圳市林瀚国际物流有限公司, aproximadamente Shenzhen LinHan International Logistics Co., Ltd.) é uma agente de cargas em Shenzhen, na China, que despacha por via aérea encomendas de vendedores on-line para fora da China e as repassa a um agente no país do comprador para desembaraço alfandegário e entrega. Seus códigos começam com `LHGJ`: digite o seu no rastreador da LinHan em [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track) ou na caixa acima.
@@ -93,7 +93,7 @@ A página inicial da LinHan, apenas em chinês, termina com um bloco 联系我�
 
 O [Peek](/) identifica um código LinHan pelo formato: `LHGJ`, oito dígitos e `CD`, que nenhuma outra transportadora do catálogo utiliza. Links do rastreador da LinHan com `nos=` e o número também funcionam.
 
-O Peek lê o rastreador da LinHan e mostra a etapa, cada leitura com sua cidade (quando informada) e o país de destino. Ele move a cidade do texto para o campo de local e remove o código postal. Linhas repetidas pela LinHan aparecem uma só vez. Se a linha de entrega trouxer quem assinou (`Delivered, signed by …`), o nome permanece somente ali e é ocultado em links compartilhados. O Peek interpreta todos os horários no fuso de Pequim e os exibe no fuso do seu dispositivo.
+O Peek lê o rastreador da LinHan e mostra a etapa, cada leitura com sua cidade (quando informada) e o país de destino. Ele move a cidade do texto para o campo de local e remove o código postal. Linhas repetidas pela LinHan aparecem uma só vez. Se a linha de entrega trouxer quem assinou (`Delivered, signed by …`), o nome é ocultado em links compartilhados. O Peek interpreta todos os horários no fuso de Pequim e os exibe no fuso do seu dispositivo.
 
 Algumas linhas entram em etapas diferentes do que parecem: `Order information received` fica em "Etiqueta criada"; `Internationaliy Package received at processing center` e `Accepted at logistics carrier Regional Destination Facility` ficam em "Em trânsito", sem parecer nova postagem; as duas linhas aduaneiras aparecem como "Na alfândega"; e `package is on the way` permanece em "Em trânsito", pois não confirma saída para entrega.
 

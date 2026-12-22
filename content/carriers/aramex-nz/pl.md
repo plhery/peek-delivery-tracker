@@ -3,7 +3,7 @@ title: Śledzenie Aramex Nowa Zelandia: numery, statusy i kontakt
 description: Śledź paczkę Aramex New Zealand (dawniej Fastway): format numeru, statusy po polsku, nieudane doręczenie, obszary wiejskie, oddziały i kontakt.
 slug: sledzenie-aramex-nowa-zelandia
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Aramex New Zealand, dawniej Fastway Couriers, to franczyzowa sieć kurierska doręczająca paczki ze sklepów od Kaitaia po Bluff. Przesyłkę możesz śledzić według numeru etykiety na [aramex.co.nz](https://www.aramex.co.nz/tools/track/) lub wklejając go w pole powyżej. Etykietę tworzy sklep, więc numer znajdziesz w e-mailu o wysyłce lub na stronie zamówienia.
@@ -87,7 +87,7 @@ Strona kontaktowa Aramex New Zealand nie podaje ogólnokrajowego telefonu, infol
 
 [Peek](/) odczytuje bezpośrednio system Aramex New Zealand. Numer zaczynający się od `MX` i 10 cyfr (jak `MX4829173654`) rozpoznaje od razu Aramex New Zealand („Wykryty przewoźnik”). Pozostałe 12-znakowe formaty są wspólne z Aramex Australia i Colis Privé, więc Peek odpytuje je jednocześnie i wskazuje firmę mającą paczkę; jeśli znają ją obie sieci Aramex, Peek zapyta, którą wybrać. Numer z literą i cyfrą (`A94829173654`) nie jest proponowany automatycznie: wklej link aramex.co.nz z `?l=` i numerem (działają też dawne linki fastway.co.nz) lub wybierz Aramex New Zealand ręcznie. Długi kod SSCC (`00` i 18 cyfr) nie działa — użyj numeru etykiety.
 
-Peek pokazuje status, oddział każdego skanu na mapie oraz przewidywany dzień dostawy, gdy oba oddziały są znane, a termin nie minął. `In transit with our freight partners` wyświetla się jako „W doręczeniu”. Pomija punkt odbioru, jego adres, godziny otwarcia, kod odbioru, nazwisko odbiorcy, zdjęcie lub podpis, instrukcje doręczenia oraz referencje.
+Peek pokazuje status, oddział każdego skanu na mapie oraz przewidywany dzień dostawy, gdy oba oddziały są znane, a termin nie minął. `In transit with our freight partners` wyświetla się jako „W doręczeniu”. Pomija godziny otwarcia, kod odbioru, zdjęcie lub podpis, instrukcje doręczenia oraz referencje.
 
 Dla paczek wiejskich przekazanych NZ Post z etykietą NZ Post Peek pokazuje „Doręcza: NZ Post” i może kontynuować śledzenie tam z zachowaniem skanów Aramex. Skany krajowe są odczytywane w czasie Auckland i przeliczane na Twoją strefę czasową (historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą); skany zagraniczne bez strefy są czytane w czasie ich miejsca (lub jednej ze stref kraju).
 

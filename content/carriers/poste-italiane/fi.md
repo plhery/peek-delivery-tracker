@@ -3,7 +3,7 @@ title: Poste Italiane seuranta: numerot, tilat ja nouto
 description: Seuraa Poste Italianen pakettia: seurantakoodien muodot, italiankieliset tilat, epäonnistunut toimitus, Punto Poste -nouto, tullimaksut ja puhelin.
 slug: poste-italiane-paketin-seuranta
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane on Italian kansallinen postilaitos, jonka pääkonttori on Roomassa. Se toimittaa sekä italialaisten verkkokauppojen kotimaanpaketteja että Italiaan saapuvia kansainvälisiä lähetyksiä. Liitä seurantakoodisi ("codice spedizione") yllä olevaan kenttään, syötä se poste.it-sivuston kohtaan "Cerca Spedizioni" tai tarkista se Poste Italiane -sovelluksessa — koodi on lähettäjän kuitissa tai kaupan lähetyssähköpostissa.
@@ -27,7 +27,7 @@ Monet muodot ovat yhteisiä useille kuljetusyhtiöille. Pelkistä numeroista koo
 
 ## Mitä Poste Italianen seurantatilat tarkoittavat
 
-Posten seuranta ja sen tilaselitykset ovat vain italiaksi: poste.it näyttää lyhyen tunnisteen ja virkkeen jokaisesta skannauksesta, ja Peek näyttää virkkeet sellaisina kuin Poste ne kirjoittaa.
+Posten seuranta ja sen tilaselitykset ovat vain italiaksi: poste.it näyttää lyhyen tunnisteen ja virkkeen jokaisesta skannauksesta.
 
 | Posten teksti | Mitä se tarkoittaa sinulle |
 | --- | --- |
@@ -86,9 +86,9 @@ Posten kanavat poste.it-sivustolla 11.10.2026 ilmoitetun mukaisesti:
 
 Kaksitoistanumeroiset koodit, jotka läpäisevät Poste Italianen tarkistenumeron, kysytään Poste Italianelta ja muilta samaa muotoa käyttäviltä kuljetusyhtiöiltä, niiden joukossa [BRT](carrier:brt), kun haet Italiasta; jos vain Poste Italiane tuntee sen, Peek nimeää sen, ja jos toinenkin kuljetusyhtiö tuntee sen, valitset itse. Jaetun muodon syöttäminen tämän sivun kenttään kysyy myös heti Poste Italianelta, tai voit valita Poste Italianen painikkeella "Change" tai "Change carrier". Myös poste.it- ja sda.it-seurantalinkit, jotka sisältävät koodin, toimivat.
 
-Peek lukee Poste Italianea suoraan (ja käyttää tarvittaessa selainta) näyttäen tilan, 20 uusinta skannausta postitoimipaikkoineen tai kaupunkeineen kartalla, arvioidun toimituspäivän silloin kun Poste antaa sellaisen sekä tuontimaksut silloin kun Poste listaa ne. Tekstit pysyvät Posten italian kielellä tarkkoine kellonaikoineen omassa aikavyöhykkeessäsi; historia päättyy riviin "Times are in your time zone: …".
+Peek lukee Poste Italianea suoraan (ja käyttää tarvittaessa selainta) näyttäen tilan, 20 uusinta skannausta postitoimipaikkoineen tai kaupunkeineen kartalla, arvioidun toimituspäivän silloin kun Poste antaa sellaisen sekä tuontimaksut silloin kun Poste listaa ne. Tarkat kellonajat näkyvät omassa aikavyöhykkeessäsi; historia päättyy riviin "Times are in your time zone: …".
 
-Kun Poste antaa vastaanottajan osoitteen, sen kaupunki päättää reitin kartalla paketin omistajalle (piilotettu jaetuissa linkeissä); "Recipient" näkyy vain Peek-tilille kirjautuneena, ei koskaan jaetuissa linkeissä eikä ilman tiliä. Peek jättää pois lähettäjän, painon, noutopisteen ja allekirjoittajan. Tuntematon koodi ja seurantaan liian vanha koodi näkyvät molemmat löytymättöminä. Kun Posten skannaukset osoittavat kelvollisen 13-merkkisen `IT`-päätteisen postinumeron (kuten `RR…IT`, `CW…IT` tai `ZC…IT`) matkaavan ulkomaille, Peek tarkistaa sen myös siellä toimittavalta kuljetusyhtiöltä, kuten Royal Maililta, USPS:ltä tai DHL:ltä, ja vaihtaa siihen, kun sillä on uudempia skannauksia.
+Kun Poste antaa vastaanottajan osoitteen, sen kaupunki päättää reitin kartalla paketin omistajalle (piilotettu jaetuissa linkeissä); "Recipient" näkyy vain Peek-tilille kirjautuneena, ei koskaan jaetuissa linkeissä eikä ilman tiliä. Peek jättää pois lähettäjän ja painon. Tuntematon koodi ja seurantaan liian vanha koodi näkyvät molemmat löytymättöminä. Kun Posten skannaukset osoittavat kelvollisen 13-merkkisen `IT`-päätteisen postinumeron (kuten `RR…IT`, `CW…IT` tai `ZC…IT`) matkaavan ulkomaille, Peek tarkistaa sen myös siellä toimittavalta kuljetusyhtiöltä, kuten Royal Maililta, USPS:ltä tai DHL:ltä, ja vaihtaa siihen, kun sillä on uudempia skannauksia.
 
 Niin kauan kuin Poste Italianen oma seuranta vastaa, Peek tarkistaa tunnin välein ja enintään 30 minuutin välein, kun paketti on auki Peekissä tai toimituspäivänä ilmoitusten ollessa päällä; nämä tarkistukset tihenevät 10 minuutin välein klo 6 Italian aikaa alkaen päivänä, jolloin paketti on jakelussa. Epäonnistuneen tarkistuksen jälkeen Peek odottaa tunnin (manuaalinen päivitys odottaa saman ajan). Pelkkien seurantapalvelujen kautta Peek tarkistaa tunnin välein, hiljaisen päivän jälkeen 3 tunnin välein ja jakelupäivänä enintään 15 minuutin välein, kun paketti on auki tai ilmoitukset päällä. Kun ulkomainen kuljetusyhtiö ottaa paketin vastaan, noudatetaan sen tahtia.
 

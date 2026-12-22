@@ -3,7 +3,7 @@ title: Planzer tracking: stati del pacco, ritiro e contatti
 description: Segui un pacco Planzer in Ticino e nel resto della Svizzera: dove trovi il numero, perché Shipped vuol dire consegnato, punti di ritiro e contatti.
 slug: planzer-tracking
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Planzer Pacchi (Planzer Paket in tedesco) è il servizio pacchi del gruppo svizzero Planzer: consegna i pacchi dei mittenti, fino a 30 kg, in Svizzera e nel Principato del Liechtenstein. Il numero di spedizione è nell'e-mail o nell'SMS «A breve riceverà una spedizione», che ti manda il mittente o Planzer Pacchi. Il link del messaggio apre il portale destinatari di Planzer; in alternativa incolla il numero nel box qui sopra.
@@ -84,7 +84,7 @@ Come risultano sulle pagine di Planzer:
 
 ## Tracciare un pacco Planzer con Peek
 
-[Peek](/) riconosce un numero di 20 cifre che inizia con 91346097, o un link di tracking.app.planzer.ch con `deliveryNumber=`, e mostra stato, cronologia, consegna prevista, peso totale (se ogni pacco ne indica uno), dimensioni (se la spedizione è di un solo pacco), ora di consegna e paese di destinazione. Quando Planzer indica il destinatario, Peek ti mostra anche il suo nome, sotto «Destinatario», e, finché il pacco è in viaggio, la città di destinazione sulla mappa; chi riceve da te il pacco condiviso non vede né l’uno né l’altra, e il nome di chi ha firmato resta privato: nessuna app lo mostra. `Shipped` compare come consegnato.
+[Peek](/) riconosce un numero di 20 cifre che inizia con 91346097, o un link di tracking.app.planzer.ch con `deliveryNumber=`, e mostra stato, cronologia, consegna prevista, peso totale (se ogni pacco ne indica uno), dimensioni (se la spedizione è di un solo pacco), ora di consegna e paese di destinazione. Quando Planzer indica il destinatario, Peek ti mostra anche il suo nome, sotto «Destinatario», e, finché il pacco è in viaggio, la città di destinazione sulla mappa; chi riceve da te il pacco condiviso non vede né l’uno né l’altra. `Shipped` compare come consegnato.
 
 Per un numero di 13 cifre che inizia con 99990 ti chiede il link di tracciamento condiviso completo (trackandtrace.planzergroup.com/shared/…, con il suo accessKey), poi legge i passaggi raggiunti finora, con i loro orari, e una data prevista.
 

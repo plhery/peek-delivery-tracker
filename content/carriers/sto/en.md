@@ -3,7 +3,7 @@ title: STO Express tracking: 申通快递 numbers, statuses, contact
 description: Track an STO Express (申通快递) parcel in China: what its numbers look like, what 签收 and STO's other scans mean, where parcels wait and how to reach STO.
 slug: sto-express-tracking
 published: 2026-11-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 STO Express (申通快递, Shentong) is a Chinese express company that started in 1993 and calls itself China's first private express company. An STO number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [STO's site](https://www.sto.cn/pc), in the `查快递` (track a parcel) box, which is in Chinese, or in the box above.
@@ -52,7 +52,7 @@ STO says its network reaches 99.7% of China's townships. Its service agreement l
 - to a collection point (`代收点`) or a pickup locker (`自提柜`) in the area of the address;
 - in another way you or the sender asked for.
 
-Once the parcel is left one of these ways with its outer packaging intact, the agreement counts STO's service as done. So "Ready for pickup" in Peek is normal: the parcel waits at a station or in a locker near the address. The pickup code and the station's address are in STO's own tracking, not in Peek.
+Once the parcel is left one of these ways with its outer packaging intact, the agreement counts STO's service as done. So "Ready for pickup" in Peek is normal: the parcel waits at a station or in a locker near the address. The pickup code is in STO's own tracking, not in Peek.
 
 To change the recipient's details, STO's online customer service has a topic for it (`修改收件人信息`): ask there (contact below), or ask the seller.
 
@@ -87,7 +87,7 @@ Typed anywhere outside this page, Peek asks STO Express on its own only for `77`
 
 To have Peek read STO's own tracking from the start, tap "Change" and pick STO Express under "Fits this number" (12 digits, or 15 starting with `77`). For 13 digits, or 15 not starting with `77`, pick it under "All carriers" or search for STO or 申通. On a parcel you've already added, use "Change carrier". Picked by hand, Peek accepts only 12, 13 or 15 digits for STO Express: pick STO Express for any other number, and the line under the number says STO Express "doesn’t issue numbers like this one".
 
-Peek reads STO's own tracking, the one behind its online customer service. For each scan it shows the step (table above), the city of the STO site that made it (the site's Chinese name where Peek can't place it), and the time, read on China's clock and shown in your device's time zone. It shows a repeated scan once, and the parcel's weight when STO's scales recorded it. It leaves out STO's full line for each scan and, with it, couriers' and stations' names and phone numbers, pickup addresses and codes, and who signed. Peek gets no expected delivery date from STO's tracking. Peek follows the STO number only: a forwarder's number is another parcel to add.
+Peek reads STO's own tracking, the one behind its online customer service. For each scan it shows the step (table above), the city of the STO site that made it (the site's Chinese name where Peek can't place it), and the time, read on China's clock and shown in your device's time zone. It shows a repeated scan once, and the parcel's weight when STO's scales recorded it. Peek gets no expected delivery date from STO's tracking. Peek follows the STO number only: a forwarder's number is another parcel to add.
 
 While STO's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day STO scans the parcel out for delivery, from 6 a.m. Beijing time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 
@@ -109,7 +109,7 @@ STO hasn't scanned the parcel yet, the number is wrong, or the parcel was sent m
 
 ### Where is the pickup code for my STO parcel?
 
-In STO's own tracking on sto.cn, with the station or locker that holds the parcel. Peek leaves pickup codes and addresses out. It shows "At a parcel station for collection" or "In a parcel locker for collection" once the parcel is waiting for you.
+In STO's own tracking on sto.cn, with the station or locker that holds the parcel. Peek leaves pickup codes out. It shows "At a parcel station for collection" or "In a parcel locker for collection" once the parcel is waiting for you.
 
 ### How do I contact STO Express?
 

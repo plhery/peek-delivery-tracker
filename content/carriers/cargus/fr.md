@@ -3,7 +3,7 @@ title: Suivi Cargus : numéro AWB, statuts et SHIP & GO
 description: Suivre un colis Cargus en Roumanie : d’où vient le numéro AWB, sens des statuts, points SHIP & GO, casiers, absences et contacts Cargus.
 slug: suivi-cargus
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Cargus est un transporteur roumain qui livre des colis depuis plus de 30 ans, avec son propre réseau de points SHIP & GO et de casiers automatiques. Suis un colis avec son numéro AWB sur la [page Track your parcel de cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), dans l’application Cargus Mobile ou en le collant dans la case ci-dessus. Le numéro AWB te parvient généralement de la boutique, par e-mail ou par SMS.
@@ -84,7 +84,7 @@ Les horaires peuvent changer les jours fériés. Cargus n’indique aucun contac
 
 Peek interroge le service utilisé par l’application Cargus — qui connaît certains colis déclarés introuvables sur le site web — et liste chaque scan avec sa date, son heure, sa ville et, s’il porte un autre nom, son département (*județ*). Tant que le colis est ouvert dans Peek, ou le jour de sa livraison avec les notifications activées, Peek le vérifie jusqu’à toutes les 10 minutes, et toutes les 2 minutes à partir de 6 h, heure de Roumanie, le jour où Cargus le scanne `With courier`, tant que le suivi propre de Cargus répond (uniquement via des services de suivi, toutes les heures, toutes les 3 heures après une journée sans nouvelle et jusqu’à toutes les 15 minutes ce jour-là). Après deux jours sans nouvelle (ou 12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), Peek passe à une vérification par heure, puis toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Si le colis reste quatre jours sans nouvelle ligne sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis … » avec le jour de cette ligne et un lien « Demande de l’aide à Cargus ». Les notifications peuvent suivre « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Cargus ne communiquant pas de date prévue de livraison, Peek n’en affiche pas, et il n’indique pas non plus quel point SHIP & GO ou casier retient ton colis : cette information figure dans l’avis de Cargus.
 
-Peek n’affiche ni date estimée, ni point relais, ni poids, et laisse de côté le signataire, le code PIN de livraison, la référence de l’expéditeur et le nombre de colis.
+Peek n’affiche ni date estimée, ni point relais, ni poids, et laisse de côté le code PIN de livraison, la référence de l’expéditeur et le nombre de colis.
 
 ## Questions sur le suivi Cargus
 

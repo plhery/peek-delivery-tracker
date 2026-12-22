@@ -3,7 +3,7 @@ title: UPS tracking: numbers, statuses and missed deliveries
 description: Track a UPS parcel: 1Z, 18-digit and Mail Innovations numbers, Exception and other UPS scans, Access Points, customs charges and your rights if it's lost.
 slug: ups-tracking
 published: 2026-10-13
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 UPS (United Parcel Service) tracking numbers usually start with `1Z`. Paste the number, or a `ups.com` tracking link, in the box above to follow the parcel; UPS's own tracking page is on `ups.com`.
@@ -78,7 +78,7 @@ Peek can track only `1Z` and 16 letters or digits, 18-digit numbers, or `9261` a
 
 **What Peek shows.** Peek shows the status, each scan on a map with its time (shown in your device's time zone; a scan UPS dates by the day alone, as some drop-offs are, keeps just its date), the scheduled delivery day and time window (when UPS supplies one), the delivered time, and while the parcel waits, the Access Point's name and address (once collected, Peek shows "Picked up at" and its name instead of the pickup card).
 
-When you are signed into a Peek account, Peek can show "Recipient" (hidden without an account and on shared links). While the parcel is on its way and UPS gives a destination country or a placed scan, your own map can end at the destination town, which shared links don't show. Peek drops the signatory, full street address, proof of delivery and where the parcel was left, and shows no delivery photo or weight. Scans appear in UPS's English; delivery reads `DELIVERED`. Tap "Open the UPS website" to open the parcel on `ups.com`.
+When you are signed into a Peek account, Peek can show "Recipient" (hidden without an account and on shared links). While the parcel is on its way and UPS gives a destination country or a placed scan, your own map can end at the destination town, which shared links don't show. Peek drops the proof of delivery and where the parcel was left, and shows no delivery photo or weight. Tap "Open the UPS website" to open the parcel on `ups.com`.
 
 When UPS hands a Ground Saver parcel to [USPS](carrier:usps) and names its number, Peek follows it there once USPS shows progress ("Delivery with USPS").
 

@@ -3,7 +3,7 @@ title: Poste Italiane praćenje: brojevi, statusi i preuzimanje
 description: Pratite paket Poste Italiane: oblici kodova za praćenje, prevodi italijanskih statusa, propuštena dostava i Punto Poste, carinske naknade i telefon.
 slug: poste-italiane-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane je italijanska nacionalna pošta sa sedištem u Rimu koja dostavlja domaće pakete iz italijanskih prodavnica kao i međunarodne pošiljke koje stižu u Italiju. Nalepite svoj kod za praćenje („codice spedizione”) u polje iznad, unesite ga u „Cerca Spedizioni” na poste.it ili ga proverite u aplikaciji Poste Italiane — kod se nalazi na potvrdi pošiljaoca ili u mejlu o slanju od prodavnice.
@@ -27,7 +27,7 @@ Mnogi oblici su zajednički za više prevoznika. Kod `5P` sastavljen samo od cif
 
 ## Šta znače statusi praćenja Poste Italiane
 
-Praćenje Poste i njena legenda statusa postoje samo na italijanskom: poste.it prikazuje kratku oznaku i rečenicu po skenu, a Peek prikazuje rečenice onako kako ih Poste piše.
+Praćenje Poste i njena legenda statusa postoje samo na italijanskom: poste.it prikazuje kratku oznaku i rečenicu po skenu.
 
 | Tekst Poste | Šta znači za vas |
 | --- | --- |
@@ -86,9 +86,9 @@ Kanali Poste, kako su navedeni na poste.it 11. oktobra 2026:
 
 Dvanaestocifreni kodovi koji prolaze kontrolnu cifru Poste Italiane proveravaju se kod Poste Italiane i drugih prevoznika koji koriste taj oblik, među njima i [BRT](carrier:brt) kada ga tražite iz Italije; ako ga poznaje samo Poste Italiane, Peek je imenuje, a ako ga poznaje i drugi prevoznik, sami birate svog. Unos zajedničkog oblika u polje na ovoj stranici takođe odmah pita Poste Italiane, ili možete izabrati Poste Italiane preko „Change” ili „Change carrier”. Rade i linkovi za praćenje sa poste.it i sda.it koji sadrže kod.
 
-Peek čita Poste Italiane direktno (i po potrebi prelazi na pregledač), prikazujući status, 20 najnovijih skenova sa poštom ili mestom na mapi, očekivani dan dostave kada ga Poste navede i uvozne dažbine kada ih Poste ispiše. Formulacije ostaju na italijanskom jeziku Poste, sa tačnim vremenima u vašoj vremenskoj zoni; istorija se završava porukom „Times are in your time zone: …”.
+Peek čita Poste Italiane direktno (i po potrebi prelazi na pregledač), prikazujući status, 20 najnovijih skenova sa poštom ili mestom na mapi, očekivani dan dostave kada ga Poste navede i uvozne dažbine kada ih Poste ispiše. Tačna vremena prikazuju se u vašoj vremenskoj zoni; istorija se završava porukom „Times are in your time zone: …”.
 
-Kada Poste navede adresu primaoca, njegovo mesto završava rutu na mapi za vlasnika paketa (skriveno na deljenim linkovima); „Recipient” se prikazuje samo kada ste prijavljeni na Peek nalog, nikada na deljenim linkovima niti bez naloga. Peek izostavlja pošiljaoca, težinu, poštu za preuzimanje i ko je potpisao. Nepoznat kod i onaj prestar za praćenje oba se prikazuju kao nepronađeni. Kad skenovi Poste pokažu važeći poštanski broj od 13 znakova koji se završava na `IT` (kao `RR…IT`, `CW…IT` ili `ZC…IT`) na putu u inostranstvo, Peek ga proverava i kod prevoznika koji tamo dostavlja, kao što su Royal Mail, USPS ili DHL, i prebacuje se na tog prevoznika kad ima novije skenove.
+Kada Poste navede adresu primaoca, njegovo mesto završava rutu na mapi za vlasnika paketa (skriveno na deljenim linkovima); „Recipient” se prikazuje samo kada ste prijavljeni na Peek nalog, nikada na deljenim linkovima niti bez naloga. Peek izostavlja pošiljaoca i težinu. Nepoznat kod i onaj prestar za praćenje oba se prikazuju kao nepronađeni. Kad skenovi Poste pokažu važeći poštanski broj od 13 znakova koji se završava na `IT` (kao `RR…IT`, `CW…IT` ili `ZC…IT`) na putu u inostranstvo, Peek ga proverava i kod prevoznika koji tamo dostavlja, kao što su Royal Mail, USPS ili DHL, i prebacuje se na tog prevoznika kad ima novije skenove.
 
 Dok sopstveni sistem praćenja Poste Italiane odgovara, Peek proverava svakog sata i do svakih 30 minuta dok imate pošiljku otvorenu u Peeku ili na dan dostave sa uključenim obaveštenjima; te provere se ubrzavaju na svakih 10 minuta od 6:00 po italijanskom vremenu na dan kada je na dostavi. Posle neuspele provere čeka sat vremena (ručno osvežavanje čeka jednako dugo). Samo preko servisa za praćenje Peek proverava svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta na dan dostave dok ga imate otvorenog ili sa uključenim obaveštenjima. Kada pošiljku preuzme prevoznik u inostranstvu, važi njegov ritam.
 

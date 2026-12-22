@@ -3,7 +3,7 @@ title: Korea Post tracking: KR codes, domestic parcels & help
 description: Track a Korea Post (ePOST) parcel: 13-character KR numbers, 13-digit domestic codes, EMS & Korean statuses, customs handoffs, delivery times and support.
 slug: korea-post-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Korea Post (*우정사업본부*, online portal *ePOST* / *인터넷우체국*) is the national postal operator of South Korea under the Ministry of Science and ICT. It operates domestic parcel and registered-mail delivery across South Korea alongside international **EMS** (Express Mail Service to over 100 destinations, plus 70+ countries via EMS Premium), **K-Packet** and international registered airmail/parcels. You can check international shipments on [Korea Post's English EMS tracker](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp), check domestic parcels on [ePOST Domestic Tracking](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp), or paste your tracking number into the box above.
@@ -68,7 +68,7 @@ Peek can track only a 13-character postal number (two letters, nine digits and t
 
 Peek reads Korea Post's English EMS tracker for `KR` numbers and ePOST's Korean domestic tracker for 13-digit ones. It shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery" on domestic parcels, "Delivery attempted", "Delivered"), the scan wording with its post office or airport, and the delivery time on domestic parcels.
 
-Domestic scans are dated on Korean time, and international ones on their place's time zone (New York's for a scan in New York, for example); times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. The recipient's name Korea Post shows appears under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link; the name of whoever took the parcel shows only in the Korean wording of a domestic delivery scan (`수령인`), on your own parcel page. Peek shows no estimated delivery date, weight, pickup point, service name, sender's name or office phone numbers.
+Domestic scans are dated on Korean time, and international ones on their place's time zone (New York's for a scan in New York, for example); times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. The recipient's name Korea Post shows appears under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. Peek shows no estimated delivery date, weight, pickup point, service name, sender's name or office phone numbers.
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Korea Post yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Korea Post" link to ePOST's Customer Centre. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

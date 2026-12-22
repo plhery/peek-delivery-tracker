@@ -3,7 +3,7 @@ title: Poste Italiane sledovanie: čísla, stavy a vyzdvihnutie
 description: Sledujte balík Poste Italiane: tvary sledovacích kódov, preklad talianskych stavov, zmeškané doručenie a Punto Poste, colné poplatky a telefón.
 slug: poste-italiane-sledovanie-zasielok
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane je talianska národná pošta so sídlom v Ríme, ktorá doručuje vnútroštátne balíky z talianskych obchodov aj medzinárodné zásielky prichádzajúce do Talianska. Vložte svoj sledovací kód („codice spedizione“) do poľa vyššie, zadajte ho v sekcii „Cerca Spedizioni“ na poste.it alebo si ho skontrolujte v aplikácii Poste Italiane — kód je na podacom lístku odosielateľa alebo v e-maile o odoslaní od obchodu.
@@ -27,7 +27,7 @@ Mnohé tvary sú spoločné viacerým dopravcom. Kód `5P` tvorený len číslic
 
 ## Čo znamenajú sledovacie stavy Poste Italiane
 
-Sledovanie Poste a jeho legenda stavov existujú len v taliančine: poste.it zobrazuje krátky štítok a vetu pri každom skene a Peek zobrazuje vety tak, ako ich Poste píše.
+Sledovanie Poste a jeho legenda stavov existujú len v taliančine: poste.it zobrazuje krátky štítok a vetu pri každom skene.
 
 | Znenie Poste | Čo to znamená pre vás |
 | --- | --- |
@@ -86,9 +86,9 @@ Kanály Poste uvedené na poste.it 11. októbra 2026:
 
 Dvanásťmiestne kódy, ktoré prejdú kontrolnou číslicou Poste Italiane, sa overujú u Poste Italiane a ďalších dopravcov používajúcich tento tvar, medzi nimi aj [BRT](carrier:brt), keď ich vyhľadávate z Talianska; ak ho pozná len Poste Italiane, Peek ju určí, a ak ho pozná aj iný dopravca, vyberiete si svojho. Zadanie zdieľaného tvaru do poľa na tejto stránke rovnako ihneď overí Poste Italiane, alebo ju môžete zvoliť cez „Change“ či „Change carrier“. Fungujú aj sledovacie odkazy z poste.it a sda.it obsahujúce kód.
 
-Peek číta Poste Italiane priamo (a v prípade potreby prejde na prehliadač), pričom zobrazuje stav, 20 najnovších skenov s poštou alebo mestom na mape, očakávaný deň doručenia, keď ho Poste uvedie, a dovozné poplatky, keď ich Poste vypíše. Znenie zostáva v taliančine Poste s presnými časmi vo vašom časovom pásme; história končí vetou „Times are in your time zone: …“.
+Peek číta Poste Italiane priamo (a v prípade potreby prejde na prehliadač), pričom zobrazuje stav, 20 najnovších skenov s poštou alebo mestom na mape, očakávaný deň doručenia, keď ho Poste uvedie, a dovozné poplatky, keď ich Poste vypíše. Presné časy sa zobrazujú vo vašom časovom pásme; história končí vetou „Times are in your time zone: …“.
 
-Keď Poste uvedie adresu príjemcu, jeho mesto uzatvára trasu na mape pre vlastníka balíka (na zdieľaných odkazoch je skryté); „Recipient“ sa zobrazuje len po prihlásení do účtu Peek, nikdy na zdieľaných odkazoch ani bez účtu. Peek vynecháva odosielateľa, hmotnosť, výdajnú poštu aj meno osoby, ktorá prevzatie podpísala. Neznámy kód aj kód príliš starý na sledovanie sa oba zobrazia ako nenájdené. Keď skeny Poste ukazujú platné 13-miestne poštové číslo končiace na `IT` (ako `RR…IT`, `CW…IT` alebo `ZC…IT`) smerujúce do zahraničia, Peek ho kontroluje aj u dopravcu, ktorý ho tam doručuje, napríklad Royal Mail, USPS alebo DHL, a prepne naň, keď má novšie skeny.
+Keď Poste uvedie adresu príjemcu, jeho mesto uzatvára trasu na mape pre vlastníka balíka (na zdieľaných odkazoch je skryté); „Recipient“ sa zobrazuje len po prihlásení do účtu Peek, nikdy na zdieľaných odkazoch ani bez účtu. Peek vynecháva odosielateľa aj hmotnosť. Neznámy kód aj kód príliš starý na sledovanie sa oba zobrazia ako nenájdené. Keď skeny Poste ukazujú platné 13-miestne poštové číslo končiace na `IT` (ako `RR…IT`, `CW…IT` alebo `ZC…IT`) smerujúce do zahraničia, Peek ho kontroluje aj u dopravcu, ktorý ho tam doručuje, napríklad Royal Mail, USPS alebo DHL, a prepne naň, keď má novšie skeny.
 
 Kým vlastný sledovací systém Poste Italiane odpovedá, Peek kontroluje každú hodinu a najviac každých 30 minút, kým máte zásielku otvorenú v Peeku alebo v deň doručenia so zapnutými upozorneniami; tieto kontroly sa v deň rozvozu od 6:00 talianskeho času zrýchlia na každých 10 minút. Po neúspešnej kontrole čaká hodinu (ručné obnovenie čaká rovnako dlho). Len cez sledovacie služby Peek kontroluje každú hodinu, každé 3 hodiny po pokojnom dni a najviac každých 15 minút v deň doručenia, kým ju máte otvorenú alebo so zapnutými upozorneniami. Akonáhle zásielku prevezme zahraničný dopravca, platí jeho tempo.
 

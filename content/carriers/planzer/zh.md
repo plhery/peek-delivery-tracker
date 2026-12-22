@@ -3,7 +3,7 @@ title: Planzer 快递查询：状态含义、自提点与瑞士客服
 description: 查询瑞士 Planzer Paket 包裹：单号查找方法、为何 Shipped 表示已签收、Parcel shop 自提、未妥投改约及官方联系方式。
 slug: planzer-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Planzer Paket（英文页面称 Planzer Parcel）是瑞士 Planzer 集团旗下的包裹服务，在瑞士和列支敦士登派送单件最高 30 公斤的包裹。你的运单号位于商家或 Planzer 发来的标题为“A delivery is on its way to you”的邮件或短信中。点击其中的链接可打开 Planzer 收件人门户，也可以直接将单号粘贴到上方输入框查询。
@@ -82,7 +82,7 @@ Planzer 收件人门户（tracking.app.planzer.ch）会根据你的浏览器语�
 
 ## 用 Peek 追踪 Planzer 包裹
 
-[Peek](/) 会自动识别以 91346097 开头的 20 位数字，或带有 `deliveryNumber=` 的 tracking.app.planzer.ch 链接，并显示状态、历史记录、预计派送日、送达时间、目的地国家，以及每件均有重量时的总重和单件尺寸。当 Planzer 提供收件人姓名时，你会在“收件人”下看到该姓名，包裹在途时还会在地图上看到目的地城镇；分享包裹链接给他人时对方看不到这两项，且签收人姓名保持隐私，任何应用都不会显示。`Shipped` 会直接显示为已签收。
+[Peek](/) 会自动识别以 91346097 开头的 20 位数字，或带有 `deliveryNumber=` 的 tracking.app.planzer.ch 链接，并显示状态、历史记录、预计派送日、送达时间、目的地国家，以及每件均有重量时的总重和单件尺寸。当 Planzer 提供收件人姓名时，你会在“收件人”下看到该姓名，包裹在途时还会在地图上看到目的地城镇；分享包裹链接给他人时对方看不到这两项。`Shipped` 会直接显示为已签收。
 
 对于以 99990 开头的 13 位单号，Peek 会要求提供完整的共享链接（trackandtrace.planzergroup.com/shared/…，须包含其 accessKey），随后读取已到达的步骤、时间及预计日期。
 

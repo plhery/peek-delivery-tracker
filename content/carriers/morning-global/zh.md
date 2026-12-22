@@ -3,7 +3,7 @@ title: Morning Global 物流查询：BR…MG单号、状态与客服联系
 description: 查询香港 Morning Global（MG）发出的跨境包裹：BR…MG 单号格式、各节点含义、欧美末端派送与欧盟处理费说明，以及全球客服联络方式。
 slug: morning-global-mg-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Morning Global（简称 MG）成立于 1987 年，是香港快递集团 Morning Express Group 旗下的国际物流板块。公司为跨境电商卖家和购物平台提供出境包裹运输服务，在香港及中国内地多地设有办事处，包裹抵达目的国后通常交由当地合作伙伴完成末端投递。你可以在 Morning Global 网站的 [Trace & Track 英文查询页](https://www.morninglobal.com/trace-track/)输入卖家提供的单号，或直接粘贴到上方查询框中。
@@ -79,7 +79,7 @@ Morning Global 的签约方是委托发货的商家。遇到包裹延误、丢�
 
 **地址错误或拒收。** Morning Global 条款明确写明，因地址错误/不全、无人应门或收件人拒收导致的派送失败，对商家仍按已完成订单结算。请及时向卖家核对收货地址；若包裹被退回，参阅[包裹退回寄件人](guide:returned-to-sender)（英文）。
 
-**显示已签收但没拿到。** 请先检查门口、信箱并询问邻居。Morning Global 网站在 `Signed By` 栏可能会显示签收人信息（Peek 不显示该栏），核查后尽快联系商家，详见[显示已签收但未收到包裹](guide:delivered-not-received)（英文）。
+**显示已签收但没拿到。** 请先检查门口、信箱并询问邻居。Morning Global 网站在 `Signed By` 栏可能会显示签收人信息，核查后尽快联系商家，详见[显示已签收但未收到包裹](guide:delivered-not-received)（英文）。
 
 ## Morning Global 客服与联系方式
 
@@ -98,7 +98,7 @@ Morning Global 的签约方是委托发货的商家。遇到包裹延误、丢�
 
 单凭 `BR…MG` 或 `BS…MG` 格式，[Peek](/) 不会直接武断判定为 Morning Global，而是直接粘贴即可：Peek 跟踪 5,500 多家快递公司，会先联网核实，一旦 Morning Global 后台认领该包裹，便会显示“Morning Global 有这个包裹的记录。”；如果你粘贴的是带有 `tracking_number=` 参数的 morninglobal.com 追踪链接，则会直接自动归类为 Morning Global。如未自动识别，可在添加包裹时点击“更换”手动选中 Morning Global，或在包裹详情页点击“更换快递公司”。
 
-Peek 仅凭单号即可直接读取 Morning Global 网站追踪（无需邮编），展示当前阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“已签收”）、每条轨迹及其地点、目的地国家以及签收时间。对于标注了 UTC 偏移量的行，Peek 会严格按该偏移量解析；未附偏移量的行则依次按扫描地点时钟、相邻行时钟或香港时间解析，再换算为你所在的时区显示，物流记录下方注明「时间按你所在的时区显示：…」。Peek 会略去始发地、`Estimated Delivery`（预计送达）、重量、件数、`Reference` 与签收人信息，因此不展示预计送达日期。
+Peek 仅凭单号即可直接读取 Morning Global 网站追踪（无需邮编），展示当前阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“已签收”）、每条轨迹及其地点、目的地国家以及签收时间。对于标注了 UTC 偏移量的行，Peek 会严格按该偏移量解析；未附偏移量的行则依次按扫描地点时钟、相邻行时钟或香港时间解析，再换算为你所在的时区显示，物流记录下方注明「时间按你所在的时区显示：…」。Peek 会略去始发地、`Estimated Delivery`（预计送达）、重量、件数与 `Reference`，因此不展示预计送达日期。
 
 由于 Morning Global 不标明当地派送伙伴，即便单号恰好符合邮政校验码，Peek 也不会转交本国邮政，而是持续通过 Morning Global 网站跟进至签收。
 

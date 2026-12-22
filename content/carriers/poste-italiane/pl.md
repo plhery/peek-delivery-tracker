@@ -3,7 +3,7 @@ title: Poste Italiane śledzenie: kody 1UW i 3UW oraz statusy
 description: Śledzenie przesyłki Poste Italiane z Włoch do Polski: jak wygląda numer (1UW, 3UW, 8UW, 5P), co znaczą włoskie statusy, odbiór w Punto Poste i kontakt.
 slug: poste-italiane-sledzenie
 published: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Poste Italiane to włoski operator pocztowy, który przez sieci Crono i SDA doręcza też zamówienia z włoskich sklepów internetowych, z Vinted czy eBaya. Przesyłkę sprawdzisz w „Cerca Spedizioni” na poste.it (dawniej Dove Quando), w aplikacji Poste Italiane albo wklejając kod powyżej. W drodze z Włoch do Polski poste.it pokazuje etapy do międzynarodowego centrum wymiany; przy numerach pocztowych z końcówką `IT` dalszą obsługę przejmuje operator w Polsce.
@@ -32,7 +32,7 @@ Część formatów dzielą inni przewoźnicy: `5P` z jedenastoma cyframi zgodnym
 
 ## Statusy Poste Italiane po włosku
 
-Każdy skan ma włoskie zdanie z *Legenda degli stati di spedizione*, pokazywane w Peek bez zmian:
+Każdy skan ma włoskie zdanie z *Legenda degli stati di spedizione*:
 
 | Komunikat Poste Italiane | Co oznacza |
 | --- | --- |
@@ -86,9 +86,9 @@ Sprawdzone na poste.it 16 listopada 2026 r.:
 
 Dwunastocyfrowe kody przechodzące cyfrę kontrolną Poste Italiane są sprawdzane w Poste Italiane i u innych przewoźników używających tego formatu, w tym w [BRT](carrier:brt), gdy sprawdzasz numer z Włoch; jeśli zna go tylko Poste Italiane, Peek ją wskazuje, a jeśli zna go także inny przewoźnik, wybierasz swojego. Wpisanie wspólnego formatu w pole na tej stronie również od razu odpytuje Poste Italiane, możesz też wybrać Poste Italiane przyciskiem „Zmień” lub „Zmień przewoźnika”. Działają również linki śledzące z poste.it i sda.it zawierające kod.
 
-Peek odczytuje Poste Italiane bezpośrednio (a w razie potrzeby przełącza się na przeglądarkę), pokazując status, 20 najnowszych skanów z placówką pocztową lub miejscowością na mapie, przewidywany dzień doręczenia, gdy Poste go podaje, oraz opłaty importowe, gdy Poste je wykazuje. Opisy pozostają po włosku w brzmieniu Poste, z dokładnymi godzinami w twojej strefie czasowej; historia kończy się komunikatem „Godziny w twojej strefie czasowej: …”.
+Peek odczytuje Poste Italiane bezpośrednio (a w razie potrzeby przełącza się na przeglądarkę), pokazując status, 20 najnowszych skanów z placówką pocztową lub miejscowością na mapie, przewidywany dzień doręczenia, gdy Poste go podaje, oraz opłaty importowe, gdy Poste je wykazuje. Dokładne godziny są podane w twojej strefie czasowej; historia kończy się komunikatem „Godziny w twojej strefie czasowej: …”.
 
-Gdy Poste podaje adres odbiorcy, jego miejscowość kończy trasę na mapie dla właściciela przesyłki (jest ukryta w udostępnionych linkach); „Odbiorca” wyświetla się tylko po zalogowaniu na konto Peek, nigdy w udostępnionych linkach ani bez konta. Peek pomija nadawcę, wagę, placówkę odbioru oraz osobę, która pokwitowała doręczenie. Zarówno nieznany kod, jak i kod zbyt stary do śledzenia wyświetlają się jako nieznalezione. Gdy skany Poste pokazują poprawny 13-znakowy numer pocztowy kończący się na `IT` (np. `RR…IT`, `CW…IT` lub `ZC…IT`) kierowany za granicę, Peek sprawdza go także u przewoźnika doręczającego w kraju docelowym, takiego jak Royal Mail, USPS czy DHL, i przełącza się na niego, gdy ten ma nowsze skany.
+Gdy Poste podaje adres odbiorcy, jego miejscowość kończy trasę na mapie dla właściciela przesyłki (jest ukryta w udostępnionych linkach); „Odbiorca” wyświetla się tylko po zalogowaniu na konto Peek, nigdy w udostępnionych linkach ani bez konta. Peek pomija nadawcę i wagę. Zarówno nieznany kod, jak i kod zbyt stary do śledzenia wyświetlają się jako nieznalezione. Gdy skany Poste pokazują poprawny 13-znakowy numer pocztowy kończący się na `IT` (np. `RR…IT`, `CW…IT` lub `ZC…IT`) kierowany za granicę, Peek sprawdza go także u przewoźnika doręczającego w kraju docelowym, takiego jak Royal Mail, USPS czy DHL, i przełącza się na niego, gdy ten ma nowsze skany.
 
 Dopóki własny system śledzenia Poste Italiane odpowiada, Peek sprawdza przesyłkę co godzinę, a nawet co 30 minut, gdy masz ją otwartą w Peek lub w dniu doręczenia przy włączonych powiadomieniach; w dniu, gdy przesyłka jest w doręczeniu, te kontrole przyspieszają do co 10 minut od godz. 6:00 czasu włoskiego. Po nieudanym sprawdzeniu czeka godzinę (ręczne odświeżenie czeka tyle samo). Korzystając wyłącznie z usług śledzenia, Peek sprawdza co godzinę, co 3 godziny po spokojnym dniu oraz nawet co 15 minut w dniu doręczenia, gdy masz przesyłkę otwartą lub włączone powiadomienia. Po przejęciu przesyłki przez przewoźnika za granicą obowiązuje jego rytm.
 

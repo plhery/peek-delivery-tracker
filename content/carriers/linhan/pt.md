@@ -3,7 +3,7 @@ title: Seguimento LinHan International: números LHGJ e estados
 description: Segue uma encomenda LinHan International de Shenzhen: formato LHGJ, significado de cada registo e porque usa a hora de Pequim.
 slug: seguimento-linhan
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A LinHan International (深圳市林瀚国际物流有限公司, Shenzhen LinHan International Logistics Co., Ltd.) é uma transitária em Shenzhen, China, que envia por via aérea encomendas de vendedores online para fora da China e as entrega a um agente no país do comprador para alfândega e distribuição. Os seus números começam por `LHGJ`: escreve o teu no seguimento da LinHan, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), ou na caixa acima.
@@ -93,7 +93,7 @@ A página inicial da LinHan, apenas em chinês, termina com um bloco 联系我�
 
 O [Peek](/) reconhece um código LinHan pela forma (`LHGJ`, oito dígitos e `CD`), que nenhuma outra transportadora do catálogo usa, e mostra logo «Transportadora detetada». Também podes colar uma ligação do seguimento LinHan com `nos=` e o código.
 
-O Peek lê o seguimento da LinHan e mostra o estado, cada registo com a respetiva cidade quando existe e o país de destino. Retira a cidade do texto para o campo de local e remove códigos postais. Linhas duplicadas surgem uma única vez. Se a linha de entrega da LinHan nomear quem assinou (`Delivered, signed by …`), o nome fica nessa linha e não aparece em mais lado nenhum; uma ligação partilhada mostra a linha sem ele. O Peek interpreta cada hora na hora de Pequim (UTC+8), tal como o portal a escreve, e converte-a para o teu fuso horário («Horas no teu fuso horário:»).
+O Peek lê o seguimento da LinHan e mostra o estado, cada registo com a respetiva cidade quando existe e o país de destino. Retira a cidade do texto para o campo de local e remove códigos postais. Linhas duplicadas surgem uma única vez. A linha de entrega da LinHan pode nomear quem assinou (`Delivered, signed by …`); uma ligação partilhada mostra a linha sem o nome. O Peek interpreta cada hora na hora de Pequim (UTC+8), tal como o portal a escreve, e converte-a para o teu fuso horário («Horas no teu fuso horário:»).
 
 Algumas linhas contam de forma diferente do que sugerem: `Order information received` corresponde a «Etiqueta criada»; `Internationaliy Package received at processing center` e `Accepted at logistics carrier Regional Destination Facility` permanecem «Em trânsito», não sendo nova aceitação; as duas linhas aduaneiras passam a «Na alfândega»; `package is on the way` mantém-se «Em trânsito», pois não indica entrega hoje.
 

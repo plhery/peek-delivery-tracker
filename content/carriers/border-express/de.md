@@ -3,7 +3,7 @@ title: Border Express (BEX) Sendungsverfolgung: Nummern & Status
 description: Border Express (BEX) Paket in Australien verfolgen: wie Consignment-Nummern und Etiketten-Barcodes aussehen, was jeder Status bedeutet und wie Peek hilft.
 slug: border-express-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Border Express, kurz BEX, ist ein Paket- und Frachtdienst, den Peeks Katalog ausschließlich in Australien führt. Hat ein Online-Shop deine Bestellung über Border Express verschickt, ist die maßgebliche Nummer die Consignment-Nummer: Füge sie oben ins Feld ein. Der Shop nennt sie in der Versandmail oder auf deiner Bestellseite. Der eigene Tracker von Border Express ist Quick Track auf BEX Online (`bexonline.borderexpress.com.au`). Da Peek die Website von Border Express für diese Seite nicht abrufen konnte, stützt sich das Folgende auf das, was Peeks Code über diesen Tracker weiß.
@@ -54,7 +54,7 @@ Diese Seite nennt keine Regeln zu Zustellversuchen, Benachrichtigungskarten, Abs
 
 **Teilweise zugestellt.** Gleiche das Gelieferte mit deiner Bestellung ab. Der Rest der Sendung ist noch unterwegs; die Einzelscans jedes Packstücks stehen im Border-Express-Tracker, Peek zeigt sie nicht.
 
-**Zugestellt, aber nichts angekommen.** Schau rund um deine Adresse und frag Nachbarn. Der Border-Express-Tracker nennt den Namen der Person, die unterschrieben hat; Peek zeigt ihn nicht an. Kontaktiere danach den Shop. Mehr unter [zugestellt, aber nicht erhalten](guide:delivered-not-received).
+**Zugestellt, aber nichts angekommen.** Schau rund um deine Adresse und frag Nachbarn. Der Border-Express-Tracker nennt den Namen der Person, die unterschrieben hat. Kontaktiere danach den Shop. Mehr unter [zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
 **Verloren, beschädigt oder zurückgesendet.** Der Shop hat Border Express beauftragt, also bitte den Shop um Erstattung oder Neulieferung. Siehe [Paket verloren](guide:lost-parcel), [beschädigte Pakete](guide:damaged-parcel) und [zurück an Absender](guide:returned-to-sender).
 
@@ -74,7 +74,7 @@ Ein Tracking-Link von Border Express funktioniert ebenfalls und benennt Border E
 
 **Etiketten-Barcodes.** Da Border Express’ Tracker sie nicht akzeptiert, errechnet Peek die Consignment-Nummer aus dem Barcode: die vier Buchstaben, dann die 11 Ziffern nach `BX` ohne führende Nullen (mindestens sechs Ziffern bleiben erhalten), ohne die letzten 3 Ziffern der Stücknummer. Auf der Paketseite erscheint diese Nummer unter „Border Express führt die Sendung unter“, und „Website von Border Express öffnen“ ruft Quick Track ebenfalls mit dieser Nummer auf. Findet Border Express die Sendung so nicht, nutze die Consignment-Nummer aus der Shop-E-Mail.
 
-**Was du siehst.** Peek zeigt den Status, jeden datierten Schritt mit Vorort und Bundesstaat, den voraussichtlichen Liefertag bis zur Zustellung und die Zustellzeit. Weggelassen werden Fortschrittsleiste, Versanddatum, Stückzahl, Einzel-Barcodes und deren Scans, der Absenderort und der Name des Unterzeichners; Gewicht und Zustellnachweis zeigt Peek nicht. Jeder Schritt trägt die Zeitzone seines Bundesstaats, sodass Schritte aus verschiedenen Zeitzonen in der richtigen Reihenfolge stehen und in deiner Geräte-Zeitzone angezeigt werden („Uhrzeiten in deiner Zeitzone:“).
+**Was du siehst.** Peek zeigt den Status, jeden datierten Schritt mit Vorort und Bundesstaat, den voraussichtlichen Liefertag bis zur Zustellung und die Zustellzeit. Weggelassen werden Fortschrittsleiste, Versanddatum, Stückzahl, Einzel-Barcodes und deren Scans sowie der Absenderort; Gewicht und Zustellnachweis zeigt Peek nicht. Jeder Schritt trägt die Zeitzone seines Bundesstaats, sodass Schritte aus verschiedenen Zeitzonen in der richtigen Reihenfolge stehen und in deiner Geräte-Zeitzone angezeigt werden („Uhrzeiten in deiner Zeitzone:“).
 
 **Wie oft.** Solange du das Paket in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — prüft Peek direkt bei Border Express bis zu alle 10 Minuten, und ab 6:00 Uhr in der Zeit des Bundesstaats seines letzten Schritts am Tag, an dem Border Express das Paket in Zustellung scannt, bis zu alle 2 Minuten, solange der Tracker antwortet; sonst, und nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“), stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Ist Border Express’ Tracker nicht erreichbar, fragt Peek Tracking-Dienste an (stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten) und zeigt deren Angaben im jeweiligen Wortlaut. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Border Express oder den Shop kontaktieren kann Peek nicht für dich.
 

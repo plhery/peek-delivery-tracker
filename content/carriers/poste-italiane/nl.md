@@ -3,7 +3,7 @@ title: Poste Italiane pakket volgen: nummers, statussen en afhaal
 description: Volg een Poste Italiane pakket: verzendcodes, Italiaanse statussen vertaald, gemiste bezorging, Punto Poste, inklaring en telefoonnummer.
 slug: poste-italiane-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Poste Italiane is de Italiaanse nationale post, gevestigd in Rome, die binnenlandse pakketten van Italiaanse webwinkels bezorgt en internationale zendingen afhandelt die in Italië aankomen. Plak je verzendcode ("codice spedizione") in het zoekvak hierboven, vul hem in bij "Cerca Spedizioni" op poste.it of bekijk hem in de Poste Italiane-app: de code staat op het afgiftebewijs van de afzender of in de verzendbevestiging van de winkel.
@@ -27,7 +27,7 @@ Veel formaten worden gedeeld. Een `5P`-code met alleen cijfers kan ook een numme
 
 ## Wat de trackingstatussen van Poste Italiane betekenen
 
-De tracking en statuslegenda van Poste bestaan alleen in het Italiaans: poste.it toont per scan een kort label en een zin, en Peek laat de zinnen zien zoals Poste ze schrijft.
+De tracking en statuslegenda van Poste bestaan alleen in het Italiaans: poste.it toont per scan een kort label en een zin.
 
 | Formulering van Poste | Wat het voor jou betekent |
 | --- | --- |
@@ -86,9 +86,9 @@ De contactkanalen van Poste Italiane, zoals vermeld op poste.it op 11 oktober 20
 
 Twaalfcijferige codes die voldoen aan het controlecijfer van Poste Italiane worden opgevraagd bij Poste Italiane en de andere vervoerders die dit formaat gebruiken, waaronder [BRT](carrier:brt) wanneer je het vanuit Italië opzoekt; als alleen Poste Italiane de code kent, noemt Peek die, en als een andere vervoerder hem ook kent, kies je zelf. Een gedeeld formaat invullen in het vak op deze pagina vraagt ook direct bij Poste Italiane na, of je kiest Poste Italiane met "Change" of "Change carrier". Volglinks van poste.it en sda.it die de code bevatten werken ook.
 
-Peek leest Poste Italiane rechtstreeks uit (en valt zo nodig terug op een browser) en toont de status, de 20 nieuwste scans met postkantoor of plaats op een kaart, de verwachte bezorgdag wanneer Poste die opgeeft en invoerkosten wanneer Poste die vermeldt. De teksten blijven in het Italiaans van Poste, met exacte tijdstippen in je eigen tijdzone; de geschiedenis eindigt met "Times are in your time zone: …".
+Peek leest Poste Italiane rechtstreeks uit (en valt zo nodig terug op een browser) en toont de status, de 20 nieuwste scans met postkantoor of plaats op een kaart, de verwachte bezorgdag wanneer Poste die opgeeft en invoerkosten wanneer Poste die vermeldt. Exacte tijdstippen staan in je eigen tijdzone; de geschiedenis eindigt met "Times are in your time zone: …".
 
-Wanneer Poste een adres van de ontvanger opgeeft, eindigt die plaats de route op de kaart voor de eigenaar van het pakket (verborgen op gedeelde links); "Recipient" verschijnt alleen wanneer je bent ingelogd op een Peek-account, nooit op gedeelde links of zonder account. Peek laat afzender, gewicht, afhaalkantoor en wie heeft getekend weg. Een onbekende code en een te oude code verschijnen beide als niet gevonden. Wanneer de scans van Poste een geldig internationaal postnummer van 13 tekens op `IT` (zoals `RR…IT`, `CW…IT` of `ZC…IT`) richting het buitenland tonen, vraagt Peek het nummer ook op bij de bezorgende buitenlandse vervoerder, zoals Royal Mail, USPS of DHL, en schakelt over zodra die nieuwere scans heeft.
+Wanneer Poste een adres van de ontvanger opgeeft, eindigt die plaats de route op de kaart voor de eigenaar van het pakket (verborgen op gedeelde links); "Recipient" verschijnt alleen wanneer je bent ingelogd op een Peek-account, nooit op gedeelde links of zonder account. Peek laat afzender en gewicht weg. Een onbekende code en een te oude code verschijnen beide als niet gevonden. Wanneer de scans van Poste een geldig internationaal postnummer van 13 tekens op `IT` (zoals `RR…IT`, `CW…IT` of `ZC…IT`) richting het buitenland tonen, vraagt Peek het nummer ook op bij de bezorgende buitenlandse vervoerder, zoals Royal Mail, USPS of DHL, en schakelt over zodra die nieuwere scans heeft.
 
 Zolang de eigen tracker van Poste Italiane antwoordt, controleert Peek elk uur, en tot elke 30 minuten zolang je het pakket open hebt in Peek of op de bezorgdag met meldingen aan; die controles gaan naar elke 10 minuten vanaf 6:00 uur Italiaanse tijd op de dag van bezorging. Na een mislukte controle wacht Peek een uur (handmatig verversen wacht even lang). Alleen via volgdiensten controleert Peek elk uur, elke 3 uur na een rustige dag, en tot elke 15 minuten op de dag van bezorging zolang je het open hebt of meldingen aan hebt staan. Zodra een buitenlandse vervoerder het overneemt, geldt diens tempo.
 

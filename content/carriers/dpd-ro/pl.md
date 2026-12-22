@@ -3,7 +3,7 @@ title: Śledzenie DPD Romania: statusy, Smart Control i kontakt
 description: Śledź paczkę DPD Romania: 11-cyfrowy numer AWB, statusy po angielsku i rumuńsku, Smart Control, automaty, oddziały i kontakt.
 slug: sledzenie-dpd-romania
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) to firma kurierska grupy Geopost w Rumunii, działająca od 2008 roku z centralą w Mogoșoaia (Ilfov). Każda paczka otrzymuje własny numer listu przewozowego (*waybill* lub AWB): sprawdź go na tracking.dpd.ro (dostępnym też po angielsku), przez link Smart Control w SMS-ie od DPD albo w polu powyżej.
@@ -90,7 +90,7 @@ DPD nie podaje, czy obsługa telefoniczna rozmawia po angielsku lub polsku.
 
 Wklej 11-cyfrowy numer AWB w [Peek](/). Ten format współdzielą inni przewoźnicy, więc Peek pyta najbardziej prawdopodobnych według twojego kraju (regionu telefonu lub kraju połączenia w sieci). W Rumunii pyta najpierw DPD Romania i pokazuje „DPD Romania ma tę przesyłkę.”, gdy DPD rozpozna numer. Gdzie indziej pyta najpierw innych przewoźników i usługi śledzenia, potem DPD Romania, i wskazuje ją, gdy DPD zna numer. Jeśli zobaczysz „jeszcze nie znaleziono · Peek sprawdza dalej”, naciśnij „Zmień” i wybierz DPD Romania (znajdziesz też pod „DPD România”, „DPD RO” lub „Dynamic Parcel Distribution”) albo użyj „Zmień przewoźnika” dla dodanej paczki. Wklej numer mimo wszystko: Peek śledzi ponad 5500 przewoźników. Działają też linki z tracking.dpd.ro i services.dpd.ro/tracking z `shipmentNumber=` oraz z dpdgroup.com/ro/ i dpd.com/ro/ z `parcelNumber=`.
 
-Peek pobiera od DPD wersję angielską i pokazuje status, historię w słowach DPD z miastem (i krajem) każdego skanu, przewidywaną datę doręczenia w trasie, z przedziałem godzin, gdy podaje go wiadomość Predict od DPD, oraz godzinę dostawy. Pomija imię odbiorcy, podpis i numer AWB zwrotu; DPD nie przekazuje wagi ani nadawcy.
+Peek pobiera od DPD wersję angielską i pokazuje status, historię w słowach DPD z miastem (i krajem) każdego skanu, przewidywaną datę doręczenia w trasie, z przedziałem godzin, gdy podaje go wiadomość Predict od DPD, oraz godzinę dostawy. Pomija podpis i numer AWB zwrotu; DPD nie przekazuje wagi ani nadawcy.
 
 Gdy DPD przekazuje paczkę do ACS Courier na ostatni odcinek (np. na Cypr), podaje ACS i jej numer. Jeśli numer ma dziesięć cyfr jak numery ACS, Peek pyta ACS i przełącza śledzenie, gdy ACS pokaże co najmniej równie świeży skan. Do tego czasu lub przy innym formacie śledzi DPD, a karta już wskazuje ACS wraz z numerem.
 

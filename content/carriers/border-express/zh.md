@@ -3,7 +3,7 @@ title: Border Express 物流查询：运单号格式、状态含义与追踪指�
 description: 查询澳大利亚 Border Express（BEX）包裹：了解运单号与标签条码格式、英文状态含义，以及如何在 Peek 中持续跟踪物流进度。
 slug: border-express-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Border Express（简称 BEX）在 Peek 的目录中仅列为澳大利亚境内的承运商。如果网店通过 Border Express 发出你的订单，用于追踪的编号就是其运单号（consignment number）：将其粘贴到上方输入框即可查询。该编号在商家的发货邮件或订单页面中提供。Border Express 自有的追踪工具是 BEX Online 上的 Quick Track（网址为 bexonline.borderexpress.com.au）。制作本页面时 Peek 未能访问 Border Express 网站，因此以下说明均基于 Peek 代码对该追踪接口的已知行为。
@@ -54,7 +54,7 @@ Border Express 的追踪信息中不会标注其他承运商，因此 Peek 会�
 
 **部分送达（Partially Delivered）。** 请对照订单清点已收到的物品。该票货运的其余包裹仍在路上；Border Express 的追踪页会逐件展示每件包裹的扫描记录，而 Peek 不会显示分件明细。
 
-**显示已送达但没收到。** 先查看收货地址周边并询问邻居。Border Express 的追踪页会显示签收人姓名，Peek 则不显示此信息。确认未找到后请联系商家处理。详见 [显示已送达却未收到包裹](guide:delivered-not-received)（英文）。
+**显示已送达但没收到。** 先查看收货地址周边并询问邻居。Border Express 的追踪页会显示签收人姓名。确认未找到后请联系商家处理。详见 [显示已送达却未收到包裹](guide:delivered-not-received)（英文）。
 
 **丢失、破损或退件。** 是商家向 Border Express 下单委托运输，因此退款或补发需由商家负责。可参阅 [包裹丢失](guide:lost-parcel)（英文）、[包裹破损](guide:damaged-parcel)（英文） 和 [退回寄件人](guide:returned-to-sender)（英文）。
 
@@ -74,7 +74,7 @@ Border Express 的追踪信息中不会标注其他承运商，因此 Peek 会�
 
 **标签条码处理。** Border Express 的追踪页不接受标签条码，因此 Peek 会从条码中算出运单号：保留前 4 位字母，去掉 BX 后 11 位数字开头多余的 0（但至少保留 6 位数字），同时舍去最后 3 位件数序号。包裹详情页会在“Border Express 记录的单号为”下方展示提取出的单号，“打开 Border Express 官网”链接也会带上该运单号跳转。如果 Border Express 凭该提取号查不到包裹，请改用商家邮件中的原始运单号。
 
-**Peek 展示的信息。** Peek 会展示当前状态、每条轨迹节点及其郊区和州名、签收前的预计送达日期以及实际送达时间。Peek 不显示进度条、发货日期、总件数及各分件的独立扫描、寄件人城镇与邮编、你的邮编以及签收人姓名；在包裹运输途中，地图会标注目的地城镇。Peek 对 Border Express 不提供重量或签收凭证。每条节点都按所在州的本地时钟读取，因此跨时区的轨迹也能按正确先后顺序排列。
+**Peek 展示的信息。** Peek 会展示当前状态、每条轨迹节点及其郊区和州名、签收前的预计送达日期以及实际送达时间。Peek 不显示进度条、发货日期、总件数、各分件的独立扫描以及寄件人城镇与邮编；在包裹运输途中，地图会标注目的地城镇。Peek 对 Border Express 不提供重量或签收凭证。每条节点都按所在州的本地时钟读取，因此跨时区的轨迹也能按正确先后顺序排列。
 
 **刷新频率。** 当你在 Peek 中打开该包裹，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 Border Express 扫描包裹出库派送的当天，只要 Border Express 自己的追踪页有响应，会从最新节点所在州时钟的早上 6 点起每 2 分钟检查一次。其余情况下，以及连续两天没有新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），每小时检查一次；在“已生成面单”停留七天且无新动态后，每 6 小时检查一次。如果无法连上 Border Express 的追踪页，Peek 会改为查询追踪服务（每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次），并按其原文显示它们掌握的信息。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。你可以选择“每次扫描”、“重要环节”或“仅派送当天”通知。Peek 无法替你联系 Border Express 或商家。
 

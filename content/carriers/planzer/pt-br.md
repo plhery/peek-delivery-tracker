@@ -3,7 +3,7 @@ title: Rastreamento Planzer: status, lojas parceiras e contato
 description: Rastreie um pacote Planzer na Suíça: onde está o código, por que Shipped significa entregue, pontos de retirada, entregas perdidas e como falar com a Planzer.
 slug: rastreamento-planzer
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A Planzer Paket (Planzer Parcel em suas páginas em inglês) é o serviço de encomendas do grupo suíço Planzer, entregando pacotes de até 30 kg na Suíça e em Liechtenstein. Seu código de rastreamento está no e-mail ou SMS intitulado "A delivery is on its way to you", enviado pela loja ou pela Planzer. O link dele abre o portal do destinatário da Planzer, ou você pode colar o código no campo acima.
@@ -82,7 +82,7 @@ Conforme listado nas páginas da Planzer Paket e da Quickpac:
 
 ## Rastreando encomendas da Planzer com o Peek
 
-O [Peek](/) reconhece um código de 20 dígitos começando com 91346097, ou um link de tracking.app.planzer.ch com `deliveryNumber=`, e exibe o status, histórico, previsão de entrega, horário de entrega e país de destino, além do peso total quando cada volume informa um e as dimensões de um volume único. Quando a Planzer informa o destinatário, você também vê esse nome em "Destinatário" e, enquanto o pacote está a caminho, a cidade de destino no mapa; quem recebe o link compartilhado da encomenda não vê nenhum dos dois, e o nome de quem assinou permanece privado: nenhum aplicativo o mostra. `Shipped` aparece como entregue.
+O [Peek](/) reconhece um código de 20 dígitos começando com 91346097, ou um link de tracking.app.planzer.ch com `deliveryNumber=`, e exibe o status, histórico, previsão de entrega, horário de entrega e país de destino, além do peso total quando cada volume informa um e as dimensões de um volume único. Quando a Planzer informa o destinatário, você também vê esse nome em "Destinatário" e, enquanto o pacote está a caminho, a cidade de destino no mapa; quem recebe o link compartilhado da encomenda não vê nenhum dos dois. `Shipped` aparece como entregue.
 
 Para um código de 13 dígitos começando com 99990, o Peek pede o link compartilhado completo (trackandtrace.planzergroup.com/shared/…, incluindo sua accessKey), e então lê as etapas alcançadas até o momento com seus horários e uma data prevista.
 

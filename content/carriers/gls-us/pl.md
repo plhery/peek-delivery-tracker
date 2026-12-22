@@ -3,7 +3,7 @@ title: Śledzenie GLS US (GSO): numery, statusy i doręczenia
 description: Śledź paczkę GLS US (znaną też jako GSO): numer SH, znaczenie skanów, dni doręczeń, podpisy, nieudane próby i kontakt.
 slug: sledzenie-gls-us
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 GLS US (General Logistics Systems US, Inc.) to amerykańska spółka paczkowa GLS Group, doręczająca na zachodzie Stanów Zjednoczonych. Katalog Peek zna ją również jako GLS USA, GLS United States, General Logistics Systems US, GSO oraz Golden State Overnight – firmę przejętą przez GLS w 2016 roku. Aby sprawdzić paczkę GLS US, wklej numer powyżej lub wpisz go na [amerykańskiej stronie śledzenia GLS](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -88,7 +88,7 @@ Na [stronie obsługi klienta GLS US](https://gls-group.com/US/en/support/custome
 
 Dla dodanej już przesyłki użyj „Zmień przewoźnika”. Peek pyta GLS US tylko o numery mające 5–20 liter i cyfr.
 
-**Co widzisz.** Peek pyta system GLS US wyłącznie po numerze – bez konta i bez kodu ZIP. Pokazuje status, każdy skan z miastem i stanem na mapie oraz, gdy GLS US go podaje, przewidywany dzień doręczenia aż do doręczenia lub zwrotu. Na twojej własnej stronie paczki pokazuje nazwę odbiorcy podaną przez GLS US (jako „Odbiorca”) i kończy trasę na twojej mapie w mieście doręczenia; udostępnione linki nie pokazują ani jednego, ani drugiego. Nie pokazuje podpisującego, podpisu, potwierdzenia doręczenia ani numeru referencyjnego nadawcy. Peek nie przekazuje paczek GLS US innemu przewoźnikowi. Jeśli pod jednym numerem w GLS US figuruje kilka przesyłek, Peek śledzi tę z najnowszym skanem. Przycisk „Otwórz stronę przewoźnika GLS US” na stronie paczki otwiera numer bezpośrednio w amerykańskim systemie GLS.
+**Co widzisz.** Peek pyta system GLS US wyłącznie po numerze – bez konta i bez kodu ZIP. Pokazuje status, każdy skan z miastem i stanem na mapie oraz, gdy GLS US go podaje, przewidywany dzień doręczenia aż do doręczenia lub zwrotu. Na twojej własnej stronie paczki pokazuje nazwę odbiorcy podaną przez GLS US (jako „Odbiorca”) i kończy trasę na twojej mapie w mieście doręczenia; udostępnione linki nie pokazują ani jednego, ani drugiego. Nie pokazuje podpisu, potwierdzenia doręczenia ani numeru referencyjnego nadawcy. Peek nie przekazuje paczek GLS US innemu przewoźnikowi. Jeśli pod jednym numerem w GLS US figuruje kilka przesyłek, Peek śledzi tę z najnowszym skanem. Przycisk „Otwórz stronę przewoźnika GLS US” na stronie paczki otwiera numer bezpośrednio w amerykańskim systemie GLS.
 
 **Godziny.** GLS US podaje godziny skanów bez strefy czasowej. Peek odczytuje je w czasie miasta skanu lub – gdy go nie zna – stanu (głównej strefy przy wielostrefowych stanach). Przy braku miasta i stanu przyjmuje strefę najbliższego wcześniejszego, potem późniejszego skanu, a ostatecznie czas pacyficzny. Wszystkie godziny Peek wyświetla w strefie czasowej twojego urządzenia.
 

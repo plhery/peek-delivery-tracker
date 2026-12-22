@@ -3,7 +3,7 @@ title: Aras Kargo tracking: numbers and statuses in English
 description: Track Aras Kargo Turkey in English: 13-digit numbers (60/65), Turkish status meanings (TESLİMAT ŞUBESİNDE, YOLDA, TESLİM EDİLDİ), failed delivery and help.
 slug: aras-kargo-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Aras Kargo (Aras Cargo) is a Turkish courier whose official tracker at kargotakip.araskargo.com.tr prints every scan in Turkish. Paste the 13-digit tracking number from your shop or sender into the box above to track your parcel on Turkish time, and use the tables below to read statuses such as `TESLİMAT ŞUBESİNDE`, `YOLDA` and `TESLİM EDİLDİ` in English.
@@ -61,7 +61,7 @@ The tracker writes the two lines with `SUBE` without Turkish letters, as above.
 
 **A redirection.** `YÖNLENDİRİLDİ` means the parcel was sent on to another branch. Aras gives the reason, and Peek adds it in brackets after the word. Peek shows "In transit".
 
-These two kinds of line have a date but no time. Aras's tracker can also show a note from the courier beside a missed delivery: Peek leaves it out. More about the stages in [what tracking statuses mean](guide:tracking-statuses).
+These two kinds of line have a date but no time. Aras's tracker can also show a note from the courier beside a missed delivery. More about the stages in [what tracking statuses mean](guide:tracking-statuses).
 
 ## Aras Kargo delivery in Turkey
 
@@ -81,7 +81,7 @@ A parcel goes from the Aras branch that takes it in, through transfer centres (t
 
 **No update for days.** When a parcel on its way has had no new scan for four days, Peek flags it with the day of that scan ("No tracking update since Mon 12 Oct") and keeps asking Aras. Parcels often go quiet over a weekend. After three weeks with no new scan, Peek says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating).
 
-**Delivered, but nothing came.** Check with neighbours and anyone at your address. Aras's tracker shows who signed for the parcel: Peek leaves that name out, so look on Aras's tracker. Then contact the shop and Aras. More in [delivered but not received](guide:delivered-not-received).
+**Delivered, but nothing came.** Check with neighbours and anyone at your address. Aras's tracker shows who signed for the parcel. Then contact the shop and Aras. More in [delivered but not received](guide:delivered-not-received).
 
 **Lost or returned.** The shop booked the delivery with Aras, so ask the shop first for a refund or a new parcel. See [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
@@ -101,7 +101,7 @@ For an order from a shop, ask the shop first: it booked the delivery. On Peek, t
 
 Added without a carrier, a parcel shows "No tracking history yet" while Peek keeps asking carriers and tracking services. If a tracking service names Aras Kargo as the parcel's only carrier, with dated steps, Peek files it under Aras.
 
-**What Peek shows.** The current status, each movement with its time and place (the branch or transfer centre and its province), the days a delivery was not made, redirections, the planned delivery day, and the delivery time with the branch. It shows the recipient's name, masked as Aras gives it, and leaves out the sender's name, who signed, the delivery code, payment and invoice details, the parcel's volume and count, the progress bar, and the notes and messages. Peek reads Aras's times as Turkish time. The link on the parcel's page, "Open the Aras Kargo website", opens the number on Aras's tracker.
+**What Peek shows.** The current status, each movement with its time and place (the branch or transfer centre and its province), the days a delivery was not made, redirections, the planned delivery day, and the delivery time with the branch. It shows the recipient's name, masked as Aras gives it, and leaves out the sender's name, the delivery code, payment and invoice details, the parcel's volume and count, the progress bar and the messages. Peek reads Aras's times as Turkish time. The link on the parcel's page, "Open the Aras Kargo website", opens the number on Aras's tracker.
 
 When Aras's tracker can't be reached, Peek asks tracking services instead and shows the history they hold, in their own words.
 

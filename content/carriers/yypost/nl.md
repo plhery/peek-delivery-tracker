@@ -3,7 +3,7 @@ title: YYpost-pakket volgen: YY…CN-nummers, statussen, hulp
 description: Volg een YYpost-pakket (远邮) uit China: het YY…CN-nummer, wat de Engelse statussen betekenen, PostNL en bpost, douane en btw, en waar je terechtkunt.
 slug: yypost-pakket-volgen
 published: 2026-12-06
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 YYpost (深圳市远邮国际物流有限公司, Shenzhen Yuanyou International Logistics) is een Chinees logistiek bedrijf uit Shenzhen dat pakketten van webshops naar het buitenland vervoert. Als belangrijkste bestemmingen noemt het onder meer Nederland, België, het Verenigd Koninkrijk, Frankrijk, Duitsland, Italië, Spanje, Portugal en de Noordse landen. Het werkt met eigen lijnen en met postnetwerken zoals PostNL, Australia Post, Singapore Post en China Post (ePacket, EMS en ETK). Plak het `YY…CN`-nummer van 13 tekens in het vak hierboven, of zoek het op de Chineestalige trackingpagina van YYpost, `www.yypostal.com/track.html`. Peek leest de tracker van YYpost rechtstreeks en volgt het pakket verder bij de bezorger als YYpost een nummer doorgeeft dat Peek herkent.
@@ -95,7 +95,7 @@ Peek vond op de site van YYpost geen telefoonnummer of e-mailadres dat het als d
 - **Een YYpost-link:** een link naar `yypostal.com/track.html?c=…` kiest ook YYpost.
 - **Een ander nummer:** plak het gerust, Peek volgt meer dan 5.500 vervoerders. Wil je het bij YYpost volgen, tik dan bij het toevoegen op "Change" (of op "Change carrier" bij een pakket dat er al staat) en kies YYpost onder "All carriers"; zoeken op `Yuanyou` of `远邮` vindt het ook.
 
-Peek toont de fase, tot 100 regels in het Engels van YYpost met hun plaats, en het land van bestemming. Het slaat de bestelreferentie van de verkoper en de links naar een afleverbewijs over en toont niet wie voor ontvangst heeft getekend. YYpost geeft geen verwachte bezorgdatum, gewicht of dienst, Peek dus ook niet. Met "Open the YYpost website" open je je pakket op de tracker van YYpost.
+Peek toont de fase, tot 100 regels in het Engels van YYpost met hun plaats, en het land van bestemming. Het slaat de bestelreferentie van de verkoper en de links naar een afleverbewijs over. YYpost geeft geen verwachte bezorgdatum, gewicht of dienst, Peek dus ook niet. Met "Open the YYpost website" open je je pakket op de tracker van YYpost.
 
 Zolang YYpost je nummer niet kent, toont Peek "Waiting for YYpost" en blijft het kijken. Kent YYpost het na twee dagen nog niet en vindt geen trackingdienst het, dan toont Peek "Check the tracking number" met de toelichting dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 

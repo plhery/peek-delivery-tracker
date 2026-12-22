@@ -3,7 +3,7 @@ title: DPD Romania tracking: statuses, Smart Control and contact
 description: Track a DPD Romania parcel in English: the 11-digit waybill, what DPD's English and Romanian statuses mean, Smart Control, lockers, offices and who to call.
 slug: dpd-romania-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-23
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) is the Geopost group's courier in Romania, active there since 2008, with its head office in Mogoșoaia, Ilfov. Each parcel gets its own waybill number: track it on DPD's tracker, tracking.dpd.ro, which has an English version, through the Smart Control link in DPD's delivery SMS, or in the box above.
@@ -90,7 +90,7 @@ DPD doesn't say whether its staff speak English.
 
 Paste the 11-digit waybill in [Peek](/). Other carriers share that shape, so Peek asks the likely ones, by your country (your phone's region, or on the web where you connect from). In Romania it asks DPD Romania first, and you'll see "DPD Romania has this parcel." when DPD knows the number. Elsewhere it asks the other carriers and tracking services first, then DPD Romania, and names it when DPD knows the number. If you see "not found yet · Peek keeps checking", press "Change" and pick DPD Romania, or use "Change carrier" on a parcel already added. Paste it all the same: Peek follows more than 5,500 carriers. Links from tracking.dpd.ro or services.dpd.ro/tracking with `shipmentNumber=`, and from dpd.com/ro/ or dpdgroup.com/ro/ with `parcelNumber=`, work too.
 
-Peek asks DPD for its English tracking and shows the status, the history in DPD's words with each scan's town (and country), the expected delivery date while the parcel is on its way, with the time window when DPD's Predict message gives one, and the delivery time. It leaves out who received it, the signature and the return waybill; DPD gives no weight or sender.
+Peek asks DPD for its English tracking and shows the status, the history in DPD's words with each scan's town (and country), the expected delivery date while the parcel is on its way, with the time window when DPD's Predict message gives one, and the delivery time. It leaves out the signature and the return waybill; DPD gives no weight or sender.
 
 When DPD hands a parcel to [ACS Courier](carrier:acs-courier) for the last leg, to Cyprus for example, it names ACS and the ACS number. If that number has ten digits, as ACS's vouchers do, Peek asks ACS with it and follows ACS once it has a scan as recent as DPD's latest. Until then, or for a number of another shape, Peek follows DPD, and the parcel's card already names ACS and shows its number.
 

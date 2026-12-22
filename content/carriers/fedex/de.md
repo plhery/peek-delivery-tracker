@@ -3,7 +3,7 @@ title: FedEx Tracking und Sendungsverfolgung: Status und Hilfe
 description: FedEx Sendungsverfolgung in Deutschland & Österreich: 12- und 15-stellige Nummern, „Delivery exception“ und Zollscans erklärt, Einfuhrabgaben und Verlustrechte.
 slug: fedex-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Gib deine FedEx-Sendungsnummer oder einen fedex.com-Tracking-Link oben ins Feld ein, um dein Paket live zu verfolgen. Die offizielle FedEx-Sendungsverfolgung findest du ebenfalls auf fedex.com; deine Nummer steht in der Versandbestätigung des Shops.
@@ -60,7 +60,7 @@ Hast du bei einem Händler bestellt, ist er dein Ansprechpartner, auch wenn FedE
 
 In Deutschland gilt laut Verbraucherzentrale außerdem: Du musst nichts bezahlen, solange du die Ware nicht erhalten hast. Stellt der Paketdienst das Paket einfach vor die Tür und es wird gestohlen, oder gibt er es einem Hausbewohner, den du nicht bevollmächtigt hast, trägt der Verkäufer den Verlust.
 
-**Zugestellt, aber nicht da?** FedEx' Zustellscan nennt, wer unterschrieben hat; Peek speichert das nicht. Schau auf fedex.com nach und wende dich dann an den Händler. Mehr in [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received) und [Paket verloren](guide:lost-parcel).
+**Zugestellt, aber nicht da?** FedEx' Zustellscan nennt, wer unterschrieben hat. Schau auf fedex.com nach und wende dich dann an den Händler. Mehr in [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received) und [Paket verloren](guide:lost-parcel).
 
 ## FedEx-Paket mit Peek verfolgen
 
@@ -68,7 +68,7 @@ Bei 12- und 15-stelligen Nummern mit gültiger Prüfziffer denkt [Peek](/) zuers
 
 Peeks Server öffnet dafür die Tracking-Seite von fedex.com in einem Browser. Das klappt nicht immer: Blockt FedEx den Abruf oder verlangt FedEx eine Bestätigung durch den Empfänger, springen Tracking-Dienste ein.
 
-Antwortet FedEx, siehst du den Status, jeden Scan mit Ort und der Uhrzeit, die FedEx angibt (in der Zeitzone deines Geräts), die Strecke über diese Orte auf einer Karte, den erwarteten Liefertag, die Zustellzeit und, solange das Paket wartet, Name und Adresse des FedEx-Standorts, an dem es liegt, sofern FedEx sie angibt. Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen schaut Peek bis zu alle 10 Minuten nach, oder alle 5 Minuten, sobald das Paket in Zustellung ist (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange FedEx selbst antwortet; über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Auf Wunsch schickt es dir Mitteilungen bei jedem Scan, nur bei wichtigen Schritten oder nur am Liefertag. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Nicht zu sehen sind dein Name und deine Adresse, der Versender, die Unterschrift, Gewicht und Abmessungen. Manche Scans bleiben auf Englisch.
+Antwortet FedEx, siehst du den Status, jeden Scan mit Ort und der Uhrzeit, die FedEx angibt (in der Zeitzone deines Geräts), die Strecke über diese Orte auf einer Karte, den erwarteten Liefertag, die Zustellzeit und, solange das Paket wartet, Name und Adresse des FedEx-Standorts, an dem es liegt, sofern FedEx sie angibt. Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen schaut Peek bis zu alle 10 Minuten nach, oder alle 5 Minuten, sobald das Paket in Zustellung ist (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange FedEx selbst antwortet; über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Auf Wunsch schickt es dir Mitteilungen bei jedem Scan, nur bei wichtigen Schritten oder nur am Liefertag. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Nicht zu sehen sind der Versender, die Unterschrift, Gewicht und Abmessungen. Manche Scans bleiben auf Englisch.
 
 Bestellst du in den USA und übergibt FedEx ein Ground-Economy-Paket an die US-Post, geht die Verfolgung dort weiter („Zustellung durch USPS“). Die meisten dieser Pakete stellt FedEx aber selbst zu.
 

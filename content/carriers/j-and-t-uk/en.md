@@ -3,7 +3,7 @@ title: J&T Express UK tracking: JTUK numbers, statuses and support
 description: Track a J&T Express UK parcel: JTUK 16-character numbers, scan meanings, missing parcels, UK customs, and support on +44 (0)333 888 0016 or support@jtexpress.uk.
 slug: jt-express-uk-tracking
 published: 2026-11-03
-updated: 2026-12-13
+updated: 2026-12-23
 ---
 
 Track a J&T Express UK parcel with its 16-character `JTUK` number (`JTUK` followed by 12 digits): paste it in the box above or look it up on [jtexpress.uk/tracking](https://www.jtexpress.uk/tracking). J&T Express UK Ltd is the UK arm of global express carrier J&T Express (founded in 2015, listed in Hong Kong as 01519.HK), with its UK contact address at Magna Park South in Lutterworth. Note that `The parcel has been collected and is on its way` means out for delivery today, not first pickup; for any order problem, start with the shop or reach J&T Express UK's customer service on +44 (0)333 888 0016 or support@jtexpress.uk.
@@ -41,7 +41,7 @@ J&T's tracker shows each scan as a time and one sentence, with no place. These a
 
 A sentence not in this table goes by the rules Peek uses for every carrier; one Peek doesn't recognise shows as J&T wrote it and counts as "In transit", unless the parcel is already out for delivery or past that point: then the status stays as it was.
 
-If a sentence ends with a customer service number or an invitation to call it, Peek leaves that out. It also drops anything in brackets, phone numbers, and the name of whoever signed for, received or collected the parcel, or of a courier, driver, recipient or sender; it keeps the rest.
+If a sentence ends with a customer service number or an invitation to call it, Peek leaves that out.
 
 ## J&T Express UK delivery: what the tracking tells you
 
@@ -86,7 +86,7 @@ Start with the shop for an online purchase: it booked the delivery with J&T. For
 
 [Peek](/) names J&T Express UK at once from a `JTUK` number ("Detected carrier") and asks J&T's own tracker with the number alone: no postcode or account. A www.jtexpress.uk/tracking link with `?q=` and the number works too; with another kind of number in it, Peek reads that number as if you had pasted it alone. If what you have isn't a `JTUK` number, paste it all the same: Peek follows more than 5,500 carriers. For a `JT` number with 13 digits, Peek asks [J&T Express China](carrier:j-and-t-cn) for readers in China; elsewhere it shows "Checking tracking services…" while it checks the number. Picking J&T Express UK with "Change" for another shape doesn't help: Peek says it "doesn’t issue numbers like this one".
 
-Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows them in your device's time zone, in summer as in winter; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans come in J&T's English. J&T gives no place, expected delivery day or weight, so Peek shows no map. J&T's tracker can show proof of delivery; Peek leaves it out. "Open the J&T Express UK website", on the parcel's page, opens your number on J&T's tracker.
+Peek shows the status, each scan at its exact time and the delivery time. J&T gives every scan as an exact moment, so Peek shows them in your device's time zone, in summer as in winter; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. J&T gives no place, expected delivery day or weight, so Peek shows no map. J&T's tracker can show proof of delivery; Peek leaves it out. "Open the J&T Express UK website", on the parcel's page, opens your number on J&T's tracker.
 
 Until J&T scans the parcel, Peek keeps asking and shows "Waiting for J&T Express UK" (or, if J&T still doesn't know the number two days later, a request to check it). When J&T's tracker can't be reached or doesn't know the number, Peek asks tracking services and shows their history, in their own words.
 

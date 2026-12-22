@@ -3,7 +3,7 @@ title: Śledzenie STO Express: numery 申通快递, statusy i kontakt
 description: Śledź przesyłkę STO Express (申通快递) w Chinach: formaty numerów, znaczenie 签收 i pozostałych skanów STO, punkty odbioru, automaty i kontakt z STO.
 slug: sledzenie-sto-express
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 STO Express (申通快递, Shentong) to chińska firma kurierska założona w 1993 roku, przedstawiająca się jako pierwsze prywatne przedsiębiorstwo kurierskie w Chinach. Numer STO należy zazwyczaj do przesyłki krajowej w Chinach — często zamówienia internetowego jadącego do ciebie, znajomego lub magazynu spedytora. Sprawdzisz ją na [stronie STO](https://www.sto.cn/pc), w polu `查快递` (wyłącznie po chińsku), albo w polu powyżej.
@@ -52,7 +52,7 @@ STO podaje, że jego sieć obejmuje 99,7 % gmin w Chinach. Umowa o świadczenie 
 - do punktu odbioru (`代收点`) albo automatu paczkowego (`自提柜`) w okolicy adresu;
 - w inny sposób wskazany przez ciebie lub nadawcę.
 
-Po pozostawieniu przesyłki w jeden z tych sposobów z nienaruszonym opakowaniem zewnętrznym umowa uznaje usługę STO za wykonaną. Status „Do odbioru” w Peek jest więc normalny: paczka czeka w punkcie lub automacie w pobliżu adresu. Kod odbioru (`取件码`) i dokładny adres punktu znajdziesz w śledzeniu samego STO, nie w Peek.
+Po pozostawieniu przesyłki w jeden z tych sposobów z nienaruszonym opakowaniem zewnętrznym umowa uznaje usługę STO za wykonaną. Status „Do odbioru” w Peek jest więc normalny: paczka czeka w punkcie lub automacie w pobliżu adresu. Kod odbioru (`取件码`) znajdziesz w śledzeniu samego STO, nie w Peek.
 
 Aby zmienić dane odbiorcy, internetowa obsługa klienta STO ma dedykowany temat (`修改收件人信息`): poproś o to tam (kontakt niżej) albo u sprzedawcy.
 
@@ -87,7 +87,7 @@ Automatycznie Peek pyta STO wyłącznie dla numerów zaczynających się od `77`
 
 Aby Peek czytał śledzenie STO od początku, stuknij „Zmień” i wybierz STO Express w sekcji „Pasują do numeru” (12 cyfr albo 15 zaczynających się od `77`). Przy 13 cyfrach lub 15 niezaczynających się od `77` wybierz go pod „Wszyscy przewoźnicy” albo wyszukaj `STO` lub `申通`. W już dodanej paczce użyj „Zmień przewoźnika”. Wyszukiwanie STO w Peek przyjmuje tylko 12, 13 lub 15 cyfr — dla innej długości wyświetli „nie wydaje takich numerów”.
 
-Peek czyta własne śledzenie STO, stojące za jego obsługą online. Dla każdego skanu pokazuje etap (tabela wyżej), miasto placówki STO (jej chińską nazwę, gdy nie może ustalić miejscowości) oraz godzinę z zegara chińskiego przeliczoną na twoją strefę czasową („Godziny w twojej strefie czasowej:”). Powtórzony skan pojawia się raz, a waga widnieje, jeśli zapisały ją wagi STO. Pomija pełny opis STO, a z nim nazwiska i telefony kurierów oraz placówek, adresy i kody odbioru oraz osobę, która pokwitowała odbiór. STO nie podaje przewidywanej daty dostawy, więc Peek jej nie wyświetla. Peek śledzi tylko numer STO — numer spedytora dodaj jako osobną przesyłkę.
+Peek czyta własne śledzenie STO, stojące za jego obsługą online. Dla każdego skanu pokazuje etap (tabela wyżej), miasto placówki STO (jej chińską nazwę, gdy nie może ustalić miejscowości) oraz godzinę z zegara chińskiego przeliczoną na twoją strefę czasową („Godziny w twojej strefie czasowej:”). Powtórzony skan pojawia się raz, a waga widnieje, jeśli zapisały ją wagi STO. STO nie podaje przewidywanej daty dostawy, więc Peek jej nie wyświetla. Peek śledzi tylko numer STO — numer spedytora dodaj jako osobną przesyłkę.
 
 Dopóki masz przesyłkę otwartą w Peek — lub w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje bezpośrednio STO nawet co 10 minut, a od 6:00 czasu pekińskiego w dniu skanu w doręczenie nawet co 2 minuty, dopóki tracker STO odpowiada (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); poza tym, oraz po dwóch dniach bez wiadomości (12 godzin przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”), sprawdza co godzinę; po siedmiu dniach bez wiadomości przy statusie „Zarejestrowana” co 6 godzin, chyba że jej doręczenie jest przewidziane na ten dzień. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie ze STO, spedytorem ani ze sprzedawcą.
 
@@ -107,7 +107,7 @@ STO nie zeskanowało jeszcze paczki, numer jest błędny albo przesyłka został
 
 ### Gdzie znaleźć kod odbioru paczki STO?
 
-W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek nie pokazuje kodu odbioru (`取件码`) ani adresu; pokazuje `At a parcel station for collection` lub `In a parcel locker for collection`, gdy paczka na ciebie czeka.
+W śledzeniu STO na `sto.cn`, przy punkcie lub automacie, w którym czeka paczka. Peek nie pokazuje kodu odbioru (`取件码`); pokazuje `At a parcel station for collection` lub `In a parcel locker for collection`, gdy paczka na ciebie czeka.
 
 ### Jak skontaktować się ze STO Express?
 

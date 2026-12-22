@@ -3,7 +3,7 @@ title: FAN Courier tracking: AWB numbers, statuses and FANbox
 description: Track a FAN Courier parcel in Romania: where the AWB number comes from, what the tracking statuses mean, FANbox lockers, missed deliveries and contacts.
 slug: fan-courier-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FAN Courier (legally FAN Courier Express S.R.L.) is a Romanian courier founded in 1998, with more than 3,000 FANbox lockers across the country; it calls itself Romania's courier leader since 2006. Track a parcel with its AWB number on [fancourier.ro's AWB Tracking page](https://www.fancourier.ro/en/awb-track/), with the link in FAN's SMS or in the FAN Courier app. The AWB comes from the shop or person who sent the parcel.
@@ -89,7 +89,7 @@ Peek drops spaces, dots and hyphens before checking. Peek can track only a 13-di
 
 Until FAN Courier lists a first scan on a parcel filed under FAN Courier (through its link or by choosing it), Peek shows "Waiting for FAN Courier"; after two days with the number still unknown, it says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. While FAN Courier's tracker answers, "Open the FAN Courier website" opens the parcel on `fancourier.ro`.
 
-Peek shows each of FAN's scans with its town and time. FAN's times carry no time zone, so Peek reads them on the clock of the town FAN names (Romanian time for a town in Romania) and shows them in your device's time zone; the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, FANbox name, recipient name, signer's name, contents, weight or payment details. A return travels under its own AWB, so this one never shows as returned.
+Peek shows each of FAN's scans with its town and time. FAN's times carry no time zone, so Peek reads them on the clock of the town FAN names (Romanian time for a town in Romania) and shows them in your device's time zone; the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, FANbox name, recipient name, contents, weight or payment details. A return travels under its own AWB, so this one never shows as returned.
 
 While FAN Courier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day FAN Courier shows the parcel out for delivery, from 6 a.m. Romanian time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

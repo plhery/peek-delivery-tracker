@@ -3,7 +3,7 @@ title: Poste Italiane csomagkövetés: számok, állapotok, átvétel
 description: Kövesse Poste Italiane csomagját: küldeménykódok, olasz állapotok fordítása, sikertelen kézbesítés, Punto Poste, vámkezelés és telefonszám.
 slug: poste-italiane-csomagkovetes
 published: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 A Poste Italiane Olaszország nemzeti postája, római központtal, amely olasz webáruházak belföldi csomagjait és Olaszországba érkező nemzetközi küldeményeket kézbesít. Illessze be a küldeménykódot („codice spedizione”) a fenti mezőbe, adja meg a poste.it „Cerca Spedizioni” felületén vagy ellenőrizze a Poste Italiane alkalmazásban — a kód a feladó bizonylatán vagy a bolt szállítási e-mailjében szerepel.
@@ -27,7 +27,7 @@ Sok formátum közös más szolgáltatókkal. Egy csak számjegyekből álló `5
 
 ## Mit jelentenek a Poste Italiane követési állapotai
 
-A Poste követőrendszere és állapotmagyarázata kizárólag olasz nyelvű: a poste.it minden eseményhez rövid címkét és mondatot ír, a Peek pedig pontosan a Poste mondatait jeleníti meg.
+A Poste követőrendszere és állapotmagyarázata kizárólag olasz nyelvű: a poste.it minden eseményhez rövid címkét és mondatot ír.
 
 | A Poste megfogalmazása | Mit jelent az Ön számára |
 | --- | --- |
@@ -86,9 +86,9 @@ A [Peek](/) azonnal felismeri a Poste Italiane-t ezeknél: `RA`, `JF`, `EF`, `EG
 
 A Poste Italiane ellenőrző számjegyén átmenő 12 számjegyű kódokat a Peek a Poste Italianénál és a többi ezt a formátumot használó fuvarozónál kérdezi le, köztük a [BRT](carrier:brt)-nél, amikor Olaszországból keresel; ha csak a Poste Italiane ismeri, a Peek őt nevezi meg, ha másik fuvarozó is ismeri, te választasz. Megosztott formátum beírása az ezen az oldalon lévő mezőbe is azonnal lekérdezi a Poste Italianét, vagy kiválaszthatod a Poste Italianét a „Change” vagy a „Change carrier” gombbal. A kódot tartalmazó poste.it és sda.it követési linkek is működnek.
 
-A Peek közvetlenül olvassa a Poste Italianét (és szükség esetén böngészőre vált), megmutatva az állapotot, a legújabb 20 szkennelést a postahivatallal vagy várossal a térképen, a várható kézbesítési napot, amikor a Poste megad egyet, és az importdíjakat, amikor a Poste feltünteti őket. A szövegek a Poste olasz megfogalmazásában maradnak, a pontos időpontok pedig a saját időzónádban jelennek meg; az előzmények a „Times are in your time zone: …” sorral zárulnak.
+A Peek közvetlenül olvassa a Poste Italianét (és szükség esetén böngészőre vált), megmutatva az állapotot, a legújabb 20 szkennelést a postahivatallal vagy várossal a térképen, a várható kézbesítési napot, amikor a Poste megad egyet, és az importdíjakat, amikor a Poste feltünteti őket. A pontos időpontok a saját időzónádban jelennek meg; az előzmények a „Times are in your time zone: …” sorral zárulnak.
 
-Amikor a Poste megad egy címzettcímet, annak városa zárja le a csomag tulajdonosának térképes útvonalát (megosztott linkeken rejtve); a „Recipient” csak Peek-fiókba bejelentkezve jelenik meg, megosztott linkeken vagy fiók nélkül soha. A Peek elhagyja a feladót, a tömeget, az átvételi postát és az aláíró nevét. Az ismeretlen kód és a követéshez túl régi kód egyaránt nem találhatóként jelenik meg. Amikor a Poste szkennelései külföldre tartó, érvényes 13 karakteres `IT` végű postai számot mutatnak (például `RR…IT`, `CW…IT` vagy `ZC…IT`), a Peek az ott kézbesítő fuvarozónál is ellenőrzi (például Royal Mail, USPS vagy DHL), és átvált rá, amint annak frissebb szkennelései vannak.
+Amikor a Poste megad egy címzettcímet, annak városa zárja le a csomag tulajdonosának térképes útvonalát (megosztott linkeken rejtve); a „Recipient” csak Peek-fiókba bejelentkezve jelenik meg, megosztott linkeken vagy fiók nélkül soha. A Peek elhagyja a feladót és a tömeget. Az ismeretlen kód és a követéshez túl régi kód egyaránt nem találhatóként jelenik meg. Amikor a Poste szkennelései külföldre tartó, érvényes 13 karakteres `IT` végű postai számot mutatnak (például `RR…IT`, `CW…IT` vagy `ZC…IT`), a Peek az ott kézbesítő fuvarozónál is ellenőrzi (például Royal Mail, USPS vagy DHL), és átvált rá, amint annak frissebb szkennelései vannak.
 
 Amíg a Poste Italiane saját követője válaszol, a Peek óránként ellenőriz, illetve akár 30 percenként, amíg a csomag nyitva van a Peekben vagy a kézbesítés napján bekapcsolt értesítésekkel; ezek az ellenőrzések olasz idő szerint reggel 6 órától 10 percenkéntire gyorsulnak azon a napon, amikor a csomag kézbesítés alatt van. Sikertelen ellenőrzés után egy órát vár (a kézi frissítés ugyanannyit vár). Kizárólag követési szolgáltatásokon keresztül a Peek óránként, egy csendes nap után 3 óránként, a kézbesítés napján pedig legfeljebb 15 percenként ellenőriz, amíg nyitva van vagy be vannak kapcsolva az értesítései. Amint külföldi fuvarozó veszi át, annak a ritmusa érvényes.
 

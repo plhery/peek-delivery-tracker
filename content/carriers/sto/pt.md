@@ -3,7 +3,7 @@ title: Seguimento STO Express: números 申通快递, estados e contacto
 description: Acompanha uma encomenda STO Express (申通快递) na China: formato dos números, significado de 签收 e dos registos STO, estações, cacifos e contacto.
 slug: seguimento-sto-express
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A STO Express (申通快递, Shentong) é uma transportadora expresso chinesa fundada em 1993 que se apresenta como a primeira empresa privada de entregas expresso da China. Um número STO pertence normalmente a uma encomenda dentro da China, muitas vezes uma compra online dirigida a ti, a um conhecido ou ao armazém de um transitário. Acompanha-a no [site da STO](https://www.sto.cn/pc), na caixa `查快递` (apenas em chinês), ou na caixa acima.
@@ -52,7 +52,7 @@ A STO afirma que a sua rede cobre 99,7 % dos municípios chineses. O acordo de s
 - num ponto de recolha (`代收点`) ou cacifo (`自提柜`) na zona da morada;
 - de outra forma solicitada por ti ou pelo remetente.
 
-Deixada a encomenda por uma destas vias com a embalagem exterior intacta, o acordo considera concluído o serviço da STO. Assim, «Pronta para levantamento» no Peek é normal: a encomenda aguarda numa estação ou cacifo próximo. O código de levantamento (`取件码`) e a morada exata da estação estão no seguimento próprio da STO, não no Peek.
+Deixada a encomenda por uma destas vias com a embalagem exterior intacta, o acordo considera concluído o serviço da STO. Assim, «Pronta para levantamento» no Peek é normal: a encomenda aguarda numa estação ou cacifo próximo. O código de levantamento (`取件码`) está no seguimento próprio da STO, não no Peek.
 
 Para alterar dados do destinatário, o apoio online da STO tem um tema próprio (`修改收件人信息`): pede aí (contacto abaixo) ou junto do vendedor.
 
@@ -87,7 +87,7 @@ O Peek só pergunta automaticamente à STO em números começados por `77`. Num 
 
 Para ler o seguimento próprio da STO desde o início, toca em «Alterar» e escolhe STO Express em «Corresponde a este número» (12 dígitos, ou 15 começados por `77`). Para 13 dígitos ou 15 sem `77`, escolhe-a em «Todas as transportadoras» ou pesquisa `STO` ou `申通`. Numa encomenda já adicionada usa «Alterar transportadora». A pesquisa STO do Peek aceita apenas 12, 13 ou 15 dígitos: para qualquer outro tamanho indica «não emite números como este».
 
-O Peek lê o seguimento próprio da STO, o que suporta o apoio online. Para cada registo mostra o passo (tabela acima), a cidade da instalação STO (o nome em chinês quando o Peek não consegue situá-la) e a hora, lida na hora da China e mostrada no teu fuso horário («Horas no teu fuso horário:»). Um registo repetido surge uma só vez e o peso aparece quando as balanças da STO o registam. Deixa de fora o texto integral da STO e, com ele, nomes e telefones de estafetas e estações, moradas e códigos de levantamento e quem assinou. A STO não fornece data prevista de entrega, pelo que o Peek não a mostra. O Peek segue apenas o número STO: o do transitário deve ser adicionado como outra encomenda.
+O Peek lê o seguimento próprio da STO, o que suporta o apoio online. Para cada registo mostra o passo (tabela acima), a cidade da instalação STO (o nome em chinês quando o Peek não consegue situá-la) e a hora, lida na hora da China e mostrada no teu fuso horário («Horas no teu fuso horário:»). Um registo repetido surge uma só vez e o peso aparece quando as balanças da STO o registam. A STO não fornece data prevista de entrega, pelo que o Peek não a mostra. O Peek segue apenas o número STO: o do transitário deve ser adicionado como outra encomenda.
 
 Enquanto mantiveres a encomenda aberta no Peek — ou no dia da entrega com as notificações ligadas — o Peek consulta diretamente a STO até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6:00 (hora de Pequim) no dia em que a STO a regista em distribuição, enquanto o rastreador da STO responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); fora disso, e após dois dias sem novidades (12 horas enquanto continuar em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora em hora; após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas, a menos que a entrega esteja prevista para esse dia. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Pode notificar-te para «Todos os registos», «Passos importantes» ou «Só a entrega». Não consegue contactar a STO, o transitário nem o vendedor por ti.
 
@@ -107,7 +107,7 @@ A STO ainda não leu a encomenda, o número está errado ou o envio tem mais de 
 
 ### Onde está o código de levantamento da minha encomenda STO?
 
-No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek não mostra o código de levantamento (`取件码`) nem a morada; mostra `At a parcel station for collection` ou `In a parcel locker for collection` quando a encomenda está à tua espera.
+No seguimento próprio da STO em `sto.cn`, com a estação ou o cacifo que guarda a encomenda. O Peek não mostra o código de levantamento (`取件码`); mostra `At a parcel station for collection` ou `In a parcel locker for collection` quando a encomenda está à tua espera.
 
 ### Como contactar a STO Express?
 

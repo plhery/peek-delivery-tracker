@@ -3,7 +3,7 @@ title: Rastreamento Poste Italiane: códigos, status e retirada
 description: Rastreie encomendas da Poste Italiane: onde achar o código, status em italiano, entregas não realizadas, Punto Poste, reclamações e contato.
 slug: rastreamento-poste-italiane
 published: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 A Poste Italiane é o serviço postal italiano, com sede em Roma, responsável por entregar encomendas de lojas da Itália e do exterior. Você pode rastrear um pacote em "Cerca Spedizioni" no site poste.it, pelo aplicativo da Poste Italiane ou colando o código na caixa acima. O código fica no comprovante do remetente; em compras online, a própria loja envia o número para você.
@@ -27,7 +27,7 @@ Vários formatos são compartilhados por outras transportadoras. Um código `5P`
 
 ## O que significam os status de rastreamento da Poste Italiane
 
-O rastreamento e a legenda de status da Poste existem apenas em italiano: o poste.it mostra um rótulo curto e uma frase para cada leitura, e o Peek exibe essas frases exatamente como a Poste escreve.
+O rastreamento e a legenda de status da Poste existem apenas em italiano: o poste.it mostra um rótulo curto e uma frase para cada leitura.
 
 | Texto da Poste | O que significa para você |
 | --- | --- |
@@ -86,9 +86,9 @@ O [Peek](/) identifica a Poste Italiane na hora em códigos `RA`, `JF`, `EF`, `E
 
 Códigos de 12 dígitos que passam no dígito verificador da Poste Italiane são consultados na Poste Italiane e nas outras transportadoras que usam esse formato, entre elas a [BRT](carrier:brt) quando você pesquisa da Itália; se só a Poste Italiane o reconhecer, o Peek a indica, e se outra transportadora também reconhecer, você escolhe a sua. Digitar um formato compartilhado na caixa desta página também consulta a Poste Italiane na hora, ou você pode escolher a Poste Italiane em "Trocar" ou "Trocar transportadora". Links de rastreamento do poste.it e do sda.it que tragam o código também funcionam.
 
-O Peek lê a Poste Italiane diretamente (e recorre a um navegador quando necessário), mostrando o status, as 20 movimentações mais recentes com agência ou cidade no mapa, a data prevista de entrega quando a Poste informa uma e os encargos de importação quando a Poste os lista. Os textos permanecem no italiano da Poste, com horários exatos no seu fuso horário; o histórico termina com "Horários no seu fuso horário: …".
+O Peek lê a Poste Italiane diretamente (e recorre a um navegador quando necessário), mostrando o status, as 20 movimentações mais recentes com agência ou cidade no mapa, a data prevista de entrega quando a Poste informa uma e os encargos de importação quando a Poste os lista. Os horários exatos aparecem no seu fuso horário; o histórico termina com "Horários no seu fuso horário: …".
 
-Quando a Poste informa um endereço do destinatário, a cidade dele encerra a rota no mapa para o dono da encomenda (oculta em links compartilhados); "Destinatário" só aparece quando você está conectado a uma conta Peek, nunca em links compartilhados nem sem conta. O Peek não exibe remetente, peso, agência de retirada nem quem assinou. Tanto um código desconhecido quanto um antigo demais para rastrear aparecem como não encontrados. Quando os eventos da Poste mostram um número postal válido de 13 caracteres terminado em `IT` (como `RR…IT`, `CW…IT` ou `ZC…IT`) seguindo para o exterior, o Peek também o consulta na transportadora que faz a entrega no destino, como Royal Mail, USPS ou DHL, passando para essa transportadora assim que ela tiver movimentações mais recentes.
+Quando a Poste informa um endereço do destinatário, a cidade dele encerra a rota no mapa para o dono da encomenda (oculta em links compartilhados); "Destinatário" só aparece quando você está conectado a uma conta Peek, nunca em links compartilhados nem sem conta. O Peek não exibe remetente nem peso. Tanto um código desconhecido quanto um antigo demais para rastrear aparecem como não encontrados. Quando os eventos da Poste mostram um número postal válido de 13 caracteres terminado em `IT` (como `RR…IT`, `CW…IT` ou `ZC…IT`) seguindo para o exterior, o Peek também o consulta na transportadora que faz a entrega no destino, como Royal Mail, USPS ou DHL, passando para essa transportadora assim que ela tiver movimentações mais recentes.
 
 Enquanto o rastreamento próprio da Poste Italiane responde, o Peek verifica de hora em hora, e até a cada 30 minutos enquanto você estiver com a encomenda aberta no Peek ou no dia da entrega com notificações ligadas; essas verificações sobem para a cada 10 minutos a partir das 6h no horário da Itália no dia em que sai para entrega. Depois de uma consulta que falhou, ele espera uma hora (atualizar manualmente espera o mesmo tempo). Só por serviços de rastreamento, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia em que sai para entrega enquanto você a mantém aberta ou com notificações ligadas. Quando uma transportadora no exterior assume, passa a valer o ritmo dela.
 

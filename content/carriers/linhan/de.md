@@ -3,7 +3,7 @@ title: LinHan International Sendungsverfolgung: LHGJ und Status
 description: LinHan International Paket aus Shenzhen verfolgen: LHGJ-Format, Bedeutung der Scans und warum alle Uhrzeiten in Pekinger Zeit stehen.
 slug: linhan-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, etwa Shenzhen LinHan International Logistics Co., Ltd.) ist ein Spediteur in Shenzhen, China, der Pakete für Online-Händler per Luftfracht aus China versendet und sie im Zielland einem Agenten für Zoll und Zustellung übergibt. Die Nummern beginnen mit `LHGJ`: Gib deine Nummer im Tracking von LinHan unter [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track) oder oben im Suchfeld ein.
@@ -93,7 +93,7 @@ Die ausschließlich chinesische Startseite von LinHan endet mit dem Abschnitt �
 
 [Peek](/) erkennt eine LinHan-Nummer an ihrer Form (`LHGJ`, acht Ziffern und `CD`), die kein anderer Paketdienst im Katalog nutzt, und zeigt sofort „Erkannter Paketdienst“. Ein Link zum LinHan-Tracking mit `nos=` und der Nummer lässt sich ebenfalls einfügen.
 
-Peek liest das Tracking von LinHan und zeigt Status, jeden Scan mit Ortsangabe (sofern vorhanden) und das Zielland. Es zieht den Ort aus dem Statustext heraus und entfernt Postleitzahlen. Doppelt gelistete Zeilen erscheinen nur einmal. Nennt LinHans Zustellzeile, wer unterschrieben hat (`Delivered, signed by …`), bleibt der Name in dieser Zeile und erscheint sonst nirgends; ein geteilter Link zeigt die Zeile ohne ihn. Peek liest jede Zeit in Pekinger Zeit (UTC+8), wie der Tracker sie ausgibt, und zeigt sie in deiner Zeitzone („Uhrzeiten in deiner Zeitzone:“).
+Peek liest das Tracking von LinHan und zeigt Status, jeden Scan mit Ortsangabe (sofern vorhanden) und das Zielland. Es zieht den Ort aus dem Statustext heraus und entfernt Postleitzahlen. Doppelt gelistete Zeilen erscheinen nur einmal. LinHans Zustellzeile kann nennen, wer unterschrieben hat (`Delivered, signed by …`); ein geteilter Link zeigt die Zeile ohne den Namen. Peek liest jede Zeit in Pekinger Zeit (UTC+8), wie der Tracker sie ausgibt, und zeigt sie in deiner Zeitzone („Uhrzeiten in deiner Zeitzone:“).
 
 Manche Zeilen zählen anders, als sie klingen: `Order information received` ist „Etikett erstellt“; `Internationaliy Package received at processing center` und `Accepted at logistics carrier Regional Destination Facility` bleiben „Unterwegs“ und sind keine neue Einlieferung; die beiden Zollzeilen gelten als „Beim Zoll“; `package is on the way` bleibt „Unterwegs“, weil es noch keine heutige Zustellung zusagt.
 

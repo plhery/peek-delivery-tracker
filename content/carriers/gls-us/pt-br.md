@@ -3,7 +3,7 @@ title: Rastreamento GLS US (GSO): códigos, status e entrega
 description: Rastreie uma encomenda GLS US (também listada como GSO): código SH, significado dos status, dias e horários de entrega, assinatura, tentativas e contatos.
 slug: gls-us-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A GLS US (General Logistics Systems US, Inc.) é a empresa de encomendas do Grupo GLS nos Estados Unidos, com entregas por todo o oeste americano. O catálogo do Peek também a conhece como GLS USA, GLS United States, General Logistics Systems US, GSO e Golden State Overnight — empresa comprada pela GLS em 2016. Para rastrear uma encomenda da GLS US, cole o código na caixa acima ou consulte na [página de rastreamento da GLS nos EUA](https://gls-group.com/US/en/send-and-receive/track-a-parcel/).
@@ -88,7 +88,7 @@ Conforme a [página de suporte ao cliente da GLS US](https://gls-group.com/US/en
 
 Em uma encomenda já adicionada, use "Trocar transportadora". O Peek consulta a GLS US apenas para códigos de 5 a 20 letras e dígitos.
 
-**O que você vê.** O Peek consulta o rastreador da GLS US só pelo código, sem conta nem código postal. Exibe a etapa, cada leitura com cidade e estado no mapa e, quando disponível, a data prevista até a entrega ou devolução. Na sua página pessoal da encomenda, mostra o nome do destinatário fornecido pela GLS US (em "Destinatário") e encerra a rota do mapa na cidade de destino; links compartilhados ocultam ambos. Não exibe quem assinou, assinatura, comprovante de entrega nem referência do remetente, e não transfere envios da GLS US para outra transportadora. Se a GLS US registrar mais de um envio no mesmo código, o Peek segue o que tiver a leitura mais recente. O botão "Abrir o site de GLS US" abre o código direto no rastreador americano.
+**O que você vê.** O Peek consulta o rastreador da GLS US só pelo código, sem conta nem código postal. Exibe a etapa, cada leitura com cidade e estado no mapa e, quando disponível, a data prevista até a entrega ou devolução. Na sua página pessoal da encomenda, mostra o nome do destinatário fornecido pela GLS US (em "Destinatário") e encerra a rota do mapa na cidade de destino; links compartilhados ocultam ambos. Não exibe assinatura, comprovante de entrega nem referência do remetente, e não transfere envios da GLS US para outra transportadora. Se a GLS US registrar mais de um envio no mesmo código, o Peek segue o que tiver a leitura mais recente. O botão "Abrir o site de GLS US" abre o código direto no rastreador americano.
 
 **Horários.** A GLS US informa cada leitura sem fuso horário. O Peek interpreta pelo fuso da cidade informada ou, se desconhecida, pelo fuso principal do estado. Sem cidade nem estado, usa o fuso da leitura anterior mais próxima com local, ou da posterior; sem ambas, aplica o horário do Pacífico. Tudo aparece convertido para o fuso do seu dispositivo.
 

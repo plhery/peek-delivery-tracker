@@ -3,7 +3,7 @@ title: Rastreamento Aras Kargo: códigos e status em turco
 description: Rastreie encomendas Aras Kargo na Turquia: formato dos códigos de 13 dígitos, significado de status em turco como TESLİMAT ŞUBESİNDE e uso no Peek.
 slug: aras-kargo-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Aras Kargo (também grafada Aras Cargo) é uma transportadora da Turquia. O rastreador da Aras, conforme lido pelo Peek, registra todas as etapas em turco. A loja ou o remetente informa o código de rastreamento: cole-o na caixa acima. O rastreador próprio da Aras Kargo fica em kargotakip.araskargo.com.tr. As tabelas abaixo explicam seus status em turco.
@@ -61,7 +61,7 @@ O rastreador escreve as duas linhas com `SUBE` sem acentos turcos, exatamente co
 
 **Redirecionamento.** `YÖNLENDİRİLDİ` significa que o pacote foi encaminhado a outra agência. A Aras informa o motivo e o Peek o acrescenta entre parênteses, exibindo "Em trânsito".
 
-Esses dois últimos tipos de registro trazem apenas data, sem horário. O rastreador da Aras também pode exibir uma nota do entregador ao lado de uma entrega não realizada, que o Peek omite. Saiba mais em [o que significam os status de rastreamento](guide:tracking-statuses).
+Esses dois últimos tipos de registro trazem apenas data, sem horário. O rastreador da Aras também pode exibir uma nota do entregador ao lado de uma entrega não realizada. Saiba mais em [o que significam os status de rastreamento](guide:tracking-statuses).
 
 ## Entrega Aras Kargo na Turquia
 
@@ -81,7 +81,7 @@ Uma encomenda segue da agência de origem da Aras, passa por centros de transfer
 
 **Sem atualização há dias.** Quando uma encomenda em trânsito fica quatro dias sem nova leitura, o Peek sinaliza a data dessa leitura ("Sem atualizações desde seg 12 out") e continua consultando a Aras. Encomendas costumam ficar quietas no fim de semana. Após três semanas sem novas leituras, o Peek mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
-**Entregue, mas nada chegou.** Confira com vizinhos e moradores do endereço. O rastreador da Aras informa quem assinou pelo pacote — o Peek omite esse nome, portanto verifique diretamente no rastreador da Aras — e depois contate a loja e a Aras. Veja [entregue mas não recebido](guide:delivered-not-received).
+**Entregue, mas nada chegou.** Confira com vizinhos e moradores do endereço. O rastreador da Aras informa quem assinou pelo pacote. Depois contate a loja e a Aras. Veja [entregue mas não recebido](guide:delivered-not-received).
 
 **Perdida ou devolvida.** A loja contratou a entrega com a Aras, então procure a loja primeiro para reembolso ou reenvio. Veja [encomendas perdidas](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender).
 
@@ -101,7 +101,7 @@ O [Peek](/) não pode ter certeza de que um código é da Aras Kargo apenas pelo
 
 Adicionado sem transportadora, o pacote exibe "Ainda sem histórico de rastreamento" enquanto o Peek consulta transportadoras e serviços de rastreamento. Se um serviço indicar apenas a Aras Kargo, com etapas datadas, o Peek vincula o envio à Aras.
 
-**O que o Peek mostra.** O status atual, cada movimentação com hora e local (agência ou centro de transferência e província), os dias em que não houve entrega, redirecionamentos, o dia previsto de entrega e o horário da entrega com a agência. Mostra o nome do destinatário mascarado exatamente como a Aras envia, e omite nome do remetente, quem assinou, código de entrega, dados de pagamento e nota fiscal, volume e quantidade, barra de progresso e notas/mensagens. O Peek interpreta os horários da Aras no fuso da Turquia. O link "Abrir o site de Aras Kargo" na página do pacote abre o código diretamente no rastreador da Aras.
+**O que o Peek mostra.** O status atual, cada movimentação com hora e local (agência ou centro de transferência e província), os dias em que não houve entrega, redirecionamentos, o dia previsto de entrega e o horário da entrega com a agência. Mostra o nome do destinatário mascarado exatamente como a Aras envia, e omite nome do remetente, código de entrega, dados de pagamento e nota fiscal, volume e quantidade, barra de progresso e mensagens. O Peek interpreta os horários da Aras no fuso da Turquia. O link "Abrir o site de Aras Kargo" na página do pacote abre o código diretamente no rastreador da Aras.
 
 Quando o rastreador da Aras fica indisponível, o Peek consulta serviços de rastreamento e exibe o histórico deles nas palavras deles.
 

@@ -3,7 +3,7 @@ title: Poste Italiane spårning: nummer, statusar och hämtning
 description: Spåra ett paket med Poste Italiane: format för spårningskoder, italienska statusar, missad leverans och Punto Poste, tullavgifter och telefon.
 slug: poste-italiane-spara-paket
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Poste Italiane är Italiens nationella postverk med huvudkontor i Rom och levererar både inrikespaket från italienska butiker och internationella försändelser som anländer till Italien. Klistra in din spårningskod ("codice spedizione") i rutan ovan, ange den i "Cerca Spedizioni" på poste.it eller kontrollera den i appen Poste Italiane — koden finns på avsändarens kvitto eller i butikens avsändningsmejl.
@@ -27,7 +27,7 @@ Många format delas mellan transportörer. En `5P`-kod som bara består av siffr
 
 ## Vad Poste Italianes spårningsstatusar betyder
 
-Postes spårning och statusförklaring finns bara på italienska: poste.it visar en kort etikett och en mening per skanning, och Peek visar meningarna precis som Poste skriver dem.
+Postes spårning och statusförklaring finns bara på italienska: poste.it visar en kort etikett och en mening per skanning.
 
 | Postes formulering | Vad det betyder för dig |
 | --- | --- |
@@ -86,9 +86,9 @@ Postes kontaktvägar, enligt poste.it den 11 oktober 2026:
 
 Tolvsiffriga koder som klarar Poste Italianes kontrollsiffra frågas hos Poste Italiane och de andra transportörer som använder formatet, däribland [BRT](carrier:brt) när du slår upp numret från Italien; om enbart Poste Italiane känner till det namnger Peek den, och om en annan transportör också känner till det väljer du din. Att skriva in ett delat format i rutan på den här sidan frågar också Poste Italiane direkt, eller så kan du välja Poste Italiane med "Change" eller "Change carrier". Spårningslänkar från poste.it och sda.it som innehåller koden fungerar också.
 
-Peek läser Poste Italiane direkt (och faller tillbaka på en webbläsare vid behov) och visar statusen, de 20 senaste skanningarna med postkontor eller ort på en karta, förväntad leveransdag när Poste anger en samt importavgifter när Poste listar dem. Formuleringarna ligger kvar på Postes italienska, med exakta tider i din egen tidszon; historiken slutar med "Times are in your time zone: …".
+Peek läser Poste Italiane direkt (och faller tillbaka på en webbläsare vid behov) och visar statusen, de 20 senaste skanningarna med postkontor eller ort på en karta, förväntad leveransdag när Poste anger en samt importavgifter när Poste listar dem. Exakta tider visas i din egen tidszon; historiken slutar med "Times are in your time zone: …".
 
-När Poste anger en mottagaradress avslutar orten rutten på kartan för paketets ägare (dold på delade länkar); "Recipient" visas bara när du är inloggad på ett Peek-konto, aldrig på delade länkar eller utan konto. Peek utelämnar avsändare, vikt, utlämningsställe och vem som kvitterade. Både en okänd kod och en kod som är för gammal för att spåras visas som ej hittad. När Postes skanningar visar ett giltigt 13-teckens postnummer som slutar på `IT` (som `RR…IT`, `CW…IT` eller `ZC…IT`) på väg utomlands kontrollerar Peek det även hos transportören som levererar där, såsom Royal Mail, USPS eller DHL, och byter till den transportören när den har nyare skanningar.
+När Poste anger en mottagaradress avslutar orten rutten på kartan för paketets ägare (dold på delade länkar); "Recipient" visas bara när du är inloggad på ett Peek-konto, aldrig på delade länkar eller utan konto. Peek utelämnar avsändare och vikt. Både en okänd kod och en kod som är för gammal för att spåras visas som ej hittad. När Postes skanningar visar ett giltigt 13-teckens postnummer som slutar på `IT` (som `RR…IT`, `CW…IT` eller `ZC…IT`) på väg utomlands kontrollerar Peek det även hos transportören som levererar där, såsom Royal Mail, USPS eller DHL, och byter till den transportören när den har nyare skanningar.
 
 Så länge Poste Italianes egen spårning svarar kontrollerar Peek varje timme, och upp till var 30:e minut medan du har paketet öppet i Peek eller på leveransdagen med aviseringar på; dessa kontroller ökar till var 10:e minut från kl. 06.00 italiensk tid den dag det är ute för leverans. Efter en misslyckad kontroll väntar den en timme (en manuell uppdatering väntar lika länge). Enbart via spårningstjänster kontrollerar Peek varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dag det är ute för leverans medan du har det öppet eller har aviseringar på. När en transportör utomlands tar över gäller dess takt.
 

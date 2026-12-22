@@ -3,7 +3,7 @@ title: Seguimento Posta Shqiptare: códigos AL, estados e alfândega
 description: Segue um envio ou EMS da Posta Shqiptare (correios da Albânia): formato AL, estados albaneses explicados, alfândega na Albânia e contactos.
 slug: seguimento-posta-shqiptare
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 A Posta Shqiptare (Albanian Post) é o serviço postal nacional da Albânia, com 533 estações de correios no país. Trata correio e encomendas na Albânia, vindas do estrangeiro e para outros países, incluindo EMS. Segue um envio na caixa «Gjurmo objektin» (seguir objeto) em [postashqiptare.al](https://www.postashqiptare.al/), na sua aplicação e-Posta ou colando o número na caixa acima. Numa compra online, pede o código ao vendedor.
@@ -95,7 +95,7 @@ Um número terminado em `AL` que comece por outra letra, como U ou V, não fica 
 
 Uma encomenda dirigida à Albânia com o número de outros correios fica associada a esses correios e o Peek não pergunta por si só à Posta Shqiptare. Para a seguires no sistema da Posta Shqiptare, abre a encomenda, escolhe «Alterar transportadora» e seleciona Posta Shqiptare: o Peek conserva o histórico enquanto verifica.
 
-O Peek mostra cada linha com o texto da Posta Shqiptare e cada registo no estrangeiro com o nome do país em inglês. Omite nomes de estação que contenham código postal e qualquer texto após a entrega que possa indicar quem levantou o envio. Não mostra data estimada de entrega, pois a Posta Shqiptare não fornece nenhuma. Lê as linhas da Posta Shqiptare na hora da Albânia e determina o fuso horário das linhas estrangeiras pelo local indicado ou pelos registos vizinhos.
+O Peek mostra cada linha com o texto da Posta Shqiptare e cada registo no estrangeiro com o nome do país em inglês. Omite nomes de estação que contenham código postal. Não mostra data estimada de entrega, pois a Posta Shqiptare não fornece nenhuma. Lê as linhas da Posta Shqiptare na hora da Albânia e determina o fuso horário das linhas estrangeiras pelo local indicado ou pelos registos vizinhos.
 
 Quando segues a partir de outro país, o Peek pergunta também aos correios do teu país com o mesmo código `AL`: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) para um código começado por E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) na Alemanha, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) na Grécia e outros. Muda para esses correios assim que mostrarem um registo pelo menos tão recente como o mais recente da Posta Shqiptare, mantendo o histórico da Posta Shqiptare. A partir do Kosovo, Montenegro ou Turquia não pergunta a outros correios.
 

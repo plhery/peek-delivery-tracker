@@ -3,7 +3,7 @@ title: UPS pakket volgen: 1Z-nummers, statussen en Access Points
 description: Volg een UPS pakket: hoe een 1Z-nummer eruitziet, wat Exception en andere UPS-statussen betekenen, Access Points, invoerkosten en rechten bij verlies.
 slug: ups-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Trackingnummers van UPS (United Parcel Service) beginnen meestal met `1Z`. Plak het nummer of een UPS-trackinglink in het zoekvak hierboven om je pakket te volgen; de eigen trackingpagina van UPS staat op ups.com.
@@ -72,7 +72,7 @@ Staat de status op `DELIVERED` maar ligt er niets? De pagina van UPS kan tonen w
 
 Peek opent de trackingpagina van ups.com in een browser op de eigen server en leest het antwoord uit: zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, tot elke 10 minuten, en elke 5 minuten vanaf 6:00 uur lokale tijd op de dag dat UPS het pakket als uit voor bezorging scant, zolang UPS zelf antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en op die dag tot elke 15 minuten); anders elk uur. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Weigert UPS of is alleen de status leesbaar, dan vullen trackingdiensten de geschiedenis aan. Peek toont de status, elke scan op een kaart met exact tijdstip, de geplande bezorgdag (nooit een tijdvak), het bezorgtijdstip en, zolang het pakket wacht, naam en adres van het Access Point. Meldingen kunnen bij elke scan, bij belangrijke stappen of alleen op de bezorgdag.
 
-Peek laat de ondertekenaar, jouw adres, het afleverbewijs en de achterlaatplek weg en toont geen bezorgfoto of gewicht. Scans verschijnen in het Engels van UPS; aflevering staat er als "DELIVERED". Wanneer UPS een Ground Saver-pakket overdraagt aan [US Postal Service](carrier:usps) en het nummer noemt, volgt Peek het pakket daar verder zodra USPS voortgang toont ("Delivery with USPS").
+Peek laat het afleverbewijs en de achterlaatplek weg en toont geen bezorgfoto of gewicht. Wanneer UPS een Ground Saver-pakket overdraagt aan [US Postal Service](carrier:usps) en het nummer noemt, volgt Peek het pakket daar verder zodra USPS voortgang toont ("Delivery with USPS").
 
 ## Veelgestelde vragen over UPS tracking
 

@@ -3,7 +3,7 @@ title: Seguimento Cargus: número AWB, estados e SHIP & GO
 description: Acompanha uma encomenda Cargus na Roménia: origem do AWB, significado dos estados, pontos SHIP & GO, cacifos, entregas falhadas e contactos.
 slug: seguimento-cargus
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A Cargus é uma transportadora romena que entrega encomendas há mais de 30 anos, com pontos próprios SHIP & GO e cacifos. Segue uma encomenda com o número AWB na [página Track your parcel em cargus.ro](https://www.cargus.ro/en/personal/track-your-parcel/), na app Cargus Mobile ou colando-o na caixa acima. O AWB chega normalmente da loja, por e-mail ou SMS.
@@ -84,7 +84,7 @@ O [Peek](/) não reconhece um AWB da Cargus apenas pelos dígitos. Quando consul
 
 O Peek lê o serviço usado pela app Cargus, que conhece algumas encomendas dadas como não encontradas no site, e lista cada registo com data, hora, cidade e, quando tem outro nome, distrito. Enquanto a encomenda está aberta no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica-a até de 10 em 10 minutos, e de 2 em 2 minutos a partir das 6h, hora da Roménia, no dia em que a Cargus a regista `With courier`, enquanto o rastreio próprio da Cargus responder (apenas através de serviços de rastreio, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Se a encomenda ficar quatro dias sem uma linha nova em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações desde …» com o dia dessa linha e uma ligação «Pede ajuda a Cargus». As notificações podem seguir «Todos os registos», «Passos importantes» ou «Só a entrega». Como a Cargus não dá dia previsto de entrega, o Peek não mostra nenhum, e também não indica qual o ponto SHIP & GO ou cacifo onde a encomenda espera: isso vem no aviso da Cargus.
 
-Não mostra dia previsto de entrega, ponto de recolha nem peso, e omite quem assinou, o PIN de entrega, a referência do remetente e o número de volumes.
+Não mostra dia previsto de entrega, ponto de recolha nem peso, e omite o PIN de entrega, a referência do remetente e o número de volumes.
 
 ## Perguntas sobre o seguimento Cargus
 

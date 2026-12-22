@@ -3,7 +3,7 @@ title: Yusuda tracking: SYD numbers, transit times and handoff
 description: Track a Yusuda (YUSUDA Global Logistics) parcel from China: SYD...YQ numbers, US, Canada and Europe transit times, local handoffs, customs and support.
 slug: yusuda-tracking
 published: 2026-12-08
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Yusuda — formally Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, also branded YUSUDA Global Logistics and `裕速达`) — is a cross-border freight forwarder based in Guangzhou, China. It ships e-commerce parcels from South China to the United States, Canada, Europe and global postal destinations, handing them to a local carrier after import customs. Paste your `SYD` number or `XM` reference in the box above to track your parcel, or use the tracking box on Yusuda's home page (`www.ysdhy.cn`). No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -21,7 +21,7 @@ Peek drops spaces, dots and hyphens from every tracking number before checking i
 
 Sellers using Yusuda's postal channels — China Post EUB, EMS or E-Express — may send a 13-character postal number ending in `CN` instead, which belongs to [China Post](carrier:china-post) or [EMS](carrier:ems). Once a `SYD…YQ` parcel clears destination customs, Yusuda hands it over to a local carrier under a separate domestic number. More on formats: [tracking number formats](guide:tracking-number-formats).
 
-## How a Yusuda parcel moves and what the stages mean
+## How a Yusuda parcel moves and what each status means
 
 Yusuda handles collection in Guangzhou, warehouse weighing and sorting, export declaration, air linehaul, import clearance and handover to a local delivery partner. Yusuda publishes no list of its scan wordings, so here are the stages Peek sorts its scans into:
 
@@ -84,7 +84,7 @@ Skip the enquiry form on Yusuda's contact page: the page explicitly labels it a 
 
 You can also choose Yusuda via "Change" while adding or "Change carrier" on a parcel you've already added (searching `Yusuda`, `YUSUDA Global Logistics` or `裕速达`). Peek can track only 6- to 40-character numbers of letters and digits at Yusuda; for any other number it says "Yusuda doesn’t issue numbers like this one".
 
-Peek reads Yusuda directly and shows the status, scan history and locations, destination country, canonical number, and — on handoff — the **delivering carrier and its local tracking number**. Peek shows no expected delivery date or weight, and leaves out parcel count, customer references, names, addresses, postcodes, signatory, signatures, proof of delivery and payment details. Tap "Open the Yusuda website" to view the parcel on Yusuda's tracker.
+Peek reads Yusuda directly and shows the status, scan history and locations, destination country, canonical number, and — on handoff — the **delivering carrier and its local tracking number**. Peek shows no expected delivery date or weight, and leaves out parcel count, customer references, signatures, proof of delivery and payment details. Tap "Open the Yusuda website" to view the parcel on Yusuda's tracker.
 
 **Handoff in Peek.** When Yusuda names the local carrier and its number, Peek shows "Delivery with" that carrier, or "Announced to …, not received yet" while that carrier lists the parcel without a scan of its own. Peek keeps following Yusuda until the local carrier scans the parcel itself; then, where Peek can read that carrier's tracking, it follows the parcel there and keeps Yusuda's scans in the same timeline. If your account also follows the local number as a parcel of its own, Peek merges the two once a carrier confirms they match.
 

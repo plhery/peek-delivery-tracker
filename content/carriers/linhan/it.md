@@ -3,7 +3,7 @@ title: Tracciamento LinHan International: codici LHGJ e stati
 description: Traccia un pacco LinHan International da Shenzhen: formato LHGJ, significato di ogni scansione e perché gli orari usano l’ora di Pechino.
 slug: tracciamento-linhan
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, Shenzhen LinHan International Logistics Co., Ltd.) è uno spedizioniere di Shenzhen, in Cina, che spedisce per via aerea pacchi di venditori online fuori dalla Cina affidandoli poi a un agente nel paese dell’acquirente per dogana e consegna. I suoi codici iniziano con `LHGJ`: inserisci il tuo sul portale LinHan, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), oppure nel riquadro sopra.
@@ -93,7 +93,7 @@ La home page di LinHan, solo in cinese, termina con un blocco 联系我们 (Cont
 
 [Peek](/) riconosce un codice LinHan dalla forma (`LHGJ`, otto cifre e `CD`), che nessun altro corriere del catalogo usa, e mostra subito «Corriere rilevato». Anche un link al tracciamento LinHan con `nos=` e il numero può essere incollato.
 
-Peek legge il portale LinHan e mostra lo stato, ogni scansione con la città quando indicata e il paese di destinazione. Sposta la città fuori dal testo nel campo località ed esclude i codici postali. Le righe duplicate compaiono una volta sola. Se la riga di consegna di LinHan nomina chi ha firmato (`Delivered, signed by …`), il nome resta in quella riga e non compare altrove; un link condiviso mostra la riga senza il nome. Peek legge ogni orario sull’ora di Pechino (UTC+8), come scritto dal portale, e lo converte nel tuo fuso orario («Orari nel tuo fuso orario:»).
+Peek legge il portale LinHan e mostra lo stato, ogni scansione con la città quando indicata e il paese di destinazione. Sposta la città fuori dal testo nel campo località ed esclude i codici postali. Le righe duplicate compaiono una volta sola. La riga di consegna di LinHan può nominare chi ha firmato (`Delivered, signed by …`); un link condiviso mostra la riga senza il nome. Peek legge ogni orario sull’ora di Pechino (UTC+8), come scritto dal portale, e lo converte nel tuo fuso orario («Orari nel tuo fuso orario:»).
 
 Alcune righe contano diversamente da come sembrano: `Order information received` è «Etichetta creata»; `Internationaliy Package received at processing center` e `Accepted at logistics carrier Regional Destination Facility` restano «In transito», non una nuova accettazione; le due righe doganali sono «In dogana»; `package is on the way` resta «In transito», non indicando una consegna in giornata.
 

@@ -3,7 +3,7 @@ title: J&T Express UK Sendungsverfolgung: JTUK-Nummern und Status
 description: J&T Express UK-Paket verfolgen: Aufbau der JTUK-Nummer, Bedeutung der Statuszeilen, Einfuhrregeln im Vereinigten Königreich und Hilfe bei Verzögerung.
 slug: jt-express-uk-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 J&T Express UK stellt Pakete im Vereinigten Königreich zu. Hat ein Shop deine Bestellung mit J&T verschickt, beginnt die Sendungsnummer mit `JTUK`: Füge sie oben ein oder prüfe sie auf dem eigenen Tracker von J&T unter www.jtexpress.uk/tracking. Die Nummer findest du in der Versandmail oder auf deiner Bestellseite. Da Peek die Website von J&T Express UK nicht auslesen konnte, stützt sich diese Seite auf Peeks Code-Wissen über den J&T-Tracker und auf offizielle britische Quellen.
@@ -41,7 +41,7 @@ Der Tracker von J&T zeigt zu jedem Scan eine Uhrzeit und einen Satz, ohne Ortsan
 
 Ein Satz außerhalb dieser Tabelle folgt Peeks allgemeinen Regeln: Erkennt Peek ihn nicht, erscheint er im Wortlaut von J&T als „Unterwegs“, außer das Paket ist bereits in Zustellung oder weiter – dann bleibt der bisherige Status stehen.
 
-Endet ein Satz mit einer Kundenservice-Nummer oder einer Aufforderung zum Anruf, lässt Peek das weg. Ebenso entfernt es Texte in Klammern, Telefonnummern sowie Namen von Unterzeichnern, Empfängern, Fahrern oder Absendern und behält den Rest.
+Endet ein Satz mit einer Kundenservice-Nummer oder einer Aufforderung zum Anruf, lässt Peek das weg.
 
 ## J&T-Express-UK-Zustellung: Was das Tracking verrät
 
@@ -79,7 +79,7 @@ Wende dich zuerst an den Shop, der den Versand gebucht hat, oder nutze bei Markt
 
 [Peek](/) erkennt J&T Express UK sofort an einer `JTUK`-Nummer („Erkannter Paketdienst“) und fragt J&Ts eigenen Tracker allein mit der Nummer ab – ohne Postleitzahl oder Konto. Ein Link auf www.jtexpress.uk/tracking mit `?q=` und der Nummer funktioniert ebenfalls; enthält er eine andere Nummer, behandelt Peek sie so, als hättest du sie direkt eingefügt. Auch jede andere Nummer kannst du einfügen: Peek verfolgt über 5500 Paketdienste. Bei einer 13-stelligen `JT`-Nummer fragt Peek für Nutzer in China [J&T Express China](carrier:j-and-t-cn) an; anderswo zeigt es „Tracking-Dienste werden geprüft…“, während es nachfragt. Für ein anderes Format J&T Express UK über „Ändern“ zu wählen hilft nicht: Peek meldet, J&T „vergibt keine Nummern wie diese“.
 
-Peek zeigt Status, jeden Scan mit exakter Uhrzeit und die Zustellzeit. Da J&T jeden Scan als genauen Zeitpunkt übermittelt, zeigt Peek alle Zeiten sommers wie winters in der Zeitzone deines Geräts; auf peektracker.com und in den iPhone- und Android-Apps endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Die Texte bleiben in J&Ts Englisch. Da J&T weder Ort noch Lieferdatum oder Gewicht angibt, gibt es keine Karte. Einen Zustellnachweis des J&T-Trackers lässt Peek weg. Über „Website von J&T Express UK öffnen“ auf der Paketseite gelangst du direkt zu deiner Nummer im J&T-Tracker.
+Peek zeigt Status, jeden Scan mit exakter Uhrzeit und die Zustellzeit. Da J&T jeden Scan als genauen Zeitpunkt übermittelt, zeigt Peek alle Zeiten sommers wie winters in der Zeitzone deines Geräts; auf peektracker.com und in den iPhone- und Android-Apps endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Da J&T weder Ort noch Lieferdatum oder Gewicht angibt, gibt es keine Karte. Einen Zustellnachweis des J&T-Trackers lässt Peek weg. Über „Website von J&T Express UK öffnen“ auf der Paketseite gelangst du direkt zu deiner Nummer im J&T-Tracker.
 
 Bis J&T das Paket scannt, fragt Peek weiter nach und zeigt „Warten auf J&T Express UK“ (oder nach zwei Tagen die Bitte zur Prüfung). Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer nicht, fragt Peek Tracking-Dienste und zeigt deren Verlauf in deren Worten.
 

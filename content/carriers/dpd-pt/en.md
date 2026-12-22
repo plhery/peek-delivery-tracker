@@ -3,7 +3,7 @@ title: DPD Portugal tracking: statuses, Pickup points and contact
 description: Track a DPD Portugal parcel with your 14-digit number: Portuguese statuses in English, Predict time window, 2,300 Pickup points & 72h lockers, and 21 854 6001.
 slug: dpd-portugal-tracking
 published: 2026-10-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Track a DPD Portugal parcel across mainland Portugal, Madeira and the Azores by pasting your 14-digit parcel number (often starting `0955` to `0988`) in the box above or on [tracking.dpd.pt/en](https://tracking.dpd.pt/en). Part of Geopost, DPD Portugal offers Predict one-hour delivery windows, about 2,300 Pickup shops and lockers (a locker, open around the clock, holds a parcel 72 hours), and customer support on 21 854 6001 or via its 24/7 chatbot Maria.
@@ -97,7 +97,7 @@ For another 14-digit DPD number (with or without its valid check character), Pee
 
 On a parcel filed under DPD Portugal with no scan yet, Peek shows "Waiting for DPD Portugal" while it keeps checking. If DPD Portugal still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. While DPD Portugal's own tracker answers, "Open the DPD Portugal website" opens the parcel on `tracking.dpd.pt`.
 
-Peek reads DPD's Portuguese tracking (checking DPD's group service too for a `0955`–`0988` parcel not yet on `tracking.dpd.pt`), so some scans stay in Portuguese. Once a Pickup point takes your parcel, Peek shows its name. On the delivery day, it shows the window sent with `HORÁRIO DE ENTREGA ENVIADA AO DESTINATÁRIO` until the parcel is delivered, goes back to the depot or a delivery fails. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. `tracking.dpd.pt` gives no scan places, expected delivery day without a window, weight, service name or sender name, and Peek shows no map coordinates, depot codes, proof of delivery, signature or signer's name.
+Peek reads DPD's Portuguese tracking (checking DPD's group service too for a `0955`–`0988` parcel not yet on `tracking.dpd.pt`). Once a Pickup point takes your parcel, Peek shows its name. On the delivery day, it shows the window sent with `HORÁRIO DE ENTREGA ENVIADA AO DESTINATÁRIO` until the parcel is delivered, goes back to the depot or a delivery fails. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. `tracking.dpd.pt` gives no scan places, expected delivery day without a window, weight, service name or sender name, and Peek shows no map coordinates, depot codes, proof of delivery or signature.
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DPD Portugal yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DPD Portugal" link to DPD Portugal's support page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

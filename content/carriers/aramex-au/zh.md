@@ -3,7 +3,7 @@ title: Aramex Australia（原 Fastway）物流查询：单号、状态与网点
 description: 查询澳大利亚 Aramex（原 Fastway）包裹：了解 12 位标签单号格式、常见英文状态含义、派送未成功处理、理赔时限及网点电话。
 slug: aramex-australia-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Aramex Australia（原名 Fastway Couriers）是一家特许经营快递网络，负责为澳大利亚商家派送包裹。你可以凭标签单号在 [aramex.com.au](https://www.aramex.com.au/tools/track/) 查询，或直接把单号粘贴到上方输入框。单号由发货商家提供，请查看商家的发货邮件或订单页面。
@@ -86,7 +86,7 @@ Aramex 联系页面未设全国收件人客服电话、收件人邮箱或 24 小
 
 [Peek](/) 读取 Aramex Australia 自己的追踪。由于 12 位格式与 Aramex New Zealand 及 Colis Privé 共用，Peek 会同时向这三家查询（澳大利亚用户优先查 Aramex Australia），并显示实际持有包裹的那一家；若澳新两家 Aramex 均有记录，你可通过“更换”自行选择。以 1 位字母加 1 位数字开头的标签不会被列为 Aramex：请直接粘贴 aramex.com.au 追踪链接，或点“更换”选择 “Aramex Australia”。旧版 fastway.com.au 链接同样适用。对于寄件人的长 SSCC 条码，Peek 不会提供 Aramex，但若是以 `00` 开头的 20 位数字，你可以点“更换”选择 “Aramex Australia”，随后 Peek 会跟踪该包裹，并在“Aramex Australia 记录的单号为”下展示 Aramex 自己的标签号。
 
-Peek 显示当前状态与预计送达日。Peek 省略自提点名称与地址、营业时间、取件码、签收人、照片或签名凭证、派送备注及参考号。
+Peek 显示当前状态与预计送达日。Peek 省略营业时间、取件码、照片或签名凭证、派送备注及参考号。
 
 Aramex 扫描时间不带时区：Peek 按扫描地点的本地时钟解析（无地点时沿用相邻扫描或悉尼时间）并在地图上呈现 Aramex 历史轨迹，还可在状态变化时通知你。
 

@@ -3,7 +3,7 @@ title: Posta Shqiptare spårning: AL-nummer, statusar och tull
 description: Spåra ett paket eller EMS med Posta Shqiptare (Albaniens post): 13-teckens AL-koder, albanska statusar på svenska, tull över 22 €, leveranstider och telefon.
 slug: posta-shqiptare-spara-paket
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Posta Shqiptare (Albaniens post) är Albaniens nationella postverk med 533 postkontor för inrikes och internationell post, paket och EMS. Skriv in ditt 13-teckens spårningsnummer (som slutar på `AL` för försändelser postade i Albanien, eller avsändarlandets landskod för inkommande post) i fältet "Gjurmo objektin" på [postashqiptare.al](https://www.postashqiptare.al/), i appen e-Posta eller i fältet ovan. Nedan hittar du svenska översättningar av Posta Shqiptares albanska statusar, tullregler över 22 € och hur du efterlyser en försenad försändelse.
@@ -95,7 +95,7 @@ Ett nummer som slutar på `AL` och börjar på en annan bokstav, som U eller V, 
 
 Ett paket på väg till Albanien under en annan posts nummer läggs under den posten, och Peek frågar inte Posta Shqiptare själv. För att följa det hos Posta Shqiptare öppnar du paketet och väljer "Change carrier" och sedan Posta Shqiptare: Peek behåller historiken under tiden.
 
-Peek visar varje rad med Posta Shqiptares text och utlandsskanningar med landets namn på engelska. Kontorsnamn som innehåller postnummer utelämnas, liksom text efter leveransformuleringen som kan namnge mottagaren. Ingen förväntad leveransdag visas eftersom Posta Shqiptare inte ger någon. Peek läser Posta Shqiptares egna rader i albansk tid och beräknar tidszonen för utlandsrader utifrån platsen eller närliggande skanningar.
+Peek visar varje rad med Posta Shqiptares text och utlandsskanningar med landets namn på engelska. Kontorsnamn som innehåller postnummer utelämnas. Ingen förväntad leveransdag visas eftersom Posta Shqiptare inte ger någon. Peek läser Posta Shqiptares egna rader i albansk tid och beräknar tidszonen för utlandsrader utifrån platsen eller närliggande skanningar.
 
 När du spårar från ett annat land frågar Peek också ditt lands post med samma `AL`-nummer: USPS, Royal Mail ([Parcelforce](carrier:parcelforce) för nummer på E), An Post, Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) i Tyskland, [Poste Italiane](carrier:poste-italiane), [ELTA](carrier:elta) i Grekland med flera. Den byter till den posten så snart den visar en skanning som är minst lika ny som Posta Shqiptares senaste, och behåller historiken. Från Kosovo, Montenegro eller Turkiet frågar den ingen annan post.
 

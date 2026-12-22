@@ -3,7 +3,7 @@ title: DayOne tracking: DOT numbers, statuses and who delivers
 description: Track a DayOne parcel from China: what a DOT number looks like, what the statuses on DayOne's tracker mean, who delivers it and who to ask when it's late.
 slug: dayone-tracking
 published: 2026-11-02
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 DayOne is the warehouse that sends out a shop's online orders from China. It is not a courier: it says it is "the order fulfillment warehouse, not a courier delivery service provider". Other companies carry the parcel, and DayOne's tracker, [DayOneTrack](https://www.dayonetrack.com/), in English and Chinese, shows their scans. Look up your `DOT` number there, or paste it in the box above. The shop gives you the number with your order's shipping details.
@@ -100,7 +100,7 @@ DayOne's tracker gives no phone number, chat, contact form or street address (it
 
 Peek reads DayOne's own tracker for `DOT0` and `DOT1` numbers alike — showing the status, each scan with its place, the destination country and the time of delivery. For a `DOT` number starting with any other digit (`DOT2` to `DOT9`), DayOne's own tracker has no lookup, so Peek asks tracking services instead. While DayOne's tracker answers, "Open the DayOne website" opens the parcel on `dayonetrack.com`.
 
-On `DOT0` numbers, DayOne gives each scan the time offset of its place. On `DOT1` numbers it gives none, and Peek works out each scan's clock from its place or the scans around it (your country's once a scan says the parcel has arrived). Peek shows every time in your device's time zone. Peek leaves out postcodes, the name of the person who took a delivered parcel, and the shop's `Reference Number`, and shows no expected delivery date or weight.
+On `DOT0` numbers, DayOne gives each scan the time offset of its place. On `DOT1` numbers it gives none, and Peek works out each scan's clock from its place or the scans around it (your country's once a scan says the parcel has arrived). Peek shows every time in your device's time zone. Peek leaves out postcodes and the shop's `Reference Number`, and shows no expected delivery date or weight.
 
 DayOne's tracker doesn't show the delivering company's number, but its lookup sometimes has it. Peek then asks that company too: your country's post for a 13-character postal number (two letters, nine digits, two letters), such as [Royal Mail](carrier:royal-mail), [USPS](carrier:usps), [Canada Post](carrier:canada-post), [An Post](carrier:an-post) or [Australia Post](carrier:australia-post), or the carrier the number's shape points to, such as [YunExpress](carrier:yunexpress) for a `YT` number. Once that carrier shows a scan at least as recent as DayOne's newest, Peek follows the parcel there, shows its number next to the `DOT` number and keeps DayOne's history.
 

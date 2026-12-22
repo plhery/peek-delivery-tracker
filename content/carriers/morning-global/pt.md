@@ -3,7 +3,7 @@ title: Seguimento Morning Global: números BR…MG, estados e apoio
 description: Segue uma encomenda Morning Global de Hong Kong ou da China continental: formato BR…MG, estados em inglês, entrega local, alfândega e contactos.
 slug: seguimento-morning-global
 published: 2026-11-21
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A Morning Global (MG), fundada em 1987, é o braço internacional do Morning Express Group, um grupo de entregas sediado em Hong Kong. Expede encomendas para o estrangeiro por conta de lojas online e marketplaces, tem escritórios em Hong Kong e por toda a China continental e, regra geral, entrega o pacote a um parceiro no teu país para a distribuição final. Consulta o número fornecido pela loja na [página Trace & Track da Morning Global](https://www.morninglobal.com/trace-track/), em inglês, ou cola-o na caixa acima.
@@ -67,7 +67,7 @@ Os clientes da Morning Global são as lojas expedidoras: em caso de atraso, perd
 
 **Parada em `Order Created` ou sem avanços.** `Order Created` indica que a loja ainda não entregou o pacote à transportadora. Em viagem, após quatro dias sem nova linha, o Peek mostra o dia da última linha («Sem atualizações desde seg 12 out»); depois de `Handed Over for Delivery`, pede o número do parceiro local ([porque é que o seguimento não atualiza](guide:tracking-not-updating)).
 
-**Perdida, danificada, recusada ou entregue sem aparecer.** Os termos da Morning Global dão à loja 30 dias desde a aceitação para participar uma reclamação e 90 dias para enviar documentos, limitando a indemnização ao valor declarado e no máximo a 50 US$ por encomenda quando haja culpa da Morning Global; falhas por morada errada ou incompleta, ausência ou recusa contam como encomenda concluída perante a loja ([encomenda perdida](guide:lost-parcel), [encomenda danificada](guide:damaged-parcel), [devolvida ao remetente](guide:returned-to-sender)). Se constar `Delivered` mas nada chegou, vê `Signed By` no localizador da Morning Global (omitido pelo Peek), pergunta aos vizinhos e avisa a loja ([entregue mas não recebido](guide:delivered-not-received)).
+**Perdida, danificada, recusada ou entregue sem aparecer.** Os termos da Morning Global dão à loja 30 dias desde a aceitação para participar uma reclamação e 90 dias para enviar documentos, limitando a indemnização ao valor declarado e no máximo a 50 US$ por encomenda quando haja culpa da Morning Global; falhas por morada errada ou incompleta, ausência ou recusa contam como encomenda concluída perante a loja ([encomenda perdida](guide:lost-parcel), [encomenda danificada](guide:damaged-parcel), [devolvida ao remetente](guide:returned-to-sender)). Se constar `Delivered` mas nada chegou, vê `Signed By` no localizador da Morning Global, pergunta aos vizinhos e avisa a loja ([entregue mas não recebido](guide:delivered-not-received)).
 
 ## Apoio ao cliente e contactos da Morning Global
 
@@ -86,7 +86,7 @@ Para questões sobre envios na [página Contact da Morning Global](https://www.m
 
 O [Peek](/) não atribui a Morning Global apenas pelo formato `BR…MG` ou `BS…MG`, mas segue mais de 5 500 transportadoras: cola o código, verás «A verificar serviços de seguimento…» e «Morning Global tem esta encomenda.» assim que o localizador da Morning Global a reconhecer. Uma ligação de `www.morninglobal.com` com `tracking_number=` ou `ydh=` regista logo a encomenda na Morning Global («Transportadora detetada»). Caso contrário, toca em «Alterar» e escolhe a Morning Global em «Corresponde a este número» ou «Todas as transportadoras» (ou «Alterar transportadora» numa encomenda já guardada).
 
-O Peek lê o localizador próprio da Morning Global sem código postal: mostra o estado, cada linha com o local, o país de destino e a hora de entrega, lê a hora pelo fuso UTC indicado junto ao país (e sem ele, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do teu dispositivo («Horas no teu fuso horário: …»). Deixa de fora origem, `Estimated Delivery`, peso, volumes, `Reference` e `Signed By` (sem data prevista de entrega) e acompanha a encomenda na Morning Global até ao fim sem perguntar aos correios do teu país.
+O Peek lê o localizador próprio da Morning Global sem código postal: mostra o estado, cada linha com o local, o país de destino e a hora de entrega, lê a hora pelo fuso UTC indicado junto ao país (e sem ele, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do teu dispositivo («Horas no teu fuso horário: …»). Deixa de fora origem, `Estimated Delivery`, peso, volumes e `Reference` (sem data prevista de entrega) e acompanha a encomenda na Morning Global até ao fim sem perguntar aos correios do teu país.
 
 O Peek verifica no máximo uma vez por hora (também em «Em distribuição») e aguarda 2 horas após uma falha de consulta (o mesmo numa atualização manual). Após sete dias sem novidades em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Podes escolher «Todos os registos», «Passos importantes» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) ou «Só a entrega». O Peek não pode contactar a Morning Global nem a loja por ti.
 

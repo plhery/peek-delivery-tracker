@@ -3,7 +3,7 @@ title: Rastreamento FedEx: códigos, Delivery exception e alfândega
 description: Rastreie encomendas FedEx no Brasil e no exterior: formato de 12, 15 e 20 dígitos, significado de Delivery exception, alfândega e suporte.
 slug: rastreamento-fedex
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 Cole um código de rastreamento da FedEx — ou um link de rastreamento de `fedex.com` — na caixa acima para acompanhar a encomenda. A página oficial da transportadora fica em `fedex.com`.
@@ -58,7 +58,7 @@ Veja mais em [encomendas retidas na alfândega](guide:customs).
 
 Se o rastreamento parou de atualizar, veja [por que o rastreamento para de atualizar](guide:tracking-not-updating). Se você mora na Grã-Bretanha ou na Irlanda e comprou de uma loja, é a loja que responde pela entrega, mesmo quando a FedEx transporta a encomenda. Se ela não chegar em 30 dias, o Citizens Advice diz que você pode cancelar a compra e pedir o reembolso; na Irlanda, a CCPC diz para combinar uma nova data com a loja e, se ela também passar, dá direito ao reembolso integral, e diz que uma encomenda danificada ou perdida no transporte deve ser substituída.
 
-Consta `Delivered`, mas o pacote não chegou? A leitura de entrega da FedEx inclui quem assinou (dado que o Peek não armazena). Consulte o detalhamento em `fedex.com` e fale com a loja. Veja [entregue, mas não recebido](guide:delivered-not-received) e [encomenda perdida](guide:lost-parcel).
+Consta `Delivered`, mas o pacote não chegou? A leitura de entrega da FedEx inclui quem assinou. Consulte o detalhamento em `fedex.com` e fale com a loja. Veja [entregue, mas não recebido](guide:delivered-not-received) e [encomenda perdida](guide:lost-parcel).
 
 ## Rastrear encomendas FedEx com o Peek
 
@@ -66,7 +66,7 @@ O [Peek](/) identifica códigos FedEx de 12 e 15 dígitos quando o dígito verif
 
 O Peek abre o rastreamento de `fedex.com` em navegador no próprio servidor; quando a FedEx recusa ou solicita verificação do destinatário, serviços de rastreamento assumem a leitura.
 
-O Peek exibe a etapa, cada leitura com o local e a hora, no horário do seu aparelho, o mapa do trajeto, a data prevista, o horário da entrega e, enquanto aguarda coleta, nome e endereço da unidade FedEx quando informados. Enquanto você mantém o pacote aberto ou no dia da entrega com alertas ativados, verifica atualizações até a cada 10 minutos — ou a cada 5 minutos a partir das 6h no horário local no dia em que a FedEx registra saída para entrega enquanto o rastreador da FedEx responde (pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega); caso contrário, de hora em hora. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek omite nome, endereço, remetente, assinatura, peso e dimensões, e acompanha transferências Ground Economy ao USPS quando anunciadas ("Entrega por USPS").
+O Peek exibe a etapa, cada leitura com o local e a hora, no horário do seu aparelho, o mapa do trajeto, a data prevista, o horário da entrega e, enquanto aguarda coleta, nome e endereço da unidade FedEx quando informados. Enquanto você mantém o pacote aberto ou no dia da entrega com alertas ativados, verifica atualizações até a cada 10 minutos — ou a cada 5 minutos a partir das 6h no horário local no dia em que a FedEx registra saída para entrega enquanto o rastreador da FedEx responde (pelos serviços de rastreamento, consulta de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega); caso contrário, de hora em hora. Após dois dias sem novidades (ou 12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek omite remetente, assinatura, peso e dimensões, e acompanha transferências Ground Economy ao USPS quando anunciadas ("Entrega por USPS").
 
 ## Perguntas frequentes sobre o rastreamento FedEx
 

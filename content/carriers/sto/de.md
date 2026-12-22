@@ -3,7 +3,7 @@ title: STO Express Sendungsverfolgung: 申通快递 Nummern & Status
 description: STO Express (申通快递) Paket in China verfolgen: wie die Nummern aussehen, was 签收 und die STO-Scans bedeuten, Abholstationen und Kontakt zu STO.
 slug: sto-express-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 STO Express (申通快递, Shentong) ist ein 1993 gegründeter chinesischer Expressdienst und bezeichnet sich als Chinas erstes privates Expressunternehmen. Eine STO-Nummer gehört meist zu einem Paket innerhalb Chinas — oft einer Online-Bestellung auf dem Weg zu dir, zu Bekannten oder zum Lager eines Weiterleiters. Du verfolgst sie auf [der STO-Website](https://www.sto.cn/pc) im Feld `查快递` (nur auf Chinesisch) oder direkt im Feld oben.
@@ -52,7 +52,7 @@ STO gibt an, mit seinem Netz 99,7 % der Gemeinden in China zu erreichen. Laut Se
 - an eine Annahmestelle (`代收点`) oder einen Abholautomaten (`自提柜`) im Gebiet der Adresse;
 - auf eine andere von dir oder dem Absender gewünschte Weise.
 
-Ist das Paket mit unversehrter Außenverpackung auf eine dieser Arten zugestellt, gilt die Leistung laut Vertrag als erbracht. „Abholbereit“ in Peek ist daher normal: Das Paket wartet an einer Station oder in einem Locker in der Nähe. Abholcode (`取件码`) und genaue Adresse der Station stehen im eigenen STO-Tracking, nicht in Peek.
+Ist das Paket mit unversehrter Außenverpackung auf eine dieser Arten zugestellt, gilt die Leistung laut Vertrag als erbracht. „Abholbereit“ in Peek ist daher normal: Das Paket wartet an einer Station oder in einem Locker in der Nähe. Der Abholcode (`取件码`) steht im eigenen STO-Tracking, nicht in Peek.
 
 Um Empfängerdaten zu ändern, bietet STOs Online-Kundenservice ein eigenes Thema (`修改收件人信息`): Frage dort nach (Kontakt unten) oder beim Verkäufer.
 
@@ -87,7 +87,7 @@ Automatisch fragt Peek nur bei `77`-Nummern bei STO nach. Bei einer 12-stelligen
 
 Um von Anfang an STOs eigenes Tracking zu lesen, tippe auf „Ändern“ und wähle STO Express unter „Passt zu dieser Nummer“ (12 Ziffern oder 15 mit `77` am Anfang). Bei 13 Ziffern oder 15 ohne `77` wähle es unter „Alle Paketdienste“ oder suche nach `STO` bzw. `申通`. Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Peeks STO-Abfrage nimmt nur 12, 13 oder 15 Ziffern an — bei anderen Längen meldet Peek „vergibt keine Nummern wie diese“.
 
-Peek liest STOs eigenes Tracking hinter dem Online-Kundenservice aus. Zu jedem Scan zeigt es den Schritt (Tabelle oben), die Stadt der STO-Stelle (deren chinesischen Namen, wo Peek sie nicht verorten kann) sowie die Zeit, gelesen auf chinesischer Uhr und angezeigt in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Wiederholte Scans erscheinen nur einmal, und das Gewicht wird angezeigt, wenn STOs Waagen es erfasst haben. STOs vollständigen Text und damit Namen und Telefonnummern von Kurieren und Stationen, Abholadressen und -codes sowie den Unterzeichner lässt Peek weg. Einen voraussichtlichen Liefertermin nennt STO nicht. Peek folgt nur der STO-Nummer — die Nummer eines Weiterleiters fügst du als eigenes Paket hinzu.
+Peek liest STOs eigenes Tracking hinter dem Online-Kundenservice aus. Zu jedem Scan zeigt es den Schritt (Tabelle oben), die Stadt der STO-Stelle (deren chinesischen Namen, wo Peek sie nicht verorten kann) sowie die Zeit, gelesen auf chinesischer Uhr und angezeigt in deiner Geräte-Zeitzone („Uhrzeiten in deiner Zeitzone:“). Wiederholte Scans erscheinen nur einmal, und das Gewicht wird angezeigt, wenn STOs Waagen es erfasst haben. Einen voraussichtlichen Liefertermin nennt STO nicht. Peek folgt nur der STO-Nummer — die Nummer eines Weiterleiters fügst du als eigenes Paket hinzu.
 
 Solange du das Paket in Peek geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — prüft Peek direkt bei STO bis zu alle 10 Minuten, und ab 6:00 Uhr Pekinger Zeit am Tag, an dem STO es in Zustellung scannt, bis zu alle 2 Minuten, solange STOs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst, sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“), prüft Peek stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden, außer es wird an diesem Tag erwartet. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. STO, den Weiterleiter oder den Verkäufer kontaktieren kann Peek nicht für dich.
 
@@ -107,7 +107,7 @@ STO hat das Paket noch nicht gescannt, die Nummer ist falsch oder der Versand li
 
 ### Wo finde ich den Abholcode für mein STO-Paket?
 
-Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Abholcode (`取件码`) und Adresse zeigt Peek nicht; es zeigt `At a parcel station for collection` oder `In a parcel locker for collection`, sobald das Paket auf dich wartet.
+Im eigenen STO-Tracking auf `sto.cn`, bei der Station oder dem Locker, wo das Paket liegt. Den Abholcode (`取件码`) zeigt Peek nicht; es zeigt `At a parcel station for collection` oder `In a parcel locker for collection`, sobald das Paket auf dich wartet.
 
 ### Wie erreiche ich STO Express?
 

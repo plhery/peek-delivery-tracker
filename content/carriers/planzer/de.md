@@ -3,7 +3,7 @@ title: Planzer Sendungsverfolgung: Status, Zustellung und Hilfe
 description: Planzer-Paket verfolgen: wo die Sendungsnummer steht, warum „Shipped“ zugestellt heißt, wie der Paket Shop funktioniert und wen du bei Problemen fragst.
 slug: planzer-sendungsverfolgung
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Planzer Paket ist der Paketdienst der Schweizer Planzer-Gruppe und stellt im Auftrag von Versendern Pakete bis 30 kg in der Schweiz und in Liechtenstein zu. Deine Sendungsnummer steht in der E-Mail oder SMS „Eine Sendung ist unterwegs für Sie“, die dir der Absender oder Planzer Paket schickt. Über den Link darin verfolgst du das Paket in Planzers Empfängerportal, oder du fügst die Nummer oben ins Feld ein.
@@ -85,7 +85,7 @@ So steht es auf Planzers Seiten:
 
 ## Planzer Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine 20-stellige Nummer, die mit 91346097 beginnt, und einen Link von tracking.app.planzer.ch mit `deliveryNumber=`. Dann zeigt es Status, Sendungsverlauf, voraussichtliche Zustellung, Zeitpunkt der Zustellung und Zielland, dazu das Gesamtgewicht, wenn Planzer für jedes Paket der Sendung eines nennt, und die Abmessungen, wenn es um ein einzelnes Paket geht. Nennt Planzer den Empfänger, zeigt Peek dir auch dessen Namen unter „Empfänger“ und, solange das Paket unterwegs ist, den Zielort auf der Karte; wer das Paket über deinen geteilten Link ansieht, sieht beides nicht, und der Name der Person, die unterschrieben hat, bleibt privat: Keine App zeigt ihn. `Shipped` erscheint als zugestellt.
+[Peek](/) erkennt eine 20-stellige Nummer, die mit 91346097 beginnt, und einen Link von tracking.app.planzer.ch mit `deliveryNumber=`. Dann zeigt es Status, Sendungsverlauf, voraussichtliche Zustellung, Zeitpunkt der Zustellung und Zielland, dazu das Gesamtgewicht, wenn Planzer für jedes Paket der Sendung eines nennt, und die Abmessungen, wenn es um ein einzelnes Paket geht. Nennt Planzer den Empfänger, zeigt Peek dir auch dessen Namen unter „Empfänger“ und, solange das Paket unterwegs ist, den Zielort auf der Karte; wer das Paket über deinen geteilten Link ansieht, sieht beides nicht. `Shipped` erscheint als zugestellt.
 
 Bei einer 13-stelligen Nummer mit 99990 am Anfang fragt es nach dem vollständigen Sendungslink (trackandtrace.planzergroup.com/shared/…, mit accessKey) und liest dann die erreichten Schritte mit ihren Zeiten und ein erwartetes Datum.
 

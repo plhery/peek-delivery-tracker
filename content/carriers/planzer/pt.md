@@ -3,7 +3,7 @@ title: Seguimento Planzer: significado dos estados e contacto
 description: Segue uma encomenda Planzer na Suíça e Liechtenstein: onde está o número, porque Shipped significa entregue, Parcel shops, ausências e contactos.
 slug: seguimento-planzer
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 A Planzer Paket (Planzer Parcel nas páginas em inglês) é o serviço de encomendas do grupo suíço Planzer, que entrega volumes até 30 kg na Suíça e no Liechtenstein. O teu número de seguimento consta no e-mail ou SMS com o título «A delivery is on its way to you», enviado pela loja ou pela Planzer. A ligação abre o portal de destinatários da Planzer, ou podes colar o número na caixa acima.
@@ -82,7 +82,7 @@ Canais publicados nas páginas da Planzer Paket e da Quickpac:
 
 ## Seguir uma encomenda Planzer com o Peek
 
-O [Peek](/) reconhece de imediato um número de 20 dígitos iniciado por `91346097` ou uma ligação de tracking.app.planzer.ch com `deliveryNumber=`, mostrando estado, histórico, entrega prevista, hora de entrega, país de destino, peso total (quando todos os volumes indicam peso) e dimensões para volume único. Quando a Planzer indica o destinatário, o Peek mostra-te também o nome, em «Destinatário», e, enquanto a encomenda está a caminho, a localidade de destino no mapa; quem recebe de ti a encomenda partilhada não vê nenhum dos dois, e o nome de quem assinou fica privado: nenhuma app o mostra. `Shipped` surge corretamente como entregue.
+O [Peek](/) reconhece de imediato um número de 20 dígitos iniciado por `91346097` ou uma ligação de tracking.app.planzer.ch com `deliveryNumber=`, mostrando estado, histórico, entrega prevista, hora de entrega, país de destino, peso total (quando todos os volumes indicam peso) e dimensões para volume único. Quando a Planzer indica o destinatário, o Peek mostra-te também o nome, em «Destinatário», e, enquanto a encomenda está a caminho, a localidade de destino no mapa; quem recebe de ti a encomenda partilhada não vê nenhum dos dois. `Shipped` surge corretamente como entregue.
 
 Para um código de 13 dígitos iniciado por `99990`, o Peek pede a ligação partilhada completa de trackandtrace.planzergroup.com (incluindo o parâmetro `accessKey`) e lê os passos já atingidos com horas e data prevista.
 

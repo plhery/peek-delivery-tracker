@@ -3,7 +3,7 @@ title: Morning Global sporing: BR…MG-numre, statuser og kontakt
 description: Spor en Morning Global (MG)-pakke: BR…MG-numre, statuser som Handed Over for Delivery, lokale leveringspartnere og kontakt med kundeservice.
 slug: morning-global-tracking
 published: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Morning Global (MG), grunnlagt i 1987, er den internasjonale divisjonen til Morning Express Group, et budfirma i Hongkong som sender pakker for nettbutikker og markedsplasser til over 220 destinasjoner. Det overlater vanligvis pakken til en lokal partner i landet ditt for endelig levering. Lim inn sporingsnummeret du fikk fra butikken (for eksempel et `BR…MG`-nummer) i feltet over, eller skriv det inn på Morning Globals [Trace & Track-side](https://www.morninglobal.com/trace-track/).
@@ -79,7 +79,7 @@ Morning Globals kunder er butikkene som bestiller frakten. For en forsinket, tap
 
 **Feil adresse eller nektet mottak.** Morning Globals vilkår regner en levering som mislykkes på grunn av feil eller ufullstendig adresse, ingen som svarer, eller avvisning som et fullført oppdrag for butikken. Kontroller adressen din med butikken. Hvis pakken sendes i retur, se [returnert til avsender (på engelsk)](guide:returned-to-sender).
 
-**Levert, men ingenting kom.** Sjekk hvor den ble satt og spør naboer. Morning Globals sporing kan vise hvem som signerte under `Signed By`, noe Peek utelater. Gi deretter beskjed til butikken. Se [levert men ikke mottatt (på engelsk)](guide:delivered-not-received).
+**Levert, men ingenting kom.** Sjekk hvor den ble satt og spør naboer. Morning Globals sporing kan vise hvem som signerte under `Signed By`. Gi deretter beskjed til butikken. Se [levert men ikke mottatt (på engelsk)](guide:delivered-not-received).
 
 ## Kundeservice og kontakt hos Morning Global
 
@@ -98,7 +98,7 @@ Morning Global oppgir ingen åpningstider. Sporingen ber deg oppgi sporingsnumme
 
 [Peek](/) navngir ikke Morning Global ut fra et BR…MG- eller BS…MG-nummer alene. Lim det inn likevel: Peek følger over 5 500 transportører. Det sjekker nummeret ("Checking tracking services…") og sier "Morning Global has this parcel." når Morning Globals sporing kjenner det. En www.morninglobal.com-sporingslenke med `tracking_number=` eller `ydh=` legger pakken under Morning Global med én gang ("Detected carrier"). Hvis Peek ikke finner den, trykk på "Change" og velg Morning Global under "Fits this number" eller "All carriers", eller bruk "Change carrier" på en pakke du allerede har lagt til.
 
-Peek leser Morning Globals egen sporing med nummeret alene, uten postnummer. Det viser statusen, hver linje med stedet sitt, mottakerlandet og leveringstidspunktet. Det leser tiden for en linje etter UTC-forskyvningen som står ved landet, eller for en linje uten forskyvning etter klokka på stedet, en nabolinjes sted eller Hongkong, og viser alle tider i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den. Det utelater avsenderland, `Estimated Delivery`, vekt, kolli, `Reference` og feltet `Signed By`, så det viser ingen forventet leveringsdato.
+Peek leser Morning Globals egen sporing med nummeret alene, uten postnummer. Det viser statusen, hver linje med stedet sitt, mottakerlandet og leveringstidspunktet. Det leser tiden for en linje etter UTC-forskyvningen som står ved landet, eller for en linje uten forskyvning etter klokka på stedet, en nabolinjes sted eller Hongkong, og viser alle tider i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den. Det utelater avsenderland, `Estimated Delivery`, vekt, kolli og `Reference`, så det viser ingen forventet leveringsdato.
 
 Siden Morning Global ikke oppgir noen leveringspartner, følger Peek pakken i Morning Globals sporing helt til slutt, selv når nummeret også består kontrollsifferet som internasjonale forsendelsesnumre bruker: det spør ikke posten i landet ditt om det.
 

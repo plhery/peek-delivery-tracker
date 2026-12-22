@@ -3,7 +3,7 @@ title: Tracciamento PWB (Paiwanbang): numeri PWB…CN e stati
 description: Traccia un pacco PWB (派万邦) da Shenzhen: com'è fatto il numero PWB…CN, cosa vogliono dire gli stati, chi consegna in Italia, dogana e uso di Peek.
 slug: tracciamento-pwb
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-23
 ---
 
 PWB (深圳市派万邦科技物流有限公司, Shenzhen Paiwanbang Technology Logistics) è una società di logistica di Shenzhen, in Cina, che spedisce all'estero per chi vende online: spedizioni e-commerce transfrontaliere, spedizioni espresso internazionali, trasporto aereo e marittimo, servizi di magazzino in tutto il mondo e soluzioni per chi vende su Amazon. Il suo numero di tracciamento ha 14 caratteri, `PWB`, nove cifre e `CN`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 包裹追踪 (tracciamento pacchi) del sito di PWB, pwbpost.com, che accetta più numeri, uno per riga. Peek legge direttamente il tracker di PWB, ti mostra le righe come le scrive PWB, in inglese, in cinese o in tutte e due le lingue, e converte gli orari di Pechino nel tuo fuso orario.
@@ -77,7 +77,7 @@ PWB non indica un servizio clienti per i destinatari. Il sito, solo in cinese, m
 
 ## Tracciare un pacco PWB con Peek
 
-Peek segue oltre 5.500 corrieri, PWB compreso: un numero `PWB…CN` o un link del tracker di PWB viene riconosciuto subito. Peek legge lo stato, ogni riga con il suo luogo e il Paese di destinazione, e lascia fuori colli, peso, riferimento del cliente, nomi, indirizzo, codici postali, firma, prova di consegna e dati di pagamento. Se PWB registra il pacco con un altro numero di tracciamento, Peek lo mostra accanto a «PWB lo traccia con il numero». Non c'è una data di consegna prevista, perché PWB non la fornisce.
+Peek segue oltre 5.500 corrieri, PWB compreso: un numero `PWB…CN` o un link del tracker di PWB viene riconosciuto subito. Peek legge lo stato, ogni riga con il suo luogo e il Paese di destinazione, e lascia fuori colli, peso, riferimento del cliente, firma, prova di consegna e dati di pagamento. Se PWB registra il pacco con un altro numero di tracciamento, Peek lo mostra accanto a «PWB lo traccia con il numero». Non c'è una data di consegna prevista, perché PWB non la fornisce.
 
 Mentre tieni aperto il pacco, o quando è «In consegna» e hai le notifiche attive, Peek controlla PWB fino a ogni 10 minuti (fino a ogni 2 minuti nel giorno in cui è in consegna, dalle 6:00 sull'orologio del corriere); altrimenti ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Se risponde solo un servizio di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza novità, fino a ogni 15 minuti quando è in consegna. Con le notifiche del pacco disattivate e nessuno che abbia aperto Peek o il link del pacco nell'ultima ora, ogni 6 ore, anche in consegna.
 

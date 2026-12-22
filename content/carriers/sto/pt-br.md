@@ -3,7 +3,7 @@ title: Rastreamento STO Express (申通快递): códigos e status
 description: Rastreie uma encomenda STO Express (申通快递) na China: formato dos códigos, significado de 签收 e outros status, onde fica guardada e como falar com a STO.
 slug: rastreamento-sto-express
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A STO Express (申通快递, Shentong) é uma transportadora expressa chinesa fundada em 1993 que se define como a primeira empresa privada de entregas expressas da China. Um código da STO normalmente pertence a uma encomenda dentro da China, muitas vezes um pedido online a caminho de você, de um conhecido ou do armazém de um agente de cargas. Rastreie no [site da STO](https://www.sto.cn/pc), na caixa `查快递` (rastrear encomenda), que está em chinês, ou no campo acima.
@@ -52,7 +52,7 @@ A STO informa que sua rede alcança 99,7% dos municípios/distritos da China. Se
 - em um ponto de retirada (`代收点`) ou armário de autoatendimento (`自提柜`) na região do endereço;
 - de outra maneira solicitada por você ou pelo remetente.
 
-Depois que a encomenda é deixada em uma dessas formas com a embalagem externa intacta, o contrato considera o serviço da STO concluído. Por isso "Pronta para retirada" no Peek é normal: o pacote aguarda em um posto ou armário perto do endereço. O código de retirada e o endereço do posto ficam no próprio rastreamento da STO, não no Peek.
+Depois que a encomenda é deixada em uma dessas formas com a embalagem externa intacta, o contrato considera o serviço da STO concluído. Por isso "Pronta para retirada" no Peek é normal: o pacote aguarda em um posto ou armário perto do endereço. O código de retirada fica no próprio rastreamento da STO, não no Peek.
 
 Para alterar os dados do destinatário, o atendimento online da STO tem um tópico específico (`修改收件人信息`): peça por lá (contato abaixo) ou fale com o vendedor.
 
@@ -87,7 +87,7 @@ O Peek consulta a STO apenas para códigos iniciados por 77. Para códigos de 12
 
 Para fazer o Peek ler o rastreamento próprio da STO desde o começo, toque em "Trocar" e selecione STO Express em "Compatível com este código" (12 dígitos, ou 15 começando com 77). Para 13 dígitos, ou 15 que não começam por 77, selecione em "Todas as transportadoras" ou busque por STO ou 申通. Em uma encomenda já adicionada, use "Trocar transportadora". A consulta da STO no Peek aceita somente 12, 13 ou 15 dígitos: se você escolher STO Express para qualquer outro formato, a linha abaixo do código avisa que a STO Express "não emite códigos como este".
 
-O Peek lê o rastreamento próprio da STO, o mesmo por trás do atendimento online dela. Para cada leitura exibe a etapa (tabela acima), a cidade da unidade da STO que a registrou (ou o nome em chinês da unidade quando o Peek não consegue localizá-la) e o horário, lido no fuso da China e convertido para o do seu dispositivo. Uma leitura repetida aparece uma única vez, e o peso da encomenda aparece quando as balanças da STO o registraram. Ficam de fora o texto completo da STO para cada leitura e, com ele, nomes e telefones de entregadores e postos, endereços e códigos de retirada e quem assinou. A STO não informa data prevista de entrega, então o Peek não mostra nenhuma. O Peek acompanha apenas o código da STO: o código de um agente de cargas deve ser adicionado como outra encomenda.
+O Peek lê o rastreamento próprio da STO, o mesmo por trás do atendimento online dela. Para cada leitura exibe a etapa (tabela acima), a cidade da unidade da STO que a registrou (ou o nome em chinês da unidade quando o Peek não consegue localizá-la) e o horário, lido no fuso da China e convertido para o do seu dispositivo. Uma leitura repetida aparece uma única vez, e o peso da encomenda aparece quando as balanças da STO o registraram. A STO não informa data prevista de entrega, então o Peek não mostra nenhuma. O Peek acompanha apenas o código da STO: o código de um agente de cargas deve ser adicionado como outra encomenda.
 
 Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário de Pequim no dia em que a STO registra a saída para entrega, enquanto o próprio rastreador da STO responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Fora isso, e após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada", a menos que ela seja esperada nesse dia. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Ele pode avisar você sobre "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode falar com a STO, com o agente de cargas nem com o vendedor por você.
 
@@ -107,7 +107,7 @@ A STO ainda não registrou o pacote, o código está incorreto ou a encomenda fo
 
 ### Onde fica o código de retirada da minha encomenda STO?
 
-No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek omite códigos e endereços de retirada e mostra "At a parcel station for collection" ou "In a parcel locker for collection" quando a encomenda fica pronta para retirada.
+No próprio rastreamento da STO em sto.cn, junto do posto ou armário que guarda o pacote. O Peek omite o código de retirada e mostra "At a parcel station for collection" ou "In a parcel locker for collection" quando a encomenda fica pronta para retirada.
 
 ### Como entrar em contato com a STO Express?
 

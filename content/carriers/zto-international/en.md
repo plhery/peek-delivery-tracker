@@ -3,7 +3,7 @@ title: ZTO International tracking: 771 numbers and statuses
 description: Track a ZTO International (ZTO Global) parcel to Southeast Asia or into China: the 771 number, what each status means, delivery, customs and contacts.
 slug: zto-international-tracking
 published: 2026-10-28
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 ZTO International (中通国际), which calls itself ZTO Global Logistics in English, is the international arm of the Chinese express company ZTO Express. It carries parcels both ways: from China to Southeast Asia, where it runs its own delivery companies, and from its warehouses abroad into China. Track a parcel on [ZTO's mobile tracker](https://m.ztoglobal.com/?path=Search&lang=en) or in the box above. The same number usually follows it to the door.
@@ -90,7 +90,7 @@ The footer of www.ztoglobal.com also offers "Online Customer Service".
 
 Paste the number in [Peek](/): it follows more than 5,500 carriers. It puts ZTO International first among the carriers whose numbers look the same, and shows "ZTO International has this parcel." when ZTO knows the number. If none does, it asks tracking services, and may show "Not found by tracking services yet. Peek will keep checking after you add it." A ZTO Express parcel inside China? Tap "Change" and pick ZTO Express under "Fits this number". An m.ztoglobal.com link with `inputNo=` names ZTO International too.
 
-Peek reads ZTO International's own tracker; each scan's place comes from ZTO's Chinese line, and Peek names it by its town where it can place it, otherwise in Chinese as ZTO wrote it. ZTO dates every scan on China's clock, even in your country, an hour ahead of Thailand, Vietnam, Cambodia and Laos; Peek shows each in your device's time zone. It leaves out couriers', scanners' and signers' names, phone numbers, bag numbers and the parcel station, and gives no expected delivery date, weight or proof of delivery. It follows the 771 number to the end, with no second carrier.
+Peek reads ZTO International's own tracker; each scan's place comes from ZTO's Chinese line, and Peek names it by its town where it can place it, otherwise in Chinese as ZTO wrote it. ZTO dates every scan on China's clock, even in your country, an hour ahead of Thailand, Vietnam, Cambodia and Laos; Peek shows each in your device's time zone. It gives no expected delivery date, weight or proof of delivery. It follows the 771 number to the end, with no second carrier.
 
 While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. Beijing time on the day the parcel goes out for delivery, while ZTO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't upload an ID, pay duty, or contact ZTO or the shop for you.
 

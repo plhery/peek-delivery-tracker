@@ -3,7 +3,7 @@ title: New Zealand Couriers tracking: tickets, scans & missed cards
 description: Track a New Zealand Couriers (NZ Couriers) parcel: which number to use, what each scan means, delivery times, missed cards and what to do if it's lost.
 slug: nz-couriers-tracking
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 **New Zealand Couriers** (NZ Couriers or NZC) delivers parcels to homes and businesses all over New Zealand. Paste your tracking number or the link from your email in the box above, or use [New Zealand Couriers' own tracking page](https://nzcouriers.co.nz/tools/track-a-parcel/).
@@ -29,7 +29,7 @@ The ticket on the parcel has a short code followed by a number. In Peek, enter b
 
 The 20-digit code on a missed delivery card isn't a tracking number. You need it to arrange a new delivery. More on [tracking number formats](guide:tracking-number-formats).
 
-## What New Zealand Couriers scans mean
+## What New Zealand Couriers scans and statuses mean
 
 | New Zealand Couriers shows | What it means | Peek shows |
 | --- | --- | --- |

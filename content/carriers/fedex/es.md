@@ -3,7 +3,7 @@ title: FedEx seguimiento: número, estados del envío y aduanas
 description: Seguimiento de FedEx en España: número de 12, 15 o 20 cifras, qué significan «Delivery exception» y los escaneos en inglés, aduanas y cómo reclamar al vendedor.
 slug: fedex-seguimiento
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Sigue un paquete de FedEx pegando tu número de seguimiento o un enlace de fedex.com en la casilla de arriba, o consúltalo directamente en fedex.com. Aquí puedes ver qué significa cada estado en inglés, qué hacer ante una entrega fallida o retención en aduanas y qué derechos tienes si el pedido se retrasa o se pierde.
@@ -58,7 +58,7 @@ Si el seguimiento no se mueve, lee [qué hacer si el seguimiento no se actualiza
 
 Si compraste en una tienda, es ella quien responde de que el paquete te llegue, aunque lo lleve FedEx. Según Your Europe, el portal de la UE, el vendedor responde de los daños desde que envía el pedido hasta que lo recibes. Si no habéis acordado otro plazo, debe entregarlo en 30 días; si no llega, avísale y dale un plazo adicional razonable. Si tampoco lo cumple, tienes derecho a rescindir el contrato y a que te devuelva el dinero lo antes posible.
 
-**¿Pone entregado y no lo tienes?** El escaneo de entrega de FedEx nombra a quien firmó, y Peek no lo guarda. Míralo en fedex.com y después habla con la tienda. Más en [paquete entregado pero no recibido](guide:delivered-not-received) y [paquete perdido](guide:lost-parcel).
+**¿Pone entregado y no lo tienes?** El escaneo de entrega de FedEx nombra a quien firmó. Míralo en fedex.com y después habla con la tienda. Más en [paquete entregado pero no recibido](guide:delivered-not-received) y [paquete perdido](guide:lost-parcel).
 
 ## Seguimiento de FedEx con Peek
 
@@ -66,7 +66,7 @@ Si compraste en una tienda, es ella quien responde de que el paquete te llegue, 
 
 Para leer los datos, el servidor de Peek abre la página de seguimiento de fedex.com en un navegador. Cuando FedEx la rechaza, o pide verificar al destinatario, los servicios de seguimiento completan el historial.
 
-Ves el estado, cada escaneo con su lugar y la hora que da FedEx (en la zona horaria de tu dispositivo), el recorrido por esos lugares en un mapa, el día de entrega previsto, la hora de entrega y, mientras el paquete espera, el nombre y la dirección del centro de FedEx, si FedEx los da. Con el paquete abierto o el día de entrega con notificaciones activas, se consulta hasta una vez cada 10 minutos, o hasta una vez cada 5 minutos cuando está en reparto; si no, cada hora. Puedes recibir notificaciones de cada escaneo, de los pasos importantes o solo el día de entrega. Estas consultas más seguidas solo se hacen el día del reparto, desde las 6:00, hora local, y mientras responda el propio seguimiento de FedEx; solo a través de servicios de seguimiento, Peek consulta cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. No muestra tu nombre ni tu dirección, el remitente, la firma, el peso ni las medidas.
+Ves el estado, cada escaneo con su lugar y la hora que da FedEx (en la zona horaria de tu dispositivo), el recorrido por esos lugares en un mapa, el día de entrega previsto, la hora de entrega y, mientras el paquete espera, el nombre y la dirección del centro de FedEx, si FedEx los da. Con el paquete abierto o el día de entrega con notificaciones activas, se consulta hasta una vez cada 10 minutos, o hasta una vez cada 5 minutos cuando está en reparto; si no, cada hora. Puedes recibir notificaciones de cada escaneo, de los pasos importantes o solo el día de entrega. Estas consultas más seguidas solo se hacen el día del reparto, desde las 6:00, hora local, y mientras responda el propio seguimiento de FedEx; solo a través de servicios de seguimiento, Peek consulta cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. No muestra el remitente, la firma, el peso ni las medidas.
 
 ## Preguntas sobre el seguimiento de FedEx
 
@@ -84,7 +84,7 @@ Según la Agencia Tributaria, desde el 1 de julio de 2026 las compras online de 
 
 ### ¿Qué hago si mi paquete de FedEx llega tarde o aparece entregado y no lo tengo?
 
-Si compraste en una tienda, el vendedor responde del envío hasta que lo recibes y, salvo otro plazo pactado, debe entregar en 30 días según Your Europe. Si el estado pone `Delivered` y no lo tienes, comprueba en fedex.com quién firmó la entrega (Peek no guarda el nombre de la firma) y contacta después con la tienda.
+Si compraste en una tienda, el vendedor responde del envío hasta que lo recibes y, salvo otro plazo pactado, debe entregar en 30 días según Your Europe. Si el estado pone `Delivered` y no lo tienes, comprueba en fedex.com quién firmó la entrega y contacta después con la tienda.
 
 ### ¿Es de FedEx un SMS que pide pagar para desbloquear la entrega?
 

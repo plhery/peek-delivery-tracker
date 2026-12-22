@@ -3,7 +3,7 @@ title: Rastreamento Morning Global: código BR…MG, status e ajuda
 description: Rastreie encomendas Morning Global vindas de Hong Kong ou China: formato BR…MG, significado dos status, quem faz a entrega local e como contatar.
 slug: morning-global-tracking
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A Morning Global (MG), fundada em 1987, é a divisão internacional do Morning Express Group, um grupo de entregas de Hong Kong. Ela envia encomendas internacionais para lojas virtuais e marketplaces, mantém escritórios em Hong Kong e em várias cidades da China continental e geralmente repassa o pacote a um parceiro no seu país para a entrega final. Acompanhe o código fornecido pela loja na [página Trace & Track da Morning Global](https://www.morninglobal.com/trace-track/), em inglês, ou cole-o na caixa acima.
@@ -79,7 +79,7 @@ Os clientes da Morning Global são as lojas que contratam o frete. Para encomend
 
 **Endereço incorreto ou recusa.** Os termos da Morning Global consideram uma entrega não realizada por endereço incorreto/incompleto, ausência do destinatário ou recusa como pedido concluído perante a loja. Confira seu endereço com a loja. Se a encomenda retornar, veja [devolvida ao remetente](guide:returned-to-sender).
 
-**Marcada como entregue, mas não chegou.** Verifique onde pode ter sido deixada e pergunte aos vizinhos. O rastreador da Morning Global pode exibir quem assinou no campo `Signed By`, omitido pelo Peek. Depois avise a loja. Veja [entregue mas não recebida](guide:delivered-not-received).
+**Marcada como entregue, mas não chegou.** Verifique onde pode ter sido deixada e pergunte aos vizinhos. O rastreador da Morning Global pode exibir quem assinou no campo `Signed By`. Depois avise a loja. Veja [entregue mas não recebida](guide:delivered-not-received).
 
 ## Atendimento e contato da Morning Global
 
@@ -98,7 +98,7 @@ A Morning Global não informa horários de atendimento. O rastreador pede que vo
 
 O [Peek](/) não identifica Morning Global apenas pelo formato `BR…MG` ou `BS…MG`, mas basta colar o código assim mesmo: o Peek acompanha mais de 5.500 transportadoras. Ele consulta o número ("Consultando serviços de rastreamento…") e exibe "Morning Global está com esta encomenda." quando o próprio rastreador da Morning Global reconhece o código. Links de rastreamento de `www.morninglobal.com` com `tracking_number=` ou `ydh=` já classificam o envio como Morning Global imediatamente ("Transportadora detectada"). Se o Peek não localizar, toque em "Trocar" e escolha Morning Global em "Compatível com este código" ou "Todas as transportadoras", ou use "Trocar transportadora" em uma encomenda já salva.
 
-O Peek lê o próprio rastreador da Morning Global somente com o código, sem precisar de código postal. Exibe o status, cada movimentação com o local, o país de destino e o horário de entrega. Interpreta cada horário pelo deslocamento UTC indicado ao lado do país (ou, quando ausente, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do seu aparelho; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. Ele omite origem, `Estimated Delivery`, peso, volumes, `Reference` e `Signed By`, não exibindo data prevista de entrega.
+O Peek lê o próprio rastreador da Morning Global somente com o código, sem precisar de código postal. Exibe o status, cada movimentação com o local, o país de destino e o horário de entrega. Interpreta cada horário pelo deslocamento UTC indicado ao lado do país (ou, quando ausente, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do seu aparelho; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. Ele omite origem, `Estimated Delivery`, peso, volumes e `Reference`, não exibindo data prevista de entrega.
 
 Como a Morning Global não informa o nome do parceiro entregador, o Peek acompanha o envio pelo rastreador da Morning Global até o final, mesmo quando o código também passa no dígito verificador dos números postais — ele não transfere a consulta para os correios do seu país.
 

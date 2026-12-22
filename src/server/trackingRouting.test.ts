@@ -2382,6 +2382,31 @@ describe('persistent tracking routing', () => {
       // A code of Correos's own is a correction.
       expect((await check('A010000V', 'Admitido')).result).toMatchObject({ auto_changed_from: 'correos-express', auto_changed_to: 'correos-spain' });
     });
+    it('keeps a parcel under the post that issued its number while the EMS Cooperative answers for it', async () => {
+      const number = 'EA999999995BR';
+      const answer = (carrier: string): RoutedResult => ({ sourceCarrierId: carrier, swissPostReady: null,
+        handoffFallbackErrorType: null, result: history() });
+      const check = async (carrier: string, silent: string, routed: JsonObject = {}) => {
+        const { router, direct } = setup();
+        direct.mockImplementation(async (_lookup: JsonObject, asked: string) => {
+          if (asked === silent) throw new ChallengeError(silent, 'Tracking challenged');
+          return answer(asked);
+        });
+        return router.fetch(parcel({ carrier, tracking_number: number, carrier_data: {
+          routing: state({ configured_carrier: carrier, discovered_carrier: 'ems', ...routed }) } }), false);
+      };
+      const kept = await check('correios-br', 'correios-br');
+      expect(kept.sourceCarrierId).toBe('ems');
+      expect(kept.correction).toBeUndefined();
+      expect(kept.result).not.toHaveProperty('auto_changed_to');
+      expect(kept.result.routing).toMatchObject({ configured_carrier: 'correios-br' });
+      // The post is asked first at every check, and serves the parcel once it answers again.
+      expect(kept.result.routing).not.toHaveProperty('confirmed_carrier');
+      expect((await check('correios-br', '', { ...kept.result.routing as JsonObject, failures: {} })).sourceCarrierId).toBe('correios-br');
+      expect((await check('correios-br', 'correios-br', { ...kept.result.routing as JsonObject, failures: {} })).sourceCarrierId).toBe('ems');
+      // Another post than the one that issued the number is corrected as before.
+      expect((await check('la-poste', 'la-poste')).result).toMatchObject({ auto_changed_from: 'la-poste', auto_changed_to: 'correios-br' });
+    });
   });
   it('does not borrow verification inputs from another carrier', async () => {
     const { router, direct, universal } = setup();

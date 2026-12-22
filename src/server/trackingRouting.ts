@@ -1006,6 +1006,14 @@ export function filedCarrierCodes(declared: string, carrier: string, result: Car
   return codes.length > 0 && codes.every((code) => statusMapAnswer({ carrier: declared, providerCode: code, description: '-' }).kind === 'mapped');
 }
 /**
+ * Whether an answer of the EMS Cooperative's tracker, which shows the items of the posts that belong to it, is about an
+ * item of the post the parcel is filed under, which detection names for its number and which has an adapter of its own.
+ * The post tells more once it answers again (Correios its duties to pay), so the parcel stays with it.
+ */
+export function issuersItem(declared: string, carrier: string, number: string): boolean {
+  return carrier === 'ems' && directCarrier(declared) && detectionNames(number, declared);
+}
+/**
  * Whether detection names this carrier for the number, prefers it, or lists it
  * first among the carriers recognition asks for the lookup country. In each
  * case the parcel turning out to be that carrier's shows no gap in the
@@ -1545,7 +1553,13 @@ export class TrackingRouter {
       const filedScans = provider === state.discovered_carrier && !detectionNames(number, provider)
         && filedCarrierCodes(declared, provider, value.result);
       const swap = provider !== declared && provider !== servedBy && directCarrier(provider) && (value.sourceCarrierId === provider || answeredFirst)
-        && state.confirmed_number === number && !metadata.original_carrier && !earlierLeg(provider, value) && !filedScans;
+        && state.confirmed_number === number && !metadata.original_carrier && !earlierLeg(provider, value) && !filedScans
+        && !issuersItem(declared, provider, number);
+      // The post stays first: a confirmation would leave it unasked from the next check on.
+      if (!metadata.original_carrier && state.confirmed_carrier === provider && issuersItem(declared, provider, number)) {
+        delete state.confirmed_carrier; delete state.confirmed_number;
+        delete state.confirmed_tracking_url; delete state.confirmed_postcode;
+      }
       if (swap) {
         state.configured_carrier = provider;
         value.correction = { carrier: provider, trackingUrl: state.confirmed_tracking_url ?? null,

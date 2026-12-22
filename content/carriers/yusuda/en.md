@@ -3,7 +3,7 @@ title: Yusuda tracking: SYD numbers, transit times and handoff
 description: Track a Yusuda (YUSUDA Global Logistics) parcel from China: SYD...YQ numbers, US, Canada and Europe transit times, local handoffs, customs and support.
 slug: yusuda-tracking
 published: 2026-12-08
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 Yusuda — formally Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`, also branded YUSUDA Global Logistics and `裕速达`) — is a cross-border freight forwarder based in Guangzhou, China. It ships e-commerce parcels from South China to the United States, Canada, Europe and global postal destinations, handing them to a local carrier after import customs. Paste your `SYD` number or `XM` reference in the box above to track your parcel, or use the tracking box on Yusuda's home page (`www.ysdhy.cn`). No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -74,7 +74,7 @@ Start with the seller, who has a dedicated advisor at Yusuda. As read on Yusuda'
 - **Phone:** +86 199 1908 1024 (`19919081024`)
 - **Email:** `3971994207@qq.com`
 - **Hours:** Monday to Saturday, 09:00–18:00 (excluding statutory public holidays)
-- **Location:** Guangzhou, Guangdong Province (no street address published)
+- **Location:** Guangzhou, Guangdong Province (the page asks you to contact an advisor for the full office address)
 
 Skip the enquiry form on Yusuda's contact page: the page explicitly labels it a front-end demo (`当前为前端演示表单`) and tells visitors to call `19919081024` instead. Keep your `SYD…YQ` number ready.
 

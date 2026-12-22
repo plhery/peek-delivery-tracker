@@ -40,7 +40,7 @@ Note que `Създаване` (création par Bulgarian Posts de son dossier int�
 
 ## Retrait au bureau de poste, délais de garde et frais de magasinage
 
-Selon les [Conditions générales de Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (points 43, 45 et 46, accessibles depuis [General Terms](https://www.bgpost.bg/en/about_us/conditions)) :
+Selon les [Conditions générales de Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (points 43–46, accessibles depuis [General Terms](https://www.bgpost.bg/en/about_us/conditions)) :
 
 - **Envois recommandés et colis :** remis en main propre au destinataire ou à une personne mandatée contre signature et pièce d’identité avec photo. Les colis postaux (*пощенски колети*) se retirent normalement au bureau de poste destinataire après remise d’un avis écrit (*писмено служебно известие*), sauf si la livraison à domicile a été payée séparément.
 - **Délai de garde standard — 20 jours calendaires :** les envois recommandés après passage manqué comme les colis conservés au guichet restent en attente **20 jours calendaires** à compter de l’arrivée au bureau distributeur avant d’être retournés à l’expéditeur.
@@ -117,7 +117,7 @@ Selon le barème en vigueur depuis le 2 novembre 2026, les frais de représentat
 - [Bulgarian Posts : Home](https://www.bgpost.bg/en) – présentation de l’opérateur postal national
 - [Bulgarian Posts : Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – formats S10 et `PS` à 13 caractères, périmètre du suivi entrant/sortant
 - [Bulgarian Posts : Customs](https://www.bgpost.bg/en/customs) – droit de 3 €, taxe de traitement UE de 2 €, barème de représentation douanière du 2 novembre 2026 (2,70 € / 3,80 € / 12 € / 20 €), retrait exclusif en bureau de poste et garde de 45 jours calendaires
-- [Bulgarian Posts : Conditions générales (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – points 43, 45, 46 (pièce d’identité/signature, garde de 20 jours calendaires, second avis à 10 jours, frais de magasinage après 9 jours) et points 56–59 (réclamations)
+- [Bulgarian Posts : Conditions générales (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – points 43–46 (pièce d’identité/signature, garde de 20 jours calendaires, second avis à 10 jours, frais de magasinage après 9 jours) et points 56–59 (réclamations)
 - [Bulgarian Posts : General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – service postal universel et conditions EMS/Bulpost
 - [Bulgarian Posts : Claims and Inquiries](https://www.bgpost.bg/en/complaints) – règle de réclamation par l’expéditeur, délai de 6 mois, réponse sous 1/3 mois, portail RQMS et téléphones réclamations
 - [Bulgarian Posts : Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, siège à Sofia

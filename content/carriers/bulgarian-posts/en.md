@@ -3,7 +3,7 @@ title: Bulgarian Posts tracking: PS and BG codes, customs, claims
 description: Track Bulgarian Posts (Български пощи) by PS or BG S10 code: status meanings, 20-day/45-day post office holds, €2.70–€20 customs fees, claims and *7678.
 slug: bulgarian-posts-tracking
 published: 2026-11-23
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) is Bulgaria's national postal operator for domestic parcels (`PS` codes), international UPU S10 mail (`…BG`) and EMS / Bulpost deliveries. Track your item on [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package) or paste the 13-character barcode above — below you'll find English and Bulgarian status meanings (including `Второ посещение`), 20-day/45-day post office holding rules, EU customs fees and contacts (`*7678`).
@@ -40,7 +40,7 @@ Note that `Създаване` (Bulgarian Posts creating its domestic record rig
 
 ## Post-office pickup, holding periods and storage fees
 
-Under Bulgarian Posts' [General Terms and Conditions (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (points 43, 45 and 46, linked from [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+Under Bulgarian Posts' [General Terms and Conditions (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (points 43 to 46, linked from [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Registered items and parcels:** handed over personally to the recipient or an authorised person against signature and photo ID. Postal parcels (*пощенски колети*) are normally delivered at the receiving post office after Bulgarian Posts delivers a written notice (*писмено служебно известие*), unless home delivery was paid for separately.
 - **Standard holding time — 20 calendar days:** both registered items left after a missed visit and parcels held at the post office wait for **20 calendar days** from arrival at the delivery post office before returning to the sender.
@@ -121,7 +121,7 @@ Call \*7678 (within Bulgaria) or +359 2 962 50 50 (working days 08:00–17:30) o
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – national postal operator overview
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – 13-character S10 and `PS` number rules, inbound/outbound tracking scope
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – €3 duty until 1 July 2028, €2 Union Handling Fee, 2 Nov 2026 customs representation fee schedule (€2.70 / €3.80 / €12 / €20), post-office-only delivery, 45-calendar-day customs storage and customs service contacts
-- [Bulgarian Posts: General Terms (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – points 43, 45, 46 (ID/signature, 20-calendar-day hold, 10-day second notice, 9-day storage fee) and points 56–59 (claims)
+- [Bulgarian Posts: General Terms (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – points 43–46 (ID/signature, 20-calendar-day hold, 10-day second notice, 9-day storage fee) and points 56–59 (claims)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – universal postal service and EMS/Bulpost terms
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – sender claim rule, 6-month deadline, 1-month/3-month resolution, RQMS portal and claims phones
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – \*7678, +359 2 962 50 50, info@bgpost.bg, EMS \*6666 / 0700 19 666, Sofia headquarters

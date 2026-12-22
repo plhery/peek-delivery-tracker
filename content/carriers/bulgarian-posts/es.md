@@ -40,7 +40,7 @@ Ten en cuenta que `Създаване` (cuando Bulgarian Posts crea su registro 
 
 ## Recogida en oficina, plazos de custodia y almacenaje
 
-Según las [Condiciones Generales de Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (puntos 43, 45 y 46, enlazadas desde [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+Según las [Condiciones Generales de Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (puntos 43–46, enlazadas desde [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Envíos certificados y paquetes:** se entregan en mano al destinatario o a una persona autorizada contra firma y documento de identidad con foto. Los paquetes postales (*пощенски колети*) se entregan normalmente en la oficina de correos de destino tras dejar un aviso escrito (*писмено служебно известие*), salvo que se haya pagado aparte la entrega a domicilio.
 - **Plazo estándar de custodia — 20 días naturales:** tanto los envíos certificados tras un intento fallido como los paquetes en oficina permanecen **20 días naturales** desde su llegada a la oficina distribuidora antes de devolverse al remitente.
@@ -117,7 +117,7 @@ Con el tarifario en vigor desde el 2 de noviembre de 2026, la tarifa de represen
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – presentación del operador postal nacional
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – reglas de códigos S10 y `PS` de 13 caracteres, alcance del seguimiento entrante/saliente
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – arancel de 3 €, tasa UHF de 2 €, tabla de representación aduanera vigente desde el 2 nov 2026 (2,70 € / 3,80 € / 12 € / 20 €), recogida exclusiva en oficina y custodia aduanera de 45 días naturales
-- [Bulgarian Posts: Condiciones Generales (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – puntos 43, 45, 46 (DNI/firma, custodia 20 días naturales, segundo aviso a los 10 días, almacenaje tras 9 días) y puntos 56–59 (reclamaciones)
+- [Bulgarian Posts: Condiciones Generales (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – puntos 43–46 (DNI/firma, custodia 20 días naturales, segundo aviso a los 10 días, almacenaje tras 9 días) y puntos 56–59 (reclamaciones)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – servicio postal universal y condiciones EMS/Bulpost
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – regla de reclamación por el remitente, plazo de 6 meses, resolución en 1/3 meses, portal RQMS y teléfonos de reclamaciones
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, sede en Sofía

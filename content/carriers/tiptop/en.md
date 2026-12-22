@@ -3,7 +3,7 @@ title: TipTop tracking: YHC…CN numbers, service notice and help
 description: Track a TipTop (义乌壹皓国际物流) YHC…CN parcel from China: number format, tiptop56.com service suspension notice, universal tracking in Peek and contact info.
 slug: tiptop-tracking
 published: 2026-11-28
-updated: 2026-12-13
+updated: 2026-12-22
 ---
 
 Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 13 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
@@ -45,7 +45,7 @@ As read on 13 December 2026, every page of [tiptop56.com](https://www.tiptop56.c
 
 For context on existing `YHC…CN` parcels still in transit or historical orders, TipTop's product pages describe:
 
-- **Europe dedicated line (`product2`):** Air line from mainland China and Hong Kong covering over 30 European countries (including the UK, Germany, France, Italy, Spain, Poland, Portugal, Belgium, Netherlands, Austria, Czechia, Slovakia, Hungary, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria, Romania, Denmark, Sweden, Ireland, Greece, Switzerland, Norway, Estonia, Malta, Cyprus and Iceland), citing **5–10 days** on listed routes, DDP (duty-paid) clearance only, a **USD 165** declared-value cap, no B2B cargo, general and battery-containing goods accepted (no liquids, powders, counterfeits, pure batteries or power banks), and local last-mile delivery by domestic couriers.
+- **Europe dedicated line (`product2`):** Air line from mainland China and Hong Kong covering over 30 European countries (including the UK, Germany, France, Italy, Spain, Poland, Portugal, Belgium, Netherlands, Austria, Czechia, Slovakia, Hungary, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria, Romania, Denmark, Sweden, Ireland, Greece, Switzerland, Norway, Estonia, Malta, Cyprus and Iceland), citing **5–10 days** on nine of them (Portugal, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria and Romania), DDP (duty-paid) clearance only, a **USD 165** declared-value cap, no B2B cargo, general and battery-containing goods accepted (no liquids, powders, counterfeits, pure batteries or power banks), and local last-mile delivery by domestic couriers.
 - **UK light express line (`product3`):** UK-only air route via Hong Kong for lightweight packets up to **100 g** (max `35.3 × 25 × 2.5 cm`, min `16 × 11 cm`), citing **5–7 days** reference transit, a **USD 165** cap, last-mile tracking and no overseas return service.
 - **Who delivers locally & customs:** TipTop does not publish a fixed destination courier name on its site; local delivery is handled by domestic couriers in Europe, Mexico or North America. If customs charges or clearance delays occur, see [parcels held at customs](guide:customs).
 

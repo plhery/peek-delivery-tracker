@@ -48,7 +48,7 @@ En su página de servicios en `ysdhy.cn`, Yusuda publica medias orientativas des
 | Canal | Peso límite | Plazo orientativo | Detalles publicados |
 | --- | --- | --- | --- |
 | Línea Europa (`欧洲专线小包`) | 0,05–2 kg | 8–14 días laborables (Europa Occidental) | Más de 20 países de Europa (España, Francia, Alemania, Italia, Países Bajos, Reino Unido…); soporte IVA / IOSS; reparto local |
-| Línea EE. UU. (`美国专线小包`) | 0,05–2 kg | 7–12 días laborables | Vuelo directo desde Cantón a puertos de EE. UU.; reparto local |
+| Línea EE. UU. (`美国专线小包`) | 0,05–2 kg | 7–12 días laborables | Vuelo directo desde Cantón a EE. UU.; reparto local |
 | Línea Canadá (`加拿大专线小包`) | 0,05–2 kg | 9–15 días laborables | Declaración adaptada a la agencia fronteriza canadiense (CBSA); reparto local |
 | China Post EUB (`中邮EUB`) | Hasta 2 kg (lado ≤ 60 cm) | 10–20 días laborables | Paquete pequeño certificado económico (200+ destinos) |
 | China Post EMS (`中邮EMS`) | Hasta 30 kg | 5–10 días laborables (principales países desarrollados) | Despacho prioritario postal (200+ destinos) |
@@ -56,7 +56,7 @@ En su página de servicios en `ysdhy.cn`, Yusuda publica medias orientativas des
 
 ## Reparto en España y aduanas en la Unión Europea
 
-Tras pasar aduanas en destino, Yusuda indica el traspaso a una red local de reparto; en España puede tratarse de [Correos](carrier:correos-spain), [DHL](carrier:dhl) u otra mensajería. Cuando el registro de Yusuda muestra ese transportista y un código local que Peek reconoce, Peek lo indica y sigue el paquete allí. Los intentos de entrega, avisos y plazos de recogida dependen de ese operador final.
+Tras pasar aduanas en destino, Yusuda indica el traspaso a una red local de reparto; en España puede tratarse de [Correos](carrier:correos-spain), [DHL](carrier:dhl) u otra mensajería. Cuando el registro de Yusuda muestra ese transportista y un código local que Peek reconoce, Peek lo indica, y sigue el paquete allí cuando ese transportista lo ha escaneado, si Peek puede leer su seguimiento. Los intentos de entrega, avisos y plazos de recogida dependen de ese operador final.
 
 **Aduanas y tasas en España.** En compras online desde fuera de la UE se suman al IVA dos cargos europeos: un derecho de aduana temporal de 3 € por «artículo de las mercancías» en pedidos de hasta 150 € (en vigor desde el 1 de julio de 2026 y hasta el 1 de julio de 2028) y la tasa europea de tramitación de 2 € por artículo (desde el 1 de noviembre de 2026). Según *Your Europe*, un «artículo de las mercancías» agrupa productos con el mismo código de mercancía y el mismo país de origen (dos camisetas pagan 3 €, pero una camiseta y unos pantalones cuentan como dos artículos y suman 6 €), y el vendedor o el transportista recaudan el derecho de 3 €. Revisa tu factura para saber si la tienda incluyó IVA (IOSS) y tasas al pagar. Más en [paquetes retenidos en aduanas](guide:customs) y [envíos desde China](guide:tracking-from-china).
 
@@ -66,7 +66,7 @@ Tras pasar aduanas en destino, Yusuda indica el traspaso a una red local de repa
 
 **Pausa en mitad del viaje.** Varios días sin novedades son frecuentes durante el vuelo, la aduana o el traspaso al repartidor español. Ver [por qué deja de actualizarse el seguimiento](guide:tracking-not-updating).
 
-**Retraso, pérdida, daños o entregado sin recibirlo.** Yusuda trabaja para comercios, así que escribe primero al vendedor o plataforma. Según *Your Europe*, en la UE el vendedor debe entregar en 30 días (salvo pacto distinto), responde de los daños hasta que recibes el pedido y los bienes tienen una garantía mínima gratuita de dos años. Si figura entregado sin tenerlo, mira buzón, conserjería y vecinos y reclama al vendedor. Más en [entregado pero no recibido](guide:delivered-not-received), [paquete dañado](guide:damaged-parcel), [paquete perdido](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
+**Retraso, pérdida, daños o entregado sin recibirlo.** Yusuda trabaja para comercios, así que escribe primero al vendedor o plataforma. Según *Your Europe*, en la UE el vendedor debe entregar en 30 días (salvo pacto distinto), responde de los daños hasta que recibes el pedido y los bienes tienen una garantía mínima gratuita de dos años (tres en España). Si figura entregado sin tenerlo, mira buzón, conserjería y vecinos y reclama al vendedor. Más en [entregado pero no recibido](guide:delivered-not-received), [paquete dañado](guide:damaged-parcel), [paquete perdido](guide:lost-parcel) y [devuelto al remitente](guide:returned-to-sender).
 
 ## Contacto de Yusuda
 
@@ -89,7 +89,7 @@ Peek muestra la etapa, los escaneos con su lugar en tu zona horaria (convertidos
 
 ### ¿Es Yusuda un transportista real?
 
-Sí. Yusuda es el nombre comercial de Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), registrada con el código ICP `粤ICP备2026171493号`. Su página «Quiénes somos» en `ysdhy.cn` indica su fundación en 2016 con canales de China Post, la línea a EE. UU. en 2019, las de Europa y Canadá en 2022 y el seguimiento online en 2024.
+Yusuda es el nombre comercial de Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), cuya web muestra el número ICP `粤ICP备2026171493号`. Su página «Quiénes somos» en `ysdhy.cn` indica su fundación en 2016 con canales de China Post, la línea a EE. UU. en 2019, las de Europa y Canadá en 2022 y el seguimiento online en 2024.
 
 ### ¿Están garantizados los plazos que indica Yusuda?
 

@@ -40,7 +40,7 @@ Repara que `Създаване` (criação do registo nacional pela Bulgarian Po
 
 ## Levantamento nos correios, prazos de guarda e armazenagem
 
-De acordo com as [Condições Gerais da Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (pontos 43, 45 e 46, a partir de [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+De acordo com as [Condições Gerais da Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (pontos 43–46, a partir de [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Envios registados e encomendas:** entregues pessoalmente ao destinatário ou a pessoa autorizada mediante assinatura e documento de identificação com fotografia. As encomendas postais (*пощенски колети*) são normalmente levantadas no posto de correios de destino após aviso escrito (*писмено служебно известие*), salvo pagamento separado de entrega ao domicílio.
 - **Prazo padrão de guarda — 20 dias de calendário:** tanto os envios registados após tentativa falhada como as encomendas guardadas no posto aguardam **20 dias de calendário** desde a chegada ao posto distribuidor antes de regressarem ao remetente.
@@ -117,7 +117,7 @@ Segundo o tarifário em vigor desde 2 de novembro de 2026, a taxa de representa�
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – resumo do operador postal nacional
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – regras dos números S10 e `PS` de 13 caracteres, âmbito do rastreio entrada/saída
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – direito de 3 €, taxa UHF de 2 €, tabela de representação aduaneira de 2 nov 2026 (2,70 € / 3,80 € / 12 € / 20 €), levantamento exclusivo no posto e guarda aduaneira de 45 dias de calendário
-- [Bulgarian Posts: Condições Gerais (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – pontos 43, 45, 46 (identificação/assinatura, guarda de 20 dias de calendário, segundo aviso aos 10 dias, armazenagem após 9 dias) e pontos 56–59 (reclamações)
+- [Bulgarian Posts: Condições Gerais (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – pontos 43–46 (identificação/assinatura, guarda de 20 dias de calendário, segundo aviso aos 10 dias, armazenagem após 9 dias) e pontos 56–59 (reclamações)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – serviço postal universal e termos EMS/Bulpost
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – regra de reclamação do remetente, prazo de 6 meses, resposta em 1/3 meses, portal RQMS e linhas de reclamações
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, sede em Sófia

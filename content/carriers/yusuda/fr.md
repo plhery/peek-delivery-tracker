@@ -56,7 +56,7 @@ Sur sa page services sur `ysdhy.cn`, Yusuda indique des moyennes indicatives de 
 
 ## Livraison en France, en Belgique ou en Suisse et frais de douane
 
-Après le dédouanement, Yusuda indique remettre le colis à un réseau de livraison local dans le pays de destination — en France, il peut s'agir par exemple de [La Poste / Colissimo](carrier:la-poste), [Chronopost](carrier:chronopost) ou [Colis Privé](carrier:colis-prive), en Belgique de [bpost](carrier:bpost) ou en Suisse de [Swiss Post](carrier:swiss-post). Dès que le suivi Yusuda affiche ce partenaire et son numéro local, Peek le montre et suit le colis chez lui si Peek le prend en charge. Avis de passage, nouvelles présentations et délais de retrait dépendent alors de ce transporteur local.
+Après le dédouanement, Yusuda indique remettre le colis à un réseau de livraison local dans le pays de destination — en France, il peut s'agir par exemple de [La Poste / Colissimo](carrier:la-poste), [Chronopost](carrier:chronopost) ou [Colis Privé](carrier:colis-prive), en Belgique de [bpost](carrier:bpost) ou en Suisse de [La Poste suisse](carrier:swiss-post). Dès que le suivi Yusuda affiche ce partenaire et son numéro local, Peek le montre ; il suit le colis chez lui une fois que ce transporteur l'a scanné, si Peek peut lire son suivi. Avis de passage, nouvelles présentations et délais de retrait dépendent alors de ce transporteur local.
 
 **Douane et TVA.** Pour les achats en ligne hors UE livrés en France ou en Belgique, s'ajoutent à la TVA un droit de douane temporaire de 3 € par « article de marchandise » jusqu'à 150 € (du 1er juillet 2026 au 1er juillet 2028) et la redevance européenne de 2 € par article (depuis le 1er novembre 2026). Selon *Your Europe*, un « article de marchandise » regroupe les produits de même code et pays d'origine (deux t-shirts = 3 €, un t-shirt et un pantalon = 6 €), et le vendeur ou transporteur perçoit le droit de 3 €. Vérifie sur ta facture si TVA (IOSS) et droits étaient inclus. En Suisse (hors UE), les règles suisses s'appliquent. Voir [colis bloqué à la douane](guide:customs) et [suivre un colis venant de Chine](guide:tracking-from-china).
 
@@ -89,7 +89,7 @@ Peek affiche le statut, les scans avec leurs lieux en heure locale (convertis de
 
 ### Yusuda est-elle une société fiable ?
 
-Yusuda est le nom commercial de Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), enregistrée sous le numéro ICP `粤ICP备2026171493号`. Sa page de présentation sur `ysdhy.cn` indique une fondation en 2016 avec les canaux China Post, l'ouverture de sa ligne États-Unis en 2019, l'ajout des lignes Europe et Canada en 2022 et le lancement du suivi en ligne en 2024.
+Yusuda est le nom commercial de Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), dont le site affiche le numéro ICP `粤ICP备2026171493号`. Sa page de présentation sur `ysdhy.cn` indique une fondation en 2016 avec les canaux China Post, l'ouverture de sa ligne États-Unis en 2019, l'ajout des lignes Europe et Canada en 2022 et le lancement du suivi en ligne en 2024.
 
 ### Les délais annoncés par Yusuda sont-ils garantis ?
 

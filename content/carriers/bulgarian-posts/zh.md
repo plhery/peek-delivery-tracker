@@ -40,7 +40,7 @@ updated: 2026-11-26
 
 ## 邮局取件、保管期限与仓储费
 
-根据保加利亚邮政[通用条款与条件（ОУ 2023）](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf)第 43、45、46 条（入口见[通用条款](https://www.bgpost.bg/en/about_us/conditions)）：
+根据保加利亚邮政[通用条款与条件（ОУ 2023）](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf)第 43–46 条（入口见[通用条款](https://www.bgpost.bg/en/about_us/conditions)）：
 
 - **挂号邮件与包裹：** 由收件人本人或受托人凭带照片身份证件签收领取。除非另行支付送货上门费用，否则邮政包裹（*пощенски колети*）通常在保加利亚邮政投递书面通知单（*писмено служебно известие*）后，于投递邮局窗口领取。
 - **标准保管期——20 个自然日：** 无论是派送未成功后留存的挂号邮件，还是存放在邮局的包裹，自抵达投递邮局起均保管 **20 个自然日**，逾期退回寄件人。
@@ -117,7 +117,7 @@ Peek 可以按“每次扫描”、“重要环节”或“仅派送当天”通
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – 国家邮政运营商概况
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – 13 位 S10 与 `PS` 单号规则、出入境邮件的查询范围
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – €3 关税、€2 欧盟处理费、2026 年 11 月 2 日起的清关代理费（€2.70 / €3.80 / €12 / €20）、仅限邮局领取及 45 个自然日的清关保管期
-- [Bulgarian Posts: General Terms (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – 第 43、45、46 条（证件与签收、20 个自然日保管、10 天第二次通知、9 天后仓储费）及第 56–59 条（理赔）
+- [Bulgarian Posts: General Terms (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – 第 43–46 条（证件与签收、20 个自然日保管、10 天第二次通知、9 天后仓储费）及第 56–59 条（理赔）
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – 普遍邮政服务及 EMS/Bulpost 条款
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – 由寄件人理赔的规则、6 个月时限、1 个月/3 个月答复、RQMS 门户与理赔电话
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`、`+359 2 962 50 50`、`info@bgpost.bg`、EMS `*6666` / `0700 19 666`、索非亚总部

@@ -40,7 +40,7 @@ Zwróć uwagę, że `Създаване` (założenie krajowego rekordu przez Bu
 
 ## Odbiór w placówce, czas przechowywania i opłaty składowe
 
-Według [Ogólnych Warunków Świadczenia Usług Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (punkty 43, 45 i 46, dostępne przez [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+Według [Ogólnych Warunków Świadczenia Usług Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (punkty 43–46, dostępne przez [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Przesyłki polecone i paczki:** wydawane osobiście adresatowi lub osobie upoważnionej za podpisem i dokumentem tożsamości ze zdjęciem. Paczki pocztowe (*пощенски колети*) odbiera się zwykle w placówce doręczającej po dostarczeniu pisemnego awiza (*писмено служебно известие*), chyba że osobno opłacono doręczenie pod adres.
 - **Standardowy czas przechowywania — 20 dni kalendarzowych:** zarówno przesyłki polecone po nieudanej próbie, jak i paczki w placówce czekają **20 dni kalendarzowych** od przybycia do placówki doręczającej, zanim wrócą do nadawcy.
@@ -117,7 +117,7 @@ Według cennika obowiązującego od 2 listopada 2026 r. opłata za reprezentacj�
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – przegląd działalności narodowego operatora pocztowego
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – zasady 13-znakowych numerów S10 i `PS`, zakres śledzenia przychodzącego/wychodzącego
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – cło 3 €, opłata UHF 2 €, cennik reprezentacji celnej od 2 listopada 2026 r. (2,70 € / 3,80 € / 12 € / 20 €), odbiór wyłącznie w placówce i 45 dni kalendarzowych przechowywania
-- [Bulgarian Posts: Ogólne Warunki (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – punkty 43, 45, 46 (dowód/podpis, 20 dni kalendarzowych przechowywania, drugie awizo po 10 dniach, składowe po 9 dniach) oraz punkty 56–59 (reklamacje)
+- [Bulgarian Posts: Ogólne Warunki (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – punkty 43–46 (dowód/podpis, 20 dni kalendarzowych przechowywania, drugie awizo po 10 dniach, składowe po 9 dniach) oraz punkty 56–59 (reklamacje)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – usługi powszechne oraz warunki EMS/Bulpost
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – zasada reklamacji przez nadawcę, termin 6 miesięcy, odpowiedź w 1/3 miesiące, portal RQMS i infolinie reklamacyjne
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, siedziba w Sofii

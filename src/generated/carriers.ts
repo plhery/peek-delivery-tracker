@@ -5418,6 +5418,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "PostLogistics (Swiss Post Cargo) Sendungsverfolgung & Hilfe",
       "name": "PostLogistics",
       "color": "#ffcc00"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-sendungsverfolgung",
+      "title": "Yusuda Sendungsverfolgung: SYD…YQ-Nummern & Zustellung",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "fr": [
@@ -7916,6 +7924,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Suivi Qilin International (QLGJ)\u00a0: numéros QL…YQ et statuts",
       "name": "Qilin International",
       "color": "#1F6BD6"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "suivi-yusuda",
+      "title": "Suivi Yusuda\u00a0: numéros SYD…YQ, délais et livraison",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "it": [
@@ -12912,6 +12928,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimiento MailAmericas: códigos ML/MMXQP, aduana y ayuda",
       "name": "MailAmericas",
       "color": "#76bd1d"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "seguimiento-yusuda",
+      "title": "Seguimiento Yusuda: números SYD…YQ, plazos y entrega",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "pt": [
@@ -20310,6 +20334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Śledzenie Shipter: koreańskie numery H3 i statusy",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "quick-fort",
+      "catalog": "quick-fort",
+      "slug": "quick-fort-sledzenie",
+      "title": "Quick Fort śledzenie przesyłki do UK: numer QFT i pomoc",
+      "name": "Quick Fort",
+      "color": "#0a275f"
     }
   ],
   "ru": [
@@ -21080,6 +21112,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание J&T Express Mexico: коды JMX и телефон",
       "name": "J&T Express Mexico",
       "color": "#e60012"
+    },
+    {
+      "id": "bulgarian-posts",
+      "catalog": "bulgarian-posts",
+      "slug": "bulgarian-posts-otslezhivanie",
+      "title": "Болгарская почта (Български пощи): отслеживание и таможня",
+      "name": "Bulgarian Posts",
+      "color": "#ffd100"
     },
     {
       "id": "cj-packet",
@@ -25198,6 +25238,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JETSPEED-pakket volgen: JSD-nummers, statussen, hulp",
       "name": "JETSPEED",
       "color": "#044c94"
+    },
+    {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "tiptop-pakket-volgen",
+      "title": "TipTop pakket volgen: YHC…CN-nummer, melding en hulp",
+      "name": "TipTop",
+      "color": "#e6212a"
     },
     {
       "id": "yypost",

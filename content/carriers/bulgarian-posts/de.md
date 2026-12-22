@@ -40,7 +40,7 @@ Beachte, dass `Създаване` (die interne Erfassung bei Bulgarian Posts di
 
 ## Abholung in der Postfiliale, Lagerfristen und Lagergebühren
 
-Gemäß den [Allgemeinen Geschäftsbedingungen von Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (Punkte 43, 45 und 46, verlinkt über [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+Gemäß den [Allgemeinen Geschäftsbedingungen von Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (Punkte 43–46, verlinkt über [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Einschreiben und Pakete:** Übergabe persönlich an den Empfänger oder eine bevollmächtigte Person gegen Unterschrift und Lichtbildausweis. Postpakete (*пощенски колети*) werden nach Zustellung einer schriftlichen Benachrichtigung (*писмено служебно известие*) regulär in der Ziel-Postfiliale ausgehändigt, sofern keine Hauszustellung separat bezahlt wurde.
 - **Standard-Lagerfrist – 20 Kalendertage:** sowohl Einschreiben nach erfolglosem Zustellversuch als auch in der Filiale gelagerte Pakete liegen **20 Kalendertage** ab Ankunft in der Ziel-Postfiliale bereit, bevor sie an den Absender zurückgehen.
@@ -117,7 +117,7 @@ Nach dem Tarif gültig ab 2. November 2026 beträgt die Vertretungsgebühr von B
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – Überblick über den nationalen Postbetreiber
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – 13-stellige S10- und `PS`-Nummernregeln, Umfang des Ein- und Ausgangs-Trackings
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – 3-€-Zoll, 2-€-EU-Bearbeitungsgebühr, Zollvertretungstarif ab 2. Nov. 2026 (2,70 € / 3,80 € / 12 € / 20 €), reine Filialabholung und 45 Kalendertage Lagerfrist
-- [Bulgarian Posts: Allgemeine Geschäftsbedingungen (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – Punkte 43, 45, 46 (Ausweis/Unterschrift, 20 Kalendertage Lagerfrist, zweite Benachrichtigung nach 10 Tagen, Lagergebühr nach 9 Tagen) und Punkte 56–59 (Reklamationen)
+- [Bulgarian Posts: Allgemeine Geschäftsbedingungen (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – Punkte 43–46 (Ausweis/Unterschrift, 20 Kalendertage Lagerfrist, zweite Benachrichtigung nach 10 Tagen, Lagergebühr nach 9 Tagen) und Punkte 56–59 (Reklamationen)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – Universaldienst und EMS-/Bulpost-Bedingungen
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – Absender-Reklamationsregel, 6-Monats-Frist, 1-/3-Monats-Bearbeitung, RQMS-Portal und Reklamationsnummern
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, Zentrale in Sofia

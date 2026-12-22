@@ -43,7 +43,7 @@ Op [tiptop56.com](https://www.tiptop56.com/) (inclusief de product- en contactpa
 
 Voor nog lopende of oudere `YHC…CN`-zendingen beschrijft de [Europese productpagina](https://www.tiptop56.com/product/product2/) een luchtvrachtlijn vanuit China en Hongkong naar ruim 30 Europese landen — waaronder **Nederland** (`荷兰`) en **België** (`比利时`) — met in de kopkenmerken *Europa in 7 dagen* (`欧洲7日达`) en **5 tot 10 dagen** op genoemde routes (zoals Portugal, Finland, Kroatië en Roemenië). De pagina vermeldt uitsluitend **DDP** (belasting vooraf geregeld door de verzender), een maximum van **165 USD** en acceptatie van algemene goederen en producten met batterij.
 
-**Wie bezorgt in Nederland.** Op de Europese productpagina vermeldt TipTop lokale bezorging (`本土快递派送`) in het land van bestemming; in Nederland gebeurt de eindbezorging via een binnenlandse bezorgdienst zoals [PostNL](carrier:postnl) of [DHL eCommerce](carrier:dhl-ecommerce-nl). Vraag de verkoper naar de Nederlandse bezorger en het lokale trackingnummer.
+**Wie bezorgt in Nederland.** Op de Europese productpagina vermeldt TipTop lokale bezorging (`本土快递派送`) in het land van bestemming, zonder een bezorger te noemen. Vraag de verkoper wie in Nederland bezorgt, bijvoorbeeld [PostNL](carrier:postnl) of [DHL eCommerce](carrier:dhl-ecommerce-nl), en wat het lokale trackingnummer is.
 
 **Douane en btw.** Voor online aankopen van buiten de EU geldt naast de btw een tijdelijk EU-douanerecht van **€ 3 per artikel** voor bestellingen tot € 150 (sinds 1 juli 2026 en tot 1 juli 2028) en sinds 1 november 2026 een EU-afhandelingsvergoeding van **€ 2 per artikel**. Volgens *Your Europe* int de verkoper of vervoerder het recht van € 3. Meer in [parcels held at customs](guide:customs) (in het Engels).
 

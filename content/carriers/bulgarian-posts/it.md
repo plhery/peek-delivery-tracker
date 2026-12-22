@@ -40,7 +40,7 @@ Nota che `Създаване` (la creazione della registrazione nazionale da par
 
 ## Ritiro in ufficio postale, giacenza e spese di custodia
 
-Secondo le [Condizioni Generali di Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (punti 43, 45 e 46, collegate da [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
+Secondo le [Condizioni Generali di Bulgarian Posts (ОУ 2023)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) (punti 43–46, collegate da [General Terms](https://www.bgpost.bg/en/about_us/conditions)):
 
 - **Raccomandate e pacchi:** consegnati personalmente al destinatario o a persona delegata dietro firma e documento con foto. I pacchi postali (*пощенски колети*) vengono normalmente ritirati all’ufficio postale di destinazione dopo la consegna di un avviso scritto (*писмено служебно известие*), salvo pagamento separato della consegna a domicilio.
 - **Giacenza standard — 20 giorni solari:** sia le raccomandate dopo un tentativo fallito sia i pacchi in ufficio attendono **20 giorni solari** dall’arrivo all’ufficio di consegna prima di tornare al mittente.
@@ -117,7 +117,7 @@ Con il tariffario in vigore dal 2 novembre 2026, la tariffa di rappresentanza di
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – panoramica sull’operatore postale nazionale
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – regole sui codici S10 e `PS` da 13 caratteri, ambito tracciamento in entrata/uscita
 - [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – dazio da 3 €, commissione UHF da 2 €, tariffario rappresentanza doganale dal 2 nov 2026 (2,70 € / 3,80 € / 12 € / 20 €), ritiro esclusivo in ufficio e giacenza doganale di 45 giorni solari
-- [Bulgarian Posts: Condizioni Generali (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – punti 43, 45, 46 (documento/firma, giacenza 20 giorni solari, secondo avviso a 10 giorni, custodia dopo 9 giorni) e punti 56–59 (reclami)
+- [Bulgarian Posts: Condizioni Generali (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – punti 43–46 (documento/firma, giacenza 20 giorni solari, secondo avviso a 10 giorni, custodia dopo 9 giorni) e punti 56–59 (reclami)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – servizio postale universale e condizioni EMS/Bulpost
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – regola reclamo del mittente, termine 6 mesi, risposta in 1/3 mesi, portale RQMS e numeri reclami
 - [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, sede a Sofia

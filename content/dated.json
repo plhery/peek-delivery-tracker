@@ -580,5 +580,11 @@
     "line": "tot 1 juli 2028",
     "until": "2028-07-01",
     "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/takesend/fr.md",
+    "line": "jusqu'au 1er juillet 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
   }
 ]

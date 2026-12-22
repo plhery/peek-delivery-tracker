@@ -102,7 +102,7 @@ describe('the shop reader on Amazon', () => {
             order: '402-0000000-0000001', shipment: 'SynthShip01', item: 'synthitem01', index: '0',
             track: 'https://www.amazon.fr/progress-tracker/package/ref=ppx_yo2ov_dt_b_track_package?_encoding=UTF8'
               + '&itemId=synthitem01&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip01',
-            items: ['Bouilloire électrique 1,7 L'], status: 'Livré le 9 décembre',
+            items: ['Bouilloire électrique 1,7 L'], status: 'Livré le 9 décembre', stage: 'delivered',
           },
           {
             order: '402-0000000-0000001', shipment: 'SynthShip02', item: 'synthitem02', index: '0',
@@ -180,7 +180,7 @@ describe('the shop reader on Amazon', () => {
         packages: [{
           order: '402-0000000-0000005', shipment: 'SynthShip09', item: 'synthline05', index: '0',
           track: 'https://www.amazon.fr/-/en/progress-tracker/package?orderId=402-0000000-0000005&shipmentId=SynthShip09&packageIndex=0',
-          items: ['Electric kettle, 1.7 L'], status: 'Delivered 9 December',
+          items: ['Electric kettle, 1.7 L'], status: 'Delivered 9 December', stage: 'delivered',
         }],
       },
     ]);

@@ -83,6 +83,8 @@ struct ShopReaderPackage: Codable, Equatable {
     /// A Track page's stage (`delivered`).
     var stage: String?
 
+    var trackingStage: TrackingStage? { stage.flatMap(TrackingStage.init(rawValue:)) }
+
     /// What tells it from the order's other packages, from read to read.
     var key: String { [order ?? "", shipment ?? item ?? "", index ?? ""].joined(separator: "/") }
 
@@ -217,8 +219,20 @@ struct ShopPickSections: Equatable {
 }
 
 enum ShopReading {
-    /// The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon").
+    /// The most Track pages one read opens (`trackPages`, `trackPlan`), one after another.
     static let mostTrackPages = 10
+    /// How many of them stay for the packages still to come that aren't in Peek, however many open parcels are.
+    static let mostNewPages = 3
+    /// How long the Track page of a parcel Peek's server follows by its share link isn't opened again while the server
+    /// says nothing new of it (`pageDue`).
+    static let pageAgain: TimeInterval = 3 * 60 * 60
+    /// How long reads may stop at the orders page that joins the last read's list (`older`): the next one after that
+    /// reads all the pages again.
+    static let wholeListAge: TimeInterval = 24 * 60 * 60
+    /// How soon Amazon's Track page is read while it still loads its pictures (`readyScript`), and how long after it has
+    /// loaded one the reader doesn't understand is given up.
+    static let trackPagePace: Duration = .seconds(2)
+    static let trackPageSettles: Duration = .seconds(5)
     /// The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten).
     static let mostOrdersPages = 3
     /// The most share links one read asks the shop for, and how long each is waited for: past the reader's own wait.
@@ -251,6 +265,11 @@ enum ShopReading {
         let name = (try? JSONEncoder().encode(site)).flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
         return "(function(){try{return JSON.stringify((\(source))(document,location.href,\(rules),\(name),Date.now()));}"
             + "catch(e){return null;}})()"
+    }
+
+    /// `script` on a page that may still be loading: null until the whole page the shop sent is in, pictures or not.
+    static func readyScript(source: String, rules: String, site: String) -> String {
+        "(function(){return document.readyState==='loading'?null:\(script(source: source, rules: rules, site: site));})()"
     }
 
     /// The script that masks a shop's page to send it (the reader with `{sample: true}`), then watches it: from then on,
@@ -415,12 +434,182 @@ enum ShopReading {
 
     /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first, and
     /// none whose number the orders page names, nor one added as a parcel Peek follows without the phone (`settled`).
+    /// Amazon's reads open those `trackPlan` says.
     static func trackPages(_ orders: [ShopReaderOrder], settled: Set<String> = []) -> [ShopReaderPackage] {
         var seen: Set<String> = []
         let boxes = orders.flatMap { $0.packages ?? [] }.filter {
             $0.track != nil && $0.number == nil && !settled.contains($0.key) && seen.insert($0.key).inserted
         }
         return Array(boxes.prefix(mostTrackPages))
+    }
+
+    /// The Track pages a read of Amazon opens for `orders`, what the orders pages list, against the site's last read on
+    /// this device (`last`), and what it takes from that read instead (`ShopTrackPlan`). `added` are the site's lines in
+    /// Peek, by key, `shared` the keys of those followed by a share link and still to come (`pageReads`), `phone` the
+    /// parcels only the phone follows, `parcels` those in Peek, and `waiting` the orders kept without a number.
+    ///
+    /// - A package the last read saw delivered isn't opened again, nor one in Peek that is delivered there or that Peek
+    ///   follows without the phone.
+    /// - An open parcel in Peek goes first, the one read longest ago before the others, by the link kept of its page
+    ///   where the orders pages no longer list it; `pageDue` says when it is opened again. Until then the server is sent
+    ///   again what the page said, which one just added, or a send that failed, still owes it.
+    /// - Then the packages not in Peek, newest first, those the orders page says were delivered last: `mostNewPages`
+    ///   pages stay for those still to come. One the last read listed without trying its page isn't opened once
+    ///   delivered, unless an order in Peek waits for its number.
+    /// - One whose page told nothing waits `pageAgain` while the orders page says the same, and isn't opened again once
+    ///   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read,
+    ///   after the others; one delivered, `pageAgain` later.
+    static func trackPlan(_ orders: [ShopReaderOrder], last: ShopReadKept? = nil, added: [String: ShopImport] = [:],
+                          shared: Set<String> = [], phone: Set<UUID> = [], parcels: [Parcel] = [],
+                          waiting kept: [ParcelOrder] = [], now: Date = Date()) -> ShopTrackPlan {
+        let inPeek = Dictionary(parcels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let before = Dictionary((last?.orders ?? []).flatMap { $0.packages ?? [] }.map { ($0.key, $0) },
+                                uniquingKeysWith: { first, _ in first })
+        let keptIDs = Set(kept.map(\.id))
+        let keptNumbers = Set(kept.compactMap { $0.shopOrder.map(Self.number) })
+        var plan = ShopTrackPlan()
+        var turns: [(box: ShopReaderPackage, at: Date)] = []
+        var new: [ShopReaderPackage] = []
+        var delivered: [ShopReaderPackage] = []
+
+        /// Whether the line `key` is a parcel in Peek still to come whose page tells Peek something.
+        func open(_ key: String) -> Bool {
+            guard let id = added[key]?.parcel else { return false }
+            return shared.contains(key) || (phone.contains(id) && !ended.contains(inPeek[id]?.currentStage))
+        }
+        /// Whether an order Peek keeps without a number waits for this package's.
+        func numbers(_ box: ShopReaderPackage) -> Bool {
+            [box.key, orderKey(box.order)].contains { added[$0]?.order.map(keptIDs.contains) == true }
+                || box.order.map { keptNumbers.contains(Self.number($0)) } == true
+        }
+        /// The last read saw the package delivered: its reading stands.
+        func done(_ box: ShopReaderPackage) -> Bool {
+            guard let reading = last?.readings[box.key], ended.contains(reading.trackingStage) else { return false }
+            plan.known[box.key] = reading
+            return true
+        }
+        /// The package's page told nothing or didn't load, and it isn't its turn yet.
+        func waits(_ box: ShopReaderPackage) -> Bool {
+            guard let seen = last?.pages?[box.key], let at = seen.at else { return false }
+            let recent = now >= at && now.timeIntervalSince(at) < pageAgain
+            let over = box.trackingStage == .delivered && !numbers(box)
+            if seen.failed { return over && recent }
+            return seen.missed == (box.status ?? "") && (over || recent)
+        }
+        func turn(_ box: ShopReaderPackage) {
+            let seen = last?.pages?[box.key]
+            if done(box) {
+                plan.skipped += 1
+            } else if pageDue(box, seen, parcel: added[box.key]?.parcel.flatMap { inPeek[$0] },
+                              shared: shared.contains(box.key), now: now) {
+                turns.append((box, seen?.at ?? .distantPast))
+            } else {
+                plan.skipped += 1
+                let reading = last?.readings[box.key]
+                if shared.contains(box.key) && seen?.missed == nil {
+                    plan.known[box.key] = reading
+                } else {
+                    plan.earlier[box.key] = reading
+                }
+            }
+        }
+
+        var listed: Set<String> = []
+        for box in orders.flatMap({ $0.packages ?? [] })
+        where box.track != nil && box.number == nil && listed.insert(box.key).inserted {
+            if open(box.key) {
+                turn(box)
+            } else if let id = added[box.key]?.parcel {
+                // The phone followed it to its end.
+                guard phone.contains(id) else { continue }
+                plan.skipped += 1
+                plan.earlier[box.key] = last?.readings[box.key]
+            } else if done(box) || waits(box) {
+                plan.skipped += 1
+            } else if box.trackingStage != .delivered || numbers(box) {
+                new.append(box)
+            } else if before[box.key] != nil && last?.pages?[box.key]?.at == nil && last?.readings[box.key] == nil {
+                plan.skipped += 1
+            } else {
+                delivered.append(box)
+            }
+        }
+        for key in added.keys.sorted() where !listed.contains(key) && open(key) {
+            let parts = key.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+            guard parts.count == 3, let track = last?.pages?[key]?.track ?? before[key]?.track else { continue }
+            let box = ShopReaderPackage(order: parts[0], shipment: parts[1], index: parts[2], track: track)
+            plan.unlisted.append(box)
+            turn(box)
+        }
+
+        let first = turns.enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element.box)
+        let others = new + delivered
+        let mine = first.prefix(mostTrackPages - min(new.count, mostNewPages))
+        plan.open = Array(mine + others.prefix(mostTrackPages - mine.count))
+        for box in first.dropFirst(mine.count) { plan.earlier[box.key] = last?.readings[box.key] }
+        return plan
+    }
+
+    /// Whether a read opens the Track page of an open parcel in Peek (`box`; `parcel`), last opened as `seen` says: at
+    /// each read where only the phone follows it. Where Peek's server does, by its share link (`shared`), it checks the
+    /// link all day and sees each stage, the expected day and the carrier there; only the page has Amazon's own updates,
+    /// with their times and places, and the parcel's number. So the page is opened where it never was, once the server
+    /// or the orders page says a stage the page didn't have yet, `pageAgain` after it was last opened, and at each read
+    /// while an outside carrier's number is missing (`Parcel.waitsForShopNumber`). One that told nothing waits
+    /// `pageAgain` too, unless the orders page says something else since; one that didn't load doesn't.
+    static func pageDue(_ box: ShopReaderPackage, _ seen: ShopPageSeen?, parcel: Parcel?, shared: Bool, now: Date) -> Bool {
+        guard let seen, let at = seen.at, now >= at, now.timeIntervalSince(at) < pageAgain else { return true }
+        if let missed = seen.missed { return missed != (box.status ?? "") }
+        if seen.failed || !shared || parcel?.waitsForShopNumber == true { return true }
+        return [parcel?.currentStage, box.trackingStage].contains { stage in
+            stage.map { !(seen.stages ?? []).contains($0.rawValue) } ?? false
+        }
+    }
+
+    /// The Track pages of the packages of a read, as the next read goes by them (`ShopReadKept.pages`): what `last` kept
+    /// of those still listed (`orders`) or open in Peek (`plan`), and of the pages it `opened`, by key, what they said,
+    /// nil where the reader didn't understand one; `failed` are those that didn't load.
+    static func pages(_ orders: [ShopReaderOrder], plan: ShopTrackPlan, opened: [String: ShopReaderParcel?],
+                      failed: Set<String> = [], last: ShopReadKept?, added: [String: ShopImport], parcels: [Parcel], now: Date) -> [String: ShopPageSeen] {
+        var pages: [String: ShopPageSeen] = [:]
+        for box in orders.flatMap({ $0.packages ?? [] }) + plan.unlisted {
+            var seen = last?.pages?[box.key] ?? ShopPageSeen()
+            seen.track = box.track ?? seen.track
+            if let said = opened[box.key] {
+                let parcel = added[box.key]?.parcel.flatMap { id in parcels.first { $0.id == id } }
+                seen.at = now
+                seen.stages = [said?.trackingStage, parcel?.currentStage, box.trackingStage].compactMap { $0?.rawValue }
+                seen.missed = said == nil ? box.status ?? "" : nil
+            } else if failed.contains(box.key) {
+                seen.at = now
+                seen.stages = nil
+                seen.missed = nil
+            }
+            if seen.at != nil || added[box.key]?.parcel != nil { pages[box.key] = seen }
+        }
+        return pages
+    }
+
+    /// The orders of the site's last read (`last`) past those the orders pages read so far list (`orders`), where the
+    /// next pages have nothing new to tell of them: the pages join the last read's list, and each order past them is
+    /// done, its packages delivered or in Peek, whose own pages are opened without the list. Nil where the next page is
+    /// to be read: no such last read, one that read all the pages `wholeListAge` ago or more, or an order past them
+    /// that waits, not shipped yet or not in Peek.
+    static func older(_ orders: [ShopReaderOrder], last: ShopReadKept?, added: [String: ShopImport], now: Date) -> [ShopReaderOrder]? {
+        guard let last, let wholeAt = last.wholeAt, now >= wholeAt, now.timeIntervalSince(wholeAt) < wholeListAge else { return nil }
+        let listed = Set(orders.compactMap(\.order))
+        let past = last.orders.filter { $0.order.map { !listed.contains($0) } ?? true }
+        guard past.count < last.orders.count else { return nil }
+        let done = past.allSatisfy { order in
+            let packages = order.packages ?? []
+            if packages.isEmpty { return order.nothing == true }
+            return packages.allSatisfy { box in
+                added[box.key]?.parcel != nil || box.trackingStage == .delivered
+                    || last.pages?[box.key]?.missed == (box.status ?? "")
+                    || (last.readings[box.key].map { ended.contains($0.trackingStage) } ?? false)
+            }
+        }
+        return done ? past : nil
     }
 
     /// The pick list of `orders`, with the Track pages read (`readings`, by `ShopReaderPackage.key`): a package's number
@@ -749,6 +938,41 @@ struct ShopReadKept: Codable, Equatable {
     var orders: [ShopReaderOrder]
     var readings: [String: ShopReaderParcel]
     var shares: [String: String] = [:]
+    /// The Track pages of the packages opened or in Peek, by key: those the orders pages list, and those of the open
+    /// parcels in Peek they no longer do. Amazon's reads keep them.
+    var pages: [String: ShopPageSeen]? = nil
+    /// When a read of Amazon last read all the orders pages it reads (`ShopReading.older`); nil where one of them failed.
+    var wholeAt: Date? = nil
+}
+
+/// A package's Track page, as the reads of its site saw it (`ShopReading.trackPlan`).
+struct ShopPageSeen: Codable, Equatable {
+    /// Its address, which opens it once the orders pages no longer list the package.
+    var track: String? = nil
+    /// When a read last opened it.
+    var at: Date? = nil
+    /// The stages it, the parcel in Peek and the orders page had then: nil where it didn't load.
+    var stages: [String]? = nil
+    /// What the orders page said of the package as the page told nothing of it: nil where it did tell.
+    var missed: String? = nil
+
+    /// It didn't load when a read last opened it.
+    var failed: Bool { at != nil && stages == nil && missed == nil }
+}
+
+/// The Track pages a read of Amazon opens (`ShopReading.trackPlan`).
+struct ShopTrackPlan: Equatable {
+    /// The packages whose page is opened, in turn.
+    var open: [ShopReaderPackage] = []
+    /// What the last read's pages said of the packages that have arrived, and of the open parcels the server follows whose
+    /// page stays closed, by key: it is this read's too.
+    var known: [String: ShopReaderParcel] = [:]
+    /// What the last read's pages said of the other parcels in Peek whose page stays closed, by key: for the list only.
+    var earlier: [String: ShopReaderParcel] = [:]
+    /// The open parcels in Peek the orders pages no longer list.
+    var unlisted: [ShopReaderPackage] = []
+    /// How many packages' pages stay closed for what is known of them.
+    var skipped = 0
 }
 
 /// What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes.
@@ -918,5 +1142,12 @@ extension Parcel {
     var takesShopNumber: Bool {
         guard readsShopPage else { return false }
         return (carrierData?.deliveryTrackingNumber ?? "").isEmpty && carrierData?.originalCarrier == nil
+    }
+
+    /// Whether this parcel, added from a shop by its share link, waits for an outside carrier's number: the link's page
+    /// names the carrier that has it but never its number, which only its Track page shows (`takesShopNumber`).
+    var waitsForShopNumber: Bool {
+        guard takesShopNumber, let carrier = carrierData?.deliveryCarrier else { return false }
+        return !carrier.rawValue.hasPrefix("amazon")
     }
 }

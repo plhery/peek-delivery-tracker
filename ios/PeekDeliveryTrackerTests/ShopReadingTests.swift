@@ -126,6 +126,189 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(pages.map(\.shipment), (1...10).map { "S\($0)" })
     }
 
+    /// A package of a made-up order `n`, the newest first.
+    private func box(_ n: Int, delivered: Bool = false, status: String? = nil) -> ShopReaderPackage {
+        let order = String(format: "402-0000000-%07d", n)
+        return ShopReaderPackage(order: order, shipment: "S\(n)", index: "0",
+                                 track: "https://www.amazon.fr/progress-tracker/package?orderId=\(order)&shipmentId=S\(n)&packageIndex=0",
+                                 status: status ?? (delivered ? "Livré le 9 décembre" : "Arrive jeudi"), stage: delivered ? "delivered" : nil)
+    }
+
+    private func listing(_ boxes: [ShopReaderPackage]) -> [ShopReaderOrder] {
+        boxes.map { ShopReaderOrder(order: $0.order, packages: [$0]) }
+    }
+
+    private func parcel(_ stage: TrackingStage, deliveryCarrier: CarrierID? = nil) -> Parcel {
+        let id = UUID()
+        var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN\(id.uuidString.prefix(8))", label: "Lampe", carrier: .amazonOrder,
+                            createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.shop = ParcelShop(site: "amazon.fr")
+        parcel.carrierData = CarrierData(deliveryCarrier: deliveryCarrier)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: stage, description: "", occurredAt: "2026-12-14T10:00:00Z")]
+        return parcel
+    }
+
+    /// Amazon's first read: every package it lists is new, those the orders page says were delivered come last.
+    func testAFirstReadOfAmazonOpensThePackagesStillToComeFirst() {
+        let boxes = (1...14).map { box($0, delivered: $0 % 2 == 0) }
+        let plan = ShopReading.trackPlan(listing(boxes + [boxes[0]]))
+        XCTAssertEqual(plan.open.map(\.shipment), ["S1", "S3", "S5", "S7", "S9", "S11", "S13", "S2", "S4", "S6"])
+        XCTAssertEqual(plan.skipped, 0)
+        XCTAssertTrue(plan.known.isEmpty && plan.unlisted.isEmpty)
+    }
+
+    /// A later one opens no page of a package the last read saw delivered, nor of one it listed and never opened that is
+    /// delivered now, unless an order in Peek waits for its number; a page that told nothing waits, or for a delivered
+    /// package stays closed, until the orders page says something else.
+    func testALaterReadOfAmazonLeavesTheDeliveredPackagesClosed() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let (read, unread, quiet, stuck, new, awaited) = (box(1, delivered: true), box(2, delivered: true), box(3), box(4, delivered: true),
+                                                          box(5), box(6, delivered: true))
+        let said = ShopReaderParcel(order: read.order, shipment: "S1", index: "0", stage: "delivered", number: "TBA312345678901")
+        let last = ShopReadKept(readAt: now, orders: listing([read, unread, quiet, stuck, awaited]), readings: [read.key: said], pages: [
+            read.key: ShopPageSeen(at: now), quiet.key: ShopPageSeen(at: now, missed: "Arrive jeudi"),
+            stuck.key: ShopPageSeen(at: now, missed: "Livré le 9 décembre"),
+        ])
+        let waiting = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z", shopOrder: awaited.order)
+        let all = listing([read, unread, quiet, stuck, new, awaited])
+        let plan = ShopReading.trackPlan(all, last: last, waiting: [waiting], now: now.addingTimeInterval(600))
+        XCTAssertEqual(plan.open.map(\.shipment), ["S5", "S6"])
+        XCTAssertEqual(plan.known, [read.key: said])
+        XCTAssertEqual(plan.skipped, 4)
+        // The order is kept from its own line: the same.
+        let line = [ShopReading.orderKey(awaited.order): ShopImport(order: waiting.id)]
+        var numberless = waiting
+        numberless.shopOrder = nil
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, added: line, waiting: [numberless], now: now.addingTimeInterval(600))
+            .open.map(\.shipment), ["S5", "S6"])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, added: line, now: now.addingTimeInterval(600)).open.map(\.shipment), ["S5"])
+        // Three hours later the page that told nothing is tried again; a new status line does it at once.
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, now: now.addingTimeInterval(ShopReading.pageAgain)).open.map(\.shipment),
+                       ["S3", "S5"])
+        XCTAssertEqual(ShopReading.trackPlan(listing([box(3, status: "Arrive demain")]), last: last, now: now.addingTimeInterval(600))
+            .open.map(\.shipment), ["S3"])
+    }
+
+    /// An open parcel the server follows by its share link: its page is opened where it never was, once the server or
+    /// the orders page has a stage the page didn't, three hours after the last time, and at each read while the outside
+    /// carrier's number is missing. One only the phone follows, at each read.
+    func testAnOpenParcelsTrackPageIsOpenedForWhatTheServerCantSee() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let seen = ShopPageSeen(at: now.addingTimeInterval(-600), stages: ["in_transit"])
+        func due(_ seen: ShopPageSeen?, _ parcel: Parcel?, box: ShopReaderPackage? = nil, shared: Bool = true, at: Date? = nil) -> Bool {
+            ShopReading.pageDue(box ?? self.box(1), seen, parcel: parcel, shared: shared, now: at ?? now)
+        }
+        XCTAssertFalse(due(seen, parcel(.inTransit)))
+        XCTAssertFalse(due(seen, parcel(.inTransit, deliveryCarrier: .amazonLogistics)))
+        XCTAssertTrue(due(nil, parcel(.inTransit)))
+        XCTAssertTrue(due(ShopPageSeen(track: "https://www.amazon.fr/"), parcel(.inTransit)))
+        XCTAssertTrue(due(seen, parcel(.outForDelivery)))
+        XCTAssertTrue(due(seen, parcel(.inTransit), box: box(1, delivered: true)))
+        XCTAssertFalse(due(seen, parcel(.inTransit), at: now.addingTimeInterval(ShopReading.pageAgain - 601)))
+        XCTAssertTrue(due(seen, parcel(.inTransit), at: now.addingTimeInterval(ShopReading.pageAgain - 600)))
+        XCTAssertTrue(due(seen, parcel(.inTransit), at: now.addingTimeInterval(-3600)), "The clock was set back")
+        XCTAssertTrue(due(seen, parcel(.inTransit, deliveryCarrier: .laPoste)))
+        XCTAssertTrue(due(seen, parcel(.inTransit), shared: false))
+        // A page that told nothing waits, whoever follows the parcel.
+        let quiet = ShopPageSeen(at: now.addingTimeInterval(-600), stages: ["in_transit"], missed: "Arrive jeudi")
+        XCTAssertFalse(due(quiet, parcel(.inTransit, deliveryCarrier: .laPoste)))
+        XCTAssertFalse(due(quiet, parcel(.inTransit), shared: false))
+        XCTAssertTrue(due(quiet, parcel(.inTransit), box: box(1, status: "Arrive demain")))
+    }
+
+    /// A page that didn't load is tried again at the next read, an open parcel's after the others; that of a delivered
+    /// package three hours later. So is one that told nothing of a delivered package whose number an order waits for.
+    func testAPageThatDidntLoadIsTriedAgain() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let soon = now.addingTimeInterval(600), later = now.addingTimeInterval(ShopReading.pageAgain)
+        let (first, second, over, new, stuck) = (box(1), box(2), box(3, delivered: true), box(4), box(5, delivered: true))
+        let all = listing([first, second, over, new, stuck])
+        let parcels = [parcel(.inTransit), parcel(.inTransit)]
+        let added = [first.key: ShopImport(parcel: parcels[0].id), second.key: ShopImport(parcel: parcels[1].id)]
+        func plan(_ last: ShopReadKept?, waiting: [ParcelOrder] = [], at: Date) -> ShopTrackPlan {
+            ShopReading.trackPlan(all, last: last, added: added, shared: [first.key, second.key], parcels: parcels, waiting: waiting, now: at)
+        }
+        let opened = plan(nil, at: now)
+        XCTAssertEqual(opened.open.map(\.shipment), ["S1", "S2", "S4", "S3", "S5"])
+        var pages = ShopReading.pages(all, plan: opened, opened: [second.key: ShopReaderParcel(stage: "in_transit"), stuck.key: nil],
+                                      failed: [first.key, over.key, new.key], last: nil, added: added, parcels: parcels, now: now)
+        XCTAssertEqual(pages[first.key], ShopPageSeen(track: first.track, at: now))
+        XCTAssertEqual(Set(pages.filter(\.value.failed).keys), [first.key, over.key, new.key])
+        XCTAssertEqual(plan(ShopReadKept(readAt: now, orders: all, readings: [:], pages: pages), at: soon).open.map(\.shipment), ["S1", "S4"])
+        // The other open parcel's turn has come: it goes before the one that didn't load.
+        pages[second.key]?.at = now.addingTimeInterval(-ShopReading.pageAgain)
+        let last = ShopReadKept(readAt: now, orders: all, readings: [:], pages: pages)
+        XCTAssertEqual(plan(last, at: soon).open.map(\.shipment), ["S2", "S1", "S4"])
+        XCTAssertEqual(plan(last, at: later).open.map(\.shipment), ["S2", "S1", "S4", "S3"])
+        let waiting = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z", shopOrder: stuck.order)
+        XCTAssertEqual(plan(last, waiting: [waiting], at: soon).open.map(\.shipment), ["S2", "S1", "S4"])
+        XCTAssertEqual(plan(last, waiting: [waiting], at: later).open.map(\.shipment), ["S2", "S1", "S4", "S5", "S3"])
+    }
+
+    /// The open parcels in Peek take the slots first, the one read longest ago before the others, those the orders pages
+    /// no longer list by the link kept of their page; three slots stay for the packages not in Peek that wait. A parcel
+    /// the server follows by its number, and one that has arrived, take none.
+    func testTheOpenParcelsInPeekTakeTheSlotsFirst() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let mine = (1...9).map { box($0) }
+        let old = [box(21), box(22)]
+        let new = (10...14).map { box($0) }
+        let (numbered, arrived) = (box(15), box(16, delivered: true))
+        var parcels = (mine + old).map { _ in parcel(.inTransit) }
+        var added = Dictionary(uniqueKeysWithValues: zip(mine + old, parcels).map { ($0.key, ShopImport(parcel: $1.id)) })
+        let phone = parcel(.delivered)
+        parcels.append(phone)
+        added[numbered.key] = ShopImport(parcel: UUID())
+        added[arrived.key] = ShopImport(parcel: phone.id)
+        let shared = Set((mine + old).map(\.key))
+        // S21 was listed at the last read; S22's link was kept at an earlier one; S9 was read longest ago.
+        var pages = Dictionary(uniqueKeysWithValues: mine.enumerated().map { index, box in
+            (box.key, ShopPageSeen(track: box.track, at: now.addingTimeInterval(-86_400 - Double(index) * 60), stages: ["in_transit"]))
+        })
+        pages[old[1].key] = ShopPageSeen(track: old[1].track, at: now.addingTimeInterval(-90_000))
+        let last = ShopReadKept(readAt: now, orders: listing([old[0]]), readings: [:], pages: pages)
+        let listed = listing(new + mine + [numbered, arrived])
+        let plan = ShopReading.trackPlan(listed, last: last, added: added, shared: shared, phone: [phone.id], parcels: parcels, now: now)
+        XCTAssertEqual(plan.open.map(\.shipment), ["S21", "S22", "S9", "S8", "S7", "S6", "S5", "S10", "S11", "S12"])
+        XCTAssertEqual(plan.unlisted.map(\.shipment), ["S21", "S22"])
+        XCTAssertEqual(plan.unlisted.map(\.key), old.map(\.key))
+        XCTAssertEqual(plan.unlisted.map(\.track), old.map(\.track))
+        XCTAssertEqual(plan.skipped, 1)
+        // Without new packages, the open parcels take every slot.
+        XCTAssertEqual(ShopReading.trackPlan(listing(mine), last: last, added: added, shared: shared, parcels: parcels, now: now)
+            .open.count, ShopReading.mostTrackPages)
+        // What is kept for the next read: the links of the open parcels, listed or not.
+        let kept = ShopReading.pages(listed, plan: plan, opened: [old[0].key: ShopReaderParcel(stage: "out_for_delivery"), new[0].key: nil],
+                                     last: last, added: added, parcels: parcels, now: now)
+        XCTAssertEqual(kept[old[0].key], ShopPageSeen(track: old[0].track, at: now, stages: ["out_for_delivery", "in_transit"]))
+        XCTAssertEqual(kept[old[1].key], pages[old[1].key])
+        XCTAssertEqual(kept[new[0].key], ShopPageSeen(track: new[0].track, at: now, stages: [], missed: "Arrive jeudi"))
+        XCTAssertNil(kept[new[1].key])
+    }
+
+    /// The next orders page stays closed where the pages read join the last read's list and nothing past them waits: for
+    /// a day after a read of all of them.
+    func testALaterReadStopsAtTheOrdersPageThatJoinsTheLastList() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        let boxes = (1...4).map { box($0, delivered: $0 > 2) }
+        let ebook = ShopReaderOrder(order: "D01-0000000-0000003", packages: [], nothing: true)
+        var last = ShopReadKept(readAt: now, orders: listing(boxes) + [ebook], readings: [:], wholeAt: now.addingTimeInterval(-3600))
+        let page = listing([box(9), boxes[0], boxes[1]])
+        XCTAssertEqual(ShopReading.older(page, last: last, added: [:], now: now), Array(last.orders.suffix(3)))
+        XCTAssertNil(ShopReading.older(page, last: nil, added: [:], now: now))
+        XCTAssertNil(ShopReading.older(listing([box(9)]), last: last, added: [:], now: now), "It doesn't join the last list")
+        XCTAssertNil(ShopReading.older(page, last: last, added: [:], now: now.addingTimeInterval(ShopReading.wholeListAge)))
+        // An order past the page that waits: a package on its way not in Peek, or one not shipped yet.
+        let first = listing([box(9), boxes[0]])
+        XCTAssertNil(ShopReading.older(first, last: last, added: [:], now: now))
+        XCTAssertEqual(ShopReading.older(first, last: last, added: [boxes[1].key: ShopImport(parcel: UUID())], now: now)?.count, 4)
+        XCTAssertNil(ShopReading.older(first, last: last, added: [boxes[1].key: ShopImport(order: UUID())], now: now))
+        last.orders.append(ShopReaderOrder(order: "402-0000000-0000099", packages: [], nothing: false))
+        XCTAssertNil(ShopReading.older(page, last: last, added: [:], now: now))
+        last.wholeAt = nil
+        XCTAssertNil(ShopReading.older(page, last: last, added: [:], now: now))
+    }
+
     // MARK: - The pick list
 
     func testThePickListGroupsOrdersByWhetherSomethingIsStillToCome() throws {
@@ -732,6 +915,10 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertNil(imports.kept(two, site: "amazon.fr"))
 
         // A guest's join the account's, the account's own kept where both have one.
+        // One an earlier version kept, without the pages, is read too.
+        let earlier = Data(#"{"readAt":0,"orders":[],"readings":{},"shares":{}}"#.utf8)
+        XCTAssertEqual(try JSONDecoder().decode(ShopReadKept.self, from: earlier),
+                       ShopReadKept(readAt: Date(timeIntervalSinceReferenceDate: 0), orders: [], readings: [:]))
         let mine = ShopReadKept(readAt: Date(timeIntervalSince1970: 1_797_100_000), orders: [], readings: [:])
         imports.keep(two, site: "amazon.fr", mine)
         imports.keep(one, site: "amazon.it", found)

@@ -991,6 +991,24 @@ Key server modules:
     in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
     the read's sheet), each read by the reader once it has loaded (30 seconds each). A
     sign-in or check page stops it and opens the sign-in frame on it.
+  - A read of Amazon goes by the site's last read, which the device keeps (`ShopReadKept`), so
+    a later one opens only what may have news (`ShopReading.trackPlan`, `trackPlan` on
+    Android). The next orders page stays closed once the pages read join the last list and
+    every order past them is delivered or in Peek; all of them are read again once a day. The
+    ten Track pages go to the open parcels in Peek first, the one read longest ago before the
+    others, by the link kept of their page where the orders pages no longer list them, then to
+    the packages not in Peek, for which three stay, those delivered last. A package whose
+    delivery the last read kept isn't opened again. The page of a parcel only the phone follows
+    is opened at each read. That of a parcel the server follows by its share link is opened when
+    the server or the orders page says a stage the page didn't have, 3 hours after the last
+    time, and at each read while an outside carrier's number is missing: the server checks the
+    link itself, and only the page has Amazon's own updates, with their times and places, and
+    the number. A page that told nothing waits 3 hours, unless the orders page says something
+    else since; one that didn't load is tried again at the next read, after the others. A page
+    still loading its pictures is read as soon as it has the number and the updates, 2 seconds
+    after it was asked for at the earliest, and one the reader doesn't understand is given up 5
+    seconds after it has loaded. How long a read of any shop took, and the pages it opened and
+    left closed, are counted (`shop-import-read-time`, by site).
   - Where the rules' `read.track.share` says how, a read asks the shop for the share link of a
     package still to come, shipped or not, that only the phone could follow (the shop's own
     delivery, or one whose Track page names no number yet), as the page's Share button does: one request from the Track
@@ -1078,7 +1096,8 @@ Key server modules:
     (`amazon-order`, `temu-order`), and otherwise by the phone, the only one that can read Amazon's own
     deliveries. Amazon's shared page names the outside carrier that takes a package once it
     ships (`delivery_carrier`) but never that carrier's number. While such a parcel is still
-    to come, each read opens its Track page again and sends what it said (counted,
+    to come, each read sends what its Track page said, opened again where it may have news
+    (above; at each read for a shop other than Amazon), else as it was last read (counted,
     `shop-import-share-read`, by site), and until the server lists a delivery number for it,
     the number it shows (`number`, kept in `packages.shop_number`; counted
     `shop-import-share-numbered` instead). The server checks the parcel at once for a number

@@ -53,6 +53,8 @@ final class ShopReadTests: XCTestCase {
         var image: CGImage?
         /// How many times the page was masked.
         var samples = 0
+        /// Pages that never finish loading their pictures, by a part of their address.
+        var unfinished: [String] = []
         private var current: URL?
 
         init(_ answers: @escaping (URL) -> String?) { self.answers = answers }
@@ -60,7 +62,7 @@ final class ShopReadTests: XCTestCase {
         func load(_ url: URL) {
             loads.append(url)
             current = url
-            guard answers(url) != nil else { return }
+            guard answers(url) != nil, !unfinished.contains(where: { url.absoluteString.contains($0) }) else { return }
             Task { @MainActor [weak self, errors] in
                 self?.owner?.at(url, error: errors.contains(url))
                 self?.owner?.finished(url)
@@ -113,11 +115,11 @@ final class ShopReadTests: XCTestCase {
     private static let noMore = #"{"schema":1,"page":"orders","understood":true,"orders":[]}"#
 
     private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), served: String = ShopReadTests.served,
-                      imports: ShopImports? = nil) -> ShopRead {
+                      imports: ShopImports? = nil, now: @escaping () -> Date = Date.init) -> ShopRead {
         let rules = Self.rules(served)
         let site = rules.sites.first { $0.site == "amazon.fr" }!
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: "(function () { return {}; })",
-                            imports: imports, pageTimeout: timeout)
+                            imports: imports, pageTimeout: timeout, now: now)
         (page as? AnswerPage)?.owner = read
         read.page = page
         return read
@@ -160,6 +162,8 @@ final class ShopReadTests: XCTestCase {
         var describeFailure: Error?
         /// The sites of the lines a read added by itself.
         var automatic: [String] = []
+        /// How long each read took and what it opened, by site.
+        var readTimes: [String] = []
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
@@ -200,6 +204,7 @@ final class ShopReadTests: XCTestCase {
                     descriptions.append((parcel, change))
                 },
                 described: { [self] site in describedSites.append(site) },
+                readTime: { [self] site, said in readTimes.append("\(site) \(said)") },
                 automatic: { [self] site in automatic.append(site) }
             )
         }
@@ -721,6 +726,263 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.readings.first?.1.updates?.map(\.text), ["Colis expédié"])
         XCTAssertEqual(added.shareRead, ["amazon.fr"])
         XCTAssertEqual(added.shareNumbered, [])
+    }
+
+    // MARK: - What a later read of Amazon opens
+
+    /// An Amazon account made up: orders of one package each, the newest first, ten to an orders page, three pages at
+    /// most, and what Peek and this device hold of them between reads.
+    private final class Account {
+        struct Order {
+            var n: Int
+            var stage: TrackingStage
+            var parcel: UUID?
+        }
+
+        var orders: [Order]
+        /// What the server has each parcel at, by order, where it isn't the Track page's.
+        var served: [Int: TrackingStage] = [:]
+        /// The orders whose Track pages answer with an error, and with the sign-in page.
+        var broken: Set<Int> = []
+        var signedOut: Set<Int> = []
+        var now = Date(timeIntervalSince1970: 1_797_325_200)
+        let imports: ShopImports
+        let account: UUID
+
+        /// The orders `open` are on their way, in Peek by their share links; the rest were delivered, not in Peek.
+        init(orders count: Int, open: Set<Int>, imports: ShopImports, account: UUID) {
+            self.imports = imports
+            self.account = account
+            orders = (1...count).map { Order(n: $0, stage: open.contains($0) ? .inTransit : .delivered, parcel: open.contains($0) ? UUID() : nil) }
+            for order in orders { if let id = order.parcel { imports.parcel(account, site: "amazon.fr", key: key(order.n), id: id) } }
+        }
+
+        func key(_ n: Int) -> String { "\(number(n))/S\(n)/0" }
+
+        private func number(_ n: Int) -> String { String(format: "402-0000000-%07d", n) }
+
+        func track(_ n: Int) -> String {
+            "https://www.amazon.fr/progress-tracker/package?orderId=\(number(n))&shipmentId=S\(n)&packageIndex=0"
+        }
+
+        func answer(_ url: URL) -> String? {
+            let query = Dictionary((URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { ($0.name, $0.value ?? "") },
+                                   uniquingKeysWith: { first, _ in first })
+            guard url.path == "/your-orders/orders" else {
+                guard let order = orders.first(where: { "S\($0.n)" == query["shipmentId"] }) else { return nil }
+                if signedOut.contains(order.n) { return #"{"schema":1,"page":"signIn","understood":true}"# }
+                return #"""
+                    {"schema":1,"page":"track","understood":true,"parcel":{"order":"\#(number(order.n))","shipment":"S\#(order.n)","index":"0",
+                      "stage":"\#(order.stage.rawValue)","text":"Suivi","number":"TBA\#(String(format: "%012d", order.n))","carrier":"Amazon",
+                      "updates":[{"at":"2026-12-13T08:15:00+01:00","text":"Colis en transit","place":"Exempleville"}]}}
+                    """#
+            }
+            let start = Int(query["startIndex"] ?? "") ?? 0
+            let listed = orders.dropFirst(start).prefix(10).map { order in
+                let delivered = order.stage == .delivered
+                return #"""
+                    {"order":"\#(number(order.n))","items":["Article \#(order.n)"],"nothing":false,"packages":[
+                      {"order":"\#(number(order.n))","shipment":"S\#(order.n)","index":"0","items":["Article \#(order.n)"],
+                       "track":"\#(track(order.n))",
+                       "status":"\#(delivered ? "Livré le 9 décembre" : "Arrive jeudi")"\#(delivered ? #","stage":"delivered""# : "")}]}
+                    """#
+            }
+            let next = start + 10 < orders.count
+                ? #""https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=\#(start + 10)""# : "null"
+            return #"{"schema":1,"page":"orders","understood":true,"orders":[\#(listed.joined(separator: ","))],"next":\#(next)}"#
+        }
+
+        var holding: ShopRead.Holding {
+            let parcels = orders.compactMap { order -> Parcel? in
+                guard let id = order.parcel else { return nil }
+                var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN\(order.n)", label: "Article \(order.n)", carrier: .amazonOrder,
+                                    createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+                parcel.shop = ParcelShop(site: "amazon.fr")
+                parcel.carrierData = CarrierData(deliveryCarrier: .amazonLogistics,
+                                                 deliveryTrackingNumber: "TBA\(String(format: "%012d", order.n))")
+                parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: served[order.n] ?? order.stage, description: "",
+                                                       occurredAt: "2026-12-14T10:00:00Z")]
+                return parcel
+            }
+            let added = imports.of(account, site: "amazon.fr")
+            return ShopRead.Holding(added: added, numberWaits: ShopReading.numberWaits(added, parcels: parcels),
+                                    pageReads: ShopReading.pageReads(added, parcels: parcels), parcels: parcels)
+        }
+
+        /// The packages whose Track pages each read opened before reads went by the last one's (`ShopReading.trackPages`).
+        var opensBefore: [Int] {
+            let holding = holding
+            let listed = orders.prefix(10 * ShopReading.mostOrdersPages).map { order in
+                ShopReaderOrder(order: number(order.n), packages: [
+                    ShopReaderPackage(order: number(order.n), shipment: "S\(order.n)", index: "0", track: "https://www.amazon.fr/"),
+                ])
+            }
+            return ShopReading.trackPages(listed, settled: ShopReading.settled(holding.added, followed: [])
+                .subtracting(holding.pageReads.keys)).compactMap { $0.shipment.flatMap { Int($0.dropFirst()) } }
+        }
+    }
+
+    /// A read of `shop`: the orders pages it loaded, the packages whose Track pages it opened, in turn, the parcels the
+    /// server heard of, by order, and what the counter was told.
+    private func later(_ shop: Account) async -> (lists: Int, tracks: [Int], sent: [Int], counted: String) {
+        let page = AnswerPage(shop.answer)
+        page.errors = Set(shop.broken.compactMap { URL(string: shop.track($0)) })
+        let added = Added()
+        let read = read(page, imports: shop.imports, now: { shop.now })
+        _ = await read.run(shop.holding, with: added.adder)
+        let tracks = page.loads.compactMap { url in
+            URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "shipmentId" }?.value.flatMap { Int($0.dropFirst()) }
+        }
+        let sent = added.readings.compactMap { reading in shop.orders.first { $0.parcel == reading.0 }?.n }
+        return (page.loads.count - tracks.count, tracks, sent, added.readTimes.joined(separator: ", "))
+    }
+
+    /// A typical account, 30 orders of which 3 open in Peek by their share links. A later read opens the first orders page
+    /// alone; a Track page once the server has a new stage, or three hours after it was last opened; one delivered since
+    /// is opened a last time, for its delivery, and never again.
+    func testALaterReadOfATypicalAccountOpensOnlyWhatHasNews() async {
+        let shop = Account(orders: 30, open: [1, 2, 12], imports: ShopImports(defaults: defaults()), account: account)
+        XCTAssertEqual(shop.opensBefore, Array(1...10))
+        let first = await later(shop)
+        XCTAssertEqual(first.lists, 3)
+        XCTAssertEqual(first.tracks, [1, 2, 12, 3, 4, 5, 6, 7, 8, 9])
+        XCTAssertEqual(first.sent, [1, 2, 12])
+        XCTAssertEqual(first.counted, "amazon.fr first 0 3 10 0")
+
+        // Ten minutes later, nothing new: the first orders page alone. The server is sent what the pages said again.
+        shop.now += 600
+        let quiet = await later(shop)
+        XCTAssertEqual(quiet.lists, 1)
+        XCTAssertEqual(quiet.tracks, [])
+        XCTAssertEqual(quiet.sent, [1, 2, 12])
+        XCTAssertEqual(quiet.counted, "amazon.fr later 0 1 0 30")
+
+        // The server has one out for delivery; another's order says it was delivered.
+        shop.now += 600
+        shop.served = [2: .outForDelivery]
+        shop.orders[0].stage = .delivered
+        shop.served[1] = .inTransit
+        let news = await later(shop)
+        XCTAssertEqual(news.tracks, [1, 2])
+        XCTAssertEqual(news.sent, [1, 2, 12])
+        // Its delivery read, it isn't opened again while the server hears of it, nor once it has.
+        shop.now += 600
+        let since = await later(shop)
+        XCTAssertEqual(since.tracks, [])
+        XCTAssertEqual(since.sent, [1, 2, 12])
+        shop.served[1] = .delivered
+        let settled = await later(shop)
+        XCTAssertEqual(settled.tracks, [])
+        XCTAssertEqual(settled.sent, [2, 12])
+
+        // Three hours on, the open ones have their steps read again; a day after the last whole list, all the pages.
+        shop.now += ShopReading.pageAgain
+        let again = await later(shop)
+        XCTAssertEqual(again.lists, 1)
+        XCTAssertEqual(again.tracks, [12, 2])
+        shop.now += ShopReading.wholeListAge
+        let whole = await later(shop)
+        XCTAssertEqual(whole.lists, 3)
+        XCTAssertEqual(whole.tracks, [2, 12])
+    }
+
+    /// A busy account, 12 of its 30 orders open in Peek; the next day it has 15 more, which push two open parcels off the
+    /// orders pages a read opens. Those are read by the link kept of their page, and the server hears of them.
+    func testALaterReadOfABusyAccountReadsTheOpenParcelsTheOrdersPagesNoLongerList() async {
+        let shop = Account(orders: 30, open: Set(1...10).union([29, 30]), imports: ShopImports(defaults: defaults()), account: account)
+        let first = await later(shop)
+        XCTAssertEqual(first.lists, 3)
+        XCTAssertEqual(first.tracks, Array(1...10))
+        shop.orders = (101...115).map { Account.Order(n: $0, stage: $0 == 101 ? .inTransit : .delivered) } + shop.orders
+        shop.now += ShopReading.wholeListAge
+        XCTAssertEqual(shop.opensBefore, Array(101...110), "None of the open parcels")
+        // The two never read first, then those read the day before; a page stays for the new package on its way.
+        let second = await later(shop)
+        XCTAssertEqual(second.lists, 3)
+        XCTAssertEqual(second.tracks, [29, 30, 1, 2, 3, 4, 5, 6, 7, 101])
+        XCTAssertEqual(second.sent, [1, 2, 3, 4, 5, 6, 7, 29, 30])
+        // The rest at the next read, then nothing, and three hours on those read first again.
+        shop.now += 600
+        let third = await later(shop)
+        XCTAssertEqual(third.lists, 1)
+        XCTAssertEqual(third.tracks, [8, 9, 10])
+        shop.now += 600
+        let fourth = await later(shop)
+        XCTAssertEqual(fourth.tracks, [])
+        shop.now += ShopReading.pageAgain - 1200
+        let fifth = await later(shop)
+        XCTAssertEqual(fifth.tracks, [1, 2, 3, 4, 5, 6, 7, 29, 30])
+    }
+
+    /// A Track page that answers with an error is tried again at the next read, and so is the kept link of a parcel the
+    /// orders pages no longer list where it asks to sign in: the read goes on. A listed one that does ends it.
+    func testAPageThatDidntLoadIsTriedAgainAtTheNextRead() async {
+        let shop = Account(orders: 30, open: [1, 30], imports: ShopImports(defaults: defaults()), account: account)
+        _ = await later(shop)
+        shop.orders.insert(Account.Order(n: 101, stage: .delivered), at: 0)
+        shop.now += ShopReading.wholeListAge
+        shop.broken = [1]
+        shop.signedOut = [30]
+        let failed = await later(shop)
+        XCTAssertEqual(failed.tracks, [1, 30, 101])
+        XCTAssertEqual(failed.sent, [])
+        shop.now += 600
+        shop.broken = []
+        shop.signedOut = []
+        let again = await later(shop)
+        XCTAssertEqual(again.tracks, [1, 30])
+        XCTAssertEqual(again.sent, [1, 30])
+        shop.now += 600
+        let quiet = await later(shop)
+        XCTAssertEqual(quiet.tracks, [])
+        shop.now += ShopReading.pageAgain
+        shop.signedOut = [1]
+        let ended = await later(shop)
+        XCTAssertEqual(ended.tracks, [1])
+        XCTAssertEqual(ended.counted, "")
+    }
+
+    /// The Track page before that of a package whose link names no shipment loads to its end: finishing late, it couldn't
+    /// be told from that package's own.
+    func testTheTrackPageBeforeOneWithoutAShipmentLoadsToItsEnd() async throws {
+        func track(_ query: String) -> String { "https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000001&\(query)" }
+        func parcel(_ box: String, number: String) -> String {
+            #"{"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000001",\#(box),"stage":"in_transit","number":"\#(number)","#
+                + #""carrier":"Amazon","updates":[{"at":"2026-12-13T08:15:00+01:00","text":"Colis en transit"}]}}"#
+        }
+        let orders = #"""
+            {"schema":1,"page":"orders","understood":true,"orders":[{"order":"402-0000000-0000001","items":["Lampe","Vis"],"nothing":false,"packages":[
+              {"order":"402-0000000-0000001","shipment":"S1","index":"0","items":["Lampe"],"track":"\#(track("shipmentId=S1"))","status":"Arrive jeudi"},
+              {"order":"402-0000000-0000001","item":"I2","index":"0","items":["Vis"],"track":"\#(track("itemId=I2"))","status":"Arrive jeudi"}]}]}
+            """#
+        let page = AnswerPage { url in
+            let query = url.query ?? ""
+            if query.contains("S1") { return parcel(#""shipment":"S1","index":"0""#, number: "TBA000000000001") }
+            return query.contains("I2") ? parcel(#""index":"0""#, number: "TBA000000000002") : orders
+        }
+        page.unfinished = ["S1"]
+        let imports = ShopImports(defaults: defaults())
+        let outcome = await read(page, timeout: .seconds(4), imports: imports).run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        let kept = try XCTUnwrap(imports.kept(account, site: "amazon.fr"))
+        XCTAssertEqual(kept.readings.mapValues(\.number), ["402-0000000-0000001/I2/0": "TBA000000000002"])
+        XCTAssertEqual(kept.pages?["402-0000000-0000001/S1/0"]?.failed, true)
+    }
+
+    /// Amazon's Track page is taken while its pictures load, once it says its number and updates; one the reader doesn't
+    /// understand is given up five seconds after it has loaded, long before the page's time is out.
+    func testAnAmazonTrackPageIsReadBeforeItsPicturesAreIn() async throws {
+        let pages = Self.pages()
+        let page = AnswerPage { url in (url.query ?? "").contains("SynthShip03") ? Self.unbuilt("track") : pages(url) }
+        page.unfinished = ["SynthShip02"]
+        let read = read(page, timeout: .seconds(60))
+        let began = Date()
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        XCTAssertLessThan(Date().timeIntervalSince(began), 30)
+        XCTAssertEqual(page.loads.count, 5)
+        XCTAssertEqual(try list(read).onTheWay[0].picks.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
+        XCTAssertTrue(page.scripts.contains { $0.contains("document.readyState") })
     }
 
     func testAnOrderThatCantBeNumberedWaitsForTheNextRead() async throws {

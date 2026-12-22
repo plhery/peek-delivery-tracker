@@ -116,6 +116,8 @@ data class ShopReaderPackage(
     /** A Track page's stage (`delivered`). */
     val stage: String? = null,
 ) {
+    val trackingStage: TrackingStage? get() = stage?.let(TrackingStage::fromRawValue)
+
     /** What tells it from the order's other packages, from read to read. */
     val key: String get() = listOf(order.orEmpty(), shipment ?: item.orEmpty(), index.orEmpty()).joinToString("/")
 
@@ -164,6 +166,10 @@ fun shopReaderScript(source: String, rules: String, site: String, sample: Boolea
     if (!sample) return "(function(){try{return $call);}catch(e){return null;}})()"
     return "(function(){try{var a=$call,{\"sample\":true});$SHOP_PAGE_WATCH;return a;}catch(e){return null;}})()"
 }
+
+/** [shopReaderScript] on a page that may still be loading: null until the whole page the shop sent is in, pictures or not. */
+fun shopReadyScript(source: String, rules: String, site: String): String =
+    "(function(){return document.readyState==='loading'?null:${shopReaderScript(source, rules, site)};})()"
 
 /**
  * The script that asks the shop for the share link of [wanted] on the orders page that lists it (the reader with its
@@ -252,8 +258,30 @@ fun shopPageSample(site: String, why: ShopPageSampleRequestWhy, answer: ShopRead
     )
 }
 
-/** The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon"). */
+/** The most Track pages one read opens ([trackPages], [trackPlan]), one after another. */
 const val MOST_TRACK_PAGES = 10
+
+/** How many of them stay for the packages still to come that aren't in Peek, however many open parcels are. */
+const val MOST_NEW_PAGES = 3
+
+/**
+ * How long the Track page of a parcel Peek's server follows by its share link isn't opened again while the server says
+ * nothing new of it ([shopPageDue]).
+ */
+val SHOP_PAGE_AGAIN: Duration = Duration.ofHours(3)
+
+/**
+ * How long reads may stop at the orders page that joins the last read's list ([shopOlder]): the next one after that
+ * reads all the pages again.
+ */
+val SHOP_WHOLE_LIST_AGE: Duration = Duration.ofHours(24)
+
+/**
+ * How soon Amazon's Track page is read while it still loads its pictures ([shopReadyScript]), and how long after it has
+ * loaded one the reader doesn't understand is given up, in milliseconds.
+ */
+const val TRACK_PAGE_PACE = 2_000L
+const val TRACK_PAGE_SETTLES = 5_000L
 
 /** The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten). */
 const val MOST_ORDERS_PAGES = 3
@@ -280,11 +308,222 @@ val LISTED_SHARE_AGAIN: Duration = Duration.ofDays(1)
 
 /**
  * The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first, and none
- * whose number the orders page names, nor one added as a parcel Peek follows without the phone ([settled]).
+ * whose number the orders page names, nor one added as a parcel Peek follows without the phone ([settled]). Amazon's
+ * reads open those [trackPlan] says.
  */
 fun trackPages(orders: List<ShopReaderOrder>, settled: Set<String> = emptySet()): List<ShopReaderPackage> =
     orders.flatMap { it.packages.orEmpty() }.filter { it.track != null && it.number == null && it.key !in settled }
         .distinctBy { it.key }.take(MOST_TRACK_PAGES)
+
+/** The Track pages a read of Amazon opens ([trackPlan]). */
+data class ShopTrackPlan(
+    /** The packages whose page is opened, in turn. */
+    val open: List<ShopReaderPackage> = emptyList(),
+    /**
+     * What the last read's pages said of the packages that have arrived, and of the open parcels the server follows whose
+     * page stays closed, by key: it is this read's too.
+     */
+    val known: Map<String, ShopReaderParcel> = emptyMap(),
+    /** What the last read's pages said of the other parcels in Peek whose page stays closed, by key: for the list only. */
+    val earlier: Map<String, ShopReaderParcel> = emptyMap(),
+    /** The open parcels in Peek the orders pages no longer list. */
+    val unlisted: List<ShopReaderPackage> = emptyList(),
+    /** How many packages' pages stay closed for what is known of them. */
+    val skipped: Int = 0,
+)
+
+/**
+ * The Track pages a read of Amazon opens for [orders], what the orders pages list, against the site's last read on this
+ * device ([last]), and what it takes from that read instead ([ShopTrackPlan]). [added] are the site's lines in Peek, by
+ * key, [shared] the keys of those followed by a share link and still to come ([shopPageReads]), [phone] the parcels only
+ * the phone follows, [parcels] those in Peek, and [waiting] the orders kept without a number.
+ *
+ * - A package the last read saw delivered isn't opened again, nor one in Peek that is delivered there or that Peek
+ *   follows without the phone.
+ * - An open parcel in Peek goes first, the one read longest ago before the others, by the link kept of its page where
+ *   the orders pages no longer list it; [shopPageDue] says when it is opened again. Until then the server is sent again
+ *   what the page said, which one just added, or a send that failed, still owes it.
+ * - Then the packages not in Peek, newest first, those the orders page says were delivered last: [MOST_NEW_PAGES] pages
+ *   stay for those still to come. One the last read listed without trying its page isn't opened once delivered, unless
+ *   an order in Peek waits for its number.
+ * - One whose page told nothing waits [SHOP_PAGE_AGAIN] while the orders page says the same, and isn't opened again once
+ *   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read, after
+ *   the others; one delivered, [SHOP_PAGE_AGAIN] later.
+ */
+fun trackPlan(
+    orders: List<ShopReaderOrder>,
+    last: ShopReadKept? = null,
+    added: Map<String, ShopImport> = emptyMap(),
+    shared: Set<String> = emptySet(),
+    phone: Set<UUID> = emptySet(),
+    parcels: List<Parcel> = emptyList(),
+    waiting: List<ParcelOrder> = emptyList(),
+    now: Instant,
+): ShopTrackPlan {
+    val inPeek = parcels.associateBy { it.id }
+    val before = last?.orders.orEmpty().flatMap { it.packages.orEmpty() }.distinctBy { it.key }.associateBy { it.key }
+    val keptIds = waiting.map { it.id }.toSet()
+    val keptNumbers = waiting.mapNotNull { order -> order.shopOrder?.let(::shopNumber) }.toSet()
+    val known = mutableMapOf<String, ShopReaderParcel>()
+    val earlier = mutableMapOf<String, ShopReaderParcel>()
+    val unlisted = mutableListOf<ShopReaderPackage>()
+    val turns = mutableListOf<Pair<ShopReaderPackage, Instant>>()
+    val new = mutableListOf<ShopReaderPackage>()
+    val delivered = mutableListOf<ShopReaderPackage>()
+    var skipped = 0
+
+    // Whether the line [key] is a parcel in Peek still to come whose page tells Peek something.
+    fun open(key: String): Boolean {
+        val id = added[key]?.parcelId ?: return false
+        return key in shared || (id in phone && inPeek[id]?.currentStage !in ENDED)
+    }
+    // Whether an order Peek keeps without a number waits for this package's.
+    fun numbers(box: ShopReaderPackage): Boolean =
+        listOf(box.key, shopOrderKey(box.order)).any { key -> added[key]?.orderId?.let { it in keptIds } == true } ||
+            box.order?.let { shopNumber(it) in keptNumbers } == true
+    // The last read saw the package delivered: its reading stands.
+    fun done(box: ShopReaderPackage): Boolean {
+        val reading = last?.readings?.get(box.key)?.takeIf { it.trackingStage in ENDED } ?: return false
+        known[box.key] = reading
+        return true
+    }
+    // The package's page told nothing or didn't load, and it isn't its turn yet.
+    fun waits(box: ShopReaderPackage): Boolean {
+        val seen = last?.pages?.get(box.key) ?: return false
+        val recent = recent(seen.at ?: return false, now, SHOP_PAGE_AGAIN)
+        val over = box.trackingStage == TrackingStage.Delivered && !numbers(box)
+        if (seen.failed) return over && recent
+        return seen.missed == box.status.orEmpty() && (over || recent)
+    }
+    // [box]'s page stays closed: the list shows what the last read's said.
+    fun skip(box: ShopReaderPackage) {
+        skipped++
+        last?.readings?.get(box.key)?.let { earlier[box.key] = it }
+    }
+    fun turn(box: ShopReaderPackage) {
+        val seen = last?.pages?.get(box.key)
+        val parcel = added[box.key]?.parcelId?.let(inPeek::get)
+        when {
+            done(box) -> skipped++
+            shopPageDue(box, seen, parcel, shared = box.key in shared, now) -> turns += box to (seen?.at ?: Instant.MIN)
+            box.key in shared && seen?.missed == null -> {
+                skipped++
+                last?.readings?.get(box.key)?.let { known[box.key] = it }
+            }
+            else -> skip(box)
+        }
+    }
+
+    val listed = mutableSetOf<String>()
+    for (box in orders.flatMap { it.packages.orEmpty() }) {
+        if (box.track == null || box.number != null || !listed.add(box.key)) continue
+        val id = added[box.key]?.parcelId
+        when {
+            open(box.key) -> turn(box)
+            // The phone followed it to its end; Peek follows the others without the phone.
+            id != null -> if (id in phone) skip(box)
+            done(box) || waits(box) -> skipped++
+            box.trackingStage != TrackingStage.Delivered || numbers(box) -> new += box
+            box.key in before && last?.pages?.get(box.key)?.at == null && last?.readings?.get(box.key) == null -> skipped++
+            else -> delivered += box
+        }
+    }
+    for (key in added.keys.sorted()) {
+        if (key in listed || !open(key)) continue
+        val parts = key.split("/")
+        val track = last?.pages?.get(key)?.track ?: before[key]?.track
+        if (parts.size != 3 || track == null) continue
+        val box = ShopReaderPackage(order = parts[0], shipment = parts[1], index = parts[2], track = track)
+        unlisted += box
+        turn(box)
+    }
+
+    val first = turns.sortedBy { it.second }.map { it.first }
+    val mine = first.take(MOST_TRACK_PAGES - minOf(new.size, MOST_NEW_PAGES))
+    for (box in first.drop(mine.size)) last?.readings?.get(box.key)?.let { earlier[box.key] = it }
+    return ShopTrackPlan(mine + (new + delivered).take(MOST_TRACK_PAGES - mine.size), known, earlier, unlisted, skipped)
+}
+
+/** Whether [at] is less than [age] before [now]: not where the clock went back. */
+private fun recent(at: Instant, now: Instant, age: Duration): Boolean = !now.isBefore(at) && Duration.between(at, now) < age
+
+/**
+ * Whether a read opens the Track page of an open parcel in Peek ([box]; [parcel]), last opened as [seen] says: at each
+ * read where only the phone follows it. Where Peek's server does, by its share link ([shared]), it checks the link all
+ * day and sees each stage, the expected day and the carrier there; only the page has Amazon's own updates, with their
+ * times and places, and the parcel's number. So the page is opened where it never was, once the server or the orders
+ * page says a stage the page didn't have yet, [SHOP_PAGE_AGAIN] after it was last opened, and at each read while an
+ * outside carrier's number is missing ([waitsForShopNumber]). One that told nothing waits [SHOP_PAGE_AGAIN] too, unless
+ * the orders page says something else since; one that didn't load doesn't.
+ */
+fun shopPageDue(box: ShopReaderPackage, seen: ShopPageSeen?, parcel: Parcel?, shared: Boolean, now: Instant): Boolean {
+    val at = seen?.at ?: return true
+    if (!recent(at, now, SHOP_PAGE_AGAIN)) return true
+    if (seen.missed != null) return seen.missed != box.status.orEmpty()
+    if (seen.failed || !shared || parcel?.waitsForShopNumber == true) return true
+    return listOfNotNull(parcel?.currentStage, box.trackingStage).any { it.rawValue !in seen.stages.orEmpty() }
+}
+
+/**
+ * The Track pages of the packages of a read, as the next read goes by them ([ShopReadKept.pages]): what [last] kept of
+ * those still listed ([orders]) or open in Peek ([plan]), and of the pages it [opened], by key, what they said, null
+ * where the reader didn't understand one; [failed] are those that didn't load.
+ */
+fun shopPagesSeen(
+    orders: List<ShopReaderOrder>,
+    plan: ShopTrackPlan,
+    opened: Map<String, ShopReaderParcel?>,
+    last: ShopReadKept?,
+    added: Map<String, ShopImport>,
+    parcels: List<Parcel>,
+    now: Instant,
+    failed: Set<String> = emptySet(),
+): Map<String, ShopPageSeen> {
+    val pages = mutableMapOf<String, ShopPageSeen>()
+    for (box in orders.flatMap { it.packages.orEmpty() } + plan.unlisted) {
+        val before = last?.pages?.get(box.key) ?: ShopPageSeen()
+        var seen = before.copy(track = box.track ?: before.track)
+        val id = added[box.key]?.parcelId
+        if (box.key in opened) {
+            val said = opened[box.key]
+            val parcel = id?.let { parcels.firstOrNull { parcel -> parcel.id == it } }
+            seen = seen.copy(
+                at = now,
+                stages = listOfNotNull(said?.trackingStage, parcel?.currentStage, box.trackingStage).map { it.rawValue },
+                missed = if (said == null) box.status.orEmpty() else null,
+            )
+        } else if (box.key in failed) {
+            seen = seen.copy(at = now, stages = null, missed = null)
+        }
+        if (seen.at != null || id != null) pages[box.key] = seen
+    }
+    return pages
+}
+
+/**
+ * The orders of the site's last read ([last]) past those the orders pages read so far list ([orders]), where the next
+ * pages have nothing new to tell of them: the pages join the last read's list, and each order past them is done, its
+ * packages delivered or in Peek, whose own pages are opened without the list. Null where the next page is to be read: no
+ * such last read, one that read all the pages [SHOP_WHOLE_LIST_AGE] ago or more, or an order past them that waits, not
+ * shipped yet or not in Peek.
+ */
+fun shopOlder(orders: List<ShopReaderOrder>, last: ShopReadKept?, added: Map<String, ShopImport>, now: Instant): List<ShopReaderOrder>? {
+    val wholeAt = last?.wholeAt ?: return null
+    if (!recent(wholeAt, now, SHOP_WHOLE_LIST_AGE)) return null
+    val listed = orders.mapNotNull { it.order }.toSet()
+    val past = last.orders.filter { it.order == null || it.order !in listed }
+    if (past.size >= last.orders.size) return null
+    val done = past.all { order ->
+        val packages = order.packages.orEmpty()
+        if (packages.isEmpty()) return@all order.nothing == true
+        packages.all { box ->
+            added[box.key]?.parcel != null || box.trackingStage == TrackingStage.Delivered ||
+                last.pages?.get(box.key)?.missed == box.status.orEmpty() ||
+                last.readings[box.key]?.let { it.trackingStage in ENDED } == true
+        }
+    }
+    return past.takeIf { done }
+}
 
 /**
  * The site's lines added as parcels that Peek follows without the phone ([added], by key; [followed], the parcels the

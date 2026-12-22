@@ -9921,6 +9921,64 @@
           "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    bool_or(e.event_name = 'add-existing-shown') as shown,\n    bool_or(e.event_name = 'add-existing-open') as opened\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('add-existing-shown', 'add-existing-open')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where opened) as \"Sessions that opened the parcel\",\n  round(100.0 * count(*) filter (where shown and opened) / nullif(count(*) filter (where shown), 0), 1) as \"Opened of shown\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": 154,
+      "title": "Import from shops: how long a read takes and the pages it opens, per week and site",
+      "description": "Each read of a shop's site on the reader's device that got through its orders and Track pages, each week (from Monday, UTC), platform and site, guests and accounts together. First: this device kept no earlier read of the site. Later: it did, and a read of Amazon opens only the pages that may have news. Seconds run from the read's start to its last page. Track pages left closed: those of packages Amazon's last read settled; other shops count none. A read that a sign-in, a check or a failure stopped isn't counted here. From Umami's shop-import-read-time event.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 617,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), reads as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, p.string_value as site, string_to_array(r.string_value, ' ') as said\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\n  join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason' and r.string_value ~ '^(first|later)( [0-9]{1,6}){4}$'\n  where $__timeFilter(e.created_at)\n    and e.event_name = 'shop-import-read-time'\n)\nselect c.week as \"Week\", substr(c.platform, 3) as \"Platform\", c.site as \"Site\",\n  case c.said[1] when 'first' then 'First' else 'Later' end as \"Read\",\n  count(*) as \"Reads\",\n  round(percentile_cont(0.5) within group (order by c.said[2]::int)) as \"Median seconds\",\n  round(percentile_cont(0.9) within group (order by c.said[2]::int)) as \"9 in 10 within, seconds\",\n  round(avg(c.said[3]::int), 1) as \"Orders pages, average\",\n  round(avg(c.said[4]::int), 1) as \"Track pages opened, average\",\n  round(avg(c.said[5]::int), 1) as \"Track pages left closed, average\"\nfrom reads c\ngroup by c.week, c.platform, c.site, c.said[1]\norder by c.week desc, c.platform, count(*) desc, c.site, c.said[1]"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

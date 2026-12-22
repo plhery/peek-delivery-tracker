@@ -45,7 +45,30 @@ data class ShopReadKept(
     val orders: List<ShopReaderOrder>,
     val readings: Map<String, ShopReaderParcel>,
     val shares: Map<String, String> = emptyMap(),
+    /**
+     * The Track pages of the packages opened or in Peek, by key: those the orders pages list, and those of the open
+     * parcels in Peek they no longer do. Amazon's reads keep them.
+     */
+    val pages: Map<String, ShopPageSeen>? = null,
+    /** When a read of Amazon last read all the orders pages it reads ([shopOlder]); null where one of them failed. */
+    @Serializable(with = IsoInstantSerializer::class) val wholeAt: Instant? = null,
 )
+
+/** A package's Track page, as the reads of its site saw it ([trackPlan]). */
+@Serializable
+data class ShopPageSeen(
+    /** Its address, which opens it once the orders pages no longer list the package. */
+    val track: String? = null,
+    /** When a read last opened it. */
+    @Serializable(with = IsoInstantSerializer::class) val at: Instant? = null,
+    /** The stages it, the parcel in Peek and the orders page had then: null where it didn't load. */
+    val stages: List<String>? = null,
+    /** What the orders page said of the package as the page told nothing of it: null where it did tell. */
+    val missed: String? = null,
+) {
+    /** It didn't load when a read last opened it. */
+    val failed: Boolean get() = at != null && stages == null && missed == null
+}
 
 /** An instant as ISO 8601 text, to the nanosecond. */
 private object IsoInstantSerializer : KSerializer<Instant> {

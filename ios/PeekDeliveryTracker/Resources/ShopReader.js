@@ -472,9 +472,10 @@
   /**
    * The orders on the page, each with its Track links' packages: an order card's number, day, items and stage (its
    * status line in the words of the rules' `stages`), and per package the items and status line of the box its link sits
-   * in. An order with no Track link has no packages: not shipped yet, or one with nothing to send (`nothing`), which a
-   * cancelled one is too: its links are left, as a shop's page for an order that won't ship tracks nothing (AliExpress
-   * shows an expired order's as an error). Without cards, the packages are grouped by the order their link names.
+   * in, `delivered` where that line says so. An order with no Track link has no packages: not shipped yet, or one with
+   * nothing to send (`nothing`), which a cancelled one is too: its links are left, as a shop's page for an order that
+   * won't ship tracks nothing (AliExpress shows an expired order's as an error). Without cards, the packages are grouped
+   * by the order their link names.
    */
   function ordersPage() {
     var rule = read.orders || {};
@@ -529,6 +530,8 @@
         items: itemsOf(box || link, MOST_PACKAGE_ITEMS),
         status: first(box || card || link, rule.status, 120),
       };
+      // Delivered, in the words the rules know a Track page's updates by: the apps open its Track page last, if at all.
+      if (stageOfUpdate(seen[key].status) === 'delivered') seen[key].stage = 'delivered';
       entry.packages.push(seen[key]);
     });
     // A package whose box names no item has the order's, when it is the order's only package.

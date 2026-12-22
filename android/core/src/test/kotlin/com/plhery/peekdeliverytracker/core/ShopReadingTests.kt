@@ -583,6 +583,206 @@ class ShopReadingTests {
         assertEquals(emptySet<String>(), imports.told(one, "amazon.de"))
     }
 
+    /** A package of a made-up order [n], the newest first. */
+    private fun box(n: Int, delivered: Boolean = false, status: String? = null): ShopReaderPackage {
+        val order = "402-0000000-%07d".format(n)
+        return ShopReaderPackage(
+            order = order, shipment = "S$n", index = "0",
+            track = "https://www.amazon.fr/progress-tracker/package?orderId=$order&shipmentId=S$n&packageIndex=0",
+            status = status ?: if (delivered) "Livré le 9 décembre" else "Arrive jeudi", stage = if (delivered) "delivered" else null,
+        )
+    }
+
+    private fun listing(vararg boxes: ShopReaderPackage) = boxes.map { ShopReaderOrder(order = it.order, packages = listOf(it)) }
+
+    private fun listing(boxes: List<ShopReaderPackage>) = listing(*boxes.toTypedArray())
+
+    private fun shared(stage: TrackingStage, deliveryCarrier: CarrierId? = null): Parcel {
+        val id = UUID.randomUUID()
+        return makeParcel(id = id, trackingNumber = "SYNTHSHARETOKEN${id.toString().take(8)}", events = listOf(event(id, stage, "2026-12-14T10:00:00Z")))
+            .copy(carrier = CarrierId.AmazonOrder, shop = ParcelShop(site = "amazon.fr"), carrierData = CarrierData(deliveryCarrier = deliveryCarrier))
+    }
+
+    private val now = Instant.ofEpochSecond(1_797_325_200)
+
+    private fun List<ShopReaderPackage>.shipments() = map { it.shipment }
+
+    /** Amazon's first read: every package it lists is new, those the orders page says were delivered come last. */
+    @Test
+    fun aFirstReadOfAmazonOpensThePackagesStillToComeFirst() {
+        val boxes = (1..14).map { box(it, delivered = it % 2 == 0) }
+        val plan = trackPlan(listing(boxes + boxes[0]), now = now)
+        assertEquals(listOf("S1", "S3", "S5", "S7", "S9", "S11", "S13", "S2", "S4", "S6"), plan.open.shipments())
+        assertEquals(ShopTrackPlan(plan.open), plan)
+    }
+
+    /**
+     * A later one opens no page of a package the last read saw delivered, nor of one it listed and never opened that is
+     * delivered now, unless an order in Peek waits for its number; a page that told nothing waits, or for a delivered
+     * package stays closed, until the orders page says something else.
+     */
+    @Test
+    fun aLaterReadOfAmazonLeavesTheDeliveredPackagesClosed() {
+        val read = box(1, delivered = true)
+        val unread = box(2, delivered = true)
+        val quiet = box(3)
+        val stuck = box(4, delivered = true)
+        val new = box(5)
+        val awaited = box(6, delivered = true)
+        val said = ShopReaderParcel(order = read.order, shipment = "S1", index = "0", stage = "delivered", number = "TBA312345678901")
+        val last = ShopReadKept(
+            now, listing(read, unread, quiet, stuck, awaited), mapOf(read.key to said),
+            pages = mapOf(
+                read.key to ShopPageSeen(at = now), quiet.key to ShopPageSeen(at = now, missed = "Arrive jeudi"),
+                stuck.key to ShopPageSeen(at = now, missed = "Livré le 9 décembre"),
+            ),
+        )
+        val waiting = ParcelOrder(id = UUID.randomUUID(), label = "Lampe", createdAt = "2026-12-12T10:00:00Z", shopOrder = awaited.order)
+        val all = listing(read, unread, quiet, stuck, new, awaited)
+        val soon = now.plusSeconds(600)
+        val plan = trackPlan(all, last, waiting = listOf(waiting), now = soon)
+        assertEquals(listOf("S5", "S6"), plan.open.shipments())
+        assertEquals(mapOf(read.key to said), plan.known)
+        assertEquals(4, plan.skipped)
+        // The order is kept from its own line: the same.
+        val line = mapOf(shopOrderKey(awaited.order) to ShopImport(order = waiting.id.toString()))
+        val numberless = waiting.copy(shopOrder = null)
+        assertEquals(listOf("S5", "S6"), trackPlan(all, last, line, waiting = listOf(numberless), now = soon).open.shipments())
+        assertEquals(listOf("S5"), trackPlan(all, last, line, now = soon).open.shipments())
+        // Three hours later the page that told nothing is tried again; a new status line does it at once.
+        assertEquals(listOf("S3", "S5"), trackPlan(all, last, now = now.plus(SHOP_PAGE_AGAIN)).open.shipments())
+        assertEquals(listOf("S3"), trackPlan(listing(box(3, status = "Arrive demain")), last, now = soon).open.shipments())
+    }
+
+    /**
+     * An open parcel the server follows by its share link: its page is opened where it never was, once the server or the
+     * orders page has a stage the page didn't, three hours after the last time, and at each read while the outside
+     * carrier's number is missing. One only the phone follows, at each read.
+     */
+    @Test
+    fun anOpenParcelsTrackPageIsOpenedForWhatTheServerCantSee() {
+        val seen = ShopPageSeen(at = now.minusSeconds(600), stages = listOf("in_transit"))
+        fun due(seen: ShopPageSeen?, parcel: Parcel?, box: ShopReaderPackage = box(1), followed: Boolean = true, at: Instant = now) =
+            shopPageDue(box, seen, parcel, followed, at)
+        val moving = shared(TrackingStage.InTransit)
+        assertFalse(due(seen, moving))
+        assertFalse(due(seen, shared(TrackingStage.InTransit, CarrierId.AmazonLogistics)))
+        assertTrue(due(null, moving))
+        assertTrue(due(ShopPageSeen(track = "https://www.amazon.fr/"), moving))
+        assertTrue(due(seen, shared(TrackingStage.OutForDelivery)))
+        assertTrue(due(seen, moving, box(1, delivered = true)))
+        assertFalse(due(seen, moving, at = now.plus(SHOP_PAGE_AGAIN).minusSeconds(601)))
+        assertTrue(due(seen, moving, at = now.plus(SHOP_PAGE_AGAIN).minusSeconds(600)))
+        assertTrue("The clock was set back", due(seen, moving, at = now.minusSeconds(3600)))
+        assertTrue(due(seen, shared(TrackingStage.InTransit, CarrierId.LaPoste)))
+        assertTrue(due(seen, moving, followed = false))
+        // A page that told nothing waits, whoever follows the parcel.
+        val quiet = seen.copy(missed = "Arrive jeudi")
+        assertFalse(due(quiet, shared(TrackingStage.InTransit, CarrierId.LaPoste)))
+        assertFalse(due(quiet, moving, followed = false))
+        assertTrue(due(quiet, moving, box(1, status = "Arrive demain")))
+    }
+
+    /**
+     * A page that didn't load is tried again at the next read, an open parcel's after the others; that of a delivered
+     * package three hours later. So is one that told nothing of a delivered package whose number an order waits for.
+     */
+    @Test
+    fun aPageThatDidntLoadIsTriedAgain() {
+        val soon = now.plusSeconds(600)
+        val later = now.plus(SHOP_PAGE_AGAIN)
+        val first = box(1)
+        val second = box(2)
+        val over = box(3, delivered = true)
+        val new = box(4)
+        val stuck = box(5, delivered = true)
+        val all = listing(first, second, over, new, stuck)
+        val open = listOf(first, second).associateWith { shared(TrackingStage.InTransit) }
+        val parcels = open.values.toList()
+        val added = open.entries.associate { (box, parcel) -> box.key to ShopImport(parcel = parcel.id.toString()) }
+        fun plan(last: ShopReadKept?, at: Instant, waiting: List<ParcelOrder> = emptyList()) =
+            trackPlan(all, last, added, added.keys, parcels = parcels, waiting = waiting, now = at)
+        val opened = plan(null, now)
+        assertEquals(listOf("S1", "S2", "S4", "S3", "S5"), opened.open.shipments())
+        val pages = shopPagesSeen(
+            all, opened, mapOf(second.key to ShopReaderParcel(stage = "in_transit"), stuck.key to null), null, added, parcels, now,
+            failed = setOf(first.key, over.key, new.key),
+        )
+        assertEquals(ShopPageSeen(first.track, now), pages[first.key])
+        assertEquals(setOf(first.key, over.key, new.key), pages.filterValues { it.failed }.keys)
+        assertEquals(listOf("S1", "S4"), plan(ShopReadKept(now, all, emptyMap(), pages = pages), soon).open.shipments())
+        // The other open parcel's turn has come: it goes before the one that didn't load.
+        val turned = pages + (second.key to pages.getValue(second.key).copy(at = now.minus(SHOP_PAGE_AGAIN)))
+        val last = ShopReadKept(now, all, emptyMap(), pages = turned)
+        assertEquals(listOf("S2", "S1", "S4"), plan(last, soon).open.shipments())
+        assertEquals(listOf("S2", "S1", "S4", "S3"), plan(last, later).open.shipments())
+        val waiting = listOf(ParcelOrder(id = UUID.randomUUID(), label = "Lampe", createdAt = "2026-12-12T10:00:00Z", shopOrder = stuck.order))
+        assertEquals(listOf("S2", "S1", "S4"), plan(last, soon, waiting).open.shipments())
+        assertEquals(listOf("S2", "S1", "S4", "S5", "S3"), plan(last, later, waiting).open.shipments())
+    }
+
+    /**
+     * The open parcels in Peek take the slots first, the one read longest ago before the others, those the orders pages
+     * no longer list by the link kept of their page; three slots stay for the packages not in Peek that wait. A parcel the
+     * server follows by its number, and one that has arrived, take none.
+     */
+    @Test
+    fun theOpenParcelsInPeekTakeTheSlotsFirst() {
+        val mine = (1..9).map { box(it) }
+        val old = listOf(box(21), box(22))
+        val new = (10..14).map { box(it) }
+        val numbered = box(15)
+        val arrived = box(16, delivered = true)
+        val open = (mine + old).associateWith { shared(TrackingStage.InTransit) }
+        val phone = shared(TrackingStage.Delivered)
+        val parcels = open.values + phone
+        val added = open.entries.associate { (box, parcel) -> box.key to ShopImport(parcel = parcel.id.toString()) } +
+            mapOf(numbered.key to ShopImport(parcel = UUID.randomUUID().toString()), arrived.key to ShopImport(parcel = phone.id.toString()))
+        val followed = (mine + old).map { it.key }.toSet()
+        // S21 was listed at the last read; S22's link was kept at an earlier one; S9 was read longest ago.
+        val pages = mine.mapIndexed { index, box ->
+            box.key to ShopPageSeen(box.track, now.minusSeconds(86_400L + index * 60), listOf("in_transit"))
+        }.toMap() + (old[1].key to ShopPageSeen(old[1].track, now.minusSeconds(90_000)))
+        val last = ShopReadKept(now, listing(old[0]), emptyMap(), pages = pages)
+        val listed = listing(new + mine + numbered + arrived)
+        val plan = trackPlan(listed, last, added, followed, setOf(phone.id), parcels, now = now)
+        assertEquals(listOf("S21", "S22", "S9", "S8", "S7", "S6", "S5", "S10", "S11", "S12"), plan.open.shipments())
+        assertEquals(old.map { it.key to it.track }, plan.unlisted.map { it.key to it.track })
+        assertEquals(1, plan.skipped)
+        // Without new packages, the open parcels take every slot.
+        assertEquals(MOST_TRACK_PAGES, trackPlan(listing(mine), last, added, followed, parcels = parcels, now = now).open.size)
+        // What is kept for the next read: the links of the open parcels, listed or not.
+        val kept = shopPagesSeen(
+            listed, plan, mapOf(old[0].key to ShopReaderParcel(stage = "out_for_delivery"), new[0].key to null), last, added, parcels, now,
+        )
+        assertEquals(ShopPageSeen(old[0].track, now, listOf("out_for_delivery", "in_transit")), kept[old[0].key])
+        assertEquals(pages[old[1].key], kept[old[1].key])
+        assertEquals(ShopPageSeen(new[0].track, now, emptyList(), missed = "Arrive jeudi"), kept[new[0].key])
+        assertNull(kept[new[1].key])
+    }
+
+    /** The next orders page stays closed where the pages read join the last read's list and nothing past them waits: for a day after a read of all of them. */
+    @Test
+    fun aLaterReadStopsAtTheOrdersPageThatJoinsTheLastList() {
+        val boxes = (1..4).map { box(it, delivered = it > 2) }
+        val ebook = ShopReaderOrder(order = "D01-0000000-0000003", packages = emptyList(), nothing = true)
+        val last = ShopReadKept(now, listing(boxes) + ebook, emptyMap(), wholeAt = now.minusSeconds(3600))
+        val page = listing(box(9), boxes[0], boxes[1])
+        assertEquals(last.orders.takeLast(3), shopOlder(page, last, emptyMap(), now))
+        assertNull(shopOlder(page, null, emptyMap(), now))
+        assertNull("It doesn't join the last list", shopOlder(listing(box(9)), last, emptyMap(), now))
+        assertNull(shopOlder(page, last, emptyMap(), now.plus(SHOP_WHOLE_LIST_AGE)))
+        // An order past the page that waits: a package on its way not in Peek, or one not shipped yet.
+        val first = listing(box(9), boxes[0])
+        assertNull(shopOlder(first, last, emptyMap(), now))
+        val id = UUID.randomUUID().toString()
+        assertEquals(4, shopOlder(first, last, mapOf(boxes[1].key to ShopImport(parcel = id)), now)?.size)
+        assertNull(shopOlder(first, last, mapOf(boxes[1].key to ShopImport(order = id)), now))
+        val unshipped = ShopReaderOrder(order = "402-0000000-0000099", packages = emptyList(), nothing = false)
+        assertNull(shopOlder(page, last.copy(orders = last.orders + unshipped), emptyMap(), now))
+        assertNull(shopOlder(page, last.copy(wholeAt = null), emptyMap(), now))
+    }
+
     @Test
     fun whatAReadDescribedAndFoundIsKeptBySiteUntilItIsForgottenAndMovesWithTheAccount() {
         val defaults = MemoryDefaults()
@@ -600,6 +800,8 @@ class ShopReadingTests {
             orders = orders,
             readings = mapOf("402-0000000-0000001/SynthShip01/0" to read.values.first()),
             shares = mapOf("402-0000000-0000002/SynthShip03/0" to "https://www.amazon.fr/progress-tracker/package/share/synth"),
+            pages = mapOf("402-0000000-0000001/SynthShip01/0" to ShopPageSeen("https://www.amazon.fr/", now, listOf("delivered"), missed = null)),
+            wholeAt = now,
         )
         imports.keep(one, "amazon.fr", found)
         assertEquals(found, ShopImports(defaults).kept(one, "amazon.fr"))
@@ -623,6 +825,9 @@ class ShopReadingTests {
         assertNull(imports.kept(two, "amazon.fr"))
         assertEquals(found, imports.kept(two, "amazon.it"))
         assertEquals(setOf("a/b/0"), imports.described(two, "amazon.fr"))
+        // One an earlier version kept, without the pages, is read too.
+        defaults.set("""{"amazon.fr":{"readAt":"2026-12-14T10:00:00Z","orders":[],"readings":{},"shares":{}}}""", forKey = "sdt.shopReadKept.v1.$two")
+        assertEquals(ShopReadKept(Instant.parse("2026-12-14T10:00:00Z"), emptyList(), emptyMap()), imports.kept(two, "amazon.fr"))
         // What can't be read is nothing.
         defaults.set("{\"amazon.fr\":", forKey = "sdt.shopReadKept.v1.$two")
         assertNull(imports.kept(two, "amazon.it"))

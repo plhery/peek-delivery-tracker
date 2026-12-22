@@ -176,11 +176,16 @@ class FakeShopWebPage(
 
     /** How many times the page was asked whether it is still all masked. */
     var maskChecks = 0
+
+    /** The addresses whose page is read but never finishes loading, as one whose pictures don't come; the one left by a new load finishes then. */
+    var unfinished: Set<String> = emptySet()
     private val main = Handler(Looper.getMainLooper())
 
     override fun load(url: String) {
+        val left = loads.lastOrNull()
         loads += url
-        if (shop?.invoke(url) == null) return
+        if (left in unfinished) events.finished(left!!)
+        if (shop?.invoke(url) == null || url in unfinished) return
         main.post {
             if (torn > 0) return@post
             events.at(url, error = false)

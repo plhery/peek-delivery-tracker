@@ -163,6 +163,19 @@ describe('check', () => {
     expect(texts(late)).toContain(
       'warn  The database lacks 1 migrations that follow their server: run `migrate --after-server` once it serves');
     expect(exitCode(late)).toBe(0);
+
+    // `migrate` stops before the late one, so it would apply nothing: the ordinary one after it needs --after-server too.
+    writeFileSync(path.join(migrationsDir, '20990104000000_after_late.sql'), 'select 1;\n');
+    try {
+      const stopped = await run({}, {
+        ...healthy, '/rest/v1/rpc/missing_migrations': lacking(['20990104000000_after_late', '20990103000000_late']),
+      });
+      expect(texts(stopped)).toContain(
+        "fail  The database lacks 2 of the image's 4 migrations: run `migrate --after-server` once the server serves");
+      expect(exitCode(stopped)).toBe(1);
+    } finally {
+      rmSync(path.join(migrationsDir, '20990104000000_after_late.sql'));
+    }
   });
 
   it('logs in to the SMTP server as the server would, and fails with the error\'s code alone', async () => {

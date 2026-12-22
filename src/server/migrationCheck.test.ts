@@ -61,14 +61,21 @@ describe('checkMigrations', () => {
     await migration('20261003000000_late', '-- After its server.\ndrop function public.old();\n');
     await writeFile(path.join(directory, 'README.md'), 'not a migration');
     const source = ledger(() => ['20261002000000_b', '20261003000000_late']);
-    await expect(checkMigrations(source, directory)).resolves.toEqual({ missing: 1, afterServer: 1 });
+    await expect(checkMigrations(source, directory)).resolves.toEqual({ missing: 1, afterServer: 1, behind: true });
     expect(source.asked).toEqual([['20261001000000_a', '20261002000000_b', '20261003000000_late']]);
   });
 
   it('counts a missing name it has no file for as one migrate applies', async () => {
     await migration('20261001000000_a');
     await expect(checkMigrations(ledger(() => ['20261009000000_gone']), directory))
-      .resolves.toEqual({ missing: 1, afterServer: 0 });
+      .resolves.toEqual({ missing: 1, afterServer: 0, behind: true });
+  });
+
+  it('counts those after the first that follows its server with it, as migrate stops there', async () => {
+    await migration('20261001000000_late', '-- After its server.\n');
+    await migration('20261002000000_b');
+    await expect(checkMigrations(ledger((names) => [...names].reverse()), directory))
+      .resolves.toEqual({ missing: 0, afterServer: 2, behind: true });
   });
 
   it('cannot tell without migrations, or when the database does not answer', async () => {
@@ -97,7 +104,7 @@ describe('startMigrationCheck', () => {
     await vi.advanceTimersByTimeAsync(MIGRATION_RECHECK_MS);
     await vi.waitFor(() => expect(migrationGap()).toEqual({ missing: 0, afterServer: 1 }));
     expect(logOperationalEvent).toHaveBeenCalledWith('database_migrations_missing',
-      { missing: 0, after_server: 1, run: 'migrate --after-server' });
+      { missing: 0, after_server: 1, run: 'migrate --after-server' }, 'info');
 
     lacking = [];
     await vi.advanceTimersByTimeAsync(MIGRATION_RECHECK_MS);
@@ -105,6 +112,15 @@ describe('startMigrationCheck', () => {
     expect(logOperationalEvent).toHaveBeenCalledWith('database_migrations_complete', {});
     await vi.advanceTimersByTimeAsync(MIGRATION_RECHECK_MS * 3);
     expect(source.asked).toHaveLength(3);
+  });
+
+  it('names --after-server, as an error, when migrate has stopped before migrations the server needs', async () => {
+    await migration('20261001000000_late', '-- After its server.\n');
+    await migration('20261002000000_b');
+    start(ledger((names) => names));
+    await vi.waitFor(() => expect(migrationGap()).toEqual({ missing: 0, afterServer: 2 }));
+    expect(logOperationalEvent).toHaveBeenCalledWith('database_migrations_missing',
+      { missing: 0, after_server: 2, run: 'migrate --after-server' }, 'error');
   });
 
   it('says nothing and asks once when the database has them all', async () => {

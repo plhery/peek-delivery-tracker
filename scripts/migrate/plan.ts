@@ -67,6 +67,17 @@ export function plan<T extends Migration>(migrations: T[], recorded: Iterable<st
   return { pending, apply: stop ? pending.slice(0, stopAt) : pending, stop, unknown, applied };
 }
 
+/**
+ * What a database lacks, by the command that applies it: `migrate` the migrations before the first that follows its
+ * server (`missing`), `migrate --after-server` that one and all after it (`afterServer`). `behind`: one of them is a
+ * migration the running server may already need, whichever command applies it.
+ */
+export function shortfall(pending: Migration[]): { missing: number; afterServer: number; behind: boolean } {
+  const stop = pending.findIndex((migration) => migration.afterServer);
+  const missing = stop < 0 ? pending.length : stop;
+  return { missing, afterServer: pending.length - missing, behind: pending.some((migration) => !migration.afterServer) };
+}
+
 /** How `migrate status` exits for a plan: what `migrate` would find. */
 export function statusExit(status: Plan): ExitCode {
   if (status.unknown.length > 0) return EXIT.older;

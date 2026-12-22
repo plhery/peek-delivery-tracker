@@ -84,10 +84,11 @@ a transaction of its own with a lock timeout of 4 s and a statement timeout of 1
 (`MIGRATION_STATEMENT_TIMEOUT_SECONDS`). One that cannot have its locks is rolled back and tried
 again, up to five times 10 s apart (`MIGRATION_LOCK_TRIES`, `MIGRATION_LOCK_RETRY_SECONDS`); any
 other error rolls it back and stops. A second `migrate` waits up to 60 s for the first
-(`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server:
-start the new server, and once it serves, run `migrate --after-server`. `migrate status` changes
-nothing. Both exit with 0 when nothing is left, 3 when only migrations that follow their server
-are, 4 (`status` only) when `migrate` has some to apply, 5 when the database records migrations
+(`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server and
+leaves all after it: start the new server, and as soon as it serves, run `migrate --after-server`,
+since an upgrade over several weeks may leave some the server needs. `migrate status` changes
+nothing. Both exit with 0 when nothing is left, 3 when only `migrate --after-server` has some to
+apply, 4 (`status` only) when `migrate` has some to apply, 5 when the database records migrations
 the image lacks (an older image applies nothing), 2 on a usage error and 1 on any other failure.
 
 **At start.** With `MIGRATE_ON_START=true` and `MIGRATION_DATABASE_URL` in the server's settings,

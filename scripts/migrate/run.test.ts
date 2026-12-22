@@ -111,7 +111,7 @@ ${record('20990101000000_records')}`);
     expect(result.code).toBe(EXIT.afterServer);
     expect(result.output).toMatch(/^Applied 20990101000000_records in [\d.]+ m?s\nApplied 20990102000000_second in [\d.]+ m?s\n/);
     expect(result.output).toContain('Stopped before 20990103000000_late, which follows its server. Left (2):');
-    expect(result.output).toContain('run `migrate --after-server`');
+    expect(result.output).toContain("run `migrate --after-server` to apply them. Don't wait: the server may need the 1 that does not follow it.");
     expect(await recorded()).toEqual(['20990101000000_records', '20990102000000_second']);
     expect(await column('label')).toBe(true);
 

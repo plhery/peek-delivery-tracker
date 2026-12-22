@@ -11,7 +11,7 @@ import { settingReason } from '../../src/server/settingError';
 import { siteHosts } from '../../src/server/siteHosts';
 import { siteAuth } from '../../src/server/siteSettings';
 import { authSettings, serviceSettings, type ServiceSettings } from '../../src/server/supabaseSettings';
-import { followsItsServer } from '../migrate/plan';
+import { followsItsServer, migrationOrder, shortfall } from '../migrate/plan';
 
 /** ok passes; warn passes but asks something of you; fail makes the command exit 1; off is a service left unset. */
 export type Outcome = 'ok' | 'warn' | 'fail' | 'off';
@@ -122,14 +122,10 @@ async function checkDatabase(options: CheckOptions, service: ServiceSettings): P
     return [{ outcome: 'fail', text: `Supabase at ${origin} answered ${lacking.status} to missing_migrations` }];
   }
   const missing = lacking.body as string[];
-  const late = await Promise.all(missing.map(async (name) => {
-    try {
-      return followsItsServer((await readFile(path.join(options.migrationsDir, `${name}.sql`), 'utf8')).slice(0, 64));
-    } catch {
-      return false;
-    }
-  }));
-  const afterServer = late.filter(Boolean).length;
+  const lack = shortfall(migrationOrder(await Promise.all(missing.map(async (name) => {
+    const sql = await readFile(path.join(options.migrationsDir, `${name}.sql`), 'utf8').catch(() => '');
+    return { name, afterServer: followsItsServer(sql) };
+  }))));
   const findings: Finding[] = [];
   // Only the service role may list the app notices: a publishable key put in its place reads the migrations above.
   const notices = await ask(options, `${origin}/rest/v1/rpc/app_notices`, service.serviceRoleKey, {});
@@ -142,15 +138,21 @@ async function checkDatabase(options: CheckOptions, service: ServiceSettings): P
   } else if (!(notices.status === 404 && missing.length > 0)) {
     findings.push({ outcome: 'fail', text: `Supabase at ${origin} answered ${notices.status} to app_notices` });
   }
-  if (missing.length - afterServer > 0) {
+  if (lack.missing > 0) {
     findings.push({
       outcome: 'fail',
       text: `The database lacks ${missing.length} of the image's ${names.length} migrations: back up, then run \`migrate\``,
     });
-  } else if (afterServer > 0) {
+  } else if (lack.behind) {
+    // `migrate` has stopped before one that follows its server, and the server may need those after it.
+    findings.push({
+      outcome: 'fail',
+      text: `The database lacks ${missing.length} of the image's ${names.length} migrations: run \`migrate --after-server\` once the server serves`,
+    });
+  } else if (missing.length > 0) {
     findings.push({
       outcome: 'warn',
-      text: `The database lacks ${afterServer} migrations that follow their server: run \`migrate --after-server\` once it serves`,
+      text: `The database lacks ${missing.length} migrations that follow their server: run \`migrate --after-server\` once it serves`,
     });
   } else {
     findings.push({ outcome: 'ok', text: `The database has all ${names.length} of the image's migrations` });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyExit, duration, EXIT, followsItsServer, type Migration, migrationOrder, parseCommand, plan, redact, statusExit,
+  applyExit, duration, EXIT, followsItsServer, type Migration, migrationOrder, parseCommand, plan, redact, shortfall,
+  statusExit,
 } from './plan';
 
 const migration = (name: string, afterServer = false): Migration => ({ name, afterServer });
@@ -83,6 +84,15 @@ describe('the plan', () => {
       expect(steps.apply).toEqual([]);
       expect(applyExit(steps)).toBe(EXIT.older);
     }
+  });
+
+  it('counts what the database lacks by the command that applies it', () => {
+    const pending = (recorded: string[]) => plan(history, recorded, 'status').pending;
+    // `migrate` stops before the late one: what comes after it waits for --after-server too.
+    expect(shortfall(pending([]))).toEqual({ missing: 2, afterServer: 3, behind: true });
+    expect(shortfall(pending(names(history.slice(0, 2))))).toEqual({ missing: 0, afterServer: 3, behind: true });
+    expect(shortfall([migration('20990103000000_late', true)])).toEqual({ missing: 0, afterServer: 1, behind: false });
+    expect(shortfall([])).toEqual({ missing: 0, afterServer: 0, behind: false });
   });
 
   it('reads status without applying anything', () => {

@@ -1,12 +1,13 @@
 import 'server-only';
 import { open, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { followsItsServer } from '../../scripts/migrate/plan';
+import { followsItsServer, migrationOrder, shortfall } from '../../scripts/migrate/plan';
 import { logOperationalEvent } from './observability';
 
 /**
  * What the database lacks of the migrations the server was built with (docs/SELF-HOSTING.md): those `migrate` applies
- * (`missing`) and those that follow their server (`afterServer`), applied by `migrate --after-server` once it serves.
+ * (`missing`) and those `migrate --after-server` does once it serves (`afterServer`): the first that follows its server
+ * and all after it.
  * It never stops the server or fails `/health`: it says so in the log and in `/health`'s answer.
  */
 export interface MigrationGap {
@@ -51,7 +52,7 @@ async function startsAfterItsServer(file: string): Promise<boolean> {
 export async function checkMigrations(
   ledger: MigrationLedger,
   directory = migrationsDirectory(),
-): Promise<MigrationGap | UncheckedMigrations> {
+): Promise<(MigrationGap & { behind: boolean }) | UncheckedMigrations> {
   let names: string[];
   try {
     names = (await readdir(directory)).filter((file) => file.endsWith('.sql')).map((file) => file.slice(0, -4)).sort();
@@ -68,15 +69,14 @@ export async function checkMigrations(
     }, 'warning');
     return 'database';
   }
-  const late = await Promise.all(lacking.map((name) =>
-    startsAfterItsServer(path.join(directory, `${name}.sql`)).catch(() => false)));
-  const afterServer = late.filter(Boolean).length;
-  return { missing: lacking.length - afterServer, afterServer };
+  return shortfall(migrationOrder(await Promise.all(lacking.map(async (name) => ({
+    name, afterServer: await startsAfterItsServer(path.join(directory, `${name}.sql`)).catch(() => false),
+  })))));
 }
 
 /**
  * Checks now, and again every 10 minutes while the database lacks any of the server's migrations or does not answer.
- * Missing migrations that `migrate` applies log an error; those that follow their server, at info.
+ * They log an error, with the command that applies them, or at info when all of them follow their server.
  */
 export function startMigrationCheck(ledger: MigrationLedger, directory = migrationsDirectory()): () => void {
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -95,15 +95,14 @@ export function startMigrationCheck(ledger: MigrationLedger, directory = migrati
     if (result === 'database') return again();
     const previous = migrationGap();
     const fields = { missing: result.missing, after_server: result.afterServer };
-    if (result.missing > 0) {
-      logOperationalEvent('database_migrations_missing', { ...fields, run: 'migrate' }, 'error');
-    } else if (result.afterServer > 0) {
-      logOperationalEvent('database_migrations_missing', { ...fields, run: 'migrate --after-server' });
+    const lacking = result.missing + result.afterServer > 0;
+    if (lacking) {
+      const command = result.missing > 0 ? 'migrate' : 'migrate --after-server';
+      logOperationalEvent('database_migrations_missing', { ...fields, run: command }, result.behind ? 'error' : 'info');
     } else if (previous) {
       logOperationalEvent('database_migrations_complete', {});
     }
-    const lacking = result.missing + result.afterServer > 0;
-    state.__deliveryMigrationGap = lacking ? result : null;
+    state.__deliveryMigrationGap = lacking ? { missing: result.missing, afterServer: result.afterServer } : null;
     if (lacking) again();
   };
   void run();

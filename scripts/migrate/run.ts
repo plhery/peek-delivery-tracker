@@ -189,7 +189,9 @@ async function apply(
     const left = steps.pending.slice(steps.apply.length);
     output.out(`Stopped before ${steps.stop.name}, which follows its server. Left (${left.length}):`);
     for (const migration of left) output.out(`  ${migration.name}${migration.afterServer ? '  (after its server)' : ''}`);
-    output.out('Once the new server is serving, run `migrate --after-server` to apply them.');
+    const needed = left.filter((migration) => !migration.afterServer).length;
+    output.out('Once the new server is serving, run `migrate --after-server` to apply them.'
+      + (needed > 0 ? ` Don't wait: the server may need the ${needed} that ${needed === 1 ? 'does' : 'do'} not follow it.` : ''));
   } else {
     output.out(`Done: ${steps.apply.length} applied, nothing left.`);
   }

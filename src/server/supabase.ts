@@ -189,6 +189,19 @@ export interface ReaderCheck extends UnderWay {
   jobId: string;
 }
 
+/** A re-check a scraper release queued that still waits (waitingReleaseChecks), with what a scheduled run chooses among them by. */
+export interface WaitingReleaseCheck {
+  jobId: string;
+  packageId: string;
+  carrier: string;
+  /** Whether no scan of the parcel was ever read. */
+  unseen: boolean;
+  /** When the parcel was added, as epoch milliseconds. */
+  addedAt: number;
+  /** Whether a check has run on the parcel since the re-check was queued. */
+  checkedSince: boolean;
+}
+
 /** The sync jobs readerCheck may read as a check a reader waits for. */
 const UNDER_WAY = { state: 'in.(queued,running)', or: '(reason.eq.opened,and(reason.eq.refresh,state.eq.running))' };
 
@@ -3127,6 +3140,35 @@ export class SupabaseServiceClient extends SupabaseClient {
       if (raised[0]) return { row: raised[0], queued: false };
     }
     return { row: existing[0], queued: false };
+  }
+
+  /**
+   * The re-checks scraper releases queued (enqueueSyncJob's `background`) that wait behind every other job. One whose
+   * parcel a reader asked for since was moved up, and is left out.
+   */
+  async waitingReleaseChecks(): Promise<WaitingReleaseCheck[]> {
+    const instant = (value: unknown) => Date.parse(String(value ?? '')) || 0;
+    return rows(await this.request(`/rest/v1/sync_jobs?${query({
+      select: 'id,requested_at,packages!sync_jobs_package_id_fkey!inner(id,carrier,current_stage,created_at,last_synced_at)', kind: 'eq.package',
+      state: 'eq.queued', priority: `eq.${BACKGROUND_SYNC_PRIORITY}`, order: 'requested_at.desc', limit: '1000',
+    })}`)).flatMap(({ id, requested_at: requestedAt, packages: parcel }) => isRecord(parcel) ? [{
+      jobId: String(id), packageId: String(parcel.id), carrier: String(parcel.carrier ?? ''), unseen: parcel.current_stage === 'pending',
+      addedAt: instant(parcel.created_at), checkedSince: instant(parcel.last_synced_at) > instant(requestedAt),
+    }] : []);
+  }
+
+  /** Closes release re-checks a scheduled run made or found made. One a reader asked for or a worker claimed meanwhile stays. */
+  async finishReleaseChecks(jobIds: readonly string[], result: JsonObject): Promise<void> {
+    const now = new Date().toISOString();
+    for (let start = 0; start < jobIds.length; start += SYNC_CANDIDATES_PER_READ) {
+      await this.request(`/rest/v1/sync_jobs?${query({
+        id: `in.(${jobIds.slice(start, start + SYNC_CANDIDATES_PER_READ).join(',')})`, state: 'eq.queued',
+        priority: `eq.${BACKGROUND_SYNC_PRIORITY}`,
+      })}`, {
+        method: 'PATCH', prefer: 'return=minimal',
+        body: { state: 'succeeded', dedupe_key: null, started_at: now, completed_at: now, result },
+      });
+    }
   }
 
   async claimSyncJob(workerId: string, leaseSeconds = 90): Promise<JsonObject | null> {

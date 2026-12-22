@@ -991,7 +991,7 @@ Key JSON events:
   parcel it took and left lookups due beyond its share says `lookups_left`, and is queued again
   at once. A scheduled run's line also says how many out-for-delivery checks it started while a
   check queued ahead of it waited (`last_mile_first`), how many lookups past its share it checked in idle lanes
-  (`spare_lookups`), how many parcels due it left to a carrier resting after a rate
+  (`spare_lookups`), how many of a scraper release's re-checks it made within its share (`release_checks`), how many parcels due it left to a carrier resting after a rate
   limit (`limit_left`), `upkeep` when it did its upkeep
   ([ROUTING.md](ROUTING.md) says when), and the followed lookups it found due (`lookups_due`) with how long, in
   seconds, the longest-waiting of them had been due (`lookup_overdue_s`), as its job's result keeps them for the

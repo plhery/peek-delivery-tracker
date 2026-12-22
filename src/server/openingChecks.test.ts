@@ -65,6 +65,7 @@ describe('a check an opening brought forward', () => {
       getPackage: vi.fn(async (id: string) => rows.find((row) => row.id === id) ?? null),
       syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
       listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
+      waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
       listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
       listSyncCandidates: vi.fn().mockResolvedValue([]),
       listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),

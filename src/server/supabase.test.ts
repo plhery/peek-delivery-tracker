@@ -560,6 +560,28 @@ describe('one-off parcels and their links', () => {
     expect(request).toHaveBeenCalledTimes(2);
   });
 
+  it('reads the release re-checks still behind every other job, and closes those nobody asked for meanwhile', async () => {
+    const client = service();
+    const parcel = { id: 'package-1', carrier: 'evri', current_stage: 'pending', created_at: '2026-10-01T09:00:00+00:00', last_synced_at: null };
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([
+      { id: 'job-1', requested_at: '2026-10-02T10:00:00+00:00', packages: parcel },
+      { id: 'job-2', requested_at: '2026-10-02T10:00:00+00:00',
+        packages: { ...parcel, id: 'package-2', current_stage: 'in_transit', last_synced_at: '2026-10-02T10:00:01+00:00' } },
+    ]).mockResolvedValue(null);
+    const first = { jobId: 'job-1', packageId: 'package-1', carrier: 'evri', unseen: true, addedAt: Date.parse('2026-10-01T09:00:00Z'), checkedSince: false };
+    await expect(client.waitingReleaseChecks()).resolves.toEqual([first,
+      { ...first, jobId: 'job-2', packageId: 'package-2', unseen: false, checkedSince: true }]);
+    expect(Object.fromEntries(params(request.mock.calls[0][0]))).toMatchObject({ kind: 'eq.package', state: 'eq.queued', priority: 'eq.-30' });
+    await client.finishReleaseChecks(['job-1', 'job-2'], { checked: 1 });
+    const [path, options] = request.mock.calls[1];
+    // One moved up for a reader, or claimed, is no longer among them.
+    expect(Object.fromEntries(params(path))).toEqual({ id: 'in.(job-1,job-2)', state: 'eq.queued', priority: 'eq.-30' });
+    expect(options).toMatchObject({ method: 'PATCH', body: { state: 'succeeded', dedupe_key: null, result: { checked: 1 },
+      started_at: expect.any(String), completed_at: expect.any(String) } });
+    await client.finishReleaseChecks([], {});
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
   it('queues again when the job in the way finishes before it is read', async () => {
     const client = service();
     // The previous scheduled run held the key at the insert and was done by the read.

@@ -15,6 +15,7 @@ function client() {
   return {
     listActivePackages: vi.fn().mockResolvedValue([]), getPackage: vi.fn().mockResolvedValue(null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null), listFollowedOneOffPackages: vi.fn().mockResolvedValue([]),
+    waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]), listSyncCandidates: vi.fn().mockResolvedValue([]),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]), listWaitingPackages: vi.fn().mockResolvedValue(new Map()), sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
     autoLinkPackages: vi.fn().mockResolvedValue(0), reopenScanAnnouncements: vi.fn(async (_id: string, ids: string[]) => ids.length),

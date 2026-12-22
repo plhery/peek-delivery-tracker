@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { idlePollDelay, secondsUntilNextSync, syncWindowStart, workerPollDelay } from './background';
 import { deployedVersion } from './reviewQueues';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
-import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient } from './supabase';
+import { STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, type WaitingReleaseCheck } from './supabase';
 import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
@@ -1639,6 +1639,8 @@ function fakeClient(packages: JsonObject[] = []) {
       const listed: JsonObject[] = await listUnfiledOneOffPackages.mock.results.at(-1)?.value ?? [];
       return listed.filter((parcel) => ids.includes(String(parcel.id)));
     }),
+    waitingReleaseChecks: vi.fn().mockResolvedValue([]),
+    finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),
     listWaitingPackages: vi.fn().mockResolvedValue(new Map()),
     sharedAlertPackageIds: vi.fn().mockResolvedValue(new Set()),
@@ -4696,6 +4698,82 @@ describe('TrackingSyncService', () => {
         const last = await third.run;
         expect(last).toMatchObject({ checked: 2, gave_way: true, last_mile_first: 1 });
         expect(last).not.toHaveProperty('spare_lookups');
+      });
+    });
+
+    describe('the re-checks a scraper release queued', () => {
+      const job = (id: string, extra: Partial<WaitingReleaseCheck> = {}): WaitingReleaseCheck => ({ jobId: `job-${id}`, packageId: id, carrier: 'evri',
+        unseen: false, addedAt: Date.parse('2026-09-01T09:00:00Z'), checkedSince: false, ...extra });
+      const setUp = (owned: JsonObject[], lookups: JsonObject[], jobs: WaitingReleaseCheck[], stored: JsonObject[]) => {
+        const asked: string[] = [];
+        const adapter = { fetch: vi.fn(async (_carrier: string, number: string): Promise<CarrierResult> => {
+          asked.push(number);
+          return { status: 'in_transit' };
+        }) };
+        const client = fakeClient(owned);
+        client.listFollowedOneOffPackages.mockResolvedValue(lookups);
+        client.waitingReleaseChecks.mockResolvedValue(jobs);
+        client.listSyncCandidates.mockImplementation(async (ids) => stored.filter((row) => ids.includes(String(row.id))));
+        client.getPackage.mockImplementation(async (id) => [...owned, ...lookups, ...stored].find((row) => row.id === id) ?? null);
+        return { client, asked, run: () => new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync() };
+      };
+      const checked = (row: JsonObject, last: string): JsonObject => ({ ...row, last_synced_at: last });
+
+      it('go first in the lookups\' places, three a run, one without a scan first, then the newest added', async () => {
+        const jobs = [job('older', { addedAt: 1 }), job('newest', { addedAt: 3 }), job('newer', { addedAt: 2 }), job('empty', { addedAt: 0, unseen: true })];
+        const { client, asked, run } = setUp([checked(parcel('a', 'a', 'ctt', 'ACCOUNT1'), '2026-09-04T07:00:00Z'),
+          checked(parcel('b', 'b', 'la-poste', 'ACCOUNT2'), '2026-09-04T07:40:00Z')],
+        [checked(parcel('l1', null, 'swiss-post', 'LOOKUP1'), '2026-09-04T06:50:00Z'), checked(parcel('l2', null, 'dpd-de', 'LOOKUP2'), '2026-09-04T09:00:00Z')],
+        jobs, [parcel('older', null, 'evri', 'OLDER'), parcel('newest', null, 'posti', 'NEWEST'), parcel('newer', 'c', 'bpost', 'NEWER'),
+          parcel('empty', null, 'an-post', 'EMPTY')]);
+        const summary = await run();
+        // The accounts' parcels are first and third in the run's order with them as without; the lookups move back.
+        expect(asked).toEqual(['ACCOUNT1', 'EMPTY', 'ACCOUNT2', 'NEWEST', 'NEWER', 'LOOKUP1', 'LOOKUP2']);
+        expect(summary).toMatchObject({ checked: 7, release_checks: 3 });
+        expect(client.finishReleaseChecks.mock.calls.map(([ids]) => ids).filter((ids) => ids.length).sort()).toEqual([['job-empty'], ['job-newer'], ['job-newest']]);
+        expect(client.finishReleaseChecks).toHaveBeenCalledWith(['job-empty'], expect.objectContaining({ checked: 1, updated: 1 }));
+        const triggers = new Map(client.startSyncAttempt.mock.calls.map(([, attempt]) => [attempt.package_id, attempt.trigger]));
+        expect([triggers.get('empty'), triggers.get('l1')]).toEqual(['release', 'scheduled']);
+      });
+
+      it('count in the run\'s share of lookups, and wait for its parcels out for delivery', async () => {
+        const lookups = Array.from({ length: LOOKUPS }, (_, index) => parcel(`l${index}`, null, 'swiss-post', `LOOKUP${index}`));
+        const delivering = { ...parcel('delivering', null, 'swiss-post', 'DELIVERING'), current_stage: 'out_for_delivery',
+          last_synced_at: '2026-09-04T06:00:00Z' };
+        const { asked, run } = setUp([], [...lookups, delivering], [job('r')], [parcel('r', null, 'swiss-post', 'RELEASE')]);
+        await expect(run()).resolves.toMatchObject({ checked: LOOKUPS, release_checks: 1, lookups_left: true });
+        expect(asked.slice(0, 2)).toEqual(['DELIVERING', 'RELEASE']);
+      });
+
+      it('leave out a parcel checked since, one the run checks anyway and one of a carrier that spaces its checks out', async () => {
+        const due = parcel('due', 'a', 'ctt', 'DUE');
+        const lookup = parcel('lookup', null, 'la-poste', 'LOOKUP');
+        const paced = parcel('paced', null, 'poste-italiane', 'PACED');
+        const recent = { ...parcel('recent', null, 'evri', 'RECENT'), carrier_data: { routing: { version: 1, configured_carrier: 'evri', next_check_at: '2026-09-04T10:20:00Z' } } };
+        const { client, asked, run } = setUp([due], [lookup], [job('answered', { checkedSince: true }), job('due'), job('lookup'),
+          job('paced', { carrier: 'poste-italiane' }), job('recent')], [due, lookup, paced, recent, parcel('answered', null, 'evri', 'ANSWERED')]);
+        const summary = await run();
+        expect([...asked].sort()).toEqual(['DUE', 'LOOKUP']);
+        expect(summary).not.toHaveProperty('release_checks');
+        // The one checked since is closed without a check; the others keep their jobs.
+        expect(client.finishReleaseChecks.mock.calls.map(([ids]) => ids)).toEqual([['job-answered']]);
+      });
+
+      it('are left out when a check took the parcel since the run listed it, or when they cannot be read', async () => {
+        const first = setUp([], [], [job('r')], [parcel('r', null, 'evri', 'RELEASE')]);
+        first.client.getPackage.mockImplementation(async () => checked(parcel('r', null, 'evri', 'RELEASE'), '2026-09-04T09:59:59Z'));
+        await expect(first.run()).resolves.toMatchObject({ checked: 0 });
+        expect(first.asked).toEqual([]);
+        const captured = vi.spyOn(observability, 'captureOperationalError').mockImplementation(() => null);
+        const second = setUp([parcel('a', 'a', 'ctt', 'ACCOUNT')], [], [], []);
+        second.client.waitingReleaseChecks.mockRejectedValue(new Error('timeout'));
+        await expect(second.run()).resolves.toMatchObject({ checked: 1 });
+        expect(captured).toHaveBeenCalledWith(expect.any(Error), { component: 'tracking', operation: 'list_release_checks' });
+        // A job that could not be closed doesn't fail the run: the next one finds the parcel checked.
+        const third = setUp([], [], [job('r')], [parcel('r', null, 'evri', 'RELEASE')]);
+        third.client.finishReleaseChecks.mockImplementation(async (ids: string[]) => { if (ids.length) throw new Error('timeout'); });
+        await expect(third.run()).resolves.toMatchObject({ checked: 1, release_checks: 1 });
+        expect(captured).toHaveBeenLastCalledWith(expect.any(Error), { component: 'tracking', operation: 'finish_release_check' });
       });
     });
 

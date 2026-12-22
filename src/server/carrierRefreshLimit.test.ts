@@ -14,6 +14,7 @@ function client(packages: JsonObject[], lookups: JsonObject[] = []) {
     getPackage: vi.fn(async (id: string) => [...packages, ...lookups].find((parcel) => parcel.id === id) ?? null),
     syncJobQueuedAhead: vi.fn().mockResolvedValue(null),
     listFollowedOneOffPackages: vi.fn().mockResolvedValue(lookups),
+    waitingReleaseChecks: vi.fn().mockResolvedValue([]), finishReleaseChecks: vi.fn().mockResolvedValue(undefined),
     listUnfiledOneOffPackages: vi.fn().mockResolvedValue([]),
     listSyncCandidates: vi.fn().mockResolvedValue([]),
     listUnwatchedPackageIds: vi.fn().mockResolvedValue([]),

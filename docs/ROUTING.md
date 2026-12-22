@@ -1303,7 +1303,12 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   carrier never asked or newly recognizing the number, then one asked again), 50 at a time: the next batch goes once the last
   one's checks are done. One still in its cooldown is queued by the first scheduled run after
   the cooldown ends. These checks wait behind every other job, a lookup's own check too, and
-  keep the scheduled cadence; they are recorded with the `release` trigger. Asking for the
+  keep the scheduled cadence; they are recorded with the `release` trigger. So that they don't wait for a
+  gap between runs, a scheduled run makes up to `MAX_RELEASE_CHECKS_PER_SYNC` of them itself: parcels
+  without a scan first, then the newest added. They count in its share of lookups and take the first places of its lookups, but
+  for those out for delivery, so no account's parcel starts later for them. One of a carrier the
+  catalog spaces out (`tracking.refresh`) stays with the queue, and a run closes the job of a parcel
+  checked since it was queued. Asking for the
   parcel's check moves a queued one up. Only parcels filed under no carrier, or showing a
   provider's history, are looked at. A lookup nobody follows any more gets this one check,
   unless the schedule keeps it as one filed under no carrier. Any other open parcel of those 30 days whose

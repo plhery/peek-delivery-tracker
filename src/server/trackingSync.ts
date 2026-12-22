@@ -154,6 +154,13 @@ const ONE_OFF_FOLLOWED_MS = 24 * 60 * 60 * 1_000;
 /** A catalog queues the checks of parcels its rules point to another carrier this many at a time. */
 const MAX_REDETECTIONS = 50;
 /**
+ * The re-checks a scraper release queued (queueRedetections) that a scheduled run makes itself, within its share of
+ * lookups: they wait behind every other job, and in a busy hour the runs leave them hardly a gap.
+ */
+export const MAX_RELEASE_CHECKS_PER_SYNC = 3;
+/** The waiting re-checks a run reads to find those among: some are in the run already, or in their cooldown. */
+const RELEASE_CHECKS_READ = 12;
+/**
  * Someone waits for a parcel no notification can reach this long after its account's apps or one of its links were
  * last opened: it is checked hourly until then, and every UNWATCHED_HOURS after.
  */
@@ -1014,6 +1021,15 @@ export function urgentFirst(parcels: JsonObject[], now: Date): JsonObject[] {
   return parcels.map((parcel) => refreshLimit(parcel) !== undefined ? queues.get(carrier(parcel))!.shift()! : parcel);
 }
 
+/**
+ * A run's parcels with `first` in the places of its parcels that `yields` holds for, which each move back into the next
+ * of those places, the last ones to the end: every other parcel keeps its place.
+ */
+function inPlacesOf(parcels: JsonObject[], first: readonly JsonObject[], yields: (parcel: JsonObject) => boolean): JsonObject[] {
+  const queue = [...first, ...parcels.filter(yields)];
+  return [...parcels.map((parcel) => yields(parcel) ? queue.shift()! : parcel), ...queue];
+}
+
 /** Whether the parcel is out for delivery today (`deliveringToday`) or expected today: its news may come any minute. */
 function urgentToday(parcel: JsonObject, now: Date): boolean {
   return (parcel.current_stage === 'out_for_delivery' && deliveringToday(parcel, now)) || expectedToday(parcel, now);
@@ -1656,6 +1672,8 @@ export interface SyncSummary extends JsonObject {
   spare_lookups?: number;
   /** A scheduled run reached its 4 minutes with parcels it took left to check: it is queued again at once. */
   budget_left?: true;
+  /** The re-checks a scraper release queued that a scheduled run made within its share of lookups. */
+  release_checks?: number;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
   last_mile_first?: number;
   /** The parcels due a scheduled run left to a carrier's rest after a rate limit, or past the one it takes of it (carrierLimits.ts). */
@@ -2566,11 +2584,12 @@ export class TrackingSyncService {
       const started = performance.now();
       // The lists the run starts from are read at once: none needs another's answer but the shared
       // alerts, which need the parcels, so the run waits for the slowest rather than for them all.
-      const [unwatched, waitedFor, { active, shared }, lookupLists] = await allRead([
+      const [unwatched, waitedFor, { active, shared }, lookupLists, releaseJobs] = await allRead([
         this.unwatchedPackages(now, context.signal),
         this.waitingPackages(now, context.signal),
         this.client.listActivePackages().then(async (active) => ({ active, shared: await this.sharedAlertPackages(active, context.signal) })),
         this.readOneOffPackages(now, context.signal),
+        this.releaseChecks(now, context.signal),
       ]);
       for (const [id, check] of this.#broughtForward) if (now.getTime() - check.to > BROUGHT_FORWARD_KEPT_MS) this.#broughtForward.delete(id);
       const schedule = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => scheduledSyncDue(this.scheduledAs(parcel), at, {
@@ -2621,31 +2640,42 @@ export class TrackingSyncService {
           return keptLookups;
         }
       };
-      const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
+      // The re-checks a scraper release queued that the run makes are part of its lookups' share. One of an account's
+      // parcel that is due waits for the parcel's own check, which stands in for it.
+      const dueIds = new Set(owned.map((parcel) => String(parcel.id)));
+      const releases = [...releaseJobs.keys()].filter((parcel) => !dueIds.has(String(parcel.id))).slice(0, MAX_RELEASE_CHECKS_PER_SYNC);
+      const lookupShare = MAX_ONE_OFF_PACKAGES_PER_SYNC - releases.length;
+      const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, lookupShare,
         late, context.signal, admit);
-      if (!admitted) admit([], MAX_ONE_OFF_PACKAGES_PER_SYNC);
+      if (!admitted) admit([], lookupShare);
       if (lookupLists.failed.size === 0) this.#lastDue = { at: now.getTime(), ids: new Set(late.keys()) };
       if (limitLeft) summary.limit_left = limitLeft;
       if (oneOff.backlog) {
         summary.lookups_due = oneOff.backlog.due;
         summary.lookup_overdue_s = Math.round(oneOff.backlog.overdueMs / 1_000);
       }
-      const parcels = urgentFirst([...latestFirst([...shares.filter((parcel) => !rechecks.has(parcel)), ...oneOff.parcels], late),
-        ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)], now);
       // The run's out-for-delivery checks, due on the last mile's 2 or 5 minutes: a check queued ahead of
       // the run waits for them. A lookup nobody follows any more is never on the last mile.
       const followed = new Set(lookupLists.followed.map((parcel) => String(parcel.id)));
       const lastMile = new Set([...shares.filter((parcel) => schedule(false)(parcel, now) === 'last_mile'),
         ...oneOff.parcels.filter((parcel) => followed.has(String(parcel.id)) && schedule(true)(parcel, now) === 'last_mile')]);
+      // A release's re-check of a lookup the run takes anyway is that lookup's own check. The others go first among the
+      // lookups, but for those out for delivery: no account's parcel starts later for them.
+      const taken = new Set(oneOff.parcels.map((parcel) => String(parcel.id)));
+      const released = new Set(releases.filter((parcel) => !taken.has(String(parcel.id))));
+      const releasedIds = new Set([...released].map((parcel) => String(parcel.id)));
+      const parcels = inPlacesOf(urgentFirst([...latestFirst([...shares.filter((parcel) => !rechecks.has(parcel)), ...oneOff.parcels], late),
+        ...shares.filter((parcel) => rechecks.has(parcel)).slice(0, MAX_UNSEEN_RECHECKS_PER_SYNC)], now),
+      [...released], (parcel) => parcel.one_off === true && !lastMile.has(parcel));
+      const spare = oneOff.spare.filter((parcel) => !releasedIds.has(String(parcel.id)));
       // Copies of one number, in several accounts or followed without one, share their lookups, with
       // those of the run that stopped for another check before this one, while its time lasts.
-      const lookups = new SharedLookups([...parcels, ...oneOff.spare], earlier && performance.now() < earlier.until ? earlier : undefined);
+      const lookups = new SharedLookups([...parcels, ...spare], earlier && performance.now() < earlier.until ? earlier : undefined);
       // The accounts whose parcels a merge changed during the run.
       const merged = new Set<string>();
       // The parcels not started yet, in the run's order, with what each holds while it is checked;
       // what the checks under way hold, and those checks.
       const waiting = [...parcels];
-      const spare = [...oneOff.spare];
       const keys = new Map([...parcels, ...spare].map((parcel) => [parcel, checkKeys(parcel, !askedForCheck(context.trigger))]));
       const browser = new Map([...parcels, ...spare].map((parcel) => [parcel, this.opensBrowser(parcel)]));
       const running = new Set<Promise<void>>();
@@ -2676,15 +2706,17 @@ export class TrackingSyncService {
         await steps;
       };
       const check = async (parcel: JsonObject, touched: boolean, hold: CheckHold): Promise<void> => {
-        // A check since the run listed it, such as a release's re-check on another server, stands in for a recheck,
-        // and a reader's check of the parcel during the run, in the readers' lane, for the run's.
-        if ((rechecks.has(parcel) || touched) && !await this.uncheckedSinceListed(parcel, context.signal)) return;
+        // A check since the run listed it, such as a release's re-check on another server, stands in for a recheck or
+        // a release's own, and a reader's check of the parcel during the run, in the readers' lane, for the run's.
+        const release = released.has(parcel);
+        if ((rechecks.has(parcel) || release || touched) && !await this.uncheckedSinceListed(parcel, context.signal)) return;
         // A merge earlier in the run removed the parcel or gave it the other leg: the next run checks it.
         if (merged.has(String(parcel.user_id)) && !await this.unmergedSinceListed(parcel, context.signal)) return;
         summary.checked += 1;
+        if (release) summary.release_checks = (summary.release_checks ?? 0) + 1;
         let outcome: SyncOutcome | undefined;
         try {
-          outcome = await this.syncOne(parcel, context, lookups,
+          outcome = await this.syncOne(parcel, release ? { ...context, trigger: 'release' } : context, lookups,
             () => { if (typeof parcel.user_id === 'string') unmerged.add(parcel); });
         } finally {
           if (outcome !== 'updated') unmerged.delete(parcel);
@@ -2693,6 +2725,7 @@ export class TrackingSyncService {
           hold.completed = { generation: parcel.tracking_generation, carrier: parcel.carrier, postcode: parcel.dpd_postcode };
         }
         summary[outcome] += 1;
+        if (release) await this.finishReleaseCheck(releaseJobs.get(parcel)!, outcome, context.signal);
         if (outcome !== 'updated') {
           if (owed && !unmerged.size) await afterwards(notify);
           return;
@@ -2973,6 +3006,41 @@ export class TrackingSyncService {
     }
     if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, waiting: redetections.waiting.length });
     return queued;
+  }
+
+  /**
+   * The parcels whose re-check a scraper release queued and the run may make now, with each one's job: those without a
+   * scan first, whose readers see an empty page, then the newest added. One of a carrier that spaces its checks out
+   * (`refreshLimit`) stays with the queue, and one checked since it was queued has its answer: its job is closed. When
+   * they cannot be read, the run goes on without.
+   */
+  private async releaseChecks(now: Date, signal?: AbortSignal): Promise<Map<JsonObject, string>> {
+    try {
+      const waiting = await this.client.waitingReleaseChecks();
+      await this.client.finishReleaseChecks(waiting.filter((job) => job.checkedSince).map((job) => job.jobId), emptySyncSummary());
+      const next = waiting.filter((job) => !job.checkedSince && refreshLimit({ carrier: job.carrier }) === undefined)
+        .sort((a, b) => Number(b.unseen) - Number(a.unseen) || b.addedAt - a.addedAt).slice(0, RELEASE_CHECKS_READ);
+      if (!next.length) return new Map();
+      const stored = new Map((await this.client.listSyncCandidates(next.map((job) => job.packageId))).map((parcel) => [String(parcel.id), parcel]));
+      return new Map(next.flatMap((job): Array<[JsonObject, string]> => {
+        const parcel = stored.get(job.packageId);
+        return parcel && refreshLimit(parcel) === undefined && isTrackingSyncDue(parcel, now) ? [[parcel, job.jobId]] : [];
+      }));
+    } catch (error) {
+      signal?.throwIfAborted();
+      captureOperationalError(error, { component: 'tracking', operation: 'list_release_checks' });
+      return new Map();
+    }
+  }
+
+  /** Closes the job of a release's re-check the run made. One left open is closed by the next run, which finds the parcel checked. */
+  private async finishReleaseCheck(jobId: string, outcome: SyncOutcome, signal?: AbortSignal): Promise<void> {
+    try {
+      await this.client.finishReleaseChecks([jobId], { ...emptySyncSummary(), checked: 1, [outcome]: 1 });
+    } catch (error) {
+      signal?.throwIfAborted();
+      captureOperationalError(error, { component: 'tracking', operation: 'finish_release_check' });
+    }
   }
 
   /**

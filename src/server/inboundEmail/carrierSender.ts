@@ -156,6 +156,20 @@ export function carriersNamed(name: string): readonly CarrierId[] {
   return carriersByName.get(compactName(name)) ?? [];
 }
 
+/** Words a carrier's sender puts after the carrier's name for the part of it that writes ("Example Post Pickup"). */
+const SERVICE_WORDS = new Set(['pickup', 'relais', 'parcel', 'parcels', 'paket', 'colis', 'delivery', 'livraison', 'tracking', 'suivi',
+  'notification', 'notifications', 'alerts', 'updates', 'service', 'info']);
+
+/**
+ * The carriers a sender goes by the name of (carriersNamed), alone or with only words for a service of theirs after it.
+ * Any other word makes it another company's name ("UPS Store Example").
+ */
+export function carriersSigning(sender: string): readonly CarrierId[] {
+  const words = sender.trim().split(/\s+/);
+  while (words.length > 1 && !carriersNamed(words.join(' ')).length && SERVICE_WORDS.has(words.at(-1)!.toLowerCase())) words.pop();
+  return carriersNamed(words.join(' '));
+}
+
 /** The names the carriers go by, which their emails write where a shop's would stand. */
 export function carrierNames(carriers: readonly CarrierId[]): string[] {
   return carriers.flatMap((carrier) => {

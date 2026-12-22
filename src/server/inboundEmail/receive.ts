@@ -17,7 +17,7 @@ import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type Pa
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { isTrackingSyncDue } from '../trackingSync';
-import { carrierNames, carriersNamed, carriersOfAddress, helpDeskAddress, helpDeskShop, site } from './carrierSender';
+import { carrierNames, carriersOfAddress, carriersSigning, helpDeskAddress, helpDeskShop, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -280,7 +280,7 @@ export function loggedSender(mail: InboundMail, label: string): string {
  * email gives (DPD Germany's). A shop that shares a carrier's name keeps it for the parcels other carriers bring.
  */
 function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly CarrierId[] {
-  const named = carriersNamed(mail.sender);
+  const named = carriersSigning(mail.sender);
   if (!named.length) return [];
   const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
   if (!numbers.length) return [];

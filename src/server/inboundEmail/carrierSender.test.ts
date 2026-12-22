@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
-import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, helpDeskShop, shortCodeCarriersNamed } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, carriersSigning, helpDeskShop, shortCodeCarriersNamed } from './carrierSender';
 import { readInboundMail } from './mail';
 import { loggedSender, mailReading, readText } from './receive';
 import { shopNamedIn } from './shopName';
@@ -18,6 +18,24 @@ describe('the carriers a sender goes by the name of', () => {
     // A shop that also delivers: its emails are the shop's.
     expect(carriersNamed('AliExpress')).toEqual([]);
     expect(carriersNamed('')).toEqual([]);
+  });
+
+  it('knows a carrier whose sender adds a service of its own to the name, and no company with another word in it', () => {
+    expect(carriersSigning('Chronopost Pickup')).toEqual(['chronopost']);
+    expect(carriersSigning('Royal Mail Parcel Notifications')).toEqual(['royal-mail']);
+    expect(carriersSigning('Royal Mail')).toEqual(['royal-mail']);
+    expect(carriersSigning('UPS Store Example')).toEqual([]);
+    expect(carriersSigning('Example Pickup')).toEqual([]);
+    expect(carriersSigning('Pickup')).toEqual([]);
+    expect(carriersSigning('')).toEqual([]);
+  });
+
+  it('names a parcel after the shop when such a sender writes from a domain of its own, and only for its own numbers', async () => {
+    const reading = async (number: string) => mailReading(await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=utf-8', 'From: Chronopost Pickup <noreply@pickup.example>',
+      'Subject: Votre colis est en chemin', '', `Numéro de colis : ${number}`, 'Expéditeur : EXAMPLE SHOP'].join('\r\n'))));
+    expect(await reading('XW729461833JF')).toMatchObject({ carriers: ['chronopost'], label: 'Example Shop' });
+    expect(await reading('1Z999AA10123456784')).toMatchObject({ carriers: [], label: 'Chronopost Pickup' });
   });
 });
 

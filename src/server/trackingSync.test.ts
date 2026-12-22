@@ -4572,6 +4572,17 @@ describe('TrackingSyncService', () => {
         const summary = await second.run;
         expect(summary).toMatchObject({ checked: 1, gave_way: true });
         expect(summary).not.toHaveProperty('spare_lookups');
+        // Nor while the run's second lookup out for delivery, which goes before the check ahead, waits for its carrier.
+        const third = setUp([], [...share().map((lookup, index) => (index < 2 ? { ...lookup, current_stage: 'out_for_delivery' } : lookup)),
+          past('late', 'ctt', 'TEST0001')]);
+        third.client.syncJobQueuedAhead.mockResolvedValue(-5);
+        await vi.waitFor(() => expect(third.asked).toHaveLength(1));
+        await pause();
+        expect(third.asked).toHaveLength(1);
+        await third.drain();
+        const last = await third.run;
+        expect(last).toMatchObject({ checked: 2, gave_way: true, last_mile_first: 1 });
+        expect(last).not.toHaveProperty('spare_lookups');
       });
     });
 

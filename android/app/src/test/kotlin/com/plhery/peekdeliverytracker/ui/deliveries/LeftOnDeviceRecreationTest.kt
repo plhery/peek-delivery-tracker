@@ -30,7 +30,7 @@ class LeftOnDeviceRecreationTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val words = "Your deliveries are full, so 2 parcels stayed on this device. Archive or delete a few, and Peek will offer them again."
+    private val words = "Your list is full, so 2 parcels stayed on this device. Archive or delete a few, and Peek will offer them again."
 
     private fun toastShown(): Boolean = compose.onAllNodes(hasTestTag(INLINE_TOAST) and hasContentDescription(words, substring = true))
         .fetchSemanticsNodes().isNotEmpty()

@@ -43,7 +43,7 @@ Uma conta não custa nada: o Peek não mostra anúncios nem vende dados. Para ve
 
 O Peek esquece-a 30 dias depois de ser entregue ou devolvida, 90 dias depois da última novidade (uma leitura, ou alguém que abre a ligação dela), ou de imediato se lho pedires a partir do dispositivo que a pesquisou. O rodapé da página da encomenda diz quando: «O Peek esquece esta encomenda 30 dias após a entrega.» ou «O Peek esquece esta encomenda a» e uma data. Depois disso, o navegador guarda a última cópia, marcada como já não atualizada, até a removeres.
 
-Para esquecer já uma encomenda no site, escolhe «Esquecer agora» no rodapé da página dela: «A ligação deixa de funcionar e o número é eliminado. Não há sessão para terminar.» Nas apps, Definições › «Neste dispositivo» › «Esquecer todas» esquece todas as encomendas desse dispositivo.
+Para esquecer já uma encomenda no site, escolhe «Esquecer agora» no rodapé da página dela: «A ligação deixa de funcionar e o número é eliminado.» Nas apps, Definições › «Neste dispositivo» › «Esquecer todas» esquece todas as encomendas desse dispositivo.
 
 ## Como abro as minhas encomendas noutro telemóvel ou computador?
 
@@ -54,7 +54,7 @@ No site, escolhe «Abre-as noutro dispositivo» por baixo da tua lista «Neste d
 - Abre-a lá | O outro dispositivo adiciona as encomendas para as quais tem espaço e diz quantas chegaram. Abre a ligação outra vez para trazer as restantes.
 :::
 
-> «Quem tiver esta ligação pode seguir estas encomendas e esquecê-las: guarda-a para ti.»
+> «Quem tiver esta ligação pode seguir estas encomendas e eliminá-las: guarda-a para ti.»
 
 As apps não abrem estas ligações: num telemóvel, a ligação abre no navegador. Para teres as mesmas encomendas nas apps e no site, inicia sessão em cada um.
 

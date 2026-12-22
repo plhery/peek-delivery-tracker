@@ -43,7 +43,7 @@ Un compte ne coûte rien : Peek n'affiche pas de pub et ne vend pas de données.
 
 Peek l'oublie 30 jours après sa livraison ou son retour, 90 jours après ses dernières nouvelles (un scan, ou quelqu'un qui ouvre son lien), ou tout de suite quand tu le demandes depuis l'appareil qui l'a recherché. Le bas de la page du colis dit quand : « Peek oublie ce colis 30 jours après la livraison. » ou « Peek oublie ce colis le » et une date. Ton navigateur garde ensuite sa dernière copie, marquée comme n'étant plus mise à jour, jusqu'à ce que tu la retires.
 
-Pour oublier un colis tout de suite sur le site, choisis « L’oublier maintenant » en bas de sa page : « Le lien ne fonctionnera plus et le numéro sera supprimé. Aucune déconnexion nécessaire. » Dans les apps, Réglages › « Sur cet appareil » › « Tout oublier » oublie tous les colis de cet appareil.
+Pour oublier un colis tout de suite sur le site, choisis « L’oublier maintenant » en bas de sa page : « Le lien ne fonctionnera plus et le numéro sera supprimé. » Dans les apps, Réglages › « Sur cet appareil » › « Tout oublier » oublie tous les colis de cet appareil.
 
 ## Comment ouvrir mes colis sur un autre téléphone ou ordinateur ?
 
@@ -54,7 +54,7 @@ Sur le site, choisis « Les ouvrir sur un autre appareil » sous ta liste « Sur
 - Ouvre-le là-bas | L'autre appareil ajoute les colis pour lesquels il a de la place et dit combien sont arrivés. Rouvre le lien pour les autres.
 :::
 
-> « Avec ce lien, on peut suivre ces colis et les oublier : garde-le pour toi. »
+> « N’importe qui avec ce lien peut suivre et supprimer ces colis : garde-le pour toi. »
 
 Les apps n'ouvrent pas ces liens : sur un téléphone, le lien s'ouvre dans le navigateur. Pour avoir les mêmes colis dans les apps et sur le site, connecte-toi sur chacun.
 

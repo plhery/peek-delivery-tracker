@@ -1026,7 +1026,7 @@ describe('ParcelPage stages and troubles', () => {
     expect(foot.getByText('Peek forgets this parcel on 30 Dec.')).toBeVisible();
     expect(foot.getByRole('button', { name: 'Forget it now' })).toBeVisible();
     expect(screen.getAllByRole('button', { name: 'Forget it now' })).toHaveLength(1);
-    expect(screen.queryByText('The link stops working and the number is deleted. Nothing to sign out of.')).toBeNull();
+    expect(screen.queryByText('The link stops working and the number is deleted.')).toBeNull();
     expect(screen.getByRole('heading', { level: 2, name: 'Waiting for something else?' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Name it' })).toBeNull();
     await waitFor(() => expect(document.querySelector('.peekp-pip')).toHaveClass('peekp-pip--open'));
@@ -1203,7 +1203,7 @@ describe('ParcelPage actions', () => {
     open();
     await user.click(await screen.findByRole('button', { name: 'Forget it now' }));
     const dialog = screen.getByRole('dialog', { name: 'Forget this parcel?' });
-    expect(dialog).toHaveAccessibleDescription('The link stops working and the number is deleted. Nothing to sign out of.');
+    expect(dialog).toHaveAccessibleDescription('The link stops working and the number is deleted.');
     expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus();
     // Cancelling forgets nothing.
     await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
@@ -1526,7 +1526,7 @@ describe('ParcelPage keeping', () => {
     expect(counted.mock.calls).toEqual([['parcel-link-alerts-open'], ['parcel-link-sign-in'], ['parcel-link-email']]);
     const sheet = await screen.findByRole('dialog', { name: 'Sign in to keep it' });
     expect(within(sheet).getAllByText(/Peek emails the address you sign in with when it arrives/).length).toBeGreaterThan(0);
-    expect(within(sheet).queryByText(/gets notifications like your other parcels/)).toBeNull();
+    expect(within(sheet).queryByText(/notifies you like your other parcels/)).toBeNull();
     expect(pendingKeep()).toBeNull();
     await user.click(within(sheet).getByRole('button', { name: 'Continue with Google' }));
     expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).toMatchObject({ id: LINK_ID, email: true });
@@ -1538,7 +1538,7 @@ describe('ParcelPage keeping', () => {
     expect(counted.mock.calls).toEqual([['parcel-link-sign-in']]);
     counted.mockRestore();
     const plain = screen.getByRole('dialog', { name: 'Sign in to keep it' });
-    expect(within(plain).getAllByText(/gets notifications like your other parcels/).length).toBeGreaterThan(0);
+    expect(within(plain).getAllByText(/notifies you like your other parcels/).length).toBeGreaterThan(0);
     await user.click(within(plain).getByRole('button', { name: 'Continue with Google' }));
     expect(JSON.parse(sessionStorage.getItem(PENDING_KEEP_STORAGE_KEY)!)).not.toHaveProperty('email');
     unmount();
@@ -1580,7 +1580,7 @@ describe('ParcelPage keeping', () => {
     const user = userEvent.setup();
     open(session);
     const add = await screen.findByRole('button', { name: 'Add to my deliveries' });
-    expect(screen.getByText('It gets notifications like your other parcels. The person who shared it sees nothing of yours.')).toBeVisible();
+    expect(screen.getByText('It notifies you like your other parcels. The person who shared it sees nothing of yours.')).toBeVisible();
     expect(screen.queryByRole('button', { name: /Create an account/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
     expect(screen.queryByText('Shared with you')).toBeNull();
@@ -1603,7 +1603,7 @@ describe('ParcelPage keeping', () => {
   });
 
   it.each([
-    ['quota', 'Your deliveries are full. Archive or delete a few parcels, then add this one.'],
+    ['quota', 'Your list is full. Archive or delete a few parcels, then add this one.'],
     ['unavailable', 'This parcel has been forgotten'],
     ['failed', 'Couldn’t add this parcel. Check the details and try again.'],
   ] as const)('stays on the page and says why when keeping ends with %s', async (outcome, message) => {

@@ -389,7 +389,7 @@ describe('the carrier to contact after an answer a delivery issue may lie behind
     const { send, notes } = open({ contact });
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     await user.click(within(bubble()).getByRole('button', { name: 'Wrong status' }));
-    expect(within(bubble()).getByRole('status')).toHaveTextContent('Tell us where we’re wrong, or contact UPS if there’s a delivery issue.');
+    expect(within(bubble()).getByRole('status')).toHaveTextContent('Tell us what Peek got wrong, or contact UPS about a delivery issue.');
     const link = within(bubble()).getByRole('link', { name: 'Contact UPS support' });
     expect(link).toHaveAttribute('href', contact.href);
     expect(link).toHaveAttribute('target', '_blank');

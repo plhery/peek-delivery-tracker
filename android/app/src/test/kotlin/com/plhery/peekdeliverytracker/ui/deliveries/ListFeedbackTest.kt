@@ -236,7 +236,7 @@ class ListFeedbackTest {
     fun theParcelsAFullAccountLeftOnThePhoneAreSaidOnceForEightSeconds() {
         show()
         compose.mainClock.autoAdvance = false
-        val words = "Your deliveries are full, so 2 parcels stayed on this device. Archive or delete a few, and Peek will offer them again."
+        val words = "Your list is full, so 2 parcels stayed on this device. Archive or delete a few, and Peek will offer them again."
         compose.runOnUiThread { source.leftOnDevice.value = ParcelStore.LeftOnDevice(2) }
         advance(100)
         toast(words).assertExists()
@@ -253,7 +253,7 @@ class ListFeedbackTest {
         // One parcel, in the singular.
         compose.runOnUiThread { source.leftOnDevice.value = ParcelStore.LeftOnDevice(1) }
         advance(100)
-        toast("Your deliveries are full, so 1 parcel stayed on this device. Archive or delete a few, and Peek will offer it again.").assertExists()
+        toast("Your list is full, so 1 parcel stayed on this device. Archive or delete a few, and Peek will offer it again.").assertExists()
     }
 
     @Test

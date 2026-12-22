@@ -740,7 +740,7 @@ class ParcelPageTest {
         openMenu()
         choose(ParcelMenuItem.Restore)
         compose.onNodeWithTag(ACTION_ERROR).assertExists()
-        compose.onNode(hasText("Your deliveries are full. Archive or delete a few parcels, then try again.")).assertExists()
+        compose.onNode(hasText("Your list is full. Archive or delete a few parcels, then try again.")).assertExists()
         assertEquals(emptyList<Any>(), source.restored)
         assertEquals(listOf(gift), deliveries.navigator.navigation.path)
     }

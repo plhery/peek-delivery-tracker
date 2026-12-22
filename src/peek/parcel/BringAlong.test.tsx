@@ -133,7 +133,7 @@ describe('BringAlong', () => {
     // A full account or a link that is gone brings nothing: the full account says so.
     await user.click(within(sheet()).getByRole('button', { name: 'Add 2 parcels' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(screen.getByRole('status')).toHaveTextContent('Your deliveries are full, so 1 parcel stayed on this device. Archive or delete a few, and Peek will offer it again.');
+    expect(screen.getByRole('status')).toHaveTextContent('Your list is full, so 1 parcel stayed on this device. Archive or delete a few, and Peek will offer it again.');
     expect(screen.getByRole('status')).not.toHaveTextContent('added');
     expect(recentFor(LINK_ID)).not.toBeNull();
     expect(mocks.retryLoad).not.toHaveBeenCalled();
@@ -171,7 +171,7 @@ describe('BringAlong', () => {
     await user.click(within(sheet()).getByRole('button', { name: 'Add 2 parcels' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getByRole('status')).toHaveTextContent('1 parcel added to your deliveries');
-    expect(screen.getByRole('alert')).toHaveTextContent('Your deliveries are full, so 1 parcel stayed on this device.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Your list is full, so 1 parcel stayed on this device.');
     expect(recentFor(LINK_ID)).toBeNull();
     expect(recentFor(OTHER_LINK_ID)).not.toBeNull();
     expect(mocks.retryLoad).toHaveBeenCalledOnce();
@@ -280,7 +280,7 @@ describe('BringAlong', () => {
     render(<BringAlongParcels auth={auth} />);
     await user.click(within(sheet()).getByRole('button', { name: 'Add 1 parcel' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(screen.getByRole('status')).toHaveTextContent('Your deliveries are full, so 1 parcel stayed on this device.');
+    expect(screen.getByRole('status')).toHaveTextContent('Your list is full, so 1 parcel stayed on this device.');
     expect(deviceOrders()).toMatchObject([{ id: order.id, name: 'Running shoes' }]);
     expect(offeredParcels().has(order.id)).toBe(false);
     expect(mocks.claim).not.toHaveBeenCalled();

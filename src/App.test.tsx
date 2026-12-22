@@ -197,7 +197,7 @@ describe('App', () => {
     expect(toast()).toHaveTextContent('Kept · notifications are on');
     expect(toast().querySelector('.toast-mark')).toHaveClass('toast-mark--success');
     act(() => announceKeepOutcome({ ...outcome, outcome: 'quota' }));
-    expect(toast()).toHaveTextContent('Your deliveries are full. Archive or delete a few parcels, then add this one.');
+    expect(toast()).toHaveTextContent('Your list is full. Archive or delete a few parcels, then add this one.');
     expect(toast().querySelector('.toast-mark')).toHaveClass('toast-mark--pending');
     act(() => announceKeepOutcome({ ...outcome, outcome: 'unavailable' }));
     expect(toast()).toHaveTextContent('This parcel has been forgotten');
@@ -1428,7 +1428,7 @@ describe('App', () => {
     await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
 
     expect(await within(sheet).findByRole('alert'))
-      .toHaveTextContent('Your deliveries are full. Archive or delete a few parcels, then add this one.');
+      .toHaveTextContent('Your list is full. Archive or delete a few parcels, then add this one.');
   });
 
   it('links a duplicate tracking number to its existing parcel', async () => {
@@ -1765,7 +1765,7 @@ describe('App', () => {
     await user.click(screen.getByLabelText('Parcel actions'));
     await user.click(screen.getByRole('button', { name: /archive parcel/i }));
     await user.click(screen.getByRole('button', { name: 'Undo' }));
-    const full = 'Your deliveries are full. Archive or delete a few parcels, then try again.';
+    const full = 'Your list is full. Archive or delete a few parcels, then try again.';
     expect(await screen.findByText(full)).toBeInTheDocument();
 
     const archived = screen.getByRole('region', { name: 'Archived' });

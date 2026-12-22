@@ -43,7 +43,7 @@ Una cuenta no cuesta nada: Peek no muestra anuncios ni vende datos. Para ver ant
 
 Peek lo olvida 30 días después de que se entregue o se devuelva, 90 días después de su última novedad (un escaneo, o alguien que abre su enlace), o al momento si lo pides desde el dispositivo que lo buscó. El pie de la página del paquete dice cuándo: «Peek olvida este paquete 30 días después de la entrega.» o «Peek olvida este paquete el» y una fecha. Después, tu navegador conserva su última copia, marcada como ya no actualizada, hasta que la quites.
 
-Para olvidar un paquete ahora mismo en la web, elige «Olvidarlo ahora» al pie de su página: «El enlace deja de funcionar y el número se elimina. No hay ninguna sesión que cerrar.» En las apps, Ajustes › «En este dispositivo» › «Olvidar todos» olvida todos los paquetes de ese dispositivo.
+Para olvidar un paquete ahora mismo en la web, elige «Olvidarlo ahora» al pie de su página: «El enlace deja de funcionar y el número se elimina.» En las apps, Ajustes › «En este dispositivo» › «Olvidar todos» olvida todos los paquetes de ese dispositivo.
 
 ## ¿Cómo abro mis paquetes en otro móvil u ordenador?
 
@@ -54,7 +54,7 @@ En la web, elige «Ábrelos en otro dispositivo» debajo de tu lista «En este d
 - Ábrelo allí | El otro dispositivo añade los paquetes para los que tiene sitio y dice cuántos han llegado. Vuelve a abrir el enlace para traer el resto.
 :::
 
-> «Quien tenga este enlace puede seguir estos paquetes y hacer que Peek los olvide: no lo compartas.»
+> «Quien tenga este enlace puede seguir estos paquetes y eliminarlos: no lo compartas.»
 
 Las apps no abren estos enlaces: en un móvil, el enlace se abre en el navegador. Para tener los mismos paquetes en las apps y en la web, inicia sesión en cada una.
 

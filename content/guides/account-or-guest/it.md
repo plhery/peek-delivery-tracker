@@ -43,7 +43,7 @@ Un account non costa niente: Peek non mostra pubblicità e non vende dati. Per v
 
 Peek lo dimentica 30 giorni dopo la consegna o il reso, 90 giorni dopo l'ultima novità (una scansione, o qualcuno che apre il suo link), o subito quando lo chiedi dal dispositivo che l'ha cercato. In fondo alla pagina del pacco c'è scritto quando: «Peek dimentica questo pacco 30 giorni dopo la consegna.» oppure «Peek dimentica questo pacco il giorno» e una data. Il tuo browser tiene poi la sua ultima copia, segnata come non più aggiornata, finché non la rimuovi.
 
-Per dimenticare subito un pacco sul sito, scegli «Dimenticalo ora» in fondo alla sua pagina: «Il link smette di funzionare e il numero viene eliminato. Non c’è nessun account da cui uscire.» Nelle app, Impostazioni › «Su questo dispositivo» › «Dimentica tutti» dimentica ogni pacco su quel dispositivo.
+Per dimenticare subito un pacco sul sito, scegli «Dimenticalo ora» in fondo alla sua pagina: «Il link smette di funzionare e il numero viene eliminato.» Nelle app, Impostazioni › «Su questo dispositivo» › «Dimentica tutti» dimentica ogni pacco su quel dispositivo.
 
 ## Come apro i miei pacchi su un altro telefono o computer?
 
@@ -54,7 +54,7 @@ Sul sito, scegli «Aprili su un altro dispositivo» sotto la tua lista «Su ques
 - Aprilo lì | L'altro dispositivo aggiunge i pacchi per cui ha spazio e dice quanti ne sono arrivati. Riapri il link per gli altri.
 :::
 
-> «Chi ha questo link può seguire questi pacchi e dimenticarli: tienilo per te.»
+> «Chi ha questo link può seguire questi pacchi ed eliminarli: tienilo per te.»
 
 Le app non aprono questi link: su un telefono, il link si apre nel browser. Per avere gli stessi pacchi nelle app e sul sito, accedi su ognuno.
 

@@ -112,7 +112,7 @@ describe('an account’s orders and shop waits in the deliveries', () => {
     // A restore past the account's parcel limit is refused, and said as a parcel's is.
     vi.mocked(restoreOrder).mockRejectedValueOnce(new OrderRequestError('Your delivery box has reached its parcel limit', 409));
     await user.click(within(page).getByRole('button', { name: 'Restore order' }));
-    expect(await within(page).findByRole('alert')).toHaveTextContent('Your deliveries are full. Archive or delete a few parcels, then try again.');
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Your list is full. Archive or delete a few parcels, then try again.');
     await user.click(within(page).getByRole('button', { name: 'Restore order' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Travel mug' })).not.toBeInTheDocument());
     expect(restoreOrder).toHaveBeenLastCalledWith(MUG.id, apiAuth);

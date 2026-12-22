@@ -43,7 +43,7 @@ Ein Konto kostet nichts: Peek zeigt keine Werbung und verkauft keine Daten. Um d
 
 Peek vergisst es 30 Tage nach der Zustellung oder Rücksendung, 90 Tage nach seiner letzten Neuigkeit (ein Scan oder jemand, der seinen Link öffnet) oder sofort, wenn du es auf dem Gerät verlangst, das es abgefragt hat. Unten auf der Seite des Pakets steht, wann: „Peek vergisst dieses Paket 30 Tage nach der Zustellung.“ oder „Peek vergisst dieses Paket am“ mit einem Datum. Dein Browser behält danach seine letzte Kopie, als nicht mehr aktualisiert markiert, bis du sie entfernst.
 
-Um ein Paket auf der Website sofort zu vergessen, wähle unten auf seiner Seite „Jetzt vergessen“: „Der Link funktioniert dann nicht mehr und die Nummer wird gelöscht. Abmelden musst du dich nirgends.“ In den Apps vergisst Einstellungen › „Auf diesem Gerät“ › „Alle vergessen“ jedes Paket auf diesem Gerät.
+Um ein Paket auf der Website sofort zu vergessen, wähle unten auf seiner Seite „Jetzt vergessen“: „Der Link funktioniert dann nicht mehr und die Nummer wird gelöscht.“ In den Apps vergisst Einstellungen › „Auf diesem Gerät“ › „Alle vergessen“ jedes Paket auf diesem Gerät.
 
 ## Wie öffne ich meine Pakete auf einem anderen Handy oder Computer?
 

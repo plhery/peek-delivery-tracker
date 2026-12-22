@@ -989,7 +989,7 @@ class ParcelLinkSheetTest {
         settle()
         tap(FEEDBACK_REASON + ParcelFeedbackReason.Status.name)
         settle()
-        assertTrue(says(FEEDBACK_CONTACT_REPLY, "if there’s a delivery issue."))
+        assertTrue(says(FEEDBACK_CONTACT_REPLY, "about a delivery issue."))
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(null), counted("parcel-feedback-contact-reply-shown"))
         back()
         check(!exists(LINK_CARD))

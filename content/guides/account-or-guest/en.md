@@ -43,7 +43,7 @@ An account costs nothing: Peek shows no ads and sells no data. To see the signed
 
 Peek forgets it 30 days after it's delivered or returned, 90 days after its last news (a scan, or someone opening its link), or at once when you ask from the device that looked it up. The foot of the parcel's page says when: "Peek forgets this parcel 30 days after delivery." or "Peek forgets this parcel on" a date. Your browser then keeps its last copy, marked as no longer updated, until you remove it.
 
-To forget a parcel now on the website, choose "Forget it now" at the foot of its page: "The link stops working and the number is deleted. Nothing to sign out of." In the apps, Settings › "On this device" › "Forget all" forgets every parcel on that device.
+To forget a parcel now on the website, choose "Forget it now" at the foot of its page: "The link stops working and the number is deleted." In the apps, Settings › "On this device" › "Forget all" forgets every parcel on that device.
 
 ## How do I open my parcels on another phone or computer?
 
@@ -54,7 +54,7 @@ On the website, choose "Open them on another device" under your "On this device"
 - Open it there | The other device adds the parcels it has room for and says how many arrived. Open the link again for the rest.
 :::
 
-> "Anyone with this link can follow these parcels and forget them: keep it to yourself."
+> "Anyone with this link can follow these parcels and delete them: keep it to yourself."
 
 The apps don't open these links: on a phone, the link opens in the browser. To have the same parcels in the apps and on the website, sign in on each.
 

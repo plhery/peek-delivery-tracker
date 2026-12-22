@@ -484,7 +484,7 @@ class OrderCardsTest {
         assertEquals(shoes.id, shown())
         assertFalse(keys().toString(), key(shoes) in keys())
         // In the page's alert, as a parcel's restore at the limit is.
-        assertTrue(says("Your deliveries are full. Archive or delete a few parcels, then try again."))
+        assertTrue(says("Your list is full. Archive or delete a few parcels, then try again."))
     }
 
     // A search and filters leave the orders as they leave the parcels, the archived ones under the Archived header (the

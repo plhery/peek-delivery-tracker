@@ -365,11 +365,11 @@ final class LocalizationTests: XCTestCase {
         defer { localizer.language = originalLanguage }
         localizer.language = .en
         let full = DeliveryAPIError.service("Your delivery box has reached its parcel limit")
-        let add = "Your deliveries are full. Archive or delete a few parcels, then add this one."
+        let add = "Your list is full. Archive or delete a few parcels, then add this one."
         XCTAssertEqual(localizer.errorMessage(full), add)
         XCTAssertEqual(localizer.errorMessage(full, fallback: "order.failed"), add)
         for restore in ["detail.restoreFailed", "order.restoreFailed"] {
-            XCTAssertEqual(localizer.errorMessage(full, fallback: restore), "Your deliveries are full. Archive or delete a few parcels, then try again.")
+            XCTAssertEqual(localizer.errorMessage(full, fallback: restore), "Your list is full. Archive or delete a few parcels, then try again.")
         }
         XCTAssertEqual(localizer.errorMessage(DeliveryAPIError.service("private SQL details"), fallback: "detail.restoreFailed"),
                        "Couldn’t restore this parcel. Try again.")

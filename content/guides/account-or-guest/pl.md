@@ -43,7 +43,7 @@ Konto nic nie kosztuje: Peek nie wyświetla reklam i nie sprzedaje danych. Żeby
 
 Peek zapomina o niej 30 dni po doręczeniu lub zwrocie, 90 dni po ostatniej nowej informacji (skanie albo otwarciu jej linku przez kogoś) albo od razu, gdy poprosisz o to z urządzenia, które ją wyszukało. Na dole strony przesyłki widać, kiedy: „Peek zapomina o tej przesyłce 30 dni po doręczeniu.” albo „Peek zapomni o tej przesyłce” i data. Potem przeglądarka zachowuje jej ostatnią kopię, oznaczoną jako już nieaktualizowana, dopóki jej nie usuniesz.
 
-Żeby od razu zapomnieć o przesyłce na stronie internetowej, wybierz „Zapomnij teraz” na dole jej strony: „Link przestanie działać, a numer zostanie usunięty. Nie trzeba się z niczego wylogowywać.” W aplikacjach Ustawienia › „Na tym urządzeniu” › „Zapomnij o wszystkich” zapomina o wszystkich przesyłkach na tym urządzeniu.
+Żeby od razu zapomnieć o przesyłce na stronie internetowej, wybierz „Zapomnij teraz” na dole jej strony: „Link przestanie działać, a numer zostanie usunięty.” W aplikacjach Ustawienia › „Na tym urządzeniu” › „Zapomnij o wszystkich” zapomina o wszystkich przesyłkach na tym urządzeniu.
 
 ## Jak otworzyć moje przesyłki na innym telefonie lub komputerze?
 

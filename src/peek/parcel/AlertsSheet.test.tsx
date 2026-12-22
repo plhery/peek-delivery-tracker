@@ -49,7 +49,7 @@ describe('the Notify me sheet', () => {
     expect(way(/^Notifications in this browser/)).toBeChecked();
     expect(within(sheet).getByText('Works while this page is closed. Stops when the parcel is delivered.')).toBeVisible();
     expect(way(/^Add the delivery window to my calendar/)).not.toBeChecked();
-    expect(within(sheet).getByText('Today, 13:00–17:00 · a calendar file, nothing to send')).toBeVisible();
+    expect(within(sheet).getByText('Today, 13:00–17:00 · as a calendar file')).toBeVisible();
     const group = screen.getByRole('group', { name: 'Tell me about' });
     expect(within(group).getAllByRole('button').map((button) => [button.textContent, button.getAttribute('aria-pressed')]))
       .toEqual([['Every scan', 'false'], ['Important steps', 'true'], ['Delivery only', 'false']]);

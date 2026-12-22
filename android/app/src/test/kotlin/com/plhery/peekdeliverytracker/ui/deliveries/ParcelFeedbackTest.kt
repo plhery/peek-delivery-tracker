@@ -1477,7 +1477,7 @@ class ParcelFeedbackTest {
         show()
         wrongStatus()
         val help = help()
-        val reply = "Tell us where we’re wrong, or contact ${help.name} if there’s a delivery issue."
+        val reply = "Tell us what Peek got wrong, or contact ${help.name} about a delivery issue."
         assertTrue(shows(FEEDBACK_CONTACT_REPLY, reply))
         assertFalse(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
         assertTrue(shows(FEEDBACK_ADD_NOTE, "Add details"))

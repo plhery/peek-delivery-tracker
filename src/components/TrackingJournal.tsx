@@ -101,7 +101,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
       });
       const since = sameSince(event);
       return <li key={event.id} className={isCurrent ? 'tracking-journal__current' : undefined} aria-current={isCurrent ? 'step' : undefined}>
-        {/* A scan dated by its day alone has no time to show. */}
+        {/* A scan dated by its day alone has no time to show: the empty element draws a dot in its place (ParcelDetail.css). */}
         {when && !when.timed ? <time dateTime={event.day} />
           : <time dateTime={when ? event.occurredAt : undefined} title={dateTitle(when)}>{when ? localizedClockTime(when.date, languageTag, use24HourTime) : '—'}</time>}
         <div><p>{syncing && isCurrent && event.stage === 'pending' ? t('timeline.syncing') : wording(event)}</p>

@@ -1538,7 +1538,7 @@ number, which no carrier tracks.
   after a delivery or a return, where it is stored pending (RAM's proof of delivery captured hours
   later), and the apps' days without news count from that scan. A scan
   the carrier dated by its day alone, or on a wall clock in no zone, is served with that
-  `day`: the apps list it under that day without a time, and the delivery email names that day. The apps show
+  `day`: the apps list it under that day, a dot in the time's place, and the delivery email names that day. The apps show
   every other scan's time on the reader's clock, and a line under the history names that zone as the language names it
   all year (`timeline.timeZone`); a page the server draws leaves the line out until the browser knows the zone. `src/server/eventPlaces.ts` applies this to every parcel and link the API serves; the
   account export keeps every stored row. Scans of one instant read by delivery progress

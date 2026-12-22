@@ -2438,18 +2438,31 @@ private struct JournalEventRow: View {
     /// The time's column grows with its text; at the largest sizes the time goes above the scan instead.
     @ScaledMetric(relativeTo: .caption2) private var timeWidth: CGFloat = 38
     @ScaledMetric(relativeTo: .caption2) private var timeWidthWithPeriod: CGFloat = 64
+    /// The dot a scan without a time has in the time's column, 5 across beside footnote words at the default size, grown
+    /// with them.
+    @ScaledMetric(relativeTo: .footnote) private var dot: CGFloat = 5
 
     var body: some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
         let column = localizer.use24HourTime ? timeWidth : timeWidthWithPeriod
+        let timeColor = isCurrent ? tint : Brand.secondaryText
         layout {
-            Text(time)
-                .font(.caption2).monospacedDigit()
-                .foregroundStyle(isCurrent ? tint : Brand.secondaryText)
-                .fullDateHelp(event.showsTime ? DateParser.date(event.occurredAt).map { localizer.fullDate($0, time: true) } : nil)
-                .frame(width: typeSize.isAccessibilitySize ? nil : column, alignment: .leading)
-                .padding(.top, 2)
+            if !time.isEmpty {
+                Text(time)
+                    .font(.caption2).monospacedDigit()
+                    .foregroundStyle(timeColor)
+                    .fullDateHelp(event.showsTime ? DateParser.date(event.occurredAt).map { localizer.fullDate($0, time: true) } : nil)
+                    .frame(width: typeSize.isAccessibilitySize ? nil : column, alignment: .leading)
+                    .padding(.top, 2)
+            } else if !typeSize.isAccessibilitySize {
+                // Without it the column reads as a time gone missing; a predicted step has its dashed circle there.
+                Circle().fill(timeColor)
+                    .frame(width: dot, height: dot)
+                    .padding(.top, dot * 1.3)
+                    .frame(width: column, alignment: .leading)
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 4) {
                 Text(syncing && isCurrent && event.stage == .pending
                      ? localizer.text("timeline.syncing")
@@ -2477,7 +2490,7 @@ private struct JournalEventRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// No clock time for a scan the carrier dated by its day alone: its day heads the group.
+    /// No clock time for a scan the carrier dated by its day alone, or gave no time: its day heads the group.
     private var time: String {
         if event.calendarDay != nil { return "" }
         guard let date = DateParser.date(event.occurredAt) else { return "—" }

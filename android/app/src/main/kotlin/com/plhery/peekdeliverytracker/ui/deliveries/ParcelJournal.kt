@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -537,8 +538,9 @@ private fun CheckingRow(carrier: String) {
  * 12-hour clock, that grows with caption2; then, 12 on, the words in footnote, which say the carrier is being asked for
  * the current pending scan while the parcel syncs, and under them, 4 apart, where the scan was ([EventLocation]), its
  * copies' words in caption2 secondary and, under a carrier's run of the very same update, since when ([sameSince]). At the accessibility sizes the time goes 2 over the words, as wide as it is. A
- * scan dated by its day alone has no time, which takes no room, as SwiftUI's empty text takes none. TalkBack reads the
- * row as one.
+ * scan without a time, such as one dated by its day alone, has a dot in the column instead, 5 across beside the words'
+ * first line and grown with them, in the time's colour; at the accessibility sizes it has nothing over its words.
+ * TalkBack reads the row as one.
  */
 @Composable
 private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, syncing: Boolean) {
@@ -548,13 +550,17 @@ private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, 
     val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
     val event = entry.event
     val time = localizer.journalTime(event)
+    val timeColor = if (current) tint else colors.secondaryText
     val timeWidth = if (LocalUse24HourTime.current) TIME_WIDTH else TIME_WIDTH_WITH_PERIOD
-    val timeFrame = Modifier.padding(top = 2.dp).then(if (large) Modifier else Modifier.width(type.scaled(timeWidth, IosTextStyle.Caption2).dp))
+    val column = if (large) Modifier else Modifier.width(type.scaled(timeWidth, IosTextStyle.Caption2).dp)
     val timeView = @Composable {
-        if (time.isEmpty()) {
-            Box(timeFrame)
-        } else {
-            Text(time, timeFrame, color = if (current) tint else colors.secondaryText, style = type.caption2.monospacedDigit().sfLines())
+        if (time.isNotEmpty()) {
+            Text(time, Modifier.padding(top = 2.dp).then(column), color = timeColor, style = type.caption2.monospacedDigit().sfLines())
+        } else if (!large) {
+            val dot = type.scaled(5f, IosTextStyle.Footnote)
+            Box(column.padding(top = (dot * 1.3f).dp)) {
+                Box(Modifier.testTag(JOURNAL_NO_TIME).size(dot.dp).background(timeColor, CircleShape))
+            }
         }
     }
     val details = @Composable { modifier: Modifier ->
@@ -642,12 +648,13 @@ private const val TIME_WIDTH = 38f
 private const val TIME_WIDTH_WITH_PERIOD = 64f
 
 /**
- * The test tags of the journal's header, its days' headings, its rows, the line its predicted steps are folded behind
- * (or the line alone) and their rows, and the line naming the zone its times are in.
+ * The test tags of the journal's header, its days' headings, its rows, the dot of a row without a time, the line its
+ * predicted steps are folded behind (or the line alone) and their rows, and the line naming the zone its times are in.
  */
 const val JOURNAL_TOGGLE = "journal.toggle"
 const val JOURNAL_DAY = "journal.day"
 const val JOURNAL_ROW = "journal.row"
+const val JOURNAL_NO_TIME = "journal.noTime"
 const val JOURNAL_CHECKING = "journal.checking"
 const val JOURNAL_PREDICTED = "journal.predicted"
 const val JOURNAL_PREDICTED_ROW = "journal.predicted.row"

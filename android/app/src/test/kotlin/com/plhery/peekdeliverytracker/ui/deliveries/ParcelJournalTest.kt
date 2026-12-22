@@ -532,6 +532,24 @@ class ParcelJournalTest {
         assertEquals(38f + 12f, (words.left - row).value, 0.5f)
     }
 
+    /** The dot keeps the time's column where there is no time; over the words, at an accessibility size, nothing stands. */
+    @Test
+    fun aRowWithoutATimeHasADotInTheTimesColumn() {
+        val dayAlone = parcel(listOf(scan(1, "2026-10-26T15:00:00Z", "Delivery attempt scheduled", day = "2026-10-27")))
+        show(dayAlone)
+        val dot = compose.onNodeWithTag(JOURNAL_NO_TIME, useUnmergedTree = true).getBoundsInRoot()
+        val words = compose.onNode(hasText("Delivery attempt scheduled"), useUnmergedTree = true).getBoundsInRoot()
+        assertEquals(38f + 12f, (words.left - dot.left).value, 0.5f)
+        assertEquals(5f, (dot.right - dot.left).value, 0.5f)
+        assertEquals((words.top + words.bottom).value / 2, (dot.top + dot.bottom).value / 2, 1f)
+    }
+
+    @Test
+    fun atAnAccessibilitySizeARowWithoutATimeHasNoDot() {
+        show(parcel(listOf(scan(1, "2026-10-26T15:00:00Z", "Delivery attempt scheduled", day = "2026-10-27"))), fontScale = 1.5f)
+        assertTrue(compose.onAllNodes(hasTestTag(JOURNAL_NO_TIME), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+    }
+
     // The state and the motion.
 
     @Test

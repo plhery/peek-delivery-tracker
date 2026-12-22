@@ -157,6 +157,8 @@
 .tracking-journal--am-pm { --journal-clock-width: 64px; }
 .tracking-journal time { color: var(--ink-soft); font-size: 11px; padding-top: 1px; font-variant-numeric: tabular-nums; }
 .tracking-journal__current time { color: var(--tone); }
+/* A step without a time keeps the column with a dot, where a predicted one has its dashed circle. */
+.tracking-journal__events > li > time:empty::before { content: ''; display: block; width: 5px; height: 5px; margin-top: 6px; border-radius: 50%; background: currentColor; }
 .tracking-journal p { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .tracking-journal__location { display: flex; align-items: baseline; gap: 4px; margin-top: 3px; font-size: 11px; color: var(--ink-soft); overflow-wrap: anywhere; }
 /* The nudge lines the flag up with the scan text above it. */

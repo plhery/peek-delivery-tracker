@@ -121,7 +121,7 @@ struct PassportView: View {
         .onChange(of: isSelected, initial: true) { was, selected in
             if selected { appear() } else if was { leave() }
             // The deliveries come forward for a notification with nothing left over them.
-            if !selected { showingAccount = false }
+            if !selected { showingAccount = false; expandedCard = nil }
         }
         // A stamp or a country earned while the passport is open lands there and then.
         .onChange(of: news.unseen.map(\.seen)) { if visible { takeFresh() } }

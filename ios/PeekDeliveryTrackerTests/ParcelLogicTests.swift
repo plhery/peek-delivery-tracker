@@ -8584,6 +8584,46 @@ extension ParcelLogicTests {
             XCTAssertEqual(choice.tab, 0, "Asked for on tab \(tab), the parcel waits out of sight")
         }
     }
+
+    /// The bubble of a friend's stamp closes as another tab comes forward, as the deliveries do for a notification,
+    /// rather than stay over it.
+    @MainActor func testAStampsBubbleClosesAsAnotherTabComesForward() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let choice = TabChoice(1)
+        let friend = FriendCard(id: UUID(), nickname: "Mila", stats: FriendStats(deliveredCount: 0, stamps: []))
+        let host = UIHostingController(rootView: StampsTab(choice: choice, friend: friend).environmentObject(localizer))
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+        // A bubble asked for before the tab has settled never opens.
+        try await Task.sleep(for: .seconds(1))
+        let stamp = accessibilityElements(host.view).first { $0.accessibilityLabel?.hasPrefix(localizer.text(FriendStamp.first.titleKey)) == true }
+        XCTAssertTrue(try XCTUnwrap(stamp, "\(accessibilityLabels(host.view))").accessibilityActivate())
+        for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNotNil(host.presentedViewController, "The bubble is open")
+        try await Task.sleep(for: .seconds(1))
+        choice.tab = 0
+        for _ in 0..<200 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(host.presentedViewController, "The bubble stayed over the other tab")
+    }
+}
+
+/// A friend's page on the second of two tabs.
+private struct StampsTab: View {
+    @ObservedObject var choice: TabChoice
+    let friend: FriendCard
+    var body: some View {
+        TabView(selection: $choice.tab) {
+            Tab("Deliveries", systemImage: "shippingbox.fill", value: 0) { Text("Deliveries") }
+            Tab("Friends", systemImage: "person.2.fill", value: 1) {
+                ScrollView { FriendDetailView(friend: friend, book: PassportBook(parcels: []), busy: false) {} }
+            }
+        }
+    }
 }
 
 /// Text that the share extension saves once the app's own window has heard of a share.

@@ -811,6 +811,8 @@ private struct FriendStampCollection: View {
                 Button(localizer.text(showAllStamps ? "passport.showLess" : "passport.showAll")) { showAllStamps.toggle() }.font(.caption).foregroundStyle(Brand.secondaryText).frame(minHeight: 44).buttonStyle(PassportPressStyle())
             }
         }.sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: stamp)
+            // A stamp's bubble doesn't stay over the deliveries, come forward for a notification.
+            .onDisappear { stamp = nil }
     }
     private func visibleStamps(_ earned: [FriendStamp]) -> [FriendStamp] {
         let upcoming = Set(FriendStamp.allCases.filter { !earned.contains($0) }.prefix(3))

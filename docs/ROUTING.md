@@ -495,7 +495,8 @@ confirming them again reports no `…_confirmed` decision and adds nothing to
 The filed carrier's partial answer, its status without scans or only its newest scans
 (`summary_only`, `history_truncated`), stands unless a provider holds a fuller history that is
 not behind it, as the scraper's `fillPartialAnswer` decides. That history then takes the
-carrier's facts it lacks, such as the estimate. A status without scans dated at or before a stored
+carrier's facts it lacks, such as the estimate or who took the parcel, and the places of the
+carrier's own scans. A status without scans dated at or before a stored
 scan that shows its stage or a further one says nothing new: the sync writes no row for it and the
 saved stage stays (Swiss Post's summary of a delivery round reads in transit, and dated at the round's
 own scan it would take the parcel back). The carrier is still asked first on every check. The providers are asked again an hour after a round that brought nothing new and 6 h after a second (`routing.label_rounds`): a round in which no provider held more, or the one whose history the parcel shows held the same. A scan the carrier or a provider adds, or a change in the carrier's answer (its stage or its update time), brings their 15 min back. Until their turn, a scheduled check keeps the provider's history beside the carrier's same answer, and writes only the places that answer gives the carrier's own scans stored without one; a manual refresh asks them at once.

@@ -6,7 +6,7 @@ import * as metrics from './metrics';
 vi.mock('./metrics', { spy: true });
 import { currentEvent, withRelays } from '../lib/stages';
 import type { Stage, TrackingEvent } from '../types';
-import { servedMark, withEventPlaces, withoutEventSources } from './eventPlaces';
+import { servedMark, shownStage, withEventPlaces, withoutEventSources } from './eventPlaces';
 
 it('keeps addition-only query context out of client package data', () => {
   const row = { carrier_data: { add_recognition_pending: true, lookup_country_hint: 'CH' } };
@@ -1775,6 +1775,38 @@ it('leaves out a sighting a scan of its source tells in another stage, once the 
   // The account's export keeps it.
   const exported = withoutEventSources({ id: 'parcel', tracking_events: [scan, sighting, delivered] }) as { tracking_events: unknown[] };
   expect(exported.tracking_events).toHaveLength(3);
+});
+
+it('shows a scan and the stage its check\'s summary gave in its words as one step, at the scan\'s time', () => {
+  const at = (id: string, stage: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
+    ...event(id, null, occurredAt), provider_event_id: `shouwu:${id}`, stage, description: 'Nobody home, new round tomorrow',
+    stored_at: '2026-12-15T14:31:07.123456+00:00', ...extra,
+  });
+  const scan = at('scan', 'in_transit', '2026-12-14T22:53:00+00:00');
+  const sighting = at('seen', 'failed_attempt', '2026-12-15T14:31:06+00:00', { observed: true, description: 'Nobody home,  new round tomorrow' });
+  const earlier = at('earlier', 'in_transit', '2026-12-14T08:00:00+00:00', { description: 'Arrived at the depot' });
+  const shown = (...tracking_events: object[]) => (withEventPlaces({ id: 'parcel', carrier: 'shouwu', tracking_events }) as {
+    tracking_events: Array<Record<string, unknown>>;
+  }).tracking_events.map((row) => [row.id, row.stage, row.occurred_at, 'observed' in row]);
+  const step = [scan.id, 'failed_attempt', scan.occurred_at, false];
+  expect(shown(sighting, scan, earlier)).toEqual([step, [earlier.id, 'in_transit', earlier.occurred_at, false]]);
+  // A scan without a stage takes it, and one a later release reads in the summary's stage keeps it.
+  expect(shown(sighting, { ...scan, stage: 'pending' })).toEqual([step]);
+  expect(shown(sighting, { ...scan, stage: 'failed_attempt' })).toEqual([step]);
+  // The parcel is in the stage its page gave before, and the stored rows stay.
+  expect(shownStage({ id: 'parcel', carrier: 'shouwu', tracking_events: [sighting, scan, earlier] })).toBe('failed_attempt');
+  // Once the parcel has moved on the scan tells the step in its own stage.
+  const later = at('later', 'out_for_delivery', '2026-12-16T07:00:00+00:00', { description: 'Out for delivery', stored_at: '2026-12-16T07:20:00+00:00' });
+  expect(shown(later, sighting, scan).map((row) => row.slice(0, 2))).toEqual([['later', 'out_for_delivery'], ['scan', 'in_transit']]);
+  // A summary that changed at a later check, other words, another source, a scan between them, Peek's stand-in words
+  // and a delivery the scan tells stay two steps.
+  const two = (...rows: object[]) => expect(shown(...rows)).toHaveLength(rows.length);
+  two(sighting, { ...scan, stored_at: '2026-12-14T23:10:00+00:00' });
+  two(sighting, { ...scan, description: 'Nobody home' });
+  two(sighting, { ...scan, provider_event_id: 'unknown:scan' });
+  two(sighting, at('between', 'in_transit', '2026-12-15T09:00:00+00:00', { description: 'Back at the depot' }), scan);
+  two({ ...sighting, description: 'Tracking update' }, { ...scan, description: 'Tracking update' });
+  two(sighting, { ...scan, stage: 'delivered' });
 });
 
 it('leaves out an early sighting its source\'s own scans show the parcel past, once the parcel has moved on', () => {

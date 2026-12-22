@@ -206,10 +206,8 @@ function sourceOf(event: JsonObject): string {
  * after a problem, a return or a delivery is, and stays.
  */
 function restatedSightings(events: readonly JsonObject[]): Set<string> {
-  const words = (event: JsonObject) => String(event.description ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
   const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
   const scans = events.filter((event) => !sighted(event) && !['', 'app'].includes(sourceOf(event)) && Number.isFinite(time(event)));
-  const worded = (event: JsonObject) => !['', UNWORDED_STEP.toLocaleLowerCase('en-US')].includes(words(event));
   const progress = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
   const passed = (scan: JsonObject, sighting: JsonObject) => EARLY_SIGHTINGS.has(String(sighting.stage))
     && PASSED_BY.has(String(scan.stage)) && progress(scan.stage) > progress(sighting.stage);
@@ -218,6 +216,32 @@ function restatedSightings(events: readonly JsonObject[]): Set<string> {
     && scans.some((scan) => sourceOf(scan) === sourceOf(sighting) && time(scan) <= time(sighting)
       && ((worded(sighting) && scan.stage !== sighting.stage && words(scan) === words(sighting)) || passed(scan, sighting))))
     .map((sighting) => String(sighting.id)));
+}
+
+/** A row's words, whatever their spacing and case, and whether they are the carrier's rather than Peek's stand-in. */
+function words(event: JsonObject): string {
+  return String(event.description ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
+}
+
+function worded(event: JsonObject): boolean {
+  return !['', UNWORDED_STEP.toLocaleLowerCase('en-US')].includes(words(event));
+}
+
+/**
+ * The sighting of the parcel's newest scan and that scan as one step: a check that brings a scan and, in the scan's
+ * words, a summary in another stage stores both, the summary's dated at the check (Shouwu's status told the missed
+ * delivery its scan read as in transit). The scan is shown with its own time, in the summary's stage, which is the
+ * parcel's. A summary that changed at a later check than the scan's is a change of that check's and stays a step, as
+ * does one beside a scan of a delivery or a return in another stage. Once a later scan shows the parcel moved on, the
+ * scan's own stage tells it (`restatedSightings`).
+ */
+function withSightedStage(events: JsonObject[]): JsonObject[] {
+  const [sighting, scan] = events.filter((event) => !isOwnRow(event)).sort(newestFirst);
+  if (!sighting || !scan || !sighted(sighting) || sighted(scan) || !worded(sighting) || words(scan) !== words(sighting)
+    || sourceOf(scan) !== sourceOf(sighting) || typeof scan.stored_at !== 'string' || scan.stored_at !== sighting.stored_at
+    || (scan.stage !== sighting.stage && ['delivered', 'returned'].includes(String(scan.stage)))) return events;
+  return events.filter((event) => event !== sighting)
+    .map((event) => event === scan ? { ...event, stage: sighting.stage } : event);
 }
 
 /** The stages of a sighting a scan of its source can leave behind (`restatedSightings`), and the stages that do. */
@@ -260,7 +284,7 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
 
 /**
  * The scans of a stored package row its timeline shows: without a provider's copies of its carrier's scans, a
- * sighting a scan already tells (`restatedSightings`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
+ * sighting a scan already tells (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
  * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
  * newest scan in the parcel's stored stage when it has none (`withStoredStage`). A placeholder number's scans are other
  * people's shipments merged under it: only Peek's own rows are shown.
@@ -270,7 +294,7 @@ export function shownEvents(row: JsonObject): JsonObject[] {
   const placeholder = placeholderNumber(row);
   const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(withoutStageAhead) : [];
   const restated = restatedSightings(events);
-  const kept = events.filter((event) => !copied.has(String(event.id)) && !restated.has(String(event.id)));
+  const kept = withSightedStage(events.filter((event) => !copied.has(String(event.id)) && !restated.has(String(event.id))));
   const twins = wordingTwins(kept);
   return withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event)))));
 }

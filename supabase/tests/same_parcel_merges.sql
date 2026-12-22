@@ -492,4 +492,110 @@ begin
 end;
 $$;
 
+-- The shop's name, its number and the order's link with the stage it gave go with the parcel, unless the kept one has
+-- its own; Undo gives them back, and leaves the shop the owner named since. A leg link carries them too, into the merge
+-- the linked parcel holds.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, shop_name) values
+  ('5a000000-0000-4000-8000-000000000181', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL181', 'planzer', '', now() - interval '4 days', null),
+  ('5a000000-0000-4000-8000-000000000182', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL182', 'planzer', '', now() - interval '3 days', 'Lamp shop'),
+  ('5a000000-0000-4000-8000-000000000183', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL183', 'planzer', '', now() - interval '4 days', 'Own shop'),
+  ('5a000000-0000-4000-8000-000000000184', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL184', 'planzer', '', now() - interval '3 days', 'Other shop'),
+  ('5a000000-0000-4000-8000-000000000185', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL185', 'dhl', '', now() - interval '5 days', 'Desk shop'),
+  ('5a000000-0000-4000-8000-000000000186', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL186', 'dhl', '', now() - interval '5 days', 'Rug shop'),
+  ('5a000000-0000-4000-8000-000000000187', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL187', 'planzer', '', now() - interval '1 day', null),
+  ('5a000000-0000-4000-8000-000000000188', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL188', 'dhl', '', now() - interval '6 days', null),
+  ('5a000000-0000-4000-8000-000000000189', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL189', 'dhl', '', now() - interval '5 days', 'Sofa shop'),
+  ('5a000000-0000-4000-8000-00000000018a', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL18A', 'planzer', '', now() - interval '1 day', null);
+insert into public.shop_waits (id, user_id, platform, link, expires_at, followed_at, numbers, numbers_at) values
+  ('5a000000-0000-4000-8000-0000000001a2', '5a000000-0000-4000-8000-000000000001', 'shopify', 'https://example.test/orders/182', null, now(), array['SAMEPARCEL182'], now()),
+  ('5a000000-0000-4000-8000-0000000001a3', '5a000000-0000-4000-8000-000000000001', 'shopify', 'https://example.test/orders/183', null, now(), array['SAMEPARCEL183'], now()),
+  ('5a000000-0000-4000-8000-0000000001a4', '5a000000-0000-4000-8000-000000000001', 'shopify', 'https://example.test/orders/184', null, now(), array['SAMEPARCEL184'], now()),
+  ('5a000000-0000-4000-8000-0000000001a5', '5a000000-0000-4000-8000-000000000001', 'shopify', 'https://example.test/orders/185', null, now(), array['SAMEPARCEL185'], now());
+update public.packages set shop_wait_id = '5a000000-0000-4000-8000-0000000001a2', shop_stage = 'shipped', shop_stage_at = '2026-12-20T08:00:00Z',
+  shop_number = 'SHOPNUMBER182' where id = '5a000000-0000-4000-8000-000000000182';
+update public.packages set shop_wait_id = '5a000000-0000-4000-8000-0000000001a3' where id = '5a000000-0000-4000-8000-000000000183';
+update public.packages set shop_wait_id = '5a000000-0000-4000-8000-0000000001a4', shop_stage = 'delivered', shop_stage_at = '2026-12-20T09:00:00Z'
+  where id = '5a000000-0000-4000-8000-000000000184';
+update public.packages set shop_wait_id = '5a000000-0000-4000-8000-0000000001a5', shop_stage = 'preparing', shop_stage_at = '2026-12-20T10:00:00Z'
+  where id = '5a000000-0000-4000-8000-000000000185';
+create function pg_temp.shop(p_id uuid) returns text language sql as $$
+  select concat_ws('|', coalesce(shop_name, '-'), coalesce(shop_number, '-'), coalesce(right(shop_wait_id::text, 3), '-'), coalesce(shop_stage, '-'),
+    coalesce(to_char(shop_stage_at at time zone 'UTC', 'HH24'), '-')) from public.packages where id = p_id
+$$;
+do $$
+declare
+  first constant uuid := '5a000000-0000-4000-8000-000000000181';
+  second constant uuid := '5a000000-0000-4000-8000-000000000182';
+  own constant uuid := '5a000000-0000-4000-8000-000000000183';
+  other constant uuid := '5a000000-0000-4000-8000-000000000184';
+begin
+  if not private.merge_same_parcel(first, second, 'carrier') or not private.merge_same_parcel(own, other, 'carrier') then
+    raise exception 'The parcels with shops did not merge';
+  end if;
+  if pg_temp.shop(first) <> 'Lamp shop|SHOPNUMBER182|1a2|shipped|08' then
+    raise exception 'The merge lost the other parcel''s shop: %', pg_temp.shop(first);
+  end if;
+  if pg_temp.shop(own) <> 'Own shop|-|1a3|-|-' then
+    raise exception 'The merge changed the kept parcel''s own shop: %', pg_temp.shop(own);
+  end if;
+  -- The order's link stays with the parcel it went to.
+  perform public.attach_shop_link_parcels(now() + interval '2 days');
+  if not exists (select 1 from public.shop_waits where id = '5a000000-0000-4000-8000-0000000001a2') then
+    raise exception 'The merged parcel''s order link was forgotten';
+  end if;
+  perform private.undo_same_parcel_merge(first);
+  if pg_temp.shop(first) <> '-|-|-|-|-' or pg_temp.shop(second) <> 'Lamp shop|SHOPNUMBER182|1a2|shipped|08' then
+    raise exception 'Undo did not give the shop back: %, %', pg_temp.shop(first), pg_temp.shop(second);
+  end if;
+  -- The shop the owner named since stays.
+  delete from private.parcels_kept_apart where first in (first_id, second_id);
+  perform private.merge_same_parcel(first, second, 'carrier');
+  update public.packages set shop_name = 'Named since' where id = first;
+  perform private.undo_same_parcel_merge(first);
+  if pg_temp.shop(first) <> 'Named since|-|-|-|-' then
+    raise exception 'Undo took the shop the owner named: %', pg_temp.shop(first);
+  end if;
+  -- For the leg links: a merge on the delivery leg, and one on the earlier leg.
+  perform private.merge_same_parcel('5a000000-0000-4000-8000-000000000188', '5a000000-0000-4000-8000-000000000189', 'carrier');
+  update public.packages set shop_name = null where id = first;
+  delete from private.parcels_kept_apart where first in (first_id, second_id);
+  perform private.merge_same_parcel(first, second, 'carrier');
+end;
+$$;
+set local role service_role;
+do $$
+begin
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000185', '5a000000-0000-4000-8000-000000000181');
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000186', '5a000000-0000-4000-8000-000000000187');
+  perform public.link_package_tracking('5a000000-0000-4000-8000-000000000188', '5a000000-0000-4000-8000-00000000018a');
+end;
+$$;
+reset role;
+do $$
+declare
+  merged constant uuid := '5a000000-0000-4000-8000-000000000181';
+  plain constant uuid := '5a000000-0000-4000-8000-000000000187';
+  carried constant uuid := '5a000000-0000-4000-8000-00000000018a';
+begin
+  if pg_temp.shop(plain) <> 'Rug shop|-|-|-|-' then
+    raise exception 'The leg link lost the earlier leg''s shop: %', pg_temp.shop(plain);
+  end if;
+  if pg_temp.shop(merged) <> 'Lamp shop|SHOPNUMBER182|1a2|shipped|08' then
+    raise exception 'The leg link changed the delivery leg''s shop: %', pg_temp.shop(merged);
+  end if;
+  -- Undo gives the merged parcel's shop back, and the linked parcel keeps the earlier leg's.
+  perform private.undo_same_parcel_merge(merged);
+  if pg_temp.shop(merged) <> 'Desk shop|-|1a5|preparing|10' or pg_temp.shop('5a000000-0000-4000-8000-000000000182') <> 'Lamp shop|SHOPNUMBER182|1a2|shipped|08' then
+    raise exception 'Undo after the link did not give each parcel its shop: %', pg_temp.shop(merged);
+  end if;
+  if pg_temp.shop(carried) <> 'Sofa shop|-|-|-|-' then
+    raise exception 'The leg link lost the shop the earlier leg''s merge brought: %', pg_temp.shop(carried);
+  end if;
+  perform private.undo_same_parcel_merge(carried);
+  if pg_temp.shop(carried) <> '-|-|-|-|-' or pg_temp.shop('5a000000-0000-4000-8000-000000000189') <> 'Sofa shop|-|-|-|-' then
+    raise exception 'Undo after a carried merge did not give the shop back: %', pg_temp.shop(carried);
+  end if;
+end;
+$$;
+
 rollback;

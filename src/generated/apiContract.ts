@@ -368,6 +368,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^DSVP[A-Z]\\d{9}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^F0{6}\\d{8}$",
         "confidence": "low"
       },
@@ -897,7 +901,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^(?:420\\d{5})?9[23]61\\d{18}$",
+        "pattern": "^(?:420\\d{5}(?:\\d{4})?)?9[23]61\\d{18}$",
         "confidence": "low"
       },
       {
@@ -3349,6 +3353,7 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://shipping-tracking.production.cloud2.cttexpress.com/",
     "aliases": [
       "CTT Express Tracking",
+      "CTT ES",
       "Tourline Express"
     ],
     "helpUrl": "https://www.cttexpress.com/envios/incidencias"
@@ -3573,9 +3578,13 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}0000\\d{9}$",
+        "pattern": "^(?!35)(?:0[1-9]|[1-4]\\d|5[0-2])\\d{3}0000\\d{9}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^35\\d{3}0000\\d{9}$",
+        "confidence": "low"
       },
       {
         "pattern": "^\\d{18}$",
@@ -3727,10 +3736,15 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "usps"
       },
       {
-        "pattern": "^9[1-5]\\d{20}(?:\\d{4})?$",
+        "pattern": "^(?!9261\\d{22}$)9[1-5]\\d{20}(?:\\d{4})?$",
         "confidence": "low",
         "checksum": "usps",
         "preferred": true
+      },
+      {
+        "pattern": "^9261\\d{22}$",
+        "confidence": "low",
+        "checksum": "usps"
       },
       {
         "pattern": "^\\d{20}$",
@@ -3747,10 +3761,15 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "usps"
       },
       {
-        "pattern": "^420(?:\\d{5}9[1-5]\\d{20}(?:\\d{4})?|\\d{9}9[1-5]\\d{20})$",
+        "pattern": "^420(?:\\d{5}(?!9[23]61)9[1-5]\\d{20}(?:\\d{4})?|\\d{9}(?!9[23]61)9[1-5]\\d{20})$",
         "confidence": "low",
         "checksum": "usps",
         "preferred": true
+      },
+      {
+        "pattern": "^420(?:\\d{5}9[23]61\\d{18}(?:\\d{4})?|\\d{9}9[23]61\\d{18})$",
+        "confidence": "low",
+        "checksum": "usps"
       },
       {
         "pattern": "^(?:C[A-DF-UW-Z]|[ELRU][A-Z])\\d{9}US$",
@@ -3808,7 +3827,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "gs1"
       },
       {
-        "pattern": "^10\\d{13}$",
+        "pattern": "^1[05]\\d{13}$",
         "confidence": "low",
         "servedCountriesOnly": true
       },
@@ -4481,8 +4500,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^EM\\d{16}CA$",
-        "confidence": "low",
-        "preferred": true
+        "confidence": "low"
       },
       {
         "pattern": "^CN\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{8}$",
@@ -5048,7 +5066,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Korea Post",
     "color": "#da291c",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
       "adapter": "korea-post",
@@ -5675,8 +5693,7 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^0037(?:0|3(?!402216))\\d{15}$",
         "confidence": "low",
-        "checksum": "sscc",
-        "preferred": true
+        "checksum": "sscc"
       },
       {
         "pattern": "^(?!3|\\d73402216)\\d7[03]\\d{15}$",
@@ -7062,15 +7079,24 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^13\\d{12}$",
+        "pattern": "^13(?!19)[0-6]\\d{11}$",
         "confidence": "low",
+        "preferred": true
+      },
+      {
+        "pattern": "^13\\d{12}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^13(?!19)[0-6]\\d{11}[0-9A-Z]$",
+        "confidence": "low",
+        "checksum": "dpd",
         "preferred": true
       },
       {
         "pattern": "^13\\d{12}[0-9A-Z]$",
         "confidence": "low",
-        "checksum": "dpd",
-        "preferred": true
+        "checksum": "dpd"
       },
       {
         "pattern": "^\\d{14}$",
@@ -12505,9 +12531,23 @@ export const CARRIER_CAPABILITIES = {
           "correoargentino.com.ar"
         ],
         "path": "^/seguimiento_envios/consultar/oidn/([^/?#]+)/?$"
+      },
+      {
+        "domains": [
+          "www.correoargentino.com.ar",
+          "correoargentino.com.ar"
+        ],
+        "pathPattern": "^/formularios/(?:e-commerce|ondnc|oidn)/?$",
+        "params": [
+          "id"
+        ]
       }
     ],
     "detectionRules": [
+      {
+        "pattern": "^(?=[0-9A-Z]{23}$)000\\d{7,}[A-Z][0-9A-Z]*\\d{3}$",
+        "confidence": "high"
+      },
       {
         "pattern": "^[CEHLMRS][A-Z]\\d{9}AR$",
         "confidence": "high",
@@ -14848,7 +14888,6 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^PHC\\d{9}$",
         "confidence": "low",
-        "preferred": true,
         "servedCountriesOnly": true
       }
     ],
@@ -25169,7 +25208,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^[A-Z]{2}20\\d{2}(?:COM|PRO)\\d{10}$",
+        "pattern": "^[A-Z]{2}20\\d{2}(?:COM|PRO|EBAY)\\d{10}$",
         "confidence": "high"
       }
     ],
@@ -130846,12 +130885,24 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Zagreb",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mbe-hr"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "mbe.hr"
+        ],
+        "pathPattern": "^/(?:en/)?tracking/?$",
+        "params": [
+          "trackingNumber",
+          "c"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.mbe.hr/tracking/",
-    "helpUrl": "https://www.mbe.hr/contact/"
+    "helpUrl": "https://www.mbe.hr/contact/",
+    "trackingUrlTemplate": "https://www.mbe.hr/tracking/?trackingNumber={trackingNumber}"
   },
   "mbw-courier": {
     "displayName": "MBW Courier",
@@ -134200,11 +134251,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Brisbane",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "virgin-australia-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "https://www.virginaustralia.com/au/en/help/contact-us/"
+    "helpUrl": "https://www.virginaustralia.com/au/en/travel-info/flying-with-us/cargo/",
+    "trackingUrlTemplate": "https://va-icargo-nextgen.ibsplc.aero/icargoneoportal/app/main/#/app/tracking/awb",
+    "trackingSearchUrl": "https://va-icargo-nextgen.ibsplc.aero/icargoneoportal/app/main/#/app/tracking/awb"
   },
   "vl-cargo": {
     "displayName": "VL Cargo",
@@ -155797,11 +155850,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "qantas-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://freight.qantas.com/online-tracking.html"
+    "trackingSearchUrl": "https://freight.qantas.com/en-au/online-tracking",
+    "trackingUrlTemplate": "https://freight.qantas.com/en-au/online-tracking",
+    "helpUrl": "https://freight.qantas.com/en-au/help/tracking-glossary"
   },
   "regional-container-lines": {
     "displayName": "Regional Container Lines",

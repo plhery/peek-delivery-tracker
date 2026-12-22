@@ -446,6 +446,22 @@
     ]
   },
   {
+    "input": "00009171224A8LM3L3IC101",
+    "carrier": "correo-argentino",
+    "confidence": "high",
+    "candidates": [
+      "correo-argentino"
+    ]
+  },
+  {
+    "input": "00010039085AE0005GCE801",
+    "carrier": "correo-argentino",
+    "confidence": "high",
+    "candidates": [
+      "correo-argentino"
+    ]
+  },
+  {
     "input": "0001006070398164630998",
     "carrier": "unknown",
     "confidence": "low",
@@ -467,6 +483,14 @@
       "bpost",
       "ecoscooting",
       "gls-es"
+    ]
+  },
+  {
+    "input": "0001335246533A31LI2C401",
+    "carrier": "correo-argentino",
+    "confidence": "high",
+    "candidates": [
+      "correo-argentino"
     ]
   },
   {
@@ -844,6 +868,14 @@
     ],
     "asked": [
       "freightways-global"
+    ]
+  },
+  {
+    "input": "000500076393019A3G0C701",
+    "carrier": "correo-argentino",
+    "confidence": "high",
+    "candidates": [
+      "correo-argentino"
     ]
   },
   {
@@ -2287,21 +2319,18 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv"
-    ],
-    "preferred": [
-      "bring-posten"
     ],
     "asked": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2309,21 +2338,18 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv"
-    ],
-    "preferred": [
-      "bring-posten"
     ],
     "asked": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2363,21 +2389,18 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv"
-    ],
-    "preferred": [
-      "bring-posten"
     ],
     "asked": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2385,23 +2408,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2409,23 +2429,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2433,23 +2450,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2457,23 +2471,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2481,23 +2492,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -2826,23 +2834,20 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "bring-posten",
       "swiss-post-cargo",
       "postnord",
       "usps",
       "nz-post",
+      "bring-posten",
       "dsv",
       "matkahuolto"
     ],
-    "preferred": [
-      "bring-posten"
-    ],
     "asked": [
-      "bring-posten",
       "matkahuolto",
       "swiss-post-cargo",
       "postnord",
-      "dsv"
+      "dsv",
+      "bring-posten"
     ]
   },
   {
@@ -13125,6 +13130,28 @@
     "confidence": "high",
     "candidates": [
       "mrw"
+    ]
+  },
+  {
+    "input": "081-12345675",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -23767,7 +23794,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-pl",
       "dpd",
       "dpd-fr",
       "chronopost",
@@ -23782,6 +23808,7 @@
       "dpd-group",
       "dpd-hu",
       "dpd-nl",
+      "dpd-pl",
       "dpd-pt",
       "dpd-uk",
       "gls-nl",
@@ -23789,15 +23816,12 @@
       "russian-post",
       "xpressbees"
     ],
-    "preferred": [
-      "dpd-pl"
-    ],
     "asked": [
-      "dpd-pl",
       "hermes-de",
       "dpd-be",
       "dpd",
-      "dpd-nl"
+      "dpd-nl",
+      "dpd-de"
     ]
   },
   {
@@ -25335,11 +25359,13 @@
     "candidates": [
       "dpd-fr",
       "brt",
+      "canada-post",
       "yunda",
       "ozon-logistics"
     ],
     "asked": [
-      "brt"
+      "brt",
+      "canada-post"
     ]
   },
   {
@@ -25371,11 +25397,13 @@
     "candidates": [
       "dpd-fr",
       "brt",
+      "canada-post",
       "yunda",
       "ozon-logistics"
     ],
     "asked": [
-      "brt"
+      "brt",
+      "canada-post"
     ]
   },
   {
@@ -25561,6 +25589,7 @@
       "dpd-fr",
       "chronopost",
       "brt",
+      "canada-post",
       "yunda",
       "dpd-at",
       "dpd-de",
@@ -25589,6 +25618,7 @@
       "dpd-fr",
       "chronopost",
       "brt",
+      "canada-post",
       "yunda",
       "dpd-at",
       "dpd-de",
@@ -26123,6 +26153,7 @@
       "fedex",
       "dpd-fr",
       "brt",
+      "canada-post",
       "yunda",
       "ozon-logistics"
     ],
@@ -26130,7 +26161,8 @@
       "fedex"
     ],
     "asked": [
-      "brt"
+      "brt",
+      "canada-post"
     ]
   },
   {
@@ -49694,13 +49726,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "ecoscooting",
       "aliexpress",
       "bpost",
+      "ecoscooting",
       "gls-es"
-    ],
-    "preferred": [
-      "ecoscooting"
     ],
     "asked": [
       "ecoscooting",
@@ -54778,10 +54807,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "dhl-ecommerce"
-    ],
-    "preferred": [
+      "dhl-ecommerce",
       "usps"
     ],
     "asked": [
@@ -54833,10 +54859,11 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "dhl-ecommerce",
       "usps"
     ],
-    "preferred": [
-      "usps"
+    "asked": [
+      "dhl-ecommerce"
     ]
   },
   {
@@ -54852,10 +54879,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "dhl-ecommerce"
-    ],
-    "preferred": [
+      "dhl-ecommerce",
       "usps"
     ],
     "asked": [
@@ -54867,10 +54891,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "dhl-ecommerce"
-    ],
-    "preferred": [
+      "dhl-ecommerce",
       "usps"
     ],
     "asked": [
@@ -54926,9 +54947,6 @@
     "confidence": "low",
     "candidates": [
       "usps"
-    ],
-    "preferred": [
-      "usps"
     ]
   },
   {
@@ -54936,10 +54954,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "dhl-ecommerce"
-    ],
-    "preferred": [
+      "dhl-ecommerce",
       "usps"
     ],
     "asked": [
@@ -54989,10 +55004,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "dhl-ecommerce"
-    ],
-    "preferred": [
+      "dhl-ecommerce",
       "usps"
     ],
     "asked": [
@@ -88283,10 +88295,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "usps",
-      "ups"
-    ],
-    "preferred": [
+      "ups",
       "usps"
     ],
     "asked": [
@@ -103449,6 +103458,17 @@
     ]
   },
   {
+    "input": "DSVPA999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress"
+    ],
+    "asked": [
+      "aliexpress"
+    ]
+  },
+  {
     "input": "DT0905255BZNFQ",
     "carrier": "pathao-courier",
     "confidence": "high",
@@ -105507,9 +105527,6 @@
     "candidates": [
       "four-px",
       "emile"
-    ],
-    "preferred": [
-      "four-px"
     ],
     "asked": [
       "four-px",
@@ -111552,6 +111569,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "IT2026EBAY0010163579",
+    "carrier": "packlink",
+    "confidence": "high",
+    "candidates": [
+      "packlink"
+    ]
   },
   {
     "input": "IT2802143648",
@@ -122084,13 +122109,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "post-haste",
       "purolator",
       "freightways-global",
+      "post-haste",
       "tnt-au"
-    ],
-    "preferred": [
-      "post-haste"
     ],
     "asked": [
       "post-haste",
@@ -122104,13 +122126,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "post-haste",
       "purolator",
       "freightways-global",
+      "post-haste",
       "tnt-au"
-    ],
-    "preferred": [
-      "post-haste"
     ],
     "asked": [
       "post-haste",

@@ -68,6 +68,21 @@ it('keeps input requirements actionable without opening the provider circuit', a
   expect(service.finishTrackingProvider.mock.calls.map((call) => call[2])).toEqual(['not_found', 'not_found']);
   expect(preflightInputNeeded('9876000046')).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
 });
+it('answers each reader for their country when the carrier that wants a postcode does not serve it', async () => {
+  const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockImplementation(async (source) => {
+    if (source === 'ParcelsApp') throw new InputRequiredError(source, 'postcode', undefined, { carrier: 'mondial-relay' });
+    throw new NotFoundError(source);
+  });
+  const service = health();
+  const outcome = async (country?: string) => (await preflightTracking('9876000053', service, undefined, country)).providers[1];
+  expect(await outcome('BR')).toEqual({ provider: 'ParcelsApp', outcome: 'no_history' });
+  expect(await outcome('FR')).toEqual({ provider: 'ParcelsApp', outcome: 'input_required' });
+  expect(await outcome()).toEqual({ provider: 'ParcelsApp', outcome: 'input_required' });
+  expect(lookup).toHaveBeenCalledTimes(2);
+  expect(preflightInputNeeded('9876000053', 'BR')).toBeUndefined();
+  expect(preflightInputNeeded('9876000053', 'IT')).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
+  expect(preflightInputNeeded('9876000053')).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
+});
 it('takes a refused number as no history and keeps the provider circuit closed', async () => {
   vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockImplementation(async (source) => {
     throw new InvalidInputError(source, `Invalid ${source} tracking number`);

@@ -76,6 +76,12 @@ request.
 A postcode request for a number whose shape fits no carrier, on a parcel that names no
 carrier taking a postcode, is the provider misreading the number: it counts as
 `no_history` and asks the owner nothing.
+ParcelsApp names the carrier that wants the postcode, from the number's shape alone. For a
+parcel no carrier is known for, the owner is asked only when that carrier serves the country
+the number was looked up from (`servedInputRequest`: its catalog countries, Italy too for
+Mondial Relay, whose parcels InPost delivers there, and every country for Spring GDS); so is
+a reader who adds the number. Without a carrier's name, or a country for either, they are
+asked. The provider waits for a postcode all the same, so nothing asks it more often.
 Clients show the earliest next-check eligibility; polling windows can delay the actual run.
 
 An ID of 6 to 40 letters alone that no carrier's rule claims, typed alone, is added as it is

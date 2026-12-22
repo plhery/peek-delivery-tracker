@@ -5626,6 +5626,45 @@ describe('universal preflight and recipient input', () => {
     const asked = await filed.router.fetch(parcel({ carrier: 'dpd', tracking_number: 'NOSHAPE42' }), true).catch((error) => error);
     expect(asked.routing.provider_input_needed).toMatchObject({ field: 'dpdPostcode' });
   });
+  it.each([
+    ['a carrier of another country', 'mondial-relay', 'BR', false], ['a carrier of the country', 'mondial-relay', 'FR', true],
+    ['Mondial Relay in Italy, where InPost delivers its parcels', 'mondial-relay', 'IT', true],
+    ['a mail service of every country', 'spring-gds', 'BR', true], ['a carrier of no country in the catalog', 'tnt', 'BR', true],
+    ['no carrier', undefined, 'BR', true], ['a carrier, from an unknown country', 'mondial-relay', undefined, true],
+  ] as const)('asks for the postcode a provider wants for %s only where it can be the reader\'s: %s in %s', async (_case, carrier, country, asks) => {
+    const recorded = vi.spyOn(metrics, 'recordProviderInput').mockImplementation(() => undefined);
+    const value = setup();
+    value.universal.mockImplementation(async (source) => {
+      if (source === 'ParcelsApp') throw new InputRequiredError(source, 'postcode', undefined, carrier ? { carrier } : undefined);
+      throw new NotFoundError(source);
+    });
+    const unfiled = parcel({ tracking_number: '1234567891', carrier_data: { ...(country ? { lookup_country_hint: country } : {}),
+      routing: state({ provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } }) } });
+    const { routing } = await value.router.fetch(unfiled, false).catch((error) => error);
+    // Its wait for a postcode stands either way: scheduled checks ask the provider no more often.
+    expect(routing.failures.ParcelsApp).toMatchObject({ kind: 'input_required' });
+    if (asks) expect(routing.provider_input_needed).toEqual({ provider: 'ParcelsApp', field: 'dpdPostcode' });
+    else expect(routing).not.toHaveProperty('provider_input_needed');
+    expect(recorded.mock.calls).toEqual(asks ? [] : [['ParcelsApp', 'not_served']]);
+  });
+  it('asks for a provider\'s postcode wherever a parcel filed under a carrier was looked up from', async () => {
+    const value = setup();
+    value.direct.mockRejectedValue(new NotFoundError('dpd'));
+    value.universal.mockImplementation(async (source) => { throw new InputRequiredError(source, 'postcode', undefined, { carrier: 'mondial-relay' }); });
+    const { routing } = await value.router.fetch(parcel({ carrier: 'dpd', carrier_data: { lookup_country_hint: 'BR' } }), true).catch((error) => error);
+    expect(routing.provider_input_needed).toMatchObject({ field: 'dpdPostcode' });
+  });
+  it('gives the preflight\'s postcode request the country of a parcel no carrier is known for', async () => {
+    const preflightInputNeeded = vi.fn(() => undefined);
+    const value = setup(undefined, { preflightInputNeeded });
+    value.universal.mockImplementation(async (source) => { throw new NotFoundError(source); });
+    value.direct.mockRejectedValue(new NotFoundError('dpd'));
+    const from = { lookup_country_hint: 'BR' };
+    await value.router.fetch(parcel({ tracking_number: '1234567891', carrier_data: from }), false).catch(() => undefined);
+    expect(preflightInputNeeded).toHaveBeenLastCalledWith('1234567891', 'BR');
+    await value.router.fetch(parcel({ carrier: 'dpd', tracking_number: '1234567891', carrier_data: from }), false).catch(() => undefined);
+    expect(preflightInputNeeded).toHaveBeenLastCalledWith('1234567891', null);
+  });
   it('asks the owner to check the parcel\'s own postcode a provider asks for all the same', async () => {
     // PostNL's postcode for a 3S parcel goes to every provider. One that asks for a postcode all the same may have
     // been sent a wrong one: the request comes back, naming the postcode refused, for the carrier's field.

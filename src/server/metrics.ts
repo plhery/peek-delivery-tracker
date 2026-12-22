@@ -447,7 +447,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     providerInputTotal: new Counter({
       name: 'provider_input_total',
-      help: 'Postcodes a universal provider asks owners for: asked, supplied, then each lookup made with one (history, still_required, no_history, failed).',
+      help: 'Postcodes a universal provider asks owners for: asked, or not_served (never shown: the carrier it names does not serve the owner\'s country), supplied, then each lookup made with one (history, still_required, no_history, failed).',
       labelNames: ['provider', 'step'] as const,
       registers: [registry],
     }),
@@ -1108,7 +1108,7 @@ export function recordEmailDoubtfulParcel(event: EmailDoubtfulParcelEvent, parce
   if (Number.isSafeInteger(parcels) && parcels > 0) count(runtime.emailDoubtfulParcelTotal, 'email_doubtful_parcel_total', { event }, parcels);
 }
 
-export type ProviderInputStep = 'asked' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';
+export type ProviderInputStep = 'asked' | 'not_served' | 'supplied' | 'history' | 'still_required' | 'no_history' | 'failed';
 
 /**
  * What a tunnel through a tracking proxy route carried (trackingProxy.ts), by the routed host: the proxies bill by
@@ -1120,7 +1120,8 @@ export function recordTrackingProxyBytes(host: string, bytes: number): void {
 
 /**
  * Whether relaying a provider's postcode request pays off: how often a parcel
- * starts asking its owner, how often the owner answers, and what each lookup
+ * starts asking its owner, how often it stays quiet instead because the carrier the
+ * provider names does not serve the owner's country, how often the owner answers, and what each lookup
  * made with that postcode returned. Also a Sentry metric, so the few monthly
  * cases stay countable across deploys.
  */

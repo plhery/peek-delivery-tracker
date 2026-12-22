@@ -91,7 +91,7 @@ it('uses the device region to order queries, partitions its cache and settles a 
   expect(recognize).toHaveBeenCalledTimes(answered);
 });
 
-it('uses a trusted visitor country for recognition, not universal preflight, without expanding detection', async () => {
+it('uses a trusted visitor country for recognition and for whose postcode may be asked, without expanding detection', async () => {
   const number = '00000000000052';
   const response = await POST(new NextRequest('https://delivery.example/api/carriers/detect', {
     method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer detection-test',
@@ -103,7 +103,7 @@ it('uses a trusted visitor country for recognition, not universal preflight, wit
   // The last resorts follow when none of the others knows the number.
   expect(answer.asked).toEqual([...bothBatches(number, { countryHint: 'FR' }), ...outsideBatch(number, { countryHint: 'FR' })]);
   expect(asked()).toEqual(answer.asked);
-  expect(preflightTracking).toHaveBeenCalledWith(number, expect.any(SupabaseServiceClient), expect.any(AbortSignal));
+  expect(preflightTracking).toHaveBeenCalledWith(number, expect.any(SupabaseServiceClient), expect.any(AbortSignal), 'FR');
 });
 
 it('refuses an invalid device region before spending recognition resources', async () => {
@@ -142,7 +142,7 @@ it('asks no universal provider about a CPF typed in Brazil, and the providers ab
   expect((await detect('BR')).status).toBe(200);
   expect(preflightTracking).not.toHaveBeenCalled();
   expect((await detect('FR')).status).toBe(200);
-  expect(preflightTracking).toHaveBeenCalledWith(cpf, expect.any(SupabaseServiceClient), expect.any(AbortSignal));
+  expect(preflightTracking).toHaveBeenCalledWith(cpf, expect.any(SupabaseServiceClient), expect.any(AbortSignal), 'FR');
 });
 
 it("refuses a placeholder and asks nobody about it, Amazon's tracker included", async () => {
@@ -625,7 +625,7 @@ it('uses universal preflight for a number with no direct candidates and reports 
   vi.mocked(preflightTracking).mockResolvedValue({ trackingFound: true, providers: [{ provider: 'Ship24', outcome: 'history' }] });
   const response = await request('TESTPREFLIGHT0001');
   expect(await response.json()).toEqual({ trackingNumber: 'TESTPREFLIGHT0001', carrier: 'unknown', trackingFound: true, providers: [{ provider: 'Ship24', outcome: 'history' }] });
-  expect(preflightTracking).toHaveBeenCalledWith('TESTPREFLIGHT0001', expect.any(SupabaseServiceClient), expect.any(AbortSignal));
+  expect(preflightTracking).toHaveBeenCalledWith('TESTPREFLIGHT0001', expect.any(SupabaseServiceClient), expect.any(AbortSignal), null);
   expect(recognize).not.toHaveBeenCalled();
 });
 

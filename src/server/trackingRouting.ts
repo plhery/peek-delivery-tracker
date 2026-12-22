@@ -17,7 +17,7 @@ import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
 import { recordChecksumRejection, recordFirstRefusal, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
-import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
+import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, InputRequiredError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
 import { providerAllowed, providerRefused } from './providerPolicy';
@@ -614,6 +614,32 @@ export function plausibleInputRequest(number: string, carriers: readonly (string
     && carrier in CARRIER_DEFINITIONS && activeRequirements(carrier, number).some((rule) => rule.field === 'postcode'));
 }
 /**
+ * Countries a carrier's parcels reach beside those its catalog entry lists: Mondial Relay's for Italy, which InPost
+ * delivers there under the same number, and Spring GDS's, which is mail to every country.
+ */
+const ALSO_SERVES: Readonly<Record<string, readonly string[] | 'everywhere'>> = { 'mondial-relay': ['IT'], 'spring-gds': 'everywhere' };
+/** The carrier whose postcode a universal provider asks for, when it names one. */
+export function askingCarrier(error: unknown): string | undefined {
+  let current = error;
+  for (let depth = 0; depth < 8 && current instanceof Error; depth += 1) {
+    if (current instanceof InputRequiredError) return current.carrier;
+    current = current.cause;
+  }
+  return undefined;
+}
+/**
+ * Whether a universal provider's postcode request can be about a parcel filed under no carrier. The provider names the
+ * carrier that wants the postcode from the number's shape alone, so one that does not serve the country the number was
+ * looked up from is a wrong guess, and no postcode answers it. A request that names no carrier, or one the catalog
+ * places in no country, and a lookup from an unknown country still ask.
+ */
+export function servedInputRequest(carrier: string | undefined, country: string | null | undefined): boolean {
+  const countries = carrier ? countriesOf(carrier) : [];
+  if (!carrier || !country || !countries.length) return true;
+  const also = ALSO_SERVES[carrier];
+  return countries.includes(country) || also === 'everywhere' || also?.includes(country) === true;
+}
+/**
  * The carrier to offer for a number no carrier or provider has answered for yet: the first
  * carrier detection lists for it that serves the country it was looked up from, takes the
  * delivery postcode and nothing else for numbers of this shape, and that recognition cannot ask
@@ -1057,7 +1083,7 @@ export class TrackingRouter {
     // A hint, never proof of the carrier.
     universal: (source: UniversalSource, number: string, timeoutMs: number, postcode: string | null, timezone: string | null, carrier: string | null) => Promise<CarrierResult>;
     health: ProviderHealth;
-    preflightInputNeeded?: (number: string) => { provider: string; field: 'dpdPostcode' } | undefined;
+    preflightInputNeeded?: (number: string, country: string | null) => { provider: string; field: 'dpdPostcode' } | undefined;
     takePrefetchedUniversal?: (source: UniversalSource, number: string, postcode: string | null) => CarrierResult | undefined;
     /**
      * The answer another check of the same run already got, or awaits, for
@@ -1238,8 +1264,11 @@ export class TrackingRouter {
     // field: every provider receives that postcode. One the parcel holds no postcode for names none refused.
     if (!inputPlausible || (postcode && !refusedOwn)) delete state.provider_input_needed;
     else if (!postcode) delete state.provider_input_needed?.refused_postcode;
+    // The country a provider's postcode request must fit (servedInputRequest), while no carrier is known for the parcel.
+    const requestCountry = () => declared === 'unknown' && !metadata.original_carrier && !state.confirmed_carrier
+      && !state.discovered_carrier ? countryHint : null;
     if (inputPlausible && !postcode && !metadata.universal_input && !state.provider_input_needed) {
-      state.provider_input_needed = this.options.preflightInputNeeded?.(universalNumber);
+      state.provider_input_needed = this.options.preflightInputNeeded?.(universalNumber, requestCountry());
       if (state.provider_input_needed) recordProviderInput(state.provider_input_needed.provider, 'asked');
     }
     // Ordered by that carrier's coverage evidence, which includes what the providers had for its parcels here, else
@@ -1392,7 +1421,11 @@ export class TrackingRouter {
       state.failures[provider] = failure;
       // A provider sent the parcel's own postcode that asks for one all the same asks its owner to check it, in the
       // carrier's field. One sent the postcode given it in a field of its own beside the parcel's asks nothing.
-      if (universalSource && kind === 'input_required' && !(postcode && providerInput)) {
+      if (universalSource && kind === 'input_required' && !servedInputRequest(askingCarrier(error), requestCountry())) {
+        // The provider keeps its wait for a postcode, so scheduled checks ask it no more often than before.
+        if (state.provider_input_needed?.provider === provider) delete state.provider_input_needed;
+        recordProviderInput(provider, 'not_served');
+      } else if (universalSource && kind === 'input_required' && !(postcode && providerInput)) {
         // Counted when a parcel starts asking; a supplied postcode that is refused counts as still_required.
         if (!state.provider_input_needed && !providerInput && !answeredInField) recordProviderInput(provider, 'asked');
         state.provider_input_needed = { provider, field: 'dpdPostcode', ...(postcode ? { refused_postcode: postcode } : {}) };

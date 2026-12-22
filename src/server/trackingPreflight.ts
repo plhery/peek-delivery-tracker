@@ -4,7 +4,7 @@ import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan
 import { latestResultTime } from 'universal-parcel-scraper/app';
 import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
 import { universalAdapterEnvironment } from './adapterRegistry';
-import { answeredWithoutHistory, foreignHistory, plausibleInputRequest, type ProviderHealth } from './trackingRouting';
+import { answeredWithoutHistory, askingCarrier, foreignHistory, plausibleInputRequest, servedInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
@@ -27,10 +27,13 @@ const CUT_MARGIN_MS = 100;
 const TTL_MS = 5 * 60_000;
 const MAX_ENTRIES = 500;
 interface PreflightAnswer { providers: PreflightOutcome[]; trackingFound?: boolean; carrier?: ApiCarrierId }
+/** An answer as kept for every reader who adds the number: an `input_required` outcome also holds the carrier it names. */
+type KeptOutcome = PreflightOutcome & { asking?: string };
+type KeptAnswer = Omit<PreflightAnswer, 'providers'> & { providers: KeptOutcome[] };
 interface State {
   histories: Map<string, { at: number; result: CarrierResult }>;
-  answers: Map<string, { at: number; answer: PreflightAnswer }>;
-  pending: Map<string, { controller: AbortController; users: number; promise: Promise<PreflightAnswer> }>;
+  answers: Map<string, { at: number; answer: KeptAnswer }>;
+  pending: Map<string, { controller: AbortController; users: number; promise: Promise<KeptAnswer> }>;
 }
 const key = Symbol.for('peek.trackingPreflight');
 const scope = globalThis as typeof globalThis & { [key]?: State };
@@ -68,7 +71,7 @@ function withinSignal<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
   });
 }
 
-async function lookup(number: string, health: ProviderHealth, signal: AbortSignal): Promise<PreflightAnswer> {
+async function lookup(number: string, health: ProviderHealth, signal: AbortSignal): Promise<KeptAnswer> {
   // Settled once one provider has dated history and the other's grace is over, or once both are done.
   const settled = new AbortController();
   const stop = AbortSignal.any([signal, settled.signal]);
@@ -79,7 +82,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
   const identities = new Set<ApiCarrierId | undefined>();
   let grace: ReturnType<typeof setTimeout> | undefined;
   // A provider cancelled after the other answered has no outcome to report.
-  const outcomes = await Promise.all(sources.map(async (provider): Promise<PreflightOutcome | null> => {
+  const outcomes = await Promise.all(sources.map(async (provider): Promise<KeptOutcome | null> => {
     let lease: Awaited<ReturnType<ProviderHealth['acquireTrackingProvider']>>;
     try {
       bounded.throwIfAborted();
@@ -130,7 +133,12 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       providerRefused(provider, error);
       retryAfterMs = Math.max(0, Math.min(7 * 86_400_000, retryAfterMsOf(error) ?? 0));
       // Missing recipient data is an answer about one parcel, never an upstream outage.
-      if (failure === 'input_required') { kind = 'not_found'; return { provider, outcome: plausibleInputRequest(number) ? 'input_required' : 'no_history' }; }
+      if (failure === 'input_required') {
+        kind = 'not_found';
+        if (!plausibleInputRequest(number)) return { provider, outcome: 'no_history' };
+        const asking = askingCarrier(error);
+        return { provider, outcome: 'input_required', ...(asking ? { asking } : {}) };
+      }
       // A refused number is an answer about this number too: it has no history there, asking again cannot change
       // that, and it keeps the provider's circuit closed. A provider's other inconclusive answers (busy, a guest request
       // refused) keep it closed too, but they are no answer, so they end no run of failures.
@@ -159,11 +167,17 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
     ...(carrier ? { carrier } : {}) };
 }
 
+/** The answer for a reader in `country`: a postcode request of a carrier that does not serve it is no history (servedInputRequest). */
+function answerIn(country: string | null, { providers, ...rest }: KeptAnswer): PreflightAnswer {
+  return { ...rest, providers: providers.map(({ provider, outcome, asking }) => ({ provider,
+    outcome: outcome === 'input_required' && !servedInputRequest(asking, country) ? 'no_history' : outcome })) };
+}
+
 /** Bounded anonymous checks, shared by concurrent Add requests and reused by the first sync. */
-export async function preflightTracking(number: string, health: ProviderHealth, signal?: AbortSignal): Promise<PreflightAnswer> {
+export async function preflightTracking(number: string, health: ProviderHealth, signal?: AbortSignal, country: string | null = null): Promise<PreflightAnswer> {
   signal?.throwIfAborted();
   const cached = state.answers.get(number);
-  if (cached && Date.now() - cached.at < (cached.answer.trackingFound ? TTL_MS : 30_000)) return structuredClone(cached.answer);
+  if (cached && Date.now() - cached.at < (cached.answer.trackingFound ? TTL_MS : 30_000)) return answerIn(country, cached.answer);
   let active = state.pending.get(number);
   if (!active) {
     if (state.pending.size >= 20) return { providers: [] };
@@ -177,10 +191,10 @@ export async function preflightTracking(number: string, health: ProviderHealth, 
   const job = active; job.users++;
   return new Promise((resolve, reject) => {
     let finished = false;
-    const finish = (answer?: PreflightAnswer, error?: unknown) => {
+    const finish = (answer?: KeptAnswer, error?: unknown) => {
       if (finished) return; finished = true; signal?.removeEventListener('abort', abort);
       if (--job.users === 0 && state.pending.get(number) === job) job.controller.abort();
-      if (error !== undefined) reject(error); else resolve(structuredClone(answer!));
+      if (error !== undefined) reject(error); else resolve(answerIn(country, answer!));
     };
     const abort = () => finish(undefined, signal?.reason ?? new Error('Preflight cancelled'));
     signal?.addEventListener('abort', abort, { once: true });
@@ -197,9 +211,10 @@ export function takePreflightHistory(source: UniversalSource, number: string, po
   state.histories.delete(key); return structuredClone(entry.result);
 }
 
-export function preflightInputNeeded(number: string) {
+/** The postcode request the Add preflight met for a number no carrier is known for, unless its carrier does not serve `country`. */
+export function preflightInputNeeded(number: string, country: string | null = null) {
   const entry = state.answers.get(number);
   if (!entry || Date.now() - entry.at >= TTL_MS || entry.answer.trackingFound) return undefined;
-  const input = entry.answer.providers.find(({ outcome }) => outcome === 'input_required');
+  const input = entry.answer.providers.find(({ outcome, asking }) => outcome === 'input_required' && servedInputRequest(asking, country));
   return input ? { provider: input.provider, field: 'dpdPostcode' as const } : undefined;
 }

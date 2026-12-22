@@ -133,7 +133,7 @@ async function recognize(trackingNumber: string, typed: string, beforeAsking?: (
   const cheap = settleRecognition(outcomes);
   // A person's id, a Brazilian CPF or a Spanish DNI or NIE, goes to no universal provider (personalIdNumber).
   const preflight = !cheap.carrier && !cheap.choices.length && health && !personalIdNumber(trackingNumber, countryHint, [hint])
-    ? await preflightTracking(trackingNumber, health, signal) : undefined;
+    ? await preflightTracking(trackingNumber, health, signal, countryHint ?? null) : undefined;
   let retried = false;
   if (!cheap.carrier && !cheap.choices.length && !preflight?.trackingFound) {
     // FedEx asked early that did not answer, as when both browsers were busy or its read failed, is asked again while

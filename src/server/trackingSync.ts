@@ -599,7 +599,9 @@ export const REFRESH_GAP_MS = 2 * 60_000;
 export const REFRESH_DAILY_CHECKS = 30;
 /** The least time between a parcel's last check and a refresh by hand once its refreshes used the day's checks. */
 export const REFRESH_SLOW_GAP_MS = 60 * 60_000;
-const DAY_MS = 24 * 3_600_000;
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
 
 /** Why a refresh by hand leaves a parcel as it is: checked in the last 2 minutes, or, past the day's checks, the last hour. */
 export type RefreshHoldReason = 'recent' | 'daily';
@@ -1089,14 +1091,21 @@ export async function allRead<T extends readonly unknown[] | []>(reads: T): Prom
  * out, are spread over the window rather than all due at its start, so no run takes them all or asks such a carrier
  * for all of its parcels at once. Copies of one number open at the same minute and still share their lookups. Once its
  * carrier's pacing deferred a check, the parcel opens at the minute of the turn it came back at (`slot_minute`).
+ * In epoch milliseconds, counted in UTC: a run reads it thousands of times before its first check, and a time zone's
+ * arithmetic would hold up the whole server meanwhile.
  */
-function parcelWindowStart(parcel: JsonObject, local: DateTime, minutes = 60): DateTime {
+function parcelWindowStart(parcel: JsonObject, now: Date, minutes = 60): number {
   const number = normalizeTrackingNumber(String(parcel.tracking_number ?? ''));
   const slot = routingState(parcel).slot_minute;
   const minute = (Number.isInteger(slot) && slot! >= 0 && slot! < 60 ? slot!
     : createHash('sha256').update(number).digest().readUInt32BE(0) % 60) % minutes;
-  const shifted = local.minus({ minutes: minute }).startOf('minute');
-  return shifted.minus({ minutes: shifted.minute % minutes }).plus({ minutes: minute });
+  return windowStart(now.getTime() - minute * MINUTE_MS, minutes) + minute * MINUTE_MS;
+}
+
+/** The start of the window of `minutes` within its hour that `at` falls in, in epoch milliseconds. */
+function windowStart(at: number, minutes: number): number {
+  const minute = Math.floor(at / MINUTE_MS);
+  return (minute - minute % 60 % minutes) * MINUTE_MS;
 }
 
 interface ScheduleContext {
@@ -1166,8 +1175,7 @@ function cadenceDue(
     // without an account besides a link opened in the last hour, is checked daily until 30 days
     // after it was added. One only opened gets its check from the opening.
     if (unfollowed || unwatched || unseen >= ALERTED_UNSEEN_MS) return false;
-    const local = DateTime.fromJSDate(now, { zone: 'Europe/Zurich' });
-    return !(Date.parse(String(parcel.last_synced_at ?? '')) >= parcelWindowStart(parcel, local).minus({ hours: 23 }).toMillis());
+    return !(Date.parse(String(parcel.last_synced_at ?? '')) >= parcelWindowStart(parcel, now) - 23 * HOUR_MS);
   }
   // An account's parcel whose number nobody has answered for a day, with the rechecks on: once
   // 1, 3 and 7 days after it was added, archived or not, and no more from 14 days. Any
@@ -1184,8 +1192,7 @@ function cadenceDue(
   }
   const lastChecked = Date.parse(String(parcel.last_synced_at ?? ''));
   if (!Number.isFinite(lastChecked)) return true;
-  const local = DateTime.fromJSDate(now, { zone: 'Europe/Zurich' });
-  const hourStart = parcelWindowStart(parcel, local);
+  const hourStart = parcelWindowStart(parcel, now);
   // A provider filed the parcel under a carrier with an adapter of its own that the check did
   // not ask: the next run asks that carrier, archived or delivered too. That check clears the
   // mark; failing that, it lapses.
@@ -1197,46 +1204,46 @@ function cadenceDue(
   if (minimum && now.getTime() < lastChecked + minimum * 60_000 - RUN_SPREAD_MS) return false;
   // Archived, daily around the clock, as is a delivery its carrier may yet dispute or scan the parcel again after.
   if (archived || unconfirmedDelivery(parcel, now) || followedDelivery(parcel, now)) {
-    return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+    return lastChecked < hourStart - 23 * HOUR_MS;
   }
   // Returned lately: hourly, whoever waits for it, until `return_followed_until`.
-  if (followedReturn(parcel, now)) return lastChecked < hourStart.toMillis();
+  if (followedReturn(parcel, now)) return lastChecked < hourStart;
   // A carrier waits for the parcel's delivery postcode, which the parcel asks the owner for, or its
   // own refuses the one stored, and nothing has answered for the parcel for a day: the providers are
   // asked daily. Adding or changing the postcode checks it at once.
-  if (waitsForPostcode(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  if (waitsForPostcode(parcel, now)) return lastChecked < hourStart - 23 * HOUR_MS;
   // Its own carrier dropped the parcel a week or more after its newest scan, and nothing else answers for it: daily,
   // overnight too. Opening one of its links checks it as before.
-  if (!opened && droppedByCarrier(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  if (!opened && droppedByCarrier(parcel, now)) return lastChecked < hourStart - 23 * HOUR_MS;
   // A lookup without an account filed under no carrier, or under one with no adapter of its own, whose
   // newest scan is over 14 days old, followed or not, while nobody watches it: daily. It stays on
   // the schedule as long as before, and opening its link queues a check as before.
   const newest = newestEvent(parcel);
   if (oneOff && (unfollowed || unwatched) && !directCarrier(String(parcel.carrier))
     && newest !== null && now.getTime() - newest > QUIET_UNFILED_AFTER_MS) {
-    return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+    return lastChecked < hourStart - 23 * HOUR_MS;
   }
   // A lookup without an account filed under no carrier, or under one with no adapter of its own, that
   // nobody follows any more: every 6 hours. A provider's next answer, or a carrier recognition
   // asks, can name its carrier, or the carrier that delivers it.
-  if (oneOff && unfollowed) return lastChecked < hourStart.minus({ hours: UNFILED_ONE_OFF_HOURS - 1 }).toMillis();
+  if (oneOff && unfollowed) return lastChecked < hourStart - (UNFILED_ONE_OFF_HOURS - 1) * HOUR_MS;
   // A lookup without an account that nobody opened in the last hour and that has no alert on:
   // every 6 hours, when nobody reads it. A number no carrier is known for asks every provider in
   // turn. Opening its link still queues a check at once.
-  if (oneOff && unwatched) return lastChecked < hourStart.minus({ hours: UNWATCHED_HOURS - 1 }).toMillis();
+  if (oneOff && unwatched) return lastChecked < hourStart - (UNWATCHED_HOURS - 1) * HOUR_MS;
   if (unseen !== null) {
     // Hourly, then every 6 h, daily, then weekly, around the clock.
-    return lastChecked < hourStart.minus({ hours: unseenIntervalHours(unseen, opened) - 1 }).toMillis();
+    return lastChecked < hourStart - (unseenIntervalHours(unseen, opened) - 1) * HOUR_MS;
   }
   // Still at its label a week after its newest scan or its addition, or after 12 failed checks in a row: every 6 hours,
   // whoever waits for it, unless it is expected today. Opening a link checks it hourly.
   if (!opened && stuckAtLabel(parcel, now) && !expectedToday(parcel, now)) {
-    return lastChecked < hourStart.minus({ hours: STALE_LABEL_HOURS - 1 }).toMillis();
+    return lastChecked < hourStart - (STALE_LABEL_HOURS - 1) * HOUR_MS;
   }
   // An account's parcel nobody waits for: no notification or delivery email reaches anyone for it, and neither the
   // account's apps nor one of its links were opened in the last hour: every 6 hours, out for delivery too. Opening
   // the apps puts it back on its cadence at the next run.
-  if (unwatched) return lastChecked < hourStart.minus({ hours: UNWATCHED_HOURS - 1 }).toMillis();
+  if (unwatched) return lastChecked < hourStart - (UNWATCHED_HOURS - 1) * HOUR_MS;
   // Out for delivery, the news is the delivery. A carrier's own adapter is cheap and as fresh as
   // the carrier, so it is asked every 2 minutes, every 5 while its lookups open a browser, unless
   // the carrier sets a longer interval of its own. A universal provider has quotas and publishes
@@ -1248,7 +1255,7 @@ function cadenceDue(
   // delivery today it keeps the regular cadence, at the providers' own spacing.
   if (answeredByProviderAlone(parcel) && !delivering) {
     const quiet = newest !== null && now.getTime() - newest >= PROVIDED_QUIET_AFTER_MS;
-    return lastChecked < hourStart.minus({ hours: (quiet ? PROVIDED_QUIET_HOURS : 1) - 1 }).toMillis();
+    return lastChecked < hourStart - ((quiet ? PROVIDED_QUIET_HOURS : 1) - 1) * HOUR_MS;
   }
   // A round without a delivery window slows once Peek has stored nothing new of it for LAST_MILE_QUIET_MS, and
   // leaves the last mile after twice as long; one with a window is asked through it.
@@ -1278,10 +1285,9 @@ function cadenceDue(
   if (byTheMinute && lastMile && parcel.sync_status === 'error' && now.getTime() - lastChecked < LAST_MILE_BACKOFF_MS) return false;
   // Compare schedule windows so request duration does not skip the next tick. A carrier's own
   // interval opens at the parcel's minute, as its hour does.
-  const windowStart = !byTheMinute ? hourStart
-    : minimum ? parcelWindowStart(parcel, local, intervalMinutes)
-    : local.startOf('minute').minus({ minutes: local.minute % intervalMinutes });
-  if (!(lastChecked < windowStart.toMillis())) return false;
+  const window = !byTheMinute ? hourStart
+    : minimum ? parcelWindowStart(parcel, now, intervalMinutes) : windowStart(now.getTime(), intervalMinutes);
+  if (!(lastChecked < window)) return false;
   return byTheMinute && lastMile ? 'last_mile' : true;
 }
 

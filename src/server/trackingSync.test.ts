@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { DateTime } from 'luxon';
 import { carrierResult } from '../test/carrierResults';
 import { CARRIER_DEFINITIONS, CarrierError, ChallengeError } from 'universal-parcel-scraper';
 import { REGISTRY } from 'universal-parcel-scraper/node';
@@ -5262,6 +5263,21 @@ describe('TrackingSyncService', () => {
     expect(unfollowed.slice(0, 2)).toEqual(['unfollowed', 1]);
     expect(unfollowed[2]).toBeGreaterThan((2 * 60 + 23) * 60_000);
     expect(unfollowed[2]).toBeLessThanOrEqual((2 * 60 + 24) * 60_000);
+  });
+
+  it('times how long each parcel has been due without a time zone\'s arithmetic, which would hold up the server', async () => {
+    const client = fakeClient([]);
+    client.listFollowedOneOffPackages.mockResolvedValue(Array.from({ length: 100 }, (_, i) => ({ carrier: 'swiss-post', current_stage: 'in_transit',
+      sync_status: 'ok', id: `due-${i}`, tracking_number: `TEST${1000 + i}`, user_id: null, one_off: true, last_synced_at: '2026-09-09T02:00:00Z' })));
+    const zoned = vi.spyOn(DateTime, 'fromJSDate');
+    let before = Number.NaN;
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn(async () => {
+      if (Number.isNaN(before)) before = zoned.mock.calls.length;
+      return { status: 'in_transit' } as CarrierResult;
+    }) }, null, () => new Date('2026-09-09T10:12:00Z'));
+    expect(await service.sync()).toMatchObject({ lookups_due: 100 });
+    // Read about ten times for each parcel due before the first check.
+    expect(before).toBeLessThan(10);
   });
 
   it('counts a parcel whose wait a release ended as due since the service started, not since its wait began', async () => {

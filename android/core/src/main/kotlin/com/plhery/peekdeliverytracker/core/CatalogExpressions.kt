@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import java.util.Optional
 import java.util.concurrent.ConcurrentHashMap
+import java.util.regex.Matcher
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
 
@@ -214,12 +215,19 @@ internal object CatalogExpressions {
     }
 
     /** `stringByReplacingMatches` with a template free of `$` and `\`. */
-    fun replacing(pattern: String, value: String, template: String, caseInsensitive: Boolean = false): String? {
+    fun replacing(pattern: String, value: String, template: String, caseInsensitive: Boolean = false): String? =
+        replacing(pattern, value, caseInsensitive) { template }
+
+    /** The value with each match of the pattern cut down to its first group. */
+    fun keepingFirstGroup(pattern: String, value: String, caseInsensitive: Boolean = false): String? =
+        replacing(pattern, value, caseInsensitive) { value.substring(it.start(1), it.end(1)) }
+
+    private inline fun replacing(pattern: String, value: String, caseInsensitive: Boolean, by: (Matcher) -> String): String? {
         val matcher = expression(pattern, caseInsensitive)?.matcher(subject(value, caseInsensitive)) ?: return null
         val result = StringBuilder(value.length)
         var copied = 0
         while (matcher.find()) {
-            result.append(value, copied, matcher.start()).append(template)
+            result.append(value, copied, matcher.start()).append(by(matcher))
             copied = matcher.end()
         }
         return result.append(value, copied, value.length).toString()

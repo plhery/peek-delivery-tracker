@@ -3139,6 +3139,37 @@ extension CarrierCatalogTests {
         }
     }
 
+    /// "Track your order: 1Z…" gives the parcel's number, as its check digit says; a digit off, it is no more certain than
+    /// any order's number.
+    func testANumberItsCheckDigitProvesIsReadAfterAnOrderLabel() {
+        let listed = { (text: String) in self.catalog.numbers(in: text).map(\.normalized) }
+        XCTAssertEqual(listed("Track your order: 1Z999AA10123456784\nSuivre ma commande : RR123456785CH"),
+                       ["1Z999AA10123456784", "RR123456785CH"])
+        XCTAssertEqual(listed("Your order RR123456786CH has shipped\n1ZDEMO202600000001 RR123456785CH"),
+                       ["1ZDEMO202600000001", "RR123456785CH"])
+    }
+
+    /// A tracking number's label may name the order it is for: the number after it is the parcel's.
+    func testTheNumberAfterATrackingLabelThatNamesTheOrderIsRead() {
+        for label in [
+            "The tracking number for your order:", "Your tracking number for this order is", "Tracking code of order:",
+            "Numéro de suivi de votre commande :", "Le numéro de suivi de votre commande est", "Sendungsnummer zu Ihrer Bestellung:",
+            "Die Trackingnummer deiner Bestellung lautet", "Número de seguimiento de tu pedido:", "Numero di tracciamento del tuo ordine:",
+            "Codice di tracciamento dell’ordine:", "Código de rastreio do seu pedido:", "Trackingnummer van je bestelling:",
+            "Numer przesyłki Twojego zamówienia:", "Трек-номер вашего заказа:",
+        ] {
+            XCTAssertEqual(catalog.numbers(in: "\(label) N12345678\nRR123456785CH").map(\.normalized), ["N12345678", "RR123456785CH"], label)
+            // A shape that only a label tells from an order's number.
+            XCTAssertEqual(catalog.read("\(label) 01234567890123").trackingNumber, "01234567890123", label)
+        }
+        for label in [
+            "Tracking number and order", "Tracking number and your order", "Numéro de suivi et numéro de commande",
+            "Número de seguimiento y número de pedido", "Sendungsnummer und Ihre Bestellung", "Numer przesyłki i numer zamówienia",
+        ] {
+            XCTAssertEqual(catalog.read("\(label): 01234567890123").trackingNumber, "", label)
+        }
+    }
+
     /// A shop's footer gives its phone after "T:" or "Fax": a German area code, a slash and a number fit NACEX's shape.
     func testNoNumberIsReadAfterAPhoneLabel() {
         let numbers = { (text: String) in self.catalog.numbers(in: text) }

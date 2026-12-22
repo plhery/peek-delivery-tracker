@@ -564,6 +564,12 @@ class CarrierCatalog private constructor(
         return if (deciding.all { it.checksum == checksum }) first else null
     }
 
+    /** Whether a number's check digit adds up for the one carrier its shape names: hardly any shop's own number passes. */
+    private fun checkDigitProves(number: String): Boolean {
+        val match = detect(number)
+        return match.confidence == CarrierMatch.Confidence.High && checksumRule(match, match.carrier, normalize(number)) != null
+    }
+
     /**
      * The carrier's number with one of two identical neighbouring digits left out, when that is the one such reading
      * whose check digit adds up for it: a digit typed twice. None for a carrier whose numbers have no check digit, nor
@@ -755,7 +761,8 @@ class CarrierCatalog private constructor(
      * through their own number; each line is read on its own, so numbers on neighbouring lines never run
      * together. A percent escape is no part of a number, in a link read as text or in the rest of one wrapped onto
      * the next line. A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's
-     * IBAN is a business's, which Amazon's shape also fits, and one after an order's label is the shop's order number.
+     * IBAN is a business's, which Amazon's shape also fits, and one after an order's label is the shop's order number
+     * unless its check digit proves it the carrier's ("Track your order: 1Z999AA10123456784").
      */
     fun numbers(raw: String): List<NumberInText> = memos.numbersRead.getOrPut(raw) {
         val found = mutableListOf<NumberInText>()
@@ -771,14 +778,18 @@ class CarrierCatalog private constructor(
                     (standsInLink(link, match.trackingNumber) && !hostName.matches(match.trackingNumber))
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
             }
-            val prose = blanking(percentEscape, blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true), caseInsensitive = true)
+            val prose = withoutLabelsOrder(
+                blanking(percentEscape, blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true), caseInsensitive = true),
+            )
             val candidates = mutableListOf<Candidate>()
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
                     val number = hit.text.trimmingWhitespacesAndNewlines()
                     // A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
-                    if (!matches(number, "[0-9]") || followsOtherLabel(prose, hit.start)) continue
-                    if (detect(number).confidence != CarrierMatch.Confidence.High) continue
+                    if (!matches(number, "[0-9]")) continue
+                    val ordered = followsOrderLabel(prose, hit.start)
+                    if (!ordered && followsOtherLabel(prose, hit.start)) continue
+                    if (detect(number).confidence != CarrierMatch.Confidence.High || (ordered && !checkDigitProves(number))) continue
                     // A shape inside another certain one is the same number read twice.
                     val overlaps = candidates.any { hit.start < it.end && hit.end > it.start }
                     if (!overlaps) candidates += Candidate(hit.start, hit.end, number)
@@ -1263,7 +1274,7 @@ class CarrierCatalog private constructor(
     private fun uncertainNumber(text: String): TrackingInputMatch? {
         val candidates = LinkedHashMap<String, Pair<String, Boolean>>()
         for (line in text.split("\n")) {
-            val prose = withoutOrders(blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true))
+            val prose = withoutLabelsOrder(withoutOrders(blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true)))
             val introduced = numberWords?.let { matches(prose, it, caseInsensitive = true) } ?: false
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
@@ -2298,19 +2309,47 @@ class CarrierCatalog private constructor(
             "(?<![\\p{L}0-9])(?:$words)(?:[\\s.\\-/]*(?:$qualifiers)(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
         }
 
+        /** An order's words, and those for a number, in the door's languages and a few more. */
+        private const val ORDER_WORDS =
+            "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
+                "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
+        private const val ORDER_NUMBER_WORDS =
+            "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
+
         /**
          * A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
          * commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
          * shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil
          * (`ORDER_LABEL` in src/peek/lookup/reading.ts).
          */
-        private val orderLabelPattern: String = run {
-            val words = "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
-                "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
-            val numberWords = "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
-            "(?<![\\p{L}0-9])(?:(?:$numberWords)[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:$words)" +
-                "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:$numberWords)(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+        private const val orderLabelPattern =
+            "(?<![\\p{L}0-9])(?:(?:$ORDER_NUMBER_WORDS)[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:$ORDER_WORDS)" +
+                "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:$ORDER_NUMBER_WORDS)(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+
+        /**
+         * A tracking number's label that names the order it is for: "Tracking number for your order:", "Numéro de suivi de
+         * votre commande :", "Die Sendungsnummer Ihrer Bestellung lautet". The number after it is the parcel's. The order's
+         * own number may follow its word instead ("Tracking number for order 12345: …"), or a second label ("Tracking code
+         * and order:"), and both stay as written (`TRACKING_LABEL_OF_ORDER` in src/peek/lookup/reading.ts).
+         */
+        private val trackingLabelOfOrderPattern: String = run {
+            val words = listOf(
+                "track(?:ing)?[\\s-]*(?:numbers?|no\\.?|nr\\.?|codes?|id)",
+                "(?:sendungs(?:verfolgungs)?|tracking|zendings?|track\\s*(?:&|and|en)\\s*trace)[\\s-]*(?:nummer|nr\\.?|code)",
+                "(?:num[ée]ro|n[°º]|code)\\s+de\\s+suivi",
+                "(?:n[úu]mero|c[óo]digo|n[°º])\\s+de\\s+(?:seguimiento|rastreo|gu[íi]a|env[íi]o|rastreio|rastreamento|seguimento)",
+                "(?:numero|codice)\\s+(?:di\\s+)?(?:tracciamento|tracking|spedizione)",
+                "numer\\s+(?:śledzenia|przesyłki)",
+                "трек(?:инг)?[\\s-]?(?:номер|код)", "номер\\s+(?:для\\s+)?отслеживания",
+            ).joinToString("|")
+            "(?<![\\p{L}0-9])($words)" +
+                "(?:\\s+(?!(?:and|or|und|oder|et|ou|y|o|e|i|en|lub|и|или|$ORDER_NUMBER_WORDS)(?!\\p{L}))\\p{L}{1,10}){0,3}\\s+(?:\\p{L}{1,4}['’])?" +
+                "(?:$ORDER_WORDS)(?=\\s*[:：]|\\s+(?:is|est|es|ist|lautet|è|é|jest)\\s)"
         }
+
+        /** A line whose tracking number's label no longer names its order. */
+        private fun withoutLabelsOrder(line: String): String =
+            CatalogExpressions.keepingFirstGroup(trackingLabelOfOrderPattern, line, caseInsensitive = true) ?: line
 
         /** Whether the number starting at `index` of a text follows a tax or company number's label on its line. */
         private fun followsTaxLabel(text: String, index: Int): Boolean {
@@ -2328,13 +2367,16 @@ class CarrierCatalog private constructor(
             "(?<![\\p{L}0-9])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\\s*[.:]{0,2}|" +
                 "[tfm]\\s*[.:]{1,2})\\s*(?:\\+[0-9\\s()]*)?$"
 
+        /** Whether the number starting at `index` of a line follows an order's label on it. */
+        private fun followsOrderLabel(line: String, index: Int): Boolean =
+            matches(line.substring(maxOf(0, index - 48), index), orderLabelPattern, caseInsensitive = true)
+
         /**
          * Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's, an
          * order's or a phone's.
          */
         private fun followsOtherLabel(line: String, index: Int): Boolean =
-            followsTaxLabel(line, index) ||
-                matches(line.substring(maxOf(0, index - 48), index), orderLabelPattern, caseInsensitive = true) ||
+            followsTaxLabel(line, index) || followsOrderLabel(line, index) ||
                 matches(line.substring(maxOf(0, index - 32), index), phoneLabelPattern, caseInsensitive = true)
 
         /** Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one. */

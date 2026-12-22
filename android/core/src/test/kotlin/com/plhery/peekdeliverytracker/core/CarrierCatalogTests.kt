@@ -2942,6 +2942,36 @@ class CarrierCatalogTests {
         }
     }
 
+    /** "Track your order: 1Z…" gives the parcel's number, as its check digit says; a digit off, it is no more certain than any order's number. */
+    @Test
+    fun aNumberItsCheckDigitProvesIsReadAfterAnOrderLabel() {
+        assertEquals(
+            listOf("1Z999AA10123456784" to CarrierId.Ups, "RR123456785CH" to CarrierId.SwissPost),
+            listed("Track your order: 1Z999AA10123456784\nSuivre ma commande : RR123456785CH"),
+        )
+        assertEquals(listedTwo, listed("Your order RR123456786CH has shipped\n1ZDEMO202600000001 RR123456785CH"))
+    }
+
+    /** A tracking number's label may name the order it is for: the number after it is the parcel's. */
+    @Test
+    fun theNumberAfterATrackingLabelThatNamesTheOrderIsRead() {
+        for (label in listOf(
+            "The tracking number for your order:", "Your tracking number for this order is", "Tracking code of order:",
+            "Numéro de suivi de votre commande :", "Le numéro de suivi de votre commande est", "Sendungsnummer zu Ihrer Bestellung:",
+            "Die Trackingnummer deiner Bestellung lautet", "Número de seguimiento de tu pedido:", "Numero di tracciamento del tuo ordine:",
+            "Codice di tracciamento dell’ordine:", "Código de rastreio do seu pedido:", "Trackingnummer van je bestelling:",
+            "Numer przesyłki Twojego zamówienia:", "Трек-номер вашего заказа:",
+        )) {
+            assertEquals(label, listOf("N12345678" to CarrierId.Dtdc, "RR123456785CH" to CarrierId.SwissPost), listed("$label N12345678\nRR123456785CH"))
+            // A shape that only a label tells from an order's number.
+            assertEquals(label, "01234567890123", catalog.read("$label 01234567890123").trackingNumber)
+        }
+        for (label in listOf(
+            "Tracking number and order", "Tracking number and your order", "Numéro de suivi et numéro de commande",
+            "Número de seguimiento y número de pedido", "Sendungsnummer und Ihre Bestellung", "Numer przesyłki i numer zamówienia",
+        )) assertEquals(label, "", catalog.read("$label: 01234567890123").trackingNumber)
+    }
+
     /** No number is read out of a bank account: the registry's example IBANs, whose first twelve characters fit Amazon's shape. */
     @Test
     fun noNumberIsReadOutOfABankAccount() {

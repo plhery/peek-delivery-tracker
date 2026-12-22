@@ -1305,8 +1305,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// their own number; each line is read on its own, so numbers on neighbouring lines never run together. A percent
     /// escape is no part of a number, in a link read as text or in the rest of one an email's text wrapped onto the next line.
     /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
-    /// which Amazon's shape also fits, one after an order's label is the shop's order number, and one after a phone's
-    /// label ("T: 0421/38475926") is the phone's.
+    /// which Amazon's shape also fits, one after an order's label is the shop's order number unless its check digit proves
+    /// it the carrier's ("Track your order: 1Z999AA10123456784"), and one after a phone's label ("T: 0421/38475926") is the
+    /// phone's.
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
@@ -1323,16 +1324,20 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                     keep(match)
                 }
             }
-            let prose = Self.blanking(Self.percentEscapePattern,
-                                      in: Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true),
-                                      caseInsensitive: true)
+            let prose = Self.withoutLabelsOrder(Self.blanking(
+                Self.percentEscapePattern,
+                in: Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true),
+                caseInsensitive: true
+            ))
             var candidates: [(range: NSRange, number: String)] = []
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
                     let number = hit.text.trimmingCharacters(in: .whitespacesAndNewlines)
                     // A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
-                    guard Self.matches(number, pattern: "[0-9]"), !Self.followsOtherLabel(prose, at: hit.range.location),
-                          detect(number).confidence == .high else { continue }
+                    guard Self.matches(number, pattern: "[0-9]") else { continue }
+                    let ordered = Self.followsOrderLabel(prose, at: hit.range.location)
+                    guard ordered || !Self.followsOtherLabel(prose, at: hit.range.location),
+                          detect(number).confidence == .high, !ordered || checkDigitProves(number) else { continue }
                     // A shape inside another certain one is the same number read twice.
                     let overlaps = candidates.contains {
                         hit.range.location < NSMaxRange($0.range) && NSMaxRange(hit.range) > $0.range.location
@@ -1896,7 +1901,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func uncertainNumber(in text: String) -> TrackingInputMatch? {
         var candidates: [String: (number: String, introduced: Bool)] = [:]
         for line in text.components(separatedBy: "\n") {
-            let prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true))
+            let prose = Self.withoutLabelsOrder(
+                Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true))
+            )
             let introduced = Self.numberWords.map { Self.matches(prose, pattern: $0, caseInsensitive: true) } ?? false
             for shape in Self.candidatePatterns {
                 for hit in Self.hits(in: prose, pattern: shape.pattern, caseInsensitive: shape.caseInsensitive) {
@@ -2716,13 +2723,38 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
     /// shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil (`ORDER_LABEL` in
     /// src/peek/lookup/reading.ts).
-    private static let orderLabelPattern: String = {
-        let words = "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
-            "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
-        let numberWords = "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
-        return "(?<![\\p{L}0-9])(?:(?:\(numberWords))[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:\(words))" +
-            "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:\(numberWords))(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+    private static let orderLabelPattern =
+        "(?<![\\p{L}0-9])(?:(?:\(orderNumberWords))[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:\(orderWords))" +
+        "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:\(orderNumberWords))(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+    private static let orderWords =
+        "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
+        "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
+    private static let orderNumberWords =
+        "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
+
+    /// A tracking number's label that names the order it is for: "Tracking number for your order:", "Numéro de suivi de votre
+    /// commande :", "Die Sendungsnummer Ihrer Bestellung lautet". The number after it is the parcel's. The order's own number
+    /// may follow its word instead ("Tracking number for order 12345: …"), or a second label ("Tracking code and order:"),
+    /// and both stay as written (`TRACKING_LABEL_OF_ORDER` in src/peek/lookup/reading.ts).
+    private static let trackingLabelOfOrderPattern: String = {
+        let words = [
+            "track(?:ing)?[\\s-]*(?:numbers?|no\\.?|nr\\.?|codes?|id)",
+            "(?:sendungs(?:verfolgungs)?|tracking|zendings?|track\\s*(?:&|and|en)\\s*trace)[\\s-]*(?:nummer|nr\\.?|code)",
+            "(?:num[ée]ro|n[°º]|code)\\s+de\\s+suivi",
+            "(?:n[úu]mero|c[óo]digo|n[°º])\\s+de\\s+(?:seguimiento|rastreo|gu[íi]a|env[íi]o|rastreio|rastreamento|seguimento)",
+            "(?:numero|codice)\\s+(?:di\\s+)?(?:tracciamento|tracking|spedizione)",
+            "numer\\s+(?:śledzenia|przesyłki)",
+            "трек(?:инг)?[\\s-]?(?:номер|код)", "номер\\s+(?:для\\s+)?отслеживания",
+        ].joined(separator: "|")
+        return "(?<![\\p{L}0-9])(\(words))" +
+            "(?:\\s+(?!(?:and|or|und|oder|et|ou|y|o|e|i|en|lub|и|или|\(orderNumberWords))(?!\\p{L}))\\p{L}{1,10}){0,3}\\s+(?:\\p{L}{1,4}['’])?" +
+            "(?:\(orderWords))(?=\\s*[:：]|\\s+(?:is|est|es|ist|lautet|è|é|jest)\\s)"
     }()
+
+    /// A line whose tracking number's label no longer names its order.
+    private static func withoutLabelsOrder(_ line: String) -> String {
+        replacing(trackingLabelOfOrderPattern, in: line, with: "$1", caseInsensitive: true)
+    }
 
     /// Whether the number starting at UTF-16 offset `index` of a text follows a tax or company number's label on its line.
     private static func followsTaxLabel(_ text: String, at index: Int) -> Bool {
@@ -2740,13 +2772,28 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         "(?<![\\p{L}0-9])(?:(?:t[eé]l(?:[eé]fono|[eé]phone|efon[eo]?|efoon)?|phone|fon|fax|hotline|mobile?|handy|whatsapp)\\s*[.:]{0,2}|" +
         "[tfm]\\s*[.:]{1,2})\\s*(?:\\+[0-9\\s()]*)?$"
 
+    /// Whether the number starting at UTF-16 offset `index` of a line follows an order's label on it.
+    private static func followsOrderLabel(_ line: String, at index: Int) -> Bool {
+        matches(before(index, in: line, length: 48), pattern: orderLabelPattern, caseInsensitive: true)
+    }
+
+    /// The `length` UTF-16 units of a line before `index`, or as many as there are.
+    private static func before(_ index: Int, in line: String, length: Int) -> String {
+        let start = max(0, index - length)
+        return (line as NSString).substring(with: NSRange(location: start, length: index - start))
+    }
+
     /// Whether the number starting at UTF-16 offset `index` of a line is another number's, by the label before it: a tax
     /// number's, an order's or a phone's.
     private static func followsOtherLabel(_ line: String, at index: Int) -> Bool {
-        let text = line as NSString
-        let before = { (length: Int) in text.substring(with: NSRange(location: max(0, index - length), length: index - max(0, index - length))) }
-        return followsTaxLabel(line, at: index) || matches(before(48), pattern: orderLabelPattern, caseInsensitive: true) ||
-            matches(before(32), pattern: phoneLabelPattern, caseInsensitive: true)
+        followsTaxLabel(line, at: index) || followsOrderLabel(line, at: index) ||
+            matches(before(index, in: line, length: 32), pattern: phoneLabelPattern, caseInsensitive: true)
+    }
+
+    /// Whether a number's check digit adds up for the one carrier its shape names: hardly any shop's own number passes.
+    private func checkDigitProves(_ number: String) -> Bool {
+        let match = detect(number)
+        return match.confidence == .high && checksumRule(match, carrier: match.carrier, number: Self.normalize(number)) != nil
     }
 
     /// Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one.
@@ -3021,10 +3068,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The text with a space for each match of the pattern.
     private static func blanking(_ pattern: String, in text: String, caseInsensitive: Bool = false) -> String {
+        replacing(pattern, in: text, with: " ", caseInsensitive: caseInsensitive)
+    }
+
+    /// The text with the template in place of each match of the pattern.
+    private static func replacing(_ pattern: String, in text: String, with template: String, caseInsensitive: Bool) -> String {
         expression(pattern, caseInsensitive: caseInsensitive)?.stringByReplacingMatches(
             in: text,
             range: NSRange(text.startIndex..., in: text),
-            withTemplate: " "
+            withTemplate: template
         ) ?? text
     }
 

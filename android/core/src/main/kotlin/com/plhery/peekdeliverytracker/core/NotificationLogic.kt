@@ -90,9 +90,9 @@ data class NotificationPreferencesDraft(val preset: NotificationPreset) {
 }
 
 /**
- * The account's delivery email: a short email when a parcel is ready to collect and when it is delivered, to the
- * address it signs in with. There is none in the demo, or unless the server says it can write to the account, and
- * nothing about email shows then.
+ * The account's delivery email: a short email when a parcel is ready to collect, before its last day to collect and
+ * when it is delivered, to the address it signs in with. There is none in the demo, or unless the server says it can
+ * write to the account, and nothing about email shows then.
  */
 @ConsistentCopyVisibility
 data class DeliveryEmail private constructor(

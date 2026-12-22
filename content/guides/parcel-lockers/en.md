@@ -134,7 +134,7 @@ Yes, with the carrier's tracking number, like any parcel. Paste it into [Peek](/
 
 When the carrier names the pickup point, the parcel's page shows it under "Pickup point", with "Directions" and "Copy address" ("Show on map" when the carrier gives only its name), then "Picked up at" once you've collected it. Most carriers name the point only while the parcel waits there.
 
-Notifications tell you when a parcel is ready for pickup and, if the carrier says how long it's kept, remind you the day before the last day. There's also an optional email, off until you switch it on: one when a parcel is ready for pickup and one when it's delivered.
+Notifications tell you when a parcel is ready for pickup and, if the carrier says how long it's kept, remind you the day before the last day. There's also an optional email, off until you switch it on, that can do the same and tells you when a parcel is delivered.
 
 Peek doesn't show or store the code that opens the locker. It comes only from the carrier's text, email or app. Paste a 6-digit code into Peek without choosing a carrier and Peek says "That looks like a pickup code" and asks for the tracking number instead, which is in the shipping email.
 

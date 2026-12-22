@@ -158541,7 +158541,7 @@
                       "boolean",
                       "null"
                     ],
-                    "description": "Whether the account gets an email when a parcel is ready to collect, and when it is delivered. null: never chosen, so the one-time offer may show. A request that leaves it out, or sends null, keeps the stored choice."
+                    "description": "Whether the account gets an email when a parcel is ready to collect, before its last day to collect, and when it is delivered. null: never chosen, so the one-time offer may show. A request that leaves it out, or sends null, keeps the stored choice."
                   },
                   "emailAvailable": {
                     "type": "boolean",
@@ -170699,7 +170699,7 @@
               "boolean",
               "null"
             ],
-            "description": "Whether the account gets an email when a parcel is ready to collect, and when it is delivered. null: never chosen, so the one-time offer may show. A request that leaves it out, or sends null, keeps the stored choice."
+            "description": "Whether the account gets an email when a parcel is ready to collect, before its last day to collect, and when it is delivered. null: never chosen, so the one-time offer may show. A request that leaves it out, or sends null, keeps the stored choice."
           },
           "emailAvailable": {
             "type": "boolean",

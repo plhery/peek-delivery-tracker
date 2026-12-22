@@ -58,10 +58,10 @@ using Peek involves.
   forget it there or delete your account.
 - Whether you asked for an email when a parcel arrives and when you
   turned it on, the parcels you muted for it, and a record of each of these
-  emails: the parcel, whether it told a delivery or a parcel ready for pickup,
-  when it was sent and whether sending worked.
-- The parcels a reminder of the last day to collect was due for, when, and
-  whether by notification or email, so that it comes once.
+  emails: the parcel, whether it told a delivery, a parcel ready for pickup or
+  its last day to collect, when it was sent and whether sending worked.
+- The parcels Peek reminded you to collect, when, and whether by notification or
+  email, so that it reminds you once.
 - When you turn on adding parcels by email: your forwarding address, whether
   you want a notification for each parcel an email adds, how many emails
   reached it today, of its last twenty emails when each came, the sender's
@@ -323,9 +323,10 @@ scanner and no review prompt.
 
 Peek sends two kinds of email: the sign-in code you ask for, through Resend
 (Resend, Inc., United States), and, only if you turn it on, an email when a
-parcel is ready for pickup and one when it is delivered, through Amazon SES
-(Amazon Web Services EMEA SARL, Luxembourg), in its Frankfurt region, in
-Germany.
+parcel is ready for pickup, one the day before its last day to collect when
+notifications don't already tell you, and one when it is delivered, through
+Amazon SES (Amazon Web Services EMEA SARL, Luxembourg), in its Frankfurt region,
+in Germany.
 
 The delivery email is off until you turn it on under Settings › Notifications,
 or accept the offer shown once after a delivery. It goes to the
@@ -337,7 +338,7 @@ Directions or Show on map does. It never contains the tracking number. It has no
 and no remote images. The link to your parcel says it comes from an email, with nothing
 that identifies you, so that the website can count how many are followed each day.
 Nothing is counted if your browser asks not to be tracked (Do Not Track or Global
-Privacy Control) or Umami's local opt-out is set. Peek sends at most these two per
+Privacy Control) or Umami's local opt-out is set. Peek sends at most these three per
 parcel and nothing else: no newsletter and no promotion.
 
 These emails rest on your consent. Turn them off at any time with the same

@@ -80,7 +80,7 @@ describe('Landing', () => {
     unmount();
     renderOnPeek(<PeekSessionProvider value={{ account: 'visitor', signIn: vi.fn(), deliveryEmails: true }}><Landing onSignIn={onSignIn} /></PeekSessionProvider>);
     expect(benefits()).toEqual(['One list, the next one on its map', 'Notifications for the steps you choose', 'An email when it arrives', 'A passport of deliveries']);
-    expect(screen.getByText('A short email when a parcel is ready for pickup or delivered, to the address you sign in with. Only if you turn it on.')).toBeVisible();
+    expect(screen.getByText('A short email when a parcel is ready for pickup, before its last day to collect, and when it’s delivered, to the address you sign in with. Only if you turn it on.')).toBeVisible();
   });
 
   it('answers when it will really arrive with Peek AI: what it adds in words, and three of its sheets as a picture', () => {

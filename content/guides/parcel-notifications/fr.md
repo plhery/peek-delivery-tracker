@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek t'envoie une notification quand ton colis a du nouveau, dans ton navigateur sur peektracker.com ou dans l'app Peek sur iPhone, iPad, Mac et Android. Tu choisis ce qu'il te dit, « Chaque scan », « Étapes importantes » ou « Livraison seulement », et avec un compte, Peek peut aussi t'envoyer un e-mail quand un colis est prêt à être retiré ou livré.
+Peek t'envoie une notification quand ton colis a du nouveau, dans ton navigateur sur peektracker.com ou dans l'app Peek sur iPhone, iPad, Mac et Android. Tu choisis ce qu'il te dit, « Chaque scan », « Étapes importantes » ou « Livraison seulement », et avec un compte, Peek peut aussi t'envoyer un e-mail quand un colis est prêt à être retiré, la veille du dernier jour de retrait et quand il est livré.
 
 Avec un compte, il suffit de trois étapes :
 
@@ -39,7 +39,7 @@ Jusqu'à dix étapes du suivi, selon ton choix :
 | « Étapes importantes » | « Livraison, retrait, douane, tentatives de livraison échouées et retours. » | À la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
 | « Livraison seulement » | « Quand ton colis part en livraison et quand il arrive. » | En livraison, livré |
 
-Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « De retour chez l’expéditeur » ; les autres prennent le nom de l'étape, comme « En livraison ».
+Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « De retour chez l’expéditeur » ; les autres prennent le nom de l'étape, comme « En livraison ». Quand le transporteur dit combien de temps le point de retrait garde un colis, « Chaque scan » et « Étapes importantes » ajoutent un rappel à 10 h la veille du dernier jour : « Demain, dernier jour de retrait ».
 
 Ce que veut dire chaque étape : [les statuts de suivi expliqués](guide:tracking-statuses). Après « Livraison manquée », va voir [que faire après un avis de passage](guide:missed-delivery) ; après « Prêt à être retiré », [les consignes à colis](guide:parcel-lockers) ou [les colis non retirés](guide:uncollected-parcel). Transférer tes e-mails d'expédition à Peek en ajoute une, « Ajouté depuis ton e-mail » : voir le guide [Suivre ses colis depuis ses e-mails](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Dans le navigateur intégré d'une autre app, comme celui d'Instagram ou de TikT
 
 ## Peek peut-il m'envoyer un e-mail quand un colis est livré ?
 
-Oui, avec un compte. Sur la page « Notifications », sous « Par e-mail », active « Un e-mail quand un colis arrive » : « Un court e-mail quand un colis est prêt à être retiré, et quand il est livré », envoyé à l'adresse avec laquelle tu te connectes. « Voir un exemple » en montre un, et un [exemple d'e-mail](https://peektracker.com/email/example?lang=fr) est aussi en ligne.
+Oui, avec un compte. Sur la page « Notifications », sous « Par e-mail », active « Un e-mail quand un colis arrive » : « Un court e-mail quand un colis est prêt à être retiré, la veille du dernier jour de retrait et quand il est livré », envoyé à l'adresse avec laquelle tu te connectes. « Voir un exemple » en montre un, et un [exemple d'e-mail](https://peektracker.com/email/example?lang=fr) est aussi en ligne.
 
-Il reste désactivé tant que tu ne l'actives pas, et ne couvre jamais les scans antérieurs ni un colis déjà livré au moment où il a rejoint ton compte. L'objet commence par « Livré : », « Prêt à être retiré : » ou « Retiré : », suivi du nom du colis, et chaque e-mail a un bouton « Voir son trajet ». Si tu n'as jamais choisi, un colis livré te le propose une fois : « Un e-mail quand le prochain arrive ? »
+Il reste désactivé tant que tu ne l'actives pas, et ne couvre jamais les scans antérieurs ni un colis déjà livré au moment où il a rejoint ton compte. L'objet commence par « Livré : », « Prêt à être retiré : », « Demain, dernier jour de retrait : » ou « Retiré : », suivi du nom du colis, et chaque e-mail a un bouton « Voir son trajet ». Si tu n'as jamais choisi, un colis livré te le propose une fois : « Un e-mail quand le prochain arrive ? »
 
 ## Comment désactiver les notifications ?
 

@@ -119,7 +119,7 @@ Sí. En [Peek](/) pegas el número de seguimiento del transportista, como el de 
 
 Si el transportista da el nombre del punto, la ficha del paquete lo muestra en Punto de recogida, con Cómo llegar, Ver en el mapa y Copiar dirección. Cuando ya lo has recogido, pone «Recogido en» y el nombre del sitio. La mayoría de los transportistas solo dan el punto mientras el paquete espera allí.
 
-Las notificaciones te avisan cuando el paquete está listo para recoger y, si el transportista dice hasta cuándo lo guarda, te lo recuerdan la víspera del último día. También hay un email opcional, desactivado hasta que lo activas: llega una vez cuando el paquete está listo para recoger y otra cuando se entrega.
+Las notificaciones te avisan cuando el paquete está listo para recoger y, si el transportista dice hasta cuándo lo guarda, te lo recuerdan la víspera del último día. También hay un email opcional, desactivado hasta que lo activas, que puede hacer lo mismo y te avisa cuando el paquete se entrega.
 
 Peek no muestra ni guarda el código para abrir la taquilla. Ese código solo llega por la app, el SMS o el email del transportista. Si pegas en Peek un código de 6 cifras sin elegir transportista, Peek te avisa «Parece un código de recogida» y te pide en su lugar el número de seguimiento, que viene en el email del envío.
 

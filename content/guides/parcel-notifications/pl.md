@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek wysyła powiadomienie, gdy twoja przesyłka ma nowości: w przeglądarce na peektracker.com albo w aplikacji Peek na iPhone’a, iPada, Maca i Androida. Ty wybierasz, ile ci mówi: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a z kontem Peek może też wysłać ci e-mail, gdy przesyłka będzie gotowa do odbioru lub zostanie doręczona.
+Peek wysyła powiadomienie, gdy twoja przesyłka ma nowości: w przeglądarce na peektracker.com albo w aplikacji Peek na iPhone’a, iPada, Maca i Androida. Ty wybierasz, ile ci mówi: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”, a z kontem Peek może też wysłać ci e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie doręczona.
 
 Z kontem to trzy kroki:
 
@@ -39,7 +39,7 @@ O maksymalnie dziesięciu etapach śledzenia, zależnie od twojego wyboru:
 | „Ważne etapy” | „Dostawa, odbiór, odprawa celna, nieudane doręczenia i zwroty.” | W urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
 | „Tylko doręczenie” | „Gdy przesyłka trafia do doręczenia i gdy dociera.” | W doręczeniu, dostarczona |
 
-Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „Wróciła do nadawcy”; pozostałe mają nazwę etapu, np. „W doręczeniu”.
+Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „Wróciła do nadawcy”; pozostałe mają nazwę etapu, np. „W doręczeniu”. Gdy przewoźnik podaje, jak długo punkt odbioru przechowuje przesyłkę, „Każdy skan” i „Ważne etapy” dodają przypomnienie o 10:00 w przeddzień ostatniego dnia: „Jutro ostatni dzień na odbiór”.
 
 Co oznacza każdy etap: [statusy śledzenia wyjaśnione](guide:tracking-statuses). Po powiadomieniu „Nieudane doręczenie” zobacz, [co zrobić po nieudanym doręczeniu](guide:missed-delivery); po powiadomieniu „Do odbioru” – [przesyłki w automatach paczkowych](guide:parcel-lockers) lub [nieodebrane przesyłki](guide:uncollected-parcel). Przekazywanie e-maili o wysyłce do Peek dodaje jeszcze jedno, „Dodano z e-maila”: zobacz poradnik [Śledź przesyłki z e-maila](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ W przeglądarce wbudowanej w inną aplikację, np. w Instagram czy TikTok, nie d
 
 ## Czy Peek może wysłać mi e-mail, gdy przesyłka zostanie doręczona?
 
-Tak, z kontem. Na stronie Powiadomienia, w sekcji „E-mailem”, włącz „E-mail, gdy przesyłka dotrze”: „Krótki e-mail, gdy przesyłka będzie gotowa do odbioru i gdy zostanie dostarczona”, wysyłany na adres, którym się logujesz. „Zobacz przykład” pokazuje taki e-mail; [przykładowy e-mail](https://peektracker.com/email/example?lang=pl) można też obejrzeć w sieci.
+Tak, z kontem. Na stronie Powiadomienia, w sekcji „E-mailem”, włącz „E-mail, gdy przesyłka dotrze”: „Krótki e-mail, gdy przesyłka będzie gotowa do odbioru, przed ostatnim dniem na odbiór i gdy zostanie dostarczona”, wysyłany na adres, którym się logujesz. „Zobacz przykład” pokazuje taki e-mail; [przykładowy e-mail](https://peektracker.com/email/example?lang=pl) można też obejrzeć w sieci.
 
-E-mail jest wyłączony, dopóki go nie włączysz, i nigdy nie obejmuje wcześniejszych skanów ani przesyłki, która była już doręczona, gdy trafiła na twoje konto. Tematy brzmią „Dostarczono:”, „Do odbioru:” lub „Odebrano:” plus nazwa przesyłki, a każdy e-mail ma przycisk „Zobacz jej trasę”. Jeśli nie dokonano jeszcze wyboru, doręczona przesyłka raz to zaproponuje: „E-mail, gdy dotrze następna?”
+E-mail jest wyłączony, dopóki go nie włączysz, i nigdy nie obejmuje wcześniejszych skanów ani przesyłki, która była już doręczona, gdy trafiła na twoje konto. Tematy brzmią „Dostarczono:”, „Do odbioru:”, „Jutro ostatni dzień na odbiór:” lub „Odebrano:” plus nazwa przesyłki, a każdy e-mail ma przycisk „Zobacz jej trasę”. Jeśli nie dokonano jeszcze wyboru, doręczona przesyłka raz to zaproponuje: „E-mail, gdy dotrze następna?”
 
 ## Jak wyłączyć powiadomienia?
 

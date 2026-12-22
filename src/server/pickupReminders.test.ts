@@ -104,7 +104,6 @@ function fixture(readers: PickupReminderReader[], now: string, { deliveries = []
   const emails = { remind: vi.fn().mockResolvedValue({ sent: 0, failed: 0, skipped: 0 }) };
   const service = new PickupReminderService(client as never, web as never, native as never);
   service.emails = email ? emails : null;
-  service.remindsByEmail = true;
   service.wakeSync = vi.fn();
   service.now = () => at(now);
   return { service, client, web, native, emails };
@@ -170,17 +169,6 @@ describe('the reminders of a parcel\'s last day to collect', () => {
       await service.dispatch();
       expect(client.queuePickupReminder).toHaveBeenCalledTimes(reminded);
     }
-  });
-
-  it('keeps who is due an email, and sends none, while the reminder does not go by email', async () => {
-    const now = '2026-12-27T09:01:00Z';
-    const { service, client, emails } = fixture([reader({ answeredAt: at(now) - 60_000 })], now);
-    service.remindsByEmail = false;
-    client.queuePickupReminder.mockResolvedValue('email');
-    await service.dispatch();
-    expect(client.pickupReminderReaders).toHaveBeenCalledWith(true);
-    expect(client.queuePickupReminder).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.any(Date), true);
-    expect(emails.remind).not.toHaveBeenCalled();
   });
 
   it('says nothing of an email on a server that sends none', async () => {

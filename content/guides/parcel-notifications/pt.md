@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-O Peek envia uma notificação quando a tua encomenda tem novidades, no teu navegador em peektracker.com ou na app Peek para iPhone, iPad, Mac e Android. Tu escolhes quanto te conta, «Todos os registos», «Passos importantes» ou «Só a entrega», e com uma conta o Peek também te pode enviar um e-mail quando uma encomenda estiver pronta para levantamento ou for entregue.
+O Peek envia uma notificação quando a tua encomenda tem novidades, no teu navegador em peektracker.com ou na app Peek para iPhone, iPad, Mac e Android. Tu escolhes quanto te conta, «Todos os registos», «Passos importantes» ou «Só a entrega», e com uma conta o Peek também te pode enviar um e-mail quando uma encomenda estiver pronta para levantamento, antes do último dia para a levantar e quando for entregue.
 
 Com uma conta, são três passos:
 
@@ -39,7 +39,7 @@ Até dez passos do seguimento, conforme a tua escolha:
 | «Passos importantes» | «Entrega, levantamento, alfândega, tentativas falhadas e devoluções.» | Na alfândega, precisa de atenção, em distribuição, tentativa de entrega, pronta para levantamento, entregue, devolvida |
 | «Só a entrega» | «Quando a encomenda sai para entrega e quando chega.» | Em distribuição, entregue |
 
-Uma conta que nunca escolheu recebe todos os passos. Seis passos têm título próprio: «Etiqueta criada», «A caminho», «Pronta para levantamento», «Chegou», «Entrega falhada» e «Regressou ao remetente»; os outros usam o nome do passo, como «Em distribuição».
+Uma conta que nunca escolheu recebe todos os passos. Seis passos têm título próprio: «Etiqueta criada», «A caminho», «Pronta para levantamento», «Chegou», «Entrega falhada» e «Regressou ao remetente»; os outros usam o nome do passo, como «Em distribuição». Quando a transportadora diz até quando o ponto de levantamento guarda uma encomenda, «Todos os registos» e «Passos importantes» acrescentam um lembrete às 10:00 da véspera do último dia: «Amanhã é o último dia para levantar».
 
 O que significa cada passo: [os estados do seguimento explicados](guide:tracking-statuses). Depois de «Entrega falhada», vê [o que fazer após uma entrega falhada](guide:missed-delivery); depois de «Pronta para levantamento», [as encomendas em cacifos](guide:parcel-lockers) ou [as encomendas não levantadas](guide:uncollected-parcel). Reencaminhar e-mails de envio para o Peek acrescenta mais um, «Adicionada a partir do teu e-mail»: vê o guia [Segue as tuas encomendas pelo e-mail](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Dentro do navegador próprio de outra app, como o do Instagram ou o do TikTok, n
 
 ## O Peek pode enviar-me um e-mail quando uma encomenda é entregue?
 
-Sim, com uma conta. Na página Notificações, em «Por e-mail», ativa «E-mail quando uma encomenda chegar»: «Um e-mail curto quando uma encomenda puder ser levantada ou for entregue», enviado para o endereço com que inicias sessão. «Ver um exemplo» mostra um; o [e-mail de exemplo](https://peektracker.com/email/example?lang=pt) também se pode ver na web.
+Sim, com uma conta. Na página Notificações, em «Por e-mail», ativa «E-mail quando uma encomenda chegar»: «Um e-mail curto quando uma encomenda puder ser levantada, antes do último dia para a levantar e quando for entregue», enviado para o endereço com que inicias sessão. «Ver um exemplo» mostra um; o [e-mail de exemplo](https://peektracker.com/email/example?lang=pt) também se pode ver na web.
 
-Está desativado até o ativares e nunca cobre leituras anteriores nem uma encomenda que já estava entregue quando entrou na tua conta. Os assuntos dizem «Entregue:», «Pronta para levantamento:» ou «Levantada:» e o nome da encomenda, e cada e-mail tem um botão «Ver o percurso». Se nunca escolheste, uma encomenda entregue oferece-o uma vez: «Um e-mail quando a próxima chegar?»
+Está desativado até o ativares e nunca cobre leituras anteriores nem uma encomenda que já estava entregue quando entrou na tua conta. Os assuntos dizem «Entregue:», «Pronta para levantamento:», «Amanhã é o último dia para levantar:» ou «Levantada:» e o nome da encomenda, e cada e-mail tem um botão «Ver o percurso». Se nunca escolheste, uma encomenda entregue oferece-o uma vez: «Um e-mail quando a próxima chegar?»
 
 ## Como desativo as notificações?
 

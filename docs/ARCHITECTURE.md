@@ -193,7 +193,7 @@ Key server modules:
   thing replaces the waiting one, and none is kept more than a day, nor the reminder of a last
   day to collect once that day has begun. A phone that switches
   between the two keeps its registration and its link alerts.
-- `email/` tells an account by email that a parcel was delivered or is ready for pickup,
+- `email/` tells an account by email that a parcel is ready for pickup, that its last day to collect is tomorrow or that it was delivered,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),
   `deliveryEmails.ts` writes the email and sends it through any SMTP service, and
   `unsubscribe.ts` signs the link that switches it off. The email says the shop a parcel
@@ -2011,8 +2011,7 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   delivery's for one who sent none ([`pickupReminders.ts`](../src/server/pickupReminders.ts)).
   - It follows the choices made for the pickup's own notification and email, with no setting of
     its own: an account that gets the parcel's pickup as a notification gets a notification, else
-    an email when its delivery email is on, never both. The email is not sent yet
-    (`REMINDS_BY_EMAIL`): who is due one is only kept. A parcel link's alert gets a notification,
+    an email when its delivery email is on, never both. A parcel link's alert gets a notification,
     but for a gift's.
   - The parcel's carrier is asked again half an hour before. Only its own answer, not a universal
     provider's, that the parcel still waits sends the reminder; without one Peek asks again every

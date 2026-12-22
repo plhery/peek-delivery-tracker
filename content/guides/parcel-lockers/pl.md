@@ -117,7 +117,7 @@ Tak. W [Peek](/) wklejasz numer przesyłki przewoźnika, jak dla każdej innej p
 
 Jeśli przewoźnik podaje punkt, karta paczki pokazuje go jako Punkt odbioru, z przyciskami Wyznacz trasę, Pokaż na mapie i Kopiuj adres. Po odbiorze pojawia się „Miejsce odbioru” i nazwa miejsca. Większość przewoźników podaje punkt tylko wtedy, gdy paczka tam czeka.
 
-Powiadomienia informują cię, gdy paczka czeka na odbiór, a jeśli przewoźnik podaje, do kiedy ją przechowuje, przypominają ci o tym dzień przed ostatnim dniem. Jest też opcjonalny mail, wyłączony, dopóki go nie włączysz: przychodzi raz, gdy paczka czeka na odbiór, i raz, gdy zostanie doręczona.
+Powiadomienia informują cię, gdy paczka czeka na odbiór, a jeśli przewoźnik podaje, do kiedy ją przechowuje, przypominają ci o tym dzień przed ostatnim dniem. Jest też opcjonalny mail, wyłączony, dopóki go nie włączysz, który może robić to samo i informuje, gdy paczka zostanie doręczona.
 
 Peek nie pokazuje i nie przechowuje kodu do otwarcia skrytki. Ten kod przychodzi tylko w aplikacji, SMS-ie albo mailu od przewoźnika. Jeśli wkleisz do Peek 6-cyfrowy kod bez wybrania przewoźnika, Peek wyświetli „To wygląda na kod odbioru” i poprosi zamiast niego o numer przesyłki, który znajdziesz w mailu o wysyłce.
 

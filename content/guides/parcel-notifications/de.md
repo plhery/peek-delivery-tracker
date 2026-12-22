@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek schickt dir eine Benachrichtigung, wenn es Neues von deinem Paket gibt, im Browser auf peektracker.com oder in der Peek-App auf iPhone, iPad, Mac und Android. Du wählst, wie viel Peek dir meldet, „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“, und mit einem Konto kann Peek dir auch eine E-Mail schicken, wenn ein Paket abholbereit oder zugestellt ist.
+Peek schickt dir eine Benachrichtigung, wenn es Neues von deinem Paket gibt, im Browser auf peektracker.com oder in der Peek-App auf iPhone, iPad, Mac und Android. Du wählst, wie viel Peek dir meldet, „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“, und mit einem Konto kann Peek dir auch eine E-Mail schicken, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist.
 
 Mit einem Konto geht es in drei Schritten:
 
@@ -39,7 +39,7 @@ Bis zu zehn Sendungsschritte, je nach deiner Wahl:
 | „Wichtige Schritte“ | „Zustellung, Abholung, Zoll, fehlgeschlagene Zustellversuche und Rücksendungen.“ | Beim Zoll, Handlungsbedarf, in Zustellung, Zustellversuch, abholbereit, zugestellt, zurück an Absender |
 | „Nur die Zustellung“ | „Wenn dein Paket in Zustellung geht und wenn es ankommt.“ | In Zustellung, zugestellt |
 
-Ein Konto, das nie gewählt hat, bekommt jeden Schritt. Sechs Schritte haben eigene Titel: „Etikett erstellt“, „Unterwegs“, „Abholbereit“, „Angekommen“, „Zustellung verpasst“ und „Wieder beim Absender“; die übrigen tragen den Namen des Schritts, etwa „In Zustellung“.
+Ein Konto, das nie gewählt hat, bekommt jeden Schritt. Sechs Schritte haben eigene Titel: „Etikett erstellt“, „Unterwegs“, „Abholbereit“, „Angekommen“, „Zustellung verpasst“ und „Wieder beim Absender“; die übrigen tragen den Namen des Schritts, etwa „In Zustellung“. Sagt der Paketdienst, wie lange die Abholstelle ein Paket aufbewahrt, kommt mit „Jeden Scan“ und „Wichtige Schritte“ um 10:00 Uhr am Tag vor dem letzten Abholtag eine Erinnerung dazu: „Morgen ist der letzte Abholtag“.
 
 Was jeder Schritt bedeutet: [Sendungsstatus erklärt](guide:tracking-statuses). Nach „Zustellung verpasst“ hilft [Paket verpasst](guide:missed-delivery), nach „Abholbereit“ [Packstation und Paketautomat](guide:parcel-lockers) oder [Paket nicht abgeholt](guide:uncollected-parcel). Wenn du Versandmails an Peek weiterleitest, kommt noch einer dazu, „Aus deiner E-Mail hinzugefügt“: siehe den Ratgeber [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Im eigenen Browser einer anderen App, etwa von Instagram oder TikTok, führt kei
 
 ## Kann Peek mir eine E-Mail schicken, wenn ein Paket zugestellt ist?
 
-Ja, mit einem Konto. Schalte auf der Seite „Mitteilungen“ unter „Per E-Mail“ den Eintrag „E-Mail, sobald ein Paket ankommt“ ein: „Eine kurze E-Mail, wenn ein Paket abholbereit ist und wenn es zugestellt ist“, an die Adresse, mit der du dich anmeldest. „Beispiel ansehen“ zeigt eine; die [Beispiel-E-Mail](https://peektracker.com/email/example?lang=de) gibt es auch online.
+Ja, mit einem Konto. Schalte auf der Seite „Mitteilungen“ unter „Per E-Mail“ den Eintrag „E-Mail, sobald ein Paket ankommt“ ein: „Eine kurze E-Mail, wenn ein Paket abholbereit ist, vor dem letzten Abholtag und wenn es zugestellt ist“, an die Adresse, mit der du dich anmeldest. „Beispiel ansehen“ zeigt eine; die [Beispiel-E-Mail](https://peektracker.com/email/example?lang=de) gibt es auch online.
 
-Sie ist aus, bis du sie einschaltest, und gilt nie für frühere Scans oder für ein Paket, das schon zugestellt war, als es in dein Konto kam. Der Betreff lautet „Zugestellt:“, „Abholbereit:“ oder „Abgeholt:“ mit dem Namen des Pakets, und jede E-Mail hat einen Knopf „Reise ansehen“. Hast du nie gewählt, bietet ein zugestelltes Paket sie einmal an: „Eine E-Mail, wenn das nächste ankommt?“
+Sie ist aus, bis du sie einschaltest, und gilt nie für frühere Scans oder für ein Paket, das schon zugestellt war, als es in dein Konto kam. Der Betreff lautet „Zugestellt:“, „Abholbereit:“, „Morgen letzter Abholtag:“ oder „Abgeholt:“ mit dem Namen des Pakets, und jede E-Mail hat einen Knopf „Reise ansehen“. Hast du nie gewählt, bietet ein zugestelltes Paket sie einmal an: „Eine E-Mail, wenn das nächste ankommt?“
 
 ## Wie schalte ich Benachrichtigungen aus?
 

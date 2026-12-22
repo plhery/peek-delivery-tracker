@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek ti manda una notifica quando il tuo pacco ha novità, nel browser su peektracker.com o nell'app Peek su iPhone, iPad, Mac e Android. Scegli tu quanto ti dice, «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e con un account Peek può anche mandarti un'e-mail quando un pacco è pronto per il ritiro o consegnato.
+Peek ti manda una notifica quando il tuo pacco ha novità, nel browser su peektracker.com o nell'app Peek su iPhone, iPad, Mac e Android. Scegli tu quanto ti dice, «Ogni scansione», «Passaggi importanti» o «Solo la consegna», e con un account Peek può anche mandarti un'e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato.
 
 Con un account bastano tre passaggi:
 
@@ -39,7 +39,7 @@ Fino a dieci passaggi del tracking, a seconda della tua scelta:
 | «Passaggi importanti» | «Consegna, ritiro, dogana, tentativi non riusciti e resi.» | In dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
 | «Solo la consegna» | «Quando il pacco è in consegna e quando arriva.» | In consegna, consegnato |
 
-Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Tornato al mittente»; gli altri usano il nome del passaggio, come «In consegna».
+Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Tornato al mittente»; gli altri usano il nome del passaggio, come «In consegna». Quando il corriere dice fino a quando il punto di ritiro tiene un pacco, «Ogni scansione» e «Passaggi importanti» aggiungono un promemoria alle 10:00 del giorno prima della scadenza: «Domani ultimo giorno per il ritiro».
 
 Cosa significa ogni passaggio: [gli stati del tracking spiegati](guide:tracking-statuses). Dopo «Consegna mancata», vedi [la mancata consegna](guide:missed-delivery); dopo «Pronto per il ritiro», [i pacchi nel locker](guide:parcel-lockers) o [i pacchi non ritirati](guide:uncollected-parcel). Inoltrare a Peek le e-mail di spedizione ne aggiunge un altro, «Aggiunto dalla tua e-mail»: vedi la guida [Tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Nel browser interno di un'altra app, come quello di Instagram o di TikTok, non c
 
 ## Peek può mandarmi un'e-mail quando un pacco viene consegnato?
 
-Sì, con un account. Nella pagina «Notifiche», in «Via e-mail», attiva «Un’e-mail quando arriva un pacco»: «Una breve e-mail quando un pacco è pronto per il ritiro e quando viene consegnato», inviata all'indirizzo con cui accedi. «Vedi un esempio» ne mostra una, e l'[e-mail di esempio](https://peektracker.com/email/example?lang=it) si trova anche online.
+Sì, con un account. Nella pagina «Notifiche», in «Via e-mail», attiva «Un’e-mail quando arriva un pacco»: «Una breve e-mail quando un pacco è pronto per il ritiro, il giorno prima della scadenza per ritirarlo e quando viene consegnato», inviata all'indirizzo con cui accedi. «Vedi un esempio» ne mostra una, e l'[e-mail di esempio](https://peektracker.com/email/example?lang=it) si trova anche online.
 
-È disattivata finché non la attivi, e non copre mai le scansioni precedenti né un pacco già consegnato quando è entrato nel tuo account. L'oggetto è «Consegnato:», «Pronto per il ritiro:» o «Ritirato:» seguito dal nome del pacco, e ogni e-mail ha un pulsante «Vedi il suo viaggio». Se non hai mai scelto, un pacco consegnato te la propone una volta: «Un’e-mail quando arriva il prossimo?»
+È disattivata finché non la attivi, e non copre mai le scansioni precedenti né un pacco già consegnato quando è entrato nel tuo account. L'oggetto è «Consegnato:», «Pronto per il ritiro:», «Domani ultimo giorno per il ritiro:» o «Ritirato:» seguito dal nome del pacco, e ogni e-mail ha un pulsante «Vedi il suo viaggio». Se non hai mai scelto, un pacco consegnato te la propone una volta: «Un’e-mail quando arriva il prossimo?»
 
 ## Come disattivo le notifiche?
 

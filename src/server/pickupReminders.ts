@@ -18,12 +18,6 @@ const ANSWER_HOLDS_MS = 45 * 60_000;
 /** and one that gave none is asked again after this long. */
 const ASK_AGAIN_MS = 30 * 60_000;
 
-/**
- * Whether the reminder goes out by email too. While it does not, an account that would get one gets nothing, and is
- * still kept as due one (`metrics.last_days_to_collect`, `email_unsent`): none of those is sent once it does.
- */
-const REMINDS_BY_EMAIL: boolean = false;
-
 /** When a reader is reminded of a parcel's last day to collect. Times in ms. */
 export interface ReminderTimes {
   /** When its carrier may be asked again, when the reminder is due, and when it is too late to be queued. */
@@ -63,7 +57,6 @@ export function reminderTimes(reader: Pick<PickupReminderReader, 'lastDay' | 'jo
 export class PickupReminderService extends QueuedPushService {
   /** The emails about parcels, or null for a server that sends none. */
   emails: Pick<DeliveryEmailService, 'remind'> | null = null;
-  remindsByEmail = REMINDS_BY_EMAIL;
   /** Starts the checks just queued. */
   wakeSync: () => void = () => undefined;
   now: () => number = Date.now;
@@ -77,7 +70,7 @@ export class PickupReminderService extends QueuedPushService {
   /** Queues the reminders due now, then sends those queued: a part that fails leaves the others to do their work. */
   override async dispatch(): Promise<PushSummary> {
     const [queued] = await Promise.allSettled([this.queueDue()]);
-    const [sent, emailed] = await Promise.allSettled([super.dispatch(), this.remindsByEmail ? this.emails?.remind() : undefined]);
+    const [sent, emailed] = await Promise.allSettled([super.dispatch(), this.emails?.remind()]);
     for (const part of [queued, sent, emailed]) if (part.status === 'rejected') throw part.reason;
     return (sent as PromiseFulfilledResult<PushSummary>).value;
   }

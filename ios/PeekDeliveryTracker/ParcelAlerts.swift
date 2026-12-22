@@ -207,7 +207,7 @@ struct ParcelAlertSwitches: View {
 }
 
 /// Offered once, on a delivered parcel, to an account that has never chosen: a short
-/// email when a parcel is ready to collect or delivered. Either answer is saved on the
+/// email when a parcel is ready to collect, before its last day to collect and when it is delivered. Either answer is saved on the
 /// server, so the offer does not come back.
 struct DeliveryEmailOffer: View {
     enum Phase: Equatable {

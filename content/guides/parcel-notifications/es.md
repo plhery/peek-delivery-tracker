@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek te envía una notificación cuando tu paquete tiene novedades, en tu navegador en peektracker.com o en la app Peek para iPhone, iPad, Mac y Android. Tú eliges cuánto te cuenta, «Cada escaneo», «Pasos importantes» o «Solo la entrega», y con una cuenta Peek también puede escribirte un correo cuando un paquete está listo para recoger o se ha entregado.
+Peek te envía una notificación cuando tu paquete tiene novedades, en tu navegador en peektracker.com o en la app Peek para iPhone, iPad, Mac y Android. Tú eliges cuánto te cuenta, «Cada escaneo», «Pasos importantes» o «Solo la entrega», y con una cuenta Peek también puede escribirte un correo cuando un paquete está listo para recoger, la víspera del último día de recogida y cuando se ha entregado.
 
 Con una cuenta, son tres pasos:
 
@@ -39,7 +39,7 @@ De hasta diez pasos del seguimiento, según lo que elijas:
 | «Pasos importantes» | «Entregas, paquetes listos para recoger, aduanas, intentos fallidos y devoluciones.» | En aduanas, incidencia, en reparto, intento de entrega, listo para recoger, entregado, devuelto |
 | «Solo la entrega» | «Cuando el paquete sale a reparto y cuando llega.» | En reparto, entregado |
 
-Una cuenta que nunca ha elegido recibe todos los pasos. Seis pasos tienen título propio: «Etiqueta creada», «En camino», «Listo para recoger», «Ha llegado», «Entrega fallida» y «Ha vuelto al remitente»; los demás usan el nombre del paso, como «En reparto».
+Una cuenta que nunca ha elegido recibe todos los pasos. Seis pasos tienen título propio: «Etiqueta creada», «En camino», «Listo para recoger», «Ha llegado», «Entrega fallida» y «Ha vuelto al remitente»; los demás usan el nombre del paso, como «En reparto». Si el transportista dice hasta cuándo guarda el paquete el punto de recogida, «Cada escaneo» y «Pasos importantes» añaden un recordatorio a las 10:00 de la víspera: «Mañana, último día de recogida».
 
 Qué significa cada paso: [los estados del seguimiento, explicados](guide:tracking-statuses). Después de «Entrega fallida», mira [qué hacer tras una entrega fallida](guide:missed-delivery); después de «Listo para recoger», [los paquetes en taquilla](guide:parcel-lockers) o [los paquetes no recogidos](guide:uncollected-parcel). Reenviar correos de envío a Peek añade uno más, «Añadido desde tu correo»: mira la guía [Sigue tus paquetes desde el correo](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Dentro del navegador propio de otra app, como el de Instagram o el de TikTok, no
 
 ## ¿Puede Peek avisarme por correo cuando se entrega un paquete?
 
-Sí, con una cuenta. En la página Notificaciones, en «Por correo», activa «Un correo cuando llegue un paquete»: «Un correo breve cuando un paquete esté listo para recoger y cuando se entregue», enviado a la dirección con la que inicias sesión. «Ver un ejemplo» muestra uno; el [correo de ejemplo](https://peektracker.com/email/example?lang=es) también se puede ver en la web.
+Sí, con una cuenta. En la página Notificaciones, en «Por correo», activa «Un correo cuando llegue un paquete»: «Un correo breve cuando un paquete esté listo para recoger, la víspera del último día de recogida y cuando se entregue», enviado a la dirección con la que inicias sesión. «Ver un ejemplo» muestra uno; el [correo de ejemplo](https://peektracker.com/email/example?lang=es) también se puede ver en la web.
 
-Está desactivado hasta que lo actives, y nunca cubre escaneos anteriores ni un paquete que ya estaba entregado cuando se unió a tu cuenta. Los asuntos dicen «Entregado:», «Listo para recoger:» o «Recogido:» y el nombre del paquete, y cada correo tiene un botón «Ver su trayecto». Si nunca has elegido, un paquete entregado te lo ofrece una vez: «¿Un correo cuando llegue el siguiente?»
+Está desactivado hasta que lo actives, y nunca cubre escaneos anteriores ni un paquete que ya estaba entregado cuando se unió a tu cuenta. Los asuntos dicen «Entregado:», «Listo para recoger:», «Mañana, último día de recogida:» o «Recogido:» y el nombre del paquete, y cada correo tiene un botón «Ver su trayecto». Si nunca has elegido, un paquete entregado te lo ofrece una vez: «¿Un correo cuando llegue el siguiente?»
 
 ## ¿Cómo desactivo las notificaciones?
 

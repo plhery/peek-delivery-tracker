@@ -7,7 +7,7 @@ published: 2026-11-19
 updated: 2026-11-25
 ---
 
-Peek sends a notification when your parcel has news, in your browser on peektracker.com or in the Peek app on iPhone, iPad, Mac and Android. You choose how much it tells you, "Every scan", "Important steps" or "Delivery only", and with an account Peek can also email you when a parcel is ready for pickup or delivered.
+Peek sends a notification when your parcel has news, in your browser on peektracker.com or in the Peek app on iPhone, iPad, Mac and Android. You choose how much it tells you, "Every scan", "Important steps" or "Delivery only", and with an account Peek can also email you when a parcel is ready for pickup, before its last day to collect, and when it's delivered.
 
 With an account, it takes three steps:
 
@@ -39,7 +39,7 @@ Up to ten tracking steps, depending on your choice:
 | "Important steps" | "Delivery, pickup, customs, missed attempts and returns." | At customs, needs attention, out for delivery, delivery attempted, ready for pickup, delivered, returned |
 | "Delivery only" | "When your parcel goes out for delivery and when it arrives." | Out for delivery, delivered |
 
-An account that never chose gets every step. Six steps have titles of their own: "Label created", "On its way", "Ready for pickup", "It’s arrived", "Delivery missed" and "Back with the sender"; the others use the step's name, such as "Out for delivery".
+An account that never chose gets every step. Six steps have titles of their own: "Label created", "On its way", "Ready for pickup", "It’s arrived", "Delivery missed" and "Back with the sender"; the others use the step's name, such as "Out for delivery". When the carrier says how long the pickup point keeps a parcel, "Every scan" and "Important steps" add a reminder at 10:00 the day before its last day: "Last day to collect is tomorrow".
 
 What each step means: [tracking statuses explained](guide:tracking-statuses). After "Delivery missed", see [missed deliveries](guide:missed-delivery); after "Ready for pickup", [parcel lockers](guide:parcel-lockers) or [uncollected parcels](guide:uncollected-parcel). Forwarding shipping emails to Peek adds one more, "Added from your email": see [tracking parcels from your email](guide:add-parcels-by-email).
 
@@ -67,9 +67,9 @@ Inside another app's own browser, such as Instagram's or TikTok's, there's no wa
 
 ## Can Peek email me when a parcel is delivered?
 
-Yes, with an account. On the Notifications page, under "By email", switch on "Email me when a parcel arrives": "A short email when a parcel is ready for pickup and when it’s delivered", sent to the address you sign in with. "See an example" shows one; the [example email](https://peektracker.com/email/example?lang=en) is online too.
+Yes, with an account. On the Notifications page, under "By email", switch on "Email me when a parcel arrives": "A short email when a parcel is ready for pickup, before its last day to collect, and when it’s delivered", sent to the address you sign in with. "See an example" shows one; the [example email](https://peektracker.com/email/example?lang=en) is online too.
 
-It's off until you turn it on, and never covers earlier scans or a parcel already delivered when it joined your account. Subjects read "Delivered:", "Ready for pickup:" or "Picked up:" and the parcel's name, and each email has a "See its journey" button. If you've never chosen, a delivered parcel offers it once: "An email when the next one arrives?"
+It's off until you turn it on, and never covers earlier scans or a parcel already delivered when it joined your account. Subjects read "Delivered:", "Ready for pickup:", "Last day to collect is tomorrow:" or "Picked up:" and the parcel's name, and each email has a "See its journey" button. If you've never chosen, a delivered parcel offers it once: "An email when the next one arrives?"
 
 ## How do I turn notifications off?
 

@@ -271,7 +271,7 @@ refusal is shown but never fails the deploy. To send the pages sooner, run
 ## Delivery email
 
 Optional. With mail settings, an account can ask for an email when a parcel is ready to
-collect and when it is delivered, sent to the address it signs in with. Without them, nothing in the app mentions email.
+collect, the day before its last day to collect when no notification says so, and when it is delivered, sent to the address it signs in with. Without them, nothing in the app mentions email.
 
 Set `SMTP_HOST`, `EMAIL_FROM` and `CANONICAL_ORIGIN`; [`.env.example`](../.env.example)
 lists the rest. Any SMTP service works. The connection is always encrypted: TLS from the

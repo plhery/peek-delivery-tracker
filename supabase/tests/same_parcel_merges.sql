@@ -660,4 +660,65 @@ begin
 end;
 $$;
 
+-- Both parcels shared: the merge keeps the kept parcel's link and stops the other's, which Undo shares again with its
+-- alerts, unless the owner has stopped sharing since, even when they shared the parcel anew.
+insert into public.packages (id, user_id, tracking_number, carrier, label)
+select ('5a000000-0000-4000-8000-0000000001' || parcel)::uuid, '5a000000-0000-4000-8000-000000000001',
+  'SAMEPARCEL1' || upper(parcel), 'planzer', ''
+from unnest(array['ca', 'cb', 'da', 'db', 'ea', 'eb']) parcel;
+insert into public.parcel_links (id, package_id, created_by, created_at)
+select 'mergeUndoe' || parcel, ('5a000000-0000-4000-8000-0000000001' || parcel)::uuid,
+  '5a000000-0000-4000-8000-000000000001', now() - interval '1 day'
+from unnest(array['ca', 'cb', 'da', 'db', 'ea', 'eb']) parcel;
+insert into public.parcel_link_alerts (link_id, endpoint, p256dh, auth, locale, preset)
+select 'mergeUndoe' || parcel, 'https://push.example.test/' || parcel, 'key', 'auth', 'en', 'all'
+from unnest(array['cb', 'db', 'eb']) parcel;
+create function pg_temp.live_links() returns text language sql as $$
+  select string_agg(right(id, 2), ' ' order by id) from public.parcel_links where shared and id like 'mergeUndoe%'
+$$;
+do $$
+begin
+  if not private.merge_same_parcel('5a000000-0000-4000-8000-0000000001ca', '5a000000-0000-4000-8000-0000000001cb', 'carrier')
+      or not private.merge_same_parcel('5a000000-0000-4000-8000-0000000001da', '5a000000-0000-4000-8000-0000000001db', 'carrier')
+      or not private.merge_same_parcel('5a000000-0000-4000-8000-0000000001ea', '5a000000-0000-4000-8000-0000000001eb', 'carrier') then
+    raise exception 'The shared parcels did not merge';
+  end if;
+  if pg_temp.live_links() is distinct from 'ca da ea' then
+    raise exception 'The merges left % shared', pg_temp.live_links();
+  end if;
+end;
+$$;
+set local role authenticated;
+do $$
+begin
+  if not public.stop_owned_package_share('5a000000-0000-4000-8000-0000000001da')
+      or not public.stop_owned_package_share('5a000000-0000-4000-8000-0000000001ea')
+      or not (public.share_owned_package('5a000000-0000-4000-8000-0000000001ea') ->> 'created')::boolean then
+    raise exception 'The owner could not stop sharing, or share anew';
+  end if;
+end;
+$$;
+reset role;
+-- Shared anew after the merge, which this one transaction gives the same time.
+update public.parcel_links set id = 'mergeUndoeec', created_at = now() + interval '1 minute'
+where package_id = '5a000000-0000-4000-8000-0000000001ea' and shared;
+do $$
+declare
+  alerts text;
+begin
+  perform private.undo_same_parcel_merge('5a000000-0000-4000-8000-0000000001ca');
+  perform private.undo_same_parcel_merge('5a000000-0000-4000-8000-0000000001da');
+  perform private.undo_same_parcel_merge('5a000000-0000-4000-8000-0000000001ea');
+  select string_agg(right(link_id, 2), ' ' order by link_id) into alerts
+  from public.parcel_link_alerts where link_id like 'mergeUndoe%';
+  if pg_temp.live_links() is distinct from 'ca cb ec' or alerts is distinct from 'cb' then
+    raise exception 'Undo left % shared, with alerts on %', pg_temp.live_links(), alerts;
+  end if;
+  if exists (select 1 from public.parcel_links where id in ('mergeUndoedb', 'mergeUndoeeb')
+      and package_id <> ('5a000000-0000-4000-8000-0000000001' || right(id, 2))::uuid) then
+    raise exception 'A stopped link did not go back to its parcel';
+  end if;
+end;
+$$;
+
 rollback;

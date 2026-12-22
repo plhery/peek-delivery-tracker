@@ -820,5 +820,29 @@
     "line": "feestdagenschema voor 2027",
     "until": "2027-12-31",
     "then": "Give the days without delivery from the new year's schedule on GOFO's Dutch service page (gofo.com/nl/contact-us/), and its year in the sources."
+  },
+  {
+    "page": "carriers/yusuda/da.md",
+    "line": "indtil 1. juli 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission’s customs pages say applies from then."
+  },
+  {
+    "page": "carriers/yusuda/da.md",
+    "line": "På alle varer",
+    "until": "2027-06-30",
+    "then": "Say that books carry no Danish VAT from 1 July 2027, and check carriers/bring, carriers/postnord and carriers/mayiyinfu, which give the 25 % too."
+  },
+  {
+    "page": "carriers/yusuda/bg.md",
+    "line": "до 1 юли 2028 г.",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission’s customs pages say applies from then."
+  },
+  {
+    "page": "carriers/jetspeed/pt.md",
+    "line": "até 1 de julho de 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission’s customs pages say applies from then."
   }
 ]

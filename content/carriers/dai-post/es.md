@@ -3,7 +3,7 @@ title: Seguimiento DAI Post: números, estados y ayuda de entrega
 description: Sigue un paquete de DAI Post (Parcel Right) en Australia, Nueva Zelanda o Singapur: sus números, estados, autorización para dejar sin firma y contactos.
 slug: seguimiento-dai-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 DAI Post es una empresa australiana de reparto para tiendas online, fundada en Melbourne en 2000. Lleva paquetes desde Estados Unidos, Reino Unido, Europa y Asia hasta compradores de Australia, Nueva Zelanda y Singapur. Su propia entrega de última milla se llama Parcel Right. Sigue un paquete en la [página de seguimiento de DAI Post](https://daipost.com/track) o pega el número en la casilla de arriba. El número aparece en la confirmación del pedido de la tienda; si no lo encuentras, pregúntale a la tienda.
@@ -14,7 +14,7 @@ DAI Post rastrea los números que las tiendas imprimen en sus paquetes, por lo q
 
 | Número (inventado) | Qué es |
 | --- | --- |
-| `NZC482910375` | `NZC` y nueve dígitos: en el código de Peek, el número de DAI Post para paquetes hacia Nueva Zelanda. Peek identifica DAI Post al instante. |
+| `NZC482910375` | `NZC` y nueve dígitos: un número para paquetes hacia Nueva Zelanda. New Zealand Couriers usa el mismo tipo. |
 | `00393580944829103754` | 20 dígitos que empiezan por `0039358094`, con el último como dígito de control: un código de barras SSCC de etiqueta, a veces impreso como `(00) 3 9358094 482910375 4`. Otros transportistas también usan 20 dígitos, por lo que Peek no puede asegurarlo solo por la forma. |
 | `KPR48291037561` | Referencia propia de una tienda, letras y dígitos. Peek no la reconoce por su forma. |
 
@@ -90,7 +90,7 @@ Canales de contacto de DAI Post:
 
 [Peek](/) sigue un paquete de DAI Post solo con el número: sin cuenta ni código postal.
 
-- **Un número `NZC`.** Peek identifica DAI Post al momento («Transportista detectado»). Si dos días después de su primera respuesta DAI Post sigue sin conocer el número, Peek te pide que lo revises, elijas otro transportista o borres el paquete.
+- **Un número `NZC`.** Si Peek indica New Zealand Couriers, toca «Cambiar» y elige DAI Post. Si dos días después de su primera respuesta DAI Post sigue sin conocer el número, Peek te pide que lo revises, elijas otro transportista o borres el paquete.
 - **Un número de 20 dígitos que empieza por `0039358094`.** Pégalo igualmente: Peek sigue a más de 5.500 transportistas. Mientras consulta verás «Comprobando servicios de seguimiento…», y DAI Post es uno de los primeros consultados. Si DAI Post lo tiene, Peek lo nombra. Si todavía no, el paquete muestra «Esperando el primer escaneo de DAI Post» y la tarjeta indica «Probablemente DAI Post»; pasada una semana, Peek sugiere revisar el número con el remitente. Para elegir DAI Post tú mismo, pulsa «Cambiar»: aparece en «Encaja con este número».
 - **Cualquier otro número.** Pégalo igual, pulsa «Cambiar» y elige DAI Post (busca DAI Post o Parcel Right). En un paquete ya añadido, usa «Cambiar transportista».
 - **Un enlace.** Pega un enlace de seguimiento de daipost.com, parcelright.com.au o parcelrig.ht: Peek toma el número e identifica DAI Post enseguida.

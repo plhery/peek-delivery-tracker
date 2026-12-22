@@ -3,7 +3,7 @@ title: Post Haste tracking: NZ tickets, consignment codes & help
 description: Track a Post Haste Couriers parcel in New Zealand: ticket, charge label and consignment formats, Freightways scan statuses, redelivery and branch help.
 slug: post-haste-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 **Post Haste** (*Post Haste Couriers*) is a New Zealand courier network that joined the **Freightways Group** in 1977 and works in partnership with Castle Parcels ([posthaste.co.nz](https://posthaste.co.nz/)). Serving business and residential deliveries across both the North and South Islands through more than 20 regional branches and Delivery Link Partners, Post Haste handles local, regional overnight, inter-island overnight and two-day economy parcels alongside rural delivery zones. You can check a parcel on [posthaste.co.nz/tools/track/](https://posthaste.co.nz/tools/track/) or paste your Post Haste tracking link or consignment code into the box above.
@@ -22,7 +22,7 @@ If your merchant sent you a `receiver.posthaste.co.nz` or `posthaste.co.nz` link
 
 ## What Post Haste tracking statuses mean
 
-Post Haste runs on the shared Freightways tracking backend (used across Post Haste, Castle Parcels, New Zealand Couriers and Now Couriers) and reports scan types and subtypes alongside suburb/region locations:
+Post Haste runs on the shared Freightways tracking backend (used across Post Haste, Castle Parcels, [New Zealand Couriers](carrier:nz-couriers) and Now Couriers) and reports scan types and subtypes alongside suburb/region locations:
 
 | Post Haste code or scan | What it means for you | Peek shows |
 | --- | --- | --- |

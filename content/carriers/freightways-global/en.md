@@ -8,7 +8,7 @@ updated: 2026-12-22
 
 **Freightways Global** (also *First Global*, *First Global Logistics*, *First Global Mail*, *FG Mail Connect* / `fgmailconnect`, *FG International*) is the international freight and cross-border e-commerce arm of New Zealand's Freightways Group. It clears inbound parcels from overseas (China, Australia, Southeast Asia, the US, the UK, Europe) through New Zealand Customs and Ministry for Primary Industries (MPI) biosecurity at bonded facilities in Auckland, Christchurch and Wellington, then passes them to a domestic courier.
 
-Freightways Global is **not** [Post Haste](carrier:post-haste) or New Zealand Couriers: it handles international import clearance, while those domestic couriers deliver to your door. For a domestic Post Haste parcel, see [Post Haste tracking](carrier:post-haste). Paste your number or `track.fgmailconnect.co.nz` link above, or check [track.fgmailconnect.co.nz](https://track.fgmailconnect.co.nz/).
+Freightways Global is **not** [Post Haste](carrier:post-haste) or [New Zealand Couriers](carrier:nz-couriers): it handles international import clearance, while those domestic couriers deliver to your door. For a domestic Post Haste parcel, see [Post Haste tracking](carrier:post-haste). Paste your number or `track.fgmailconnect.co.nz` link above, or check [track.fgmailconnect.co.nz](https://track.fgmailconnect.co.nz/).
 
 ## Freightways Global tracking numbers: what they look like
 
@@ -31,7 +31,7 @@ You can also paste a whole `track.fgmailconnect.co.nz/?id=…` link. See [how to
 
 ## Who delivers Freightways Global parcels in New Zealand
 
-After Customs and MPI clearance (targeting handover into the domestic network in under 24 hours), Freightways Global passes parcels to **New Zealand Couriers** (`NZC`), **[Post Haste](carrier:post-haste)** (`PHC`) or **Kiwi Express Oversize** ([Parcel Import](https://freightwaysglobal.co.nz/parcel-import/)). If you track a parcel to New Zealand with [Yanwen](carrier:yanwen) or [Techlink](carrier:techlink), it can get a `PHC` or `NZC` number on arrival; Peek can then follow it at Freightways Global.
+After Customs and MPI clearance (targeting handover into the domestic network in under 24 hours), Freightways Global passes parcels to **[New Zealand Couriers](carrier:nz-couriers)** (`NZC`), **[Post Haste](carrier:post-haste)** (`PHC`) or **Kiwi Express Oversize** ([Parcel Import](https://freightwaysglobal.co.nz/parcel-import/)). If you track a parcel to New Zealand with [Yanwen](carrier:yanwen) or [Techlink](carrier:techlink), it can get a `PHC` or `NZC` number on arrival; Peek can then follow it at Freightways Global.
 
 ## What Freightways Global tracking statuses mean
 

@@ -2944,6 +2944,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Freightways Global tracking: PHC, NZC & GSS imports to NZ",
       "name": "Freightways Global",
       "color": "#20a9e1"
+    },
+    {
+      "id": "nz-couriers",
+      "catalog": "nz-couriers",
+      "slug": "nz-couriers-tracking",
+      "title": "New Zealand Couriers tracking: tickets, scans & missed cards",
+      "name": "New Zealand Couriers",
+      "color": "#ffc900"
     }
   ],
   "de": [
@@ -15468,6 +15476,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005eff"
     },
     {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "seguimento-jetspeed",
+      "title": "Seguimento JETSPEED: códigos JSD, estados e alfândega",
+      "name": "JETSPEED",
+      "color": "#044c94"
+    },
+    {
       "id": "yypost",
       "catalog": "yypost",
       "slug": "seguimento-yypost",
@@ -26698,6 +26714,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "XYL-Ships sporing: NUDE- og XLWL-numre og statusser",
       "name": "XYL-Ships",
       "color": "#b13c3c"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-pakkesporing",
+      "title": "Yusuda pakkesporing: SYD…YQ-numre, told og levering",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "nb": [
@@ -31216,6 +31240,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване Български пощи: кодове, статуси, митница",
       "name": "Bulgarian Posts",
       "color": "#ffd100"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "prosledyavane-yusuda",
+      "title": "Проследяване на Yusuda: номера SYD…YQ, митница и срокове",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "el": [

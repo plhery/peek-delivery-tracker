@@ -3154,7 +3154,7 @@ class CarrierCatalogTests {
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("amts 0999 9999 9"))
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTSO99999999"))
         assertEquals("AMTS09999999", CarrierCatalog.normalize("AMTS09999999"))
-        assertEquals("AMTS099999999F", CarrierCatalog.normalize("AMTS099999999F"))
+        assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTS099999999F"))
         assertEquals("AMTS999999999FS", CarrierCatalog.normalize("MTS999999999FS"))
         assertEquals("AMTS999999990FS", CarrierCatalog.normalize("mts 9999 9999o fs"))
         assertEquals("BMTS999999999FS", CarrierCatalog.normalize("BMTS999999999FS"))
@@ -3184,6 +3184,39 @@ class CarrierCatalogTests {
         assertEquals("SWECN999999999960YQ", CarrierCatalog.normalize("swecn 9999 9999 9960 yo"))
         assertEquals("SWECN999999999960YQ", CarrierCatalog.normalize("SWECN999999999960YK"))
         assertEquals("SWECN999999999960ZQ", CarrierCatalog.normalize("SWECN999999999960ZQ"))
+        // A slip in letters that are all one forwarder's own, as the shared engine's letterSlips.test.ts lists them.
+        for ((typed, waybill) in listOf(
+            "SWECN999999999970Y" to "SWECN999999999970YQ",
+            "SWECN999999999970YQJ" to "SWECN999999999970YQ",
+            "GZXH9999999970Q" to "GZXH9999999970YQ",
+            "gzxh 9999 9999 70 yz" to "GZXH9999999970YQ",
+            "SYD9999999970YD" to "SYD9999999970YQ",
+            "JSELB9999999970Y" to "JSELB9999999970YQ",
+            "JXCUS9999999970Y" to "JXCUS9999999970YQ",
+            "HHWXO9999999970Y" to "HHWXO9999999970YQ",
+            "TYZRB0099999970Q" to "TYZRB0099999970YQ",
+            "JRT9999999970M" to "JRT9999999970MM",
+            "AMTS999999970FSU" to "AMTS999999970FS",
+            "DHHL99999970CCN" to "DHHL99999970CN",
+            "SXW999999999970L" to "SXW999999999970",
+            "sewcn 9999 9999 9970 yq" to "SWECN999999999970YQ",
+            "SWECNZ999999999970YQ" to "SWECN999999999970YQ",
+            "GXH9999999970YQ" to "GZXH9999999970YQ",
+            "GZH9999999970YQ" to "GZXH9999999970YQ",
+            "HYTY999999999970GZ" to "HYYT999999999970GZ",
+        )) {
+            assertEquals(typed, waybill, CarrierCatalog.normalize(typed))
+        }
+        for (typed in listOf(
+            "SWECN99999999970Y", "SWECN9999999999970Y", "JRT999999970M", "HYTY99999999970GZ",
+            "JSEAB9999999970OYQ", "GZXH9999999970IYQ", "AMTSO999999970FS", "SXW999999999970O",
+            "SWECN999999999970", "JRT9999999970", "SWENC999999999970YX", "SYD9999999970YKK",
+            "GZXH9999999970YQETT", "SWEHK999999999970YQ", "GZXA9999999970YQ", "BMTS999999970FS",
+            "YD9999999970YQ", "SDY9999999970YQ", "JRY9999999970MM", "HYYT999999999970GD",
+            "DHHL99999970CA", "DHL99999970CN",
+        )) {
+            assertEquals(typed, CarrierCatalog.normalize(typed))
+        }
         assertEquals("YWE00009999999975", CarrierCatalog.normalize("ywe OOOO 9999 9999 75"))
         assertEquals("YWEOOOO999999997", CarrierCatalog.normalize("YWEOOOO999999997"))
         assertEquals("YWE00001999999962", CarrierCatalog.normalize("ywe oooo j999 9999 62"))

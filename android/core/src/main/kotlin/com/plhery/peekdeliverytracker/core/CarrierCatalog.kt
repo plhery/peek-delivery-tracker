@@ -1901,7 +1901,8 @@ class CarrierCatalog private constructor(
          * without the J its label prints before JD; a zero after OMG before thirteen digits is the letter O of an OMGO
          * waybill; a letter O among a Meiteshun AMTS waybill's nine digits is a zero,
          * and the waybill typed without its FS, its A or its S, or with ATMS for AMTS, gets it back; a letter O among a TopYou TYZR waybill's ten
-         * digits is a zero, and a letter O before eight digits its two leading zeros; SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits, Y and another letter one with that letter read for its Q; a letter O among a YWE waybill's
+         * digits is a zero, and a letter O before eight digits its two leading zeros; a waybill whose letters are all one forwarder's
+         * own, typed with a slip in them, reads with them right ([withLettersRight]); a letter O among a YWE waybill's
          * fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three zeros and a one
          * is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1 check digit holds; a Straightship Canada waybill, STRCA and thirteen digits
          * with a Luhn check digit, typed with a letter S after it reads without the S; a 1 or a 0 typed for the second
@@ -1956,8 +1957,7 @@ class CarrierCatalog private constructor(
                 return compact.substring(0, 5) + compact.substring(5, 15).replace('O', '0') + "YQ"
             }
             if (matches(compact, "^TYZR[A-Z]O[0-9]{8}YQ$")) return compact.substring(0, 5) + "00" + compact.substring(6)
-            if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)
-            if (matches(compact, "^SWECN[0-9]{12}Y[A-PR-Z]$")) return compact.substring(0, 17) + "YQ"
+            withLettersRight(compact)?.let { return it }
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
                 return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
             }
@@ -2000,6 +2000,68 @@ class CarrierCatalog private constructor(
             if (!matches(compact, "^[A-Z]{2}[0-9O]{9}[A-Z]{2}$") || 'O' !in compact.substring(2, 11)) return compact
             val digits = compact.substring(2, 11).replace('O', '0')
             return if (hasS10CheckDigit(digits)) compact.substring(0, 2) + digits + compact.substring(11) else compact
+        }
+
+        /** A waybill whose letters are all one forwarder's own: its code, how many letters name the line after it, its
+         * digits and its closing letters. The shared engine's letterSlips.ts holds the same list. */
+        private class LetterLayout(
+            val code: String,
+            val digits: Int,
+            val tail: String,
+            val line: Int = 0,
+            /** Only slips in the closing letters are read: DHHL is a letter off DHL, another carrier's name. */
+            val tailOnly: Boolean = false,
+        )
+
+        private val letterLayouts = listOf(
+            LetterLayout("SWECN", 12, "YQ"),
+            LetterLayout("GZXH", 10, "YQ"),
+            LetterLayout("SYD", 10, "YQ"),
+            LetterLayout("JSE", 10, "YQ", line = 2),
+            LetterLayout("JXC", 10, "YQ", line = 2),
+            LetterLayout("HHW", 10, "YQ", line = 2),
+            LetterLayout("TYZR", 10, "YQ", line = 1),
+            LetterLayout("JRT", 10, "MM"),
+            LetterLayout("AMTS", 9, "FS"),
+            LetterLayout("HYYT", 12, "GZ"),
+            LetterLayout("DHHL", 8, "CN", tailOnly = true),
+            LetterLayout("SXW", 12, ""),
+        )
+
+        /** Closing letters naming where the parcel leaves from: another letter can name another place. */
+        private val placeTails = setOf("CN", "GZ")
+
+        /** [typed] is [right] with two neighbouring letters swapped, one left out or one too many. */
+        private fun movedLetter(typed: String, right: String): Boolean {
+            if (typed.length == right.length) {
+                val at = right.indices.firstOrNull { right[it] != typed[it] } ?: return false
+                return at + 1 < right.length && right.substring(0, at) + right[at + 1] + right[at] + right.substring(at + 2) == typed
+            }
+            val (short, long) = if (typed.length < right.length) typed to right else right to typed
+            return long.length == short.length + 1 && long.indices.any { long.removeRange(it, it + 1) == short }
+        }
+
+        /** The waybill with its letters put right, when it is one of [letterLayouts] with one slip in its code or in its
+         * closing letters. No digit is changed: an O or an I beside the digits can be one more of them, so it stays. */
+        private fun withLettersRight(number: String): String? {
+            val start = number.takeWhile { it !in '0'..'9' }
+            val digits = number.drop(start.length).takeWhile { it in '0'..'9' }
+            val end = number.drop(start.length + digits.length)
+            if (start.length !in 3..6 || end.length > 3 || !(start + end).all { it in 'A'..'Z' }) return null
+            for (layout in letterLayouts) {
+                if (layout.digits != digits.length) continue
+                val tail = layout.tail
+                val whole = start.startsWith(layout.code) && start.length == layout.code.length + layout.line
+                val slipped = if (whole) {
+                    end.isNotEmpty() && end != tail && end[0] != 'O' && end[0] != 'I' &&
+                        (movedLetter(end, tail) || (tail !in placeTails && end.length == tail.length && end.dropLast(1) == tail.dropLast(1)))
+                } else {
+                    end == tail && layout.line == 0 && !layout.tailOnly && layout.code.length >= 4 &&
+                        start.last() != 'O' && start.last() != 'I' && movedLetter(start, layout.code)
+                }
+                if (slipped) return (if (whole) start else layout.code) + digits + tail
+            }
+            return null
         }
 
         /** The number once, when [typed] is a number of ten to forty capitals and digits pasted twice: in a row, or

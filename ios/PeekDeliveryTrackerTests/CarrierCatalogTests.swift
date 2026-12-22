@@ -3367,7 +3367,7 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("amts 0999 9999 9"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("AMTSO99999999"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("AMTS09999999"), "AMTS09999999")
-        XCTAssertEqual(CarrierCatalog.normalize("AMTS099999999F"), "AMTS099999999F")
+        XCTAssertEqual(CarrierCatalog.normalize("AMTS099999999F"), "AMTS099999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("MTS999999999FS"), "AMTS999999999FS")
         XCTAssertEqual(CarrierCatalog.normalize("mts 9999 9999o fs"), "AMTS999999990FS")
         XCTAssertEqual(CarrierCatalog.normalize("BMTS999999999FS"), "BMTS999999999FS")
@@ -3397,6 +3397,39 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("swecn 9999 9999 9960 yo"), "SWECN999999999960YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWECN999999999960YK"), "SWECN999999999960YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWECN999999999960ZQ"), "SWECN999999999960ZQ")
+        // A slip in letters that are all one forwarder's own, as the shared engine's letterSlips.test.ts lists them.
+        for (typed, waybill) in [
+            ("SWECN999999999970Y", "SWECN999999999970YQ"),
+            ("SWECN999999999970YQJ", "SWECN999999999970YQ"),
+            ("GZXH9999999970Q", "GZXH9999999970YQ"),
+            ("gzxh 9999 9999 70 yz", "GZXH9999999970YQ"),
+            ("SYD9999999970YD", "SYD9999999970YQ"),
+            ("JSELB9999999970Y", "JSELB9999999970YQ"),
+            ("JXCUS9999999970Y", "JXCUS9999999970YQ"),
+            ("HHWXO9999999970Y", "HHWXO9999999970YQ"),
+            ("TYZRB0099999970Q", "TYZRB0099999970YQ"),
+            ("JRT9999999970M", "JRT9999999970MM"),
+            ("AMTS999999970FSU", "AMTS999999970FS"),
+            ("DHHL99999970CCN", "DHHL99999970CN"),
+            ("SXW999999999970L", "SXW999999999970"),
+            ("sewcn 9999 9999 9970 yq", "SWECN999999999970YQ"),
+            ("SWECNZ999999999970YQ", "SWECN999999999970YQ"),
+            ("GXH9999999970YQ", "GZXH9999999970YQ"),
+            ("GZH9999999970YQ", "GZXH9999999970YQ"),
+            ("HYTY999999999970GZ", "HYYT999999999970GZ"),
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), waybill, typed)
+        }
+        for typed in [
+            "SWECN99999999970Y", "SWECN9999999999970Y", "JRT999999970M", "HYTY99999999970GZ",
+            "JSEAB9999999970OYQ", "GZXH9999999970IYQ", "AMTSO999999970FS", "SXW999999999970O",
+            "SWECN999999999970", "JRT9999999970", "SWENC999999999970YX", "SYD9999999970YKK",
+            "GZXH9999999970YQETT", "SWEHK999999999970YQ", "GZXA9999999970YQ", "BMTS999999970FS",
+            "YD9999999970YQ", "SDY9999999970YQ", "JRY9999999970MM", "HYYT999999999970GD",
+            "DHHL99999970CA", "DHL99999970CN",
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
+        }
         XCTAssertEqual(CarrierCatalog.normalize("ywe OOOO 9999 9999 75"), "YWE00009999999975")
         XCTAssertEqual(CarrierCatalog.normalize("YWEOOOO999999997"), "YWEOOOO999999997")
         XCTAssertEqual(CarrierCatalog.normalize("ywe oooo j999 9999 62"), "YWE00001999999962")

@@ -2207,8 +2207,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
     /// leading zeros;
-    /// SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN, and SWECN, twelve digits, Y
-    /// and another letter one with that letter read for its Q; a letter O among a YWE
+    /// a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right
+    /// (`withLettersRight`); a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three
     /// zeros and a one is a YWE waybill typed with one leading zero fewer, read with the zero when its GS1
     /// check digit holds; a
@@ -2297,8 +2297,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if digits.contains("O") { return String(compact.prefix(5)) + digits.replacingOccurrences(of: "O", with: "0") + "YQ" }
         }
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
-        if matches(compact, pattern: "^SWENC[0-9]{12}YQ$") { return "SWECN" + compact.dropFirst(5) }
-        if matches(compact, pattern: "^SWECN[0-9]{12}Y[A-PR-Z]$") { return String(compact.prefix(17)) + "YQ" }
+        if let lettersRight = withLettersRight(compact) { return lettersRight }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
             let digits = compact.dropFirst(3)
             if digits.contains("O") || digits.contains("J") {
@@ -2356,6 +2355,70 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         let digits = serial.replacingOccurrences(of: "O", with: "0")
         guard hasS10CheckDigit(digits[...]) else { return compact }
         return String(compact.prefix(2)) + digits + String(compact.suffix(2))
+    }
+
+    /// A waybill whose letters are all one forwarder's own: its code, how many letters name the line after it, its
+    /// digits and its closing letters. The shared engine's letterSlips.ts holds the same list.
+    private struct LetterLayout {
+        let code: String
+        var line = 0
+        let digits: Int
+        let tail: String
+        /// Only slips in the closing letters are read: DHHL is a letter off DHL, another carrier's name.
+        var tailOnly = false
+    }
+
+    private static let letterLayouts = [
+        LetterLayout(code: "SWECN", digits: 12, tail: "YQ"),
+        LetterLayout(code: "GZXH", digits: 10, tail: "YQ"),
+        LetterLayout(code: "SYD", digits: 10, tail: "YQ"),
+        LetterLayout(code: "JSE", line: 2, digits: 10, tail: "YQ"),
+        LetterLayout(code: "JXC", line: 2, digits: 10, tail: "YQ"),
+        LetterLayout(code: "HHW", line: 2, digits: 10, tail: "YQ"),
+        LetterLayout(code: "TYZR", line: 1, digits: 10, tail: "YQ"),
+        LetterLayout(code: "JRT", digits: 10, tail: "MM"),
+        LetterLayout(code: "AMTS", digits: 9, tail: "FS"),
+        LetterLayout(code: "HYYT", digits: 12, tail: "GZ"),
+        LetterLayout(code: "DHHL", digits: 8, tail: "CN", tailOnly: true),
+        LetterLayout(code: "SXW", digits: 12, tail: ""),
+    ]
+
+    /// Closing letters naming where the parcel leaves from: another letter can name another place.
+    private static let placeTails: Set<String> = ["CN", "GZ"]
+
+    /// `typed` is `right` with two neighbouring letters swapped, one left out or one too many.
+    private static func movedLetter(_ typed: String, _ right: String) -> Bool {
+        let typed = Array(typed), right = Array(right)
+        if typed.count == right.count {
+            guard let at = right.indices.first(where: { right[$0] != typed[$0] }), at + 1 < right.count else { return false }
+            var swapped = right
+            swapped.swapAt(at, at + 1)
+            return swapped == typed
+        }
+        let (short, long) = typed.count < right.count ? (typed, right) : (right, typed)
+        return long.count == short.count + 1 && long.indices.contains { Array(long[..<$0] + long[($0 + 1)...]) == short }
+    }
+
+    /// The waybill with its letters put right, when it is one of `letterLayouts` with one slip in its code or in its
+    /// closing letters. No digit is changed: an O or an I beside the digits can be one more of them, so it stays.
+    private static func withLettersRight(_ number: String) -> String? {
+        let isDigit = { (character: Character) in ("0"..."9").contains(character) }
+        let start = String(number.prefix { !isDigit($0) })
+        let digits = String(number.dropFirst(start.count).prefix(while: isDigit))
+        let end = String(number.dropFirst(start.count + digits.count))
+        guard (3...6).contains(start.count), end.count <= 3,
+              (start + end).allSatisfy({ ("A"..."Z").contains($0) }) else { return nil }
+        for layout in letterLayouts where layout.digits == digits.count {
+            let whole = start.hasPrefix(layout.code) && start.count == layout.code.count + layout.line
+            let tail = layout.tail
+            let slipped = whole
+                ? !end.isEmpty && end != tail && !end.hasPrefix("O") && !end.hasPrefix("I")
+                    && (movedLetter(end, tail) || (!placeTails.contains(tail) && end.count == tail.count && end.dropLast() == tail.dropLast()))
+                : end == tail && layout.line == 0 && !layout.tailOnly && layout.code.count >= 4
+                    && !start.hasSuffix("O") && !start.hasSuffix("I") && movedLetter(start, layout.code)
+            if slipped { return (whole ? start : layout.code) + digits + tail }
+        }
+        return nil
     }
 
     /// The number once, when `typed` is a number of ten to forty capitals and digits pasted twice: in a row,

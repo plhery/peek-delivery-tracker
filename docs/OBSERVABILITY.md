@@ -1118,9 +1118,9 @@ Key JSON events:
   `detection`) is `running_out` at 80% or `used_up`, with `used` and `limit`, and for
   `running_out` the `forecast` by the day's end at its pace so far.
   `account_allowance` says the same of the hourly allowance every account shares, at 50%.
-  `public_allowance` also warns of `app_refused` (an app's lookup refused by the client or
-  network allowance it shares, with `scope` and `platform`) and `network_half` (an IPv6 /48
-  at half its daily allowance, with `used`), once a day per server.
+  `public_allowance` also warns of `app_refused` (an app's lookup refused because others on
+  its address or network used what they share, with `scope` and `platform`) and
+  `network_half` (an IPv6 /48 at half its daily allowance, with `used`), once a day per server.
   A `running_out` whose forecast stays under the limit is an info line from each server;
   once the forecast reaches it, and for `used_up`, the state is a warning or error line and
   goes to Sentry once per day or hour, from the first server to claim it in
@@ -1230,7 +1230,11 @@ provider failure in an `AggregateError` so every cause is visible.
   `impact` says the same. A day that lasts at its pace stays in the logs.
   `allowance_state:app_refused` and `network_half` are the signs to give app installs their
   own allowance (`PUBLIC_LOOKUPS_BY_INSTALL`, [DEPLOYMENT.md](DEPLOYMENT.md)): a warning
-  once a day per server, one issue each.
+  once a day per server, one issue each. An address's allowance counts as shared only when
+  the refused install proved itself, as it then had lookups of its own left. Any other app,
+  every Android one while its attestation only logs, may have used them all itself: that
+  refusal is only counted, in `public_lookup_total{outcome="limited_daily"}`, and there is
+  nothing to do unless `public_lookups_per_client` says that many clients reach the limit.
 - **Outgoing emails**: `component:outgoing-email` (src/server/email/limits.ts) has one issue
   per `email_limit`, reported at most once an hour by each server, with the counts in its
   `outgoing_email` context and never an address. Errors: `service_cap` and `account_cap` when

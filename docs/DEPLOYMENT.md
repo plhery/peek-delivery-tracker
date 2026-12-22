@@ -657,9 +657,10 @@ detections count on its installation budget, then on its address's and IPv6
 (600) a UTC day, and on the global ones. The app counters bound a phone that
 makes key after key. Off, the default, they count on the client and network
 budgets they share with everyone else. Turn it on when Sentry reports
-`allowance_state:app_refused` or `network_half` and the use is ordinary
+`allowance_state:app_refused` or `network_half` on many days and the use is ordinary
 ([OBSERVABILITY.md](OBSERVABILITY.md)), or to lower the shared budgets under
-attack without holding back the apps.
+attack without holding back the apps. It changes nothing for Android while its
+attestation only logs, as below.
 
 Android attestation runs in the mode `ANDROID_ATTESTATION_MODE` sets, wherever
 `TURNSTILE_SECRET_KEY` is set. `log`, the default, registers keys and counts

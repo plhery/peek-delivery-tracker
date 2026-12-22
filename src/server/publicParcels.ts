@@ -138,7 +138,11 @@ export function detectionBucket(ip: string, now: Date, app = false): string {
  * counts on the counters it shares with them.
  */
 export function countsByInstall(verified: LookupVerification | undefined, env: Environment = process.env): boolean {
-  if (env.PUBLIC_LOOKUPS_BY_INSTALL?.trim().toLowerCase() !== 'on') return false;
+  return env.PUBLIC_LOOKUPS_BY_INSTALL?.trim().toLowerCase() === 'on' && provenInstall(verified);
+}
+
+/** Whether an install proved the request with its key, whose own daily allowance it spent first. */
+function provenInstall(verified: LookupVerification | undefined): boolean {
   return verified?.proof === 'app_attest' || verified?.proof === 'key_attestation' || verified?.proof === 'play_integrity';
 }
 
@@ -262,12 +266,17 @@ const sharedSigns = new Map<SharedAllowanceSign, string>();
  * back, or when an IPv6 /48 has used half of its own: the signs to turn on
  * `PUBLIC_LOOKUPS_BY_INSTALL`. A warning line, and Sentry once a UTC day per
  * server; the app is the one its user-agent names.
+ *
+ * An address's own allowance held an app back because of others only when the
+ * install proved itself: it had lookups of its own left. Any other app (every
+ * Android one while attestation only logs) may have used them all itself, which
+ * nothing here can tell and no setting changes: `public_lookup_total` counts it.
  */
 function reportSharedAllowance(
   verified: LookupVerification | undefined, claimed: PublicAllowance, limits: ReturnType<typeof lookupLimits>, now: Date,
 ): void {
   const signs: { sign: SharedAllowanceSign; details: Record<string, string | number> }[] = [];
-  if (verified?.app && !claimed.allowed && (claimed.scope === 'bucket' || claimed.scope === 'network')) {
+  if (verified?.app && !claimed.allowed && (claimed.scope === 'network' || (claimed.scope === 'bucket' && provenInstall(verified)))) {
     signs.push({ sign: 'app_refused', details: {
       scope: claimed.scope, platform: verified.app, limit: claimed.scope === 'bucket' ? limits.perClient : limits.perNetwork,
     } });

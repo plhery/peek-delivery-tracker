@@ -196,11 +196,21 @@ describe('daily lookup allowances', () => {
     expect(sign).toHaveBeenCalledTimes(4);
     expect(sign).toHaveBeenNthCalledWith(3, 'app_refused', { scope: 'network', platform: 'android', limit: 50 });
 
+    // An app that proved no install may have used its address's lookups all by itself.
+    claim.mockResolvedValue({ allowed: false, scope: 'bucket', overallUsed: 3, networkUsed: 15 });
+    const third = new Date('2027-01-07T08:00:00Z');
+    await claimLookup(service, address, third, { proof: 'turnstile', app: 'android' });
+    expect(sign).toHaveBeenCalledTimes(4);
+    // One that did had lookups of its own left: others on its address used them.
+    await claimLookup(service, address, third, app);
+    expect(sign).toHaveBeenCalledTimes(5);
+    expect(sign).toHaveBeenLastCalledWith('app_refused', { scope: 'bucket', platform: 'apple', limit: 15 });
+
     // An install that counts apart is held back by its own counters, not a shared one.
     vi.stubEnv('PUBLIC_LOOKUPS_BY_INSTALL', 'on');
     claim.mockResolvedValue({ allowed: false, scope: 'bucket', overallUsed: 3, networkUsed: 300 });
-    await claimLookup(service, address, new Date('2027-01-07T08:00:00Z'), app);
-    expect(sign).toHaveBeenCalledTimes(4);
+    await claimLookup(service, address, new Date('2027-01-08T08:00:00Z'), app);
+    expect(sign).toHaveBeenCalledTimes(5);
   });
 
   it('retries a daily refusal at the next UTC midnight', () => {

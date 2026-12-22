@@ -843,15 +843,16 @@ export function captureOutgoingEmailLimit(kind: OutgoingEmailLimit, details: Rec
 
 /**
  * A sign that app installs should count their lookups apart (`PUBLIC_LOOKUPS_BY_INSTALL`): an
- * app's lookup refused by an allowance it shares with its address or network (`app_refused`), or
- * an IPv6 /48 at half its daily allowance (`network_half`).
+ * app's lookup refused because others on its address or network used what they share
+ * (`app_refused`), or an IPv6 /48 at half its daily allowance (`network_half`). One client that
+ * used an address's lookups alone is no sign, and is not reported.
  */
 export type SharedAllowanceSign = 'app_refused' | 'network_half';
 
 const SHARED_ALLOWANCE_SIGNS = {
   app_refused: {
     message: 'Lookups without an account: an app was refused by an allowance it shares',
-    impact: 'An app user without an account saw the daily-limit screen: other visitors on the same address or IPv6 network used its lookups.',
+    impact: 'An app user without an account saw the daily-limit screen because of others: with scope bucket, the app had lookups of its own left and other visitors on its address had used the address\'s; with scope network, several addresses of one IPv6 /48 had used the network\'s.',
   },
   network_half: {
     message: 'Lookups without an account: an IPv6 network used half its daily allowance',
@@ -869,7 +870,7 @@ export function captureSharedAllowance(sign: SharedAllowanceSign, details: Recor
     scope.setTag('allowance', 'lookup');
     scope.setTag('allowance_state', sign);
     scope.setContext('public_allowance', { ...details, impact,
-      next_steps: "Compare yesterday's per-client gauges and today's counters (docs/OBSERVABILITY.md): one client at its limit is one heavy user, many on one network a shared network. If the use is ordinary, set PUBLIC_LOOKUPS_BY_INSTALL=on so that app installs that prove themselves count apart, or raise PUBLIC_LOOKUPS_NETWORK_PER_DAY." });
+      next_steps: 'Nothing for one such day: signing in gets them further. If it comes back on many days and the use is ordinary, PUBLIC_LOOKUPS_BY_INSTALL=on makes app installs that prove themselves count apart: iPhones and Macs, and Android phones only with ANDROID_ATTESTATION_MODE=enforce (while it only logs, the setting changes nothing for them). For a network, PUBLIC_LOOKUPS_NETWORK_PER_DAY raises what everyone on it shares.' });
     scope.setFingerprint(['delivery-tracker', 'public-allowance', 'lookup', sign]);
     scope.setLevel('warning');
     id = Sentry.captureMessage(message);

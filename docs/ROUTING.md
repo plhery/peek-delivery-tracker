@@ -548,8 +548,9 @@ its own carrier and nothing has answered for the parcel yet, a scheduled check a
 ends, whatever the parcel's cadence and the carrier's interval, so a new parcel doesn't stay empty for hours
 (`routing.first_refused`). It does so once per parcel, for a wait of an hour at most: refused again, the parcel keeps
 its usual cadence. `first_check_refusals_total` counts these parcels and what the second ask gave. Royal Mail's API turns away
-a share of every caller's reads in its busy hours, so each of its own 429s also rests it: scheduled
-checks leave it for 2 minutes, or the wait it names, 15 minutes at most, as they leave USPS during a
+a share of every caller's reads in its busy hours, naming no wait, and refuses the next lookup as often two minutes
+later as at once: such a 429 holds back only the parcel that met it. One of its 429s that names a wait also rests it:
+scheduled checks leave it for that wait, 2 minutes at least and 15 at most, as they leave USPS during a
 rest (below), and an answer meanwhile does not end that rest.
 
 A lookup our own pacing refuses before any request (`reason: 'self_paced'`: Poste Italiane's
@@ -588,7 +589,7 @@ later; one the providers leave unanswered counts apart in the refresh rate, as a
 limits (`rate_limit_wait`). A check someone asked for (opened, added, refreshed), a release's
 re-check and a handoff to USPS read it all the same, and count. The first lookup after the rest
 reads it again: a refusal rests it again, and an answer ends the spell. A server starts with no
-count (`src/server/carrierRests.ts`). Royal Mail's rest after its own 429 (above) defers its parcels'
+count (`src/server/carrierRests.ts`). Royal Mail's rest after a 429 that names a wait (above) defers its parcels'
 scheduled checks the same way.
 
 Correios reads seven lookups in any ten minutes through its browser, and our pacing refuses the
@@ -1825,7 +1826,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers and came back, or the next check does |
 | `paced_deferred` | Our own pacing refused the parcel's carrier (`self_paced`) and the check waits for its next search |
 | `paced_fallback` | Our own pacing refused the carrier of an account's parcel nothing has answered for an hour, and the check asks the providers meanwhile |
-| `carrier_rested` | A scheduled check left USPS resting after a spell of refusals, or Royal Mail after its 429: the parcel's own check waits for the rest's end, asking no provider (Rate limits, under When a source fails) |
+| `carrier_rested` | A scheduled check left USPS resting after a spell of refusals, or Royal Mail after a 429 that names a wait: the parcel's own check waits for the rest's end, asking no provider (Rate limits, under When a source fails) |
 | `rate_limit_awaited` | A check left the carrier unasked for the parcel's own wait after that carrier's 429 (Rate limits, under When a source fails); once a check |
 | `carrier_retry_awaited` | The carrier that answers for the parcel failed in passing and the scheduled check waits for its retry, asking no provider |
 | `all_providers_unavailable` | Uncovered parcel or broad outage |

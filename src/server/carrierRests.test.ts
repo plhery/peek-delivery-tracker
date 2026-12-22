@@ -76,15 +76,26 @@ describe('a carrier\'s rest', () => {
   });
 });
 
-// Royal Mail's API turns away a share of every caller's reads in its busy hours: its 429 is the carrier's state, so
-// each one rests it a moment, rather than growing the wait of the parcel that met it.
+// Royal Mail's API turns away a share of every caller's reads in its busy hours and names no wait: its 429 is the
+// carrier's state, and only one that names a wait holds back its other parcels.
 describe('a carrier\'s rest after its own rate limit', () => {
   const limited = (retryAfterMs?: number) => new RateLimitedError('Royal Mail', retryAfterMs);
 
-  it('rests Royal Mail two minutes after one 429, or for the wait it names, a quarter of an hour at most', () => {
+  it('leaves Royal Mail\'s other parcels on their schedule after a 429 that names no wait', () => {
+    const rests = new CarrierRests();
+    for (let index = 0; index < 10; index++) rests.noteLookup('royal-mail', limited(), start + index * 1_000);
+    expect(rests.until('royal-mail', start + 10_000)).toBe(0);
+    expect(monitoring.logOperationalEvent).not.toHaveBeenCalled();
+    // Nor does it end or lengthen the rest of one that did.
+    rests.noteLookup('royal-mail', limited(5 * 60_000), start);
+    rests.noteLookup('royal-mail', limited(), start + 4 * 60_000);
+    expect(rests.until('royal-mail', start + 4 * 60_000)).toBe(start + 5 * 60_000);
+  });
+
+  it('rests Royal Mail for the wait its 429 names, two minutes at least and a quarter of an hour at most', () => {
     expect(RATE_REST_MS).toBe(2 * 60_000);
     expect(RATE_REST_MAX_MS).toBe(15 * 60_000);
-    for (const [retryAfter, rest] of [[undefined, RATE_REST_MS], [30_000, RATE_REST_MS], [5 * 60_000, 5 * 60_000],
+    for (const [retryAfter, rest] of [[30_000, RATE_REST_MS], [5 * 60_000, 5 * 60_000],
       [60 * 60_000, RATE_REST_MAX_MS]] as const) {
       const rests = new CarrierRests();
       rests.noteLookup('royal-mail', limited(retryAfter), start);
@@ -98,7 +109,7 @@ describe('a carrier\'s rest after its own rate limit', () => {
   it('keeps the later end when 429s overlap, and an answer meanwhile does not end it', () => {
     const rests = new CarrierRests();
     rests.noteLookup('royal-mail', limited(10 * 60_000), start);
-    rests.noteLookup('royal-mail', limited(), start + 60_000);
+    rests.noteLookup('royal-mail', limited(60_000), start + 60_000);
     rests.noteLookup('royal-mail', undefined, start + 2 * 60_000);
     expect(rests.until('royal-mail', start + 2 * 60_000)).toBe(start + 10 * 60_000);
     expect(monitoring.logOperationalEvent).toHaveBeenCalledOnce();
@@ -111,7 +122,7 @@ describe('a carrier\'s rest after its own rate limit', () => {
       rests.noteLookup('royal-mail', error, start);
     }
     expect(rests.rests('royal-mail', start)).toBe(false);
-    rests.noteLookup('dpd-uk', new RateLimitedError('DPD UK'), start);
+    rests.noteLookup('dpd-uk', new RateLimitedError('DPD UK', 60_000), start);
     expect(rests.rests('dpd-uk', start)).toBe(false);
   });
 });

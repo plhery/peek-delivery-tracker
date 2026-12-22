@@ -13,13 +13,14 @@ export const REST_AFTER = 5;
 /** How long a rest lasts. */
 export const REST_MS = 3 * 60_000;
 /**
- * Carriers whose own 429 limits every caller's reads for a while, not the number asked: Royal Mail's API turns away a
- * share of all lookups in its busy hours. Each such refusal rests the carrier a moment.
+ * Carriers whose own 429 limits every caller's reads, not the number asked. One that names a wait rests the carrier for
+ * it. Royal Mail's API names none in its busy hours, when it turns away a share of all lookups, however long ago it
+ * last refused one: leaving it a moment would only hold back the other parcels, so such a 429 rests nothing.
  */
 const RATE_RESTED_CARRIERS: ReadonlySet<string> = new Set(['royal-mail']);
-/** How long such a carrier rests after its 429 that names no longer wait. */
+/** The least a 429's own wait rests it. */
 export const RATE_REST_MS = 2 * 60_000;
-/** The longest a 429's own wait rests it. */
+/** The most it does. */
 export const RATE_REST_MAX_MS = 15 * 60_000;
 /** The lookup met a challenge, a page it could not read, or a rate limit, ours (`self_paced`) or the carrier's. */
 const REFUSALS: ReadonlySet<string> = new Set(['challenge', 'indeterminate', 'rate_limited']);
@@ -33,8 +34,8 @@ const ANSWERS: ReadonlySet<string> = new Set(['not_found', 'invalid_input']);
  * A check someone asked for (opened, added, refreshed) reads it all the same. The first lookup after the rest reads the
  * carrier again: a refusal rests it again, an answer ends the streak. Other failures (a transport error, a timeout)
  * neither count nor end it.
- * A rate-rested carrier's own 429 (not our pacing's) rests it at once, for the wait it names, RATE_REST_MS at least and
- * RATE_REST_MAX_MS at most, whoever asked for the check; an answer does not end that rest.
+ * A rate-rested carrier's own 429 (not our pacing's) that names a wait rests it at once, for that wait, RATE_REST_MS at
+ * least and RATE_REST_MAX_MS at most, whoever asked for the check; an answer does not end that rest.
  * Kept in memory by each server, which starts with none.
  */
 export class CarrierRests {
@@ -45,7 +46,9 @@ export class CarrierRests {
   noteLookup(carrier: string, error: unknown, now: number): void {
     if (RATE_RESTED_CARRIERS.has(carrier) && error !== undefined && carrierErrorKind(error) === 'rate_limited'
       && !selfPacedRefusal(error)) {
-      const rest = Math.min(RATE_REST_MAX_MS, Math.max(RATE_REST_MS, retryAfterMsOf(error) ?? 0));
+      const wait = retryAfterMsOf(error);
+      if (!wait) return;
+      const rest = Math.min(RATE_REST_MAX_MS, Math.max(RATE_REST_MS, wait));
       if (!this.rests(carrier, now)) logOperationalEvent('carrier_rest_started', { carrier, reason: 'rate_limited', rest_ms: rest });
       this.#until.set(carrier, Math.max(this.#until.get(carrier) ?? 0, now + rest));
       return;

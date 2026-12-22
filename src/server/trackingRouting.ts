@@ -1310,7 +1310,7 @@ export class TrackingRouter {
       // Filed under a carrier the providers alone track, the parcel keeps the usual waits.
       const unanswered = firstScanAwaited && (['unknown', 'intl-post'].includes(declared) || directCarrier(declared));
       // A carrier's own rate limit is the carrier's state, not the parcel's: it turns away a share of every caller's reads
-      // for a while (Royal Mail's API in its busy hours), and the carrier rests meanwhile (carrierRests.ts). The parcel
+      // for a while (Royal Mail's API in its busy hours); one that names a wait can rest it (carrierRests.ts). The parcel
       // waits 15 minutes, or the carrier's Retry-After, however many failures it had, and its count does not grow with
       // it: a spell of 429s no longer leaves it unasked for hours once the spell is over.
       const carrierLimited = !universalSource && kind === 'rate_limited';

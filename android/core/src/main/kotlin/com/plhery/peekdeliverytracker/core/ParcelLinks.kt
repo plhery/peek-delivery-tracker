@@ -82,6 +82,7 @@ fun Parcel(shared: PublicPackage): Parcel {
             deliveryCarrier = data.deliveryCarrier,
             deliveryTrackingNumber = data.deliveryTrackingNumber,
             deliveryAnnounced = data.deliveryAnnounced,
+            deliveryUnlisted = data.deliveryUnlisted,
             canonicalTrackingNumber = data.canonicalTrackingNumber,
             originalCarrier = data.originalCarrier,
             originalTrackingNumber = data.originalTrackingNumber,

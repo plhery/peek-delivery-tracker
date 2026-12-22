@@ -1173,18 +1173,17 @@ struct ParcelDetailView: View {
                     .accessibilityLabel(localizer.text(copiedNumber == entry.number ? "detail.copied" : "detail.copyTracking")
                         + (numbers.count > 1 ? " — " + parcel.trackingNumberLabel(entry, localizer: localizer) : ""))
                 }
-                carrierLinks(pages.own[index], own: true, tint: tint)
+                carrierLinks(pages.own[index], of: parcel, own: true, tint: tint)
             }
-            carrierLinks(pages.loose, own: false, tint: tint)
+            carrierLinks(pages.loose, of: parcel, own: false, tint: tint)
         }
         .padding(.horizontal, 2)
     }
 
-    /// The carriers' own pages. Under its own number a link needs no more words; another says what it is to this parcel.
-    private func carrierLinks(_ links: [ParcelTrackingLink], own: Bool, tint: Color) -> some View {
+    /// The carriers' own pages, each with what it is to the parcel where that needs saying (`trackingLinkNote`).
+    private func carrierLinks(_ links: [ParcelTrackingLink], of parcel: Parcel, own: Bool, tint: Color) -> some View {
         ForEach(links) { link in
-            let role = own || link.role == .active ? nil
-                : localizer.text(link.role == .waiting ? "detail.sourceWaiting" : "detail.sourceHistory")
+            let role = parcel.trackingLinkNote(link, own: own).map { localizer.text($0) }
             Link(destination: link.url) {
                 HStack(spacing: 6) {
                     Text(localizer.text("detail.carrierWebsite", ["carrier": link.name]))

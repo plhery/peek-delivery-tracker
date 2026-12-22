@@ -382,6 +382,17 @@ extension Parcel {
         return named == deliveringCarrier
     }
 
+    /// What a carrier's page is to the parcel, said beside its link: not ready yet, or an earlier journey. Under its own
+    /// number (`own`) a link needs no more words, unless its carrier does not know the number yet (`deliveryUnlisted`):
+    /// its page then opens on nothing, or on the carrier's home page (Colis Privé).
+    func trackingLinkNote(_ link: ParcelTrackingLink, own: Bool) -> String? {
+        switch link.role {
+        case .active: nil
+        case .waiting: !own || carrierData?.deliveryUnlisted == true ? "detail.sourceWaiting" : nil
+        case .history: own ? nil : "detail.sourceHistory"
+        }
+    }
+
     var amazonShippingHistoryExpired: Bool {
         carrier == .amazonShipping && syncError == "amazon_shipping_history_expired"
     }

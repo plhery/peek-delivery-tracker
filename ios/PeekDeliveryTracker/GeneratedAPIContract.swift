@@ -12978,6 +12978,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     var deliveryCarrier: CarrierID? = nil
     var deliveryTrackingNumber: String? = nil
     var deliveryAnnounced: Bool? = nil
+    var deliveryUnlisted: Bool? = nil
     var canonicalTrackingNumber: String? = nil
     var originalPackageID: UUID? = nil
     var originalCarrier: CarrierID? = nil
@@ -13018,6 +13019,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
         case deliveryCarrier
         case deliveryTrackingNumber
         case deliveryAnnounced
+        case deliveryUnlisted
         case canonicalTrackingNumber
         case originalPackageID = "originalPackageId"
         case originalCarrier
@@ -13215,6 +13217,7 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var deliveryCarrier: CarrierID? = nil
     var deliveryTrackingNumber: String? = nil
     var deliveryAnnounced: Bool? = nil
+    var deliveryUnlisted: Bool? = nil
     var canonicalTrackingNumber: String? = nil
     var trackingProvider: String? = nil
     var carrierAnswered: Bool? = nil

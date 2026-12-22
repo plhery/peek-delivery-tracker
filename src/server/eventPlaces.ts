@@ -118,13 +118,15 @@ export function timeline(events: JsonObject[]): JsonObject[] {
 }
 
 /**
- * Whether the carrier the followed one names as delivering lists the parcel without a scan of its own: its last
- * probe found only the record the earlier carrier sent ahead (DHL's pre-advice), and the parcel was not handed over.
+ * What the last probe of the carrier the followed one names as delivering found, while the parcel was not handed over:
+ * `listed`, only the record the earlier carrier sent ahead (DHL's pre-advice), without a scan of its own; `unlisted`,
+ * nothing under its number yet (Colis Privé, until it scans a parcel Amazon gives it).
  */
-function deliveryAnnounced(data: JsonObject): boolean {
+function deliveryProbed(data: JsonObject): 'listed' | 'unlisted' | null {
   const probe = data.delivery_probe;
-  return isRecord(probe) && probe.listed === true && typeof data.delivery_carrier === 'string'
-    && probe.carrier === data.delivery_carrier && !data.original_carrier && data.active_tracking_carrier !== data.delivery_carrier;
+  if (!isRecord(probe) || typeof data.delivery_carrier !== 'string' || probe.carrier !== data.delivery_carrier
+    || data.original_carrier || data.active_tracking_carrier === data.delivery_carrier) return null;
+  return probe.listed === true ? 'listed' : probe.unlisted === true ? 'unlisted' : null;
 }
 
 /**
@@ -159,9 +161,9 @@ function newestFirst(left: JsonObject, right: JsonObject): number {
 
 /**
  * A package row without the carrier data that only the service reads (`SERVICE_DATA`), and with what the card says of
- * the delivering carrier's check: the partner it found holding the parcel (`probedPartner`), and whether that carrier
- * has only been told of it (`delivery_announced`). Planned steps and the rows written ahead are served on their own
- * (`SERVED_APART`).
+ * the delivering carrier's check: the partner it found holding the parcel (`probedPartner`), whether that carrier has
+ * only been told of it (`delivery_announced`), and whether it knows nothing of it yet (`delivery_unlisted`). Planned
+ * steps and the rows written ahead are served on their own (`SERVED_APART`).
  */
 function withoutServiceData(row: JsonObject): JsonObject {
   const stored = isRecord(row.carrier_data) ? row.carrier_data : null;
@@ -171,10 +173,12 @@ function withoutServiceData(row: JsonObject): JsonObject {
   // the apps read them, where the row has none (the account's rows). But a carrier that writes the delivered step on a
   // schedule (GZYL) delivers nothing itself: the partner that only has the parcel announced is why the apps tell the
   // reader to ask the seller (`scheduledDelivery`).
-  const announced = named !== null && deliveryAnnounced(named) && (SCHEDULED_DELIVERIES.has(String(row.carrier) as CarrierId)
-    || !['delivered', 'returned'].includes(shownStage(row) ?? ''));
+  const probed = named && deliveryProbed(named);
+  const waits = probed !== null && !['delivered', 'returned'].includes(shownStage(row) ?? '');
+  const announced = probed === 'listed' && (waits || SCHEDULED_DELIVERIES.has(String(row.carrier) as CarrierId));
+  const unlisted = probed === 'unlisted' && waits;
   if (!stored || !named || !(SERVICE_DATA.some((key) => key in stored) || apart)) return row;
-  const data: JsonObject = { ...named, ...announced ? { delivery_announced: true } : {} };
+  const data: JsonObject = { ...named, ...announced ? { delivery_announced: true } : {}, ...unlisted ? { delivery_unlisted: true } : {} };
   for (const key of SERVICE_DATA) delete data[key];
   if (apart) {
     const routing = { ...stored.routing as JsonObject };

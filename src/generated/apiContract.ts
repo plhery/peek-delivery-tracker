@@ -162830,6 +162830,7 @@ export interface ApiPackageRow {
   "delivery_carrier"?: ApiCarrierId | null;
   "delivery_tracking_number"?: string | null;
   "delivery_announced"?: boolean | null;
+  "delivery_unlisted"?: boolean | null;
   "canonical_tracking_number"?: string | null;
   "original_package_id"?: string | null;
   "original_carrier"?: ApiCarrierId | null;
@@ -163401,6 +163402,7 @@ export interface ApiPublicPackage {
   "delivery_carrier"?: ApiCarrierId;
   "delivery_tracking_number"?: string;
   "delivery_announced"?: boolean;
+  "delivery_unlisted"?: boolean;
   "canonical_tracking_number"?: string;
   "tracking_provider"?: string;
   "carrier_answered"?: boolean;

@@ -336,6 +336,8 @@ interface DeliveryProbe extends JsonObject {
    * adopted (its scans older than the origin's newest): the card names it when the origin names no partner.
    */
   held?: true;
+  /** The partner did not know the number: its page for the parcel shows nothing yet, and its link says so. */
+  unlisted?: true;
   /** The probes in a row that found nothing while the origin (Cainiao for Swiss Post) had no news. */
   misses?: number;
   /** The partner asked for an input no reader can give for the number, or withheld its scans (DELIVERY_PROBE_WITHHELD_INTERVAL_MS). */
@@ -526,6 +528,7 @@ function previousDeliveryProbe(parcel: JsonObject, carrier: string, number: stri
     ...(stored.announced === true ? { announced: true as const } : {}),
     ...(stored.listed === true ? { listed: true as const } : {}),
     ...(stored.held === true ? { held: true as const } : {}),
+    ...(stored.unlisted === true ? { unlisted: true as const } : {}),
     ...(stored.withheld === true ? { withheld: true as const } : {}),
     ...(Number.isSafeInteger(stored.misses) && Number(stored.misses) > 0 ? { misses: Number(stored.misses) } : {}) };
 }
@@ -4952,6 +4955,8 @@ export class TrackingSyncService {
             && !activeRequirements(candidate.carrier, candidate.number).some(({ field }) => field === 'postcode'))
             || carrierErrorReason(error) === WITHHELD_REASON) {
             probe.withheld = true;
+          } else if (isUnannouncedTrackingError(error)) {
+            probe.unlisted = true;
           }
           if (selfPacedRefusal(error)) {
             // Our own pacing refused the probe before any request (Poste Italiane's searches an hour): the partner

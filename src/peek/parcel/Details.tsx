@@ -19,6 +19,7 @@ import {
   localizedCarrierUrl,
   parcelTrackingLinks,
   parcelTrackingNumbers,
+  trackingLinkNote,
   trackingLinksByNumber,
   tracksAutomatically,
   type CarrierInfo,
@@ -78,9 +79,10 @@ export function NumberSection({ view, links, onVisit }: {
     setCopied(number);
   }
 
-  /** The carriers' own pages. Under its own number a link needs no more words; another says what it is to this parcel. */
+  /** The carriers' own pages, each with what it is to this parcel where that needs saying (`trackingLinkNote`). */
   const pages = (shown: readonly ParcelTrackingLink[], own: boolean) => shown.map((link) => {
-    const role = own || link.role === 'active' ? null : t(link.role === 'waiting' ? 'detail.sourceWaiting' : 'detail.sourceHistory');
+    const note = trackingLinkNote(link, parcel, own);
+    const role = note && t(note);
     const website = t('detail.carrierWebsite', { carrier: link.name });
     return <a key={`${link.role}:${link.url}`} className="peekp-number__link" href={link.url} target="_blank" rel="noopener noreferrer"
       aria-label={role ? `${website} — ${role}` : undefined} onClick={() => { trackAction('parcel-carrier-link'); onVisit?.(link); }}>

@@ -273,13 +273,20 @@ final class CarrierCatalogTests: XCTestCase {
         let pages = ParcelTrackingLink.byNumber(links, numbers: named.trackingNumbers)
         XCTAssertEqual(pages.own.map { $0.map(\.carrier) }, [[.chronopost], [.dpdDe]])
         XCTAssertTrue(pages.loose.isEmpty)
+        // Under its own number a page needs no more words, unless its carrier does not know the number yet.
+        XCTAssertEqual(links.map { named.trackingLinkNote($0, own: true) }, [nil, nil])
+        XCTAssertEqual(links.map { named.trackingLinkNote($0, own: false) }, [nil, "detail.sourceWaiting"])
+        named.carrierData?.deliveryUnlisted = true
+        XCTAssertEqual(links.map { named.trackingLinkNote($0, own: true) }, [nil, "detail.sourceWaiting"])
+        named.carrierData?.deliveryUnlisted = nil
 
         // A parcel link brings both.
         let shared = Parcel(shared: PublicPackage(
             id: named.id, trackingNumber: named.trackingNumber, label: "", carrier: .chronopost, createdAt: named.createdAt, syncStatus: .ok,
-            carrierData: PublicPackageCarrierData(deliveryCarrier: .dpdDe, deliveryTrackingNumber: "01234567890123"), notificationsMuted: false,
-            trackingEvents: []
+            carrierData: PublicPackageCarrierData(deliveryCarrier: .dpdDe, deliveryTrackingNumber: "01234567890123", deliveryUnlisted: true),
+            notificationsMuted: false, trackingEvents: []
         ))
+        XCTAssertEqual(shared.carrierData?.deliveryUnlisted, true)
         XCTAssertEqual(shared.deliveringCarrier, .dpdDe)
         XCTAssertEqual(shared.trackingNumbers.map(\.number), ["XY123456789FR", "01234567890123"])
 

@@ -1392,6 +1392,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   writes the delivered step on a schedule (GZYL) keeps `delivery_announced` after delivery: the
   partner never scanned the parcel, so the clients tell the reader the delivery is a scheduled
   step and to ask the seller (`scheduledDelivery`), and, by the stage, no longer say "Announced".
+  While that partner's last answer is that it does not know the number, as Colis Privé's until it
+  scans a parcel Amazon gives it, the link to its page says "Not ready yet" (`delivery_unlisted`,
+  from the probe's `unlisted` marker): the page shows nothing yet, or leads to the partner's home
+  page. A partner that failed to answer, or withholds its scans, is not said to be unready.
 - The reverse holds too. A carrier that confirms the number and would hand the parcel to the
   carrier it is filed under, with the same number, is an earlier leg, such as a customs agent
   before the local courier. Its history is shown while the filed carrier has none, but it

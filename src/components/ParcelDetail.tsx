@@ -26,6 +26,7 @@ import {
   parcelTrackingLinks,
   parcelTrackingNumbers,
   scheduledDelivery,
+  trackingLinkNote,
   trackingLinksByNumber,
   tracksAutomatically,
   writtenDelivery,
@@ -606,11 +607,12 @@ export function ParcelDetail({
     }
   }
 
-  /** The carriers' own pages. Under its own number a link needs no more words; another says what it is to this parcel. */
+  /** The carriers' own pages, each with what it is to this parcel where that needs saying (`trackingLinkNote`). */
   const carrierLinks = (links: readonly ParcelTrackingLink[], own: boolean) => links.length > 0 && (
     <div className="detail__carrier-links">
       {links.map((link) => {
-        const role = own || link.role === 'active' ? null : t(link.role === 'waiting' ? 'detail.sourceWaiting' : 'detail.sourceHistory');
+        const note = trackingLinkNote(link, parcel, own);
+        const role = note && t(note);
         const website = t('detail.carrierWebsite', { carrier: link.name });
         return <a
           key={`${link.role}:${link.url}`}

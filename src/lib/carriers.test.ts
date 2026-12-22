@@ -26,6 +26,7 @@ import {
   scheduledDelivery,
   deliveryLineKey,
   supportsSwissPostHandoff,
+  trackingLinkNote,
   trackingLinksByNumber,
   tracksAutomatically,
   writtenDelivery,
@@ -2172,6 +2173,15 @@ describe('parcelTrackingNumbers', () => {
     const handed = { carrier: 'gls-de', trackingNumber: '123459999981', originalCarrier: 'gls-de', originalTrackingNumber: '123459999981',
       trackingSource: 'swiss-post', activeTrackingNumber: '990000000000000001', canonicalTrackingNumber: '990000000000000001' } as const;
     expect(parcelTrackingNumbers(handed)).toHaveLength(2);
+  });
+});
+
+describe('trackingLinkNote', () => {
+  it('says what a page is to the parcel, under its own number only while its carrier does not know that number', () => {
+    const note = (role: 'active' | 'waiting' | 'history', own: boolean, deliveryUnlisted?: boolean) => trackingLinkNote({ role }, { deliveryUnlisted }, own);
+    expect([note('active', false), note('waiting', false), note('history', false)]).toEqual([null, 'detail.sourceWaiting', 'detail.sourceHistory']);
+    expect([note('active', true), note('waiting', true), note('history', true)]).toEqual([null, null, null]);
+    expect([note('active', true, true), note('waiting', true, true), note('history', true, true)]).toEqual([null, 'detail.sourceWaiting', null]);
   });
 });
 

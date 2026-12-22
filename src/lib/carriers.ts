@@ -76,6 +76,17 @@ export function trackingLinksByNumber(numbers: ReturnType<typeof parcelTrackingN
 }
 
 /**
+ * What a carrier's page is to the parcel, said beside its link: not ready yet, or an earlier journey. Under its own
+ * number (`own`) a link needs no more words, unless its carrier does not know the number yet (`deliveryUnlisted`): its
+ * page then opens on nothing, or on the carrier's home page (Colis Privé).
+ */
+export function trackingLinkNote(link: Pick<ParcelTrackingLink, 'role'>, parcel: { deliveryUnlisted?: boolean }, own: boolean):
+  'detail.sourceWaiting' | 'detail.sourceHistory' | null {
+  if (link.role === 'waiting') return !own || parcel.deliveryUnlisted ? 'detail.sourceWaiting' : null;
+  return own || link.role === 'active' ? null : 'detail.sourceHistory';
+}
+
+/**
  * The app's API, database and clients call a carrier's postcode input `dpdPostcode`:
  * DPD was the first carrier to ask for one. The scraper calls it `postcode`.
  */

@@ -917,6 +917,13 @@ describe('ParcelPage stages and troubles', () => {
     ]);
   });
 
+  it('says the page of the carrier that will deliver is not ready while that carrier does not know the number', async () => {
+    await shown(view(journey, { carrier: 'chronopost', trackingNumber: 'XY123456789FR', deliveryCarrier: 'dpd-de', deliveryTrackingNumber: '01234567890123',
+      deliveryUnlisted: true }));
+    expect(screen.getByRole('link', { name: 'Open the DPD Germany website — Not ready yet' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Open the Chronopost website' })).toBeVisible();
+  });
+
   it('shows the number the carrier tracks the parcel by under the one typed', async () => {
     await shown(view(journey, { carrier: 'hermes-de', trackingNumber: '00000000000001', canonicalTrackingNumber: 'H0000000000001' }));
     expect([...document.querySelectorAll('.peekp-number__row > div > span')].map((label) => label.textContent))

@@ -353,16 +353,24 @@ class CarrierCatalogTests {
         val pages = ParcelTrackingLink.byNumber(links, numbers = named.trackingNumbers)
         assertEquals(listOf(listOf(CarrierId.Chronopost), listOf(CarrierId.DpdDe)), pages.own.map { row -> row.map { it.carrier } })
         assertTrue(pages.loose.isEmpty())
+        // Under its own number a page needs no more words, unless its carrier does not know the number yet.
+        assertEquals(listOf(null, null), links.map { named.trackingLinkNote(it, own = true) })
+        assertEquals(listOf(null, "detail.sourceWaiting"), links.map { named.trackingLinkNote(it, own = false) })
+        val unlisted = named.copy(carrierData = named.carrierData?.copy(deliveryUnlisted = true))
+        assertEquals(listOf(null, "detail.sourceWaiting"), links.map { unlisted.trackingLinkNote(it, own = true) })
 
         // A parcel link brings both.
         val shared = Parcel(
             shared = PublicPackage(
                 id = named.id, trackingNumber = named.trackingNumber, label = "", carrier = CarrierId.Chronopost,
                 createdAt = named.createdAt, syncStatus = SyncStatus.Ok,
-                carrierData = PublicPackageCarrierData(deliveryCarrier = CarrierId.DpdDe, deliveryTrackingNumber = "01234567890123"),
+                carrierData = PublicPackageCarrierData(
+                    deliveryCarrier = CarrierId.DpdDe, deliveryTrackingNumber = "01234567890123", deliveryUnlisted = true,
+                ),
                 notificationsMuted = false, trackingEvents = emptyList(),
             ),
         )
+        assertEquals(true, shared.carrierData?.deliveryUnlisted)
         assertEquals(CarrierId.DpdDe, shared.deliveringCarrier)
         assertEquals(listOf("XY123456789FR", "01234567890123"), shared.trackingNumbers.map { it.number })
 

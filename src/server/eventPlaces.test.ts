@@ -104,6 +104,23 @@ it('says when the named delivering carrier lists the parcel without a scan of it
   expect(withoutEventSources({ carrier_data: { delivery_probe: probe } })).toEqual({ carrier_data: {} });
 });
 
+it('says when the named delivering carrier did not know the number, until it is handed over, delivered or returned', () => {
+  const probe = { at: '2026-11-05T10:00:00Z', origin_update: null, carrier: 'colis-prive', number: 'TESTPARTNER001', unlisted: true };
+  const served = (data: Record<string, unknown>, row: Record<string, unknown> = {}) =>
+    (withEventPlaces({ ...row, carrier_data: data }) as { carrier_data: Record<string, unknown> }).carrier_data;
+  const named = { delivery_carrier: 'colis-prive', delivery_tracking_number: 'TESTPARTNER001', delivery_probe: probe };
+  expect(served(named)).toEqual({ delivery_carrier: 'colis-prive', delivery_tracking_number: 'TESTPARTNER001', delivery_unlisted: true });
+  // It answered something else, another partner was asked, or the parcel is followed there now.
+  for (const data of [
+    { ...named, delivery_probe: { ...probe, unlisted: undefined } },
+    { ...named, delivery_probe: { ...probe, carrier: 'dhl' } },
+    { ...named, original_carrier: 'amazon-order', active_tracking_carrier: 'colis-prive' },
+  ]) expect(served(data)).not.toHaveProperty('delivery_unlisted');
+  // Nothing is waited for at the partner once the parcel arrived or went back, a scheduled delivery's among them.
+  for (const current_stage of ['delivered', 'returned']) expect(served(named, { current_stage })).not.toHaveProperty('delivery_unlisted');
+  expect(served(named, { carrier: 'gzyl', current_stage: 'delivered' })).not.toHaveProperty('delivery_unlisted');
+});
+
 it('names the partner the hand-off check found holding the parcel when the followed carrier names none', () => {
   const probe = { at: '2026-11-05T10:00:00Z', origin_update: null, carrier: 'dhl', number: 'TESTPARTNER001', held: true };
   const served = (data: Record<string, unknown>, current_stage?: string) =>

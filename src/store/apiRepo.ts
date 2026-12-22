@@ -245,6 +245,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     deliveryCarrier: row.carrier_data?.delivery_carrier ?? undefined,
     deliveryTrackingNumber: row.carrier_data?.delivery_tracking_number ?? undefined,
     deliveryAnnounced: row.carrier_data?.delivery_announced ?? undefined,
+    deliveryUnlisted: row.carrier_data?.delivery_unlisted ?? undefined,
     canonicalTrackingNumber: row.carrier_data?.canonical_tracking_number ?? undefined,
     swissPostReady: row.carrier_data?.swiss_post_ready ?? undefined,
     returnHeld: row.carrier_data?.return_held ?? undefined,

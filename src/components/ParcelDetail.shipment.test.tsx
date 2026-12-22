@@ -69,6 +69,14 @@ describe('shipment details', () => {
     expect(screen.queryByText('Not ready yet')).not.toBeInTheDocument();
   });
 
+  it('says the page of the carrier that will deliver is not ready while that carrier does not know the number', () => {
+    const named = { carrier: 'chronopost', trackingNumber: 'XY123456789FR', deliveryCarrier: 'dpd-de', deliveryTrackingNumber: '01234567890123',
+      deliveryUnlisted: true } as const;
+    show(named);
+    expect(screen.getByRole('link', { name: 'Open the DPD Germany website — Not ready yet' })).toHaveAttribute('href', parcelTrackingLinks(named, 'en')[1].url);
+    expect(screen.getByRole('link', { name: 'Open the Chronopost website' })).toBeInTheDocument();
+  });
+
   it('says the carrier that will deliver has only been told of the parcel, while it lists it without a scan of its own', () => {
     const view = show({ carrier: 'chronopost', trackingNumber: 'XY123456789FR', deliveryCarrier: 'dpd-de', deliveryAnnounced: true });
     expect(screen.getByText('Announced to DPD Germany, not received yet')).toHaveClass('detail__delivery');

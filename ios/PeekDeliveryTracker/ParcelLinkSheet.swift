@@ -1031,11 +1031,10 @@ private struct SharedParcelNumber: View {
         }
     }
 
-    /// The carriers' own pages. Under its own number a link needs no more words; another says what it is to this parcel.
+    /// The carriers' own pages, each with what it is to the parcel where that needs saying (`trackingLinkNote`).
     private func carrierLinks(_ links: [ParcelTrackingLink], own: Bool) -> some View {
         ForEach(links) { link in
-            let role = own || link.role == .active ? nil
-                : localizer.text(link.role == .waiting ? "detail.sourceWaiting" : "detail.sourceHistory")
+            let role = parcel.trackingLinkNote(link, own: own).map { localizer.text($0) }
             Link(destination: link.url) {
                 HStack(spacing: 6) {
                     Text(localizer.text("detail.carrierWebsite", ["carrier": link.name]))

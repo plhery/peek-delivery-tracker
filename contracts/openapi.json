@@ -168742,6 +168742,13 @@
                 ],
                 "description": "The delivering carrier named in `delivery_carrier` lists the parcel without a scan of its own: the earlier carrier announced it there, and it has not been received."
               },
+              "delivery_unlisted": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "The delivering carrier named in `delivery_carrier` did not know the number when last asked: its page for the parcel shows nothing yet."
+              },
               "canonical_tracking_number": {
                 "type": [
                   "string",
@@ -171432,6 +171439,10 @@
               "delivery_announced": {
                 "type": "boolean",
                 "description": "The delivering carrier named in `delivery_carrier` lists the parcel without a scan of its own: the earlier carrier announced it there, and it has not been received."
+              },
+              "delivery_unlisted": {
+                "type": "boolean",
+                "description": "The delivering carrier named in `delivery_carrier` did not know the number when last asked: its page for the parcel shows nothing yet."
               },
               "canonical_tracking_number": {
                 "type": "string",

@@ -454,6 +454,17 @@ val Parcel.deliveryOnlyAnnounced: Boolean
         return carrierData?.deliveryAnnounced == true && named != null && named == deliveringCarrier
     }
 
+/**
+ * What a carrier's page is to the parcel, said beside its link: not ready yet, or an earlier journey. Under its own
+ * number ([own]) a link needs no more words, unless its carrier does not know the number yet (`deliveryUnlisted`): its
+ * page then opens on nothing, or on the carrier's home page (Colis Privé).
+ */
+fun Parcel.trackingLinkNote(link: ParcelTrackingLink, own: Boolean): String? = when (link.role) {
+    ParcelTrackingLink.Role.Active -> null
+    ParcelTrackingLink.Role.Waiting -> if (!own || carrierData?.deliveryUnlisted == true) "detail.sourceWaiting" else null
+    ParcelTrackingLink.Role.History -> if (own) null else "detail.sourceHistory"
+}
+
 val Parcel.amazonShippingHistoryExpired: Boolean
     get() = carrier == CarrierId.AmazonShipping && syncError == "amazon_shipping_history_expired"
 

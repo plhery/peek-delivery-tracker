@@ -9255,6 +9255,39 @@ describe('TrackingSyncService', () => {
       delivery_probe: { carrier: 'la-poste', at: '2026-09-10T10:00:00.000Z' } });
   });
 
+  it('marks a partner that does not know the number yet, until it answers something else', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const client = fakeClient();
+    let now = new Date('2026-09-10T10:00:00Z');
+    const originUpdate = '2026-09-10T11:00:00+02:00';
+    let partner = (): CarrierResult => { throw new NotFoundError('Colis Privé'); };
+    const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => carrier === 'colis-prive' ? partner()
+      : { status: 'in_transit', delivery_carrier: 'colis-prive', delivery_tracking_number: '12345678901234567', last_update: originUpdate,
+        timezone: 'Europe/Paris', events: [{ time: originUpdate, description: 'In transit', stage: 'in_transit' }] }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'unlisted', carrier: 'la-poste', tracking_number: 'LX123456785FR' };
+    const probe = async (at: string) => {
+      now = new Date(at);
+      await service.syncPackage(parcel, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return (parcel.carrier_data as JsonObject).delivery_probe;
+    };
+
+    expect(await probe('2026-09-10T10:00:00Z')).toMatchObject({ carrier: 'colis-prive', unlisted: true, misses: 1 });
+    // A check that does not ask it again keeps what it said.
+    expect(await probe('2026-09-10T10:10:00Z')).toMatchObject({ at: '2026-09-10T10:00:00.000Z', unlisted: true });
+    // A site that is down says nothing of the parcel.
+    partner = () => { throw new ChallengeError('Colis Privé'); };
+    expect(await probe('2026-09-10T11:00:00Z')).not.toHaveProperty('unlisted');
+    partner = () => { throw new NotFoundError('Colis Privé'); };
+    expect(await probe('2026-09-10T20:00:00Z')).toMatchObject({ unlisted: true });
+    partner = () => ({ status: 'pending', current_stage: 'registered', last_update: '2026-09-10T19:00:00+02:00', timezone: 'Europe/Paris',
+      events: [{ time: '2026-09-10T19:00:00+02:00', description: 'Announced', stage: 'registered' }] });
+    const listed = await probe('2026-09-11T10:00:00Z');
+    expect(listed).toMatchObject({ listed: true });
+    expect(listed).not.toHaveProperty('unlisted');
+  });
+
   it('asks a partner that has announced the parcel on every check until its first scan', async () => {
     const client = fakeClient();
     let now = new Date('2026-09-10T16:00:00Z');

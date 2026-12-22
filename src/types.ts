@@ -184,6 +184,8 @@ export interface Parcel {
   deliveryTrackingNumber?: string;
   /** That carrier lists the parcel without a scan of its own: the earlier carrier announced it there, and it has not been received. */
   deliveryAnnounced?: boolean;
+  /** That carrier did not know the number when last asked: its page for the parcel shows nothing yet. */
+  deliveryUnlisted?: boolean;
   /** The number the answering carrier tracks the parcel by, when it names one: a reference resolves to its barcode. */
   canonicalTrackingNumber?: string;
   /** Whether Swiss Post has announced a Swiss-issued inbound shipment. */

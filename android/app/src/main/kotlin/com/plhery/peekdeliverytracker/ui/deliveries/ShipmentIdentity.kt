@@ -31,6 +31,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.trackingLinkNote
 import com.plhery.peekdeliverytracker.core.trackingNumberLabel
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -127,10 +128,10 @@ internal fun ShipmentNumbers(
                         }
                     }
                 }
-                CarrierLinks(pages.own[index], own = true, tint, onLink, padded)
+                CarrierLinks(parcel, pages.own[index], own = true, tint, onLink, padded)
             }
         }
-        CarrierLinks(pages.loose, own = false, tint, onLink, padded)
+        CarrierLinks(parcel, pages.loose, own = false, tint, onLink, padded)
     }
 }
 
@@ -157,24 +158,26 @@ private fun CopyButton(label: String, action: () -> Unit, content: @Composable (
 /**
  * `carrierLinks` (B-S07, B-G05, B-L05): the carriers' own pages, each "Open the {carrier} website" and a 10-point
  * arrow 6 after it, in caption in `tint`, 44 tall at least, and where `padded` (the page's, not a link sheet's) 10
- * above and below, so that words on two lines make it taller. Under its own number a page needs
- * no more words; another, but the one the parcel is followed on, says at the line's end in caption2, the tint at half, what
- * it is to the parcel: not ready yet, or an earlier journey. A tap calls `onLink`, then opens the page in the browser,
+ * above and below, so that words on two lines make it taller. What a page is to the parcel stands at the line's end in
+ * caption2, the tint at half, where it needs saying ([trackingLinkNote]). A tap calls `onLink`, then opens the page in the browser,
  * as the iPhone's opens Safari. TalkBack hears the words alone: the arrow says nothing, as the sheet's
  * `.accessibilityHidden(true)` arrow.
  */
 @Composable
-internal fun CarrierLinks(links: List<ParcelTrackingLink>, own: Boolean, tint: Color, onLink: (ParcelTrackingLink) -> Unit, padded: Boolean = true) {
+internal fun CarrierLinks(
+    parcel: Parcel,
+    links: List<ParcelTrackingLink>,
+    own: Boolean,
+    tint: Color,
+    onLink: (ParcelTrackingLink) -> Unit,
+    padded: Boolean = true,
+) {
     val localizer = LocalLocalizer.current
     val type = PeekTheme.type
     val uriHandler = LocalUriHandler.current
     for (link in links) {
         key(link.id) {
-            val role = if (own || link.role == ParcelTrackingLink.Role.Active) {
-                null
-            } else {
-                localizer.text(if (link.role == ParcelTrackingLink.Role.Waiting) "detail.sourceWaiting" else "detail.sourceHistory")
-            }
+            val role = parcel.trackingLinkNote(link, own)?.let { localizer.text(it) }
             Row(
                 Modifier
                     .then(if (role == null) Modifier else Modifier.fillMaxWidth())

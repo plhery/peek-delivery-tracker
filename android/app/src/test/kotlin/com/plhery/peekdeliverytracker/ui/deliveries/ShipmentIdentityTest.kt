@@ -358,6 +358,21 @@ class ShipmentIdentityTest {
     }
 
     @Test
+    fun theDeliveringCarriersPageSaysItIsNotReadyWhileThatCarrierDoesNotKnowTheNumber() {
+        show(
+            demo {
+                it.copy(
+                    carrierData = CarrierData(
+                        deliveryCarrier = CarrierId.DpdDe, deliveryTrackingNumber = "01234567890123", deliveryUnlisted = true,
+                    ),
+                )
+            },
+        )
+        open()
+        assertEquals(listOf("Open the Chronopost website", "Open the DPD Germany website · Not ready yet"), links())
+    }
+
+    @Test
     fun theSampleHasNoCarriersPage() {
         show()
         compose.runOnUiThread { deliveries.openSample() }

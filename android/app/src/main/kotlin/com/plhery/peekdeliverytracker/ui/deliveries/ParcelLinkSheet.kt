@@ -1677,7 +1677,7 @@ private fun SharedParcelNumber(
                 Text(localized("detail.trackingNumber"), color = colors.secondaryText, style = type.caption2.sfLines())
                 Text(hint.masked, color = colors.label, style = type.style(IosTextStyle.Caption, design = FontDesign.Monospaced).sfLines())
             }
-            CarrierLinks(listOfNotNull(identities.catalog.searchLink(parcel, language)), own = true, tint, onLink, padded = false)
+            CarrierLinks(parcel, listOfNotNull(identities.catalog.searchLink(parcel, language)), own = true, tint, onLink, padded = false)
         }
         return
     }

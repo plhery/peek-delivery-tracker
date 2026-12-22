@@ -23,7 +23,7 @@ Suis tes colis et commandes sur une carte, quel que soit le transporteur. Window
 ```text
 Où est mon colis ?
 
-Colle un numéro de suivi et Peek te dit quel transporteur a le colis parmi plus de 5 500, où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur ou tout un e-mail d’expédition fonctionnent aussi.
+Colle un numéro de suivi : parmi plus de 5 500 transporteurs, Peek trouve celui qui a le colis et te montre où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur ou tout un e-mail d’expédition fonctionnent aussi.
 
 Pas besoin de compte. Pas de pub.
 
@@ -56,7 +56,7 @@ Pas de pub, et aucune donnée vendue. Peek dessine ses propres cartes : aucun 
 Peek est indépendant des transporteurs et des boutiques qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
 ```
 
-(2706 characters)
+(2724 characters)
 
 ## Product features
 
@@ -71,7 +71,7 @@ Un widget Windows avec tes colis en route, le prochain en premier
 Partage un numéro ou un lien de suivi avec Peek depuis une autre app
 Partage la page d’un colis avec un lien, ou emballe-le en cadeau
 Avec un compte, transfère tes e-mails d’expédition à Peek et retrouve la même liste sur ton PC, ton téléphone et le web
-Thèmes clair et sombre, en onze langues
+Thèmes clair et sombre, et onze langues
 Sans compte, sans pub, aucune donnée vendue, et open source
 ```
 

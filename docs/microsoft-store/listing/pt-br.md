@@ -23,7 +23,7 @@ Rastreie encomendas e pedidos de qualquer transportadora num mapa. O Windows avi
 ```text
 Cadê minha encomenda?
 
-Rastreie qualquer encomenda ou pedido: cole um código de rastreamento e o Peek mostra qual das mais de 5.500 transportadoras está com o envio, onde ele está no mapa, cada movimentação e o dia em que deve chegar. Também funciona com um link da transportadora ou um e-mail de envio inteiro.
+Rastreie qualquer encomenda ou pedido: cole um código de rastreamento e o Peek mostra qual das mais de 5.500 transportadoras está com a encomenda, onde ela está no mapa, cada movimentação e o dia em que deve chegar. Também funciona com um link da transportadora ou um e-mail de envio inteiro.
 
 Não precisa de conta. Sem anúncios.
 
@@ -56,7 +56,7 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então ne
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
-(2648 characters)
+(2652 characters)
 
 ## Product features
 

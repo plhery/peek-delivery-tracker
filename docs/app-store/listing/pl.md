@@ -53,7 +53,7 @@ InPost, Poczta Polska, DPD, DHL, GLS, UPS, FedEx, Packeta, Nova Poshta, Cainiao,
 
 W PACZCE ZNAJDZIESZ TEŻ
 • Widżet na ekranie początkowym i skaner kodów kreskowych
-• Udostępnianie numeru lub linku śledzenia z aplikacji Mail, Wiadomości albo Safari prosto do Peeka
+• Udostępnianie numeru lub linku śledzenia z aplikacji Poczta, Wiadomości albo Safari prosto do Peeka
 • Z kontem: paszport dostaw do porównywania ze znajomymi
 • Jasny i ciemny motyw oraz jedenaście języków
 

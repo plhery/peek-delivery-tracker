@@ -77,7 +77,7 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 • Ein Amazon-Paket, das „Aus Shops importieren“ über seinen Link zum Teilen hinzugefügt hat, zeigt jetzt Amazons eigene Meldungen wie „Paket ist an der letzten Zustellstation angekommen“ und die Tracking-ID, die Amazon ihm gibt.
 • Eine Bestellung, die über ChatGPT oder auf einem anderen Gerät gespeichert wurde, wird jetzt zu ihrem Paket, sobald „Aus Shops importieren“ sie als verschickt erkennt, statt doppelt zu erscheinen.
 • Gibst du unter „Paket hinzufügen“ eine Nummer ein, die du schon verfolgst, sagt Peek dir das jetzt und öffnet dieses Paket.
-• Das Aktualisieren der Sendungen dauert jetzt höchstens 10 Sekunden: Pakete, die dann noch geprüft werden, zeigen das auf ihrer eigenen Karte.
+• Das Aktualisieren der Sendungen dauert jetzt höchstens 10 Sekunden: Pakete, die dann noch geprüft werden, zeigen das direkt in der Liste.
 • Ein zugestelltes Paket bleibt jetzt zugestellt, wenn der Paketdienst kurz danach noch einen Scan unterwegs erfasst, etwa beim Einräumen ins Regal der Abholstelle.
 • Bei einer Nummer, die der Paketdienst noch nicht kennt, steht jetzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 ```

@@ -23,7 +23,7 @@ Suis tes colis sur une carte, quel que soit le transporteur, sans compte.
 ```text
 Où est mon colis ?
 
-Colle un numéro de suivi et Peek te dit quel transporteur a le colis parmi plus de 5 500, où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur, tout un e-mail d’expédition ou le code-barres de l’étiquette fonctionnent aussi.
+Colle un numéro de suivi : parmi plus de 5 500 transporteurs, Peek trouve celui qui a le colis et te montre où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur, tout un e-mail d’expédition ou le code-barres de l’étiquette fonctionnent aussi.
 
 Pas besoin de compte. Pas de pub.
 
@@ -57,4 +57,4 @@ Pas de pub, et aucune donnée vendue. Peek dessine ses propres cartes : aucun 
 Peek est indépendant des transporteurs et des boutiques qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
 ```
 
-(2665 characters)
+(2683 characters)

@@ -1,6 +1,6 @@
 Où est mon colis ?
 
-Colle un numéro de suivi, un lien de transporteur ou tout un e-mail d’expédition. Peek trouve quel transporteur a le colis parmi plus de 5 500, et te montre son trajet sur une carte, chaque scan et le jour où il devrait arriver.
+Colle un numéro de suivi, un lien de transporteur ou tout un e-mail d’expédition. Parmi plus de 5 500 transporteurs, Peek trouve celui qui a le colis et te montre son trajet sur une carte, chaque scan et le jour où il devrait arriver.
 
 Pas besoin de compte. Pas de pub.
 

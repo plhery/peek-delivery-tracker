@@ -31,7 +31,7 @@ Colle un numéro de suivi. Peek trouve le transporteur, dessine le trajet sur un
 ```text
 Où est mon colis ?
 
-Colle un numéro de suivi et Peek te dit quel transporteur a le colis parmi plus de 5 500, où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur, tout un e-mail d’expédition ou le code-barres de l’étiquette fonctionnent aussi.
+Colle un numéro de suivi : parmi plus de 5 500 transporteurs, Peek trouve celui qui a le colis et te montre où il est sur une carte, chaque scan et le jour où il devrait arriver. Un lien de transporteur, tout un e-mail d’expédition ou le code-barres de l’étiquette fonctionnent aussi.
 
 Pas besoin de compte. Pas de pub.
 
@@ -76,7 +76,7 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Un colis Amazon ajouté par « Importer depuis les boutiques » via son lien de partage affiche désormais les mises à jour d’Amazon elle-même, comme « Le colis est arrivé à la station de livraison finale », et l’ID de suivi qu’Amazon lui attribue.
+• Un colis Amazon ajouté par « Importer depuis les boutiques » via son lien de partage affiche désormais les mises à jour d’Amazon, comme « Le colis est arrivé à la station de livraison finale », et l’ID de suivi qu’Amazon lui attribue.
 • Une commande enregistrée par ChatGPT ou sur un autre appareil devient désormais le colis correspondant dès que « Importer depuis les boutiques » la voit expédiée, au lieu d’apparaître deux fois.
 • Si tu saisis dans « Ajouter un colis » un numéro que tu suis déjà, Peek te le dit désormais et ouvre ce colis.
 • Une actualisation prend désormais 10 secondes au plus : les colis encore en cours de vérification l’indiquent alors sur leur propre carte.

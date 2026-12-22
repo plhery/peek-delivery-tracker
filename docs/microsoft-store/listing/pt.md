@@ -37,7 +37,7 @@ TENHO DE COLAR CADA NÚMERO?
 Com uma conta, não. Liga as tuas lojas na app Peek do teu telemóvel e os teus pedidos aparecem também aqui, reencaminha o e-mail de envio para o teu endereço Peek ou deixa isso com o teu assistente de IA. Com ou sem conta, partilha um número ou uma ligação de seguimento com o Peek a partir de outra app, ou clica com o botão direito no Peek na barra de tarefas para adicionar uma encomenda ou colar um número de seguimento.
 
 SEGUES MAIS DO QUE UMA?
-Ficam todas numa só lista, com a próxima a chegar no topo, a viajar no seu mapa. Com uma conta, tens a mesma lista no teu PC, no teu telemóvel e na web. Inicia sessão com Google, Apple ou um código enviado por e-mail.
+Ficam todas numa só lista, com a próxima a chegar no topo, a viajar no seu mapa. Com uma conta, tens a mesma lista no teu PC, no teu telemóvel e na web. Inicia sessão com o Google, a Apple ou um código enviado por e-mail.
 
 HÁ MAIS ALGUÉM À ESPERA DELA?
 Partilha a página da encomenda com uma ligação. Quem a abre não precisa de app nem de conta. Embrulha-a como presente e o que vem dentro é surpresa até ela chegar.
@@ -56,7 +56,7 @@ Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas: nenhum se
 O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com que funciona. Os nomes deles pertencem aos respetivos titulares.
 ```
 
-(2592 characters)
+(2596 characters)
 
 ## Product features
 

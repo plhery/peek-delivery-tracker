@@ -75,7 +75,7 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 
 ```text
 • Uma encomenda da Amazon adicionada por “Importar de lojas” pelo link de compartilhamento agora mostra as atualizações da própria Amazon, como “O pacote chegou à estação de entrega final”, e o ID de rastreamento que a Amazon dá a ela.
-• Um pedido guardado pelo ChatGPT ou em outro aparelho agora vira a encomenda correspondente assim que “Importar de lojas” vê que ele foi enviado, em vez de aparecer duas vezes.
+• Um pedido salvo pelo ChatGPT ou em outro dispositivo agora vira a encomenda correspondente assim que “Importar de lojas” vê que ele foi enviado, em vez de aparecer duas vezes.
 • Ao digitar em “Adicionar encomenda” um código que você já está rastreando, o Peek agora avisa e abre essa encomenda.
 • A atualização do rastreamento agora leva no máximo 10 segundos: as encomendas que ainda estão sendo verificadas mostram isso no próprio cartão.
 • Uma encomenda entregue agora continua entregue quando a transportadora registra logo depois mais uma movimentação no caminho, como a da prateleira do ponto de retirada.

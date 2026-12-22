@@ -78,6 +78,6 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 • Um pedido guardado pelo ChatGPT ou noutro dispositivo passa agora a ser a respetiva encomenda assim que «Importar de lojas» vê que foi enviado, em vez de aparecer duas vezes.
 • Se escreveres em «Adicionar uma encomenda» um número que já estás a seguir, o Peek avisa agora e abre essa encomenda.
 • A atualização do seguimento demora agora 10 segundos no máximo: as encomendas que ainda estão a ser verificadas indicam-no no próprio cartão.
-• Uma encomenda entregue continua agora entregue quando a transportadora regista logo a seguir mais uma leitura em trânsito, como a da prateleira do ponto de levantamento.
+• Uma encomenda entregue fica agora como entregue, mesmo que a transportadora faça logo a seguir mais um registo em trânsito, como o da prateleira do ponto de levantamento.
 • Para um número que a transportadora ainda não reconhece, o Peek diz agora que uma encomenda do estrangeiro pode demorar dias a aparecer.
 ```

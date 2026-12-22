@@ -30,18 +30,17 @@ export function lastDayToCollect(deadline: unknown, zone: string | DateTime['zon
 
 /**
  * The last day to collect saved with a check: the one its answer names while the parcel waits. The saved day stays while
- * a universal provider answers for the carrier, since only the carrier names it, and once the parcel was collected or
- * went back, which tells whether it was collected in time; not when the carrier itself waits with no day any more, nor
- * once another carrier delivers the parcel. `data` is the carrier data about to be saved, `stage` the stage saved with it
- * and `carrier` the parcel's carrier after this check.
+ * a universal provider answers for the carrier in the same wait, since only the carrier names it, and once the parcel
+ * left the point, which tells whether it was collected in time or went back; not when the carrier itself waits with no
+ * day any more, nor once another carrier delivers the parcel. `data` is the carrier data about to be saved, `stage` the
+ * stage saved with it and `carrier` the parcel's carrier after this check.
  */
 export function lastDayKept(parcel: JsonObject, data: JsonObject, stage: string, carrier: string, zone: string | DateTime['zone']): string | null {
   const waits = stage === 'ready_for_pickup';
   const named = waits ? lastDayToCollect(data.pickup_deadline, zone) : null;
   if (named) return named;
+  if (waits && (parcel.current_stage !== stage || typeof data.tracking_provider !== 'string')) return null;
   const saved = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  const relayed = waits && typeof data.tracking_provider === 'string';
-  if (!relayed && stage !== 'delivered' && stage !== 'returned') return null;
   return deliveringCarrier(saved, String(parcel.carrier ?? '')) === deliveringCarrier(data, carrier) ? day(saved[COLLECT_BY]) : null;
 }
 

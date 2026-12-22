@@ -1736,8 +1736,8 @@ the Supabase stack's network to reach the database.
   that run pages add some, and a follow can come days after its email.
 - `metrics.last_days_to_collect`: parcels whose carrier named a last day to collect, by that day, by the `reminder`
   sent (`notification`, `email`, `email_unsent` for an email due and not sent, `none`) and by how the wait ended
-  (`outcome`): collected `before` the reminder was due, `in_time` from then on, or `late`, `returned`, or still
-  `waiting`. "Reminders of the last day, per week" sets the links followed from the reminder's email beside them.
+  (`outcome`): collected `before` the reminder was due, `in_time` from then on, or `late`, `returned`, or
+  `waiting` until one of these. "Reminders of the last day, per week" sets the links followed from the reminder's email beside them.
 - `metrics.push_sends_daily`: notifications sent each UTC day by platform (web, Apple, Android)
   and kind (`delivery`, a parcel's news to its account; `link`, a parcel link's alert), one per
   send to a browser or phone. The notices of a parcel added from an email or by an assistant,

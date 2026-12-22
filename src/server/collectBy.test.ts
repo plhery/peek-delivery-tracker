@@ -33,7 +33,7 @@ describe('the last day to collect a parcel', () => {
 });
 
 describe('the last day saved with a check', () => {
-  const saved = { carrier: 'postnord', carrier_data: { [COLLECT_BY]: '2026-12-28' } };
+  const saved = { carrier: 'postnord', current_stage: 'ready_for_pickup', carrier_data: { [COLLECT_BY]: '2026-12-28' } };
   const kept = (data: JsonObject, stage: string, parcel: JsonObject = saved, carrier = 'postnord') => lastDayKept(parcel, data, stage, carrier, ZONE);
 
   it('is the one the answer names while the parcel waits, a later one too', () => {
@@ -41,18 +41,22 @@ describe('the last day saved with a check', () => {
     expect(kept({ pickup_deadline: '2026-12-30' }, 'ready_for_pickup', { carrier: 'postnord' })).toBe('2026-12-30');
   });
 
-  it('is gone once the carrier waits without naming one, or the parcel moves on', () => {
+  it('is gone once the carrier waits without naming one', () => {
     expect(kept({}, 'ready_for_pickup')).toBeNull();
-    expect(kept({ pickup_deadline: '2026-12-30' }, 'in_transit')).toBeNull();
-    expect(kept({}, 'out_for_delivery')).toBeNull();
+    expect(kept({}, 'ready_for_pickup', { ...saved, current_stage: 'in_transit' })).toBeNull();
   });
 
-  it('stays while a universal provider answers for the carrier, and once the parcel was collected or went back', () => {
+  it('stays while a universal provider answers for the carrier in the same wait', () => {
     expect(kept({ tracking_provider: 'parcelsapp' }, 'ready_for_pickup')).toBe('2026-12-28');
-    expect(kept({}, 'delivered')).toBe('2026-12-28');
-    expect(kept({}, 'returned')).toBe('2026-12-28');
-    // The deadline an answer still names after the delivery is not read again.
+    expect(kept({ tracking_provider: 'parcelsapp' }, 'ready_for_pickup', { ...saved, current_stage: 'in_transit' })).toBeNull();
+  });
+
+  it('stays once the parcel left the point, collected or on its way back', () => {
+    for (const stage of ['delivered', 'exception', 'in_transit', 'returned']) expect(kept({}, stage), stage).toBe('2026-12-28');
+    expect(kept({}, 'returned', { ...saved, current_stage: 'exception' })).toBe('2026-12-28');
+    // The deadline an answer still names after the wait is not read again.
     expect(kept({ pickup_deadline: '2027-01-04' }, 'delivered')).toBe('2026-12-28');
+    expect(kept({ pickup_deadline: '2027-01-04' }, 'in_transit', { carrier: 'postnord', current_stage: 'accepted' })).toBeNull();
   });
 
   it('does not follow the parcel to another carrier', () => {

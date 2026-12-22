@@ -3,7 +3,7 @@ title: Urmărire SEUR: numere, statusuri și puncte Pickup
 description: Urmărește un colet SEUR în Spania: cum arată numărul, ce înseamnă statusurile SEUR în spaniolă, punctele Pickup, livrările ratate și suportul SEUR.
 slug: seur-urmarire-colet
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR este un curier spaniol de colete și transport expres, parte a grupului Geopost, care operează și DPD. Poți urmări fără cont pe pagina miSEUR de pe seur.com, cu un link de urmărire SEUR sau lipind numărul în caseta de mai sus.
@@ -24,7 +24,7 @@ Paisprezece cifre se potrivesc și pentru DPD, BRT și alții, așa că verific�
 
 ## Ce înseamnă statusurile de urmărire SEUR
 
-Site-ul de urmărire SEUR este în spaniolă și engleză. Statusurile de mai jos sunt cele în spaniolă, cu majuscule, exact cum le scrie SEUR și cum le afișează Peek, cu excepția celor pentru coletele livrate.
+Site-ul de urmărire SEUR este în spaniolă și engleză. Statusurile de mai jos sunt cele în spaniolă, cu majuscule, exact cum le scrie SEUR.
 
 | Status SEUR | Ce înseamnă pentru tine |
 | --- | --- |
@@ -76,7 +76,7 @@ Pentru serviciul clienți SEUR, intră în secțiunea de suport a miSEUR, pe seu
 
 [Peek](/) întreabă SEUR direct pentru numerele de 21 de cifre. Pentru 14 cifre întreabă simultan curierii probabili, cu SEUR primul pentru cititorii din Spania. Vei vedea „Checking tracking services…” și apoi „SEUR has this parcel.” când doar SEUR îl cunoaște; altfel apasă „Change” și alege SEUR. Procedează la fel pentru un număr de 7 cifre: SEUR le reutilizează, așa că Peek nu întreabă SEUR din oficiu pentru unul. Funcționează și un link miSEUR sau de urmărire live cu `tracking=`, fără să fie nevoie de cod poștal. Un număr de 21 de cifre cu `000` ca cifrele 13–15, a cărui ultimă cifră este valabilă și ca cifră de control a Australia Post, este luat drept al [Australia Post](carrier:australia-post): alege SEUR cu „Change”.
 
-Peek afișează statusul, istoricul și greutatea. SEUR nu oferă nicio locație pentru scanările sale, deci nu apare nimic pe hartă. Statusurile rămân în spaniola SEUR; cele livrate apar ca „Delivered”. Peek elimină numărul de colete, expeditorul, destinatarul și codurile PIN și QR de livrare. Orele de scanare ale SEUR nu au un fus orar sigur, așa că Peek le citește pe ora Madridului și afișează propriul istoric al SEUR. Expedierile cu mai multe colete sunt urmărite doar prin alte servicii de urmărire. Poți primi notificări când statusul se schimbă.
+Peek afișează statusul, istoricul și greutatea. SEUR nu oferă nicio locație pentru scanările sale, deci nu apare nimic pe hartă. Orele de scanare ale SEUR nu au un fus orar sigur, așa că Peek le citește pe ora Madridului și afișează propriul istoric al SEUR. Expedierile cu mai multe colete sunt urmărite doar prin alte servicii de urmărire. Poți primi notificări când statusul se schimbă.
 
 ## Întrebări despre urmărirea SEUR
 

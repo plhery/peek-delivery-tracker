@@ -3,7 +3,7 @@ title: R+L Carriers tracking: PRO numbers, statuses and claims
 description: Track an R+L Carriers freight shipment by PRO number: format and check digit, Shipment Delayed and Not Found errors, 800-543-5589 contact and US freight claims.
 slug: rl-carriers-tracking
 published: 2026-11-02
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Track an R+L Carriers (R&L Carriers) US freight shipment with its PRO number: nine digits, or two letters and seven digits, ending in a check digit (sometimes written with a dash or a leading `I`). Paste the PRO in the box above, or enter up to 25 PRO numbers or pickup request IDs on the shipment tracing page at rlcarriers.com. If your freight is delayed, missing or damaged, start with the shop or shipper that booked it, or call R+L Carriers on 800-543-5589.
@@ -86,7 +86,7 @@ For nine digits without the dash, typed anywhere outside this page, Peek asks TN
 
 With the `I` in front, Peek asks R+L Carriers first, and asks Australia Post in a browser if R+L Carriers and tracking services miss the number. A tracking link to R+L's shipment tracing page carrying the PRO works too: Peek names R+L Carriers straight away.
 
-Peek asks R+L's tracer by the PRO alone: no account or postcode. It shows the status, each line (with the terminal's town and state when the line names them), the expected delivery day and the weight in your own units (R+L gives pounds). If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient"; while the shipment is on its way, your own map (with or without a Peek account) can show the recipient's town. Shared links leave both out. Peek leaves out the piece count, references, the shipper, the rest of the consignee's address, the bill of lading number and documents. R+L's tracer gives Peek no proof of delivery. "Open the R+L Carriers website", on the shipment's page, opens the PRO on R+L's tracer.
+Peek asks R+L's tracer by the PRO alone: no account or postcode. It shows the status, each line (with the terminal's town and state when the line names them), the expected delivery day and the weight in your own units (R+L gives pounds). If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient"; while the shipment is on its way, your own map (with or without a Peek account) can show the recipient's town. Shared links leave both out. Peek leaves out the piece count, references, the shipper, the bill of lading number and documents. R+L's tracer gives Peek no proof of delivery. "Open the R+L Carriers website", on the shipment's page, opens the PRO on R+L's tracer.
 
 When R+L's tracer can't be reached or can't read the shipment, Peek asks [tracking services](guide:universal-tracker) and shows their history, in their own words.
 

@@ -3,7 +3,7 @@ title: Rastreamento MHI: status Trackmail e quem entrega
 description: Recebeu um código MHI de uma loja do Reino Unido? Veja onde rastrear, status da Trackmail, qual transportadora entrega no seu país e como contatar.
 slug: mhi-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A MHI (Mail Handling International) é uma empresa de Bristol que envia pedidos de lojas online do Reino Unido para compradores no exterior. As lojas remetem seus pacotes para o centro de processamento da MHI em Bristol; a MHI faz a exportação e entrega cada volume a uma transportadora ou correio do seu país, que realiza a entrega final sob seu próprio número. Rastreie o código MHI no site de rastreamento da MHI, o [Trackmail](https://www.trackmail.co.uk/), ou na caixa acima. O número vem da loja: a MHI fornece aos seus clientes um código de rastreamento para cada pacote, portanto procure no e-mail de envio ou nos detalhes do pedido.
@@ -86,7 +86,7 @@ A orientação da MHI aos compradores é consultar o Trackmail ou falar com o ve
 
 O [Peek](/) reconhece códigos MHI pelo formato nas quatro séries acima, com ou sem hifens. Etiquetas antigas com apenas dois dígitos após `MHI`, ou oito dígitos no final, não são consultadas: verifique essas diretamente no Trackmail. Você também pode colar um link do Trackmail contendo o código; o Peek o lê como MHI quando o número segue o formato da MHI.
 
-O Peek consulta o Trackmail e mostra o status e o histórico, com o local de cada leitura no mapa. O Trackmail não fornece data prevista de entrega, peso nem comprovante de entrega, portanto o Peek não recebe esses dados da MHI e omite seu endereço e o código postal contido no link da transportadora.
+O Peek consulta o Trackmail e mostra o status e o histórico, com o local de cada leitura no mapa. O Trackmail não fornece data prevista de entrega, peso nem comprovante de entrega, portanto o Peek não recebe esses dados da MHI.
 
 Quando o link do Trackmail aponta para uma transportadora que o Peek conhece, a página do pacote exibe "Entrega por" seguido dessa transportadora e do código dela. Enquanto essa transportadora tiver apenas o anúncio da encomenda, sem leitura própria, a página mostra "Anunciada a …, ainda não recebida". Se o Peek ler diretamente o rastreador dessa transportadora, consulta com o código dela e passa a acompanhá-la assim que surgir progresso mais recente. Transportadoras desconhecidas pelo Peek não são exibidas: use "View carrier tracking" no Trackmail. Em envios sem rastreamento completo com um "local poster number", o Peek pode testar esse código em um correio nacional — geralmente o do país de onde você adiciona o pacote — e alternar da mesma forma. Porém nem todos os correios entram nisso: um código `RR…` terminado em `AU` adicionado na Austrália não é encaminhado à Australia Post, então acompanhe diretamente no site da Australia Post.
 

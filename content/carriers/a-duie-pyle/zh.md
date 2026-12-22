@@ -3,7 +3,7 @@ title: A. Duie Pyle 物流查询：PRO 单号、零担货运状态与客服
 description: 查询美国东北部 A. Duie Pyle 零担货运（LTL）：了解 8 位与 9 位 PRO 单号、分拨站扫描、预计时段、合作交接及 800 热线。
 slug: a-duie-pyle-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 **A. Duie Pyle**（*A. Duie Pyle, Inc.*）是一家第四代家族经营的零担货运（LTL）与综合供应链承运商，由 Alexander Duie Pyle 于 1924 年创立，总部位于宾夕法尼亚州西切斯特（West Chester）（[aduiepyle.com](https://aduiepyle.com/)）。依托分布于宾夕法尼亚、新泽西、纽约、马里兰、缅因、佛蒙特、新罕布什尔、西弗吉尼亚、俄亥俄及周边市场的 36 座越库零担服务中心，A. Duie Pyle 提供美国东北部次日达零担货运，以及专车合约、仓储、整车货运、港口物流与防冻温控运输。你可以在 [aduiepyle.com/resources/shipment-status/](https://aduiepyle.com/resources/shipment-status/) 查询运单，或直接将 PRO 单号或追踪链接粘贴到上方输入框。
@@ -60,7 +60,7 @@ A. Duie Pyle 货运状态历史展示简明的英文分拨站与派送节点（�
 
 将 `aduiepyle.com/resources/shipment-status/?tracking=` 链接粘贴到 [Peek](/) 中，Peek 会识别为 A. Duie Pyle。由于 8 位和 9 位纯数字与其他承运商重合（9 位数字会先问 [TNT](carrier:tnt)、[TForce Freight](carrier:tforce-freight) 和 XPO），Peek 从不仅凭裸 PRO 单号（虚构示例 `748291736` 或 `48291736`）查询 A. Duie Pyle：输入 PRO 单号后，在添加时点“更换”或在包裹页点“更换快递公司”，选择 **A. Duie Pyle**（搜 “Pyle” 或 “A Duie Pyle” 也可找到）；Peek 随后向 A. Duie Pyle 查询该 PRO 单号，确认后显示“A. Duie Pyle 有这个包裹的记录。”
 
-Peek 读取 A. Duie Pyle 状态，展示阶段（“已揽收”、“运输中”、“派送中”、“已签收”）、英文原文、分拨站所在城镇与州、预计送达日或时段（`ETA WINDOW`，无则取 `DELIVERY APPOINTMENT WINDOW`）、送达时间以及由磅换算成公斤的重量。Pyle 自带时区偏移：若与扫描地所在州一致则保留，否则按扫描地时区解析（安大略省用多伦多时间、得州埃尔帕索用山地时间；无地点则沿用相邻节点）并换算为你设备时钟；午夜零点条目仅保留日期不标具体时刻。当 Pyle 附新 PRO 号交接给 Dayton Freight、Southeastern Freight Lines 或 Oak Harbor Freight Lines 时，Peek 会查验并显示“由……派送”及双单号。在你自己的包裹页上，“收件人”栏显示收货人姓名且在途地图终点可标至目的城镇；分享链接不显示这两项，街道地址亦不显示。发货人、提单/采购单号、件数、备注、签名和签收单据均不展示。
+Peek 读取 A. Duie Pyle 状态，展示阶段（“已揽收”、“运输中”、“派送中”、“已签收”）、英文原文、分拨站所在城镇与州、预计送达日或时段（`ETA WINDOW`，无则取 `DELIVERY APPOINTMENT WINDOW`）、送达时间以及由磅换算成公斤的重量。Pyle 自带时区偏移：若与扫描地所在州一致则保留，否则按扫描地时区解析（安大略省用多伦多时间、得州埃尔帕索用山地时间；无地点则沿用相邻节点）并换算为你设备时钟；午夜零点条目仅保留日期不标具体时刻。当 Pyle 附新 PRO 号交接给 Dayton Freight、Southeastern Freight Lines 或 Oak Harbor Freight Lines 时，Peek 会查验并显示“由……派送”及双单号。在你自己的包裹页上，“收件人”栏显示收货人姓名且在途地图终点可标至目的城镇；分享链接不显示这两项。发货人、提单/采购单号、件数、备注、签名和签收单据均不展示。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 A. Duie Pyle 显示 `OUT FOR DELIVERY` 当天，只要 A. Duie Pyle 的追踪器有响应，会从最新扫描所在时钟的早上 6 点起（若 A. Duie Pyle 给出了派送时间窗，则从时间窗开始前半小时起，以较晚者为准）每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 A. Duie Pyle 的追踪器无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

@@ -3,7 +3,7 @@ title: Seguimiento Posti: código JJFI, estados y contacto
 description: Sigue un paquete de Posti en Finlandia: formato del código JJFI, significado de los estados en inglés, plazo en taquillas, aduanas y contacto.
 slug: seguimiento-posti
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Posti es la empresa postal y de paquetería de Finlandia. Sigue un paquete en la [página de seguimiento de Posti](https://www.posti.fi/en/tracking) o en la app OmaPosti con su identificador de envío (*item ID*), o pega el número en el recuadro de arriba. El código viene del remitente y aparece también en el aviso de llegada de Posti en OmaPosti, por SMS o por correo electrónico.
@@ -90,7 +90,7 @@ Para un número postal terminado en `FI`, Peek pregunta primero a Posti junto co
 
 En Estonia, Letonia y Lituania, Posti opera como SmartPosti: el buscador de Peek encuentra Posti bajo ese nombre («También llamado SmartPosti»), y los enlaces de seguimiento de smartposti.ee o itella.ee (o sus dominios .lv y .lt) asignan Posti a cualquier código. Peek conserva la respuesta de Posti solo cuando existe un único envío con el código exacto; si no aparece un código SmartPosti, consúltalo en smartposti.ee.
 
-Peek lee Posti en inglés y muestra cada estado con su línea explicativa, la ciudad en el mapa, peso, dimensiones y el nombre y dirección del punto de recogida. Las horas aparecen en la zona horaria de tu dispositivo; en peektracker.com y en las apps de iPhone y Android, el historial acaba con «Horas en tu zona horaria:» y su nombre. Tras cuatro días sin un nuevo escaneo, la nota de Peek sobre el envío ofrece «Pide ayuda a Posti», que abre atención al cliente. Omite el código de recogida y tu dirección, y no muestra fecha estimada ni remitente. Un número que agrupe varios paquetes no se sigue y los envíos antiguos aparecen como no encontrados.
+Peek lee Posti en inglés y muestra cada estado con su línea explicativa, la ciudad en el mapa, peso, dimensiones y el nombre y dirección del punto de recogida. Las horas aparecen en la zona horaria de tu dispositivo; en peektracker.com y en las apps de iPhone y Android, el historial acaba con «Horas en tu zona horaria:» y su nombre. Tras cuatro días sin un nuevo escaneo, la nota de Peek sobre el envío ofrece «Pide ayuda a Posti», que abre atención al cliente. Omite el código de recogida y no muestra fecha estimada ni remitente. Un número que agrupe varios paquetes no se sigue y los envíos antiguos aparecen como no encontrados.
 
 Mientras tienes el paquete abierto en pantalla, o el día de la entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y cada 2 minutos desde las 6:00 hora local el día en que Posti lo escanea en reparto mientras su rastreador responda (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). Fuera de esos casos, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando otro transportista asume el reparto, Peek sigue su ritmo. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puedes configurar avisos para «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 

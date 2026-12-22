@@ -3,7 +3,7 @@ title: Swiss Post rastreio: correios suíços e entrega em Portugal
 description: Rastreio Swiss Post, os correios suíços: como é o número, o que querem dizer os estados, quem entrega em Portugal e como pagar o IVA na alfândega.
 slug: correios-suicos-rastreio
 published: 2026-10-22
-updated: 2026-11-18
+updated: 2026-12-23
 ---
 
 A Swiss Post é o correio da Suíça: Die Post em alemão, La Poste em francês, La Posta em italiano. Segues a encomenda no Track & Trace do post.ch (www.post.ch/swisspost-tracking), em alemão, francês, italiano ou inglês, ou colando o número na caixa acima. O número dá-to quem envia.
@@ -87,7 +87,7 @@ Segundo as páginas de cada empresa, consultadas em outubro de 2026:
 
 O [Peek](/) reconhece as duas formas logo, com pontos ou espaços, e não precisa de código postal. Também funcionam os links do service.post.ch que acabem em `/entry/search/` ou `/external/view/` e o número, e os do www.post.ch ou do mys.post.ch para `/swisspost-tracking` ou `/my-consignments/deeplink-search` com o número em `formattedParcelCodes`. Na página da encomenda, «Abrir o site de Swiss Post» abre o número na página de rastreio da Swiss Post, www.post.ch/swisspost-tracking, que faz parte de «My consignments».
 
-O Peek lê o rastreio da Swiss Post em inglês, ou em alemão, francês ou italiano se usares o Peek numa dessas línguas. Mostra o estado, cada leitura no mapa, o dia previsto (com janela horária, se houver) ou o intervalo de dias, o peso, o tamanho, a hora de entrega e o país de destino. Não mostra a estação ou o My Post 24 onde a encomenda te espera nem o prazo de levantamento, e deixa de fora o teu nome, a morada e a assinatura. `Registered for collection` aparece como «Pronta para levantamento».
+O Peek lê o rastreio da Swiss Post em inglês, ou em alemão, francês ou italiano se usares o Peek numa dessas línguas. Mostra o estado, cada leitura no mapa, o dia previsto (com janela horária, se houver) ou o intervalo de dias, o peso, o tamanho, a hora de entrega e o país de destino. `Registered for collection` aparece como «Pronta para levantamento».
 
 Com a encomenda aberta ou no dia da entrega com as notificações ligadas, consulta até a cada 10 minutos, ou até a cada 2 a partir das 6h (hora suíça) quando a encomenda está em distribuição (só nesse dia e, se a Swiss Post der uma janela horária, a partir de meia hora antes de ela começar, mas nunca antes das 6h, enquanto for o próprio rastreio da Swiss Post a responder; só através de serviços de rastreio, de hora a hora, de 3 em 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora a hora. Pode avisar-te com «Todos os registos», «Passos importantes» ou «Só a entrega». Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Com um número `…CH` que vai para Portugal, pode passar a segui-la nos CTT quando estes mostrarem eventos mais recentes. Se o Peek não indicar a Swiss Post, escolhe-a em «Alterar transportadora». O Peek não paga a alfândega nem fala com a Swiss Post, os CTT ou a loja por ti.
 

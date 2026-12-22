@@ -3,7 +3,7 @@ title: Tracciamento Australia Post: codici, stati e locker
 description: Traccia un pacco Australia Post: dove trovare l'article ID, cosa significano gli stati in inglese, ritiro in ufficio postale o Parcel Locker, dogana e contatti.
 slug: tracciamento-australia-post
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Australia Post è il servizio postale nazionale dell'**Australia**. Puoi seguire una spedizione senza registrarti su [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), nell'app AusPost o incollando il codice nel riquadro qui sopra. Il numero viene fornito dal mittente: si trova nella conferma d'ordine del negozio, in un'e-mail di Australia Post o sulla ricevuta dell'ufficio postale australiano.
@@ -97,7 +97,7 @@ StarTrack, il ramo corrieri e merci di Australia Post, ha un numero dedicato (`1
 
 Se il gateway di Australia Post rifiuta la richiesta diretta di Peek, un browser sul server di Peek apre `auspost.com.au`; poiché i servizi di tracciamento esterni conservano pochissimi eventi di Australia Post, la cronologia può restare scarna se anche il browser viene respinto.
 
-Peek mostra lo stato, ogni scansione con la località sulla mappa, l'ora di consegna, il Paese di destinazione e il nome dell'ufficio postale o del *Parcel Locker* dove il pacco attende il ritiro, escludendo destinatario, via e foto di consegna (la consegna appare solo come «Consegnato»). Le scansioni interne di Australia Post portano il fuso australiano, convertite nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …» in fondo alla cronologia su `peektracker.com` e nelle app per iPhone e Android). Finché il pacco è in viaggio, Peek mostra la data o l'intervallo di consegna previsto da Australia Post finché non è passato — e, nel giorno di consegna, la fascia oraria finché non è trascorsa — nascondendo la stima dopo un tentativo di consegna fallito o un problema, e una volta che il pacco è consegnato, restituito o pronto per il ritiro. Quando Australia Post non fornisce una data (ad esempio per invii imbucati in cassetta stradale o indirizzati a mano), il suo strumento web può comunque stimarne una dal CAP. Peek non può reindirizzare un pacco né cambiare locker.
+Peek mostra lo stato, ogni scansione con la località sulla mappa, l'ora di consegna, il Paese di destinazione e il nome dell'ufficio postale o del *Parcel Locker* dove il pacco attende il ritiro. Le scansioni interne di Australia Post portano il fuso australiano, convertite nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …» in fondo alla cronologia su `peektracker.com` e nelle app per iPhone e Android). Finché il pacco è in viaggio, Peek mostra la data o l'intervallo di consegna previsto da Australia Post finché non è passato — e, nel giorno di consegna, la fascia oraria finché non è trascorsa — nascondendo la stima dopo un tentativo di consegna fallito o un problema, e una volta che il pacco è consegnato, restituito o pronto per il ritiro. Quando Australia Post non fornisce una data (ad esempio per invii imbucati in cassetta stradale o indirizzati a mano), il suo strumento web può comunque stimarne una dal CAP. Peek non può reindirizzare un pacco né cambiare locker.
 
 Finché il codice non è ancora noto, Peek mostra «In attesa di Australia Post»; se dopo due giorni né Australia Post né altre fonti rispondono, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire, e dopo quattro giorni senza nuove scansioni durante il trasporto Peek propone «Chiedi aiuto a Australia Post».
 

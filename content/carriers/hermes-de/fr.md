@@ -3,7 +3,7 @@ title: Suivi Hermes Allemagne : statuts expliqués, relais et suivi
 description: Suis un colis Hermes Germany (myHermes) en français : numéro de suivi, statuts anglais et allemands traduits, relais, douane, droits et suivi avec Peek.
 slug: suivi-hermes
 published: 2026-11-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Hermes Germany (aussi affiché sous *myHermes* ou *Hermes Borderguru*) est le transporteur colis allemand du groupe Otto (*Otto Group*). Pour suivre une commande expédiée depuis l'Allemagne, consulte le site allemand `myhermes.de` ou colle ton numéro dans le champ ci-dessus sur [Peek](/) afin d'afficher l'étape actuelle en français et les horaires dans ton fuseau horaire.
@@ -65,7 +65,7 @@ Les lignes `Für die Sendung wurde ein WunschPaketShop gebucht.` et `Ein WunschT
 
 ## Suivre un colis Hermes Germany avec Peek
 
-[Peek](/) interroge le suivi destinataire d'Hermes sans code postal et accepte les liens `myhermes.de`. Il place sur la carte le dépôt, la région, le pays ou la ville du *PaketShop* cités dans le scan, convertit les dates (« Heures dans ton fuseau horaire : … ») et ne lit que l'adresse d'un *PaketShop* actif ou utilisé, jamais ton domicile.
+[Peek](/) interroge le suivi destinataire d'Hermes sans code postal et accepte les liens `myhermes.de`. Il place sur la carte le dépôt, la région, le pays ou la ville du *PaketShop* cités dans le scan, convertit les dates (« Heures dans ton fuseau horaire : … ») et montre l'adresse d'un *PaketShop* actif ou utilisé.
 
 Lorsque le suivi est ouvert à l'écran, ou le jour de livraison avec notifications activées, Peek vérifie jusqu'à toutes les 10 minutes — et toutes les 2 minutes le jour du départ en tournée dès 6 h heure allemande (ou 30 minutes avant le créneau Hermes) — tant qu'Hermes répond directement (via services de suivi : toutes les heures, toutes les 3 heures après une journée sans scan, jusqu'à toutes les 15 minutes ce jour-là) ; autrement, le contrôle est horaire, y compris après deux jours sans scan (ou 12 heures sur « Étiquette créée » ou « Pris en charge »), et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Avec un partenaire local, Peek suit la cadence de ce dernier. Alertes au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement » ; les anciens numéros purgés renvoient 404.
 

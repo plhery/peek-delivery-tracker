@@ -3,7 +3,7 @@ title: Rastreamento Hermes Alemanha: estados explicados e entrega
 description: Segue uma encomenda Hermes Germany (myHermes) em português: formatos do número de seguimento, estados traduzidos, entrega em Portugal, alfândega e Peek.
 slug: rastreamento-hermes
 published: 2026-11-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A Hermes Germany (também apresentada como *myHermes* ou *Hermes Borderguru*) é a transportadora alemã de encomendas do grupo Otto (*Otto Group*). Para seguires uma compra expedida da Alemanha, podes consultar o site alemão `myhermes.de` ou colar o código na caixa acima no [Peek](/) para leres a etapa atual em português e as horas no teu fuso horário.
@@ -65,7 +65,7 @@ As linhas `Für die Sendung wurde ein WunschPaketShop gebucht.` e `Ein WunschTag
 
 ## Seguir uma encomenda Hermes Germany com o Peek
 
-O [Peek](/) consulta o serviço de destinatários da Hermes sem código postal e aceita hiperligações `myhermes.de`. Extrai do texto o centro alemão, região, país ou localidade do *PaketShop* para o mapa, converte cada hora ("Horas no teu fuso horário: …") e lê apenas a morada do *PaketShop* ativo ou utilizado, nunca a morada privada.
+O [Peek](/) consulta o serviço de destinatários da Hermes sem código postal e aceita hiperligações `myhermes.de`. Extrai do texto o centro alemão, região, país ou localidade do *PaketShop* para o mapa, converte cada hora ("Horas no teu fuso horário: …") e mostra a morada do *PaketShop* ativo ou utilizado.
 
 Com a encomenda aberta no ecrã, ou no dia da entrega com notificações ativas, o Peek verifica até a cada 10 minutos — e a cada 2 minutos no dia de saída para distribuição desde as 6h00 alemãs (ou meia hora antes da janela Hermes) — enquanto a Hermes responder diretamente (por serviços de seguimento: de hora a hora, a cada 3 horas após um dia sem leituras e até a cada 15 minutos nesse dia); caso contrário, verifica de hora a hora, mesmo após dois dias sem leituras (ou 12 horas em "Etiqueta criada" ou "Aceite pela transportadora"), e de 6 em 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Com parceiro local em Portugal, segue o ritmo desse operador. Alertas: "Todos os registos", "Passos importantes" ou "Só a entrega"; números antigos apagados devolvem 404.
 

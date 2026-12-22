@@ -3,7 +3,7 @@ title: DHL Paket tracking: numbers, statuses and pickup help
 description: Track a DHL Paket parcel in Germany: the tracking number shapes, what DHL's statuses mean, missed deliveries, Packstation pickup, claims and contacts.
 slug: dhl-paket-tracking
 published: 2026-10-13
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 DHL Paket is the German parcel service of DHL Group, sold under the Deutsche Post and DHL brands. Track a parcel with its tracking number on dhl.de (in English or German), in the Post & DHL app or by pasting it in the box above. The number comes from the sender: shops usually put it in the shipping confirmation.
@@ -82,7 +82,7 @@ For a 12-digit Identcode passing the check digit, Peek asks DHL alongside other 
 
 Peek reads dhl.de's tracking in English (in German if your Peek is set to German), falling back to a browser on its server when DHL refuses. When several shipments share a 12-digit number, DHL asks for the delivery postcode: the parcel then asks you for it with "Add postcode", and tracking services fill in until you add it. While DHL waits for the postcode, or turns down the one you gave, and nothing has answered for a day, Peek checks once a day; adding or changing the postcode checks the parcel at once. Tracking services also fill in when DHL says the number belongs to another DHL service.
 
-It shows the status, each scan with its place at DHL's exact time, the route through those places on a map, the expected delivery day (with DHL's time window when it gives one) and the destination country, with DHL's wordings as written. It drops your name, address and signature; a branch or Packstation that DHL names in a scan stays as DHL writes it. When a scan abroad links a local post's tracking (Swiss Post, for example), Peek can follow the parcel there.
+It shows the status, each scan with its place at DHL's exact time, the route through those places on a map, the expected delivery day (with DHL's time window when it gives one) and the destination country, with DHL's wordings as written. It drops your address and signature; a branch or Packstation that DHL names in a scan stays as DHL writes it. When a scan abroad links a local post's tracking (Swiss Post, for example), Peek can follow the parcel there.
 
 While DHL's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DHL scans the parcel out for delivery, from 6 a.m. local time (or, when DHL gives a delivery window, from half an hour before it opens), those 10-minute checks step up to every 2 minutes (every 5 minutes when Peek has to open dhl.de in a browser); where no delivery window is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
 

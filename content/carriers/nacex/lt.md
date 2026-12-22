@@ -3,7 +3,7 @@ title: NACEX sekimas: numeris, būsenos ir kontaktai
 description: Sekite NACEX siuntą Ispanijoje, Portugalijoje ar Andoroje: biuro/važtaraščio formatas, ispanų būsenos, NACEX.shop punktai, terminai ir 900 100 000.
 slug: nacex-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Sekite NACEX siuntą Ispanijoje, Portugalijoje, Andoroje ir Nyderlanduose įvedę jos siuntos numerį (4 skaitmenų franšizės biuras, pasvirasis brūkšnys ir 8 skaitmenų važtaraštis) svetainėje [nacex.es](https://www.nacex.es/) arba laukelyje viršuje. 1995 m. įkurta ir Logista grupei priklausanti NACEX valdo daugiau nei 4 000 NACEX.shop punktų ir paštomatų bei negali ieškoti pagal užsakymo numerį ar pašto kodą; dėl klientų aptarnavimo Ispanijoje skambinkite 900 100 000 arba rašykite atencion.cliente@nacex.com.
@@ -90,7 +90,7 @@ NACEX kontaktų puslapiuose WhatsApp numeris nenurodytas.
 
 [Peek](/) atpažįsta NACEX numerį pagal jo formą: tiksliai keturi skaitmenys, pasvirasis brūkšnys ir aštuoni skaitmenys. Taip pat veikia nacex.es sekimo nuoroda (su `intcli=`) arba visas siuntimo el. laiškas.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 UTC tą dieną, kai NACEX nuskenuoja siuntą pristatymui, kol atsako paties NACEX sekimo sistema (tik per sekimo tarnybas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu — kas valandą. Jis gali pranešti Jums apie kiekvieną skenavimą, svarbius etapus arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis rodo būseną, istoriją ir žemėlapyje vietą, kur siunta buvo nuskenuota. NACEX sekimas nurodo laiką tik pristatymui; kitiems etapams matote tik dieną. Jis praleidžia gavėjo duomenis, pristatymo įrodymą, pristatymo komentarus, kontaktinius duomenis ir parduotuvės referenciją, bei negali paspartinti siuntos ar susisiekti su NACEX už Jus.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 UTC tą dieną, kai NACEX nuskenuoja siuntą pristatymui, kol atsako paties NACEX sekimo sistema (tik per sekimo tarnybas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu — kas valandą. Jis gali pranešti Jums apie kiekvieną skenavimą, svarbius etapus arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis rodo būseną, istoriją ir žemėlapyje vietą, kur siunta buvo nuskenuota. NACEX sekimas nurodo laiką tik pristatymui; kitiems etapams matote tik dieną. Jis negali paspartinti siuntos ar susisiekti su NACEX už Jus.
 
 ## Klausimai apie NACEX sekimą
 

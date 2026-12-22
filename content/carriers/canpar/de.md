@@ -3,7 +3,7 @@ title: Canpar Sendungsverfolgung: Nummern, Status und SMARTSpot
 description: Verfolge ein Canpar Express-Paket in Kanada: Barcode-Format, englische Status, SMARTSpot-Abholung, verpasste Zustellungen und Kontakt.
 slug: canpar-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Canpar Express ist ein kanadischer Paketdienst von TFI International mit landesweiter Zustellung in Kanada. Verfolge dein Paket mit seiner Barcode-Nummer auf [canpar.com](https://www.canpar.com/en/tracking/track.htm) oder füge die Nummer oben ins Feld ein. Der Shop nennt sie dir in der Versandmail oder auf deiner Bestellseite, und sie steht auf dem Paket­etikett.
@@ -86,7 +86,7 @@ Halte die Barcode- oder W-Nummer bereit.
 
 [Peek](/) erkennt Canpar sofort, sobald du eine vollständige 22-stellige Nummer oder einen canpar.com-Link damit einfügst. Für einen kürzeren Barcode, eine Zustellkarte (W-Nummer) oder ein Abhol- bzw. Retouren-Tag wähle Canpar über „Ändern“: Peek verfolgt auch diese und fragt nach der Zielpostleitzahl, wenn Canpar sie für einen kürzeren Barcode braucht („Canpar findet manche kürzeren Sendungsnummern nur mit der Postleitzahl der Lieferadresse.“). Eine Absenderreferenz verfolgt Peek nicht – prüfe sie direkt auf canpar.com.
 
-Peek zeigt den Canpar-Status in den englischen Worten von Canpar sowie den voraussichtlichen Liefertag. Ein SMARTSpot-Paket erscheint als abholbereit, ohne Namen oder Adresse des Shops. Zustellnachweis, Empfänger, Adressen und Referenzen lässt Peek weg. Eine Übergabe an einen lokalen Zustellpartner erscheint als unterwegs; der Partner wird nicht weiterverfolgt.
+Peek zeigt den Canpar-Status in den englischen Worten von Canpar sowie den voraussichtlichen Liefertag. Ein SMARTSpot-Paket erscheint als abholbereit. Eine Übergabe an einen lokalen Zustellpartner erscheint als unterwegs; der Partner wird nicht weiterverfolgt.
 
 Die Scan-Zeiten von Canpar tragen keine Zeitzone: Peek liest sie jeweils auf der Uhrzeit des Scan-Ortes, zeigt den Verlauf auf einer Karte und prüft – solange du das Paket in Peek geöffnet hast oder am Liefertag bei aktivierten Mitteilungen – bis zu alle 10 Minuten sowie ab 6 Uhr Ortszeit an dem Tag, an dem Canpar `Out for Delivery-Almost There!` scannt, alle 2 Minuten, solange Canpars eigenes Tracking antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ angezeigt wird) fragt Peek stündlich nach, und nach sieben Tagen im Status „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt ein Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit…“ mit Datum), „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und „Hol dir Hilfe bei Canpar“. Du kannst dich über „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen lassen.
 

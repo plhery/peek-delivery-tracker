@@ -3,7 +3,7 @@ title: Canpar 加拿大快递追踪：22 位单号、SMARTSpot 自提与客服
 description: 追踪加拿大 Canpar Express 包裹：22 位条码单号查找、英文状态含义、SMARTSpot 自提点、派送未成功及 1-800-387-9335。
 slug: canpar-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 Canpar Express 是隶属于 TFI International 的加拿大本土包裹快递公司，派送网络覆盖加拿大全国。你可在 [canpar.com](https://www.canpar.com/en/tracking/track.htm) 使用条码单号查询包裹，或将单号粘贴到上方输入框中。该单号位于商家的发货通知邮件、订单页面以及包裹面单上。
@@ -86,7 +86,7 @@ Canpar 自己规定的期限如下：
 
 只要粘贴完整的 22 位单号或包含单号的 canpar.com 链接，[Peek](/) 会立刻识别 Canpar。对于较短的条码单号、投递通知单号（`W` 开头）以及揽收/退件标签，请点击“更换”选择 Canpar：Peek 同样可以追踪，并在 Canpar 查询短条码需要收件邮编时提示你填写。Peek 不追踪发件人参考号，请在 Canpar 自己的追踪页查询。
 
-Peek 会保留 Canpar 英文原文状态并显示预计送达日期。存放在 SMARTSpot 的包裹会显示为“待取件”，但不展示具体门店名称或地址；同时会隐藏签收证明、收件人、详细地址及参考编号。移交本地合作伙伴的扫描会显示为“运输中”，且 Peek 不会跟踪该合作伙伴。
+Peek 会保留 Canpar 英文原文状态并显示预计送达日期。存放在 SMARTSpot 的包裹会显示为“待取件”。移交本地合作伙伴的扫描会显示为“运输中”，且 Peek 不会跟踪该合作伙伴。
 
 Canpar 扫描时间不带时区：Peek 会按扫描所在地的当地时钟解析并列出 Canpar 自身历史记录，并在地图上展示轨迹。
 

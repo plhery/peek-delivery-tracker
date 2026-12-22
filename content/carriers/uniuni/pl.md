@@ -3,7 +3,7 @@ title: Śledzenie UniUni: numery, statusy, zdjęcia i kontakt
 description: Jak śledzić paczkę UniUni w Kanadzie lub USA: formaty numerów, znaczenie statusów po angielsku, zdjęcia doręczenia, ponowne próby i kontakt.
 slug: uniuni-tracking
 published: 2026-11-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 UniUni (Uni Express Inc. z siedzibą w Richmond w Kolumbii Brytyjskiej) to północnoamerykański przewoźnik ostatniej mili doręczający pod drzwi w Kanadzie i Stanach Zjednoczonych zamówienia internetowe m.in. z platform Shein, Temu czy TikTok. Przesyłkę sprawdzisz na [uniuni.com/tracking](https://www.uniuni.com/tracking/) albo wkleisz jej numer w pole powyżej. Numer nadania pochodzi od sklepu lub platformy sprzedażowej, która przekazuje już oklejoną paczkę do sieci UniUni na końcowy odcinek trasy.
@@ -75,7 +75,7 @@ UniUni deklaruje doręczenia od następnego dnia do 7 dni i obejmuje zasięgiem 
 
 [Peek](/) od razu rozpoznaje jako UniUni numery zaczynające się od `UUS`, `UUSC`, `4C…US`, `U9999…`, `UR…` oraz wzorzec `…CAA0U…`. Przy pozostałych numerach `U` z 15 cyframi, innych wariantach `CAA0` lub `USA0` i formacie `JY` odpytuje UniUni i wyświetla „UniUni ma tę przesyłkę.”, gdy serwis potwierdzi numer. Działają też linki z `uniuni.com` zawierające `no=`; przy przesyłkach wielopaczkowych dodaj osobny numer każdej paczki.
 
-Peek pokazuje status, historię z miastem i prowincją lub stanem USA, przewidywany dzień lub przedział godzinowy oraz czas doręczenia w Twojej strefie („Godziny w twojej strefie czasowej: …”), pomijając adresy, dane kierowcy, dopiski w nawiasach i zdjęcia doręczenia (dostępne na `uniuni.com`). Przesyłki [SpeedPAK](carrier:speedpak) lub DHL eCommerce wskazujące UniUni na ostatniej mili przechodzą w Peek na śledzenie w UniUni; gdy to UniUni przekazuje paczkę podwykonawcy, jego skany widoczne są wewnątrz historii UniUni.
+Peek pokazuje status, historię z miastem i prowincją lub stanem USA, przewidywany dzień lub przedział godzinowy oraz czas doręczenia w Twojej strefie („Godziny w twojej strefie czasowej: …”), pomijając dane kierowcy, dopiski w nawiasach i zdjęcia doręczenia (dostępne na `uniuni.com`). Przesyłki [SpeedPAK](carrier:speedpak) lub DHL eCommerce wskazujące UniUni na ostatniej mili przechodzą w Peek na śledzenie w UniUni; gdy to UniUni przekazuje paczkę podwykonawcy, jego skany widoczne są wewnątrz historii UniUni.
 
 Gdy masz otwartą kartę paczki lub w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza bezpośredni serwis nawet co 10 minut, a po zeskanowaniu paczki przez UniUni jako „W doręczeniu” tego dnia – nawet co 2 minuty (od godz. 6:00 czasu lokalnego albo od 30 minut przed otwarciem zapowiedzianego okna czasowego); w pozostałym czasie oraz po dwóch dniach bez nowości (12 godzinach przy „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy „Zarejestrowana” — co 6 godzin. Przez serwisy śledzenia w tym dniu statusu „W doręczeniu” na tych samych warunkach odpytuje nawet co 15 minut, poza tym co godzinę albo co 3 godziny po dobie bez zmian. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 

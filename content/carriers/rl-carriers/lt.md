@@ -3,7 +3,7 @@ title: R+L Carriers sekimas: PRO numeriai, būsenos ir pretenzijos
 description: Sekite R+L Carriers krovinių siuntą pagal PRO numerį: formatas ir kontrolinis skaitmuo, Shipment Delayed ir Not Found, 800-543-5589 ir pretenzijos.
 slug: rl-carriers-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Sekite JAV krovinių siuntą per R+L Carriers (R&L Carriers) pagal jos PRO numerį: devyni skaitmenys arba dvi raidės ir septyni skaitmenys, kurie baigiasi kontroliniu skaitmeniu (kartais rašoma su brūkšneliu arba priekyje esančia `I`). Įklijuokite PRO aukščiau esančiame laukelyje arba įveskite iki 25 PRO numerių ar paėmimo užklausos ID siuntų sekimo puslapyje adresu rlcarriers.com. Jei jūsų krovinys vėluoja, dingo ar buvo apgadintas, pradėkite nuo parduotuvės arba siuntėjo, kuris užsakė pervežimą, arba paskambinkite R+L Carriers telefonu 800-543-5589.
@@ -83,7 +83,7 @@ Devynių skaitmenų PRO forma nepasako Peek, kad jis priklauso R+L: devyni skait
 
 Su `I` priekyje numeris tinka R+L Carriers ir Australia Post: Peek klausia R+L, o ne Australia Post, ir priskiria siuntą R+L, kai R+L žino PRO. Veikia ir nuoroda į R+L siuntų sekimo puslapį su PRO (`pro=`): Peek iš karto įvardija R+L („Detected carrier“).
 
-Peek klausia R+L sekimo sistemos vien pagal PRO: nereikia paskyros ar pašto kodo. Jis rodo būseną, kiekvieną eilutę (su terminalo miestu ir valstija, kai eilutė juos nurodo), numatomą pristatymo dieną ir svorį jūsų matavimo vienetais (R+L pateikia svarais). Jis rodo jums gavėjo vardą ir, kol siunta pakeliui, gavėjo miestą žemėlapyje (bendrinamoje nuorodoje abu praleidžiami). Jis praleidžia vienetų skaičių, nuorodas, siuntėją, likusią gavėjo adreso dalį, važtaraščio numerį ir dokumentus. R+L sekimo sistema Peek nesuteikia pristatymo įrodymo. „Open the R+L Carriers website“, esantis siuntos puslapyje, atidaro PRO R+L sekimo sistemoje.
+Peek klausia R+L sekimo sistemos vien pagal PRO: nereikia paskyros ar pašto kodo. Jis rodo būseną, kiekvieną eilutę (su terminalo miestu ir valstija, kai eilutė juos nurodo), numatomą pristatymo dieną ir svorį jūsų matavimo vienetais (R+L pateikia svarais). Jis rodo jums gavėjo vardą ir, kol siunta pakeliui, gavėjo miestą žemėlapyje (bendrinamoje nuorodoje abu praleidžiami). Jis praleidžia vienetų skaičių, nuorodas, siuntėją, važtaraščio numerį ir dokumentus. R+L sekimo sistema Peek nesuteikia pristatymo įrodymo. „Open the R+L Carriers website“, esantis siuntos puslapyje, atidaro PRO R+L sekimo sistemoje.
 
 Kai R+L sekimo sistema nepasiekiama arba negali nuskaityti siuntos, Peek klausia [sekimo tarnybų](guide:universal-tracker) ir rodo jų istoriją jų pačių žodžiais.
 

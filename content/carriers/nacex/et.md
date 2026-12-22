@@ -3,7 +3,7 @@ title: NACEX jälgimine: number, staatused ja kontakt
 description: Jälgi NACEX-i pakki Hispaanias, Portugalis või Andorras: esinduse/saatelehe formaat, hispaaniakeelsed staatused, NACEX.shop punktid, ajad ja 900 100 000.
 slug: nacex-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Jälgi NACEX-i pakki Hispaanias, Portugalis, Andorras ja Hollandis, sisestades selle saadetise numbri (4-kohaline frantsiisiesindus, kaldkriips ja 8-kohaline saateleht) lehel [nacex.es](https://www.nacex.es/) või ülalolevas kastis. 1995. aastal asutatud ja Logista gruppi kuuluv NACEX haldab üle 4000 NACEX.shop punkti ja pakiautomaadi ega saa otsida tellimuse numbri või sihtnumbri järgi; Hispaania klienditoe saamiseks helista numbril 900 100 000 või kirjuta aadressil atencion.cliente@nacex.com.
@@ -90,7 +90,7 @@ NACEX-i kontaktilehtedel ei ole märgitud WhatsAppi numbrit.
 
 [Peek](/) tunneb NACEX-i numbri ära selle kuju järgi: täpselt neli numbrit, kaldkriips ja kaheksa numbrit. Toimib ka nacex.es jälgimislink (koos `intcli=`) või kogu saatmise e-kiri.
 
-Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6:00 UTC päeval, mil NACEX skaneerib paki kohaletoimetamisele, seni kuni NACEX-i enda jälgimine vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. See saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kaht uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis, ja iga 6 tunni järel pärast seitset uudisteta päeva staatuses „Label created“. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See näitab staatust ja ajalugu ning kaardil kohta, kus pakki skaneeriti. NACEX-i jälgimine annab kellaaja ainult kohaletoimetamise kohta; teiste sammude juures näed ainult kuupäeva. See jätab välja saaja andmed, tarnetõendi, tarnekommentaarid, kontaktandmed ja poe viite ning ei saa pakki kiirendada ega sinu eest NACEX-iga ühendust võtta.
+Kuni hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või iga 2 minuti järel alates kella 6:00 UTC päeval, mil NACEX skaneerib paki kohaletoimetamisele, seni kuni NACEX-i enda jälgimine vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. See saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kaht uudisteta päeva (12 tundi, kuni pakk näitab veel „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis, ja iga 6 tunni järel pärast seitset uudisteta päeva staatuses „Label created“. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See näitab staatust ja ajalugu ning kaardil kohta, kus pakki skaneeriti. NACEX-i jälgimine annab kellaaja ainult kohaletoimetamise kohta; teiste sammude juures näed ainult kuupäeva. See ei saa pakki kiirendada ega sinu eest NACEX-iga ühendust võtta.
 
 ## Küsimused NACEX-i jälgimise kohta
 

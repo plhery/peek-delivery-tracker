@@ -3,7 +3,7 @@ title: TIPSA tracking: numbers, statuses and missed deliveries
 description: Track a TIPSA parcel in Spain or Portugal: 22-digit number vs 10-digit waybill, Spanish statuses like Ausente, 15-day agency hold, SEUR Pickup and phone 900.
 slug: tipsa-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 TIPSA is a Spanish express parcel carrier in the Geopost group, with over 300 agencies across Spain, Portugal and Andorra. Track a parcel using its full 22-digit shipment number on TIPSA's [Delivery locator](https://www.tip-sa.com/en/delivery-locator) (with your destination postcode) or paste it in the box above. If you lack the number or need to rearrange delivery after an `Ausente`, contact the shop or your local TIPSA agency through TIPSA's [agency finder](https://www.tip-sa.com/es/agencias-de-transporte).
@@ -97,7 +97,7 @@ After 24 hours at "Label created" with nothing past it, Peek says "The sender ha
 
 Peek shows the status, the history with each scan's town on a map, the sender's name unless TIPSA masks it, and the weight. Some scans stay in Spanish, in TIPSA's own words. Peek sums each one up: `PENDIENTE DE ENTREGAR A TIPSA` shows as "Label created"; `REPARTO` as "Out for delivery"; `Ausente`, `Cerrado` and `Faltan Datos / Datos incorrectos` as "Delivery attempted"; `DISPONIBLE` and `Pendiente de recoger en Tipsa` as "Ready for pickup"; `Devolver a Origen` as "Needs attention"; `ENTREGADO` as "Delivered"; and the other scans as "In transit".
 
-Peek reads every scan time as Madrid time, Portuguese agencies included, and shows it in your device's time zone; the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date, recipient, address, postcodes, reference, parcel count, volume or proof of delivery, and doesn't follow the parcel to another carrier.
+Peek reads every scan time as Madrid time, Portuguese agencies included, and shows it in your device's time zone; the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date or proof of delivery, and doesn't follow the parcel to another carrier.
 
 While TIPSA's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day TIPSA scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
 

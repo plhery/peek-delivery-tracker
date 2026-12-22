@@ -3,7 +3,7 @@ title: DHL Paket seguimiento: estados y envíos a España
 description: Seguimiento DHL Paket desde Alemania a España: números JJD y 00340434, estados en alemán/inglés, entrega con Correos o CTT Express, plazos y +49 228 4333112.
 slug: dhl-paket-seguimiento
 published: 2026-10-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 DHL Paket es el servicio de paquetería de Deutsche Post y DHL en Alemania. Esta guía sirve tanto si recibes un paquete en Alemania (Filiale o Packstation) como si esperas en España un envío **DHL Paket International** (orientativamente 3–4 días laborables a la península, entregado por Correos, DHL eCommerce Iberia o CTT Express). Pega tu *Sendungsnummer* (10 a 39 caracteres) arriba o consúltalo en dhl.de o en la app Post & DHL.
@@ -92,7 +92,7 @@ DHL avisa de SMS falsos con enlaces acortados o prefijos de país raros, y de ta
 
 Peek lee el seguimiento de dhl.de en inglés (en alemán solo si usas Peek en alemán), y si DHL rechaza la consulta recurre a un navegador en su servidor. Algunos escaneos se quedan en inglés. Cuando varios envíos comparten un número de 12 cifras, DHL pide el código postal de entrega: el paquete te lo pide entonces con «Añadir código postal», y hasta que lo añadas completan los servicios de seguimiento universales. Mientras DHL espere el código postal, o rechace el que diste, y en un día no haya respondido ni DHL ni ningún servicio de seguimiento, Peek consulta una vez al día; si añades o cambias el código postal, consulta en el acto. Los servicios de seguimiento también completan si DHL dice que el número es de otro servicio de DHL. Peek consulta hasta una vez cada 10 minutos, hasta una vez cada 2 cuando el paquete está en reparto (cada 5 si tiene que abrir dhl.de en un navegador), y te avisa con «Cada escaneo», «Pasos importantes» o «Solo la entrega». Estas consultas más seguidas solo se hacen el día del reparto, desde las 6:00, hora local (si DHL da una franja horaria, desde media hora antes de que empiece), y mientras responda el propio seguimiento de DHL; solo a través de servicios de seguimiento, Peek consulta cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 
-Muestra el estado, cada evento con su lugar en el mapa, el día previsto de entrega (con la franja horaria de DHL cuando la da) y el país de destino. No guarda tu nombre, tu dirección ni la firma. Si un evento en España enlaza el seguimiento de Correos o de DHL eCommerce Iberia, Peek puede seguir el paquete allí. Peek no puede desviar un paquete, pedir un Liefertag ni reclamar por ti.
+Muestra el estado, cada evento con su lugar en el mapa, el día previsto de entrega (con la franja horaria de DHL cuando la da) y el país de destino. No guarda tu dirección ni la firma. Si un evento en España enlaza el seguimiento de Correos o de DHL eCommerce Iberia, Peek puede seguir el paquete allí. Peek no puede desviar un paquete, pedir un Liefertag ni reclamar por ti.
 
 ## Preguntas sobre el seguimiento de DHL Paket
 

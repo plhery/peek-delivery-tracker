@@ -3,7 +3,7 @@ title: bpost tracking: statuses, Pick-up points and contact
 description: Track a bpost parcel with Track & Trace: barcode formats, status meanings, 14-day Pick-up point and 5-day Bbox locker limits, weekend delivery and phone.
 slug: bpost-tracking
 published: 2026-10-11
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 bpost is Belgium's postal company, the bnode group brand delivering last-mile parcels in Belgium and the Netherlands. Track a bpost parcel on [bpost's Track & Trace](https://track.bpost.cloud/) or in the My bpost app using its barcode, or paste the number in the box above. You'll find the barcode in the shop's shipping email, bpost's email or text, the shipping label or the missed-delivery notice in your letterbox.
@@ -94,7 +94,7 @@ While bpost's own tracker answers, Peek checks up to every 10 minutes while you 
 
 When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to bpost yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from bpost" link to bpost's stuck-parcel FAQ, in Dutch. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Peek shows no expected delivery day, and drops the sender, recipient, the recipient's address, contact details, delivery preferences and proof of delivery.
+Peek shows no expected delivery day.
 
 ## Questions about bpost tracking
 

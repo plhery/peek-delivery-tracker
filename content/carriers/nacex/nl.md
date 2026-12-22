@@ -3,7 +3,7 @@ title: NACEX tracking: nummer, statussen en klantenservice
 description: Volg een NACEX-pakket in Spanje, Portugal of Andorra: formaat met vestiging en pakbon, Spaanse statussen, NACEX.shop-punten, bezorgtijden en 900 100 000.
 slug: nacex-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Volg een NACEX-pakket in Spanje, Portugal, Andorra en Nederland door het zendingsnummer (4-cijferig franchisekantoor, een schuine streep en 8-cijferige pakbon) in te voeren op [nacex.es](https://www.nacex.es/) of in het vak hierboven. NACEX, opgericht in 1995 en onderdeel van de Logista-groep, beheert meer dan 4.000 NACEX.shop-punten en pakketkluizen en kan niet zoeken op bestelnummer of postcode; bel voor klantenservice in Spanje 900 100 000 of mail atencion.cliente@nacex.com.
@@ -90,7 +90,7 @@ De contactpagina's van NACEX vermelden geen WhatsApp-nummer.
 
 [Peek](/) herkent een NACEX-nummer aan zijn vorm: precies vier cijfers, een schuine streep en acht cijfers. Een nacex.es-trackinglink (met `intcli=`) of de volledige verzendmail werkt ook.
 
-Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of elke 2 minuten vanaf 6:00 UTC op de dag waarop NACEX het pakket scant als onderweg voor bezorging, zolang de eigen tracker van NACEX antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag); anders elk uur. Het kan je een melding sturen voor elke scan, belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Het toont de status en de geschiedenis, en op een kaart waar het pakket is gescand. De tracking van NACEX geeft alleen een tijdstip voor de bezorging; bij de andere stappen zie je alleen de dag. Het laat de gegevens van de ontvanger, het afleverbewijs, bezorgopmerkingen, contactgegevens en de referentie van de winkel weg, en kan een pakket niet versnellen of namens jou contact opnemen met NACEX.
+Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of elke 2 minuten vanaf 6:00 UTC op de dag waarop NACEX het pakket scant als onderweg voor bezorging, zolang de eigen tracker van NACEX antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag); anders elk uur. Het kan je een melding sturen voor elke scan, belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Het toont de status en de geschiedenis, en op een kaart waar het pakket is gescand. De tracking van NACEX geeft alleen een tijdstip voor de bezorging; bij de andere stappen zie je alleen de dag. Het kan een pakket niet versnellen of namens jou contact opnemen met NACEX.
 
 ## Vragen over NACEX-tracking
 

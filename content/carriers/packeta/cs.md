@@ -3,7 +3,7 @@ title: Sledování zásilky Zásilkovny: číslo Z, stavy a Z-BOX
 description: Jak sledovat zásilku Zásilkovny (Packeta): kde najdete číslo začínající Z, co znamenají stavy, jak dlouho zásilka čeká na výdejním místě a v Z-BOXu a kam volat.
 slug: packeta-sledovani-zasilky
 published: 2026-10-25
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Zásilkovna je česká firma, která vozí zásilky z e-shopů na svá výdejní místa, do Z-BOXů a až domů. Patří do mezinárodní skupiny Packeta, a proto její sledování běží na adrese tracking.packeta.com. Zásilku sledujete ve [Sledování zásilky](https://tracking.packeta.com/cs/), v aplikaci Zásilkovna, nebo tak, že číslo vložíte do pole nahoře. Trasovací číslo vám Zásilkovna pošle e-mailem, jakmile jí e-shop zásilku předá. Najdete ho i v SMS a v aplikaci.
@@ -95,7 +95,7 @@ Kontakty, jak je Zásilkovna uvádí na svém webu:
 
 [Peek](/) pozná číslo Zásilkovny, tedy `Z` a 10 číslic, hned podle tvaru, i s mezerami. Deset číslic bez `Z` může patřit několika dopravcům. I tak je vložte (Peek sleduje přes 5 500 dopravců): Peek se zeptá několika z nich, a pokud číslo nezačíná nulou a je napsané vcelku nebo s mezerami jako 3-4-3, i Packety. Když Packeta zásilku zná, uvidíte „Packeta has this parcel.“, jinak „Not found at … yet. Peek will keep checking after you add it.“ a Packetu vyberete přes „Change“. Jistější je `Z` připsat. Funguje i odkaz z tracking.packeta.com nebo z packeta.com s `id=`, odkaz ze zasilkovna.cz jen s číslem se `Z`. PSČ netřeba.
 
-Peek ukáže souhrnný stav a 20 nejnovějších kroků v angličtině, jak je Packeta píše, dále e-shop, který zásilku poslal, čas doručení a adresu výdejního místa nebo Z-BOXu, kam zásilka míří (u doručení domů a u vratky ne). Depo nebo výdejní místo z kroku uvede jako místo, a když je v názvu město, ukáže ho na mapě. Časy Peek čte podle pražského času a ukazuje je v časovém pásmu vašeho zařízení. Vaše jméno, adresu ani podpis si neukládá. Odhad doručení Zásilkovna nedává, takže ho Peek nemá.
+Peek ukáže souhrnný stav a 20 nejnovějších kroků v angličtině, jak je Packeta píše, dále e-shop, který zásilku poslal, čas doručení a adresu výdejního místa nebo Z-BOXu, kam zásilka míří (u doručení domů a u vratky ne). Depo nebo výdejní místo z kroku uvede jako místo, a když je v názvu město, ukáže ho na mapě. Časy Peek čte podle pražského času a ukazuje je v časovém pásmu vašeho zařízení. Odhad doručení Zásilkovna nedává, takže ho Peek nemá.
 
 Když Zásilkovna předá zásilku dopravci, kterého Peek zná, a odkáže na něj, Peek ukáže, kdo ji doručuje. Jakmile má ten dopravce čerstvé kroky, sleduje ji Peek dál u něj. Dokud máte zásilku otevřenou nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje Zásilkovnu nejvýš každých 10 minut a od 6:00 pražského času v den doručení až každé 2 minuty, dokud odpovídá vlastní sledování Zásilkovny (pouze přes sledovací služby každou hodinu, po dni klidu každé 3 hodiny a v ten den až každých 15 minut); jinak každou hodinu. Když doručení převezme jiný dopravce, Peek sleduje tempo dopravce, který zásilku doručuje. Při změně vám může poslat upozornění. Když dva dny nepřibude nic nového (nebo 12 hodin, dokud je zásilka jen zaregistrovaná či převzatá dopravcem), Peek ji kontroluje už jen jednou za hodinu, a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Zásilkovnu za vás ale nekontaktuje a nic za vás nereklamuje.
 

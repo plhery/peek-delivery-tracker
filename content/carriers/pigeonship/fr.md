@@ -3,7 +3,7 @@ title: Suivi PigeonShip : numéros 18 caractères, statuts et aide
 description: Suis tes livraisons PigeonShip le jour même et dernier kilomètre aux États-Unis et au Canada : codes à 18 caractères, statuts en direct et contacts.
 slug: suivi-pigeonship
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 PigeonShip est un transporteur de livraison du dernier kilomètre actif aux États-Unis et au Canada, avec des bureaux à Provo (Utah) et à Oakville (Ontario). Les détaillants, boutiques e-commerce et commerces locaux font appel à PigeonShip pour des livraisons le jour même, le lendemain et régionales via des offres telles que **Pigeon Flex** (livraison nationale en 2 à 5 jours), **Pigeon Express** (livraison nationale en 2 jours), **Pigeon Connect** (livraison le jour même à la demande) et **Pigeon Flash** (livraison le jour même planifiée).
@@ -45,7 +45,7 @@ Si ta commande reste sur `Assigned` après l’heure de livraison prévue ou si 
 
 Colle ton numéro PigeonShip ou le lien complet `admin.pigeonship.com/shipping/tracking/package/...` dans Peek. Si Peek ne présélectionne pas PigeonShip pour un format inhabituel, choisis **Changer** à l’ajout du colis ou **Changer de transporteur** sur la fiche du colis.
 
-Peek récupère directement la page de suivi rendue côté serveur par PigeonShip via l’[adaptateur PigeonShip open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). Il lit le code et le libellé de statut de la commande, l’état livré et l’heure limite (`dueDate`) lorsqu’elle est présente, que Peek affiche comme livraison prévue. Peek omet le nom du destinataire, les coordonnées GPS du chauffeur, la barre de progression et les photos de livraison — ouvre le lien propre à PigeonShip pour voir la photo de dépôt.
+Peek récupère directement la page de suivi rendue côté serveur par PigeonShip via l’[adaptateur PigeonShip open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). Il lit le code et le libellé de statut de la commande, l’état livré et l’heure limite (`dueDate`) lorsqu’elle est présente, que Peek affiche comme livraison prévue. Ouvre le lien propre à PigeonShip pour voir la photo de dépôt.
 
 Comme PigeonShip n’affiche que l’état courant, Peek ajoute une ligne datée au moment où il observe chaque changement d’étape : une commande active `Assigned` apparaît en **En transit** avec son heure prévue de livraison, et une livraison achevée en **Livré**.
 

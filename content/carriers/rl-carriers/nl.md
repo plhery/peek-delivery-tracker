@@ -3,7 +3,7 @@ title: R+L Carriers volgen: PRO-nummers, statussen en claims
 description: Volg een vrachtzending van R+L Carriers met PRO-nummer: formaat en controlecijfer, Shipment Delayed en Not Found, contact 800-543-5589 en claims.
 slug: rl-carriers-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Volg een Amerikaanse vrachtzending van R+L Carriers (R&L Carriers) met zijn PRO-nummer: negen cijfers, of twee letters en zeven cijfers, eindigend op een controlecijfer (soms geschreven met een streepje of een voorafgaande `I`). Plak het PRO-nummer in het vak hierboven, of voer tot 25 PRO-nummers of afhaalverzoek-ID's in op de shipment tracing-pagina op rlcarriers.com. Als je vracht vertraagd, vermist of beschadigd is, begin dan bij de winkel of verzender die het heeft geboekt, of bel R+L Carriers op 800-543-5589.
@@ -83,7 +83,7 @@ De vorm van een negencijferig PRO zegt Peek niet dat het van R+L is: negen cijfe
 
 Met de `I` ervoor past het nummer bij R+L Carriers en Australia Post: Peek vraagt R+L, niet Australia Post, en zet de zending onder R+L wanneer R+L het PRO kent. Een link naar de shipment tracing-pagina van R+L met het PRO erin (`pro=`) werkt ook: Peek noemt meteen R+L ("Detected carrier").
 
-Peek vraagt de tracer van R+L alleen op basis van het PRO: geen account of postcode. Het toont de status, elke regel (met de plaats en staat van de terminal wanneer de regel die noemt), de verwachte bezorgdag en het gewicht in je eigen eenheden (R+L geeft ponden). Het toont jou de naam van de ontvanger en, zolang de zending onderweg is, de plaats van de ontvanger op de kaart (een gedeelde link laat beide weg). Het laat het aantal colli, referenties, de verzender, de rest van het adres van de geadresseerde, het vrachtbriefnummer en documenten weg. De tracer van R+L geeft Peek geen afleverbewijs. "Open the R+L Carriers website", op de pagina van de zending, opent het PRO in de tracer van R+L.
+Peek vraagt de tracer van R+L alleen op basis van het PRO: geen account of postcode. Het toont de status, elke regel (met de plaats en staat van de terminal wanneer de regel die noemt), de verwachte bezorgdag en het gewicht in je eigen eenheden (R+L geeft ponden). Het toont jou de naam van de ontvanger en, zolang de zending onderweg is, de plaats van de ontvanger op de kaart (een gedeelde link laat beide weg). Het laat het aantal colli, referenties, de verzender, het vrachtbriefnummer en documenten weg. De tracer van R+L geeft Peek geen afleverbewijs. "Open the R+L Carriers website", op de pagina van de zending, opent het PRO in de tracer van R+L.
 
 Wanneer de tracer van R+L niet bereikbaar is of de zending niet kan lezen, vraagt Peek [trackingdiensten](guide:universal-tracker) en toont hun geschiedenis, in hun eigen woorden.
 

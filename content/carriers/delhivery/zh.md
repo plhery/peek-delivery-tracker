@@ -3,7 +3,7 @@ title: Delhivery 印度快递查询：AWB 单号、状态与客服
 description: 查询印度 Delhivery 境内外包裹：13/14 位 AWB 单号格式、RTO 等状态含义、派送规则、理赔与防骗提醒。
 slug: delhivery-yindu-kuaidi-chaxun
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-23
 ---
 
 Delhivery 是一家印度物流公司，自称印度规模最大的全链路综合物流服务商。它为电商平台和商家派送订单，覆盖印度超过 18,850 个邮编区，并将包裹从印度发往 220 多个国家和地区。你可以在 [Delhivery 查件页面](https://www.delhivery.com/tracking)使用 AWB 单号、订单号（order ID）、LRN 或手机号查询包裹，或直接把 AWB 单号粘贴到上方查询框。AWB 单号由寄件人提供：网购订单请查看商家的发货短信或邮件，或直接向商家索取。
@@ -87,7 +87,7 @@ Peek 无法代你联系 Delhivery 或商家。以下为 Delhivery 官方说明�
 
 直接将 AWB 粘贴到 [Peek](/) 即可。由于多家快递公司都使用 13 位和 14 位数字，Peek 不会显示“识别出的快递公司”，而是显示“正在查询物流服务…”并向使用该形态的快递查询——当你身处印度（以手机地区设置或网页访问位置为准）时会优先询问 Delhivery；在其他地方，Peek 会在其他快递公司和物流查询服务都没查到这个单号后，最后询问 Delhivery。Delhivery 查到这个单号时，会显示“Delhivery 有这个包裹的记录。”如果暂时没有任何快递查到，仍可直接添加，或点“更换”手动选择 Delhivery：Peek 跟踪 5,500 多家快递公司。对于以 0 开头，或以 7、8、9 结尾的数字，Peek 不会询问 Delhivery，请自己选择 Delhivery。若你为非 13 或 14 位数字手动选择 Delhivery，首次查询会提示：“这家快递公司不使用这种格式的运单号。请检查单号，或选择其他快递公司。”
 
-归入 Delhivery 后，在出现首次扫描前包裹会显示“等待 Delhivery 更新”。Peek 无需账号即可读取 Delhivery 公开轨迹，按 Delhivery 原文展示每条扫描及其所在城市，不含收件人详情或预计送达日期。Peek 将时间按印度时间读取并换算为你设备的时区；在 peektracker.com 及 iPhone、Android 应用中，轨迹底部会写明“时间按你所在的时区显示：”及对应时区名称。未发生的进度条步骤会被略过，缺少的货运节点年份则会根据星期推算。
+归入 Delhivery 后，在出现首次扫描前包裹会显示“等待 Delhivery 更新”。Peek 无需账号即可读取 Delhivery 公开轨迹，按 Delhivery 原文展示每条扫描及其所在城市，不含预计送达日期。Peek 将时间按印度时间读取并换算为你设备的时区；在 peektracker.com 及 iPhone、Android 应用中，轨迹底部会写明“时间按你所在的时区显示：”及对应时区名称。未发生的进度条步骤会被略过，缺少的货运节点年份则会根据星期推算。
 
 Peek 会把节点归入自有阶段：`Picked Up` 归为“已揽收”，`In Transit` 归为“运输中”，`Dispatched` 归为“派送中”，`RTO` 归为“已退回寄件人”，而 `Undelivered`、`LOST` 或取消则归为“需要留意”。退回并送达卖家的包裹会显示为“已退回寄件人”，而非“已签收”。
 

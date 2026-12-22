@@ -3,7 +3,7 @@ title: Colissimo & La Poste Sendungsverfolgung: Status & Zoll
 description: Paket von La Poste oder Colissimo verfolgen: Nummernformate, französische Status auf Deutsch erklärt, Zustellung in D-A-CH, Zoll in der Schweiz und Kontakt.
 slug: colissimo-la-poste-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 Colissimo ist der Paketdienst von La Poste, der staatlichen französischen Post. Wenn du in Deutschland, Österreich oder der Schweiz auf ein Paket oder ein Einschreiben aus Frankreich wartest, kannst du die Sendungsnummer – oder einen Tracking-Link von `laposte.fr` – direkt oben ins Suchfeld einfügen. Die eigene Sendungsverfolgung von La Poste läuft auf `laposte.fr`. Die Nummer bekommst du vom Absender, bei Online-Bestellungen meist in der Versandbestätigung des Shops.
@@ -22,7 +22,7 @@ Internationale Postnummern, die mit `XU`, `XR`, `XT`, `XW`, `XY` oder `PZ` begin
 
 ## Französische Colissimo-Status auf Deutsch erklärt
 
-Auf Deutsch zeigt Peek bekannte Scans in La Postes deutschem Wortlaut, die übrigen auf Französisch, und ordnet dem Paket anhand des letzten Ereignisses eine eigene Phase auf Deutsch zu. Diese Meldungen siehst du in der typischen Reihenfolge einer Sendung (die Zustellmeldungen stammen vom französischen Netz):
+Peek ordnet dem Paket anhand des letzten Ereignisses eine eigene Phase auf Deutsch zu. Diese Meldungen siehst du in der typischen Reihenfolge einer Sendung (die Zustellmeldungen stammen vom französischen Netz):
 
 | La Poste schreibt | Peek zeigt | Was das für dich heißt |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ Laut Arcep und dem amtlichen französischen Verwaltungsportal *Service-Public.fr
 
 [Peek](/) erkennt La Poste / Colissimo sofort bei 13-stelligen Colissimo-Nummern mit gültiger Prüfziffer, bei 14-stelligen Nummern mit `870` am Anfang sowie bei 15-stelligen Smart-Data-Nummern und französischen Postnummern auf `FR` (außer Chronopost), jeweils mit gültigem Prüfzeichen. Bei anderen Varianten – etwa zwei Buchstaben plus 11 Ziffern, einer abweichenden Prüfziffer oder 14-stelligen Nummern, die auch [DPD](carrier:dpd-de) und andere nutzen – füg die Nummer trotzdem ein: Peek verfolgt über 5.500 Paketdienste und fragt die wahrscheinlichen an, oder du wählst La Poste manuell über „Paketdienst ändern“ (bzw. „Ändern“). Lehnt La Poste eine Nummer wegen eines falschen Formats oder Prüfzeichens ab, meldet Peek sofort: „Dieser Paketdienst vergibt keine Sendungsnummern wie diese. Prüfe die Nummer oder wähle einen anderen Paketdienst.“ Tracking-Links von `laposte.fr` mit `code=`, `idShip=` oder `idship=` funktionieren ebenfalls direkt.
 
-Für die Scans, die Peek kennt, zeigt es auf Deutsch La Postes eigenen deutschen Wortlaut; die übrigen bleiben französisch. Peek zeigt jeden Ort auf einer Karte, das voraussichtliche Lieferdatum, den Absendernamen, die Zustellzeit und – solange die Sendung zur Abholung bereitliegt – Name und Adresse der Abholstelle; deinen Namen und deine Anschrift speichert Peek nicht. Alle Zeiten werden aus `Europe/Paris` in die Zeitzone deines Geräts umgerechnet, auf `peektracker.com` und in den Apps für iPhone und Android mit dem Hinweis „Uhrzeiten in deiner Zeitzone: …“.
+Peek zeigt jeden Ort auf einer Karte, das voraussichtliche Lieferdatum, den Absendernamen, die Zustellzeit und – solange die Sendung zur Abholung bereitliegt – Name und Adresse der Abholstelle. Alle Zeiten werden aus `Europe/Paris` in die Zeitzone deines Geräts umgerechnet, auf `peektracker.com` und in den Apps für iPhone und Android mit dem Hinweis „Uhrzeiten in deiner Zeitzone: …“.
 
 Solange du das Paket geöffnet hast oder am Liefertag Mitteilungen aktiviert sind, prüft Peek bis zu alle 10 Minuten – und am Tag der Zustelltour ab 6:00 Uhr Ortszeit bis zu alle 2 Minuten, solange der Tracker von La Poste direkt antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Scan alle 3 Stunden und am Liefertag bei geöffnetem Paket oder aktiven Mitteilungen bis zu alle 15 Minuten). Sonst sowie nach zwei Tagen ohne Neuigkeiten – oder nach 12 Stunden auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ – prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Übernimmt ein anderer Zusteller die Auslieferung, zeigt Peek „Zustellung durch …“ (oder vor dessen erstem eigenen Scan „Bei … angekündigt, noch nicht eingetroffen“) und folgt dem Takt des ausliefernden Dienstes: stündlich bei Royal Mail, bis zu alle 30 Minuten bei PostNL und USPS (auch in Zustellung) sowie bis zu alle 30 Minuten bei Poste Italiane (bis zu alle 10 Minuten in Zustellung). Du kannst Mitteilungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einschalten. Zustelloptionen ändern oder Zollabgaben begleichen kann Peek nicht.
 

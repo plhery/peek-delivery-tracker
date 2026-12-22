@@ -3,7 +3,7 @@ title: Precision Deliveries tracking: ASL numbers, statuses, help
 description: Track a Precision Deliveries (Fastfrate Group) parcel in Canada: ASL numbers, status meanings, 7-day delivery, hubs and 1-877-827-5070.
 slug: precision-deliveries-tracking
 published: 2026-11-28
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C e-commerce orders seven days a week. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
@@ -73,7 +73,7 @@ For online orders (such as Amazon or Shopify purchases), contact the retailer fi
 - **A Precision tracking link:** Pasting a tracking link from track.precisiondeliveries.com that carries the parcel ID selects Precision Deliveries straight away ("Detected carrier").
 - **Another Precision parcel ID:** Typing another parcel ID made of three letters, a digit and nine to twenty letters or digits in the box on this page asks Precision Deliveries first when it doesn't belong to another carrier by its shape; on Peek's main page, tap "Change" (or "Change carrier" once added) and choose Precision Deliveries (searching `ASL Distribution` finds it too). Peek can track parcel IDs of three letters, a digit and nine to twenty letters or digits at Precision Deliveries; for any other number it says "Precision Deliveries doesn’t issue numbers like this one".
 
-Peek reads Precision Deliveries directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), scan events, the expected delivery date until it is delivered and the delivery time once delivered. While Precision Deliveries' own tracker answers, "Open the Precision Deliveries website" opens the parcel on track.precisiondeliveries.com. To protect privacy, Peek omits recipient and shipper details, driver and route fields, GPS coordinates and proof-of-delivery photos, and shows no scan places or weight.
+Peek reads Precision Deliveries directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), scan events, the expected delivery date until it is delivered and the delivery time once delivered. While Precision Deliveries' own tracker answers, "Open the Precision Deliveries website" opens the parcel on track.precisiondeliveries.com. Peek shows no scan places or weight.
 
 Filed under Precision Deliveries before its first scan, a parcel shows "Waiting for Precision Deliveries". If Precision still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Precision Deliveries yet."
 

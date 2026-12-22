@@ -3,7 +3,7 @@ title: Śledzenie przesyłek OnTrac: numery, statusy i doręczenia
 description: Śledź paczkę OnTrac lub LaserShip w USA: formaty numerów C, D, LX i 1LS, znaczenie statusów, nieudane próby doręczenia, opóźnienia i czat z asystentem Wink.
 slug: sledzenie-ontrac
 published: 2026-11-21
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 OnTrac to amerykański przewoźnik ostatniej mili doręczający zamówienia internetowe dla sklepów i marek w `35` stanach USA oraz w Waszyngtonie, D.C. (`70 %` populacji USA), który od fuzji w 2021 r. obejmuje także sieć LaserShip. Paczkę sprawdzisz na [ontrac.com/tracking](https://www.ontrac.com/tracking/) po numerze śledzenia albo wklejając go bezpośrednio w polu u góry strony.
@@ -76,7 +76,7 @@ Podejrzane wiadomości sprawdzisz z poradnikiem [fałszywe SMS-y o paczkach](gui
 
 [Peek](/) rozpoznaje OnTrac natychmiast („Wykryty przewoźnik”) dla numerów `C1` i `D10` z poprawną cyfrą kontrolną, kodów LaserShip `1LS` oraz linków `ontrac.com` z parametrem `number=`. Dla kodów LaserShip `LX` (których układ współdzielą GLS Italy i TNT Italy) oraz pozostałych poprawnych 14-cyfrowych numerów `C` i `D` pyta OnTrac, pokazuje „Sprawdzanie usług śledzenia…”, a po odpowiedzi — „OnTrac ma tę przesyłkę.”. Dla 9-cyfrowej referencji `AD` wybierz OnTrac przyciskiem „Zmień”: OnTrac odnajdzie paczkę, a Peek pokaże też jej numer OnTrac („OnTrac śledzi przesyłkę pod numerem”) (przed pierwszym skanem widnieje „Oczekiwanie na przewoźnika OnTrac”).
 
-Peek pobiera dane z usługi JSON OnTrac i wyświetla status, skany z miastem i stanem na mapie (do 100 najnowszych), przewidywaną datę doręczenia, czas dostarczenia, wagę oraz wymiary, pomijając dane odbiorcy, podpis i zdjęcie doręczenia. Skany ze strefą czasową są przeliczane na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”), a skany bez przesunięcia UTC Peek odczytuje według czasu stanu USA, w którym je zarejestrowano, i przelicza tak samo. `Order has been transferred to another carrier` pozostaje w Peek „W transporcie” bez dalszego przełączenia, ponieważ OnTrac nie ujawnia nazwy kolejnego przewoźnika.
+Peek pobiera dane z usługi JSON OnTrac i wyświetla status, skany z miastem i stanem na mapie (do 100 najnowszych), przewidywaną datę doręczenia, czas dostarczenia, wagę oraz wymiary. Skany ze strefą czasową są przeliczane na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”), a skany bez przesunięcia UTC Peek odczytuje według czasu stanu USA, w którym je zarejestrowano, i przelicza tak samo. `Order has been transferred to another carrier` pozostaje w Peek „W transporcie” bez dalszego przełączenia, ponieważ OnTrac nie ujawnia nazwy kolejnego przewoźnika.
 
 Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami Peek sprawdza status nawet co 10 minut, a od `06:00` czasu lokalnego w dniu skanu `Out for Delivery` nawet co 2 minuty, dopóki odpowiada usługa OnTrac (wyłącznie przez serwisy śledzące, takie jak 17TRACK, co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu); poza tym i po 12 godzinach na etapie „Zarejestrowana” / „Przyjęta przez przewoźnika” lub dwóch dniach bez zmian — co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Powiadomienia do wyboru: „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Peek nie skontaktuje się za ciebie z OnTrac ani ze sklepem.
 

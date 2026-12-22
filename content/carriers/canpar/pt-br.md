@@ -3,7 +3,7 @@ title: Rastreamento Canpar Canadá: códigos, status e SMARTSpot
 description: Rastreie encomendas Canpar Express no Canadá: onde achar o código de 22 caracteres, status explicados, retirada SMARTSpot, entregas não realizadas e telefone.
 slug: canpar-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Canpar Express é uma transportadora canadense de encomendas pertencente à TFI International que entrega em todo o Canadá. Acompanhe um pacote usando o código de barras em [canpar.com](https://www.canpar.com/en/tracking/track.htm) ou colando-o na caixa acima. A loja fornece esse número no e-mail de envio ou na página do pedido, e ele também vem impresso na etiqueta do pacote.
@@ -86,7 +86,7 @@ Tenha o código de barras ou o número `W` em mãos.
 
 O [Peek](/) identifica a Canpar imediatamente ao colar um código completo de 22 caracteres ou um link de canpar.com com ele. Para códigos de barras mais curtos, avisos de entrega (`W`) ou etiquetas de coleta/devolução, selecione Canpar em "Trocar": o Peek acompanha esses também e pede o código postal de destino quando a Canpar exigir para localizar um código curto. Referências do remetente não são rastreadas pelo Peek: consulte-as no rastreador da própria Canpar.
 
-O Peek mostra o status nas palavras em inglês da Canpar e o dia estimado de entrega. Volumes em SMARTSpot aparecem como prontos para retirada, sem nome nem endereço da loja. Ele omite comprovante de entrega, destinatário, endereços e referências. Repasses para parceiros locais aparecem em trânsito, sem acompanhamento do parceiro.
+O Peek mostra o status nas palavras em inglês da Canpar e o dia estimado de entrega. Volumes em SMARTSpot aparecem como prontos para retirada. Repasses para parceiros locais aparecem em trânsito, sem acompanhamento do parceiro.
 
 Os horários da Canpar não trazem fuso horário: o Peek interpreta cada leitura no relógio do local da leitura e lista o histórico da própria Canpar, exibido em um mapa.
 

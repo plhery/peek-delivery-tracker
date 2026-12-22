@@ -3,7 +3,7 @@ title: Hermes seguimiento: paquetes de Alemania a España
 description: Seguimiento Hermes Germany de Alemania a España: número H/14 cifras, estados en alemán e inglés, socio local (Internat. Versandpartner), 6–8 días y contacto.
 slug: hermes-seguimiento
 published: 2026-10-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Hermes Germany (grupo Otto, sede en Hamburgo) reparte dentro de Alemania y entrega paquetes en España a través de un socio local (*Systempartner*). Sigue tu envío pegando el *Sendungsnummer* (myhermes.de acepta de 14 a 20 letras y cifras) en la casilla de arriba o en [myhermes.de](https://www.myhermes.de/empfangen/sendungsverfolgung/) — debajo explicamos los estados, cómo ver al repartidor en España, plazos y reclamaciones.
@@ -93,7 +93,7 @@ Según myhermes.de, consultado en octubre de 2026:
 
 [Peek](/) reconoce al momento un número `H` con 16 a 19 cifras. Con `H` y 15 cifras pregunta a Hermes Germany y, si el número cuadra también con el dígito de control de Evri, a Evri. Si tu número tiene 14 cifras, pégalo igualmente: Peek sigue a más de 5500 transportistas. Con esa forma pregunta a varios, entre ellos SEUR, y a Hermes solo si la última cifra cuadra con su dígito de control; si no sale Hermes, pulsa «Cambiar» y elige Hermes Germany. Si tu número de 14 cifras empieza por 0 y lleva delante un cero de más, Peek pregunta a Hermes del mismo modo; si empieza por otra cifra, quita ese cero. También puedes pegar un enlace de myhermes.de. No hace falta código postal.
 
-Peek muestra el estado, el historial, el día previsto de entrega (con la franja horaria de Hermes, cuando la da), el remitente (la tienda) y la hora de entrega. Hermes solo da el lugar dentro de su frase: Peek saca de ella el centro de distribución, la región o el país de destino, o la localidad del PaketShop, y lo muestra en el mapa. Peek no guarda tu nombre ni tu dirección.
+Peek muestra el estado, el historial, el día previsto de entrega (con la franja horaria de Hermes, cuando la da), el remitente (la tienda) y la hora de entrega. Hermes solo da el lugar dentro de su frase: Peek saca de ella el centro de distribución, la región o el país de destino, o la localidad del PaketShop, y lo muestra en el mapa.
 
 Los pasos en España aparecen como los demás: «En reparto», «Listo para recoger» o «Entregado». Si el paquete no se recogió y después aparece `Die Sendung wurde erfolgreich zugestellt.`, Peek marca el paquete como «Requiere atención» (vuelve al remitente), no como entregado.
 

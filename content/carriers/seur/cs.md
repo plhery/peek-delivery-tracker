@@ -3,7 +3,7 @@ title: SEUR sledování zásilky: čísla, stavy a místa Pickup
 description: Sledujte zásilku SEUR ve Španělsku: jak číslo vypadá, co znamenají španělské stavy SEUR, místa Pickup, zmeškaná doručení a kontakt na SEUR.
 slug: seur-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR je španělský balíkový a expresní dopravce, součást skupiny Geopost, která provozuje také DPD. Zásilku můžete sledovat bez účtu na sledovací stránce SEUR miSEUR na seur.com, pomocí sledovacího odkazu SEUR nebo vložením čísla do pole výše.
@@ -24,7 +24,7 @@ Podívejte se do e-mailu z obchodu o odeslání nebo na stránku své objednávk
 
 ## Co znamenají sledovací stavy SEUR
 
-Sledovací web SEUR je dostupný ve španělštině a angličtině. Níže uvedené stavy jsou španělské, velkými písmeny, přesně tak, jak je píše SEUR a jak je zobrazuje Peek, kromě stavů u doručených zásilek.
+Sledovací web SEUR je dostupný ve španělštině a angličtině. Níže uvedené stavy jsou španělské, velkými písmeny, přesně tak, jak je píše SEUR.
 
 | Stav SEUR | Co to pro vás znamená |
 | --- | --- |
@@ -76,7 +76,7 @@ Pro zákaznický servis SEUR přejděte do sekce podpory miSEUR na seur.com.
 
 [Peek](/) se SEUR ptá na 21místná čísla přímo. U 14 číslic osloví pravděpodobné dopravce současně, pro čtenáře ve Španělsku se SEUR na prvním místě. Zobrazí se „Checking tracking services…“ a poté „SEUR has this parcel.“, pokud balík zná jen SEUR; jinak stiskněte „Change“ a vyberte SEUR. Stejně postupujte u 7místného čísla: SEUR je používá opakovaně, takže se na ně Peek u SEUR sám neptá. Funguje i odkaz miSEUR nebo odkaz na živé sledování s `tracking=`, a není potřeba PSČ. 21místné číslo s `000` na 13. až 15. pozici, jehož poslední číslice funguje i jako kontrolní číslice Australia Post, se považuje za číslo [Australia Post](carrier:australia-post): vyberte SEUR pomocí „Change“.
 
-Peek zobrazuje stav, historii a hmotnost. SEUR u svých skenů neuvádí místo, takže se na mapě nic nezobrazuje. Stavy zůstávají ve španělštině SEUR; ty doručené se zobrazují jako „Delivered“. Peek nezobrazuje počet balíků, odesílatele, příjemce ani doručovací PIN a QR kód. Časy skenů SEUR nemají spolehlivé časové pásmo, takže je Peek čte v madridském čase a zobrazuje vlastní historii SEUR. Vícekusové zásilky jsou sledovány pouze prostřednictvím jiných sledovacích služeb. Můžete dostávat upozornění při změně stavu.
+Peek zobrazuje stav, historii a hmotnost. SEUR u svých skenů neuvádí místo, takže se na mapě nic nezobrazuje. Časy skenů SEUR nemají spolehlivé časové pásmo, takže je Peek čte v madridském čase a zobrazuje vlastní historii SEUR. Vícekusové zásilky jsou sledovány pouze prostřednictvím jiných sledovacích služeb. Můžete dostávat upozornění při změně stavu.
 
 ## Otázky o sledování SEUR
 

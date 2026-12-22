@@ -3,7 +3,7 @@ title: PostNord 快递查询：单号、状态与自提期限
 description: 查询瑞典与丹麦 PostNord 包裹：20 位与 SE/DK 单号格式、英文物流状态含义、自提点与包裹柜期限、海关税费及在线客服。
 slug: postnord-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 PostNord 是由丹麦邮政（Post Danmark）与瑞典邮政（Posten AB）合并而成的瑞典和丹麦邮政包裹集团。你可以使用货件编号在 [PostNord 查询页](https://tracking.postnord.com/en/)、PostNord 应用或上方输入框中追踪包裹。单号由发货商家提供。
@@ -84,7 +84,7 @@ PostNord 无法更正错误的姓名或地址：无法投递的包裹将退回�
 
 [Peek](/) 会直接将以 `SE`、`DK` 结尾的邮政单号及 11 位数字加 `SE` 的单号识别为 PostNord。对于以 `00` 开头且带瑞典或丹麦前缀的 20 位数字，Peek 会先同时向 PostNord、[Swiss Post Cargo](carrier:swiss-post-cargo) 和 [NZ Post](carrier:nz-post) 查询（瑞典前缀还会加上 [Matkahuolto](carrier:matkahuolto)），如果只有 PostNord 有记录便显示“PostNord 有这个包裹的记录。”若前三位之后紧跟 `73402216`，则属于瑞典快递公司 [Early Bird](carrier:early-bird)（部分包裹会转交 PostNord），Peek 会先问 Early Bird，再同时询问 PostNord 与其他快递公司。其他 10 至 20 位单号（例如由 PostNord 派送的 DPD 单号）可通过“更换”选定 PostNord。来自 tracking.postnord.com 的查询链接适用于任意单号。
 
-Peek 原样展示 PostNord 的英文状态，附带每次扫描地点、寄件人、重量、尺寸、目的国，以及包裹待取时的自提点地址，并在地图上标注每次扫描。Peek 会过滤短信和邮件通知类记录，将 `The shipment item has been stored.` 标为异常，省略你的姓名，也不显示预计送达日期（即便 PostNord 自己的追踪有给出）。
+Peek 展示每次扫描地点、寄件人、重量、尺寸、目的国，以及包裹待取时的自提点地址，并在地图上标注每次扫描。Peek 会过滤短信和邮件通知类记录，将 `The shipment item has been stored.` 标为异常，不显示预计送达日期（即便 PostNord 自己的追踪有给出）。
 
 当你打开包裹页面或在派送日开启通知时，只要 PostNord 自己的查询页正常响应，Peek 最高每 10 分钟检查一次，在 PostNord 扫描出库派送当天自当地早上 6 点起最高每 2 分钟检查一次（仅通过追踪服务跟进时每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。若连续两天无新动态（处于“已生成面单”或“已揽收”状态时为 12 小时），改为每小时一次；在“已生成面单”满七天无更新后，改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

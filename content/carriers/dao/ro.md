@@ -3,7 +3,7 @@ title: Urmărire DAO Danemarca: coduri, statusuri și daoSHOP
 description: Urmărește un colet DAO în Danemarca cu numărul de 20, 13 sau 9 cifre: ridicare din daoSHOP cu cod de 5 cifre, livrare noaptea, statusuri și contact DAO.
 slug: dao-urmarire-colet
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Urmărește un colet DAO în Danemarca introducând numărul de colet de 20, 13 sau 9 cifre pe pagina „Track your parcel” a DAO, în aplicația dao sau în caseta de mai sus. DAO (Dansk Avis Omdeling, care livrează din 1921) aduce comenzile online la ușa ta pe timpul nopții, 365 de zile pe an, sau la un punct de ridicare **daoSHOP**, de unde ridici coletul cu numărul coletului și codul de ridicare de 5 cifre trimis prin SMS și e-mail.
@@ -88,7 +88,7 @@ Scanările DAO nu includ fus orar: Peek le citește după ceasul locului scanăr
 
 Când cea mai recentă scanare are patru zile vechime iar coletul rămâne la „Label created”, „Received by carrier” sau „In transit”, Peek îl marchează cu data acelei scanări („No tracking update since Mon 12 Oct”) și afișează „Parcels often go quiet on long flights, at customs or over a weekend.” cu linkul „Get help from DAO” către centrul de ajutor DAO. După trei săptămâni fără scanare nouă, mesajul este „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.”
 
-Peek poate trimite notificări pentru „Every scan”, „Important steps” sau „Delivery only”. Pentru un colet expediat în străinătate apare numărul de urmărire al partenerului, iar când linkul DAO indică un curier din lista Peek, coletul poate fi urmărit mai departe acolo. DAO nu oferă o zi estimată de sosire sau greutate, iar numele mascate, adresa și codul tău poștal, precum și adresa, programul și poziția pe hartă a magazinului sunt omise. Peek nu poate contacta DAO în numele tău.
+Peek poate trimite notificări pentru „Every scan”, „Important steps” sau „Delivery only”. Pentru un colet expediat în străinătate apare numărul de urmărire al partenerului, iar când linkul DAO indică un curier din lista Peek, coletul poate fi urmărit mai departe acolo. DAO nu oferă o zi estimată de sosire sau greutate. Peek nu poate contacta DAO în numele tău.
 
 ## Întrebări despre urmărirea DAO
 

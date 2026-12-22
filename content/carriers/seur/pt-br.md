@@ -3,7 +3,7 @@ title: Rastreamento SEUR: códigos, status e pontos Pickup
 description: Rastreie um pacote da SEUR na Espanha: formato dos códigos, significado dos status em espanhol, pontos Pickup, entregas não realizadas e contato.
 slug: rastreamento-seur
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A SEUR é uma transportadora espanhola de encomendas e entregas expressas, parte do grupo Geopost, que também opera a DPD. Rastreie sem conta na página miSEUR em seur.com, com um link de rastreamento da SEUR ou colando o código na caixa acima.
@@ -24,7 +24,7 @@ Códigos de 14 dígitos também servem para DPD, BRT e outras transportadoras, e
 
 ## O que significam os status da SEUR
 
-O site de rastreamento da SEUR está disponível em espanhol e inglês. Os status abaixo são os originais em espanhol, em maiúsculas, como a SEUR escreve e como o Peek os exibe, salvo os de entrega concluída.
+O site de rastreamento da SEUR está disponível em espanhol e inglês. Os status abaixo são os originais em espanhol, em maiúsculas, como a SEUR escreve.
 
 | Status da SEUR | O que significa para você |
 | --- | --- |
@@ -76,7 +76,7 @@ Para atendimento da SEUR, acesse a área de suporte do miSEUR em seur.com.
 
 O [Peek](/) consulta a SEUR diretamente para códigos de 21 dígitos. Para 14 dígitos, consulta as transportadoras prováveis ao mesmo tempo, priorizando a SEUR para quem acessa da Espanha. Você vê "Consultando serviços de rastreamento…" e depois "SEUR está com esta encomenda." quando só a SEUR reconhece o código; nos demais casos, toque em "Trocar" e selecione SEUR. Faça o mesmo com códigos de 7 dígitos: como a SEUR reutiliza esses números, o Peek não consulta a SEUR automaticamente para eles. Links do miSEUR ou de rastreamento ao vivo com `tracking=` também funcionam, sem precisar de código postal. Um número de 21 dígitos com `000` da 13ª à 15ª posição, cujo último dígito também funciona como dígito verificador da Australia Post, é tratado como da [Australia Post](carrier:australia-post): escolha SEUR em "Trocar".
 
-O Peek exibe o status, o histórico e o peso. A SEUR não informa a localidade dos registros, então nada aparece no mapa. Os textos ficam no espanhol da SEUR; os status de entrega concluída aparecem como "Entregue". O Peek omite a quantidade de volumes, remetente, destinatário e o PIN ou QR code de entrega. Os horários da SEUR não trazem fuso confiável, então o Peek os lê no horário de Madri e exibe o histórico da própria SEUR. Envios com vários volumes só são acompanhados por outros serviços de rastreamento. Você pode ativar alertas quando o status mudar.
+O Peek exibe o status, o histórico e o peso. A SEUR não informa a localidade dos registros, então nada aparece no mapa. Os horários da SEUR não trazem fuso confiável, então o Peek os lê no horário de Madri e exibe o histórico da própria SEUR. Envios com vários volumes só são acompanhados por outros serviços de rastreamento. Você pode ativar alertas quando o status mudar.
 
 ## Perguntas sobre o rastreamento SEUR
 

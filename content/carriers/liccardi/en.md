@@ -3,7 +3,7 @@ title: Liccardi Express Courier tracking: LDV codes & support
 description: Track a Liccardi Express Courier parcel in Italy: 13-digit 660 barcode or LDV lookup, Italian status codes, IN GIACENZA holds, 24–48 h transit and contacts.
 slug: liccardi-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 **Liccardi Express Courier** (*F.lli Liccardi S.r.l.*) is an Italian national express courier headquartered in Casandrino, near Naples ([liccarditrasporti.com](https://www.liccarditrasporti.com/)). Active in its current form since 1992 from a 1960s family business, it handles over 5.9 million B2C and e-commerce shipments a year across more than 20 Italian branches and hubs. Track a parcel on Liccardi's website or paste your 13-digit `660` label code or 7- to 8-digit *lettera di vettura* (LDV) into the box above to see Italian branch codes, locker drop-offs and *giacenza* holds.
@@ -72,7 +72,7 @@ Filed under Liccardi Express Courier before its first scan, a parcel shows "Wait
 
 Peek reads Liccardi's tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), Liccardi's Italian wording and the branch. While Liccardi Express Courier's own tracker answers, "Open the Liccardi Express Courier website" opens the parcel on my.liccarditrasporti.com. Peek dates the scans on Italian time and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. It also shows the estimated delivery day when Liccardi gives one (without the time slot), the delivery time once delivered, and the summary status before the first parcel scan.
 
-When Liccardi gives another courier's waybill and Peek recognises that courier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the courier's name, and lists both numbers. For a shipment of several parcels, Peek merges repeated branch scans within a minute and keeps the shipment open until every parcel is delivered. Peek shows no weight, pickup point, recipient town or postcode, drivers' names or proof-of-delivery signatures.
+When Liccardi gives another courier's waybill and Peek recognises that courier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the courier's name, and lists both numbers. For a shipment of several parcels, Peek merges repeated branch scans within a minute and keeps the shipment open until every parcel is delivered. Peek shows no weight or pickup point.
 
 While Liccardi Express Courier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Liccardi shows `CARICO VETTURA` (`51`), `CARICO VETTURA CONFERMATO` (`95`) or `IN CONSEGNA` (`52`), from 6 a.m. Italian time, those 10-minute checks speed up to every 2 minutes while Liccardi Express Courier answers without Peek opening its website in a browser, and to every 5 minutes after a check that had to open it. Once Peek has stored no new scan for 4 hours, the 2-minute checks slow to every 5 minutes, and all return to the regular pace after 8 hours.
 

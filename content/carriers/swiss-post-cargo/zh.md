@@ -3,7 +3,7 @@ title: Swiss Post Cargo 货运查询：单号、状态与派送规则
 description: 查询瑞士邮政货运 Swiss Post Cargo（原 PostLogistics）托盘与大件货件：20 位 SSCC 条码及 PL 参考号、状态含义与派送规则。
 slug: swiss-post-cargo-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Swiss Post Cargo 是瑞士邮政（Swiss Post）旗下的货运品牌，专门通过卡车承运托盘及其他大件货物（从单件货到整车货运），并非普通小包裹服务。你可以凭寄件人提供的条码或参考号在 Track & Trace 页面（tt.swisspost-cargo.com）或上方输入框中查询。如果你拿的是瑞士邮政普通包裹单号，请改看 [Swiss Post（瑞士邮政）页面](carrier:swiss-post)。
@@ -69,7 +69,7 @@ Swiss Post Cargo 面向商家提供服务，因此请先联系为你安排运输
 
 以 `00` 开头的 20 位条码归属各发货企业而非某一家快递公司，因此 [Peek](/) 会显示“正在查询物流服务…”，仅在 Swiss Post Cargo 查到记录时才标明为其承运。`PL-48291736` 格式参考号会同时询问 Swiss Post Cargo 和格式相近的 TNT Italy。对于其他 6 至 40 位字母数字参考号，请点击“更换”选择 Swiss Post Cargo，或直接粘贴 tt.swisspost-cargo.com、apv.swisspost-cargo.com 的 Track & Trace 链接（含 `/public/trackandtrace/` 加单号）。如果这类链接里是瑞士邮政普通包裹单号，Peek 会按瑞士邮政包裹追踪。
 
-Peek 展示当前阶段、带各扫描城镇地图标记的完整轨迹以及送达时间，时间按苏黎世时间解读并换算为你设备所在时区。文本保留英文原文，并将 `Loaded for Delivery` 归为派送中；签名和照片行会合并进送达记录中（不显示照片原图）。Peek 不显示你的姓名、地址、预计送达日期、重量或自提点。
+Peek 展示当前阶段、带各扫描城镇地图标记的完整轨迹以及送达时间，时间按苏黎世时间解读并换算为你设备所在时区。文本保留英文原文，并将 `Loaded for Delivery` 归为派送中；签名和照片行会合并进送达记录中（不显示照片原图）。Peek 不显示预计送达日期、重量或自提点。
 
 若多个货件共用同一参考号，仅当其中恰有一票在近 60 天内有扫描时系统才能读取，否则 Swiss Post Cargo 查无结果（Peek 会显示“等待 Swiss Post Cargo 更新”，两天后提示核对单号），此时请改用 20 位条码查询。当你打开货件页面或在派送日开启通知时，只要 Swiss Post Cargo 自己的查询页正常响应，Peek 最高每 10 分钟检查一次，出库派送当天自瑞士时间早上 6 点起每 2 分钟检查一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次），并可在每次扫描、重要环节或仅派送当天通知你；其余时间及连续两天无新动态后（处于“已生成面单”或“已揽收”状态时为 12 小时）改为每小时一次；停留在“已生成面单”七天无新动态后每 6 小时一次。如果该货件已关闭通知，且过去一小时内无人打开 Peek 或该货件的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

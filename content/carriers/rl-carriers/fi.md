@@ -3,7 +3,7 @@ title: R+L Carriers -seuranta: PRO-numerot, tilat ja vaatimukset
 description: Seuraa R+L Carriers -rahtilähetystä PRO-numerolla: muoto ja tarkistusnumero, Shipment Delayed ja Not Found, 800-543-5589 ja korvausvaatimukset.
 slug: rl-carriers-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Seuraa R+L Carriersin (R&L Carriers) yhdysvaltalaista rahtilähetystä sen PRO-numerolla: yhdeksän numeroa tai kaksi kirjainta ja seitsemän numeroa, päättyen tarkistusnumeroon (joskus kirjoitettu väliviivalla tai alun kirjaimella `I`). Liitä PRO-numero yllä olevaan kenttään tai syötä jopa 25 PRO-numeroa tai noutopyyntötunnusta lähetysten seurantasivulla osoitteessa rlcarriers.com. Jos rahtisi on myöhässä, kadonnut tai vahingoittunut, aloita rahdin tilanneesta kaupasta tai lähettäjästä tai soita R+L Carriersille numeroon 800-543-5589.
@@ -83,7 +83,7 @@ Yhdeksännumeroisen PRO-numeron muoto ei kerro Peekille, että se kuuluu R+L:lle
 
 Kun edessä on `I`, numero sopii kuljettajille R+L Carriers ja Australia Post: Peek kysyy R+L:ltä, ei Australia Postilta, ja liittää lähetyksen R+L:lle, kun R+L tuntee PRO-numeron. Myös linkki R+L:n lähetysten seurantasivulle, jossa on PRO (`pro=`), toimii: Peek nimeää R+L:n heti ("Detected carrier").
 
-Peek kysyy R+L:n seurannalta pelkällä PRO-numerolla: tiliä tai postinumeroa ei tarvita. Se näyttää tilan, jokaisen rivin (terminaalin kaupungin ja osavaltion kanssa, kun rivi ne mainitsee), arvioidun toimituspäivän ja painon omissa yksiköissäsi (R+L antaa paunoina). Se näyttää sinulle vastaanottajan nimen ja lähetyksen ollessa matkalla myös vastaanottajan paikkakunnan kartalla (jaettu linkki jättää molemmat pois). Se jättää pois kollimäärän, viitteet, lähettäjän, vastaanottajan muun osoitteen, rahtikirjanumeron ja asiakirjat. R+L:n seuranta ei anna Peekille toimitustodistusta. "Open the R+L Carriers website" lähetyksen sivulla avaa PRO-numeron R+L:n seurannassa.
+Peek kysyy R+L:n seurannalta pelkällä PRO-numerolla: tiliä tai postinumeroa ei tarvita. Se näyttää tilan, jokaisen rivin (terminaalin kaupungin ja osavaltion kanssa, kun rivi ne mainitsee), arvioidun toimituspäivän ja painon omissa yksiköissäsi (R+L antaa paunoina). Se näyttää sinulle vastaanottajan nimen ja lähetyksen ollessa matkalla myös vastaanottajan paikkakunnan kartalla (jaettu linkki jättää molemmat pois). Se jättää pois kollimäärän, viitteet, lähettäjän, rahtikirjanumeron ja asiakirjat. R+L:n seuranta ei anna Peekille toimitustodistusta. "Open the R+L Carriers website" lähetyksen sivulla avaa PRO-numeron R+L:n seurannassa.
 
 Kun R+L:n seurantaan ei saada yhteyttä tai se ei pysty lukemaan lähetystä, Peek kysyy [seurantapalveluilta](guide:universal-tracker) ja näyttää niiden historian niiden omilla sanoilla.
 

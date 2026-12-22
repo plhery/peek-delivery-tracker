@@ -3,7 +3,7 @@ title: Suivi DAO : statuts, daoSHOP et livraisons manquées
 description: Suivez un colis DAO au Danemark : numéro à 20 chiffres, signification des statuts, livraisons nocturnes, retrait daoSHOP et contact du service client.
 slug: suivi-dao
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 DAO (Dansk Avis Omdeling) est un transporteur danois qui distribue des journaux depuis 1921 et livre les colis de boutiques en ligne à votre porte la nuit ou dans un point de retrait daoSHOP. Saisissez le numéro du colis sur la page « Track your parcel » de DAO, dans l’application dao ou collez-le dans le champ ci-dessus. Le numéro figure dans l’e-mail d’expédition de la boutique ou dans le SMS et l’e-mail envoyés par DAO.
@@ -88,7 +88,7 @@ Les scans DAO ne comportent pas de fuseau horaire : Peek les lit à l’heure lo
 
 Si quatre jours passent sans nouvelle mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et du lien « Demande de l’aide à DAO ».
 
-Vous pouvez choisir des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Pour un colis envoyé à l’étranger, le numéro du partenaire s’affiche et, si le lien DAO nomme un transporteur suivi par Peek, le colis peut y être suivi. DAO ne donne ni date d’arrivée prévue ni poids. Les noms masqués, votre adresse et code postal, l’adresse, les horaires et la position du point relais, le code de retrait à 5 chiffres (envoyé par DAO par SMS/e-mail ou visible dans l’application dao) ainsi que tout signataire sont laissés de côté. Peek ne peut pas contacter DAO pour vous.
+Vous pouvez choisir des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Pour un colis envoyé à l’étranger, le numéro du partenaire s’affiche et, si le lien DAO nomme un transporteur suivi par Peek, le colis peut y être suivi. DAO ne donne ni date d’arrivée prévue ni poids. Le code de retrait à 5 chiffres (envoyé par DAO par SMS/e-mail ou visible dans l’application dao) n’est pas affiché. Peek ne peut pas contacter DAO pour vous.
 
 ## Questions sur le suivi DAO
 

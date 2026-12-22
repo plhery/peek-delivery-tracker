@@ -3,7 +3,7 @@ title: PigeonShip tracking — numbers, statuses, and delivery
 description: Track PigeonShip same-day and final-mile deliveries in the US and Canada. Check 18-character numbers, live page statuses, due times, and support contacts.
 slug: pigeonship-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 PigeonShip is a final-mile delivery carrier operating across the United States and Canada, with offices in Provo, Utah, and Oakville, Ontario. Retailers, e-commerce shippers, and local businesses use PigeonShip for same-day, next-day, and regional e-commerce deliveries through services including **Pigeon Flex** (2–5 day nationwide delivery), **Pigeon Express** (2-day nationwide delivery), **Pigeon Connect** (on-demand same-day delivery), and **Pigeon Flash** (scheduled same-day delivery).
@@ -45,7 +45,7 @@ If your order still shows `Assigned` past its expected delivery time, or if the 
 
 Paste either your PigeonShip tracking number or the full `admin.pigeonship.com/shipping/tracking/package/...` link into Peek. If Peek does not pre-select PigeonShip for an unconventional code format, choose **Change** while adding the parcel or **Change carrier** on the parcel screen.
 
-Peek fetches PigeonShip's server-rendered tracking page directly through the open-source [universal-parcel-scraper PigeonShip adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). It reads the order's status code and label, whether it is delivered, and the deliver-by time (`dueDate`) when present, which Peek shows as the expected delivery. Peek leaves out the recipient's name, the driver's map coordinates, the progress rail and the delivery photos — open PigeonShip's own link to see the drop-off photo.
+Peek fetches PigeonShip's server-rendered tracking page directly through the open-source [universal-parcel-scraper PigeonShip adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). It reads the order's status code and label, whether it is delivered, and the deliver-by time (`dueDate`) when present, which Peek shows as the expected delivery. Open PigeonShip's own link to see the drop-off photo.
 
 Because PigeonShip shows only the current state, Peek adds a row dated when it saw each change of stage: an active `Assigned` order shows as **In transit** with its expected delivery time, and a completed delivery as **Delivered**.
 

@@ -3,7 +3,7 @@ title: Australia Post Sendungsverfolgung: Nummern, Status & Fach
 description: Australia Post Paket verfolgen: Artikelnummer finden, englische Statusmeldungen verstehen, Abholung in Postfiliale oder Parcel Locker, Zoll und Kontakt.
 slug: australia-post-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Australia Post ist der staatliche Postdienst **Australiens**. Ein Paket lässt sich ohne Benutzerkonto auf [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), in der AusPost-App oder durch Einfügen der Sendungsnummer oben verfolgen. Die Nummer stammt vom Absender: aus der Bestellbestätigung des Onlineshops, einer E-Mail von Australia Post oder vom Einlieferungsbeleg einer australischen Postfiliale.
@@ -97,7 +97,7 @@ StarTrack, die Kurier- und Frachtsparte von Australia Post, hat eine eigene Rufn
 
 Lehnt die Schnittstelle von Australia Post Peeks direkte Anfrage ab, öffnet ein Browser auf Peeks Server `auspost.com.au`; da externe Trackingdienste kaum Verlaufsdaten von Australia Post führen, bleibt der Verlauf knapp, falls auch der Browser abgewiesen wird.
 
-Peek zeigt den Status, jeden Scan mit Ort auf der Karte, den Zustellzeitpunkt, das Zielland sowie den Namen der Postfiliale oder des *Parcel Locker*, in dem die Sendung abholbereit liegt; Empfängername, Straßenadresse und Zustellfotos lässt Peek weg (bei einer Zustellung steht nur „Zugestellt“). Eigene Scans von Australia Post tragen ihren australischen Zeitzonenversatz – umgerechnet in die Zeitzone deines Geräts („Uhrzeiten in deiner Zeitzone: …“ unter dem Verlauf auf `peektracker.com` sowie in der iPhone- und Android-App). Solange das Paket unterwegs ist, zeigt Peek das voraussichtliche Lieferdatum oder die Datumsspanne von Australia Post, bis sie verstrichen ist – und am Liefertag das Zeitfenster, solange es noch nicht verstrichen ist – und blendet die Schätzung nach einem gescheiterten Zustellversuch oder einem Problem aus, ebenso sobald das Paket zugestellt, zurückgesandt oder abholbereit ist. Liefert Australia Post kein Datum (etwa bei Einwurf in einen Straßenbriefkasten oder handschriftlicher Adresse), kann das eigene Webtool von Australia Post anhand der Postleitzahl dennoch eines schätzen. Umleitungen oder Fachwechsel kann Peek nicht vornehmen.
+Eigene Scans von Australia Post tragen ihren australischen Zeitzonenversatz – umgerechnet in die Zeitzone deines Geräts („Uhrzeiten in deiner Zeitzone: …“ unter dem Verlauf auf `peektracker.com` sowie in der iPhone- und Android-App). Solange das Paket unterwegs ist, zeigt Peek das voraussichtliche Lieferdatum oder die Datumsspanne von Australia Post, bis sie verstrichen ist – und am Liefertag das Zeitfenster, solange es noch nicht verstrichen ist – und blendet die Schätzung nach einem gescheiterten Zustellversuch oder einem Problem aus, ebenso sobald das Paket zugestellt, zurückgesandt oder abholbereit ist. Liefert Australia Post kein Datum (etwa bei Einwurf in einen Straßenbriefkasten oder handschriftlicher Adresse), kann das eigene Webtool von Australia Post anhand der Postleitzahl dennoch eines schätzen. Umleitungen oder Fachwechsel kann Peek nicht vornehmen.
 
 Kennt Australia Post die Nummer noch nicht, zeigt Peek „Warten auf Australia Post“; bleibt sie zwei Tage lang überall unbekannt, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht, und nach vier Tagen ohne neuen Scan auf dem Transportweg blendet Peek „Hol dir Hilfe bei Australia Post“ ein.
 

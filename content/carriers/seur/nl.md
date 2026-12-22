@@ -3,7 +3,7 @@ title: SEUR tracking: nummers, statussen en Pickup-punten
 description: Volg een SEUR-pakket in Spanje: hoe het nummer eruitziet, wat de Spaanse statussen betekenen, Pickup-punten, gemiste bezorgingen en contact met SEUR.
 slug: seur-pakket-volgen
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR is een Spaanse pakket- en expresvervoerder, onderdeel van de Geopost-groep die ook DPD exploiteert. Je volgt een pakket zonder account op SEUR's miSEUR-trackingpagina op seur.com, via een SEUR-trackinglink of door het nummer in het vak hierboven te plakken.
@@ -24,7 +24,7 @@ Veertien cijfers passen ook bij DPD, BRT en andere vervoerders, dus controleer w
 
 ## Wat de trackingstatussen van SEUR betekenen
 
-De trackingsite van SEUR is beschikbaar in het Spaans en Engels. De statussen hieronder zijn de Spaanse, in hoofdletters, zoals SEUR ze schrijft en zoals Peek ze toont, behalve die voor bezorgde pakketten.
+De trackingsite van SEUR is beschikbaar in het Spaans en Engels. De statussen hieronder zijn de Spaanse, in hoofdletters, zoals SEUR ze schrijft.
 
 | Status van SEUR | Wat het voor jou betekent |
 | --- | --- |
@@ -76,7 +76,7 @@ Ga voor de klantenservice van SEUR naar het ondersteuningsgedeelte van miSEUR, o
 
 [Peek](/) vraagt 21-cijferige nummers rechtstreeks op bij SEUR. Bij 14 cijfers vraagt het de meest waarschijnlijke vervoerders tegelijk op, met SEUR als eerste voor lezers in Spanje. Je ziet "Checking tracking services…" en daarna "SEUR has this parcel." als alleen SEUR het pakket kent; druk anders op "Change" en kies SEUR. Doe hetzelfde voor een 7-cijferig nummer: SEUR hergebruikt deze nummers, dus Peek vraagt SEUR er niet uit zichzelf naar. Een miSEUR- of live-trackinglink met `tracking=` werkt ook, en er is geen postcode nodig. Een 21-cijferig nummer met `000` als 13e tot en met 15e cijfer waarvan het laatste cijfer ook als controlecijfer van Australia Post klopt, wordt aangezien voor een nummer van [Australia Post](carrier:australia-post): kies SEUR met "Change".
 
-Peek toont de status, de geschiedenis en het gewicht. SEUR geeft geen locatie mee bij zijn scans, dus verschijnt er niets op de kaart. Statussen blijven in het Spaans van SEUR; die voor bezorgde pakketten worden getoond als "Delivered". Peek laat het aantal pakketten, de afzender, de ontvanger en de bezorg-PIN en QR-code weg. De scantijden van SEUR bevatten geen betrouwbare tijdzone, dus Peek leest ze in Madrileense tijd en toont SEUR's eigen geschiedenis. Zendingen met meerdere pakketten worden alleen gevolgd via andere trackingdiensten. Je kunt een melding krijgen wanneer de status verandert.
+Peek toont de status, de geschiedenis en het gewicht. SEUR geeft geen locatie mee bij zijn scans, dus verschijnt er niets op de kaart. De scantijden van SEUR bevatten geen betrouwbare tijdzone, dus Peek leest ze in Madrileense tijd en toont SEUR's eigen geschiedenis. Zendingen met meerdere pakketten worden alleen gevolgd via andere trackingdiensten. Je kunt een melding krijgen wanneer de status verandert.
 
 ## Vragen over SEUR-tracking
 

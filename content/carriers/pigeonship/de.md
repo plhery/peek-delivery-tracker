@@ -3,7 +3,7 @@ title: PigeonShip Sendungsverfolgung: Nummern, Status & Hilfe
 description: Verfolge Same-Day- und Last-Mile-Lieferungen von PigeonShip in den USA und Kanada: 18-stellige Codes, Live-Status, Lieferzeiten und Support-Kontakte.
 slug: pigeonship-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 PigeonShip ist ein Zustelldienst für die letzte Meile in den USA und Kanada mit Büros in Provo (Utah) und Oakville (Ontario). Einzelhändler, E-Commerce-Versender und lokale Geschäfte nutzen PigeonShip für taggleiche, Next-Day- und regionale Lieferungen über Dienste wie **Pigeon Flex** (landesweite Zustellung in 2–5 Tagen), **Pigeon Express** (landesweite Zustellung in 2 Tagen), **Pigeon Connect** (Same-Day auf Abruf) und **Pigeon Flash** (geplante Same-Day-Lieferung).
@@ -45,7 +45,7 @@ Steht dein Auftrag über die erwartete Lieferzeit hinaus auf `Assigned` oder mel
 
 Füge entweder deine PigeonShip-Sendungsnummer oder den vollständigen Link `admin.pigeonship.com/shipping/tracking/package/...` in Peek ein. Wählt Peek PigeonShip bei einem abweichenden Format nicht vor, tippe beim Hinzufügen auf **Ändern** oder auf der Paketseite auf **Paketdienst ändern**.
 
-Peek ruft die serverseitig gerenderte Tracking-Seite von PigeonShip direkt über den Open-Source-[PigeonShip-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship) ab. Ausgelesen werden Statuscode und -bezeichnung, ob zugestellt wurde sowie die Zielzeit (`dueDate`), die Peek als erwartete Lieferung anzeigt. Empfängername, Kartenkoordinaten des Fahrers, Fortschrittsbalken und Zustellfotos lässt Peek weg — öffne den Link von PigeonShip selbst, um das Foto zu sehen.
+Peek ruft die serverseitig gerenderte Tracking-Seite von PigeonShip direkt über den Open-Source-[PigeonShip-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship) ab. Ausgelesen werden Statuscode und -bezeichnung, ob zugestellt wurde sowie die Zielzeit (`dueDate`), die Peek als erwartete Lieferung anzeigt. Öffne den Link von PigeonShip selbst, um das Foto zu sehen.
 
 Weil PigeonShip nur den aktuellen Zustand anzeigt, fügt Peek bei jedem beobachteten Phasenwechsel eine datierte Zeile hinzu: Ein aktiver `Assigned`-Auftrag erscheint als **Unterwegs** mit erwarteter Lieferzeit, eine abgeschlossene Lieferung als **Zugestellt**.
 

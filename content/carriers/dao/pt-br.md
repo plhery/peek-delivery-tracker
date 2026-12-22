@@ -3,7 +3,7 @@ title: Rastreamento DAO: status, daoSHOP e entregas não realizadas
 description: Rastreie encomendas da DAO na Dinamarca: onde encontrar o código de 20 dígitos, significado dos status, entregas noturnas, retirada no daoSHOP e contato.
 slug: dao-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A DAO (Dansk Avis Omdeling) é uma transportadora dinamarquesa que entrega jornais desde 1921 e leva encomendas de lojas virtuais até a sua porta durante a noite ou para um ponto de retirada daoSHOP. Digite o código da encomenda na página "Track your parcel" da DAO, no app dao ou cole-o na caixa acima. O código vem no e-mail de envio da loja ou no SMS e e-mail enviados pela própria DAO.
@@ -88,7 +88,7 @@ As movimentações da DAO não trazem fuso horário: o Peek as interpreta no rel
 
 Quando a movimentação mais recente completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data desse registro, como "Sem atualizações desde seg 12 out". A página então mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com um link "Pedir ajuda a DAO" para a central de ajuda da DAO. Após três semanas sem novidade, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
-O Peek envia notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Em encomendas enviadas ao exterior, o código do parceiro aparece e, se o link da DAO indicar uma transportadora listada no Peek, o envio pode ser seguido lá. A DAO não informa data prevista de entrega nem peso. Nomes mascarados, seu endereço e código postal, além de endereço, horário e posição no mapa do ponto de retirada são omitidos. O Peek não entra em contato com a DAO por você.
+O Peek envia notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega". Em encomendas enviadas ao exterior, o código do parceiro aparece e, se o link da DAO indicar uma transportadora listada no Peek, o envio pode ser seguido lá. A DAO não informa data prevista de entrega nem peso. O Peek não entra em contato com a DAO por você.
 
 ## Perguntas sobre o rastreamento da DAO
 

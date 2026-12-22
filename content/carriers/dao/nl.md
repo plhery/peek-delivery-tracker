@@ -3,7 +3,7 @@ title: DAO pakket volgen: statussen, daoSHOP en gemiste bezorging
 description: Volg een DAO pakket in Denemarken met je 20-, 13- of 9-cijferige nummer: daoSHOP afhalen met 5-cijferige code, nachtbezorging, statussen en contact.
 slug: dao-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Volg een DAO-pakket in Denemarken door je 20-, 13- of 9-cijferige pakketnummer in te voeren op de pagina "Track your parcel" van DAO, in de dao-app of in het zoekvak hierboven. DAO (Dansk Avis Omdeling, actief sinds 1921) bezorgt online bestellingen 's nachts 365 dagen per jaar aan je deur of bij een **daoSHOP**-afhaalpunt, waar je afhaalt met het pakketnummer en de 5-cijferige afhaalcode uit de sms en e-mail.
@@ -88,7 +88,7 @@ De scans van DAO bevatten geen tijdzone: Peek leest ze op de klok van de scanloc
 
 Wanneer de nieuwste scan vier dagen oud is en het pakket nog op "Label created", "Received by carrier" of "In transit" staat, toont Peek die datum ("No tracking update since Mon 12 Oct"), de melding "Parcels often go quiet on long flights, at customs or over a weekend." en een knop "Get help from DAO" naar het hulpcentrum. Na drie weken zonder nieuwe scan staat er "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Peek kan meldingen sturen bij "Every scan", "Important steps" of "Delivery only". Voor een pakket naar het buitenland wordt het partnernummer getoond, en als de link van DAO een vervoerder uit de lijst van Peek noemt kan het pakket daar verder worden gevolgd. DAO geeft geen verwachte aankomstdag en geen gewicht. Gemaskeerde namen, jouw adres en postcode, en adres, openingstijden en kaartpositie van de winkel blijven weg. Peek kan geen contact opnemen met DAO namens jou.
+Peek kan meldingen sturen bij "Every scan", "Important steps" of "Delivery only". Voor een pakket naar het buitenland wordt het partnernummer getoond, en als de link van DAO een vervoerder uit de lijst van Peek noemt kan het pakket daar verder worden gevolgd. DAO geeft geen verwachte aankomstdag en geen gewicht. Peek kan geen contact opnemen met DAO namens jou.
 
 ## Veelgestelde vragen over DAO tracking
 

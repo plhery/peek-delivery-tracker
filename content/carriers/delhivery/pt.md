@@ -3,7 +3,7 @@ title: Seguimento Delhivery: números AWB, estados e apoio
 description: Segue uma encomenda Delhivery na Índia ou para o estrangeiro: formato do número AWB, significado de estados como RTO, falhas na entrega, alfândega e suporte.
 slug: seguimento-delhivery
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Fundada em 2011, a Delhivery (*Delhivery Limited*) apresenta-se como o maior operador logístico totalmente integrado da Índia: entrega compras online de marketplaces e lojas em mais de `18 850` códigos PIN e expede da Índia para mais de `220` países e territórios. Podes seguir uma encomenda na [página de seguimento da Delhivery](https://www.delhivery.com/tracking) com o número AWB, o ID da encomenda (`Order Id`), um `LRN` ou o teu telemóvel, ou colar o AWB na caixa acima.
@@ -72,7 +72,7 @@ Para reembolso ou novo envio de uma compra online, contacta primeiro a loja que 
 
 Cola o AWB de 13 ou 14 algarismos no [Peek](/): como várias transportadoras usam estes comprimentos, o Peek mostra «A verificar serviços de seguimento…» e consulta automaticamente a Delhivery quando acedes a partir da Índia com um código iniciado por `1`–`9` e terminado em `0`–`6` («Delhivery tem esta encomenda.»). A partir de qualquer outro país, o Peek consulta a Delhivery em último lugar, depois de as outras transportadoras e os serviços de seguimento não encontrarem o número. Para números iniciados por `0` ou terminados em `7`, `8` ou `9`, toca em «Alterar» e escolhe a Delhivery. Para outro comprimento, a escolha manual indica que «não emite números como este».
 
-Guardada na Delhivery, antes da primeira leitura surge «À espera de Delhivery». O Peek lê o seguimento público sem conta: mostra as leituras concluídas com a cidade (ignorando etapas futuras da barra e dados do destinatário), determina o ano dos marcos de carga pelo dia da semana, lê as horas no fuso indiano (`Asia/Kolkata`, `UTC+5:30`) e converte-as para o fuso do teu dispositivo («Horas no teu fuso horário: …»), sem data prevista. Uma encomenda devolvida ao vendedor aparece como «Devolvida ao remetente» e não «Entregue».
+Guardada na Delhivery, antes da primeira leitura surge «À espera de Delhivery». O Peek lê o seguimento público sem conta: mostra as leituras concluídas com a cidade (ignorando etapas futuras da barra), determina o ano dos marcos de carga pelo dia da semana, lê as horas no fuso indiano (`Asia/Kolkata`, `UTC+5:30`) e converte-as para o fuso do teu dispositivo («Horas no teu fuso horário: …»), sem data prevista. Uma encomenda devolvida ao vendedor aparece como «Devolvida ao remetente» e não «Entregue».
 
 Com a encomenda aberta ou no dia da entrega com notificações ativas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos desde as `06:00` da Índia no dia em que a Delhivery regista «Em distribuição» enquanto o localizador da Delhivery responder (apenas por serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); nos restantes casos, e após 12 horas em «Etiqueta criada» / «Aceite pela transportadora» ou dois dias sem leituras, de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Notificações à escolha: «Todos os registos», «Passos importantes» ou «Só a entrega». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. O Peek não pode contactar a Delhivery nem a loja por ti.
 

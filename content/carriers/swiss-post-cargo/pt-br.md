@@ -3,7 +3,7 @@ title: Rastreamento Swiss Post Cargo: status, entrega e contato
 description: Rastreie uma carga Swiss Post Cargo (antiga PostLogistics): códigos SSCC e PL, significado de Data entry POST e Loaded for Delivery, entrega e contato.
 slug: swiss-post-cargo-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A Swiss Post Cargo é a marca de cargas dos Correios Suíços (Swiss Post): paletes e outras mercadorias transportadas por caminhão, de volumes avulsos a cargas fechadas, e não encomendas comuns. Rastreie uma remessa na página Track & Trace (tt.swisspost-cargo.com) com o código de barras ou a referência enviada pelo remetente, ou cole-o na caixa acima. Se você tiver um código de encomenda comum da Swiss Post, consulte a [página da Swiss Post](carrier:swiss-post).
@@ -69,7 +69,7 @@ Para cartas e encomendas comuns da Swiss Post (não Cargo), o telefone é +41 84
 
 Um código de barras de 20 dígitos iniciado em `00` pertence a quem enviou e não a uma transportadora única; por isso o [Peek](/) mostra "Consultando serviços de rastreamento…" e seleciona Swiss Post Cargo apenas se ela reconhecer o código. Referências no formato `PL-48291736` são consultadas na Swiss Post Cargo e na TNT Italy, que usa formato parecido. Para qualquer outra referência de 6 a 40 letras e dígitos, selecione Swiss Post Cargo em "Trocar", ou cole um link Track & Trace de tt.swisspost-cargo.com ou apv.swisspost-cargo.com (`/public/trackandtrace/` seguido do número). Se um link desses trouxer número de encomenda comum da Swiss Post, o Peek o rastreia como Swiss Post.
 
-O Peek mostra a etapa, o histórico com a cidade de cada leitura no mapa e o horário da entrega, interpretado em Zurique e convertido para o fuso do seu dispositivo. Os textos permanecem em inglês, e `Loaded for Delivery` conta como "Saiu para entrega". As linhas de assinatura e imagem se fundem à leitura de entrega (sem exibir a foto). O Peek omite seu nome e endereço e não tem previsão de entrega, peso nem ponto de retirada.
+O Peek mostra a etapa, o histórico com a cidade de cada leitura no mapa e o horário da entrega, interpretado em Zurique e convertido para o fuso do seu dispositivo. Os textos permanecem em inglês, e `Loaded for Delivery` conta como "Saiu para entrega". As linhas de assinatura e imagem se fundem à leitura de entrega (sem exibir a foto). O Peek não tem previsão de entrega, peso nem ponto de retirada.
 
 Se várias remessas compartilharem a mesma referência, ela só funciona quando apenas uma tiver leituras nos últimos 60 dias; caso contrário a Swiss Post Cargo não a encontra (o Peek mostra "Aguardando Swiss Post Cargo" e após dois dias sugere conferir o número) — nesses casos, use o código de barras. Com a remessa aberta ou no dia da entrega com notificações ligadas, o Peek consulta a cada 10 minutos no máximo, ou a cada 2 minutos a partir das 6h (horário suíço) no dia em que sai para entrega, enquanto o rastreador da própria Swiss Post Cargo responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia), notificando cada leitura, etapas importantes ou apenas o dia da entrega. Fora disso, e após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações do envio estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega.
 

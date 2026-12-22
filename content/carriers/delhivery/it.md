@@ -3,7 +3,7 @@ title: Tracciamento Delhivery: numeri AWB, stati e assistenza
 description: Traccia un pacco Delhivery in India o verso l'estero: formato del codice AWB, significato di RTO e altri stati, mancate consegne, dogana e supporto ufficiale.
 slug: tracciamento-delhivery
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Fondata nel 2011, Delhivery (*Delhivery Limited*) si presenta come il maggiore operatore logistico completamente integrato dell'India: consegna ordini online per marketplace e negozi in oltre `18.850` codici PIN e spedisce dall'India verso più di `220` Paesi e territori. Puoi seguire un collo sulla [pagina di tracciamento Delhivery](https://www.delhivery.com/tracking) con il numero AWB, l'ID ordine (`Order Id`), un `LRN` o il tuo numero di cellulare, oppure incollando l'AWB nel campo qui sopra.
@@ -72,7 +72,7 @@ Per rimborsi o nuove spedizioni di un ordine online, il referente resta il negoz
 
 Incolla l'AWB a 13 o 14 cifre in [Peek](/): poiché molti corrieri condividono queste lunghezze, Peek mostra «Verifica dei servizi di tracciamento…» e interroga automaticamente Delhivery quando ti colleghi dall'India con un numero che inizia per `1`–`9` e termina con `0`–`6` («Delhivery ha questo pacco.»). Da qualsiasi altro Paese, Peek interroga Delhivery per ultimo, quando gli altri corrieri e i servizi di tracciamento non hanno trovato il numero. Per codici che iniziano per `0` o finiscono con `7`, `8` o `9`, tocca «Cambia» e seleziona Delhivery. Per lunghezze diverse, la scelta manuale avvisa che «non emette numeri come questo».
 
-Archiviato sotto Delhivery, prima della prima scansione compare «In attesa di Delhivery». Peek legge il tracciamento pubblico senza account: mostra le scansioni effettuate con la città (saltando le tappe future della barra e i dati del destinatario), ricava l'anno delle tappe cargo dal giorno della settimana, legge gli orari sul fuso indiano (`Asia/Kolkata`, `UTC+5:30`) e li converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), senza data stimata. Un collo riconsegnato al venditore viene mostrato come «Restituito al mittente» e non «Consegnato».
+Archiviato sotto Delhivery, prima della prima scansione compare «In attesa di Delhivery». Peek legge il tracciamento pubblico senza account: mostra le scansioni effettuate con la città (saltando le tappe future della barra), ricava l'anno delle tappe cargo dal giorno della settimana, legge gli orari sul fuso indiano (`Asia/Kolkata`, `UTC+5:30`) e li converte nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), senza data stimata. Un collo riconsegnato al venditore viene mostrato come «Restituito al mittente» e non «Consegnato».
 
 A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle `06:00` ora indiana nel giorno in cui Delhivery scansiona il pacco «In consegna» finché il tracker Delhivery risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Notifiche a scelta: «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Peek non può contattare Delhivery o il venditore per te.
 

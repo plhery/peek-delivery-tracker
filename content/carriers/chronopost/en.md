@@ -3,7 +3,7 @@ title: Chronopost tracking: numbers, statuses and pickup points
 description: Track a Chronopost France parcel in English: 13-character & 15-character DPD numbers, French status translations, 8-day Pickup relay holds and 09 69 39 13 91.
 slug: chronopost-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Chronopost is the express parcel carrier of France's La Poste Groupe (part of Geopost alongside DPD). Paste your 13-character (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12-digit or 14/15-character parcel number in the box above (or on chronopost.fr) to track your shipment — below you'll find English translations of Chronopost's French statuses, Pickup relay and locker holding limits (8 and 5 days) and support details.
@@ -82,7 +82,7 @@ For 14 digits and a valid check character, Peek asks Chronopost, [DPD Switzerlan
 
 Some scans stay in French. Peek maps each scan's office and shows the destination country, delivery time, the partner's number in Germany or Portugal and, while the parcel waits, the relay or locker's name and address.
 
-While the parcel is on its way, Peek shows the delivery day Chronopost's tracking page estimates, with its time slot when it gives one; a booked redelivery day or delivery slot takes its place, as does the coming Monday when Chronopost writes `Livraison prévue lundi prochain` between Friday and Sunday. Peek drops your address and the point's contacts. A parcel to Germany or Portugal with a partner number can be followed to that country's DPD. After a return starts, delivery counts as returned to sender. A scan Chronopost gives without a time zone is read on the clock of its place.
+While the parcel is on its way, Peek shows the delivery day Chronopost's tracking page estimates, with its time slot when it gives one; a booked redelivery day or delivery slot takes its place, as does the coming Monday when Chronopost writes `Livraison prévue lundi prochain` between Friday and Sunday. A parcel to Germany or Portugal with a partner number can be followed to that country's DPD. After a return starts, delivery counts as returned to sender. A scan Chronopost gives without a time zone is read on the clock of its place.
 
 While Chronopost's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Chronopost scans the parcel out for delivery, from 6 a.m. French time (or from 30 minutes before a delivery slot Chronopost gives opens), those 10-minute checks step up to every 2 minutes, or every 5 minutes after a check that had to open a browser, as reading Chronopost's estimated delivery day usually does; where no delivery slot is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. A parcel out for delivery since an earlier day is checked hourly until Chronopost scans it again.
 

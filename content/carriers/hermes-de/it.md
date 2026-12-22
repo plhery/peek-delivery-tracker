@@ -3,7 +3,7 @@ title: Tracking Hermes Germania: stati spiegati, consegna e dogana
 description: Traccia un pacco Hermes Germany (myHermes) in italiano: formati del numero di spedizione, significato degli stati, consegna in Italia o Svizzera, dogana e Peek.
 slug: tracking-hermes
 published: 2026-11-18
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Hermes Germany (indicato anche come *myHermes* o *Hermes Borderguru*) è il corriere pacchi tedesco del gruppo Otto (*Otto Group*). Per seguire un ordine partito dalla Germania puoi usare il sito tedesco `myhermes.de` oppure incollare il codice nel riquadro qui sopra su [Peek](/) per leggere subito lo stato in italiano e gli orari nel tuo fuso orario.
@@ -65,7 +65,7 @@ Le righe `Für die Sendung wurde ein WunschPaketShop gebucht.` e `Ein WunschTag 
 
 ## Tracciare un pacco Hermes Germany con Peek
 
-[Peek](/) interroga il servizio destinatari di Hermes senza CAP e accetta i link `myhermes.de`. Estrae dai testi la località del deposito, della regione, del paese o del *PaketShop* per la mappa, converte le date ("Orari nel tuo fuso orario: …") e legge solo l'indirizzo del *PaketShop* attivo o usato, mai quello domestico.
+[Peek](/) interroga il servizio destinatari di Hermes senza CAP e accetta i link `myhermes.de`. Estrae dai testi la località del deposito, della regione, del paese o del *PaketShop* per la mappa, converte le date ("Orari nel tuo fuso orario: …") e mostra l'indirizzo del *PaketShop* attivo o usato.
 
 Mentre tieni aperta la spedizione, o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti — e ogni 2 minuti nel giorno di uscita in consegna dalle 6:00 tedesche (o mezz'ora prima della fascia Hermes) — finché Hermes risponde direttamente (tramite servizi di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza scansioni, fino a ogni 15 minuti in quel giorno); negli altri casi controlla ogni ora, anche dopo due giorni senza novità (o 12 ore su "Etichetta creata" o "Preso in carico"), e ogni 6 ore dopo sette giorni senza novità su "Etichetta creata". Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Con un partner locale segue la cadenza di quest'ultimo. Avvisi per "Ogni scansione", "Passaggi importanti" o "Solo la consegna"; i vecchi codici cancellati restituiscono 404.
 

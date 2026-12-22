@@ -3,7 +3,7 @@ title: Maersk eCommerce 追踪：1M 包裹单号、扫描状态与末端交接
 description: 追踪 Maersk eCommerce（B2C Europe / InterPost）包裹：19 位 1M 单号结构、70000–77200 状态码、末端交接与客服。
 slug: maersk-ecommerce-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 **Maersk eCommerce**（*Maersk Logistics & Services USA Inc.*，整合了原有的 *B2C Europe* 与 *InterPost* 包裹平台）是马士基集团（A.P. Moller–Maersk）旗下的国内及跨境 B2C 包裹派送网络（[maersk.com/supply-chain-logistics/e-commerce-logistics](https://www.maersk.com/supply-chain-logistics/e-commerce-logistics)）。该网络每年在北美和欧洲通过超过 75 家对接承运商处理逾 8,000 万件包裹，在自有设施完成网店包裹分拣，在国际线路上办理 B2C 清关，并将末端派送交由当地快递与邮政运营商完成，例如 [Amazon Logistics](carrier:amazon-logistics)、[OnTrac](carrier:ontrac) 和 [DPD Austria](carrier:dpd-at)。你可以将 19 位 `1M` 单号粘贴到上方输入框，同时追踪马士基自有设施扫描及同步回传的当地承运商节点。
@@ -64,7 +64,7 @@ Maersk E-Commerce 在北美和欧洲 32 个国家提供完整派送覆盖，并�
 
 输入 19 位 `1M` 包裹单号（例如虚构单号 `1MAB4829C7360514928` 或 `1MKX7391E4829173605`）时，[Peek](/) 会将其作为唯一候选自动向 Maersk eCommerce 查询，并在马士基包裹接口确认后显示“Maersk eCommerce 有这个包裹的记录。”Peek 也会直接识别粘贴的 `maersk.com/tracking/parcel/` 链接。如需手动选择，可在添加时点击“更换”（或在包裹详情页点击“更换快递公司”），搜索“B2C Europe”、“InterPost”、“Maersk Parcel”或“Maersk E-Delivery”也能找到。
 
-Peek 会读取马士基包裹追踪接口，并展示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“需要留意”、“已签收”）、马士基及末端承运商的扫描原文、城市与地区、马士基给出的预计送达日、目的地国家及签收时间。内部状态码与服务名称不会在 Peek 各客户端显示。马士基自有扫描及多数合作伙伴扫描带有时区偏移；不带偏移的合作扫描（如 DPD）会按扫描地时区解析（例如格拉茨的扫描按维也纳时间），否则沿用相邻扫描的时区，再统一换算为你的设备本地时区。若追踪器重复列出同一条合作商扫描，Peek 仅保留一条。当马士基给出 [Amazon Logistics](carrier:amazon-logistics)、[OnTrac](carrier:ontrac) 或 [DPD Austria](carrier:dpd-at) 且对应单号符合其规则时，Peek 会核验其承运状态，随后在页面显示“由……派送”及承运商名称，并列出两个单号。Peek 不会读取客户订单号、目的地城市和邮编，也不会读取合作伙伴链接。
+Peek 会读取马士基包裹追踪接口，并展示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“需要留意”、“已签收”）、马士基及末端承运商的扫描原文、城市与地区、马士基给出的预计送达日、目的地国家及签收时间。内部状态码与服务名称不会在 Peek 各客户端显示。马士基自有扫描及多数合作伙伴扫描带有时区偏移；不带偏移的合作扫描（如 DPD）会按扫描地时区解析（例如格拉茨的扫描按维也纳时间），否则沿用相邻扫描的时区，再统一换算为你的设备本地时区。若追踪器重复列出同一条合作商扫描，Peek 仅保留一条。当马士基给出 [Amazon Logistics](carrier:amazon-logistics)、[OnTrac](carrier:ontrac) 或 [DPD Austria](carrier:dpd-at) 且对应单号符合其规则时，Peek 会核验其承运状态，随后在页面显示“由……派送”及承运商名称，并列出两个单号。
 
 在马士基追踪接口正常响应期间，当你打开包裹页面或在派送当天开启通知时，Peek 最高每 10 分钟检查一次；在马士基出现 `77203`（`Out for Delivery`）当天的最新扫描所在时区早上 6 点起，改为每 2 分钟检查一次。其余时间每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，则改为每小时检查一次；停留在“已生成面单”满七天后改为每 6 小时一次。当马士基追踪接口无响应而 Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送中当天最高每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

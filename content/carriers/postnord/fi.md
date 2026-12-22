@@ -3,7 +3,7 @@ title: PostNord-seuranta: lähetystunnus, tilat ja tulli
 description: Seuraa PostNordin pakettia Suomessa: miltä lähetystunnus näyttää, mitä seurannan tilat tarkoittavat, miten noudat paketin automaatista ja mitä tullista maksat.
 slug: postnord-seuranta
 published: 2026-10-23
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 PostNord on posti- ja logistiikkakonserni, joka syntyi Tanskan ja Ruotsin postien yhdistyessä. Se kuljettaa lähetyksiä Pohjoismaissa sekä Pohjoismaihin ja niistä muualle. Suomessa PostNord tuo verkkokauppojen paketteja kotiin, palvelupisteisiin ja pakettiautomaatteihin. PostNord ei ole sama yhtiö kuin [Posti](carrier:posti), jolla on oma seurantansa. Pakettia seuraat [PostNordin seurannassa](https://tracking.postnord.com/fi/) tai PostNord-sovelluksessa lähetystunnuksella, tai voit liittää tunnuksen yllä olevaan kenttään. Tunnuksen saat lähettäjältä, yleensä verkkokaupalta.
@@ -103,7 +103,7 @@ PostNordin sivuilla:
 
 Jos tunnuksessa on muuten 10–20 numeroa, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä. Valitse PostNord painikkeella "Change", jolla vaihdat myös väärin valitun yhtiön. Linkki tracking.postnord.com- tai postnord.fi-sivulta vie tunnuksen suoraan PostNordille.
 
-Peek lukee PostNordin seurannan englanniksi, joten näet PostNordin englanninkieliset tekstit. `The shipment item has been delivered to a service point.` tarkoittaa, että paketti odottaa sinua palvelupisteessä, ei sitä, että olisit saanut sen, ja `The shipment item is being customs cleared by us.` sitä, että paketti on tullauksessa. Peek näyttää jokaisen skannauksen paikan, lähettäjän, painon, mitat ja kohdemaan sekä noutoa odottavan paketin palvelupisteen nimen ja osoitteen. Tekstiviesti- ja sähköposti-ilmoitukset jäävät pois, ja `The shipment item has been stored.` merkitään ongelmaksi. Nimeäsi Peek ei tallenna, eikä se näytä arvioitua toimitusaikaa, vaikka PostNordin seuranta näyttäisi. Skannaukset näkyvät kartalla.
+`The shipment item has been delivered to a service point.` tarkoittaa, että paketti odottaa sinua palvelupisteessä, ei sitä, että olisit saanut sen, ja `The shipment item is being customs cleared by us.` sitä, että paketti on tullauksessa. Peek näyttää jokaisen skannauksen paikan, lähettäjän, painon, mitat ja kohdemaan sekä noutoa odottavan paketin palvelupisteen nimen ja osoitteen. Tekstiviesti- ja sähköposti-ilmoitukset jäävät pois, ja `The shipment item has been stored.` merkitään ongelmaksi. Nimeäsi Peek ei tallenna, eikä se näytä arvioitua toimitusaikaa, vaikka PostNordin seuranta näyttäisi. Skannaukset näkyvät kartalla.
 
 Kun paketti on auki Peekissä tai on sen jakelupäivä ja ilmoitukset ovat päällä, Peek tarkistaa sen jopa 10 minuutin välein. Kun PostNord on skannannut paketin jakeluun, Peek tarkistaa sen jakelupäivänä paikallista aikaa kello 6 alkaen jopa 2 minuutin välein, kun PostNordin oma seuranta vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä jopa 15 minuutin välein). Jos uutta tietoa ei tule kahteen päivään (tai 12 tuntiin, kun paketin tila on yhä "Label created" tai "Received by carrier"), Peek tarkistaa sen kerran tunnissa, ja kuuden tunnin välein, kun tila on ollut "Label created" seitsemän päivää. Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa.
 

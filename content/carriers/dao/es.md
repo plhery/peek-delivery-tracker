@@ -3,7 +3,7 @@ title: Seguimiento DAO: estados, daoSHOP y entregas fallidas
 description: Sigue un paquete DAO en Dinamarca: número de 20 dígitos, significado de los estados, entregas nocturnas, recogida en daoSHOP y contacto con DAO.
 slug: seguimiento-dao
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 DAO (Dansk Avis Omdeling) es una empresa danesa que reparte periódicos desde 1921 y entrega paquetes de tiendas online en tu puerta durante la noche o en un punto de recogida daoSHOP. Introduce el número de paquete en la página «Track your parcel» de DAO, en la app dao o pégalo en el recuadro de arriba. El número llega en el correo de envío de la tienda o en el SMS y correo de DAO.
@@ -88,7 +88,7 @@ Los escaneos de DAO no traen zona horaria: Peek los interpreta en la hora local 
 
 Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), acompañado de la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a DAO».
 
-Puedes activar notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». En un envío al extranjero se muestra el número del socio y, si el enlace de DAO nombra un transportista de la lista de Peek, el paquete puede seguirse allí. DAO no da fecha estimada de llegada ni peso. Quedan fuera los nombres ocultos, tu dirección y código postal, la dirección, horario y ubicación del establecimiento, el código de recogida de 5 dígitos (que DAO envía por SMS/correo o en la app dao) y cualquier firmante. Peek no puede contactar con DAO por ti.
+Puedes activar notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». En un envío al extranjero se muestra el número del socio y, si el enlace de DAO nombra un transportista de la lista de Peek, el paquete puede seguirse allí. DAO no da fecha estimada de llegada ni peso. Peek no muestra el código de recogida de 5 dígitos (que DAO envía por SMS/correo o en la app dao). Peek no puede contactar con DAO por ti.
 
 ## Preguntas sobre el seguimiento de DAO
 

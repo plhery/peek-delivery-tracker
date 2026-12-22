@@ -3,7 +3,7 @@ title: Intelcom / Dragonfly 快递查询：单号、状态与客服
 description: 查询加拿大 Intelcom 与 Dragonfly 快递包裹：单号格式、趣味状态含义、派送时间与安全放件、自提点、诈骗防范及客服电话。
 slug: intelcom-dragonfly-kuaidi-chaxun
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Intelcom 是一家总部位于蒙特利尔的末端派送快递公司，在加拿大各地为 Amazon、Walmart 和 Canadian Tire 等商家派送网购订单。在魁北克省以外地区，它现在以 Dragonfly（Dragonfly Shipping）品牌运营，因此同一个包裹可能会显示其中任一名称。你可以用网店发货邮件或订单页面上的单号，在 dragonflyshipping.ca 或 intelcom.ca 查询，也可以直接把单号粘贴到上方查询框中。
@@ -83,7 +83,7 @@ Intelcom 和 Dragonfly 网站公布的渠道：
 
 对于上述 `INTLCM` 单号，以及包含 `tracking-id=` 的任何 intelcom.ca 或 dragonflyshipping.ca 链接（无论里面是什么单号），[Peek](/) 都会立刻识别为 Intelcom。`CRIN` 单号只有在第三方追踪服务指明为 Intelcom 时才会被自动归属；否则请在添加时点击“更换”选择“Intelcom / Dragonfly”，或在已添加的包裹上点击“更换快递公司”。商家参考号无法单凭编号识别，但只要你选择了 Intelcom / Dragonfly，Peek 就会按原样提交查询。
 
-Peek 直接读取 Dragonfly 的追踪数据，并按原样显示英文状态文案，即便是魁北克省的包裹也是如此。每一步都有精确时间；Dragonfly 不提供地点信息。Peek 会显示预计送达时间——交付司机后显示时间段，在此之前显示日期——对 Amazon、Walmart 或 Canadian Tire 等大型商家还会显示发件人名称。当 Dragonfly 提供收件人姓名时，Peek 只在“收件人”下向你本人展示；你分享包裹的对象看不到该姓名。Peek 会略去司机姓名、你的地址和电话以及投递凭证，也不显示自提点或重量。它无法修改派送或展示照片。
+Peek 直接读取 Dragonfly 的追踪数据，并按原样显示英文状态文案，即便是魁北克省的包裹也是如此。每一步都有精确时间；Dragonfly 不提供地点信息。Peek 会显示预计送达时间——交付司机后显示时间段，在此之前显示日期——对 Amazon、Walmart 或 Canadian Tire 等大型商家还会显示发件人名称。当 Dragonfly 提供收件人姓名时，Peek 只在“收件人”下向你本人展示；你分享包裹的对象看不到该姓名。Peek 会略去司机姓名、你的电话以及投递凭证，也不显示自提点或重量。它无法修改派送或展示照片。
 
 当你打开包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟检查一次；在 Dragonfly 扫出外出派送的当天（若 Dragonfly 给出了时间段，则从该时间段前半小时起），只要 Dragonfly 自己的查询系统正常响应，就每 2 分钟检查一次。Peek 像 Dragonfly 为扫描定日那样按 UTC 计算这一天，因此会在东部时间晚上 7 点（太平洋时间下午 4 点）结束，夏令时晚一小时：尽管 Dragonfly 派送到晚上 10 点，但该时间之后的晚间派送不再享有 2 分钟一次的检查。其余时间 Peek 每小时检查一次。若仅显示“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，会改为每小时检查一次；停留在“已生成面单”满七天后改为每 6 小时一次。当 Dragonfly 的查询系统无响应、Peek 仅通过第三方追踪服务跟进时，Peek 每小时检查一次，无新动态满一天后改为每 3 小时一次，在外出派送当天最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

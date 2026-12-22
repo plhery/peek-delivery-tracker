@@ -3,7 +3,7 @@ title: Suivi SEUR : numéro, statuts espagnols et points Pickup
 description: Suis un colis SEUR depuis l’Espagne vers la France, la Belgique ou la Suisse : format du numéro, sens des statuts espagnols, points Pickup et contact.
 slug: suivi-seur
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SEUR est un transporteur espagnol de colis et d’express du groupe Geopost, comme DPD et [Chronopost](carrier:chronopost). Tu peux suivre ton envoi sans compte dans miSEUR sur seur.com, avec un lien SEUR ou en collant le numéro ci-dessus.
@@ -91,7 +91,7 @@ Pour SEUR, passe par l’espace d’aide de miSEUR sur seur.com. Côté Geopost 
 
 [Peek](/) interroge directement SEUR pour les numéros à 21 chiffres et les codes `REC` (sauf `000` aux chiffres 13 à 15, attribué à [Australia Post](carrier:australia-post) quand le dernier chiffre vaut aussi comme chiffre de contrôle d’Australia Post : touche « Changer » et choisis SEUR sous « Correspond à ce numéro »). Pour 22 chiffres, Peek interroge SEUR et Austrian Post avant les services de suivi et USPS. Pour 14 chiffres, il teste les transporteurs par vagues — en France [Chronopost](carrier:chronopost), [Ciblex](carrier:ciblex), Hermes, DPD Belgium et [DPD Suisse](carrier:dpd-ch), puis DPD Pays-Bas, [DPD Allemagne](carrier:dpd-de), SEUR, [BRT](carrier:brt) et DPD UK. Tu vois « Vérification des services de suivi… » puis « SEUR a ce colis. » si seul SEUR répond ; sinon, utilise « Changer » (ou « Changer de transporteur »), comme pour un code à 7 chiffres que SEUR réutilise. Les liens avec `tracking=` marchent sans code postal.
 
-Peek affiche le statut, l’historique et le poids, sans carte car SEUR ne fournit aucun lieu. Certains scans restent en espagnol ; les avis de retard gardent l’étape précédente. Peek écarte le nombre de colis, l’expéditeur, le destinataire, le PIN et le QR code, lit les heures à l’heure de Madrid (« Heures dans ton fuseau horaire : … ») et suit les envois multi-colis via d’autres services.
+Peek affiche le statut, l’historique et le poids, sans carte car SEUR ne fournit aucun lieu. Certains scans restent en espagnol ; les avis de retard gardent l’étape précédente. Peek lit les heures à l’heure de Madrid (« Heures dans ton fuseau horaire : … ») et suit les envois multi-colis via d’autres services.
 
 Peek vérifie le suivi jusqu’à toutes les 10 minutes tant que tu as le colis ouvert ou, le jour de la livraison, avec les notifications activées, et toutes les heures sinon (ainsi qu’après deux jours sans nouveauté, ou 12 heures sur « Étiquette créée » ou « Pris en charge »). En statut « En livraison », il vérifie jusqu’à toutes les 2 minutes dès 6 h 00 (heure de Madrid) tant que SEUR répond directement ; via les seuls services de suivi, toutes les heures, toutes les 3 heures après un jour calme et jusqu’à toutes les 15 minutes le jour de la livraison tant que tu as le colis ouvert ou les notifications activées (« Chaque scan », « Étapes importantes » ou « Livraison seulement »).
 

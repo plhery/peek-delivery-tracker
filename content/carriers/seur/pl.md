@@ -3,7 +3,7 @@ title: Śledzenie przesyłek SEUR: numer, statusy i punkty Pickup
 description: Śledź paczkę SEUR z Hiszpanii do Polski: formaty numerów, znaczenie hiszpańskich statusów, punkty Pickup, doręczenie w sieci Geopost i kontakt.
 slug: sledzenie-seur
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SEUR to hiszpańska firma kurierska z grupy Geopost — tej samej, do której należą [DPD Polska](carrier:dpd-pl), [DPD Szwajcaria](carrier:dpd-ch), [Chronopost](carrier:chronopost) i [BRT](carrier:brt). Paczkę sprawdzisz bez konta w miSEUR na seur.com, przez link SEUR albo wklejając numer powyżej.
@@ -81,7 +81,7 @@ Z SEUR skontaktujesz się w sekcji wsparcia miSEUR na seur.com. W Polsce dla sie
 
 [Peek](/) pyta bezpośrednio SEUR o numery 21-cyfrowe i referencje `REC` (poza kodami z `000` na pozycjach 13–15 przypisywanymi do [Australia Post](carrier:australia-post), gdy ich ostatnia cyfra pasuje też jako cyfra kontrolna Australia Post: kliknij „Zmień” i wybierz SEUR pod „Pasują do numeru”). Przy 22 cyfrach pyta SEUR i Austrian Post przed serwisami śledzenia i USPS. Dla 14 cyfr w Polsce sprawdza najpierw Hermes, DPD Belgium, [DPD Szwajcaria](carrier:dpd-ch), DPD Holandia i [DPD Niemcy](carrier:dpd-de), a potem [Chronopost](carrier:chronopost), SEUR, [BRT](carrier:brt), DPD UK i DPD Portugalia. Po „Sprawdzanie usług śledzenia…” zobaczysz „SEUR ma tę przesyłkę.”, jeśli odpowie tylko SEUR; inaczej wybierz SEUR przez „Zmień” (lub „Zmień przewoźnika”) — tak samo dla 7 cyfr, które SEUR nadaje ponownie. Linki z `tracking=` działają bez kodu pocztowego.
 
-Peek pokazuje status, historię i wagę, bez mapy z braku lokalizacji. Niektóre skany pozostają po hiszpańsku; opóźnienia nie zmieniają etapu. Peek pomija liczbę paczek, nadawcę, odbiorcę, PIN i kod QR, czyta czas madrycki („Godziny w twojej strefie czasowej: …”), a wielopaki śledzi przez zewnętrzne serwisy.
+Peek pokazuje status, historię i wagę, bez mapy z braku lokalizacji. Niektóre skany pozostają po hiszpańsku; opóźnienia nie zmieniają etapu. Peek czyta czas madrycki („Godziny w twojej strefie czasowej: …”), a wielopaki śledzi przez zewnętrzne serwisy.
 
 Peek sprawdza status do co 10 minut, gdy masz paczkę otwartą albo w dniu doręczenia masz włączone powiadomienia, a w pozostałych przypadkach co godzinę (także po dwóch dniach bez zmian lub 12 godzinach na „Zarejestrowana” bądź „Przyjęta przez przewoźnika”). Przy „W doręczeniu” od 6:00 czasu madryckiego sprawdza do co 2 minut, dopóki odpowiada sam SEUR; przez zewnętrzne serwisy co godzinę, po dobie bez skanu co 3 godziny, a w dniu doręczenia do co 15 minut, gdy masz paczkę otwartą albo włączone powiadomienia („Każdy skan”, „Ważne etapy”, „Tylko doręczenie”).
 

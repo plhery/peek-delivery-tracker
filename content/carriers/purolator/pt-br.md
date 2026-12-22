@@ -3,7 +3,7 @@ title: Rastreamento Purolator: PIN, status e entregas perdidas
 description: Rastreie uma encomenda Purolator com o seu PIN: o que significam "On vehicle for delivery" e outros status, guarda de 5 dias úteis, alfândega e telefone.
 slug: rastreamento-purolator
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A Purolator é uma transportadora canadense de encomendas e cargas controlada majoritariamente pela Canada Post. Informe seu Purolator PIN (Package Identification Number, geralmente 12 dígitos ou 3 letras e 9 dígitos) ou a referência do remetente de até 15 caracteres em [purolator.com](https://www.purolator.com/en/shipping/tracker), ou cole o PIN no campo acima. O PIN vem na confirmação de envio do remetente e acompanha a encomenda desde `Shipper created a label`, passando por `On vehicle for delivery`, até a retirada ou entrega.
@@ -79,7 +79,7 @@ Recebeu um SMS sobre tentativa de entrega com um link? Não toque nele: digite o
 
 O [Peek](/) consulta a Purolator para códigos de 3 letras e 9 dígitos, exceto alguns prefixos de letras pertencentes a outras transportadoras, mas não a define só pelo formato: remessas domésticas da TNT Australia e alguns códigos da Colis Privé têm aparência igual, então o Peek consulta TNT Australia e Colis Privé também e acompanha a encomenda na que reconhecer o código. Quando a Purolator reconhece o código, o Peek mostra "Purolator está com esta encomenda." Um código de 12 dígitos também é compartilhado: se começa com 0 a 6 e passa no dígito verificador, o Peek consulta Purolator, BRT, Colis Privé, Sending, Paquetexpress e Metropolitan Warehouse, cinco de uma vez e a sexta se nenhuma das cinco conhecer o código, começando pela Purolator para leitores no Canadá, e indica a que reconhecer. Se transportadoras de marcas diferentes reconhecerem o código, ou se nenhuma reconhecer, escolha Purolator em "Trocar", ou em "Trocar transportadora" em uma encomenda já adicionada. Links de purolator.com com `pin=`, `pins=` ou `searchValue=` também funcionam.
 
-O Peek mostra o status, cada leitura com cidade, província e país no mapa, o dia previsto de entrega, o país de destino e, para envios de um único volume, o peso. Os status permanecem no inglês da Purolator, exatamente como escritos. O nome do destinatário é removido, e o Peek não mostra qual balcão guarda o pacote (apenas o texto `Available for pickup…`) nem permite alterar a entrega.
+O Peek mostra o status, cada leitura com cidade, província e país no mapa, o dia previsto de entrega, o país de destino e, para envios de um único volume, o peso. Os status permanecem no inglês da Purolator, exatamente como escritos. O Peek não mostra qual balcão guarda o pacote (apenas o texto `Available for pickup…`) nem permite alterar a entrega.
 
 Os horários das leituras aparecem no fuso horário do seu aparelho. Em remessas internacionais, a Purolator envia os horários sem fuso horário: o Peek então os interpreta pelo relógio da cidade da leitura e continua exibindo o histórico da própria Purolator. O site da Purolator às vezes responde ao Peek com uma verificação em vez dos dados; nesses casos, serviços de rastreamento preenchem as informações.
 

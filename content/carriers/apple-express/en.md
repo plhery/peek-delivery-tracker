@@ -3,7 +3,7 @@ title: Apple Express tracking: APPL numbers, statuses and contacts
 description: Track an Apple Express parcel in Canada or the US by APPL number, 13-digit reference or order number: status meanings, SprintStar links and contacts.
 slug: apple-express-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Track an **Apple Express** courier or e-commerce delivery across Canada and the United States by pasting your `APPL` tracking number, 13-digit reference, 8- or 9-digit order number, or an Apple Express / SprintStar tracking link in the box above. Established in 1985, with offices in Mississauga, Ontario and Miami, Florida, Apple Express provides same-day, next-day, ground, air and last-mile delivery for retail, IT and healthcare shippers across more than 360 North American warehouses. You can also check status directly on [track.appleexpress.com](https://track.appleexpress.com/), or let [Peek](/) monitor every scan automatically.
@@ -42,7 +42,7 @@ Apple Express's tracking API returns English scan descriptions (and older Sprint
 
 **Notification rows don't move the stage.** Apple Express logs administrative messages such as `Pending Delivery Notification Sent`, `Delivery Instructions Added`, `Delivery Notification Sent` and `Delivery Exception Notification Sent` alongside physical scans. Peek preserves the preceding scan's stage for these notice rows so they never overwrite your parcel's real status.
 
-**Clocks, estimates and privacy filtering.** When Apple Express gives an `Estimated Delivery:` date (other than `"To Be Determined"`), Peek shows it under "Expected: …" until the parcel is delivered or returned. Scans stamped `ET` or `PT` are converted to your device's time zone; scans without a stated time zone stay in local wall-clock time. Peek keeps depot town and province names, strips any location containing digits (to remove street addresses and postcodes), and omits pickup/delivery towns, delivery instructions, cancellation names/reasons and proof-of-delivery photos or signatures.
+**Clocks and estimates.** When Apple Express gives an `Estimated Delivery:` date (other than `"To Be Determined"`), Peek shows it under "Expected: …" until the parcel is delivered or returned. Scans stamped `ET` or `PT` are converted to your device's time zone; scans without a stated time zone stay in local wall-clock time. Peek keeps depot town and province names, and omits delivery instructions, cancellation names/reasons and proof-of-delivery photos or signatures.
 
 ## Apple Express delivery services and coverage
 

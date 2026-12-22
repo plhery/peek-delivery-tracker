@@ -3,7 +3,7 @@ title: Suivi MHI : statuts Trackmail et transporteur final
 description: Un numéro MHI reçu d’une boutique en ligne ? Où le suivre, signification des statuts Trackmail, qui livre dans ton pays et qui contacter en cas de blocage.
 slug: suivi-mhi
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 MHI (Mail Handling International) est une entreprise de Bristol qui expédie vers l’étranger les commandes de boutiques en ligne britanniques. Les boutiques envoient leurs colis à son centre de traitement de Bristol ; MHI les exporte puis remet chacun à un transporteur ou à une poste de ton pays, qui le livre sous son propre numéro. Suis le numéro MHI sur le site de suivi de MHI, [Trackmail](https://www.trackmail.co.uk/), ou dans le champ ci-dessus. Le numéro vient de la boutique : MHI attribue un code de suivi par colis à ses clients, cherche-le donc dans l’e-mail d’expédition ou le détail de ta commande.
@@ -86,7 +86,7 @@ Le conseil de MHI aux acheteurs : vérifier sur Trackmail ou contacter le vendeu
 
 [Peek](/) reconnaît un numéro MHI à sa forme, dans les quatre séries ci-dessus, avec ou sans tirets. Les anciennes étiquettes ne comptant que deux chiffres après MHI, ou huit chiffres à la fin, ne sont pas recherchées : consulte-les sur Trackmail. Tu peux aussi coller un lien Trackmail contenant le numéro ; Peek le reconnaît comme MHI lorsque le numéro correspond au format MHI.
 
-Peek lit Trackmail et affiche le statut ainsi que l’historique, avec le lieu de chaque scan sur une carte. Trackmail ne donne ni date de livraison prévue, ni poids, ni preuve de livraison, ni nom de signataire : Peek n’en obtient donc aucun de MHI, et il exclut ton adresse ainsi que le code postal présent dans le lien du transporteur.
+Peek lit Trackmail et affiche le statut ainsi que l’historique, avec le lieu de chaque scan sur une carte. Trackmail ne donne ni date de livraison prévue, ni poids, ni preuve de livraison, ni nom de signataire : Peek n’en obtient donc aucun de MHI.
 
 Lorsque le lien de Trackmail renvoie vers un transporteur connu de Peek, la page du colis affiche « Livraison par » suivi de ce transporteur et montre son numéro. Tant que ce transporteur n’a que l’annonce du colis, sans scan propre, la page indique à la place « Annoncé à …, pas encore reçu ». Si Peek lit directement le suivi de ce transporteur, il l’interroge avec ce numéro et bascule dessus dès qu’il affiche une étape plus récente. Un transporteur inconnu de Peek n’est pas nommé : utilise « View carrier tracking » sur Trackmail. Pour un envoi non suivi comportant un « local poster number », Peek peut tester ce numéro auprès d’une poste nationale, en général celle du pays depuis lequel tu ajoutes le colis, et basculer de la même façon. Pas avec toutes les postes toutefois : un numéro `RR…` finissant par `AU` ajouté depuis l’Australie n’est pas transmis à Australia Post, vérifie-le donc directement sur le suivi d’Australia Post.
 

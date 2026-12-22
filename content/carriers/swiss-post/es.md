@@ -3,7 +3,7 @@ title: Seguimiento Swiss Post: correo suizo y entrega en España
 description: Seguimiento Swiss Post (La Poste suiza): formato del número, estados explicados, entrega con Correos en España, aduanas, plazos, contacto y uso de Peek.
 slug: swiss-post-seguimiento
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Swiss Post (Die Post, La Poste, La Posta) es el correo nacional de Suiza y reparte también en Liechtenstein. Esta guía está pensada para quien espera en España un paquete desde Suiza, con un apartado más abajo para residentes en Suiza. Sigue tu envío gratis en [Track consignments de post.ch](https://www.post.ch/en/receiving-mail/track-consignments) (en alemán, francés, italiano o inglés) o pegando el código arriba; el número te lo da el remitente o la tienda.
@@ -80,7 +80,7 @@ Según las webs oficiales de ambos operadores:
 
 [Peek](/) reconoce al instante los códigos acabados en `CH` y los de 18 cifras (`98`/`99`), sin código postal, así como enlaces de `service.post.ch` (`/entry/search/`, `/external/view/`) y de `www.post.ch` o `mys.post.ch` (`/swisspost-tracking`, `/my-consignments/deeplink-search` con `formattedParcelCodes`). «Abrir la web de Swiss Post» lleva a `www.post.ch/swisspost-tracking`.
 
-En español, Peek lee los textos en inglés de Swiss Post (alemán, francés o italiano en esos idiomas). Muestra hasta 100 eventos en el mapa, fecha o rango previsto (con franja horaria si existe), peso, medidas, hora de entrega y país de destino (`Registered for collection` y `Deposited in the MyPost24 machine` pasan a «Listo para recoger»). No muestra la filial o el `My Post 24` donde te espera el paquete ni el plazo de recogida, y deja fuera tu nombre, tu dirección, la firma y las instrucciones de entrega.
+En español, Peek lee los textos en inglés de Swiss Post (alemán, francés o italiano en esos idiomas). Muestra hasta 100 eventos en el mapa, fecha o rango previsto (con franja horaria si existe), peso, medidas, hora de entrega y país de destino (`Registered for collection` y `Deposited in the MyPost24 machine` pasan a «Listo para recoger»).
 
 Un código `…CH` hacia España pasa a [Correos](carrier:correos-spain) cuando este publica avances más recientes; envíos extranjeros, GLS Switzerland y códigos `LA…CH` de [Cainiao](carrier:cainiao) hacia Suiza pasan a Swiss Post. Mientras tienes el envío abierto en pantalla, o el día de la entrega con las notificaciones activadas, Peek consulta hasta cada 10 minutos y hasta cada 2 minutos cuando está en reparto (ese día desde las 6:00 suizas y, si se anuncia una franja, como pronto media hora antes de que empiece mientras responda el localizador de Swiss Post o Correos; vía servicios de seguimiento, hasta cada 15 minutos ese día, y el resto del tiempo cada hora o cada 3 h tras un día sin novedades); en los demás casos, y tras dos días sin novedades (12 h en «Etiqueta creada» o «Admitido por el transportista»), consulta cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Puede enviarte avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 

@@ -3,7 +3,7 @@ title: bpost pakje volgen: barcode, statussen en Afhaalpunt
 description: Volg je bpost-pakje: waar je de barcode vindt, wat Track & Trace toont, hoelang een Afhaalpunt of bbox-automaat je pakje bewaart en hoe je bpost bereikt.
 slug: bpost-pakje-volgen
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 bpost is het Belgische postbedrijf. Binnen de bnode-groep, tot december 2025 bpostgroup, is bpost het merk dat pakjes en post aan de deur brengt in België en Nederland. Je volgt je pakje met de barcode in [bpost Track & Trace](https://track.bpost.cloud/) of in de My bpost app, of je plakt de barcode in het veld hierboven. Die barcode staat in de verzendmail van de webshop, in de e-mail of sms van bpost, op het verzendetiket of op het afwezigheidsbericht in je brievenbus.
@@ -107,7 +107,7 @@ Een pakje uit het buitenland met een internationaal postnummer volgt Peek eerst 
 
 Peek vraagt bpost rechtstreeks, zonder postcode. Je ziet de scans van bpost in het Engels, met de plaats, het gewicht en de afmetingen. Scans in België leest Peek op Belgische tijd en toont ze in de tijdzone van je toestel. Ligt je pakje klaar, dan toont Peek de naam en het adres van het Afhaalpunt of de automaat, ook nadat je het daar hebt afgehaald. Voor een pakje dat in België is geleverd, zie je het uur van levering, en een pakje dat terug bij de afzender is, staat als teruggestuurd. Zolang je het pakje open hebt, of op de bezorgdag met meldingen aan, kijkt Peek hoogstens elke 10 minuten, en hoogstens elke 2 minuten zodra je pakje met de postbode op ronde is, op die dag vanaf 6 uur 's ochtends Belgische tijd en zolang de tracking van bpost zelf antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en hoogstens elke 15 minuten op die dag); anders elk uur. Komt er twee dagen lang niets nieuws binnen (of 12 uur, zolang je pakje alleen nog is aangemeld of door bpost is ontvangen), dan kijkt Peek nog maar één keer per uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Als je wil, krijg je een melding bij elke nieuwe status.
 
-Peek toont geen verwachte leveringsdag en laat de afzender en de ontvanger, het adres van de ontvanger, contactgegevens, leveringsvoorkeuren en het leveringsbewijs weg. Peek kan bpost of de webshop niet voor je contacteren.
+Peek toont geen verwachte leveringsdag. Peek kan bpost of de webshop niet voor je contacteren.
 
 ## Vragen over bpost pakje volgen
 

@@ -3,7 +3,7 @@ title: Purolator tracking: PIN, statuses and missed deliveries
 description: Track a Purolator parcel with your PIN: what "On vehicle for delivery" and other statuses mean, 5-business-day pickup holds, customs from the US and phone support.
 slug: purolator-tracking
 published: 2026-10-15
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 Purolator is a Canadian parcel and freight courier majority owned by Canada Post. Enter your Purolator PIN (Package Identification Number, usually 12 digits or 3 letters and 9 digits) or the sender's reference of up to 15 characters at [purolator.com](https://www.purolator.com/en/shipping/tracker), or paste the PIN in the box above. The PIN comes from the sender's shipping confirmation and follows the parcel from `Shipper created a label` through `On vehicle for delivery` to pickup or delivery.
@@ -79,7 +79,7 @@ Got a text about a delivery attempt with a link? Don't tap it: type the PIN into
 
 [Peek](/) asks Purolator together with [TNT Australia](carrier:tnt-au) about 3 letters and 9 digits (except numbers starting with `BNI`, `BYS`, `CLC`, `CUB`, `GWD`, `LTN`, `MPX`, `NZC`, `QSP`, `QSS`, `RMP`, `RWM` and `XLT`), naming Purolator when Purolator alone knows it ("Purolator has this parcel."). A 12-digit number starting with `0` to `6` whose check digit passes goes to Purolator (together with the other carriers whose numbers it also fits, such as [DHL](carrier:dhl), [GLS Germany](carrier:gls-de) and other GLS networks, or [Japan Post](carrier:japan-post), with Purolator first from Canada), then to tracking services, and last to Sending, [BRT](carrier:brt) and [Colis Privé](carrier:colis-prive); from the countries those three serve, Peek asks them beside Purolator instead. Typed in the box on this page, a valid PIN goes to Purolator first from any country. If another carrier knows it too, choose Purolator; if none does, pick it with "Change" (or "Change carrier" on a parcel you've already added). Picked by hand, Peek accepts only a 12-digit PIN starting with `0` to `6`, or 3 letters and 9 digits not starting with `BYS` (sender references and 12-digit numbers starting with `7` to `9` aren't accepted). Tracking links from purolator.com holding the PIN work too.
 
-Peek shows the status, each scan with its town, province and country on a map, the expected delivery day, the destination country and, for single-parcel shipments, the weight. Statuses stay in Purolator's English, exactly as written. The recipient's name is dropped, and Peek doesn't show which counter holds a parcel (only the `Available for pickup…` wording) or let you change a delivery.
+Peek shows the status, each scan with its town, province and country on a map, the expected delivery day, the destination country and, for single-parcel shipments, the weight. Statuses stay in Purolator's English, exactly as written. Peek doesn't show which counter holds a parcel (only the `Available for pickup…` wording) or let you change a delivery.
 
 Scan times show in your device's time zone, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. On cross-border shipments, Purolator sends them without a time zone: Peek then reads them on the clock of the scan's town and still lists Purolator's own history. Purolator's website also sometimes answers Peek with a check instead of data; then tracking services fill in. The parcel's page has an "Open the Purolator website" link (Purolator's tracker for that PIN, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 

@@ -3,7 +3,7 @@ title: Tracciamento NACEX: numero, stati in spagnolo e contatti
 description: Traccia un pacco NACEX dalla Spagna o dal Portogallo: codice 4829/10573649, stati in spagnolo spiegati in italiano, punti NACEX.shop e assistenza.
 slug: nacex-tracciamento
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 NACEX è un corriere espresso del gruppo Logista con agenzie in Spagna, Portogallo, Andorra e Benelux e collegamenti stradali e aerei verso il resto d'Europa. Dall'Italia o dalla Svizzera italiana lo incontri soprattutto acquistando da negozi spagnoli o portoghesi, oppure ricevendo un pacco nella penisola iberica. Inserisci il codice (quattro cifre, barra obliqua, otto cifre) nella [pagina iniziale di NACEX](https://www.nacex.es/irHome.do) o nel riquadro qui sopra: non basta il solo numero d'ordine o il CAP.
@@ -95,7 +95,7 @@ Sulle pagine spagnole NACEX indica questi recapiti (senza orari pubblicati né W
 
 [Peek](/) riconosce all'istante il formato di quattro cifre, barra obliqua e otto cifre (`4829/10573649`) sotto «Corriere rilevato» (con «Cambia» se serve), così come un link `nacex.es` con `intcli=` o l'intera e-mail di spedizione.
 
-Finché tieni il pacco aperto, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 UTC nel giorno in cui il pacco entra «In consegna», finché risponde il tracciamento NACEX (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra lo stato tradotto, la data di consegna stimata in viaggio e ogni scansione su mappa; poiché NACEX indica l'ora solo alla consegna, per le tappe precedenti vedi il giorno. Peek esclude destinatario, prova di consegna, note di reparto, recapiti e riferimento del negozio, e non può modificare la consegna né contattare NACEX per te.
+Finché tieni il pacco aperto, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 UTC nel giorno in cui il pacco entra «In consegna», finché risponde il tracciamento NACEX (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi scegliere avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra lo stato tradotto, la data di consegna stimata in viaggio e ogni scansione su mappa; poiché NACEX indica l'ora solo alla consegna, per le tappe precedenti vedi il giorno. Peek non può modificare la consegna né contattare NACEX per te.
 
 ## Domande frequenti sul tracciamento NACEX
 

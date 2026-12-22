@@ -3,7 +3,7 @@ title: R+L Carriers sporing: PRO-numre, statusser og krav
 description: Spor en fragtforsendelse med R+L Carriers via PRO-nummer: format og kontrolciffer, Shipment Delayed og Not Found, 800-543-5589 og fragtkrav.
 slug: rl-carriers-sporing
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Spor en amerikansk fragtforsendelse fra R+L Carriers (R&L Carriers) med dens PRO-nummer: ni cifre, eller to bogstaver og syv cifre, der slutter på et kontrolciffer (undertiden skrevet med bindestreg eller et foranstillet `I`). Indsæt PRO-nummeret i feltet ovenfor, eller indtast op til 25 PRO-numre eller afhentnings-id'er på siden for shipment tracing på rlcarriers.com. Hvis dit gods er forsinket, mangler eller er beskadiget, skal du starte med butikken eller afsenderen, der bookede det, eller ringe til R+L Carriers på 800-543-5589.
@@ -83,7 +83,7 @@ Formen på et nicifret PRO-nummer fortæller ikke Peek, at det er R+L's: ni cifr
 
 Med `I` foran passer nummeret til R+L Carriers og Australia Post: Peek spørger R+L, ikke Australia Post, og placerer forsendelsen under R+L, når R+L kender PRO-nummeret. Et link til R+L's side for shipment tracing med PRO-nummeret i (`pro=`) virker også: Peek angiver R+L med det samme ("Detected carrier").
 
-Peek spørger R+L's sporing med PRO-nummeret alene: ingen konto eller postnummer. Det viser statussen, hver linje (med terminalens by og stat, når linjen nævner dem), den forventede leveringsdag og vægten i dine egne enheder (R+L opgiver pund). Det viser dig modtagerens navn og, mens forsendelsen er undervejs, modtagerens by på kortet (et delt link udelader begge). Det udelader kolliantal, referencer, afsenderen, resten af modtagerens adresse, fragtbrevsnummeret og dokumenter. R+L's sporing giver Peek intet leveringsbevis. "Open the R+L Carriers website", på forsendelsens side, åbner PRO-nummeret i R+L's sporing.
+Peek spørger R+L's sporing med PRO-nummeret alene: ingen konto eller postnummer. Det viser statussen, hver linje (med terminalens by og stat, når linjen nævner dem), den forventede leveringsdag og vægten i dine egne enheder (R+L opgiver pund). Det viser dig modtagerens navn og, mens forsendelsen er undervejs, modtagerens by på kortet (et delt link udelader begge). Det udelader kolliantal, referencer, afsenderen, fragtbrevsnummeret og dokumenter. R+L's sporing giver Peek intet leveringsbevis. "Open the R+L Carriers website", på forsendelsens side, åbner PRO-nummeret i R+L's sporing.
 
 Når R+L's sporing ikke kan nås eller ikke kan læse forsendelsen, spørger Peek [sporingstjenester](guide:universal-tracker) og viser deres historik med deres egne ord.
 

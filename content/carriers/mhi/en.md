@@ -3,7 +3,7 @@ title: MHI tracking: Trackmail statuses and who delivers
 description: Got an MHI number from an online shop? Where to track it, what Trackmail's statuses mean, which courier delivers it in your country and who to ask when it stalls.
 slug: mhi-tracking
 published: 2026-10-28
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 MHI (Mail Handling International) is a Bristol company that ships online shops' orders from the UK to buyers abroad. Shops send their parcels to its processing facility in Bristol; MHI exports them and hands each one to a courier or post in your country, which delivers it under its own number. Track the MHI number on MHI's tracking site, [Trackmail](https://www.trackmail.co.uk/), or in the box above. The number comes from the shop: MHI gives its clients a tracking code for each parcel, so look in the shipping email or your order details.
@@ -86,7 +86,7 @@ MHI's advice to shoppers: check Trackmail, or contact the seller or marketplace.
 
 [Peek](/) recognises an MHI number by its shape, in all four series above, with or without the dashes. Older labels with only two digits after MHI, or eight digits at the end, aren't looked up: check those on Trackmail. You can also paste a Trackmail link with the number in it; Peek reads it as MHI when the number has MHI's shape.
 
-Peek reads Trackmail and shows the status and the history, with each scan's place on a map. Trackmail gives no expected delivery date, weight or proof of delivery, so Peek gets none of them from MHI, and it leaves out your address and the postcode in the courier's link.
+Peek reads Trackmail and shows the status and the history, with each scan's place on a map. Trackmail gives no expected delivery date, weight or proof of delivery, so Peek gets none of them from MHI.
 
 When Trackmail's link points to a courier Peek knows, the parcel's page says "Delivery with" that courier and shows its number. While that courier has only the announcement of the parcel, with no scan of its own, the page says "Announced to …, not received yet" instead. If Peek reads that courier's tracking itself, it asks it with that number and switches to it once it shows newer progress. A courier Peek doesn't know isn't named: use "View carrier tracking" on Trackmail. For an untracked item with a local poster number, Peek may try that number with a national post, usually the one of the country you add the parcel from, and switch the same way. Not with every post, though: an RR… number ending in AU added from Australia isn't passed to Australia Post, so check it on Australia Post's own tracking.
 

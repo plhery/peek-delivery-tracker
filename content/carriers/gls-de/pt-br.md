@@ -3,7 +3,7 @@ title: Rastreamento GLS Alemanha: status, ParcelShops e contato
 description: Rastreie encomendas GLS na Alemanha: onde achar o número ou Track-ID, por que a GLS pede o código postal, status, ParcelShops e contato do suporte.
 slug: rastreamento-gls-alemanha
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A GLS Alemanha (GLS Germany) entrega em dias úteis e, segundo dados do grupo, conta com 9.000 ParcelShops e 200 Parcelstations na Alemanha. Rastreie uma encomenda na [página de rastreamento da GLS](https://gls-group.com/EU/en/parcel-tracking) usando o número do pacote e o código postal do destinatário, ou cole o código na caixa acima. O número aparece no e-mail da loja, e o cartão de aviso da GLS traz um Track-ID.
@@ -81,7 +81,7 @@ O [Peek](/) consulta as transportadoras prováveis para os formatos acima. A GLS
 
 A GLS exige o código postal de entrega para exibir o histórico detalhado, então o campo "Código postal de entrega" é obrigatório; se a GLS não encontrar o pacote com o código informado, o Peek avisa e permite corrigir. Qualquer formato nacional funciona. O código postal é enviado à GLS e, quando necessário, a serviços de rastreamento.
 
-Em seguida você vê o status, a cidade e o país de cada leitura no mapa, a data prevista, o peso, o horário de entrega e, em ParcelShops, o nome e endereço do ponto. Seu nome, endereço, contatos, assinatura e referência do remetente são removidos. O Peek mostra a chegada ao ParcelShop como "Pronta para retirada". Os horários seguem o horário da Alemanha. O Peek consulta a GLS cerca de uma vez por hora, inclusive no dia da entrega (4 horas depois de uma consulta que falhou), e atualizar manualmente não antecipa a consulta; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Somente pacotes repassados pela GLS à Swiss Post são acompanhados em outra transportadora. Quando outra transportadora assume a entrega, o Peek segue o ritmo da transportadora que entrega o pacote. O Peek pode avisar você a cada mudança.
+Em seguida você vê o status, a cidade e o país de cada leitura no mapa, a data prevista, o peso, o horário de entrega e, em ParcelShops, o nome e endereço do ponto. O Peek mostra a chegada ao ParcelShop como "Pronta para retirada". Os horários seguem o horário da Alemanha. O Peek consulta a GLS cerca de uma vez por hora, inclusive no dia da entrega (4 horas depois de uma consulta que falhou), e atualizar manualmente não antecipa a consulta; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Somente pacotes repassados pela GLS à Swiss Post são acompanhados em outra transportadora. Quando outra transportadora assume a entrega, o Peek segue o ritmo da transportadora que entrega o pacote. O Peek pode avisar você a cada mudança.
 
 ## Perguntas sobre o rastreamento da GLS na Alemanha
 

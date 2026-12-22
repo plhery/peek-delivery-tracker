@@ -3,7 +3,7 @@ title: SEUR paki jälgimine: numbrid, olekud ja Pickup punktid
 description: Jälgi SEUR-i pakki Hispaanias: numbri kuju, mida SEUR-i hispaaniakeelsed olekud tähendavad, Pickup punktid, ebaõnnestunud kättetoimetamised ja tugi.
 slug: seur-paki-jalgimine
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR on Hispaania paki- ja kiirkullerfirma, mis kuulub Geoposti kontserni, mis haldab ka DPD-d. Pakki saab jälgida ilma kontota SEUR-i miSEUR jälgimislehel aadressil seur.com, SEUR-i jälgimislingiga või kleepides numbri ülalolevasse kasti.
@@ -24,7 +24,7 @@ Neliteist numbrit sobivad ka DPD-le, BRT-le ja teistele, seega kontrolli poe e-k
 
 ## Mida SEUR-i jälgimisolekud tähendavad
 
-SEUR-i jälgimisleht on hispaania ja inglise keeles. Allolevad olekud on hispaaniakeelsed suurtähtedega tekstid täpselt nii, nagu SEUR neid kirjutab ja nagu Peek neid näitab, välja arvatud kättetoimetatud pakkide olekud.
+SEUR-i jälgimisleht on hispaania ja inglise keeles. Allolevad olekud on hispaaniakeelsed suurtähtedega tekstid täpselt nii, nagu SEUR neid kirjutab.
 
 | SEUR-i olek | Mida see sinu jaoks tähendab |
 | --- | --- |
@@ -76,7 +76,7 @@ SEUR-i klienditeenindusega ühenduse võtmiseks ava miSEUR-i tugiala aadressil s
 
 [Peek](/) küsib 21-kohaliste numbrite kohta otse SEUR-ilt. 14-kohaliste numbrite puhul küsib see korraga tõenäolistelt vedajatelt, Hispaania lugejatele SEUR-ilt esimesena. Näed „Checking tracking services…“ ja seejärel „SEUR has this parcel.“, kui pakki tunneb ainult SEUR; muul juhul vajuta „Change“ ja vali SEUR. Tee sama 7-kohalise numbriga: SEUR taaskasutab neid, seega Peek ei küsi sellise kohta SEUR-ilt omal algatusel. Töötab ka miSEUR-i või reaalajas jälgimise link parameetriga `tracking=` ning postiindeksit pole vaja. 21-kohalist numbrit, mille 13.–15. number on `000` ja mille viimane number sobib ka Australia Posti kontrollnumbriks, peetakse [Australia Posti](carrier:australia-post) omaks: vali SEUR nupuga „Change“.
 
-Peek näitab olekut, ajalugu ja kaalu. SEUR ei anna oma skaneeringutele asukohta, seega ei ilmu kaardile midagi. Olekud jäävad SEUR-i hispaania keelde; kättetoimetatud kuvatakse kui „Delivered“. Peek jätab välja pakkide arvu, saatja, saaja ning kättetoimetamise PIN- ja QR-koodi. SEUR-i skaneerimisaegadel pole usaldusväärset ajavööndit, seega loeb Peek neid Madridi ajas ja näitab SEUR-i enda ajalugu. Mitmepakilisi saadetisi jälgitakse ainult teiste jälgimisteenuste kaudu. Saad lasta end teavitada, kui olek muutub.
+Peek näitab olekut, ajalugu ja kaalu. SEUR ei anna oma skaneeringutele asukohta, seega ei ilmu kaardile midagi. SEUR-i skaneerimisaegadel pole usaldusväärset ajavööndit, seega loeb Peek neid Madridi ajas ja näitab SEUR-i enda ajalugu. Mitmepakilisi saadetisi jälgitakse ainult teiste jälgimisteenuste kaudu. Saad lasta end teavitada, kui olek muutub.
 
 ## Küsimused SEUR-i jälgimise kohta
 

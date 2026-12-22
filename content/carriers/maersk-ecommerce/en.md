@@ -3,7 +3,7 @@ title: Maersk eCommerce tracking: 1M parcel codes & scan status
 description: Track a Maersk eCommerce (B2C Europe / InterPost) parcel: 19-character 1M code structure, 70000–77200 scan codes, last-mile handoffs and Maersk support.
 slug: maersk-ecommerce-tracking
 published: 2026-11-23
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 **Maersk eCommerce** (*Maersk Logistics & Services USA Inc.*, incorporating the former *B2C Europe* and *InterPost* parcel platforms) is A.P. Moller–Maersk's domestic and cross-border B2C parcel delivery network ([maersk.com/supply-chain-logistics/e-commerce-logistics](https://www.maersk.com/supply-chain-logistics/e-commerce-logistics)). Moving more than 80 million parcels a year with more than 75 carriers integrated in North America and Europe, Maersk eCommerce sorts online sellers' parcels in its own facilities, clears B2C parcels through customs on international routes and hands final delivery to local carriers and postal providers, such as [Amazon Logistics](carrier:amazon-logistics), [OnTrac](carrier:ontrac) and [DPD Austria](carrier:dpd-at). You can paste your 19-character `1M` parcel number into the box above to track both Maersk's facility scans and the relayed local carrier milestones.
@@ -71,7 +71,7 @@ Filed under Maersk eCommerce before its first scan, a parcel shows "Waiting for 
 
 Peek reads Maersk's parcel tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), the wording of Maersk's and the last-mile carrier's scans, the town and region, the estimated delivery day when Maersk gives one, the destination country and the delivery time. While Maersk eCommerce's own tracker answers, "Open the Maersk eCommerce website" opens the parcel on maersk.com. Maersk states a time-zone offset for its own scans and most partners'; a partner scan without one, such as DPD's, is dated on its place's time zone (Vienna's for a scan in Graz), or else on the zone of the scan beside it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-Peek keeps one copy of a partner scan the tracker lists twice. When Maersk names [Amazon Logistics](carrier:amazon-logistics), [OnTrac](carrier:ontrac), [SpeedX](carrier:speedx) or [DPD Austria](carrier:dpd-at) with a number that fits that carrier's own format, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek shows no sender or recipient name, address, signature or weight, and leaves out client order numbers.
+Peek keeps one copy of a partner scan the tracker lists twice. When Maersk names [Amazon Logistics](carrier:amazon-logistics), [OnTrac](carrier:ontrac), [SpeedX](carrier:speedx) or [DPD Austria](carrier:dpd-at) with a number that fits that carrier's own format, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers.
 
 While Maersk eCommerce's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Maersk shows `77203` (`Out for Delivery`), from 6 a.m. on the newest scan's clock, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

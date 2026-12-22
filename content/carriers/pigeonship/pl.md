@@ -3,7 +3,7 @@ title: Śledzenie PigeonShip: 18-znakowe kody, statusy i pomoc
 description: Śledź dostawy tego samego dnia i ostatniej mili PigeonShip w USA i Kanadzie: 18-znakowe kody, statusy na żywo, godziny dostawy i kontakty.
 slug: sledzenie-pigeonship
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 PigeonShip to przewoźnik ostatniej mili działający w Stanach Zjednoczonych i Kanadzie, z biurami w Provo (Utah) oraz Oakville (Ontario). Sklepy, nadawcy e-commerce i lokalne firmy korzystają z PigeonShip do doręczeń tego samego dnia, następnego dnia oraz regionalnych poprzez usługi takie jak **Pigeon Flex** (dostawa krajowa 2–5 dni), **Pigeon Express** (dostawa krajowa w 2 dni), **Pigeon Connect** (dostawa tego samego dnia na żądanie) oraz **Pigeon Flash** (planowana dostawa tego samego dnia).
@@ -45,7 +45,7 @@ Jeśli zamówienie nadal ma status `Assigned` po przewidywanym czasie albo link 
 
 Wklej numer PigeonShip albo pełny link `admin.pigeonship.com/shipping/tracking/package/...` do Peek. Jeśli Peek nie podpowie PigeonShip przy nietypowym formacie kodu, wybierz **Zmień** podczas dodawania przesyłki lub **Zmień przewoźnika** na ekranie przesyłki.
 
-Peek pobiera stronę śledzenia PigeonShip, generowaną po stronie serwera, bezpośrednio przez otwartoźródłowy [adapter PigeonShip w universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). Odczytuje kod i etykietę statusu zamówienia, informację o doręczeniu oraz docelową godzinę (`dueDate`), jeśli jest podana, wyświetlając ją jako przewidywaną dostawę. Peek pomija nazwisko odbiorcy, współrzędne kierowcy na mapie, pasek postępu i zdjęcia z doręczenia — otwórz własny link PigeonShip, aby zobaczyć zdjęcie.
+Peek pobiera stronę śledzenia PigeonShip, generowaną po stronie serwera, bezpośrednio przez otwartoźródłowy [adapter PigeonShip w universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pigeonship). Odczytuje kod i etykietę statusu zamówienia, informację o doręczeniu oraz docelową godzinę (`dueDate`), jeśli jest podana, wyświetlając ją jako przewidywaną dostawę. Otwórz własny link PigeonShip, aby zobaczyć zdjęcie.
 
 Ponieważ PigeonShip pokazuje tylko aktualny stan, Peek dopisuje wiersz z datą zauważenia każdej zmiany etapu: aktywne zamówienie `Assigned` widnieje jako **W transporcie** z przewidywaną godziną, a ukończone doręczenie jako **Dostarczona**.
 

@@ -3,7 +3,7 @@ title: Rastreamento R+L Carriers: código PRO, status e indenizações
 description: Rastreie uma carga R+L Carriers nos EUA: formato do código PRO, significado de cada etapa e o que fazer em caso de atraso ou dano no frete.
 slug: rastreamento-rl-carriers
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A R+L Carriers é uma transportadora de cargas nos Estados Unidos. No código do Peek, ela coleta a carga com o expedidor, transfere de terminal em terminal e realiza a entrega a partir do terminal de destino. Se um pedido grande ou outro frete vier pela R+L, você rastreia pelo número PRO fornecido pela loja ou empresa que contratou o frete: cole-o no campo acima. O próprio rastreador da R+L fica na página de rastreamento em rlcarriers.com: ele aceita número PRO ou ID de solicitação de coleta, até 25 números por vez, e com conta MyRLC também aceita outras referências.
@@ -83,7 +83,7 @@ O formato de um PRO de nove dígitos não confirma ao Peek que é da R+L: nove d
 
 Com o `I` na frente, o código serve para R+L Carriers e Australia Post: o Peek consulta a R+L, não a Australia Post, e classifica na R+L quando a R+L reconhece o PRO. Um link da página de rastreamento da R+L contendo o PRO (`pro=`) também funciona: o Peek identifica R+L na hora ("Transportadora detectada").
 
-O Peek consulta o rastreador da R+L apenas pelo PRO, sem conta nem código postal. Mostra o status, cada linha (com cidade e estado do terminal quando informados), o dia previsto de entrega e o peso na sua unidade (a R+L informa em libras). Exibe só para você o nome do destinatário e, enquanto a remessa está a caminho, a cidade do destinatário no mapa (links compartilhados ocultam os dois). Ficam de fora quantidade de volumes, referências, expedidor, restante do endereço do destinatário, número do bill of lading e documentos. O rastreador da R+L não entrega comprovante de entrega ao Peek. "Abrir o site de R+L Carriers", na página da remessa, abre o PRO no rastreador da R+L.
+O Peek consulta o rastreador da R+L apenas pelo PRO, sem conta nem código postal. Mostra o status, cada linha (com cidade e estado do terminal quando informados), o dia previsto de entrega e o peso na sua unidade (a R+L informa em libras). Exibe só para você o nome do destinatário e, enquanto a remessa está a caminho, a cidade do destinatário no mapa (links compartilhados ocultam os dois). Ficam de fora quantidade de volumes, referências, expedidor, número do bill of lading e documentos. O rastreador da R+L não entrega comprovante de entrega ao Peek. "Abrir o site de R+L Carriers", na página da remessa, abre o PRO no rastreador da R+L.
 
 Quando o rastreador da R+L não está acessível ou não consegue ler a remessa, o Peek consulta [serviços de rastreamento](guide:universal-tracker) e exibe o histórico deles nas palavras deles.
 

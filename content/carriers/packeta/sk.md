@@ -3,7 +3,7 @@ title: Sledovanie zásielky Packeta: číslo Z, stavy a Z-BOX
 description: Ako sledovať zásielku Packeta: kde nájdete číslo začínajúce na Z, čo znamenajú stavy, ako dlho zásielka čaká na výdajnom mieste a v Z-BOXe, reklamácie a kontakty.
 slug: packeta-sledovanie-zasielky
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Packeta, na Slovensku do roku 2021 Zásielkovňa, doručuje zásielky z e-shopov na výdajné miesta, do Z-BOXov aj na adresu. Zásielku môžete sledovať v [Sledovaní zásielky](https://tracking.packeta.com/sk/) na tracking.packeta.com, v aplikácii Packeta alebo tak, že trasovacie číslo vložíte do poľa vyššie. Číslo vám Packeta pošle e-mailom, hneď ako jej e-shop zásielku odovzdá do prepravy. Nájdete ho aj v SMS a v aplikácii.
@@ -100,7 +100,7 @@ Kontakty podľa packeta.sk:
 
 [Peek](/) spozná číslo Packety, teda `Z` a 10 číslic, hneď podľa tvaru, aj s medzerami. Číslo z 10 číslic bez `Z` môže patriť viacerým prepravcom: vložte ho aj tak (Peek sleduje viac ako 5 500 prepravcov). Peek sa spýta niekoľkých z nich, a ak číslo nezačína nulou a je napísané vcelku alebo s medzerami ako 3-4-3, aj Packety. Ak Packeta zásielku pozná, uvidíte „Packeta has this parcel.“, inak „Not found at … yet. Peek will keep checking after you add it.“ a Packetu si vyberiete cez „Change“. Funguje aj odkaz z tracking.packeta.com alebo odkaz z packeta.com s `id=`. PSČ netreba.
 
-Peek ukáže súhrnný stav a 20 najnovších krokov v angličtine, ako ich píše Packeta, ďalej e-shop, ktorý zásielku poslal, kedy bola doručená, a adresu výdajného miesta alebo Z-BOXu, kam zásielka ide (pri doručení na adresu a pri vratke nie). Ak krok uvádza depo alebo výdajné miesto, Peek ho ukáže ako miesto kroku. Časy Peek číta podľa pražského času, ktorý je rovnaký ako slovenský, a ukazuje ich v časovom pásme vášho zariadenia. Predpokladaný čas doručenia zo SMS Peek nevidí. Vaše meno, adresu ani podpis si neukladá.
+Peek ukáže súhrnný stav a 20 najnovších krokov v angličtine, ako ich píše Packeta, ďalej e-shop, ktorý zásielku poslal, kedy bola doručená, a adresu výdajného miesta alebo Z-BOXu, kam zásielka ide (pri doručení na adresu a pri vratke nie). Ak krok uvádza depo alebo výdajné miesto, Peek ho ukáže ako miesto kroku. Časy Peek číta podľa pražského času, ktorý je rovnaký ako slovenský, a ukazuje ich v časovom pásme vášho zariadenia. Predpokladaný čas doručenia zo SMS Peek nevidí.
 
 Ak Packeta odovzdá zásielku inému prepravcovi a v kroku odkáže na jeho sledovanie, Peek ukáže, kto ju doručuje. Ak tohto prepravcu Peek pozná a ten hlási nové kroky, sleduje zásielku ďalej u neho. Kým máte zásielku otvorenú alebo v deň doručenia so zapnutými upozorneniami, Peek kontroluje Packetu najviac každých 10 minút a od 6:00 pražského času v deň doručenia až každé 2 minúty, kým odpovedá vlastné sledovanie Packety (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút); inak každú hodinu. Keď doručenie prevezme iný prepravca, Peek nasleduje tempo doručujúceho prepravcu. Pri zmene vás môže upozorniť. Ak dva dni nepribudne nič nové (alebo 12 hodín, kým je zásielka len zaregistrovaná či prevzatá prepravcom), Peek ju kontroluje už len raz za hodinu, a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze. Packetu za vás ale nekontaktuje a reklamáciu za vás nepodá.
 

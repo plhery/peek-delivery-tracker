@@ -3,7 +3,7 @@ title: Rastreamento Swiss Post: status, retirada e contato
 description: Rastreie uma encomenda da Swiss Post: formato dos códigos, significado dos status, o que fazer após um aviso de retirada e como contatar a Swiss Post.
 slug: rastreamento-swiss-post
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A Swiss Post (Die Post, La Poste, La Posta) é o serviço postal nacional da Suíça e entrega encomendas em toda a Suíça e em Liechtenstein. Rastreie gratuitamente em [post.ch](https://www.post.ch/en/receiving-mail/track-consignments) com o número da remessa ou cole o código na caixa acima. O número vem do remetente, então confira primeiro o e-mail de envio da loja.
@@ -80,7 +80,7 @@ Canais divulgados em post.ch:
 
 O [Peek](/) reconhece os dois formatos de imediato, com pontos ou espaços. Links também funcionam: um link de service.post.ch terminado em `/entry/search/` ou `/external/view/` seguido do código, ou um link de www.post.ch ou mys.post.ch para `/swisspost-tracking` ou `/my-consignments/deeplink-search` com o código em `formattedParcelCodes`; outros links de post.ch só funcionam se trouxerem um desses formatos no endereço. Não precisa de código postal. Na página da encomenda, "Abrir o site de Swiss Post" abre o código diretamente na página de rastreamento da Swiss Post, www.post.ch/swisspost-tracking, dentro de "My consignments".
 
-O Peek lê os textos em inglês da Swiss Post — ou em alemão, francês ou italiano se você usar o Peek em um desses idiomas. Ele exibe o status, a unidade de cada registro no mapa, a data prevista de entrega (com janela de horário quando a Swiss Post informar) ou faixa de dias, peso, dimensões, horário de entrega e país de destino. Não mostra qual agência ou terminal My Post 24 guarda a encomenda nem o prazo final de retirada, e omite nome, endereço, assinatura e instruções de entrega.
+O Peek lê os textos em inglês da Swiss Post — ou em alemão, francês ou italiano se você usar o Peek em um desses idiomas. Ele exibe o status, a unidade de cada registro no mapa, a data prevista de entrega (com janela de horário quando a Swiss Post informar) ou faixa de dias, peso, dimensões, horário de entrega e país de destino.
 
 `Delivered` aparece como "Entregue" no Peek. `Registered for collection` e `Deposited in the MyPost24 machine` aparecem como "Pronta para retirada".
 

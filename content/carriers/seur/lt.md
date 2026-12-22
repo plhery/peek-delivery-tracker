@@ -3,7 +3,7 @@ title: SEUR siuntos sekimas: numeriai, būsenos ir Pickup punktai
 description: Sekite SEUR siuntą Ispanijoje: kaip atrodo numeris, ką reiškia ispaniškos SEUR būsenos, Pickup punktai, praleisti pristatymai ir pagalba.
 slug: seur-siuntos-sekimas
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR yra Ispanijos siuntų ir skubių pervežimų vežėjas, priklausantis „Geopost“ grupei, kuri taip pat valdo DPD. Sekti siuntą be paskyros galite SEUR sekimo puslapyje miSEUR svetainėje seur.com, naudodami SEUR sekimo nuorodą arba įklijavę numerį į aukščiau esantį laukelį.
@@ -24,7 +24,7 @@ Keturiolika skaitmenų tinka ir DPD, BRT bei kitiems vežėjams, todėl patikrin
 
 ## Ką reiškia SEUR sekimo būsenos
 
-SEUR sekimo svetainė veikia ispanų ir anglų kalbomis. Toliau pateiktos būsenos yra ispaniškos, didžiosiomis raidėmis, tiksliai taip, kaip jas rašo SEUR ir rodo „Peek“, išskyrus pristatytų siuntų būsenas.
+SEUR sekimo svetainė veikia ispanų ir anglų kalbomis. Toliau pateiktos būsenos yra ispaniškos, didžiosiomis raidėmis, tiksliai taip, kaip jas rašo SEUR.
 
 | SEUR būsena | Ką tai reiškia jums |
 | --- | --- |
@@ -76,7 +76,7 @@ Norėdami susisiekti su SEUR klientų aptarnavimu, eikite į miSEUR pagalbos ski
 
 [Peek](/) dėl 21 skaitmens numerių tiesiogiai kreipiasi į SEUR. Dėl 14 skaitmenų vienu metu užklausia tikėtinus vežėjus, skaitytojams Ispanijoje pirmiausia tikrindamas SEUR. Matysite „Checking tracking services…“, o tada „SEUR has this parcel.“, kai siuntą žino tik SEUR; kitu atveju paspauskite „Change“ ir pasirinkite SEUR. Tą patį padarykite su 7 skaitmenų numeriu: SEUR juos naudoja pakartotinai, todėl „Peek“ pats dėl tokio numerio į SEUR nesikreipia. Taip pat veikia miSEUR arba tiesioginio sekimo nuoroda su `tracking=`, o pašto kodas nereikalingas. 21 skaitmens numeris, kurio 13–15 skaitmenys yra `000`, o paskutinis skaitmuo tinka ir kaip Australia Post kontrolinis skaitmuo, laikomas [Australia Post](carrier:australia-post) numeriu: pasirinkite SEUR per „Change“.
 
-„Peek“ rodo būseną, istoriją ir svorį. SEUR nenurodo savo nuskaitymų vietos, todėl žemėlapyje niekas nerodoma. Būsenos lieka SEUR ispanų kalba; pristatytos siuntos rodomos kaip „Delivered“. „Peek“ praleidžia pakuočių skaičių, siuntėją, gavėją bei pristatymo PIN ir QR kodą. SEUR nuskaitymo laikai neturi patikimos laiko juostos, todėl „Peek“ juos skaito Madrido laiku ir pateikia paties SEUR istoriją. Kelių pakuočių siuntos sekamos tik per kitas sekimo tarnybas. Galite gauti pranešimą, kai pasikeičia būsena.
+„Peek“ rodo būseną, istoriją ir svorį. SEUR nenurodo savo nuskaitymų vietos, todėl žemėlapyje niekas nerodoma. SEUR nuskaitymo laikai neturi patikimos laiko juostos, todėl „Peek“ juos skaito Madrido laiku ir pateikia paties SEUR istoriją. Kelių pakuočių siuntos sekamos tik per kitas sekimo tarnybas. Galite gauti pranešimą, kai pasikeičia būsena.
 
 ## Klausimai apie SEUR sekimą
 

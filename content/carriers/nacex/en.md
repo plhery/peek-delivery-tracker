@@ -3,7 +3,7 @@ title: NACEX tracking: number, statuses in English and contact
 description: Track a NACEX parcel in Spain, Portugal or Andorra: agency/delivery-note format, Spanish statuses in English, NACEX.shop points, delivery times and 900 100 000.
 slug: nacex-tracking
 published: 2026-10-10
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Track a NACEX parcel across Spain, Portugal, Andorra and the Netherlands by entering its shipment number (4-digit franchise office, a slash, and 8-digit delivery note) on [nacex.es](https://www.nacex.es/) or in the box above. Founded in 1995 and part of the Logista group, NACEX operates over 4,000 NACEX.shop points and lockers and cannot search by order number or postcode; for Spain customer support, call 900 100 000 or email atencion.cliente@nacex.com.
@@ -88,7 +88,7 @@ As read on nacex.es and nacex.pt on 17 December 2026, NACEX's sites list these, 
 
 [Peek](/) recognises a NACEX number from its shape: exactly four digits, a slash and eight digits. A nacex.es tracking link carrying the number or the whole shipping email works too.
 
-Peek shows the status, history, expected delivery day (the estimated date NACEX's tracking gives before delivery, except while it shows `Contacta con agencia` or `Solucionado sin OK`) and where the parcel was scanned on a map. NACEX's tracking gives a time only for the delivery; for the other steps you see just the day. Peek leaves out the recipient's details, proof of delivery, delivery comments, contact details and the shop's reference, and can't speed a parcel up or contact NACEX for you.
+Peek shows the status, history, expected delivery day (the estimated date NACEX's tracking gives before delivery, except while it shows `Contacta con agencia` or `Solucionado sin OK`) and where the parcel was scanned on a map. NACEX's tracking gives a time only for the delivery; for the other steps you see just the day. Peek can't speed a parcel up or contact NACEX for you.
 
 While NACEX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day NACEX scans the parcel out for delivery, from 6 a.m. UTC, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

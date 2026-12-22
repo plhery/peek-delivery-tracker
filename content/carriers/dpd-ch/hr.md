@@ -3,7 +3,7 @@ title: DPD Švicarska praćenje pošiljke: statusi, dostava, kontakt
 description: Pratite DPD Switzerland (DPD Švicarska) paket: 14-znamenkasti 060 brojevi, myDPD statusi, Predict 1-satni termin, Pickup lokacije (7 dana) i telefon.
 slug: dpd-switzerland-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 DPD Switzerland (DPD (Schweiz) AG sa sjedištem u Buchsu ZH, dio grupacije Geopost) dostavlja pakete diljem Švicarske s više od 1.000 DPD Pickup lokacija. Pratite svoju pošiljku na myDPD-u putem 14-znamenkastog broja paketa (švicarske pošiljke počinju s `060`) ili ga zalijepite u polje iznad. Broj obično stiže u e-poruci o otpremi iz trgovine ili na DPD-ovoj obavijesti o neuspjeloj dostavi.
@@ -77,7 +77,7 @@ Kontakti navedeni na švicarskim stranicama DPD-a 10. listopada 2026., za cijelu
 
 Neobavezno polje „Delivery postcode“ prihvaća format bilo koje države i šalje se DPD-u te po potrebi servisima za praćenje. Bez njega dobivate jedan redak po koraku i očekivani dan dostave kada ga DPD daje. S njim se skeniranja DPD-a prikazuju na karti s gradom i državom, uz obavijesti, vremenski prozor dostave (po švicarskom vremenu), ime pošiljatelja i težinu. Ako DPD odbije poštanski broj, stranica pošiljke to navodi i nudi „Edit postcode“.
 
-Kod Pickup lokacije prikazuje se naziv trgovine kad ga DPD navede, a adresa obično samo uz poštanski broj. Vaše ime, adresa i poveznica na dokaz o dostavi se izostavljaju. Peek provjerava do svakih 10 minuta (do svake 2 minute kad je paket na dostavi, svakih 5 kad mora otvoriti DPD-ov tracker u pregledniku) i može vas obavještavati za svako skeniranje, važne korake ili samo dan dostave. Brže provjere rade na dan kada DPD skenira paket za dostavu, od 6:00 po lokalnom vremenu (ako DPD daje prozor dostave, pola sata prije njegova početka), dok god DPD-ov vlastiti tracker odgovara; samo putem servisa za praćenje provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan. Nakon dva dana bez novosti (12 sati dok status stoji na „Label created“ ili „Received by carrier“) Peek provjerava svakog sata, a svakih 6 sati nakon sedam dana bez novosti na „Label created“, i ne prati paket kod drugog prijevoznika. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi.
+Kod Pickup lokacije prikazuje se naziv trgovine kad ga DPD navede, a adresa obično samo uz poštanski broj. Peek provjerava do svakih 10 minuta (do svake 2 minute kad je paket na dostavi, svakih 5 kad mora otvoriti DPD-ov tracker u pregledniku) i može vas obavještavati za svako skeniranje, važne korake ili samo dan dostave. Brže provjere rade na dan kada DPD skenira paket za dostavu, od 6:00 po lokalnom vremenu (ako DPD daje prozor dostave, pola sata prije njegova početka), dok god DPD-ov vlastiti tracker odgovara; samo putem servisa za praćenje provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na taj dan. Nakon dva dana bez novosti (12 sati dok status stoji na „Label created“ ili „Received by carrier“) Peek provjerava svakog sata, a svakih 6 sati nakon sedam dana bez novosti na „Label created“, i ne prati paket kod drugog prijevoznika. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi.
 
 ## Pitanja o praćenju DPD Švicarska
 

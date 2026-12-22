@@ -3,7 +3,7 @@ title: Urmărire colet Packeta: numărul Z, statusuri și Z-BOX
 description: Urmărește un colet Packeta: unde găsești numărul care începe cu Z, ce înseamnă statusurile, cât stă coletul la punctul pick-up sau în Z-BOX și cum faci reclamație.
 slug: packeta-urmarire-colet
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Packeta, membră a Packeta Group, e prezentă în România din 2017 și livrează coletele magazinelor online la punctele sale pick-up, în lockerele Z-BOX sau la adresă. Coletul îl urmărești pe [pagina de urmărire Packeta](https://tracking.packeta.com/ro/), în aplicația Packeta sau în căsuța de mai sus. Numărul de urmărire începe cu `Z`. Packeta ți-l trimite pe e-mail imediat ce magazinul îi predă coletul; îl mai găsești în SMS sau în aplicație.
@@ -98,7 +98,7 @@ Pe packeta.ro:
 
 [Peek](/) e în engleză, dar recunoaște imediat un număr Packeta, adică `Z` și 10 cifre, chiar și scris cu spații. Cele 10 cifre fără `Z` se potrivesc mai multor curieri: lipește-le oricum, Peek urmărește peste 5.500 de curieri. Peek întreabă câțiva dintre ei, printre care și Packeta, dacă numărul nu începe cu 0 și e scris legat sau cu spații, în grupe de 3-4-3. Dacă doar Packeta are coletul, vezi „Packeta has this parcel.”; altfel apasă „Change” și alege Packeta. Merg și linkurile de pe tracking.packeta.com și cele de pe packeta.com care conțin `id=`. Nu-ți trebuie cod poștal.
 
-Peek îți arată cei mai noi 20 de pași, magazinul care a trimis coletul, ora livrării și adresa punctului pick-up sau a Z-BOX-ului spre care merge coletul (nu și la livrarea la adresă sau la retur). Depozitul sau punctul numit într-un pas apare ca loc. Peek ia orele Packeta drept ora Pragăi, așa că scanările din depozitele din România pot ieși decalate cu o oră. Packeta nu dă o dată estimată de livrare, deci nici Peek. Numele, adresa și semnătura ta nu le păstrează.
+Peek îți arată cei mai noi 20 de pași, magazinul care a trimis coletul, ora livrării și adresa punctului pick-up sau a Z-BOX-ului spre care merge coletul (nu și la livrarea la adresă sau la retur). Depozitul sau punctul numit într-un pas apare ca loc. Peek ia orele Packeta drept ora Pragăi, așa că scanările din depozitele din România pot ieși decalate cu o oră. Packeta nu dă o dată estimată de livrare, deci nici Peek.
 
 Dacă un pas trimite la urmărirea unui transportator partener pe care Peek îl cunoaște, Peek arată cine livrează coletul și, dacă îl poate urmări direct, trece la el de îndată ce partenerul arată pași noi. Cât timp ai coletul deschis, sau în ziua livrării cu notificările pornite, Peek verifică Packeta cel mult o dată la 10 minute și până la fiecare 2 minute de la 6:00 ora Pragăi în ziua în care iese la livrare, cât timp propriul sistem de urmărire Packeta răspunde (doar prin servicii de urmărire, o dată pe oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel o dată pe oră. Când un alt curier preia livrarea, Peek urmează ritmul acelui curier. Te poate anunța când se schimbă ceva. Dacă trec două zile fără noutăți (sau 12 ore, cât timp coletul e doar înregistrat ori preluat de curier), Peek îl verifică o dată pe oră, iar după șapte zile fără noutăți la „Label created”, la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Nu poate însă contacta Packeta sau magazinul în locul tău.
 

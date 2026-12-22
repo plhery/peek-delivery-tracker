@@ -3,7 +3,7 @@ title: Rastreamento bpost: correio da Bélgica, status e alfândega
 description: Rastreie encomendas da bpost na Bélgica: onde achar o código de barras, status do Track & Trace, pontos de retirada, lockers Bbox, alfândega e contato.
 slug: rastreamento-bpost
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A bpost é a operadora postal da Bélgica, marca do grupo bnode responsável pela entrega final na Bélgica e na Holanda. Você pode rastrear um pacote no [Track & Trace da bpost](https://track.bpost.cloud/) ou no app My bpost com o código de barras, ou colar o código na caixa acima. O código de barras vem no e-mail de envio da loja, em SMS ou e-mail da bpost, na etiqueta da caixa ou no aviso deixado na caixa de correio.
@@ -90,7 +90,7 @@ O [Peek](/) reconhece a bpost na hora em códigos válidos de duas letras, nove 
 
 O Peek consulta a bpost diretamente, sem código postal. Você vê as leituras em inglês da bpost com local, peso e dimensões; leituras na Bélgica usam o horário belga e aparecem no fuso do seu dispositivo. Enquanto o pacote aguarda num ponto de retirada ou locker, o Peek mostra o nome e o endereço do ponto, mantendo-os mesmo após a retirada. Entregas na Bélgica exibem o horário de entrega, e devoluções ao remetente aparecem como devolvidas. Enquanto você mantiver a encomenda aberta, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h locais no dia em que a bpost marca saída para entrega, enquanto o rastreador da própria bpost responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); caso contrário, de hora em hora. Ele pode avisar quando o status muda. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
-O Peek não exibe dia previsto de entrega e omite remetente, destinatário, endereço, contatos, preferências de entrega e comprovante de entrega.
+O Peek não exibe dia previsto de entrega.
 
 ## Perguntas frequentes sobre rastreamento bpost
 

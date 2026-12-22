@@ -3,7 +3,7 @@ title: DPD Switzerland tracking: statuses, delivery and contact
 description: Track a DPD Switzerland parcel: 14-digit 060 numbers, myDPD statuses, Predict 1-hour slots, 7-day Pickup Locations, missed deliveries and contact phone.
 slug: dpd-switzerland-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 DPD Switzerland (DPD (Schweiz) AG in Buchs ZH, part of Geopost) delivers parcels across Switzerland with over 1,000 DPD Pickup Locations. Track your shipment on [myDPD](https://www.dpdgroup.com/ch/mydpd/) with its 14-digit parcel number (Swiss shipments start with 060), or paste it in the box above. The number usually arrives in the shop's shipping email or on DPD's missed-delivery notification card.
@@ -77,7 +77,7 @@ As read on dpd.com/ch on 15 December 2026:
 
 The optional "Delivery postcode" field takes any country's format and is sent to DPD and, when needed, to tracking services. Without it you get one line per step and the expected day, when DPD has one. With it, DPD's scans appear on the map with town and country, plus its notices, the delivery window (in Swiss time), the sender's name and the weight. If DPD refuses the postcode, the parcel page says so and offers "Edit postcode".
 
-At a Pickup Location the shop is named when DPD names it, its address usually only with the postcode. Your name, address and the proof-of-delivery link are dropped. "Open the DPD Switzerland website" opens the parcel's page on myDPD, or the DPD link you added it from (the tracking service's site while only a tracking service has answered).
+At a Pickup Location the shop is named when DPD names it, its address usually only with the postcode. "Open the DPD Switzerland website" opens the parcel's page on myDPD, or the DPD link you added it from (the tracking service's site while only a tracking service has answered).
 
 While DPD Switzerland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. Swiss time—or from half an hour before DPD's delivery window opens once DPD gives one—those 10-minute checks step up to every 2 minutes when DPD's direct feed answers, or every 5 minutes while Peek opens DPD's page in a browser; without a delivery window, those faster checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours, while parcels with a window keep the faster pace through it. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Peek can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under DPD Switzerland, if DPD still hasn't listed it two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

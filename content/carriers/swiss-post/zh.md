@@ -3,7 +3,7 @@ title: Swiss Post 瑞士邮政查询：单号、状态说明与取件通知
 description: 查询 Swiss Post 瑞士邮政包裹：单号的样子、每个英文状态的含义、收到取件通知单后怎么办、海关以及如何联系瑞士邮政。
 slug: swiss-post-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 Swiss Post（瑞士邮政，德语 Die Post、法语 La Poste、意大利语 La Posta）是瑞士国家邮政，负责瑞士和列支敦士登境内的包裹派送。你可以在 [post.ch](https://www.post.ch/en/receiving-mail/track-consignments) 输入运单号免费查询，也可以直接把单号粘贴到上方查询框。单号由寄件人提供，请先查看商家的发货邮件。
@@ -80,7 +80,7 @@ post.ch 公布的联系方式如下：
 
 [Peek](/) 会立刻识别上述两种单号格式，带点号或空格均可。也支持直接粘贴链接：以 `/entry/search/` 或 `/external/view/` 加单号结尾的 service.post.ch 链接，或带有 `formattedParcelCodes` 参数的 www.post.ch / mys.post.ch `/swisspost-tracking`、`/my-consignments/deeplink-search` 链接；其他 post.ch 链接仅在链接内包含上述格式单号时有效。无需邮编。在包裹详情页点击“打开 Swiss Post 官网”会直接在属于“My consignments”的 www.post.ch/swisspost-tracking 页面打开该单号。
 
-Peek 会读取瑞士邮政的英文状态文本，如果你在 Peek 中使用德语、法语或意大利语界面，则会读取对应语言文本。页面会展示包裹状态、每次扫描的网点地图位置、预计派送日（如有，会附带时段）或预计日期区间、重量、尺寸、签收时间和目的地国家。Peek 不会显示包裹暂存的具体邮局或 My Post 24 自提柜名称，也不显示取件截止日，并会隐去你的姓名、地址、签名及派送说明。
+Peek 会读取瑞士邮政的英文状态文本，如果你在 Peek 中使用德语、法语或意大利语界面，则会读取对应语言文本。页面会展示包裹状态、每次扫描的网点地图位置、预计派送日（如有，会附带时段）或预计日期区间、重量、尺寸、签收时间和目的地国家。
 
 `Delivered` 会显示为 Peek 的“已签收”。`Registered for collection` 和 `Deposited in the MyPost24 machine` 会显示为“待取件”。
 

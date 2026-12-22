@@ -3,7 +3,7 @@ title: Urmărire GLS Germania: statusuri, ParcelShop și contact
 description: Urmărește un colet GLS în Germania sau Europa: număr de 11–12 cifre și cod poștal, statusuri în engleză, 9.000 de ParcelShop-uri, termene și contact.
 slug: gls-de-urmarire-colet
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Urmărește un colet GLS în Germania sau expediat internațional în Europa introducând numărul coletului de 11 sau 12 cifre și codul poștal al destinatarului pe [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) sau în caseta de mai sus. GLS Germania livrează de luni până vineri printr-o rețea de 9.000 de ParcelShop-uri și 200 de Parcelstation-uri, iar grupul său spune că un colet ajunge de obicei în sub 24 de ore în aceeași țară și în 24 până la 96 de ore în Europa; numărul coletului se află în e-mailul de expediere de la magazin.
@@ -81,7 +81,7 @@ Pentru un colet de la un magazin, magazinul este primul tău contact. Opțiunile
 
 GLS are nevoie de codul poștal de livrare pentru istoricul detaliat, astfel încât câmpul „Delivery postcode” este obligatoriu, iar dacă GLS nu găsește coletul cu cel introdus, Peek îți spune și te lasă să îl schimbi. Funcționează formatul oricărei țări. Codul ajunge la GLS și, când este nevoie, la serviciile de urmărire.
 
-Apoi vezi statusul, orașul și țara fiecărei scanări pe hartă, ziua estimată, greutatea, ora livrării și, la un ParcelShop, numele și adresa acestuia. Numele, adresa și datele tale de contact, semnătura și referința expeditorului sunt omise. Peek afișează pasul de ParcelShop al GLS ca „Ready for pickup”. Orele sunt citite după ora Germaniei. Peek verifică GLS cam o dată pe oră, inclusiv în ziua livrării (la 4 ore după o verificare eșuată), iar reîmprospătarea manuală nu îl face să verifice mai devreme; după șapte zile fără noutăți la „Label created”, verifică la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Doar un colet pe care GLS îl predă către Swiss Post este urmărit mai departe la alt curier. Când alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. Peek te poate notifica la fiecare schimbare.
+Apoi vezi statusul, orașul și țara fiecărei scanări pe hartă, ziua estimată, greutatea, ora livrării și, la un ParcelShop, numele și adresa acestuia. Peek afișează pasul de ParcelShop al GLS ca „Ready for pickup”. Orele sunt citite după ora Germaniei. Peek verifică GLS cam o dată pe oră, inclusiv în ziua livrării (la 4 ore după o verificare eșuată), iar reîmprospătarea manuală nu îl face să verifice mai devreme; după șapte zile fără noutăți la „Label created”, verifică la fiecare 6 ore. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Doar un colet pe care GLS îl predă către Swiss Post este urmărit mai departe la alt curier. Când alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. Peek te poate notifica la fiecare schimbare.
 
 ## Întrebări despre urmărirea GLS în Germania
 

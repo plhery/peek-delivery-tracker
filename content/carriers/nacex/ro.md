@@ -3,7 +3,7 @@ title: Urmărire NACEX: număr, statusuri și contact
 description: Urmărește un colet NACEX în Spania, Portugalia sau Andorra: format agenție/aviz, statusuri în spaniolă, puncte NACEX.shop, termene și 900 100 000.
 slug: nacex-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Urmărește un colet NACEX în Spania, Portugalia, Andorra și Țările de Jos introducând numărul de expediere (agenția de franciză de 4 cifre, o bară oblică și numărul de aviz de 8 cifre) pe [nacex.es](https://www.nacex.es/) sau în caseta de mai sus. Fondată în 1995, NACEX face parte din grupul Logista, operează peste 4.000 de puncte NACEX.shop și lockere și nu poate căuta după numărul comenzii sau codul poștal; pentru serviciul clienți din Spania, sună la 900 100 000 sau scrie la atencion.cliente@nacex.com.
@@ -90,7 +90,7 @@ Paginile de contact NACEX nu listează niciun număr de WhatsApp.
 
 [Peek](/) recunoaște un număr NACEX după format: exact patru cifre, o bară oblică și opt cifre. Funcționează și un link de urmărire nacex.es (cu `intcli=`) sau întregul e-mail de expediere.
 
-Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute, sau la fiecare 2 minute de la 6:00 UTC în ziua în care NACEX scanează coletul ca ieșit la livrare, cât timp răspunde propriul sistem de urmărire al NACEX (doar prin servicii de urmărire, din oră în oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel din oră în oră. Te poate notifica la fiecare scanare, la pașii importanți sau doar în ziua livrării. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, și la fiecare 6 ore după șapte zile fără noutăți la „Label created”. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Afișează statusul, istoricul și pe hartă locul unde a fost scanat coletul. Urmărirea NACEX oferă ora doar pentru livrare; pentru ceilalți pași vezi doar ziua. Omite datele destinatarului, dovada livrării, observațiile de livrare, datele de contact și referința magazinului, și nu poate grăbi un colet sau contacta NACEX în locul tău.
+Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute, sau la fiecare 2 minute de la 6:00 UTC în ziua în care NACEX scanează coletul ca ieșit la livrare, cât timp răspunde propriul sistem de urmărire al NACEX (doar prin servicii de urmărire, din oră în oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi); altfel din oră în oră. Te poate notifica la fiecare scanare, la pașii importanți sau doar în ziua livrării. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, și la fiecare 6 ore după șapte zile fără noutăți la „Label created”. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Afișează statusul, istoricul și pe hartă locul unde a fost scanat coletul. Urmărirea NACEX oferă ora doar pentru livrare; pentru ceilalți pași vezi doar ziua. Nu poate grăbi un colet sau contacta NACEX în locul tău.
 
 ## Întrebări despre urmărirea NACEX
 

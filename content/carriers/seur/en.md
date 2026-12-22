@@ -3,7 +3,7 @@ title: SEUR tracking: numbers, statuses and pickup points
 description: Track a SEUR parcel in Spain: what the number looks like, what SEUR's Spanish statuses mean, Pickup points, missed deliveries and how to reach SEUR.
 slug: seur-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 SEUR is a Spanish parcel and express carrier, part of the Geopost group that also runs DPD. Track it without an account on SEUR's miSEUR tracking page on seur.com, with a SEUR tracking link or by pasting the number in the box above.
@@ -25,7 +25,7 @@ Fourteen digits also fit DPD, BRT and others, so check which carrier the shop's 
 
 ## What SEUR's tracking statuses mean
 
-SEUR's tracking site is in Spanish and English. The statuses below are the Spanish ones, in capitals, as SEUR writes them and as Peek shows them, apart from the delivered ones.
+SEUR's tracking site is in Spanish and English. The statuses below are the Spanish ones, in capitals, as SEUR writes them.
 
 | SEUR's status | What it means for you |
 | --- | --- |
@@ -83,7 +83,7 @@ Peek can track 7, 12, 14, 21 or 22 digits, `REC` + 12 digits, or a 29-digit El C
 
 Filed under SEUR before its first scan, a parcel shows "Waiting for SEUR". If SEUR still doesn't know it two days later and nothing else answers, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to SEUR yet."
 
-Peek shows the status, history and weight; while SEUR's tracker answers, "Open the SEUR website" opens the parcel on seur.com. SEUR gives no scan places, so nothing shows on the map. Statuses stay in Spanish, with delivered ones as "Delivered". Peek leaves out parcel count, sender, recipient, delivery PIN and QR code. Scan times are dated on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Multi-parcel shipments run only through tracking services.
+Peek shows the status, history and weight; while SEUR's tracker answers, "Open the SEUR website" opens the parcel on seur.com. SEUR gives no scan places, so nothing shows on the map. Scan times are dated on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Multi-parcel shipments run only through tracking services.
 
 While SEUR's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day SEUR scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 

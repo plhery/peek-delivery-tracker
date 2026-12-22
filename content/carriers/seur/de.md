@@ -3,7 +3,7 @@ title: SEUR Sendungsverfolgung: Nummer, Status und Pickup
 description: SEUR-Paket aus Spanien nach Deutschland, Österreich oder in die Schweiz verfolgen: Nummernformate, spanische Statusmeldungen, Pickup-Punkte und Hilfe.
 slug: seur-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SEUR ist ein spanischer Paket- und Expressdienst der Geopost-Gruppe, zu der auch [DPD Deutschland](carrier:dpd-de), DPD Österreich und [DPD Schweiz](carrier:dpd-ch) gehören. Du verfolgst deine Sendung ohne Konto unter miSEUR auf seur.com, per SEUR-Link oder oben im Suchfeld.
@@ -91,7 +91,7 @@ SEUR erreichst du im Supportbereich von miSEUR auf seur.com. Lokal im Geopost-Ne
 
 [Peek](/) fragt 21-stellige Nummern und `REC`-Codes direkt bei SEUR ab (außer `000` an Stelle 13 bis 15 für [Australia Post](carrier:australia-post), wenn die letzte Ziffer auch als Prüfziffer von Australia Post passt: tippe auf „Ändern“ und wähle SEUR unter „Passt zu dieser Nummer“). Bei 22 Ziffern fragt Peek SEUR und [Österreichische Post](carrier:austrian-post) vor Tracking-Diensten und [USPS](carrier:usps). Bei 14 Ziffern prüft Peek in Deutschland erst [Hermes](carrier:hermes-de), [DPD Deutschland](carrier:dpd-de), DPD Belgium, [DPD Schweiz](carrier:dpd-ch) und DPD Niederlande, dann [Chronopost](carrier:chronopost), SEUR, [BRT](carrier:brt), DPD UK und DPD Portugal. Nach „Tracking-Dienste werden geprüft…“ erscheint „SEUR hat dieses Paket.“, wenn nur SEUR antwortet; sonst wählst du SEUR über „Ändern“ (oder „Paketdienst ändern“) – ebenso bei 7-stelligen Nummern, die SEUR wiederverwendet. Links mit `tracking=` gehen ohne Postleitzahl.
 
-Peek zeigt Status, Verlauf und Gewicht, ohne Karte mangels Ortsangaben. Manche Scans bleiben auf Spanisch; Verspätungsmeldungen ändern die Phase nicht. Paketanzahl, Absender, Empfänger, PIN und QR-Code verwirft Peek, liest Zeiten als Madrider Zeit („Uhrzeiten in deiner Zeitzone: …“) und verfolgt Mehrpaketsendungen über andere Tracking-Dienste.
+Peek zeigt Status, Verlauf und Gewicht, ohne Karte mangels Ortsangaben. Manche Scans bleiben auf Spanisch; Verspätungsmeldungen ändern die Phase nicht. Peek liest Zeiten als Madrider Zeit („Uhrzeiten in deiner Zeitzone: …“) und verfolgt Mehrpaketsendungen über andere Tracking-Dienste.
 
 Peek prüft bis zu alle 10 Minuten, solange du das Paket geöffnet hast oder am Zustelltag Benachrichtigungen eingeschaltet sind, sonst stündlich (auch nach zwei Tagen ohne Neuigkeiten oder nach 12 Stunden auf „Etikett erstellt“ oder „Beim Paketdienst eingegangen“). Bei „In Zustellung“ prüft Peek ab 6:00 Uhr Madrider Zeit bis zu alle 2 Minuten, solange SEUR direkt antwortet; über reine Tracking-Dienste stündlich, nach einem ruhigen Tag alle 3 Stunden und am Zustelltag bis zu alle 15 Minuten, solange du das Paket geöffnet hast oder Benachrichtigungen eingeschaltet sind („Jeden Scan“, „Wichtige Schritte“, „Nur die Zustellung“).
 

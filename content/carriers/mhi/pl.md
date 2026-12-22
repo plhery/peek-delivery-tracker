@@ -3,7 +3,7 @@ title: Śledzenie MHI: statusy Trackmail i kto doręcza
 description: Masz numer MHI ze sklepu online? Gdzie go sprawdzić, co oznaczają statusy Trackmail, który kurier doręcza w twoim kraju i do kogo pisać przy opóźnieniu.
 slug: sledzenie-mhi
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 MHI (Mail Handling International) to firma z Bristolu wysyłająca zamówienia brytyjskich sklepów internetowych do kupujących za granicą. Sklepy dostarczają paczki do jej centrum w Bristolu; MHI je eksportuje i przekazuje każdą kurierowi lub poczcie w twoim kraju, która doręcza ją pod własnym numerem. Numer MHI sprawdzisz w serwisie śledzenia MHI [Trackmail](https://www.trackmail.co.uk/) lub w polu powyżej. Numer pochodzi ze sklepu: MHI nadaje klientom kod śledzenia dla każdej paczki, więc szukaj go w e-mailu o wysyłce albo w szczegółach zamówienia.
@@ -86,7 +86,7 @@ Rada MHI dla kupujących: sprawdzaj Trackmail albo skontaktuj się ze sprzedawc�
 
 [Peek](/) rozpoznaje numer MHI po kształcie we wszystkich czterech seriach powyżej, z myślnikami lub bez. Starsze etykiety z zaledwie dwiema cyframi po MHI albo ośmioma na końcu nie są wyszukiwane — sprawdź je na Trackmail. Możesz też wkleić link Trackmail zawierający numer; Peek rozpozna go jako MHI, jeśli numer ma format MHI.
 
-Peek odczytuje Trackmail i pokazuje status oraz historię wraz z miejscem każdego skanu na mapie. Trackmail nie podaje przewidywanej daty doręczenia, wagi, potwierdzenia doręczenia ani podpisu odbiorcy, więc Peek nie pobiera żadnej z tych informacji z MHI, a także pomija twój adres i kod pocztowy zawarte w linku kuriera.
+Peek odczytuje Trackmail i pokazuje status oraz historię wraz z miejscem każdego skanu na mapie. Trackmail nie podaje przewidywanej daty doręczenia, wagi, potwierdzenia doręczenia ani podpisu odbiorcy, więc Peek nie pobiera żadnej z tych informacji z MHI.
 
 Gdy link z Trackmail prowadzi do przewoźnika znanego Peek, strona paczki wyświetla „Doręcza:” wraz z nazwą tego kuriera i jego numerem. Dopóki kurier ma tylko zapowiedź paczki bez własnego skanu, zamiast tego widać „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”. Jeśli Peek odczytuje śledzenie tego kuriera bezpośrednio, odpytuje go tym numerem i przełącza się na niego, gdy tylko pojawią się nowsze zdarzenia. Przewoźnik nieznany Peek nie jest wymieniany — skorzystaj wtedy z „View carrier tracking” na Trackmail. Przy przesyłce nierejestrowanej z „local poster number” Peek może sprawdzić ten numer na poczcie krajowej, zazwyczaj w kraju, z którego dodajesz paczkę, i przełączyć się w ten sam sposób. Nie dotyczy to jednak każdej poczty: numer `RR…` kończący się na `AU` dodany z Australii nie trafia do Australia Post, więc sprawdź go bezpośrednio na stronie Australia Post.
 

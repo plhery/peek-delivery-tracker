@@ -3,7 +3,7 @@ title: Canpar tracking: numbers, statuses and missed deliveries
 description: Track a Canpar Express parcel in Canada: 22-character barcode and W notice numbers, delivery hours, 5-day SMARTSpot pickup, claims and 1-800-387-9335 phone.
 slug: canpar-tracking
 published: 2026-10-15
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 Canpar Express (owned by TFI International) is a private Canadian parcel courier, which says it has more than 800 SMARTSpot pickup points across Canada. Track a parcel on [canpar.com](https://www.canpar.com/en/tracking/track.htm) with its 22-character barcode or `W` delivery notice number, or paste it in the box above. You'll find the barcode in the shop's shipping email, on your order page or on the shipping label.
@@ -86,7 +86,7 @@ Have the barcode or W number ready.
 
 [Peek](/) names Canpar by shape alone as soon as you paste a full 22-character barcode (without waiting on tracking services), or a canpar.com tracking link holding one. For a shorter barcode (one of those eight letters followed by 8 to 20 digits), a delivery notice (`W` + 8 or 9 digits), a pickup tag (`P` + 9 digits) or a return tag (`R` + 8 digits), pick Canpar with "Change": Peek tracks those too, and asks for the destination postal code when Canpar needs it to find a shorter barcode. It doesn't track a sender's reference or other shapes: look those up on Canpar's own tracker.
 
-It shows Canpar's status in Canpar's English words and the expected delivery day. A SMARTSpot parcel shows as ready for pickup, without the shop's name or address. It drops the proof of delivery, recipient, addresses and references. A handoff to a local partner shows as in transit; the partner isn't followed.
+It shows Canpar's status in Canpar's English words and the expected delivery day. A SMARTSpot parcel shows as ready for pickup. A handoff to a local partner shows as in transit; the partner isn't followed.
 
 Canpar's scan times carry no time zone: Peek reads each on the clock of the scan's place (one that names no place takes the clock of the scans around it, else Eastern time), lists Canpar's own history on a map, and shows "Times are in your time zone:" and the zone's name under the timeline. The parcel's page has an "Open the Canpar website" link (Canpar's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 

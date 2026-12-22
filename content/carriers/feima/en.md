@@ -3,7 +3,7 @@ title: Feima tracking: FM numbers, statuses and customer support
 description: Track a Feima (FINMA PEGASUS / Finmaship) parcel: FM...CN tracking numbers, what Feima's scans mean, local courier handoffs and who to contact for help.
 slug: feima-tracking
 published: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-23
 ---
 
 Feima — also listed in Peek as **FINMA PEGASUS**, **Finmaship**, `飞马物流` and `飛馬物流` — operates at [finmaship.com](https://finmaship.com/) as a cross-border e-commerce shipper offering Special Line Small Packet, Postal Parcel and International Express services. Paste your `FM…CN` number above, or check it on [finmaship.com/waybill-tracking](https://finmaship.com/waybill-tracking/). No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -45,7 +45,7 @@ As read on 8 December 2026, [finmaship.com/contact](https://finmaship.com/contac
 
 ## Tracking a Feima parcel with Peek
 
-[Peek](/) recognises `FM` + 10 digits + `CN` (`FM4829173605CN`, invented) at once and checks Feima automatically for most `FM` + 9 digits + `CN` numbers (`FM482917360CN`, invented). Peek keeps the status, history, scan locations, service name, destination country and the tracking number Feima gives the parcel. It shows no estimated delivery date, delivery time or local handoff carrier, and leaves out parcel count, weight, customer references, recipient details, postcodes, signatures, proof of delivery and payment details.
+[Peek](/) recognises `FM` + 10 digits + `CN` (`FM4829173605CN`, invented) at once and checks Feima automatically for most `FM` + 9 digits + `CN` numbers (`FM482917360CN`, invented). Peek keeps the status, history, scan locations, service name, destination country and the tracking number Feima gives the parcel. It shows no estimated delivery date, delivery time or local handoff carrier.
 
 While you have the parcel open, Peek checks up to every 10 minutes; otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours. Until Feima's tracker lists the number, a parcel filed under Feima shows "Waiting for Feima", and Peek keeps checking. If Feima still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", the parcel's page says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Feima" link to Feima's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Scan times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Of the Feima lines Peek knows, only "Every scan" alerts you: none is a customs, out-for-delivery or delivery step, which "Important steps" and "Delivery only" wait for. Peek monitors tracking only and cannot contact Feima or the seller for you.
 

@@ -3,7 +3,7 @@ title: SEUR praćenje pošiljke: brojevi, statusi i Pickup lokacije
 description: Pratite SEUR paket u Španiji: kako izgleda broj, šta znače španski statusi SEUR-a, Pickup tačke, propuštene dostave i kako kontaktirati SEUR.
 slug: seur-pracenje-posiljke
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 SEUR je španski paketni i ekspresni prevoznik, deo grupe Geopost koja takođe upravlja DPD-om. Pratite ga bez naloga na SEUR-ovoj stranici za praćenje miSEUR na seur.com, putem SEUR-ovog linka za praćenje ili nalepljivanjem broja u gornje polje.
@@ -24,7 +24,7 @@ Pogledajte imejl prodavnice o slanju ili svoju stranicu porudžbine. Uopšte nem
 
 ## Šta znače SEUR-ovi statusi praćenja
 
-SEUR-ov sajt za praćenje je na španskom i engleskom jeziku. Statusi u nastavku su španski, velikim slovima, kako ih SEUR piše i kako ih Peek prikazuje, osim onih za dostavljene pakete.
+SEUR-ov sajt za praćenje je na španskom i engleskom jeziku. Statusi u nastavku su španski, velikim slovima, kako ih SEUR piše.
 
 | Status SEUR-a | Šta znači za vas |
 | --- | --- |
@@ -76,7 +76,7 @@ Za SEUR-ovu korisničku podršku idite u odeljak za podršku na miSEUR-u, na seu
 
 [Peek](/) direktno pita SEUR za 21-cifrene brojeve. Za 14 cifara istovremeno pita verovatne prevoznike, za čitaoce u Španiji prvo SEUR. Videćete „Checking tracking services…”, a zatim „SEUR has this parcel.” kada ga poznaje samo SEUR; u suprotnom pritisnite „Change” i izaberite SEUR. Uradite isto za 7-cifreni broj: SEUR ih ponovo koristi, pa Peek sam ne pita SEUR za takav broj. Link miSEUR ili praćenja uživo sa `tracking=` takođe radi, a poštanski broj nije potreban. 21-cifreni broj sa `000` kao 13. do 15. cifrom, čija poslednja cifra važi i kao kontrolna cifra Australia Posta, smatra se brojem [Australia Posta](carrier:australia-post): izaberite SEUR pomoću „Change”.
 
-Peek prikazuje status, istoriju i težinu. SEUR ne navodi lokaciju za svoja skeniranja, pa se ništa ne pojavljuje na mapi. Statusi ostaju na SEUR-ovom španskom; oni za dostavljene pošiljke prikazuju se kao „Delivered”. Peek izostavlja broj paketa, pošiljaoca, primaoca i PIN i QR kod za dostavu. SEUR-ova vremena skeniranja nemaju pouzdanu vremensku zonu, pa ih Peek čita po madridskom vremenu i navodi SEUR-ovu sopstvenu istoriju. Višepaketne pošiljke prate se samo putem drugih servisa za praćenje. Možete dobijati obaveštenja kada se status promeni.
+Peek prikazuje status, istoriju i težinu. SEUR ne navodi lokaciju za svoja skeniranja, pa se ništa ne pojavljuje na mapi. SEUR-ova vremena skeniranja nemaju pouzdanu vremensku zonu, pa ih Peek čita po madridskom vremenu i navodi SEUR-ovu sopstvenu istoriju. Višepaketne pošiljke prate se samo putem drugih servisa za praćenje. Možete dobijati obaveštenja kada se status promeni.
 
 ## Pitanja o SEUR praćenju
 

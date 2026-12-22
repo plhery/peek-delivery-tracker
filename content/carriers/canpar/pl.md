@@ -3,7 +3,7 @@ title: Śledzenie Canpar: numery, statusy i odbiór SMARTSpot
 description: Śledź paczkę Canpar Express w Kanadzie: format kodu kreskowego, statusy, odbiór w SMARTSpot, nieudane doręczenia i kontakt.
 slug: sledzenie-canpar
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Canpar Express to kanadyjski kurier należący do TFI International, doręczający przesyłki na terenie całej Kanady. Paczkę wyśledzisz po numerze kodu kreskowego na [canpar.com](https://www.canpar.com/en/tracking/track.htm) lub wklejając go w pole powyżej. Numer podaje sklep w e-mailu wysyłkowym lub na stronie zamówienia — jest też wydrukowany na etykiecie paczki.
@@ -86,7 +86,7 @@ Przygotuj kod kreskowy lub numer W.
 
 [Peek](/) od razu rozpoznaje Canpar po wklejeniu pełnego 22-znakowego numeru lub linku canpar.com z takim numerem. Dla krótszego kodu kreskowego, numeru awiza W albo etykiety odbioru lub zwrotu wybierz Canpar przez „Zmień”: Peek śledzi także te numery i poprosi o kod pocztowy odbiorcy, gdy Canpar wymaga go do krótszego numeru („Canpar znajduje niektóre krótsze numery śledzenia tylko po podaniu kodu pocztowego odbiorcy.”). Nie śledzi numerów referencyjnych nadawcy — sprawdź je bezpośrednio na canpar.com.
 
-Wyświetla status w angielskim brzmieniu Canpar oraz przewidywany dzień doręczenia. Paczka w SMARTSpot widnieje jako gotowa do odbioru, bez nazwy i adresu sklepu. Pomija potwierdzenie doręczenia, odbiorcę, adresy i numery referencyjne. Przekazanie partnerowi lokalnemu widać jako w transporcie; sam partner nie jest dalej śledzony.
+Wyświetla status w angielskim brzmieniu Canpar oraz przewidywany dzień doręczenia. Paczka w SMARTSpot widnieje jako gotowa do odbioru. Przekazanie partnerowi lokalnemu widać jako w transporcie; sam partner nie jest dalej śledzony.
 
 Godziny skanów Canpar nie mają strefy czasowej: Peek odczytuje je według lokalnego czasu miejsca skanu i pokazuje historię na mapie. Dopóki masz paczkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut — a od 6:00 czasu lokalnego w dniu pojawienia się `Out for Delivery-Almost There!` co 2 minuty, dopóki odpowiada własne śledzenie Canpar (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia). Po dwóch dniach bez zmian (12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą), komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Canpar o pomoc”. Powiadomienia ustawisz jako „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 

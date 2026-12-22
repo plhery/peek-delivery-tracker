@@ -3,7 +3,7 @@ title: Rincos tracking: 14-digit numbers, statuses and customs
 description: Track a Rincos parcel from South Korea by 14-digit number or rincos.asia link: scan meanings, Sagawa and FedEx handoffs, customs and customer support.
 slug: rincos-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Track a **Rincos (린코스)** cross-border parcel by pasting your 14-digit Rincos tracking number starting with `8` — or a `rincos.asia` tracking link — in the box above. Founded in September 2015 and headquartered in Incheon, South Korea, Rincos handles cross-border e-commerce shipments, fulfillment and air/sea cargo across Asia, North America, Europe, South America and the Middle East, including parcels sent through eBay `eGS`, Gmarket Global Shipping, Amazon SPN and Shopee FL. You can track directly on [rincos.co.kr/tracking/tracking?lang=en](https://www.rincos.co.kr/tracking/tracking?lang=en) or let [Peek](/) check Rincos automatically and follow supported last-mile handoffs.
@@ -37,7 +37,7 @@ Rincos's tracking page splits scans into an origin panel and a collapsed destina
 | `On FedEx vehicle for delivery` | Out with the local delivery courier for final delivery. | "Out for delivery" |
 | `Delivered` | Delivery has been completed. | "Delivered" |
 
-**Clocks and dropped fields.** Rincos timestamps are kept in the scanning facility's local wall clock (or converted to your device's time zone when Rincos provides an explicit offset). Peek strips internal placeholder locations such as `RINNIS SYSTEM` and partner field codes, and omits sender/receiver names and the invoice print link. Rincos's tracking page does not supply an expected delivery date, parcel weight or service name.
+**Clocks and dropped fields.** Rincos timestamps are kept in the scanning facility's local wall clock (or converted to your device's time zone when Rincos provides an explicit offset). Peek strips internal placeholder locations such as `RINNIS SYSTEM` and partner field codes. Rincos's tracking page does not supply an expected delivery date, parcel weight or service name.
 
 ## Rincos shipping services, marketplace links and customs
 

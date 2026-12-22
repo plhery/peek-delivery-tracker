@@ -3,7 +3,7 @@ title: DAO Sendungsverfolgung: Status, daoSHOP & Kontakt
 description: Verfolge ein DAO-Paket in Dänemark: 20-stellige Paketnummer, Bedeutung der Status, Nachtzustellung, daoSHOP-Abholung, Fristen und Kontakt zu DAO.
 slug: dao-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 DAO (Dansk Avis Omdeling) ist ein dänischer Paketdienst, der seit 1921 Zeitungen austrägt und Online-Shop-Pakete nachts an deine Haustür oder an einen daoSHOP-Abholpunkt bringt. Gib die Paketnummer auf DAOs Seite „Track your parcel“ oder in der dao-App ein oder füge sie oben ein. Die Nummer kommt aus der Versandbestätigung des Shops oder per SMS und E-Mail von DAO.
@@ -88,7 +88,7 @@ DAO-Scans enthalten keine Zeitzone: Peek liest sie nach der Ortszeit des Scan-Or
 
 Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei DAO“.
 
-Benachrichtigungen lassen sich auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ stellen. Bei Auslandssendungen erscheint die Partnernummer; nennt DAOs Link einen Paketdienst aus Peeks Liste, kann das Paket dort weiterverfolgt werden. DAO liefert weder ein voraussichtliches Ankunftsdatum noch ein Gewicht. Maskierte Namen, deine Adresse und Postleitzahl, Adresse, Öffnungszeiten und Kartenposition des Shops, der 5-stellige Abholcode (den DAO per SMS/E-Mail oder in der dao-App sendet) sowie etwaige Unterzeichner bleiben außen vor. Peek kann DAO nicht für dich kontaktieren.
+Benachrichtigungen lassen sich auf „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ stellen. Bei Auslandssendungen erscheint die Partnernummer; nennt DAOs Link einen Paketdienst aus Peeks Liste, kann das Paket dort weiterverfolgt werden. DAO liefert weder ein voraussichtliches Ankunftsdatum noch ein Gewicht. Den 5-stelligen Abholcode (den DAO per SMS/E-Mail oder in der dao-App sendet) zeigt Peek nicht. Peek kann DAO nicht für dich kontaktieren.
 
 ## Fragen zur DAO-Sendungsverfolgung
 

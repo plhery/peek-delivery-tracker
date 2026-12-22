@@ -3,7 +3,7 @@ title: R+L Carriers praćenje: PRO brojevi, statusi i zahtevi
 description: Pratite teretnu pošiljku R+L Carriers po PRO broju: format i kontrolna cifra, Shipment Delayed i Not Found, 800-543-5589 i reklamacije.
 slug: rl-carriers-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Pratite američku teretnu pošiljku prevoznika R+L Carriers (R&L Carriers) pomoću njenog PRO broja: devet cifara, ili dva slova i sedam cifara, koji se završavaju kontrolnom cifrom (ponekad napisan sa crticom ili početnim slovom `I`). Nalepite PRO u polje iznad ili unesite do 25 PRO brojeva ili ID-ova zahteva za preuzimanje na stranici za praćenje pošiljki na rlcarriers.com. Ako vaš teret kasni, nedostaje ili je oštećen, počnite od prodavnice ili pošiljaoca koji je rezervisao prevoz ili pozovite R+L Carriers na 800-543-5589.
@@ -83,7 +83,7 @@ Oblik devetocifrenog PRO broja ne govori Peeku da je R+L-ov: devet cifara odgova
 
 Sa `I` ispred, broj odgovara R+L Carriersu i Australia Postu: Peek pita R+L, a ne Australia Post, i svrstava pošiljku pod R+L kada R+L poznaje PRO. Radi i link ka stranici za praćenje pošiljki R+L-a sa PRO brojem u njemu (`pro=`): Peek odmah imenuje R+L („Detected carrier”).
 
-Peek pita praćenje R+L-a samo prema PRO broju: bez naloga ili poštanskog broja. Prikazuje status, svaki red (sa gradom i saveznom državom terminala kad ih red navodi), očekivani dan dostave i težinu u vašim jedinicama (R+L daje funte). Prikazuje vam ime primaoca i, dok je pošiljka na putu, grad primaoca na mapi (podeljeni link izostavlja oboje). Izostavlja broj komada, reference, pošiljaoca, ostatak adrese primaoca, broj tovarnog lista i dokumente. Praćenje R+L-a ne daje Peeku dokaz o dostavi. „Open the R+L Carriers website”, na stranici pošiljke, otvara PRO u praćenju R+L-a.
+Peek pita praćenje R+L-a samo prema PRO broju: bez naloga ili poštanskog broja. Prikazuje status, svaki red (sa gradom i saveznom državom terminala kad ih red navodi), očekivani dan dostave i težinu u vašim jedinicama (R+L daje funte). Prikazuje vam ime primaoca i, dok je pošiljka na putu, grad primaoca na mapi (podeljeni link izostavlja oboje). Izostavlja broj komada, reference, pošiljaoca, broj tovarnog lista i dokumente. Praćenje R+L-a ne daje Peeku dokaz o dostavi. „Open the R+L Carriers website”, na stranici pošiljke, otvara PRO u praćenju R+L-a.
 
 Kada praćenje R+L-a nije dostupno ili ne može da pročita pošiljku, Peek pita [servise za praćenje](guide:universal-tracker) i prikazuje njihovu istoriju njihovim rečima.
 

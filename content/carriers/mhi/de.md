@@ -3,7 +3,7 @@ title: MHI Sendungsverfolgung: Trackmail-Status und Zusteller
 description: MHI-Nummer von einem Onlineshop erhalten? Wo du sie verfolgst, was Trackmail-Status bedeuten, wer in deinem Land zustellt und wer bei Problemen hilft.
 slug: mhi-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 MHI (Mail Handling International) ist ein Unternehmen in Bristol, das Bestellungen britischer Onlineshops an Käufer im Ausland verschickt. Die Shops senden ihre Pakete an das Verarbeitungszentrum in Bristol; MHI exportiert sie und übergibt jedes Paket an einen Paketdienst oder eine Post in deinem Land, die es unter eigener Nummer zustellt. Verfolge die MHI-Nummer auf MHIs Tracking-Seite [Trackmail](https://www.trackmail.co.uk/) oder oben im Feld. Die Nummer kommt vom Shop: MHI vergibt für jedes Paket einen Tracking-Code an seine Kunden, du findest ihn also in der Versandmail oder in deinen Bestelldetails.
@@ -86,7 +86,7 @@ MHIs Rat an Käufer: Trackmail prüfen oder den Verkäufer beziehungsweise Markt
 
 [Peek](/) erkennt eine MHI-Nummer am Format in allen vier Serien oben, mit oder ohne Bindestriche. Ältere Etiketten mit nur zwei Ziffern nach MHI oder acht Ziffern am Ende werden nicht abgefragt: Prüfe diese direkt auf Trackmail. Du kannst auch einen Trackmail-Link mit der Nummer einfügen; Peek liest ihn als MHI, wenn die Nummer das MHI-Format hat.
 
-Peek liest Trackmail aus und zeigt Status und Verlauf samt dem Ort jedes Scans auf einer Karte. Trackmail liefert weder voraussichtliches Lieferdatum noch Gewicht, Zustellnachweis oder Namen eines Unterzeichners, daher bekommt Peek nichts davon von MHI, und es lässt deine Adresse sowie die Postleitzahl aus dem Link des Zustellers weg.
+Peek liest Trackmail aus und zeigt Status und Verlauf samt dem Ort jedes Scans auf einer Karte. Trackmail liefert weder voraussichtliches Lieferdatum noch Gewicht, Zustellnachweis oder Namen eines Unterzeichners, daher bekommt Peek nichts davon von MHI.
 
 Verweist der Link auf Trackmail auf einen Paketdienst, den Peek kennt, steht auf der Paketseite „Zustellung durch“ samt diesem Dienst und dessen Nummer. Hat dieser Paketdienst bisher nur die Ankündigung ohne eigenen Scan, steht stattdessen „Bei … angekündigt, noch nicht eingetroffen“. Liest Peek das Tracking dieses Dienstes selbst aus, fragt es dort mit der Nummer nach und wechselt dorthin, sobald neuere Fortschritte erscheinen. Ein Paketdienst, den Peek nicht kennt, wird nicht genannt: Nutze dann „View carrier tracking“ auf Trackmail. Bei einer nicht verfolgten Sendung mit „local poster number“ kann Peek diese Nummer bei einer nationalen Post testen – meist der des Landes, aus dem du das Paket hinzufügst – und genauso wechseln. Allerdings nicht bei jeder Post: Eine `RR…`-Nummer mit Endung `AU`, die aus Australien hinzugefügt wird, geht nicht an Australia Post, prüfe sie also direkt bei Australia Post.
 

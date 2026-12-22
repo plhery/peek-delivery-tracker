@@ -3,7 +3,7 @@ title: Tracciamento OnTrac: codici, stati e mancate consegne
 description: Traccia un pacco OnTrac o LaserShip negli USA: formati C, D, LX e 1LS, significato degli stati, tentativi falliti, ritardi e assistenza via chat Wink.
 slug: tracciamento-ontrac
 published: 2026-11-21
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 OnTrac è un corriere statunitense dell'ultimo miglio che consegna ordini e-commerce per rivenditori e marchi in `35` Stati USA e a Washington, D.C. (`70 %` della popolazione statunitense), e dalla fusione del 2021 include LaserShip. Puoi seguire una spedizione su [ontrac.com/tracking](https://www.ontrac.com/tracking/) inserendo il numero di tracciamento oppure incollandolo direttamente nel campo qui sopra.
@@ -76,7 +76,7 @@ Per riconoscere eventuali messaggi contraffatti, consulta [SMS truffa sulle cons
 
 [Peek](/) riconosce subito OnTrac («Corriere rilevato») per i codici `C1` e `D10` con cifra di controllo valida, per i codici LaserShip `1LS` e per i link `ontrac.com` contenenti `number=`. Per i codici LaserShip `LX` (formato condiviso con GLS Italy e TNT Italy) e per gli altri `C` o `D` validi a 14 cifre, interroga OnTrac, mostra «Verifica dei servizi di tracciamento…» e poi «OnTrac ha questo pacco.». Per un riferimento `AD` a 9 cifre, tocca «Cambia» e scegli OnTrac: OnTrac trova il pacco e Peek mostra anche il suo codice OnTrac («OnTrac lo traccia con il numero») (prima della prima scansione appare «In attesa di OnTrac»).
 
-Peek legge il servizio JSON di OnTrac e mostra stato, scansioni con città e Stato USA sulla mappa (fino alle 100 più recenti), consegna stimata, ora di consegna, peso e dimensioni, escludendo destinatario, firma e foto di consegna. Quando l'evento include il fuso orario, l'istante viene convertito nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»); senza fuso, Peek la legge sull'ora dello Stato USA della scansione e la converte allo stesso modo. `Order has been transferred to another carrier` resta «In transito» su Peek senza passaggi successivi, poiché OnTrac non indica il corriere subentrante.
+Peek legge il servizio JSON di OnTrac e mostra stato, scansioni con città e Stato USA sulla mappa (fino alle 100 più recenti), consegna stimata, ora di consegna, peso e dimensioni. Quando l'evento include il fuso orario, l'istante viene convertito nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»); senza fuso, Peek la legge sull'ora dello Stato USA della scansione e la converte allo stesso modo. `Order has been transferred to another carrier` resta «In transito» su Peek senza passaggi successivi, poiché OnTrac non indica il corriere subentrante.
 
 A pacco aperto o nel giorno di consegna con notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle `06:00` ora locale nel giorno della scansione `Out for Delivery` finché il servizio OnTrac risponde (tramite i soli servizi di tracciamento, come 17TRACK, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Notifiche a scelta: «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Peek non può contattare OnTrac o il negozio per te.
 

@@ -3,7 +3,7 @@ title: PIN AG tracking: registered letters, parcels and pickup
 description: Track a PIN AG letter or parcel in Germany: which items PIN tracks, what its German statuses mean, depot pickup, missing mail and how to contact PIN.
 slug: pin-ag-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-23
 ---
 
 PIN AG is a postal company in Berlin, separate from Deutsche Post, with about 1,300 staff. It delivers letters, registered letters (Einschreiben), parcels and orders from Amazon, medimops and rebuy. Only some of these items can be tracked. Track one on [PIN AG's tracking page](https://sendungsverfolgung.pin-ag.de/) (Sendungsverfolgung) or paste the number in the box above. The number comes from the sender: a shop puts it in its shipping email, and for a registered letter you ask whoever sent it.
@@ -89,7 +89,7 @@ Paste the number in [Peek](/), with or without brackets: Peek joins a bracketed 
 - **13 digits.** Peek can't tell a PIN number by this shape alone. Paste it all the same: Peek follows more than 5,500 carriers. Press "Change" and pick PIN AG (type PIN). On a parcel you've already added, use "Change carrier".
 - **A link to PIN's tracking page** with your number names PIN AG at once ("Detected carrier").
 
-**What Peek shows.** PIN's status and each step with its time, in PIN's German words, on German time. `Sortierzentrum`, `Zustelldepot` and the status with no further updates show as "In transit", `In Zustellung` as "Out for delivery", `Zugestellt` as "Delivered" and `Unzustellbar` as "Needs attention". An item waiting at the depot for you (PIN's tracking page then shows the depot's address and opening hours) shows as "Ready for pickup", whatever step PIN files it under. PIN gives no scan places, delivery estimate, weight or signer. Peek leaves out your address and the depot's address: to see the depot, use "Open the PIN AG website", which opens your number on PIN's tracking page. A standard letter has no tracking at PIN, so Peek can't follow it either.
+**What Peek shows.** PIN's status and each step with its time, in PIN's German words, on German time. `Sortierzentrum`, `Zustelldepot` and the status with no further updates show as "In transit", `In Zustellung` as "Out for delivery", `Zugestellt` as "Delivered" and `Unzustellbar` as "Needs attention". An item waiting at the depot for you (PIN's tracking page then shows the depot's address and opening hours) shows as "Ready for pickup", whatever step PIN files it under. PIN gives no scan places, delivery estimate, weight or signer. "Open the PIN AG website" opens your number on PIN's tracking page. A standard letter has no tracking at PIN, so Peek can't follow it either.
 
 While you have the item open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. German time on the day PIN scans the item out for delivery, while PIN's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the item still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the item has shown "Label created" for seven days. When the item's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

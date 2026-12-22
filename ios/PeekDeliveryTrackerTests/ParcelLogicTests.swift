@@ -8613,6 +8613,141 @@ extension ParcelLogicTests {
         for _ in 0..<200 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertNil(host.presentedViewController, "The bubble stayed over the other tab")
     }
+
+    /// What the passport explains with a bubble, VoiceOver reads as a button by its own label and presses: the cover,
+    /// the countries, the stamps and the times. The bubble closes as the deliveries come forward.
+    @MainActor func testThePassportsButtonsAreReadAndPressedAsButtons() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let suite = "passport-buttons-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let parcels = (1...4).map { index -> Parcel in
+            let id = UUID()
+            let place = index % 2 == 0 ? "Paris, France" : "Berlin, Germany"
+            return PassportTests.parcel(id: id, label: "Order \(index)", carrier: .dhl, events: [
+                TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "Sorted", location: place, occurredAt: "2026-09-0\(index)T00:00:00Z"),
+                TrackingEvent(id: UUID(), packageID: id, stage: .delivered, description: "Delivered", location: place, occurredAt: "2026-09-0\(index)T12:00:00Z"),
+            ])
+        }
+        let news = PassportNews(defaults: defaults)
+        news.update(parcels: parcels, scope: "test", loaded: true)
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        let choice = TabChoice(1)
+        let host = UIHostingController(rootView: PassportTab(choice: choice)
+            .environmentObject(session)
+            .environmentObject(store)
+            .environmentObject(localizer)
+            .environmentObject(FriendInvitationStore(defaults: defaults))
+            .environmentObject(FriendsActivityStore())
+            .environmentObject(ParcelLinkStore(defaults: defaults, configuration: demo))
+            .environmentObject(news)
+            .environment(\.locale, localizer.language.locale))
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+
+        let stamps = PassportStampCopy(localizer: localizer), book = news.book
+        let cover = "\(book.stats.deliveredCount) \(localizer.text("passport.delivered", ["count": book.stats.deliveredCount]))"
+        let country = stamps.countryName(try XCTUnwrap(book.countries.first).code)
+        func element(_ label: String, where fits: @escaping (NSObject) -> Bool = { $0.accessibilityHint != nil }) async throws -> NSObject {
+            let find = { self.accessibilityElements(host.view).first { $0.accessibilityLabel?.hasPrefix(label) == true && fits($0) } }
+            for _ in 0..<200 where find() == nil { try await Task.sleep(for: .milliseconds(50)) }
+            return try XCTUnwrap(find(), "\(label): \(accessibilityLabels(host.view))")
+        }
+        for (page, labels) in [
+            (localizer.text("passport.pages.countries"), [cover, country]),
+            (localizer.text("passport.stamps"), book.stamps.map { stamps.accessibilityLabel($0, fresh: false) }.prefix(3).map { $0 }),
+            (localizer.text("passport.pages.numbers"), [localizer.text("passport.average"), localizer.text("passport.personalBest")]),
+        ] {
+            let turn = try await element(page) { $0.accessibilityTraits.contains(.button) }
+            _ = turn.accessibilityActivate()
+            for label in labels {
+                let button = try await element(label)
+                XCTAssertTrue(button.accessibilityTraits.contains(.button), label)
+                XCTAssertFalse(button.accessibilityTraits.contains(.image), label)
+            }
+        }
+
+        // A bubble asked for before the tab has settled never opens.
+        try await Task.sleep(for: .seconds(1))
+        let pressed = try await element(cover)
+        XCTAssertTrue(pressed.accessibilityActivate())
+        for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNotNil(host.presentedViewController, "The bubble is open")
+        try await Task.sleep(for: .seconds(1))
+        choice.tab = 0
+        for _ in 0..<200 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(host.presentedViewController, "The bubble stayed over the deliveries")
+    }
+
+    /// A carrier's row in the picker, the row that opens it and a number's row in Add are read as one button and pressed as one.
+    @MainActor func testTheCarriersRowsAreReadAndPressedAsButtons() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.isHidden = false
+        defer { window.isHidden = true; window.rootViewController = nil }
+        func button(_ label: String) async throws -> NSObject {
+            let find = { self.accessibilityElements(window).first { $0.accessibilityLabel == label && $0.accessibilityTraits.contains(.button) } }
+            for _ in 0..<200 where find() == nil { try await Task.sleep(for: .milliseconds(50)) }
+            return try XCTUnwrap(find(), "\(label): \(accessibilityLabels(window))")
+        }
+
+        var chosen: CarrierID?
+        window.rootViewController = UIHostingController(rootView: NavigationStack {
+            CarrierPickerView(selection: .ups, automatic: nil, sections: [.init(id: "often", title: "Often used", carriers: [.dhl, .ups])]) { chosen = $0 }
+        }.environmentObject(localizer))
+        let ups = try await button(CarrierCatalog.shared.info(for: .ups, language: .en).displayName)
+        XCTAssertTrue(ups.accessibilityTraits.contains(.selected))
+        let dhl = try await button(CarrierCatalog.shared.info(for: .dhl, language: .en).displayName)
+        XCTAssertFalse(dhl.accessibilityTraits.contains(.selected))
+        XCTAssertTrue(dhl.accessibilityActivate())
+        XCTAssertEqual(chosen, .dhl)
+
+        let suite = "carrier-rows-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        func show(_ view: some View) {
+            window.rootViewController = UIHostingController(rootView: view.environmentObject(session).environmentObject(store).environmentObject(localizer))
+        }
+
+        show(ChangeCarrierView(parcel: PassportTests.parcel(id: UUID(), label: "Lamp", carrier: .ups, events: [])))
+        let change = try await button(localizer.text("add.carrier"))
+        XCTAssertEqual(change.accessibilityValue, ups.accessibilityLabel)
+        XCTAssertTrue(change.accessibilityActivate())
+
+        // Two numbers pasted into Add: the first is the one chosen, until the other is pressed.
+        show(AddParcelView(draft: SharedParcelDraft(trackingInput: "1ZDEMO202600000001 RR123456785CH")))
+        let first = try await button(CarrierCatalog.shared.info(for: .ups, language: .en).displayName)
+        XCTAssertTrue(first.accessibilityTraits.contains(.selected))
+        let other = try XCTUnwrap(accessibilityElements(window).first { $0.accessibilityValue?.hasPrefix("RR") == true && $0.accessibilityTraits.contains(.button) },
+                                  "\(accessibilityLabels(window))")
+        XCTAssertFalse(other.accessibilityTraits.contains(.selected))
+        XCTAssertTrue(other.accessibilityActivate())
+        let picked = { self.accessibilityElements(window).first { $0.accessibilityValue?.hasPrefix("RR") == true }?.accessibilityTraits.contains(.selected) }
+        for _ in 0..<100 where picked() != true { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertEqual(picked(), true)
+    }
 }
 
 /// A friend's page on the second of two tabs.
@@ -8625,6 +8760,17 @@ private struct StampsTab: View {
             Tab("Friends", systemImage: "person.2.fill", value: 1) {
                 ScrollView { FriendDetailView(friend: friend, book: PassportBook(parcels: []), busy: false) {} }
             }
+        }
+    }
+}
+
+/// The passport on the second of two tabs.
+private struct PassportTab: View {
+    @ObservedObject var choice: TabChoice
+    var body: some View {
+        TabView(selection: $choice.tab) {
+            Tab("Deliveries", systemImage: "shippingbox.fill", value: 0) { Text("Deliveries") }
+            Tab("Passport", systemImage: "book.closed.fill", value: 1) { PassportView(isSelected: choice.tab == 1) }
         }
     }
 }

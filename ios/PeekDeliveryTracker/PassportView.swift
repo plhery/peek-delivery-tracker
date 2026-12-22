@@ -332,7 +332,6 @@ struct PassportView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(PassportPressStyle())
-            .readsAsItsLabel()
             .accessibilityLabel("\(stats.deliveredCount) \(copy.delivered(stats.deliveredCount))")
             .accessibilityValue(expansionValue(.cover, explanation: copy.deliveredExplanation))
             .accessibilityHint(copy.expansionHint(expanded: expandedCard == .cover))
@@ -423,7 +422,6 @@ struct PassportView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(PassportPressStyle())
-        .readsAsItsLabel()
         .accessibilityLabel(stampCopy.accessibilityLabel(country, fresh: isFresh))
         .accessibilityValue(expansionValue(id, explanation: stampCopy.details(country)))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))
@@ -530,7 +528,6 @@ struct PassportView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(PassportPressStyle())
-        .readsAsItsLabel()
         .accessibilityLabel(stampCopy.accessibilityLabel(stamp, fresh: isFresh))
         .accessibilityValue(expansionValue(id, explanation: stampCopy.explanation(stamp.key)))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))
@@ -720,7 +717,6 @@ struct PassportView: View {
             .foregroundStyle(Brand.ink)
         }
         .buttonStyle(PassportPressStyle())
-        .readsAsItsLabel()
         .accessibilityLabel("\(title), \(formattedDuration(duration, full: true))")
         .accessibilityValue(expansionValue(id, explanation: explanation))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))

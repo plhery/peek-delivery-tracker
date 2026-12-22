@@ -106,7 +106,7 @@ private fun number(count: Int, localizer: Localizer): String = NumberFormat.getI
 
 /**
  * A button of the passport's that explains itself: `PassportPressStyle` under the finger, [toggle] on a tap, and read
- * as its [label] alone (`readsAsItsLabel`) with the popover's state as its value and what a tap does as its hint, as
+ * as its [label] alone, with the popover's state as its value and what a tap does as its hint, as
  * iOS's `.accessibilityLabel`, `.accessibilityValue` and `.accessibilityHint` give them.
  */
 internal fun Modifier.passportButton(label: String, value: String, hint: String, toggle: () -> Unit): Modifier =

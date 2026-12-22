@@ -1837,7 +1837,6 @@ struct ChangeCarrierView: View {
                             }
                         }
                     }
-                    .readsAsItsLabel()
                     .accessibilityLabel(localizer.text("add.carrier"))
                     .accessibilityValue([carrierName,
                                          refused ? localizer.text("add.line.refused") : nil].compactMap { $0 }.joined(separator: ", "))

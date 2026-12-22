@@ -651,7 +651,7 @@ private fun AutomaticRow(automatic: CarrierPickerAutomatic, selected: Boolean, s
  * in the accent and semibold, and under it the other name it was found by or its countries; its tag at the trailing
  * end, or under the name at the accessibility text sizes; checked on the ochre surface while chosen. The truck's room
  * stays empty until the identities are read. TalkBack reads it
- * as one element (`readsAsItsLabel`): its name, then its subtitle and tag (the label and value VoiceOver reads), a
+ * as one element, as on iOS: its name, then its subtitle and tag (the label and value VoiceOver reads), a
  * button, and "selected" only on the chosen one. No state description: Compose would read it in place of "selected".
  */
 @Composable

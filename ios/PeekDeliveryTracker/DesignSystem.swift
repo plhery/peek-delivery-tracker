@@ -309,18 +309,6 @@ extension View {
 }
 
 extension View {
-    /// A button read as its label alone. iOS reads it so once it ignores what the button shows; a Mac's button reads
-    /// only its label anyway, and would lose its press with what it shows.
-    @ViewBuilder func readsAsItsLabel() -> some View {
-        #if os(macOS)
-        self
-        #else
-        accessibilityElement(children: .ignore)
-        #endif
-    }
-}
-
-extension View {
     /// A short date's full form (`Localizer.fullDate`) on a Mac, where the pointer hovering it shows it. iOS shows no
     /// tooltip and would read it out as a hint, so the date stays as it is there.
     @ViewBuilder func fullDateHelp(_ full: String?) -> some View {

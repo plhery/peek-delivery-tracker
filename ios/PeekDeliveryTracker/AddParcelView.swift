@@ -871,7 +871,6 @@ struct AddParcelView: View {
         }
         .buttonStyle(TactileButtonStyle(scale: 0.98))
         .foregroundStyle(Brand.ink)
-        .readsAsItsLabel()
         .accessibilityLabel(name)
         .accessibilityValue(printed)
         .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)

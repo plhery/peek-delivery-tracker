@@ -1232,7 +1232,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   For those carriers, and for one that knew the number or gave no answer, the next check
   waits 1, 2, 4, then 6 hours, since a parcel appears once it is handed over. After six
   misses the wait is a day, but the carrier the number points to is still asked every 6
-  hours. One whose lookup found the scans withheld (`tracking_withheld`) waits 6 h, then
+  hours; the only carrier asked about a number that points to another one (DHLink about a
+  Juxi Express number) waits from then on as any other that does not know it. One whose lookup found the scans withheld (`tracking_withheld`) waits 6 h, then
   12 h, then a day, as its own failure would. For a number nobody
   has seen, a wait that would outlast its hourly checks ends an hour before they do, half
   an hour after the ask at the soonest: the last of them asks the carriers again, those

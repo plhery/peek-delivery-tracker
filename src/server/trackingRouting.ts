@@ -1004,6 +1004,8 @@ const FIRST_MISS_WAIT = 2 * HOUR;
  * parcel's number is asked about six times in that month rather than every day.
  */
 const MISS_DOUBLINGS = 5;
+/** The asks, 1, 2, 4 then 6 hours apart, of a carrier the number points to, about a parcel's first day. */
+const EARLY_ASKS = 6;
 /** Every recognition answer a sync waits for; later answers are ignored. */
 const RECOGNITION_BUDGET_MS = 15_000;
 /** A recognition answer in a check's trail, from the least to the most a carrier said. */
@@ -2368,7 +2370,10 @@ export class TrackingRouter {
       const stillAsked = new Set([...(recognize ? recognitionCandidates(number, recognitionOrder(excluded)) : []),
         ...(this.options.recognizeBrowser ? recognitionCandidates(number, { ...recognitionOrder(excluded), phase: 'browser' }) : [])]
         .map(({ carrier }) => carrier));
-      const pointsTo = (carrier: string) => carrier === guessed || (stillAsked.size === 1 && stillAsked.has(carrier));
+      // The only one asked, about a number that points to another carrier (DHLink about a Juxi Express number, which
+      // Juxi's own parcels share): it knows the number in the first days or not at all, so its waits double from then on.
+      const pointsTo = (carrier: string, asks: number) => carrier === guessed
+        || (stillAsked.size === 1 && stillAsked.has(carrier) && (!guessed || asks <= EARLY_ASKS));
       const addedToday = typeof parcel.created_at === 'string' && now().getTime() - millis(parcel.created_at) < DAY;
       const counted = new Set<string>();
       for (const carrier of new Set(outcomes.map((outcome) => outcome.carrier))) {
@@ -2376,11 +2381,11 @@ export class TrackingRouter {
         if (refused.has(carrier)) continue;
         counted.add(carrier);
         const count = Math.min(20, (state.candidate_probes?.[carrier]?.count ?? 0) + 1);
-        const longest = count > 6 && carrier !== guessed ? DAY : 6 * HOUR;
+        const longest = count > EARLY_ASKS && carrier !== guessed ? DAY : 6 * HOUR;
         // Known only on a recent answer: an older parcel sharing the number (FAN Courier reuses its AWBs) is not this one.
         const known = outcomes.some((outcome) => outcome.carrier === carrier && settleRecognition([outcome], now()).carrier === carrier);
         const answered = outcomes.some((outcome) => outcome.carrier === carrier && outcome.status !== 'failed');
-        const missed = answered && !known && !pointsTo(carrier);
+        const missed = answered && !known && !pointsTo(carrier, count);
         const previous = state.candidate_probes?.[carrier];
         // The misses in a row it answered asked with the same, this one included.
         const misses = missed ? (previous?.asked_as === askedAs ? previous.misses ?? 1 : 0) + 1 : 0;

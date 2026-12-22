@@ -1795,6 +1795,30 @@ describe('persistent tracking routing', () => {
         [carrier, { count: 4, retry_at: '2026-09-17T09:00:00.000Z', asked_as: same }])) }) };
       expect((await check('2026-09-17T10:00:00Z', kept)).probe).toEqual({ count: 5, retry_at: '2026-09-18T10:00:00.000Z', asked_as: same, misses: 2 });
     });
+    it('asks the only candidate less and less, after its first day, about a number that points to another carrier', async () => {
+      // A Juxi Express number: DHLink, which carries some of its parcels, is the only one recognition asks.
+      const number = 'JXCYI0123456789YQ';
+      const same = recognitionAsk(number, 'juxi-express', undefined, null);
+      let saved: JsonObject | undefined;
+      const check = async (at: string) => {
+        const run = setup(new Date(at));
+        const outcome = await run.router.fetch(parcel({ carrier: 'juxi-express', tracking_number: number, created_at: '2026-08-31T08:00:00Z',
+          ...(saved ? { carrier_data: { routing: saved } } : {}) }), false).catch((deferred: unknown) => deferred);
+        saved = (outcome instanceof RoutingDeferred ? outcome.routing : (outcome as RoutedResult).result.routing) as JsonObject;
+        return { asked: asked(run.recognize), probe: (saved.candidate_probes as Record<string, JsonObject>).dhlink };
+      };
+      for (const [at, count, retry] of [['09-01T08:00', 1, '09-01T09:00'], ['09-01T09:00', 2, '09-01T11:00'], ['09-01T11:00', 3, '09-01T15:00'],
+        ['09-01T15:00', 4, '09-01T21:00'], ['09-01T21:00', 5, '09-02T03:00'], ['09-02T03:00', 6, '09-02T09:00']] as const) {
+        expect(await check(`2026-${at}:00Z`)).toEqual({ asked: ['dhlink'], probe: { count, retry_at: `2026-${retry}:00.000Z` } });
+      }
+      // From the seventh ask on: a day, a day, then twice as long each time.
+      for (const [at, count, retry, misses] of [['09-02T09:00', 7, '09-03T09:00', undefined], ['09-03T09:00', 8, '09-04T09:00', 2],
+        ['09-04T09:00', 9, '09-06T09:00', 3], ['09-06T09:00', 10, '09-10T09:00', 4]] as const) {
+        expect(await check(`2026-${at}:00Z`)).toEqual({ asked: ['dhlink'], probe: { count, retry_at: `2026-${retry}:00.000Z`, asked_as: same,
+          ...(misses ? { misses } : {}) } });
+      }
+      expect((await check('2026-09-09T09:00:00Z')).asked).toEqual([]);
+    });
     it('asks again by the last hourly check of a number nobody has seen', async () => {
       // Added at 08:20 and checked hourly until 14:20; the carrier ranked first is among those asked.
       const added = '2026-09-10T08:20:00Z';

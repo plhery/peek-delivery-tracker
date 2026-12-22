@@ -348,8 +348,15 @@ export function ParcelsProvider({
   const answerSameParcel = useCallback(async (id: string, answer: SameParcelAnswer) => {
     try {
       if (!repo.answerSameParcel) throw new Error('Merging parcels is unavailable');
+      const returning = answer === 'undo' ? parcelsRef.current.find((candidate) => candidate.id === id)?.mergedParcel?.id : undefined;
       const parcel = await repo.answerSameParcel(id, answer);
       revision.current += 1;
+      // A page open under the merged parcel's id shows the kept one until Undo brings it back: the list is read first,
+      // so that page never closes. Where the list could not be read, the kept parcel is one again at once, as below.
+      if (returning) {
+        await reload();
+        if (parcelsRef.current.some((candidate) => candidate.id === returning)) return parcel;
+      }
       if (mounted.current) {
         setParcels((current) => [...current.filter((candidate) => candidate.id !== id && candidate.id !== parcel.id
           && candidate.id !== parcel.mergedParcel?.id), parcel]);

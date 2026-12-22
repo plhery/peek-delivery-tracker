@@ -2936,6 +2936,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Netherlands tracking: GFNL numbers, statuses and help",
       "name": "GOFO Netherlands",
       "color": "#fc4c02"
+    },
+    {
+      "id": "freightways-global",
+      "catalog": "freightways-global",
+      "slug": "freightways-global-tracking",
+      "title": "Freightways Global tracking: PHC, NZC & GSS imports to NZ",
+      "name": "Freightways Global",
+      "color": "#20a9e1"
     }
   ],
   "de": [
@@ -5404,6 +5412,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005eff"
     },
     {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "tiptop-sendungsverfolgung",
+      "title": "TipTop Sendungsverfolgung: YHC…CN-Nummern und Hilfe",
+      "name": "TipTop",
+      "color": "#e6212a"
+    },
+    {
       "id": "trans-o-flex",
       "catalog": "trans-o-flex",
       "slug": "trans-o-flex-sendungsverfolgung",
@@ -5418,6 +5434,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "PostLogistics (Swiss Post Cargo) Sendungsverfolgung & Hilfe",
       "name": "PostLogistics",
       "color": "#ffcc00"
+    },
+    {
+      "id": "shengao",
+      "catalog": "shengao",
+      "slug": "shengao-sendungsverfolgung",
+      "title": "SHENGAO Sendungsverfolgung: SA…GJ-Nummern und Hilfe",
+      "name": "SHENGAO",
+      "color": "#084485"
     },
     {
       "id": "yusuda",
@@ -7918,6 +7942,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "suivi-tiptop",
+      "title": "Suivi TipTop\u00a0: numéros YHC…CN, avis d'arrêt et aide",
+      "name": "TipTop",
+      "color": "#e6212a"
+    },
+    {
+      "id": "yypost",
+      "catalog": "yypost",
+      "slug": "suivi-yypost",
+      "title": "Suivi YYpost\u00a0: numéros YY…CN, statuts et livraison",
+      "name": "YYpost",
+      "color": "#0000cc"
+    },
+    {
       "id": "fsqh",
       "catalog": "fsqh",
       "slug": "suivi-foshan-qianhe",
@@ -10406,6 +10446,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Tracciamento Shipter: codici H3 dalla Corea del Sud",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "whatsship",
+      "catalog": "whatsship",
+      "slug": "tracking-whatsship",
+      "title": "Tracking WhatsShip: codici WS…DL, stati e assistenza",
+      "name": "WhatsShip",
+      "color": "#2563eb"
     },
     {
       "id": "shengao",
@@ -15418,6 +15466,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Shipter: números H3 da Coreia do Sul e estados",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "yypost",
+      "catalog": "yypost",
+      "slug": "seguimento-yypost",
+      "title": "Seguimento YYpost: códigos YY…CN, estados e entrega",
+      "name": "YYpost",
+      "color": "#0000cc"
     },
     {
       "id": "yusuda",
@@ -21186,6 +21242,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#64b441"
     },
     {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "tiptop-otslezhivanie",
+      "title": "Отслеживание TipTop: коды YHC…CN, статус службы и помощь",
+      "name": "TipTop",
+      "color": "#e6212a"
+    },
+    {
       "id": "kazpost",
       "catalog": "kazpost",
       "slug": "kazpost-tracking",
@@ -25310,6 +25374,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Foshan Qianhe (FSQH) pakket volgen: QH…FS-nummers en status",
       "name": "Foshan Qianhe",
       "color": "#083870"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-pakket-volgen",
+      "title": "Yusuda pakket volgen: SYD…YQ-codes, looptijd en bezorging",
+      "name": "Yusuda",
+      "color": "#0b2338"
+    },
+    {
+      "id": "gofo-nl",
+      "catalog": "gofo-nl",
+      "slug": "gofo-nederland-pakket-volgen",
+      "title": "GOFO Nederland pakket volgen: GFNL-nummers en hulp",
+      "name": "GOFO Netherlands",
+      "color": "#fc4c02"
     }
   ],
   "sv": [
@@ -30486,6 +30566,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire XYL-Ships: numere NUDE și XLWL și statusuri",
       "name": "XYL-Ships",
       "color": "#b13c3c"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-urmarire-colet",
+      "title": "Urmărire colet Yusuda: coduri SYD…YQ, termene și predare",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "bg": [
@@ -31802,6 +31890,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Foshan Qianhe (FSQH) εντοπισμός: αριθμοί QH…FS, καταστάσεις",
       "name": "Foshan Qianhe",
       "color": "#083870"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-entopismos-dematos",
+      "title": "Εντοπισμός Yusuda: κωδικοί SYD…YQ, χρόνοι και παράδοση",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "hr": [

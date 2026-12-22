@@ -3,7 +3,7 @@ title: Seguimiento WhatsShip: números WS…DL, estados y contacto
 description: Sigue un paquete de WhatsShip con su referencia WS…DL de 21 caracteres: qué significan sus estados, quién reparte, aduana e IVA en España y contacto.
 slug: seguimiento-whatsship
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-22
 ---
 
 **WhatsShip** (WhatsShip Logistics Inc.) es una plataforma de logística para el comercio electrónico transfronterizo: envíos exprés internacionales, carga aérea prioritaria y almacenes en el extranjero, para tiendas online y los almacenes logísticos que preparan sus pedidos. Dice trabajar en más de 200 países y muestra el seguimiento en [whatsship.com](https://www.whatsship.com/), con el detalle completo en `57track.com`. Para seguir tu envío, pega su referencia `WS…DL` de 21 caracteres en el recuadro de arriba. Peek consulta directamente el seguimiento de WhatsShip y te avisa de las novedades.
@@ -14,7 +14,7 @@ Las referencias de WhatsShip tienen 21 caracteres: `WS`, 17 cifras y `DL`. Tiene
 
 | Número (inventado) | Qué es |
 | --- | --- |
-| `WS48291736051428391DL` | `WS`, 17 cifras y `DL`: el formato de WhatsShip. Peek no lo atribuye a WhatsShip solo por su forma: al añadirlo, le pregunta a WhatsShip si lo tiene. |
+| `WS48291736051428391DL` | `WS`, 17 cifras y `DL`: el formato de WhatsShip. |
 | `WS4829173605142839DL` | Solo 16 cifras (20 caracteres): le falta una. Revisa el número en el correo de envío. |
 | Otra referencia de la tienda | No es una referencia de WhatsShip: Peek solo consulta a WhatsShip con un `WS…DL`. Pégala igualmente (Peek sigue más de 5.500 transportistas) o pide a la tienda la referencia `WS…DL`. |
 
@@ -43,7 +43,7 @@ El seguimiento de WhatsShip mezcla sus propios códigos de etapa (`ORDER_CREATIO
 
 Si `Arrived at origin facility` llega después de un escaneo que ya movía el paquete, Peek lo lee como «En tránsito», no como un paso atrás. La línea `Due to the Difference between the Weighing Weight and the Customer's Reporting Weight, Further Processing is Required.` es la comprobación, en el almacén, del peso que declaró el remitente: Peek la muestra en el historial, pero no cambia la etapa.
 
-**Horas.** Algunas líneas de WhatsShip llevan su zona horaria y otras solo la hora local del lugar. Peek pasa las primeras a la zona horaria de tu dispositivo, y lo indica al pie del historial con «Horas en tu zona horaria:» y tu zona; las demás las deja tal cual las escribe WhatsShip.
+**Horas.** Peek muestra todos los escaneos en la zona horaria de tu dispositivo, y lo indica al pie del historial con «Horas en tu zona horaria:» y tu zona.
 
 ## Servicios de WhatsShip, reparto en España y aduanas
 
@@ -88,16 +88,14 @@ WhatsShip trabaja con tiendas, no con destinatarios: con una compra online, habl
 
 ## Seguir un paquete de WhatsShip con Peek
 
-- **Un número `WS…DL`:** pégalo (por ejemplo `WS48291736051428391DL`, inventado) en [Peek](/). Peek no atribuye el número a WhatsShip solo por su forma: muestra «Comprobando servicios de seguimiento…» mientras se lo pregunta. Si WhatsShip lo conoce, la línea muestra WhatsShip con «tiene este paquete»; si todavía no, indica «aún no encontrado · Peek seguirá comprobando». Para dejarlo ya con WhatsShip, pulsa «Cambiar» al añadirlo (o «Cambiar transportista» en uno ya añadido) y elige WhatsShip en «Encaja con este número»; también lo encuentras buscando `Whats Ship`.
+- **Un número `WS…DL`:** pégalo (por ejemplo `WS48291736051428391DL`, inventado) en [Peek](/). Si no aparece WhatsShip, pulsa «Cambiar» al añadirlo (o «Cambiar transportista» en uno ya añadido) y elige WhatsShip.
 - **Otra referencia:** pégala igualmente, porque Peek sigue más de 5.500 transportistas, pero WhatsShip solo responde a referencias `WS…DL`.
 
 Peek lee directamente el seguimiento de WhatsShip y muestra la etapa («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En aduanas», «En reparto», «Intento de entrega» o «Entregado»), hasta 100 escaneos sin repeticiones, del más reciente al más antiguo, con ciudad, provincia y país cuando WhatsShip los da, y el país de destino. Quita de las líneas el texto de atención al cliente que añade GOFO. WhatsShip no da fecha prevista de entrega, así que Peek tampoco. «Abrir la web de WhatsShip» abre el seguimiento de whatsship.com.
 
-Si WhatsShip aún no conoce un número `WS…DL` y lo añades igualmente, Peek muestra «Probablemente WhatsShip» y «Esperando el primer escaneo de WhatsShip», con la nota «Parece de WhatsShip, pero aún no figura: los remitentes suelen crearlo antes de entregar el paquete.», y sigue preguntando a WhatsShip. Pasada una semana, la nota cambia a «WhatsShip sigue sin tenerlo después de una semana. Comprueba el número con el remitente o elige otro transportista.» y aparece «Elegir otro transportista». Un paquete que ya tienes con WhatsShip como transportista muestra en cambio «Esperando a WhatsShip»; si tras dos días WhatsShip sigue sin reconocer el número, Peek pone «Revisa el número de seguimiento» y añade que un paquete del extranjero puede tardar días en aparecer.
+Si WhatsShip aún no conoce tu número `WS…DL`, Peek muestra «Esperando a WhatsShip» y sigue preguntando: las tiendas suelen crear el número días antes de entregar el paquete. Si tras dos días WhatsShip sigue sin reconocerlo, revisa los 21 caracteres con la tienda.
 
-Peek comprueba el paquete como mucho cada 10 minutos mientras lo tienes abierto, y cada hora en los demás casos. El día que sale a reparto, si lo tienes abierto o con un aviso activado, lo mira cada 2 minutos desde las 6:00, hora local del transportista. Tras dos días sin novedades (12 horas si sigue en «Etiqueta creada» o «Admitido por el transportista») lo mira cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Si solo responden servicios de seguimiento, lo mira cada hora, cada 3 horas tras un día sin cambios y cada 15 minutos el día del reparto. Con las notificaciones del paquete desactivadas y sin que nadie haya abierto Peek ni su enlace en una hora, lo comprueba cada 6 horas, también en reparto.
-
-Si un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin escaneo nuevo, Peek indica el día del último («Sin novedades desde el lun 12 oct»). Salvo en «Etiqueta creada», añade la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», y pasadas tres semanas, «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.» Peek no tiene página de ayuda de WhatsShip, así que la nota no lleva enlace para pedirle ayuda. En «Etiqueta creada», desde un día después de la etiqueta, Peek dice en cambio «El remitente aún no lo ha entregado a WhatsShip.»
+Cuando el paquete ya está en camino, es normal que pase varios días sin escaneos en vuelos largos o en la aduana. Si pasan tres semanas sin novedades y no ha llegado, pregunta al vendedor.
 
 Puedes elegir avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek solo sigue el estado del envío: no puede corregir la dirección, descargar la prueba de entrega ni escribir a la tienda o a WhatsShip por ti.
 
@@ -129,5 +127,5 @@ WhatsShip anuncia de 3 a 5 días hábiles en todo el mundo para su carga aérea 
 - [Agencia Tributaria: Preguntas frecuentes. Compras por Internet inferiores a 150 euros. Particulares](https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comerc_electron_PIPE/compras_internet/info_pag/hasta150euros/faq_particulares.pdf) – trámites aduaneros, declaración y arancel en Canarias, Ceuta y Melilla
 - [Agencia Tributaria: Información sobre ¿dónde está mi paquete?](https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comerc_electron_PIPE/ayuda/Medios_Info_Paquete.pdf) – consulta por número de envío, empresa de transporte sin declaración, chat, cita y teléfono 91 333 5 333 con su horario
 - [Tu Europa: Envío y entrega](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_es.htm) – entrega en treinta días, responsabilidad del vendedor hasta la recepción, plazo adicional y reembolso
-- [Universal Parcel Scraper: WhatsShip](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/whatsship) – formato `WS`, 17 cifras y `DL` sin detección por la forma, seguimiento de `57track.com`, códigos y frases con sus etapas, regla de `FIRST_MILE_ARRIVE`, comprobación de peso, horas con y sin zona, hasta 100 escaneos, texto de GOFO, empresa local y su número sin guardar
+- [Universal Parcel Scraper: WhatsShip](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/whatsship) – formato `WS`, 17 cifras y `DL`, seguimiento de `57track.com`, códigos y frases con sus etapas, regla de `FIRST_MILE_ARRIVE`, comprobación de peso, horas de los escaneos, hasta 100 escaneos, texto de GOFO, empresa local y su número sin guardar
 :::

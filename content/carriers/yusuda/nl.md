@@ -14,11 +14,11 @@ Yusuda's eigen verzendnummers tellen 15 tekens: `SYD`, tien cijfers en `YQ`. Daa
 
 | Formaat | Verzonnen voorbeeld | Wat het is |
 | --- | --- | --- |
-| `SYD` + 10 cijfers + `YQ` | `SYD4829173605YQ` | Internationaal Yusuda-verzendnummer van 15 tekens; Peek herkent Yusuda meteen. |
-| `XM` + 1 cijfer + 4 letters/cijfers (minstens één letter) + 6 cijfers | `XM4A9K2738194` | Yusuda-referentie van 13 tekens; Peek vraagt Yusuda (of ook Fermopoint als het zesde en zevende teken beide letters zijn). |
+| `SYD` + 10 cijfers + `YQ` | `SYD4829173605YQ` | Internationaal Yusuda-verzendnummer van 15 tekens. |
+| `XM` + 1 cijfer + 4 letters/cijfers (minstens één letter) + 6 cijfers | `XM4A9K2738194` | Yusuda-referentie van 13 tekens. |
 | `SYD` + 9 cijfers + `YQ` | `SYD482917360YQ` | Te kort: er ontbreekt een cijfer tussen `SYD` en `YQ`. |
 
-Peek verwijdert spaties, punten en streepjes vóór het controleren. Bestaan de vier tekens na `XM` en het eerste cijfer alleen uit cijfers (`XM41234738194`, verzonnen), dan vraagt Peek [La Poste / Colissimo](carrier:la-poste) (in het Engels) in plaats van Yusuda. Kiest de verkoper een postkanaal via Yusuda — China Post EUB, EMS of E-Express — dan krijg je een 13-tekens postnummer dat eindigt op `CN`, van [China Post](carrier:china-post) of [EMS](carrier:ems) (in het Engels). Na invoerinklaring gaat een `SYD…YQ`-pakket met een tweede nummer over naar een lokale vervoerder. Meer over codes: [tracking number formats](guide:tracking-number-formats) (in het Engels).
+Staan er na `XM` alleen cijfers (`XM41234738194`, verzonnen), dan is het eerder een nummer van [La Poste / Colissimo](carrier:la-poste) (in het Engels) dan van Yusuda. Kiest de verkoper een postkanaal via Yusuda — China Post EUB, EMS of E-Express — dan krijg je een 13-tekens postnummer dat eindigt op `CN`, van [China Post](carrier:china-post) of [EMS](carrier:ems) (in het Engels). Na invoerinklaring gaat een `SYD…YQ`-pakket met een tweede nummer over naar een lokale vervoerder. Meer over codes: [tracking number formats](guide:tracking-number-formats) (in het Engels).
 
 ## Wat de statussen van een Yusuda-pakket betekenen
 
@@ -66,7 +66,7 @@ Na de invoerinklaring meldt de dienstenpagina van Yusuda overdracht aan een loka
 
 **Te laat, kwijt of "Delivered" maar niets ontvangen.** Yusuda werkt voor zakelijke verkopers: **neem eerst contact op met de verkoper** of het platform. Volgens *Your Europe* moet de verkoper binnen **30 dagen** leveren (tenzij anders afgesproken). Blijft levering uit, wijs de verkoper daarop en geef een redelijke extra termijn; levert hij ook dan niet, dan mag je annuleren en moet je zo snel mogelijk je geld terugkrijgen (extra tijd hoeft niet bij weigering of een vooraf gemelde essentiële datum). De verkoper moet levering bewijzen als het pakket niet aankomt; kijk bij "Delivered" ook in de brievenbus, bij de deur en bij buren.
 
-**Beschadigd of ondeugdelijk product.** De verkoper is verantwoordelijk voor schade totdat jij het pakket ontvangt. In Nederland heb je volgens *Rijksoverheid.nl* recht op een **deugdelijk product** zonder vaste eindtermijn van twee jaar (verwachte levensduur op basis van product, prijs, merk en beloften): gratis reparatie, vervanging of terugbetaling via de verkoper; binnen 12 maanden na aankoop moet de verkoper bewijzen dat een gebrek jouw schuld is, daarna ligt de bewijslast bij jou, en eigen schuld of normale slijtage vallen erbuiten. Zie [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) en [returned to sender](guide:returned-to-sender) (in het Engels).
+**Beschadigd of ondeugdelijk product.** De verkoper is verantwoordelijk voor schade totdat jij het pakket ontvangt. In Nederland heb je volgens *Rijksoverheid.nl* recht op een **goed product**. Een vaste garantietermijn is er niet: hoelang het moet meegaan, hangt af van het product, de prijs, het merk en wat de verkoper beloofde. Deugt het niet, dan zorgt de verkoper voor gratis reparatie, een nieuw product of je geld terug; binnen 12 maanden na aankoop moet de verkoper bewijzen dat een gebrek jouw schuld is, daarna ligt de bewijslast bij jou, en eigen schuld of normale slijtage vallen erbuiten. Zie [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) en [returned to sender](guide:returned-to-sender) (in het Engels).
 
 ## Contact met Yusuda
 
@@ -83,7 +83,7 @@ Sla het formulier op de contactpagina over: de site vermeldt uitdrukkelijk dat h
 
 Plak je `SYD…YQ`-nummer (`SYD4829173605YQ`, verzonnen) of `XM`-referentie (`XM4A9K2738194`, verzonnen) in [Peek](/). Kies Yusuda eventueel handmatig via "Change" (of "Change carrier" achteraf), ook vindbaar als `YUSUDA`, `YUSUDA Global Logistics` of `裕速达`.
 
-Peek leest Yusuda's tracker rechtstreeks en toont de Engelse fase, de scans met plaatsen omgerekend van Pekingtijd naar jouw tijdzone, het land van bestemming, het hoofdnummer en — zodra Yusuda dit meldt — de lokale bezorger met lokaal nummer, met vooraf geschreven stappen apart gehouden. Via "Open the Yusuda website" open je de zending op Yusuda's tracker. Peek toont geen verwachte bezorgdatum, gewicht, handtekening of bezorgbewijs en kan geen contact opnemen met Yusuda of de verkoper. Je kunt meldingen instellen op "Every scan", "Important steps" of "Delivery only".
+Peek toont de Engelse fase, de scans met plaatsen omgerekend van Pekingtijd naar jouw tijdzone, het land van bestemming en — zodra Yusuda dit meldt — de lokale bezorger met lokaal nummer. Via "Open the Yusuda website" open je de zending op Yusuda's tracker. Peek toont geen verwachte bezorgdatum, gewicht, handtekening of bezorgbewijs en kan geen contact opnemen met Yusuda of de verkoper. Je kunt meldingen instellen op "Every scan", "Important steps" of "Delivery only".
 
 ## Veelgestelde vragen over Yusuda
 
@@ -94,10 +94,6 @@ Yusuda is de handelsnaam van Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广
 ### Wie bezorgt Yusuda-pakketten in Nederland?
 
 De website van Yusuda noemt geen specifieke Nederlandse bezorger. Zodra Yusuda's tracking die bezorger en het lokale nummer vermeldt, toont Peek ze en volgt het pakket daar pas verder zodra die vervoerder zelf scant en Peek diens tracking kan lezen.
-
-### Waarom toont mijn `SYD…YQ`-nummer nog geen scans?
-
-Volgens de FAQ op `ysdhy.cn` verschijnt de eerste scan meestal binnen 24 tot 48 uur na verzending uit het magazijn. Wacht tot 72 uur; staat er dan nog niets, vraag de verkoper dan om de verzending en alle 15 tekens te controleren.
 
 ### Zijn de genoemde levertijden van Yusuda gegarandeerd?
 
@@ -112,6 +108,6 @@ Nee. In de FAQ staat dat het gemiddelde richttijden onder normale omstandigheden
 - [Europese Commissie: Guidance on the EUR 3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – € 2 ongeacht waarde; € 3 incl. IOSS
 - [Your Europe: Verzending en levering](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_nl.htm) – 30 dagen, extra termijn, uitzonderingen, schade, € 3 per "goederenitem"
 - [Your Europe: FAQ Verzending en levering](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/faq/index_nl.htm) – bewijslast levering bij verkoper
-- [Rijksoverheid: Welke garanties heb ik op een product?](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/welke-garanties-heb-ik-op-een-product) – recht op deugdelijk product zonder vaste 2-jaarstermijn, 12 maanden bewijslast, uitzonderingen
+- [Rijksoverheid: Welke garanties heb ik op een product?](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/welke-garanties-heb-ik-op-een-product) – recht op een goed product zonder vaste garantietermijn, 12 maanden bewijslast bij de verkoper, uitzonderingen
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `SYD…YQ`/`XM`, Pekingtijd, vooraf geschreven stappen, overdracht
 :::

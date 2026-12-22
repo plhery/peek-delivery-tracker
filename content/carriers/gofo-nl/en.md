@@ -3,7 +3,7 @@ title: GOFO Netherlands tracking: GFNL numbers, statuses and help
 description: Track a GOFO Netherlands (CIRRO Parcel NL) parcel: GFNL and CINL codes, Dutch scan meanings, 3 delivery attempts, 14-day warehouse hold and customer support.
 slug: gofo-netherlands-tracking
 published: 2026-12-08
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 GOFO Netherlands (`GOFO Netherlands B.V.`, also listed in Peek as **GOFO NL** and **CIRRO Parcel Netherlands**) is the Dutch delivery network of GOFO, a U.S.-founded last-mile carrier launched in August 2023 that partners with local Delivery Service Providers across the Netherlands. Its tracking numbers begin with `GFNL` or `CINL`: track one on [GOFO Netherlands' tracking page](https://www.gofo.com/nl/tracking-results/) or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -61,7 +61,7 @@ GOFO's [English Customer Support FAQ](https://www.gofo.com/nl/en/contact-us/) an
 - **Customs and quiet tracking:** Non-EU parcels may pause after arrival until customs clearance finishes and GOFO scans them into a warehouse. Under the [European Commission's EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), an order from outside the EU worth €150 or less pays €3 customs duty per item since 1 July 2026, and the EU's €2 handling fee is due since 1 November 2026. The €3 duty applies until 1 July 2028. See [parcels held at customs](guide:customs).
 - **Quiet over 5 working days:** Contact GOFO if nothing updates for **more than 5 working days** once in the Netherlands or the EU. See [why tracking stops updating](guide:tracking-not-updating).
 - **Marked `Bezorgd` but missing:** Check your **Proof of Delivery (POD)** photo and drop-off notes on [gofo.com/nl/en/tracking-results/](https://www.gofo.com/nl/en/tracking-results/) or [gofo.com/nl/](https://www.gofo.com/nl/) (Peek omits delivery photos). Check your letterbox, front door, shared areas and neighbours, then report it promptly to `cs@nl.gofo.com` or `+31 30 249 2200` (a photo of your entrance speeds up investigation, though not required). Under EU rules, the **shop** must prove delivery. See [delivered but not received](guide:delivered-not-received).
-- **Lost parcel, missing items or internal damage:** GOFO's FAQ instructs recipients to **contact the sender directly** for lost claims, missing items or damaged contents inside intact boxes. Under EU rules, the shop must deliver within 30 days (unless agreed otherwise) and answers for transit damage until receipt. See [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel), [missed deliveries](guide:missed-delivery) and [returned to sender](guide:returned-to-sender).
+- **Lost parcel, missing items or internal damage:** GOFO's FAQ instructs recipients to **contact the sender directly** for lost claims, missing items or damaged contents inside intact boxes. Under EU rules, the shop must deliver within 30 days (unless agreed otherwise) and answers for transit damage until receipt. If the order isn't there in time, ask the shop to deliver within a reasonable extra period; if it still doesn't come, you can cancel and get your money back. You don't have to give extra time if the shop refuses to deliver, or if you said before buying that the date was essential. In the Netherlands you are also entitled to a sound product, with no fixed guarantee period: if something goes wrong within 12 months of purchase, it is up to the seller to prove that it was your fault. See [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel), [missed deliveries](guide:missed-delivery) and [returned to sender](guide:returned-to-sender).
 
 ## GOFO Netherlands customer service
 
@@ -90,7 +90,7 @@ After four days without a new scan at "Label created", "Received by carrier" or 
 
 ### Is GOFO Netherlands legit?
 
-Yes. Its [Company Information page](https://www.gofo.com/nl/en/company-information/) lists **GOFO Netherlands B.V.**, Dutch Commercial Register (KvK) `78487919`, VAT `NL861422120B01`, registered at Ankerweg 18, 1041AT Amsterdam. [Who We Are](https://www.gofo.com/nl/en/who-we-are) names GOFO's warehouses in Rotterdam and Boxtel and a facility in Nijmegen.
+GOFO's [Company Information page](https://www.gofo.com/nl/en/company-information/) lists **GOFO Netherlands B.V.**, Dutch Commercial Register (KvK) `78487919`, VAT `NL861422120B01`, registered at Ankerweg 18, 1041AT Amsterdam. [Who We Are](https://www.gofo.com/nl/en/who-we-are) names GOFO's warehouses in Rotterdam and Boxtel and a facility in Nijmegen. These are the company's own details; you can look the KvK number up in the Dutch business register. If a message about a parcel asks you for money, check with the shop you bought from before you pay.
 
 ### Is GOFO Netherlands the same as CIRRO Parcel Netherlands?
 
@@ -119,7 +119,8 @@ Enter your `GFNL` or `CINL` number on [gofo.com/nl/en/tracking-results/](https:/
 - [GOFO Netherlands: Klantenservice (Dutch)](https://www.gofo.com/nl/contact-us/) – Dutch contact page and FAQ
 - [GOFO Netherlands: Tracking Results](https://www.gofo.com/nl/tracking-results/) – Dutch tracking portal
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item (≤ €150, since 1 July 2026) and €2 EU handling fee (since 1 November 2026)
-- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – EU 30-day rule and seller damage liability
+- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – EU 30-day rule, extra time and refund, seller damage liability
 - [Your Europe: FAQs, shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/faq/index_en.htm) – seller must prove delivery
+- [Government of the Netherlands: Welke garanties heb ik op een product?](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/welke-garanties-heb-ik-op-een-product) (in Dutch) – right to a sound product, no fixed guarantee period, seller's burden of proof for 12 months
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `GFNL`/`CINL` detection with check digit, aliases, gofo.com tracking links, Europe/Amsterdam clock, Dutch status wordings and categories, kept and omitted fields
 :::

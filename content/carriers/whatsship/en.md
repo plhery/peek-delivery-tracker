@@ -3,7 +3,7 @@ title: WhatsShip tracking: WS…DL numbers, statuses and support
 description: Track a WhatsShip cross-border parcel by 21-character WS…DL reference: scan meanings, partner handoffs, customs checks and how Peek follows updates.
 slug: whatsship-tracking
 published: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-22
 ---
 
 Track a **WhatsShip** (WhatsShip Logistics Inc.) cross-border e-commerce parcel by pasting its 21-character `WS…DL` tracking reference in the box above. WhatsShip is a cross-border express, air-freight and fulfillment logistics platform connecting online merchants and warehouses with partner carriers across 200+ countries, publishing parcel tracking through its site [whatsship.com](https://www.whatsship.com/) and 57track.com. Paste your `WS…DL` number into [Peek](/) to query WhatsShip's public tracking feed directly and receive automatic delivery updates.
@@ -14,7 +14,7 @@ WhatsShip's public guest tracking format is a 21-character order reference start
 
 | Example (invented) | What it is |
 | --- | --- |
-| `WS48291736051428391DL` | `WS` + 17 digits + `DL` (21 characters): WhatsShip order reference. Paste it into Peek: Peek doesn't file it under WhatsShip by its shape alone, but asks **WhatsShip** whether it has it. |
+| `WS48291736051428391DL` | `WS` + 17 digits + `DL` (21 characters): WhatsShip order reference. |
 | `WS4829173605142839DL` | Only 16 digits (20 characters): invalid length — check your dispatch email for a missing digit. |
 
 Spaces and hyphens are ignored when you paste the reference.
@@ -28,16 +28,16 @@ WhatsShip's tracking feed combines structured node codes (`ORDER_CREATION`, `MAI
 | WhatsShip node code or wording | What it means | Peek shows |
 | --- | --- | --- |
 | `ORDER_CREATION` / `Shipment information received` | The merchant or fulfillment warehouse registered the shipment electronically; the parcel is awaiting physical intake. | "Label created" |
-| `FIRST_MILE_ARRIVE` | Received at the origin first-mile facility (if a partner scan already moved the parcel earlier, Peek reads a subsequent `FIRST_MILE_ARRIVE` as "In transit"). | "Received by carrier" |
-| `FIRST_MILE_DEPART` / `DEPART_CONFIRM_OC` / `ARRIVE_ORIN_CUSTOMS` / `EXPORT_CUSTOMS_COMPLETE` | Export handling, origin customs clearance and departure toward the international linehaul flight. | "In transit" |
-| `MAIN_LINE_DEPART` / `MAIN_LINE_ARRIVE` | Departed on the international air/main-line leg or landed in the destination country. | "In transit" |
+| `FIRST_MILE_ARRIVE` / `Quick pick-up` | Received at the origin first-mile facility (if a partner scan already moved the parcel earlier, Peek reads a subsequent `FIRST_MILE_ARRIVE` as "In transit"). | "Received by carrier" |
+| `FIRST_MILE_DEPART` / `DEPART_CONFIRM_OC` / `ARRIVE_ORIN_CUSTOMS` / `EXPORT_CUSTOMS_COMPLETE` / `TRANSIT_IN` / `TRANSIT_OUT` | Export handling, origin customs clearance and departure toward the international linehaul flight. | "In transit" |
+| `MAIN_LINE_DEPART` / `MAIN_LINE_ARRIVE` / `PICKUP_CARGO_TERMINAL` / `INBOUND_CCA` | Departed on the international flight, landed in the destination country, or collected from the airport's cargo terminal before customs. | "In transit" |
 | `CUSTOMS_PROCESSING` | Undergoing destination import customs clearance. | "At customs" |
-| `CUSTOMS_COMPLETE` / `IN_TRANSIT` / `IN_TRANSIT_CARRIER` / `TRANSITHUB_ARRIVE` | Cleared customs and moving through the destination network or handed over (`Delivered to local carrier`) to the local delivery partner. | "In transit" |
+| `CUSTOMS_COMPLETE` / `READY_FOR_OUTBOUND` / `IN_TRANSIT` / `IN_TRANSIT_CARRIER` / `TRANSITHUB_ARRIVE` | Cleared customs and moving through the destination network or handed over (`Delivered to local carrier`) to the local delivery partner. | "In transit" |
 | `DELIVERY_ATTEMPT` (`Out for delivery`) | Out with the local delivery courier for final delivery. | "Out for delivery" |
 | `DELIVERY_ATTEMPT` (`Delivery attempt failed` / `Delivery failed`) | The courier attempted delivery and could not complete handover. | "Delivery attempted" |
 | `DELIVERED` (`Delivered`) | Final delivery completed. | "Delivered" |
 
-**Clocks and fields.** WhatsShip scans may carry an explicit time-zone offset or only a local wall clock; Peek converts scans with an offset to your time zone and keeps scans without an offset in local wall time. Peek strips appended third-party support boilerplate from scan descriptions and reads the destination country code when returned; WhatsShip's feed does not provide an estimated delivery date or parcel weight.
+**Times.** Peek shows every scan in your own time zone. WhatsShip gives no expected delivery date and no weight.
 
 ## WhatsShip services, address correction and customs
 
@@ -66,11 +66,11 @@ As read on [www.whatsship.com](https://www.whatsship.com/) on 13 December 2026:
 
 ## Tracking WhatsShip parcels with Peek
 
-Paste your 21-character `WS…DL` code (`WS48291736051428391DL`) into [Peek](/). Peek doesn't file a number under WhatsShip by its shape alone: it asks **WhatsShip** and shows "WhatsShip has this parcel." once WhatsShip knows the number. To file it under WhatsShip straight away, click "Change" (or "Change carrier" on a parcel already added) and select **WhatsShip** under "Fits this number".
+Paste your 21-character `WS…DL` code (`WS48291736051428391DL`) into [Peek](/). If WhatsShip doesn't come up, tap "Change" (or "Change carrier" on a parcel already added) and pick **WhatsShip**.
 
 Peek queries WhatsShip's public tracking service directly, showing the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered"), up to 100 deduplicated scans newest first, city/province/country locations when present, and the destination country code. Use "Open the WhatsShip website" on the parcel page to open whatsship.com/#tracking (paste your code there, as WhatsShip does not pre-fill it in the URL).
 
-If WhatsShip doesn't list a `WS…DL` reference yet and you add it anyway, Peek shows "Probably WhatsShip" and "Waiting for WhatsShip’s first scan", with the note "Looks like a number from WhatsShip, but it isn’t listed yet: senders often create it before handover.", and keeps asking WhatsShip. After a week the note becomes "WhatsShip still doesn’t list it after a week. Check the number with the sender, or choose another carrier." and Peek offers "Choose another carrier". A parcel already filed under WhatsShip shows "Waiting for WhatsShip" instead; if WhatsShip still doesn't know the number after two days, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. While you have the parcel open or on delivery day with notifications enabled, Peek checks WhatsShip directly up to every 10 minutes — and every 2 minutes once it is out for delivery that day, from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Otherwise it checks hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" (parcels in "At customs" don't get that flag). On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without news it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." On "Label created", neither quiet note appears: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to WhatsShip yet."
+If WhatsShip doesn't list your `WS…DL` number yet, Peek shows "Waiting for WhatsShip" and keeps asking: shops often create the number days before they hand the parcel over. If WhatsShip still doesn't know it after two days, check all 21 characters with the shop. Once the parcel moves, several days without a scan are common on long flights and at customs. After three weeks without news, ask the seller.
 
 Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot submit an address correction, download merchant Proof of Delivery photos or contact the seller for you.
 
@@ -102,5 +102,5 @@ WhatsShip advertises **3–5 business days worldwide** for its Priority Air Frei
 - [U.S. Postal Inspection Service: Smishing package tracking text scams](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – advice against clicking links in unexpected delivery texts
 - [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – UK courier VAT/duty bill and ~3-week hold
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – temporary €3 customs duty up to €150 since 1 July 2026 (until 1 July 2028) and €2 Union handling fee since 1 November 2026
-- [Universal Parcel Scraper: WhatsShip](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/whatsship) – `^WS\d{17}DL$` detection, direct tracking lookup, node-code and partner-wording status maps, `FIRST_MILE_ARRIVE` late-arrival rule, GOFO support-text stripping and mixed offset/local-clock handling
+- [Universal Parcel Scraper: WhatsShip](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/whatsship) – `^WS\d{17}DL$` detection, direct tracking lookup, status codes and partner wordings with their stages, scan times
 :::

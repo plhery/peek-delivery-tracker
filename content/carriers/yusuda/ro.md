@@ -14,11 +14,11 @@ Codurile proprii Yusuda au 15 caractere: `SYD`, zece cifre și `YQ`. Yusuda folo
 
 | Format | Exemplu inventat | Ce reprezintă |
 | --- | --- | --- |
-| `SYD` + 10 cifre + `YQ` | `SYD4829173605YQ` | Cod internațional Yusuda de 15 caractere; Peek recunoaște Yusuda pe loc. |
-| `XM` + 1 cifră + 4 litere/cifre (cel puțin o literă) + 6 cifre | `XM4A9K2738194` | Referință Yusuda de 13 caractere; Peek întreabă Yusuda (sau și Fermopoint dacă pozițiile 6–7 sunt ambele litere). |
+| `SYD` + 10 cifre + `YQ` | `SYD4829173605YQ` | Cod internațional Yusuda de 15 caractere. |
+| `XM` + 1 cifră + 4 litere/cifre (cel puțin o literă) + 6 cifre | `XM4A9K2738194` | Referință Yusuda de 13 caractere. |
 | `SYD` + 9 cifre + `YQ` | `SYD482917360YQ` | Prea scurt: lipsește o cifră între `SYD` și `YQ`. |
 
-Peek elimină spațiile, punctele și cratimele înainte de verificare. Dacă cele patru caractere după `XM` și prima cifră sunt doar cifre (`XM41234738194`, inventat), Peek întreabă [La Poste / Colissimo](carrier:la-poste) (în engleză), nu Yusuda. Când vânzătorul folosește canalele poștale prin Yusuda (China Post EUB, EMS sau E-Express), primești un cod poștal de 13 caractere terminat în `CN` de la [China Post](carrier:china-post) sau [EMS](carrier:ems) (în engleză). După vămuirea de import, un colet `SYD…YQ` trece la un curier local sub un al doilea cod. Mai multe: [tracking number formats](guide:tracking-number-formats) (în engleză).
+Dacă după `XM` urmează numai cifre (`XM41234738194`, inventat), codul este mai degrabă de la [La Poste / Colissimo](carrier:la-poste) (în engleză), nu de la Yusuda. Când vânzătorul folosește canalele poștale prin Yusuda (China Post EUB, EMS sau E-Express), primești un cod poștal de 13 caractere terminat în `CN` de la [China Post](carrier:china-post) sau [EMS](carrier:ems) (în engleză). După vămuirea de import, un colet `SYD…YQ` trece la un curier local sub un al doilea cod. Mai multe: [tracking number formats](guide:tracking-number-formats) (în engleză).
 
 ## Ce înseamnă etapele unui colet Yusuda
 
@@ -26,7 +26,7 @@ Yusuda asigură preluarea în Guangzhou, cântărire și sortare în depozit, de
 
 | Etapă în Peek | Ce se întâmplă |
 | --- | --- |
-| „Label created” | AWB înregistrat; Yusuda nu a scanat încă coletul în depozitul din Guangzhou. |
+| „Label created” | Expediere înregistrată; Yusuda nu a scanat încă coletul în depozitul din Guangzhou. |
 | „Received by carrier” | Primit, cântărit și sortat în depozitul de plecare Yusuda. |
 | „In transit” | Exportat, în zbor internațional sau în mișcare între centrele de sortare. |
 | „At customs” | La vama de destinație pentru declarație, taxe sau TVA. |
@@ -83,7 +83,7 @@ Ignoră formularul de pe pagina de contact: site-ul îl marchează ca demonstrat
 
 Lipește codul `SYD…YQ` (`SYD4829173605YQ`, inventat) sau referința `XM` (`XM4A9K2738194`, inventat) în [Peek](/). Pentru selectare manuală, apasă „Change” la adăugare (sau „Change carrier” ulterior) și alege Yusuda (funcționează și căutarea după `YUSUDA`, `YUSUDA Global Logistics` sau `裕速达`).
 
-Peek citește direct trackerul Yusuda și arată etapa, scanările cu localități convertite din ora Beijingului în fusul tău orar, țara de destinație, numărul canonic și — la predare — partenerul local cu numărul său, separând pașii scriși dinainte. Butonul „Open the Yusuda website” deschide expedierea pe trackerul Yusuda. Peek omite data estimată de livrare, greutatea, semnătura și dovada de livrare și nu poate contacta Yusuda ori vânzătorul în locul tău. Poți alege alerte „Every scan”, „Important steps” sau „Delivery only”.
+Peek arată etapa, scanările cu localități convertite din ora Beijingului în fusul tău orar, țara de destinație și — la predare — partenerul local cu numărul său. Butonul „Open the Yusuda website” deschide expedierea pe trackerul Yusuda. Peek omite data estimată de livrare, greutatea, semnătura și dovada de livrare și nu poate contacta Yusuda ori vânzătorul în locul tău. Poți alege alerte „Every scan”, „Important steps” sau „Delivery only”.
 
 ## Întrebări frecvente despre Yusuda
 
@@ -95,10 +95,6 @@ Yusuda este numele comercial al Guangzhou Yusuda Freight Forwarding Co., Ltd. (`
 
 Site-ul Yusuda nu numește un curier anume pentru România. Când trackerul Yusuda indică partenerul local și codul lui, Peek le afișează și preia urmărirea acolo numai după prima scanare a acelui curier și dacă Peek îl poate citi.
 
-### De ce codul meu `SYD…YQ` nu are nicio scanare?
-
-Potrivit secțiunii de întrebări frecvente de pe `ysdhy.cn`, prima scanare apare de obicei la 24–48 de ore după expedierea din depozit. Așteaptă până la 72 de ore; dacă nu apare nimic, cere vânzătorului să confirme expedierea și toate cele 15 caractere.
-
 ### Sunt garantate termenele publicate de Yusuda?
 
 Nu. Yusuda precizează pe pagina de servicii că termenele sunt medii orientative în condiții normale, fără controale vamale, sărbători și vreme extremă.
@@ -106,7 +102,7 @@ Nu. Yusuda precizează pe pagina de servicii că termenele sunt medii orientativ
 :::sources
 - [Yusuda: Pagina principală](http://www.ysdhy.cn/) – denumire `广州裕速达货运代理有限公司`, canale, telefon și e-mail
 - [Yusuda: Despre noi](http://www.ysdhy.cn/about.html) – istoric 2016–2024
-- [Yusuda: Produse și servicii](http://www.ysdhy.cn/services.html) – termene, greutăți, 20+ țări europene, IVA/IOSS, predare locală, 24–48 h / 72 h
+- [Yusuda: Produse și servicii](http://www.ysdhy.cn/services.html) – termene, greutăți, 20+ țări europene, TVA/IOSS, predare locală, 24–48 h / 72 h
 - [Yusuda: Contact](http://www.ysdhy.cn/contact.html) – telefon, e-mail, program luni–sâmbătă 09:00–18:00, Guangzhou, formular demonstrativ
 - [Comisia Europeană: Reforma vamală a UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxă de 3 € (≤ 150 €, din 1 iulie 2026 până la 1 iulie 2028) și taxă de 2 € (din 1 noiembrie 2026)
 - [Comisia Europeană: Guidance on the EUR 3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € indiferent de valoare; 3 € inclusiv IOSS

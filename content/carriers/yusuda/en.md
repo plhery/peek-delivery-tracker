@@ -65,7 +65,7 @@ After destination clearance, Yusuda hands the parcel to a local delivery company
 
 **Quiet mid-journey.** Gaps of several days are normal during air consolidation, flights, customs or handover to the local carrier. See [why tracking stops updating](guide:tracking-not-updating).
 
-**Late, lost, damaged or marked delivered but missing.** Because Yusuda serves merchants rather than retail buyers, **contact the seller first**. Under EU consumer rules, the seller must deliver within 30 days (unless another timeframe was agreed) and is responsible for damage in transit until you receive the parcel. In the US, under the FTC's Mail, Internet, or Telephone Order Rule, the seller must ship within the time it states (or within 30 days if it states none) and give you a full refund if you cancel over a delay or it never ships; for a credit card, dispute the charge in writing within 60 days of the first statement showing it. See [delivered but not received](guide:delivered-not-received), [missed deliveries](guide:missed-delivery), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
+**Late, lost, damaged or marked delivered but missing.** Because Yusuda serves merchants rather than retail buyers, **contact the seller first**. Under EU consumer rules, the seller must deliver within 30 days (unless another timeframe was agreed) and is responsible for damage in transit until you receive the parcel. If the order isn't there in time, ask the seller to deliver within a reasonable extra period; if it still doesn't come, you can cancel and get your money back. You don't have to give extra time if the seller refuses to deliver, or if you said before buying that the date was essential. In the US, under the FTC's Mail, Internet, or Telephone Order Rule, the seller must ship within the time it states (or within 30 days if it states none) and give you a full refund if you cancel over a delay or it never ships; for a credit card, dispute the charge in writing within 60 days of the first statement showing it. See [delivered but not received](guide:delivered-not-received), [missed deliveries](guide:missed-delivery), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
 
 ## Yusuda customer service
 
@@ -102,7 +102,7 @@ Yusuda dates its scans on Beijing time; Peek shows them in your device's time zo
 
 ### Is Yusuda a legitimate carrier?
 
-Yusuda is the trading name of Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), a Guangzhou forwarder whose website shows the ICP filing number `粤ICP备2026171493号` in its footer. Its About page on `ysdhy.cn` states it was founded in 2016 with China Post channels, launched its US line in 2019, and added Europe and Canada lines in 2022.
+Yusuda is the trading name of Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), a Guangzhou forwarder. Its About page on `ysdhy.cn` says it was founded in 2016 with China Post channels, launched its US line in 2019, and added Europe and Canada lines in 2022. That is its own account: if a message asks you for money, check with the shop before you pay.
 
 ### Who delivers Yusuda parcels in the US, Canada or Europe?
 
@@ -117,7 +117,7 @@ Yusuda says the first scan usually appears 24 to 48 hours after warehouse dispat
 Multi-day gaps are normal during flight consolidation, international transit, customs clearance or local-carrier handover. Check whether Peek shows a local delivery partner yet; if three weeks pass with no update, contact the seller.
 
 :::sources
-- [Yusuda: Home](http://www.ysdhy.cn/) – Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), dedicated lines and China Post channels, home-page tracking box, phone `19919081024`, email `3971994207@qq.com`, hours, ICP `粤ICP备2026171493号`
+- [Yusuda: Home](http://www.ysdhy.cn/) – Guangzhou Yusuda Freight Forwarding Co., Ltd. (`广州裕速达货运代理有限公司`), dedicated lines and China Post channels, home-page tracking box, phone `19919081024`, email `3971994207@qq.com`, hours
 - [Yusuda: About Us](http://www.ysdhy.cn/about.html) – milestones (2016 founding, 2019 US line, 2022 Europe/Canada lines, 2024 online tracking)
 - [Yusuda: Products & Services](http://www.ysdhy.cn/services.html) – dedicated-line and China Post transit times, weight limits, local delivery handover, 24–48 h first-scan window and 72 h advice
 - [Yusuda: Contact Us](http://www.ysdhy.cn/contact.html) – phone, email, Mon–Sat 09:00–18:00 hours, Guangzhou location, demo contact form notice

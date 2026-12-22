@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -74,6 +74,42 @@ describe('SignInScreen', () => {
     await user.type(code, '12a 3456');
     await user.click(screen.getByRole('button', { name: "View my parcels" }));
     expect(verifyCode).toHaveBeenCalledWith('owner@example.test', '123456');
+  });
+
+  it('keeps every digit of a code pasted with the space or the words before it', async () => {
+    const verifyCode = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    renderOnPeek(<SignInScreen card configured sendCode={vi.fn().mockResolvedValue(undefined)} verifyCode={verifyCode} />);
+    await user.type(screen.getByLabelText('Email address'), 'owner@example.test');
+    await user.click(screen.getByRole('button', { name: 'Email me a code' }));
+
+    const code = screen.getByLabelText('Sign-in code');
+    await user.click(code);
+    await user.paste(' 123456');
+    expect(code).toHaveValue('123456');
+    await user.type(code, '7');
+    expect(code).toHaveValue('123456');
+    await user.clear(code);
+    await user.paste('Your code: 654321');
+    expect(code).toHaveValue('654321');
+  });
+
+  it('can be used again when the browser comes back to it from the provider as it was left', async () => {
+    const signInWithGoogle = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    renderOnPeek(<SignInScreen card configured googleEnabled appleEnabled signInWithGoogle={signInWithGoogle} signInWithApple={vi.fn()}
+      sendCode={vi.fn()} verifyCode={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: 'Continue with Google' }));
+    // The page leaves for Google: nothing else is pressed meanwhile.
+    expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeDisabled();
+
+    const shown = (persisted: boolean) => act(() => { window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted })); });
+    shown(false);
+    expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeDisabled();
+    shown(true);
+    expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeEnabled();
+    await user.click(screen.getByRole('button', { name: 'Continue with Google' }));
+    expect(signInWithGoogle).toHaveBeenCalledTimes(2);
   });
 
   it('links the privacy notice only where the site names one', () => {

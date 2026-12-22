@@ -1,5 +1,5 @@
 import { userErrorKey, userErrorMessage } from '../lib/userMessages';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import Image from 'next/image';
 import { useSite } from '../SiteContext';
@@ -61,6 +61,15 @@ export function SignInScreen({
   const [working, setWorking] = useState<'google' | 'apple' | 'oidc' | 'email' | 'code' | 'password' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const emailVisible = emailOtpEnabled && (!socialEnabled || emailExpanded);
+
+  // Back from the provider's page without signing in: the browser may show this page as it was left, waiting for it.
+  useEffect(() => {
+    const onShown = (event: PageTransitionEvent) => {
+      if (event.persisted) setWorking((left) => left === 'google' || left === 'apple' || left === 'oidc' ? null : left);
+    };
+    window.addEventListener('pageshow', onShown);
+    return () => window.removeEventListener('pageshow', onShown);
+  }, []);
 
   async function startSocialSignIn(provider: 'google' | 'apple' | 'oidc') {
     const signIn = provider === 'oidc' ? signInWithOidc : provider === 'apple' ? signInWithApple : signInWithGoogle;
@@ -157,9 +166,9 @@ export function SignInScreen({
               autoComplete="one-time-code"
               pattern="[0-9]{6}"
               minLength={6}
-              maxLength={6}
               value={code}
-              onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
+              // No `maxLength`: it would count a space or a line break pasted before the code, and cut its last digit.
+              onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
               autoFocus
               required
             />

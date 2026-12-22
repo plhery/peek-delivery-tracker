@@ -1207,6 +1207,28 @@ describe('persistent tracking routing', () => {
     expect(result.correction).toBeUndefined();
     expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.map(([code]) => code)).not.toContain('carrier_mismatch_confirmed');
   });
+  it('raises no carrier mismatch when the carrier a parcel was handed to answers only when asked again by name', async () => {
+    // JRT handed the parcel to DHL under this very number. The handoff's lookup of DHL gives no answer to go by, and
+    // DHL, the carrier a provider named too, answers when the same check asks it itself.
+    const number = 'UP0000000000000017';
+    const saved = { original_carrier: 'jrt', original_tracking_number: number, active_tracking_carrier: 'dhl', active_tracking_number: number,
+      routing: state({ configured_carrier: 'jrt', confirmed_carrier: 'jrt', confirmed_number: number, discovered_carrier: 'dhl' }) };
+    const answered = async (carrier_data: JsonObject) => {
+      vi.mocked(monitoring.reportRoutingEvent).mockClear();
+      const { router, direct } = setup();
+      direct.mockImplementation(async (_parcel, carrier) => {
+        if (carrier === 'jrt') throw new IndeterminateError('DHL', 'DHL gave no answer');
+        return directValue(carrier);
+      });
+      const result = await router.fetch(parcel({ carrier: 'jrt', tracking_number: number, current_stage: 'in_transit', carrier_data }), false);
+      expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['jrt', 'dhl']);
+      expect(result.sourceCarrierId).toBe('dhl');
+      return vi.mocked(monitoring.reportRoutingEvent).mock.calls.map(([code]) => code);
+    };
+    expect(await answered(saved)).not.toContain('carrier_mismatch_confirmed');
+    // Before the handoff, DHL answering for a JRT parcel's number is the signal.
+    expect(await answered({ routing: saved.routing })).toContain('carrier_mismatch_confirmed');
+  });
   it('does not relabel an established cross-border journey', async () => {
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new Error('down'));

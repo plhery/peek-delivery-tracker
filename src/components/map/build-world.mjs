@@ -109,12 +109,18 @@ const arcs = atlas.arcs.map(arc => {
 
 const byNumber = new Map(countries.features.map(feature => [feature.properties.ISO_N3_EH, feature.properties]));
 const byName = new Map(countries.features.map(feature => [feature.properties.NAME, feature.properties]));
+// Australia's reefs and islands carry its number and its code: a code is its largest country's, and the others are plain land.
+const byCode = new Map();
+for (const { properties } of countries.features) {
+  const owner = byCode.get(properties.ISO_A2_EH);
+  if (!owner || properties.LABELRANK < owner.LABELRANK) byCode.set(properties.ISO_A2_EH, properties);
+}
 const arcOwners = arcs.map(() => new Set());
 const shapes = atlas.objects.countries.geometries.flatMap((geometry, index) => {
-  const properties = byNumber.get(geometry.id) ?? byName.get(geometry.properties.name);
+  const properties = byName.get(geometry.properties.name) ?? byNumber.get(geometry.id);
   const polygons = geometry.type === 'Polygon' ? [geometry.arcs] : geometry.type === 'MultiPolygon' ? geometry.arcs : [];
   for (const arc of polygons.flat(2)) arcOwners[arc < 0 ? ~arc : arc].add(index);
-  const code = properties?.ISO_A2_EH && properties.ISO_A2_EH !== '-99' ? properties.ISO_A2_EH : null;
+  const code = properties && properties.ISO_A2_EH !== '-99' && byCode.get(properties.ISO_A2_EH) === properties ? properties.ISO_A2_EH : null;
   return polygons.length ? [{
     code,
     name: properties?.NAME ?? geometry.properties.name,

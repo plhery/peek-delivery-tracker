@@ -3,10 +3,10 @@ title: Suivi Xuchuan Logistics : numéros XC, livraison et aide
 description: Suis un colis Xuchuan International Logistics (旭川国际物流) depuis la Chine : format XC, source du suivi, douane et contact.
 slug: suivi-xuchuan-logistics
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
-Xuchuan International Logistics (旭川国际物流) est un commissionnaire de transport basé à Xiamen, dans la province chinoise du Fujian. Son site, xcwl.ltd, propose des services logistiques pour les vendeurs en ligne qui expédient à l’étranger, ainsi que du fret aérien et maritime. Xuchuan ne possède pas de suivi propre : le champ de suivi sur son site affiche les résultats de 17TRACK, un service de suivi. Colle ton numéro dans le champ ci-dessus ou demande des informations à la boutique qui a envoyé ta commande.
+Xuchuan International Logistics (旭川国际物流) est un commissionnaire de transport basé à Xiamen, dans la province chinoise du Fujian. Son site n’existe plus et il n’a pas de suivi propre : ce que tu peux voir d’un colis vient de services de suivi comme 17TRACK. Colle ton numéro dans le champ ci-dessus ou demande des informations à la boutique qui a envoyé ta commande.
 
 ## Numéro de suivi Xuchuan : à quoi il ressemble
 
@@ -20,7 +20,7 @@ Xuchuan ne publie aucun format de numéro. Le catalogue de Peek associe une seul
 
 Les espaces, tirets et minuscules ne comptent pas lorsque tu colles le numéro dans Peek.
 
-**Où le trouver.** Le site de Xuchuan n’explique pas comment le numéro te parvient. Si une boutique a expédié ta commande avec Xuchuan, regarde dans l’e-mail d’expédition ou sur la page de commande. Si tu ne le trouves pas, consulte [comment trouver ton numéro de suivi](guide:find-tracking-number).
+**Où le trouver.** Si une boutique a expédié ta commande avec Xuchuan, regarde dans l’e-mail d’expédition ou sur la page de commande. Si tu ne le trouves pas, consulte [comment trouver ton numéro de suivi](guide:find-tracking-number).
 
 **Un numéro d’une autre forme.** Si la boutique t’a donné un numéro qui ne commence pas par `XC`, il appartient peut-être à un autre transporteur, comme une poste ou un transporteur de ton pays. [Formats des numéros de suivi](guide:tracking-number-formats) t’aide à l’identifier.
 
@@ -32,20 +32,13 @@ Peek ajoute quelques lignes de son côté en attendant le premier scan : voir «
 
 ## Qui livre les colis Xuchuan
 
-Le site de Xuchuan ne nomme ni les entreprises qui livrent pour lui ni les pays desservis. Il annonce :
+Xuchuan ne nomme ni les entreprises qui livrent pour lui ni les pays desservis. Si l’historique de suivi nomme une poste ou un transporteur dans ton pays avec son propre numéro, c’est cette entreprise qui livre. Utilise son propre suivi pour reprogrammer une livraison ou trouver le point de retrait où attend le colis : ce sont ses règles de tentatives, d’avis et de garde qui s’appliquent, pas celles de Xuchuan.
 
-- fret aérien, maritime et multimodal ;
-- services de chaîne logistique, de l’achat à la distribution ;
-- logistique pour les vendeurs en ligne expédiant à l’étranger : entreposage, traitement des commandes, livraison du dernier kilomètre et retours ;
-- fret projet, cargaisons lourdes, entreposage et distribution.
-
-Il indique gérer le dernier kilomètre pour les vendeurs en ligne, sans dire qui s’en charge dans ton pays. Si l’historique de suivi nomme une poste ou un transporteur dans ton pays avec son propre numéro, c’est cette entreprise qui livre. Utilise son propre suivi pour reprogrammer une livraison ou trouver le point de retrait où attend le colis : ce sont ses règles de tentatives, d’avis et de garde qui s’appliquent, pas celles de Xuchuan.
-
-**Douane.** Le site de Xuchuan ne dit rien sur les droits ou taxes ni sur qui les paie. Dans l’UE, les commandes en ligne provenant de l’extérieur de l’UE supportent un droit de douane de 3 € par type de produit sur les colis d’une valeur jusqu’à 150 € (depuis le 1er juillet 2026), ainsi qu’un forfait de traitement de l’Union de 2 € par type de produit, quelle que soit la valeur (depuis le 1er novembre 2026). Xuchuan n’indique pas si la boutique les a réglés pour ta commande. Si un transporteur te demande de payer avant livraison ou si le colis est retenu, consulte [colis bloqué à la douane](guide:customs). Hors UE, les règles douanières de ton pays s’appliquent.
+**Douane.** Xuchuan ne publie rien sur les droits ou taxes ni sur qui les paie. Dans l’UE, les commandes en ligne provenant de l’extérieur de l’UE supportent un droit de douane de 3 € par type de produit sur les colis d’une valeur jusqu’à 150 € (depuis le 1er juillet 2026), ainsi qu’un forfait de traitement de l’Union de 2 € par type de produit, quelle que soit la valeur (depuis le 1er novembre 2026). Xuchuan n’indique pas si la boutique les a réglés pour ta commande. Si un transporteur te demande de payer avant livraison ou si le colis est retenu, consulte [colis bloqué à la douane](guide:customs). Hors UE, les règles douanières de ton pays s’appliquent.
 
 ## Colis Xuchuan en retard, bloqué ou perdu
 
-**Pas de mise à jour.** Le site de Xuchuan n’annonce aucun délai de livraison et ne promet donc aucune date. Si l’historique nomme un transporteur dans ton pays avec son propre numéro, consulte le suivi de ce transporteur : il peut être en avance sur les services de suivi. Plus dans [pourquoi un suivi cesse de se mettre à jour](guide:tracking-not-updating).
+**Pas de mise à jour.** Xuchuan ne publie aucun délai de livraison et ne promet donc aucune date. Si l’historique nomme un transporteur dans ton pays avec son propre numéro, consulte le suivi de ce transporteur : il peut être en avance sur les services de suivi. Plus dans [pourquoi un suivi cesse de se mettre à jour](guide:tracking-not-updating).
 
 **Perdu, endommagé ou retourné.** Xuchuan ne publie aucune règle sur les réclamations, les retards ou les retours. Si une boutique a envoyé ta commande, demande-lui un remboursement ou un nouvel envoi : c’est elle qui a réservé le transport. Si tu as acheté sur une place de marché, le guide dédié explique comment demander : [AliExpress](guide:aliexpress-orders), [Temu](guide:temu-orders), [Shein](guide:shein-orders). Voir aussi [colis perdu](guide:lost-parcel) et [retourné à l’expéditeur](guide:returned-to-sender).
 
@@ -53,20 +46,13 @@ Il indique gérer le dernier kilomètre pour les vendeurs en ligne, sans dire qu
 
 ## Contact et service client Xuchuan
 
-Sur xcwl.ltd, uniquement en chinois, figurent :
-
-- **Téléphone :** un numéro mobile chinois présenté comme la ligne de service client. Une partie de la page indique un service 24 h/24 et 7 j/7 ; le pied de page indique du lundi au vendredi, de 9 h à 18 h. Aucun fuseau horaire n’est précisé.
-- **Chat :** un identifiant WeChat et un numéro QQ pour le service client. Les encarts invitant à scanner un QR code n’affichent qu’une icône, sans code. QQ est en ligne de 9 h à 21 h.
-- **E-mail :** une adresse sur qq.com.
-- **Adresse :** district de Jimei, Xiamen, Fujian, Chine.
-
-Le menu des langues du site propose l’anglais, mais la page reste en chinois. Xuchuan n’indique aucun bureau ni contact pour les destinataires à l’étranger. Si une boutique a envoyé ton colis, demande d’abord à la boutique ; pour la livraison elle-même, contacte le transporteur qui livre.
+Le site de Xuchuan n’existe plus et Peek ne connaît pas d’autre contact. Si une boutique a envoyé ton colis, demande à la boutique : c’est elle qui a réservé le transport. Pour la livraison elle-même, contacte le transporteur qui livre, nommé dans l’historique.
 
 ## Suivre un colis Xuchuan avec Peek
 
 [Peek](/) ne peut pas reconnaître un colis Xuchuan au seul numéro. La forme `XC` ci-dessus n’est qu’une correspondance faible, donc Peek ne nomme pas Xuchuan automatiquement lors de l’ajout. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant l’ajout, Peek interroge les services de suivi (« Vérification des services de suivi… »). Si aucun ne connaît encore le numéro, la liste affiche « Pas encore trouvé par les services de suivi. Peek continuera de vérifier après l’ajout. »
 
-Pour suivre le colis sous Xuchuan, appuie sur « Changer » : Xuchuan International Logistics figure sous « Correspond à ce numéro », et taper « Xuchuan », « 旭川 » ou « xcwl » le trouve aussi. Si tu laisses le choix à Peek et que les services nomment Xuchuan avec des scans montrant que le colis avance, Peek nomme Xuchuan pour toi.
+Pour suivre le colis sous Xuchuan, appuie sur « Changer » : Xuchuan International Logistics figure sous « Correspond à ce numéro », et taper « Xuchuan » ou « 旭川 » le trouve aussi. Si tu laisses le choix à Peek et que les services nomment Xuchuan avec des scans montrant que le colis avance, Peek nomme Xuchuan pour toi.
 
 Xuchuan n’a pas de suivi propre que Peek puisse lire. Peek interroge donc tour à tour ParcelsApp, Ship24 et 17TRACK et garde le premier qui connaît le colis. Il affiche le statut et l’historique détenus par ce service, dans ses mots. Cet historique peut avoir du retard sur celui du transporteur final, et rester vide pour certains colis. Le lien de suivi ouvre la page de ce service pour le numéro. Peek ne transmet ni ton adresse IP ni ton pays à ces services.
 
@@ -78,11 +64,11 @@ Tant qu’un service connaît le colis, Peek vérifie toutes les heures, toutes 
 
 ### Qu’est-ce que Xuchuan International Logistics ?
 
-Un commissionnaire de transport basé à Xiamen, dans le Fujian, appelé 旭川国际物流 en chinois, avec le site xcwl.ltd. Son site en chinois propose du fret aérien, maritime et multimodal, de l’entreposage et de la logistique pour les vendeurs en ligne expédiant à l’étranger. Dans la liste des transporteurs de Peek, il se trouve aussi sous Xuchuan Logistics et xcwl.ltd Logistics.
+Un commissionnaire de transport basé à Xiamen, dans le Fujian, appelé 旭川国际物流 en chinois. Dans la liste des transporteurs de Peek, il se trouve aussi sous Xuchuan Logistics.
 
 ### Xuchuan a-t-il une page de suivi ?
 
-Pas de suivi propre. Le champ de suivi sur xcwl.ltd exécute le widget de 17TRACK et affiche le résultat de 17TRACK. Tu peux coller le numéro dans Peek à la place : il interroge ParcelsApp, Ship24 et 17TRACK.
+Non. Il n’a pas de suivi propre et son site n’existe plus. Colle plutôt le numéro dans Peek : il interroge ParcelsApp, Ship24 et 17TRACK.
 
 ### À quoi ressemble un numéro de suivi Xuchuan ?
 
@@ -90,15 +76,14 @@ La forme que Peek associe à Xuchuan est `XC`, dix chiffres et `CN`, comme le nu
 
 ### Qui livre les colis Xuchuan ?
 
-Xuchuan ne le précise pas. Son site mentionne la livraison du dernier kilomètre pour les vendeurs en ligne mais ne nomme aucun transporteur ni aucun pays. Si l’historique indique une poste ou un transporteur de ton pays avec son propre numéro, c’est cette entreprise qui livre.
+Xuchuan ne le précise pas. Si l’historique indique une poste ou un transporteur de ton pays avec son propre numéro, c’est cette entreprise qui livre.
 
 ### Comment contacter Xuchuan ?
 
-Via xcwl.ltd, en chinois : un numéro mobile de service client, une adresse e-mail sur qq.com et le chat sur WeChat et QQ. Si une boutique a envoyé ton colis, demande d’abord à la boutique.
+Son site n’existe plus et Peek ne connaît pas d’autre contact. Si une boutique a envoyé ton colis, demande à la boutique. Pour la livraison elle-même, contacte le transporteur qui livre.
 
 :::sources
-- [Xuchuan International Logistics: xcwl.ltd Logistics, 连接世界，精准送达 (home page)](https://xcwl.ltd/) – nom chinois 旭川国际物流, Xiamen, services (fret, chaîne logistique, logistique e-commerce transfrontalière avec dernier kilomètre et retours, fret projet, entreposage), champ de suivi utilisant le widget 17TRACK, téléphone, chat, e-mail, horaires, adresse de district, uniquement en chinois
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de douane de 3 € par type de produit jusqu’à 150 € depuis le 1er juillet 2026, forfait de traitement UE de 2 € depuis le 1er novembre 2026
 - [European Commission: Guidance on the €3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – forfait de 2 € par type de produit comme les 3 €, quelle que soit la valeur
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format XC (correspondance faible, unique dans le catalogue), absence de suivi et de statuts Xuchuan, noms Xuchuan Logistics, 旭川国际物流 et xcwl.ltd Logistics, services de suivi interrogés, format China Post
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format XC (correspondance faible, unique dans le catalogue), absence de suivi et de statuts Xuchuan, noms Xuchuan Logistics et 旭川国际物流, commissionnaire de Xiamen sans site, services de suivi interrogés, format China Post
 :::

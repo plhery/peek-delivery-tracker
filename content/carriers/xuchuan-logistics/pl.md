@@ -3,10 +3,10 @@ title: Śledzenie Xuchuan Logistics: numery XC, dostawa i pomoc
 description: Śledź paczkę Xuchuan International Logistics (旭川国际物流) z Chin: format numeru XC, skąd pochodzą dane śledzenia, cło i kontakt.
 slug: sledzenie-xuchuan-logistics
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
-Xuchuan International Logistics (旭川国际物流) to spedytor z Xiamenu w chińskiej prowincji Fujian. Jego strona xcwl.ltd oferuje logistykę dla sklepów internetowych wysyłających za granicę oraz fracht lotniczy i morski. Xuchuan nie ma własnego systemu śledzenia: pole na stronie wyświetla wyniki serwisu 17TRACK. Wklej numer w pole powyżej albo zapytaj sklep, który nadał zamówienie.
+Xuchuan International Logistics (旭川国际物流) to spedytor z Xiamenu w chińskiej prowincji Fujian. Jego strona internetowa już nie istnieje, a własnego systemu śledzenia nie ma: to, co widać o paczce, pochodzi z usług śledzenia takich jak 17TRACK. Wklej numer w pole powyżej albo zapytaj sklep, który nadał zamówienie.
 
 ## Numer śledzenia Xuchuan: jak wygląda
 
@@ -20,7 +20,7 @@ Xuchuan nie publikuje żadnego formatu numeru. Katalog Peek wiąże z Xuchuan je
 
 Spacje, myślniki i małe litery nie mają znaczenia po wklejeniu numeru w Peek.
 
-**Gdzie go znaleźć.** Strona Xuchuan nie wyjaśnia, jak numer trafia do odbiorcy. Jeśli zamówienie wysłał sklep przez Xuchuan, sprawdź e-mail wysyłkowy albo stronę zamówienia. Jeśli go nie widzisz, zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
+**Gdzie go znaleźć.** Jeśli zamówienie wysłał sklep przez Xuchuan, sprawdź e-mail wysyłkowy albo stronę zamówienia. Jeśli go nie widzisz, zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
 
 **Numer o innym kształcie.** Jeśli sklep podał numer nie zaczynający się od `XC`, może należeć do innego przewoźnika, np. poczty lub kuriera w twoim kraju. Pomogą w tym [formaty numerów śledzenia](guide:tracking-number-formats).
 
@@ -32,20 +32,13 @@ Peek dodaje kilka własnych komunikatów podczas czekania na pierwszy skan: zoba
 
 ## Kto doręcza paczki Xuchuan
 
-Strona Xuchuan nie wymienia firm doręczających ani obsługiwanych krajów. Podaje natomiast:
+Xuchuan nie wymienia firm, które dla niego doręczają, ani obsługiwanych krajów. Jeśli historia śledzenia wymienia pocztę lub kuriera w twoim kraju z jego własnym numerem, to ta firma doręcza przesyłkę. Użyj jej własnego śledzenia, aby przełożyć doręczenie lub znaleźć punkt odbioru — obowiązują jej zasady prób, awiz i przechowywania, nie zasady Xuchuan.
 
-- fracht lotniczy, morski i multimodalny;
-- usługi łańcucha dostaw — od zakupu po dystrybucję;
-- logistykę dla sprzedawców internetowych wysyłających za granicę: magazynowanie, obsługę zamówień, doręczenie ostatniej mili i zwroty;
-- transport ładunków projektowych i ciężkich oraz magazynowanie i dystrybucję.
-
-Wspomina o ostatniej mili dla e-commerce, ale nie podaje, kto doręcza w twoim kraju. Jeśli historia śledzenia wymienia pocztę lub kuriera w twoim kraju z jego własnym numerem, to ta firma doręcza przesyłkę. Użyj jej własnego śledzenia, aby przełożyć doręczenie lub znaleźć punkt odbioru — obowiązują jej zasady prób, awiz i przechowywania, nie zasady Xuchuan.
-
-**Cło.** Strona Xuchuan nic nie mówi o cłach, podatkach ani o tym, kto je opłaca. W UE zamówienia internetowe spoza UE podlegają cłu 3 € za rodzaj towaru dla paczek o wartości do 150 € (od 1 lipca 2026 r.) oraz unijnej opłacie manipulacyjnej 2 € za rodzaj towaru niezależnie od wartości (od 1 listopada 2026 r.). Xuchuan nie informuje, czy sklep opłacił je przy zamówieniu. Jeśli przewoźnik prosi o dopłatę przed doręczeniem lub paczka utknie, zobacz [paczki zatrzymane na cle](guide:customs). Poza UE obowiązują lokalne przepisy celne.
+**Cło.** Xuchuan nie publikuje nic o cłach, podatkach ani o tym, kto je opłaca. W UE zamówienia internetowe spoza UE podlegają cłu 3 € za rodzaj towaru dla paczek o wartości do 150 € (od 1 lipca 2026 r.) oraz unijnej opłacie manipulacyjnej 2 € za rodzaj towaru niezależnie od wartości (od 1 listopada 2026 r.). Xuchuan nie informuje, czy sklep opłacił je przy zamówieniu. Jeśli przewoźnik prosi o dopłatę przed doręczeniem lub paczka utknie, zobacz [paczki zatrzymane na cle](guide:customs). Poza UE obowiązują lokalne przepisy celne.
 
 ## Paczka Xuchuan opóźniona, zatrzymana lub zaginiona
 
-**Brak aktualizacji.** Strona Xuchuan nie podaje czasów dostawy, więc nie obiecuje żadnej daty. Jeśli w historii pojawia się lokalny przewoźnik z własnym numerem, sprawdź jego śledzenie: często wyprzedza ono agregatory. Więcej w [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
+**Brak aktualizacji.** Xuchuan nie publikuje czasów dostawy, więc nie obiecuje żadnej daty. Jeśli w historii pojawia się lokalny przewoźnik z własnym numerem, sprawdź jego śledzenie: często wyprzedza ono agregatory. Więcej w [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
 
 **Zaginiona, uszkodzona lub zwrócona.** Xuchuan nie publikuje zasad reklamacji, opóźnień ani zwrotów. Jeśli paczkę wysłał sklep, poproś sklep o zwrot pieniędzy lub ponowną wysyłkę — to sklep zlecił transport. Przy zakupie na platformie zajrzyj do poradnika: [AliExpress](guide:aliexpress-orders), [Temu](guide:temu-orders), [Shein](guide:shein-orders). Zobacz też [zaginione paczki](guide:lost-parcel) i [zwrócona nadawcy](guide:returned-to-sender).
 
@@ -53,20 +46,13 @@ Wspomina o ostatniej mili dla e-commerce, ale nie podaje, kto doręcza w twoim k
 
 ## Kontakt i obsługa klienta Xuchuan
 
-Na stronie xcwl.ltd (wyłącznie po chińsku) widnieją:
-
-- **Telefon:** chiński numer komórkowy jako infolinia obsługi klienta. Jedna sekcja podaje działanie 24/7, a stopka od poniedziałku do piątku 9:00–18:00. Strefy czasowej nie podano.
-- **Czat:** identyfikator WeChat oraz numer QQ dla obsługi klienta. Pola zachęcające do zeskanowania kodu QR wyświetlają samą ikonę, bez kodu. QQ jest czynne w godz. 9:00–21:00.
-- **E-mail:** adres w domenie qq.com.
-- **Adres:** dzielnica Jimei, Xiamen, Fujian, Chiny.
-
-Menu języka wymienia angielski, lecz strona pozostaje po chińsku. Xuchuan nie podaje biura ani kontaktu dla odbiorców za granicą. Jeśli paczkę wysłał sklep, najpierw zapytaj sklep; w sprawie samego doręczenia — przewoźnika doręczającego.
+Strona internetowa Xuchuan już nie istnieje, a Peek nie zna innego kontaktu. Jeśli paczkę wysłał sklep, zapytaj sklep — to on zlecił transport. W sprawie samego doręczenia zapytaj przewoźnika doręczającego, wskazanego w historii.
 
 ## Śledzenie paczki Xuchuan w Peek
 
 [Peek](/) nie rozpoznaje paczki Xuchuan po samym numerze. Powyższy wzór `XC` to tylko słabe dopasowanie, więc Peek nie przypisuje Xuchuan przy dodawaniu. Wklej go mimo to: Peek śledzi ponad 5500 przewoźników. Podczas dodawania Peek pyta usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli żadna nie zna jeszcze numeru, pojawi się komunikat „Jeszcze nie znaleziono w usługach śledzenia. Peek będzie sprawdzać dalej po dodaniu.”
 
-Aby śledzić paczkę pod Xuchuan, kliknij „Zmień”: Xuchuan International Logistics widnieje pod „Pasują do numeru”, a wpisanie „Xuchuan”, „旭川” lub „xcwl” również go znajduje. Jeśli zostawisz wybór Peek, a usługi wskażą Xuchuan ze skanami pokazującymi ruch, Peek sam przypisze Xuchuan.
+Aby śledzić paczkę pod Xuchuan, kliknij „Zmień”: Xuchuan International Logistics widnieje pod „Pasują do numeru”, a wpisanie „Xuchuan” lub „旭川” również go znajduje. Jeśli zostawisz wybór Peek, a usługi wskażą Xuchuan ze skanami pokazującymi ruch, Peek sam przypisze Xuchuan.
 
 Xuchuan nie ma własnego śledzenia do odczytu przez Peek. Dlatego Peek pyta kolejno ParcelsApp, Ship24 i 17TRACK i zostaje przy pierwszym, który ma przesyłkę, pokazując status i historię tej usługi w jej brzmieniu. Historia może mieć opóźnienie wobec przewoźnika końcowego albo pozostać pusta. Link śledzenia otwiera stronę tej usługi. Peek nie przekazuje tym usługom twojego adresu IP ani kraju.
 
@@ -78,11 +64,11 @@ Gdy usługa ma paczkę, Peek sprawdza co godzinę, co 3 godziny po dniu bez nowe
 
 ### Czym jest Xuchuan International Logistics?
 
-Spedytorem z Xiamenu (Fujian), po chińsku 旭川国际物流, działającym pod adresem xcwl.ltd. Chińskojęzyczna strona oferuje fracht lotniczy, morski i multimodalny, magazynowanie oraz logistykę dla e-sklepów wysyłających za granicę. Na liście Peek widnieje też jako Xuchuan Logistics i xcwl.ltd Logistics.
+Spedytorem z Xiamenu (Fujian), po chińsku 旭川国际物流. Na liście Peek widnieje też jako Xuchuan Logistics.
 
 ### Czy Xuchuan ma stronę śledzenia?
 
-Nie własną. Pole śledzenia na xcwl.ltd uruchamia widżet 17TRACK i pokazuje wyniki 17TRACK. Możesz zamiast tego wkleić numer do Peek — sprawdzi ParcelsApp, Ship24 i 17TRACK.
+Nie. Nie ma własnego systemu śledzenia, a jego strona internetowa już nie istnieje. Wklej numer do Peek — sprawdzi ParcelsApp, Ship24 i 17TRACK.
 
 ### Jak wygląda numer śledzenia Xuchuan?
 
@@ -90,15 +76,14 @@ Wzór powiązany przez Peek z Xuchuan to `XC`, dziesięć cyfr i `CN`, jak zmyś
 
 ### Kto doręcza paczki Xuchuan?
 
-Xuchuan tego nie podaje. Strona wspomina o doręczeniu ostatniej mili dla sprzedawców internetowych, lecz nie wymienia przewoźników ani krajów. Jeśli historia wymienia pocztę lub kuriera w twoim kraju z jego numerem, doręcza ta firma.
+Xuchuan tego nie podaje. Jeśli historia wymienia pocztę lub kuriera w twoim kraju z jego numerem, doręcza ta firma.
 
 ### Jak skontaktować się z Xuchuan?
 
-Przez xcwl.ltd po chińsku: komórkowy numer obsługi klienta, e-mail w domenie qq.com oraz czat WeChat i QQ. Jeśli paczkę wysłał sklep, zapytaj najpierw sklep.
+Jego strona internetowa już nie istnieje, a Peek nie zna innego kontaktu. Jeśli paczkę wysłał sklep, zapytaj sklep. W sprawie samego doręczenia zapytaj przewoźnika doręczającego.
 
 :::sources
-- [Xuchuan International Logistics: xcwl.ltd Logistics, 连接世界，精准送达 (home page)](https://xcwl.ltd/) – chińska nazwa 旭川国际物流, Xiamen, usługi (fracht, łańcuch dostaw, logistyka e-commerce transgraniczna z ostatnią milą i zwrotami, ładunki projektowe, magazynowanie), pole śledzenia z widżetem 17TRACK, telefon, czat, e-mail, godziny, adres dzielnicy, wyłącznie po chińsku
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za rodzaj produktu do 150 € od 1 lipca 2026 r., unijna opłata manipulacyjna 2 € od 1 listopada 2026 r.
 - [European Commission: Guidance on the €3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – opłata 2 € za rodzaj produktu tak jak 3 €, niezależnie od wartości
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format XC (słabe dopasowanie, jedyny w katalogu), brak trackera i statusów Xuchuan, nazwy Xuchuan Logistics, 旭川国际物流 i xcwl.ltd Logistics, odpytywane usługi śledzenia, format China Post
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format XC (słabe dopasowanie, jedyny w katalogu), brak trackera i statusów Xuchuan, nazwy Xuchuan Logistics i 旭川国际物流, spedytor z Xiamenu bez strony internetowej, odpytywane usługi śledzenia, format China Post
 :::

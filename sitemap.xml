@@ -5435,7 +5435,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/es/carriers</loc>
@@ -5467,7 +5467,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/pt-br/carriers</loc>
@@ -5483,7 +5483,7 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="uk" href="https://peektracker.com/uk/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-12-21</lastmod>
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/pl/carriers</loc>
@@ -106604,6 +106604,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
@@ -106614,6 +106615,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
@@ -106624,16 +106626,29 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <lastmod>2026-12-05</lastmod>
 </url>
 <url>
+<loc>https://peektracker.com/pt-br/carriers/rastreamento-jetspeed</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
 <loc>https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
@@ -106644,6 +106659,7 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-jetspeed" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-jetspeed" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreamento-jetspeed" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="nl" href="https://peektracker.com/nl/carriers/jetspeed-pakket-volgen" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
@@ -106652,13 +106668,23 @@
 <url>
 <loc>https://peektracker.com/carriers/takesend-tracking</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/takesend-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-take-send" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/takesend-tracking" />
-<lastmod>2026-12-15</lastmod>
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/fr/carriers/suivi-take-send</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/takesend-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-take-send" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/takesend-tracking" />
+<lastmod>2026-12-22</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/takesend-tracking" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-take-send" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/takesend-tracking" />
 <lastmod>2026-11-28</lastmod>
@@ -107362,7 +107388,11 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
 <xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
 <lastmod>2026-12-22</lastmod>
 </url>
@@ -107371,7 +107401,11 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
 <xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
 <lastmod>2026-12-22</lastmod>
 </url>
@@ -107380,7 +107414,24 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
 <xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/it/carriers/tracking-yusuda</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
 <lastmod>2026-12-22</lastmod>
 </url>
@@ -107389,7 +107440,50 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
 <xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
 <xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
 <xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/pt/carriers/seguimento-yusuda</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/pl/carriers/yusuda-sledzenie</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
+<lastmod>2026-12-22</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/ru/carriers/otslezhivanie-yusuda</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/yusuda-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/yusuda-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="fr" href="https://peektracker.com/fr/carriers/suivi-yusuda" />
+<xhtml:link rel="alternate" hreflang="it" href="https://peektracker.com/it/carriers/tracking-yusuda" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/seguimiento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pt" href="https://peektracker.com/pt/carriers/seguimento-yusuda" />
+<xhtml:link rel="alternate" hreflang="pl" href="https://peektracker.com/pl/carriers/yusuda-sledzenie" />
+<xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers/otslezhivanie-yusuda" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/yusuda-tracking" />
 <lastmod>2026-12-22</lastmod>
 </url>

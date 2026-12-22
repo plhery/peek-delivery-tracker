@@ -6714,6 +6714,43 @@ extension SessionIsolationTests {
         XCTAssertEqual(asked, [[kept.uuidString, gone.uuidString], [kept.uuidString]])
     }
 
+    /// Undo of a merge on the page opened under the merged parcel: the page finds a parcel at every moment, the kept one
+    /// until the other is back. Where the list can't be read after, the kept parcel is one again at once.
+    @MainActor func testUndoingAMergeNeverLeavesTheOpenPageWithoutAParcel() async throws {
+        for offline in [false, true] {
+            let transport = transport()
+            defer { transport.invalidateAndCancel() }
+            let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+            defer { session.forceSignOut() }
+            try await authorize(session)
+            let store = store(session, transport)
+            let kept = parcel(), other = parcel()
+            var merged = kept
+            merged.carrierData = CarrierData(mergedPackageID: other.id, mergedTrackingNumber: other.trackingNumber, mergedAt: "2026-12-02T12:00:00Z")
+            respond(try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [merged])))
+            await store.load()
+            var found: [Bool] = []
+            let watching = store.$parcels.sink { parcels in
+                found.append(parcels.contains { $0.id == other.id || $0.carrierData?.mergedPackageID == other.id })
+            }
+            defer { watching.cancel() }
+            let undone = try JSONEncoder.deliveryTracker.encode(kept)
+            let list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [kept, other]))
+            SessionTestURLProtocol.handler = { request, complete in
+                if request.httpMethod == "POST" { complete(.success((200, undone))) }
+                else if offline { complete(.success((500, Data(#"{"error":"unavailable"}"#.utf8)))) }
+                else { complete(.success((200, list))) }
+            }
+            try await store.answerSameParcel(merged, .undo)
+            if offline {
+                XCTAssertNil(store.parcels.first?.carrierData?.mergedPackageID)
+            } else {
+                XCTAssertEqual(Set(store.parcels.map(\.id)), [kept.id, other.id])
+                XCTAssertFalse(found.contains(false), "The page was left without its parcel")
+            }
+        }
+    }
+
     @MainActor func testFailedAccountDeletionKeepsWatchingTheNextChecks() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

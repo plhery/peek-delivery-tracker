@@ -1731,6 +1731,12 @@ final class ParcelStore: ObservableObject {
         let generation = session.generation
         let updated = try await api.answerSameParcel(id: parcel.id, answer: answer)
         try session.checkGeneration(generation)
+        // A page open under the merged parcel's id shows the kept one until Undo brings it back: the list is read first,
+        // so that page never goes without a parcel. Read without it, the kept parcel is changed in place as below.
+        if answer == .undo, let returning = parcel.carrierData?.mergedPackageID {
+            await load()
+            if parcels.contains(where: { $0.id == returning }) { return }
+        }
         parcels.removeAll { $0.id != updated.id && ($0.id == parcel.id || $0.id == updated.carrierData?.mergedPackageID) }
         upsert(updated)
         if answer == .merge || answer == .undo { await load() }

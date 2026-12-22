@@ -16,6 +16,7 @@ import { captureOperationalError, errorType, logOperationalEvent } from '../obse
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
+import { isTrackingSyncDue } from '../trackingSync';
 import { carrierNames, carriersNamed, carriersOfAddress, helpDeskAddress, helpDeskShop, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
@@ -107,29 +108,37 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
 }
 
 /**
- * A carrier's email, or its notice a marketplace's relay passes on (`relaysCarrier`), saying the parcels it names were
- * delivered: each the account follows is checked at once, as a refresh is, so its page shows the delivery without
- * waiting for the schedule. The carrier's own interval between checks still holds. Returns how many it queued. A failure
- * leaves the parcels to the schedule, and is reported.
+ * An email about parcels the account follows tells of news before the schedule may: each it names is checked at once,
+ * as a refresh is. A carrier's word that they were delivered (`carrierSaysDelivered`) always checks them; any other
+ * email only one on its way whose carrier's interval between checks has passed (isTrackingSyncDue). Returns how many it
+ * queued. A failure leaves the parcels to the schedule, and is reported.
  */
-async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<number> {
+async function checkFollowed(
+  service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[], carrierSaysDelivered: boolean,
+): Promise<number> {
   const parcels = new Set(additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : [])));
-  if (!parcels.size) return 0;
+  let queued = 0;
   try {
-    for (const packageId of parcels) await service.enqueueSyncJob({ userId, packageId, reason: 'refresh' });
-    wakeSyncWorker();
-    return parcels.size;
+    for (const packageId of parcels) {
+      if (!carrierSaysDelivered) {
+        const parcel = await service.getPackage(packageId);
+        if (!parcel || parcel.current_stage === 'delivered' || parcel.current_stage === 'returned' || !isTrackingSyncDue(parcel, new Date())) continue;
+      }
+      await service.enqueueSyncJob({ userId, packageId, reason: 'refresh' });
+      queued += 1;
+    }
   } catch (error) {
     logOperationalEvent('inbound_email_check_failed', { error_type: errorType(error) }, 'error');
-    captureOperationalError(error, { component: 'inbound-email', operation: 'check_delivered' });
-    return 0;
+    captureOperationalError(error, { component: 'inbound-email', operation: 'check_followed' });
   }
+  if (queued) wakeSyncWorker();
+  return queued;
 }
 
 /**
  * Whether a marketplace's relay passes on a carrier's notice (`fromMemberRelay`): every number the email gives is surely
  * one carrier's. Its parcels keep the seller's name and the email reads as the shop's, but its word of a delivery is the
- * carrier's, and checks them at once (`checkDelivered`).
+ * carrier's, and always checks them (`checkFollowed`).
  */
 function relaysCarrier(mail: InboundMail, reading: MailReading): boolean {
   if (!fromMemberRelay(mail.origin)) return false;
@@ -344,7 +353,7 @@ export async function addFromMail(
   additions: ParcelAddition[];
   named: number;
   noted: boolean;
-  /** The followed parcels a carrier's delivered notice queued a check of (`checkDelivered`). */
+  /** The followed parcels it queued a check of (`checkFollowed`). */
   checked: number;
   result: InboundMailResult | 'unavailable';
   shortCode: ShortCodeVerdict | null;
@@ -379,7 +388,7 @@ export async function addFromMail(
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions, (field) => used.add(field === 'order' ? 'order' : 'expected_day'));
   await announce(service, userId, additions);
-  const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
+  const checked = linksOnly ? 0 : await checkFollowed(service, userId, additions, delivered && (carriers.length > 0 || relaysCarrier(mail, reading)));
   return {
     additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }), shortCode, parcelDelivery: [...used],
   };

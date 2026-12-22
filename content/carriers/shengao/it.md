@@ -3,7 +3,7 @@ title: Tracciamento SHENGAO: numeri SA…GJ, stati e consegna
 description: Traccia un pacco SHENGAO (盛傲) da Shenzhen: com'è fatto il numero SA…GJ, cosa vogliono dire gli stati, chi consegna in Italia, dogana e uso di Peek.
 slug: tracciamento-shengao
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-22
 ---
 
 SHENGAO (深圳市盛傲国际物流有限公司, Shenzhen Shengao International Logistics) è uno spedizioniere di Shenzhen, in Cina, che porta all'estero le merci per conto dei suoi clienti: esportazione via aerea e via mare, sdoganamento, transito e magazzino, più linee dedicate ai piccoli pacchi dei venditori online. Il suo numero di tracciamento ha 14 caratteri, `SA`, dieci cifre e `GJ`: incollalo nel riquadro qui sopra, oppure cercalo nella casella 快递查询 (ricerca spedizioni) del sito di SHENGAO, shengaoguojiwuliu.com. Peek legge direttamente il tracker di SHENGAO, mostra in inglese le righe cinesi che conosce e converte gli orari di Pechino nel tuo fuso orario.
@@ -48,7 +48,7 @@ Il tracker di SHENGAO mescola righe in cinese, in inglese e bilingui. Le princip
 | `Out for Delivery` | Sul furgone per la consegna. | «In consegna» |
 | `Delivered` | Consegnato. | «Consegnato» |
 
-**Orari.** SHENGAO registra ogni riga in ora di Pechino, anche quelle copiate dal corriere finale: sul suo sito l'ora di una scansione fatta in Italia è avanti di 7 ore in inverno (6 in estate). Peek te le mostra nel tuo fuso orario.
+**Orari.** SHENGAO registra quasi tutte le righe in ora di Pechino, anche quelle di iMile in Italia: sul suo sito l'ora di una scansione fatta in Italia è avanti di 7 ore in inverno (6 in estate). Peek te le mostra nel tuo fuso orario.
 
 ## Chi consegna i pacchi SHENGAO in Italia
 
@@ -84,7 +84,7 @@ Per la consegna in Italia, i contatti di iMile come li riporta la sua Carta dei 
 
 ## Tracciare un pacco SHENGAO con Peek
 
-Peek segue oltre 5.500 corrieri, SHENGAO compreso: un numero `SA…GJ` o un link del tracker di SHENGAO viene riconosciuto subito. Peek legge lo stato, ogni riga con il suo luogo e il Paese di destinazione, e lascia fuori colli, peso, riferimento del cliente, nomi, indirizzo, codici postali, firma, prova di consegna e dati di pagamento. Non c'è una data di consegna prevista, perché SHENGAO non la fornisce.
+Peek segue oltre 5.500 corrieri, SHENGAO compreso: un numero `SA…GJ` o un link del tracker di SHENGAO viene riconosciuto subito. Peek legge lo stato, ogni riga con il suo luogo e il Paese di destinazione. Non c'è una data di consegna prevista, perché SHENGAO non la fornisce.
 
 Mentre tieni aperto il pacco, o quando è «In consegna» e hai le notifiche attive, Peek controlla SHENGAO fino a ogni 10 minuti (fino a ogni 2 minuti nel giorno in cui è in consegna, dalle 6:00 sull'orologio del corriere); altrimenti ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Se risponde solo un servizio di tracciamento: ogni ora, ogni 3 ore dopo un giorno senza novità, fino a ogni 15 minuti quando è in consegna. Con le notifiche del pacco disattivate e nessuno che abbia aperto Peek o il link del pacco nell'ultima ora, ogni 6 ore, anche in consegna.
 
@@ -118,5 +118,5 @@ SHENGAO non indica un servizio clienti per i destinatari: il sito, in cinese, mo
 - [iMile: Carta dei servizi](https://www.imile.com/IT-it/service-charter) – fino a due tentativi, nessuno sportello, nessun pagamento alla consegna, imballo danneggiato, reclami e risposta entro 45 giorni, contatti e orari del Servizio Clienti
 - [Agenzia delle Dogane e dei Monopoli: Avviso Union Handling Fee (PDF)](https://www.adm.gov.it/portale/documents/20182/6262318/Avviso+e-commerce+-+le+novit%C3%A0+dal+1+novembre++2026+-+UNION+HANDLING+FEE+%28UHF%29.pdf/cfe7b95c-e4c6-3a05-3531-3c6b26d27a7e?version=1.1&t=1793003680444) – tassa di gestione dell'Unione di 2 € per articolo dal 1° novembre 2026, qualunque sia il valore, soggetta a IVA; dazio di 3 € in vigore dal 1° luglio 2026
 - [Your Europe: Spedizione e consegna](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_it.htm) – dazio di 3 € per articolo sugli ordini fino a 150 €, oltre a IVA e spese di consegna, riscosso dal venditore o dal vettore; cos'è un articolo
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato `SA…GJ` e link, tracker Hualei di SHENGAO, diciture e stati, traduzione inglese delle righe cinesi, ora di Pechino, righe di iMile per l'Italia, dati mostrati e scartati
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato `SA…GJ` e link, tracker Hualei di SHENGAO, diciture e stati, traduzione inglese delle righe cinesi, ora di Pechino, righe di iMile per l'Italia
 :::

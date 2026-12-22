@@ -3,10 +3,10 @@ title: 盛傲物流（SHENGAO）单号查询：SA…GJ 格式与状态说明
 description: 查询盛傲物流（SHENGAO / 深圳市盛傲国际物流）SA…GJ 跨境包裹：14 位单号格式、中英物流状态、清关派送与客服联系说明。
 slug: shengao-wuliu-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
-把 14 位 `SA` 开头、`GJ` 结尾的运单号或 `shengaoguojiwuliu.com/trackIndex.htm` 链接粘贴到上方查询框，即可跟踪 **盛傲物流（SHENGAO / 深圳市盛傲国际物流有限公司）** 发自深圳的跨境包裹。盛傲物流是一家跨境电商物流平台供应商，主营国际货运出口、航空与水路运输、口岸清关转关、仓储装卸以及美国专线小包与国际 E 特快（ETK）等渠道。Peek 直连盛傲物流查件系统（`http://www.shengaoguojiwuliu.com:8082/`），自动整理中英文轨迹并将平台北京时间换算为你的设备本地时间。
+把 14 位 `SA` 开头、`GJ` 结尾的运单号或 `shengaoguojiwuliu.com/trackIndex.htm` 链接粘贴到上方查询框，即可跟踪 **盛傲物流（SHENGAO / 深圳市盛傲国际物流有限公司）** 发自深圳的跨境包裹。盛傲物流是一家跨境电商物流平台供应商，主营国际货运出口、航空与水路运输、口岸清关转关、仓储装卸以及美国专线小包与国际 E 特快（ETK）等渠道。Peek 直连盛傲物流查件系统（`http://www.shengaoguojiwuliu.com:8082/`），自动整理中英文轨迹，并以你所在时区显示时间。
 
 ## 盛傲物流（SHENGAO）单号格式与查找方式
 
@@ -34,14 +34,17 @@ updated: 2026-11-29
 
 | 盛傲物流显示 | 实际含义 | Peek 显示 |
 | --- | --- | --- |
+| `货物电子信息已经收到` | 盛傲已收到订单信息，但尚未收到包裹。 | “已生成面单” |
 | `到达收货点` | 包裹已在盛傲国内收货点完成首次入仓扫描。 | “已揽收” |
 | `Parcel received at Shenzhen Sorting Centre.`、`Parcel processed at Shenzhen Sorting Centre.`、`Parcel departure in Shenzhen Sorting Centre.`、`货物离开操作中心` | 在深圳分拣中心完成收货、处理并离开发货操作中心。 | “运输中” |
 | `Customs declaration completed`、`Parcel departure in Transit Facility, Parcel Departure`、`Parcel is leaving Airport, Parcel Leaving Port`、`Parcel is leaving Transit Airport, Parcel Leaving Port`、`Parcel arrives at Airport, Parcel Arrival`、`Parcel arrives at Transit Airport, Parcel Arrival` | 完成出口申报并经起运机场、中转机场飞抵目的国机场。 | “运输中” |
-| `Custom clearance completed`、`Shipment Received in Depot`、`Shipment Data Processed` | 目的国进口清关完成并由当地派送网点接收处理。 | “运输中” |
+| `Expected flight date is …`、`Estimated departure is …` | 仅为预计航班日期，包裹尚未移动。 | 保持原有阶段 |
+| `Arrived at customs clearance warehouse`、`货物在目的地港清关中` | 正在目的国办理进口清关。 | “清关中” |
+| `Customs clearance completed`、`Custom clearance completed`、`Delivery to final service provider`、`Shipment Received in Depot`、`Shipment Data Processed` | 目的国进口清关完成，已交当地派送商并在其网点处理。 | “运输中” |
 | `Out for Delivery` | 当地快递员已安排派送。 | “派送中” |
 | `Delivered` | 已送达收件地址。 | “已签收” |
 
-**时间显示。** 盛傲物流华磊系统将全部扫描（包括回传的目的国尾程节点）统一记录在平台北京时间（`Asia/Shanghai`）上，Peek 读取后按你的本地时区展示。
+**时间显示。** 盛傲物流网站上的多数扫描按北京时间记录，包括部分目的国扫描，因此网站上的时间可能比当地时间快几个小时。Peek 会以你所在时区显示。
 
 ## 渠道业务、尾程派送与清关说明
 
@@ -63,7 +66,7 @@ updated: 2026-11-29
 
 ## 用 Peek 跟踪盛傲物流包裹
 
-Peek 直连盛傲物流华磊查件系统（`shengaoguojiwuliu.com:8082`），展示当前阶段、带地点的扫描历史、目的国及标准运单号。Peek 会丢弃件数、重量、客户参考号、寄收件人信息、邮编、签收人、签收凭证与付款信息，且因系统不提供预计送达日期或单独的尾程合作单号而不显示这两项。
+Peek 直连盛傲物流华磊查件系统（`shengaoguojiwuliu.com:8082`），展示当前阶段、带地点的扫描历史和目的国。盛傲物流不提供预计送达日期，因此 Peek 也不显示。
 
 当盛傲物流尚未录入扫描记录时，Peek 显示“等待 SHENGAO 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次（当天进入派送中且在承运商时钟 06:00 之后最快每 2 分钟一次，前提是盛傲物流自己的追踪系统正常响应），其余时间每小时一次。连续两天无新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时检查一次；停在“已生成面单”七天无新动态后每 6 小时一次。仅通过物流查询服务时，每小时检查一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”；超过三周无新动态则提示“已超过三周没有新动态。如果还没收到，请联系卖家。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 SHENGAO。”
 
@@ -81,7 +84,7 @@ Peek 直连盛傲物流华磊查件系统（`shengaoguojiwuliu.com:8082`），�
 
 ### 盛傲物流轨迹会给出尾程快递单号吗？
 
-不会。盛傲物流会在自身轨迹中回传 `Shipment Received in Depot`、`Out for Delivery` 与 `Delivered` 等目的国节点，但接口不提供单独的尾程单号；如需当地快递参考号请联系卖家。
+通常不会。盛傲物流会在自身轨迹中显示 `Shipment Received in Depot`、`Out for Delivery` 与 `Delivered` 等目的国节点，但一般不附当地快递单号；如有需要请联系卖家。
 
 ### 为什么 `Parcel is leaving Airport` 后几天没有更新？
 
@@ -94,5 +97,5 @@ Peek 直连盛傲物流华磊查件系统（`shengaoguojiwuliu.com:8082`），�
 :::sources
 - [深圳市盛傲国际物流有限公司主页](http://www.shengaoguojiwuliu.com/) – 企业全称与备案号 `粤ICP备2025446679号-1`、美国专线小包与国际 E 特快（ETK）产品
 - [盛傲物流公司介绍](http://www.shengaoguojiwuliu.com/about.html) – 国际货运出口、航空与水路运输、口岸清关中转及仓储业务说明
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^SA\d{10}GJ$` 高置信度检测规则、`shengaoguojiwuliu.com/trackIndex.htm?documentCode=` 链接规则、华磊接口（`shengaoguojiwuliu.com:8082`）、中英状态映射、平台北京时钟与丢弃字段
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^SA\d{10}GJ$` 高置信度检测规则、`shengaoguojiwuliu.com/trackIndex.htm?documentCode=` 链接规则、华磊接口（`shengaoguojiwuliu.com:8082`）、中英状态对照与扫描时间
 :::

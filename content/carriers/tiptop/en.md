@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-12-22
 ---
 
-Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 13 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
+Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by pasting its 17-character `YHC…CN` tracking number in the box above. TipTop is a Yiwu-based Chinese cross-border e-commerce logistics provider whose website (`tiptop56.com`) previously marketed European dedicated lines and UK small-parcel routes for online sellers. **Important notice:** as read on 22 December 2026, every page of `tiptop56.com` displays a notice stating that TipTop Express has currently suspended service and that `tiptop56.com` is not a courier company. Peek tracks `YHC…CN` parcels through universal tracking services (such as ParcelsApp, Ship24 and 17TRACK) so you can still check any scans relayed by carrying partners.
 
 ## TipTop tracking number: what it looks like
 
@@ -41,13 +41,13 @@ Because TipTop has no direct carrier tracker connected in Peek — and its own w
 
 ## TipTop routes, service notice and customs
 
-As read on 13 December 2026, every page of [tiptop56.com](https://www.tiptop56.com/) carries the Chinese notice: `重要通知：TipTop Express 目前暂停服务。感谢您的理解。请注意，tiptop56.com 并非快递公司，不对包裹处理或任何承运商的可靠性负责。` ("Important notice: TipTop Express has currently suspended service. Please note that `tiptop56.com` is not a courier company and is not responsible for parcel handling or any carrier's reliability.")
+As read on 22 December 2026, every page of [tiptop56.com](https://www.tiptop56.com/) carries the Chinese notice: `重要通知：TipTop Express 目前暂停服务。感谢您的理解。请注意，tiptop56.com 并非快递公司，不对包裹处理或任何承运商的可靠性负责。` ("Important notice: TipTop Express has currently suspended service. Please note that `tiptop56.com` is not a courier company and is not responsible for parcel handling or any carrier's reliability.")
 
 For context on existing `YHC…CN` parcels still in transit or historical orders, TipTop's product pages describe:
 
-- **Europe dedicated line (`product2`):** Air line from mainland China and Hong Kong covering over 30 European countries (including the UK, Germany, France, Italy, Spain, Poland, Portugal, Belgium, Netherlands, Austria, Czechia, Slovakia, Hungary, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria, Romania, Denmark, Sweden, Ireland, Greece, Switzerland, Norway, Estonia, Malta, Cyprus and Iceland), citing **5–10 days** on nine of them (Portugal, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria and Romania), DDP (duty-paid) clearance only, a **USD 165** declared-value cap, no B2B cargo, general and battery-containing goods accepted (no liquids, powders, counterfeits, pure batteries or power banks), and local last-mile delivery by domestic couriers.
+- **Europe dedicated line (`product2`):** Air line from mainland China and Hong Kong covering over 30 European countries (including the UK, Germany, France, Italy, Spain, Poland, Portugal, Belgium, Netherlands, Austria, Czechia, Slovakia, Hungary, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria, Romania, Denmark, Sweden, Ireland, Greece, Switzerland, Norway, Estonia, Malta, Cyprus and Iceland), citing **5–10 days** on nine of them (Portugal, Finland, Croatia, Lithuania, Luxembourg, Latvia, Slovenia, Bulgaria and Romania), DDP only (the sender pays import taxes), a **USD 165** declared-value cap, no B2B cargo, general and battery-containing goods accepted (no liquids, powders, counterfeits, pure batteries or power banks), and local last-mile delivery by domestic couriers.
 - **UK light express line (`product3`):** UK-only air route via Hong Kong for lightweight packets up to **100 g** (max `35.3 × 25 × 2.5 cm`, min `16 × 11 cm`), citing **5–7 days** reference transit, a **USD 165** cap, last-mile tracking and no overseas return service.
-- **Who delivers locally & customs:** TipTop does not publish a fixed destination courier name on its site; local delivery is handled by domestic couriers in Europe, Mexico or North America. If customs charges or clearance delays occur, see [parcels held at customs](guide:customs).
+- **Who delivers locally & customs:** TipTop does not publish a fixed destination courier name on its site; local delivery is handled by domestic couriers in Europe, Mexico or North America. On the Europe line the sender pays the import taxes, so if a courier or a text message asks you for money, ask the seller before paying. More in [parcels held at customs](guide:customs).
 
 ## TipTop parcel stuck, not updating or not arriving
 
@@ -57,7 +57,7 @@ For context on existing `YHC…CN` parcels still in transit or historical orders
 
 ## TipTop contact details
 
-As read on 13 December 2026, [TipTop's contact page](https://www.tiptop56.com/aboutus/contact/) lists (alongside the service-suspension disclaimer):
+As read on 22 December 2026, [TipTop's contact page](https://www.tiptop56.com/aboutus/contact/) lists (alongside the service-suspension disclaimer):
 
 - **Company:** 义乌壹皓国际物流有限公司 (Yiwu Yihao International Logistics Co., Ltd.).
 - **Phone:** `18858963860` (`+86 188 5896 3860` from abroad).
@@ -83,7 +83,7 @@ You can choose alerts for "Every scan", "Important steps" or "Delivery only". Pe
 
 ### What is TipTop (`tiptop56.com`)?
 
-TipTop (TipTop Express, 义乌壹皓国际物流有限公司) is a Yiwu cross-border e-commerce logistics site that previously advertised European and UK parcel lines under 17-character `YHC…CN` numbers. As read on 13 December 2026, `tiptop56.com` displays a notice stating that TipTop Express has suspended service.
+TipTop (TipTop Express, 义乌壹皓国际物流有限公司) is a Yiwu cross-border e-commerce logistics site that previously advertised European and UK parcel lines under 17-character `YHC…CN` numbers. As read on 22 December 2026, `tiptop56.com` displays a notice stating that TipTop Express has suspended service.
 
 ### Why is my TipTop `YHC…CN` parcel tracked via universal services in Peek?
 
@@ -91,7 +91,7 @@ TipTop has no direct carrier tracker connected in Peek, so Peek checks `YHC…CN
 
 ### Is TipTop Express still operating?
 
-As read on 13 December 2026, every page of `tiptop56.com` states: "TipTop Express has currently suspended service" and that `tiptop56.com` is not a courier company. If your seller gave you a `YHC…CN` number that shows no movement, contact the seller or marketplace promptly.
+As read on 22 December 2026, every page of `tiptop56.com` states: "TipTop Express has currently suspended service" and that `tiptop56.com` is not a courier company. If your seller gave you a `YHC…CN` number that shows no movement, contact the seller or marketplace promptly.
 
 ### Who delivers TipTop parcels in Europe or the UK?
 
@@ -102,9 +102,9 @@ TipTop's product pages describe air lines handing off to domestic last-mile cour
 Contact the online seller or marketplace where you placed your order — they hold the shipping contract and handle refunds or replacements. TipTop's contact page (`tiptop56.com/aboutus/contact/`) lists phone `18858963860`, email `632381980@qq.com` and a Yiwu office address alongside its suspension notice.
 
 :::sources
-- [TipTop: 首页 (home page)](https://www.tiptop56.com/) – company name (义乌壹皓国际物流有限公司), service-suspension notice (`重要通知：TipTop Express 目前暂停服务`), disclaimer that `tiptop56.com` is not a courier company, cross-border routes and marketplace sellers served (read 13 December 2026)
+- [TipTop: 首页 (home page)](https://www.tiptop56.com/) – company name (义乌壹皓国际物流有限公司), service-suspension notice (`重要通知：TipTop Express 目前暂停服务`), disclaimer that `tiptop56.com` is not a courier company, cross-border routes and marketplace sellers served (read 22 December 2026)
 - [TipTop: 欧洲专线 (Europe dedicated line)](https://www.tiptop56.com/product/product2/) – 30+ European countries, 5–10 day reference, DDP only, USD 165 cap, prohibited items and RMB 300 shipper loss cap (no delay/damage compensation)
 - [TipTop: 英国平邮快线 (UK light express line)](https://www.tiptop56.com/product/product3/) – UK route via Hong Kong, ≤100 g, size limits, 5–7 day reference, USD 165 cap, no overseas return service
-- [TipTop: 联系我们 (contact page)](https://www.tiptop56.com/aboutus/contact/) – phone `18858963860`, email `632381980@qq.com`, Yiwu office address and service-suspension notice (read 13 December 2026)
+- [TipTop: 联系我们 (contact page)](https://www.tiptop56.com/aboutus/contact/) – phone `18858963860`, email `632381980@qq.com`, Yiwu office address and service-suspension notice (read 22 December 2026)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 digits + `CN` high-confidence rule, `YH` + 12 digits + `CN` low-confidence rule, universal-provider tracking mode, website and help URLs
 :::

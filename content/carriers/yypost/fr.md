@@ -1,40 +1,39 @@
 ---
 title: Suivi YYpost : numéros YY…CN, statuts et livraison
-description: Suis un colis YYpost (远邮) de Chine vers la France et la Belgique : format YY…CN (UPU S10), signification des statuts, douane UE et recours.
+description: Suis un colis YYpost (远邮) de Chine vers la France et la Belgique : numéro YY…CN, signification des statuts, délais annoncés, douane UE et recours en cas de perte.
 slug: suivi-yypost
 published: 2026-12-22
 updated: 2026-12-22
 ---
 
-**YYpost** (`深圳市远邮国际物流有限公司`, Shenzhen Yuanyou International Logistics) est un logisticien de Shenzhen qui expédie des colis e-commerce de Chine vers l'Europe — citant sur son accueil **France**, **Belgique**, Royaume-Uni, Allemagne, Italie, Espagne, Portugal, Pays-Bas et pays nordiques (Suède, Danemark, Norvège, Finlande) — par ses lignes et des réseaux postaux comme [PostNL](carrier:postnl), [Swiss Post](carrier:swiss-post), [Australia Post](carrier:australia-post), [Singapore Post](carrier:singapore-post) et [China Post](carrier:china-post) (ePacket, EMS, ETK). Colle ton code `YY…CN` ci-dessus dans [Peek](/) ou consulte `www.yypostal.com/track.html`. Pas de numéro ? Voir [trouver un numéro](guide:find-tracking-number).
+**YYpost** (`深圳市远邮国际物流有限公司`, Shenzhen Yuanyou International Logistics) est un logisticien de Shenzhen qui expédie des colis e-commerce de Chine vers l'Europe — citant sur son accueil **France**, **Belgique**, Royaume-Uni, Allemagne, Italie, Espagne, Portugal, Pays-Bas et pays nordiques (Suède, Danemark, Norvège, Finlande) — par ses lignes et des réseaux postaux comme [PostNL](carrier:postnl), [Swiss Post](carrier:swiss-post), [Australia Post](carrier:australia-post), [Singapore Post](carrier:singapore-post) et [China Post](carrier:china-post) (ePacket, EMS, ETK). Colle ton code `YY…CN` ci-dessus dans [Peek](/) ou cherche-le sur `yypostal.com`, dont la page de suivi est en chinois. Pas de numéro ? Voir [trouver un numéro](guide:find-tracking-number).
 
 ## À quoi ressemble un numéro YYpost
 
-Les codes YYpost suivent le format postal UPU S10 de 13 caractères (`YY`, neuf chiffres avec clé de contrôle et `CN`). Exemples inventés :
+Un numéro YYpost compte 13 caractères, comme les numéros postaux internationaux : `YY`, neuf chiffres et `CN`. Le dernier chiffre se calcule à partir des huit autres, ce qui permet de repérer une faute de frappe. Exemples inventés :
 
 :::anatomy YY 48291736 7 CN
 - YY | Préfixe YYpost
 - 48291736 | Numéro de série (8 chiffres)
-- 7 | Clé de contrôle UPU S10
+- 7 | Chiffre de contrôle
 - CN | Pays d'origine (Chine)
 :::
 
-| Numéro ou lien (inventé) | Ce que c'est |
+| Numéro (inventé) | Ce que c'est |
 | --- | --- |
-| `YY482917367CN` | `YY` + 9 chiffres (clé valide) + `CN` : détecté aussitôt. |
-| `YY482917360CN` | Mauvaise clé (`0` au lieu de `7`) : vérifie la saisie. |
-| `http://www.yypostal.com/track.html?c=YY482917367CN` | Lien YYpost : Peek extrait le code et choisit YYpost. |
+| `YY482917367CN` | `YY` + 9 chiffres + `CN` : le format habituel. |
+| `YY482917360CN` | Le même numéro avec une faute de frappe : le dernier chiffre (`0` au lieu de `7`) ne correspond pas aux autres. |
 
-Espaces, tirets et minuscules sont ignorés. Le vendeur envoie le code par e-mail. Voir [formats de numéros](guide:tracking-number-formats).
+Le vendeur t'envoie ce code par e-mail ou l'affiche dans ta commande. Voir [formats de numéros](guide:tracking-number-formats).
 
 ## Que signifient les statuts YYpost
 
-Le suivi YYpost renvoie des lignes en anglais depuis Shenzhen, export, vol via Hong Kong et douane jusqu'aux scans relayés de partenaires locaux ([GOFO](carrier:gofo), [iMile](carrier:imile), [EcoScooting](carrier:ecoscooting)) :
+Le suivi YYpost est en anglais. Il couvre l'entrepôt de Shenzhen, le vol via Hong Kong et la douane, puis reprend les lignes du livreur local quand c'est [iMile](carrier:imile), [EcoScooting](carrier:ecoscooting) (Espagne et Portugal) ou GOFO (États-Unis) :
 
 | YYpost affiche | Signification | Peek affiche |
 | --- | --- | --- |
 | `Has been put into storage` | Premier scan physique à Shenzhen. | « Pris en charge » |
-| `create, Shipment order created` | Ordre créé par le partenaire local (ne fait pas reculer l'étape s'il y a d'autres scans). | « Étiquette créée » si isolé |
+| `create, Shipment order created` | Le livreur local a reçu les données du colis, souvent après son départ de Shenzhen : ton colis ne recule pas. | « Étiquette créée » si c'est la seule ligne, sinon l'étape ne change pas |
 | `Has left the warehouse`, `Export customs clearance completed`, `Handover to airline`, `Flight departure`, `Flight arrival` | Départ de Shenzhen, export et vol international. | « En transit » |
 | `Import clearance start`, `Waiting for import clearance` | Dédouanement en cours ou en attente. | « À la douane » |
 | `Import customs clearance completed`, `Shipment been picked up by the destination partner`, `Package departed from sorting center` | Dédouané et en transit chez le partenaire local. | « En transit » |
@@ -43,54 +42,57 @@ Le suivi YYpost renvoie des lignes en anglais depuis Shenzhen, export, vol via H
 | `Address Corrected` | Adresse corrigée ; reprend sa route. | « En transit » |
 | `Delivered` | Livré. | « Livré » |
 
-Un avis iMile de date programmée garde l'étape précédente. **Horaires :** YYpost renvoie des heures locales sans fuseau ; Peek déduit le fuseau du lieu (ou scans voisins / pays / Pékin) et affiche ton fuseau ; les lignes EcoScooting sans code ni lieu utilisent l'heure de Madrid.
+YYpost note chaque scan à l'heure du lieu où il a été fait. Peek les convertit dans ton fuseau horaire.
 
-## Livraison en France et Belgique, douane UE et droits
+## Livraison en France et en Belgique, délais et douane
 
-**Qui livre sur place.** Le site YYpost ne nomme pas un transporteur unique pour la France ou la Belgique. Si la réponse YYpost donne un numéro de partenaire reconnu ([GOFO](carrier:gofo), [iMile](carrier:imile), [EcoScooting](carrier:ecoscooting), [PostNL](carrier:postnl)), Peek l'interroge ; sans numéro (ou avec un code postal S10), Peek interroge la poste du pays de destination ([La Poste / Colissimo](carrier:la-poste) en France, [bpost](carrier:bpost) en Belgique). Dans les deux cas, Peek bascule sur ce transporteur uniquement lorsqu'il a un scan au moins aussi récent que YYpost et si Peek peut lire son suivi, en gardant l'historique YYpost.
+**Délais annoncés.** YYpost donne des durées indicatives, sans garantie : **6 à 12 jours** pour un petit paquet postal recommandé vers la France ou la Belgique, **6 à 8 jours ouvrés** par sa ligne européenne.
 
-**Douane et TVA dans l'UE.** Aux achats hors UE s'ajoutent à la TVA un droit temporaire de **3 € par « article de marchandise »** jusqu'à 150 € (du 1er juillet 2026 jusqu'au 1er juillet 2028, IOSS compris) et les frais de gestion UE (*Union handling fee*) de **2 € par article**, quelle que soit la valeur (depuis le 1er novembre 2026). Selon *Your Europe*, « article de marchandise » regroupe même code et pays d'origine (deux t-shirts = 3 € ; t-shirt et pantalon = 6 €), perçus par le vendeur ou transporteur. Voir [colis en douane](guide:customs) et [colis de Chine](guide:tracking-from-china).
+**Qui livre.** Le site de YYpost ne nomme pas de livreur pour la France ni la Belgique. Un numéro `YY…CN` a la forme d'un numéro postal : Peek demande donc aussi à [La Poste / Colissimo](carrier:la-poste) en France et à [bpost](carrier:bpost) en Belgique, et suit le colis chez eux dès qu'ils l'ont scanné. Si YYpost affiche le numéro d'un autre livreur dont Peek lit le suivi, Peek fait de même avec lui. Tu gardes l'historique de YYpost dans tous les cas.
+
+**Adresse fausse.** Sur sa ligne européenne, YYpost n'assure ni retour ni deuxième livraison, sauf accord avec le vendeur. Si ton adresse contient une erreur, préviens le vendeur tout de suite.
+
+**Douane et TVA dans l'UE.** Un achat venu de l'extérieur de l'UE paie la TVA et, jusqu'à 150 €, un droit de douane de **3 € par « article de marchandise »** (du 1er juillet 2026 au 1er juillet 2028, même si la TVA est réglée à la commande par IOSS). S'y ajoutent depuis le 1er novembre 2026 des frais de gestion européens de **2 € par article**, quelle que soit la valeur. Un « article » regroupe les produits de même code douanier et de même pays d'origine : deux t-shirts comptent pour un, un t-shirt et un pantalon pour deux. Le vendeur a pu inclure ces frais dans son prix ; sinon, le transporteur te les demande. Voir [colis en douane](guide:customs) et [colis de Chine](guide:tracking-from-china).
 
 ## Colis YYpost bloqué, en retard, perdu ou endommagé
 
-**Introuvable ou en pause.** Vérifie les neuf chiffres entre `YY` et `CN`. Des pauses après vol ou douane sont normales ([suivi bloqué](guide:tracking-not-updating)). En cas de `Delivery Exception` ou `Delivery Failed`, préviens le vendeur et, s'il y a un numéro local, le livreur.
+**En pause.** Quelques jours sans scan après le vol ou à la douane sont normaux ([suivi bloqué](guide:tracking-not-updating)). En cas de `Delivery Exception` ou `Delivery Failed`, lis la raison après la virgule, puis préviens le vendeur et, s'il y a un numéro local, le livreur.
 
-**Retard, perte ou « Livré » sans colis.** Contacte d'abord le **vendeur ou la plateforme** (`yypostal.com` n'affiche ni téléphone ni e-mail vérifié pour les destinataires). Selon *Your Europe*, dans l'UE le vendeur doit livrer sous **30 jours** dès la commande (sauf accord contraire) ; en retard, accorde un délai supplémentaire raisonnable puis tu peux annuler avec remboursement rapide (sans délai supplémentaire en cas de refus ou de date impérative annoncée avant). Le vendeur répond des dommages jusqu'à réception et doit prouver la livraison.
+**Retard, perte ou « Livré » sans colis.** Contacte d'abord le **vendeur ou la plateforme** : c'est le vendeur qui est client de YYpost et qui peut réclamer. Fais-le vite, car YYpost refuse toute réclamation plus de 50 jours après l'arrivée d'un petit paquet recommandé dans son entrepôt, et plus de 60 jours sur sa ligne européenne. Selon *Your Europe*, dans l'UE le vendeur doit livrer sous **30 jours** dès la commande (sauf accord contraire) ; en retard, accorde un délai supplémentaire raisonnable puis tu peux annuler avec remboursement rapide (sans délai supplémentaire en cas de refus ou de date impérative annoncée avant). Le vendeur répond des dommages jusqu'à réception et doit prouver la livraison.
 
-**Garantie légale UE.** Auprès d'un professionnel, une garantie gratuite d'au moins **2 ans** court dès la livraison (réparation/remplacement gratuit, ou réduction/remboursement ; 1re année présomption du défaut ; 1 an minimum sur accord pour l'occasion ; ventes entre particuliers exclues). Voir [livré mais non reçu](guide:delivered-not-received), [endommagé](guide:damaged-parcel), [perdu](guide:lost-parcel) et [retourné](guide:returned-to-sender).
+**Produit défectueux.** Chez un vendeur professionnel, la garantie légale de conformité dure **2 ans** à partir de la livraison : réparation ou remplacement gratuit, sinon réduction ou remboursement. En **France**, tu n'as pas à prouver que le défaut existait à la livraison pendant 24 mois pour un produit neuf ou reconditionné, 12 mois pour une occasion. En **Belgique**, la preuve revient au vendeur pendant les deux ans ; pour une occasion, il peut réduire la garantie à un an s'il te l'a clairement annoncé. Voir [livré mais non reçu](guide:delivered-not-received), [endommagé](guide:damaged-parcel), [perdu](guide:lost-parcel) et [retourné](guide:returned-to-sender).
 
 ## Suivre YYpost avec Peek
 
-Colle `YY482917367CN` (inventé) ou le lien `yypostal.com/track.html?c=…` dans [Peek](/) : YYpost est détecté immédiatement. Tu peux aussi le choisir via « Changer » lors de l'ajout (ou « Changer de transporteur » ensuite, en cherchant `Yuanyou` ou `远邮`).
+Colle ton numéro dans [Peek](/). Si YYpost n'est pas proposé, touche « Changer » (ou « Changer de transporteur » sur un colis déjà ajouté) et cherche `Yuanyou` ou `远邮`.
 
-Peek interroge YYpost directement et affiche l'étape, jusqu'à 100 scans avec lieux dans ton fuseau horaire, le pays de destination et le numéro du partenaire lorsqu'il est reconnu ; il omet la référence vendeur, les liens POD, le poids, le nom du service et toute date estimée car le suivi YYpost n'en fournit pas. « Ouvrir le site YYpost » ouvre le colis sur `yypostal.com/track.html`. Tu peux activer des alertes pour chaque scan, les étapes clés ou la livraison seule. Peek ne modifie pas l'adresse et ne contacte pas le vendeur.
+Peek affiche l'étape en cours, les scans avec leur lieu, le pays de destination et le numéro du livreur local quand YYpost le donne. Il n'y a pas de date de livraison prévue, car YYpost n'en publie pas. « Ouvrir le site YYpost » montre ton colis sur le site d'origine. Tu peux être prévenu à chaque scan, aux étapes importantes ou seulement à la livraison. Peek ne peut pas changer l'adresse ni contacter le vendeur à ta place.
 
 ## Questions fréquentes sur YYpost
 
-### Qu'est-ce que YYpost ?
+### Que faire si le numéro YYpost est introuvable ?
 
-**Shenzhen Yuanyou International Logistics Co., Ltd.** (`深圳市远邮国际物流有限公司`), un logisticien chinois exploitant des lignes colis et canaux postaux vers l'Europe (dont la France et la Belgique).
+Compare d'abord les neuf chiffres avec ceux du message du vendeur. Si le numéro est juste, le vendeur n'a sans doute pas encore remis le colis à YYpost. Sans aucun scan après quelques jours, demande-lui si le colis est vraiment parti.
 
-### Qui livre un colis YYpost en France ou en Belgique ?
+### Combien YYpost rembourse-t-il pour un colis perdu ?
 
-Le site de YYpost ne nomme pas un transporteur unique pour la France ou la Belgique. Quand le suivi YYpost fournit un numéro de partenaire reconnu (ou via [La Poste / Colissimo](carrier:la-poste) en France ou [bpost](carrier:bpost) en Belgique sans numéro de partenaire), Peek bascule vers ce transporteur uniquement lorsqu'il publie un scan au moins aussi récent et si Peek peut le lire. Sinon, demande au vendeur.
+Rien à toi directement : YYpost indemnise le vendeur, jusqu'à 100 RMB (environ 14 €) pour un petit paquet recommandé perdu. Ton remboursement ne dépend pas de cette somme : le vendeur te doit le prix payé si le colis n'arrive pas.
 
-### Pourquoi le suivi revient-il sur `create, Shipment order created` ?
+### Comment contacter YYpost ?
 
-Le partenaire local crée souvent son enregistrement après le départ de Shenzhen. Peek ignore cette ligne pour l'étape afin d'éviter un retour en arrière.
-
-### Comment contacter YYpost pour un colis perdu ?
-
-YYpost ne publie aucun contact destinataire vérifié sur son site public. Contacte le vendeur ou la plateforme où tu as commandé.
+Passe par le vendeur ou la plateforme où tu as commandé. Le site de YYpost n'affiche ni téléphone ni e-mail pour les destinataires.
 
 :::sources
 - [YYpost : Accueil](http://www.yypostal.com/) – `深圳市远邮国际物流有限公司`, pays (dont France et Belgique), réseaux postaux
+- [YYpost : 邮政挂号小包 (petit paquet recommandé)](http://www.yypostal.com/productandservice/registration/general) – 6 à 12 jours, réclamation sous 50 jours, 100 RMB au plus
+- [YYpost : 专线 (lignes propres)](http://www.yypostal.com/productandservice/special/aucommon) – ligne européenne : 6 à 8 jours ouvrés, ni retour ni deuxième livraison, réclamation sous 60 jours
 - [YYpost : Suivi](http://www.yypostal.com/track.html) – page officielle de suivi
 - [YYpost : Contact](http://www.yypostal.com/aboutus/relation) – aucun contact destinataire vérifié
 - [Commission européenne : EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € (≤ 150 €, jusqu'au 1er juillet 2028) et 2 € (depuis 1er novembre 2026)
 - [Commission européenne : Guidance PDF](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € toute valeur ; 3 € avec IOSS
 - [Your Europe : Expédition](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – 30 jours, délai supplémentaire, exceptions, dommages, 3 € par article
 - [Your Europe : FAQ Expédition](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/faq/index_fr.htm) – preuve de livraison
-- [Your Europe : Garanties](https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_fr.htm) – 2 ans, 1re année, occasion dès 1 an
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10, lien, statuts (dont `Delivery Failed`), horloges locales, partenaires et La Poste / bpost
+- [Service-Public.fr : Garantie légale de conformité](https://www.service-public.gouv.fr/particuliers/vosdroits/F11094) – 2 ans, défaut présumé pendant 24 mois (neuf, reconditionné) ou 12 mois (occasion)
+- [SPF Économie : Garantie légale](https://news.economie.fgov.be/214975-garantie-legale-le-consommateur-mieux-protege/) – Belgique : preuve à charge du vendeur pendant 2 ans, occasion 1 an au moins
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format `YY…CN`, signification des statuts, livreurs locaux
 :::

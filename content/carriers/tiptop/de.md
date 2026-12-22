@@ -6,7 +6,7 @@ published: 2026-12-22
 updated: 2026-12-22
 ---
 
-TipTop (`义乌壹皓国际物流有限公司`, Yiwu Yihao International Logistics Co., Ltd. / TipTop Express) ist ein chinesischer Logistikanbieter aus Yiwu, der über `tiptop56.com` Paketlinien nach Europa (unter anderem Deutschland, Österreich und die Niederlande) anbot. **Wichtiger Hinweis:** Wie am 22. Dezember 2026 auf allen Seiten von [tiptop56.com](https://www.tiptop56.com/) zu lesen ist, hat TipTop Express seinen Dienst derzeit ausgesetzt und erklärt, dass `tiptop56.com` kein Kurierunternehmen ist. Füge deine `YHC…CN`-Nummer oben ein: [Peek](/) fragt universelle Tracking-Dienste ab, um weitergeleitete Scans der beteiligten Transportunternehmen anzuzeigen. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
+TipTop (`义乌壹皓国际物流有限公司`, Yiwu Yihao International Logistics Co., Ltd. / TipTop Express) ist ein chinesischer Logistikanbieter aus Yiwu, der über `tiptop56.com` Paketlinien nach Europa (unter anderem Deutschland, Österreich und die Niederlande) anbot. **Wichtiger Hinweis:** Wie am 22. Dezember 2026 auf allen Seiten von [tiptop56.com](https://www.tiptop56.com/) zu lesen ist, hat TipTop Express seinen Dienst derzeit ausgesetzt und erklärt, dass `tiptop56.com` kein Kurierunternehmen ist. Füge deine `YHC…CN`-Nummer oben ein: [Peek](/) zeigt die Scans, die Tracking-Dienste von den beteiligten Transportunternehmen bekommen. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 ## Wie eine TipTop-Sendungsnummer aussieht
 
@@ -14,17 +14,17 @@ TipTop-Nummern bestehen aus 17 Zeichen (`YHC`, zwölf Ziffern und `CN`) oder 16 
 
 | Nummer (erfunden) | Bedeutung |
 | --- | --- |
-| `YHC482917360514CN` | `YHC`, 12 Ziffern und `CN`: das reguläre 17-stellige Format; Peek erkennt TipTop sofort. |
-| `YH482917360514CN` | `YH`, 12 Ziffern und `CN`: kürzere 16-stellige Variante; TipTop manuell auswählen. |
-| `YHC48291736051CN` | Nur 11 Ziffern zwischen `YHC` und `CN`: eine Ziffer fehlt. |
+| `YHC482917360514CN` | `YHC`, 12 Ziffern und `CN`: das übliche Format. |
+| `YH482917360514CN` | `YH`, 12 Ziffern und `CN`: eine kürzere Variante. |
+| `YHC48291736051CN` | Nur 11 Ziffern zwischen `YHC` und `CN`: eine Ziffer fehlt, sieh noch einmal in der Versandmail nach. |
 
-Leerzeichen, Punkte, Bindestriche und Kleinschreibung spielen in Peek keine Rolle. Der Verkäufer oder Marktplatz (auf der Startseite nennt TipTop Amazon, eBay, Temu, SHEIN, TikTok, Mercado Libre, Wish, Walmart, Ozon und Shopify) schickt die `YHC…CN`-Nummer in der Versandmail oder Bestellübersicht. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
+Der Verkäufer oder Marktplatz (auf der Startseite nennt TipTop Amazon, eBay, Temu, SHEIN, TikTok, Mercado Libre, Wish, Walmart, Ozon und Shopify) schickt die `YHC…CN`-Nummer in der Versandmail oder Bestellübersicht. Siehe [Sendungsnummern-Formate](guide:tracking-number-formats).
 
 ## Was die Statusmeldungen eines TipTop-Pakets bedeuten
 
-Da TipTop keinen eigenen direkten Tracker in Peek hat und die Website auf die Aussetzung hinweist, stammen Updates zu `YHC…CN`-Nummern aus universellen Tracking-Diensten, die Scans des Exporteurs und des Zustellers weitergeben. Peek ordnet sie diesen Schritten zu:
+Die Scans stammen von den Unternehmen, die dein Paket nacheinander befördern. Ihr genauer Wortlaut ist deshalb unterschiedlich. Diese Schritte kannst du sehen:
 
-| Weitergeleiteter Schritt | Bedeutung | Anzeige in Peek |
+| Was passiert | Bedeutung | Peek zeigt |
 | --- | --- | --- |
 | Auftrags- oder Etikettendaten empfangen | Etikett erstellt; noch kein physischer Scan. | „Etikett erstellt“ |
 | Im Ausgangslager eingegangen | Erster physischer Scan in China oder Hongkong. | „Beim Paketdienst eingegangen“ |
@@ -41,9 +41,9 @@ Da TipTop keinen eigenen direkten Tracker in Peek hat und die Website auf die Au
 
 Auf allen Seiten von [tiptop56.com](https://www.tiptop56.com/) steht am 22. Dezember 2026: `重要通知：TipTop Express 目前暂停服务。感谢您的理解。请注意，tiptop56.com 并非快递公司，不对包裹处理或任何承运商的可靠性负责。` (*Wichtige Mitteilung: TipTop Express hat den Betrieb derzeit ausgesetzt. Bitte beachten Sie, dass tiptop56.com kein Kurierunternehmen ist und nicht für die Paketabwicklung oder die Zuverlässigkeit von Beförderern haftet.*)
 
-Für laufende oder ältere `YHC…CN`-Sendungen beschreibt die [Europa-Produktseite](https://www.tiptop56.com/product/product2/) eine Luftfrachtlinie aus China und Hongkong in über 30 europäische Länder (darunter Deutschland, Österreich, die Niederlande, Frankreich, Italien und Spanien) mit „Europa in 7 Tagen“ in den Vorteilen und **5–10 Tagen** für neun genannte Länder (Portugal, Finnland, Kroatien, Litauen, Luxemburg, Lettland, Slowenien, Bulgarien, Rumänien), ausschließlich **DDP** (Abgaben vom Absender vorausbezahlt), Höchstwert **165 USD** und lokaler Zustellung ohne Nennung eines bestimmten deutschen Paketdienstes. Frage den Verkäufer nach dem lokalen Zusteller und dessen eigener Sendungsnummer.
+Ist dein `YHC…CN`-Paket schon unterwegs, hilft ein Blick auf das, was TipTop den Verkäufern für seine [Europa-Linie](https://www.tiptop56.com/product/product2/) zusagte: Luftfracht in über 30 Länder, darunter Deutschland und Österreich, höchstens **165 USD** Warenwert und Zustellung durch einen lokalen Paketdienst, den die Seite nicht nennt. Frage den Verkäufer nach diesem Paketdienst und dessen Sendungsnummer, denn er hat dein Paket, sobald es im Land ist.
 
-**Zoll und Einfuhrumsatzsteuer in der EU.** Bei Online-Käufen von außerhalb der EU fallen zusätzlich zur Einfuhrumsatzsteuer ein vorübergehender Zoll von **3 € je „Warenposition“** auf Bestellungen bis 150 € (vom 1. Juli 2026 bis zum 1. Juli 2028, unabhängig vom Umsatzsteuerverfahren einschließlich IOSS) sowie die EU-Bearbeitungsgebühr (*Union handling fee*) von **2 € je Position**, unabhängig vom Warenwert (seit 1. November 2026), an. Laut *Your Europe* bildet eine „Warenposition“ Waren mit demselben Warencode und Ursprungsland (zwei T-Shirts = 3 €; ein T-Shirt und eine Hose = 6 €), und der Verkäufer oder Beförderer zieht die 3 € ein. Siehe [Pakete beim Zoll](guide:customs) und [Pakete aus China verfolgen](guide:tracking-from-china).
+**Zoll und Einfuhrumsatzsteuer in der EU.** Bei Käufen von außerhalb der EU fällt Einfuhrumsatzsteuer an und bis 150 € Warenwert ein Zoll von **3 € je „Warenposition“** (vom 1. Juli 2026 bis zum 1. Juli 2028, auch wenn die Steuer schon beim Kauf über IOSS bezahlt wurde). Seit dem 1. November 2026 kommt eine EU-Bearbeitungsgebühr von **2 € je Position** hinzu, unabhängig vom Warenwert. Eine Position umfasst Waren mit demselben Warencode und Ursprungsland: Zwei T-Shirts sind eine Position, ein T-Shirt und eine Hose sind zwei. Siehe [Pakete beim Zoll](guide:customs) und [Pakete aus China verfolgen](guide:tracking-from-china).
 
 ## TipTop-Paket steckt fest, fehlt oder wurde beschädigt
 
@@ -66,32 +66,32 @@ Wende dich als Käufer immer zuerst an den Onlineshop oder Marktplatz.
 
 ## Ein TipTop-Paket mit Peek verfolgen
 
-Füge deine `YHC…CN`-Nummer (`YHC482917360514CN`, erfunden) in [Peek](/) ein. Für `YH…CN` oder ein anderes Format tippe beim Hinzufügen auf „Ändern“ (oder später auf „Paketdienst ändern“) und wähle TipTop (auch über `义乌壹皓国际物流有限公司`). Hast du bereits die Nummer des lokalen Zustellers erhalten, füge sie direkt in Peek ein.
+Füge deine Nummer in [Peek](/) ein. Schlägt Peek TipTop nicht vor, tippe auf „Ändern“ (bei einem gespeicherten Paket auf „Paketdienst ändern“) und wähle es aus. Sobald dir der Verkäufer die Nummer des lokalen Paketdienstes nennt, füge auch sie hinzu: Dann siehst du dessen eigene Scans.
 
-Peek verfolgt TipTop über universelle Dienste (ParcelsApp, Ship24, 17TRACK) und zeigt Scans, Orte und Status in deiner Zeitzone; der Link unter der Nummer öffnet den jeweiligen Tracking-Dienst. Peek kann weder TipTop noch den Verkäufer für dich kontaktieren.
+Peek liest TipTop-Pakete über Tracking-Dienste wie 17TRACK, und der Link unter der Nummer öffnet den Dienst, der geantwortet hat. Du siehst Scans, Orte und Uhrzeiten in deiner Zeitzone und kannst dich bei jedem Scan, bei wichtigen Schritten oder nur bei der Zustellung benachrichtigen lassen. Peek kann weder TipTop noch den Verkäufer für dich kontaktieren.
 
 ## Häufige Fragen zu TipTop
 
 ### Ist TipTop Express noch aktiv?
 
-Laut Hinweis auf allen Seiten von `tiptop56.com` (gelesen am 22. Dezember 2026) hat TipTop Express den Betrieb derzeit ausgesetzt und die Website ist kein Kurierunternehmen. Frage bei einer leeren `YHC…CN`-Nummer sofort beim Verkäufer nach.
+Nein, laut der eigenen Website vom 22. Dezember 2026 ist der Dienst ausgesetzt. Ein vorher verschicktes Paket kann trotzdem ankommen, denn Flug und Zustellung übernehmen andere Unternehmen. Hat deine Nummer noch nie einen Scan gezeigt, bitte den Verkäufer um Erstattung oder neuen Versand.
 
-### Warum können für ein EU-Paket bis 150 € gleich 6 € Zoll anfallen?
+### Muss ich bei der Zustellung eines TipTop-Pakets Zoll zahlen?
 
-Laut *Your Europe* gelten die 3 € je „Warenposition“ (gleicher Warencode und gleiches Ursprungsland) und nicht pro Paket: Zwei T-Shirts zahlen 3 €, ein T-Shirt und eine Hose zählen als zwei Positionen und kosten 6 € (zuzüglich 2 € EU-Bearbeitungsgebühr je Position).
+In der Regel nicht: TipTop nahm auf seiner Europa-Linie nur „DDP“-Sendungen an, bei denen laut der Produktseite der Absender die Einfuhrabgaben zahlt. Verlangt ein Paketdienst oder eine SMS trotzdem Geld, frage den Verkäufer, bevor du zahlst.
 
-### Warum nutzt Peek für TipTop universelle Tracking-Dienste?
+### Wie lange dauert ein TipTop-Paket?
 
-TipTop hat keinen direkt angebundenen Tracker in Peek. Deshalb fragt Peek universelle Dienste ab, um weitergeleitete Scans der beteiligten Versandpartner anzuzeigen.
+Die Seite der Europa-Linie wirbt mit 7 Tagen und nennt 5 bis 10 Tage für neun Länder: Portugal, Finnland, Kroatien, Litauen, Luxemburg, Lettland, Slowenien, Bulgarien und Rumänien. Für Deutschland und Österreich nennt sie keine eigene Zeit. Da der Dienst ausgesetzt ist, richte dich nach dem Liefertermin des Verkäufers.
 
 :::sources
 - [TipTop: Startseite](https://www.tiptop56.com/) – Firma `义乌壹皓国际物流有限公司`, Aussetzungshinweis (`重要通知：TipTop Express 目前暂停服务`), Nicht-Kurier-Hinweis, Marktplätze
-- [TipTop: Europa-Linie](https://www.tiptop56.com/product/product2/) – 30+ europäische Länder, 7 Tage / 5–10 Tage für 9 Länder, DDP, 165-USD-Grenze, 300-RMB-Grenze für Absender
+- [TipTop: Europa-Linie](https://www.tiptop56.com/product/product2/) – über 30 Länder, 7 Tage und 5 bis 10 Tage, Abgaben zahlt der Absender (DDP), höchstens 165 USD, Ersatz bis 300 RMB bei Verlust
 - [TipTop: Kontakt](https://www.tiptop56.com/aboutus/contact/) – Telefon `18858963860`, E-Mail `632381980@qq.com`, Adresse in Yiwu, Aussetzungshinweis
 - [Europäische Kommission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3-€-Zoll (≤ 150 €, bis zum 1. Juli 2028) und 2-€-Gebühr (seit 1. November 2026)
 - [Europäische Kommission: Guidance on the EUR 3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € unabhängig vom Wert; 3 € auch bei IOSS
 - [Your Europe: Versand und Lieferung](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_de.htm) – 30 Tage, Nachfrist, Ausnahmen, Schäden, 3 € je „Warenposition“
 - [Your Europe: FAQ Versand und Lieferung](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/faq/index_de.htm) – Verkäufer muss Zustellung beweisen
 - [Your Europe: Gewährleistung in der EU](https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/index_de.htm) – 2 Jahre Gewährleistung ab Lieferung, 1. Jahr, Gebrauchtwaren ab 1 Jahr
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Formate `YHC…CN` und `YH…CN`, universelle Tracking-Dienste
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Formate `YHC…CN` und `YH…CN`, abgefragte Tracking-Dienste
 :::

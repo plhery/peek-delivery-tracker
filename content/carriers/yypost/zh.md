@@ -3,7 +3,7 @@ title: 远邮国际（YYpost）单号查询：YY…CN 格式、状态与尾程
 description: 查询远邮国际（YYpost / 深圳市远邮国际物流）YY…CN 跨境包裹：13 位 S10 单号格式、常见英文物流状态、尾程派送衔接与客服说明。
 slug: yypost-yuanyou-wuliu-chaxun
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 把 13 位 `YY` 开头、`CN` 结尾的运单号粘贴到上方查询框，即可跟踪 **远邮国际（YYpost / 深圳市远邮国际物流有限公司）** 发自中国的跨境电商包裹。远邮国际主营英国、法国、德国、意大利、西班牙、葡萄牙、荷兰、比利时及北欧（瑞典、丹麦、挪威、芬兰）等线路，并对接荷邮、瑞邮、澳邮、新邮及中邮（E邮宝、EMS、ETK）等邮路，也承运发往美国等目的地的包裹。你也可以在 `http://www.yypostal.com/track.html` 查件，或交给 Peek 直接读取最新英文轨迹，并在记录给出 Peek 能识别的合作承运商单号时自动衔接尾程跟踪。
@@ -40,13 +40,13 @@ updated: 2026-11-29
 | `Import clearance start`、`Waiting for import clearance` | 正在目的国办理或等待办理进口清关。 | “清关中” |
 | `Import customs clearance completed`、`Shipment been picked up by the destination partner`、`Loaded on Vehicle`、`Departed GOFO Regional Hub`、`In Transit to Next Facility`、`Arrived at GOFO Regional Destination Facility`、`Arrived at GOFO Delivery Station`、`Sorting center outbound…`、`Package departed from sorting center` | 完成进口清关并进入当地合作快递分拨网络。 | “运输中” |
 | `Out of delivery` | 当地快递员已安排派送（转交 [EcoScooting](carrier:ecoscooting) 时，Peek 会把首条接收性质的 `Out of delivery` 归为“运输中”，后续再归为“派送中”）。 | “派送中” |
-| `Delivery Exception, …`（如 `Incorrect/Insufficient Address`） | 当地派送商回传的派送异常（地址错误或不完整等）。 | “派送未成功” |
+| `Delivery Exception, …`（如 `Incorrect/Insufficient Address`）、`Delivery Failed, …` | 当地派送商未能送达，逗号后写明原因（如地址错误或不完整）。 | “派送未成功” |
 | `Address Corrected` | 地址已更正，包裹重新进入转运。 | “运输中” |
 | 签收扫描（可能附签收人姓名） | 已送达收件地址。 | “已签收” |
 
 如果包裹已有其他扫描记录，尾程承运商的 `create, Shipment order created` 不会让状态退回“已生成面单”，包裹保持原有阶段；iMile 回传的预约派送日提示也不会改变当前阶段。
 
-**时间显示。** 远邮国际接口返回不带时区偏移的当地时间，Peek 默认按原样显示；当记录带有高置信度的 [EcoScooting](carrier:ecoscooting) 转运单号且该条回传无远邮代码与地点时，Peek 会按西班牙时间（`Europe/Madrid`）换算为你的本地时间。
+**时间显示。** 远邮国际按扫描地点的当地时间记录每条轨迹，但不注明时区。Peek 会换算为你所在时区的时间。
 
 ## 尾程派送、海关清关与联系说明
 

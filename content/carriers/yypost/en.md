@@ -3,7 +3,7 @@ title: YYpost tracking: YY…CN numbers, statuses & hand-offs
 description: Track a YYpost (Shenzhen Yuanyou International Logistics) YY…CN parcel from China: UPU S10 format, status meanings, local delivery partners and support.
 slug: yypost-tracking
 published: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-22
 ---
 
 Track a **YYpost** (Shenzhen Yuanyou International Logistics / 深圳市远邮国际物流有限公司) parcel by pasting its 13-character `YY…CN` tracking number in the box above. YYpost ships cross-border e-commerce parcels from China across major European destinations — including the United Kingdom, France, Germany, Italy, Spain, Portugal, the Netherlands, Belgium and the Nordic countries — as well as routes to the United States and other markets, alongside postal channels such as PostNL, Swiss Post, Australia Post, Singapore Post and China Post (ePacket, EMS and ETK). You can also check a shipment on YYpost's tracking page at `http://www.yypostal.com/track.html`, or paste the number into Peek to read the live timeline and follow the carrying partner's tracking number when YYpost gives one Peek recognises.
@@ -30,7 +30,7 @@ Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
 
 ## What YYpost tracking statuses mean
 
-YYpost's tracker returns English scan descriptions covering warehouse intake in Shenzhen, export clearance, air line-haul through Hong Kong, destination import clearance and relayed last-mile scans (for example from [GOFO](carrier:gofo), [iMile](carrier:imile) or [EcoScooting](carrier:ecoscooting)):
+YYpost's tracker returns English scan descriptions covering warehouse intake in Shenzhen, export clearance, air line-haul through Hong Kong, destination import clearance and relayed last-mile scans (for example from [GOFO](carrier:gofo) in the United States, [EcoScooting](carrier:ecoscooting) in Spain and Portugal, or [iMile](carrier:imile)):
 
 | YYpost shows | What it means for your parcel | Peek shows |
 | --- | --- | --- |
@@ -40,18 +40,20 @@ YYpost's tracker returns English scan descriptions covering warehouse intake in 
 | `Import clearance start`, `Waiting for import clearance` | Undergoing, or waiting for, destination import customs clearance. | "At customs" |
 | `Import customs clearance completed`, `Shipment been picked up by the destination partner`, `Loaded on Vehicle`, `Departed GOFO Regional Hub`, `In Transit to Next Facility`, `Arrived at GOFO Regional Destination Facility`, `Arrived at GOFO Delivery Station`, `Sorting center outbound…`, `Package departed from sorting center` | Cleared import customs and moving through the local destination partner's hubs and stations. | "In transit" |
 | `Out of delivery` | Out for final delivery on the local carrier's route (for [EcoScooting](carrier:ecoscooting) hand-offs, Peek treats the first `Out of delivery` acceptance row as "In transit" and later ones as delivery rounds). | "Out for delivery" |
-| `Delivery Exception, …` (for example `Incorrect/Insufficient Address`) | Failed delivery attempt relayed from the local courier. | "Delivery attempted" |
+| `Delivery Exception, …` (for example `Incorrect/Insufficient Address`), `Delivery Failed, …` | The local courier tried to deliver and couldn't. The reason follows the comma. | "Delivery attempted" |
 | `Address Corrected` | Address issue resolved and parcel returning to transit. | "In transit" |
 | Delivered scan (with optional signatory name) | Delivered at the destination address. | "Delivered" |
 
 When the parcel has other scans, a `create, Shipment order created` row from the onward carrier leaves it where it was rather than moving it back to "Label created". An iMile delivery-day-booked notice also leaves the parcel at its previous stage.
 
-**Scan clocks.** YYpost's tracker returns local wall-clock times without timezone offsets, so Peek keeps scans on their local wall clock — except relayed [EcoScooting](carrier:ecoscooting) rows without a YYpost code or place, which Peek converts from Madrid time when a high-confidence EcoScooting hand-off number is present.
+**Scan times.** YYpost writes each scan at the local time of the place where it was made, without naming the time zone. Peek works out the zone and shows every scan in yours.
 
 ## Delivery partners, customs and support
 
 - **Who delivers locally:** YYpost handles origin collection, export consolidation and international air freight from China, then hands parcels over to a local destination carrier or postal operator (such as [GOFO](carrier:gofo) in the United States, [EcoScooting](carrier:ecoscooting), [iMile](carrier:imile) or postal lines including [PostNL](carrier:postnl) and [China Post](carrier:china-post)). When YYpost's reply includes an onward partner tracking number (`channel_hawbcode`) that Peek recognises, Peek asks that carrying partner. When YYpost passes on no number, or one in the same international postal format as the `YY…CN` number, Peek asks the post of the destination country YYpost shows, with that number or the `YY…CN` number itself: [bpost](carrier:bpost) for a parcel to Belgium, for example, but not PostNL, which Peek asks only with a PostNL number. Either way, Peek follows the parcel there once that carrier shows a scan at least as recent as YYpost's newest, keeping YYpost's scans in the history. Otherwise, ask the seller which local courier handles final delivery.
-- **Customs and import charges:** Cross-border parcels shipped from China clear destination import customs (`Import clearance start` to `Import customs clearance completed`). Any VAT, duties or handling fees depend on the destination country's rules and how the seller shipped the order. See [customs clearance and import fees](guide:customs).
+- **Delivery times:** YYpost's product pages give reference times, not guarantees: **6 to 12 days** for a registered postal parcel to the larger European countries, including the UK, and **7 to 15 days** to North and South America. Its own Europe line takes **6 to 8 working days**.
+- **Wrong address:** on its Europe line YYpost offers no returns and no second delivery unless the seller has arranged it. If your address has a mistake, tell the seller straight away.
+- **Customs and import charges:** Cross-border parcels shipped from China clear destination import customs (`Import clearance start` to `Import customs clearance completed`). Any VAT, duties or handling fees depend on the destination country's rules and how the seller shipped the order. In the EU, orders of €150 or less now pay customs duty too. See [customs clearance and import fees](guide:customs).
 - **Contacting YYpost:** As read on 13 December 2026, YYpost's public site (yypostal.com) lists no recipient hotline or customer-service email address. For missing, delayed, damaged or misdelivered orders, contact the seller or marketplace where you bought the item — the seller is YYpost's contracting customer and can request an investigation, replacement or refund.
 
 ## YYpost parcel stuck, not found or delayed
@@ -59,7 +61,7 @@ When the parcel has other scans, a `create, Shipment order created` row from the
 - **Not found on YYpost.** Double-check the nine digits between `YY` and `CN` (especially the S10 check digit). Until the seller's order data reaches YYpost, its tracker has no record of the number; if nothing appears after two days, ask the seller to confirm the number.
 - **Stuck after `Handover to airline`, `Flight departure` or `Import clearance start`.** Long-haul flights from China and destination customs clearance commonly pause tracking for several days or longer. See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 - **Delivery exception (`Incorrect/Insufficient Address`).** Contact the seller and, if Peek shows a local carrying partner, contact that destination courier directly with the local tracking number to verify or correct your address.
-- **Delivered but not received, lost, damaged or returned.** Check with household members, building reception and neighbours, review any signatory name on YYpost's tracking page, and contact the seller or marketplace to open a refund or replacement claim. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
+- **Delivered but not received, lost, damaged or returned.** Check with household members, building reception and neighbours, review any signatory name on YYpost's tracking page, and contact the seller or marketplace to open a refund or replacement claim. Don't wait: YYpost refuses a seller's claim more than 50 days after a registered parcel entered its warehouse, or more than 60 days on its Europe line. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## Tracking YYpost with Peek
 
@@ -95,6 +97,8 @@ YYpost does not publish a verified recipient support phone or email on its publi
 
 :::sources
 - [YYpost (Shenzhen Yuanyou International Logistics): Home](http://www.yypostal.com/) – legal name `深圳市远邮国际物流有限公司`, focus destinations (UK, France, Germany, Italy, Spain, Portugal, Netherlands, Belgium, Sweden, Denmark, Norway, Finland) and postal routes (PostNL, Swiss Post, Australia Post, Singapore Post, China Post ePacket/EMS/ETK) (read 13 December 2026)
+- [YYpost: 邮政挂号小包 (registered postal parcels)](http://www.yypostal.com/productandservice/registration/general) – reference times (6 to 12 days to Europe, 7 to 15 days to the Americas), claims within 50 days
+- [YYpost: 专线 (own lines)](http://www.yypostal.com/productandservice/special/aucommon) – Europe line: 6 to 8 working days, no returns or second delivery, claims within 60 days
 - [YYpost: Tracking Page](http://www.yypostal.com/track.html) – official `深圳远邮 -轨迹查询` tracking page
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 high-confidence detection rule, direct JSONP lookup (`szyy.rtb56.com`), English scan map, GOFO/iMile/EcoScooting relayed-scan handling, signatory and onward `channel_hawbcode` extraction, hand-overs to the onward partner or the destination country's post, local wall clocks and discarded fields
 :::

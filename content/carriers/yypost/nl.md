@@ -3,7 +3,7 @@ title: YYpost-pakket volgen: YY…CN-nummers, statussen, hulp
 description: Volg een YYpost-pakket (远邮) uit China: het YY…CN-nummer, wat de Engelse statussen betekenen, PostNL en bpost, douane en btw, en waar je terechtkunt.
 slug: yypost-pakket-volgen
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-22
 ---
 
 YYpost (深圳市远邮国际物流有限公司, Shenzhen Yuanyou International Logistics) is een Chinees logistiek bedrijf uit Shenzhen dat pakketten van webshops naar het buitenland vervoert. Als belangrijkste bestemmingen noemt het onder meer Nederland, België, het Verenigd Koninkrijk, Frankrijk, Duitsland, Italië, Spanje, Portugal en de Noordse landen. Het werkt met eigen lijnen en met postnetwerken zoals PostNL, Australia Post, Singapore Post en China Post (ePacket, EMS en ETK). Plak het `YY…CN`-nummer van 13 tekens in het vak hierboven, of zoek het op de Chineestalige trackingpagina van YYpost, `www.yypostal.com/track.html`. Peek leest de tracker van YYpost rechtstreeks en volgt het pakket verder bij de bezorger als YYpost een nummer doorgeeft dat Peek herkent.
@@ -31,7 +31,7 @@ Spaties, streepjes en kleine letters maken in Peek niet uit.
 
 ## Statussen van YYpost uitgelegd
 
-De tracker van YYpost toont Engelstalige regels: het magazijn in Shenzhen, de export, de vlucht, de inklaring in het land van bestemming en daarna de regels van de partner die het pakket verder vervoert, zoals [GOFO](carrier:gofo) in de Verenigde Staten, [EcoScooting](carrier:ecoscooting) in Spanje of [iMile](carrier:imile). In de volgorde waarin ze meestal komen:
+De tracker van YYpost toont Engelstalige regels: het magazijn in Shenzhen, de export, de vlucht, de inklaring in het land van bestemming en daarna de regels van de partner die het pakket verder vervoert, zoals [GOFO](carrier:gofo) in de Verenigde Staten, [EcoScooting](carrier:ecoscooting) in Spanje en Portugal of [iMile](carrier:imile). In de volgorde waarin ze meestal komen:
 
 | YYpost toont | Wat het voor jou betekent | Peek toont |
 | --- | --- | --- |
@@ -46,11 +46,11 @@ De tracker van YYpost toont Engelstalige regels: het magazijn in Shenzhen, de ex
 | `Loaded on Vehicle`, `Departed GOFO Regional Hub`, `Arrived at GOFO Delivery Station` en andere GOFO-regels | De laatste kilometers bij GOFO in de Verenigde Staten. | "In transit" |
 | `Delivery, Your order has arrived at 【…】` | Bij een bezorgdepot van iMile. Het bericht van iMile over de geplande bezorgdag verandert de fase niet. | "In transit" |
 | `Out of delivery` | Op bezorgrit bij de lokale vervoerder. Bij EcoScooting telt Peek de eerste zo'n regel als overname ("In transit") en de volgende als bezorgritten. | "Out for delivery" |
-| `Delivery Exception, …` (bijvoorbeeld `Incorrect/Insufficient Address`) | De bezorging is mislukt; de reden staat achter de komma. | "Delivery attempted" |
+| `Delivery Exception, …` (bijvoorbeeld `Incorrect/Insufficient Address`), `Delivery Failed, …` | De bezorging is mislukt; de reden staat achter de komma. | "Delivery attempted" |
 | `Address Corrected` | Het adres is verbeterd en het pakket gaat weer op weg. | "In transit" |
 | `Delivered` | Bezorgd. | "Delivered" |
 
-**Tijden.** YYpost schrijft de tijden zonder tijdzone, op de klok van de plaats van de scan, en Peek leest ze zo. Regels van EcoScooting zonder code of plaats van YYpost leest het op de klok van Madrid.
+**Tijden.** YYpost schrijft de tijden op de klok van de plaats van de scan, zonder tijdzone erbij. Peek rekent ze om naar je eigen tijd.
 
 ## Levertijden en wie bezorgt in Nederland en België
 

@@ -1,0 +1,6 @@
+Peek no longer closes on phones with a 12-hour clock.
+New Temu parcels show Temu’s own history.
+Reading your Amazon orders again is faster and keeps older parcels up to date.
+Search and filters also cover orders and shops you’re waiting for.
+“Arriving today” keeps parcels that are out for delivery.
+A carrier you change without an account stays changed.

@@ -71,6 +71,13 @@ describe('CarrierQuestion', () => {
     expect(onAsk).not.toHaveBeenCalled();
   });
 
+  it('opens the form of a carrier that shows a parcel only with its house number', async () => {
+    const { onAsk, onInput } = ask({ kind: 'several', choices: [{ carriers: ['trans-o-flex'] }] }, { trackingNumber: '9000000001' });
+    await userEvent.click(button('trans-o-flex'));
+    expect(onInput).toHaveBeenCalledExactlyOnceWith('trans-o-flex');
+    expect(onAsk).not.toHaveBeenCalled();
+  });
+
   it('has one button when no carrier’s numbers look like it', async () => {
     const { onAsk } = ask({ kind: 'none', choices: [] }, { note: 'Check the number.' });
     expect(screen.getByText('Check the number.')).toBeVisible();

@@ -1,6 +1,6 @@
 import { activeRequirements, carrierDefinition, carrierInfo, normalizeTrackingNumber } from 'universal-parcel-scraper';
 import postcodes from '../../shared/postcode-examples.json';
-import { carrierRequirements, type CarrierInputRequirement } from './carriers';
+import { carrierRequirements, type FormRequirement } from './carriers';
 import type { CarrierId } from '../types';
 
 /**
@@ -115,7 +115,7 @@ export function sentPostcodeCountry(carrierId: CarrierId, country: string | null
 }
 
 // One field per requirement and country, so callers may compare them as they compare requirements.
-const foreignFields = new WeakMap<CarrierInputRequirement, Map<string, CarrierInputRequirement>>();
+const foreignFields = new WeakMap<FormRequirement, Map<string, FormRequirement>>();
 
 /**
  * The postcode field for a postcode from `country`. The carrier's own field
@@ -124,11 +124,11 @@ const foreignFields = new WeakMap<CarrierInputRequirement, Map<string, CarrierIn
  * country's example or none.
  */
 export function postcodeFieldFor(
-  requirement: CarrierInputRequirement,
+  requirement: FormRequirement,
   carrierId: CarrierId,
   trackingNumber: string,
   country: string | null | undefined,
-): CarrierInputRequirement {
+): FormRequirement {
   if (requirement.field !== 'dpdPostcode' || !sentPostcodeCountry(carrierId, country)
     || !takesAnyPostcode(carrierId, trackingNumber) || !readsPostcodeCountry(carrierId, trackingNumber)) return requirement;
   let fields = foreignFields.get(requirement);

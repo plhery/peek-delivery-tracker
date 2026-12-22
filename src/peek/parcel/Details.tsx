@@ -8,6 +8,7 @@ import { guideHref } from '../../guides/guideLookup';
 import type { Locale } from '../../lib/locale';
 import { numberToCheck, type Translate } from '../../lib/messages';
 import { trackAction } from '../../lib/analytics';
+import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { importChargesLine } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
 import { carrierHasWebsite } from '../../lib/carrierWebsite';
@@ -189,7 +190,7 @@ export function NoteCard({ note }: { note: Note }) {
  * says when Peek last asked the carrier. The carrier's own page is linked
  * below the number, and again in the note of a carrier whose site is down.
  */
-export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDelivered }: {
+export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseNumber, onMarkDelivered }: {
   view: ParcelLinkView;
   stage: Stage | null;
   flag: ParcelAttention | null;
@@ -198,6 +199,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDeliv
   carrier: CarrierInfo;
   /** The site of the carrier tracking the parcel is down, as the page shows it. */
   outage?: ParcelWithEvents['carrierOutage'];
+  /** The parcel's own carrier needs the house number of the delivery address: its owner adds it at the front door. */
+  onAddHouseNumber?: () => void;
   /** The reader's own parcel, not marked yet: the quiet note offers to mark it as delivered. */
   onMarkDelivered?: () => void;
 }) {
@@ -213,6 +216,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDeliv
   const amazonGuide = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
   const scan = currentEvent(parcel.events, parcel.returnHeld);
   const notes: Note[] = [];
+  useHouseNumberShown(automatic && !outage && !!onAddHouseNumber, 'page');
 
   if (trouble) notes.push({ id: 'trouble', icon: <Glyph name="info" />, body: t(parcelLinkErrorKey(trouble)) });
   if (!automatic) {
@@ -226,6 +230,9 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDeliv
     const name = carrierInfo(outage.carrier, locale).name;
     notes.push({ id: 'outage', icon: <Icon name="refresh" />, body: t('parcel.carrierOutage', { carrier: name }),
       ...outage.trackingUrl ? { link: { label: t('parcel.carrierOutageLink', { carrier: name }), href: outage.trackingUrl, action: 'parcel-carrier-link' } } : {} });
+  } else if (onAddHouseNumber) {
+    notes.push({ id: 'house-number', icon: <Glyph name="info" />, body: t('detail.houseNumberAsked', { carrier: carrierInfo(parcel.carrier, locale).name }),
+      action: { label: t('detail.houseNumberAction'), run: onAddHouseNumber } });
   } else if (parcel.syncError && !numberToCheck(parcel.syncError)) {
     // A number to check says so on the card. A carrier that could not be reached yet for a parcel with no scans is asked again.
     const awaited = awaitedCarrier(parcel);

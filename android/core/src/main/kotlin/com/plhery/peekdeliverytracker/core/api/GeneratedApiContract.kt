@@ -11560,11 +11560,18 @@ data class CreatePackageResponse(
 )
 
 @Serializable
+data class DeliveryAddress(
+    val postcode: String? = null,
+    val houseNumber: String,
+)
+
+@Serializable
 data class CreatePackageRequest(
     val trackingNumber: String,
     val label: String? = null,
     val carrier: CarrierId? = null,
     val trackingUrl: String? = null,
+    val deliveryAddress: DeliveryAddress? = null,
     val dpdPostcode: String? = null,
     val dpdPostcodeCountry: String? = null,
     val phoneDigits: String? = null,
@@ -11591,6 +11598,7 @@ data class SameParcelRequest(
 data class ChangePackageCarrierRequest(
     val carrier: CarrierId,
     val trackingUrl: String? = null,
+    val deliveryAddress: DeliveryAddress? = null,
     val dpdPostcode: String? = null,
     val dpdPostcodeCountry: String? = null,
     val phoneDigits: String? = null,
@@ -12144,6 +12152,7 @@ data class PublicLookupRequest(
     val trackingNumber: String,
     val carrier: CarrierId? = null,
     val trackingUrl: String? = null,
+    val deliveryAddress: DeliveryAddress? = null,
     val dpdPostcode: String? = null,
     val dpdPostcodeCountry: String? = null,
     val phoneDigits: String? = null,
@@ -12569,6 +12578,7 @@ data class TokenParcelsResponse(
 data class ParcelLinkCarrierRequest(
     val carrier: CarrierId,
     val trackingUrl: String? = null,
+    val deliveryAddress: DeliveryAddress? = null,
     val dpdPostcode: String? = null,
     val dpdPostcodeCountry: String? = null,
     val phoneDigits: String? = null,

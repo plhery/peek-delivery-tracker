@@ -27,8 +27,9 @@ using Peek involves.
   with, such as where it was taken. They are stored with your account, as your
   parcels are, and are not end-to-end encrypted.
 - What some carriers need besides the number, when you supply it: a delivery
-  postcode, a private tracking link, a reference that itself contains the
-  postcode, or the last four digits of the recipient's or sender's phone.
+  postcode, the house number of the delivery address, a private tracking link, a
+  reference that itself contains the postcode, or the last four digits of the
+  recipient's or sender's phone.
 - A link to a shop's tracking or order page, from an email you forward, one
   you paste or one an assistant you connect sends: in an account, the service
   keeps it with what it brought, and with the cookies the shop's site gives when

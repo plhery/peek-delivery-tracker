@@ -16,6 +16,7 @@ import { ADVANCED_SWITCH_NAMES } from '../lib/advancedSwitchList';
 import { isLocale, type Locale } from '../lib/locale';
 import { createECDH } from 'node:crypto';
 import { HttpError, parseUuid } from './api';
+import { capabilityUrlFromAddress, capabilityUrlTakesAddress } from 'universal-parcel-scraper/app';
 import { capabilityUrlFromTyped, normalizeCarrierInputs } from './carriers';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isPublicHost, urlHost } from './publicAddress';
@@ -81,6 +82,28 @@ function postcodeCountry(carrier: CarrierId, trackingNumber: string, postcode: s
 }
 
 /**
+ * The carrier's own tracking link for the delivery address given beside a number (trans-o-flex's postcode and house
+ * number), built here from the two values once the scraper has checked them: a form sends them, never a link of its
+ * making. Null when none is given. No refusal repeats a value: its text reaches the logs.
+ */
+function deliveryAddressLink(carrier: string, trackingNumber: string, payload: JsonObject): string | null {
+  const address = payload.deliveryAddress;
+  if (address === undefined || address === null) return null;
+  if (!isRecord(address) || typeof address.houseNumber !== 'string' || typeof (address.postcode ?? '') !== 'string') {
+    throw new HttpError(400, 'The delivery address must be a postcode and a house number, both text');
+  }
+  if (payload.trackingUrl || payload.dpdPostcode) {
+    throw new HttpError(400, 'Send the delivery address without a tracking link or a postcode beside it');
+  }
+  if (!capabilityUrlTakesAddress(carrier, trackingNumber)) {
+    throw new HttpError(400, `${carrierInfo(carrier as CarrierId).name} takes no delivery address for this number`);
+  }
+  const link = capabilityUrlFromAddress(carrier, trackingNumber, { postcode: String(address.postcode ?? ''), houseNumber: address.houseNumber });
+  if (!link) throw new HttpError(400, 'Enter the delivery postcode and the house number, such as 12 or 12a');
+  return link;
+}
+
+/**
  * `country`: the reader's (lookupCountry), where a mobile number as dialled there is refused. `typed`: false for the
  * number a parcel is saved under, which has lost the letter case it was typed in (packageCarrierValues).
  * `amazonAccount`: an Amazon-delivered number is kept, for a parcel an app imported from the reader's Amazon account,
@@ -132,7 +155,8 @@ export function newPackageValues(payload: JsonObject, country: string | null = n
   if (/^44\d{16}$/.test(trackingNumber)) carrier = 'quickpac';
   // A carrier whose tracker reads the id's letter case, which the number checked above loses (7 Hours Express, Trusk),
   // is asked about an id given without its link through the link its page opens, built from the id as typed.
-  const trackingUrl = rawTrackingUrl.trim() || !typed ? rawTrackingUrl : capabilityUrlFromTyped(carrier, rawTracking) ?? '';
+  const trackingUrl = deliveryAddressLink(carrier, trackingNumber, payload)
+    ?? (rawTrackingUrl.trim() || !typed ? rawTrackingUrl : capabilityUrlFromTyped(carrier, rawTracking) ?? '');
   let extras: ReturnType<typeof normalizeCarrierInputs>;
   try {
     extras = normalizeCarrierInputs(
@@ -172,6 +196,7 @@ export function packageCarrierValues(
     dpdPostcode: payload.dpdPostcode ?? '',
     dpdPostcodeCountry: payload.dpdPostcodeCountry ?? '',
     phoneDigits: payload.phoneDigits ?? '',
+    deliveryAddress: payload.deliveryAddress,
   }, null, false);
   return {
     carrier: values.carrier,

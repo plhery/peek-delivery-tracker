@@ -21,9 +21,10 @@ export type LandingPart = 'pill-rating' | 'ways' | 'moves' | 'estimate' | 'revie
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
  * about, the kind of notification opened, whether a parcel's card or its page showed it (`card`, `page`), or the note
  * Import from shops is offered under: a number only the shop's account tracks (`account`), or its order number (`order`),
- * or what a link to a number filled: the front door's field (`door`) or the deliveries' Add (`add`).
+ * or what a link to a number filled: the front door's field (`door`) or the deliveries' Add (`add`). A house number's ask
+ * also says a parcel's change of carrier (`change`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app' | 'door' | 'add'
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app' | 'door' | 'add' | 'change'
   | LandingPart | PushKind | AppFunction | CarrierAskSpot;
 /** A function an assistant calls in the page (pageTools.ts), sent with `app-function` as the Android app's are. */
 export type AppFunction = 'list-parcels' | 'get-parcel' | 'open-parcel' | 'add-parcel';

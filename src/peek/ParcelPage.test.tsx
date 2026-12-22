@@ -1412,6 +1412,37 @@ describe('ParcelPage actions', () => {
     expect(takeCarrierHandoff()).toEqual({ text: 'JT0805136742918', pick: true, link: LINK_ID, carrier: 'j-and-t-cn' });
   });
 
+  it('asks the owner for the house number the parcel’s own carrier needs, through the front door, and no one else', async () => {
+    const parcel = { carrier: 'trans-o-flex', trackingNumber: '9000000001', syncStatus: 'error', syncError: 'carrier:input_required' } as const;
+    const asking = testView({ parcel });
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const asks = () => counted.mock.calls.filter(([name]) => name === 'house-number-shown');
+    // While the carrier's site is down, that is what the page says, and nothing is asked.
+    const down = testView({ parcel: { ...parcel, carrierOutage: { carrier: 'trans-o-flex', since: '2026-09-10T12:00:00Z' } } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: down });
+    mocks.read.mockResolvedValue(down);
+    const first = open();
+    expect(await screen.findByText(/tracking is having problems right now/)).toBeInTheDocument();
+    expect(asks()).toEqual([]);
+    first.unmount();
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: asking });
+    mocks.read.mockResolvedValue(asking);
+    const { unmount } = open();
+    const words = 'trans-o-flex shows this parcel only with the house number of the delivery address.';
+    expect(await screen.findByText(words)).toBeInTheDocument();
+    expect(asks()).toEqual([['house-number-shown', undefined, 'page']]);
+    counted.mockRestore();
+    expect(screen.queryByText(/More information is needed/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Add the house number' }));
+    expect(takeCarrierHandoff()).toEqual({ text: '9000000001', pick: true, link: LINK_ID, carrier: 'trans-o-flex' });
+    unmount();
+    // Someone the link was shared with is told that the check needs more, and offered nothing.
+    window.localStorage.clear();
+    open();
+    expect(await screen.findByText(/More information is needed/)).toBeInTheDocument();
+    expect(screen.queryByText(words)).toBeNull();
+  });
+
   it('asks the owner for another postcode once the parcel’s own carrier refused its own, starting from the one this device keeps', async () => {
     onTestFinished(() => window.localStorage.clear());
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');

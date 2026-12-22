@@ -212,6 +212,14 @@ describe('createDemoRepo', () => {
     expect(parcel.trackingUrl).toBe(trackingUrl);
   });
 
+  it('keeps a typed delivery address in the carrier’s link, as the server does', async () => {
+    const repo = createDemoRepo(window.localStorage);
+    const link = (streetno: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=${streetno}`;
+    const parcel = await repo.add({ trackingNumber: '9000000001', label: '', carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '12a' } });
+    expect(parcel.trackingUrl).toBe(link('12a'));
+    expect((await repo.changeCarrier!(parcel.id, { carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '14' } })).trackingUrl).toBe(link('14'));
+  });
+
   it('stores the postcode with a DPD parcel', async () => {
     const parcel = await createDemoRepo(window.localStorage).add({
       trackingNumber: '06080000000002',

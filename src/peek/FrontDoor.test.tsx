@@ -1014,6 +1014,32 @@ describe('FrontDoor', () => {
     expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: JT, carrier: 'j-and-t-cn', phoneDigits: '0123', carrierFrom: 'reader' }, expect.any(AbortSignal));
   });
 
+  it('asks a carrier that needs them for the postcode and house number, says what is missing, and sends both in its link', async () => {
+    const REF = '9000000001';
+    const waiting = testView({ parcel: { trackingNumber: REF, carrier: 'trans-o-flex', syncStatus: 'pending' }, stages: ['pending'] });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: waiting });
+    mocks.change.mockResolvedValue({ id: LINK_ID, key: OWNER_KEY, view: waiting });
+    writeCarrierHandoff(REF, Date.now(), { pick: true, link: LINK_ID, carrier: 'trans-o-flex' });
+    const user = userEvent.setup();
+    render(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />, { wrapper: servingGuides });
+    await user.type(await screen.findByRole('textbox', { name: /^Delivery postcode/ }), '10115');
+    await user.click(screen.getByRole('button', { name: 'Track' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter the house number of the delivery address, such as 12 or 12a.');
+    const houseNumber = screen.getByRole('textbox', { name: /^House number/ });
+    expect(houseNumber).toHaveAttribute('aria-invalid', 'true');
+    // The postcode goes to that carrier alone too: each line is said once, for both.
+    const help = 'trans-o-flex shows the parcel only with the postcode and house number.';
+    expect(screen.getAllByText(help)).toHaveLength(1);
+    expect(houseNumber).toHaveAccessibleDescription(help);
+    expect(screen.getByRole('textbox', { name: /^Delivery postcode/ })).toHaveAccessibleDescription(help);
+    expect(screen.queryByText(/when needed, to tracking services/)).not.toBeInTheDocument();
+    expect(screen.getAllByText('Never shown on shared links.')).toHaveLength(1);
+    await user.type(houseNumber, '12a');
+    await user.click(screen.getByRole('button', { name: 'Track' }));
+    await waitFor(() => expect(mocks.change).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: REF, carrier: 'trans-o-flex',
+      deliveryAddress: { postcode: '10115', houseNumber: '12a' }, carrierFrom: 'reader' }, expect.any(AbortSignal)));
+  });
+
   it('looks the number up afresh when this device no longer holds the key of the link that handed it back', async () => {
     writeCarrierHandoff('DEMO4471205', Date.now(), { pick: true, link: OTHER_LINK_ID });
     const user = userEvent.setup();

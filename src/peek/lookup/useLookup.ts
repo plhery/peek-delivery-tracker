@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackAction } from '../../lib/analytics';
 import { useDevicePostcode } from '../../lib/devicePostcode';
+import { countHouseNumberGiven } from '../../lib/houseNumberAsk';
 import type { GivenPostcode } from '../../lib/postcodeMemory';
 import { useTypingPause } from '../../lib/typingPause';
 import { changeParcelCarrier, detectCarrierPublic, lookupParcel, ParcelLinkError, parcelLinkErrorKey, type ParcelLookup } from '../links';
@@ -138,6 +139,7 @@ export function useLookup(
           await beat;
           if (controller.signal.aborted) return;
           trackAction(action, 'success');
+          if (job.houseNumber) countHouseNumberGiven('door');
           // The postcode it was given is kept apart from the parcel, with its country, for the next one.
           if (job.input.carrier && job.input.dpdPostcode) {
             works.rememberPostcode(job.input.carrier, job.input.dpdPostcode, job.input.dpdPostcodeCountry);

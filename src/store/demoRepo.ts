@@ -1,3 +1,4 @@
+import { capabilityUrlFromAddress } from 'universal-parcel-scraper/app';
 import demoSamples from '../../shared/delivery-demo.json';
 import {
   detectCarrier,
@@ -358,6 +359,11 @@ function withPeekAi(parcels: ParcelWithEvents[], now: number): ParcelWithEvents[
   });
 }
 
+/** The link kept with a parcel: the one given, or the carrier's own for a typed delivery address, as the server builds it. */
+function keptLink(trackingNumber: string, { carrier = 'unknown', deliveryAddress, trackingUrl }: Pick<NewParcelInput, 'carrier' | 'deliveryAddress' | 'trackingUrl'>): string | undefined {
+  return (deliveryAddress ? capabilityUrlFromAddress(carrier, trackingNumber, { postcode: '', ...deliveryAddress }) : trackingUrl?.trim()) || undefined;
+}
+
 /**
  * A local, offline backend used when Supabase is not configured.
  * Parcels live in localStorage and "refresh" advances a small simulation,
@@ -492,7 +498,7 @@ export function createDemoRepo(
         trackingNumber,
         label: input.label,
         carrier: input.carrier ?? detectCarrier(trackingNumber),
-        trackingUrl: input.trackingUrl?.trim() || undefined,
+        trackingUrl: keptLink(trackingNumber, input),
         dpdPostcode: input.dpdPostcode?.trim() || undefined,
         dpdPostcodeCountry: input.dpdPostcode?.trim() ? input.dpdPostcodeCountry : undefined,
         createdAt,
@@ -601,7 +607,7 @@ export function createDemoRepo(
         label: parcel.label,
         carrier: input.carrier,
         createdAt: parcel.createdAt,
-        trackingUrl: input.trackingUrl?.trim() || undefined,
+        trackingUrl: keptLink(parcel.trackingNumber, input),
         dpdPostcode: input.dpdPostcode?.trim() || undefined,
         dpdPostcodeCountry: input.dpdPostcode?.trim() ? input.dpdPostcodeCountry : undefined,
         archivedAt: parcel.archivedAt,

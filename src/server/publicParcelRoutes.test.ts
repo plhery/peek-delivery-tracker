@@ -285,6 +285,28 @@ describe('looking up a parcel without an account', () => {
     expect(named).toHaveBeenCalledTimes(2);
   });
 
+  it('writes a typed delivery address into the carrier\'s own link, and neither answers nor logs it', async () => {
+    allow();
+    const trackingUrl = 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a';
+    const create = vi.spyOn(SupabaseServiceClient.prototype, 'createOneOffParcel').mockResolvedValue({
+      link: storedLink({ owner: true }), created: true,
+      package: storedPackage({ tracking_number: '9000000001', carrier: 'trans-o-flex', tracking_url: trackingUrl, last_synced_at: null, sync_status: 'pending' }),
+    });
+    const given = { trackingNumber: '9000000001', carrier: 'trans-o-flex' };
+    const response = await lookup({ ...given, deliveryAddress: { postcode: '10115', houseNumber: '12a' } });
+    expect(response.status).toBe(201);
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'trans-o-flex', trackingUrl, dpdPostcode: null }), expect.any(String), null);
+    expect(await response.text()).not.toMatch(/10115|12a|streetno/);
+    create.mockClear();
+    // A refusal repeats neither value, wherever its text goes.
+    const refused = await lookup({ ...given, deliveryAddress: { postcode: '10115', houseNumber: 'Musterweg 3b' } }, nextIp());
+    expect(refused.status).toBe(400);
+    expect(await refused.text()).not.toMatch(/10115|Musterweg|3b/);
+    expect(create).not.toHaveBeenCalled();
+    expect(JSON.stringify([vi.mocked(console.log).mock.calls, vi.mocked(console.error).mock?.calls ?? [], vi.mocked(console.warn).mock?.calls ?? []]))
+      .not.toMatch(/10115|Musterweg|streetno/);
+  });
+
   it('stores the phone digits a lookup gives its carrier, and never answers them', async () => {
     allow();
     const create = vi.spyOn(SupabaseServiceClient.prototype, 'createOneOffParcel').mockResolvedValue({
@@ -1349,6 +1371,22 @@ describe('changing the carrier of a lookup', () => {
     expect(enqueue).toHaveBeenCalledExactlyOnceWith({ packageId: movedId, reason: 'added' });
     expect(wake).toHaveBeenCalledOnce();
     expect(lines()).toMatchObject([{ outcome: 'changed', tracking_number: trackingNumber, previous_carrier: 'unknown', carrier: 'dhl' }]);
+  });
+
+  it('moves the link with a typed delivery address in its carrier\'s own link, and nothing when it is already there', async () => {
+    const number = { tracking_number: '9000000001' };
+    const trackingUrl = 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a';
+    find({ owner: true }, number);
+    allow();
+    const moved = move();
+    const body = { carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '12a' } };
+    expect((await choose(body)).status).toBe(200);
+    expect(moved).toHaveBeenCalledExactlyOnceWith(linkId, keyHash,
+      { carrier: 'trans-o-flex', trackingUrl, dpdPostcode: null, dpdPostcodeCountry: null, phoneDigits: null });
+    find({ owner: true }, { ...number, carrier: 'trans-o-flex', tracking_url: trackingUrl, dpd_postcode: null, carrier_data: {} });
+    expect((await choose(body)).status).toBe(200);
+    expect(moved).toHaveBeenCalledOnce();
+    expect(JSON.stringify(vi.mocked(console.log).mock.calls)).not.toMatch(/10115|streetno/);
   });
 
   it('joins the parcel another lookup of the number already follows with that carrier', async () => {

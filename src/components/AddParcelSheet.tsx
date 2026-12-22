@@ -6,19 +6,21 @@ import { userErrorMessage } from '../lib/userMessages';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  type CarrierInputField,
+  addressForm,
   carrierInfo,
   carrierRequirements,
   carrierTrackingHintKey,
+  type FormField,
   formatTrackingNumber,
+  houseNumberCandidate,
   isPickupCode,
   normalizeTrackingNumber,
   notTrackingNumber,
   phoneDigitsCandidate,
   readTrackingInput,
-  requirementHelpKey,
   requirementSatisfied,
   tracksAutomatically,
+  typedInputsKey,
   typedRequirementValue,
 } from '../lib/carriers';
 import { countryName } from 'universal-parcel-scraper/app';
@@ -38,12 +40,15 @@ import { Icon } from './Icon';
 import { CarrierTruck } from './CarrierMark';
 import { CarrierPickerSheet } from './CarrierPickerSheet';
 import { PostcodeCountry } from './PostcodeCountry';
+import { RequirementHelp } from './RequirementHelp';
 import { LookupCountrySentence } from './LookupCountry';
 import { useTypingPause } from '../lib/typingPause';
 import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
 import { oneOfSeveral, severalNumbers } from '../lib/severalNumbers';
+import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
+import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import type { ApiAuth } from '../lib/apiClient';
 import type { ApiCarrierDetectionResponse, ApiParcelOrder, ApiShopWaitsResponse } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
@@ -119,13 +124,12 @@ export function AddParcelSheet({
   const [trackingInputValue, setTrackingInputValue] = useState(initialTrackingInput);
   // The input as it stood when typing last paused, or right after a paste.
   const [settledTrackingInput, setSettledTrackingInput] = useState(initialTrackingInput);
-  const [carrierInputs, setCarrierInputs] = useState<Record<Exclude<CarrierInputField, 'phoneDigits'>, string>>({
-    trackingUrl: '',
-    dpdPostcode: '',
-  });
+  const [typedUrl, setTypedUrl] = useState('');
   const [phoneInput, setPhoneInput] = useState<{ number: string; carrier: CarrierId; digits: string }>();
+  // Each carrier's house number is kept apart, as its postcode is.
+  const [houseNumbers, setHouseNumbers] = useState<Partial<Record<string, string>>>({});
   // Each carrier's postcode is kept apart: one typed for a carrier never goes to another.
-  const [carrierPostcodes, setCarrierPostcodes] = useState<Partial<Record<CarrierId, string>>>({});
+  const [carrierPostcodes, setCarrierPostcodes] = useState<Partial<Record<string, string>>>({});
   // And the country each is from, chosen beside it.
   const [postcodeCountryChoices, setPostcodeCountryChoices] = useState<Partial<Record<CarrierId, string>>>({});
   const [region] = useState(deviceCountry);
@@ -361,33 +365,44 @@ export function AddParcelSheet({
     && ['none', 'unasked', 'failed'].includes(check.status)
     ? currentRecognition?.inputSuggested?.field === 'phoneDigits' ? currentRecognition.inputSuggested.carrier
       : phoneDigitsCandidate(parsedTracking.candidates, trackingNumber) : undefined;
+  // And one whose shape one carrier shows only with the house number of the delivery address (trans-o-flex's barcodes).
+  const houseSuggested = selectedCarrier === 'auto' && !amazonNumber && resolvedCarrier === 'unknown' && !suggested && !phoneSuggested
+    && ['none', 'unasked', 'failed'].includes(check.status)
+    ? houseNumberCandidate(parsedTracking.candidates, trackingNumber) : undefined;
   // The carrier the fields are for.
-  const inputCarrier = suggested ?? phoneSuggested ?? resolvedCarrier;
+  const inputCarrier = suggested ?? phoneSuggested ?? houseSuggested ?? resolvedCarrier;
+  const parsedCarrierTrackingUrl =
+    parsedTracking.carrier === inputCarrier ? parsedTracking.trackingUrl : undefined;
+  const inputsKey = typedInputsKey(inputCarrier, trackingNumber, parsedCarrierTrackingUrl);
+  // The postcode and house number a carrier needs together go with the parcel in its own link; a pasted link that
+  // carries both asks for nothing.
+  const address = carrier && !suggested ? addressForm(inputCarrier, trackingNumber, parsedCarrierTrackingUrl,
+    { postcode: carrierPostcodes[inputsKey], houseNumber: houseNumbers[inputsKey] }) : null;
   const chosenCountry = carrier ? postcodeCountryChoices[inputCarrier] : undefined;
   const carrierFields = !carrier ? [] : suggested
     ? carrierRequirements(suggested, trackingNumber).filter(({ field }) => field === 'dpdPostcode')
       .map((requirement) => ({ ...requirement, optional: true }))
-    : carrierRequirements(inputCarrier, trackingNumber);
+    : address ? address.given ? [] : address.requirements : carrierRequirements(inputCarrier, trackingNumber);
   // A required postcode starts from one given before, with its country; an optional one is only offered.
   const { value: postcodeValue, offered: offeredPostcode, country: rememberedCountry } = rememberedPostcodeField(inputCarrier,
-    trackingNumber, carrierFields.find(({ field }) => field === 'dpdPostcode'), carrierPostcodes[inputCarrier], postcodes, chosenCountry);
+    trackingNumber, carrierFields.find(({ field }) => field === 'dpdPostcode'), address ? address.postcode : carrierPostcodes[inputsKey], postcodes, chosenCountry);
   // A postcode is from the country the reader names, the remembered one's, or the device's when the carrier takes it.
   const postcodeCountry = carrier
     ? chosenCountry ?? initialPostcodeCountry(inputCarrier, trackingNumber, [rememberedCountry, region]) : null;
   const requirements = carrierFields
     .map((requirement) => postcodeFieldFor(requirement, inputCarrier, trackingNumber, postcodeCountry));
+  const asksHouseNumber = requirements.some(({ field }) => field === 'houseNumber');
+  useHouseNumberShown(asksHouseNumber, 'add');
   const requiresCarrierConfirmation =
     selectedCarrier === 'auto' && parsedTracking.confidence === 'low'
     && !tracksAutomatically(parsedTracking.carrier);
-  const parsedCarrierTrackingUrl =
-    parsedTracking.carrier === resolvedCarrier ? parsedTracking.trackingUrl : undefined;
-  const carrierInputValue = (field: CarrierInputField) =>
-    field === 'trackingUrl' && parsedCarrierTrackingUrl
-      ? parsedCarrierTrackingUrl
+  const carrierInputValue = (field: FormField) =>
+    field === 'trackingUrl' ? parsedCarrierTrackingUrl || typedUrl
       : field === 'phoneDigits' ? phoneInput?.number === normalizedNumber && phoneInput.carrier === inputCarrier ? phoneInput.digits : ''
-        : field === 'dpdPostcode' ? postcodeValue : carrierInputs[field];
+        : field === 'houseNumber' ? address?.houseNumber ?? '' : postcodeValue;
   const requirementsSatisfied = requirements.every((requirement) =>
     requirementSatisfied(requirement, carrierInputValue(requirement.field)));
+  const houseNumberCheck = useHouseNumberCheck(requirements, address?.houseNumber ?? '');
   const carrierHint = carrier
     ? shippingConfirmed ? t(currentVerification?.amazonShippingStatus === 'expired' ? 'add.amazonHistoryExpired' : 'add.amazonShippingConfirmed') : requiresCarrierConfirmation
       ? t('add.confirmCarrier', {
@@ -564,14 +579,16 @@ export function AddParcelSheet({
     setSaving(true);
     setError(null);
     setExistingParcelId(null);
-    const postcode = requirements.some(({ field }) => field === 'dpdPostcode')
+    const postcode = !address && requirements.some(({ field }) => field === 'dpdPostcode')
       ? carrierInputValue('dpdPostcode').trim().toUpperCase()
       : undefined;
+    const addressDetails = address?.details(carrierInputValue('dpdPostcode'));
     const phoneDigits = requirements.some(({ field }) => field === 'phoneDigits')
       ? carrierInputValue('phoneDigits').trim() || undefined
       : undefined;
-    // A suggested carrier goes only with its postcode or the phone's digits.
-    const savedCarrier = suggested && postcode ? suggested : phoneSuggested && phoneDigits ? phoneSuggested : resolvedCarrier;
+    // A suggested carrier goes only with its postcode, the phone's digits or the address.
+    const savedCarrier = suggested && postcode ? suggested : phoneSuggested && phoneDigits ? phoneSuggested
+      : houseSuggested && addressDetails?.deliveryAddress ? houseSuggested : resolvedCarrier;
     // Who named it, kept to count how often Peek does: the check of the carriers (a carrier it named and the reader
     // took counts as its), the number's format, or the reader.
     const carrierFrom: CarrierFrom = savedCarrier === 'unknown' ? 'none'
@@ -585,7 +602,8 @@ export function AddParcelSheet({
         trackingNumber: trackingNumber.trim(),
         label: label.trim(),
         carrier: savedCarrier,
-        trackingUrl: requirements.some(({ field }) => field === 'trackingUrl')
+        deliveryAddress: addressDetails?.deliveryAddress,
+        trackingUrl: addressDetails ? addressDetails.trackingUrl : requirements.some(({ field }) => field === 'trackingUrl')
           ? carrierInputValue('trackingUrl').trim()
           : undefined,
         dpdPostcode: suggested && !postcode ? undefined : postcode,
@@ -597,6 +615,7 @@ export function AddParcelSheet({
       });
       if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
       if (alone) trackAction('add-several-add', 'success', undefined, 'one');
+      if (asksHouseNumber && carrierInputValue('houseNumber').trim()) countHouseNumberGiven('add');
       if (!mounted.current) return;
       saved.current = parcel?.id ?? null;
       onClose();
@@ -829,21 +848,21 @@ export function AddParcelSheet({
                           if (requirement.field === 'dpdPostcode') {
                             setCarrierPostcodes((current) => ({
                               ...current,
-                              [inputCarrier]: value,
+                              [inputsKey]: value,
                             }));
                           } else if (requirement.field === 'phoneDigits') {
                             setPhoneInput({ number: normalizedNumber, carrier: inputCarrier, digits: value });
+                          } else if (requirement.field === 'houseNumber') {
+                            setHouseNumbers((current) => ({ ...current, [inputsKey]: value }));
                           } else {
-                            setCarrierInputs((current) => ({
-                              ...current,
-                              [requirement.field]: value,
-                            }));
+                            setTypedUrl(value);
                           }
                         }}
+                        aria-invalid={(requirement.field === 'houseNumber' && houseNumberCheck.wrong) || undefined}
                         onBlur={requirement.field === 'dpdPostcode' ? () => setCarrierPostcodes((current) => ({
                           ...current,
-                          [inputCarrier]: current[inputCarrier]?.trim(),
-                        })) : undefined}
+                          [inputsKey]: current[inputsKey]?.trim(),
+                        })) : requirement.field === 'houseNumber' ? houseNumberCheck.onBlur : undefined}
                         autoCapitalize={requirement.type === 'url' ? 'none' : lettersPostcode(requirement) ? 'characters' : undefined}
                         autoCorrect="off"
                         spellCheck={false}
@@ -855,7 +874,7 @@ export function AddParcelSheet({
                         type="button"
                         className="field__suggestion"
                         onClick={() => {
-                          setCarrierPostcodes((current) => ({ ...current, [inputCarrier]: offeredPostcode.postcode }));
+                          setCarrierPostcodes((current) => ({ ...current, [inputsKey]: offeredPostcode.postcode }));
                           // The postcode goes with the country it was given from.
                           const { country } = offeredPostcode;
                           if (country) setPostcodeCountryChoices((current) => ({ ...current, [inputCarrier]: country }));
@@ -868,11 +887,7 @@ export function AddParcelSheet({
                       <small className="field__help">
                         {t('detail.inputSuggested', { carrier: carrierInfo(suggested, locale).name })}
                       </small>
-                    ) : requirement.help && (
-                      <small className="field__help">
-                        {t(requirementHelpKey(inputCarrier, requirement), { carrier: carrierInfo(inputCarrier, locale).name })}
-                      </small>
-                    )}
+                    ) : <RequirementHelp carrier={inputCarrier} requirement={requirement} wrong={houseNumberCheck.wrong} />}
                   </label>
                 ))}
             </div>

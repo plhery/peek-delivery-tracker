@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { credentialName, scrubAddress, scrubQueryString, shopPageAddress, withoutCredentials } from './credentials';
+import { credentialName, scrubAddress, scrubQueryString, scrubValue, shopPageAddress, withoutCredentials } from './credentials';
 
 describe('access values', () => {
   it('are named after a key, a token, a password, a session, a signature or a cookie', () => {
@@ -22,6 +22,23 @@ describe('access values', () => {
     expect(scrubQueryString('?number=TEST1&token=x', '/api/parcels')).toBe('number=TEST1&token=[Filtered]');
     expect(scrubQueryString([['number', 'TEST1'], ['api_key', 'x']], '/api/parcels')).toEqual([['number', 'TEST1'], ['api_key', '[Filtered]']]);
     expect(scrubQueryString({ t: 'x' }, '/api/email/unsubscribe')).toEqual({ t: '[Filtered]' });
+  });
+
+  it('are joined by a house number and the postcode beside it, an address, while a postcode alone stays', () => {
+    const lookup = 'https://insight.tof.de/tracking/v2/shipments?ref=9000000001&type=ref&zip=10115&streetno=12a&lang=de';
+    const filtered = 'https://insight.tof.de/tracking/v2/shipments?ref=9000000001&type=ref&zip=[Filtered]&streetno=[Filtered]&lang=de';
+    expect(scrubAddress(lookup)).toBe(filtered);
+    expect(withoutCredentials(`GET ${lookup} answered 503`)).toBe(`GET ${filtered} answered 503`);
+    expect(scrubQueryString({ zip: '10115', streetno: '12a', ref: '9000000001' }, '')).toEqual({ zip: '[Filtered]', streetno: '[Filtered]', ref: '9000000001' });
+    expect(scrubQueryString([['zip', '10115'], ['streetno', '12a']], '')).toEqual([['zip', '[Filtered]'], ['streetno', '[Filtered]']]);
+    // A lookup's body, as an object, as text and cut short.
+    const body = { trackingNumber: '9000000001', deliveryAddress: { postcode: '10115', houseNumber: '12a' } };
+    const kept = { trackingNumber: '9000000001', deliveryAddress: { postcode: '[Filtered]', houseNumber: '[Filtered]' } };
+    expect(scrubValue({ data: body })).toEqual({ data: kept });
+    expect(withoutCredentials(JSON.stringify(body))).toBe(JSON.stringify(kept));
+    expect(withoutCredentials('{"deliveryAddress":{"houseNumber":"12a","postcode":"101')).not.toMatch(/12a|101/);
+    expect(scrubAddress('https://example.test/track?number=TEST1&zip=10115')).toBe('https://example.test/track?number=TEST1&zip=10115');
+    expect(scrubValue({ dpdPostcode: '8000', postcode: '8000' })).toEqual({ dpdPostcode: '8000', postcode: '8000' });
   });
 
   it('leave out the whole path and query of a shop\'s tracking page, which opens the reader\'s order', () => {

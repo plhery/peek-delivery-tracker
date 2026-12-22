@@ -112,6 +112,7 @@ async function lookupDetails(input: ParcelLookupInput): Promise<ApiParcelLinkCar
     // Like adding to an account: the carrier the number's shape says, unless one was chosen.
     carrier: input.carrier ?? detectCarrier(trackingNumber),
     ...(input.trackingUrl?.trim() ? { trackingUrl: input.trackingUrl.trim() } : {}),
+    ...(input.deliveryAddress ? { deliveryAddress: input.deliveryAddress } : {}),
     ...(input.dpdPostcode?.trim() ? { dpdPostcode: input.dpdPostcode.trim() } : {}),
     ...(input.dpdPostcode?.trim() && input.dpdPostcodeCountry ? { dpdPostcodeCountry: input.dpdPostcodeCountry } : {}),
     ...(input.phoneDigits?.trim() ? { phoneDigits: input.phoneDigits.trim() } : {}),

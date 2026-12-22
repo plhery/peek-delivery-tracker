@@ -483,6 +483,57 @@ describe('a carrier that shows the number with the phone’s digits', () => {
   });
 });
 
+describe('a carrier that shows the parcel only with its delivery postcode and house number', () => {
+  // Made-up numbers: a barcode that ends in 49 and the postcode it is for, and a reference in a shipper's link.
+  const BARCODE = '123456789012345674910115';
+  const REF = '9000000001';
+  const link = (query: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?${query}`;
+  const fill = (field: 'dpdPostcode' | 'houseNumber', value: string): LookupEvent => ({ type: 'fill', carrier: 'trans-o-flex', field, value });
+
+  it('offers the house number of a barcode nobody knew, and names the carrier only with it', () => {
+    const pasting = run([pasted(BARCODE), { type: 'answer', answer: { trackingNumber: BARCODE, carrier: 'unknown', asked: ['inpost'] } }]);
+    expect(survey(pasting)).toMatchObject({ carrier: 'unknown', suggested: 'trans-o-flex', suggestedBy: 'shape', inputCarrier: 'trans-o-flex',
+      fields: [{ field: 'houseNumber', optional: true }], missing: null, need: null });
+    expect(run([track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'unknown', input: { trackingNumber: BARCODE, carrierFrom: 'none' } });
+    expect(run([fill('houseNumber', '12a'), track], [], pasting).job).toEqual({ type: 'lookup', carrier: 'trans-o-flex', houseNumber: true,
+      input: { trackingNumber: BARCODE, carrier: 'trans-o-flex', deliveryAddress: { houseNumber: '12a' }, carrierFrom: 'format' } });
+  });
+
+  it('asks a chosen carrier’s number for both, one never without the other', () => {
+    const chosen = run([typed(REF), { type: 'choose', carrier: 'trans-o-flex' }]);
+    expect(survey(chosen).fields.map(({ field, optional }) => [field, optional])).toEqual([['dpdPostcode', true], ['houseNumber', true]]);
+    const half = run([fill('dpdPostcode', '10115'), track], [], chosen);
+    expect(half).toMatchObject({ job: null, trouble: { kind: 'validation', message: 'error.houseNumber' } });
+    expect(run([fill('houseNumber', '12a'), track], [], chosen)).toMatchObject({ job: null, trouble: { kind: 'validation', message: 'error.postcode' } });
+    expect(run([fill('houseNumber', '12a'), track], [], half).job).toEqual({ type: 'lookup', carrier: 'trans-o-flex', houseNumber: true,
+      input: { trackingNumber: REF, carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '12a' }, carrierFrom: 'reader' } });
+  });
+
+  it('asks nothing for a link that carries the address, and starts from the postcode of one that lacks the house number', () => {
+    const complete = link(`ref=${BARCODE}&type=barcode&zip=10115&streetno=12a`);
+    expect(run([pasted(complete)]).job).toEqual({ type: 'lookup', carrier: 'trans-o-flex',
+      input: { trackingNumber: BARCODE, carrier: 'trans-o-flex', trackingUrl: complete, carrierFrom: 'format' } });
+    const lacking = run([pasted(link(`ref=${REF}&type=ref&zip=10115`))]);
+    expect(lacking.job).toBeNull();
+    expect(survey(lacking)).toMatchObject({ fields: [{ field: 'dpdPostcode' }, { field: 'houseNumber' }], need: null });
+    expect(survey(lacking).input('dpdPostcode')).toBe('10115');
+    expect(run([fill('houseNumber', '7'), track], [], lacking).job).toMatchObject({
+      input: { deliveryAddress: { postcode: '10115', houseNumber: '7' } }, houseNumber: true });
+  });
+
+  it('never sends a pasted link with an address typed before it', () => {
+    const before = run([typed(REF), { type: 'choose', carrier: 'trans-o-flex' }, fill('dpdPostcode', '10115'), fill('houseNumber', '12')]);
+    const complete = link('ref=9000000002&type=ref&zip=80331&streetno=5');
+    expect(run([pasted(complete)], [], before).job).toMatchObject({ type: 'lookup', input: { trackingNumber: '9000000002', trackingUrl: complete } });
+    // Nor starts the fields of one that lacks the house number from it.
+    const lacking = run([pasted(link('ref=9000000002&type=ref&zip=80331'))], [], before);
+    expect([survey(lacking).input('dpdPostcode'), survey(lacking).input('houseNumber')]).toEqual(['80331', '']);
+    // A house number typed and emptied again there leaves the link to go as it came.
+    expect(run([fill('houseNumber', '5'), fill('houseNumber', ''), track], [], lacking).job)
+      .toMatchObject({ input: { trackingUrl: link('ref=9000000002&type=ref&zip=80331') } });
+  });
+});
+
 describe('a postcode this device gave before', () => {
   const GLS = 'gls-ch';
   const choose = (carrier: CarrierId, postcodes: readonly GivenPostcode[]) =>
@@ -551,6 +602,21 @@ describe('a number this device already follows', () => {
   it('looks up again when another carrier is chosen for the number', () => {
     const state = run([typed(UPS), { type: 'choose', carrier: 'dhl' }, track], device);
     expect(state.job).toMatchObject({ type: 'lookup', input: { trackingNumber: UPS, carrier: 'dhl' } });
+  });
+
+  it('looks up again the parcel whose own page asks its carrier for more, for as long as that carrier is chosen', () => {
+    const own = { type: 'choose', carrier: 'ups', completing: 'k7Qm2xHd9RtW' } as const;
+    const completing = run([typed(UPS), own], device);
+    expect(survey(completing, device)).toMatchObject({ onDevice: null, source: 'chosen', carrier: 'ups' });
+    expect(run([track], device, completing).job).toMatchObject({ type: 'lookup', input: { trackingNumber: UPS, carrier: 'ups' } });
+    // The same carrier picked again, or after automatic detection or another number, still asks.
+    const again = { type: 'choose', carrier: 'ups' } as const;
+    expect(survey(run([again], device, completing), device).onDevice).toBeNull();
+    for (const away of [[{ type: 'choose', carrier: 'auto' }], [typed('DEMO4471205'), typed(UPS)]] as const) {
+      const left = run([...away], device, completing);
+      expect(survey(left, device).onDevice).toEqual(device[0]);
+      expect(survey(run([again], device, left), device).onDevice).toBeNull();
+    }
   });
 
   it('does not question the check digit of a number it already follows', () => {

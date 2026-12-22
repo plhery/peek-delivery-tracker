@@ -301,7 +301,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'pause', text: handed.text });
     send({ type: 'blur' });
     if (handed.carrier && Object.hasOwn(works.CARRIERS, handed.carrier)) {
-      send({ type: 'choose', carrier: handed.carrier as CarrierId });
+      send({ type: 'choose', carrier: handed.carrier as CarrierId, completing: relinking.current?.id });
       setLed((count) => count + 1);
     } else setPicking(true);
   }, [account, covered, works, put, send, touch]);

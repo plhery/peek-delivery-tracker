@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -513,5 +513,91 @@ describe('a carrier that shows the number with the phone’s digits', () => {
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={vi.fn()} onClose={vi.fn()} initialTrackingInput={number} />, { wrapper: servingGuides });
     expect(await screen.findByRole('button', { name: /^J&T Express has this parcel/ })).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: /^Last 4 digits of the phone number/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('a carrier that shows the parcel only with its delivery postcode and house number', () => {
+  // Made-up numbers: a barcode that ends in 49 and the postcode it is for, and a reference.
+  const barcode = '123456789012345674910115';
+  const link = (query: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?${query}`;
+
+  it('offers the house number of a barcode nobody knew, and names the carrier only with it', async () => {
+    vi.mocked(lookupCarrier).mockResolvedValue({ trackingNumber: barcode, carrier: 'unknown', asked: ['inpost'] });
+    const onAdd = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    const { unmount } = render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={barcode} />, { wrapper: servingGuides });
+    const houseNumber = await screen.findByRole('textbox', { name: /^House number/ });
+    expect(houseNumber).not.toBeRequired();
+    // The barcode carries its postcode.
+    expect(screen.queryByRole('textbox', { name: /^Delivery postcode/ })).not.toBeInTheDocument();
+    await user.type(houseNumber, '12a');
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: barcode, carrier: 'trans-o-flex', carrierFrom: 'format',
+      deliveryAddress: { houseNumber: '12a' }, trackingUrl: undefined, dpdPostcode: undefined }));
+    unmount();
+
+    render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={barcode} />, { wrapper: servingGuides });
+    await screen.findByRole('textbox', { name: /^House number/ });
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ trackingNumber: barcode, carrier: 'unknown', trackingUrl: undefined, deliveryAddress: undefined }));
+  });
+
+  it('wants both or neither beside a shipper’s link that lacks them, and asks nothing beside one that carries both', async () => {
+    const onAdd = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    const { unmount } = render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={link(`ref=${barcode}&type=barcode`)} />, { wrapper: servingGuides });
+    expect(await screen.findByRole('textbox', { name: /^House number/ })).toBeInTheDocument();
+    unmount();
+
+    const reference = render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={link('ref=9000000001&type=ref&zip=1010')} />, { wrapper: servingGuides });
+    const postcode = await screen.findByRole('textbox', { name: /^Delivery postcode/ });
+    expect(postcode).toHaveValue('1010');
+    const add = screen.getByRole('button', { name: /^add parcel$/i });
+    await user.clear(postcode);
+    await user.type(postcode, '1020');
+    expect(add).toBeDisabled();
+    await user.type(screen.getByRole('textbox', { name: /^House number/ }), '7/1');
+    await user.click(add);
+    expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ carrier: 'trans-o-flex', trackingUrl: undefined, deliveryAddress: { postcode: '1020', houseNumber: '7/1' } }));
+    reference.unmount();
+
+    const complete = link(`ref=${barcode}&type=barcode&zip=10115&streetno=12a`);
+    render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={complete} />, { wrapper: servingGuides });
+    expect(screen.queryByRole('textbox', { name: /^House number/ })).not.toBeInTheDocument();
+    await user.click(await screen.findByRole('button', { name: /^add parcel$/i }));
+    expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ carrier: 'trans-o-flex', trackingUrl: complete, deliveryAddress: undefined }));
+  });
+
+  it('adds a link pasted later as it came, whatever address was typed before it', async () => {
+    const onAdd = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={link('ref=9000000001&type=ref&zip=1010')} />, { wrapper: servingGuides });
+    await user.type(await screen.findByRole('textbox', { name: /^House number/ }), '12');
+    const complete = link('ref=9000000002&type=ref&zip=80331&streetno=5');
+    fireEvent.change(screen.getByRole('textbox', { name: /^Tracking number/ }), { target: { value: complete } });
+    expect(screen.queryByRole('textbox', { name: /^House number/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ carrier: 'trans-o-flex', trackingUrl: complete, deliveryAddress: undefined }));
+  });
+
+  it('says what a house number looks like once a wrong one is left, and takes one emptied again for none', async () => {
+    const onAdd = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    const lacking = link('ref=9000000001&type=ref&zip=1010');
+    render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={lacking} />, { wrapper: servingGuides });
+    const houseNumber = await screen.findByRole('textbox', { name: /^House number/ });
+    await user.type(houseNumber, '12/2/14');
+    expect(houseNumber).not.toHaveAttribute('aria-invalid');
+    await user.tab();
+    expect(houseNumber).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter the house number of the delivery address, such as 12 or 12a.');
+    const add = screen.getByRole('button', { name: /^add parcel$/i });
+    expect(add).toBeDisabled();
+    // Nothing is said while it is typed again.
+    await user.type(houseNumber, '-');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await user.clear(houseNumber);
+    await user.click(add);
+    expect(onAdd).toHaveBeenLastCalledWith(expect.objectContaining({ trackingUrl: lacking }));
   });
 });

@@ -163063,11 +163063,17 @@ export interface ApiCreatePackageResponse {
   "jobIds": Array<string>;
 }
 
+export interface ApiDeliveryAddress {
+  "postcode"?: string;
+  "houseNumber": string;
+}
+
 export interface ApiCreatePackageRequest {
   "trackingNumber": string;
   "label"?: string;
   "carrier"?: ApiCarrierId;
   "trackingUrl"?: string;
+  "deliveryAddress"?: ApiDeliveryAddress;
   "dpdPostcode"?: string;
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;
@@ -163091,6 +163097,7 @@ export interface ApiSameParcelRequest {
 export interface ApiChangePackageCarrierRequest {
   "carrier": ApiCarrierId;
   "trackingUrl"?: string;
+  "deliveryAddress"?: ApiDeliveryAddress;
   "dpdPostcode"?: string;
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;
@@ -163541,6 +163548,7 @@ export interface ApiPublicLookupRequest {
   "trackingNumber": string;
   "carrier"?: ApiCarrierId;
   "trackingUrl"?: string;
+  "deliveryAddress"?: ApiDeliveryAddress;
   "dpdPostcode"?: string;
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;
@@ -163822,6 +163830,7 @@ export interface ApiTokenParcelsResponse {
 export interface ApiParcelLinkCarrierRequest {
   "carrier": ApiCarrierId;
   "trackingUrl"?: string;
+  "deliveryAddress"?: ApiDeliveryAddress;
   "dpdPostcode"?: string;
   "dpdPostcodeCountry"?: string;
   "phoneDigits"?: string;

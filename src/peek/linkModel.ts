@@ -15,7 +15,7 @@ import type { MaintenanceNotice } from '../lib/maintenance';
 import { currentEvent, sortEventsDesc } from '../lib/stages';
 import { userErrorKey } from '../lib/userMessages';
 import { toParcel } from '../store/apiRepo';
-import type { CarrierFrom, CarrierId, ParcelWithEvents, TrackingEvent } from '../types';
+import type { CarrierFrom, CarrierId, DeliveryAddress, ParcelWithEvents, TrackingEvent } from '../types';
 
 /** A parcel link as the server describes it for this device: its role, and what it may do. */
 export type ParcelLink = ApiParcelLink;
@@ -74,6 +74,8 @@ export interface ParcelLookupInput {
   trackingNumber: string;
   carrier?: CarrierId;
   trackingUrl?: string;
+  /** The address a carrier shows the parcel for, instead of a link or a postcode (`addressForm`). */
+  deliveryAddress?: DeliveryAddress;
   dpdPostcode?: string;
   /** The postcode's country, only when it is not the carrier's home country. */
   dpdPostcodeCountry?: string;

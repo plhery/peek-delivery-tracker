@@ -169680,6 +169680,26 @@
           }
         }
       },
+      "DeliveryAddress": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "houseNumber"
+        ],
+        "description": "The part of the delivery address that trans-o-flex shows a parcel for. The server checks it and writes it into the carrier's own tracking link, which it keeps with the parcel as `trackingUrl`: send neither that nor `dpdPostcode` beside it. It is as private as the link: sent only to that carrier, never shown on shared links. Any other carrier is refused.",
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "maxLength": 12,
+            "description": "The delivery postcode, four or five digits. Left out for a barcode of 24 digits that carries it."
+          },
+          "houseNumber": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "The house number, such as 12, 12a or 12-14."
+          }
+        }
+      },
       "CreatePackageRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -169704,6 +169724,9 @@
             "type": "string",
             "format": "uri",
             "description": "Required for Planzer shared-link and Dachser shipments. These capability URLs are private credentials."
+          },
+          "deliveryAddress": {
+            "$ref": "#/components/schemas/DeliveryAddress"
           },
           "dpdPostcode": {
             "type": "string",
@@ -169817,6 +169840,9 @@
             "type": "string",
             "format": "uri",
             "description": "Required for Planzer shared-link and Dachser shipments. These capability URLs are private credentials."
+          },
+          "deliveryAddress": {
+            "$ref": "#/components/schemas/DeliveryAddress"
           },
           "dpdPostcode": {
             "type": "string",
@@ -171830,6 +171856,9 @@
             "format": "uri",
             "description": "Required for Planzer shared-link and Dachser shipments. These capability URLs are private credentials."
           },
+          "deliveryAddress": {
+            "$ref": "#/components/schemas/DeliveryAddress"
+          },
           "dpdPostcode": {
             "type": "string",
             "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$",
@@ -173110,6 +173139,9 @@
             "type": "string",
             "format": "uri",
             "description": "Required for Planzer shared-link and Dachser shipments. These capability URLs are private credentials."
+          },
+          "deliveryAddress": {
+            "$ref": "#/components/schemas/DeliveryAddress"
           },
           "dpdPostcode": {
             "type": "string",

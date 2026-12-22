@@ -6,7 +6,7 @@ import type { LookupState, LookupTrouble, Survey } from './machine';
 /** The door's lookup before anything is typed. */
 export function initialLookup(text = '', region: string | null = null, dialling = region): LookupState {
   return {
-    text, settled: text, intent: 'none', pick: null, carrier: 'auto', hint: null, inputs: {}, countries: {}, region, dialling, asked: null, answer: null,
+    text, settled: text, intent: 'none', pick: null, carrier: 'auto', completing: null, hint: null, inputs: {}, countries: {}, region, dialling, asked: null, answer: null,
     asTyped: null, raised: false, offered: null, job: null, trouble: null, paste: null, halted: 0,
   };
 }
@@ -16,7 +16,7 @@ export const RESTING_SURVEY: Survey = {
   reading: { match: { trackingNumber: '', carrier: 'unknown', confidence: 'none', candidates: [], preferred: [], source: 'none' }, numbers: [], order: null },
   several: [], match: null, normalized: '', nothing: false, order: null, typo: null, pickup: false, placeholder: false, onDevice: null, amazon: false,
   account: null, check: { status: 'idle' }, carrier: 'unknown', source: 'none', certain: false, suggested: null, suggestedBy: null, inputCarrier: 'unknown',
-  fields: [], postcodeCountry: null, postcodeCountries: [], missing: null, input: () => '', remembered: null, ask: null, askTyped: null, need: 'number',
+  fields: [], postcodeCountry: null, postcodeCountries: [], missing: null, input: () => '', inputsKey: 'unknown', address: null, remembered: null, ask: null, askTyped: null, need: 'number',
 };
 
 /** "0:42", the way a countdown is read. */

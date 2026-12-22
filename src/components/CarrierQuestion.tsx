@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { trackAction, type CarrierAskSpot } from '../lib/analytics';
 import { noteCarrierPick } from '../lib/carrierAsk';
-import { carrierInfo, carrierRequirements } from '../lib/carriers';
+import { addressForm, carrierInfo, carrierRequirements } from '../lib/carriers';
 import type { CarrierId, CarrierQuestion as Question } from '../types';
 import { CarrierTruck } from './CarrierMark';
 import { Icon } from './Icon';
@@ -11,9 +11,9 @@ const CarrierPickerSheet = lazy(() => import('./CarrierPickerSheet').then((modul
 
 const SPOTS: readonly CarrierAskSpot[] = ['first', 'second', 'third'];
 
-/** Whether the carrier can't be asked about the number before the reader gives a postcode, phone digits or a link. */
+/** Whether the carrier can't be asked about the number before the reader gives a postcode, a house number, phone digits or a link. */
 function needsInput(carrier: CarrierId, number: string): boolean {
-  return carrierRequirements(carrier, number).some(({ optional }) => !optional);
+  return carrierRequirements(carrier, number).some(({ optional }) => !optional) || addressForm(carrier, number, undefined, {}) !== null;
 }
 
 /**

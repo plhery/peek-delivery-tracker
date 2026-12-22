@@ -1,6 +1,6 @@
 import { timeZoneCountry } from 'universal-parcel-scraper';
 import postcodes from '../../shared/postcode-examples.json';
-import { carrierInfo, type CarrierInputRequirement } from './carriers';
+import { carrierInfo, type FormRequirement } from './carriers';
 import type { CarrierId } from '../types';
 import { US_TIME_ZONE } from './units';
 
@@ -66,7 +66,7 @@ function languageRegion(language: string): string | undefined {
  */
 export function postcodeExample(
   carrierId: CarrierId,
-  requirement: Pick<CarrierInputRequirement, 'field' | 'placeholder'>,
+  requirement: Pick<FormRequirement, 'field' | 'placeholder'>,
   country: string | null = deviceCountry(),
 ): string | undefined {
   if (requirement.field !== 'dpdPostcode' || requirement.placeholder !== undefined) return requirement.placeholder || undefined;
@@ -76,7 +76,7 @@ export function postcodeExample(
 }
 
 /** A postcode field that takes letters: shown in capitals, as carriers print them. */
-export function lettersPostcode(requirement: Pick<CarrierInputRequirement, 'field' | 'inputMode'>): boolean {
+export function lettersPostcode(requirement: Pick<FormRequirement, 'field' | 'inputMode'>): boolean {
   return requirement.field === 'dpdPostcode' && requirement.inputMode !== 'numeric';
 }
 

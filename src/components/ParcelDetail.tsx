@@ -8,6 +8,7 @@ import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
+import { useHouseNumberShown } from '../lib/houseNumberAsk';
 import { useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
@@ -20,6 +21,7 @@ import {
   displayedCarrierId,
   carrierInfo,
   carrierClaimingNumber,
+  addressForm,
   carrierRequirements,
   carrierTrackingHintKey,
   deliveringCarrierId,
@@ -273,6 +275,10 @@ export function ParcelDetail({
   const phoneDigitsShowsMore = !inputPrompt && !postcodeShowsMore && !parcel.phoneDigits && !parcel.archivedAt
     && Boolean(parcel.lastSyncedAt) && parcel.syncError !== 'carrier:input_required' && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field }) => field === 'phoneDigits');
+  // Or its carrier shows it only with the house number of the delivery address, which the parcel's link lacks (trans-o-flex).
+  const houseNumberAsked = !parcel.archivedAt && Boolean(parcel.lastSyncedAt) && !['delivered', 'returned'].includes(current?.stage ?? '')
+    && addressForm(parcel.carrier, parcel.trackingNumber, parcel.trackingUrl ?? undefined, {})?.given === false;
+  useHouseNumberShown(houseNumberAsked, 'page');
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
   // "Tracking added" event every saved parcel starts with is no answer.
@@ -906,6 +912,12 @@ export function ParcelDetail({
             </button>
           </p>
         )}
+        {houseNumberAsked && (
+          <p className="detail__postcode-note">
+            {t('detail.houseNumberAsked', { carrier: carrierInfo(parcel.carrier, locale).name })}{' '}
+            <button type="button" className="detail__postcode-edit" onClick={() => setEditingCarrier(true)}>{t('detail.houseNumberAction')}</button>
+          </p>
+        )}
         <p className={`detail__state${sweep}`}>{statusLabel}</p>
         {shopSays && <p className="detail__sender detail__shop-stage">
           {shop ? t('shopStage.says', { shop: shop.name, stage: t(`shopStage.${shopSays}`) }) : t('shopStage.saysPlain', { stage: t(`shopStage.${shopSays}`) })}
@@ -1029,7 +1041,7 @@ export function ParcelDetail({
               </a>
             )}
           </div>
-        ) : automaticTracking && parcel.syncError && (
+        ) : automaticTracking && parcel.syncError && !(houseNumberAsked && parcel.syncError === 'carrier:input_required') && (
           <div className="detail__sync-error" role="status">
             <p>{claimingCarrier ? t('detail.refusedNumberLooksLike', { carrier: carrierInfo(claimingCarrier, locale).name })
               : awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })

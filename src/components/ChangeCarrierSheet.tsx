@@ -1,20 +1,22 @@
 import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
 import { isAmazonTrackingNumber } from '../lib/amazon';
 import { userErrorMessage } from '../lib/userMessages';
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  type CarrierInputField,
+  addressForm,
   carrierInfo,
   carrierRequirements,
   carrierTrackingHintKey,
   detectCarrierMatch,
+  type FormField,
   formatTrackingNumber,
-  requirementHelpKey,
   requirementSatisfied,
   typedRequirementValue,
 } from '../lib/carriers';
 import { inReaderCountryFirst } from '../lib/carrierPicker';
+import { countHouseNumberGiven, useHouseNumberShown } from '../lib/houseNumberAsk';
+import { useHouseNumberCheck } from '../lib/houseNumberCheck';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample } from '../lib/postcodeExample';
 import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
 import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
@@ -31,6 +33,7 @@ import { CarrierTruck } from './CarrierMark';
 import { CarrierPickerSheet, type CarrierPickerSection } from './CarrierPickerSheet';
 import { Icon } from './Icon';
 import { PostcodeCountry } from './PostcodeCountry';
+import { RequirementHelp } from './RequirementHelp';
 
 export function ChangeCarrierSheet({
   parcel,
@@ -67,6 +70,8 @@ export function ChangeCarrierSheet({
   // postcodes given before.
   const [dpdPostcode, setDpdPostcode] = useState(initialCarrier === parcel.carrier ? parcel.dpdPostcode || undefined : undefined);
   const [phoneDigits, setPhoneDigits] = useState(initialCarrier === parcel.carrier ? parcel.phoneDigits ?? '' : '');
+  // What the reader typed of the address a carrier needs in its link; until then the fields show the link's own.
+  const [houseNumber, setHouseNumber] = useState<string>();
   // The country of the parcel's postcode, the home country when it was given without one or the carrier reads the
   // postcode alone; for a carrier without a postcode yet, the parcel's destination or the device's country when the
   // carrier takes it.
@@ -77,7 +82,8 @@ export function ChangeCarrierSheet({
   const [chosenCountry, setChosenCountry] = useState<string>();
   const [providerPostcode, setProviderPostcode] = useState('');
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Why the save failed, and whether only the provider's postcode was left to send.
+  const [error, setError] = useState<{ message: string; provider: boolean } | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const carrierButton = useRef<HTMLButtonElement>(null);
   const fieldId = useId();
@@ -101,36 +107,58 @@ export function ChangeCarrierSheet({
   const providerAsks = Boolean(parcel.providerInputNeeded && chosenCarrier === parcel.carrier);
   // A provider asking for the delivery postcode is answered in the carrier's own postcode field when it has
   // one (PostNL's for a 3S parcel): every provider receives that postcode. Otherwise it gets a field of its own.
-  const carrierFields = carrierRequirements(chosenCarrier, parcel.trackingNumber);
+  // The postcode and house number a carrier needs together are read from the parcel's link, and kept in it: a provider
+  // is sent that postcode apart, and wants no house number. The link is the parcel's as it is now, so an address saved
+  // just before the provider's postcode failed is not sent, or counted, again.
+  const address = addressForm(chosenCarrier, parcel.trackingNumber, (chosenCarrier === parcel.carrier && parcel.trackingUrl) || undefined,
+    { postcode: dpdPostcode, houseNumber });
+  const carrierFields = address ? address.requirements : carrierRequirements(chosenCarrier, parcel.trackingNumber);
   const ownField = carrierFields.find(({ field }) => field === 'dpdPostcode');
   const ownPostcode = Boolean(ownField);
   // A required postcode starts from one given before, with its country; an optional one is only offered.
   const postcodeField = rememberedPostcodeField(chosenCarrier, parcel.trackingNumber,
-    ownField && providerAsks ? { ...ownField, optional: false } : ownField, dpdPostcode, postcodes, chosenCountry);
+    ownField && providerAsks ? { ...ownField, optional: false } : ownField, address ? address.postcode : dpdPostcode, postcodes, chosenCountry);
   const postcodeCountry = chosenCountry ?? postcodeField.country ?? startingCountry(chosenCarrier);
   const requirements = carrierFields
     .map((requirement) => postcodeFieldFor(requirement, chosenCarrier, parcel.trackingNumber, postcodeCountry))
-    .map((requirement) => providerAsks && requirement.field === 'dpdPostcode' ? { ...requirement, optional: false } : requirement);
+    .map((requirement) => !providerAsks || !ownPostcode ? requirement : requirement.field === 'dpdPostcode' ? { ...requirement, optional: false }
+      : requirement.field === 'houseNumber' ? { ...requirement, optional: true, together: undefined } : requirement);
   const needsProviderPostcode = providerAsks && !ownPostcode;
+  const providerAnswer = needsProviderPostcode ? providerPostcode : providerAsks && address ? postcodeField.value : '';
   let normalizedProviderPostcode: string | undefined;
-  if (needsProviderPostcode) { try { normalizedProviderPostcode = normalizeDeliveryPostcode(providerPostcode); } catch { /* The field stays invalid until complete. */ } }
-  const valueFor = (field: CarrierInputField) => field === 'trackingUrl' ? trackingUrl
-    : field === 'phoneDigits' ? phoneDigits : postcodeField.value;
-  const requirementsSatisfied = (!needsProviderPostcode || Boolean(normalizedProviderPostcode)) && requirements.every((requirement) =>
-    requirementSatisfied(requirement, valueFor(requirement.field)));
-  const nextTrackingUrl = requirements.some(({ field }) => field === 'trackingUrl')
+  if (providerAnswer.trim()) { try { normalizedProviderPostcode = normalizeDeliveryPostcode(providerAnswer); } catch { /* The field stays invalid until complete. */ } }
+  const valueFor = (field: FormField) => field === 'trackingUrl' ? trackingUrl
+    : field === 'phoneDigits' ? phoneDigits : field === 'houseNumber' ? address?.houseNumber ?? '' : postcodeField.value;
+  const asksHouseNumber = requirements.some(({ field }) => field === 'houseNumber');
+  // Asked for only while the parcel's link lacks it: until then the fields are there to correct.
+  const lacksHouseNumber = asksHouseNumber && !address?.given;
+  useHouseNumberShown(lacksHouseNumber, 'change');
+  const houseNumberCheck = useHouseNumberCheck(requirements, address?.houseNumber ?? '');
+  const addressDetails = address?.details(postcodeField.value);
+  const nextTrackingUrl = addressDetails ? addressDetails.trackingUrl : requirements.some(({ field }) => field === 'trackingUrl')
     ? trackingUrl.trim()
     : undefined;
-  const nextPostcode = requirements.some(({ field }) => field === 'dpdPostcode')
+  const nextPostcode = !address && requirements.some(({ field }) => field === 'dpdPostcode')
     ? postcodeField.value.trim().toUpperCase()
     : undefined;
   const nextPostcodeCountry = nextPostcode ? sentPostcodeCountry(chosenCarrier, postcodeCountry) : undefined;
   const nextPhoneDigits = requirements.some(({ field }) => field === 'phoneDigits') ? phoneDigits.trim() : undefined;
-  const changed = Boolean(normalizedProviderPostcode) || chosenCarrier !== parcel.carrier
+  const detailsChanged = chosenCarrier !== parcel.carrier || Boolean(addressDetails?.deliveryAddress)
     || (nextTrackingUrl ?? '') !== (parcel.trackingUrl ?? '')
     || (nextPostcode ?? '') !== (parcel.dpdPostcode ?? '')
     || (nextPhoneDigits ?? '') !== (parcel.phoneDigits ?? '')
     || (Boolean(nextPostcode) && nextPostcodeCountry !== parcel.dpdPostcodeCountry);
+  const changed = detailsChanged || Boolean(normalizedProviderPostcode);
+  // A parcel given its carrier's address no longer needs the provider's postcode.
+  const providerOptional = Boolean(address) && detailsChanged;
+  const requirementsSatisfied = (!needsProviderPostcode || Boolean(normalizedProviderPostcode) || (providerOptional && !providerPostcode.trim()))
+    && requirements.every((requirement) => requirementSatisfied(requirement, valueFor(requirement.field)));
+  // The provider no longer asks for the postcode it missed, as when the check of the saved details found the parcel:
+  // there is nothing to try again, and the sheet closes as after a save, unless the reader is changing something else.
+  const settled = Boolean(error?.provider) && !parcel.providerInputNeeded;
+  const leaves = settled && !changed && requirementsSatisfied;
+  if (settled && !leaves) setError(null);
+  useEffect(() => { if (leaves) onClose(); });
 
   function selectCarrier(value: CarrierId | 'auto') {
     const id = value === 'auto' ? automaticCarrier : value;
@@ -138,6 +166,7 @@ export function ChangeCarrierSheet({
     setTrackingUrl(id === parcel.carrier ? parcel.trackingUrl ?? '' : '');
     setDpdPostcode(id === parcel.carrier ? parcel.dpdPostcode || undefined : undefined);
     setPhoneDigits(id === parcel.carrier ? parcel.phoneDigits ?? '' : '');
+    setHouseNumber(undefined);
     setChosenCountry(undefined);
     setError(null);
   }
@@ -147,18 +176,27 @@ export function ChangeCarrierSheet({
     if (!requirementsSatisfied || !changed || saving) return;
     setSaving(true);
     setError(null);
+    let provider = false;
     try {
-      await onChange({
+      const change = {
         carrier: chosenCarrier,
-        providerPostcode: normalizedProviderPostcode,
+        providerPostcode: undefined,
         trackingUrl: nextTrackingUrl,
+        deliveryAddress: addressDetails?.deliveryAddress,
         dpdPostcode: nextPostcode,
         dpdPostcodeCountry: nextPostcodeCountry,
         phoneDigits: nextPhoneDigits,
-      });
+      };
+      // The server takes a provider's postcode only for a parcel saved with what its carrier needs.
+      if (detailsChanged) {
+        await onChange(change);
+        if (lacksHouseNumber && houseNumber?.trim()) countHouseNumberGiven('change');
+      }
+      provider = true;
+      if (normalizedProviderPostcode) await onChange({ ...change, providerPostcode: normalizedProviderPostcode });
       onClose();
     } catch (reason) {
-      setError(userErrorMessage(reason, t, 'detail.changeCarrierFailed'));
+      setError({ message: userErrorMessage(reason, t, 'detail.changeCarrierFailed'), provider });
       setSaving(false);
     }
   }
@@ -244,9 +282,12 @@ export function ChangeCarrierSheet({
                     const value = typedRequirementValue(requirement, event.target.value);
                     if (requirement.field === 'trackingUrl') setTrackingUrl(value);
                     else if (requirement.field === 'phoneDigits') setPhoneDigits(value);
+                    else if (requirement.field === 'houseNumber') setHouseNumber(value);
                     else setDpdPostcode(value);
                   }}
-                  onBlur={requirement.field === 'dpdPostcode' ? () => setDpdPostcode((value) => value?.trim()) : undefined}
+                  aria-invalid={(requirement.field === 'houseNumber' && houseNumberCheck.wrong) || undefined}
+                  onBlur={requirement.field === 'dpdPostcode' ? () => setDpdPostcode((value) => value?.trim())
+                    : requirement.field === 'houseNumber' ? houseNumberCheck.onBlur : undefined}
                   autoCapitalize={requirement.type === 'url' ? 'none' : lettersPostcode(requirement) ? 'characters' : undefined}
                   autoCorrect="off"
                   spellCheck={false}
@@ -265,21 +306,17 @@ export function ChangeCarrierSheet({
               )}
               {providerAsks && requirement.field === 'dpdPostcode' ? <small className="field__help">
                 {providerRequestText(parcel.providerInputNeeded!, t)}
-              </small> : requirement.help && (
-                <small className="field__help">
-                  {t(requirementHelpKey(chosenCarrier, requirement), { carrier: carrier.name })}
-                </small>
-              )}
+              </small> : <RequirementHelp carrier={chosenCarrier} requirement={requirement} wrong={houseNumberCheck.wrong} />}
             </label>
           ))}
           {needsProviderPostcode && <label className="field">
-            <span className="field__label">{t('add.requirement.dpdPostcode')}</span>
-            <input className="field__input" value={providerPostcode} maxLength={12} required autoComplete="postal-code"
+            <span className="field__label">{t('add.requirement.dpdPostcode')}{providerOptional && <> <small>{t('add.optional')}</small></>}</span>
+            <input className="field__input" value={providerPostcode} maxLength={12} required={!providerOptional} autoComplete="postal-code"
               autoCapitalize="characters" autoCorrect="off" spellCheck={false}
               onChange={(event) => setProviderPostcode(event.target.value)} />
             <small className="field__help">{t('detail.providerInputNeeded', { provider: parcel.providerInputNeeded!.provider })}</small>
           </label>}
-          {error && <p className="sheet__error" role="alert">{error}</p>}
+          {error && !settled && <p className="sheet__error" role="alert">{error.message}</p>}
           <div className="sheet__actions">
             <button
               type="button"

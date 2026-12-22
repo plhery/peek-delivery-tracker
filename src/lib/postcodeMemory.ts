@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { CARRIERS, requirementSatisfied, type CarrierInputRequirement } from './carriers';
+import { CARRIERS, requirementSatisfied, type FormRequirement } from './carriers';
 import {
   givenPostcodeCountry, homePostcodeCountry, mayReadPostcodeCountry, namedPostcodeGoesTo, postcodeCountries, postcodeFieldFor,
   printedPostcode, readsPostcodeCountry,
@@ -51,7 +51,7 @@ const printed = printedPostcode;
 export function rememberedPostcode(
   carrier: CarrierId,
   trackingNumber: string,
-  requirement: CarrierInputRequirement,
+  requirement: FormRequirement,
   given: readonly GivenPostcode[],
   chosenCountry?: string | null,
 ): RememberedPostcode | undefined {
@@ -81,7 +81,7 @@ export function rememberedPostcode(
 export function rememberedPostcodeField(
   carrier: CarrierId,
   trackingNumber: string,
-  requirement: CarrierInputRequirement | undefined,
+  requirement: FormRequirement | undefined,
   typed: string | undefined,
   given: readonly GivenPostcode[],
   chosenCountry?: string | null,

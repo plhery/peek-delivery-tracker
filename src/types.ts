@@ -2,6 +2,7 @@ import type { Locale } from './lib/locale';
 import type {
   ApiCarrierId,
   ApiCarrierQuestion,
+  ApiDeliveryAddress,
   ApiEventPlace,
   ApiFromShop,
   ApiImportCharges,
@@ -20,6 +21,9 @@ import type {
 export type SameParcelAnswer = 'merge' | 'keep_both' | 'undo' | 'dismiss';
 
 export type CarrierId = ApiCarrierId;
+
+/** The delivery postcode and house number a carrier shows a parcel for (trans-o-flex), as a form sends them. */
+export type DeliveryAddress = ApiDeliveryAddress;
 
 /** The shop a parcel or an order was bought from (lib/shops.ts). */
 export type FromShop = ApiFromShop;
@@ -328,6 +332,8 @@ export interface NewParcelInput {
   label: string;
   carrier?: CarrierId;
   trackingUrl?: string;
+  /** The address a carrier shows the parcel for, instead of a link or a postcode; the server keeps it in the carrier's link. */
+  deliveryAddress?: DeliveryAddress;
   dpdPostcode?: string;
   /** The postcode's country, sent only when it is not the carrier's home country. */
   dpdPostcodeCountry?: string;
@@ -350,6 +356,7 @@ export interface ParcelCarrierInput {
   providerPostcode?: string;
   carrier: CarrierId;
   trackingUrl?: string;
+  deliveryAddress?: DeliveryAddress;
   dpdPostcode?: string;
   dpdPostcodeCountry?: string;
   phoneDigits?: string;

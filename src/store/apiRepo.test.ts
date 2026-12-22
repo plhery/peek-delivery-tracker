@@ -393,6 +393,12 @@ describe('createApiRepo', () => {
       }),
     }));
 
+    const deliveryAddress = { postcode: '10115', houseNumber: '12a' };
+    await createApiRepo().add({ trackingNumber: '9000000001', label: '', carrier: 'trans-o-flex', deliveryAddress });
+    expect(fetch).toHaveBeenLastCalledWith('/api/packages', expect.objectContaining({
+      body: JSON.stringify({ trackingNumber: '9000000001', label: '', carrier: 'trans-o-flex', deliveryAddress }),
+    }));
+
     await createApiRepo().add({
       trackingNumber: '06080000000002',
       label: 'DPD parcel',

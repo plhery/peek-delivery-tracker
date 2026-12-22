@@ -13,6 +13,7 @@ import { trackAction, type VerificationReason } from '../../lib/analytics';
 import { onIPad } from '../../lib/appStore';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, carrierTrackingHintKey, formatTrackingNumber, requirementHelpKey, tracksAutomatically, typedRequirementValue } from '../../lib/carriers';
+import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { useNumberRefusal } from '../../lib/numberRefusal';
 import { devicePostcode, saveDevicePostcode } from '../../lib/devicePostcode';
 import { forgetPostcode } from '../../lib/postcodeMemory';
@@ -66,8 +67,9 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   const announce = state.raised ? 'alert' : 'status';
   const validation = state.trouble?.kind === 'validation' ? state.trouble.message : null;
   // What a carrier asked for is corrected beside its own field.
-  const inputTrouble = validation && found.fields.length > 0 && (validation === 'error.postcode' || validation === 'error.trackingLink');
+  const inputTrouble = validation && found.fields.length > 0 && ['error.postcode', 'error.trackingLink', 'error.houseNumber'].includes(validation);
   const message = validation && !inputTrouble ? t(validation) : found.nothing ? t('add.notFound') : null;
+  useHouseNumberShown(found.fields.some(({ field }) => field === 'houseNumber'), 'door');
   // A carrier picked by hand that issues no number of this shape is pointed out before tracking starts.
   const refused = useNumberRefusal(match && found.source === 'chosen' ? found.carrier : null, found.normalized);
 
@@ -166,6 +168,7 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
       const fieldCarrier = found.suggested ? carrierInfo(found.suggested, locale) : carrier;
       const postcode = requirement.field === 'dpdPostcode';
       const value = found.input(requirement.field);
+      const help = found.suggested && postcode && !requirement.together ? 'detail.inputSuggested' : requirementHelpKey(fieldCarrier.id, requirement);
       // The postcode this device gave before: an empty optional field offers it, and a field holding it can forget it.
       const remembered = postcode ? found.remembered : null;
       const holdsRemembered = remembered !== null && value.trim().toUpperCase().replace(/\s+/g, ' ') === remembered.postcode;
@@ -179,7 +182,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
           <input id={id} className={`door-input__field${lettersPostcode(requirement) ? ' door-input__field--postcode' : ''}`}
             type={requirement.type} inputMode={requirement.inputMode} autoComplete={requirement.autoComplete}
             value={value} placeholder={postcodeExample(found.inputCarrier, requirement, requirement.readsCountry ? found.postcodeCountry : state.region)} pattern={requirement.pattern}
-            maxLength={requirement.maxLength} readOnly={Boolean(state.job)} required={!requirement.optional} aria-describedby={`${id}-help`}
+            maxLength={requirement.maxLength} readOnly={Boolean(state.job)} required={!requirement.optional}
+            aria-describedby={`${help ? id : 'door-houseNumber'}-help`}
             aria-invalid={inputTrouble && found.missing?.field === requirement.field ? true : undefined}
             autoCapitalize={requirement.type === 'url' ? 'none' : lettersPostcode(requirement) ? 'characters' : undefined} autoCorrect="off" spellCheck={false}
             onChange={(event) => send({
@@ -209,11 +213,13 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
           {t('add.forgetPostcode')}
         </button>}
         {inputTrouble && found.missing?.field === requirement.field && <p className="door-message" role="alert">{t(validation)}</p>}
-        <p id={`${id}-help`} className="door-aside">
-          {t(found.suggested && postcode ? 'detail.inputSuggested' : requirementHelpKey(fieldCarrier.id, requirement), { carrier: fieldCarrier.name })}
-        </p>
-        {/* Phone digits go to their carrier alone, as their help line says. */}
-        <p className="door-private"><Icon name="lock" />{t(requirement.field === 'phoneDigits' ? 'door.phoneDigits.private' : 'door.postcode.private', { carrier: fieldCarrier.name })}</p>
+        {/* A postcode asked together with a house number leaves both lines to that field. Phone digits and a house
+            number go to their carrier alone, as their help says. */}
+        {help && <>
+          <p id={`${id}-help`} className="door-aside">{t(help, { carrier: fieldCarrier.name })}</p>
+          <p className="door-private"><Icon name="lock" />
+            {t(['phoneDigits', 'houseNumber'].includes(requirement.field) ? 'door.phoneDigits.private' : 'door.postcode.private', { carrier: fieldCarrier.name })}</p>
+        </>}
       </div>;
     })}
 

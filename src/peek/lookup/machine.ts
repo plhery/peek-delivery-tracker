@@ -4,15 +4,20 @@ import type { VerificationReason } from '../../lib/analytics';
 import { isDemoBuild } from '../../lib/buildMode';
 import { canAskCarrier, carrierCheck, type CarrierCheck } from '../../lib/carrierPicker';
 import {
+  addressForm,
+  type AddressForm,
   carrierRequirements,
   carrierTrackingNumber,
+  houseNumberCandidate,
   isPickupCode,
   normalizeTrackingNumber,
   notTrackingNumber,
   phoneDigitsCandidate,
   requirementSatisfied,
+  typedInputsKey,
   type CarrierInputField,
-  type CarrierInputRequirement,
+  type FormField,
+  type FormRequirement,
   type TrackingInputMatch,
 } from '../../lib/carriers';
 import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
@@ -56,7 +61,7 @@ export type LookupTrouble =
 
 /** What the door does once nothing stands in the way. */
 export type LookupJob =
-  | { type: 'lookup'; input: ParcelLookupInput; carrier: CarrierId }
+  | { type: 'lookup'; input: ParcelLookupInput; carrier: CarrierId; /** It carries a typed house number, for usage counts only. */ houseNumber?: true }
   /** The device already follows the number: its own link opens, and no lookup is spent. */
   | { type: 'open'; id: string };
 
@@ -75,13 +80,15 @@ export interface LookupState {
   pick: string | null;
   /** A carrier chosen by hand. */
   carrier: CarrierId | 'auto';
+  /** The followed parcel whose own page asks its carrier for more: its number with that carrier is looked up again, not opened. */
+  completing: { id: string; carrier: CarrierId } | null;
   /**
    * The carrier whose own page handed the text over: asked first about a number its shape leaves to several
    * carriers, and asked alone about one no carrier's shape takes.
    */
   hint: CarrierId | null;
-  /** What the carriers asked for, kept apart so a postcode typed for one never goes to another. */
-  inputs: Partial<Record<CarrierId, Partial<Record<CarrierInputField, string>>>>;
+  /** What the carriers asked for, kept apart (`typedInputsKey`) so a postcode typed for one never goes to another. */
+  inputs: Partial<Record<string, Partial<Record<FormField, string>>>>;
   /** The country each carrier's postcode is from, when the visitor named one. */
   countries: Partial<Record<CarrierId, string>>;
   /** The device's country, which a postcode is from unless the visitor names another. */
@@ -112,9 +119,9 @@ export type LookupEvent =
   | { type: 'submit' }
   | { type: 'answer'; answer: CarrierAnswer }
   | { type: 'pick'; number: string }
-  | { type: 'choose'; carrier: CarrierId | 'auto' }
+  | { type: 'choose'; carrier: CarrierId | 'auto'; completing?: string }
   | { type: 'hint'; carrier: CarrierId }
-  | { type: 'fill'; carrier: CarrierId; field: CarrierInputField; value: string }
+  | { type: 'fill'; carrier: CarrierId; field: FormField; value: string }
   | { type: 'country'; carrier: CarrierId; country: string }
   | { type: 'asTyped' }
   | { type: 'recheck' }
@@ -163,7 +170,8 @@ export interface Survey {
   /**
    * Nobody answered for the number, and its shape points to this carrier,
    * which cannot be asked without the delivery postcode, or shows it only with
-   * the last 4 digits of a phone (J&T China): that field is offered, and the
+   * the last 4 digits of a phone (J&T China) or the house number of the
+   * delivery address (trans-o-flex's barcodes): that field is offered, and the
    * lookup names the carrier only once it is filled in.
    */
   suggested: CarrierId | null;
@@ -172,13 +180,17 @@ export interface Survey {
   /** The carrier the inputs are for: the lookup's, or the suggested one. */
   inputCarrier: CarrierId;
   /** The inputs to show for the carrier. */
-  fields: CarrierInputRequirement[];
+  fields: FormRequirement[];
   /** The country the postcode is from, and the ones it can be from. */
   postcodeCountry: string | null;
   postcodeCountries: readonly string[];
   /** The first input that is required and not filled in properly. */
-  missing: CarrierInputRequirement | null;
-  input(field: CarrierInputField): string;
+  missing: FormRequirement | null;
+  input(field: FormField): string;
+  /** Where what is typed in them is kept (`typedInputsKey`). */
+  inputsKey: string;
+  /** What takes the address to a carrier that needs its house number; null when the carrier asks for none (`addressForm`). */
+  address: ReturnType<AddressForm['details']> | null;
   /**
    * The postcode this device gave before that the carrier's field takes: a
    * required field starts from it, an optional one offers it.
@@ -206,8 +218,9 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   // Half-typed input is not a mistake: these notices wait until the text has rested and still says the same.
   const nothing = written && !match && !order && Boolean(state.settled.trim() || state.raised)
     && !calm.match.trackingNumber && !calm.order && calm.numbers.length === 0;
+  const completed = state.completing?.carrier === state.carrier ? state.completing.id : null;
   const onDevice = match
-    ? device.find((parcel) => parcel.number === normalized && (state.carrier === 'auto' || parcel.carrier === state.carrier)) ?? null
+    ? device.find((parcel) => parcel.number === normalized && parcel.id !== completed && (state.carrier === 'auto' || parcel.carrier === state.carrier)) ?? null
     : null;
   const settledNumber = normalizeTrackingNumber(calm.match.trackingNumber);
   // A number the device follows was accepted once already; nobody is asked about its check digit again.
@@ -256,10 +269,20 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   // the server was not asked.
   const phoneSuggested = !nobodyKnew ? null : answer?.inputSuggested?.field === 'phoneDigits' ? answer.inputSuggested.carrier
     : phoneDigitsCandidate(match.candidates, match.trackingNumber) ?? null;
-  const suggested = postcodeSuggested ?? phoneSuggested;
+  // Or only with the house number of the delivery address, which the server does not suggest.
+  const houseSuggested = !nobodyKnew ? null : houseNumberCandidate(match.candidates, match.trackingNumber) ?? null;
+  const suggested = postcodeSuggested ?? phoneSuggested ?? houseSuggested;
   const suggestedBy = !suggested ? null : answer?.inputSuggested?.carrier === suggested ? 'found' : 'shape';
   const inputCarrier = suggested ?? carrier;
-  const carrierFields = !match || onDevice ? []
+  const pastedUrl = match && match.carrier === inputCarrier ? match.trackingUrl : undefined;
+  const inputsKey = match ? typedInputsKey(inputCarrier, match.trackingNumber, pastedUrl) : inputCarrier;
+  const typed = state.inputs[inputsKey];
+  // The postcode and house number a carrier needs together go with the lookup in its own link; a pasted link that
+  // carries both asks for nothing.
+  const address = match && !onDevice && !postcodeSuggested ? addressForm(inputCarrier, match.trackingNumber, pastedUrl,
+    { postcode: typed?.dpdPostcode, houseNumber: typed?.houseNumber }) : null;
+  const carrierFields: FormRequirement[] = !match || onDevice ? []
+    : address ? address.given ? [] : address.requirements
     : postcodeSuggested ? carrierRequirements(postcodeSuggested, match.trackingNumber)
       .filter((requirement) => requirement.field === 'dpdPostcode').map((requirement) => ({ ...requirement, optional: true }))
       : suggested ? carrierRequirements(suggested, match.trackingNumber)
@@ -268,13 +291,14 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   // A required postcode starts from one given before, with its country; an optional one is only offered.
   const postcodeField = carrierFields.find((requirement) => requirement.field === 'dpdPostcode');
   const remembered = (match && postcodeField && rememberedPostcode(inputCarrier, match.trackingNumber, postcodeField, postcodes, chosenCountry)) || null;
-  const filled = state.inputs[inputCarrier]?.dpdPostcode === undefined && !postcodeField?.optional ? remembered : null;
+  const givenPostcode = address ? address.postcode : typed?.dpdPostcode;
+  const filled = givenPostcode === undefined && !postcodeField?.optional ? remembered : null;
   const postcodeCountry = match
     ? chosenCountry ?? initialPostcodeCountry(inputCarrier, match.trackingNumber, [filled?.country, state.region]) : null;
   const requirements = carrierFields.map((requirement) => postcodeFieldFor(requirement, inputCarrier, match!.trackingNumber, postcodeCountry));
-  const pastedUrl = match && match.carrier === carrier ? match.trackingUrl : undefined;
-  const input = (field: CarrierInputField) => field === 'trackingUrl' && pastedUrl ? pastedUrl
-    : state.inputs[inputCarrier]?.[field] ?? (field === 'dpdPostcode' ? filled?.postcode : null) ?? '';
+  const input = (field: FormField) => field === 'trackingUrl' && pastedUrl ? pastedUrl
+    : field === 'dpdPostcode' ? givenPostcode ?? filled?.postcode ?? ''
+      : field === 'houseNumber' ? address?.houseNumber ?? '' : typed?.[field] ?? '';
   // A link that came with the paste needs no field of its own.
   const fields = requirements.filter((requirement) =>
     !(requirement.field === 'trackingUrl' && pastedUrl && requirementSatisfied(requirement, pastedUrl)));
@@ -294,7 +318,8 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
     reading, several, match, normalized, nothing, order: order && (state.raised || calm.order) ? order : null, typo,
     pickup: code && (state.raised || settledNumber === normalized),
     placeholder: placeholder && (state.raised || settledNumber === normalized), onDevice, amazon, account,
-    check, carrier, source, certain, suggested, suggestedBy, inputCarrier, fields, missing, input, remembered, ask, askTyped, need, postcodeCountry,
+    check, carrier, source, certain, suggested, suggestedBy, inputCarrier, fields, missing, input, inputsKey,
+    address: address && address.details(input('dpdPostcode')), remembered, ask, askTyped, need, postcodeCountry,
     postcodeCountries: match && postcodeField ? postcodeCountries(inputCarrier, match.trackingNumber) : [],
   };
 }
@@ -319,7 +344,7 @@ function lookupInput(found: Survey): ParcelLookupInput {
         : NAMED_BY[found.source];
   const wanted = (field: CarrierInputField) =>
     carrierRequirements(carrier, found.match!.trackingNumber).some((requirement) => requirement.field === field);
-  const trackingUrl = wanted('trackingUrl') ? found.input('trackingUrl').trim() : found.match!.carrier === carrier ? found.match!.trackingUrl : undefined;
+  const trackingUrl = found.address ? found.address.trackingUrl : wanted('trackingUrl') ? found.input('trackingUrl').trim() : found.match!.carrier === carrier ? found.match!.trackingUrl : undefined;
   const dpdPostcode = wanted('dpdPostcode') ? found.input('dpdPostcode').trim() : undefined;
   const dpdPostcodeCountry = dpdPostcode ? sentPostcodeCountry(carrier, found.postcodeCountry) : undefined;
   const phoneDigits = wanted('phoneDigits') ? found.input('phoneDigits').trim() : undefined;
@@ -328,12 +353,16 @@ function lookupInput(found: Survey): ParcelLookupInput {
     trackingNumber: found.match ? carrierTrackingNumber(found.match.trackingNumber, carrier) : found.normalized,
     ...(carrier !== 'unknown' ? { carrier } : {}),
     ...(trackingUrl ? { trackingUrl } : {}),
+    ...(found.address?.deliveryAddress ? { deliveryAddress: found.address.deliveryAddress } : {}),
     ...(dpdPostcode ? { dpdPostcode } : {}),
     ...(dpdPostcodeCountry ? { dpdPostcodeCountry } : {}),
     ...(phoneDigits ? { phoneDigits } : {}),
     ...(carrierFrom ? { carrierFrom } : {}),
   };
 }
+
+/** What a field that lacks its value says; the others ask for the postcode. */
+const MISSING: Partial<Record<FormField, MessageKey>> = { trackingUrl: 'error.trackingLink', houseNumber: 'error.houseNumber' };
 
 /** Goes on with what the visitor asked for, as far as the state allows: waits, stops to ask, or starts the job. */
 function advance(state: LookupState, device: readonly DeviceParcel[], postcodes: readonly GivenPostcode[]): LookupState {
@@ -351,13 +380,14 @@ function advance(state: LookupState, device: readonly DeviceParcel[], postcodes:
     const offered = offer(found.inputCarrier, found.normalized);
     if (!track) return stop({ offered });
     if (found.missing) {
-      return stop({ offered, trouble: { kind: 'validation', message: found.missing.field === 'trackingUrl' ? 'error.trackingLink' : 'error.postcode' } });
+      return stop({ offered, trouble: { kind: 'validation', message: MISSING[found.missing.field] ?? 'error.postcode' } });
     }
     // The carrier only just turned out to want something: the visitor gets to see the field before the lookup goes.
     if (state.offered !== offered) return stop({ offered });
   }
   const input = lookupInput(found);
-  return { ...state, intent: 'none', trouble: null, job: { type: 'lookup', input, carrier: input.carrier ?? found.carrier } };
+  return { ...state, intent: 'none', trouble: null, job: { type: 'lookup', input, carrier: input.carrier ?? found.carrier,
+    ...(input.deliveryAddress ? { houseNumber: true } : {}) } };
 }
 
 /** A limit outlasts an edit: the countdown and the day's refusal are about the network, not about the text. */
@@ -414,16 +444,23 @@ export function lookupStep(
       return state.answer ? { ...state, answer: null } : state;
     case 'pick':
       return state.job ? state : { ...state, pick: event.number, carrier: 'auto', asked: event.number, intent: 'none', trouble: lasting(state.trouble) };
-    case 'choose':
-      return state.job ? state : { ...state, carrier: event.carrier, intent: 'none', trouble: lasting(state.trouble) };
+    case 'choose': {
+      if (state.job) return state;
+      const completing = event.completing && event.carrier !== 'auto' ? { id: event.completing, carrier: event.carrier } : state.completing;
+      return { ...state, carrier: event.carrier, completing, intent: 'none', trouble: lasting(state.trouble) };
+    }
     case 'hint':
       return state.hint === event.carrier ? state : { ...state, hint: event.carrier };
-    case 'fill':
-      return state.job ? state : {
+    case 'fill': {
+      if (state.job) return state;
+      const { inputCarrier, inputsKey } = survey(state, device, postcodes);
+      const key = event.carrier === inputCarrier ? inputsKey : event.carrier;
+      return {
         ...state,
-        inputs: { ...state.inputs, [event.carrier]: { ...state.inputs[event.carrier], [event.field]: event.value } },
+        inputs: { ...state.inputs, [key]: { ...state.inputs[key], [event.field]: event.value } },
         trouble: state.trouble?.kind === 'validation' ? null : state.trouble,
       };
+    }
     case 'country':
       return state.job ? state : {
         ...state,

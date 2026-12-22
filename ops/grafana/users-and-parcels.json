@@ -10910,6 +10910,64 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 173,
+      "title": "House number asks: shown and given, per week",
+      "description": "A carrier that shows a parcel only with the house number of its delivery address (trans-o-flex) asks for it on the web, each week (from Monday, UTC), by where: Add in the deliveries (add), the front door (door), the parcel's page (page), whose button opens the carrier change (change) or, for a guest, the front door. Shown: the ask shown, once per opening, and the sessions it was shown in. Given: a parcel saved or looked up with one; the page gives none itself. From Umami's house-number-shown and house-number-given events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 695,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  coalesce(p.string_value, 'not sent') as \"Where\",\n  count(*) filter (where e.event_name = 'house-number-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'house-number-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'house-number-given') as \"Given\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('house-number-shown', 'house-number-given')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
+        }
+      ]
     }
   ]
 }

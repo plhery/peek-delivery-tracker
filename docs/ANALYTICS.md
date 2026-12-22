@@ -241,7 +241,10 @@ are virtual names, never real URLs.
   web and in the apps, as it shows (`parcel-link-postcode-shown`, once per page and ask) and as the postcode is given (`parcel-link-postcode`),
   both by why (`reason`): another carrier holds the parcel (`other`), its own needs one (`own`), one the number points
   to may have it (`suggested`), its own refused the postcode given (`refused`) or could not check it (`unverified`), or
-  a tracking service asks (`provider`). Sharing a parcel from an account counts under the
+  a tracking service asks (`provider`). A carrier's ask for the delivery address's house number (trans-o-flex) counts on
+  the web as it shows (`house-number-shown`) and as one is given (`house-number-given`), both by where (`spot`): Add in
+  the deliveries (`add`), the front door (`door`), the parcel's page (`page`, shown only) or the carrier change it opens
+  (`change`). Sharing a parcel from an account counts under the
   same names. On the web, a browser's alerts that fail to turn on say why in one word
   (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), no push
   in this browser (`unsupported`), a service worker not ready in time (`worker`), a
@@ -424,13 +427,13 @@ README's link `github-readme`.
 
 Never sent: emails, account or parcel ids, parcel link ids or owner keys, the token of an
 email's opt-out link, labels and names, gift notes, push addresses, tracking numbers,
-postcodes, invitation codes, error messages, search
+postcodes, house numbers, invitation codes, error messages, search
 terms, or any query string but the campaign below. A parcel page is the `parcel-link` screen, whatever its address; the sample parcel's is in `demo` mode. Umami still
 sees the IP, user agent, basic device data and language.
 
 On the web, every event carries the app's language (`locale`) when the page declares one, events in
 the app the Microsoft Store installed their `store`, the
-Android test's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
+Android test's and the house number's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
 `door-verification` or `door-verification-shown` its `reason`, a `parcel-link-postcode` or `parcel-link-postcode-shown`
 why the postcode was asked for, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts

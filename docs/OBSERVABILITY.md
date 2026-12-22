@@ -82,8 +82,9 @@ check's `attempt_id`; errors and upstream requests and replies keep their wordin
 and the phone digits a parcel keeps for J&T included. Sentry reports also keep the failing
 request's body, query and client address, and the signed-in account's id (see "What Sentry
 reports keep" below). Access values never go: a key, token, password, session, cookie or
-signature reads `[Filtered]` (`src/lib/credentials.ts`). Both survive parcel deletion until
-retention expires. Restrict access and retention, and keep them out of anything public.
+signature reads `[Filtered]` (`src/lib/credentials.ts`), and so do a house number (`houseNumber`, or
+`streetno` in trans-o-flex's links and lookups) and the postcode beside it. Both survive parcel
+deletion until retention expires. Restrict access and retention, and keep them out of anything public.
 
 Parcel link ids and owner keys are the exception, because holding one is enough to read
 or forget a parcel. Request logs name those routes without the id
@@ -1294,6 +1295,8 @@ signed-in account (`user.id`). Find a parcel's reports by its number, its `attem
   cookie, at any depth and through causes and nested errors; the same names in text
   (`api_key=…`, `"token":"…"`, a hidden form field); a bearer or basic authorization; and
   Peek's own tokens.
+- **A house number and the postcode beside it**, as a trans-o-flex parcel's form, link and
+  lookup carry them, read `[Filtered]` in the same places.
 - **Addresses** stay whole but for their user and password and their fragment, where sign-in
   tokens travel. A shared parcel's link id and an invite's id read `:id`, and the query of an
   unsubscribe or invite link is filtered.

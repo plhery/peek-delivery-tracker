@@ -621,6 +621,23 @@ describe('shipment details', () => {
     expect(screen.queryByText(/may have this parcel/)).not.toBeInTheDocument();
   });
 
+  it('asks for the house number its carrier needs until the parcel’s link carries it, in place of the failed check', async () => {
+    const waiting = { carrier: 'trans-o-flex' as const, trackingNumber: '9000000001', lastSyncedAt: '2026-09-10T11:00:00Z', syncError: 'carrier:input_required' };
+    const words = 'trans-o-flex shows this parcel only with the house number of the delivery address.';
+    const view = show(waiting);
+    expect(screen.getByText(words)).toBeInTheDocument();
+    expect(screen.queryByText(/More information is needed/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Add the house number' }));
+    expect(screen.getByRole('textbox', { name: /^House number/ })).toBeInTheDocument();
+    view.unmount();
+    // Followed by another source meanwhile, it still asks; delivered, or with the address in its link, it doesn't.
+    const followed = show({ ...waiting, syncError: undefined });
+    expect(screen.getByText(words)).toBeInTheDocument();
+    followed.unmount();
+    show({ ...waiting, syncError: undefined, trackingUrl: 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a' });
+    expect(screen.queryByText(words)).not.toBeInTheDocument();
+  });
+
   describe('the question about who delivers it', () => {
     const day = 24 * 3_600_000;
     const asked = (values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) => show({ carrier: 'unknown', trackingNumber: '06080000000002',

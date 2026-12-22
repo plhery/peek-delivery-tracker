@@ -11587,11 +11587,17 @@ struct CreatePackageResponse: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+struct DeliveryAddress: Codable, Equatable, Hashable, Sendable {
+    var postcode: String? = nil
+    var houseNumber: String
+}
+
 struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
     var trackingNumber: String
     var label: String? = nil
     var carrier: CarrierID? = nil
     var trackingURL: String? = nil
+    var deliveryAddress: DeliveryAddress? = nil
     var dpdPostcode: String? = nil
     var dpdPostcodeCountry: String? = nil
     var phoneDigits: String? = nil
@@ -11605,6 +11611,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
         case label
         case carrier
         case trackingURL = "trackingUrl"
+        case deliveryAddress
         case dpdPostcode
         case dpdPostcodeCountry
         case phoneDigits
@@ -11629,6 +11636,7 @@ struct SameParcelRequest: Codable, Equatable, Hashable, Sendable {
 struct ChangePackageCarrierRequest: Codable, Equatable, Hashable, Sendable {
     var carrier: CarrierID
     var trackingURL: String? = nil
+    var deliveryAddress: DeliveryAddress? = nil
     var dpdPostcode: String? = nil
     var dpdPostcodeCountry: String? = nil
     var phoneDigits: String? = nil
@@ -11637,6 +11645,7 @@ struct ChangePackageCarrierRequest: Codable, Equatable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case carrier
         case trackingURL = "trackingUrl"
+        case deliveryAddress
         case dpdPostcode
         case dpdPostcodeCountry
         case phoneDigits
@@ -12275,6 +12284,7 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
     var trackingNumber: String
     var carrier: CarrierID? = nil
     var trackingURL: String? = nil
+    var deliveryAddress: DeliveryAddress? = nil
     var dpdPostcode: String? = nil
     var dpdPostcodeCountry: String? = nil
     var phoneDigits: String? = nil
@@ -12288,6 +12298,7 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
         case trackingNumber
         case carrier
         case trackingURL = "trackingUrl"
+        case deliveryAddress
         case dpdPostcode
         case dpdPostcodeCountry
         case phoneDigits
@@ -12661,6 +12672,7 @@ struct TokenParcelsResponse: Codable, Equatable, Hashable, Sendable {
 struct ParcelLinkCarrierRequest: Codable, Equatable, Hashable, Sendable {
     var carrier: CarrierID
     var trackingURL: String? = nil
+    var deliveryAddress: DeliveryAddress? = nil
     var dpdPostcode: String? = nil
     var dpdPostcodeCountry: String? = nil
     var phoneDigits: String? = nil
@@ -12670,6 +12682,7 @@ struct ParcelLinkCarrierRequest: Codable, Equatable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case carrier
         case trackingURL = "trackingUrl"
+        case deliveryAddress
         case dpdPostcode
         case dpdPostcodeCountry
         case phoneDigits

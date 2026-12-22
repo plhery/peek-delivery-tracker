@@ -783,6 +783,31 @@ describe('input validation', () => {
     }
   });
 
+  it("builds the carrier's link from the delivery postcode and house number it needs, and checks both", () => {
+    // Made-up numbers: a reference, and a barcode that ends in 49 and the postcode it is for.
+    const link = (query: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?${query}`;
+    const add = (deliveryAddress: unknown, more: Record<string, unknown> = {}) =>
+      newPackageValues({ trackingNumber: '9000000001', carrier: 'trans-o-flex', deliveryAddress, ...more });
+    const kept = { carrier: 'trans-o-flex', trackingUrl: link('ref=9000000001&type=ref&zip=10115&streetno=12a'), dpdPostcode: null };
+    expect(add({ postcode: ' 10115 ', houseNumber: ' 12a ' })).toMatchObject(kept);
+    expect(packageCarrierValues({ carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '12a' } }, '9000000001')).toMatchObject(kept);
+    expect(add({ houseNumber: '7' }, { trackingNumber: '123456789012345674910115' }).trackingUrl)
+      .toBe(link('ref=123456789012345674910115&type=barcode&zip=10115&streetno=7'));
+    // Neither value is taken for more than it is, nor repeated by the refusal.
+    for (const address of [{ houseNumber: '12a' }, { postcode: '10115', houseNumber: 'Musterweg' }, { postcode: '10115&streetno=1', houseNumber: '12a' }, { postcode: '10115', houseNumber: '' }]) {
+      expect(() => add(address)).toThrow(/^Enter the delivery postcode and the house number, such as 12 or 12a$/);
+    }
+    for (const address of ['10115 12a', ['10115', '12a'], { postcode: 10115, houseNumber: '12a' }, { postcode: '10115', houseNumber: 12 }]) {
+      expect(() => add(address)).toThrow('both text');
+    }
+    // It goes alone, for a carrier whose link takes it: a link given beside it is not the one built.
+    const address = { postcode: '10115', houseNumber: '12a' };
+    expect(() => add(address, { trackingUrl: link('ref=9000000001') })).toThrow('without a tracking link');
+    expect(() => add(address, { dpdPostcode: '10115' })).toThrow('without a tracking link or a postcode');
+    expect(() => add(address, { carrier: 'dhl' })).toThrow('DHL takes no delivery address');
+    expect(add(undefined, { trackingUrl: link('ref=9000000001&type=ref') }).trackingUrl).toBe(link('ref=9000000001&type=ref'));
+  });
+
   it("builds the link a carrier's tracker reads the letter case from, from the id as typed", () => {
     // Made-up order ids in the case 7 Hours Express's records keep.
     const link = (id: string) => `https://api.7hoursexpress.com/tracking/?objectId=${id}`;

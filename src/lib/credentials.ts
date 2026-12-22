@@ -1,7 +1,7 @@
 /**
- * What error reports and logs leave out: access values. Everything else stays, the parcel's number,
- * postcodes, phone digits, bodies, queries and addresses included (docs/OBSERVABILITY.md). Shared by
- * the server's reports and the pages'.
+ * What error reports and logs leave out: access values, and a house number with the postcode beside it, a reader's
+ * address. Everything else stays, the parcel's number, any other postcode, phone digits, bodies, queries and
+ * addresses included (docs/OBSERVABILITY.md). Shared by the server's reports and the pages'.
  */
 
 export const FILTERED = '[Filtered]';
@@ -20,6 +20,17 @@ export function credentialName(name: string): boolean {
   if (name.toLowerCase() === 'x-peek-recipient' || name.toLowerCase() === 'preview') return true;
   return name.replace(/([a-z\d])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z\d]+/)
     .some((word) => CREDENTIAL_WORD.test(word));
+}
+
+/** What a house number is called, in Peek's requests (`deliveryAddress`) and in trans-o-flex's links and lookups. */
+const HOUSE_NUMBER = /^(?:houseNumber|streetno)$/i;
+/** And the postcode of the same address. */
+const HOUSE_POSTCODE = /^(?:postcode|zip)$/i;
+
+/** Tells the names whose values are left out, among those written together: a postcode only beside a house number. */
+function filteredAmong(names: readonly string[]): (name: string) => boolean {
+  const address = names.some((name) => HOUSE_NUMBER.test(name));
+  return (name) => credentialName(name) || (address && (HOUSE_NUMBER.test(name) || HOUSE_POSTCODE.test(name)));
 }
 
 /** Peek's paths whose id is a capability: a shared parcel's link, an invite's preview, a relay's endpoint. */
@@ -50,17 +61,20 @@ export function capabilityQuery(path: string): boolean {
   return CAPABILITY_QUERY.test(path);
 }
 
-/** A query, without its `?`, with each access value filtered, or every value on a path whose query is a capability. */
+/** The name of a query's pair, decoded; none for one without a value. */
+function pairName(pair: string): string {
+  const separator = pair.indexOf('=');
+  const name = separator < 0 ? '' : pair.slice(0, separator);
+  try { return decodeURIComponent(name.replace(/\+/g, ' ')); } catch { return name; }
+}
+
+/** A query, without its `?`, with what is left out filtered, or every value on a path whose query is a capability. */
 export function scrubQuery(query: string, path = ''): string {
   const capability = capabilityQuery(path);
-  return query.split('&').map((pair) => {
-    const separator = pair.indexOf('=');
-    if (separator < 0) return pair;
-    const name = pair.slice(0, separator);
-    let decoded = name;
-    try { decoded = decodeURIComponent(name.replace(/\+/g, ' ')); } catch { /* keep it as written */ }
-    return capability || credentialName(decoded) ? `${name}=${FILTERED}` : pair;
-  }).join('&');
+  const pairs = query.split('&');
+  const filtered = filteredAmong(pairs.map(pairName));
+  return pairs.map((pair) => pair.includes('=') && (capability || filtered(pairName(pair)))
+    ? `${pair.slice(0, pair.indexOf('='))}=${FILTERED}` : pair).join('&');
 }
 
 /**
@@ -81,36 +95,39 @@ export function scrubAddress(address: string): string {
     + (question < 0 ? '' : `?${scrubQuery(rest.slice(question + 1), path)}`) + (hash < 0 ? '' : `#${FILTERED}`);
 }
 
-/** A name, then `:` or `=` and its value, as in a header line, JSON or a form. */
-const NAMED_VALUE = /(["']?)([A-Za-z][\w.-]{0,60})\1(\s*[:=]\s*)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s,;&<>"'}\]]+)/g;
+/** A name, then `:` or `=` and its value, as in a header line, JSON, cut short or not, or a form. */
+const NAMED_VALUE = /(["']?)([A-Za-z][\w.-]{0,60})\1(\s*[:=]\s*)("(?:\\.|[^"\\])*(?:"|$)|'(?:\\.|[^'\\])*'|[^\s,;&<>"'}\]]+)/g;
 
 /** A form field's name and value, as a page's hidden input holds a token. */
 const FORM_FIELD = /(\bname\s*=\s*["']([^"']{1,80})["'][^>]*?\bvalue\s*=\s*["'])([^"']*)/gi;
 
 /**
  * Text with its access values filtered: in addresses, after a credential's name, in a form field named
- * after one, a bearer or basic authorization, and Peek's own tokens. Everything else stays.
+ * after one, a bearer or basic authorization, and Peek's own tokens; and a delivery address's house number
+ * and postcode after their names. Everything else stays.
  */
 export function withoutCredentials(text: string): string {
+  const filtered = filteredAmong(Array.from(text.matchAll(NAMED_VALUE), ([, , name]) => name));
   return text.replace(ADDRESS, scrubAddress)
     .replace(FORM_FIELD, (match, before: string, name: string) => credentialName(name) ? `${before}${FILTERED}` : match)
     .replace(/\b(Bearer|Basic)\s+[A-Za-z\d._~+/-]+=*/gi, `$1 ${FILTERED}`)
     .replace(/\bpeek_(?:at|rt|pat|ac)_[A-Za-z\d_-]+/g, FILTERED)
     .replace(NAMED_VALUE, (match, quote: string, name: string, separator: string, value: string) =>
-      !credentialName(name) || value.startsWith(FILTERED.slice(0, -1)) ? match
+      !filtered(name) || value.startsWith(FILTERED.slice(0, -1)) ? match
         : `${quote}${name}${quote}${separator}${value.startsWith('"') ? `"${FILTERED}"` : FILTERED}`);
 }
 
-/** A copy where a string or object under a credential's name reads `[Filtered]`, and every other string is scrubbed. */
+/** A copy where a string or object under a name left out reads `[Filtered]`, and every other string is scrubbed. */
 export function scrubValue<T>(value: T, ancestors = new Set<object>()): T {
   if (typeof value === 'string') return withoutCredentials(value) as T;
   if (!value || typeof value !== 'object') return value;
   if (ancestors.has(value) || ancestors.size > 20) return '[Truncated]' as T;
   ancestors.add(value);
+  const filtered = filteredAmong(Array.isArray(value) ? [] : Object.keys(value));
   const copy = Array.isArray(value)
     ? value.map((item: unknown) => scrubValue(item, ancestors))
     : Object.fromEntries(Object.entries(value).map(([key, item]) =>
-      [key, credentialName(key) && (typeof item === 'string' || (item && typeof item === 'object')) ? FILTERED
+      [key, filtered(key) && (typeof item === 'string' || (item && typeof item === 'object')) ? FILTERED
         : scrubValue(item, ancestors)]));
   ancestors.delete(value);
   return copy as T;
@@ -119,7 +136,9 @@ export function scrubValue<T>(value: T, ancestors = new Set<object>()): T {
 /** A request's query, in any of the shapes Sentry gives it (text, pairs or an object), scrubbed like an address's. */
 export function scrubQueryString(query: unknown, path: string): unknown {
   if (typeof query === 'string') return scrubQuery(query.replace(/^\?/, ''), path);
-  const filtered = (name: string) => capabilityQuery(path) || credentialName(name);
+  const names = Array.isArray(query) ? query.map((pair: unknown) => Array.isArray(pair) ? String(pair[0]) : '') : Object.keys(query ?? {});
+  const among = filteredAmong(names);
+  const filtered = (name: string) => capabilityQuery(path) || among(name);
   if (Array.isArray(query)) {
     return query.map((pair: unknown) => Array.isArray(pair) && typeof pair[0] === 'string' && filtered(pair[0])
       ? [pair[0], FILTERED] : pair);

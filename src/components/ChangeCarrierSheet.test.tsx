@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
+import * as analytics from '../lib/analytics';
 import { pickCarrier } from '../test/carrierPicker';
 import type { ParcelWithEvents } from '../types';
 
@@ -31,6 +32,169 @@ describe('ChangeCarrierSheet', () => {
     await within(sheet).findByText(/doesn’t issue numbers/);
     await user.click(within(sheet).getByRole('button', { name: 'Save carrier' }));
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'nz-couriers' }));
+  });
+
+  it('shows the postcode and house number the parcel’s link carries, and sends a change of them', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
+    const counted = vi.spyOn(analytics, 'trackAction');
+    const link = (streetno: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=${streetno}`;
+    const onChange = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber: '9000000001', trackingUrl: link('12a') }} onChange={onChange} onClose={vi.fn()} />);
+    const postcode = screen.getByRole('textbox', { name: /^Delivery postcode/ });
+    const houseNumber = screen.getByRole('textbox', { name: /^House number/ });
+    expect(postcode).toHaveValue('10115');
+    expect(houseNumber).toHaveValue('12a');
+    expect(screen.queryByRole('textbox', { name: /tracking link/ })).not.toBeInTheDocument();
+    const save = screen.getByRole('button', { name: 'Save carrier' });
+    expect(save).toBeDisabled();
+    await user.clear(houseNumber);
+    // The postcode alone finds nothing.
+    expect(save).toBeDisabled();
+    await user.type(houseNumber, '14');
+    await user.click(save);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'trans-o-flex', deliveryAddress: { postcode: '10115', houseNumber: '14' }, trackingUrl: undefined, dpdPostcode: undefined }));
+    // The link had them: nothing was asked for.
+    expect(counted.mock.calls.filter(([name]) => name.startsWith('house-number'))).toEqual([]);
+    counted.mockRestore();
+  });
+
+  describe('a provider’s postcode request on a parcel whose carrier needs the whole address', () => {
+    // Made-up numbers: a reference, and a barcode that ends in 49 and the postcode it is for.
+    const REF = '9000000001';
+    const BARCODE = '123456789012345674910115';
+    const open = (trackingNumber: string) => {
+      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
+      const onChange = vi.fn().mockResolvedValue(undefined);
+      render(<ChangeCarrierSheet parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' } }}
+        onChange={onChange} onClose={vi.fn()} />);
+      return { onChange, save: screen.getByRole('button', { name: 'Save carrier' }),
+        postcode: screen.getByRole('textbox', { name: /^Delivery postcode/ }), houseNumber: screen.getByRole('textbox', { name: /^House number/ }) };
+    };
+    const provider = expect.objectContaining({ carrier: 'trans-o-flex', providerPostcode: '10115' });
+
+    it('sends the provider the postcode alone, and the carrier’s address first when a house number goes with it', async () => {
+      const counted = vi.spyOn(analytics, 'trackAction');
+      const user = userEvent.setup();
+      const alone = open(REF);
+      expect(alone.postcode).toBeRequired();
+      expect(alone.houseNumber).not.toBeRequired();
+      expect(screen.getByText('ParcelsApp needs the delivery postcode to look up this parcel.')).toBeInTheDocument();
+      await user.type(alone.postcode, '10115');
+      expect(alone.houseNumber).not.toBeRequired();
+      await user.click(alone.save);
+      expect(alone.onChange.mock.calls).toEqual([[provider]]);
+      expect(alone.onChange.mock.calls[0][0]).toMatchObject({ trackingUrl: undefined, deliveryAddress: undefined });
+      cleanup();
+
+      const both = open(REF);
+      await user.type(both.postcode, '10115');
+      await user.type(both.houseNumber, '12a');
+      await user.click(both.save);
+      const deliveryAddress = { postcode: '10115', houseNumber: '12a' };
+      expect(both.onChange.mock.calls).toEqual([
+        [expect.objectContaining({ deliveryAddress, providerPostcode: undefined })],
+        [expect.objectContaining({ deliveryAddress, providerPostcode: '10115' })],
+      ]);
+      expect(counted.mock.calls.filter(([name]) => name.startsWith('house-number'))).toEqual([
+        ['house-number-shown', undefined, 'change'], ['house-number-shown', undefined, 'change'], ['house-number-given', undefined, 'change']]);
+      counted.mockRestore();
+    });
+
+    it('takes a barcode’s house number without the provider’s postcode, or either, or both', async () => {
+      const user = userEvent.setup();
+      const deliveryAddress = { houseNumber: '12a' };
+      const house = open(BARCODE);
+      expect(house.postcode).toBeRequired();
+      expect(house.save).toBeDisabled();
+      await user.type(house.houseNumber, '12a');
+      expect(house.postcode).not.toBeRequired();
+      await user.click(house.save);
+      expect(house.onChange.mock.calls).toEqual([[expect.objectContaining({ deliveryAddress, providerPostcode: undefined })]]);
+      cleanup();
+
+      const postcode = open(BARCODE);
+      await user.type(postcode.postcode, '10115');
+      await user.click(postcode.save);
+      expect(postcode.onChange.mock.calls).toEqual([[provider]]);
+      cleanup();
+
+      const both = open(BARCODE);
+      await user.type(both.houseNumber, '12a');
+      await user.type(both.postcode, '10115');
+      await user.click(both.save);
+      expect(both.onChange.mock.calls).toEqual([
+        [expect.objectContaining({ deliveryAddress, providerPostcode: undefined })],
+        [expect.objectContaining({ deliveryAddress, providerPostcode: '10115' })],
+      ]);
+    });
+
+    it('has nothing to try again once the provider stops asking for the postcode it missed', async () => {
+      const user = userEvent.setup();
+      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ refused: false })));
+      const link = `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=${REF}&type=ref&zip=10115&streetno=12a`;
+      const save = async () => {
+        const onChange = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('no answer'));
+        const onClose = vi.fn();
+        const sheet = (values: Partial<ParcelWithEvents>) => <ChangeCarrierSheet onChange={onChange} onClose={onClose}
+          parcel={{ ...parcel, carrier: 'trans-o-flex', trackingNumber: REF, providerInputNeeded: { provider: 'ParcelsApp', field: 'dpdPostcode' }, ...values }} />;
+        const { rerender } = render(sheet({}));
+        await user.type(screen.getByRole('textbox', { name: /^Delivery postcode/ }), '10115');
+        await user.type(screen.getByRole('textbox', { name: /^House number/ }), '12a');
+        await user.click(screen.getByRole('button', { name: 'Save carrier' }));
+        // The carrier's address is saved, the provider's postcode is not: trying again sends it.
+        rerender(sheet({ trackingUrl: link }));
+        expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t change the carrier. Try again.');
+        expect(screen.getByRole('button', { name: 'Save carrier' })).toBeEnabled();
+        expect(onClose).not.toHaveBeenCalled();
+        return { onChange, onClose, found: () => rerender(sheet({ trackingUrl: link, providerInputNeeded: undefined })) };
+      };
+      // The check with the saved address finds the parcel, and the provider asks for nothing more: all is saved.
+      const done = await save();
+      done.found();
+      expect(done.onClose).toHaveBeenCalled();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      cleanup();
+      // A reader correcting the house number meanwhile keeps the sheet, without the message, also back at the saved one.
+      const typing = await save();
+      const houseNumber = screen.getByRole('textbox', { name: /^House number/ });
+      await user.clear(houseNumber);
+      typing.found();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      await user.type(houseNumber, '12a');
+      expect(typing.onClose).not.toHaveBeenCalled();
+      cleanup();
+      // Trying again while the provider still asks sends its postcode alone.
+      const again = await save();
+      await user.click(screen.getByRole('button', { name: 'Save carrier' }));
+      expect(again.onChange).toHaveBeenCalledTimes(3);
+      expect(again.onChange).toHaveBeenLastCalledWith(expect.objectContaining({ trackingUrl: link, deliveryAddress: undefined, providerPostcode: '10115' }));
+      expect(again.onClose).toHaveBeenCalled();
+    });
+
+    it('drops the message too when only the provider’s postcode failed, for a carrier that needs nothing itself', async () => {
+      const user = userEvent.setup();
+      const onClose = vi.fn();
+      const sheet = (providerInputNeeded?: ParcelWithEvents['providerInputNeeded']) => <ChangeCarrierSheet onClose={onClose}
+        parcel={{ ...parcel, carrier: 'dhl-express', providerInputNeeded }} onChange={vi.fn().mockRejectedValue(new Error('no answer'))} />;
+      const { rerender } = render(sheet({ provider: 'ParcelsApp', field: 'dpdPostcode' }));
+      await user.type(screen.getByRole('textbox', { name: /postcode/i }), '10115');
+      await user.click(screen.getByRole('button', { name: 'Save carrier' }));
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      rerender(sheet());
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(onClose).toHaveBeenCalled();
+    });
+
+    it('says what a house number looks like once a wrong one is left', async () => {
+      const user = userEvent.setup();
+      const { houseNumber, save } = open(BARCODE);
+      await user.type(houseNumber, '12/2/14');
+      await user.tab();
+      expect(houseNumber).toHaveAttribute('aria-invalid', 'true');
+      expect(screen.getByRole('alert')).toHaveTextContent('Enter the house number of the delivery address, such as 12 or 12a.');
+      expect(save).toBeDisabled();
+    });
   });
 
   /** Opens the picker with `opener` and picks automatic detection. */

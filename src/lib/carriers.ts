@@ -18,9 +18,12 @@ import {
 } from 'universal-parcel-scraper';
 import { catalogLanguage, tagLocale } from './locale';
 import type { MessageKey } from './messages';
-import type { Stage } from '../types';
+import type { DeliveryAddress, Stage } from '../types';
 import {
   activeTrackingCarrierId,
+  capabilityUrlAddress,
+  capabilityUrlFromAddress,
+  capabilityUrlTakesAddress,
   displayedCarrierId,
   parcelTrackingLinks as scraperTrackingLinks,
   parcelTrackingNumbers as scraperTrackingNumbers,
@@ -137,6 +140,89 @@ export function carrierRequirements(carrierId: CarrierId, trackingNumber: string
   });
 }
 
+/** What the web's forms ask for: the app's own inputs, and a house number, which the server writes into the carrier's own link (`addressForm`). */
+export type FormField = CarrierInputField | 'houseNumber';
+export type FormRequirement = Omit<ScraperInputRequirement, 'field'> & {
+  field: FormField;
+  /** A postcode and a house number asked together: the carrier finds nothing with one of the two. */
+  together?: true;
+};
+
+/** Whether the carrier's link takes the delivery address for this number, with or without the dashes and spaces it was typed with. */
+const takesAddress = (carrierId: CarrierId, trackingNumber: string) => capabilityUrlTakesAddress(carrierId, normalizeTrackingNumber(trackingNumber));
+
+/** What a form holds of a delivery address: what the reader typed, nothing for a field they left alone. */
+export interface TypedAddress {
+  postcode?: string;
+  houseNumber?: string;
+}
+
+/** The fields for a carrier that shows a parcel only with its delivery postcode and house number (`addressForm`). */
+export interface AddressForm {
+  /** Both fields, or the house number alone for a number that carries its postcode: optional, until one of them is filled. */
+  requirements: FormRequirement[];
+  /** What the postcode's field starts from: what was typed, else the link's, else nothing, so that one given before may fill it. */
+  postcode: string | undefined;
+  houseNumber: string;
+  /** Whether the parcel's link already carries the address, so an add need not ask for it. */
+  given: boolean;
+  /**
+   * What goes with the parcel, for what the postcode's field ends up with: a typed address once it is complete, else
+   * the link the parcel has, and neither once the link's house number was taken out.
+   */
+  details(postcode: string): { deliveryAddress?: DeliveryAddress; trackingUrl?: string };
+}
+
+/**
+ * The delivery postcode and house number, for a carrier that shows a parcel only with both (trans-o-flex). Peek has no
+ * house number of its own: the server writes the two into the carrier's tracking link, as its shippers send it, which
+ * the parcel keeps for that carrier's lookup alone and never shows on a shared link. So the server and the phones' apps
+ * still ask for the link (`askableRequirements`). Null for any other carrier or number.
+ */
+export function addressForm(carrierId: CarrierId, typedNumber: string, link: string | undefined, typed: TypedAddress): AddressForm | null {
+  if (!takesAddress(carrierId, typedNumber)) return null;
+  const trackingNumber = normalizeTrackingNumber(typedNumber);
+  const carried = link ? capabilityUrlAddress(carrierId, trackingNumber, link) : null;
+  const postcode = typed.postcode ?? (carried?.postcode || undefined);
+  const houseNumber = typed.houseNumber ?? carried?.houseNumber ?? '';
+  const fields = scraperRequirements(carrierId, trackingNumber).filter(({ field }) => field === 'postcode' || field === 'houseNumber');
+  const beside = fields.length > 1;
+  // A field emptied again, or put back as the link has it, changes nothing.
+  const differs = (now = '', before = '') => now.trim() !== before.trim();
+  const changed = (beside && differs(postcode, carried?.postcode)) || differs(houseNumber, carried?.houseNumber);
+  // A postcode the number carries is no field, and none of the reader's: only what the form shows is wanted together.
+  const started = changed && Boolean((beside && postcode?.trim()) || houseNumber.trim());
+  return {
+    requirements: fields.map((requirement) => ({
+      ...requirement,
+      field: requirement.field === 'postcode' ? 'dpdPostcode' : 'houseNumber',
+      optional: !started,
+      ...(beside ? { together: true } : {}),
+    })),
+    postcode,
+    houseNumber,
+    given: Boolean(carried?.houseNumber && (carried.postcode || !beside)),
+    // Complete as the server judges it, with the same check.
+    details: (value) => changed && capabilityUrlFromAddress(carrierId, trackingNumber, { postcode: value, houseNumber })
+      ? { deliveryAddress: { ...(beside ? { postcode: value.trim() } : {}), houseNumber: houseNumber.trim() } }
+      : changed && carried?.houseNumber ? {} : { trackingUrl: link },
+  };
+}
+
+/**
+ * Where a form keeps what was typed for a carrier: with the carrier, and apart beside a pasted link that may bring an
+ * address (`addressForm`), which nothing typed before it, perhaps for another parcel, may replace.
+ */
+export function typedInputsKey(carrierId: CarrierId, trackingNumber: string, pastedLink: string | undefined): string {
+  return pastedLink && takesAddress(carrierId, trackingNumber) ? `${carrierId} ${pastedLink}` : carrierId;
+}
+
+/** The one carrier among a number's candidates that shows it only with the delivery address's house number (trans-o-flex's barcodes). */
+export function houseNumberCandidate(candidates: readonly CarrierId[], trackingNumber: string): CarrierId | undefined {
+  const fitting = candidates.filter((id) => takesAddress(id, trackingNumber));
+  return fitting.length === 1 ? fitting[0] : undefined;
+}
+
 /**
  * The one carrier among a number's candidates that shows it with the last 4 digits of a phone and asks for nothing
  * else (J&T China's JT numbers, which its tracker cannot confirm without them).
@@ -173,11 +259,14 @@ const OPTIONAL_POSTCODE_HELP: Readonly<Partial<Record<string, MessageKey>>> = {
 
 /**
  * The line under a carrier's input. An optional postcode says what it gives (`OPTIONAL_POSTCODE_HELP`); phone digits
- * say why they are asked and where they go.
+ * and a house number say why they are asked and where they go. A postcode asked together with a house number leaves
+ * the line to that field, for both.
  */
-export function requirementHelpKey(carrierId: CarrierId, requirement: Pick<CarrierInputRequirement, 'field' | 'optional'>): MessageKey {
+export function requirementHelpKey(carrierId: CarrierId, requirement: Pick<FormRequirement, 'field' | 'optional' | 'together'>): MessageKey | null {
   if (requirement.field === 'trackingUrl') return 'add.requirement.trackingUrlHelp';
   if (requirement.field === 'phoneDigits') return 'add.requirement.phoneDigitsHelp';
+  if (requirement.field === 'houseNumber') return requirement.together ? 'add.requirement.addressHelp' : 'add.requirement.houseNumberHelp';
+  if (requirement.together) return null;
   if (!requirement.optional) return 'add.requirement.dpdPostcodeHelp';
   const adapter = carrierInfo(carrierId).capabilities.tracking.adapter;
   return (adapter ? OPTIONAL_POSTCODE_HELP[adapter] : undefined) ?? 'add.requirement.dpdPostcodeOptionalHelp';
@@ -188,7 +277,7 @@ export function requirementHelpKey(carrierId: CarrierId, requirement: Pick<Carri
  * spaces in a postcode. Letters keep their case, so the caret stays in place.
  */
 export function typedRequirementValue(
-  requirement: Pick<CarrierInputRequirement, 'field' | 'inputMode' | 'maxLength'>,
+  requirement: Pick<FormRequirement, 'field' | 'inputMode' | 'maxLength'>,
   raw: string,
 ): string {
   if (requirement.inputMode === 'numeric') return raw.replace(/\D/g, '').slice(0, requirement.maxLength);

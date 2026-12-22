@@ -23,7 +23,7 @@ import { useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
-import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
+import { activeTrackingCarrierId, addressForm, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
 import { numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
@@ -554,6 +554,10 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // Or the carrier the number points to that shows it only with the last 4 digits of a phone: the front door takes the
   // number with that carrier chosen, its field ready, and moves this link to it.
   const digitsSuggested = key && !question && suggestedInput?.field === 'phoneDigits' ? suggestedInput.carrier : null;
+  // Or its own carrier shows the parcel only with the house number of the delivery address, and got none: the front door
+  // asks for it in the same way.
+  const houseNumberAsked = !!key && !frozen && parcel.syncError === 'carrier:input_required'
+    && !!parcel.trackingNumber && addressForm(parcel.carrier, parcel.trackingNumber, undefined, {}) !== null;
   // Else a tracking service's ask, or the postcode its own carrier refused or could not check: the owner gives another.
   const requested = key ? postcodeRequest(parcel, asked && {
     carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
@@ -755,6 +759,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
           : <Actions name={name} onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} mark={mark} />}
         <AndroidTestRow />
         {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage}
+          onAddHouseNumber={houseNumberAsked ? () => chooseCarrier(parcel.carrier) : undefined}
           onMarkDelivered={canMark && !marked ? () => markFrom('parcel-mark-delivered-quiet', true) : undefined} />}
         {waitingAt && <PickupPointCard point={waitingAt} />}
         {notable && <GuestNote linkId={linkId} name={name ?? t('common.parcel')} text={state.note ?? ''}

@@ -387,6 +387,25 @@ it('names a parcel by its number and keeps whole addresses in reports and breadc
     'http.query': '?number=TEST9012&api_key=[Filtered]', status_code: 404 });
 });
 
+it('keeps no house number nor its postcode, in the lookup that carried them or in the parcel\'s link', async () => {
+  vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
+  expect(initObservability()).toBe(true);
+  const query = 'ref=9000000001&type=ref&zip=10115&streetno=12a&lang=de';
+  const url = 'https://insight.tof.de/tracking/v2/shipments';
+  Sentry.addBreadcrumb({ category: 'http', type: 'http', data: { url, 'http.method': 'GET', 'http.query': query, status_code: 503 } });
+  const refused = new UpstreamHttpError('trans-o-flex', 503, undefined, { content_type: 'text/html', headers: {}, response_url: `${url}?${query}`,
+    status_text: 'Service Unavailable', request_ids: {}, body_read: 'complete', bytes_inspected: 0, body_signals: [] },
+  { url: `${url}?${query}`, method: 'GET', headers: {}, timeout_ms: 10_000 });
+  const id = captureOperationalError(new Error(`Lookup failed: ${url}?${query}`, { cause: refused }), { component: 'tracking-sync', operation: 'fetch',
+    carrier: 'trans-o-flex', trackingNumber: '9000000001' });
+  await flushObservability();
+  // Without its stack frames: they quote this test's own lines, with the made-up address in them.
+  const report = JSON.stringify(captured.events.find((event) => event.event_id === id),
+    (key, value: unknown) => key === 'stacktrace' ? undefined : value);
+  expect(report).toContain('ref=9000000001&type=ref&zip=[Filtered]&streetno=[Filtered]&lang=de');
+  expect(report).not.toMatch(/10115|streetno=12a/);
+});
+
 it('keeps nothing of a shop tracking page\'s address but its host, in a breadcrumb or a body', async () => {
   vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
   expect(initObservability()).toBe(true);

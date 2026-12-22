@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CARRIERS,
+  addressForm,
   askableRequirements,
   SELECTABLE_CARRIERS,
   carrierClaimingNumber,
@@ -12,6 +13,7 @@ import {
   detectCarrier,
   detectCarrierMatch,
   formatTrackingNumber,
+  houseNumberCandidate,
   isPlanzerSharedTrackingNumber,
   isValidS10TrackingNumber,
   normalizeTrackingNumber,
@@ -29,6 +31,7 @@ import {
   trackingLinkNote,
   trackingLinksByNumber,
   tracksAutomatically,
+  typedInputsKey,
   writtenDelivery,
 } from './carriers';
 import { DEFAULT_CARRIER_COLOR } from './carrierBrand';
@@ -2351,5 +2354,88 @@ describe('askableRequirements', () => {
     // trans-o-flex: a postcode without the house number finds nothing, so only its shipper's link is asked.
     expect(askableRequirements([postcode, { field: 'houseNumber' }, link])).toEqual([link]);
     expect(askableRequirements([{ field: 'houseNumber' }])).toEqual([]);
+  });
+});
+
+describe('addressForm', () => {
+  // Made-up numbers: a reference, and a barcode that ends in 49 and the postcode it is for.
+  const REF = '9000000001';
+  const BARCODE = '123456789012345674910115';
+  const link = (query: string) => `https://www.trans-o-flex.com/sendungsverfolgung/tracking?${query}`;
+  const fields = (form: ReturnType<typeof addressForm>) => form!.requirements.map(({ field, optional }) => [field, optional]);
+
+  it('asks for the postcode and house number together, and sends them once both are right', () => {
+    const empty = addressForm('trans-o-flex', REF, undefined, {});
+    expect(fields(empty)).toEqual([['dpdPostcode', true], ['houseNumber', true]]);
+    expect(empty).toMatchObject({ postcode: undefined, houseNumber: '', given: false });
+    expect(empty!.details('')).toEqual({ trackingUrl: undefined });
+    // One of the two finds nothing: each is needed as soon as the other is there.
+    expect(fields(addressForm('trans-o-flex', REF, undefined, { postcode: '10115' }))).toEqual([['dpdPostcode', false], ['houseNumber', false]]);
+    const typed = addressForm('trans-o-flex', REF, undefined, { postcode: '10115', houseNumber: '12a' })!;
+    expect(typed.requirements.every((requirement) => requirementSatisfied(requirement, requirement.field === 'houseNumber' ? '12a' : '10115'))).toBe(true);
+    expect(requirementSatisfied(typed.requirements[1], 'Musterweg')).toBe(false);
+    // The two values, never a link of the browser's making: the server writes it.
+    expect(typed.details(' 10115 ')).toEqual({ deliveryAddress: { postcode: '10115', houseNumber: '12a' } });
+    expect(typed.details('')).toEqual({ trackingUrl: undefined });
+    expect(addressForm('trans-o-flex', REF, undefined, { postcode: '10115', houseNumber: 'Musterweg' })!.details('10115')).toEqual({ trackingUrl: undefined });
+    expect(typed.requirements.map((requirement) => requirementHelpKey('trans-o-flex', requirement)))
+      .toEqual([null, 'add.requirement.addressHelp']);
+  });
+
+  it('asks a number that carries its postcode for the house number alone', () => {
+    const form = addressForm('trans-o-flex', BARCODE, undefined, { houseNumber: '7' })!;
+    expect(fields(form)).toEqual([['houseNumber', false]]);
+    expect(requirementHelpKey('trans-o-flex', form.requirements[0])).toBe('add.requirement.houseNumberHelp');
+    expect(form.details('')).toEqual({ deliveryAddress: { houseNumber: '7' } });
+  });
+
+  it('reads a number as typed, with its dashes and spaces', () => {
+    for (const typed of ['12345678901-2345674910115', '1234 5678 9012 3456 7491 0115']) {
+      expect(houseNumberCandidate(['trans-o-flex', 'inpost'], typed)).toBe('trans-o-flex');
+      expect(addressForm('trans-o-flex', typed, undefined, { houseNumber: '7' })!.details('')).toEqual({ deliveryAddress: { houseNumber: '7' } });
+    }
+    expect(fields(addressForm('trans-o-flex', '90000 00001', undefined, {}))).toEqual([['dpdPostcode', true], ['houseNumber', true]]);
+  });
+
+  it('shows the address a kept link carries, and keeps that link until something is typed', () => {
+    const kept = link(`ref=${REF}&type=ref&zip=10115&streetno=12a`);
+    const form = addressForm('trans-o-flex', REF, kept, {})!;
+    expect(form).toMatchObject({ postcode: '10115', houseNumber: '12a', given: true });
+    expect(fields(form)).toEqual([['dpdPostcode', true], ['houseNumber', true]]);
+    expect(form.details('10115')).toEqual({ trackingUrl: kept });
+    expect(addressForm('trans-o-flex', REF, kept, { houseNumber: '14' })!.details('10115')).toEqual({ deliveryAddress: { postcode: '10115', houseNumber: '14' } });
+    // Emptied, the parcel keeps no address; with one of the two left, the other is still wanted.
+    expect(fields(addressForm('trans-o-flex', REF, kept, { houseNumber: '' }))).toEqual([['dpdPostcode', false], ['houseNumber', false]]);
+    expect(addressForm('trans-o-flex', REF, kept, { postcode: '', houseNumber: '' })!.details('')).toEqual({});
+    // A shipper's link with the number alone, or its postcode, still lacks the house number.
+    expect(addressForm('trans-o-flex', REF, link(`ref=${REF}&type=ref&zip=10115`), {})).toMatchObject({ postcode: '10115', given: false });
+    expect(addressForm('trans-o-flex', BARCODE, link(`ref=${BARCODE}&type=barcode&streetno=7`), {})).toMatchObject({ given: true });
+  });
+
+  it('takes a field emptied again, or put back as it was, for no change', () => {
+    const lacking = link(`ref=${REF}&type=ref&zip=10115`);
+    for (const typed of [{ houseNumber: '' }, { postcode: '10115 ' }]) {
+      const form = addressForm('trans-o-flex', REF, lacking, typed)!;
+      expect(fields(form)).toEqual([['dpdPostcode', true], ['houseNumber', true]]);
+      expect(form.details('10115')).toEqual({ trackingUrl: lacking });
+    }
+    // Half an address leaves the link as it is, unless the house number was taken out of it.
+    expect(addressForm('trans-o-flex', REF, lacking, { postcode: '10117' })!.details('10117')).toEqual({ trackingUrl: lacking });
+    expect(addressForm('trans-o-flex', REF, `${lacking}&streetno=7`, { houseNumber: '' })!.details('10115')).toEqual({});
+  });
+
+  it('keeps what was typed apart from a pasted link that may bring its own address', () => {
+    const pasted = link(`ref=${REF}&type=ref&zip=10115`);
+    expect(typedInputsKey('trans-o-flex', REF, undefined)).toBe('trans-o-flex');
+    expect(typedInputsKey('trans-o-flex', REF, pasted)).not.toBe('trans-o-flex');
+    expect(typedInputsKey('gls-de', REF, 'https://example.com')).toBe('gls-de');
+  });
+
+  it('is none for every other carrier, and the apps still ask trans-o-flex for its link alone', () => {
+    const asking = SELECTABLE_CARRIERS.filter(({ id }) => [REF, BARCODE, '12345678901234567'].some((number) => addressForm(id, number, undefined, {})));
+    expect(asking.map(({ id }) => id)).toEqual(['trans-o-flex']);
+    expect(carrierRequirements('trans-o-flex', REF).map(({ field }) => field)).toEqual(['trackingUrl']);
+    expect(houseNumberCandidate(['trans-o-flex', 'ciblex', 'inpost'], BARCODE)).toBe('trans-o-flex');
+    expect(houseNumberCandidate(['ciblex', 'inpost'], BARCODE)).toBeUndefined();
   });
 });

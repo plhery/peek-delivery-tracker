@@ -288,6 +288,15 @@
                 android:name="androidx.work.WorkManagerInitializer"
                 tools:node="remove" />
         </provider>
+
+        <!-- Glance passes a tap in a widget's scrolling list through these two. Peek's widgets have no such list, and
+             either one crashes when something else opens it. A widget that takes a list needs them back. -->
+        <activity
+            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+            tools:node="remove" />
+        <activity
+            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+            tools:node="remove" />
     </application>
 
 </manifest>

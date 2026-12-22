@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.util.SizeF
@@ -910,6 +911,18 @@ class ParcelsWidgetTest {
         val cancelled = runCatching { ParcelsWidget.retried<String> { tries += 1; throw CancellationException("gone") } }
         assertTrue(cancelled.exceptionOrNull() is CancellationException)
         assertEquals(1, tries)
+    }
+
+    /**
+     * Glance's two activities for taps in a widget's scrolling list aren't in the app: the widgets have no list, and one
+     * opened without a tap crashed. Its other parts stay, which draw the widgets again after an update.
+     */
+    @Test
+    fun theActivitiesForAListsTapsAreNotInTheApp() {
+        @Suppress("DEPRECATION") // The call that takes flags as an object needs Android 13.
+        val parts = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_ACTIVITIES or PackageManager.GET_RECEIVERS)
+        assertEquals(emptyList<String>(), parts.activities.orEmpty().map { it.name }.filter { it.startsWith("androidx.glance") })
+        assertTrue(parts.receivers.orEmpty().any { it.name == "androidx.glance.appwidget.MyPackageReplacedReceiver" })
     }
 
     private fun fontScaled(scale: Float): Context = app.createConfigurationContext(

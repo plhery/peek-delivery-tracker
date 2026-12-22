@@ -4314,6 +4314,26 @@ describe('persistent tracking routing', () => {
     expect(later.universal).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['on local clocks beside a carrier a provider named', 'yamato', '000000000000', 'royal-mail',
+      { last_update: null, events: [{ description: '配達完了', stage: 'delivered', provider_time_text: '09月10日 20:50' }] }],
+    ['in part beside Cainiao', 'gofo', 'GFUS01000000000001', 'aliexpress',
+      { last_update: '2026-09-10T11:55:00Z', summary_only: true, events: [] }],
+  ])('serves what the filed carrier answered %s, which answers 429', async (_case, carrier, number, other, answer) => {
+    const { router, direct, universal } = setup();
+    direct.mockImplementation(async (_parcel, asked) => {
+      if (asked === other) throw new RateLimitedError(asked);
+      return { ...directValue(carrier), result: { status: 'delivered', current_stage: 'delivered', ...answer } };
+    });
+    universal.mockRejectedValue(new Error('socket hang up'));
+    const result = await router.fetch(parcel({ carrier, tracking_number: number, current_stage: 'out_for_delivery', carrier_data: {
+      routing: state({ configured_carrier: carrier, confirmed_carrier: carrier, confirmed_number: number,
+        ...other === 'aliexpress' ? {} : { discovered_carrier: other },
+        last_success_at: '2026-09-10T11:30:00Z', last_event_at: '2026-09-10T08:00:00Z' }) } }), true);
+    expect(direct.mock.calls.map((call) => call[1])).toEqual([carrier, other]);
+    expect(result).toMatchObject({ sourceCarrierId: carrier, result: { current_stage: 'delivered' } });
+  });
+
   it('asks a local-clock carrier whose browser step failed again on the next check', async () => {
     fixedPlan('Ship24', '17TRACK');
     expect(opensBrowser('dhl-ecommerce-pl')).toBe(true);

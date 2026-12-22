@@ -1879,7 +1879,8 @@ export class TrackingRouter {
         if (carrierErrorKind(error) === 'invalid_input' && state.discovered_carrier === carrier) delete state.discovered_carrier;
         // A provider-named carrier's day-long "not found" is its own wait: the filed carrier's turn is not put off with it.
         if (!(failure.kind === 'not_found' && providerNamed(carrier))) state.direct_retry_at = failure.retry_at;
-        if (failure.kind === 'rate_limited' && recent()) {
+        // What the parcel's own carrier just answered in part is served, whatever the next carrier says.
+        if (failure.kind === 'rate_limited' && recent() && !localDirectFallback && !partialDirect) {
           state.next_check_at = iso(Math.min(millis(failure.retry_at), millis(state.last_success_at) + FRESHNESS_WINDOW_MS));
           report('fallback_deferred_fresh', carrier, failure.kind);
           defer(false);

@@ -530,7 +530,8 @@ label alone, an older one) Cainiao waits an hour, then 6 h after another; after 
 its failure's backoff.
 
 **Rate limits (429).** If the last successful retrieval is recent (under 1 h), the parcel keeps its progress and skips fallback until that window or the
-retry time runs out. Otherwise the router tries another provider. It never retries the
+retry time runs out, unless its own carrier has just answered in part or on local clocks: that answer is
+served or completed as usual. Otherwise the router tries another provider. It never retries the
 throttled one early. A carrier's own 429 is the carrier's state, not the parcel's: the parcel waits
 15 minutes, or the longer wait the carrier names, however many failures it met before, and the 429
 adds none to its count, so a busy afternoon's 429s don't leave it unasked for hours once they stop.

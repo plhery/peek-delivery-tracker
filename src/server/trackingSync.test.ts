@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { carrierResult } from '../test/carrierResults';
 import { CARRIER_DEFINITIONS, CarrierError, ChallengeError } from 'universal-parcel-scraper';
 import { REGISTRY } from 'universal-parcel-scraper/node';
@@ -23,6 +25,7 @@ import {
   earlierLead,
   fairSyncPackages,
   heldStage,
+  IDENTIFYING_PROVIDERS,
   inferStage,
   MAX_STATUS_OBSERVATIONS_PER_SYNC,
   droppedByCarrier,
@@ -3291,6 +3294,14 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetch.mock.calls.map(([carrier]) => carrier)).toEqual(['dhl-express']);
     expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ carrier: 'dhl-express',
       carrier_data: { routing: { configured_carrier: 'dhl-express', confirmed_carrier: 'dhl-express' } } });
+  });
+
+  it('lets the providers the database accepts identify an unknown parcel, and no other', () => {
+    const directory = path.join(process.cwd(), 'supabase/migrations');
+    const guard = readdirSync(directory).sort().reverse().map((file) => readFileSync(path.join(directory, file), 'utf8'))
+      .find((sql) => /create or replace function public\.apply_tracking_sync\(/.test(sql))!;
+    const accepted = guard.match(/\{carrier_data,tracking_provider\}' in \(([^)]+)\)/)![1]!;
+    expect([...IDENTIFYING_PROVIDERS].sort()).toEqual([...accepted.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort());
   });
 
   it('files an unknown parcel under the carrier a provider names even when its copy looks older', async () => {

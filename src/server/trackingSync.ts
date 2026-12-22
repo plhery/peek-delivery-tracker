@@ -4923,7 +4923,8 @@ export function restagedNews(
   });
 }
 
-const IDENTIFYING_PROVIDERS = new Set(['Ship24', 'ParcelsApp', '17TRACK', 'Postal Ninja', 'Track718']);
+/** The providers whose answer may file an unknown parcel under a carrier: the list in `apply_tracking_sync`, which refuses another's. */
+export const IDENTIFYING_PROVIDERS = new Set(['Ship24', 'ParcelsApp', '17TRACK', 'Postal Ninja']);
 
 /**
  * Whether a correction files an unknown parcel under the carrier a provider names, as the

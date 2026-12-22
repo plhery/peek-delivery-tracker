@@ -22,6 +22,8 @@ struct ParcelPhoneInput {
 struct AddParcelView: View {
     let onOpenParcel: (UUID) -> Void
     let onAdded: (UUID) -> Void
+    /// The orders and the waits for a shop kept in place of a parcel, by their ids.
+    private let onKept: ([UUID]) -> Void
     /// What was shared, linked or pasted from the menu bar to open it.
     private let draft: SharedParcelDraft?
     /// Opens on the camera, for someone who asked to scan a label.
@@ -103,6 +105,7 @@ struct AddParcelView: View {
 
     init(draft: SharedParcelDraft?, order: ParcelOrder? = nil, scanning: Bool = false,
          onOpenParcel: @escaping (UUID) -> Void = { _ in }, onAdded: @escaping (UUID) -> Void = { _ in },
+         onKept: @escaping ([UUID]) -> Void = { _ in },
          onImport: ((String) -> Void)? = nil, onWay: ((AddWay) -> Void)? = nil) {
         self.draft = draft
         self.orderForNumber = order
@@ -111,6 +114,7 @@ struct AddParcelView: View {
         self.scanning = scanning
         self.onOpenParcel = onOpenParcel
         self.onAdded = onAdded
+        self.onKept = onKept
         _label = State(initialValue: order?.label ?? draft?.label ?? "")
         _trackingInput = State(initialValue: draft?.trackingInput ?? "")
         // A shared shop link is read as soon as the sheet opens, as a pasted one is.
@@ -1752,7 +1756,7 @@ struct AddParcelView: View {
         lookupsSpent = false
         Task {
             do {
-                try await store.keepShopWait(question, label: label)
+                onKept(try await store.keepShopWait(question, label: label))
                 dismiss()
             } catch where error.isCancellation {
                 saving = false
@@ -1774,7 +1778,7 @@ struct AddParcelView: View {
         lookupsSpent = false
         Task {
             do {
-                try await store.keepOrder(label: trimmedLabel)
+                onKept([try await store.keepOrder(label: trimmedLabel).id])
                 dismiss()
             } catch where error.isCancellation {
                 saving = false

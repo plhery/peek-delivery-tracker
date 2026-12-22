@@ -246,6 +246,42 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertEqual(ParcelOrders.archived(orders, carrier: .dhl), [])
     }
 
+    /// A search and the filters leave the orders as they leave the parcels: by name, note, shop and the shop's number, by
+    /// how far each has gone, and none under a carrier, an expected day or what needs attention.
+    func testOrdersAnswerTheListsSearchAndFilters() {
+        let ids = (0..<5).map { _ in UUID() }
+        var lamp = Self.order(ids[0], label: "Desk lamp", note: "For the study")
+        lamp.shopOrder = "402-0000000-0000001"
+        var shoes = Self.shopOrder(Self.amazon, stage: .shipped, id: ids[1])
+        shoes.label = "Running shoes"
+        var arrived = Self.shopOrder(nil, stage: .delivered, id: ids[2])
+        arrived.label = "Tent"
+        var cancelled = Self.shopOrder(nil, stage: .cancelled, id: ids[3])
+        cancelled.label = "Kettle"
+        var archived = Self.order(ids[4], label: "Lamp shade")
+        archived.archivedAt = "2026-12-11T08:00:00.000Z"
+        let orders = [arrived, lamp, cancelled, shoes, archived]
+        func listed(_ query: String = "", _ status: ParcelStatusFilter = .all, _ carrier: CarrierID? = nil) -> [UUID] {
+            ParcelOrders.sorted(orders, query: query, status: status, carrier: carrier).map(\.id)
+                + ParcelOrders.archived(orders, query: query, status: status, carrier: carrier).map(\.id)
+        }
+        XCTAssertEqual(listed(), [ids[0], ids[1], ids[2], ids[3], ids[4]])
+        XCTAssertEqual(listed(" LAMP "), [ids[0], ids[4]])
+        XCTAssertEqual(listed("study"), [ids[0]])
+        XCTAssertEqual(listed("amazon"), [ids[1]])
+        XCTAssertEqual(listed("402 0000000 0000001"), [ids[0]], "The shop's number, however it is spaced")
+        XCTAssertEqual(listed("0000001"), [ids[0]])
+        XCTAssertEqual(listed("-"), [], "Not a number")
+        XCTAssertEqual(listed("zzz"), [])
+        XCTAssertEqual(listed("", .active), [ids[0], ids[1]])
+        XCTAssertEqual(listed("", .delivered), [ids[2]])
+        XCTAssertEqual(listed("", .archived), [ids[4]])
+        XCTAssertEqual(listed("", .attention), [])
+        XCTAssertEqual(listed("", .today), [])
+        XCTAssertEqual(listed("lamp", .active), [ids[0]])
+        XCTAssertEqual(listed("", .all, .dhl), [])
+    }
+
     /// An order's card and page offer what a parcel's do: archive, or restore once archived, and delete for good, with
     /// a parcel's keys and the words of a parcel's delete.
     func testAnOrdersMenusArchiveOrRestoreAndDeleteAsAParcelsDo() {
@@ -1504,9 +1540,9 @@ final class ParcelOrderTests: XCTestCase {
 
     // MARK: - A shop link kept as an order
 
-    /// Keeping a wait for a link that gives its order but no parcel yet answers that order instead of a wait: it shows
-    /// with the account's orders at once, after the others, as an order kept by hand does, and one this app can't read
-    /// drops out. An answer without orders leaves them as they are.
+    /// Keeping a wait for a link that gives its order but no parcel yet answers that order beside its wait: the order
+    /// shows with the account's orders at once, after the others, as an order kept by hand does, and the wait nowhere; an
+    /// order this app can't read drops out. An answer without orders leaves them as they are.
     func testAShopLinkKeptAsAnOrderShowsWithTheOrdersAtOnce() async throws {
         let transport = ParcelOrderTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }
@@ -1521,9 +1557,14 @@ final class ParcelOrderTests: XCTestCase {
             #"{"id":"\#(id.uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-01T09:00:00.000Z","#
                 + #""from_shop":{"name":"Example Shop"},"stage":"\#(stage)"}"#
         }
-        let asOrder = #"{"shop_waits":[],"orders":[\#(order(kept, "Wool coat")),\#(order(unreadable, "Scarf", stage: "teleported"))]}"#
-        let asWait = #"{"shop_waits":[{"id":"\#(wait.uuidString.lowercased())","platform":"parcellab","platform_name":"parcelLab","#
-            + #""shop_name":"Example Shop","label":"Boots","created_at":"2026-12-01T09:00:00.000Z","expires_at":"2026-12-15T09:00:00.000Z","expired_at":null}]}"#
+        func waiting(_ id: UUID, _ label: String, order: UUID? = nil) -> String {
+            #"{"id":"\#(id.uuidString.lowercased())","platform":"parcellab","platform_name":"parcelLab","shop_name":"Example Shop","label":"\#(label)","#
+                + #""created_at":"2026-12-01T09:00:00.000Z","expires_at":"2026-12-15T09:00:00.000Z","expired_at":null"#
+                + (order.map { #","order_id":"\#($0.uuidString.lowercased())""# } ?? "") + "}"
+        }
+        let asOrder = #"{"shop_waits":[\#(waiting(UUID(), "Wool coat", order: kept))],"#
+            + #""orders":[\#(order(kept, "Wool coat")),\#(order(unreadable, "Scarf", stage: "teleported"))]}"#
+        let asWait = #"{"shop_waits":[\#(waiting(wait, "Boots"))]}"#
         nonisolated(unsafe) var answer = asOrder
         nonisolated(unsafe) var keeping = 0
         ParcelOrderTestURLProtocol.handler = { request in
@@ -1545,7 +1586,7 @@ final class ParcelOrderTests: XCTestCase {
 
         // Read as the answer comes: the waits alone for the list's reads, the orders too for a wait kept.
         let read = try ShopWaitsOffer.read(Data(asOrder.utf8))
-        XCTAssertEqual(read.waits, [])
+        XCTAssertEqual(read.waits.map(\.orderID), [kept])
         XCTAssertEqual(read.orders.map(\.id), [kept], "An order this app can't read drops out")
         XCTAssertEqual(read.orders.first?.fromShop?.name, "Example Shop")
         XCTAssertEqual(try ShopWaitsOffer.read(Data(asWait.utf8)).orders, [], "No orders in the answer")
@@ -1563,7 +1604,8 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertEqual(store.orders.map(\.id), [earlier])
 
         let link = "https://track.example/orders/status?token=synthetic"
-        try await store.keepShopWait(link, label: "Wool coat")
+        let keptIDs = try await store.keepShopWait(link, label: "Wool coat")
+        XCTAssertEqual(keptIDs, [kept], "The list shows it, whatever it was searched for")
         XCTAssertEqual(keeping, 1)
         XCTAssertEqual(store.orders.map(\.id), [earlier, kept], "The order shows at once, after the others")
         XCTAssertEqual(store.orders.last?.label, "Wool coat")

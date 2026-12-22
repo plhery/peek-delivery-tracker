@@ -487,7 +487,28 @@ class OrderCardsTest {
         assertTrue(says("Your deliveries are full. Archive or delete a few parcels, then try again."))
     }
 
-    // A search and filters: the archived orders they find under the Archived header (the iPhone's `ParcelOrders.archived`)
+    // A search and filters leave the orders as they leave the parcels, the archived ones under the Archived header (the
+    // iPhone's `ParcelOrders.sorted` and `archived`)
+
+    @Test
+    fun aSearchLeavesTheOrdersItFindsAndCountsThem() {
+        show(orders = listOf(shoes, lamp))
+        search("lamp")
+        assertEquals(listOf(key(lamp)), keys().filter { it == key(shoes) || it == key(lamp) })
+        assertFalse(keys().toString(), "noResults" in keys())
+        assertEquals("1 shown", deliveries.shownWords)
+        search("bicycle")
+        assertFalse(keys().toString(), key(shoes) in keys() || key(lamp) in keys())
+        assertTrue(keys().toString(), "noResults" in keys())
+        assertEquals("0 shown", deliveries.shownWords)
+        search("")
+        assertTrue(keys().toString(), key(shoes) in keys() && key(lamp) in keys())
+        // Still to come, they are on their way, and an order has no carrier.
+        filter(ParcelStatusFilter.Active)
+        assertTrue(keys().toString(), key(shoes) in keys() && key(lamp) in keys())
+        filter(ParcelStatusFilter.Delivered)
+        assertFalse(keys().toString(), key(shoes) in keys() || key(lamp) in keys())
+    }
 
     @Test
     fun aSearchShowsTheArchivedOrderItFindsUnderTheArchivedHeaderCountedThere() {
@@ -499,8 +520,8 @@ class OrderCardsTest {
         settle()
         assertEquals("1", archivedCount())
         assertTrue(exists(ARCHIVED_ORDER_ROW))
-        // The open order shows whatever the search, as on the iPhone.
-        assertTrue(keys().toString(), key(lamp) in keys())
+        // The open order doesn't hold the words.
+        assertFalse(keys().toString(), key(lamp) in keys())
         node(ARCHIVED_ORDER_ROW).performClick()
         settle()
         assertEquals(shoes.id, shown())
@@ -597,6 +618,26 @@ class OrderCardsTest {
         assertNull(deliveries.addition)
         assertTrue(keys().toString(), keys().any { it.startsWith("order-") })
         assertEquals(emptyList<FakeDeliveries.AdditionRequest>(), source.additions)
+    }
+
+    @Test
+    fun anOrderJustKeptShowsWhateverTheListWasSearchedFor() {
+        show(orders = listOf(shoes))
+        fun keep(name: String) {
+            openAdd()
+            node(ADD_NAME).performTextReplacement(name)
+            settle()
+            node(ADD_SAVE).performClick()
+            settle()
+            assertNull(deliveries.addition)
+        }
+        search("lamp")
+        // One the search finds leaves it as it is.
+        keep("Lamp shade")
+        assertEquals("lamp", deliveries.query)
+        keep("Kettle")
+        assertEquals("", deliveries.query)
+        assertEquals(keys().toString(), 3, keys().count { it.startsWith("order-") })
     }
 
     @Test

@@ -1,8 +1,10 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import com.plhery.peekdeliverytracker.core.ShopWaitsClient
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopPlatform
 import com.plhery.peekdeliverytracker.core.api.ShopWait
+import com.plhery.peekdeliverytracker.core.api.ShopWaitsResponse
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 
@@ -10,7 +12,7 @@ import kotlinx.coroutines.CompletableDeferred
  * Shop waits as a test sets them: each read answers [waits], or fails with [failure]; a removal waits for [removing]
  * when a test holds it, then fails with [removeFailure] if a test sets one, or takes the wait out of [waits]; a keep
  * waits for [keepHolding] when a test holds it, then fails with [keepFailure], or adds [keeping] to [waits] and answers
- * it. [requests] notes what was asked, in order, and [kept] each keep's links and name. Nothing leaves the test.
+ * it, beside [keepingOrder] where its link gave its order: the wait stays off the list then. [requests] notes what was asked, in order, and [kept] each keep's links and name. Nothing leaves the test.
  */
 class FakeShopWaitsClient : ShopWaitsClient {
     var waits: List<ShopWait> = emptyList()
@@ -33,18 +35,20 @@ class FakeShopWaitsClient : ShopWaitsClient {
     }
 
     var keeping: ShopWait? = null
+    var keepingOrder: ParcelOrder? = null
     var keepFailure: Exception? = null
     var keepHolding: CompletableDeferred<Unit>? = null
     val kept = mutableListOf<Pair<String, String>>()
 
-    override suspend fun keep(text: String, label: String): List<ShopWait> {
+    override suspend fun keep(text: String, label: String): ShopWaitsResponse {
         requests += "keep"
         kept += text to label
         keepHolding?.await()
         keepFailure?.let { throw it }
-        val wait = keeping ?: return emptyList()
-        if (waits.none { it.id == wait.id }) waits = waits + wait
-        return listOf(wait)
+        val order = keepingOrder
+        val wait = keeping?.copy(orderId = order?.id) ?: return ShopWaitsResponse(emptyList())
+        if (order == null && waits.none { it.id == wait.id }) waits = waits + wait
+        return ShopWaitsResponse(listOf(wait), listOfNotNull(order))
     }
 }
 

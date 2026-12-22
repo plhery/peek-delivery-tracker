@@ -110,6 +110,28 @@ final class ShopWaitTests: XCTestCase {
 
     private static func lines(_ text: ShopWaitCardText) -> [String?] { [text.via, text.title, text.state, text.hint, text.action] }
 
+    // MARK: - The list's search
+
+    /// A search finds a wait by its name, its shop or the shop's platform; one Peek still asks for is on its way, one it
+    /// stopped asking for shows only with all of them, and neither has a carrier.
+    func testTheWaitsAnswerTheListsSearchAndFilters() throws {
+        let waits = try ShopWaitsOffer.decode(Self.answer([
+            Self.json(Self.first), Self.json(Self.second, shop: "Example Shop", label: "Boots", expiredAt: "2026-12-09T12:00:00.000Z"),
+        ]))
+        func shown(_ query: String = "", _ status: ParcelStatusFilter = .all, _ carrier: CarrierID? = nil) -> [UUID] {
+            waits.filter { $0.shows(query: query, status: status, carrier: carrier, localizer: english) }.map(\.id)
+        }
+        XCTAssertEqual(shown(), [Self.first, Self.second])
+        XCTAssertEqual(shown(" COAT "), [Self.first])
+        XCTAssertEqual(shown("h&m"), [Self.first])
+        XCTAssertEqual(shown("example"), [Self.second])
+        XCTAssertEqual(shown("parcellab"), [Self.first, Self.second])
+        XCTAssertEqual(shown("zzz"), [])
+        XCTAssertEqual(shown("", .active), [Self.first])
+        for status in [ParcelStatusFilter.attention, .today, .delivered, .archived] { XCTAssertEqual(shown("", status), []) }
+        XCTAssertEqual(shown("", .all, .dhl), [])
+    }
+
     // MARK: - The demo
 
     func testTheDemoWaitsForACoatAndAGuestForNothing() async throws {

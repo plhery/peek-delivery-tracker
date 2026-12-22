@@ -8,6 +8,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.Locale
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -140,22 +141,55 @@ val ParcelOrder.isArchived: Boolean
     get() = archivedAt != null
 
 /**
- * The archived orders the Archived section shows, the last archived first (the iPhone's `ParcelOrders.archived`). A
- * search or a filter keeps those whose name or note holds the words searched, case and accents aside, under the
- * Archived status or none, and no carrier chosen: an order has none. The open orders show whatever the search and
- * filters, as the waits for shops do.
+ * The archived orders the Archived section shows, the last archived first (the iPhone's `ParcelOrders.archived`), as the
+ * list's search and filters leave them ([shows]).
  */
 fun List<ParcelOrder>.archived(
     query: String = "",
     status: ParcelStatusFilter = ParcelStatusFilter.All,
     carrier: CarrierId? = null,
-): List<ParcelOrder> {
-    if ((status != ParcelStatusFilter.All && status != ParcelStatusFilter.Archived) || carrier != null) return emptyList()
-    val words = query.trimmingWhitespacesAndNewlines().foldingCaseAndDiacritics()
-    return filter { order ->
-        order.isArchived && (words.isEmpty() || listOfNotNull(order.label, order.note).any { it.foldingCaseAndDiacritics().contains(words) })
-    }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
+): List<ParcelOrder> =
+    filter { it.isArchived && it.shows(query, status, carrier) }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
+
+/** The orders among the cards, those delivered or cancelled last, as the list's search and filters leave them ([shows]). */
+fun List<ParcelOrder>.listed(
+    query: String = "",
+    status: ParcelStatusFilter = ParcelStatusFilter.All,
+    carrier: CarrierId? = null,
+): List<ParcelOrder> = filter { !it.isArchived && it.shows(query, status, carrier) }.settledLast()
+
+/**
+ * Whether the list's search and filters leave the order (the iPhone's `ParcelOrders.shows`, the web's `viewOrders`): one
+ * still to come is on its way, one its shop delivered is delivered, one archived is archived, and one cancelled is only
+ * among all of them. An order has no carrier, no expected day and nothing that needs attention: those filters leave none.
+ */
+fun ParcelOrder.shows(query: String, status: ParcelStatusFilter, carrier: CarrierId?): Boolean =
+    carrier == null && matches(query) && when (status) {
+        ParcelStatusFilter.All -> true
+        ParcelStatusFilter.Active -> !isArchived && !isSettled
+        ParcelStatusFilter.Delivered -> !isArchived && stage == OrderStage.Delivered
+        ParcelStatusFilter.Archived -> isArchived
+        ParcelStatusFilter.Attention, ParcelStatusFilter.Today -> false
+    }
+
+/**
+ * Whether the order answers a search: by its name, its note or its shop, case and accents aside, or by the shop's number
+ * for it, however the reader spaces it.
+ */
+private fun ParcelOrder.matches(query: String): Boolean {
+    if (holdWords(query, label, note, fromShop?.name)) return true
+    val number = orderNumberKey(query)
+    return number.any(Char::isDigit) && shopOrder?.let(::orderNumberKey)?.contains(number) == true
 }
+
+/** Whether one of [texts] holds the words searched, case and accents aside; true where nothing is searched. */
+internal fun holdWords(query: String, vararg texts: String?): Boolean {
+    val words = query.trimmingWhitespacesAndNewlines().foldingCaseAndDiacritics()
+    return words.isEmpty() || texts.any { it?.foldingCaseAndDiacritics()?.contains(words) == true }
+}
+
+/** A shop's order number as two compare: its letters and digits, in capitals. */
+private fun orderNumberKey(number: String): String = number.uppercase(Locale.ROOT).filter(Char::isLetterOrDigit)
 
 /**
  * The shop a kept order names, with the day it was ordered, its stage and the shop's number for it; none where it names
@@ -398,12 +432,22 @@ class ParcelOrdersStore(
         val order = client.keep(label, shop)
         val shown = shownState.value
         if (started != generation || shown == null) return order
-        // The service answers an order the account keeps already under the shop's number with that order: it takes the
-        // place of its card rather than joining the list again.
-        val orders = if (shown.orders.any { it.id == order.id }) shown.orders.map { if (it.id == order.id) order else it } else shown.orders + order
-        shownState.value = shown.copy(orders = orders)
+        shownState.value = shown.with(order)
         return order
     }
+
+    /** The orders the service kept for shop links [owner] waits for ([ShopWaitsStore.keep]): their cards join the list at once. */
+    fun kept(owner: OrdersOwner.Account, orders: List<ParcelOrder>) {
+        show(owner)
+        shownState.value = orders.fold(shownState.value ?: return) { shown, order -> shown.with(order) }
+    }
+
+    /**
+     * [order] on the list. The service answers an order the account keeps already under the shop's number with that
+     * order: it takes the place of its card rather than joining the list again.
+     */
+    private fun Shown.with(order: ParcelOrder): Shown =
+        copy(orders = if (orders.any { it.id == order.id }) orders.map { if (it.id == order.id) order else it } else orders + order)
 
     /**
      * Renames [id] and sets its note: the card shows the server's answer. Throws where it can't, for the card to say. A

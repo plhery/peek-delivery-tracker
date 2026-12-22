@@ -19,6 +19,20 @@ extension ShopWait {
 
     /// Peek stopped asking without a parcel: the reader can only remove it.
     var expired: Bool { expiredAt != nil }
+
+    /// What its card is named: the name its parcels will take, else its shop, else the shop's platform. The demo's is
+    /// named in the reader's language, as the demo's parcels are.
+    @MainActor func title(localizer: Localizer) -> String {
+        (id == Self.demoID ? localizer.text("shopWait.demoLabel") : label).nonEmpty ?? shopName?.nonEmpty ?? platformName
+    }
+
+    /// Whether the list's search and filters leave the wait, as the web's `viewShopWaits`: its name, its shop or the
+    /// shop's platform holds the words searched, and one Peek still asks for is on its way. It has no carrier yet.
+    @MainActor func shows(query: String, status: ParcelStatusFilter, carrier: CarrierID?, localizer: Localizer) -> Bool {
+        guard carrier == nil, status == .all || (status == .active && !expired) else { return false }
+        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return words.isEmpty || [title(localizer: localizer), shopName ?? "", platformName].contains { $0.localizedStandardContains(words) }
+    }
 }
 
 /// The answer of `/api/shop-waits`, read leniently: a wait this app can't read, such as a newer server's platform,
@@ -138,8 +152,7 @@ struct ShopWaitCardText: Equatable {
         expired = wait.expired
         via = shop.map { localizer.text("shopWait.via", ["shop": $0, "platform": platform]) }
             ?? localizer.text("shopWait.via.unnamed", ["platform": platform])
-        // The demo's wait is named in the reader's language, as the demo's parcels are.
-        title = (wait.id == ShopWait.demoID ? localizer.text("shopWait.demoLabel") : wait.label).nonEmpty ?? shop ?? platform
+        title = wait.title(localizer: localizer)
         if expired {
             state = shop.map { localizer.text("shopWait.expired", ["shop": $0]) } ?? localizer.text("shopWait.expired.unnamed")
             hint = localizer.text("shopWait.expiredHint")

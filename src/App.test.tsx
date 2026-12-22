@@ -620,10 +620,14 @@ describe('App', () => {
     await user.clear(screen.getByRole('searchbox', { name: 'Search parcels' }));
     await user.type(screen.getByRole('searchbox', { name: 'Search parcels' }), 'not here');
     expect(screen.getByRole('heading', { name: 'No matching parcels' })).toBeInTheDocument();
+    // Nor does the parcel its shop hasn't shipped yet, which is searched as the others are.
+    expect(screen.queryByText('Wool coat')).not.toBeInTheDocument();
+    expect(screen.getByText('0 shown')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
 
     expect(await screen.findByText('Coffee beans ☕')).toBeInTheDocument();
-    expect(screen.getByText('17 shown')).toBeInTheDocument();
+    expect(screen.getByText('Wool coat')).toBeInTheDocument();
+    expect(screen.getByText('18 shown')).toBeInTheDocument();
   });
 
   it('filters parcels by status and carrier', async () => {

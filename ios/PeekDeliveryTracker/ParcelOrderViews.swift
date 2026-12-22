@@ -85,6 +85,8 @@ struct PendingParcelCard<Mark: View, Trailing: View>: View {
 /// cancelled last, the archived ones in the archive. Each swipes left as a parcel's card does (`swipe`) and has its
 /// menu (`menu`). Nothing while the first read of the list is on its way.
 struct OrderCards: View {
+    /// The orders the list's search and filters leave (`ParcelOrders.sorted`).
+    let orders: [ParcelOrder]
     let transition: Namespace.ID
     /// The page shown beside the list.
     var selected: UUID?
@@ -98,7 +100,6 @@ struct OrderCards: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let orders = ParcelOrders.sorted(store.orders)
         if !orders.isEmpty, !(store.loading && store.parcels.isEmpty) {
             ForEach(orders) { order in
                 OrderCard(order: order, transition: transition, selected: selected == order.id, swipe: swipe?(order),

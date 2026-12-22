@@ -17,6 +17,8 @@ enum PendingPage: Hashable {
 /// The parcels the reader waits for a shop to ship, under the parcels on their way: a card each, drawn as a parcel's,
 /// as the web's `ShopWaitCards` draws them. Nothing while the first read of the list is on its way.
 struct ShopWaitCards: View {
+    /// The waits the list's search and filters leave.
+    let waits: [ShopWait]
     let transition: Namespace.ID
     /// The page shown beside the list.
     var selected: UUID?
@@ -26,7 +28,6 @@ struct ShopWaitCards: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let waits = store.shopWaits.waits
         if !waits.isEmpty, !(store.loading && store.parcels.isEmpty) {
             ForEach(waits) { wait in
                 ShopWaitCard(wait: wait, transition: transition, selected: selected == wait.id) { onOpen(wait) }

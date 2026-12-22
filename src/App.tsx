@@ -49,6 +49,7 @@ import {
   type ParcelSort,
   type ParcelStatusFilter,
 } from './lib/parcelView';
+import { viewOrders, viewShopWaits, type OrderViewOptions } from './lib/orderView';
 import {
   clearSharedParcelInput,
   readSharedParcel,
@@ -69,7 +70,7 @@ import { MaintenanceStrip } from './components/MaintenanceStrip';
 import { onKeepOutcome, type KeepOutcome } from './peek/pending';
 import type { CarrierId, ParcelWithEvents } from './types';
 import { usePassportNews } from './components/passport/news';
-import { ShopWaitCards } from './components/shopLink/ShopWaitCards';
+import { ShopWaitCards, shopWaitName } from './components/shopLink/ShopWaitCards';
 import { ShopWaitPage } from './components/shopLink/ShopWaitPage';
 import { useShopWaits } from './components/shopLink/useShopWaits';
 import { OrderCards } from './components/orders/OrderCards';
@@ -78,7 +79,7 @@ import { usePageStep } from './lib/pageStep';
 import { deviceRegion } from './lib/postcodeExample';
 import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
-import type { ApiParcelOrder } from './generated/apiContract';
+import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
 import { NewStampLine } from './components/passport/NewStampLine';
 import { ShopStoppedBanners } from './components/ShopStoppedNotice';
 import { accountScreensCode } from './accountCode';
@@ -477,6 +478,15 @@ export default function App({
     }),
     [listed, query, statusFilter, carrierFilter, sort, viewNow],
   );
+  // The orders without a tracking number and the waits for a shop to ship are searched and filtered as the parcels are.
+  // The search and the filters stand with the parcels: with none, every order shows.
+  const orderView: OrderViewOptions = parcels.length
+    ? { query, status: statusFilter, carrier: carrierFilter || undefined } : { query: '', status: 'all' };
+  const visibleOrders = viewOrders(parcelOrders.orders, orderView);
+  const shownWaits = (waits: readonly ApiShopWait[]) => viewShopWaits(waits, orderView, (wait) => shopWaitName(wait, t));
+  const visibleWaits = shownWaits(shopWaits.waits);
+  const visibleArchivedOrders = viewOrders(parcelOrders.archived, orderView);
+  const visibleCount = visibleParcels.length + visibleOrders.length + visibleWaits.length + visibleArchivedOrders.length;
   const availableCarriers = useMemo(
     () => [...new Set(parcels.map((parcel) => parcel.carrier))]
       .sort((first, second) => first.localeCompare(second)),
@@ -647,6 +657,12 @@ export default function App({
     setParcelBurst(id);
   }
 
+  /** The orders and the waits for a shop just kept show in the list, as a parcel just added does: a wait whose link gave its order, as that order. */
+  function showKept(orders: readonly ApiParcelOrder[], waits: readonly ApiShopWait[]) {
+    const shown = new Set([...viewOrders([...parcelOrders.orders, ...orders], orderView), ...shownWaits(waits)].map(({ id }) => id));
+    if (![...orders.map(({ id }) => id), ...waits.map((wait) => wait.order_id ?? wait.id)].every((id) => shown.has(id))) clearView();
+  }
+
   /**
    * The number an order's page was given: one Add would save as it stands is added at once, and the order becomes its
    * parcel; for anything else Add's sheet opens over the page, with the text. A refusal is thrown for the page to say.
@@ -672,7 +688,7 @@ export default function App({
     openCardPage({ kind: 'order', id: order.id, origin: captureCardOrigin(card), forNumber });
   // The parcels still awaited follow the parcels on their way in the same grid, so that no cell is left empty between
   // them: those a shop has yet to ship, then the orders without a number.
-  const onTheWayCards = remainingDeliveries.length > 0 || shopWaits.waits.length > 0 || parcelOrders.orders.length > 0 ? (
+  const onTheWayCards = remainingDeliveries.length > 0 || visibleWaits.length > 0 || visibleOrders.length > 0 ? (
     <div className="parcel-grid">
       {remainingDeliveries.map((parcel) => (
         <ParcelCard
@@ -684,13 +700,13 @@ export default function App({
           onDelete={handleDelete}
         />
       ))}
-      <ShopWaitCards waits={shopWaits.waits}
+      <ShopWaitCards waits={visibleWaits}
         onOpen={(wait, card) => openCardPage({ kind: 'wait', id: wait.id, origin: captureCardOrigin(card) })} />
-      <OrderCards orders={parcelOrders.orders} onOpen={openOrderCard} onArchive={archiveOrder} onDelete={deleteOrder} />
+      <OrderCards orders={visibleOrders} onOpen={openOrderCard} onArchive={archiveOrder} onDelete={deleteOrder} />
     </div>
   ) : null;
   const nextCard = nextParcel && <div className="delivery-next"><ParcelCard key={nextParcel.id} parcel={delivered.current(nextParcel)} arrived={delivered.arrived(nextParcel)} variant="hero" onOpen={(parcel, source) => openParcelDetail(parcel.id, source)} onArchive={handleArchive} onDelete={handleDelete} /></div>;
-  const archivedCount = archivedParcels.length + parcelOrders.archived.length;
+  const archivedCount = archivedParcels.length + visibleArchivedOrders.length;
 
   // The landing opens at its top: the links to it stand at the foot of the list and of Settings.
   const openLanding = onOpenLanding && (() => {
@@ -799,7 +815,7 @@ export default function App({
               carrier={carrierFilter}
               sort={sort}
               carriers={availableCarriers}
-              count={visibleParcels.length}
+              count={visibleCount}
               searchOpen={viewControlsOpen}
               advancedOpen={advancedFiltersOpen}
               hasCustomView={hasCustomView}
@@ -828,7 +844,7 @@ export default function App({
           </div>
         )}
 
-        {!loading && parcels.length > 0 && visibleParcels.length === 0 && (
+        {!loading && parcels.length > 0 && visibleCount === 0 && (
           <div className="empty-state empty-state--filtered">
             <p className="empty-state__eyebrow">{t('view.search')}</p>
             <h2>{t('view.noResultsTitle')}</h2>
@@ -935,7 +951,7 @@ export default function App({
                     footer={<NewStampLine items={passportNews.byParcel.get(parcel.id)} onOpen={() => switchTab('passport')} />}
                   />
                 ))}
-                <OrderCards orders={parcelOrders.archived} onOpen={openOrderCard} />
+                <OrderCards orders={visibleArchivedOrders} onOpen={openOrderCard} />
               </div>
             </details>
           </section>
@@ -976,7 +992,10 @@ export default function App({
           pasteOnOpen={pasteOnOpen}
           shareError={shared && 'failure' in shared ? t(SHARE_FAILURE_MESSAGES[shared.failure]) : undefined}
           order={numberFor?.order}
-          onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => { await keepOrder(label, apiAuth); } : undefined}
+          onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => {
+            showKept([await keepOrder(label, apiAuth)], []);
+          } : undefined}
+          onWaitKept={(kept) => showKept(kept.orders ?? [], kept.shop_waits)}
           onWay={mode === 'api' && apiAuth ? (way) => { closeAdd(); setSettingsAt({ page: way === 'emails' ? 'inbox' : 'assistants', at: Date.now() }); } : undefined}
         />
       )}

@@ -1,7 +1,9 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ShopPlatform
 import com.plhery.peekdeliverytracker.core.api.ShopWait
+import com.plhery.peekdeliverytracker.core.api.ShopWaitsResponse
 import java.time.Instant
 import java.util.Locale
 import java.util.UUID
@@ -160,6 +162,24 @@ class ShopWaitsTests {
     }
 
     @Test
+    fun aWaitAnswersTheListsSearchAndFilters() {
+        val open = wait()
+        val expired = wait(expiredAt = "2026-10-28T09:00:00.000Z")
+        fun ShopWait.found(query: String = "", status: ParcelStatusFilter = ParcelStatusFilter.All, carrier: CarrierId? = null) =
+            shows(title(Localizer(AppLanguage.En)), query, status, carrier)
+        for (query in listOf("", " \n", " COAT ", "example", "parcellab")) assertTrue(query, open.found(query))
+        assertFalse(open.found("bicycle"))
+        assertTrue(expired.found())
+        // One Peek still asks for is on its way; none has a carrier yet.
+        assertTrue(open.found(status = ParcelStatusFilter.Active))
+        assertFalse(expired.found(status = ParcelStatusFilter.Active))
+        for (status in listOf(ParcelStatusFilter.Attention, ParcelStatusFilter.Today, ParcelStatusFilter.Delivered, ParcelStatusFilter.Archived)) {
+            assertFalse("$status", open.found(status = status))
+        }
+        assertFalse(open.found(carrier = CarrierId("dhl")))
+    }
+
+    @Test
     fun theWordsReadInEveryLanguage() {
         for (language in AppLanguage.entries) {
             val localizer = Localizer(language)
@@ -219,13 +239,13 @@ class ShopWaitsTests {
         var keepFailure: Exception? = null
         var keepHolding: CompletableDeferred<Unit>? = null
 
-        override suspend fun keep(text: String, label: String): List<ShopWait> {
+        override suspend fun keep(text: String, label: String): ShopWaitsResponse {
             calls += "keep $label"
             keepHolding?.await()
             keepFailure?.let { throw it }
-            val kept = keeping ?: return emptyList()
-            if (waits.none { it.id == kept.id }) waits = waits + kept
-            return listOf(kept)
+            val kept = keeping ?: return ShopWaitsResponse(emptyList())
+            if (kept.orderId == null && waits.none { it.id == kept.id }) waits = waits + kept
+            return ShopWaitsResponse(listOf(kept))
         }
     }
 
@@ -428,6 +448,22 @@ class ShopWaitsTests {
         // Kept again, the same wait shows once.
         assertFalse(store.keep(reader, link, "Wool coat"))
         assertEquals(listOf(boots, coat), store.waits(reader))
+    }
+
+    @Test
+    fun aWaitItsOrderStandsForStaysOffTheList() = runTest {
+        val client = FakeClient().apply { waits = listOf(boots); keeping = coat.copy(orderId = UUID(0, 21)); listing = CompletableDeferred() }
+        val store = ShopWaitsStore(client)
+        store.show(reader)
+
+        val answers = mutableListOf<ShopWaitsResponse>()
+        val keeping = async { store.keep(reader, link, "Wool coat") { answers += it } }
+        runCurrent()
+        assertEquals(emptyList<ShopWait>(), store.waits(reader))
+        assertEquals(listOf(UUID(0, 21)), answers.single().shopWaits.map { it.orderId })
+        client.listing!!.complete(Unit)
+        assertFalse(keeping.await())
+        assertEquals(listOf(boots), store.waits(reader))
     }
 
     @Test

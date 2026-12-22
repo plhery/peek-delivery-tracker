@@ -22,10 +22,11 @@ const notYet = { links: 1, parcels: [], unresolved: [{ platform: 'parcellab' as 
 describe('a shop link in Add', () => {
   it('says the shop hasn\'t shipped and waits for it, named as the reader wrote', async () => {
     vi.mocked(readShopLink).mockResolvedValue(notYet);
-    vi.mocked(keepShopWait).mockResolvedValue([]);
+    vi.mocked(keepShopWait).mockResolvedValue({ shop_waits: [] });
     const onClose = vi.fn();
+    const onWaitKept = vi.fn();
     const user = userEvent.setup();
-    render(<AddParcelSheet apiAuth={auth} onAdd={vi.fn()} onClose={onClose} initialTrackingInput={LINK} />);
+    render(<AddParcelSheet apiAuth={auth} onAdd={vi.fn()} onClose={onClose} onWaitKept={onWaitKept} initialTrackingInput={LINK} />);
     expect(await screen.findByText('H&M hasn’t named a parcel on this page yet: it hasn’t shipped.')).toBeInTheDocument();
     expect(screen.getByText(/Peek checks every few hours for 14 days/)).toBeInTheDocument();
     expect(screen.queryByText(/couldn’t find a tracking number/)).not.toBeInTheDocument();
@@ -33,6 +34,7 @@ describe('a shop link in Add', () => {
     await user.click(screen.getByRole('button', { name: 'Wait for H&M' }));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(keepShopWait).toHaveBeenCalledWith(LINK, 'Coat', auth);
+    expect(onWaitKept).toHaveBeenCalledExactlyOnceWith({ shop_waits: [] });
     expect(readShopLink).toHaveBeenCalledTimes(1);
   });
 

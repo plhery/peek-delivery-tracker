@@ -6,9 +6,9 @@ import './test/accountScreens';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
 import * as analytics from './lib/analytics';
 import { lookupCarrier } from './lib/carrierDetection';
-import { archiveOrder, changeOrder, listOrders, OrderRequestError, removeOrder, restoreOrder } from './lib/parcelOrdersApi';
+import { archiveOrder, changeOrder, keepOrder, listOrders, OrderRequestError, removeOrder, restoreOrder } from './lib/parcelOrdersApi';
 import { getNotificationPreferences, inspectPushState } from './lib/pushNotifications';
-import { listShopWaits, removeShopWait } from './lib/shopWaitsApi';
+import { keepShopWait, listShopWaits, readShopLink, removeShopWait } from './lib/shopWaitsApi';
 import { createDemoRepo } from './store/demoRepo';
 import { ParcelsProvider } from './store/ParcelsContext';
 import { ParcelAlreadyExistsError, type ParcelRepo } from './types';
@@ -21,6 +21,7 @@ vi.mock('./lib/pushNotifications', async (original) => ({
 vi.mock('./lib/parcelOrdersApi', async (original) => ({
   ...await original<typeof import('./lib/parcelOrdersApi')>(),
   listOrders: vi.fn(),
+  keepOrder: vi.fn(),
   changeOrder: vi.fn(),
   removeOrder: vi.fn(),
   archiveOrder: vi.fn(),
@@ -28,7 +29,9 @@ vi.mock('./lib/parcelOrdersApi', async (original) => ({
 }));
 vi.mock('./lib/shopWaitsApi', async (original) => ({
   ...await original<typeof import('./lib/shopWaitsApi')>(),
+  keepShopWait: vi.fn(),
   listShopWaits: vi.fn(),
+  readShopLink: vi.fn(),
   removeShopWait: vi.fn(),
 }));
 vi.mock('./lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
@@ -115,6 +118,103 @@ describe('an account’s orders and shop waits in the deliveries', () => {
     expect(restoreOrder).toHaveBeenLastCalledWith(MUG.id, apiAuth);
     expect(section).not.toContainElement(card(MUG.id));
     expect(card(MUG.id)!.closest('.parcel-grid')).toBe(card(LAMP.id)!.closest('.parcel-grid'));
+  });
+
+  it('answers a search and the filters as the parcels do, and counts with them', async () => {
+    vi.mocked(listOrders).mockResolvedValue([{ ...ORDER, from_shop: { id: 'amazon', name: 'Amazon' }, shop_order: '402-0000000-0000001' }, LAMP, MUG]);
+    const { user, demo } = account();
+    await shown(LAMP.id);
+    await user.click(screen.getByRole('button', { name: 'Search parcels' }));
+    const field = screen.getByRole('searchbox', { name: 'Search parcels' });
+    const wait = () => document.querySelector(`[data-shop-wait="${WAIT.id}"]`);
+    const listed = () => [ORDER, LAMP, MUG].filter(({ id }) => card(id)).map(({ label }) => label);
+
+    // The shop's name, then its number for the order: the order alone, and no word that nothing was found.
+    for (const words of ['amazon', '0000000-0000001']) {
+      await user.clear(field);
+      await user.type(field, words);
+      expect(listed()).toEqual(['Running shoes']);
+      expect(wait()).toBeNull();
+      expect(screen.getByText('1 shown')).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'No matching parcels' })).not.toBeInTheDocument();
+    }
+    await user.clear(field);
+    await user.type(field, 'h&m');
+    expect([listed(), wait() !== null]).toEqual([[], true]);
+    // An archived one is found in the archive.
+    await user.clear(field);
+    await user.type(field, 'mug');
+    expect(screen.getByRole('region', { name: 'Archived' })).toContainElement(card(MUG.id));
+    expect(screen.getByText('1 shown')).toBeInTheDocument();
+    await user.clear(field);
+    await user.type(field, 'zzz');
+    expect(screen.getByRole('heading', { name: 'No matching parcels' })).toBeInTheDocument();
+    expect([listed(), wait()]).toEqual([[], null]);
+    expect(screen.getByText('0 shown')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(listed()).toEqual(['Running shoes', 'Desk lamp', 'Travel mug']);
+    await user.click(screen.getByRole('button', { name: 'Sort & filter' }));
+    expect(screen.getByText(`${(await demo.list()).length + 4} shown`)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Status'), 'active');
+    expect([listed(), wait() !== null]).toEqual([['Running shoes', 'Desk lamp'], true]);
+    await user.selectOptions(screen.getByLabelText('Status'), 'archived');
+    expect([listed(), wait()]).toEqual([['Travel mug'], null]);
+    // An order has no carrier.
+    await user.selectOptions(screen.getByLabelText('Status'), 'all');
+    await user.selectOptions(screen.getByLabelText('Carrier'), 'chronopost');
+    expect([listed(), wait()]).toEqual([[], null]);
+  });
+
+  it('shows an order just kept, whatever the list was searched for', async () => {
+    const { user } = account();
+    await shown(LAMP.id);
+    vi.mocked(keepOrder).mockImplementation(async (label) => ({ ...LAMP, id: '57000000-0000-4000-a000-000000000004', label }));
+    await user.click(screen.getByRole('button', { name: 'Search parcels' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Search parcels' }), 'lamp');
+    expect(card(ORDER.id)).toBeNull();
+    const keep = async (label: string) => {
+      await user.click(screen.getByRole('button', { name: 'Add a parcel' }));
+      await user.type(await screen.findByPlaceholderText('Coffee beans, new shoes…'), label);
+      await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^add parcel$/i }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    };
+    // One the search finds keeps it.
+    await keep('Lamp shade');
+    expect(screen.getByRole('button', { name: /“lamp”/ })).toBeInTheDocument();
+    await keep('Kettle');
+    expect(screen.queryByRole('button', { name: /“lamp”/ })).not.toBeInTheDocument();
+    expect(card(ORDER.id)).not.toBeNull();
+  });
+
+  it('shows what stands for a shop link just kept, its wait or the order it gave, and keeps a search that finds it', async () => {
+    const { user } = account();
+    await shown(LAMP.id);
+    // A made-up order key.
+    const link = 'https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd';
+    vi.mocked(readShopLink).mockResolvedValue({
+      links: 1, parcels: [], unresolved: [{ platform: 'parcellab', platform_name: 'parcelLab', shop_name: 'H&M', reason: 'not_found', waitable: true }],
+    });
+    const waitWhileSearching = async (query: string) => {
+      const field = screen.queryByRole('searchbox', { name: 'Search parcels' });
+      if (!field) await user.click(screen.getByRole('button', { name: 'Search parcels' }));
+      await user.clear(screen.getByRole('searchbox', { name: 'Search parcels' }));
+      await user.type(screen.getByRole('searchbox', { name: 'Search parcels' }), query);
+      await user.click(screen.getByRole('button', { name: 'Add a parcel' }));
+      await user.click(await screen.findByPlaceholderText('Paste a number, link or message'));
+      await user.paste(link);
+      await user.click(await screen.findByRole('button', { name: 'Wait for H&M' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      return screen.queryByRole('button', { name: new RegExp(`“${query}”`) }) !== null;
+    };
+    const given: ApiParcelOrder = { ...ORDER, id: '57000000-0000-4000-a000-000000000004', label: 'Rain boots' };
+    vi.mocked(keepShopWait).mockResolvedValue({ shop_waits: [{ ...WAIT, order_id: given.id }], orders: [given] });
+    expect(await waitWhileSearching('boots')).toBe(true);
+    expect(await waitWhileSearching('lamp')).toBe(false);
+
+    vi.mocked(keepShopWait).mockResolvedValue({ shop_waits: [WAIT], orders: [] });
+    expect(await waitWhileSearching('coat')).toBe(true);
+    expect(await waitWhileSearching('lamp')).toBe(false);
   });
 
   it('opens an order’s page out of its card, and the browser’s Back closes it', async () => {

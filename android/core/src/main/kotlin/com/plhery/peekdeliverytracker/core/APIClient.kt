@@ -59,6 +59,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.ShopWaitRequest
+import com.plhery.peekdeliverytracker.core.api.ShopWaitsResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import com.plhery.peekdeliverytracker.core.api.UpdateParcelOrderRequest
@@ -936,10 +937,10 @@ class DeliveryApiClient(
     suspend fun readShopLink(text: String): ShopLinkResponse =
         request(SHOP_LINKS, ShopLinkResponseReader, "POST", encode(ShopLinkRequest.serializer(), ShopLinkRequest(text = text)))
 
-    /** Waits for the parcels of the shop links in [text], named [label]: the account's waits for those links. */
-    suspend fun keepShopWait(text: String, label: String): List<ShopWait> = request(
+    /** Waits for the parcels of the shop links in [text], named [label]: the account's waits for those links, and the orders kept for them. */
+    suspend fun keepShopWait(text: String, label: String): ShopWaitsResponse = request(
         SHOP_WAITS, ShopWaitsResponseReader, "POST", encode(ShopWaitRequest.serializer(), ShopWaitRequest(text = text, label = label)),
-    ).shopWaits
+    )
 
     private fun <T> encode(serializer: SerializationStrategy<T>, value: T): ByteArray = JsonEncoder.deliveryTracker.encode(serializer, value)
 

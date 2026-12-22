@@ -440,12 +440,15 @@ class ShopLinksTests {
             jsonResponse(
                 200,
                 """{"shop_waits":[{"id":"3a1e0c3a-7b2d-4c8e-9a61-0d4b8e2f7c15","platform":"parcellab","platform_name":"parcelLab","shop_name":"H&M","label":"Wool coat",""" +
-                    """"created_at":"2026-10-29T10:11:00.000Z","expires_at":"2026-11-12T10:11:00.000Z","expired_at":null}]}""",
+                    """"created_at":"2026-10-29T10:11:00.000Z","expires_at":"2026-11-12T10:11:00.000Z","expired_at":null}],""" +
+                    """"orders":[{"id":"7c2e4b1a-0d3f-4e5a-8b6c-1f2a3b4c5d6e","label":"Boots","note":null,"created_at":"2026-10-29T10:11:00.000Z"},{"label":"No id"}]}""",
             )
         }
         val kept = client(transport).keepShopWait(shopPage, "Wool coat")
 
-        assertEquals(listOf("Wool coat"), kept.map { it.label })
+        assertEquals(listOf("Wool coat"), kept.shopWaits.map { it.label })
+        // The orders the links gave, but for one this version can't read.
+        assertEquals(listOf("Boots"), kept.orders?.map { it.label })
         val request = transport.requests.single()
         assertEquals("POST https://peek.example/api/shop-waits", "${request.method} ${request.url}")
         assertEquals("Bearer synthetic-access", request.header("Authorization"))

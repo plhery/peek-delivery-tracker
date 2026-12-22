@@ -66,15 +66,19 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopWait
+import com.plhery.peekdeliverytracker.core.archived
 import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.listed
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.parcelName
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.shopPageLink
 import com.plhery.peekdeliverytracker.core.shopPageReason
+import com.plhery.peekdeliverytracker.core.shows
+import com.plhery.peekdeliverytracker.core.title
 import com.plhery.peekdeliverytracker.core.trackingChanged
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.waits
@@ -511,8 +515,25 @@ internal class DeliveriesState(
     /** A search, a status, a carrier or a sort other than the list's own (`hasCustomView`). */
     val hasCustomView: Boolean get() = searched || filtered
 
-    /** "n shown", the parcels the list's search and filters leave, as the web's count says. */
-    val shownWords: String get() = text("view.shown", mapOf("count" to layout.visible.size))
+    /** "n shown", the parcels, orders and waits for a shop the list's search and filters leave, as the web's count says. */
+    val shownWords: String get() {
+        val session = source.session.value
+        val orders = source.parcelOrders.shownFlow.value.orders(session.ordersOwner)
+        val pending = listedOrders(orders).size + archivedOrders(orders).size + shownWaits(shopWaitsShown()).size
+        return text("view.shown", mapOf("count" to layout.visible.size + pending))
+    }
+
+    /** The orders among the cards, as the list's search and filters leave them. */
+    fun listedOrders(orders: List<ParcelOrder>): List<ParcelOrder> = orders.listed(query, statusFilter, carrierFilter)
+
+    /** The archived orders, as the list's search and filters leave them. */
+    fun archivedOrders(orders: List<ParcelOrder>): List<ParcelOrder> = orders.archived(query, statusFilter, carrierFilter)
+
+    /** The waits for a shop to ship, as the list's search and filters leave them. */
+    fun shownWaits(waits: List<ShopWait>): List<ShopWait> =
+        waits.filter { it.shows(localizer?.let(it::title) ?: it.label, query, statusFilter, carrierFilter) }
+
+    private fun shopWaitsShown(): List<ShopWait> = source.shopWaits.shownFlow.value.waits(ShopWaitsOwner.of(source.session.value))
 
     /** The search and filters were cleared to show a parcel just added ([clearFilters]): the count isn't said for it. */
     var quietNarrowing = false
@@ -1360,8 +1381,12 @@ internal class DeliveriesState(
     fun keepOrder(request: AddRequest, label: String) {
         if (addition?.id != request.id) return
         source.pageWork.run(request.id, source.scope, { error -> localizer?.errorMessage(error, "order.failed") ?: source.errorMessage(error) }) {
-            source.keepOrder(label.trim())
-            if (addition?.id == request.id) closeAdd()
+            val kept = source.keepOrder(label.trim())
+            if (addition?.id == request.id) {
+                // The order just kept shows, as a parcel just added does.
+                if (!kept.shows(query, statusFilter, carrierFilter)) clearFilters(quietly = true)
+                closeAdd()
+            }
         }
     }
 
@@ -1373,8 +1398,14 @@ internal class DeliveriesState(
     fun waitForShop(request: AddRequest, text: String, label: String) {
         if (addition?.id != request.id) return
         source.pageWork.run(request.id, source.scope, source::errorMessage) {
-            source.waitForShop(text, label.trim())
-            if (addition?.id == request.id) closeAdd()
+            val kept = source.waitForShop(text, label.trim())
+            if (addition?.id == request.id) {
+                // The wait just kept shows too, or the order its link gave in its place.
+                val orders = source.parcelOrders.orders(source.session.value.ordersOwner)
+                val shown = (listedOrders(orders) + archivedOrders(orders)).map { it.id } + shownWaits(shopWaitsShown()).map { it.id }
+                if (!shown.containsAll(kept)) clearFilters(quietly = true)
+                closeAdd()
+            }
         }
     }
 

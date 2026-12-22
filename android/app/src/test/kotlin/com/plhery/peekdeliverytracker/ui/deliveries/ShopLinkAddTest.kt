@@ -232,6 +232,8 @@ class ShopLinkAddTest {
             shopLinkAnswer = unresolved()
             shopWaitsClient.keeping = ShopWaitFixtures.coat
         }
+        // It shows whatever the list was searched for.
+        compose.runOnUiThread { deliveries.query = "bicycle" }
         open()
         type(link)
         node(ADD_NAME).performTextReplacement("  Wool coat  ")
@@ -246,8 +248,38 @@ class ShopLinkAddTest {
         assertEquals(listOf("keep", "list"), source.shopWaitsClient.requests.takeLast(2))
         assertNull(deliveries.addition)
         assertFalse(exists(ADD_PARCEL))
+        assertEquals("", deliveries.query)
         assertTrue(exists(SHOP_WAIT_CARD))
         assertEquals(emptyList<FakeDeliveries.AdditionRequest>(), source.additions)
+    }
+
+    @Test
+    fun theOrderAShopLinkGaveShowsOnTheListAtOnce() {
+        val coat = ParcelOrderFixtures.lamp.copy(id = UUID(0, 21), label = "Wool coat")
+        show {
+            shopLinkAnswer = unresolved()
+            shopWaitsClient.keeping = ShopWaitFixtures.coat
+            shopWaitsClient.keepingOrder = coat
+        }
+        fun waitWhileSearching(query: String) {
+            compose.runOnUiThread { deliveries.query = query }
+            open()
+            type(link)
+            settle()
+            node(ADD_SAVE).performClick()
+            settle()
+            assertNull(deliveries.addition)
+        }
+
+        // A search that finds it stays; its wait has no card of its own.
+        waitWhileSearching("coat")
+        assertEquals("coat", deliveries.query)
+        assertTrue(exists(ORDER_CARD))
+        assertFalse(exists(SHOP_WAIT_CARD))
+
+        waitWhileSearching("bicycle")
+        assertEquals("", deliveries.query)
+        assertTrue(exists(ORDER_CARD))
     }
 
     @Test

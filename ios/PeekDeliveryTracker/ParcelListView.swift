@@ -617,7 +617,7 @@ private struct DeliveryListView: View {
             }
             shownAnnouncement = Task {
                 do { try await Task.sleep(for: .milliseconds(700)) } catch { return }
-                AccessibilityNotification.Announcement.queued(localizer.text("view.shown", ["count": visibleParcels.count])).post()
+                AccessibilityNotification.Announcement.queued(localizer.text("view.shown", ["count": visibleParcels.count + shownPending])).post()
             }
         }
         .onChange(of: archivedExpanded) { _, open in if open { DeliveryAnalytics.shared.action("archive-open") } }
@@ -1059,11 +1059,17 @@ private struct DeliveryListView: View {
         AddParcelView(draft: sharedDraft, order: numberFor, scanning: scanning, onOpenParcel: show, onAdded: { id in
             trackLinkAdd.added(from: sharedDraft)
             if showingAdd && scenePhase == .active { addedParcelID = id }
-        }, onImport: importFromShop, onWay: openWay)
+        }, onKept: showKept, onImport: importFromShop, onWay: openWay)
             .id(numberFor?.id)
             .environmentObject(store)
             .environmentObject(session)
             .environmentObject(localizer)
+    }
+
+    /// The orders and waits for a shop Add just kept show in the list, as a parcel just added does.
+    private func showKept(_ ids: [UUID]) {
+        let shown = Set(visibleOrders.map(\.id) + visibleWaits.map(\.id))
+        if !shown.isSuperset(of: ids) { clearFilters(quietly: true) }
     }
 
     /// Add's offer of Import from shops for `shop`: Add closes, and Settings opens on Import from shops, which pushes the
@@ -1137,11 +1143,11 @@ private struct DeliveryListView: View {
                         ForEach(layout.attention) { parcel in card(parcel, flagged: true, leaving: leaving) }
                         ForEach(layout.remaining) { parcel in card(parcel, flagged: false, leaving: leaving) }
                         // Then what has no number yet: the waits for shops, then the orders, each opening a page of its own.
-                        ShopWaitCards(transition: parcelTransition, selected: selectedPending) { wait in
+                        ShopWaitCards(waits: visibleWaits, transition: parcelTransition, selected: selectedPending) { wait in
                             open(wait.id, as: .shopWait)
                         }
-                        OrderCards(transition: parcelTransition, selected: selectedPending, swipe: orderSwipe(for:),
-                                   menu: menu(for:)) { order in
+                        OrderCards(orders: visibleOrders, transition: parcelTransition, selected: selectedPending,
+                                   swipe: orderSwipe(for:), menu: menu(for:)) { order in
                             focusingNumber = nil
                             open(order.id, as: .order)
                         } onAddNumber: { order in
@@ -1536,16 +1542,14 @@ private struct DeliveryListView: View {
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 32)
                 .accessibilityIdentifier("deliveries.maintenance")
-            } else if store.parcels.isEmpty {
-                // A parcel a shop is still to ship, or an order waiting for its number, is on its way: its card stands
-                // where the empty list's words would.
-                if store.shopWaits.waits.isEmpty, store.orders.isEmpty {
-                    DeliveriesEmptyState(transition: parcelTransition, onAdd: add) {
-                        sample = FirstOpenJourney.delivered(localizer: localizer)
-                        open(FirstOpenJourney.parcelID)
-                    }
+            // A parcel a shop is still to ship, or an order waiting for its number, is on its way: its card stands where
+            // the empty list's words would.
+            } else if store.parcels.isEmpty, store.shopWaits.waits.isEmpty, store.orders.isEmpty {
+                DeliveriesEmptyState(transition: parcelTransition, onAdd: add) {
+                    sample = FirstOpenJourney.delivered(localizer: localizer)
+                    open(FirstOpenJourney.parcelID)
                 }
-            } else if layout.visible.isEmpty {
+            } else if layout.visible.isEmpty, shownPending == 0 {
                 ContentUnavailableView {
                     Label(localizer.text("view.noResultsTitle"), systemImage: "magnifyingglass")
                 } description: { Text(localizer.text("view.noResultsDescription")) }
@@ -1705,6 +1709,18 @@ private struct DeliveryListView: View {
             catalog: catalog
         )
     }
+
+    /// The orders without a number and the waits for a shop to ship are searched and filtered as the parcels are.
+    private var visibleOrders: [ParcelOrder] {
+        ParcelOrders.sorted(store.orders, query: query, status: statusFilter, carrier: carrierFilter)
+    }
+
+    private var visibleWaits: [ShopWait] {
+        store.shopWaits.waits.filter { $0.shows(query: query, status: statusFilter, carrier: carrierFilter, localizer: localizer) }
+    }
+
+    /// How many of them the search and filters leave, the archived ones too: the list's count adds them to its parcels.
+    private var shownPending: Int { visibleOrders.count + visibleWaits.count + archivedOrders.count }
 
     private var availableCarriers: [CarrierID] {
         Array(Set(store.parcels.map(\.carrier))).sorted {

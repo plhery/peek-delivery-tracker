@@ -108,7 +108,6 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadLine
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
-import com.plhery.peekdeliverytracker.core.archived
 import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
@@ -117,7 +116,6 @@ import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
-import com.plhery.peekdeliverytracker.core.settledLast
 import com.plhery.peekdeliverytracker.core.shopStopped
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
@@ -677,7 +675,7 @@ private fun listEntries(
     maintenance: ListItem?,
     firstLoad: Boolean,
     invitation: Boolean,
-    shopWaits: List<com.plhery.peekdeliverytracker.core.api.ShopWait>,
+    allWaits: List<com.plhery.peekdeliverytracker.core.api.ShopWait>,
     allOrders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder>,
     shopFound: ListItem.ShopFound?,
     shopStopped: List<ListItem.ShopStopped>,
@@ -696,10 +694,11 @@ private fun listEntries(
     }
 
     val custom = state.hasCustomView
-    // An archived order waits with the archived parcels, last archived first, never among the cards; a custom view shows
-    // those its search and filters find. The open ones show whatever the search and filters, as the waits for shops do.
-    val archivedOrders = allOrders.archived(state.query, state.statusFilter, state.carrierFilter)
-    val orders = allOrders.filterNot { it.isArchived }
+    // The orders and the waits for shops are searched and filtered as the parcels are. An archived order waits with the
+    // archived parcels, last archived first, never among the cards.
+    val archivedOrders = state.archivedOrders(allOrders)
+    val orders = state.listedOrders(allOrders)
+    val shopWaits = state.shownWaits(allWaits)
     appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (parcels.isNotEmpty()) first(OVERVIEW_KEY, "overview", ListItem.Overview(layout.active.size, sideBySide, change))
     if (custom) first("chips", "chips", ListItem.Chips)
@@ -710,11 +709,11 @@ private fun listEntries(
     if (!loading) {
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
-        } else if (parcels.isEmpty()) {
-            if (shopWaits.isEmpty() && orders.isEmpty()) first("empty", "empty", ListItem.Empty)
-        } else if (layout.visible.isEmpty()) {
+        } else if (parcels.isEmpty() && allWaits.isEmpty() && allOrders.all { it.isArchived }) {
+            first("empty", "empty", ListItem.Empty)
+        } else if (layout.visible.isEmpty() && shopWaits.isEmpty() && orders.isEmpty() && archivedOrders.isEmpty()) {
             first("noResults", "noResults", ListItem.NoResults)
-        } else if ((!guest || !state.source.accountInvitation.stands) && !custom && notice == null &&
+        } else if (parcels.isNotEmpty() && (!guest || !state.source.accountInvitation.stands) && !custom && notice == null &&
             state.hold.arranged(parcels).all { it.isDelivered } && shopWaits.isEmpty() && orders.isEmpty()
         ) {
             // Someone without an account is not told to track another parcel while the row under the cards speaks to
@@ -729,8 +728,7 @@ private fun listEntries(
     for (parcel in layout.attention) first(cardKey("attention", parcel.id), "card", ListItem.OnTheWay(parcel, attention = true))
     for (parcel in layout.remaining) first(cardKey("remaining", parcel.id), "card", ListItem.OnTheWay(parcel, attention = false))
     if (!firstLoad) for (wait in shopWaits) first("shopWait-${wait.id}", "shopWait", ListItem.ShopWait(wait))
-    // Those its shop delivered or cancelled come last.
-    if (!firstLoad) for (order in orders.settledLast()) first("order-${order.id}", "order", ListItem.Order(order))
+    if (!firstLoad) for (order in orders) first("order-${order.id}", "order", ListItem.Order(order))
     // Someone following parcels without an account is offered one under them, once and quietly, outside a custom view,
     // unless they closed it a while ago ([AccountInvitationVisit]): outside the first group too, 24 under it.
     if (guest && parcels.isNotEmpty() && !custom && state.source.accountInvitation.stands) {

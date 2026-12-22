@@ -31,6 +31,7 @@ import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
 import { noteSearchText } from '../../lib/parcelNote';
+import { orderMatchesSearch } from '../../lib/orderView';
 import { parcelMatchesSearch, sortPastParcels } from '../../lib/parcelView';
 import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
@@ -332,11 +333,6 @@ function found(recent: RecentParcel, files: readonly DeviceNoteFile[], query: st
   return parcelMatchesSearch({ ...parcel, label: recent.name ?? '', lastStatusText: parcelStatusLabel(parcel, t, locale), note }, query);
 }
 
-/** Whether an order answers a search: its name or its note. */
-function orderFound(order: DeviceOrder, query: string): boolean {
-  return searchRanges(order.name, query).length > 0 || searchRanges(order.note ?? '', query).length > 0;
-}
-
 /** An order's page, open out of its card. */
 interface OpenDeviceOrder { id: string; origin: CardOrigin | null; forNumber: boolean }
 
@@ -447,7 +443,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const searchable = recents.length + orders.length >= SEARCH_FROM;
   const searched = searching && searchable && query.trim();
   const matches = searched ? recents.filter((recent) => found(recent, noteFiles, query, t, locale)) : null;
-  const orderMatches = searched ? orders.filter((order) => orderFound(order, query)) : null;
+  const orderMatches = searched ? orders.filter((order) => orderMatchesSearch(asParcelOrder(order), query)) : null;
   const watching = listed && !covered;
   useEffect(() => watching ? watchDeviceParcels(() => list.current) : undefined, [watching]);
   useEffect(() => { if (asking) question.current?.focus(); }, [asking]);

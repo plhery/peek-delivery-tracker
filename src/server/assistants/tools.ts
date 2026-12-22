@@ -17,6 +17,7 @@ import {
   carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, SELECTABLE_CARRIERS,
 } from '../../lib/carriers';
 import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
+import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
 import { currentEvent, currentStage, sortEventsDesc, withRelays } from '../../lib/stages';
@@ -647,8 +648,6 @@ const ORDER_SHOP = z.string().max(MOST_SHOP_NAME_LENGTH).describe('The shop the 
 const ORDER_NUMBER = z.string().max(40).describe('The shop\'s own number for the order, as its confirmation email '
   + 'or order page writes it, such as 402-1234567-1234567 at Amazon; not a tracking number. Peek keeps one order per '
   + 'number: Import from shops in the Peek app keeps the orders it reads under theirs');
-/** A shop's order number as two compare: its letters and digits, in capitals, as keep_account_order compares them. */
-const orderNumberKey = (number: string) => number.toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
 const ORDER_DAY = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('The day the order was placed, as YYYY-MM-DD');
 const ORDER_STAGE = z.enum(ORDER_STAGES).describe('How far the order has gone, as the shop shows it: ordered, preparing '
   + '(the shop is packing it), shipped (on its way without a tracking number yet), out_for_delivery, delivered or cancelled');
@@ -659,16 +658,14 @@ const ORDER_STAGE = z.enum(ORDER_STAGES).describe('How far the order has gone, a
  * delivered, and those archived with the parcels archived.
  */
 async function listedOrders(service: SupabaseServiceClient, userId: string, { status, search }: ParcelQuery) {
-  const words = search?.trim().toLocaleLowerCase() ?? '';
-  const numberWords = orderNumberKey(words);
+  const words = search?.trim() ?? '';
   const wanted = status ?? (words ? 'all' : 'active');
   const done = (order: ApiParcelOrder) => order.stage === 'delivered' || order.stage === 'cancelled';
   return (await accountOrders(service, userId, { archived: wanted === 'all' || wanted === 'archived' || wanted === 'delivered' }))
     .filter((order) => wanted === 'all' || (order.archived_at
       ? wanted === 'archived' || (wanted === 'delivered' && done(order))
       : done(order) ? wanted === 'delivered' : wanted === 'active'))
-    .filter((order) => !words || [order.label, order.note ?? '', order.from_shop?.name ?? '']
-      .some((text) => text.toLocaleLowerCase().includes(words)) || (/\d/.test(numberWords) && orderNumberKey(order.shop_order ?? '').includes(numberWords)))
+    .filter((order) => orderMatchesSearch(order, words))
     .map(orderSummary);
 }
 
@@ -688,13 +685,12 @@ function waitSummary(wait: ApiShopWait) {
  * those that ran out too with every parcel.
  */
 async function listedWaits(service: SupabaseServiceClient, userId: string, { status, search }: ParcelQuery) {
-  const words = search?.trim().toLocaleLowerCase() ?? '';
+  const words = search?.trim() ?? '';
   const wanted = status ?? (words ? 'all' : 'active');
   if (wanted !== 'active' && wanted !== 'all') return [];
   return (await accountShopWaits(service, userId))
     .filter((wait) => wanted === 'all' || !wait.expired_at)
-    .filter((wait) => !words || [wait.label, wait.shop_name ?? '', wait.platform_name]
-      .some((text) => text.toLocaleLowerCase().includes(words)))
+    .filter((wait) => shopWaitMatchesSearch(wait, wait.label, words))
     .map(waitSummary);
 }
 

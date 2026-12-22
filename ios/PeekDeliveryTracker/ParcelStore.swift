@@ -977,18 +977,24 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Waits for the parcels of Add's shop links, named as the reader named them: the wait shows on the list at once,
-    /// and the waits are read again. A link that gives its order but no parcel yet is kept as that order instead, which
-    /// shows on the list at once, after the others, as an order kept by hand does.
-    func keepShopWait(_ links: String, label: String) async throws {
+    /// and the waits are read again. A link that gives its order but no parcel yet is kept as that order, which shows on
+    /// the list at once in its wait's place, after the others, as an order kept by hand does. Answers the ids of the
+    /// waits and orders that stand for the links.
+    @discardableResult
+    func keepShopWait(_ links: String, label: String) async throws -> [UUID] {
         let label = label.trimmingCharacters(in: .whitespacesAndNewlines)
         #if DEBUG
-        if isDemo, let variant = ShopLinkPreview.variant { shopWaits.kept([ShopLinkPreview.wait(variant, label: label)]); return }
+        if isDemo, let variant = ShopLinkPreview.variant {
+            let wait = ShopLinkPreview.wait(variant, label: label)
+            shopWaits.kept([wait])
+            return [wait.id]
+        }
         #endif
         guard session.user != nil, !isDemo else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
         let kept = try await api.keepShopWait(links, label: label)
         try session.checkGeneration(generation)
-        shopWaits.kept(kept.waits)
+        shopWaits.kept(kept.waits.filter { $0.orderID == nil })
         if !kept.orders.isEmpty {
             orderChanges += 1
             for order in kept.orders {
@@ -997,6 +1003,7 @@ final class ParcelStore: ObservableObject {
             }
         }
         Task { await loadShopWaits() }
+        return Array(Set(kept.waits.map { $0.orderID ?? $0.id } + kept.orders.map(\.id)))
     }
 
     /// Reads the account's list and says how the read ended, so a refresh compares parcels only with a list it read.

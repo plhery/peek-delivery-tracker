@@ -27,14 +27,14 @@ export async function listShopWaits(auth: ApiAuth, signal?: AbortSignal): Promis
 
 /**
  * Waits for the parcels of the text's shop links, named `label`: a link that gives its order is kept as that order,
- * listed with the account's orders, and another waits.
+ * listed with the account's orders, and another waits. Answers what was kept.
  */
-export async function keepShopWait(text: string, label: string, auth: ApiAuth): Promise<ApiShopWait[]> {
+export async function keepShopWait(text: string, label: string, auth: ApiAuth): Promise<ApiShopWaitsResponse> {
   const response = await authenticatedFetch('/api/shop-waits', auth, { method: 'POST', body: JSON.stringify({ text, label }) });
   const kept = await answer<ApiShopWaitsResponse>(response);
   announceShopWaits();
   if (kept.orders?.length) announceOrders();
-  return kept.shop_waits;
+  return kept;
 }
 
 /**

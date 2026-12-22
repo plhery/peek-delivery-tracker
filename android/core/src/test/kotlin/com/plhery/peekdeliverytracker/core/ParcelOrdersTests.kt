@@ -346,6 +346,19 @@ class ParcelOrdersTests {
     }
 
     @Test
+    fun theOrdersAShopLinkGaveJoinTheListAtOnceAndOnlyOnce() = runTest {
+        val store = ParcelOrdersStore(FakeClient().apply { orders = listOf(shoes) })
+        store.show(reader)
+        store.read(reader)
+
+        val coat = shoes.copy(id = UUID(0, 31), label = "Wool coat")
+        store.kept(reader, listOf(coat))
+        assertEquals(listOf(shoes, coat), store.orders(reader))
+        store.kept(reader, listOf(shoes.copy(label = "Trainers"), coat))
+        assertEquals(listOf("Trainers", "Wool coat"), store.orders(reader).map { it.label })
+    }
+
+    @Test
     fun aKeptOrderJoinsTheListAtOnce() = runTest {
         val client = FakeClient().apply { orders = listOf(shoes) }
         val store = ParcelOrdersStore(client)
@@ -489,6 +502,30 @@ class ParcelOrdersTests {
         assertEquals("An open order is never in the archive", emptyList<ParcelOrder>(), all.archived(query = "lamp"))
         assertEquals(emptyList<ParcelOrder>(), all.archived(query = "bicycle"))
         assertEquals(listOf(tent, jacket), all.archived(query = " \n"))
+    }
+
+    /**
+     * The orders among the cards answer the search as the archived ones do, by their shop and its number for them too, and
+     * the filters by how far each has gone; none has a carrier, an expected day or anything that needs attention.
+     */
+    @Test
+    fun theOpenOrdersAnswerTheSearchAndTheFilters() {
+        val shoes = open.copy(id = UUID(0, 5), label = "Running shoes", fromShop = FromShop(name = "Example Shop"), shopOrder = "402-0000000-0000001", stage = OrderStage.Shipped)
+        val arrived = open.copy(id = UUID(0, 6), label = "Kettle", stage = OrderStage.Delivered)
+        val cancelled = open.copy(id = UUID(0, 7), label = "Scarf", stage = OrderStage.Cancelled)
+        val orders = listOf(arrived, open, cancelled, shoes, jacket)
+        assertEquals("Delivered and cancelled last, none archived", listOf(open, shoes, arrived, cancelled), orders.listed())
+        assertEquals(listOf(shoes), orders.listed(query = " SHOES "))
+        assertEquals("Its shop", listOf(shoes), orders.listed(query = "example shop"))
+        assertEquals("The shop's number, however it is spaced", listOf(shoes), orders.listed(query = "402 0000000 0000001"))
+        assertEquals("No number to look for", emptyList<ParcelOrder>(), orders.listed(query = "-"))
+        assertEquals("An archived order is only in the archive", emptyList<ParcelOrder>(), orders.listed(query = "jacket"))
+        assertEquals(listOf(open, shoes), orders.listed(status = ParcelStatusFilter.Active))
+        assertEquals(listOf(arrived), orders.listed(status = ParcelStatusFilter.Delivered))
+        for (status in listOf(ParcelStatusFilter.Attention, ParcelStatusFilter.Today, ParcelStatusFilter.Archived)) {
+            assertEquals("$status", emptyList<ParcelOrder>(), orders.listed(status = status))
+        }
+        assertEquals(emptyList<ParcelOrder>(), orders.listed(carrier = CarrierId("dhl")))
     }
 
     /** A status keeps them only under All and Archived, and a carrier never: an order has none. */

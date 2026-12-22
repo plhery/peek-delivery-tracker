@@ -57,7 +57,10 @@ Key server modules:
   `list_parcels` lists it apart, as `orders`. It counts against the
   account's parcel limit: an open one among the 100 open parcels, an archived one only among the 500 in all.
   It is archived, restored and deleted as a parcel is (`/api/orders/{id}/archive`, `/restore`, `DELETE`); an
-  archived one (`archived_at`) leaves `/api/orders` unless `include=archived` asks for it. Its number, added at `/api/orders/{id}/number`, goes through Add's
+  archived one (`archived_at`) leaves `/api/orders` unless `include=archived` asks for it. The list's search and
+  filters take the orders and the waits for a shop with the parcels, on the web and in the apps
+  (`src/lib/orderView.ts`): a search looks in the name, note, shop and the shop's number; Active, Delivered and
+  Archived go by the order's stage; a carrier, "Arriving today" and "Needs attention" leave none. Its number, added at `/api/orders/{id}/number`, goes through Add's
   own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
   a refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
   and an assistant keeps and numbers orders with `keep_order` and `add_order_number`; their
@@ -360,7 +363,7 @@ Key server modules:
     passes them over. Kept in an account, a parcel archived here is archived there too, and
     one whose alerts were turned off here is muted there, in the claim itself
     (`claim_parcel_link`), unless the account had it already. From five parcels on, the list can be searched as
-    the account's is, by name, number, carrier, status, scans and the note's words and files' names, archived parcels included.
+    the account's is, by name, number, carrier, status, scans and the note's words and files' names, archived parcels and orders included.
     Its download button saves the list as a JSON file, as the apps do for a guest: each parcel
     as last shown, with its name, shop (`fromShop`), link, archive date, note and its files' names, and never its owner
     key, then the orders with their shop, day and stage under the names an account's file gives them (`from_shop`,

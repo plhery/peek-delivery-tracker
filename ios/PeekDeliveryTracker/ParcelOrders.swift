@@ -33,24 +33,47 @@ enum ParcelOrders {
     }
 
     /// The orders on the list, as it shows them: those still to come, then those their shop delivered or cancelled,
-    /// each in the order kept. The archived ones are in the archive.
-    static func sorted(_ orders: [ParcelOrder]) -> [ParcelOrder] {
-        let listed = orders.filter { !$0.isArchived }
+    /// each in the order kept, as the list's search and filters leave them (`shows`). The archived ones are in the archive.
+    static func sorted(_ orders: [ParcelOrder], query: String = "", status: ParcelStatusFilter = .all,
+                       carrier: CarrierID? = nil) -> [ParcelOrder] {
+        let listed = orders.filter { !$0.isArchived && shows($0, query: query, status: status, carrier: carrier) }
         return listed.filter { !$0.settled } + listed.filter(\.settled)
     }
 
-    /// The archived orders the archive shows, the last archived first. A search or a filter keeps those whose name or
-    /// note holds the words searched, under the archive's status or none, and no carrier chosen: an order has none.
+    /// The archived orders the archive shows, the last archived first, as the list's search and filters leave them.
     static func archived(_ orders: [ParcelOrder], query: String = "", status: ParcelStatusFilter = .all,
                          carrier: CarrierID? = nil) -> [ParcelOrder] {
-        guard status == .all || status == .archived, carrier == nil else { return [] }
-        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        return orders.filter { order in
-            guard order.isArchived else { return false }
-            guard !words.isEmpty else { return true }
-            return [order.label, order.note ?? ""].contains { $0.localizedStandardContains(words) }
+        orders.filter { $0.isArchived && shows($0, query: query, status: status, carrier: carrier) }
+            .sorted { ($0.archivedAt ?? "") > ($1.archivedAt ?? "") }
+    }
+
+    /// Whether the list's search and filters leave an order, as the web's `viewOrders`: one still to come is on its way,
+    /// one its shop delivered is delivered, one archived is archived, and one cancelled is only among all of them. An
+    /// order has no carrier, no expected day and nothing that needs attention, so those filters leave none.
+    static func shows(_ order: ParcelOrder, query: String, status: ParcelStatusFilter, carrier: CarrierID?) -> Bool {
+        guard carrier == nil, matches(order, query: query) else { return false }
+        return switch status {
+        case .all: true
+        case .active: !order.isArchived && !order.settled
+        case .delivered: !order.isArchived && order.stage == .delivered
+        case .archived: order.isArchived
+        case .attention, .today: false
         }
-        .sorted { ($0.archivedAt ?? "") > ($1.archivedAt ?? "") }
+    }
+
+    /// Whether an order answers a search: by its name, its note, its shop, or the shop's number for it, however the
+    /// reader spaces it.
+    private static func matches(_ order: ParcelOrder, query: String) -> Bool {
+        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return true }
+        if [order.label, order.note ?? "", order.fromShop?.name ?? ""].contains(where: { $0.localizedStandardContains(words) }) { return true }
+        let number = numberKey(words)
+        return number.contains(where: \.isNumber) && numberKey(order.shopOrder ?? "").contains(number)
+    }
+
+    /// A shop's order number as two compare: its letters and digits, in capitals.
+    private static func numberKey(_ number: String) -> String {
+        number.uppercased().filter { $0.isLetter || $0.isNumber }
     }
 }
 

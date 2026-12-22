@@ -1,6 +1,8 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopPlatform
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.ShopWaitsResponse
@@ -11,6 +13,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -30,8 +33,11 @@ interface ShopWaitsClient {
     /** Stops waiting: one already gone counts as done. */
     suspend fun remove(id: UUID)
 
-    /** Waits for the parcels of the shop links in [text], named [label]: the account's waits for those links. */
-    suspend fun keep(text: String, label: String): List<ShopWait>
+    /**
+     * Waits for the parcels of the shop links in [text], named [label]: the account's waits for those links, and the
+     * orders kept for the links that give theirs, which stand for their waits on the list.
+     */
+    suspend fun keep(text: String, label: String): ShopWaitsResponse
 }
 
 /** The waits' requests through the app's API client. */
@@ -44,25 +50,30 @@ fun DeliveryApiClient.shopWaitsClient(): ShopWaitsClient = object : ShopWaitsCli
 }
 
 /**
- * [ShopWaitsResponse] read leniently: a wait this version can't read, such as one on a platform a newer server adds,
- * drops out of the list instead of failing the whole answer.
+ * [ShopWaitsResponse] read leniently: a wait or an order this version can't read, such as a wait on a platform a newer
+ * server adds, drops out of the list instead of failing the whole answer.
  */
 object ShopWaitsResponseReader : JsonTransformingSerializer<ShopWaitsResponse>(ShopWaitsResponse.serializer()) {
     override fun transformDeserialize(element: JsonElement): JsonElement {
         val response = element as? JsonObject ?: return element
         val waits = response[KEY] as? JsonArray ?: return element
-        return JsonObject(response + (KEY to JsonArray(waits.filter(::readable))))
+        val orders = response[ORDERS_KEY] as? JsonArray
+        return JsonObject(
+            response + (KEY to JsonArray(waits.filter { readable(ShopWait.serializer(), it) })) +
+                (ORDERS_KEY to JsonArray(orders.orEmpty().filter { readable(ParcelOrder.serializer(), it) })),
+        )
     }
 
-    private fun readable(element: JsonElement): Boolean =
+    private fun readable(serializer: DeserializationStrategy<*>, element: JsonElement): Boolean =
         try {
-            ApiJson.decodeFromJsonElement(ShopWait.serializer(), element)
+            ApiJson.decodeFromJsonElement(serializer, element)
             true
         } catch (_: Exception) {
             false
         }
 
     private const val KEY = "shop_waits"
+    private const val ORDERS_KEY = "orders"
 }
 
 /** Whose waits the list shows: the demo's one, or a signed-in account's. A guest has none. */
@@ -99,6 +110,23 @@ fun demoShopWait(now: Instant = AppClock.now()): ShopWait = ShopWait(
 val ShopWait.isExpired: Boolean get() = expiredAt != null
 
 /**
+ * What the wait's card is named: the name its parcels will take, else its shop, else the shop's platform. The demo's is
+ * named in the reader's language, as the demo's parcels are.
+ */
+fun ShopWait.title(localizer: Localizer): String =
+    (if (id == DEMO_SHOP_WAIT_ID) localizer.text("shopWait.demoLabel") else label)
+        .ifEmpty { shopName?.takeIf { it.isNotEmpty() } ?: platformName }
+
+/**
+ * Whether the list's search and filters leave the wait, named [title] (the iPhone's `ShopWait.shows`, the web's
+ * `viewShopWaits`): its name, its shop or the shop's platform holds the words searched, and one Peek still asks for is on
+ * its way. It has no carrier yet.
+ */
+fun ShopWait.shows(title: String, query: String, status: ParcelStatusFilter, carrier: CarrierId?): Boolean =
+    carrier == null && (status == ParcelStatusFilter.All || (status == ParcelStatusFilter.Active && !isExpired)) &&
+        holdWords(query, title, shopName, platformName)
+
+/**
  * What a wait's card says (the web's `ShopWaitCard`): the shop and its platform where a parcel's card names its carrier
  * ("H&M via parcelLab"), the name the parcel will take (else the shop, else the platform), whom it waits for, until when
  * Peek asks, in the list's short date ("Wed 9 Dec"), and its button. Once expired, it says so plainly and offers to remove it.
@@ -112,8 +140,7 @@ fun ShopWait.words(localizer: Localizer, now: Instant = AppClock.now()): ShopWai
     val until = DateParser.date(expiresAt)?.let { localizer.shortDate(it, now) } ?: expiresAt
     return ShopWaitWords(
         via = if (shop != null) localizer.text("shopWait.via", platform + ("shop" to shop)) else localizer.text("shopWait.via.unnamed", platform),
-        // The demo's wait is named in the reader's language, as the demo's parcels are.
-        title = (if (id == DEMO_SHOP_WAIT_ID) localizer.text("shopWait.demoLabel") else label).ifEmpty { shop ?: platformName },
+        title = title(localizer),
         state = when {
             expired && shop != null -> localizer.text("shopWait.expired", mapOf("shop" to shop))
             expired -> localizer.text("shopWait.expired.unnamed")
@@ -191,17 +218,19 @@ class ShopWaitsStore(private val client: ShopWaitsClient, private val demo: () -
 
     /**
      * Waits for the shop links in [text], named [label], for [owner] (Add's "Wait for H&M"): the waits the server kept
-     * join the list at once, then the account's are read again. True when that read found one gone without the reader.
-     * A failure to keep throws, and leaves the list as it was.
+     * join the list at once, but for one its order stands for, and [kept] hears the server's answer; then the account's
+     * are read again. True when that read found one gone without the reader. A failure to keep throws, and leaves the
+     * list as it was.
      */
-    suspend fun keep(owner: ShopWaitsOwner.Account, text: String, label: String): Boolean {
+    suspend fun keep(owner: ShopWaitsOwner.Account, text: String, label: String, kept: (ShopWaitsResponse) -> Unit = {}): Boolean {
         show(owner)
         val started = generation
-        val kept = client.keep(text, label)
+        val answer = client.keep(text, label)
         val shown = shownState.value
         if (started != generation || shown == null) return false
-        val added = kept.filter { wait -> wait.id !in removed && shown.waits.none { it.id == wait.id } }
+        val added = answer.shopWaits.filter { wait -> wait.orderId == null && wait.id !in removed && shown.waits.none { it.id == wait.id } }
         shownState.value = shown.copy(waits = shown.waits + added)
+        kept(answer)
         return read(owner)
     }
 

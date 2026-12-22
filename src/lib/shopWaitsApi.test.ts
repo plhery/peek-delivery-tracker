@@ -18,7 +18,7 @@ describe('a shop link kept', () => {
     vi.stubGlobal('fetch', vi.fn<typeof globalThis.fetch>()
       .mockResolvedValueOnce(json({ shop_waits: [], orders: [order] }))
       .mockResolvedValueOnce(json({ shop_waits: [] })));
-    await expect(keepShopWait(PAGE, '', auth)).resolves.toEqual([]);
+    await expect(keepShopWait(PAGE, '', auth)).resolves.toEqual({ shop_waits: [], orders: [order] });
     expect(heard).toEqual([SHOP_WAITS_CHANGED, ORDERS_CHANGED]);
     heard.length = 0;
     await keepShopWait(PAGE, '', auth);

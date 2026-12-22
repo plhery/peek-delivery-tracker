@@ -13,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.waits
@@ -75,11 +76,19 @@ internal fun rememberShopWaits(source: DeliveriesSource, session: Authentication
 
 /**
  * Add's "Wait for H&M": waits for the shop links in [text], named [label], for the account signed in. Its card joins the
- * list at once; the list reads its parcels again if a wait went meanwhile. Throws where it can't, as signed out.
+ * list at once, or that of the order its link gave; the list reads its parcels again if a wait went meanwhile. Answers
+ * the waits and the orders that stand for the links. Throws where it can't, as signed out.
  */
-internal suspend fun DeliveriesSource.waitForShop(text: String, label: String) {
+internal suspend fun DeliveriesSource.waitForShop(text: String, label: String): Set<UUID> {
     val owner = ShopWaitsOwner.of(session.value) as? ShopWaitsOwner.Account ?: throw DeliveryApiError.AuthenticationExpired()
-    if (shopWaits.keep(owner, text, label)) scope.launch { reload() }
+    var kept = emptySet<UUID>()
+    val gone = shopWaits.keep(owner, text, label) { answer ->
+        val orders = answer.orders.orEmpty()
+        parcelOrders.kept(OrdersOwner.Account(owner.id), orders)
+        kept = answer.shopWaits.mapTo(HashSet()) { it.orderId ?: it.id } + orders.map { it.id }
+    }
+    if (gone) scope.launch { reload() }
+    return kept
 }
 
 /** Stops waiting for [id]: its card goes at once; the list reads its parcels again if a wait went meanwhile. */

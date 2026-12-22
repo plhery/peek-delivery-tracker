@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DEMO_SHOP_WAIT_ID
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.demoShopWait
@@ -112,6 +113,29 @@ class ShopWaitCardsTest {
         openPage(wait)
         compose.onNodeWithTag(SHOP_WAIT_PAGE_STOP).performClick()
         settle()
+    }
+
+    /** A search and the filters leave a wait as they leave the parcels, by its name, its shop or the shop's platform. */
+    @Test
+    fun aWaitAnswersTheListsSearchAndFilters() {
+        show()
+        fun shown(query: String = "", status: ParcelStatusFilter = ParcelStatusFilter.All): Boolean {
+            compose.runOnUiThread {
+                deliveries.query = query
+                deliveries.statusFilter = status
+            }
+            settle()
+            return key(coat) in keys()
+        }
+        assertTrue(shown())
+        assertTrue(shown(coat.label.uppercase()))
+        assertFalse(keys().toString(), "noResults" in keys())
+        assertEquals("1 shown", deliveries.shownWords)
+        assertTrue(shown(coat.platformName))
+        assertFalse(shown("bicycle"))
+        assertTrue(keys().toString(), "noResults" in keys())
+        assertTrue(shown(status = ParcelStatusFilter.Active))
+        assertFalse(shown(status = ParcelStatusFilter.Archived))
     }
 
     @Test

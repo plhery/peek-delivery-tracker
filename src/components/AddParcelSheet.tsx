@@ -44,7 +44,7 @@ import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
 import type { ApiAuth } from '../lib/apiClient';
-import type { ApiCarrierDetectionResponse, ApiParcelOrder } from '../generated/apiContract';
+import type { ApiCarrierDetectionResponse, ApiParcelOrder, ApiShopWaitsResponse } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
 import { ShopImportOffer } from './ShopImportOffer';
 import { AddWays } from './AddWays';
@@ -78,6 +78,7 @@ export function AddParcelSheet({
   usedCarriers = [],
   order,
   onKeepOrder,
+  onWaitKept,
   pasteOnOpen = false,
   onWay,
   heldNumbers,
@@ -99,6 +100,8 @@ export function AddParcelSheet({
   order?: ApiParcelOrder;
   /** Keeps an order with only a name, when no number is given: an account's alone (parcelOrdersApi.ts). */
   onKeepOrder?: (label: string) => Promise<void>;
+  /** The shop hasn't shipped, and Peek waits for its parcels: the waits kept, and the orders their links gave. */
+  onWaitKept?: (kept: ApiShopWaitsResponse) => void;
   /** Opened from the app icon's "Paste tracking number": the clipboard comes in at once, as Paste brings it. */
   pasteOnOpen?: boolean;
   /** Add's other ways, under its button: Emails or ChatGPT pressed closes Add and opens their page. Absent, none show. */
@@ -484,7 +487,7 @@ export function AddParcelSheet({
       setSaving(true);
       setError(null);
       try {
-        await shopLink.wait(label.trim());
+        onWaitKept?.(await shopLink.wait(label.trim()));
         if (mounted.current) onClose();
       } catch (err) {
         if (mounted.current) setError(userErrorMessage(err, t));

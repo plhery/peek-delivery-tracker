@@ -4160,6 +4160,10 @@
         {
           "pattern": "^SPRCA\\d{11}$",
           "confidence": "low"
+        },
+        {
+          "pattern": "^JY\\d{2}9V\\d{2}[A-Z]\\d{9}$",
+          "confidence": "low"
         }
       ],
       "trackingUrlTemplate": "https://www.uniuni.com/tracking/?no={trackingNumber}",
@@ -26857,6 +26861,11 @@
           "pattern": "^(?:16|19)\\d{3}00\\d{7}$",
           "confidence": "low",
           "servedCountryLookupsOnly": true
+        },
+        {
+          "pattern": "^LP\\d{9}PP$",
+          "confidence": "low",
+          "checksum": "s10"
         }
       ],
       "trackingSearchUrl": "https://www.hrparcel.com/traccia-spedizioni/",

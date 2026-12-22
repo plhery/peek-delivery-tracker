@@ -1391,6 +1391,14 @@
     ]
   },
   {
+    "input": "0008180008189707501580",
+    "carrier": "ctt-express",
+    "confidence": "high",
+    "candidates": [
+      "ctt-express"
+    ]
+  },
+  {
     "input": "0008180008189707579596",
     "carrier": "ctt-express",
     "confidence": "high",
@@ -1547,6 +1555,14 @@
   },
   {
     "input": "0010000040473139003582",
+    "carrier": "ctt-express",
+    "confidence": "high",
+    "candidates": [
+      "ctt-express"
+    ]
+  },
+  {
+    "input": "0010000060113173041213",
     "carrier": "ctt-express",
     "confidence": "high",
     "candidates": [
@@ -3575,6 +3591,14 @@
   },
   {
     "input": "0046380046389701025700",
+    "carrier": "ctt-express",
+    "confidence": "high",
+    "candidates": [
+      "ctt-express"
+    ]
+  },
+  {
+    "input": "0046380046389702243274",
     "carrier": "ctt-express",
     "confidence": "high",
     "candidates": [
@@ -11162,6 +11186,39 @@
     ]
   },
   {
+    "input": "04248128254145",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "042494945",
     "carrier": "unknown",
     "confidence": "low",
@@ -11199,6 +11256,19 @@
       "dpd-ie",
       "jadlog",
       "nationex"
+    ]
+  },
+  {
+    "input": "0429523102402",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "yunda",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
     ]
   },
   {
@@ -12633,6 +12703,39 @@
     ]
   },
   {
+    "input": "05488807933485",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "0560554727",
     "carrier": "unknown",
     "confidence": "low",
@@ -13828,6 +13931,39 @@
     ]
   },
   {
+    "input": "07154005395789",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "072-95056371",
     "carrier": "unknown",
     "confidence": "low",
@@ -14725,7 +14861,139 @@
     ]
   },
   {
+    "input": "08448880381482",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "hermes-de",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "hermes-de",
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de"
+    ]
+  },
+  {
+    "input": "08448881524670",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
+    "input": "08450111098638",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "08454077486990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
+    "input": "08458108062029",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -14823,6 +15091,23 @@
     "candidates": [
       "brt",
       "fedex",
+      "dpd-fr",
+      "yunda",
+      "ozon-logistics"
+    ],
+    "preferred": [
+      "brt"
+    ],
+    "asked": [
+      "brt"
+    ]
+  },
+  {
+    "input": "089335805333127",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "brt",
       "dpd-fr",
       "yunda",
       "ozon-logistics"
@@ -15471,6 +15756,42 @@
       "dpd-be",
       "dpd",
       "dpd-nl"
+    ]
+  },
+  {
+    "input": "09861930484246",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-pt",
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "preferred": [
+      "dpd-pt"
+    ],
+    "asked": [
+      "dpd-pt",
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de"
     ]
   },
   {
@@ -21476,6 +21797,41 @@
     ]
   },
   {
+    "input": "11020321000505",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "delhivery",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog",
+      "xpressbees"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "11024575708",
     "carrier": "unknown",
     "confidence": "low",
@@ -25431,6 +25787,43 @@
     ]
   },
   {
+    "input": "13566991086624",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-pl",
+      "dpd",
+      "dpd-fr",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "delhivery",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog",
+      "xpressbees"
+    ],
+    "preferred": [
+      "dpd-pl"
+    ],
+    "asked": [
+      "dpd-pl",
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de"
+    ]
+  },
+  {
     "input": "13579457266298",
     "carrier": "unknown",
     "confidence": "low",
@@ -25785,6 +26178,42 @@
       "mondial-relay",
       "colisweb",
       "heppner"
+    ]
+  },
+  {
+    "input": "13762101495423",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "chronopost",
+      "ciblex",
+      "hermes-de",
+      "seur",
+      "brt",
+      "delhivery",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog",
+      "russian-post",
+      "xpressbees"
+    ],
+    "asked": [
+      "hermes-de",
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de"
     ]
   },
   {
@@ -31473,6 +31902,41 @@
     ]
   },
   {
+    "input": "18110984175361",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "dpd-fr",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "delhivery",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog",
+      "xpressbees"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "18113149",
     "carrier": "unknown",
     "confidence": "low",
@@ -32875,6 +33339,35 @@
     ]
   },
   {
+    "input": "194313952408",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fedex",
+      "dpd-fr",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "preferred": [
+      "fedex"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "19516001213985",
     "carrier": "unknown",
     "confidence": "low",
@@ -33860,6 +34353,14 @@
     ]
   },
   {
+    "input": "1P73C40163200",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
     "input": "1Q9QHD999999990",
     "carrier": "unknown",
     "confidence": "low",
@@ -34184,6 +34685,14 @@
     ]
   },
   {
+    "input": "1UW1WIF108776",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
     "input": "1XL99999999980",
     "carrier": "unknown",
     "confidence": "low",
@@ -34401,6 +34910,14 @@
     ]
   },
   {
+    "input": "1Z505CFT0431651227",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
     "input": "1Z54V8630394427740",
     "carrier": "ups",
     "confidence": "high",
@@ -34609,6 +35126,14 @@
     ]
   },
   {
+    "input": "1ZFV76490427516625",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
     "input": "1ZG2242W6822298280",
     "carrier": "ups",
     "confidence": "high",
@@ -34618,6 +35143,14 @@
   },
   {
     "input": "1ZG3R9756823723900",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
+    "input": "1ZG8R3516806029132",
     "carrier": "ups",
     "confidence": "high",
     "candidates": [
@@ -34642,6 +35175,14 @@
   },
   {
     "input": "1ZHF12013542692987",
+    "carrier": "ups",
+    "confidence": "high",
+    "candidates": [
+      "ups"
+    ]
+  },
+  {
+    "input": "1ZJ4489R0409321162",
     "carrier": "ups",
     "confidence": "high",
     "candidates": [
@@ -35626,6 +36167,46 @@
       "dpd-ie",
       "jadlog",
       "nationex"
+    ]
+  },
+  {
+    "input": "200768866408",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fedex",
+      "gls-de",
+      "gls-ch",
+      "mondial-relay",
+      "gls-fr",
+      "colis-prive",
+      "mrw",
+      "poste-italiane",
+      "brt",
+      "purolator",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "gls-at",
+      "gls-nl",
+      "gls-pl",
+      "interrapidisimo",
+      "j-and-t-cargo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "preferred": [
+      "fedex"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "poste-italiane",
+      "purolator"
     ]
   },
   {
@@ -38622,6 +39203,27 @@
     ]
   },
   {
+    "input": "211488513",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tnt",
+      "dpd-ie",
+      "jadlog",
+      "nationex",
+      "tforce-freight",
+      "xpo-ltl"
+    ],
+    "preferred": [
+      "tnt"
+    ],
+    "asked": [
+      "tnt",
+      "tforce-freight",
+      "xpo-ltl"
+    ]
+  },
+  {
     "input": "2116000693321",
     "carrier": "unknown",
     "confidence": "low",
@@ -40491,6 +41093,16 @@
     ]
   },
   {
+    "input": "224403437",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog",
+      "nationex"
+    ]
+  },
+  {
     "input": "2250112664712",
     "carrier": "unknown",
     "confidence": "low",
@@ -40775,6 +41387,35 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "227869754254",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "japan-post",
+      "sf-express",
+      "sto",
+      "zto",
+      "yamato",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sagawa",
+      "sending",
+      "smsa-express"
+    ],
+    "asked": [
+      "japan-post",
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -41834,6 +42475,16 @@
     ]
   },
   {
+    "input": "237542399",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog",
+      "nationex"
+    ]
+  },
+  {
     "input": "23755047974709",
     "carrier": "unknown",
     "confidence": "low",
@@ -42255,6 +42906,16 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
+    ]
+  },
+  {
+    "input": "240115733",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog",
+      "nationex"
     ]
   },
   {
@@ -43108,6 +43769,46 @@
     "confidence": "high",
     "candidates": [
       "dpd-fr"
+    ]
+  },
+  {
+    "input": "2500787090",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
+    "input": "2500904202",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -44150,6 +44851,78 @@
     ]
   },
   {
+    "input": "26001012356111",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "delhivery",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
+    "input": "2600130115",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
+    "input": "2600133238",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "2600370624",
     "carrier": "unknown",
     "confidence": "low",
@@ -44166,6 +44939,37 @@
       "dpd-uk"
     ],
     "asked": [
+      "packeta"
+    ]
+  },
+  {
+    "input": "2600803096",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "aramex",
+      "acs-courier",
+      "blue-express",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk",
+      "fukuyama",
+      "geniki-taxydromiki"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -46808,6 +47612,14 @@
     ]
   },
   {
+    "input": "280300000220096601",
+    "carrier": "ecoscooting",
+    "confidence": "high",
+    "candidates": [
+      "ecoscooting"
+    ]
+  },
+  {
     "input": "2806075762",
     "carrier": "unknown",
     "confidence": "low",
@@ -47478,6 +48290,14 @@
       "fan-courier",
       "ozon-logistics",
       "paquetexpress"
+    ]
+  },
+  {
+    "input": "287700000119754325",
+    "carrier": "ecoscooting",
+    "confidence": "high",
+    "candidates": [
+      "ecoscooting"
     ]
   },
   {
@@ -51892,6 +52712,25 @@
     ]
   },
   {
+    "input": "3230003526654818",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "correos-express",
+      "canada-post",
+      "tnt",
+      "evri-uk",
+      "xcargo"
+    ],
+    "asked": [
+      "correos-express",
+      "canada-post",
+      "tnt",
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "3230003629278058",
     "carrier": "unknown",
     "confidence": "low",
@@ -51908,6 +52747,17 @@
       "canada-post",
       "tnt",
       "dhl-ecommerce"
+    ]
+  },
+  {
+    "input": "32300036575691301036803",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "correos-express"
+    ],
+    "asked": [
+      "correos-express"
     ]
   },
   {
@@ -52446,6 +53296,32 @@
       "tnt",
       "tforce-freight",
       "xpo-ltl"
+    ]
+  },
+  {
+    "input": "330941692247",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "purolator",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "purolator",
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -53132,6 +54008,16 @@
     ]
   },
   {
+    "input": "340633033158532559",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "bpost",
+      "ecoscooting",
+      "gls-es"
+    ]
+  },
+  {
     "input": "3406790033802",
     "carrier": "unknown",
     "confidence": "low",
@@ -53499,6 +54385,30 @@
     ],
     "preferred": [
       "australia-post"
+    ]
+  },
+  {
+    "input": "345044197239",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -58052,6 +58962,22 @@
     ]
   },
   {
+    "input": "3UW0IOS282208",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "3UW16YP105813",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
     "input": "3UW1GY0000066",
     "carrier": "poste-italiane",
     "confidence": "high",
@@ -58069,6 +58995,14 @@
   },
   {
     "input": "3UW1QQ8057252",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
+    "input": "3UW1ZGE000581",
     "carrier": "poste-italiane",
     "confidence": "high",
     "candidates": [
@@ -74455,6 +75389,27 @@
     ]
   },
   {
+    "input": "6101526080825",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "imile",
+      "correos-chile",
+      "delhivery",
+      "yunda",
+      "korea-post",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
+    ],
+    "preferred": [
+      "imile"
+    ],
+    "asked": [
+      "imile"
+    ]
+  },
+  {
     "input": "6101805431663",
     "carrier": "unknown",
     "confidence": "low",
@@ -75462,6 +76417,64 @@
     "asked": [
       "dhl",
       "poste-italiane",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
+    "input": "619729808390",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "poste-italiane",
+      "brt",
+      "japan-post",
+      "sf-express",
+      "sto",
+      "zto",
+      "yamato",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sagawa",
+      "sending"
+    ],
+    "asked": [
+      "poste-italiane",
+      "japan-post",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
+    "input": "619734216531",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "poste-italiane",
+      "brt",
+      "purolator",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "poste-italiane",
+      "purolator",
       "brt",
       "colis-prive"
     ]
@@ -76477,6 +77490,25 @@
     ],
     "asked": [
       "hermes"
+    ]
+  },
+  {
+    "input": "6283000875261714",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce",
+      "correos-express",
+      "canada-post",
+      "tnt",
+      "evri-uk",
+      "xcargo"
+    ],
+    "asked": [
+      "correos-express",
+      "canada-post",
+      "tnt",
+      "dhl-ecommerce"
     ]
   },
   {
@@ -83076,6 +84108,39 @@
     ]
   },
   {
+    "input": "72117144176222",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "delhivery",
+      "zto",
+      "dhl-ecommerce-uk",
+      "dpd-at",
+      "dpd-be",
+      "dpd-de",
+      "dpd-group",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
+    ]
+  },
+  {
     "input": "7212362054",
     "carrier": "unknown",
     "confidence": "low",
@@ -84070,6 +85135,30 @@
       "mondial-relay",
       "colisweb",
       "heppner"
+    ]
+  },
+  {
+    "input": "738770642580",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -87751,7 +88840,45 @@
     ]
   },
   {
+    "input": "800000037620158967600602",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "ciblex",
+      "bpost",
+      "austrian-post",
+      "express-one"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost",
+      "austrian-post"
+    ]
+  },
+  {
     "input": "800000051697018966161338",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "ciblex",
+      "bpost",
+      "austrian-post",
+      "express-one"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost",
+      "austrian-post"
+    ]
+  },
+  {
+    "input": "800000056663100966597279",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -87790,6 +88917,25 @@
   },
   {
     "input": "800000066634170963136806",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "ciblex",
+      "bpost",
+      "austrian-post",
+      "express-one"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost",
+      "austrian-post"
+    ]
+  },
+  {
+    "input": "800000069681034021846785",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -89800,6 +90946,25 @@
     "asked": [
       "brt",
       "colis-prive"
+    ]
+  },
+  {
+    "input": "820139117671121017949056",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "inpost",
+      "ciblex",
+      "bpost",
+      "austrian-post",
+      "express-one"
+    ],
+    "preferred": [
+      "inpost"
+    ],
+    "asked": [
+      "inpost",
+      "austrian-post"
     ]
   },
   {
@@ -96522,6 +97687,17 @@
   },
   {
     "input": "93333300545224001280445",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "correos-express"
+    ],
+    "asked": [
+      "correos-express"
+    ]
+  },
+  {
+    "input": "93333301474748101140046",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -107376,6 +108552,17 @@
     ]
   },
   {
+    "input": "CE663802501",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
+  },
+  {
     "input": "CE675386615EE",
     "carrier": "omniva",
     "confidence": "high",
@@ -108420,6 +109607,17 @@
     ]
   },
   {
+    "input": "CK662699418",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
+  },
+  {
     "input": "CKCODLC0021206",
     "carrier": "unknown",
     "confidence": "none",
@@ -108960,6 +110158,14 @@
     ]
   },
   {
+    "input": "CNG00100202880438",
+    "carrier": "aliexpress",
+    "confidence": "high",
+    "candidates": [
+      "aliexpress"
+    ]
+  },
+  {
     "input": "CNG00798678939847",
     "carrier": "aliexpress",
     "confidence": "high",
@@ -109116,7 +110322,31 @@
     ]
   },
   {
+    "input": "CNPRT19905201234010019762",
+    "carrier": "ecoscooting",
+    "confidence": "high",
+    "candidates": [
+      "ecoscooting"
+    ]
+  },
+  {
     "input": "CNPRT26500711234003526999",
+    "carrier": "ecoscooting",
+    "confidence": "high",
+    "candidates": [
+      "ecoscooting"
+    ]
+  },
+  {
+    "input": "CNPRT28250231234010476319",
+    "carrier": "ecoscooting",
+    "confidence": "high",
+    "candidates": [
+      "ecoscooting"
+    ]
+  },
+  {
+    "input": "CNPRT28555971234010404964",
     "carrier": "ecoscooting",
     "confidence": "high",
     "candidates": [
@@ -112429,6 +113659,14 @@
     "candidates": []
   },
   {
+    "input": "DW771056497PT",
+    "carrier": "ctt",
+    "confidence": "high",
+    "candidates": [
+      "ctt"
+    ]
+  },
+  {
     "input": "DX0000408676",
     "carrier": "unknown",
     "confidence": "low",
@@ -114659,6 +115897,14 @@
   },
   {
     "input": "EN544513815JP",
+    "carrier": "japan-post",
+    "confidence": "high",
+    "candidates": [
+      "japan-post"
+    ]
+  },
+  {
+    "input": "EN548791196JP",
     "carrier": "japan-post",
     "confidence": "high",
     "candidates": [
@@ -117624,6 +118870,14 @@
   },
   {
     "input": "GFIT26202100073261",
+    "carrier": "gofo-it",
+    "confidence": "high",
+    "candidates": [
+      "gofo-it"
+    ]
+  },
+  {
+    "input": "GFIT26286110840797",
     "carrier": "gofo-it",
     "confidence": "high",
     "candidates": [
@@ -121162,6 +122416,22 @@
     ]
   },
   {
+    "input": "IM06010001450395",
+    "carrier": "imile",
+    "confidence": "high",
+    "candidates": [
+      "imile"
+    ]
+  },
+  {
+    "input": "IM06010001508436",
+    "carrier": "imile",
+    "confidence": "high",
+    "candidates": [
+      "imile"
+    ]
+  },
+  {
     "input": "IM09189",
     "carrier": "unknown",
     "confidence": "none",
@@ -123366,6 +124636,14 @@
     ]
   },
   {
+    "input": "JSEKZ3039106855YQ",
+    "carrier": "js-express",
+    "confidence": "high",
+    "candidates": [
+      "js-express"
+    ]
+  },
+  {
     "input": "JSELE1107280317YQ",
     "carrier": "js-express",
     "confidence": "high",
@@ -125033,6 +126311,14 @@
     ]
   },
   {
+    "input": "L3611H0710080390108070J",
+    "carrier": "correos-spain",
+    "confidence": "high",
+    "candidates": [
+      "correos-spain"
+    ]
+  },
+  {
     "input": "L36CF50495052550128070L",
     "carrier": "correos-spain",
     "confidence": "high",
@@ -125042,6 +126328,14 @@
   },
   {
     "input": "L38BF90707754330128070W",
+    "carrier": "correos-spain",
+    "confidence": "high",
+    "candidates": [
+      "correos-spain"
+    ]
+  },
+  {
+    "input": "L38MRM9800404750102004N",
     "carrier": "correos-spain",
     "confidence": "high",
     "candidates": [
@@ -125750,6 +127044,14 @@
     "confidence": "high",
     "candidates": [
       "hrvatska-posta"
+    ]
+  },
+  {
+    "input": "LE965734963BE",
+    "carrier": "bpost",
+    "confidence": "high",
+    "candidates": [
+      "bpost"
     ]
   },
   {
@@ -126694,6 +127996,32 @@
     ]
   },
   {
+    "input": "LP003440681PP",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost",
+      "hr-parcel"
+    ],
+    "asked": [
+      "chronopost",
+      "hr-parcel"
+    ]
+  },
+  {
+    "input": "LP003648474PP",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost",
+      "hr-parcel"
+    ],
+    "asked": [
+      "chronopost",
+      "hr-parcel"
+    ]
+  },
+  {
     "input": "LP004732712ID",
     "carrier": "intl-post",
     "confidence": "high",
@@ -126951,6 +128279,14 @@
     ]
   },
   {
+    "input": "LR295708702NL",
+    "carrier": "spring-gds",
+    "confidence": "high",
+    "candidates": [
+      "spring-gds"
+    ]
+  },
+  {
     "input": "LR616917539NL",
     "carrier": "spring-gds",
     "confidence": "high",
@@ -127032,6 +128368,14 @@
   },
   {
     "input": "LS244428589CH",
+    "carrier": "swiss-post",
+    "confidence": "high",
+    "candidates": [
+      "swiss-post"
+    ]
+  },
+  {
+    "input": "LS248444468CH",
     "carrier": "swiss-post",
     "confidence": "high",
     "candidates": [
@@ -127769,6 +129113,14 @@
     ]
   },
   {
+    "input": "LX329412638JP",
+    "carrier": "japan-post",
+    "confidence": "high",
+    "candidates": [
+      "japan-post"
+    ]
+  },
+  {
     "input": "LX332418661JP",
     "carrier": "japan-post",
     "confidence": "high",
@@ -128131,6 +129483,14 @@
   },
   {
     "input": "LZ474407968CN",
+    "carrier": "china-post",
+    "confidence": "high",
+    "candidates": [
+      "china-post"
+    ]
+  },
+  {
+    "input": "LZ477630128CN",
     "carrier": "china-post",
     "confidence": "high",
     "candidates": [
@@ -134404,6 +135764,22 @@
     ]
   },
   {
+    "input": "PQ6C8N9805385150128034G",
+    "carrier": "correos-spain",
+    "confidence": "high",
+    "candidates": [
+      "correos-spain"
+    ]
+  },
+  {
+    "input": "PQ7NAW071285382V",
+    "carrier": "correos-spain",
+    "confidence": "high",
+    "candidates": [
+      "correos-spain"
+    ]
+  },
+  {
     "input": "PR110604670130400C",
     "carrier": "correos-spain",
     "confidence": "high",
@@ -135562,6 +136938,20 @@
     ],
     "asked": [
       "pfc-express"
+    ]
+  },
+  {
+    "input": "R1661892687",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dtdc",
+      "gls-it",
+      "post-one"
+    ],
+    "asked": [
+      "gls-it",
+      "post-one"
     ]
   },
   {
@@ -138977,6 +140367,14 @@
   },
   {
     "input": "RV253887486ES",
+    "carrier": "correos-spain",
+    "confidence": "high",
+    "candidates": [
+      "correos-spain"
+    ]
+  },
+  {
+    "input": "RV265247865ES",
     "carrier": "correos-spain",
     "confidence": "high",
     "candidates": [

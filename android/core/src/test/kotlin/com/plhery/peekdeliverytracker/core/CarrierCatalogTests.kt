@@ -3189,6 +3189,10 @@ class CarrierCatalogTests {
         // An I or a V typed for the Y before those zeros.
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("TIZRB0099999999YQ"))
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"))
+        // The word a copy button said beside a number is no part of it.
+        assertEquals("01234567890128", CarrierCatalog.normalize("01234567890128COPIED"))
+        assertEquals("RR123456785DE", CarrierCatalog.normalize("rr 123 456 785 de copied"))
+        assertEquals("AB123COPIED", CarrierCatalog.normalize("AB123COPIED"))
         assertEquals("TIZRB9999999999YQ", CarrierCatalog.normalize("TIZRB9999999999YQ"))
         assertEquals("TYZSBO99999999YQ", CarrierCatalog.normalize("TYZSBO99999999YQ"))
         assertEquals("SWECN999999999970YQ", CarrierCatalog.normalize("SWENC 999999999970 YQ"))

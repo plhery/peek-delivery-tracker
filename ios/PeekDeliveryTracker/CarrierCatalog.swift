@@ -2249,11 +2249,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private static func normalized(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
-        let typed = separators.stringByReplacingMatches(
+        let entered = separators.stringByReplacingMatches(
             in: value,
             range: NSRange(value.startIndex..., in: value),
             withTemplate: ""
         )
+        // What a page's copy button said beside the number: "01234567890128COPIED".
+        let typed = matches(entered, pattern: "^[A-Z0-9]*[0-9]{6}[A-Z]{0,3}COPIED$") ? String(entered.dropLast(6)) : entered
         let read = pastedTwice(typed) ?? typed
         let compact = matches(read, pattern: "^([A-Z]{5}[0-9O]{10}(QY|YO)|(?!FEI|UTECP|WNB|YTTGJ|ZLX)[A-Z]{5}[0-9O]{10}Y[A-Z])$")
             ? String(read.dropLast(2)) + "YQ" : read

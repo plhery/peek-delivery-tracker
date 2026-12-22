@@ -1923,7 +1923,9 @@ class CarrierCatalog private constructor(
          * is the letter O, each when the nine digits then hold their check digit. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
-            val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
+            val entered = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
+            // What a page's copy button said beside the number: "01234567890128COPIED".
+            val typed = if (matches(entered, "^[A-Z0-9]*[0-9]{6}[A-Z]{0,3}COPIED$")) entered.dropLast(6) else entered
             val read = pastedTwice(typed) ?: typed
             val compact = if (matches(read, "^([A-Z]{5}[0-9O]{10}(QY|YO)|(?!FEI|UTECP|WNB|YTTGJ|ZLX)[A-Z]{5}[0-9O]{10}Y[A-Z])$")) read.dropLast(2) + "YQ" else read
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)

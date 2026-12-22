@@ -3401,6 +3401,10 @@ extension CarrierCatalogTests {
         // An I or a V typed for the Y before those zeros.
         XCTAssertEqual(CarrierCatalog.normalize("TIZRB0099999999YQ"), "TYZRB0099999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"), "TYZRB0099999999YQ")
+        // The word a copy button said beside a number is no part of it.
+        XCTAssertEqual(CarrierCatalog.normalize("01234567890128COPIED"), "01234567890128")
+        XCTAssertEqual(CarrierCatalog.normalize("rr 123 456 785 de copied"), "RR123456785DE")
+        XCTAssertEqual(CarrierCatalog.normalize("AB123COPIED"), "AB123COPIED")
         XCTAssertEqual(CarrierCatalog.normalize("TIZRB9999999999YQ"), "TIZRB9999999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("TYZSBO99999999YQ"), "TYZSBO99999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWENC 999999999970 YQ"), "SWECN999999999970YQ")

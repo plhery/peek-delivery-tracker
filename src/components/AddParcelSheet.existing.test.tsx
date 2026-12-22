@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { parcelNumbers } from '../lib/carriers';
 import { servingGuides } from '../test/guidePages';
+import { ParcelAlreadyExistsError } from '../types';
 import { AddParcelSheet } from './AddParcelSheet';
 
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
@@ -37,6 +38,20 @@ describe('a number only Amazon’s account follows that a parcel holds already',
     expect(screen.getByText('Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.')).toBeInTheDocument();
     expect(screen.queryByText('You’re already tracking this parcel.')).not.toBeInTheDocument();
     expect(trackAction).not.toHaveBeenCalledWith('add-existing-shown');
+  });
+});
+
+describe('a number the server says is tracked already', () => {
+  it('says so until another number is pasted over it', async () => {
+    const user = userEvent.setup();
+    render(<AddParcelSheet onAdd={vi.fn().mockRejectedValue(new ParcelAlreadyExistsError('Already tracked', 'parcel-1'))} onClose={vi.fn()} onOpenParcel={vi.fn()}
+      initialTrackingInput="1Z999AA10123456784" />);
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    await navigator.clipboard.writeText('1Z999AA10123456799');
+    await user.click(screen.getByRole('button', { name: /^paste$/i }));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: /tracking number/i })).toHaveValue('1Z999AA10123456799'));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
 

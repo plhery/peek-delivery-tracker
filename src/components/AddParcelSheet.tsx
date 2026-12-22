@@ -125,7 +125,9 @@ export function AddParcelSheet({
   const [postcodeCountryChoices, setPostcodeCountryChoices] = useState<Partial<Record<CarrierId, string>>>({});
   const [region] = useState(deviceCountry);
   const [dialling] = useState(deviceRegion);
-  const [selectedCarrier, setSelectedCarrier] = useState<CarrierId | 'auto'>('auto');
+  /** The carrier picked by hand, or the one a shop's link named, which goes for that link's number alone. */
+  const [chosenCarrier, setChosenCarrier] = useState<{ carrier: CarrierId | 'auto'; number?: string }>({ carrier: 'auto' });
+  const setSelectedCarrier = (carrier: CarrierId | 'auto') => setChosenCarrier({ carrier });
   const [verifiedCarrier, setVerifiedCarrier] = useState<ApiCarrierDetectionResponse>();
   // Carrier recognition: a shape several carriers share is checked with them
   // once the number is settled (the field loses focus, a paste, a shared
@@ -214,10 +216,11 @@ export function AddParcelSheet({
   const settledTrackingNumber = readTrackingInput(settledTrackingInput).trackingNumber;
   // A shop's tracking-page link names its parcel through the shop's platform, or says it hasn't shipped yet.
   const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (filled, carrier) => {
+    const number = normalizeTrackingNumber(readTrackingInput(filled).trackingNumber);
     setTrackingInputValue(filled);
     setSettledTrackingInput(filled);
-    setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(filled).trackingNumber));
-    if (carrier) setSelectedCarrier(carrier);
+    setRecognitionNumber(number);
+    if (carrier) setChosenCarrier({ carrier, number });
   });
   const waitForShop = shopLink.canWait && !trackingNumber;
   // With no number at all, an account keeps the order by its name until the shop sends one.
@@ -225,6 +228,7 @@ export function AddParcelSheet({
   const trackingNotFound = Boolean(trackingInputValue.trim() && !trackingNumber
     && settledTrackingInput.trim() && !settledTrackingNumber) && !shopLink.applies;
   const normalizedNumber = normalizeTrackingNumber(trackingNumber);
+  const selectedCarrier = chosenCarrier.number && chosenCarrier.number !== normalizedNumber ? 'auto' : chosenCarrier.carrier;
   const amazonNumber = isAmazonTrackingNumber(normalizedNumber);
   // Amazon numbers must be verified before they can be added; a placeholder is asked about nowhere.
   const shouldLookup = Boolean(apiAuth) && amazonNumber && !notTrackingNumber(normalizedNumber, dialling);
@@ -435,6 +439,13 @@ export function AddParcelSheet({
     revealFocusedField(fields.current);
   }
 
+  /** Another number takes "You're already tracking this parcel" away. */
+  function forgetExistingParcel() {
+    if (!existingParcelId) return;
+    setExistingParcelId(null);
+    setError(null);
+  }
+
   async function pasteTrackingInput() {
     setPasteError(null);
     try {
@@ -444,6 +455,8 @@ export function AddParcelSheet({
       setTrackingInputValue(text);
       setSettledTrackingInput(text);
       setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(text).trackingNumber));
+      if (keepingOrder) setError(null);
+      forgetExistingParcel();
     } catch {
       setPasteError(t('add.pasteFailed'));
     }
@@ -593,10 +606,7 @@ export function AddParcelSheet({
                       setRecognitionNumber(normalizeTrackingNumber(readTrackingInput(e.target.value).trackingNumber));
                     }
                     pastingTrackingInput.current = false;
-                    if (existingParcelId) {
-                      setExistingParcelId(null);
-                      setError(null);
-                    }
+                    forgetExistingParcel();
                   }}
                   autoCapitalize="characters"
                   autoCorrect="off"

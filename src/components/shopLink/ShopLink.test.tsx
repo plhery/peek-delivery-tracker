@@ -51,6 +51,21 @@ describe('a shop link in Add', () => {
     expect(screen.getByRole('button', { name: /^add parcel$/i })).toBeInTheDocument();
   });
 
+  it('adds a number typed in place of the shop\'s to its own carrier', async () => {
+    vi.mocked(readShopLink).mockResolvedValue({ links: 1, parcels: [{ tracking_number: '00340000000000000001', carrier: 'dhl', confidence: 'high' }], unresolved: [] });
+    const onAdd = vi.fn();
+    const user = userEvent.setup();
+    render(<AddParcelSheet apiAuth={auth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={LINK} />);
+    const field = screen.getByRole('textbox', { name: /tracking number/i });
+    await waitFor(() => expect(field).toHaveValue('00340000000000000001'));
+    await user.clear(field);
+    await user.click(field);
+    await user.paste('1Z999AA10123456784');
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalled());
+    expect(onAdd.mock.calls[0][0]).toMatchObject({ trackingNumber: '1Z999AA10123456784', carrier: 'ups' });
+  });
+
   it('fills in the Share tracking link an Amazon short link leads to, which the carrier tracks by', async () => {
     // A made-up share token.
     const token = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0';

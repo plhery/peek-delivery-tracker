@@ -74,10 +74,10 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Ein Amazon-Paket, das „Aus Shops importieren“ über seinen Link zum Teilen hinzugefügt hat, zeigt jetzt Amazons eigene Meldungen wie „Paket ist an der letzten Zustellstation angekommen“ und die Tracking-ID, die Amazon ihm gibt.
-• Eine Bestellung, die über ChatGPT oder auf einem anderen Gerät gespeichert wurde, wird jetzt zu ihrem Paket, sobald „Aus Shops importieren“ sie als verschickt erkennt, statt doppelt zu erscheinen.
-• Gibst du unter „Paket hinzufügen“ eine Nummer ein, die du schon verfolgst, sagt Peek dir das jetzt und öffnet dieses Paket.
-• Das Aktualisieren der Sendungen dauert jetzt höchstens 10 Sekunden: Pakete, die dann noch geprüft werden, zeigen das direkt in der Liste.
-• Ein zugestelltes Paket bleibt jetzt zugestellt, wenn der Paketdienst kurz danach noch einen Scan unterwegs erfasst, etwa beim Einräumen ins Regal der Abholstelle.
-• Bei einer Nummer, die der Paketdienst noch nicht kennt, steht jetzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
+• Ein zugestelltes Paket bleibt jetzt überall zugestellt: Ein verspäteter Scan setzt es weder im „Reisepass“ noch in der Kartenansicht auf „Unterwegs“ zurück. Pakete, die du selbst als zugestellt markierst, zählen auch mit.
+• Tippst du auf eine Mitteilung oder ein Widget, öffnet sich jetzt das zugehörige Paket, egal in welchem Tab du gerade warst.
+• Bei Temu-Paketen zeigt „Aus Shops importieren“ jetzt Temus eigene Meldungen, bis der zustellende Paketdienst das Paket zum ersten Mal scannt.
+• Ab dem zweiten Mal liest „Aus Shops importieren“ deine Amazon-Bestellungen jetzt schneller ein und beginnt mit den Paketen, die noch unterwegs sind.
+• Suche und Filter unter „Sendungen“ berücksichtigen jetzt auch deine Bestellungen.
+• Die zehn Übersetzungen von Peek, auch die deutsche, lesen sich jetzt besser.
 ```

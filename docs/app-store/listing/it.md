@@ -74,10 +74,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Un pacco Amazon aggiunto da «Importa dai negozi» tramite il suo link di condivisione ora mostra gli aggiornamenti di Amazon stessa, come «Il pacco è arrivato alla stazione di consegna finale», e l’ID di tracciamento che Amazon gli assegna.
-• Un ordine salvato da ChatGPT o su un altro dispositivo ora diventa il pacco corrispondente non appena «Importa dai negozi» lo vede spedito, invece di comparire due volte.
-• Se digiti in «Aggiungi un pacco» un numero che stai già seguendo, Peek ora te lo dice e apre quel pacco.
-• L’aggiornamento del tracciamento ora dura al massimo 10 secondi: i pacchi ancora in verifica lo indicano poi sulla propria scheda.
-• Un pacco consegnato ora resta consegnato quando il corriere registra subito dopo un’altra scansione in transito, come quella dello scaffale del punto di ritiro.
-• Per un numero che il corriere non riconosce ancora, Peek ora spiega che un pacco dall’estero può impiegare giorni a comparire.
+• Un pacco consegnato ora resta consegnato ovunque: una scansione tardiva non lo fa più risultare in arrivo né in «Passaporto» né sulla sua mappa, e contano anche i pacchi che hai segnato tu come consegnati.
+• Toccando una notifica o un widget ora si apre il pacco corrispondente, in qualunque sezione ti trovi.
+• Per i pacchi Temu, «Importa dai negozi» ora mostra gli aggiornamenti di Temu stessa fino alla prima scansione del corriere che li consegna.
+• Dalla seconda volta in poi, «Importa dai negozi» ora legge i tuoi ordini Amazon più velocemente e comincia dai pacchi ancora in arrivo.
+• La ricerca e i filtri in «Consegne» ora includono anche i tuoi ordini.
+• Le dieci traduzioni di Peek, compresa quella italiana, ora si leggono meglio.
 ```

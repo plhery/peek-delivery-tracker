@@ -74,10 +74,10 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Przesyłka z Amazona dodana przez „Import ze sklepów” z linku do udostępniania pokazuje teraz komunikaty samego Amazona, na przykład „Paczka dotarła do końcowej stacji doręczeń”, oraz ID śledzenia od Amazona.
-• Zamówienie zapisane przez ChatGPT lub na innym urządzeniu zamienia się teraz w przesyłkę, gdy tylko „Import ze sklepów” zobaczy, że zostało wysłane, zamiast pojawiać się dwa razy.
-• Po wpisaniu w „Dodaj przesyłkę” numeru, który jest już śledzony, Peek teraz o tym informuje i otwiera tę przesyłkę.
-• Odświeżanie trwa teraz najwyżej 10 sekund: przesyłki, które są jeszcze sprawdzane, pokazują to wtedy na swojej karcie.
-• Doręczona przesyłka pozostaje teraz doręczona, gdy przewoźnik zaraz potem zarejestruje jeszcze jeden skan w drodze, na przykład odłożenie na półkę w punkcie odbioru.
-• Przy numerze, którego przewoźnik jeszcze nie zna, Peek mówi teraz, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
+• Dostarczona przesyłka ma teraz wszędzie status „Dostarczona”: spóźniony skan nie zmienia go już z powrotem na „W drodze” ani w sekcji „Paszport”, ani na mapie. Liczą się też przesyłki ręcznie oznaczone jako dostarczone.
+• Stuknięcie powiadomienia lub widżetu otwiera teraz właściwą przesyłkę, niezależnie od tego, która sekcja była otwarta.
+• Przy przesyłkach z Temu „Import ze sklepów” pokazuje teraz komunikaty samego Temu, aż do pierwszego skanu przewoźnika, który je dostarcza.
+• Od drugiego razu „Import ze sklepów” szybciej wczytuje teraz zamówienia z Amazona i zaczyna od przesyłek, które są jeszcze w drodze.
+• Wyszukiwanie i filtry w sekcji „Dostawy” obejmują teraz także zamówienia.
+• Dziesięć tłumaczeń Peek, w tym polskie, czyta się teraz lepiej.
 ```

@@ -166,7 +166,9 @@ const SHIPPED_BY = new RegExp(String.raw`(?<![\p{L}])(?:${[
 type CarrierName = { carrier: CarrierId | null; name: RegExp };
 
 /** The carriers' names and aliases by their first word: each its carrier's, or a group's name ("GLS") that stands for several. */
-let namesByFirstWord: Map<string, CarrierName[]> | undefined;
+let namesByFirstWord: Map<string, { carrier: CarrierId | null; words: string[] }[]> | undefined;
+/** The expressions of the names looked up so far, by first word: writing all 18,000 at once held the server for most of a second. */
+const expressionsByFirstWord = new Map<string, readonly CarrierName[]>();
 
 /** The names and aliases that open with a word (namesByFirstWord). */
 function carrierNames(firstWord: string): readonly CarrierName[] {
@@ -179,15 +181,19 @@ function carrierNames(firstWord: string): readonly CarrierName[] {
         const words = written.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
         if (!words.length) continue;
         const named = namesByFirstWord.get(words[0]!) ?? [];
-        named.push({
-          carrier: compact(written) === carrierBrand(id) ? null : id as CarrierId,
-          name: new RegExp(String.raw`^${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, 'iu'),
-        });
+        named.push({ carrier: compact(written) === carrierBrand(id) ? null : id as CarrierId, words });
         namesByFirstWord.set(words[0]!, named);
       }
     }
   }
-  return namesByFirstWord.get(firstWord.toLowerCase()) ?? [];
+  const first = firstWord.toLowerCase();
+  const named = namesByFirstWord.get(first);
+  if (!named) return [];
+  const written = expressionsByFirstWord.get(first) ?? named.map(({ carrier, words }) => ({
+    carrier, name: new RegExp(String.raw`^${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, 'iu'),
+  }));
+  expressionsByFirstWord.set(first, written);
+  return written;
 }
 
 /**

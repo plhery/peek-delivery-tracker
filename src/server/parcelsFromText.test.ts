@@ -21,6 +21,21 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Tracking ID: AB12CD34EF')).toEqual([]);
   });
 
+  it('writes the expressions of the carrier names a text can name, not of all 18,000, when the first text comes', async () => {
+    vi.resetModules();
+    const fresh = await import('./parcelsFromText');
+    let written = 0;
+    const Native = RegExp;
+    vi.stubGlobal('RegExp', new Proxy(Native, { construct: (target, args) => { written += 1; return Reflect.construct(target, args) as RegExp; } }));
+    try {
+      expect(fresh.trackingNumbersInText('Shipped by Mondial Relay\nTracking number: 12345678').map(({ match }) => match.carrier)).toEqual(['mondial-relay']);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(written).toBeGreaterThan(0);
+    expect(written).toBeLessThan(2_000);
+  });
+
   it('reads no number from a help page\'s name after a tracking word in a link', () => {
     expect(read('Questions ?\nhttps://www.example-post.be/fr/faq/tracking-de-votre-recommande-0?utm_source=mail', ['bpost'])).toEqual([]);
     expect(read('Help: https://www.example.com/help/track-your-parcel-2')).toEqual([]);

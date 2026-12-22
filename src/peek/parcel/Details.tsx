@@ -27,7 +27,7 @@ import {
 } from '../../lib/carriers';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
-import { awaitingHandover, currentEvent } from '../../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
 import { Glyph } from './glyphs';
@@ -239,7 +239,7 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDeliv
   if ((stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction) && scan?.description.trim()) {
     notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: carrier.name }), body: scan.description.trim(), quoted: true, paper: true });
   }
-  if (stage === 'returned') notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t('link.returned', { carrier: carrier.name }), paper: true });
+  if (stage === 'returned') notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
   if (!notes.length) return null;
 
   return <div className="peekp-notes">

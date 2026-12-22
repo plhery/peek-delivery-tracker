@@ -10,7 +10,7 @@ import {
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
 import { parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
-import { currentEvent, isFinal, parcelStage } from '../../lib/stages';
+import { currentEvent, heldReturn, isFinal, parcelStage } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 
 export { parcelStage };
@@ -74,8 +74,8 @@ export function parcelHeadline(parcel: ParcelWithEvents, t: Translate, languageT
 }
 
 /**
- * The line under the headline: when it arrives, when it arrived, until when it
- * can be collected, or that nobody knows yet. `clockTime` is off where the reader's time zone is not
+ * The line under the headline: when it arrives, when it arrived or was returned, since when it is on its way back,
+ * until when it can be collected, or that nobody knows yet. `clockTime` is off where the reader's time zone is not
  * known, as on the server.
  */
 export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTime = true, wholeWindow = false): string | null {
@@ -84,13 +84,11 @@ export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTi
   const stage = parcelStage(parcel);
   const when = current ? scanDate(current) : null;
   const dated = when?.date ?? null;
-  if (stage === 'delivered') {
+  if (dated && heldReturn(parcel, stage)) return t('link.returningSince', { date: localizedDeliveryDate(dated, t, languageTag, now) });
+  if (stage === 'delivered' || stage === 'returned') {
     if (!dated) return null;
     const day = capitalized(localizedDeliveryDate(dated, t, languageTag, now), languageTag);
     return clockTime && when?.timed ? `${day}, ${localizedClockTime(dated, languageTag, use24HourTime)}` : day;
-  }
-  if (stage === 'returned') {
-    return dated ? t('link.returnedSince', { date: localizedDeliveryDate(dated, t, languageTag, now) }) : null;
   }
   const estimate = parcelDeliveryEstimate(parcel, now);
   if (estimate) return estimateLine(parcel, estimate, wording, wholeWindow);

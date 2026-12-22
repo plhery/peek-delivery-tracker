@@ -83,7 +83,9 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail(delivered, wording)).toBe('Today, 09:12');
     expect(parcelDetail(delivered, wording, false)).toBe('Today');
     expect(parcelDetail(parcel([['delivered', at(1, 14, 12)]]), { ...wording, now: NOW + 20 * 86_400_000 })).toBe('Thu 1 Oct, 14:12');
-    expect(parcelDetail(parcel([['returned', at(1, 9)]]), wording)).toBe('On its way back since yesterday');
+    expect(parcelDetail(parcel([['returned', at(1, 9)]]), wording)).toBe('Yesterday, 09:00');
+    // While the carrier still scans it on its way back, the day it started.
+    expect(parcelDetail(parcel([['returned', at(1, 9)]], { returnHeld: true }), wording)).toBe('On its way back since yesterday');
     expect(parcelDetail({ ...delivered, events: [{ ...delivered.events[1], occurredAt: 'not a date' }] }, wording)).toBeNull();
   });
 
@@ -192,7 +194,8 @@ describe('a scan the carrier dated by its day alone', () => {
   it('says the day, never a time of it or how long ago the day began', () => {
     const delivered = dayOnly('delivered');
     expect(parcelDetail(delivered, wording)).toBe('Today');
-    expect(parcelDetail(dayOnly('returned'), wording)).toBe('On its way back since today');
+    expect(parcelDetail(dayOnly('returned'), wording)).toBe('Today');
+    expect(parcelDetail({ ...dayOnly('returned'), returnHeld: true }, wording)).toBe('On its way back since today');
     expect(momentLabel(delivered.events[1], wording)).toBe('today');
     expect(momentLabel(delivered.events[1], { ...wording, now: NOW + 86_400_000 })).toBe('yesterday');
     expect(parcelFreshness({ ...base, parcel: delivered }, wording)).toEqual({ kind: 'ended', label: 'Today', dot: false });

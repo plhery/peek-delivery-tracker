@@ -66,7 +66,7 @@ it.each(['web', 'native'] as const)('tells the return a batch\'s later scans onl
     const service = new WebPushNotificationService(client, '', '', '', clock.web);
     const send = vi.spyOn(service, 'send').mockResolvedValue();
     await service.dispatch();
-    expect(send).toHaveBeenCalledWith(events[0]);
+    expect(send).toHaveBeenCalledWith({ ...events[0], returning: true });
   } else {
     vi.spyOn(client, 'listPendingNativePushNotifications').mockResolvedValue(events);
     vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
@@ -74,7 +74,7 @@ it.each(['web', 'native'] as const)('tells the return a batch\'s later scans onl
     const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clock.apns);
     const send = vi.spyOn(apns, 'send').mockResolvedValue();
     await apns.dispatch();
-    expect(send).toHaveBeenCalledWith(events[0]);
+    expect(send).toHaveBeenCalledWith({ ...events[0], returning: true });
   }
 });
 
@@ -86,7 +86,7 @@ it.each(['web', 'native'] as const)('tells a held return\'s later batch carrying
   vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', '2026-11-05T18:00:00Z']]));
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
   const clock = clocks('2026-11-05T19:00:30Z');
-  const told = { ...events[0], stage: 'returned' };
+  const told = { ...events[0], stage: 'returned', returning: true };
   if (channel === 'web') {
     vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValue(events);
     vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();

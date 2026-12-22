@@ -477,8 +477,8 @@ describe('what an alert says', () => {
     expect(alerts.payload(row({ gift: true })).title).toBe('Something’s on its way to you');
     expect(alerts.payload(row({ gift: true, stage: 'delivered', package_stage: 'delivered' })).title).toBe('It’s here');
     // A gift going back is not on its way to anyone.
-    expect(alerts.payload(row({ gift: true, stage: 'returned', package_stage: 'returned' })).title).toBe('On its way back');
-    expect(alerts.payload(row({ gift: true, stage: 'returned', package_stage: 'returned' })).body).toBe('Returning to the sender');
+    expect(alerts.payload(row({ gift: true, stage: 'returned', package_stage: 'returned' })).title).toBe('Returned to sender');
+    expect(alerts.payload(row({ gift: true, stage: 'returned', package_stage: 'returned' })).body).toBe('The carrier sent it back');
   });
 
   it.each(SUPPORTED_LOCALES)('titles a gift with its page\'s words in %s', (locale) => {

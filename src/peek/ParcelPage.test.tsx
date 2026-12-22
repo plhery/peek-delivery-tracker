@@ -746,11 +746,11 @@ describe('ParcelPage stages and troubles', () => {
     expect(card().querySelector('.peekp-card__flag')).toBeNull();
   });
 
-  it('says a returned parcel is on its way back, and what to do about it', async () => {
+  it('says when a parcel was returned, and what to do about it', async () => {
     await shown(view([...journey, scan('returned', 0)]));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
-    expect(within(card()).getByText('On its way back since today')).toBeVisible();
-    expect(screen.getByRole('note')).toHaveTextContent('DHL is taking it back to the sender. Contact the sender about a refund or a new delivery.');
+    expect(within(card()).queryByText(/On its way back/)).toBeNull();
+    expect(screen.getByRole('note')).toHaveTextContent('DHL sent it back to the sender. Contact the sender about a refund or a new delivery.');
     expect(screen.queryByRole('button', { name: /Check now/ })).toBeNull();
     expect(within(card()).queryByText(/still scanning it on its way back/)).toBeNull();
   });
@@ -758,7 +758,9 @@ describe('ParcelPage stages and troubles', () => {
   it('says a held return is still scanned on its way back, stays returned and keeps its alerts', async () => {
     await shown(view([...journey, scan('returned', 3), scan('in_transit', 1)], { returnHeld: true }));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
+    expect(within(card()).getByText(/^On its way back since /)).toBeVisible();
     expect(within(card()).getByText('DHL is still scanning it on its way back, so Peek keeps following it.')).toBeVisible();
+    expect(screen.getByRole('note')).toHaveTextContent('DHL is taking it back to the sender. Contact the sender about a refund or a new delivery.');
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 

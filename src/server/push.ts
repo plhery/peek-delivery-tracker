@@ -60,7 +60,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'It’s arrived',
     title_collected: 'Picked up',
     title_failed_attempt: 'Delivery missed',
-    title_returned: 'On its way back',
+    title_returning: 'On its way back',
     body_update: 'tap to see what’s new',
     body_pending: 'waiting for the carrier’s first scan',
     body_registered: 'the carrier doesn’t have it yet',
@@ -73,7 +73,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'delivered',
     body_collected: 'picked up',
     body_failed_attempt: 'the carrier couldn’t deliver it. Tap to see what happens next.',
-    body_returned: 'returning to the sender',
+    body_returning: 'returning to the sender',
+    body_returned: 'the carrier sent it back',
     delivered_time: 'delivered at {{time}}',
     delivered_date: 'delivered on {{date}} at {{time}}',
     collected_time: 'picked up at {{time}}',
@@ -103,7 +104,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Angekommen',
     title_collected: 'Abgeholt',
     title_failed_attempt: 'Zustellung verpasst',
-    title_returned: 'Auf dem Rückweg',
+    title_returning: 'Auf dem Rückweg',
     body_update: 'tippe, um zu sehen, was sich getan hat',
     body_pending: 'wartet auf den ersten Scan des Paketdienstes',
     body_registered: 'der Paketdienst hat es noch nicht',
@@ -116,7 +117,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'zugestellt',
     body_collected: 'abgeholt',
     body_failed_attempt: 'der Paketdienst konnte es nicht zustellen. Tippe, um zu sehen, wie es weitergeht.',
-    body_returned: 'geht zurück an den Absender',
+    body_returning: 'geht zurück an den Absender',
+    body_returned: 'der Paketdienst hat es zurückgeschickt',
     delivered_time: 'um {{time}} Uhr zugestellt',
     delivered_date: 'am {{date}} um {{time}} Uhr zugestellt',
     collected_time: 'um {{time}} Uhr abgeholt',
@@ -146,7 +148,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Bien arrivé',
     title_collected: 'Colis retiré',
     title_failed_attempt: 'Livraison manquée',
-    title_returned: 'Sur le chemin du retour',
+    title_returning: 'Sur le chemin du retour',
     body_update: 'touche pour voir ce qui a changé',
     body_pending: 'en attente du premier scan du transporteur',
     body_registered: 'le transporteur ne l’a pas encore reçu',
@@ -159,7 +161,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'livré',
     body_collected: 'retiré',
     body_failed_attempt: 'le transporteur n’a pas pu le livrer. Touche pour voir la suite.',
-    body_returned: 'il repart chez l’expéditeur',
+    body_returning: 'il repart chez l’expéditeur',
+    body_returned: 'le transporteur l’a renvoyé',
     delivered_time: 'livré à {{time}}',
     delivered_date: 'livré le {{date}} à {{time}}',
     collected_time: 'retiré à {{time}}',
@@ -189,7 +192,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'È arrivato',
     title_collected: 'Ritirato',
     title_failed_attempt: 'Consegna mancata',
-    title_returned: 'Sulla via del ritorno',
+    title_returning: 'Sulla via del ritorno',
     body_update: 'tocca per vedere cos’è cambiato',
     body_pending: 'in attesa della prima scansione del corriere',
     body_registered: 'il corriere non ce l’ha ancora',
@@ -202,7 +205,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'consegnato',
     body_collected: 'ritirato',
     body_failed_attempt: 'il corriere non è riuscito a consegnarlo. Tocca per vedere cosa succede ora.',
-    body_returned: 'sta tornando al mittente',
+    body_returning: 'sta tornando al mittente',
+    body_returned: 'il corriere lo ha rispedito indietro',
     delivered_time: 'consegnato alle {{time}}',
     delivered_date: 'consegnato il giorno {{date}} alle {{time}}',
     collected_time: 'ritirato alle {{time}}',
@@ -232,7 +236,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Ha llegado',
     title_collected: 'Recogido',
     title_failed_attempt: 'Entrega fallida',
-    title_returned: 'Camino de vuelta',
+    title_returning: 'Camino de vuelta',
     body_update: 'toca para ver qué hay de nuevo',
     body_pending: 'esperando el primer escaneo del transportista',
     body_registered: 'el transportista aún no lo tiene',
@@ -245,7 +249,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'entregado',
     body_collected: 'recogido',
     body_failed_attempt: 'el transportista no ha podido entregarlo. Toca para ver qué pasa ahora.',
-    body_returned: 'se devuelve al remitente',
+    body_returning: 'se devuelve al remitente',
+    body_returned: 'el transportista lo ha devuelto',
     delivered_time: 'entregado a las {{time}}',
     delivered_date: 'entregado el {{date}} a las {{time}}',
     collected_time: 'recogido a las {{time}}',
@@ -275,7 +280,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Chegou',
     title_collected: 'Levantada',
     title_failed_attempt: 'Entrega falhada',
-    title_returned: 'De regresso',
+    title_returning: 'De regresso',
     body_update: 'toca para ver as novidades',
     body_pending: 'à espera do primeiro registo da transportadora',
     body_registered: 'a transportadora ainda não a tem',
@@ -288,7 +293,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'entregue',
     body_collected: 'levantada',
     body_failed_attempt: 'a transportadora não conseguiu entregá-la. Toca para ver o que se segue.',
-    body_returned: 'a ser devolvida ao remetente',
+    body_returning: 'a ser devolvida ao remetente',
+    body_returned: 'a transportadora devolveu-a',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue a {{date}} às {{time}}',
     collected_time: 'levantada às {{time}}',
@@ -318,7 +324,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Dotarła',
     title_collected: 'Paczka odebrana',
     title_failed_attempt: 'Nieudane doręczenie',
-    title_returned: 'W drodze powrotnej',
+    title_returning: 'W drodze powrotnej',
     body_update: 'stuknij, aby zobaczyć szczegóły',
     body_pending: 'czeka na pierwszy skan przewoźnika',
     body_registered: 'przewoźnik jeszcze nie ma przesyłki',
@@ -331,7 +337,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'dostarczono',
     body_collected: 'odebrano',
     body_failed_attempt: 'przewoźnikowi nie udało się doręczyć przesyłki. Stuknij, aby zobaczyć, co dalej.',
-    body_returned: 'wraca do nadawcy',
+    body_returning: 'wraca do nadawcy',
+    body_returned: 'przewoźnik ją odesłał',
     delivered_time: 'dostarczono o {{time}}',
     delivered_date: 'dostarczono {{date}} o {{time}}',
     collected_time: 'odebrano o {{time}}',
@@ -361,7 +368,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Chegou',
     title_collected: 'Retirada',
     title_failed_attempt: 'Entrega não realizada',
-    title_returned: 'Em devolução',
+    title_returning: 'Em devolução',
     body_update: 'toque para ver as novidades',
     body_pending: 'aguardando a primeira movimentação da transportadora',
     body_registered: 'a transportadora ainda não recebeu a encomenda',
@@ -374,7 +381,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'entregue',
     body_collected: 'retirada',
     body_failed_attempt: 'a transportadora não conseguiu entregar. Toque para ver o que acontece agora.',
-    body_returned: 'voltando para o remetente',
+    body_returning: 'voltando para o remetente',
+    body_returned: 'a transportadora devolveu a encomenda',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue em {{date}} às {{time}}',
     collected_time: 'retirada às {{time}}',
@@ -404,7 +412,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Посылка прибыла',
     title_collected: 'Посылка получена',
     title_failed_attempt: 'Не удалось вручить',
-    title_returned: 'Едет обратно',
+    title_returning: 'Едет обратно',
     body_update: 'нажмите, чтобы узнать, что нового',
     body_pending: 'ждём первой отметки службы доставки',
     body_registered: 'служба доставки ещё не получила посылку',
@@ -417,7 +425,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'доставлено',
     body_collected: 'получено',
     body_failed_attempt: 'служба доставки не смогла вручить посылку. Нажмите, чтобы узнать, что дальше.',
-    body_returned: 'возвращается отправителю',
+    body_returning: 'возвращается отправителю',
+    body_returned: 'служба доставки отправила её обратно',
     delivered_time: 'доставлено в {{time}}',
     delivered_date: 'доставлено {{date}} в {{time}}',
     collected_time: 'получено в {{time}}',
@@ -447,7 +456,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Посилка прибула',
     title_collected: 'Посилку отримано',
     title_failed_attempt: 'Не вдалося вручити',
-    title_returned: 'Повертається',
+    title_returning: 'Повертається',
     body_update: 'натисніть, щоб побачити, що нового',
     body_pending: 'чекаємо першої відмітки служби доставки',
     body_registered: 'служба доставки ще не отримала посилку',
@@ -460,7 +469,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: 'доставлено',
     body_collected: 'отримано',
     body_failed_attempt: 'служба доставки не змогла вручити посилку. Натисніть, щоб дізнатися, що далі.',
-    body_returned: 'повертається відправнику',
+    body_returning: 'повертається відправнику',
+    body_returned: 'служба доставки відправила її назад',
     delivered_time: 'доставлено о {{time}}',
     delivered_date: 'доставлено {{date}} о {{time}}',
     collected_time: 'отримано о {{time}}',
@@ -490,7 +500,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: '包裹到了',
     title_collected: '已取件',
     title_failed_attempt: '派送未成功',
-    title_returned: '正在退回',
+    title_returning: '正在退回',
     body_update: '轻点查看最新动态',
     body_pending: '等待快递公司的首次扫描',
     body_registered: '快递公司还没收到包裹',
@@ -503,7 +513,8 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_delivered: '已送达',
     body_collected: '已取件',
     body_failed_attempt: '快递公司没能送达。轻点查看后续安排。',
-    body_returned: '正在退回寄件人',
+    body_returning: '正在退回寄件人',
+    body_returned: '快递公司已将它退回',
     delivered_time: '已于 {{time}} 送达',
     delivered_date: '已于 {{date}} {{time}} 送达',
     collected_time: '已于 {{time}} 取件',
@@ -771,13 +782,20 @@ const ETA_NOTIFICATION_STAGES = new Set([
 ]);
 
 /**
- * The news a notification leads with: a title of its own, or the app's word for the stage. A parcel collected from its
- * pickup point was picked up (`collected`, `toldScan`).
+ * The step a notification words: the scan's stage, but for a parcel collected from its pickup point (`collected`) and
+ * one on its way back to its sender (`returning`), both told by `toldScan`.
  */
+function toldStep(row: JsonObject): string {
+  const stage = stringField(row, 'stage');
+  if (stage === 'delivered' && row.collected === true) return 'collected';
+  return stage === 'returned' && row.returning === true ? 'returning' : stage;
+}
+
+/** The news a notification leads with: a title of its own (`toldStep`), or the app's word for the stage. */
 function notificationTitle(row: JsonObject, locale: Locale): string {
   const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
-  const news = stage === 'delivered' && row.collected === true ? 'collected' : stage;
+  const news = toldStep(row);
   return notificationText(copy[`title_${news}`] ?? appWord(locale, `stage.${stage}`) ?? copy.update, 80);
 }
 
@@ -804,7 +822,7 @@ function notificationDetail(row: JsonObject, locale: Locale, now: number, use24H
     ? expectedDelivery(row.expected_delivery, row.expected_delivery_from, stage, locale,
       stringField(row, 'timezone') || 'Europe/Zurich', now, row.timezone_chosen === false, use24HourTime)
     : null;
-  if (!expected) return copy[`body_${stage}`] ?? copy.body_update!;
+  if (!expected) return copy[`body_${toldStep(row)}`] ?? copy.body_update!;
   const changed = row.expected_delivery_changed === true ? 'eta_changed' : 'eta';
   // Functions, so that a day written with a dollar sign is kept as it is.
   return copy[`${changed}_${expected.form}`]!
@@ -1103,10 +1121,11 @@ function announcedScan(
  * The scan a batch tells of: its newest (`announcedScan`), or the return before it when the batch's scans after the
  * return only carry the parcel back (`returnUnderWay`), as the sync stores the parcel's stage. A later batch of a
  * return held on the schedule, stored as returned, carries the parcel back further: its newest scan is told as the
- * return's trip back. Whether the batch is news is still judged on its newest scan. A delivery is told as a
- * collection (`collected`) when the parcel's last movement up to it, among its recent scans, made it ready for pickup
- * (`collectedFromPickupPoint`), as its email and its page say; taken back out for delivery, it was brought to the door.
- * A parcel ready for pickup is told with its last day to collect (`collect_by`).
+ * return's trip back. Both say the parcel is on its way back (`returning`), where a return alone says the carrier
+ * sent it back, which holds from its start to its end. Whether the batch is news is still judged on its newest scan. A
+ * delivery is told as a collection (`collected`) when the parcel's last movement up to it, among its recent scans, made
+ * it ready for pickup (`collectedFromPickupPoint`), as its email and its page say; taken back out for delivery, it was
+ * brought to the door. A parcel ready for pickup is told with its last day to collect (`collect_by`).
  */
 function toldScan(
   newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy }: Pick<ParcelTimes, 'known' | 'recent' | 'collectBy'>,
@@ -1114,8 +1133,8 @@ function toldScan(
 ): JsonObject {
   const told = known(batch);
   const returned = returnUnderWay(events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents));
-  if (returned) return returned;
-  if (stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage)) return { ...newest, stage: 'returned' };
+  if (returned) return { ...returned, returning: true };
+  if (stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage)) return { ...newest, stage: 'returned', returning: true };
   const lastDay = newest.stage === 'ready_for_pickup' ? collectBy.get(stringField(newest, 'package_id')) : undefined;
   if (lastDay) return { ...newest, collect_by: lastDay };
   if (stringField(newest, 'stage') !== 'delivered') return newest;

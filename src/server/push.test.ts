@@ -79,7 +79,7 @@ describe('friendly parcel notifications', () => {
     ['out_for_delivery', 'Out for delivery'],
     ['ready_for_pickup', 'Ready for pickup'],
     ['failed_attempt', 'Delivery missed'],
-    ['returned', 'On its way back'],
+    ['returned', 'Returned to sender'],
     ['something_new', 'Parcel update'],
   ])('titles a %s scan with the news, in its own words or the app\'s', (stage, title) => {
     expect(web.payload({ ...delivered, stage }).title).toBe(title);
@@ -190,7 +190,7 @@ describe('friendly parcel notifications', () => {
   it.each([
     ['ready_for_pickup', 'Coffee beans · waiting at the pickup point'],
     ['failed_attempt', 'Coffee beans · the carrier couldn’t deliver it. Tap to see what happens next.'],
-    ['returned', 'Coffee beans · returning to the sender'],
+    ['returned', 'Coffee beans · the carrier sent it back'],
     ['exception', 'Coffee beans · the carrier flagged a problem. Tap to see what to do.'],
   ])('does not repeat an obsolete estimate for %s', (stage, body) => {
     expect(web.payload({ ...delivered, stage }).body).toBe(body);

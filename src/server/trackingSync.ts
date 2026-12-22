@@ -56,7 +56,7 @@ import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -5146,7 +5146,16 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
   for (const policyCarrier of policyCarriers) adopt(rezonedScans(events, stored, policyCarrier, reworded, held));
   // Last, a scan its source reworded takes over the row of its old words once the source no longer lists them.
   adopt(rewordedScans(events, stored, reworded));
-  const shared = sharedScans(events.filter((event) => !relays.has(String(event.provider_event_id))), stored, reworded, relaying);
+  // Then one its carrier told with its place in one answer and without it in another: the row with the place stays.
+  const placeless = new Map<string, string>();
+  for (const policyCarrier of policyCarriers) {
+    const { reused, skipped } = placelessScans(events, stored, policyCarrier, new Map([...reworded, ...placeless]));
+    adopt(reused);
+    for (const [id, saved] of skipped) placeless.set(id, saved);
+  }
+  const shared = sharedScans(events.filter((event) => !relays.has(String(event.provider_event_id))
+    && !placeless.has(String(event.provider_event_id))), stored, reworded, relaying);
+  for (const [id, saved] of placeless) shared.skipped.set(id, saved);
   const matched = new Map([...reworded, ...shared.reused, ...shared.skipped]);
   const retimed = retimeFor === null ? new Map<string, string>() : retimedScans(events, stored, retimeFor, matched);
   // So does its status snapshot restated later in the same words, however much later.

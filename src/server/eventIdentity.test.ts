@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { JsonObject } from './types';
-import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 
 // New events carry the sync's ISO spelling; stored rows come back from
 // PostgREST with an explicit +00:00 offset. Both name the same instant.
@@ -1065,6 +1065,42 @@ describe('a scan its source rewords', () => {
     expect(rewordedScans([out, { ...reworded, observed_without_provider_timestamp: true }], stored).size).toBe(0);
     const day = (row: JsonObject) => ({ ...row, occurred_at: '2026-10-27T00:00:00.000Z', raw_data: { time: '2026-10-27' } });
     expect(rewordedScans([out, day(reworded)], [out, day(missed)]).size).toBe(0);
+  });
+});
+
+describe('a scan its carrier tells with its place in one answer and without it in another', () => {
+  // A delivery told bare minutes after it, then with its place and other seconds (synthetic place and times).
+  const at = (time: string, id: string, extra: JsonObject = {}) => ({
+    provider_event_id: `fedex:${id}`, occurred_at: new Date(time).toISOString(), stage: 'delivered', description: 'Delivered',
+    location: null, provider_code: 'DL', created_at: '2026-12-01T20:40:00Z', raw_data: { time }, ...extra,
+  });
+  const bare = at('2026-12-01T14:20:47-06:00', 'bare');
+  const placed = at('2026-12-01T14:20:25-06:00', 'placed', { location: 'EXAMPLE TOWN, US', description: 'Delivered. Left at the door' });
+  const pairs = (scan: JsonObject, row: JsonObject, source = 'fedex') => {
+    const { reused, skipped } = placelessScans([scan], [row], source);
+    return { reused: [...reused], skipped: [...skipped] };
+  };
+
+  it('takes over the bare row with the place, and adds nothing bare to the row with the place', () => {
+    expect(pairs(placed, bare)).toEqual({ reused: [['fedex:placed', 'fedex:bare']], skipped: [] });
+    expect(pairs(bare, placed)).toEqual({ reused: [], skipped: [['fedex:bare', 'fedex:placed']] });
+    // Correos Express's second feed reads on Madrid's clock a scan its page places in Portugal.
+    expect(pairs(at('2026-12-01T14:20:47+01:00', 'bare'), at('2026-12-01T14:20:00+00:00', 'placed', { location: 'EXAMPLE TOWN' })).skipped).toHaveLength(1);
+  });
+
+  it('leaves another minute, code, stage or source, two places or none, a scan with no code, and a row the answer lists', () => {
+    const none = { reused: [], skipped: [] };
+    expect(pairs(at('2026-12-01T14:21:02-06:00', 'bare'), placed)).toEqual(none);
+    expect(pairs({ ...bare, provider_code: 'OD' }, placed)).toEqual(none);
+    expect(pairs({ ...bare, stage: 'in_transit' }, placed)).toEqual(none);
+    expect(pairs({ ...bare, location: 'OTHER TOWN, US' }, placed)).toEqual(none);
+    expect(pairs(bare, { ...placed, location: '' })).toEqual(none);
+    expect(pairs({ ...bare, provider_code: null }, { ...placed, provider_code: null })).toEqual(none);
+    expect(pairs(bare, placed, 'ups')).toEqual(none);
+    expect(placelessScans([bare, placed], [placed], 'fedex').skipped.size).toBe(0);
+    // Two bare scans of the minute: which one the row tells is unknown.
+    expect(placelessScans([bare, at('2026-12-01T14:20:51-06:00', 'other')], [placed], 'fedex').skipped.size).toBe(0);
+    expect(placelessScans([bare], [placed], 'fedex', new Map([['fedex:other', 'fedex:placed']])).skipped.size).toBe(0);
   });
 });
 

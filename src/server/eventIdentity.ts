@@ -28,6 +28,9 @@
  *   stage, takes over the row stored under the old offset (`rezonedScans`),
  *   as does one a release also gave or dropped the place of, or moved a
  *   whole number of quarter hours, up to three hours (`rereadClock`).
+ *   A scan of one code its carrier tells with its place in one answer and
+ *   without it in another, in the same minute of the wall clock, is one row,
+ *   the one with the place (`placelessScans`).
  *   No scan that takes a row over, by any rule here, moves the row later than
  *   it was first stored: it keeps the row's time (`heldPastFirstStored`,
  *   `withHeldClocks`), but for a scan the carrier re-dated (below).
@@ -1405,6 +1408,40 @@ function rereadClock(scan: JsonObject, row: JsonObject): boolean {
   if (shown.toFormat(WALL_CLOCK) === saved.toFormat(WALL_CLOCK)) return requalified(scan, row);
   const apart = Math.abs(instantOf(scan) - instantOf(row));
   return placeOf(scan) === placeOf(row) && apart > 0 && apart <= RETIMED_WITHIN_MS && apart % QUARTER_HOUR_MS === 0;
+}
+
+/**
+ * A carrier's scans that two of its answers tell with and without the place, where the one names it and the other gives
+ * the bare step: FedEx's delivery, its place and other seconds only in a later answer, Chronopost's to the second and
+ * then to the minute, Correos Express's second feed, on Madrid's clock for a scan its page places in Portugal. The same
+ * source, stage and provider code, the same minute on the wall clock each shows, under one offset or two, in any
+ * wording. A new scan with the place takes over the bare row (`reused`); a new bare scan adds nothing to the row with
+ * the place, which keeps its time and words (`skipped`). Scans and rows another rule matched, rows the answer lists,
+ * observations and universal or app rows are left out, and the match is one to one.
+ */
+export function placelessScans(
+  events: readonly JsonObject[],
+  stored: readonly JsonObject[],
+  source: string,
+  matched: ReadonlyMap<string, string> = new Map(),
+): { reused: Map<string, string>; skipped: Map<string, string> } {
+  const paired = { reused: new Map<string, string>(), skipped: new Map<string, string>() };
+  if (source === '' || source === UNIVERSAL || source === 'app') return paired;
+  const minuteOf = (row: JsonObject) => labelledTime(row)?.toFormat(MINUTE_CLOCK);
+  const own = (row: JsonObject) => sourceOf(identity(row)) === source && !observedOnly(row) && !dayAlone(row) && stageOf(row) !== ''
+    && !['', 'unknown'].includes(providerCode(row).toLowerCase()) && minuteOf(row) !== undefined;
+  const storedIds = new Set(stored.map(identity));
+  const listed = new Set([...events.map(identity), ...matched.values()]);
+  const scans = events.filter((scan) => own(scan) && !storedIds.has(identity(scan)) && !matched.has(identity(scan)));
+  const rows = stored.filter((row) => own(row) && !listed.has(identity(row)));
+  const found = new Map<string, string>();
+  matchLeft(found, new Map([[0, scans]]), new Map([[0, rows]]), (scan, row) => stageOf(scan) === stageOf(row)
+    && providerCode(scan) === providerCode(row) && (placeOf(scan) === '') !== (placeOf(row) === '') && minuteOf(scan) === minuteOf(row));
+  for (const scan of scans) {
+    const id = identity(scan);
+    if (found.has(id)) (placeOf(scan) === '' ? paired.skipped : paired.reused).set(id, found.get(id)!);
+  }
+  return paired;
 }
 
 /**

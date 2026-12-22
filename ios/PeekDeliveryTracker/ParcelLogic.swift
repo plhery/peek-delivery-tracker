@@ -238,10 +238,10 @@ extension Parcel {
         sortedEvents.last { $0.place != nil }?.place?.country
     }
 
-    /// The day and month the parcel was delivered, as a postmark shows it: 28.09.
+    /// The day and month the parcel was delivered, as a postmark shows it: 28.09, whichever calendar the phone is set to.
     var stampDeliveryDate: String? {
         guard isDelivered, let event = currentEvent, let date = event.displayDate else { return nil }
-        let parts = Calendar.current.dateComponents([.day, .month], from: date)
+        let parts = Localizer.dateCalendar.dateComponents([.day, .month], from: date)
         return String(format: "%02d.%02d", parts.day ?? 0, parts.month ?? 0)
     }
 

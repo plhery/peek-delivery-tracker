@@ -9,8 +9,9 @@ enum YearCard {
     static let size = CGSize(width: 1080, height: 1350)
     static let address = "peektracker.com"
 
-    /// The year a card is offered for: this one, in December only.
-    static func year(_ now: Date, calendar: Calendar = .current) -> Int? {
+    /// The year a card is offered for: this one, in December only, as the passport counts years. A phone set to the
+    /// Thai or Japanese calendar is in the year 2569 or 8, which no delivery is.
+    static func year(_ now: Date, calendar: Calendar = Localizer.dateCalendar) -> Int? {
         calendar.component(.month, from: now) == 12 ? calendar.component(.year, from: now) : nil
     }
 

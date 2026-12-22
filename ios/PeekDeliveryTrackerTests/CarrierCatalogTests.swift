@@ -1807,6 +1807,17 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// Made-up Chronopost numbers: two letters, twelve digits and DPD's check character over all fourteen.
+    func testChronopostNumbersCheckTheirLastCharacter() {
+        for number in ["XR9999999999988", "XR9999999999996"] {
+            XCTAssertEqual(CarrierCatalog.checksumPasses("chronopost", number), true, number)
+            XCTAssertEqual(CarrierCatalog.checksumPasses("dpd", number), false, number)
+        }
+        for number in ["XR9999999999987", "XS9999999999988", "XR999999999998", "xr9999999999988", "XR9999999999988\n"] {
+            XCTAssertEqual(CarrierCatalog.checksumPasses("chronopost", number), false, number)
+        }
+    }
+
     /// Public Poczta Polska PX numbers.
     func testPocztaPolskaPxNumbersCheckTheirLastDigit() {
         for number in ["PX0000000013", "PX7678676761", "PX2121532015", "PX2140553297"] {
@@ -3088,6 +3099,45 @@ extension CarrierCatalogTests {
         XCTAssertEqual(listed("\(two)\nhttps://shop.example/r/tracking-ab1.email-examplebrand.com"), ["1ZDEMO202600000001", "RR123456785CH"])
         // A number a link names after its tracking word is still read.
         XCTAssertEqual(listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"), ["RR123456785CH", "1ZDEMO202600000001"])
+    }
+
+    /// A page's name after a tracking word is no number, as on the web (`PAGE_NAME`).
+    func testNoNumberIsReadOutOfAPageNameAfterATrackingWord() {
+        let page = "https://www.example.com/help/track-your-parcel-2"
+        XCTAssertEqual(catalog.numbers(in: "1ZDEMO202600000001 RR123456785CH\n\(page)").map(\.normalized), ["1ZDEMO202600000001", "RR123456785CH"])
+        XCTAssertEqual(catalog.read(page).trackingNumber, "")
+        XCTAssertEqual(catalog.read("tracking faq-12").trackingNumber, "")
+    }
+
+    /// A redirect's own query can name the parcel's number beside the shop page it leads to (`NUMBER_PARAM`).
+    func testARedirectsOwnQueryCanNameTheParcelsNumber() {
+        let shop = "https%3A%2F%2Fshop.example%2Fx"
+        for link in ["https://acme.parcellab.com/vote-mail/up?courier=ups&tno=1ZDEMO202600000001&redirect=\(shop)",
+                     "https://shop.example/r?tracking_number=1ZDEMO202600000001&redirect=\(shop)"] {
+            let read = catalog.parse(link)
+            XCTAssertEqual(read.trackingNumber, "1ZDEMO202600000001", link)
+            XCTAssertEqual(read.source, .link, link)
+        }
+        // A mailing tool's own ids stand there too, under other names, and a short number is no carrier's for sure.
+        for link in ["https://click.example.test/r?tracking_id=1ZDEMO202600000001&redirect=\(shop)",
+                     "https://click.example.test/r?h=1ZDEMO202600000001&redirect=\(shop)",
+                     "https://click.example.test/r?tno=12345678&redirect=\(shop)"] {
+            XCTAssertEqual(catalog.parse(link).trackingNumber, "", link)
+        }
+    }
+
+    /// A label's brackets can say what else its number is called, or whose it is (`BRACKETED`).
+    func testANumberIsReadPastWhatItsLabelAddsInBrackets() {
+        for label in ["Tracking Number (AWB)", "Tracking Number [AWB]", "Tracking No (Waybill No)", "AWB (Tracking number)"] {
+            XCTAssertEqual(catalog.read("Hello Ana,\n\(label): 83999999996\nThank you.").trackingNumber, "83999999996", label)
+        }
+        let named = catalog.read("Hello Ana,\nTracking Number (Blue Dart): 83999999996\nThank you.")
+        XCTAssertEqual(named.trackingNumber, "83999999996")
+        XCTAssertEqual(named.carrier, .blueDart)
+        XCTAssertEqual(catalog.parse("Hello Ana,\nTracking number (order): 1234567899\nThank you.").trackingNumber, "")
+        // trans-o-flex names its parcel's number a "Sendungsreferenz"; a customer's or an order's reference is none.
+        XCTAssertEqual(catalog.parse("Hallo,\nSendungsreferenz: 1234567899\nDanke").trackingNumber, "1234567899")
+        XCTAssertEqual(catalog.parse("Hallo,\nKundenreferenz: 1234567899\nDanke").trackingNumber, "")
     }
 
     /// A number read out of a link's own text stands whole in it and in one case, as the web's reader takes it: a run a

@@ -1735,6 +1735,18 @@ class CarrierCatalogTests {
         }
     }
 
+    /** Made-up Chronopost numbers: two letters, twelve digits and DPD's check character over all fourteen. */
+    @Test
+    fun chronopostNumbersCheckTheirLastCharacter() {
+        for (number in listOf("XR9999999999988", "XR9999999999996")) {
+            assertEquals(number, true, CarrierCatalog.checksumPasses("chronopost", number))
+            assertEquals(number, false, CarrierCatalog.checksumPasses("dpd", number))
+        }
+        for (number in listOf("XR9999999999987", "XS9999999999988", "XR999999999998", "xr9999999999988", "XR9999999999988\n")) {
+            assertEquals(number, false, CarrierCatalog.checksumPasses("chronopost", number))
+        }
+    }
+
     /** Public Poczta Polska PX numbers. */
     @Test
     fun pocztaPolskaPxNumbersCheckTheirLastDigit() {
@@ -2914,6 +2926,49 @@ class CarrierCatalogTests {
             listOf("RR123456785CH" to CarrierId.SwissPost, "1ZDEMO202600000001" to CarrierId.Ups),
             listed("RR123456785CH\nhttps://shop.example/tracking-1ZDEMO202600000001"),
         )
+    }
+
+    /** A page's name after a tracking word is no number, as the front door reads it (`PAGE_NAME`). */
+    @Test
+    fun noNumberIsReadOutOfAPageNameAfterATrackingWord() {
+        assertEquals(listedTwo, listed("1ZDEMO202600000001 RR123456785CH\nhttps://www.example.com/help/track-your-parcel-2"))
+        assertEquals("", catalog.read("https://www.example.com/help/track-your-parcel-2").trackingNumber)
+        assertEquals("", catalog.read("tracking faq-12").trackingNumber)
+    }
+
+    /** A redirect's own query can name the parcel's number beside the shop page it leads to (`NUMBER_PARAM`). */
+    @Test
+    fun aRedirectsOwnQueryCanNameTheParcelsNumber() {
+        val shop = "https%3A%2F%2Fshop.example%2Fx"
+        for (link in listOf(
+            "https://acme.parcellab.com/vote-mail/up?courier=ups&tno=1ZDEMO202600000001&redirect=$shop",
+            "https://shop.example/r?tracking_number=1ZDEMO202600000001&redirect=$shop",
+        )) {
+            val read = catalog.parse(link)
+            assertEquals(link, "1ZDEMO202600000001", read.trackingNumber)
+            assertEquals(link, TrackingInputMatch.Source.Link, read.source)
+        }
+        // A mailing tool's own ids stand there too, under other names, and a short number is no carrier's for sure.
+        for (link in listOf(
+            "https://click.example.test/r?tracking_id=1ZDEMO202600000001&redirect=$shop",
+            "https://click.example.test/r?h=1ZDEMO202600000001&redirect=$shop",
+            "https://click.example.test/r?tno=12345678&redirect=$shop",
+        )) assertEquals(link, "", catalog.parse(link).trackingNumber)
+    }
+
+    /** A label's brackets can say what else its number is called, or whose it is (`BRACKETED`). */
+    @Test
+    fun aNumberIsReadPastWhatItsLabelAddsInBrackets() {
+        for (label in listOf("Tracking Number (AWB)", "Tracking Number [AWB]", "Tracking No (Waybill No)", "AWB (Tracking number)")) {
+            assertEquals(label, "83999999996", catalog.read("Hello Ana,\n$label: 83999999996\nThank you.").trackingNumber)
+        }
+        val named = catalog.read("Hello Ana,\nTracking Number (Blue Dart): 83999999996\nThank you.")
+        assertEquals("83999999996", named.trackingNumber)
+        assertEquals(CarrierId.BlueDart, named.carrier)
+        assertEquals("", catalog.parse("Hello Ana,\nTracking number (order): 1234567899\nThank you.").trackingNumber)
+        // trans-o-flex names its parcel's number a "Sendungsreferenz"; a customer's or an order's reference is none.
+        assertEquals("1234567899", catalog.parse("Hallo,\nSendungsreferenz: 1234567899\nDanke").trackingNumber)
+        assertEquals("", catalog.parse("Hallo,\nKundenreferenz: 1234567899\nDanke").trackingNumber)
     }
 
     /** No number is read after a tax or company number's label: made-up VAT numbers in Amazon's country-and-ten-digits shape. */

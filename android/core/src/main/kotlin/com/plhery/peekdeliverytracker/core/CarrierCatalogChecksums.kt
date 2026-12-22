@@ -51,6 +51,7 @@ fun CarrierCatalog.Companion.checksumPasses(checksum: String, number: String): B
     "cainiao-hd" -> isValidCainiaoHdNumber(number)
     "australia-post" -> isValidAustraliaPostArticleId(number)
     "poczta-polska-px" -> isValidPocztaPolskaPxNumber(number)
+    "chronopost" -> isValidChronopostParcelNumber(number)
     else -> null
 }
 
@@ -377,12 +378,22 @@ fun CarrierCatalog.Companion.isValidCorreosSpainCheckLetter(value: String): Bool
 }
 
 /** DPD parcel labels: fourteen digits and the ISO/IEC 7064 MOD 37,36 check character printed after them. */
-fun CarrierCatalog.Companion.isValidDpdParcelNumber(value: String): Boolean {
-    if (!matches(value, "^[0-9]{14}[0-9A-Z]$")) return false
+fun CarrierCatalog.Companion.isValidDpdParcelNumber(value: String): Boolean =
+    matches(value, "^[0-9]{14}[0-9A-Z]$") && hasMod3736CheckCharacter(value)
+
+/**
+ * Chronopost's own fifteen characters, printed in the same layout: two letters in the place of a DPD number's first two
+ * digits, twelve digits, and the check character over all fourteen.
+ */
+fun CarrierCatalog.Companion.isValidChronopostParcelNumber(value: String): Boolean =
+    matches(value, "^[A-Z]{2}[0-9]{12}[0-9A-Z]$") && hasMod3736CheckCharacter(value)
+
+/** ISO/IEC 7064 MOD 37,36 over the capitals and digits before the last character. */
+private fun hasMod3736CheckCharacter(value: String): Boolean {
     val alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     var remainder = 36
-    for (digit in value.take(14).digits()) {
-        remainder += digit
+    for (character in value.dropLast(1)) {
+        remainder += alphabet.indexOf(character)
         if (remainder > 36) remainder -= 36
         remainder *= 2
         if (remainder > 36) remainder -= 37

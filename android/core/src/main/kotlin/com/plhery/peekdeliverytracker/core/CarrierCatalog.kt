@@ -915,6 +915,10 @@ class CarrierCatalog private constructor(
         if (hops < MOST_CARRIED_HOPS) {
             for (address in carried) linkMatch(trimmedLink(address), setAside, hops + 1)?.let { return it }
         }
+        for (item in components.queryItems.orEmpty()) {
+            val value = item.value?.takeIf { matches(item.name, NUMBER_PARAM, caseInsensitive = true) } ?: continue
+            recognizedNumber(value, link = true, setAside = setAside)?.let { return makeMatch(it, TrackingInputMatch.Source.Link) }
+        }
         for (value in values) if (!isAddress(value)) recognizedNumber(value, link = true, setAside = setAside, aside = true)
         // The redirect's path is still read, and its fragment as printed.
         val address = "${components.scheme ?: "https"}://$host${components.portString?.let { ":$it" } ?: ""}" +
@@ -1181,13 +1185,14 @@ class CarrierCatalog private constructor(
         val none = LabelledNumber("", emptyList())
         var from = 0
         while (true) {
-            val match = namedMatch(raw, labelledNumberPattern, from, listOf("carrier", "number"), caseInsensitive = true) ?: return null
+            val match = namedMatch(raw, labelledNumberPattern, from, listOf("carrier", "bracketed", "number"), caseInsensitive = true) ?: return null
             from = maxOf(match.end, match.start + 1)
             val number = match["number"] ?: return null
             // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
             // search goes on from the label's next character.
             val carrier = match["carrier"]
-            if (carrier != null && !isKnownCarrierName(carrier)) {
+            val bracketed = match["bracketed"]?.takeUnless { matches(it, bracketedLabelPattern, caseInsensitive = true) }
+            if (listOfNotNull(carrier, bracketed).any { !isKnownCarrierName(it) }) {
                 from = match.start + 1
                 continue
             }
@@ -1207,9 +1212,9 @@ class CarrierCatalog private constructor(
             // A sentence can end right after its number.
             val joins = groups.indices.map { count -> foundationReplacing(groups.take(count + 1).joinToString(""), "[.-]+$", "") }
             val claimed = joins.drop(1).asReversed().firstOrNull { detect(it).confidence == CarrierMatch.Confidence.High }
-            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
-            // may still introduce one.
-            if (claimed == null && readsAsHostName(joins[0])) continue
+            // A host name is no number, as a link's click domain puts one after its tracking word, nor is a page's name
+            // at a link's end ("/help/track-your-parcel-2"), and a later label may still introduce one.
+            if (claimed == null && (readsAsHostName(joins[0]) || matches(joins[0], pageNamePattern))) continue
             // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
             // number either: "2026/11/12发货", "2026年11月".
             val after = raw.substring(start)
@@ -1225,7 +1230,8 @@ class CarrierCatalog private constructor(
             if (candidate.length < 4 || isDateToken(candidate) || !validInText(candidate)) return none
             // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking number:".
             val lineStart = raw.lastIndexOf('\n', match.start - 1) + 1
-            return LabelledNumber(candidate, if (carrier != null) namedCarriers(carrier) else carriersNamedLast(raw.substring(lineStart, match.start)))
+            val name = carrier ?: bracketed
+            return LabelledNumber(candidate, if (name != null) namedCarriers(name) else carriersNamedLast(raw.substring(lineStart, match.start)))
         }
     }
 
@@ -1642,6 +1648,13 @@ class CarrierCatalog private constructor(
 
         /** How deep carried addresses are read: a redirect's own, and one that address carries in turn. */
         private const val MOST_CARRIED_HOPS = 2
+
+        /**
+         * Query names that hold a parcel's number whatever else the link carries, as on parcelLab's
+         * `/vote-mail/up?courier=…&tno=<number>&redirect=<shop page>`. A mailing tool's own id stands after
+         * `tracking_id` (the scraper's `NUMBER_PARAM`).
+         */
+        private const val NUMBER_PARAM = "^(?:tno|track(?:ing)?[_-]?(?:no|nr|num|numbers?|codes?))$"
 
         /**
          * The most distinct links one paste reads, in the order written, those with a scheme first (`MOST_PASTED_URLS`).
@@ -2576,14 +2589,25 @@ class CarrierCatalog private constructor(
                 "(?:\\s*(?:$numberWords))?" +
                 "|$russian|$chinese" +
                 // A joined word is read from its start: a later start in the same word reads no more.
+                "|(?<!\\p{L})sendungsreferenz(?!\\p{L})" +
                 "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)" +
                 // A carrier's name can stand between a label and its number, before the word for the number or the
                 // separator: "N° de suivi DPD :", "Sendungsnummer DHL:", read as few words as the label needs.
                 "(?:\\s+(?<carrier>$nameWord(?:\\s+$nameWord){0,2}?)(?:\\s*(?:$numberWords))?)??" +
+                // A label can add in brackets what else its number is called, or whose it is: "Tracking Number (AWB):".
+                "(?:\\s*[(\\[](?<bracketed>$nameWord(?:\\s$nameWord){0,2})[)\\]])?" +
                 "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}" +
                 "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))" +
                 "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
         }
+
+        /** A waybill's names, which a label's brackets can add and the search reads past, as it does a carrier's name the
+         * catalog knows: "(order)" makes it another number's label. */
+        private const val bracketedLabelPattern =
+            "^(?:awb|(?:air\\s?)?way\\s?bill|consignment|docket|tracking)(?:\\s(?:no|number|id|code))?$"
+
+        /** A page's name: words in small letters joined by hyphens, then a short number. No carrier writes its number so. */
+        private const val pageNamePattern = "^[a-z]+(?:-[a-z]+)*-[0-9]{1,3}$"
 
         /** Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is
          * never a tracking number, though a mailing tool's click domain can put one after a tracking word:

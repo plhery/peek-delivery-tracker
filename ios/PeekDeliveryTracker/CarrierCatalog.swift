@@ -1384,6 +1384,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// How deep carried addresses are read: a redirect's own, and one that address carries in turn.
     private static let mostCarriedHops = 2
 
+    /// Query names that hold a parcel's number whatever else the link carries, as on parcelLab's
+    /// `/vote-mail/up?courier=…&tno=<number>&redirect=<shop page>`. A mailing tool's own id stands after `tracking_id`
+    /// (the scraper's `NUMBER_PARAM`).
+    private static let numberParamPattern = "^(?:tno|track(?:ing)?[_-]?(?:no|nr|num|numbers?|codes?))$"
+
     /// The most distinct links one paste reads, in the order written, those with a scheme first (`MOST_PASTED_URLS`). An
     /// email prints a few dozen; the rest of a longer list is still read as text.
     private static let mostPastedLinks = 200
@@ -1475,6 +1480,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         for address in hops < Self.mostCarriedHops ? carried : [] {
             if let match = linkMatch(Self.trimmedLink(address), setAside: &setAside, hops: hops + 1) { return match }
+        }
+        for item in components.queryItems ?? [] where Self.matches(item.name, pattern: Self.numberParamPattern, caseInsensitive: true) {
+            if let value = item.value, let number = recognizedNumber(in: value, link: true, setAside: &setAside) {
+                return makeMatch(number, source: .link)
+            }
         }
         for value in values where !isAddress(value) { _ = recognizedNumber(in: value, link: true, setAside: &setAside, aside: true) }
         // The redirect's path is still read, and its fragment as printed.
@@ -1750,13 +1760,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func labelledNumberInText(_ raw: String) -> LabelledNumber? {
         let none = LabelledNumber(number: "", carriers: [])
         var from = 0
-        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["carrier", "number"], caseInsensitive: true) {
+        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["carrier", "bracketed", "number"], caseInsensitive: true) {
             from = max(NSMaxRange(match.range), match.range.location + 1)
             guard let number = match.groups["number"] else { return nil }
             // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
             // search goes on from the label's next character.
             let carrier = match.groups["carrier"]
-            if let carrier, !isKnownCarrierName(carrier) {
+            let bracketed = match.groups["bracketed"].flatMap {
+                Self.matches($0, pattern: Self.bracketedLabelPattern, caseInsensitive: true) ? nil : $0
+            }
+            if [carrier, bracketed].contains(where: { name in name.map { !isKnownCarrierName($0) } ?? false }) {
                 from = match.range.location + 1
                 continue
             }
@@ -1778,9 +1791,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 groups[...count].joined().replacingOccurrences(of: "[.-]+$", with: "", options: .regularExpression)
             }
             let claimed = joins.dropFirst().reversed().first { detect($0).confidence == .high }
-            // A host name is no number, as a link's click domain puts one after its tracking word, and a later label
-            // may still introduce one.
-            if claimed == nil && Self.readsAsHostName(joins[0]) { continue }
+            // A host name is no number, as a link's click domain puts one after its tracking word, nor is a page's name
+            // at a link's end ("/help/track-your-parcel-2"), and a later label may still introduce one.
+            if claimed == nil && (Self.readsAsHostName(joins[0]) || Self.matches(joins[0], pattern: Self.pageNamePattern)) { continue }
             // A date printed in groups or with slashes, which end the token, or a year a month and day follow is no
             // number either: "2026/11/12发货", "2026年11月".
             let after = units.substring(from: start)
@@ -1799,7 +1812,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let newline = units.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: match.range.location))
             let lineStart = newline.location == NSNotFound ? 0 : newline.location + 1
             let before = units.substring(with: NSRange(location: lineStart, length: match.range.location - lineStart))
-            return LabelledNumber(number: candidate, carriers: carrier.map { namedCarriers($0) } ?? carriersNamedLast(before))
+            return LabelledNumber(number: candidate, carriers: (carrier ?? bracketed).map { namedCarriers($0) } ?? carriersNamedLast(before))
         }
         return nil
     }
@@ -3146,6 +3159,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         case "cainiao-hd": isValidCainiaoHdNumber(number)
         case "australia-post": isValidAustraliaPostArticleId(number)
         case "poczta-polska-px": isValidPocztaPolskaPxNumber(number)
+        case "chronopost": isValidChronopostParcelNumber(number)
         default: nil
         }
     }
@@ -3432,11 +3446,22 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// DPD parcel labels: fourteen digits and the ISO/IEC 7064 MOD 37,36 check character printed after them.
     static func isValidDpdParcelNumber(_ value: String) -> Bool {
-        guard value.count == 15, matches(value, pattern: "^[0-9]{14}[0-9A-Z]$") else { return false }
+        value.count == 15 && matches(value, pattern: "^[0-9]{14}[0-9A-Z]$") && hasMod3736CheckCharacter(value)
+    }
+
+    /// Chronopost's own fifteen characters, printed in the same layout: two letters in the place of a DPD number's first
+    /// two digits, twelve digits, and the check character over all fourteen.
+    static func isValidChronopostParcelNumber(_ value: String) -> Bool {
+        value.count == 15 && matches(value, pattern: "^[A-Z]{2}[0-9]{12}[0-9A-Z]$") && hasMod3736CheckCharacter(value)
+    }
+
+    /// ISO/IEC 7064 MOD 37,36 over the capitals and digits before the last character.
+    private static func hasMod3736CheckCharacter(_ value: String) -> Bool {
         let alphabet = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
         var remainder = 36
-        for digit in value.prefix(14).compactMap(\.wholeNumberValue) {
-            remainder += digit
+        for character in value.dropLast() {
+            guard let place = alphabet.firstIndex(of: character) else { return false }
+            remainder += place
             if remainder > 36 { remainder -= 36 }
             remainder *= 2
             if remainder > 36 { remainder -= 37 }
@@ -3596,14 +3621,24 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             + "(?:\\s*(?:\(numberWords)))?"
             + "|\(russian)|\(chinese)"
             // A joined word is read from its start: a later start in the same word reads no more.
+            + "|(?<!\\p{L})sendungsreferenz(?!\\p{L})"
             + "|(?<!\\p{L})\\p{L}*(?:sendungs|paket|tracking|zending)nummer)"
             // A carrier's name can stand between a label and its number, before the word for the number or the
             // separator: "N° de suivi DPD :", "Sendungsnummer DHL:", read as few words as the label needs.
             + "(?:\\s+(?<carrier>\(nameWordPattern)(?:\\s+\(nameWordPattern)){0,2}?)(?:\\s*(?:\(numberWords)))?)??"
+            // A label can add in brackets what else its number is called, or whose it is: "Tracking Number (AWB):".
+            + "(?:\\s*[(\\[](?<bracketed>\(nameWordPattern)(?:\\s\(nameWordPattern)){0,2})[)\\]])?"
             + "(?:\\s+(?:is|est|es|ist|lautet|è|é|jest)(?:\\s+(?:le|el|il|o))?(?![\\p{L}0-9]))?\\s*(?:[:：#-]\\s*){0,2}"
             + "(?<number>(?=[A-Z0-9.-]{0,39}[0-9])(?:[A-Z0-9][A-Z0-9.-]{3,39}|[A-Z0-9][A-Z0-9.-]{1,2}(?=\\s[A-Z0-9]*[0-9]))"
             + "(?:\\s[A-Z0-9]{2,6}(?![\\p{L}0-9]))*)"
     }()
+
+    /// A waybill's names, which a label's brackets can add and the search reads past, as it does a carrier's name the
+    /// catalog knows: "(order)" makes it another number's label.
+    private static let bracketedLabelPattern = "^(?:awb|(?:air\\s?)?way\\s?bill|consignment|docket|tracking)(?:\\s(?:no|number|id|code))?$"
+
+    /// A page's name: words in small letters joined by hyphens, then a short number. No carrier writes its number so.
+    private static let pageNamePattern = "^[a-z]+(?:-[a-z]+)*-[0-9]{1,3}$"
 
     /// Labels of letters, digits and inner hyphens joined by dots, the last of letters alone: a host name, which is never
     /// a tracking number, though a mailing tool's click domain can put one after a tracking word:

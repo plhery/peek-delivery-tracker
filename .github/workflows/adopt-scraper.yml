@@ -85,7 +85,6 @@ env:
     ios/PeekDeliveryTracker/Resources/Reading.json
     ios/PeekDeliveryTracker/Resources/TrackingMessages.json
     src/generated/carriers.ts
-    src/generated/carrierStatuses.ts
     src/generated/landingCarriers.ts
 
 jobs:

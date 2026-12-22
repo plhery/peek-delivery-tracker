@@ -625,6 +625,31 @@ describe('relayRepeats', () => {
     ]))).toEqual(new Set(['arrived', 'depot-copy', 'delivered-copy']));
   });
 
+  it('leaves the news to the other row of a pair stored together when another rule keeps the scan silent', () => {
+    const rows = handedOver([
+      scan('told', 'swiss-post', 'in_transit', '2026-09-09T14:16:51Z', '2026-09-09T15:30:01Z'),
+      scan('told-copy', 'dhl', 'in_transit', '2026-09-09T14:16:00Z', '2026-09-10T08:00:05Z'),
+      scan('delivered', 'swiss-post', 'delivered', '2026-09-10T10:08:49Z', '2026-09-10T10:24:02Z'),
+      scan('delivered-copy', 'dhl', 'delivered', '2026-09-10T10:08:00Z', '2026-09-10T10:24:02Z'),
+    ]);
+    // An earlier check told the first scan: its copy is no news even so.
+    expect(relayRepeats(rows, new Map([['told', new Set()], ['delivered', new Set(['delivered-copy'])]])))
+      .toEqual(new Set(['told-copy', 'delivered']));
+  });
+
+  it('gives the news to no row of a pair stored together when the scan its silent row repeats was told before', () => {
+    // Swiss Post told the round at an earlier check; the next brings DHL's row of it and a provider's copy.
+    const rows = (told: string) => handedOver([
+      scan('told', 'swiss-post', told, '2026-09-10T08:00:00Z', '2026-09-10T08:10:00Z'),
+      scan('provider', 'unknown', 'out_for_delivery', '2026-09-10T08:00:17Z', '2026-09-10T09:10:00Z'),
+      scan('earlier', 'dhl', 'out_for_delivery', '2026-09-10T08:00:17Z', '2026-09-10T09:10:00Z'),
+    ]);
+    const copies = new Map([['provider', new Set(['told'])]]);
+    expect(relayRepeats(rows('out_for_delivery'), copies)).toEqual(new Set(['earlier']));
+    // A scan in another stage was another step.
+    expect(relayRepeats(rows('in_transit'), copies)).toEqual(new Set(['provider']));
+  });
+
   it('names the routine scan beside a copy that alone tells a problem, however the two came', () => {
     // Chronopost holds the parcel as damaged in the second DPD tells it "on its way".
     const parcel = (tracking_events: object[]) => ({

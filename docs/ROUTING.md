@@ -1525,7 +1525,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   reads the other row as its status, whichever is newer. Of a pair, the row
   stored second announces no push or link alert, nor the copy of a pair stored together, unless
   the copy alone tells a problem: then the other row is the one left out. A scan with several rows
-  under it announces once, by the row stored first. The delivered email quotes the row
+  under it announces once, by the row stored first, or, of rows stored together, by one that is no
+  provider's copy left out as above, unless an earlier check stored the carrier's scan that copy
+  repeats, and so announced it. The delivered email quotes the row
   without `relay_of` ([`relayCopies.ts`](../src/server/relayCopies.ts),
   [`eventPlaces.ts`](../src/server/eventPlaces.ts)).
 - A parcel that records no handoff may hold another carrier's rows too: the carrier it was

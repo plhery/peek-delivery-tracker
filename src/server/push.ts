@@ -24,7 +24,7 @@ import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from 
 import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
 import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
 import { errorType, logOperationalEvent } from './observability';
-import { providerCopies, providerCopyScans } from './providerCopies';
+import { providerCopyScans } from './providerCopies';
 import { checkVapidKeys, pushSettings } from './pushSettings';
 import { copyTellsProblem, lateScans, providerTwins, relayRepeats } from './relayCopies';
 import { repeatedScans } from './scanRepeats';
@@ -1002,8 +1002,9 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     batches.length ? orNone(() => client.recentScans(batchParcels(batches)), NO_SCANS) : NO_SCANS,
   ]);
   const notices = noticesIn(recent);
-  const always = new Set([...relayed.flatMap((row) => [...relayRepeats(row), ...lateScans(row)]),
-    ...copied.flatMap((row) => [...providerCopies(row)]),
+  const copies = new Map(copied.flatMap((row) => [...providerCopyScans(row)]));
+  const always = new Set([...relayed.flatMap((row) => [...relayRepeats(row, copies), ...lateScans(row)]),
+    ...copies.keys(),
     ...notices,
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);
   const copiedFirst = copiedScans(copied);

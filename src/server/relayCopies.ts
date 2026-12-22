@@ -450,18 +450,24 @@ export function languageTwins(events: readonly JsonObject[], paired: ReadonlySet
  * scan: their news was the parcel's already. Of a scan and the copies under it,
  * the row stored first is the news, the scan when a check stored it with a copy.
  * A copy that alone tells a problem is news whenever it came: its scan and the
- * scan's other copies are the repeats. The scans need their `stage` and `created_at`.
+ * scan's other copies are the repeats. Of rows one check stored, one in `hidden`, a universal
+ * provider's copy its timeline leaves out, with the ids of the carrier's scans it repeats
+ * (`providerCopyScans`), is not the news, unless an earlier check stored one of those scans in its
+ * stage: the parcel had the news then. The scans need their `stage` and `created_at`.
  */
-export function relayRepeats(row: JsonObject): Set<string> {
+export function relayRepeats(row: JsonObject, hidden: ReadonlyMap<string, ReadonlySet<string>> = new Map()): Set<string> {
   const events = new Map((Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [])
     .map((event) => [String(event.id), event]));
   const stored = (id: string) => Date.parse(String(events.get(id)!.created_at));
+  const silent = (id: string) => hidden.has(id) && ![...hidden.get(id)!].some((scan) => events.has(scan)
+    && events.get(scan)!.stage === events.get(id)!.stage && stored(scan) < stored(id));
   const under = new Map<string, string[]>();
   for (const [copy, scan] of relayCopies(row)) under.set(scan, [...under.get(scan) ?? [], copy]);
   const repeats = new Set<string>();
   for (const [scan, copies] of under) {
     const problems = copies.filter((copy) => copyTellsProblem(events.get(copy)!, events.get(scan)!));
-    const first = copies.reduce((news, copy) => stored(copy) < stored(news) ? copy : news, scan);
+    const first = copies.reduce((news, copy) => stored(copy) < stored(news)
+      || stored(copy) === stored(news) && silent(news) && !hidden.has(copy) ? copy : news, scan);
     const news = new Set(problems.length ? problems : [first]);
     for (const id of [scan, ...copies]) if (!news.has(id)) repeats.add(id);
   }

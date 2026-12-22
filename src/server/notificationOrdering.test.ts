@@ -450,6 +450,41 @@ it.each(['web', 'native'] as const)('records the carrier\'s row of a scan a prov
   expect(await dispatched('sorted')).toEqual(['sorted']);
 });
 
+it.each([
+  ['web', false], ['native', false], ['web', true], ['native', true],
+] as const)('announces once a delivery the earlier carrier and a provider standing in for the delivery carrier tell in one check, for %s, told by the delivery carrier before: %s', async (channel, told) => {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const clock = clocks('2026-10-08T15:26:00Z');
+  const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clock.apns);
+  const service = channel === 'web' ? new WebPushNotificationService(client, '', '', '', clock.web) : apns;
+  const send = vi.spyOn(service, 'send').mockResolvedValue();
+  if (channel === 'web') vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  else vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
+  const pending = channel === 'web' ? vi.spyOn(client, 'listPendingPushNotifications') : vi.spyOn(client, 'listPendingNativePushNotifications');
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-10-01T08:00:00Z']]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', '2026-10-08T15:20:17Z']]));
+  // La Poste handed the parcel over to Posti, whose lookup is down: the provider's row is a copy of La Poste's in the
+  // timeline, and La Poste's the copy of the pair.
+  const row = (id: string, provider_event_id: string, extra = {}) => ({
+    id, stage: 'delivered', occurred_at: '2026-10-08T15:20:17Z', created_at: '2026-10-08T15:25:00Z', provider_event_id, ...extra,
+  });
+  const fresh = [row('provider', 'unknown:1', { universal_provider: '17TRACK' }), row('earlier', 'la-poste:1')];
+  const scans = [...told ? [row('told', 'posti:1', { occurred_at: '2026-10-08T15:20:00Z', created_at: '2026-10-08T15:22:00Z' })] : [], ...fresh];
+  vi.mocked(client.relayScans).mockResolvedValue([{
+    id: 'pkg', carrier: 'la-poste', carrier_data: { original_carrier: 'la-poste', active_tracking_carrier: 'posti' }, tracking_events: scans,
+  }]);
+  vi.mocked(client.providerCopyScans).mockResolvedValue([{
+    id: 'pkg', carrier_data: { routing: { confirmed_carrier: 'posti' } }, tracking_events: scans,
+  }]);
+  pending.mockResolvedValueOnce(fresh.map(({ id, stage, occurred_at, created_at }) => ({
+    subscription_id: 'sub', device_id: 'device', package_id: 'pkg', event_id: id, stage, occurred_at, event_created_at: created_at,
+  })));
+  await service.dispatch();
+  expect(send.mock.calls.map(([event]) => event.event_id)).toEqual(told ? [] : ['earlier']);
+});
+
 it.each(['web', 'native'] as const)('records an earlier carrier\'s scan told after a later one as handled without announcing it, for %s', async (channel) => {
   const client = new SupabaseServiceClient('https://example.test', 'test');
   const clock = clocks('2026-10-08T15:26:00Z');

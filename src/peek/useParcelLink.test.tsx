@@ -548,6 +548,44 @@ describe('useParcelLink', () => {
     expect(hook.result.current).toMatchObject({ status: 'ready', frozen: true, view: changed });
   });
 
+  it('reads a parcel filed anew with its postcode after 2 s, however quiet the page had become', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    const hook = renderHook(() => useParcelLink(LINK_ID));
+    // Read at 0, 30 s, 90 s and 3 min 30 s: the next read is 4 minutes away.
+    await pass(0);
+    for (const wait of [30_000, 60_000, 120_000]) await pass(wait);
+    expect(mocks.read).toHaveBeenCalledTimes(4);
+    act(() => hook.result.current.adopt(pendingView()));
+    expect(hook.result.current.checking).toBe(true);
+    answers(pendingView());
+    await pass(1_999);
+    expect(mocks.read).toHaveBeenCalledTimes(4);
+    await pass(1);
+    expect(mocks.read).toHaveBeenCalledTimes(5);
+    await pass(3_000);
+    expect(mocks.read).toHaveBeenCalledTimes(6);
+    // Its first check landing is not news.
+    expect(hook.result.current).toMatchObject({ checking: false, view: testView(), news: null });
+  });
+
+  it('keeps an answer the page got itself over a read sent before it, and reads again', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    const hook = renderHook(() => useParcelLink(LINK_ID));
+    await pass(0);
+    let answer: (view: ParcelLinkRead) => void = () => undefined;
+    mocks.read.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    await pass(30_000);
+    const view = testView();
+    const stopped: ParcelLinkView = { ...view, link: { ...view.link, shared: false } };
+    act(() => hook.result.current.adopt(stopped));
+    await act(async () => { answer(view); });
+    expect(hook.result.current.view).toEqual(stopped);
+    expect(recentFor(LINK_ID)!.snapshot).toEqual(stopped);
+    answers(stopped);
+    await pass(60_000);
+    expect(mocks.read).toHaveBeenCalledTimes(3);
+  });
+
   it('stops reading when the page closes, and ignores an answer that arrives afterwards', async () => {
     let answer: (view: ParcelLinkRead) => void = () => undefined;
     mocks.read.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));

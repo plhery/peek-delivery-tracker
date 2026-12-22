@@ -152,6 +152,8 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const [catchingUp, setCatchingUp] = useState(!initial);
   // Whether the read brought a new scan, or why it failed.
   const reader = useRef<(advance: boolean) => Promise<boolean | ParcelLinkError>>(async () => false);
+  // Tells the reads of an answer the page got itself.
+  const follow = useRef<(next: ParcelLinkView) => void>(() => undefined);
   const first = useRef(initial);
   // Nothing is left to follow: no later answer brings the link back.
   const ended = useRef(false);
@@ -266,6 +268,16 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       }
     }
     reader.current = read;
+    // An answer the page got itself is newer than a read on its way. One waiting for a first check, as after adding a
+    // postcode, is read again as a lookup's is; any other leaves the next read when it was.
+    follow.current = (next) => {
+      const interrupted = reading;
+      controller?.abort();
+      shown = next;
+      landed = firstCheckLanded(next);
+      if (!landed) waits = 0;
+      if (!landed || interrupted) schedule(cadence());
+    };
 
     const onVisibility = () => {
       if (document.hidden) return;
@@ -312,6 +324,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const dismissNews = useCallback(() => setTold((previous) => previous.news ? { ...previous, news: null } : previous), []);
   const adopt = useCallback((next: ParcelLinkView) => {
     if (ended.current) return;
+    follow.current(next);
     rememberParcel({ id: linkId, view: next });
     setAnswer({ view: next, gone: false, trouble: null });
   }, [linkId]);

@@ -183,7 +183,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
           <ShopStoppedLine stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
-          {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{stageWords}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>}
+          {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{pickupPlace ? <span className="parcel-card__stage">{stageWords}</span> : stageWords}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>}
           {flagChip}
         </>}
       </button>

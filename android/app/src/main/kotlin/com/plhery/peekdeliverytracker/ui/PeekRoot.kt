@@ -209,19 +209,14 @@ internal fun PeekRoot(
     LaunchedEffect(invitation) {
         invitation?.completedFlow?.drop(1)?.collect { tab = PeekTab.Friends.ordinal }
     }
-    // `handleURL`'s `.add` (A-L14): Add with a link's text opens on the deliveries, which come forward for it once the
-    // session is read. Where the window shows no list, the arrival or an invitation over everything, the iPhone's list
-    // isn't there to hear the link, and it goes.
+    // Add with a link's text (A-L14) opens on the deliveries, which come forward for it. While the window shows no list,
+    // the session being read, nobody signed in or an invitation over everything, the link waits, as the iPhone's
+    // `TrackLinks` keeps it.
     val addScreen by rememberUpdatedState(if (presenting && state != AuthenticationState.Loading) RootScreen.Arrival else state.rootScreen)
     LaunchedEffect(inbox) {
         val inbox = inbox ?: return@LaunchedEffect
         combine(inbox.add, snapshotFlow { addScreen }) { add, screen -> add to screen }.collect { (add, screen) ->
-            if (add == null) return@collect
-            when (screen) {
-                RootScreen.Launch -> Unit
-                RootScreen.Arrival -> inbox.consume(add)
-                RootScreen.Tabs -> tab = PeekTab.Deliveries.ordinal
-            }
+            if (add != null && screen == RootScreen.Tabs) tab = PeekTab.Deliveries.ordinal
         }
     }
     // The invitation's link out in the share sheet, which the friends tab and the window's notices are kept through.

@@ -273,21 +273,22 @@ class AddLinkTest {
         assertEquals(0, window.get().opened)
     }
 
-    /** The arrival has no list to hear the link: it goes, counted, and doesn't open once someone is in. */
+    /** The arrival has no list to open Add over: the link waits for someone to be in, and then opens it once. */
     @Test
-    fun whileNobodyIsSignedInALinkOpensNothingAndGoes() {
+    fun whileNobodyIsSignedInALinkWaitsAndOpensAddOnceSomeoneIs() {
         AddLinkWindow.state.value = AuthenticationState.Loading
         val window = window(addLink())
         session(AuthenticationState.SignedOut)
-        assertNull(window.get().inbox.add.value)
+        assertFalse(exists(ADD_PARCEL))
         assertEquals(1, window.get().opened)
 
         session(AuthenticationState.Demo)
-        assertFalse(exists(ADD_PARCEL))
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertNull(window.get().inbox.add.value)
     }
 
     @Test
-    fun overAnInvitationALinkOpensNothingAndGoes() {
+    fun overAnInvitationALinkWaitsAndOpensAddOnceItIsClosed() {
         val window = window()
         compose.runOnIdle { AddLinkWindow.source.invitation.open("$INVITATION_BASE/i/Qa3vT8nL5wZ1pR7k") }
         settle()
@@ -295,8 +296,12 @@ class AddLinkTest {
 
         window.newIntent(addLink())
         settle()
-        assertNull(window.get().inbox.add.value)
         assertFalse(exists(ADD_PARCEL))
+
+        compose.runOnIdle { AddLinkWindow.source.invitation.dismiss() }
+        settle()
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertNull(window.get().inbox.add.value)
     }
 
     /** The first open stands over the tabs, the deliveries under it: Add opens over it, as the iPhone's sheet does. */
@@ -453,14 +458,17 @@ class AddLinkTest {
         assertEquals(listOf<String?>("add"), counted("track-link-shown"))
     }
 
-    /** The arrival has no list to hear the link: it goes, opening nothing and counting nothing as shown. */
+    /** The link waits for someone to be in, counted shown only as Add then shows its number. */
     @Test
-    fun whileNobodyIsSignedInALinkToANumberOpensNothing() {
+    fun whileNobodyIsSignedInALinkToANumberWaitsUncountedAndOpensAddOnceSomeoneIs() {
         AddLinkWindow.state.value = AuthenticationState.Loading
         val window = window(trackLink())
         session(AuthenticationState.SignedOut)
-        assertNull(window.get().inbox.add.value)
         assertEquals(1, window.get().opened)
         assertEquals(emptyList<String?>(), counted("track-link-shown"))
+
+        session(AuthenticationState.Demo)
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
     }
 }

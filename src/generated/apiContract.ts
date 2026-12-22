@@ -10983,7 +10983,7 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "stallion-express",
-      "recognitionRank": 105
+      "browserRecognitionRank": 105
     },
     "trackingUrlTemplate": "https://stallion.ca/track/?tracking={trackingNumber}",
     "linkRules": [

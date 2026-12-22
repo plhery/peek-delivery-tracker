@@ -5280,6 +5280,33 @@ describe('TrackingSyncService', () => {
     expect(before).toBeLessThan(10);
   });
 
+  it.each(['accounts', 'lookups'])('lets other requests through while it reads the cadence of the %s\' parcels', async (kind) => {
+    const client = fakeClient([]);
+    const listed = Array.from({ length: 30 }, (_, i) => ({ carrier: 'swiss-post', current_stage: 'in_transit', sync_status: 'ok', id: `due-${i}`,
+      tracking_number: `TEST${1000 + i}`, last_synced_at: '2026-09-09T02:00:00Z', ...kind === 'accounts' ? { user_id: `u${i}` } : { user_id: null, one_off: true } }));
+    let turns = 0;
+    let counting: NodeJS.Immediate | undefined;
+    const others = () => { turns += 1; counting = setImmediate(others); };
+    const list = async () => { others(); return listed; };
+    if (kind === 'accounts') client.listActivePackages.mockImplementation(list);
+    else client.listFollowedOneOffPackages.mockImplementation(list);
+    // Each reading of the clock finds the loop has held up the server long enough.
+    let clock = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => clock += 50);
+    let before = 0;
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn(async () => {
+      before ||= turns;
+      return { status: 'in_transit' } as CarrierResult;
+    }) }, null, () => new Date('2026-09-09T10:12:00Z'));
+    try {
+      expect((await service.sync()).checked).toBe(30);
+    } finally {
+      clearImmediate(counting);
+    }
+    // Once for each parcel whose cadence it reads, and again for each whose time since it came due it measures.
+    expect(before).toBeGreaterThanOrEqual(60);
+  });
+
   it('counts a parcel whose wait a release ended as due since the service started, not since its wait began', async () => {
     // Its last check found every source waiting its turn until 14:00; the scraper release the server started
     // with, under other catalog rules, ends the wait its carrier kept while a provider served the parcel.

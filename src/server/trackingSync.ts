@@ -10,6 +10,7 @@ import { carrierAdapter } from './carriers';
 import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, type InstantScan } from '../lib/stages';
 
 import { createHash } from 'node:crypto';
+import { setImmediate as othersTurn } from 'node:timers/promises';
 import { DateTime } from 'luxon';
 import { STAGES } from '../generated/apiContract';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
@@ -1101,6 +1102,30 @@ export async function allRead<T extends readonly unknown[] | []>(reads: T): Prom
   return values as { -readonly [K in keyof T]: Awaited<T[K]> };
 }
 
+/** How long a loop over the run's lists (inTurns) holds up the server at a time. */
+const TURN_MS = 40;
+
+/**
+ * Takes `step` for each item, and lets the server's other work through every TURN_MS. A scheduled run reads the cadence
+ * of thousands of parcels before its first check: in one go, every reader's request would wait for them all.
+ */
+async function inTurns<T>(items: Iterable<T>, step: (item: T) => void): Promise<void> {
+  let since = performance.now();
+  for (const item of items) {
+    step(item);
+    if (performance.now() - since < TURN_MS) continue;
+    await othersTurn();
+    since = performance.now();
+  }
+}
+
+/** The items `keep` holds for, read in turns. */
+async function keptInTurns<T>(items: Iterable<T>, keep: (item: T) => boolean): Promise<T[]> {
+  const kept: T[] = [];
+  await inTurns(items, (item) => { if (keep(item)) kept.push(item); });
+  return kept;
+}
+
 /**
  * The start of the parcel's current window of `minutes`, an hour or a carrier's interval (`refreshLimit`), which opens
  * at a minute of its own: the parcels checked hourly or less often, and those of a carrier that spaces its lookups
@@ -1452,7 +1477,7 @@ interface DueRecord {
  * and the search reads the quicker cadence back to its last check, over hours nobody waited for it. `late` keeps those
  * hours, so the run's order is the same.
  */
-function measureOverdue(
+async function measureOverdue(
   parcels: Iterable<JsonObject>,
   dueAt: (parcel: JsonObject, at: Date) => boolean,
   now: Date,
@@ -1460,14 +1485,14 @@ function measureOverdue(
   late: Map<string, number>,
   headStart = 0,
   lastDue: DueRecord | null = null,
-): number {
+): Promise<number> {
   let longest = 0;
-  for (const parcel of parcels) {
+  await inTurns(parcels, (parcel) => {
     const overdue = overdueMs(parcel, dueAt, now, startedAt);
     late.set(String(parcel.id), overdue + headStart);
     const since = lastDue && !lastDue.ids.has(String(parcel.id)) ? Math.max(0, now.getTime() - lastDue.at) : Infinity;
     longest = Math.max(longest, Math.min(overdue, since));
-  }
+  });
   return longest;
 }
 
@@ -2512,17 +2537,17 @@ export class TrackingSyncService {
         waiting: waitedFor.get(String(parcel.id)),
       });
       const due = (oneOff: boolean, unfollowed = false) => (parcel: JsonObject, at: Date) => schedule(oneOff, unfollowed)(parcel, at) !== false;
-      const owned = active.filter((parcel) => due(false)(parcel, now));
+      const owned = await keptInTurns(active, (parcel) => due(false)(parcel, now));
       // How long each parcel the run may take has been due, by id: the run checks the longest due
       // first, accounts' and lookups' alike, so a parcel a run that stopped for another check left
       // keeps its place, and none waits behind parcels that came due after it.
       const late = new Map<string, number>();
       recordScheduledBacklog('account', owned.length,
-        measureOverdue(owned, due(false), now, this.#startedAt, late, ACCOUNT_HEAD_START_MS, this.#lastDue));
-      recordChecksStopped('account', active.filter((parcel) => checksStopped(parcel, now)).length);
+        await measureOverdue(owned, due(false), now, this.#startedAt, late, ACCOUNT_HEAD_START_MS, this.#lastDue));
+      recordChecksStopped('account', (await keptInTurns(active, (parcel) => checksStopped(parcel, now))).length);
       // An account's parcel whose number nobody has answered for a day is rechecked after every
       // other parcel and lookup, within its account's share, a few a run.
-      const rechecks = new Set(owned.filter((parcel) => unseenRecheckDue(parcel, now) !== undefined));
+      const rechecks = new Set(await keptInTurns(owned, (parcel) => unseenRecheckDue(parcel, now) !== undefined));
       // A carrier that refused a lookup as rate limited rests, then gives a run one of its parcels (carrierLimits.ts):
       // the parcels left stay due and take no lookup's place in the run. The one goes to the carrier's parcel the run
       // would check first (urgentFirst), accounts' and lookups' alike, in the run's order: the longest due first, an
@@ -2976,17 +3001,17 @@ export class TrackingSyncService {
   ): Promise<{ parcels: JsonObject[]; spare: JsonObject[]; left: number; backlog?: { due: number; overdueMs: number } }> {
     const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
-    const unfollowed = new Set(unfiled.filter((parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
-    const followedNow = followed.filter((parcel) => followedDue(parcel, now));
+    const unfollowed = new Set(await keptInTurns(unfiled, (parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
+    const followedNow = await keptInTurns(followed, (parcel) => followedDue(parcel, now));
     // Apart, since the unfollowed ones have a slower cadence of their own. A list that could not be
     // read leaves its kind unknown, not empty; the unfollowed ones are those the followed list
     // leaves out, so they need both.
     const followedRead = !failed.has('list_one_off_packages');
-    const overdue = measureOverdue(followedNow, followedDue, now, this.#startedAt, late, 0, this.#lastDue);
+    const overdue = await measureOverdue(followedNow, followedDue, now, this.#startedAt, late, 0, this.#lastDue);
     recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
-    recordChecksStopped('lookup', followedRead ? followed.filter((parcel) => checksStopped(parcel, now)).length : null);
+    recordChecksStopped('lookup', followedRead ? (await keptInTurns(followed, (parcel) => checksStopped(parcel, now))).length : null);
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
-      measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late, 0, this.#lastDue));
+      await measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late, 0, this.#lastDue));
     // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.
     const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);

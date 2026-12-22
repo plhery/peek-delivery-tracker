@@ -16,7 +16,7 @@ import { tagLocale } from '../../lib/locale';
 import {
   carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, SELECTABLE_CARRIERS,
 } from '../../lib/carriers';
-import { expectedDeliveryDay, isActiveParcel, parcelAttention } from '../../lib/parcelPriority';
+import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
 import { currentEvent, currentStage, sortEventsDesc, withRelays } from '../../lib/stages';
@@ -53,11 +53,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MOST_EVENTS = 40;
 /**
  * Which parcels a list holds: those on their way (the default), those that need the user, those expected today or in
- * the next seven days, those delivered, archived or not, those archived, or all.
+ * the next seven days, what is out for delivery today among them, those delivered, archived or not, those archived, or all.
  */
 export const PARCEL_STATUSES = ['active', 'attention', 'today', 'week', 'delivered', 'archived', 'all'] as const satisfies readonly ApiTokenParcelStatus[];
 export type ParcelStatus = typeof PARCEL_STATUSES[number];
-/** A list's order: soonest expected day, latest delivery, latest scan or latest added first. */
+/** A list's order: soonest expected day, one that has passed after the others, latest delivery, latest scan or latest added first. */
 export const PARCEL_SORTS = ['expected', 'delivered', 'updated', 'added'] as const satisfies readonly ApiTokenParcelSort[];
 export type ParcelSort = typeof PARCEL_SORTS[number];
 export const MOST_LISTED = 50;
@@ -197,14 +197,17 @@ function daysAhead(now: number, timeZone: string): { today: string; last: string
 
 /**
  * Whether a parcel has a status. Unlike the app's Delivered list, `delivered` holds archived parcels too; `today` and
- * `week` read the expected day against `days`, the user's own.
+ * `week` read the expected day against `days`, the user's own, and hold what is out for delivery today.
  */
 function hasStatus(parcel: ParcelWithEvents, status: ParcelStatus, now: number, days: { today: string; last: string }): boolean {
   if (status === 'delivered') return currentStage(parcel.events, parcel.returnHeld) === 'delivered';
   if (status === 'attention') return isActiveParcel(parcel) && tokenAttention(parcel, now) !== null;
   if (status !== 'today' && status !== 'week') return parcelMatchesStatus(parcel, status, now);
+  if (!isActiveParcel(parcel)) return false;
+  // On today's delivery round it comes today, whichever day its carrier expected.
+  if (parcelOnDeliveryRound(parcel, now)) return true;
   const day = expectedDeliveryDay(parcel.expectedDelivery);
-  return isActiveParcel(parcel) && day !== null && day >= days.today && day <= (status === 'today' ? days.today : days.last);
+  return day !== null && day >= days.today && day <= (status === 'today' ? days.today : days.last);
 }
 
 /** When a parcel was delivered, for the `delivered` order; null for one not delivered. */
@@ -214,8 +217,7 @@ function deliveredTime(parcel: ParcelWithEvents): string | null {
 }
 
 const BY_UPDATE = parcelComparator('updated');
-const ORDERS: Record<ParcelSort, (first: ParcelWithEvents, second: ParcelWithEvents) => number> = {
-  expected: parcelComparator('eta'),
+const ORDERS: Record<Exclude<ParcelSort, 'expected'>, (first: ParcelWithEvents, second: ParcelWithEvents) => number> = {
   // The latest delivery first; parcels not delivered follow, latest scan first.
   delivered: (first, second) => {
     const [one, other] = [deliveredTime(first), deliveredTime(second)];
@@ -261,7 +263,7 @@ export async function listParcels(
     .filter((parcel) => !words || parcelMatchesSearch(parcel, words)
       || [parcel.senderName, parcel.fromShop?.name].some((name) => (name ?? '').toLocaleLowerCase().includes(words))
       || noteMatches(notes.get(parcel.id), words))
-    .sort(ORDERS[sort]);
+    .sort(sort === 'expected' ? parcelComparator('eta', now) : ORDERS[sort]);
   return {
     total: parcels.length,
     status,

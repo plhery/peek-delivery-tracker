@@ -67,6 +67,13 @@ describe('parcel priority', () => {
     expect(prioritizeActiveParcels([customs, failed], NOW).attention).toHaveLength(2);
   });
 
+  it('takes the next one due rather than one whose day has passed, and lists that one after it', () => {
+    const late = { ...parcel('late'), expectedDelivery: '2026-08-02' };
+    const tomorrow = { ...parcel('tomorrow'), expectedDelivery: '2026-08-06' };
+    expect(nextPriorityParcel([late, tomorrow], NOW)?.id).toBe('tomorrow');
+    expect(prioritizeActiveParcels([late, tomorrow], NOW).onTheWay.map((item) => item.id)).toEqual(['tomorrow', 'late']);
+  });
+
   it('prefers a parcel whose route can be drawn when two are due the same day', () => {
     const zurich = { latitude: 47.37, longitude: 8.55, precision: 'city' as const, country: 'CH', name: 'Zürich' };
     const newer = { ...parcel('newer', 'in_transit', '2026-08-05T09:00:00Z'), expectedDelivery: '2026-08-06' };

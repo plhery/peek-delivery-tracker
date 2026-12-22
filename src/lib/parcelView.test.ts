@@ -71,6 +71,15 @@ describe('parcel view', () => {
     expect(parcelMatchesStatus(archived, 'delivered', NOW)).toBe(false);
   });
 
+  it('keeps what is out for delivery today under "Arriving today", whichever day its carrier expected', () => {
+    const out = { ...parcel('out', 'out_for_delivery'), deliveryRoundEndsAt: new Date(2026, 7, 5, 23, 59).toISOString() };
+    expect(parcelMatchesStatus(out, 'today', NOW)).toBe(true);
+    expect(parcelMatchesStatus({ ...out, expectedDelivery: '2026-08-07' }, 'today', NOW)).toBe(true);
+    expect(parcelMatchesStatus({ ...out, archivedAt: '2026-08-05T09:00:00Z' }, 'today', NOW)).toBe(false);
+    // The round is over: it did not come.
+    expect(parcelMatchesStatus({ ...out, deliveryRoundEndsAt: new Date(2026, 7, 4, 23, 59).toISOString() }, 'today', NOW)).toBe(false);
+  });
+
   it('combines search, status, carrier, and stable sort choices', () => {
     const swiss = parcel('long-name', 'in_transit', 'swiss-post');
     swiss.expectedDelivery = '2026-08-08';
@@ -108,6 +117,14 @@ describe('parcel view', () => {
 
     expect(viewParcels([undated, alpha, zulu, soon], { query: '', status: 'all', sort: 'eta', now: NOW })
       .map((item) => item.id)).toEqual(['soon', 'zulu', 'alpha', 'date']);
+  });
+
+  it('sorts a day that has passed as none, though its carrier still names it', () => {
+    const due = (id: string, day?: string) => ({ ...parcel(id, 'in_transit'), expectedDelivery: day });
+    const list = [due('passed', '2026-08-04'), due('none'), due('tomorrow', '2026-08-06'), due('today', '2026-08-05')];
+    const order = viewParcels(list, { query: '', status: 'all', sort: 'eta', now: NOW }).map((item) => item.id);
+    expect(order.slice(0, 2)).toEqual(['today', 'tomorrow']);
+    expect(order.slice(2).sort()).toEqual(['none', 'passed']);
   });
 
   it('takes a parcel without a scan as moved when it was added', () => {

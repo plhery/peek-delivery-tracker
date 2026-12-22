@@ -489,7 +489,7 @@ export default function App({
   );
   const nextParcel = useMemo(() => hasCustomView ? null : nextPriorityParcel(listed, viewNow), [listed, viewNow, hasCustomView]);
   const prioritized = useMemo(
-    () => prioritizeActiveParcels(activeParcels.filter((parcel) => parcel.id !== nextParcel?.id), viewNow, parcelComparator(sort)),
+    () => prioritizeActiveParcels(activeParcels.filter((parcel) => parcel.id !== nextParcel?.id), viewNow, parcelComparator(sort, viewNow)),
     [activeParcels, nextParcel, sort, viewNow],
   );
   const deliveredParcels = useMemo(

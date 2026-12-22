@@ -75,12 +75,23 @@ export function parcelAttention(
   return null;
 }
 
+/**
+ * The expected day a parcel sorts by, soonest first. No day comes last, and so does one that had passed at `now`: a
+ * carrier may still name it, and the reader is no longer shown it.
+ */
+function sortDay(parcel: ParcelWithEvents, now?: number): string {
+  const day = expectedDeliveryDay(parcel.expectedDelivery);
+  return day && (now === undefined || day >= dateKey(new Date(now))) ? day : '9999-99-99';
+}
+
+/** Without `now`, a passed day counts as any other. */
 export function compareParcelPriority(
   first: ParcelWithEvents,
   second: ParcelWithEvents,
+  now?: number,
 ): number {
-  const firstDay = expectedDeliveryDay(first.expectedDelivery) ?? '9999-99-99';
-  const secondDay = expectedDeliveryDay(second.expectedDelivery) ?? '9999-99-99';
+  const firstDay = sortDay(first, now);
+  const secondDay = sortDay(second, now);
   if (firstDay !== secondDay) return firstDay.localeCompare(secondDay);
   const firstUpdate = currentEvent(first.events, first.returnHeld)?.occurredAt ?? first.createdAt;
   const secondUpdate = currentEvent(second.events, second.returnHeld)?.occurredAt ?? second.createdAt;
@@ -101,22 +112,26 @@ export function parcelOnDeliveryRound(parcel: ParcelWithEvents, now = Date.now()
   return !Number.isNaN(sent.getTime()) && dateKey(sent) === dateKey(new Date(now));
 }
 
+/** Whether a parcel comes today: its carrier expects it then, or it is on today's delivery round. */
+export function parcelArrivesToday(parcel: ParcelWithEvents, now = Date.now()): boolean {
+  return expectedDeliveryDay(parcel.expectedDelivery) === dateKey(new Date(now)) || parcelOnDeliveryRound(parcel, now);
+}
+
 export function prioritizeActiveParcels(
   parcels: ParcelWithEvents[],
   now: number = Date.now(),
   compare: (first: ParcelWithEvents, second: ParcelWithEvents) => number = (
-    compareParcelPriority
+    (first, second) => compareParcelPriority(first, second, now)
   ),
 ): PrioritizedParcels {
   const attention: PrioritizedParcels['attention'] = [];
   const arrivingToday: ParcelWithEvents[] = [];
   const onTheWay: ParcelWithEvents[] = [];
-  const today = dateKey(new Date(now));
 
   for (const parcel of parcels) {
     const reason = parcelAttention(parcel, now);
     if (reason) attention.push({ parcel, reason });
-    else if (expectedDeliveryDay(parcel.expectedDelivery) === today || parcelOnDeliveryRound(parcel, now)) arrivingToday.push(parcel);
+    else if (parcelArrivesToday(parcel, now)) arrivingToday.push(parcel);
     else onTheWay.push(parcel);
   }
 
@@ -145,9 +160,8 @@ export function nextPriorityParcel(parcels: ParcelWithEvents[], now = Date.now()
     return currentStage(parcel.events, parcel.returnHeld) === 'out_for_delivery'
       || expectedDeliveryDay(parcel.expectedDelivery) === today ? 1 : 2;
   };
-  const day = (parcel: ParcelWithEvents) => expectedDeliveryDay(parcel.expectedDelivery) ?? '9999-99-99';
   // Next up draws the parcel's route: of two due the same day, the one with places to draw goes first.
   const unplaced = (parcel: ParcelWithEvents) => parcel.events.some((event) => event.place) ? 0 : 1;
-  return candidates.sort((a, b) => urgency(a) - urgency(b) || day(a).localeCompare(day(b))
-    || unplaced(a) - unplaced(b) || compareParcelPriority(a, b))[0] ?? null;
+  return candidates.sort((a, b) => urgency(a) - urgency(b) || sortDay(a, now).localeCompare(sortDay(b, now))
+    || unplaced(a) - unplaced(b) || compareParcelPriority(a, b, now))[0] ?? null;
 }

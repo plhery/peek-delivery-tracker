@@ -669,8 +669,15 @@ describe('the MCP endpoint', () => {
     const latest = await listed({ status: 'delivered', limit: 1 });
     expect(latest).toMatchObject({ total: 2, status: 'delivered', sort: 'delivered', ids: [12] });
     expect(latest.parcels[0]).toMatchObject({ deliveredAt: parcels[1]!.tracking_events[1]!.occurred_at, archived: true });
+    // A day that has passed comes after those to come.
+    expect(await listed({})).toMatchObject({ total: 4, sort: 'expected', ids: [15, 13, 14, 16] });
     expect(await listed({ status: 'week' })).toMatchObject({ total: 2, sort: 'expected', ids: [15, 13] });
     expect(await listed({ status: 'today' })).toMatchObject({ ids: [15] });
+    // Out for delivery today without a day of its own, it comes today all the same.
+    vi.mocked(service.listAccountPackages).mockResolvedValue([...parcels, stored(17, 'out_for_delivery', { latest: ago(0) })]);
+    expect((await listed({ status: 'today' })).ids).toEqual([15, 17]);
+    expect((await listed({ status: 'week' })).ids).toEqual([15, 13, 17]);
+    vi.mocked(service.listAccountPackages).mockResolvedValue(parcels);
     expect(await listed({ search: 'furniture' })).toMatchObject({ status: 'all', sort: 'updated', ids: [13] });
     expect(await listed({ search: 'LAMP' })).toMatchObject({ ids: [12] });
     expect(await listed({ search: 'lamp', status: 'active' })).toMatchObject({ total: 0, ids: [] });

@@ -2,8 +2,8 @@ import { carrierInfo } from './carriers';
 import { noteSearchText } from './parcelNote';
 import {
   compareParcelPriority,
-  expectedDeliveryDay,
   isActiveParcel,
+  parcelArrivesToday,
   parcelAttention,
 } from './parcelPriority';
 import { currentEvent, currentStage, isFinal } from './stages';
@@ -19,7 +19,7 @@ export type ParcelStatusFilter =
 
 /**
  * The list's orders. `eta`, Delivery date, is the list's own (`DEFAULT_PARCEL_SORT`): the soonest expected day first,
- * parcels with no day last, and of those due the same day the one that moved last first.
+ * parcels with no day, or one that has passed, last, and of those due the same day the one that moved last first.
  */
 export const PARCEL_SORTS = ['updated', 'newest', 'eta', 'carrier'] as const;
 
@@ -33,11 +33,6 @@ export interface ParcelViewOptions {
   carrier?: CarrierId;
   sort: ParcelSort;
   now?: number;
-}
-
-function dateKey(date: Date): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 function searchText(parcel: ParcelWithEvents): string {
@@ -72,8 +67,7 @@ export function parcelMatchesStatus(
     case 'active': return isActiveParcel(parcel);
     case 'attention': return isActiveParcel(parcel) && parcelAttention(parcel, now) !== null;
     case 'today':
-      return isActiveParcel(parcel)
-        && expectedDeliveryDay(parcel.expectedDelivery) === dateKey(new Date(now));
+      return isActiveParcel(parcel) && parcelArrivesToday(parcel, now);
     case 'delivered': return !parcel.archivedAt && currentStage(parcel.events, parcel.returnHeld) === 'delivered';
     case 'archived': return Boolean(parcel.archivedAt);
   }
@@ -106,8 +100,10 @@ export function sortPastParcels(
   });
 }
 
+/** With `now`, an expected day that had passed by then sorts as none (`compareParcelPriority`). */
 export function parcelComparator(
   sort: ParcelSort,
+  now?: number,
 ): (first: ParcelWithEvents, second: ParcelWithEvents) => number {
   return (first, second) => {
     let compared = 0;
@@ -119,7 +115,7 @@ export function parcelComparator(
         compared = second.createdAt.localeCompare(first.createdAt);
         break;
       case 'eta':
-        compared = compareParcelPriority(first, second);
+        compared = compareParcelPriority(first, second, now);
         break;
       case 'carrier':
         compared = carrierInfo(first.carrier).name.localeCompare(
@@ -142,5 +138,5 @@ export function viewParcels(
     .filter((parcel) => parcelMatchesSearch(parcel, options.query))
     .filter((parcel) => parcelMatchesStatus(parcel, options.status, now))
     .filter((parcel) => !options.carrier || parcel.carrier === options.carrier)
-    .sort(parcelComparator(options.sort));
+    .sort(parcelComparator(options.sort, now));
 }

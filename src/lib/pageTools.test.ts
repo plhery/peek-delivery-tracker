@@ -305,6 +305,7 @@ describe('the page\'s assistant functions', () => {
       expect(ids(await answer)).toEqual([TODAY, SOON, PICKUP]);
       expect(reading?.aborted).toBe(true);
       vi.useRealTimers();
+      vi.setSystemTime(NOW);
       registration.abort();
 
       const failing = source({ readAt: () => null, reread: vi.fn(async () => { throw new Error('offline'); }) });

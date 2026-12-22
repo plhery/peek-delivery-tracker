@@ -413,6 +413,12 @@ private fun ChangeCarrierForm(
                                 KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
                                 singleLine = false,
                             )
+                            if (requirement.isOptional) {
+                                Text(
+                                    localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
+                                    style = type.caption.sfLines(),
+                                )
+                            }
                         }
                         CarrierRequirement.Field.DpdPostcode -> {
                             FormRowFrame(Modifier) {

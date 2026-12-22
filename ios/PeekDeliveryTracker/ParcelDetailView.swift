@@ -2035,8 +2035,8 @@ struct ChangeCarrierView: View {
         requirements.first(where: { $0.field == .phoneDigits })
     }
 
-    /// Under the fields: the provider asking for the postcode or what an optional one gives, and why phone digits are
-    /// asked and where they go.
+    /// Under the fields: where the tracking link is, the provider asking for the postcode or what an optional one gives,
+    /// and why phone digits are asked and where they go.
     private var requirementsHelp: String? {
         let carrier = ["carrier": catalog.info(for: selectedCarrier, language: localizer.language).displayName]
         let postcodeHelp: String? = if let request = providerRequest, request.inCarrierField {
@@ -2047,6 +2047,7 @@ struct ChangeCarrierView: View {
             nil
         }
         return [
+            trackingURLRequirement != nil ? localizer.text("add.requirement.trackingUrlHelp") : nil,
             postcodeHelp,
             phoneDigitsRequirement != nil ? localizer.text("add.requirement.phoneDigitsHelp", carrier) : nil,
         ].compactMap { $0 }.joined(separator: "\n").nonEmpty
@@ -2061,11 +2062,7 @@ struct ChangeCarrierView: View {
         for requirement in requirements {
             switch requirement.field {
             case .trackingURL:
-                let value = requirement.normalizedValue(trackingURL)
-                guard requirement.accepts(value),
-                      let url = URL(string: value),
-                      url.scheme == "https",
-                      url.host != nil else { return false }
+                guard requirement.isSatisfied(byLink: trackingURL) else { return false }
             case .dpdPostcode:
                 guard requirement.isSatisfied(by: deliveryPostcode) else { return false }
             case .phoneDigits:
@@ -2103,11 +2100,19 @@ struct ChangeCarrierView: View {
     private func requirementField(_ requirement: CarrierRequirement) -> some View {
         switch requirement.field {
         case .trackingURL:
-            TextField(placeholder: localizer.text("add.requirement.trackingUrl"), text: $trackingURL, axis: .vertical)
-            .drawnField()
-            .keyboardType(.URL)
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
+            // On the row's middle: a field of several lines gives no baseline to line up with.
+            HStack(spacing: 6) {
+                TextField(placeholder: localizer.text("add.requirement.trackingUrl"), text: $trackingURL, axis: .vertical)
+                    .drawnField()
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                if requirement.isOptional {
+                    Text(localizer.text("add.optional"))
+                        .font(.caption)
+                        .foregroundStyle(Brand.secondaryText)
+                }
+            }
         case .dpdPostcode:
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 if let country = offeredPostcodeCountry, let carrierRequirement = carrierPostcodeRequirement {

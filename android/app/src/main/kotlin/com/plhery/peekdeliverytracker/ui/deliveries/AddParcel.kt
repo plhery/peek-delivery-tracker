@@ -1832,7 +1832,7 @@ private fun NumberRow(addition: ParcelAddition, number: NumberInText, chosen: Bo
 }
 
 /**
- * `requiredDetails`: the complete link where the carrier needs one and the text had none, and the delivery postcode
+ * `requiredDetails`: the complete link where the carrier asks for one and the text had none, and the delivery postcode
  * with its country beside it where it reads several, or, optional, that of the carrier the check suggests while nobody
  * knows the number; an optional postcode offered from those given before, and, for a guest, the one filled in to
  * forget; the last 4 digits of a phone where the carrier shows the parcel with them, or, optional, where the one
@@ -1846,7 +1846,10 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         val urlRequirement = addition.trackingUrlRequirement
         if (urlRequirement != null && addition.asksTrackingUrl) {
-            RequirementField(localized("add.requirement.trackingUrl"), localized("add.requirement.trackingUrlHelp")) {
+            RequirementField(
+                localized("add.requirement.trackingUrl"), localized("add.requirement.trackingUrlHelp"),
+                optional = urlRequirement.isOptional,
+            ) {
                 AddTextField(
                     value = form.trackingUrl,
                     onValueChange = { form.trackingUrl = urlRequirement.normalizedValue(it) },

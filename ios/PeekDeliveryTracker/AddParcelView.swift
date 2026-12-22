@@ -1004,7 +1004,8 @@ struct AddParcelView: View {
                parsed.trackingURL == nil {
                 requirementField(
                     title: localizer.text("add.requirement.trackingUrl"),
-                    help: localizer.text("add.requirement.trackingUrlHelp")
+                    help: localizer.text("add.requirement.trackingUrlHelp"),
+                    optional: requirement.isOptional
                 ) {
                     TextField(placeholder: requirement.placeholder ?? "https://…", text: $trackingURL)
                         .drawnField()
@@ -1615,13 +1616,9 @@ struct AddParcelView: View {
         for requirement in requirements {
             switch requirement.field {
             case .trackingURL:
-                let value = requirement.normalizedValue(parsed.trackingURL ?? trackingURL)
-                guard requirement.accepts(value),
-                      let url = URL(string: value),
-                      url.scheme == "https",
-                      url.host != nil else { return false }
+                // An optional link or postcode, a suggested carrier's too, holds the parcel back only while what is typed isn't one.
+                guard requirement.isSatisfied(byLink: parsed.trackingURL ?? trackingURL) else { return false }
             case .dpdPostcode:
-                // An optional postcode, a suggested carrier's too, holds the parcel back only while what is typed isn't one.
                 guard requirement.isSatisfied(by: deliveryPostcode) else { return false }
             case .phoneDigits:
                 guard requirement.isSatisfied(by: phoneDigits) else { return false }
@@ -2077,6 +2074,16 @@ struct SuggestedCarrier: Equatable {
         case .trackingURL:
             return Added(carrier: otherwise)
         }
+    }
+}
+
+extension CarrierRequirement {
+    /// `isSatisfied(by:)` for the tracking link's field: a link that is typed must be a secure web address.
+    func isSatisfied(byLink rawValue: String) -> Bool {
+        let value = normalizedValue(rawValue)
+        if isOptional, value.isEmpty { return true }
+        guard accepts(value), let url = URL(string: value) else { return false }
+        return url.scheme == "https" && url.host != nil
     }
 }
 

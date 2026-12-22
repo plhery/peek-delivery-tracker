@@ -1116,6 +1116,32 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// Add and Change carrier are held off without a link only for the carriers of the shared list that need one.
+    func testOnlyACarrierThatNeedsALinkHoldsTheParcelBackWithoutOne() throws {
+        // Synthetic numbers of the shapes the carriers ask a link for; a carrier with a shape of its own needs one more.
+        let numbers = ["TESTPARCEL123", "9999012345678", "4820391756"]
+        var optional: [CarrierID: Bool] = [:]
+        for carrier in catalog.selectableCarriers
+        where (catalog.info(for: carrier).tracking.requirements ?? []).contains(where: { $0.field == .trackingURL }) {
+            let link = try XCTUnwrap(
+                numbers.lazy.compactMap { number in
+                    self.catalog.requirements(for: carrier, trackingNumber: number).first { $0.field == .trackingURL }
+                }.first,
+                carrier.rawValue
+            )
+            optional[carrier] = link.isOptional
+            XCTAssertEqual(link.isSatisfied(byLink: ""), link.isOptional, carrier.rawValue)
+            XCTAssertEqual(link.isSatisfied(byLink: " "), link.isOptional, carrier.rawValue)
+            // A link that is typed must still be a secure web address.
+            XCTAssertFalse(link.isSatisfied(byLink: "http://example.com/shared/1"), carrier.rawValue)
+            XCTAssertFalse(link.isSatisfied(byLink: "example"), carrier.rawValue)
+            XCTAssertFalse(link.isSatisfied(byLink: "https://"), carrier.rawValue)
+            XCTAssertTrue(link.isSatisfied(byLink: " https://example.com/shared/1 "), carrier.rawValue)
+        }
+        XCTAssertEqual(optional[.planzer], false)
+        XCTAssertEqual(optional[CarrierID(rawValue: "post-haste")], true)
+    }
+
     func testCountrySpecificPostcodeRequirementsNormalizeAndValidate() throws {
         let glsGermany = try XCTUnwrap(
             catalog.requirements(for: .glsDe, trackingNumber: "123456789018")

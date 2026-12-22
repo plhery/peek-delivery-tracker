@@ -92,6 +92,14 @@ data class CarrierRequirement(
         return accepts(rawValue)
     }
 
+    /** `isSatisfied` for the tracking link's field: a link that is typed must be a secure web address. */
+    fun isSatisfiedByLink(rawValue: String): Boolean {
+        val value = normalizedValue(rawValue)
+        if (isOptional && value.isEmpty()) return true
+        val url = Url.parse(value)
+        return accepts(value) && url?.scheme == "https" && url.host != null
+    }
+
     /**
      * The postcode this field suggests for `carrier`, from the postcodes given before in the order they come:
      * the first given to that carrier that fits, otherwise the first given to any carrier that fits, since

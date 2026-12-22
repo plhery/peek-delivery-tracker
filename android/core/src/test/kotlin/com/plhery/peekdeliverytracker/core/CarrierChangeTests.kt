@@ -301,6 +301,25 @@ class CarrierChangeTests {
     }
 
     @Test
+    fun onlyACarrierThatNeedsALinkHoldsTheChangeWithoutOne() {
+        val linked = CarrierLinkFixtures.linked(catalog)
+        assertEquals(false, linked[CarrierId.Planzer]?.optional)
+        assertEquals(true, linked[CarrierId.PostHaste]?.optional)
+        for ((carrier, link) in linked) {
+            val (number, optional) = link
+            val change = start(parcel(CarrierId.Unknown, number = number), carrier)
+            assertEquals(carrier.rawValue, optional, change.canSave)
+            assertNull(carrier.rawValue, change.sentTrackingUrl)
+            // A link that is typed must still be a secure web address.
+            assertFalse(carrier.rawValue, change.copy(trackingUrl = "http://example.com/shared/1").canSave)
+            assertFalse(carrier.rawValue, change.copy(trackingUrl = "example").canSave)
+            assertTrue(carrier.rawValue, change.copy(trackingUrl = "https://example.com/shared/1").canSave)
+            // Both kinds say where the link is, as the web does.
+            assertEquals(carrier.rawValue, localizer.text("add.requirement.trackingUrlHelp"), change.requirementsHelp(localizer))
+        }
+    }
+
+    @Test
     fun aProvidersPostcodeIsAskedWhileTheParcelStaysWithItsCarrier() {
         val asked = CarrierData(
             routing = CarrierDataRouting(providerInputNeeded = ProviderInputNeeded("Example Provider", ProviderInputNeededField.DpdPostcode)),

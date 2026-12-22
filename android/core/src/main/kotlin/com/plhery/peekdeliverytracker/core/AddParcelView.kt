@@ -662,7 +662,7 @@ data class ParcelAddition(
     val phoneDigitsRequirement: CarrierRequirement?
         get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.PhoneDigits }
 
-    /** The link's field shows: the carrier needs one, and the text had none. */
+    /** The link's field shows: the carrier asks for one, and the text had none. */
     val asksTrackingUrl: Boolean get() = trackingUrlRequirement != null && parsed.trackingUrl == null
 
     val needsRequiredDetails: Boolean get() = asksTrackingUrl || postcodeRequirement != null || phoneDigitsRequirement != null
@@ -688,12 +688,8 @@ data class ParcelAddition(
             if (lookup != null && verifiedCarrier?.trackingNumber != lookup) return false
             for (requirement in requirements) {
                 when (requirement.field) {
-                    CarrierRequirement.Field.TrackingUrl -> {
-                        val value = requirement.normalizedValue(parsed.trackingUrl ?: trackingUrl)
-                        val url = Url.parse(value)
-                        if (!requirement.accepts(value) || url == null || url.scheme != "https" || url.host == null) return false
-                    }
-                    // An optional postcode, a suggested carrier's too, holds Add only while what is typed isn't one.
+                    // An optional link or postcode, a suggested carrier's too, holds Add only while what is typed isn't one.
+                    CarrierRequirement.Field.TrackingUrl -> if (!requirement.isSatisfiedByLink(parsed.trackingUrl ?: trackingUrl)) return false
                     CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(deliveryPostcode)) return false
                     CarrierRequirement.Field.PhoneDigits -> if (!requirement.isSatisfied(phoneDigits)) return false
                 }
@@ -718,7 +714,7 @@ data class ParcelAddition(
             }
         }
 
-    /** The link `save()` sends: the text's own, else the one typed, where the carrier needs one. */
+    /** The link `save()` sends: the text's own, else the one typed, where the carrier asks for one. */
     val sentTrackingUrl: String? get() = if (trackingUrlRequirement != null) parsed.trackingUrl ?: trackingUrl else null
 
     /** The postcode `save()` sends, as the field takes it; a suggested carrier's only once its field takes it. */

@@ -434,13 +434,15 @@ data class CarrierChange(
         get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.PhoneDigits }
 
     /**
-     * Under the fields (`requirementsHelp`): that the provider needs the postcode while it asks for it, else what an
-     * optional postcode gives, and why phone digits are asked and where they go, one under the other; none without either.
+     * Under the fields (`requirementsHelp`): where the tracking link is, that the provider needs the postcode while it
+     * asks for it, else what an optional postcode gives, and why phone digits are asked and where they go, one under the
+     * other; none without any.
      */
     fun requirementsHelp(localizer: Localizer): String? {
         val carrier = mapOf("carrier" to catalog.info(selectedCarrier, localizer.language).displayName)
         val postcode = postcodeRequirement
         return listOfNotNull(
+            if (trackingUrlRequirement != null) localizer.text("add.requirement.trackingUrlHelp") else null,
             when {
                 postcode == null -> null
                 providerAsks -> localizer.providerRequest(inputProvider.orEmpty(), refusedPostcode)
@@ -515,11 +517,7 @@ data class CarrierChange(
             if (!changed) return false
             for (requirement in requirements) {
                 when (requirement.field) {
-                    CarrierRequirement.Field.TrackingUrl -> {
-                        val value = requirement.normalizedValue(trackingUrl)
-                        val url = Url.parse(value)
-                        if (!requirement.accepts(value) || url == null || url.scheme != "https" || url.host == null) return false
-                    }
+                    CarrierRequirement.Field.TrackingUrl -> if (!requirement.isSatisfiedByLink(trackingUrl)) return false
                     CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(deliveryPostcode)) return false
                     CarrierRequirement.Field.PhoneDigits -> if (!requirement.isSatisfied(phoneDigits)) return false
                 }

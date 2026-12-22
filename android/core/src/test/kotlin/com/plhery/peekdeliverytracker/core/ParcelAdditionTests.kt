@@ -496,6 +496,24 @@ class ParcelAdditionTests {
     }
 
     @Test
+    fun onlyACarrierThatNeedsALinkHoldsAddWithoutOne() {
+        val linked = CarrierLinkFixtures.linked(catalog)
+        assertEquals(false, linked[CarrierId.Planzer]?.optional)
+        assertEquals(true, linked[CarrierId.PostHaste]?.optional)
+        for ((carrier, link) in linked) {
+            val (number, optional) = link
+            val form = addition(number).copy(carrierOverride = carrier)
+            assertTrue(carrier.rawValue, form.asksTrackingUrl)
+            assertEquals(carrier.rawValue, optional, form.canSave)
+            assertEquals(carrier.rawValue, optional, form.copy(trackingUrl = " ").canSave)
+            // A link that is typed must still be a secure web address.
+            assertFalse(carrier.rawValue, form.copy(trackingUrl = "http://example.com/shared/1").canSave)
+            assertFalse(carrier.rawValue, form.copy(trackingUrl = "example").canSave)
+            assertTrue(carrier.rawValue, form.copy(trackingUrl = "https://example.com/shared/1").canSave)
+        }
+    }
+
+    @Test
     fun aPostcodeIsAskedForWithItsCountryAndItsLimits() {
         val number = "12345478901"
         val gls = addition(number).copy(carrierOverride = CarrierId.GlsCh)

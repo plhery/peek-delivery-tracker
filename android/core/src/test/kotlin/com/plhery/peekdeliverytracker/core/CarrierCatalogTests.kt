@@ -1300,7 +1300,7 @@ class CarrierCatalogTests {
         assertEquals("add.requirement.glsPostcodeOptionalHelp", catalog.optionalPostcodeHelpKey(CarrierId("gls-at")))
         assertEquals("add.requirement.glsPostcodeOptionalHelp", catalog.optionalPostcodeHelpKey(CarrierId("gls-pl")))
         assertEquals("add.requirement.glsPostcodeOptionalHelp", catalog.optionalPostcodeHelpKey(CarrierId("asendia")))
-        for (carrier in listOf("arrow-xl", "paack", "xdp", "dx", "relaytech", "gebrueder-weiss", "a-tu-hora-express")) {
+        for (carrier in listOf("arrow-xl", "paack", "xdp", "dx", "relaytech", "trunkrs", "gebrueder-weiss", "a-tu-hora-express")) {
             assertEquals(carrier, "add.requirement.postcodeOnlyOptionalHelp", catalog.optionalPostcodeHelpKey(CarrierId(carrier)))
         }
         assertEquals("add.requirement.postnlPostcodeOptionalHelp", catalog.optionalPostcodeHelpKey(CarrierId("spring-gds")))

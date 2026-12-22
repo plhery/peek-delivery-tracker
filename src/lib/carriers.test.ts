@@ -1631,7 +1631,7 @@ describe('expanded carrier catalog', () => {
     expect(requirementHelpKey('dpd', optional)).toBe('add.requirement.dpdPostcodeOptionalHelp');
     // GLS's own tracker and Asendia's show no scans without it.
     for (const carrier of ['gls-at', 'gls-pl', 'asendia'] as const) expect(requirementHelpKey(carrier, optional), carrier).toBe('add.requirement.glsPostcodeOptionalHelp');
-    for (const carrier of ['arrow-xl', 'paack', 'xdp', 'dx', 'relaytech', 'gebrueder-weiss', 'a-tu-hora-express'] as const) {
+    for (const carrier of ['arrow-xl', 'paack', 'xdp', 'dx', 'relaytech', 'trunkrs', 'gebrueder-weiss', 'a-tu-hora-express'] as const) {
       expect(requirementHelpKey(carrier, optional), carrier).toBe('add.requirement.postcodeOnlyOptionalHelp');
     }
     expect(requirementHelpKey('spring-gds', optional)).toBe('add.requirement.postnlPostcodeOptionalHelp');

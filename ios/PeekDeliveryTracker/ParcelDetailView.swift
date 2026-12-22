@@ -199,7 +199,7 @@ struct ParcelDetailView: View {
                     .menuIndicator(.hidden)
                     #endif
                     // On an iPad the question is a popover: off the menu, not off the page, where it covered the list.
-                    .parcelDeleteConfirmation(isPresented: $showingDeleteConfirmation) { delete(parcel) }
+                    .parcelDeleteConfirmation(isPresented: $showingDeleteConfirmation, popover: .deleteParcel) { delete(parcel) }
                 }
             }
         }
@@ -1701,9 +1701,11 @@ extension View {
             .background(surface, in: RoundedRectangle(cornerRadius: 18))
     }
 
-    /// Asks before a parcel is deleted for good; an order's (`order`) asks in the same words about an order.
-    func parcelDeleteConfirmation(isPresented: Binding<Bool>, order: Bool = false, delete: @escaping () -> Void) -> some View {
-        modifier(ParcelDeleteConfirmation(isPresented: isPresented, order: order, delete: delete))
+    /// Asks before a parcel is deleted for good; an order's (`order`) asks in the same words about an order. `popover` is
+    /// what a crash report calls it.
+    func parcelDeleteConfirmation(isPresented: Binding<Bool>, order: Bool = false, popover: CrashReports.Popover = .deleteCard,
+                                  delete: @escaping () -> Void) -> some View {
+        modifier(ParcelDeleteConfirmation(isPresented: isPresented, order: order, popover: popover, delete: delete))
     }
 }
 
@@ -1729,12 +1731,13 @@ private struct ParcelRenameAlert: ViewModifier {
 private struct ParcelDeleteConfirmation: ViewModifier {
     @Binding var isPresented: Bool
     let order: Bool
+    let popover: CrashReports.Popover
     let delete: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
+        content.onChange(of: isPresented) { _, asks in if asks { CrashReports.opens(popover) } }.confirmationDialog(
             localizer.text(order ? "order.deleteQuestion" : "detail.deleteQuestion"), isPresented: $isPresented,
             titleVisibility: .visible
         ) {

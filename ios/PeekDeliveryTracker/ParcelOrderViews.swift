@@ -426,7 +426,7 @@ struct OrderPage: View {
                     .menuIndicator(.hidden)
                     #endif
                     // On an iPad the question is a popover: off the menu, as a parcel's page asks it.
-                    .parcelDeleteConfirmation(isPresented: $deleting, order: true) { delete(order) }
+                    .parcelDeleteConfirmation(isPresented: $deleting, order: true, popover: .deleteOrder) { delete(order) }
                 }
             }
         }

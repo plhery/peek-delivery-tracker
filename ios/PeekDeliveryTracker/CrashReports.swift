@@ -1,9 +1,12 @@
 import Foundation
 import Sentry
+#if os(iOS)
+import UIKit
+#endif
 
-/// Reports the app's crashes to Sentry, and nothing else: on the launch after a crash, its trace, the device model
-/// and the OS and app versions. The app never hands Sentry a parcel or an account, and `scrubbed` drops what the SDK
-/// gathers beyond those fields. See docs/OBSERVABILITY.md.
+/// Reports the app's crashes to Sentry, and nothing else: on the launch after a crash, its trace, the device model,
+/// the OS and app versions, and which of five popovers opened last (`Popover`). The app never hands Sentry a parcel or
+/// an account, and `scrubbed` drops what the SDK gathers beyond those fields. See docs/OBSERVABILITY.md.
 enum CrashReports {
     static let dsnInfoKey = "SDTCrashReportsDSN"
     /// Debug builds report only with `-PeekCrashReports YES`, so a crash while developing opens no issue.
@@ -65,6 +68,22 @@ enum CrashReports {
         }
     }
 
+    /// The popovers a report names: UIKit crashes in its own code on one that has nothing to point at, and the trace
+    /// doesn't say which it was. The name says nothing of the parcel, the stamp or the friend it is about.
+    enum Popover: String, CaseIterable {
+        /// The question before a parcel or an order is deleted, off its page's menu or off its card.
+        case deleteParcel = "delete-parcel", deleteOrder = "delete-order", deleteCard = "delete-card"
+        case passportBubble = "passport-bubble", friendBubble = "friend-bubble"
+    }
+
+    static let popoverTag = "popover"
+
+    /// Called as `popover` is asked for: a crash from then on names it, until another of them opens.
+    static func opens(_ popover: Popover) {
+        guard SentrySDK.isEnabled else { return }
+        SentrySDK.configureScope { $0.setTag(value: popover.rawValue, key: popoverTag) }
+    }
+
     static func dsn(infoValue: String?, debugBuild: Bool, optedIn: Bool, underTests: Bool, serverAllows: Bool = true) -> String? {
         guard !underTests, !debugBuild || optedIn, serverAllows else { return nil }
         let dsn = (infoValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -73,14 +92,14 @@ enum CrashReports {
     }
 
     /// A crash keeps its exceptions, threads and loaded images (with short paths and no registers), the device's
-    /// model, family and architecture, the OS's name, version and build, and the app's version and build. Any
-    /// other event is dropped.
+    /// model, family and architecture, the OS's name, version and build, the app's version and build, and the name of
+    /// the last `Popover`. Any other event is dropped.
     static func scrubbed(_ event: Event) -> Event? {
         guard event.exceptions?.contains(where: { $0.mechanism?.handled?.boolValue == false }) == true else {
             return nil
         }
         event.user = placeless()
-        event.tags = nil
+        event.tags = keptTags(event.tags)
         event.extra = nil
         event.breadcrumbs = nil
         event.request = nil
@@ -139,6 +158,11 @@ enum CrashReports {
         return kept.isEmpty ? nil : kept
     }
 
+    static func keptTags(_ tags: [String: String]?) -> [String: String]? {
+        guard let name = tags?[popoverTag], Popover(rawValue: name) != nil else { return nil }
+        return [popoverTag: name]
+    }
+
     /// Swift's own messages for a crash. A crash with another message (a `fatalError` written in the app, an
     /// exception's reason) keeps only its type: such a message could quote a parcel.
     static let swiftRuntimeMessages: Set<String> = [
@@ -162,8 +186,12 @@ enum CrashReports {
         "Double value cannot be converted to Int because the result would be less than Int.min",
     ]
 
-    /// The SDK's mach and signal codes, a Swift runtime message, and the SDK's diagnosis of a bad memory access
-    /// after " >\n".
+    /// UIKit's words on a popover with nothing to point at, without the popover and its address between the two.
+    static let popoverMessage = (start: "UIPopoverPresentationController",
+                                 end: "should have a non-nil sourceView or barButtonItem set before the presentation occurs.")
+
+    /// The SDK's mach and signal codes, a Swift runtime message, UIKit's words on a popover, and the SDK's diagnosis of
+    /// a bad memory access after " >\n".
     static func keptExceptionValue(_ value: String?) -> String? {
         guard let value else { return nil }
         let parts = value.components(separatedBy: " >\n")
@@ -179,6 +207,9 @@ enum CrashReports {
     private static func keptExceptionHead(_ head: String) -> String? {
         if head.range(of: #"^(Exception \d+, Code \d+, Subcode \d+|Signal \d+, Code \d+)$"#, options: .regularExpression) != nil {
             return head
+        }
+        if head.hasPrefix("\(popoverMessage.start) ("), head.hasSuffix(") \(popoverMessage.end)") {
+            return "\(popoverMessage.start) \(popoverMessage.end)"
         }
         guard let marker = head.range(of: "Fatal error: ") else { return nil }
         let message = head[marker.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines)
@@ -198,18 +229,35 @@ enum CrashReports {
     }
 
     #if DEBUG
-    /// `-PeekCrashTest stackOverflow` or `-PeekCrashTest unwrapNil` (with `-PeekCrashReports YES`) crashes the app two
-    /// seconds after launch, to check that the next launch reports it.
+    /// `-PeekCrashTest stackOverflow`, `unwrapNil` or, on iOS, `popover` (with `-PeekCrashReports YES`) crashes the app
+    /// two seconds after launch, to check that the next launch reports it.
     private static func scheduleTestCrashIfAsked() {
         guard let test = UserDefaults.standard.string(forKey: "PeekCrashTest") else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             switch test {
             case "stackOverflow": print(deeper(0))
             case "unwrapNil": print(UserDefaults.standard.string(forKey: "PeekCrashTestMissingValue")!)
+            #if os(iOS)
+            case "popover":
+                opens(.passportBubble)
+                let popover = UIViewController()
+                popover.modalPresentationStyle = .popover
+                popover.popoverPresentationController?.delegate = StaysPopover.shared
+                let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                scenes.compactMap(\.keyWindow).first?.rootViewController?.present(popover, animated: true)
+            #endif
             default: break
             }
         }
     }
+
+    #if os(iOS)
+    /// Keeps the test's popover one on an iPhone, which would show it as a sheet.
+    private final class StaysPopover: NSObject, UIPopoverPresentationControllerDelegate {
+        static let shared = StaysPopover()
+        func adaptivePresentationStyle(for controller: UIPresentationController, traitCollection: UITraitCollection) -> UIModalPresentationStyle { .none }
+    }
+    #endif
 
     @inline(never)
     private static func deeper(_ depth: Int) -> Int {

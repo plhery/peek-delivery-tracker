@@ -792,7 +792,7 @@ private struct FriendStampCollection: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: dynamicTypeSize.isAccessibilitySize ? 2 : dynamicTypeSize >= .xxLarge ? 3 : 4), spacing: 16) {
                 ForEach(visibleStamps(stats.stamps)) { value in
                     let earned = stats.stamps.contains(value)
-                    Button { stamp = value } label: {
+                    Button { CrashReports.opens(.friendBubble); stamp = value } label: {
                         VStack(spacing: 10) {
                             // The passport's own seal for the stamp, in its tone; no postmark, as a friend's days are not shared.
                             if let seal = PassportData.shared.stamp(value.rawValue) { PassportSeal(stamp: seal, earned: earned, postmark: false) }

@@ -1382,13 +1382,16 @@ and reports nothing.
   on and no registers; the device's model, family and architecture, and its maker on
   Android; the system's name, version and build; the app's version and build. An exception's
   message stays only when it is the runtime's own: on iOS the SDK's mach or signal code, one
-  of Swift's runtime messages (`Fatal error: Index out of range`) or the SDK's diagnosis of a
-  bad memory access (`Stack overflow`); on Android one of ART's, Java's or Kotlin's (`Index 3
-  out of bounds for length 2`), or the component of a component that failed to start
-  (`Unable to start activity ComponentInfo{…}`). A message written in the app, or an
-  exception's reason, could quote a parcel. `sendDefaultPii` is off and the report's user is
-  emptied, so it carries no installation id and Sentry keeps no IP address. Sentry would still
-  place the report by the connection's address; the report's empty place (`user.geo`) stops it.
+  of Swift's runtime messages (`Fatal error: Index out of range`), the SDK's diagnosis of a
+  bad memory access (`Stack overflow`) or UIKit's sentence on a popover that lost its place,
+  without the popover's address; on Android one of ART's, Java's or Kotlin's (`Index 3 out
+  of bounds for length 2`), or the component of a component that failed to start (`Unable to
+  start activity ComponentInfo{…}`). A message written in the app, or any other exception's
+  reason, could quote a parcel. The only tag kept is `popover`, on iPhone, iPad and Mac:
+  which of the popovers `CrashReports.Popover` lists opened last, not whether it is still
+  open. `sendDefaultPii` is off and the report's user is emptied, so it carries no
+  installation id and Sentry keeps no IP address. Sentry would still place the report by the
+  connection's address; the report's empty place (`user.geo`) stops it.
 - **Symbols**: `scripts/upload-app-symbols.sh` sends an archive's dSYMs, or an Android
   release's R8 mapping (`android/app/build/outputs/mapping/playRelease`, with the
   `mapping-id` the release names), to Sentry, so frames name the app's functions. It reads
@@ -1402,8 +1405,8 @@ and reports nothing.
   shared, for app functionality and analytics ([docs/google-play](google-play/README.md)).
 
 To check on iOS: a Debug build launched with `-PeekCrashReports YES -PeekCrashTest
-stackOverflow` (or `unwrapNil`) crashes two seconds after launch. Launched again with
-`-PeekCrashReports YES`, it sends the report, and the issue appears with
+stackOverflow` (or `unwrapNil`, or `popover`) crashes two seconds after launch. Launched
+again with `-PeekCrashReports YES`, it sends the report, and the issue appears with
 `sdk.name:sentry.cocoa` and `environment:development`. On Android: a debug build made with
 `-Ppeek.crashReports=true` and opened with `adb shell am start -n
 com.plhery.peekdeliverytracker/.MainActivity --es PeekCrashTest stackOverflow` (or

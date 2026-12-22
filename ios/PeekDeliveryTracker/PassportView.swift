@@ -781,6 +781,7 @@ struct PassportView: View {
         if case .milestone = id, expandedCard != id { DeliveryAnalytics.shared.action("stamp-open") }
         // As the web's popover: it opens in 420 ms, a little past its size and back, and closes in 160 ms.
         let opening = expandedCard != id
+        if opening { CrashReports.opens(.passportBubble) }
         withAnimation(reduceMotion ? nil : opening ? PassportMotion.popover.animation(420) : .easeIn(duration: 0.16)) {
             expandedCard = opening ? id : nil
         }

@@ -2,7 +2,7 @@ import Sentry
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// What a crash report keeps: the trace, the device model, the OS and app versions. Nothing a reader typed or a
+/// What a crash report keeps: the trace, the device model, the OS and app versions, the last popover's name. Nothing a reader typed or a
 /// carrier answered.
 final class CrashReportsTests: XCTestCase {
     private let dsn = "https://public@o1.ingest.us.sentry.io/2"
@@ -49,6 +49,35 @@ final class CrashReportsTests: XCTestCase {
         )
         XCTAssertEqual(CrashReports.keptExceptionValue("Signal 6, Code 0 >\nPossible zombie in call: -[Parcel name]"), "Signal 6, Code 0")
         XCTAssertNil(CrashReports.keptExceptionValue(nil))
+    }
+
+    func testKeepsUIKitsWordsOnAPopoverWithoutItsAddressAndNothingElseOfAnException() {
+        let kept = "UIPopoverPresentationController should have a non-nil sourceView or barButtonItem set before the presentation occurs."
+        func said(_ popover: String) -> String {
+            "UIPopoverPresentationController (\(popover)) should have a non-nil sourceView or barButtonItem set before the presentation occurs."
+        }
+        XCTAssertEqual(CrashReports.keptExceptionValue(said("<UIPopoverPresentationController: 0x10b8432d0>")), kept)
+        XCTAssertEqual(CrashReports.keptExceptionValue(said("<UIPopoverPresentationController: 0x10b8432d0; title = Anna's shoes>")), kept)
+        // The words alone, or with others around them, are not UIKit's.
+        XCTAssertNil(CrashReports.keptExceptionValue(kept))
+        XCTAssertNil(CrashReports.keptExceptionValue("\(said("<X: 0x1>")) 1Z999AA10123456784"))
+        XCTAssertNil(CrashReports.keptExceptionValue("Anna's shoes: \(said("<X: 0x1>"))"))
+        XCTAssertNil(CrashReports.keptExceptionValue("UIPopoverPresentationController (<X: 0x1>) is already presenting 1Z999AA10123456784"))
+        XCTAssertNil(CrashReports.keptExceptionValue("Application tried to present a nil modal view controller on target <X: 0x1>."))
+    }
+
+    func testKeepsTheNameOfOneOfFivePopoversAndNoOtherTag() throws {
+        XCTAssertEqual(Set(CrashReports.Popover.allCases.map(\.rawValue)),
+                       ["delete-parcel", "delete-order", "delete-card", "passport-bubble", "friend-bubble"])
+        for popover in CrashReports.Popover.allCases {
+            let event = crash(value: "Signal 6, Code 0")
+            event.tags = ["popover": popover.rawValue, "tracking_number": "1Z999AA10123456784"]
+            XCTAssertEqual(try XCTUnwrap(CrashReports.scrubbed(event)).tags, ["popover": popover.rawValue])
+        }
+        XCTAssertNil(CrashReports.keptTags(["popover": "Anna's shoes"]))
+        XCTAssertNil(CrashReports.keptTags(["popover": "passport-bubble 1Z999AA10123456784"]))
+        XCTAssertNil(CrashReports.keptTags(["Popover": "passport-bubble"]))
+        XCTAssertNil(CrashReports.keptTags(nil))
     }
 
     func testKeepsTheDeviceModelAndTheVersionsOnly() {

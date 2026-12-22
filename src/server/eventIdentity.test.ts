@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { JsonObject } from './types';
-import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 
 // New events carry the sync's ISO spelling; stored rows come back from
 // PostgREST with an explicit +00:00 offset. Both name the same instant.
@@ -699,6 +699,66 @@ describe('rows an earlier take-over left under an old identity', () => {
   });
 });
 
+describe('a scan dated by its day alone, whose place in the day moves', () => {
+  // BRT's page dates a delivery round by its day; the scans of that day move its instant from check to check.
+  const at = (id: string, time: string, occurred: string, extra: JsonObject = {}): JsonObject => ({
+    provider_event_id: `brt:${id}`, occurred_at: occurred, stage: 'out_for_delivery', description: 'IN CONSEGNA', location: 'EXAMPLE DEPOT',
+    raw_data: time.length === 10 ? { local_time: time } : { time }, ...extra,
+  });
+  const scan = at('day', '2026-12-15', '2026-12-15T07:47:54.000Z');
+  const row = at('stored', '2026-12-15', '2026-12-14T23:00:00+00:00', { created_at: '2026-12-15T06:00:00Z' });
+  // The DPD group's answer gives the same round to the second.
+  const clocked = at('clocked', '2026-12-15T08:47:53+01:00', '2026-12-15T07:47:53+00:00', { created_at: '2026-12-15T08:00:00Z' });
+
+  it('takes over the row of its day, wording and place, whatever the instant', () => {
+    const held = new Map<string, string>();
+    expect(pairs(sameDayScans([scan], [row], held))).toEqual([['brt:day', 'brt:stored']]);
+    expect(held.size).toBe(0);
+    // Of twins already stored, the first.
+    expect(pairs(sameDayScans([scan], [at('later', '2026-12-15', '2026-12-15T09:00:00+00:00', { created_at: '2026-12-15T10:00:00Z' }), row])))
+      .toEqual([['brt:day', 'brt:stored']]);
+  });
+
+  it('leaves the clock of a row that has one, but not a midnight that stood for the day', () => {
+    const held = new Map<string, string>();
+    expect(pairs(sameDayScans([scan], [clocked], held))).toEqual([['brt:day', 'brt:clocked']]);
+    expect([...held]).toEqual([['brt:day', 'brt:clocked']]);
+    expect(pairs(heldPastFirstStored([scan], [clocked], new Map([['brt:day', 'brt:clocked']])))).toEqual([['brt:day', 'brt:clocked']]);
+    const midnight = at('midnight', '2026-12-15T00:00:00+01:00', '2026-12-14T23:00:00+00:00');
+    held.clear();
+    expect(pairs(sameDayScans([scan], [midnight], held))).toEqual([['brt:day', 'brt:midnight']]);
+    expect(held.size).toBe(0);
+    expect(heldPastFirstStored([scan], [midnight], new Map([['brt:day', 'brt:midnight']])).size).toBe(0);
+  });
+
+  it('needs the same source, day, stage, wording, place and code', () => {
+    for (const other of [
+      { ...row, provider_event_id: 'gls-it:stored' },
+      { ...row, provider_event_id: 'app:stored' },
+      at('stored', '2026-12-14', '2026-12-13T23:00:00+00:00'),
+      // An evening in UTC may be the next day on the carrier's clock.
+      at('stored', '2026-12-15T23:30:00Z', '2026-12-15T23:30:00+00:00'),
+      { ...row, stage: 'in_transit' },
+      { ...row, description: 'CONSEGNA RINVIATA' },
+      { ...row, location: 'OTHER DEPOT' },
+      { ...row, raw_data: { local_time: '2026-12-15', observed_without_provider_timestamp: true } },
+    ]) expect(sameDayScans([scan], [other]).size).toBe(0);
+    expect(sameDayScans([{ ...scan, provider_code: 'A' }], [{ ...row, provider_code: 'B' }]).size).toBe(0);
+    // A scan with its own clock is matched by it.
+    expect(sameDayScans([at('timed', '2026-12-15T10:00:00+01:00', '2026-12-15T09:00:00.000Z')], [row]).size).toBe(0);
+  });
+
+  it('leaves a scan stored under its own identity and a row the batch carries, so two rounds of a day stay two', () => {
+    expect(sameDayScans([scan], [scan, row]).size).toBe(0);
+    expect(sameDayScans([scan, clocked], [clocked]).size).toBe(0);
+    const second = at('second', '2026-12-15T14:10:00+01:00', '2026-12-15T13:10:00+00:00', { created_at: '2026-12-15T14:00:00Z' });
+    expect(pairs(sameDayScans([scan], [clocked, second]))).toEqual([['brt:day', 'brt:clocked']]);
+    // Two scans of one day, each its row.
+    expect(pairs(sameDayScans([scan, { ...scan, provider_event_id: 'brt:other' }], [clocked, second])))
+      .toEqual([['brt:day', 'brt:clocked'], ['brt:other', 'brt:second']]);
+  });
+});
+
 describe('rows stored with a placeholder of the carrier\'s template left in', () => {
   const occurred = '2026-10-21T07:41:00.000Z';
   // An adapter left bpost's placeholder for its locker's name unfilled; its fix fills it in.
@@ -1043,6 +1103,16 @@ describe('a scan a release reads on another clock', () => {
     const early = at('2026-11-06T20:42:39+08:00', 'huaya-express:early');
     expect([...rezonedScans([town], [early], 'huaya-express')]).toEqual([['huaya-express:town', 'huaya-express:early']]);
     expect(rezonedScans([town], [at('2026-11-06T20:12:39+08:00', 'huaya-express:early')], 'huaya-express').size).toBe(1);
+  });
+
+  it('takes over the row of a scan whose place the source now names in full, read on that place\'s clock', () => {
+    // JCEX's flight arrival: "US" on New York's clock, then the airport's city on its own.
+    const country = at('2026-11-06T08:42:39-05:00', 'huaya-express:country', { location: 'US' });
+    const city = at('2026-11-06T08:42:39-06:00', 'huaya-express:city');
+    expect([...rezonedScans([city], [country], 'huaya-express')]).toEqual([['huaya-express:city', 'huaya-express:country']]);
+    // Two passages through one place stay two, and so do two places at one wall clock.
+    expect(rezonedScans([at('2026-11-06T14:10:00-06:00', 'huaya-express:again')], [country], 'huaya-express').size).toBe(0);
+    expect(rezonedScans([city], [{ ...country, location: 'OTHER TOWN, US' }], 'huaya-express').size).toBe(0);
   });
 
   it('leaves a re-read row of another place, wording or code, not in whole quarter hours, over three hours apart, or on one offset', () => {

@@ -17,7 +17,8 @@
  * The apps show such a run as its newest scan, the others served with
  * `relay_of` its id (eventPlaces.ts), and only the run's first scan announces
  * (push.ts): a copy stored later announces nothing, even stamped before it. A scan La Poste lists twice at one
- * instant, in two wordings, is shown once (`wordingTwins`).
+ * instant, in two wordings, is shown once (`wordingTwins`). A delivery round a carrier's answer lists several times at
+ * one instant, each time with another delivery window in its words, is a run too (`oneRound`).
  */
 import { REDATED_DEPARTURE_WITHIN_MS, redatedDeparture } from './eventIdentity';
 import { isRecord, type JsonObject } from './types';
@@ -73,6 +74,19 @@ const still = (first: RepeatScan, scan: RepeatScan) => !ROUNDS.has(first.stage)
 const twins = (first: RepeatScan, scan: RepeatScan) => scan.at === first.at
   && (readWords(scan.description) !== readWords(first.description) || scan.stage !== first.stage);
 
+/** The words a wording opens with, up to its first punctuation: "Out for Delivery" of "Out for Delivery, Expected Delivery by 9:00pm". */
+const opening = (description: unknown) => readWords(description).split(/\s*(?:[,.;:(]|->)/u)[0]!;
+
+/**
+ * Two rows of one delivery round: the parcel goes out once at an instant, in words that open alike. USPS words the
+ * round anew as its delivery window moves, and the carriers that relay it (YunExpress, Shouwu, HuaHan) keep each wording.
+ */
+const oneRound = (first: RepeatScan, scan: RepeatScan) => first.stage === 'out_for_delivery' && scan.stage === first.stage
+  && scan.at === first.at && opening(scan.description) !== '' && opening(scan.description) === opening(first.description);
+
+/** How much a round's words tell, so the row on top of its run is the one that names its window; 0 for any other scan. */
+const roundWords = (scan: RepeatScan) => scan.stage === 'out_for_delivery' ? readWords(scan.description).split(' ').length : 0;
+
 /**
  * Peek's own rows repeat nothing. At one instant, La Poste's two wordings of a scan are its words too, in whichever
  * stage each was read, and one of them may have no place: the timeline shows such a pair as one row (`wordingTwins`).
@@ -80,16 +94,19 @@ const twins = (first: RepeatScan, scan: RepeatScan) => scan.at === first.at
 const repeats = (first: RepeatScan, scan: RepeatScan) => first.source !== '' && first.source !== 'app'
   && sameSource(first, scan)
   && ((scan.stage === first.stage && scan.description === first.description)
-    || (scan.at === first.at && productWords(scan.description) === productWords(first.description)))
+    || (scan.at === first.at && productWords(scan.description) === productWords(first.description))
+    || oneRound(first, scan))
   && (scan.location === first.location || (twins(first, scan) && (!scan.location || !first.location)))
   && (scan.at - first.at <= runWithin(first, scan) || still(first, scan));
 
 /**
  * The runs of repeated scans, each in time order, two scans or more. Each instant's rows go on the runs they repeat
- * or start their own; a run that none of an instant's rows goes on ends there. Scans in `apart` join none.
+ * or start their own; a run that none of an instant's rows goes on ends there. Scans in `apart` join none. A round's
+ * wordings go from the shortest to the fullest.
  */
 export function repeatRuns(scans: readonly RepeatScan[], apart: ReadonlySet<string> = new Set()): string[][] {
-  const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort((a, b) => a.at - b.at || roundWords(a) - roundWords(b)
+    || a.id.localeCompare(b.id));
   const runs: string[][] = [];
   const close = (run: RepeatScan[]) => { if (run.length > 1) runs.push(run.map(({ id }) => id)); };
   let open: RepeatScan[][] = [];

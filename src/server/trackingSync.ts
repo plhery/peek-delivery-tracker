@@ -55,7 +55,7 @@ import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -5065,7 +5065,8 @@ function asStoredRow(row: JsonObject): JsonObject {
  * (`matches.skipped`) and the copies they absorb (`shared.absorbed`). A reworded scan (DPD with and without the
  * postcode) updates its stored row in place, and a scan both a carrier and a universal provider reported is stored
  * once. A handoff's batch also carries the earlier carrier's scans, under that carrier's policy. A scan meets the row
- * an earlier take-over left under an old identity before any policy, then the row whose template placeholder an
+ * an earlier take-over left under an old identity before any policy, then, when it is dated by its day alone, the row
+ * of that day in its words and place (`sameDayScans`), then the row whose template placeholder an
  * adapter left unfilled, the row whose place it names with a part more or less, and the row of its words with an
  * adapter's HTML left in, whatever the carrier, then a universal provider's row to the minute of a scan it now gives
  * to the second. `relays` are the earlier carrier's relays of a delivery scan, which stay its own rows; `retimeFor`
@@ -5080,11 +5081,12 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
     const taken = new Set(reworded.values());
     for (const [id, saved] of matches) if (!reworded.has(id) && !taken.has(saved)) reworded.set(id, saved);
   };
+  const held = new Map<string, string>();
+  adopt(sameDayScans(events, stored, held));
   adopt(filledPlaceholders(events, stored));
   adopt(requalifiedPlaces(events, stored));
   adopt(strippedMarkup(events, stored));
   adopt(restatedMinutes(events, stored));
-  const held = new Map<string, string>();
   for (const policyCarrier of policyCarriers) adopt(sameInstantIdentities(events, stored, policyCarrier, held));
   // Whatever the policy, the delivery carrier's scan takes over the earlier carrier's row that tells it to the letter.
   adopt(handedOverTwins(events, stored, policyCarriers[0]!, relaying));

@@ -1447,6 +1447,31 @@ describe('withEventPlaces', () => {
     });
   });
 
+  it('serves a delivery round told at one instant in words that open alike as one step, under its fullest words', () => {
+    // Synthetic rows: a forwarder keeps each wording USPS gives a round as its delivery window moves.
+    const scan = (id: string, occurredAt: string, description: string, extra: Record<string, unknown> = {}) => ({
+      ...event(id, null, occurredAt), stage: 'out_for_delivery', description, location: 'EXAMPLE TOWN, US', provider_event_id: `jcex:${id}`, ...extra,
+    });
+    const row = {
+      id: 'parcel', carrier: 'jcex', tracking_events: [
+        scan('window', '2026-12-15T13:10:00Z', 'Out for Delivery, Expected Delivery by 9:00pm'),
+        scan('round', '2026-12-15T13:10:00Z', 'Out for Delivery'),
+        scan('placeless', '2026-12-15T13:10:00Z', 'Out for delivery, expected by 6:00pm', { location: null }),
+        // Other opening words, another place, another source or another stage: their own rows.
+        scan('loaded', '2026-12-15T13:10:00Z', 'Loaded on the van'),
+        scan('elsewhere', '2026-12-15T13:10:00Z', 'Out for Delivery, Van 2', { location: 'OTHER TOWN, US' }),
+        scan('relayed', '2026-12-15T13:10:00Z', 'Out for Delivery, Today', { provider_event_id: 'unknown:relayed', universal_provider: 'ParcelsApp' }),
+        scan('failed', '2026-12-15T18:00:00Z', 'No access', { stage: 'failed_attempt' }),
+        // A second round of the day is news.
+        scan('second', '2026-12-15T19:00:00Z', 'Out for Delivery'),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, relay_of }) => [id, relay_of ?? null]))).toEqual({
+      window: null, round: 'window', placeless: 'window', loaded: null, elsewhere: null, relayed: null, failed: null, second: null,
+    });
+  });
+
   it('serves a carrier\'s notice in the stage of its scan before it under that scan, so the headline stays on the scan', () => {
     // Synthetic DPD Poland rows: a notice its adapter left in the stage of the scan before it (`stage_source` `none`).
     const scan = (id: string, stage: string, occurredAt: string, stageSource: string, extra: Record<string, unknown> = {}) => ({

@@ -11809,6 +11809,56 @@ it('lets a carrier\'s scan, once dated, take over the row of its day', async () 
   expect(store.rows.get(day)).toMatchObject({ id: row, occurred_at: '2026-10-11T10:20:00Z' });
 });
 
+it('keeps one row for a delivery round BRT\'s page dates by its day and the DPD group\'s answer to the second', async () => {
+  const store = eventStore();
+  const parcel = { id: 'brt-round', user_id: 'owner', carrier: 'brt', tracking_number: '99000000000002' };
+  const round = { time: '2026-12-15T07:47:53+01:00', description: 'Parcel out for delivery', stage: 'out_for_delivery', provider_code: 'PARCEL_OUT_FOR_DELIVERY' };
+  const loaded = { time: '2026-12-15T05:10:00+01:00', description: 'ARRIVATA IN FILIALE', location: 'EXAMPLE DEPOT', stage: 'in_transit' };
+  const sorted = { ...loaded, time: '2026-12-15T06:20:00+01:00', description: 'IN LAVORAZIONE' };
+  const page = { local_time: '2026-12-15', description: 'IN CONSEGNA', stage: 'out_for_delivery' };
+  const answer = (...events: JsonObject[]) => ({ status: 'out_for_delivery', current_stage: 'out_for_delivery',
+    last_status_text: String(events[0]!.description), events });
+  const adapter = { fetch: vi.fn()
+    .mockResolvedValueOnce(answer(round))
+    .mockResolvedValueOnce(answer(page))
+    .mockResolvedValueOnce(answer(page, loaded))
+    // The page down again, then back with one more scan of the day.
+    .mockResolvedValueOnce(answer(round))
+    .mockResolvedValue(answer(page, sorted, loaded)) };
+  const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-15T12:00:00Z'));
+  const sync = (stage: string) => service.syncPackage({ ...parcel, current_stage: stage, [STORED_EVENT_IDENTITIES]: store.identities() });
+  const rounds = () => [...store.rows.values()].filter((row) => row.stage === 'out_for_delivery').map(({ id, occurred_at }) => [id, Date.parse(String(occurred_at))]);
+
+  await sync('pending');
+  const [first] = rounds();
+  expect(first![1]).toBe(Date.parse(round.time));
+  for (let check = 0; check < 5; check += 1) {
+    await sync('out_for_delivery');
+    expect(rounds()).toEqual([first]);
+  }
+  expect(store.rows.size).toBe(3);
+});
+
+it('keeps one row for a scan its carrier dates by its day alone, however many scans of the day come before it', async () => {
+  const store = eventStore();
+  const parcel = { id: 'day-round', user_id: 'owner', carrier: 'brt', tracking_number: '99000000000002' };
+  const page = { local_time: '2026-12-15', description: 'IN CONSEGNA', location: 'EXAMPLE DEPOT', stage: 'out_for_delivery' };
+  const arrived = { time: '2026-12-15T05:10:00+01:00', description: 'ARRIVATA IN FILIALE', location: 'EXAMPLE DEPOT', stage: 'in_transit' };
+  const answer = (...events: JsonObject[]) => ({ status: 'out_for_delivery', current_stage: 'out_for_delivery',
+    last_status_text: page.description, events });
+  // The scan was stored by a release that wrote its day as midnight, under another identity.
+  store.rows.set('brt:midnight', { id: 'row-0', provider_event_id: 'brt:midnight', occurred_at: '2026-12-14T23:00:00Z', stage: page.stage,
+    description: page.description, location: page.location, created_at: '2026-12-15T06:00:00Z', raw_data: { time: '2026-12-15T00:00:00+01:00' } });
+  const adapter = { fetch: vi.fn().mockResolvedValueOnce(answer(page)).mockResolvedValue(answer(page, arrived)) };
+  const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-15T12:00:00Z'));
+  for (let check = 0; check < 3; check += 1) {
+    await service.syncPackage({ ...parcel, current_stage: 'out_for_delivery', [STORED_EVENT_IDENTITIES]: store.identities() });
+    expect([...store.rows.values()].filter((row) => row.stage === 'out_for_delivery').map(({ id }) => id)).toEqual(['row-0']);
+  }
+  // It follows the scans of its day, and is dated by its day.
+  expect(store.rows.get('brt:midnight')).toMatchObject({ occurred_at: '2026-12-15T04:10:01Z', raw_data: { local_time: '2026-12-15' } });
+});
+
 describe('a provider\'s copy dated by its day alone of a carrier\'s timed scan', () => {
   // UPS times its shipping partner's step; ParcelsApp dates its copy by the day and adds the place to its words.
   const parcel = { id: 'ups-partner', user_id: 'owner', carrier: 'ups', tracking_number: '1Z0000000000000001' };

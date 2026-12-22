@@ -43,7 +43,10 @@
  *   scan. When a later check meets the scan again, a policy that matched the
  *   old strings (AliExpress's town in brackets) no longer matches, so a scan
  *   whose source, time, place and wording equal a stored row's takes over
- *   that row whatever its identity (`restatedIdentities`).
+ *   that row whatever its identity (`restatedIdentities`). A scan dated by its
+ *   day alone has no time to match by, and its place in the day's order moves:
+ *   it takes over the row of its day, wording and place, and a row with a clock
+ *   keeps it (`sameDayScans`).
  * - A universal provider copies a carrier's scans while the carrier's own
  *   lookup is down, sometimes only to the minute, sometimes in a zone it
  *   misread (Ship24 keeps GOFO's Pacific offset on Eastern clocks), sometimes
@@ -385,6 +388,8 @@ function pastFirstStored(scan: JsonObject, row: JsonObject): boolean {
  * scan's clock is the misread one and the row keeps its time (ParcelsApp's USPS label at its UTC
  * instant, which USPS's own label row read on the facility's clock would move later). The take-overs
  * of a carrier re-dating its scan (`retimedScans`) are left out of `reused`: they move on purpose.
+ * So does a row whose clock says more than the scan's day (`clockedThatDay`): BRT's page dates by its day the round
+ * the DPD group's answer gave to the second.
  */
 export function heldPastFirstStored(
   events: readonly JsonObject[],
@@ -398,7 +403,9 @@ export function heldPastFirstStored(
   for (const [id, saved] of reused) {
     const scan = scans.get(id);
     const row = rows.get(saved);
-    if (!all.has(id) && scan && row && pastFirstStored(scan, row)) all.set(id, saved);
+    if (!all.has(id) && scan && row && (pastFirstStored(scan, row) || (sourceOf(id) === sourceOf(saved) && clockedThatDay(scan, row)))) {
+      all.set(id, saved);
+    }
   }
   return all;
 }
@@ -559,6 +566,54 @@ export function restatedIdentities(
     if (matching.length === 1) restated.set(id, identity(matching[0]!));
   }
   return restated;
+}
+
+/** A clock at midnight: how releases wrote the time of a scan its carrier dates by its day alone. */
+const MIDNIGHT = /T00:00(?::00(?:\.0+)?)?(?:Z|[+-]\d{2}:?\d{2})?$/i;
+
+/** The day a stored row falls on by its source's own calendar: the day it was dated by, or its clock's; null for a bare UTC instant. */
+function calendarDay(row: JsonObject): string | null {
+  const time = timeOf(row).trim();
+  return dayOf(row) ?? (NUMERIC_OFFSET.test(time) ? time.slice(0, 10) : LOCAL_CLOCK.exec(localTimeOf(row))?.[1] ?? null);
+}
+
+/** A row of the day a scan is dated by alone, whose own clock says more than that day. */
+function clockedThatDay(scan: JsonObject, row: JsonObject): boolean {
+  const day = dayOf(scan);
+  return day !== null && !dayAlone(row) && calendarDay(row) === day && !MIDNIGHT.test(timeOf(row).trim());
+}
+
+/**
+ * Maps the computed identity of each new scan dated by its day alone to the stored row of that day the same source
+ * told in the same words, stage and place, with codes that agree when both carry one. Such a scan stands after the
+ * scans of its day (`afterSameDayScans`), so its instant moves from check to check and matches no row by it: BRT's page
+ * gives a delivery round by its day, and the row it first took over is the DPD group's, stored under another identity.
+ * Never an observation, a scan whose own identity is stored nor a row an event of the batch carries; of several rows,
+ * the one stored first. A scan that takes over a row with a clock goes in `held`: the row keeps it (`withHeldClocks`).
+ */
+export function sameDayScans(
+  events: readonly JsonObject[],
+  stored: readonly JsonObject[],
+  held: Map<string, string> = new Map(),
+): Map<string, string> {
+  const matched = new Map<string, string>();
+  const storedIds = new Set(stored.map(identity));
+  const claimed = new Set(events.map(identity));
+  const rows = stored.filter((row) => !claimed.has(identity(row)) && !observedOnly(row))
+    .sort((left, right) => String(left.created_at ?? '').localeCompare(String(right.created_at ?? '')) || instantOf(left) - instantOf(right));
+  for (const scan of events) {
+    const id = identity(scan);
+    const day = dayOf(scan);
+    if (day === null || ['', 'app'].includes(sourceOf(id)) || storedIds.has(id) || observedOnly(scan) || wordingOf(scan) === '') continue;
+    const taken = new Set(matched.values());
+    const row = rows.find((candidate) => !taken.has(identity(candidate)) && sameSource(scan, candidate) && calendarDay(candidate) === day
+      && stageOf(candidate) === stageOf(scan) && wordingOf(candidate) === wordingOf(scan) && placeOf(candidate) === placeOf(scan)
+      && codesAgree(scan, candidate));
+    if (!row) continue;
+    matched.set(id, identity(row));
+    if (clockedThatDay(scan, row)) held.set(id, identity(row));
+  }
+  return matched;
 }
 
 /** A placeholder of a carrier's text template that an adapter left unfilled, such as `{{bboxRebrand}}`. */
@@ -1330,7 +1385,8 @@ export function rezonedScans(
 /**
  * One scan of a carrier two releases read under different offsets, with the same wording and codes that agree when both
  * carry one: at the same wall clock, to the second, where one release gave the scan's place and the other none (China
- * Post's scans read on the place's zone, then on the carrier's without the place), or at the same place a whole number
+ * Post's scans read on the place's zone, then on the carrier's without the place), or where one names more of it than
+ * the other (JCEX's flight arrival "US", on New York's clock, then "Chicago, US", on Chicago's), or at the same place a whole number
  * of quarter hours apart, up to three hours, where a release misread the offset it turned the wall clock with (JRT's
  * partner departure, read on Beijing time an hour early, then on the town's zone). Further apart, it is another scan.
  */
@@ -1339,10 +1395,9 @@ function rereadClock(scan: JsonObject, row: JsonObject): boolean {
   const saved = labelledTime(row);
   if (!shown || !saved || shown.offset === saved.offset || !codesAgree(scan, row)
     || wordingOf(scan) === '' || wordingOf(scan) !== wordingOf(row)) return false;
-  const [place, savedPlace] = [placeOf(scan), placeOf(row)];
-  if (shown.toFormat(WALL_CLOCK) === saved.toFormat(WALL_CLOCK)) return (place === '') !== (savedPlace === '');
+  if (shown.toFormat(WALL_CLOCK) === saved.toFormat(WALL_CLOCK)) return requalified(scan, row);
   const apart = Math.abs(instantOf(scan) - instantOf(row));
-  return place === savedPlace && apart > 0 && apart <= RETIMED_WITHIN_MS && apart % QUARTER_HOUR_MS === 0;
+  return placeOf(scan) === placeOf(row) && apart > 0 && apart <= RETIMED_WITHIN_MS && apart % QUARTER_HOUR_MS === 0;
 }
 
 /**

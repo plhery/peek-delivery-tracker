@@ -18,10 +18,11 @@ import type { JsonObject } from './types';
 const DETECTED_AS: Readonly<Record<string, string>> = { 'amazon-shipping': 'amazon-logistics' };
 
 /**
- * Carriers with no tracker of their own for an adapter to read, so none is due: the tracking box on TipTop's site
- * posts to ChinaParcels' universal tracker (https://www.tiptop56.com), and the universal providers answer its numbers.
+ * Carriers with no tracker of their own that an adapter could read, so none is due and the universal providers answer
+ * their numbers: the tracking box on TipTop's site posts to ChinaParcels' universal tracker (https://www.tiptop56.com),
+ * Juxi Express has no tracking page left, and StarinTlship's opens a tracker that answers no request.
  */
-const NO_TRACKER: ReadonlySet<string> = new Set(['tiptop']);
+const NO_TRACKER: ReadonlySet<string> = new Set(['juxi-express', 'starintlship', 'tiptop']);
 
 /**
  * Capture a detection gap before a successful provider can hide it.

@@ -253,6 +253,8 @@ describe('tracking support context', () => {
 
   it('records no direct-adapter gap for a carrier with no tracker of its own, but any other gap', () => {
     expect(trackingSupportContext('YHC123456789012CN', 'tiptop')).toMatchObject({ detection_carrier: 'tiptop', reasons: [] });
+    expect(trackingSupportContext('DHHL12345678CN', 'starintlship')).toMatchObject({ detection_carrier: 'starintlship', reasons: [] });
+    expect(trackingSupportContext('JXCYI0123456789YQ', 'juxi-express')).toMatchObject({ detection_carrier: 'juxi-express', reasons: [] });
     expect(trackingSupportContext('ZZTEST1234', 'tiptop').reasons).toEqual(['unknown_shape']);
   });
 

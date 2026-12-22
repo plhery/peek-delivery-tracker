@@ -1417,7 +1417,7 @@ struct ParcelDetailView: View {
 
     private func restore(_ parcel: Parcel) {
         let toVerify = showsToVerify(parcel)
-        run {
+        run("detail.restoreFailed") {
             try await store.restore(parcel)
             ParcelToVerify.countActed(showing: toVerify) { DeliveryAnalytics.shared.action($0) }
             leave()
@@ -1490,14 +1490,15 @@ struct ParcelDetailView: View {
         }
     }
 
-    private func run(_ operation: @escaping @MainActor () async throws -> Void) {
+    /// Runs a change of the page's; a failure is said in `fallback`'s words, unless the app words that refusal itself.
+    private func run(_ fallback: String? = nil, _ operation: @escaping @MainActor () async throws -> Void) {
         guard !working else { return }
         working = true
         errorMessage = nil
         Task {
             do { try await operation() }
             catch {
-                errorMessage = localizer.errorMessage(error)
+                errorMessage = localizer.errorMessage(error, fallback: fallback)
                 // What failed in front of the reader keeps a rating from being asked for today.
                 ReviewPrompt().noteBadMoment(at: Date())
             }

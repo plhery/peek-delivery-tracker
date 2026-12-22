@@ -2168,7 +2168,7 @@ private struct DeliveryListView: View {
             do {
                 try await store.restore(parcel)
                 AccessibilityNotification.Announcement(localizer.text("app.restoredAnnouncement", ["name": name(of: parcel)])).post()
-            } catch { actionError = localizer.errorMessage(error) }
+            } catch { actionError = localizer.errorMessage(error, fallback: "detail.restoreFailed") }
         }
     }
 

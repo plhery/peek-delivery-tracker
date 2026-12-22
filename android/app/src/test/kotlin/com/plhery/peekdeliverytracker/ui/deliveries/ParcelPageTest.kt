@@ -40,6 +40,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.FirstOpenJourney
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
@@ -728,6 +729,20 @@ class ParcelPageTest {
         choose(ParcelMenuItem.Archive)
         assertEquals(listOf(gift), source.archived)
         closed()
+    }
+
+    @Test
+    fun aRestoreInAFullAccountKeepsThePageAndSaysItIsFull() {
+        show()
+        open("Birthday gift")
+        source.parcels.value = source.parcels.value.map { if (it.id == gift) it.copy(archivedAt = "2026-05-01T09:00:00Z") else it }
+        source.failure = DeliveryApiError.Service("Your delivery box has reached its parcel limit")
+        openMenu()
+        choose(ParcelMenuItem.Restore)
+        compose.onNodeWithTag(ACTION_ERROR).assertExists()
+        compose.onNode(hasText("Your deliveries are full. Archive or delete a few parcels, then try again.")).assertExists()
+        assertEquals(emptyList<Any>(), source.restored)
+        assertEquals(listOf(gift), deliveries.navigator.navigation.path)
     }
 
     /** The menu and its delete question show the parcel as it is now, archived elsewhere, and go with it, deleted elsewhere. */

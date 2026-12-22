@@ -407,6 +407,23 @@ class LocalizationTests {
         )
     }
 
+    /** As userMessages.test.tsx: a full account is told so where it adds a parcel, and otherwise where it restores one. */
+    @Test
+    fun aFullAccountIsToldSoAndARestoreIsNotToldToAdd() {
+        val localizer = Localizer(AppLanguage.En)
+        val full = DeliveryApiError.Service("Your delivery box has reached its parcel limit")
+        val add = "Your deliveries are full. Archive or delete a few parcels, then add this one."
+        assertEquals(add, localizer.errorMessage(full))
+        assertEquals(add, localizer.errorMessage(full, "order.failed"))
+        for (restore in listOf("detail.restoreFailed", "order.restoreFailed")) {
+            assertEquals("Your deliveries are full. Archive or delete a few parcels, then try again.", localizer.errorMessage(full, restore))
+        }
+        assertEquals(
+            "Couldn’t restore this parcel. Try again.",
+            localizer.errorMessage(DeliveryApiError.Service("private SQL details"), "detail.restoreFailed"),
+        )
+    }
+
     /** As userMessages.test.tsx: the day's allowance lasts until tomorrow, not a moment. */
     @Test
     fun aUsedUpAllowanceSaysTomorrowAndOtherLimitsAMoment() {

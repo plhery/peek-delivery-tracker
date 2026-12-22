@@ -1224,10 +1224,10 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertFalse(try XCTUnwrap(store.orders.first).isArchived)
         XCTAssertNil(store.undoOrder)
 
-        // An account at its limit of open parcels keeps it in the archive, and is told in the order's words.
+        // An account at its limit of open parcels keeps it in the archive, and is told that it is full.
         restoring = 409
         do { try await store.restoreOrder(Self.second); XCTFail("No room") } catch {
-            XCTAssertEqual(english.errorMessage(error, fallback: "order.restoreFailed"), english.text("order.restoreFailed"))
+            XCTAssertEqual(english.errorMessage(error, fallback: "order.restoreFailed"), english.text("detail.restoreFull"))
         }
         XCTAssertTrue(try XCTUnwrap(store.orders.last).isArchived)
 

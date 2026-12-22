@@ -1265,7 +1265,7 @@ internal class DeliveriesState(
     fun saveOrderNote(pageId: UUID, note: String, then: () -> Unit) {
         val order = shownOrder(pageId) ?: return
         val owner = source.session.value.ordersOwner ?: return
-        source.pageWork.run(pageId, source.scope, ::orderFailure) {
+        source.pageWork.run(pageId, source.scope, ::changeFailure) {
             source.parcelOrders.change(owner, order.id, order.label, note.trim().ifEmpty { null })
             then()
         }
@@ -1278,7 +1278,7 @@ internal class DeliveriesState(
     fun archiveOrderOnPage(pageId: UUID) {
         if (navigator.navigation.shown != pageId) return
         val order = shownOrder(pageId)?.takeUnless { it.isArchived } ?: return
-        source.pageWork.run(pageId, source.scope, { orderFailure(it, "order.archiveFailed") }, cards = rows) { saveOrderArchive(order) }
+        source.pageWork.run(pageId, source.scope, { changeFailure(it, "order.archiveFailed") }, cards = rows) { saveOrderArchive(order) }
     }
 
     /**
@@ -1289,7 +1289,7 @@ internal class DeliveriesState(
         if (navigator.navigation.shown != pageId) return
         val order = shownOrder(pageId)?.takeIf { it.isArchived } ?: return
         val owner = source.session.value.ordersOwner ?: return
-        source.pageWork.run(pageId, source.scope, { orderFailure(it, "order.restoreFailed") }, cards = rows) {
+        source.pageWork.run(pageId, source.scope, { changeFailure(it, "order.restoreFailed") }, cards = rows) {
             source.parcelOrders.restore(owner, order.id)
             announce(text("app.restoredAnnouncement", mapOf("name" to order.label)))
         }
@@ -1346,8 +1346,11 @@ internal class DeliveriesState(
         }
     }
 
-    /** Why an order's change failed: the server's words where it gave some, else `fallback`'s, "Couldn't save this order". */
-    private fun orderFailure(error: Throwable, fallback: String = "order.failed"): String =
+    /**
+     * Why a change of an order's, or a parcel's restore, failed: in the app's words for what the server said where it has
+     * some, else `fallback`'s, "Couldn't save this order".
+     */
+    private fun changeFailure(error: Throwable, fallback: String = "order.failed"): String =
         localizer?.errorMessage(error, fallback) ?: source.errorMessage(error)
 
     /**
@@ -1896,20 +1899,21 @@ internal class DeliveriesState(
 
     /**
      * The `run` of the page with `pageId` for a change that leaves the page once saved (an archive, a restore, a
-     * delete), as [workOnPage] runs one: the window that shows the page by then leaves it ([leavePage]).
+     * delete), as [workOnPage] runs one: the window that shows the page by then leaves it ([leavePage]). A failure is
+     * said in `fallback`'s words where it gives some and the app has none of its own for it.
      */
-    private fun leaveOnPage(pageId: UUID, change: suspend () -> Unit) {
+    private fun leaveOnPage(pageId: UUID, fallback: String? = null, change: suspend () -> Unit) {
         if (navigator.navigation.shown != pageId) return
-        source.pageWork.run(pageId, source.scope, ::pageFailure, cards = rows, work = change)
+        source.pageWork.run(pageId, source.scope, { pageFailure(it, fallback) }, cards = rows, work = change)
     }
 
     /**
      * What a page's failed change says. What failed in front of the reader keeps a rating from being asked for today,
      * its page gone since or not, as the page's `run` notes it.
      */
-    private fun pageFailure(error: Throwable): String {
+    private fun pageFailure(error: Throwable, fallback: String? = null): String {
         source.reviewPrompt.noteBadMoment(now())
-        return source.errorMessage(error)
+        return if (fallback == null) source.errorMessage(error) else changeFailure(error, fallback)
     }
 
     /**
@@ -2368,7 +2372,7 @@ internal class DeliveriesState(
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            actionError = source.errorMessage(error)
+            actionError = changeFailure(error, "detail.restoreFailed")
             false
         }
     }
@@ -2385,7 +2389,7 @@ internal class DeliveriesState(
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            actionError = orderFailure(error, "order.archiveFailed")
+            actionError = changeFailure(error, "order.archiveFailed")
             return@async false
         }
         true
@@ -2416,7 +2420,7 @@ internal class DeliveriesState(
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            actionError = orderFailure(error, "order.restoreFailed")
+            actionError = changeFailure(error, "order.restoreFailed")
             false
         }
     }
@@ -2437,7 +2441,7 @@ internal class DeliveriesState(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                actionError = orderFailure(error, "order.deleteFailed")
+                actionError = changeFailure(error, "order.deleteFailed")
             }
         }
     }
@@ -2575,7 +2579,7 @@ internal class DeliveriesState(
             val name = renameText.trim().take(ORDER_NAME_LENGTH)
             val owner = source.session.value.ordersOwner
             if (name.isEmpty() || name == order.label || owner == null) return
-            source.pageWork.run(pageId, source.scope, ::orderFailure) { source.parcelOrders.change(owner, order.id, name, order.note) }
+            source.pageWork.run(pageId, source.scope, ::changeFailure) { source.parcelOrders.change(owner, order.id, name, order.note) }
             return
         }
         val label = parcelName(renameText)
@@ -2659,7 +2663,7 @@ internal class DeliveriesState(
                 saveArchive(parcel)
                 countToVerifyActed(parcel)
             }
-            ParcelMenuItem.Restore -> leaveOnPage(pageId) {
+            ParcelMenuItem.Restore -> leaveOnPage(pageId, "detail.restoreFailed") {
                 source.restore(parcel)
                 countToVerifyActed(parcel)
                 announce("app.restoredAnnouncement", parcel)

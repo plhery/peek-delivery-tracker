@@ -478,7 +478,10 @@ class Localizer(
     private fun serviceErrorMessage(message: String, fallback: String = "error.generic"): String {
         val value = message.lowercased()
         for ((pattern, key) in serviceErrorRules) {
-            if (CatalogExpressions.nativeMatches(value, pattern)) return text(key)
+            // A restore has nothing to "add".
+            if (CatalogExpressions.nativeMatches(value, pattern)) {
+                return text(if (key == "linkapp.full" && fallback in RESTORE_FAILURES) "detail.restoreFull" else key)
+            }
         }
         return text(fallback)
     }
@@ -1067,11 +1070,15 @@ class Localizer(
             "amazon logistics.*amazon account" to "add.amazonAccount",
             "postcode|postal code" to "error.postcode",
             "tracking.*(url|link)|complete.*link" to "error.trackingLink",
+            // An account with all the open parcels it can hold.
+            "reached its parcel limit" to "linkapp.full",
             "not a real tracking number" to "tracking.failure.placeholderNumber",
             "tracking (number|input)|parcel number" to "error.trackingNumber",
             "80 characters|label.*long" to "error.nameTooLong",
             "package not found|parcel.*no longer" to "native.parcelMissing",
         )
+
+        private val RESTORE_FAILURES = setOf("detail.restoreFailed", "order.restoreFailed")
 
         // NSRegularExpression's, whose `\d` is any script's digit and whose `$` also matches before a final line end
         // of any kind, a vertical tab or form feed included.

@@ -358,6 +358,23 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.errorMessage(DeliveryAPIError.allowanceUsed), "La limite de suivi du jour est atteinte. Réessaie demain.")
     }
 
+    /// As userMessages.test.tsx: a full account is told so where it adds a parcel, and otherwise where it restores one.
+    func testFullAccountIsToldSoAndARestoreIsNotToldToAdd() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let full = DeliveryAPIError.service("Your delivery box has reached its parcel limit")
+        let add = "Your deliveries are full. Archive or delete a few parcels, then add this one."
+        XCTAssertEqual(localizer.errorMessage(full), add)
+        XCTAssertEqual(localizer.errorMessage(full, fallback: "order.failed"), add)
+        for restore in ["detail.restoreFailed", "order.restoreFailed"] {
+            XCTAssertEqual(localizer.errorMessage(full, fallback: restore), "Your deliveries are full. Archive or delete a few parcels, then try again.")
+        }
+        XCTAssertEqual(localizer.errorMessage(DeliveryAPIError.service("private SQL details"), fallback: "detail.restoreFailed"),
+                       "Couldn’t restore this parcel. Try again.")
+    }
+
     func testPolishPluralForms() {
         let localizer = Localizer()
         localizer.language = .pl

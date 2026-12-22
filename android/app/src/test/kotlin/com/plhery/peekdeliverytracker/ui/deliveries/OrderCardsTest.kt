@@ -474,7 +474,7 @@ class OrderCardsTest {
     }
 
     @Test
-    fun aFullAccountKeepsTheOrderArchivedAndSaysItCouldntRestore() {
+    fun aFullAccountKeepsTheOrderArchivedAndSaysItIsFull() {
         show(orders = listOf(shoes.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT)))
         val full = DeliveryApiError.Service("Your delivery box has reached its parcel limit")
         client.restoreFailure = full
@@ -484,7 +484,7 @@ class OrderCardsTest {
         assertEquals(shoes.id, shown())
         assertFalse(keys().toString(), key(shoes) in keys())
         // In the page's alert, as a parcel's restore at the limit is.
-        assertTrue(says(localizer.errorMessage(full, "order.restoreFailed")))
+        assertTrue(says("Your deliveries are full. Archive or delete a few parcels, then try again."))
     }
 
     // A search and filters: the archived orders they find under the Archived header (the iPhone's `ParcelOrders.archived`)

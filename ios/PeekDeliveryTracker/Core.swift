@@ -870,6 +870,9 @@ final class Localizer: ObservableObject {
             ("amazon logistics.*amazon account", "add.amazonAccount"),
             ("postcode|postal code", "error.postcode"),
             ("tracking.*(url|link)|complete.*link", "error.trackingLink"),
+            // An account with all the open parcels it can hold. A restore has nothing to "add".
+            ("reached its parcel limit",
+             ["detail.restoreFailed", "order.restoreFailed"].contains(fallback) ? "detail.restoreFull" : "linkapp.full"),
             ("not a real tracking number", "tracking.failure.placeholderNumber"),
             ("tracking (number|input)|parcel number", "error.trackingNumber"),
             ("80 characters|label.*long", "error.nameTooLong"),

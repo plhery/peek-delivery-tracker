@@ -22,14 +22,15 @@ import { trackingSupportGap, trackingSupportStart } from './trackingSupport';
 
 /**
  * What began a check: the scheduled run, a scraper release's re-check, or a reader adding the
- * parcel (a lookup too), refreshing it, opening its link, or changing its carrier or inputs.
+ * parcel (a lookup too), refreshing it, opening its link, or changing its carrier or inputs, or the reminder of its last
+ * day to collect, which asks its carrier again first (pickupReminders.ts).
  * `package` is a reader's check queued before checks named their reason.
  */
-export type SyncTrigger = 'scheduled' | 'release' | 'added' | 'refresh' | 'opened' | 'changed' | 'package';
+export type SyncTrigger = 'scheduled' | 'release' | 'added' | 'refresh' | 'opened' | 'changed' | 'reminder' | 'package';
 /** Why a parcel's own check was queued (`sync_jobs.reason`). */
 export type SyncReason = Exclude<SyncTrigger, 'scheduled' | 'package'>;
 
-/** Whether someone asked for the check, or a lookup's own check: neither the schedule nor a release. */
+/** Whether someone asked for the check, a lookup's own check or a reminder's: neither the schedule nor a release. */
 export function askedForCheck(trigger: SyncTrigger): boolean {
   return trigger !== 'scheduled' && trigger !== 'release';
 }

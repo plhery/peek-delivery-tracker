@@ -55,7 +55,7 @@ describe('an Android phone\'s registration', () => {
     expect(options?.body).toMatchObject({
       user_id: owner, token: fcmToken, environment: 'production', transport: 'fcm', locale: 'fr', device_name: 'Pixel',
     });
-    expect(sent).toHaveBeenCalledExactlyOnceWith(fcmToken, { title: expect.any(String), body: expect.any(String) }, '');
+    expect(sent).toHaveBeenCalledExactlyOnceWith(fcmToken, { title: expect.any(String), body: expect.any(String) }, '', 86_400);
   });
 
   it('still registers when FCM cannot take the test notification', async () => {

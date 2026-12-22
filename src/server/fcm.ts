@@ -122,28 +122,31 @@ export class FcmClient {
     return body.access_token;
   }
 
-  /** The message FCM is asked to deliver: high priority, kept a day, replacing an earlier one with its collapse key. */
-  message(token: string, data: Record<string, string>, collapseKey: string): JsonMessage {
+  /**
+   * The message FCM is asked to deliver: high priority, kept a day unless `ttl` says less, replacing an earlier one with
+   * its collapse key.
+   */
+  message(token: string, data: Record<string, string>, collapseKey: string, ttl = MESSAGE_TTL_SECONDS): JsonMessage {
     return {
       message: {
         token,
         data,
         android: {
           priority: 'HIGH',
-          ttl: `${MESSAGE_TTL_SECONDS}s`,
+          ttl: `${ttl}s`,
           ...collapseKey ? { collapse_key: collapseKey } : {},
         },
       },
     };
   }
 
-  async send(token: string, data: Record<string, string>, collapseKey: string): Promise<void> {
+  async send(token: string, data: Record<string, string>, collapseKey: string, ttl?: number): Promise<void> {
     const response = await this.fetcher(
       `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(this.projectId)}/messages:send`,
       {
         method: 'POST',
         headers: { authorization: `Bearer ${await this.accessToken()}`, 'content-type': 'application/json' },
-        body: JSON.stringify(this.message(token, data, collapseKey)),
+        body: JSON.stringify(this.message(token, data, collapseKey, ttl)),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       },
     );

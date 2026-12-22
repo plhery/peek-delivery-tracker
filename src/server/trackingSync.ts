@@ -886,7 +886,7 @@ function instant(value: unknown): number | null {
  * delivering the parcel (the one a handoff moved it to, else the one it is filed under, not an earlier leg that answered
  * last), else the carrier's clock (`carrierClock`). The newest scan's offset alone may be the origin's.
  */
-function deliveryClock(parcel: JsonObject): DateTime['zone'] | string {
+export function deliveryClock(parcel: JsonObject): DateTime['zone'] | string {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const carrier = deliveringCarrier(parcel);
   const earlier = typeof data.active_tracking_carrier === 'string' && data.active_tracking_carrier !== carrier;

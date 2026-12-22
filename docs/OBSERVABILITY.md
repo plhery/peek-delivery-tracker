@@ -118,7 +118,8 @@ All tables and views here are service-role only.
 - `tracking_sync_attempts`: one row per check. It holds its `trigger`: `added` for a parcel
   added or a lookup, `refresh`, `opened` for a link read or the account's apps opened (the scheduled check an opening
   brought forward, [ROUTING.md](ROUTING.md)), `changed` for a carrier or input
-  changed, `scheduled`, `release` for a scraper release's re-check, and `package` for a check
+  changed, `reminder` for a carrier asked again before the reminder of a last day to collect,
+  `scheduled`, `release` for a scraper release's re-check, and `package` for a check
   someone asked for before checks named their reason. It also holds
   the configured and actual carrier, job and package, previous and selected stage, the expected day the parcel had when
   the check began (`previous_expected_delivery`) with the date it began on, on the clock that day is read on
@@ -199,7 +200,7 @@ the scans new to the parcel are stored, and the next dispatch announces them
 
 `delivery_emails` records what was emailed: one row per parcel and stage claimed for a
 delivery email, with the account, the scan it told and its `stage` (`delivered`,
-`ready_for_pickup`), `status` (`claimed`, `sent`, `failed`, `skipped`), a `reason` code,
+`ready_for_pickup`, or `last_day` for the reminder, which tells no scan), `status` (`claimed`, `sent`, `failed`, `skipped`), a `reason` code,
 the attempts and the times. It holds no address and none of the email. A row outlives its
 parcel and goes with its account. The delivery email also reads the attempts above: a
 scan without a clock time is news only when an
@@ -1135,6 +1136,9 @@ Key JSON events:
   looks could not be made, and
   `delivery_email_finish_failed` when an ending could not be recorded: that email stays
   claimed and is not sent again.
+- `pickup_reminders_queued`: the reminders of a last day to collect queued in one look, by notification (`push`) and
+  by `email`, and the parcels whose carrier is asked again first (`asked`). `pickup_reminders` keeps who was reminded,
+  and `pickup_reminder_push_deliveries` each notification's sends.
 - `parcel_deleted_soon` (by `package_id`): its owner deleted a parcel for good within a day of adding it, with
   `user_id`, `minutes` since the add, `carrier`, its stored `stage` and how it came in (`added_by`, `unknown` for a
   parcel added before that was kept, with `added_by_assistant` for an assistant's), both read just before the delete,
@@ -1184,11 +1188,11 @@ provider failure in an `AggregateError` so every cause is visible.
   its check-in as `error` before opening its own, so the monitor alerts. Each reclaim
   before that was reported.
 - **Background work**: each run of the sync worker, the scheduler, the friendship,
-  email-added and assistant-added notifications and the review queue replay has Sentry scopes
+  email-added and assistant-added notifications, the pickup reminders and the review queue replay has Sentry scopes
   and a trace of its own (`inBackgroundScope`). A request that wakes a worker leaves its
   transaction, headers, tags, user and trace out of the worker's reports. Their transaction and
   `background_job` tag name the work: `sync-worker`, `sync-scheduler`, `friendship-notifications`,
-  `email-added-notifications`, `assistant-added-notifications` or `review-queues`.
+  `email-added-notifications`, `assistant-added-notifications`, `pickup-reminders` or `review-queues`.
 - **Alerts**: notify on new issues and regressions in `production`, and keep the Cron
   alerts. Avoid "more than 0 times in 5 minutes" rules: they fire on every failed check.
 - **Incidents**: carrier and provider outages open once, from thresholds computed in
@@ -1527,8 +1531,8 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `parcel_feedback_total` (answer, via, app, outcome) | What readers say of a parcel: `right`, `wrong`, `found_elsewhere` or `not_received`, through an `account` or a `link`, from `web`, `ios`, `android` or `assistant` (a connected assistant reporting that the carrier's own website shows otherwise, always `wrong`). `stored`, `replaced` (a note followed its reason), `full` (twenty answers for the number that day) or `closed` (too late to add to) |
 | `provider_input_total` (provider, step) | Whether relaying a provider's postcode request pays off: a parcel starts asking its owner for a postcode, or to check the one it holds (`asked`), the owner gives one (`supplied`, at the next check when given in the carrier's field), then each lookup made with it, or with one given in the carrier's field that check's lookups: `history`, `still_required`, `no_history` or `failed`. Every provider receives the postcode; supported sources can submit it |
 | `dpd_app_session_total` (outcome, trigger) | DPD app sessions `taken_up` at start, and openings that ended `opened` or `failed`, by what began them: `start`, `retry`, `refused` or `lookup`. `refused` counts the sessions DPD stopped accepting, and openings by `lookup` mean lookups waited for one |
-| `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `account_cap`, `service_cap`) |
-| `delivery_email_shop_total` (stage, shop) | Delivery emails sent, `delivered` or `ready_for_pickup`, by how they name the parcel's shop: `line` ("From <shop>" under its name), `title` (a parcel without a name called by its shop), `in_name` (the name says it already) or `none` (no shop) |
+| `delivery_email_total` (outcome, reason) | Delivery emails: `sent`; `failed` and tried again later (`smtp`, `content`, `account`, `parcel`, `interrupted`); `skipped` for good (`no_address`, `relay_address`, `parcel_gone`, `no_last_day`, `account_cap`, `service_cap`) |
+| `delivery_email_shop_total` (stage, shop) | Delivery emails sent, `delivered`, `ready_for_pickup` or `last_day`, by how they name the parcel's shop: `line` ("From <shop>" under its name), `title` (a parcel without a name called by its shop), `in_name` (the name says it already) or `none` (no shop) |
 | `inbound_email_total` (ending, reason) | Emails received at accounts' forwarding addresses, by how each ended, as its `inbound_email` line's `outcome`: `added`, `full`, `limited`, `named`, `known`, `deleted` (it named only parcels their reader had deleted for good), `waiting`, `delivered`, `none`, `ignored`, `confirmation`, `forwarding` (a mail service's notice that it now forwards) or `dropped`, and that line's `reason` (`none` without one), such as `subject`, `sender` or `reply` (to an email of Peek's own) for one ignored and `address` or `closed` for one dropped |
 | `inbound_email_redirect_link_total` (outcome) | Shipping emails' mailing-tool click redirects worded like tracking or like viewing the order, when the email names no parcel with a sure carrier, followed one click each at the shop's mailing tool: `followed`, or `followed_order_confirmation` in an email that confirms an order, whose links lead to the order's page |
 | `inbound_email_airmee_short_link_total` (outcome) | Airmee's short links (`airm.ee/<code>`) in emails received at forwarding addresses: `read` when the scraper's `carriedLink` reads the parcel page one opens, `unread` when it reads none, as Airmee changing its links' format would make them. Never labelled or logged with the link: its last characters open the delivery without the phone number |
@@ -1726,15 +1730,19 @@ the Supabase stack's network to reach the database.
   service's daily quota, "Sign-in codes per month" against its monthly one; their lines are
   written in the panels, so change them with a cap or the plan.
 - `metrics.email_follows`: delivery email links to a parcel followed each UTC day, as the
-  website counted them ([ANALYTICS.md](ANALYTICS.md)). "Delivery emails sent and links followed
+  website counted them ([ANALYTICS.md](ANALYTICS.md)), with those of the last day's reminder in `last_day_follows`. "Delivery emails sent and links followed
   per day" sets them beside the delivery emails sent, and "Delivery email links followed of
   sent, per week" gives the share. It is rough: opted-out readers count nothing, mail scanners
   that run pages add some, and a follow can come days after its email.
+- `metrics.last_days_to_collect`: parcels whose carrier named a last day to collect, by that day, by the `reminder`
+  sent (`notification`, `email`, `email_unsent` for an email due and not sent, `none`) and by how the wait ended
+  (`outcome`): collected `before` the reminder was due, `in_time` from then on, or `late`, `returned`, or still
+  `waiting`. "Reminders of the last day, per week" sets the links followed from the reminder's email beside them.
 - `metrics.push_sends_daily`: notifications sent each UTC day by platform (web, Apple, Android)
   and kind (`delivery`, a parcel's news to its account; `link`, a parcel link's alert), one per
   send to a browser or phone. The notices of a parcel added from an email or by an assistant,
-  and friends', keep their sends a few hours or days only and are left out. A send goes with
-  its browser, phone, link alert or parcel when that is removed, so a week reads a little
+  and friends', keep their sends a few hours or days only and are left out, as are the reminders of a last day to
+  collect, counted above by parcel. A send goes with its browser, phone, link alert or parcel when that is removed, so a week reads a little
   lower the later it is read. The "Notifications opened" row sets beside them the taps counted
   as `notification-open` of the same kinds, and the share opened.
 

@@ -322,6 +322,7 @@ are virtual names, never real URLs.
 - **Notifications opened** (`notification-open`): `spot` names what the notification was
   about: `delivery` for a parcel's news to its account, `link` for a parcel link's alert,
   `email-added` and `assistant-added` for a parcel added from an email or by an assistant,
+  `pickup-reminder` for the last day to collect a parcel, to its account or a link's alert,
   `friend` for a friend's. The server puts the kind in each notification (`data.kind` for a
   browser, `push_kind` for a phone; [src/lib/pushKinds.ts](../src/lib/pushKinds.ts)). On the
   web the service worker marks the address it opens with it (`opened=push-<kind>`), and the
@@ -452,14 +453,15 @@ language and part, which Grafana reads.
 
 ## Delivery email links followed
 
-A delivery email's link to its parcel ends with `from=email`
+A delivery email's link to its parcel ends with `from=email`, or `from=email-last-day` in the
+reminder of the last day to collect it
 ([`src/server/email/deliveryEmails.ts`](../src/server/email/deliveryEmails.ts)), and nothing of
-the reader's. When the web app opens `/` with it, it sends `POST /api/public/email-follows`, with
-no body, under the same opt-outs as Umami and never from a browser a program drives, then drops
-the mark from the address, so a reload or a shared address counts nothing
+the reader's. When the web app opens `/` with it, it sends `POST /api/public/email-follows`
+(`?last_day=1` for the reminder), with no body, under the same opt-outs as Umami and never from a
+browser a program drives, then drops the mark from the address, so a reload or a shared address counts nothing
 ([`src/lib/emailFollow.ts`](../src/lib/emailFollow.ts)). The phone apps don't open `/`, so every
 follow goes through the website. The server keeps only `metrics.email_follows`: follows each
-UTC day. Emails sent before the mark carry none and count nothing.
+UTC day, and how many of them came from a reminder. Emails sent before the mark carry none and count nothing.
 
 To check a deployment, open the app, change a harmless setting, and confirm the page view
 and event in Umami. iPhone changes need a new app build.

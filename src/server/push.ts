@@ -15,6 +15,7 @@ import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
 import { deliveryWallClock, languageTags, translateMessage, withClockTime } from '../lib/messages';
 import { collectByWords } from '../lib/parcelStatus';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
+import { pickupPoint } from '../lib/pickupPoint';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
 import { capitalized } from '../peek/parcel/summary';
@@ -57,6 +58,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Label created',
     title_in_transit: 'On its way',
     title_ready_for_pickup: 'Ready for pickup',
+    title_last_day: 'Last day to collect is tomorrow',
     title_delivered: 'It’s arrived',
     title_collected: 'Picked up',
     title_failed_attempt: 'Delivery missed',
@@ -101,6 +103,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Etikett erstellt',
     title_in_transit: 'Unterwegs',
     title_ready_for_pickup: 'Abholbereit',
+    title_last_day: 'Morgen ist der letzte Abholtag',
     title_delivered: 'Angekommen',
     title_collected: 'Abgeholt',
     title_failed_attempt: 'Zustellung verpasst',
@@ -145,6 +148,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Étiquette créée',
     title_in_transit: 'En route',
     title_ready_for_pickup: 'Prêt à être retiré',
+    title_last_day: 'Demain, dernier jour de retrait',
     title_delivered: 'Bien arrivé',
     title_collected: 'Colis retiré',
     title_failed_attempt: 'Livraison manquée',
@@ -189,6 +193,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Etichetta creata',
     title_in_transit: 'In viaggio',
     title_ready_for_pickup: 'Pronto per il ritiro',
+    title_last_day: 'Domani ultimo giorno per il ritiro',
     title_delivered: 'È arrivato',
     title_collected: 'Ritirato',
     title_failed_attempt: 'Consegna mancata',
@@ -233,6 +238,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Etiqueta creada',
     title_in_transit: 'En camino',
     title_ready_for_pickup: 'Listo para recoger',
+    title_last_day: 'Mañana, último día de recogida',
     title_delivered: 'Ha llegado',
     title_collected: 'Recogido',
     title_failed_attempt: 'Entrega fallida',
@@ -277,6 +283,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Etiqueta criada',
     title_in_transit: 'A caminho',
     title_ready_for_pickup: 'Pronta para levantamento',
+    title_last_day: 'Amanhã é o último dia para levantar',
     title_delivered: 'Chegou',
     title_collected: 'Levantada',
     title_failed_attempt: 'Entrega falhada',
@@ -321,6 +328,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Zarejestrowana przez nadawcę',
     title_in_transit: 'W drodze',
     title_ready_for_pickup: 'Do odbioru',
+    title_last_day: 'Jutro ostatni dzień na odbiór',
     title_delivered: 'Dotarła',
     title_collected: 'Paczka odebrana',
     title_failed_attempt: 'Nieudane doręczenie',
@@ -365,6 +373,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Etiqueta criada',
     title_in_transit: 'A caminho',
     title_ready_for_pickup: 'Pronta para retirada',
+    title_last_day: 'Amanhã é o último dia para retirar',
     title_delivered: 'Chegou',
     title_collected: 'Retirada',
     title_failed_attempt: 'Entrega não realizada',
@@ -409,6 +418,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Этикетка создана',
     title_in_transit: 'Уже в пути',
     title_ready_for_pickup: 'Готова к выдаче',
+    title_last_day: 'Завтра последний день хранения',
     title_delivered: 'Посылка прибыла',
     title_collected: 'Посылка получена',
     title_failed_attempt: 'Не удалось вручить',
@@ -453,6 +463,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: 'Етикетку створено',
     title_in_transit: 'Уже в дорозі',
     title_ready_for_pickup: 'Готова до видачі',
+    title_last_day: 'Завтра останній день зберігання',
     title_delivered: 'Посилка прибула',
     title_collected: 'Посилку отримано',
     title_failed_attempt: 'Не вдалося вручити',
@@ -497,6 +508,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_registered: '已生成面单',
     title_in_transit: '在路上了',
     title_ready_for_pickup: '可以取件了',
+    title_last_day: '明天是取件的最后一天',
     title_delivered: '包裹到了',
     title_collected: '已取件',
     title_failed_attempt: '派送未成功',
@@ -641,15 +653,51 @@ export function assistantAddedNotificationCopy(
   return { locale, title: pushCopy(locale).assistant_added_title!.replace('{{name}}', () => name), body };
 }
 
+/**
+ * What reminds a reader, the day before, that a parcel at its pickup point can be collected for one more day
+ * (`claim_pickup_reminder_push`): the parcel's name, that it waits, then where: the pickup point as its carrier names
+ * it, else the scan's place. A parcel link's alert (`link_id`) has no name, and leaves its line to a device that keeps
+ * one, as the link's other notifications do (`afterName`).
+ */
+export function pickupReminderNotification(row: JsonObject, now = Date.now()): { web: JsonObject; native: JsonObject } {
+  const locale = notificationLocale(row.locale);
+  const link = stringField(row, 'link_id');
+  const id = stringField(row, 'package_id');
+  const told: JsonObject = { ...row, stage: 'ready_for_pickup', label: link ? null : row.label };
+  const point = pickupPoint(stringField(row, 'pickup_point'))?.name;
+  const title = pushCopy(locale).title_last_day!;
+  const body = notificationBody(told, locale, now, told.label, undefined, point);
+  const own = link ? { link_id: link, ...afterName(told, locale, now, '') } : { parcel_id: id };
+  const kind = 'pickup-reminder' satisfies PushKind;
+  return {
+    web: {
+      title, body, lang: locale, ...WEB_NOTIFICATION_PICTURES, tag: link ? `parcel-link-${link}` : `parcel-${id}`,
+      ...link ? own : {}, data: { url: link ? `/p/${link}` : `/?parcel=${id}`, kind },
+    },
+    native: {
+      aps: {
+        alert: { title, body }, sound: 'default', badge: 1, 'thread-id': link ? `link-${link}` : id,
+        ...link ? { 'mutable-content': 1 } : {},
+      },
+      ...own, push_kind: kind,
+    },
+  };
+}
+
 /** One of the app's own words in a notification's language, so both say the same. */
 function appWord(locale: Locale, key: string): string | undefined {
   const messages: Record<string, string> = messagesFor(locale);
   return Object.hasOwn(messages, key) ? messages[key] : undefined;
 }
 
+/** How a language writes the first of a month where a bare "1" reads as a mistake. */
+const FIRST_OF_MONTH: Partial<Record<Locale, string>> = { fr: '1er', 'pt-br': '1º' };
+
 /** A day of the year as a sentence names it: "9 October", without the year. */
-function notificationDay(day: DateTime, locale: Locale): string {
-  return day.setLocale(languageTags[locale]).toLocaleString({ day: 'numeric', month: 'long' });
+export function notificationDay(day: DateTime, locale: Locale): string {
+  const written = day.setLocale(languageTags[locale]).toLocaleString({ day: 'numeric', month: 'long' });
+  const first = FIRST_OF_MONTH[locale];
+  return first ? written.replace(/^1(?= )/, first) : written;
 }
 
 interface ExpectedDelivery {
@@ -848,15 +896,16 @@ function notificationPlace(row: JsonObject, locale: Locale): unknown {
 
 /**
  * The line under the title: what leads it (the parcel's name, for whoever may
- * read it), then the detail, then the scan's place on a line of its own (`notificationPlace`).
+ * read it), then the detail, then the scan's place on a line of its own (`notificationPlace`), or the `place` given.
  */
 function notificationBody(
   row: JsonObject, locale: Locale, now: number, lead = row.label, detail = notificationDetail(row, locale, now),
+  place: unknown = notificationPlace(row, locale),
 ): string {
   const name = notificationText(lead, 80);
   const primary = notificationText(name ? `${name} · ${detail}` : capitalized(detail, languageTags[locale]), 220);
   const remaining = 220 - [...primary].length - 1;
-  const location = remaining > 1 ? notificationText(notificationPlace(row, locale), Math.min(140, remaining)) : '';
+  const location = remaining > 1 ? notificationText(place, Math.min(140, remaining)) : '';
   return location ? `${primary}\n${location}` : primary;
 }
 
@@ -1280,7 +1329,7 @@ export class WebPushNotificationService {
       },
       JSON.stringify(payload ?? this.payload(row)),
       {
-        TTL: 86_400,
+        TTL: keptSeconds(row, this.now()),
         timeout: 15_000,
         vapidDetails: {
           subject: this.subject,
@@ -1692,6 +1741,13 @@ async function postApns(
  */
 export type NativeTransport = 'apns' | 'fcm' | 'unifiedpush' | 'inbox';
 
+/** A push service keeps a notification a day for a device it can't reach, or until its news is over (`row.expires_at`). */
+const KEPT_SECONDS = 86_400;
+function keptSeconds(row: JsonObject, now: number): number {
+  const over = Date.parse(stringField(row, 'expires_at'));
+  return Number.isNaN(over) ? KEPT_SECONDS : Math.min(KEPT_SECONDS, Math.max(60, Math.floor((over - now) / 1_000)));
+}
+
 /** What replaces an earlier notification for the same thing: given, else the parcel's id, else the friend's. */
 function collapseKey(row: JsonObject, given?: string): string {
   const packageId = stringField(row, 'package_id');
@@ -1957,7 +2013,7 @@ export class NativePushNotificationService extends AppPushNotificationService {
       'apns-topic': this.bundleId,
       'apns-push-type': 'alert',
       'apns-priority': '10',
-      'apns-expiration': String(Math.floor(this.now()) + 86_400),
+      'apns-expiration': String(Math.floor(this.now()) + keptSeconds(row, this.now() * 1_000)),
       'content-type': 'application/json',
     };
     const collapse = collapseKey(row, collapseId);
@@ -2016,7 +2072,7 @@ export class FcmPushNotificationService extends AppPushNotificationService {
   async send(row: JsonObject, payload?: JsonObject, collapseId?: string): Promise<void> {
     const data = fcmData(payload ?? this.eventPayload(row));
     const key = data.parcel_id || data.link_id ? '' : collapseKey(row, collapseId);
-    await this.fcm.send(stringField(row, 'token'), data, key);
+    await this.fcm.send(stringField(row, 'token'), data, key, keptSeconds(row, this.now() * 1_000));
   }
 
   isExpired(error: unknown): boolean {
@@ -2093,7 +2149,7 @@ export class UnifiedPushNotificationService extends AppPushNotificationService {
       { endpoint: stringField(row, 'endpoint'), keys: { p256dh: stringField(row, 'p256dh'), auth: stringField(row, 'auth') } },
       JSON.stringify(boundedAppData(fcmData(payload ?? this.eventPayload(row)))),
       {
-        TTL: 86_400,
+        TTL: keptSeconds(row, this.now() * 1_000),
         urgency: 'high',
         ...topic ? { topic } : {},
         vapidDetails: { subject: this.subject, publicKey: this.publicKey, privateKey: this.privateKey },

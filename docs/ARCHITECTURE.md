@@ -552,7 +552,8 @@ Key server modules:
   - Addresses stay out of logs, metric labels and error reports.
   - The email has no tracking pixel, no rewritten link and no remote content: its picture
     travels inside it. Its link to the parcel ends with `from=email` and nothing of the
-    reader's; the web app counts the follow and drops the mark ([ANALYTICS.md](ANALYTICS.md)).
+    reader's (`from=email-last-day` in a reminder); the web app counts the follow and drops the mark
+    ([ANALYTICS.md](ANALYTICS.md)).
   - Every email carries a token that names its account, signed with a key derived from the
     service-role key. With it, and without a sign-in, `POST /api/email/unsubscribe` switches
     that account's delivery email off or back on, and nothing else. A token this server did
@@ -1736,7 +1737,7 @@ number, which no carrier tracks.
   while the parcel waits and the day has not passed on the delivery carrier's clock: "Collect by
   Mon 28 Dec", "Collect by tomorrow", then "Last day to collect". The "Ready for pickup"
   notification and email say it too; a gift still wrapped does not
-  ([`collectBy.ts`](../src/server/collectBy.ts)).
+  ([`collectBy.ts`](../src/server/collectBy.ts)). Its reader is reminded the day before (Notifications).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token
@@ -1965,6 +1966,20 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
     one that is not the parcel's newest.
   - A send that fails is tried again a quarter of an hour later, then an hour later,
     while the parcel still shows that stage.
+- "Last day to collect is tomorrow": each reader of a parcel at its pickup point is reminded
+  once, at 10:00 the day before the last day its carrier names, on the reader's clock, or the
+  delivery's for one who sent none ([`pickupReminders.ts`](../src/server/pickupReminders.ts)).
+  - It follows the choices made for the pickup's own notification and email, with no setting of
+    its own: an account that gets the parcel's pickup as a notification gets a notification, else
+    an email when its delivery email is on, never both. The email is not sent yet
+    (`REMINDS_BY_EMAIL`): who is due one is only kept. A parcel link's alert gets a notification,
+    but for a gift's.
+  - The parcel's carrier is asked again half an hour before. Only its own answer, not a universal
+    provider's, that the parcel still waits sends the reminder; without one Peek asks again every
+    half hour until 20:00, then sends none.
+  - A parcel its carrier gave a day or less to collect gets none, nor one added once the reminder
+    was due. `pickup_reminders` keeps who was reminded: a last day that changes later brings no second one.
+  - A reminder held by quiet hours, or by a phone that is off, is dropped when the last day begins.
 
 ## Copy and languages
 

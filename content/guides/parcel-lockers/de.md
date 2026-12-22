@@ -125,7 +125,7 @@ Ja, mit der Sendungsnummer des Paketdiensts, wie jedes andere Paket. Füge sie i
 
 Nennt der Paketdienst die Abholstelle, zeigt Peek sie beim Paket unter „Abholstelle“, mit Route, Auf Karte zeigen und Adresse kopieren, nach der Abholung dann „Abgeholt bei“. Die meisten Paketdienste nennen die Abholstelle nur, solange das Paket dort wartet.
 
-Peek benachrichtigt dich, sobald ein Paket abholbereit ist. Es gibt auch eine E-Mail, die aus bleibt, bis du sie einschaltest: eine, wenn ein Paket abholbereit ist, und eine, wenn es zugestellt ist.
+Peek benachrichtigt dich, sobald ein Paket abholbereit ist, und erinnert dich am Tag vor dem letzten Abholtag, wenn der Paketdienst ihn nennt. Es gibt auch eine E-Mail, die aus bleibt, bis du sie einschaltest: eine, wenn ein Paket abholbereit ist, und eine, wenn es zugestellt ist.
 
 Peek zeigt und speichert den Code nicht, der das Fach öffnet. Den gibt es nur per SMS, E-Mail oder App des Paketdiensts. Fügst du in Peek einen 6-stelligen Code ein, ohne einen Paketdienst zu wählen, meldet Peek „Das sieht nach einem Abholcode aus“ und bittet dich stattdessen um die Sendungsnummer aus der Versandmail.
 

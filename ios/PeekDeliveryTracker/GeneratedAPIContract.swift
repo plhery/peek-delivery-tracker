@@ -13158,6 +13158,7 @@ enum NotificationPreferencesDistance: String, Codable, CaseIterable, Hashable, S
 enum SentDeliveryEmailStage: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case delivered
     case readyForPickup = "ready_for_pickup"
+    case lastDay = "last_day"
 
     var id: String { rawValue }
 }

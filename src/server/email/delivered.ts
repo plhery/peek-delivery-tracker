@@ -3,10 +3,11 @@ import 'server-only';
 import { DateTime, IANAZone } from 'luxon';
 import { placeTimeZone } from 'universal-parcel-scraper/places';
 import { deliveryWallClock } from '../../lib/messages';
+import { timeZoneRegion } from '../../lib/postcodeExample';
 import { sortEventsDesc } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 import { carrierTimezone } from '../carriers';
-import type { DeliveredTime, EmailStage } from './types';
+import type { DeliveredTime, ScanEmailStage } from './types';
 
 /**
  * When a parcel was delivered, or reached its pickup point, as much as the
@@ -24,7 +25,7 @@ export type DeliveredWhen =
  * as the app orders scans. A scan served under another (`relayOf`) gives way
  * to that one.
  */
-export function deliveredScan(parcel: ParcelWithEvents, stage: EmailStage = 'delivered'): TrackingEvent | null {
+export function deliveredScan(parcel: ParcelWithEvents, stage: ScanEmailStage = 'delivered'): TrackingEvent | null {
   return sortEventsDesc(parcel.events.filter((event) => event.stage === stage && !event.relayOf))[0] ?? null;
 }
 
@@ -83,16 +84,26 @@ export function readerZone(timezone: string): string {
 }
 
 /**
+ * The language as the reader's country writes its dates, by the clock it keeps: "12/22/2026" in New York, "22/12/2026"
+ * in London. The language's own form where the clock names no country, or one with no form in that language.
+ */
+function dateLanguage(languageTag: string, timezone: string): string {
+  const country = timeZoneRegion(timezone);
+  const tag = `${languageTag.split('-')[0]}-${country}`;
+  return country && new Intl.DateTimeFormat(tag).resolvedOptions().locale === tag ? tag : languageTag;
+}
+
+/**
  * When the parcel was delivered, or reached its pickup point when `stage` says
  * so, for a reader in `timezone` at `now`. A scan served with its `day` is that
  * day. Else `known` is what the sender read in the carrier's own data; left
  * out, the scan is judged by its timestamp. A
  * scan later than `now`, or without a readable time, says nothing. Dates are
- * written as push notifications write them; times on the 24-hour clock unless
+ * written as the reader's country writes them; times on the 24-hour clock unless
  * `use24HourTime` is false.
  */
 export function deliveredWhen(parcel: ParcelWithEvents, { stage = 'delivered', known, timezone, now, languageTag, use24HourTime = true }: {
-  stage?: EmailStage;
+  stage?: ScanEmailStage;
   known?: DeliveredTime;
   timezone: string;
   now: Date;
@@ -102,7 +113,8 @@ export function deliveredWhen(parcel: ParcelWithEvents, { stage = 'delivered', k
   const scan = deliveredScan(parcel, stage);
   const at = scan ? DateTime.fromISO(scan.occurredAt, { setZone: true }) : null;
   if (!scan || !at?.isValid || at.toMillis() > now.getTime()) return { kind: 'plain' };
-  const written = (day: DateTime) => day.setLocale(languageTag).toLocaleString(DateTime.DATE_SHORT);
+  const dates = dateLanguage(languageTag, timezone);
+  const written = (day: DateTime) => day.setLocale(dates).toLocaleString(DateTime.DATE_SHORT);
   // A scan the carrier dated by its day alone is served with that day: its time only orders it.
   const given = scan.day ? DateTime.fromISO(scan.day) : null;
   if (given?.isValid) return { kind: 'day', date: written(given) };

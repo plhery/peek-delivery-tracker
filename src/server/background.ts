@@ -21,6 +21,7 @@ import { readSyncQueueWith, recordEmailDoubtfulParcel, recordParcelAlertRemoved,
 import { pushServices } from './push';
 import { EmailAddedPushService, EmailAddedPushWorker } from './emailAddedPush';
 import { AssistantAddedPushService, AssistantAddedPushWorker } from './assistantAddedPush';
+import { PickupReminderService, PickupReminderWorker } from './pickupReminders';
 import { FriendshipPushService, FriendshipPushWorker } from './friendshipPush';
 import { ReviewQueueReplay } from './reviewQueues';
 import { serviceClient } from './runtime';
@@ -754,6 +755,8 @@ interface BackgroundRuntime {
   emailAddedWorker: EmailAddedPushWorker;
   /** "Added by Claude": each parcel an assistant added, to its account's browsers and phones. */
   assistantAddedWorker: AssistantAddedPushWorker;
+  /** "Last day to collect is tomorrow": to the readers of a parcel at its pickup point, by notification or email. */
+  pickupReminderWorker: PickupReminderWorker;
   reviews: ReviewQueueReplay;
 }
 
@@ -766,13 +769,15 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   if (!client) return null;
   const current = globalBackground.__deliveryBackgroundRuntime;
   if (current?.state.draining) return current;
-  if (current?.client === client && current.friendshipWorker && current.emailAddedWorker && current.assistantAddedWorker && current.reviews) {
+  if (current?.client === client && current.friendshipWorker && current.emailAddedWorker && current.assistantAddedWorker
+    && current.pickupReminderWorker && current.reviews) {
     current.worker.start();
     for (const reader of current.readerWorkers) reader.start();
     current.scheduler.start();
     current.friendshipWorker.start();
     current.emailAddedWorker.start();
     current.assistantAddedWorker.start();
+    current.pickupReminderWorker.start();
     current.reviews.start();
     return current;
   }
@@ -782,6 +787,7 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   current?.friendshipWorker?.stop();
   current?.emailAddedWorker?.stop();
   current?.assistantAddedWorker?.stop();
+  current?.pickupReminderWorker?.stop();
   current?.reviews?.stop();
   const state = initialState();
   const notifier = pushServices(client);
@@ -802,9 +808,17 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   const assistantAddedWorker = new AssistantAddedPushWorker(new AssistantAddedPushService(
     client, notifier.web, notifier.native, notifier.fcm, notifier.unifiedpush, notifier.inbox,
   ));
+  const reminders = new PickupReminderService(
+    client, notifier.web, notifier.native, notifier.fcm, notifier.unifiedpush, notifier.inbox,
+  );
+  reminders.emails = emails;
+  reminders.wakeSync = wakeSyncWorker;
+  const pickupReminderWorker = new PickupReminderWorker(reminders);
   // Once per deployed version, the support backlog is replayed against it.
   const reviews = new ReviewQueueReplay(client);
-  const runtime = { client, state, worker, readerWorkers, scheduler, friendshipWorker, emailAddedWorker, assistantAddedWorker, reviews };
+  const runtime = {
+    client, state, worker, readerWorkers, scheduler, friendshipWorker, emailAddedWorker, assistantAddedWorker, pickupReminderWorker, reviews,
+  };
   globalBackground.__deliveryBackgroundRuntime = runtime;
   // Each scrape reads the queue this worker serves.
   readSyncQueueWith(() => client.syncQueue());
@@ -814,6 +828,7 @@ export function startBackgroundServices(): BackgroundRuntime | null {
   friendshipWorker.start();
   emailAddedWorker.start();
   assistantAddedWorker.start();
+  pickupReminderWorker.start();
   reviews.start();
   // A shop's link that named no parcel yet is asked again every few minutes' run (shopWaits.ts).
   startShopWaits(client);
@@ -854,6 +869,7 @@ export async function drainBackgroundServices(): Promise<void> {
   runtime.friendshipWorker.stop();
   runtime.emailAddedWorker.stop();
   runtime.assistantAddedWorker.stop();
+  runtime.pickupReminderWorker.stop();
   runtime.reviews.stop();
   stopShopWaits();
   stopOutgoingEmailWatch();

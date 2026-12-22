@@ -5,7 +5,7 @@ import { SupabaseServiceClient } from './supabase';
 
 let address = 0;
 const nextIp = () => `198.51.100.${++address % 250}`;
-const send = (headers: Record<string, string> = {}, body?: string) => POST(new NextRequest('https://delivery.example/api/public/email-follows', {
+const send = (headers: Record<string, string> = {}, body?: string, query = '') => POST(new NextRequest(`https://delivery.example/api/public/email-follows${query}`, {
   method: 'POST',
   headers: { 'x-real-ip': nextIp(), ...headers },
   body,
@@ -27,7 +27,7 @@ describe('counting a delivery email link followed', () => {
     expect(response.status).toBe(204);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(await response.text()).toBe('');
-    expect(record).toHaveBeenCalledExactlyOnceWith();
+    expect(record).toHaveBeenCalledExactlyOnceWith(false);
   });
 
   it('asks the database to add one, with nothing else', async () => {
@@ -38,6 +38,12 @@ describe('counting a delivery email link followed', () => {
     expect(String(url)).toBe('https://database.example/rest/v1/rpc/record_email_follow');
     expect(init?.method).toBe('POST');
     expect(init?.body).toBe('{}');
+  });
+
+  it('counts the reminder of a last day to collect apart too', async () => {
+    const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 204 }));
+    expect((await send({}, undefined, '?last_day=1')).status).toBe(204);
+    expect(request.mock.calls[0]![1]?.body).toBe('{"p_last_day":true}');
   });
 
   it('refuses a page on another site', async () => {

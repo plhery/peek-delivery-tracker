@@ -95,7 +95,8 @@ export function ownSenderAddress(env: NodeJS.ProcessEnv = process.env): string |
 }
 
 /**
- * Whether a link is one the server's own delivery emails open their parcel with (`<site>/?parcel=<id>&from=email`), on
+ * Whether a link is one the server's own delivery emails open their parcel with (`<site>/?parcel=<id>&from=email`, or
+ * `from=email-last-day` in a reminder), on
  * the site's address or one it had before: nobody else's email holds one, but a reply that quotes it.
  */
 export function isDeliveryEmailLink(link: string, env: NodeJS.ProcessEnv = process.env): boolean {
@@ -103,7 +104,7 @@ export function isDeliveryEmailLink(link: string, env: NodeJS.ProcessEnv = proce
     const hosts = siteHosts(env);
     const url = new URL(link);
     return hosts !== null && (url.origin === hosts.canonicalOrigin || hosts.legacyHosts.includes(url.hostname))
-      && url.searchParams.has('parcel') && url.searchParams.get('from') === 'email';
+      && url.searchParams.has('parcel') && ['email', 'email-last-day'].includes(url.searchParams.get('from') ?? '');
   } catch {
     return false;
   }

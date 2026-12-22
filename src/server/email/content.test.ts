@@ -327,6 +327,28 @@ describe('deliveryEmailContent for a parcel ready for pickup', () => {
     expect((await until('2026-10-03')).line).toBe('Last day to collect');
   });
 
+  it('reminds that tomorrow is the last day to collect it, where it waits, and until when', async () => {
+    const reminder = { stage: 'last_day', deliveredTime: 'none' } as const;
+    const email = await deliveryEmailContent({ ...waiting(KIOSK, { pickup_deadline: '2026-10-04' }), ...reminder });
+    expect(email.subject).toBe(english('email.lastDay.subject', { name: 'New sneakers' }));
+    expect(email.text.split('\n').slice(0, 3)).toEqual([
+      english('email.lastDay.title', { name: 'New sneakers' }),
+      english('email.lastDay.by', { carrier: 'DHL', date: '4 October' }),
+      english('email.pickup.textLine', { label: en['detail.pickupPoint'], value: 'Example Kiosk, Kioskweg 2, 8888 Kioskdorf' }),
+    ]);
+    // Its sentence says the day: no line of its own does, and the card, still waiting, says no time.
+    expect(email.html).not.toContain('Collect by');
+    expect(cardInput()).toMatchObject({ stage: 'ready_for_pickup', when: null, timed: false });
+
+    const nameless = await deliveryEmailContent({ ...waiting('', { label: '', carrier: 'unknown', pickup_deadline: '2026-10-04' }), ...reminder });
+    expect(nameless.subject).toBe(en['email.lastDay.subjectUnnamed']);
+    expect(nameless.text.split('\n').slice(0, 2)).toEqual([en['email.lastDay.titleUnnamed'], english('email.lastDay.line', { date: '4 October' })]);
+
+    const first = await deliveryEmailContent({ ...waiting(KIOSK, { pickup_deadline: '2026-11-01' }), ...reminder, locale: 'fr' });
+    expect(sentence(first.text)).toContain('jusqu’au 1er novembre.');
+    await expect(deliveryEmailContent({ ...waiting(), ...reminder })).rejects.toThrow('last day');
+  });
+
   it('searches for a place the carrier only names, and leaves the place out when the carrier gives none', async () => {
     const named = await deliveryEmailContent(waiting('Example Kiosk'));
     const search = 'https://www.google.com/maps/search/?api=1&query=Example%20Kiosk';

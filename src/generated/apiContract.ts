@@ -163188,7 +163188,7 @@ export interface ApiTwinNumbers {
 
 export interface ApiSentDeliveryEmail {
   "packageId": string | null;
-  "stage": "delivered" | "ready_for_pickup";
+  "stage": "delivered" | "ready_for_pickup" | "last_day";
   "sentAt": string;
 }
 

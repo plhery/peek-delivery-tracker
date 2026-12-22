@@ -1,9 +1,11 @@
 import type { ApiPackageRow } from '../../generated/apiContract';
 import type { Locale } from '../../lib/locale';
 
-/** What an email tells of a parcel: it was delivered, or it waits at a pickup point. */
-export type EmailStage = 'delivered' | 'ready_for_pickup';
-export const EMAIL_STAGES: readonly EmailStage[] = ['delivered', 'ready_for_pickup'];
+/** The scans an email tells of a parcel: it was delivered, or it waits at a pickup point. */
+export type ScanEmailStage = 'delivered' | 'ready_for_pickup';
+export const SCAN_EMAIL_STAGES: readonly ScanEmailStage[] = ['delivered', 'ready_for_pickup'];
+/** What an email tells of a parcel: a scan, or, the day before, the last day to collect it (`last_day`). */
+export type EmailStage = ScanEmailStage | 'last_day';
 
 /** The `Content-ID` of the map card, which the HTML shows as `cid:…`. */
 export const DELIVERY_CARD_CID = 'parcel-card@peek';

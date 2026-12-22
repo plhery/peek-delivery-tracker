@@ -1191,10 +1191,10 @@ describe('delivery emails', () => {
     });
     await expect(client.claimDeliveryEmails(20, 5, 80)).resolves.toEqual({
       send: [
-        { id: 'claim-1', packageId: parcel, userId: owner, eventId: 'scan-1', stage: 'ready_for_pickup', timezone: 'Europe/Paris', clock: '12', distance: 'mi', deliveredTime: 'date' },
+        { id: 'claim-1', packageId: parcel, userId: owner, stage: 'ready_for_pickup', timezone: 'Europe/Paris', clock: '12', distance: 'mi', deliveredTime: 'date' },
         // A claim without a stage is a delivery, as before pickups were emailed. Without a time zone or a known kind of
         // time, the email says less rather than something wrong; without a clock or units it writes its language's.
-        { id: 'claim-2', packageId: 'parcel-2', userId: owner, eventId: 'scan-2', stage: 'delivered', timezone: 'Europe/Zurich', clock: null, distance: null, deliveredTime: 'none' },
+        { id: 'claim-2', packageId: 'parcel-2', userId: owner, stage: 'delivered', timezone: 'Europe/Zurich', clock: null, distance: null, deliveredTime: 'none' },
       ],
       accountCap: 2,
       serviceCap: 1,
@@ -1208,6 +1208,39 @@ describe('delivery emails', () => {
       request.mockResolvedValue(unexpected);
       await expect(client.claimDeliveryEmails(20, 5, 80)).rejects.toThrow('did not return the delivery emails');
     }
+  });
+
+  it('claims a reminder of a last day to collect with the same allowances', async () => {
+    const client = service();
+    const request = vi.spyOn(client, 'request').mockResolvedValue({
+      send: [{ id: 'claim-1', package_id: parcel, user_id: owner, event_id: null, stage: 'last_day', timezone: 'Europe/Paris', delivered_time: 'none' }],
+    });
+    await expect(client.claimLastDayEmail(5, 80)).resolves.toEqual({
+      send: [{ id: 'claim-1', packageId: parcel, userId: owner, stage: 'last_day', timezone: 'Europe/Paris', clock: null, distance: null, deliveredTime: 'none' }],
+      accountCap: 0, serviceCap: 0,
+    });
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/claim_last_day_email', { method: 'POST', body: { p_per_account: 5, p_per_day: 80 } });
+  });
+
+  it('reads who to remind of a last day to collect, and says how each is reminded', async () => {
+    const client = service();
+    const request = vi.spyOn(client, 'request').mockResolvedValue([
+      { package_id: parcel, user_id: owner, alert_id: null, last_day: '2026-12-28', timezone: 'Europe/Paris', joined_at: '2026-12-18T08:00:00+00:00', ready_at: '2026-12-21T12:00:00+00:00', asked_at: null, answered_at: null },
+      { package_id: parcel, user_id: null, alert_id: 'alert-1', last_day: '2026-12-28', timezone: null, joined_at: null, ready_at: null, asked_at: '2026-12-27T08:31:00+00:00', answered_at: '2026-12-27T08:31:09+00:00' },
+    ]);
+    const readers = await client.pickupReminderReaders(true);
+    expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/pickup_reminder_readers', { method: 'POST', body: { p_email: true } });
+    expect(readers).toEqual([
+      { packageId: parcel, userId: owner, alertId: null, lastDay: '2026-12-28', timezone: 'Europe/Paris', joinedAt: Date.parse('2026-12-18T08:00:00Z'), readyAt: Date.parse('2026-12-21T12:00:00Z'), askedAt: null, answeredAt: null },
+      { packageId: parcel, userId: null, alertId: 'alert-1', lastDay: '2026-12-28', timezone: null, joinedAt: null, readyAt: null, askedAt: Date.parse('2026-12-27T08:31:00Z'), answeredAt: Date.parse('2026-12-27T08:31:09Z') },
+    ]);
+    request.mockResolvedValueOnce('email').mockResolvedValueOnce(null);
+    const until = new Date('2026-12-27T23:00:00Z');
+    await expect(client.queuePickupReminder(readers[0]!, until, true)).resolves.toBe('email');
+    expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/queue_pickup_reminder', {
+      method: 'POST', body: { p_package_id: parcel, p_alert_id: null, p_last_day: '2026-12-28', p_expires_at: '2026-12-27T23:00:00.000Z', p_email: true },
+    });
+    await expect(client.queuePickupReminder(readers[1]!, until, true)).resolves.toBeNull();
   });
 
   it('ends a claim with its outcome and a reason code', async () => {
@@ -1353,12 +1386,14 @@ describe('delivery emails', () => {
     const request = vi.spyOn(client, 'request').mockResolvedValue([
       { package_id: parcel, stage: 'delivered', sent_at: '2026-10-03T12:13:00+00:00' },
       { package_id: parcel, stage: 'ready_for_pickup', sent_at: '2026-10-02T16:20:00+00:00' },
+      { package_id: parcel, stage: 'last_day', sent_at: '2026-10-01T08:00:00+00:00' },
       { package_id: null, stage: 'delivered', sent_at: '2026-09-30T09:00:00+00:00' },
       { package_id: parcel, stage: 'delivered', sent_at: null },
     ]);
     await expect(client.listDeliveryEmails()).resolves.toEqual([
       { packageId: parcel, stage: 'delivered', sentAt: '2026-10-03T12:13:00+00:00' },
       { packageId: parcel, stage: 'ready_for_pickup', sentAt: '2026-10-02T16:20:00+00:00' },
+      { packageId: parcel, stage: 'last_day', sentAt: '2026-10-01T08:00:00+00:00' },
       { packageId: null, stage: 'delivered', sentAt: '2026-09-30T09:00:00+00:00' },
     ]);
     expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/owned_delivery_emails', { method: 'POST', body: {} });

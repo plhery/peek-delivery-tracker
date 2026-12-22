@@ -36,7 +36,6 @@ function claim(number: number, changes: Partial<DeliveryEmailClaim> = {}): Deliv
     id: `57000000-0000-4000-a000-00000000000${number}`,
     packageId: `58000000-0000-4000-a000-00000000000${number}`,
     userId: alex,
-    eventId: `59000000-0000-4000-a000-00000000000${number}`,
     stage: 'delivered',
     timezone: 'Europe/Zurich',
     // As the account's app shows them.
@@ -184,6 +183,29 @@ describe('telling an account that its parcel was delivered', () => {
     expect(await service.dispatch()).toEqual({ sent: 1, failed: 0, skipped: 0 });
     expect(written.content).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ stage: 'ready_for_pickup' }));
     expect(logged('delivery_email')).toEqual([expect.objectContaining({ package_id: claim(1).packageId, stage: 'ready_for_pickup', outcome: 'sent' })]);
+  });
+
+  it('reminds of a last day to collect the same way, with a link that says so', async () => {
+    const reminders = vi.spyOn(client, 'claimLastDayEmail')
+      .mockResolvedValueOnce({ send: [claim(1, { stage: 'last_day', deliveredTime: 'none' })], accountCap: 0, serviceCap: 0 })
+      .mockResolvedValue({ send: [], accountCap: 0, serviceCap: 0 });
+    parcels.mockImplementation(async (packageId) => ({ ...parcel(packageId), pickup_deadline: '2026-10-04' }));
+    expect(await service.remind()).toEqual({ sent: 1, failed: 0, skipped: 0 });
+    expect(reminders.mock.calls).toEqual([[20, 80], [20, 80]]);
+    expect(claimed).not.toHaveBeenCalled();
+    expect(written.content).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      stage: 'last_day', journeyUrl: `https://peek.example.com/?parcel=${claim(1).packageId}&from=email-last-day`,
+    }));
+    expect(shops).toHaveBeenCalledExactlyOnceWith('last_day', 'line');
+  });
+
+  it('does not remind of a parcel that no longer waits until a last day', async () => {
+    vi.spyOn(client, 'claimLastDayEmail')
+      .mockResolvedValueOnce({ send: [claim(1, { stage: 'last_day' })], accountCap: 0, serviceCap: 0 })
+      .mockResolvedValue({ send: [], accountCap: 0, serviceCap: 0 });
+    expect(await service.remind()).toEqual({ sent: 0, failed: 0, skipped: 1 });
+    expect(finished).toHaveBeenCalledExactlyOnceWith(claim(1).id, 'skipped', 'no_last_day');
+    expect(transport.send).not.toHaveBeenCalled();
   });
 
   it.each(['timed', 'date', 'none'] as const)('tells the email what the delivered scan knows of its time: %s', async (deliveredTime) => {

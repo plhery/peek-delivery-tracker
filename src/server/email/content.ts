@@ -12,7 +12,7 @@ import { localeDistanceUnit, localeUses24HourTime } from '../../lib/units';
 import { capitalized } from '../../peek/parcel/summary';
 import { toParcel } from '../../store/apiRepo';
 import { errorType, logOperationalEvent } from '../observability';
-import { notificationText } from '../push';
+import { notificationDay, notificationText } from '../push';
 import { messagesFor } from '../requestLocale';
 import { privacyAddress, sourceUrl } from '../siteSettings';
 import type { DeliveryCard, DeliveryCardInput } from './card';
@@ -82,10 +82,14 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
   delete parcel.note;
   delete parcel.files;
   delete parcel.emailNote;
-  const stage = input.stage ?? 'delivered';
-  // The message's own words: the rest of the email is the same for all three. A delivered parcel whose last movement
+  const lastDay = input.stage === 'last_day' ? DateTime.fromISO(parcel.pickupDeadline ?? '') : null;
+  if (lastDay && !lastDay.isValid) throw new TypeError('A reminder needs the last day to collect the parcel');
+  // The scan the email tells: the reminder of the last day is of a parcel still ready for pickup.
+  const stage = input.stage === 'last_day' ? 'ready_for_pickup' : input.stage ?? 'delivered';
+  // The message's own words: the rest of the email is the same for all four. A delivered parcel whose last movement
   // before the delivery made it ready for pickup was collected there, as the app says; one taken back out for delivery was brought to the door.
-  const told = stage === 'ready_for_pickup' ? 'pickup' : collectedFromPickupPoint(scansToDelivery(parcel.events)) ? 'collected' : 'delivered';
+  const scanned = stage === 'ready_for_pickup' ? 'pickup' : collectedFromPickupPoint(scansToDelivery(parcel.events)) ? 'collected' : 'delivered';
+  const told = lastDay ? 'lastDay' : scanned;
   // Cut like a push title, and kept on one line: the name is also the subject.
   const name = notificationText(String(input.parcel.label ?? '').replace(/\p{Cc}/gu, ' '), 80);
   // The shop it was bought from, as the app's card says it: "From Amazon" under a name that does not say it already;
@@ -107,7 +111,7 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
   const distanceUnit = input.distance ?? localeDistanceUnit(languageTag);
   const when = deliveredWhen(parcel, { stage, known: input.deliveredTime, timezone: input.timezone, now: input.now, languageTag, use24HourTime });
   const waitsAt = stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint) : null;
-  const collectBy = stage === 'ready_for_pickup' && parcel.pickupDeadline
+  const collectBy = told === 'pickup' && parcel.pickupDeadline
     ? collectByWords(parcel.pickupDeadline, DateTime.fromJSDate(input.now, { zone: readerZone(input.timezone) }).toISODate()!, t, languageTag) : null;
 
   let card: DeliveryCard | null = null;
@@ -126,7 +130,9 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
     title: name ? t(`email.${told}.title`, { name }) : byShop ? t(`email.${told}.titleShop`, { shop: byShop }) : t(`email.${told}.titleUnnamed`),
     shop: shopLine && t('parcel.fromShop', { shop: shopLine.name }),
     // Whoever collected it, the carrier did not bring it: its sentence names nobody.
-    sentence: withClockTime(t(told === 'collected' || !deliverer ? `email.${told}.line.${when.kind}` : `email.${told}.by.${when.kind}`, {
+    sentence: lastDay ? t(deliverer ? 'email.lastDay.by' : 'email.lastDay.line', {
+      carrier: deliverer?.name ?? '', date: notificationDay(lastDay, locale),
+    }) : withClockTime(t(scanned === 'collected' || !deliverer ? `email.${scanned}.line.${when.kind}` : `email.${scanned}.by.${when.kind}`, {
       carrier: deliverer?.name ?? '', time: '{{time}}', date: 'date' in when ? when.date : '',
     }), 'time' in when ? when.time : '', use24HourTime),
     collectBy: collectBy && capitalized(collectBy, languageTag),
@@ -156,7 +162,8 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
 
 /**
  * The email that says a parcel was delivered, was collected from its pickup
- * point, or is ready to collect: subject, plain text, HTML and the map card.
+ * point, is ready to collect, or can be collected for one more day: subject,
+ * plain text, HTML and the map card.
  *
  * It names the parcel as its owner named it, and the shop it was bought from
  * as the app's card does, and, unless it was collected, the carrier, and says

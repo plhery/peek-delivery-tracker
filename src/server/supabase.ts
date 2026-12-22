@@ -6,7 +6,7 @@ import type { ApiGiftWords, ApiNativePushTransport, ApiTwinNumbers } from '../ge
 import { ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
 import { ADVANCED_SWITCH_NAMES } from '../lib/advancedSwitchList';
 import type { TrackingEvent } from '../types';
-import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types';
+import { SCAN_EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types';
 import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
 import { assistantFamily, type AssistantFamily } from './assistants/family';
@@ -385,8 +385,7 @@ export interface DeliveryEmailClaim {
   id: string;
   packageId: string;
   userId: string;
-  eventId: string;
-  /** What the email tells. */
+  /** What the email tells: a scan, or the last day to collect the parcel. */
   stage: EmailStage;
   /** The account's time zone, which the scan's time is told in. */
   timezone: string;
@@ -395,6 +394,45 @@ export interface DeliveryEmailClaim {
   distance: 'km' | 'mi' | null;
   /** What the scan knows of its time, as the notification queues read it. */
   deliveredTime: DeliveredTime;
+}
+
+/** The emails a claim hands out to send, and how many it passed over because an allowance was used up. */
+export interface ClaimedDeliveryEmails { send: DeliveryEmailClaim[]; accountCap: number; serviceCap: number }
+
+function claimedEmails(result: unknown): ClaimedDeliveryEmails {
+  if (!isRecord(result) || !Array.isArray(result.send)) throw new SupabaseError('Supabase did not return the delivery emails');
+  return {
+    send: result.send.filter(isRecord).map((claim) => ({
+      id: String(claim.id),
+      packageId: String(claim.package_id),
+      userId: String(claim.user_id),
+      stage: claim.stage === 'ready_for_pickup' || claim.stage === 'last_day' ? claim.stage : 'delivered',
+      timezone: typeof claim.timezone === 'string' ? claim.timezone : 'Europe/Zurich',
+      clock: claim.clock === '24' || claim.clock === '12' ? claim.clock : null,
+      distance: claim.distance === 'km' || claim.distance === 'mi' ? claim.distance : null,
+      deliveredTime: claim.delivered_time === 'timed' || claim.delivered_time === 'date' ? claim.delivered_time : 'none',
+    })),
+    accountCap: Number(result.account_cap ?? 0),
+    serviceCap: Number(result.service_cap ?? 0),
+  };
+}
+
+/** Someone to remind of a parcel's last day to collect: its account, or a parcel link's alert (`alertId`). Times in ms. */
+export interface PickupReminderReader {
+  packageId: string;
+  userId: string | null;
+  alertId: string | null;
+  /** The last day to collect, as `2026-12-28`. */
+  lastDay: string;
+  /** The time zone the reader's app or browser sent, or null for one that sent none. */
+  timezone: string | null;
+  /** When it began to follow the parcel. */
+  joinedAt: number | null;
+  /** When the parcel reached its pickup point. */
+  readyAt: number | null;
+  /** When the carrier was last asked, in the last day, and last answered itself that the parcel waits. */
+  askedAt: number | null;
+  answeredAt: number | null;
 }
 
 /** How a claimed delivery email ended. A failed one is claimed again while it is fresh and attempts are left. */
@@ -2037,6 +2075,48 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
+  /**
+   * The readers of parcels waiting at a pickup point whose last day to collect is near, not reminded of it yet. `email`
+   * says whether this server sends the reminder by email, to an account that gets no notification of its pickups.
+   */
+  async pickupReminderReaders(email: boolean): Promise<PickupReminderReader[]> {
+    const text = (value: unknown) => typeof value === 'string' && value ? value : null;
+    const time = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : null;
+    return rows(await this.request('/rest/v1/rpc/pickup_reminder_readers', { method: 'POST', body: { p_email: email } }))
+      .map((row) => ({
+        packageId: String(row.package_id), userId: text(row.user_id), alertId: text(row.alert_id), lastDay: String(row.last_day),
+        timezone: text(row.timezone), joinedAt: time(row.joined_at), readyAt: time(row.ready_at),
+        askedAt: time(row.asked_at), answeredAt: time(row.answered_at),
+      }));
+  }
+
+  /**
+   * Reminds a reader once of a parcel's last day, until `expiresAt`, while it still waits until then: queues the
+   * notifications or the email, and says which, or null when nobody is to be reminded.
+   */
+  async queuePickupReminder(reader: PickupReminderReader, expiresAt: Date, email: boolean): Promise<'push' | 'email' | null> {
+    const channel = await this.request('/rest/v1/rpc/queue_pickup_reminder', {
+      method: 'POST',
+      body: {
+        p_package_id: reader.packageId, p_alert_id: reader.alertId, p_last_day: reader.lastDay,
+        p_expires_at: expiresAt.toISOString(), p_email: email,
+      },
+    });
+    return channel === 'push' || channel === 'email' ? channel : null;
+  }
+
+  async claimPickupReminderPush(web: boolean, native: boolean, fcm = false, unifiedpush = false, inbox = false): Promise<JsonObject[]> {
+    return rows(await this.request('/rest/v1/rpc/claim_pickup_reminder_push', {
+      method: 'POST', body: { p_web: web, p_native: native, p_limit: 20, p_fcm: fcm, p_unifiedpush: unifiedpush, p_inbox: inbox },
+    }));
+  }
+
+  async finishPickupReminderPush(id: string, lease: string, success: boolean): Promise<void> {
+    await this.request('/rest/v1/rpc/finish_pickup_reminder_push', {
+      method: 'POST', body: { p_id: id, p_lease: lease, p_success: success },
+    });
+  }
+
   /** The account a forwarding address's token names, or null. Counts nothing. */
   async inboundMailboxOwner(token: string): Promise<string | null> {
     const result = await this.request('/rest/v1/rpc/inbound_mailbox_owner', { method: 'POST', body: { p_token: token } });
@@ -2549,26 +2629,17 @@ export class SupabaseServiceClient extends SupabaseClient {
     limit: number,
     perAccount: number,
     perDay: number,
-  ): Promise<{ send: DeliveryEmailClaim[]; accountCap: number; serviceCap: number }> {
-    const result = await this.request('/rest/v1/rpc/claim_delivery_emails', {
-      method: 'POST', body: { p_limit: limit, p_per_account: perAccount, p_per_day: perDay, p_stages: EMAIL_STAGES },
-    });
-    if (!isRecord(result) || !Array.isArray(result.send)) throw new SupabaseError('Supabase did not return the delivery emails');
-    return {
-      send: result.send.filter(isRecord).map((claim) => ({
-        id: String(claim.id),
-        packageId: String(claim.package_id),
-        userId: String(claim.user_id),
-        eventId: String(claim.event_id),
-        stage: claim.stage === 'ready_for_pickup' ? 'ready_for_pickup' : 'delivered',
-        timezone: typeof claim.timezone === 'string' ? claim.timezone : 'Europe/Zurich',
-        clock: claim.clock === '24' || claim.clock === '12' ? claim.clock : null,
-        distance: claim.distance === 'km' || claim.distance === 'mi' ? claim.distance : null,
-        deliveredTime: claim.delivered_time === 'timed' || claim.delivered_time === 'date' ? claim.delivered_time : 'none',
-      })),
-      accountCap: Number(result.account_cap ?? 0),
-      serviceCap: Number(result.service_cap ?? 0),
-    };
+  ): Promise<ClaimedDeliveryEmails> {
+    return claimedEmails(await this.request('/rest/v1/rpc/claim_delivery_emails', {
+      method: 'POST', body: { p_limit: limit, p_per_account: perAccount, p_per_day: perDay, p_stages: SCAN_EMAIL_STAGES },
+    }));
+  }
+
+  /** Claims the next reminder of a last day to collect to email, with `claimDeliveryEmails`' allowances and answer. */
+  async claimLastDayEmail(perAccount: number, perDay: number): Promise<ClaimedDeliveryEmails> {
+    return claimedEmails(await this.request('/rest/v1/rpc/claim_last_day_email', {
+      method: 'POST', body: { p_per_account: perAccount, p_per_day: perDay },
+    }));
   }
 
   /**
@@ -3782,8 +3853,9 @@ export class SupabaseServiceClient extends SupabaseClient {
     });
   }
 
-  async recordEmailFollow(): Promise<void> {
-    await this.request('/rest/v1/rpc/record_email_follow', { method: 'POST', body: {} });
+  /** Counts one link followed from an email about a parcel; `lastDay` when it reminded of the last day to collect it. */
+  async recordEmailFollow(lastDay = false): Promise<void> {
+    await this.request('/rest/v1/rpc/record_email_follow', { method: 'POST', body: lastDay ? { p_last_day: true } : {} });
   }
 
   async recordInstallSeen(install: string, platform: string, signedIn: boolean, parcels: number): Promise<void> {
@@ -4333,7 +4405,7 @@ export class SupabaseUserClient extends SupabaseClient {
     const sent = rows(await this.request('/rest/v1/rpc/owned_delivery_emails', { method: 'POST', body: {} }));
     return sent.filter((email) => typeof email.sent_at === 'string').map((email) => ({
       packageId: typeof email.package_id === 'string' ? email.package_id : null,
-      stage: email.stage === 'ready_for_pickup' ? 'ready_for_pickup' : 'delivered',
+      stage: email.stage === 'ready_for_pickup' || email.stage === 'last_day' ? email.stage : 'delivered',
       sentAt: String(email.sent_at),
     }));
   }

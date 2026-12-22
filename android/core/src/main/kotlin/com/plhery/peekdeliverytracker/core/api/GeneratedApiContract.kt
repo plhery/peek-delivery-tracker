@@ -13081,6 +13081,7 @@ enum class NotificationPreferencesDistance(val rawValue: String) {
 enum class SentDeliveryEmailStage(val rawValue: String) {
     @SerialName("delivered") Delivered("delivered"),
     @SerialName("ready_for_pickup") ReadyForPickup("ready_for_pickup"),
+    @SerialName("last_day") LastDay("last_day"),
     ;
 
     companion object {

@@ -124,7 +124,7 @@ Oui, avec le numéro de suivi du transporteur, comme n'importe quel colis. Colle
 
 Quand le transporteur nomme le point de retrait, la fiche du colis l'affiche sous « Point de retrait », avec Itinéraire, Voir sur la carte et Copier l’adresse, puis « Retiré chez » une fois le colis récupéré. La plupart des transporteurs ne nomment le point que pendant que le colis y attend.
 
-Les notifications te préviennent quand un colis est prêt à être retiré. Il existe aussi un e-mail facultatif, désactivé tant que tu ne l'actives pas : un quand un colis est prêt à être retiré, un quand il est livré.
+Les notifications te préviennent quand un colis est prêt à être retiré et, si le transporteur indique jusqu'à quand il le garde, te le rappellent la veille du dernier jour. Il existe aussi un e-mail facultatif, désactivé tant que tu ne l'actives pas : un quand un colis est prêt à être retiré, un quand il est livré.
 
 Peek n'affiche pas et ne garde pas le code qui ouvre la consigne. Il n'arrive que par le SMS, l'e-mail ou l'appli du transporteur. Si tu colles dans Peek un code à 6 chiffres sans choisir de transporteur, Peek te prévient « On dirait un code de retrait » et te demande plutôt le numéro de suivi, qui figure dans l'e-mail d'expédition.
 

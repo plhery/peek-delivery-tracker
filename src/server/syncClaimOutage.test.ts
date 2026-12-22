@@ -17,6 +17,7 @@ afterEach(() => {
     runtime.friendshipWorker.stop();
     runtime.emailAddedWorker.stop();
     runtime.assistantAddedWorker.stop();
+    runtime.pickupReminderWorker.stop();
     runtime.reviews.stop();
   }
   // A request still on its way when the file ends logs after its worker has closed.
@@ -48,6 +49,8 @@ function background(): Runtime {
   vi.spyOn(runtime.client, 'claimFriendshipPush').mockResolvedValue([]);
   vi.spyOn(runtime.client, 'claimEmailAddedPush').mockResolvedValue([]);
   vi.spyOn(runtime.client, 'claimAssistantAddedPush').mockResolvedValue([]);
+  vi.spyOn(runtime.client, 'pickupReminderReaders').mockResolvedValue([]);
+  vi.spyOn(runtime.client, 'claimPickupReminderPush').mockResolvedValue([]);
   // The watch over a day's emails looks a minute in.
   vi.spyOn(runtime.client, 'outgoingEmailsToday').mockResolvedValue({ deliverySent: 0, signInCodes: 0, passedAt: null });
   // The review replay starts a minute in, and finds this version's done.

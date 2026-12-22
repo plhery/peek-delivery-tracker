@@ -4,6 +4,7 @@ import type {
   UnifiedPushNotificationService, WebPushNotificationService, PushSummary,
 } from './push';
 import type { SupabaseServiceClient } from './supabase';
+import { recordParcelAlertRemoved } from './metrics';
 import type { JsonObject } from './types';
 import { captureOperationalError, databaseUnavailable, inBackgroundScope, logOperationalEvent, errorType } from './observability';
 
@@ -13,7 +14,8 @@ export interface PushTransports { web: boolean; native: boolean; fcm: boolean; u
 /**
  * A notification queued in the database, one row per browser or phone, sent to a browser, an iPhone through APNs or
  * an Android phone through FCM, UnifiedPush or the inbox. A claim leases its rows, so the app's replicas never send
- * one twice, and each is finished with its lease: sent, or released for a later retry.
+ * one twice, and each is finished with its lease: sent, or released for a later retry. A destination its push service
+ * says is gone is switched off, or removed when it is a parcel link's alert (`alert_id`).
  */
 export abstract class QueuedPushService {
   constructor(
@@ -43,17 +45,21 @@ export abstract class QueuedPushService {
       summary.attempted++;
       const payload = this.notification(row);
       let success = false;
-      // The claim returns a device only to a server that sends its transport.
-      const app = row.device_id ? this.app(row.transport) : null;
+      // The claim returns a phone only to a server that sends its transport.
+      const app = row.token || row.device_id ? this.app(row.transport) : null;
       try {
-        if (row.device_id) await app!.send(row, payload.native);
+        // A link's alert replaces the link's last notification, as its other alerts do.
+        if (app) await app.send(row, payload.native, ...row.link_id ? [`link-${String(row.link_id)}`] : []);
         else await this.web!.send(row, payload.web);
         success = true; summary.sent++;
       } catch (error) {
         const status = typeof error === 'object' && error && 'statusCode' in error ? Number(error.statusCode) : 0;
-        if (row.device_id ? app!.isExpired(error) : status === 404 || status === 410) {
+        if (app ? app.isExpired(error) : status === 404 || status === 410) {
           const values = { disabled_at: new Date().toISOString(), last_error: 'Notification destination expired' };
-          if (row.device_id) await this.client.updateNativePushDevice(String(row.device_id), values);
+          if (row.alert_id) {
+            await this.client.deleteParcelLinkAlert(String(row.alert_id));
+            recordParcelAlertRemoved('expired');
+          } else if (row.device_id) await this.client.updateNativePushDevice(String(row.device_id), values);
           else await this.client.updatePushSubscription(String(row.subscription_id), values);
           summary.expired++;
         } else { summary.failed++; }
@@ -66,15 +72,18 @@ export abstract class QueuedPushService {
 }
 
 /**
- * Sends a queue's notifications every 15 seconds, and at once when woken, independently of parcel sync: quiet-hour
- * and failed ones retry here. `job` names the work in Sentry and the logs.
+ * Sends a queue's notifications every 15 seconds, or every `interval`, and at once when woken, independently of parcel
+ * sync: quiet-hour and failed ones retry here. `job` names the work in Sentry and the logs.
  */
 export class QueuedPushWorker {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private running = false;
   private stopped = false;
-  constructor(readonly service: Pick<QueuedPushService, 'dispatch'>, readonly job: string, readonly failure: string) {}
-  start() { this.stopped = false; if (!this.timer && !this.running) this.schedule(15_000); }
+  constructor(
+    readonly service: Pick<QueuedPushService, 'dispatch'>, readonly job: string, readonly failure: string,
+    readonly interval = 15_000,
+  ) {}
+  start() { this.stopped = false; if (!this.timer && !this.running) this.schedule(this.interval); }
   wake() { if (this.running || this.stopped) return; if (this.timer) clearTimeout(this.timer); this.schedule(0); }
   stop() { this.stopped = true; if (this.timer) clearTimeout(this.timer); this.timer = null; }
   private schedule(delay: number) {
@@ -88,6 +97,6 @@ export class QueuedPushWorker {
       logOperationalEvent(this.failure, { error_type: errorType(error) }, 'error');
       // The sync worker reports a database that stays unreachable.
       if (!databaseUnavailable(error)) captureOperationalError(error, { component: this.job, operation: 'dispatch' });
-    } finally { this.running = false; if (!this.stopped) this.schedule(15_000); }
+    } finally { this.running = false; if (!this.stopped) this.schedule(this.interval); }
   }
 }

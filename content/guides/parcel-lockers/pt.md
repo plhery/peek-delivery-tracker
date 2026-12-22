@@ -110,7 +110,7 @@ Sim. No [Peek](/) colas o número de rastreio da transportadora, como o de qualq
 
 Se a transportadora indicar o ponto, a ficha da encomenda mostra-o em Ponto de levantamento, com Como chegar, Ver no mapa e Copiar morada. Depois do levantamento aparece «Levantada em» e o nome do sítio. A maioria das transportadoras só indica o ponto enquanto a encomenda lá espera.
 
-As notificações avisam-te quando a encomenda está pronta para levantamento. Há também um e-mail opcional, desligado até o ligares: chega uma vez quando a encomenda está pronta para levantamento e outra quando é entregue.
+As notificações avisam-te quando a encomenda está pronta para levantamento e, se a transportadora disser até quando a guarda, lembram-te na véspera do último dia. Há também um e-mail opcional, desligado até o ligares: chega uma vez quando a encomenda está pronta para levantamento e outra quando é entregue.
 
 O Peek não mostra nem guarda o código para abrir o cacifo. Esse código só chega pela app, pelo SMS ou pelo e-mail da transportadora. Se colares no Peek um código de 6 dígitos sem escolheres a transportadora, o Peek avisa «Parece um código de levantamento» e pede-te antes o número de rastreio, que está no e-mail de envio.
 

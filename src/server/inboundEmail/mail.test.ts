@@ -475,6 +475,7 @@ describe('a reply to one of Peek\'s own delivery emails', () => {
     vi.stubEnv('LEGACY_HOSTS', 'old.peek.example');
     try {
       expect((await reply({}, link)).ownReply).toBe(true);
+      expect((await reply({}, `${link}-last-day`)).ownReply).toBe(true);
       expect((await reply({}, link.replace('peek.example', 'old.peek.example'))).ownReply).toBe(true);
       // Any other link to the site, another site's, or no link: a shop's own thread.
       expect((await reply({}, 'https://peek.example/guides/lost-parcel')).ownReply).toBe(false);

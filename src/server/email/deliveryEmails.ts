@@ -5,7 +5,7 @@ import { tagLocale, type Locale } from '../../lib/locale';
 import { withEventPlaces } from '../eventPlaces';
 import { recordDeliveryEmail, recordDeliveryEmailShop, type DeliveryEmailReason } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
-import type { DeliveryEmailClaim, SupabaseServiceClient } from '../supabase';
+import type { ClaimedDeliveryEmails, DeliveryEmailClaim, SupabaseServiceClient } from '../supabase';
 import type { JsonObject } from '../types';
 import { emailSettings, undeliverableAddress, type EmailSettings } from './config';
 import { deliveryEmailContent } from './content';
@@ -34,9 +34,10 @@ function accountLocale(stored: string | null): Locale {
 
 /**
  * Tells accounts by email that a parcel is ready to collect, and that it was
- * delivered: at most one email per parcel for each. The database decides which
+ * delivered: at most one email per parcel for each, and one that reminds of its
+ * last day to collect. The database decides which
  * scans are news and hands each parcel out once per stage (see
- * `claim_delivery_emails`); this writes the email, sends it and records how it
+ * `claim_delivery_emails`, `claim_last_day_email`); this writes the email, sends it and records how it
  * ended. An email that could not be sent is claimed again later, up to three
  * times while its scan is fresh. One email that fails never stops the others.
  */
@@ -54,6 +55,15 @@ export class DeliveryEmailService {
    * one is never sent again, since it may have gone out.
    */
   async dispatch(signal?: AbortSignal): Promise<DeliveryEmailSummary> {
+    return await this.sendClaimed(() => this.client.claimDeliveryEmails(1, this.settings.perAccountPerDay, this.settings.perDay), signal);
+  }
+
+  /** Sends, the same way, the reminders of a last day to collect that go by email (pickupReminders.ts). */
+  async remind(): Promise<DeliveryEmailSummary> {
+    return await this.sendClaimed(() => this.client.claimLastDayEmail(this.settings.perAccountPerDay, this.settings.perDay));
+  }
+
+  private async sendClaimed(claim: () => Promise<ClaimedDeliveryEmails>, signal?: AbortSignal): Promise<DeliveryEmailSummary> {
     signal?.throwIfAborted();
     const summary: DeliveryEmailSummary = { sent: 0, failed: 0, skipped: 0 };
     const capped = { account_cap: 0, service_cap: 0 };
@@ -61,7 +71,7 @@ export class DeliveryEmailService {
     let transport: EmailTransport | null = null;
     try {
       for (let claims = 0; claims < CLAIMS_PER_RUN && !signal?.aborted; claims += 1) {
-        const claimed = await this.client.claimDeliveryEmails(1, this.settings.perAccountPerDay, this.settings.perDay);
+        const claimed = await claim();
         // Beyond an allowance, an email is recorded as skipped by the claim itself.
         capped.account_cap += claimed.accountCap;
         capped.service_cap += claimed.serviceCap;
@@ -70,7 +80,7 @@ export class DeliveryEmailService {
           break;
         }
         transport ??= this.open(this.settings);
-        for (const claim of claimed.send) await this.handle(claim, transport, summary, reported, signal);
+        for (const email of claimed.send) await this.handle(email, transport, summary, reported, signal);
       }
     } finally {
       transport?.close();
@@ -138,8 +148,11 @@ export class DeliveryEmailService {
       const locale = accountLocale(account?.locale ?? null);
       // The page its "turn it off" link opens speaks the email's language.
       const links = unsubscribeUrls(this.settings.origin, claim.userId, locale);
+      const served = withEventPlaces(parcel, { peekAi: false }) as unknown as ApiPackageRow;
+      // Collected or sent back since, or its last scan reads otherwise: nothing to remind of.
+      if (claim.stage === 'last_day' && !served.pickup_deadline) return { outcome: 'skipped', reason: 'no_last_day' };
       const content = await deliveryEmailContent({
-        parcel: withEventPlaces(parcel, { peekAi: false }) as unknown as ApiPackageRow,
+        parcel: served,
         locale,
         stage: claim.stage,
         timezone: claim.timezone,
@@ -147,7 +160,7 @@ export class DeliveryEmailService {
         distance: claim.distance,
         // What a notification opens, marked as followed from an email and with nothing of the reader's
         // (src/lib/emailFollow.ts counts it and drops the mark).
-        journeyUrl: `${this.settings.origin}/?parcel=${encodeURIComponent(claim.packageId)}&from=email`,
+        journeyUrl: `${this.settings.origin}/?parcel=${encodeURIComponent(claim.packageId)}&from=${claim.stage === 'last_day' ? 'email-last-day' : 'email'}`,
         offUrl: links.page,
         deliveredTime: claim.deliveredTime,
         now: this.now(),

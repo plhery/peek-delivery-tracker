@@ -16,6 +16,7 @@ describe('a notification opened in the browser', () => {
     ['/p/k7Qm2xHd9RtW?opened=push-link', 'link', '/p/k7Qm2xHd9RtW'],
     ['/?parcel=package-1&opened=push-email-added', 'email-added', '/?parcel=package-1'],
     ['/?parcel=package-1&opened=push-assistant-added', 'assistant-added', '/?parcel=package-1'],
+    ['/?parcel=package-1&opened=push-pickup-reminder', 'pickup-reminder', '/?parcel=package-1'],
     ['/?view=friends&friend=friend-7&opened=push-friend#top', 'friend', '/?view=friends&friend=friend-7#top'],
   ])('counts %s once, by its kind, and leaves the address without the mark', (address, kind, left) => {
     window.history.replaceState({ kept: true }, '', address);

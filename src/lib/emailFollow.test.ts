@@ -33,6 +33,13 @@ describe('a delivery email link followed', () => {
     expect(address()).toBe('/?parcel=package-1&opened=push-delivery#top');
   });
 
+  it('says when it was the reminder of a last day to collect', () => {
+    window.history.replaceState(null, '', '/?parcel=package-1&from=email-last-day');
+    countEmailFollow();
+    expect(send.mock.calls).toEqual([['/api/public/email-follows?last_day=1', { method: 'POST', keepalive: true, credentials: 'omit' }]]);
+    expect(address()).toBe('/?parcel=package-1');
+  });
+
   it('drops the mark without counting when the reader asked not to be counted', () => {
     optedOut.mockReturnValue(true);
     window.history.replaceState(null, '', '/?parcel=package-1&from=email');

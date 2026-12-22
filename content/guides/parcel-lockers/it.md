@@ -124,7 +124,7 @@ Sì. In [Peek](/) incolli il codice di tracciamento del corriere, come per quals
 
 Se il corriere indica il punto, la scheda del pacco lo mostra in Punto di ritiro, con Indicazioni, Mostra sulla mappa e Copia indirizzo. Dopo il ritiro c'è scritto «Ritirato presso» e il nome del posto. La maggior parte dei corrieri indica il punto solo mentre il pacco aspetta lì.
 
-Le notifiche ti avvisano quando il pacco è pronto per il ritiro. C'è anche un'e-mail facoltativa, spenta finché non la attivi: arriva una volta quando il pacco è pronto per il ritiro e una volta quando è consegnato.
+Le notifiche ti avvisano quando il pacco è pronto per il ritiro e, se il corriere indica fino a quando lo tiene, te lo ricordano il giorno prima della scadenza. C'è anche un'e-mail facoltativa, spenta finché non la attivi: arriva una volta quando il pacco è pronto per il ritiro e una volta quando è consegnato.
 
 Peek non mostra e non conserva il codice per aprire il locker. Quel codice arriva solo dall'app, dall'SMS o dall'e-mail del corriere. Se incolli in Peek un codice di 6 cifre senza scegliere il corriere, Peek ti avvisa «Sembra un codice di ritiro» e ti chiede il codice di tracciamento, che trovi nell'e-mail di spedizione.
 

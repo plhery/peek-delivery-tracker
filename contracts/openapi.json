@@ -158888,8 +158888,22 @@
       "post": {
         "operationId": "countEmailFollow",
         "summary": "Count a delivery email's link followed",
-        "description": "A delivery email's link to its parcel ends with from=email. The website sends this request, with no body, when it opens such a link, then drops the mark from the address, so a reload counts nothing. The service only adds one to that day's count. The website sends nothing when the browser sends Do Not Track or Global Privacy Control, or when the website sends nothing to its analytics. Never sent with an account, a link, a parcel or a tracking number.",
+        "description": "A delivery email's link to its parcel ends with from=email, or from=email-last-day in the reminder of a last day to collect. The website sends this request, with no body, when it opens such a link, then drops the mark from the address, so a reload counts nothing. The service only adds one to that day's count. The website sends nothing when the browser sends Do Not Track or Global Privacy Control, or when the website sends nothing to its analytics. Never sent with an account, a link, a parcel or a tracking number.",
         "security": [],
+        "parameters": [
+          {
+            "name": "last_day",
+            "in": "query",
+            "required": false,
+            "description": "1 when the email was the reminder of a parcel's last day to collect.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": "Counted"
@@ -170273,9 +170287,10 @@
             "type": "string",
             "enum": [
               "delivered",
-              "ready_for_pickup"
+              "ready_for_pickup",
+              "last_day"
             ],
-            "description": "What the email told: the parcel was delivered, or was ready to collect."
+            "description": "What the email told: the parcel was delivered, was ready to collect, or had one day left to be collected."
           },
           "sentAt": {
             "type": "string",

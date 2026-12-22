@@ -51,17 +51,28 @@ describe('deliveredWhen, told what the scan knows', () => {
     expect(deliveredWhen(late, { ...reader, known: 'timed', timezone: 'America/New_York' })).toEqual({ kind: 'yesterday', time: '18:30' });
   });
 
-  it('writes an older day as push notifications write dates', () => {
+  it('writes an older day as the language does in the reader\'s country', () => {
     const delivered = parcel('dhl', [scan('2026-10-01T07:05:00Z')]);
     expect(deliveredWhen(delivered, { ...reader, known: 'timed' })).toEqual({ kind: 'date', date: '01.10.2026', time: '09:05' });
     expect(deliveredWhen(delivered, { ...reader, known: 'timed', languageTag: 'de-CH' })).toEqual({ kind: 'date', date: '1.10.2026', time: '09:05' });
     expect(deliveredWhen(delivered, { ...reader, known: 'timed', languageTag: 'es-ES' })).toEqual({ kind: 'date', date: '1/10/2026', time: '09:05' });
+    const day = (languageTag: string, timezone: string) => {
+      const when = deliveredWhen(delivered, { ...reader, known: 'timed', languageTag, timezone });
+      return 'date' in when ? when.date : null;
+    };
+    expect(day('en-CH', 'America/New_York')).toBe('10/1/2026');
+    expect(day('en-CH', 'Europe/London')).toBe('01/10/2026');
+    expect(day('fr-CH', 'Europe/Paris')).toBe('01/10/2026');
+    expect(day('de-CH', 'Europe/Berlin')).toBe('1.10.2026');
+    // English has no dates of its own in China, and a zone of a country with several names none here.
+    expect(day('en-CH', 'Asia/Shanghai')).toBe('01.10.2026');
+    expect(day('en-CH', 'Australia/Sydney')).toBe('01.10.2026');
   });
 
   it('reads a day without a clock where the carrier’s day began, not where the reader is', () => {
     // DHL's "3 October", stored as that midnight in Berlin: still 2 October in Los Angeles.
     const delivered = parcel('dhl', [scan('2026-10-02T22:00:00+00:00')]);
-    expect(deliveredWhen(delivered, { ...reader, known: 'date', timezone: 'America/Los_Angeles' })).toEqual({ kind: 'day', date: '03.10.2026' });
+    expect(deliveredWhen(delivered, { ...reader, known: 'date', timezone: 'America/Los_Angeles' })).toEqual({ kind: 'day', date: '10/3/2026' });
     // The carrier delivering says more than the one the parcel was added with.
     const handedOver = parcel('dhl', [scan('2026-10-02T15:00:00+00:00')], { trackingSource: 'yamato' });
     expect(deliveredWhen(handedOver, { ...reader, known: 'date' })).toEqual({ kind: 'day', date: '03.10.2026' });
@@ -87,7 +98,7 @@ describe('deliveredWhen, told what the scan knows', () => {
     expect(deliveredWhen(ordered, { ...late, known: 'date' })).toEqual({ kind: 'day', date: '19.10.2026' });
     // Still the 18th in Los Angeles.
     const nacex = parcel('nacex', [scan('2026-10-19T00:00:00Z', { day: '2026-10-19' })]);
-    expect(deliveredWhen(nacex, { ...late, timezone: 'America/Los_Angeles' })).toEqual({ kind: 'day', date: '19.10.2026' });
+    expect(deliveredWhen(nacex, { ...late, timezone: 'America/Los_Angeles' })).toEqual({ kind: 'day', date: '10/19/2026' });
   });
 
   it('says no time for a delivery the app only noticed', () => {

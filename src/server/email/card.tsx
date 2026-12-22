@@ -14,7 +14,7 @@ import type { ParcelWithEvents } from '../../types';
 import { pipSvg, truckSvg, wordmark } from '../carrierDrawings';
 import { GEIST, PICTURE_FACES, PICTURE_FONTS, textWidth, writable } from '../pictureFont';
 import { journeyMap, LABEL_SIZE, type Tint } from './cardMap';
-import type { EmailStage } from './types';
+import type { ScanEmailStage } from './types';
 
 /** The card's width in CSS pixels: the column of the email it is shown in. Every measure below is in these. */
 const WIDTH = 456;
@@ -99,7 +99,7 @@ export interface DeliveryCardInput {
   t: Translate;
   languageTag: string;
   /** What the card shows: the parcel delivered, or waiting at its pickup point. Left out, delivered. */
-  stage?: EmailStage;
+  stage?: ScanEmailStage;
   /** The unit the journey's length is written in. Left out, kilometres. */
   distanceUnit?: DistanceUnit;
 }

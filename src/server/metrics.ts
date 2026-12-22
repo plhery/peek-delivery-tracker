@@ -5,6 +5,7 @@ import * as Sentry from '@sentry/node';
 import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics, type LabelValues } from '@prometheus-io/client';
 import { CarrierError, NoHistoryError } from 'universal-parcel-scraper';
 import { METRICS, type LookupRecord, type StepOutcome, type StepRecord, type StepRecorder } from 'universal-parcel-scraper/node';
+import type { EmailStage } from './email/types';
 import { initObservability } from './observability';
 import { HANDED_OFF_REASONS, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, summaryOnlyAnswer } from './trackingFailure';
 
@@ -344,7 +345,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     deliveryEmailShopTotal: new Counter({
       name: 'delivery_email_shop_total',
-      help: 'Delivery emails sent by stage (delivered, ready_for_pickup) and how they name the parcel\'s shop: under its name (line), in the subject and title of a parcel without one (title), not at all as the name says it (in_name), or no shop (none).',
+      help: 'Delivery emails sent by stage (delivered, ready_for_pickup, last_day) and how they name the parcel\'s shop: under its name (line), in the subject and title of a parcel without one (title), not at all as the name says it (in_name), or no shop (none).',
       labelNames: ['stage', 'shop'] as const,
       registers: [registry],
     }),
@@ -960,18 +961,19 @@ export function recordAccountPushSent(outcome: 'sent' | 'skipped' | 'failed' | '
  * Why a delivery email was not sent. Skipped, for good: the account has no
  * confirmed address (`no_address`) or one of Apple's relay addresses the sender
  * is not registered for (`relay_address`), the parcel left the account
- * (`parcel_gone`), or the account's or everyone's daily allowance was used up
+ * (`parcel_gone`) or no longer waits until the day a reminder is about
+ * (`no_last_day`), or the account's or everyone's daily allowance was used up
  * (`account_cap`, `service_cap`). Failed, and tried again: the Auth server or
  * the database did not answer (`account`, `parcel`), the email could not be
  * written (`content`), the mail server did not take it (`smtp`), or the run was
  * stopped first (`interrupted`).
  */
 export type DeliveryEmailReason =
-  | 'no_address' | 'relay_address' | 'parcel_gone' | 'account_cap' | 'service_cap'
+  | 'no_address' | 'relay_address' | 'parcel_gone' | 'no_last_day' | 'account_cap' | 'service_cap'
   | 'account' | 'parcel' | 'content' | 'smtp' | 'interrupted';
 
 /** A delivery email sent, by its stage and how it names the parcel's shop (email/types.ts DeliveryEmailShop). */
-export function recordDeliveryEmailShop(stage: 'delivered' | 'ready_for_pickup', shop: 'line' | 'title' | 'in_name' | 'none'): void {
+export function recordDeliveryEmailShop(stage: EmailStage, shop: 'line' | 'title' | 'in_name' | 'none'): void {
   count(runtime.deliveryEmailShopTotal, 'delivery_email_shop_total', { stage, shop });
 }
 

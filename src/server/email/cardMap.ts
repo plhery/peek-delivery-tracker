@@ -10,7 +10,7 @@ import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents } from '../../types';
 import type { Tint } from '../carrierDrawings';
 import { PICTURE_FACES, textWidth, writable } from '../pictureFont';
-import type { EmailStage } from './types';
+import type { ScanEmailStage } from './types';
 
 /** The size the app writes a place's name in, which the layout's own sums assume. */
 export const LABEL_SIZE = 11.5;
@@ -42,7 +42,7 @@ export type { Tint };
  * needs them.
  */
 export async function journeyMap(parcel: ParcelWithEvents, languageTag: string, size: Size, insets: Insets, tint: Tint,
-  { ceiling = insets.top, covered, stage = 'delivered' }: { ceiling?: number; covered?: Rect; stage?: EmailStage } = {}): Promise<JourneyMap | null> {
+  { ceiling = insets.top, covered, stage = 'delivered' }: { ceiling?: number; covered?: Rect; stage?: ScanEmailStage } = {}): Promise<JourneyMap | null> {
   if (!parcel.events.some((event) => event.place)) return null;
   await loadWorld();
   // A name the picture's face cannot write is left out: the dot stays, unnamed.

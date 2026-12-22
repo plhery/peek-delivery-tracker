@@ -59,6 +59,8 @@ using Peek involves.
   turned it on, the parcels you muted for it, and a record of each of these
   emails: the parcel, whether it told a delivery or a parcel ready for pickup,
   when it was sent and whether sending worked.
+- The parcels a reminder of the last day to collect was due for, when, and
+  whether by notification or email, so that it comes once.
 - When you turn on adding parcels by email: your forwarding address, whether
   you want a notification for each parcel an email adds, how many emails
   reached it today, of its last twenty emails when each came, the sender's
@@ -328,9 +330,9 @@ The delivery email is off until you turn it on under Settings › Notifications,
 or accept the offer shown once after a delivery. It goes to the
 address you sign in with and contains the name you gave the parcel, the
 carrier, the time and a picture of the journey with its towns. For a parcel
-ready for pickup, it also names the pickup point the carrier gave, with its
-address and a link that opens it in Google Maps, as Directions or Show on map
-does. It never contains the tracking number. It has no tracking pixel, no redirected links
+ready for pickup, it also names the last day to collect it and the pickup point
+the carrier gave, with its address and a link that opens it in Google Maps, as
+Directions or Show on map does. It never contains the tracking number. It has no tracking pixel, no redirected links
 and no remote images. The link to your parcel says it comes from an email, with nothing
 that identifies you, so that the website can count how many are followed each day.
 Nothing is counted if your browser asks not to be tracked (Do Not Track or Global

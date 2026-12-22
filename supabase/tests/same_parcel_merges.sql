@@ -11,13 +11,13 @@ insert into auth.users (id, email, is_anonymous) values
 
 do $$
 begin
-  -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo, but Peek AI's estimates, which
-  -- stay with no parcel when it goes.
+  -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo, but Peek AI's estimates and the
+  -- reminders of a last day to collect, which stay with no parcel when it goes.
   if (select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f')
     <> array['assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
       'package_email_notes', 'package_files', 'package_notes', 'package_twin_numbers', 'parcel_links', 'peek_ai_call_cases',
-      'peek_ai_estimates', 'private.hand_stage_changes', 'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs',
+      'peek_ai_estimates', 'pickup_reminders', 'private.hand_stage_changes', 'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs',
       'tracking_events', 'tracking_routing_signals', 'tracking_sync_attempts'] then
     raise exception 'A table holds parcel rows the same-parcel merge does not know: %', (
       select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)

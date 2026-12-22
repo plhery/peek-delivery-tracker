@@ -59,6 +59,12 @@ export function translateMessage(
   return message;
 }
 
+/** What a question calls a parcel without a name: "Permanently delete parcel?". German writes the noun with its capital there too. */
+export function namelessParcel(t: Translate, languageTag: string): string {
+  const word = t('common.parcel');
+  return languageTag.startsWith('de') ? word : word.toLocaleLowerCase(languageTag);
+}
+
 export function stageLabel(t: Translate, stage: Stage): string {
   return t(`stage.${stage}` as MessageKey);
 }

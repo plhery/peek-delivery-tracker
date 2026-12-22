@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import de from '../../shared/locales/de.json';
+import { I18nProvider } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
 import { resetShopShown } from '../lib/shopShown';
@@ -183,6 +185,15 @@ describe('a card swiped left', () => {
     question = await screen.findByRole('dialog', { name: 'Permanently delete Winter coat?' });
     fireEvent.click(within(question).getByRole('button', { name: 'Delete permanently' }));
     await waitFor(() => expect(onDelete).toHaveBeenCalledOnce());
+  });
+
+  it.each([['en', undefined, 'Permanently delete parcel?'], ['de', de, 'Paket dauerhaft löschen?']] as const)('names a parcel without a name as its language writes it, in %s', async (locale, messages, name) => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    render(<I18nProvider initialLocale={locale} initialMessages={messages}>
+      <ParcelCard parcel={{ ...labelOnly, label: '' }} onOpen={vi.fn()} onDelete={vi.fn()} />
+    </I18nProvider>);
+    fireEvent.click(document.querySelector('.parcel-card-swipe__tray button') ?? document.querySelector('.parcel-card-swipe__tray')!);
+    expect(await screen.findByRole('dialog', { name })).toBeInTheDocument();
   });
 
   it('says a refused delete under the card, and keeps it', async () => {

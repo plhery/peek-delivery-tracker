@@ -40,7 +40,7 @@ import {
   useI18n,
 } from '../i18n';
 import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/format';
-import { estimateDays, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
+import { estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
 import { useShowPeekAi } from '../lib/peekAi';
@@ -1102,7 +1102,7 @@ export function ParcelDetail({
       {confirmingDelete && (
         <DeleteDialog
           kind="parcel"
-          name={parcel.label || t('common.parcel').toLocaleLowerCase(languageTag)}
+          name={parcel.label || namelessParcel(t, languageTag)}
           deleting={deleting}
           error={checkError}
           onCancel={() => {

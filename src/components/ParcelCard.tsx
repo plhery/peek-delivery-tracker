@@ -2,7 +2,7 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
-import { estimateDays, localizedRelativeTime } from '../lib/messages';
+import { estimateDays, localizedRelativeTime, namelessParcel } from '../lib/messages';
 import { cardFlag } from '../lib/cardFlag';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
@@ -124,7 +124,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   const button = useRef<HTMLButtonElement>(null);
   // The next parcel takes the hero's place, so the page keeps its height.
   const { row, swipe, busy: archiving, error: archiveError, tray, dialog } = useCardSwipe(button, {
-    kind: 'parcel', name: parcelName, question: parcel.label || t('common.parcel').toLocaleLowerCase(languageTag), reflow: !hero,
+    kind: 'parcel', name: parcelName, question: parcel.label || namelessParcel(t, languageTag), reflow: !hero,
     onArchive: onArchive && (() => onArchive(parcel)), onDelete: onDelete && (() => onDelete(parcel)),
   });
   const statusSummary = completionDate ? `${statusLabel} ${localizedDatePhrase(completionDate, t)}`

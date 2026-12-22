@@ -320,8 +320,9 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const latest = frozen ? recent.snapshot : answer.view ?? (answer.gone ? null : recent?.snapshot ?? null);
   // The device's mark of delivery, which its copy holds already, on the newest answer too while its scans leave it standing.
   const mark = recent?.markedDeliveredAt;
-  const view = useMemo(() => latest && mark && !markOvertaken(latest.parcel.events, mark)
-    ? { ...latest, parcel: withDeliveryMark(latest.parcel, mark) } : latest, [latest, mark]);
+  const known = recent?.snapshot.parcel.events;
+  const view = useMemo(() => latest && mark && !markOvertaken(latest.parcel.events, mark, known)
+    ? { ...latest, parcel: withDeliveryMark(latest.parcel, mark) } : latest, [latest, mark, known]);
   const newsAt = view?.parcel.newsAt;
   const opened = useMemo(() => view && recent ? { ...view.parcel, id: linkId, seenAt: recent.openedNews } : null, [view, recent, linkId]);
   const markSeen = useCallback(async (id: string) => { if (newsAt) markRecentSeen(id, newsAt); }, [newsAt]);

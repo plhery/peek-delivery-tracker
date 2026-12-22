@@ -112,6 +112,8 @@ const RETURN_HOLDING: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'custom
 /**
  * The event that represents the parcel's current delivery state.
  *
+ * The step its owner marked delivered (`marked`) stands there while it does, over a scan its carrier dated ahead too.
+ *
  * A pending event only records that tracking was added to this app. Carrier
  * history can predate that action, so pending must not override a real update
  * merely because it has a newer timestamp. An announcement or acceptance after
@@ -127,6 +129,8 @@ const RETURN_HOLDING: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'custom
  * an earlier check dated at the check in a problem's stage can sit after it.
  */
 export function currentEvent(events: TrackingEvent[], returnHeld = false): TrackingEvent | null {
+  const marked = events.find((event) => event.marked);
+  if (marked) return marked;
   const scans = sortEventsDesc(withRelays(events).listed.filter((event) => event.stage !== 'pending'));
   const current = currentScan(scans) ?? latestEvent(events);
   return returnHeld && current && RETURN_HOLDING.has(current.stage)

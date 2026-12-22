@@ -107,8 +107,7 @@ struct ParcelLinkSheet: View {
     /// the link's page shows the same delivered step as the board.
     private func marked(_ parcel: Parcel) -> Parcel {
         guard parcel.markedDeliveredAt == nil, let link = links.route,
-              let mark = parcels.deviceMarkedDeliveredAt(linkID: link.id),
-              Parcel.markStands(mark, scans: parcel.trackingEvents) else { return parcel }
+              let mark = parcels.deviceMarkedDeliveredAt(linkID: link.id, under: parcel.trackingEvents) else { return parcel }
         var parcel = parcel
         parcel.markedDeliveredAt = mark
         return parcel

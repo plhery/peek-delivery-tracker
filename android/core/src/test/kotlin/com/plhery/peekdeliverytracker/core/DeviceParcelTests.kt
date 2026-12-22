@@ -3077,6 +3077,34 @@ class DeviceParcelTests {
     }
 
     /** A parcel marked delivered on this phone is marked on the account once signing in brings it there. */
+    /** A scan the carrier dated ahead was there as its reader marked the parcel: it doesn't take the mark back. */
+    @Test
+    fun aGuestsMarkStandsOverAScanDatedAheadBeforeIt() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        storage.parcels = listOf(parcel("22222222222A", "Shoes", id))
+        fun scanned(stage: TrackingStage, at: String) = pkg(id).let { parcel ->
+            val scan = TrackingEvent(id = UUID.randomUUID(), packageId = id, stage = stage, description = "", occurredAt = at)
+            PublicParcelResponse(link = link("22222222222A"), parcel = parcel.copy(trackingEvents = parcel.trackingEvents + scan))
+        }
+        var answer = scanned(TrackingStage.OutForDelivery, "2026-10-03T14:00:00Z")
+        val read = { _: String -> answer }
+        val device = device(client(Calls(), read = read, hidden = read), storage, this, now = { Instant.parse("2026-10-03T08:00:00Z") })
+        device.refresh(all = true)
+        device.setMarkedDelivered(id, true)
+
+        device.refresh(all = true)
+        assertEquals("2026-10-03T08:00:00Z", storage.parcels.first().markedDelivered)
+        assertEquals(TrackingStage.Delivered, device.list().first().currentStage)
+
+        // What the carrier says after that does.
+        answer = scanned(TrackingStage.FailedAttempt, "2026-10-03T15:00:00Z")
+        device.refresh(all = true)
+        assertNull(storage.parcels.first().markedDelivered)
+        assertEquals(TrackingStage.FailedAttempt, device.list().first().currentStage)
+    }
+
     @Test
     fun signingInMarksOnTheAccountAParcelMarkedDeliveredHere() = runTest {
         val account = AccountRoom(2)

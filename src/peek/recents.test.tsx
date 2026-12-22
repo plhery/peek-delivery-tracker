@@ -375,6 +375,21 @@ describe('a parcel this device marked as delivered', () => {
     expect(recentFor(LINK_ID)).toMatchObject({ stage: 'in_transit', snapshot: testView() });
   });
 
+  it('keeps the mark over a scan its carrier dated ahead before the tap, until the carrier says more', () => {
+    const ahead = testView();
+    ahead.parcel.events.push({ ...ahead.parcel.events[1], id: 'ahead', stage: 'out_for_delivery', occurredAt: '2026-10-02T14:00:00.000Z' });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: ahead, now: NOW });
+    markRecentDelivered(LINK_ID, true, Date.parse(MARK));
+    expect(recentFor(LINK_ID)).toMatchObject({ markedDeliveredAt: MARK, stage: 'delivered', updatedAt: MARK });
+    rememberParcel({ id: LINK_ID, view: ahead, now: NOW + 1 });
+    expect(recentFor(LINK_ID)).toMatchObject({ markedDeliveredAt: MARK, stage: 'delivered' });
+    const later = structuredClone(ahead);
+    later.parcel.events.push({ ...later.parcel.events[1], id: 'later', stage: 'failed_attempt', occurredAt: '2026-10-02T15:00:00.000Z' });
+    rememberParcel({ id: LINK_ID, view: later, now: NOW + 2 });
+    expect(recentFor(LINK_ID)).not.toHaveProperty('markedDeliveredAt');
+    expect(recentFor(LINK_ID)!.stage).toBe('failed_attempt');
+  });
+
   it('keeps the mark through answers that say nothing newer, and drops it once the carrier says more', () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: NOW });
     markRecentDelivered(LINK_ID, true, Date.parse(MARK));

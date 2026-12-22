@@ -5429,6 +5429,31 @@ final class DeviceParcelTests: XCTestCase {
         }
     }
 
+    /// A scan the carrier dated ahead was there as its reader marked the parcel: it doesn't take the mark back.
+    func testAGuestsMarkStandsOverAScanDatedAheadBeforeIt() async throws {
+        let id = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [ownLookup("22222222222A", id, checkedAt: .now)]
+        var answer = PublicParcelResponse(link: link("22222222222A"), package: scanned(id, .outForDelivery, at: "2026-10-05T14:00:00Z"))
+        let device = DeviceParcels(client: client(Calls(), read: { _ in answer }), storage: storage,
+                                   now: { DateParser.date("2026-10-05T08:00:00Z")! })
+        try await device.refresh(all: true)
+        _ = try device.setMarkedDelivered(id: id, true)
+
+        try await device.refresh(all: true)
+        XCTAssertNotNil(device.markedDeliveredAt(linkID: "22222222222A"))
+        XCTAssertEqual(device.list().first?.currentStage, .delivered)
+
+        // What the carrier says after that does.
+        XCTAssertNotNil(device.markedDeliveredAt(linkID: "22222222222A", under: Parcel(shared: answer.package).trackingEvents))
+        answer = PublicParcelResponse(link: link("22222222222A"), package: scanned(id, .failedAttempt, at: "2026-10-05T15:00:00Z"))
+        XCTAssertNil(device.markedDeliveredAt(linkID: "22222222222A", under: Parcel(shared: answer.package).trackingEvents))
+        try await device.refresh(all: true)
+        XCTAssertNil(device.markedDeliveredAt(linkID: "22222222222A"))
+        XCTAssertEqual(device.list().first?.currentStage, .failedAttempt)
+    }
+
     /// Signing in, a link marked here is marked on the account's parcel the claim made of it.
     func testAMarkMadeHereIsMarkedOnTheAccountThatTakesTheParcel() async throws {
         let (store, session, device, _) = try signingIn(["22222222222A", "22222222222B"], into: AccountRoom(2))

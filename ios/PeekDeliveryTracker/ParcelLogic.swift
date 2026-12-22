@@ -1611,11 +1611,15 @@ extension Parcel {
     }
 
     /// Whether a mark made at `markedAt` still stands over the link's rows, as the server clears an account's mark: the
-    /// newest row doesn't say delivered or returned, and none is newer than the mark.
-    static func markStands(_ markedAt: String, scans: [TrackingEvent]) -> Bool {
+    /// newest row doesn't say delivered or returned, and none is newer than the mark. One the marked copy (`known`) holds
+    /// already doesn't count: its carrier dated it ahead before the parcel was marked.
+    static func markStands(_ markedAt: String, scans: [TrackingEvent], known: [TrackingEvent] = []) -> Bool {
         guard let mark = DateParser.date(markedAt) else { return false }
         if scans.min(by: eventPrecedes)?.stage.isFinal == true { return false }
-        return !scans.contains { scan in DateParser.date(scan.occurredAt).map { $0 > mark } ?? false }
+        return !scans.contains { scan in
+            guard let at = DateParser.date(scan.occurredAt), at > mark else { return false }
+            return !known.contains { $0.stage == scan.stage && $0.occurredAt == scan.occurredAt }
+        }
     }
 }
 

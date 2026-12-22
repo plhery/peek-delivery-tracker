@@ -261,7 +261,8 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, sugge
   const note = existing?.note ?? replaced.find((candidate) => candidate.note)?.note;
   const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop
     ?? shopName(suggestedShop) ?? undefined;
-  const marked = existing?.markedDeliveredAt && !markOvertaken(view.parcel.events, existing.markedDeliveredAt) ? existing.markedDeliveredAt : undefined;
+  const marked = existing?.markedDeliveredAt && !markOvertaken(view.parcel.events, existing.markedDeliveredAt, existing.snapshot.parcel.events)
+    ? existing.markedDeliveredAt : undefined;
   const recent: RecentParcel = withMark({
     id,
     // A parcel saved in a way this version could not read gets its key back.

@@ -1819,9 +1819,10 @@ final class ParcelStore: ObservableObject {
         return page
     }
 
-    /// The moment a guest marked the parcel this iPhone keeps through the link delivered, for the link's page.
-    func deviceMarkedDeliveredAt(linkID: String) -> String? {
-        isGuest ? device.markedDeliveredAt(linkID: linkID) : nil
+    /// The moment a guest marked the parcel this iPhone keeps through the link delivered, for the link's page, while the
+    /// `scans` it shows don't overtake the mark.
+    func deviceMarkedDeliveredAt(linkID: String, under scans: [TrackingEvent]) -> String? {
+        isGuest ? device.markedDeliveredAt(linkID: linkID, under: scans) : nil
     }
 
     /// Marks the parcel delivered as its owner saw it come, or takes the mark back: the page shows the answered parcel

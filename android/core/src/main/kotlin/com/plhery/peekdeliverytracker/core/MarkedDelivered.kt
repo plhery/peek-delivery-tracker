@@ -43,12 +43,16 @@ val Parcel.steps: List<TrackingEvent>
 
 /**
  * Whether the parcel's rows take back a delivered mark made at `markedAt`: the newest says it was delivered or
- * returned, or any row is newer than the mark. A guest's phone drops its own mark so, as the service drops an account's.
+ * returned, or any row is newer than the mark. One the marked copy (`known`) holds already doesn't count: its carrier
+ * dated it ahead before the parcel was marked. A guest's phone drops its own mark so, as the service drops an account's.
  */
-fun Parcel.clearsMark(markedAt: String): Boolean {
+fun Parcel.clearsMark(markedAt: String, known: List<TrackingEvent> = emptyList()): Boolean {
     if (carrierEvent?.stage?.isFinal == true) return true
     val mark = DateParser.date(markedAt) ?: return true
-    return trackingEvents.any { event -> DateParser.date(event.occurredAt)?.let { it > mark } == true }
+    return trackingEvents.any { event ->
+        DateParser.date(event.occurredAt)?.let { it > mark } == true &&
+            known.none { it.stage == event.stage && it.occurredAt == event.occurredAt }
+    }
 }
 
 /**

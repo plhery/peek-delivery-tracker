@@ -152,7 +152,7 @@ data class DeviceParcel(
     fun taking(answer: Parcel): DeviceParcel {
         val first = parcel.lastSyncedAt == null && answer.lastSyncedAt != null
         // The carrier's own word takes the reader's back.
-        val mark = markedDelivered?.takeUnless { answer.clearsMark(it) }
+        val mark = markedDelivered?.takeUnless { answer.clearsMark(it, known = parcel.trackingEvents) }
         val taken = copy(parcel = answer, markedDelivered = mark)
         return if (first || seenNewsAt == null) taken.startingSeen() else taken
     }

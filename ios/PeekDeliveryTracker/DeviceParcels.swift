@@ -74,9 +74,10 @@ struct DeviceParcel: Codable, Equatable, Sendable {
     /// parcel: the first one with a check landed, also after a change of carrier or number.
     mutating func take(_ answer: Parcel) {
         let first = parcel.lastSyncedAt == nil && answer.lastSyncedAt != nil
+        let known = parcel.trackingEvents
         parcel = answer
         if first || openedNews == nil { startSeen() }
-        if let mark = markedDeliveredAt, !Parcel.markStands(mark, scans: answer.trackingEvents) { markedDeliveredAt = nil }
+        if let mark = markedDeliveredAt, !Parcel.markStands(mark, scans: answer.trackingEvents, known: known) { markedDeliveredAt = nil }
     }
 }
 
@@ -1014,6 +1015,13 @@ final class DeviceParcels {
 
     /// When the parcel behind this link was marked delivered here, for the account that takes it over.
     func markedDeliveredAt(linkID: String) -> String? { entries.first { $0.linkID == linkID }?.markedDeliveredAt }
+
+    /// The same, while the link's `scans` as just read don't overtake it.
+    func markedDeliveredAt(linkID: String, under scans: [TrackingEvent]) -> String? {
+        guard let entry = entries.first(where: { $0.linkID == linkID }), let mark = entry.markedDeliveredAt,
+              Parcel.markStands(mark, scans: scans, known: entry.parcel.trackingEvents) else { return nil }
+        return mark
+    }
 
     /// The device forgets the parcel at once, and the service forgets the link of this iPhone's own
     /// behind it: when it can't be told yet, the key stays aside and each refresh tells it again.

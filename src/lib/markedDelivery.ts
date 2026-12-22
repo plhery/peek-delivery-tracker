@@ -23,15 +23,18 @@ export function withDeliveryMark<T extends ParcelWithEvents>(parcel: T, markedAt
 
 export const markedStepId = (parcelId: string) => `marked-delivered:${parcelId}`;
 
-/** What its carrier said overtook a mark: its last row delivers or returns the parcel, or a row is newer than the mark. */
-export function markOvertaken(events: readonly TrackingEvent[], markedAt: string): boolean {
+/**
+ * What its carrier said overtook a mark: its last row delivers or returns the parcel, or a row is newer than the mark.
+ * One the marked copy (`known`) holds already doesn't count: its carrier dated it ahead before the parcel was marked.
+ */
+export function markOvertaken(events: readonly TrackingEvent[], markedAt: string, known: readonly TrackingEvent[] = []): boolean {
   const at = Date.parse(markedAt);
   if (!Number.isFinite(at)) return true;
   let last: TrackingEvent | null = null;
   for (const event of events) {
     if (event.marked) continue;
     const when = Date.parse(event.occurredAt);
-    if (when > at) return true;
+    if (when > at && !known.some((row) => row.stage === event.stage && row.occurredAt === event.occurredAt)) return true;
     if (!last || when >= Date.parse(last.occurredAt)) last = event;
   }
   return last?.stage === 'delivered' || last?.stage === 'returned';

@@ -984,6 +984,7 @@ class DeviceParcels(
             val settled = entry.parcel.isOver(now())
             val fresh = if (waiting(entry.parcel) || awaitsCheck(entry.linkId) || checkUnderWay(entry.linkId)) waitingFresh else if (settled) settledFresh else fresh
             if (!(all || only != null || age < 0 || age >= fresh)) continue
+            val asked = entries.firstOrNull { it.linkId.equalsCanonically(entry.linkId) }?.parcel
             try {
                 val forced = client.check.takeIf { check && !entry.isViewer }
                 // A parcel its reader marked delivered is read out of sight: its link is left as it was, and no check queued.
@@ -992,6 +993,9 @@ class DeviceParcels(
                 contacted = true
                 val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
                 if (index < 0) continue
+                // Its carrier was changed while the read was on its way: the change's answer is the newer one.
+                val shown = entries[index].parcel
+                if (asked != null && (shown.id != asked.id || shown.carrier != asked.carrier)) continue
                 // A check asked for by hand is waited for a minute of its own.
                 if (forced != null && key != null) queued = queued.setting(entry.linkId, null)
                 if (response != null) {

@@ -262,7 +262,7 @@ class DeviceParcelTests {
         setAlert: suspend (String, String?, ParcelAppAlertRequest) -> DeviceAlertAnswer = this.setAlert,
         read: suspend (String, String?) -> PublicParcelResponse? = this.read,
         removeAlert: suspend (String, DeleteParcelAppAlertRequest) -> Unit = this.removeAlert,
-    ) = DeviceParcelClient(lookup, read, forget, update, detect, feedback, setAlert, removeAlert)
+    ) = DeviceParcelClient(lookup, read, forget, update, detect, feedback, setAlert, removeAlert, changeCarrier = changeCarrier)
 
     private fun device(
         client: DeviceParcelClient?,
@@ -1392,6 +1392,31 @@ class DeviceParcelTests {
         assertFalse("The slow check still runs", pull.isCompleted)
         assertEquals(TrackingStage.OutForDelivery, store.parcels.single { it.id == quick }.currentStage)
         assertEquals(ParcelStore.RefreshStart.Completed(ParcelStore.RefreshResult.StillChecking), pull.await())
+    }
+
+    /**
+     * The list was being read as the reader changed the carrier: that read, sent before, answers last with the carrier
+     * before, which would stay on the card for five minutes.
+     */
+    @Test
+    fun aReadOnItsWayAsTheCarrierChangesLeavesTheNewCarrier() = runTest {
+        val id = UUID.randomUUID()
+        val moved = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        storage.parcels = listOf(parcel("22222222222A", "Moon lamp", id))
+        val gate = CompletableDeferred<Unit>()
+        val client = client(Calls(), move = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(moved, carrier = CarrierId.Ups)) }).replacing(read = { _, _ ->
+            gate.await()
+            PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id))
+        })
+        val device = device(client, storage, backgroundScope)
+        val reading = async { device.refresh(all = true) }
+        runCurrent()
+        device.changeCarrier(id, CarrierId.Ups, trackingUrl = null, dpdPostcode = null)
+        gate.complete(Unit)
+        reading.await()
+        assertEquals(listOf(moved to CarrierId.Ups), device.list().map { it.id to it.carrier })
     }
 
     @Test

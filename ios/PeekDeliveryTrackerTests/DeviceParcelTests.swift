@@ -648,6 +648,32 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all, ["carrier 22222222222A k dpd"])
     }
 
+    /// The list was being read as the reader changed the carrier: that read, sent before, answers last with the carrier
+    /// before, which would stay on the card for five minutes.
+    func testAReadOnItsWayAsTheCarrierChangesLeavesTheNewCarrier() async throws {
+        let id = UUID(), moved = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [DeviceParcel(linkID: "22222222222A", label: "Moon lamp", archivedAt: nil,
+                                        parcel: Parcel(shared: package(id, carrier: .dhl)), checkedAt: .distantPast)]
+        let gate = AlertGate()
+        let before = PublicParcelResponse(link: link("22222222222A"), package: package(id, carrier: .dhl))
+        let after = package(moved, carrier: .ups)
+        var gated = client(Calls(), move: { _ in after })
+        gated.read = { _, _, _ in
+            await gate.pass("read")
+            return before
+        }
+        let device = DeviceParcels(client: gated, storage: storage)
+        let reading = Task { try await device.refresh() }
+        await gate.arrived("read")
+        _ = try await device.changeCarrier(id: id, carrier: .ups, trackingURL: nil, dpdPostcode: nil)
+        await gate.release("read")
+        _ = try await reading.value
+        XCTAssertEqual(device.list().map(\.carrier), [.ups])
+        XCTAssertEqual(device.list().map(\.id), [moved])
+    }
+
     func testChangingToTheNumberAndCarrierOfAnotherParcelIsRefused() async throws {
         let changing = UUID(), other = UUID()
         let storage = Memory()

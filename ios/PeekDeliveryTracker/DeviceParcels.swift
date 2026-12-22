@@ -777,9 +777,13 @@ final class DeviceParcels {
                 // without a look, which queues no check, unless its owner asks for one by hand.
                 let read: DeviceParcelRead = key == nil && mode == .byHand ? .shown
                     : entry.markedDeliveredAt != nil && mode == .shown ? .hidden : mode
+                let asked = entries.first { $0.linkID == entry.linkID }?.parcel
                 let response = try await client.read(entry.linkID, key, read)
                 contacted = true
                 if let response { heard(response.notice) }
+                // Its carrier was changed while the read was on its way: the change's answer is the newer one.
+                if let asked, let shown = entries.first(where: { $0.linkID == entry.linkID })?.parcel,
+                   shown.id != asked.id || shown.carrier != asked.carrier { continue }
                 noteCheck(entry.linkID, response)
                 guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { continue }
                 if let response {

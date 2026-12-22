@@ -1824,6 +1824,55 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(sharedScans([scan('unknown:sorted', '2026-01-21T08:20:58Z', 'Sorted', 'in_transit')], [{ ...sorted, raw_data: {} }]).skipped.size).toBe(1);
   });
 
+  describe('scans both sources date by the day alone', () => {
+    // Peek dates the first scan of such a day at its start on the source's clock, and the next ones a second later each.
+    const told = (id: string, second: number, description: string, stage: string, provider?: string, start = '2026-12-04T23:00') => ({
+      ...scan(id, `${start}:0${second}Z`, description, stage),
+      raw_data: { local_time: '2026-12-05', ...(provider ? { universal_provider: provider } : {}) } });
+    const round = told('colis-prive:round', 0, 'Votre colis est en cours de livraison', 'out_for_delivery');
+    const signed = told('colis-prive:delivered', 1, 'Votre colis a été livré', 'delivered');
+    const delivery = told('unknown:delivered', 0, 'Delivered', 'delivered', 'ParcelsApp');
+
+    it('keeps a delivery beside the round that starts the same day', () => {
+      const first = sharedScans([delivery], [round]);
+      expect([first.skipped.size, first.reused.size]).toEqual([0, 0]);
+      const late = sharedScans([round], [delivery]);
+      expect([late.reused.size, late.absorbed.size]).toEqual([0, 0]);
+      const again = sharedScans([round], [round, delivery]);
+      expect([again.reused.size, again.absorbed.size]).toEqual([0, 0]);
+    });
+
+    it('tells a step the day sees once in one row, wherever either source puts it in the day', () => {
+      expect(pairs(sharedScans([delivery], [round, signed]).skipped)).toEqual([['unknown:delivered', 'colis-prive:delivered']]);
+      expect(pairs(sharedScans([round, signed], [delivery]).reused)).toEqual([['colis-prive:delivered', 'unknown:delivered']]);
+      const both = sharedScans([round, signed], [round, signed, delivery]);
+      expect([...both.absorbed]).toEqual(['unknown:delivered']);
+      expect(both.shifted.size).toBe(0);
+    });
+
+    it('is one scan in the same words, on two clocks that start the day hours apart', () => {
+      const customs = told('israel-post:customs', 1, 'Arrived at customs', 'customs');
+      const copy = told('unknown:customs', 0, 'Arrived at customs', 'in_transit', '17TRACK', '2026-12-04T15:00');
+      expect(pairs(sharedScans([copy], [customs]).skipped)).toEqual([['unknown:customs', 'israel-post:customs']]);
+      expect([...sharedScans([customs], [customs, copy]).absorbed]).toEqual(['unknown:customs']);
+      const nextDay = { ...copy, raw_data: { ...copy.raw_data, local_time: '2026-12-06' }, occurred_at: '2026-12-05T15:00:00Z' };
+      expect(sharedScans([nextDay], [customs]).skipped.size).toBe(0);
+    });
+
+    it('keeps two scans in other words that a day can see twice, and those of a source that tells the step twice', () => {
+      const leaving = told('aliexpress:left', 1, 'Left the origin country', 'in_transit');
+      expect(sharedScans([told('unknown:leaving', 0, 'Leaving the origin country', 'in_transit', '17TRACK')], [leaving]).skipped.size).toBe(0);
+      const rounds = [round, told('colis-prive:second', 1, 'Seconde tournée', 'out_for_delivery')];
+      const copy = told('unknown:round', 2, 'Out for delivery', 'out_for_delivery', '17TRACK');
+      expect(sharedScans([copy], rounds).skipped.size).toBe(0);
+    });
+
+    it('is no copy of a scan with a clock, whose seconds only keep the order of the day', () => {
+      const clocked = scan('colis-prive:sorted', '2026-12-05T04:00:01Z', 'Colis trié', 'in_transit');
+      expect(sharedScans([told('unknown:arrived', 1, 'Arrived', 'in_transit', 'ParcelsApp')], [clocked]).skipped.size).toBe(0);
+    });
+  });
+
   describe('several rows in other wording in the scan\'s minute or second', () => {
     // ParcelsApp dates two Chronopost scans to the minute and adds the reason to one; Chronopost dates both to the second.
     const hub = { location: 'Example Hub' };

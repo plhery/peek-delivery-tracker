@@ -1215,12 +1215,19 @@ function heldByCarrier(row: JsonObject): boolean {
   return source !== '' && source !== 'app' && (source !== UNIVERSAL || providerOf(row) === '');
 }
 
+/** The steps a parcel makes once a day at most: two sources that each tell one of a day tell the same one. */
+const ONCE_A_DAY: ReadonlySet<string> = new Set([
+  'registered', 'accepted', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup', 'delivered', 'returned',
+]);
+
 /**
  * The other source's copy of a classified scan at its instant, from no conflicting place, in
- * whatever stage it reads the scan (17TRACK's exception for UPS's out for delivery).
+ * whatever stage it reads the scan (17TRACK's exception for UPS's out for delivery). At the instant
+ * Peek gives a scan dated by its day alone, a copy tells it in its words or in a stage that agrees.
  */
-function copies(scan: JsonObject, row: JsonObject): boolean {
-  return instantOf(scan) === instantOf(row) && stageOf(scan) !== '' && !placesApart(scan, row);
+function copiesAtInstant(scan: JsonObject, row: JsonObject): boolean {
+  return instantOf(scan) === instantOf(row) && stageOf(scan) !== '' && !placesApart(scan, row)
+    && (!(dayAlone(scan) || dayAlone(row)) || stagesAgree(stageOf(scan), stageOf(row)) || sameWords(scan, row));
 }
 
 /** Whether a scan's place names more than a country or a state. */
@@ -1488,7 +1495,11 @@ function addsToWording(longer: string, shorter: string): boolean {
  * the minute nor one in the copy's second meets a copy to the second. A scan
  * or row dated by its day alone has no clock, so it meets no other there: a
  * copy of it matches at its own instant (FedEx's pickup of the day dated a
- * second after 17TRACK's label of that minute is no copy of the label). Of
+ * second after 17TRACK's label of that minute is no copy of the label). Two
+ * scans both dated by their day alone match by that day instead, whatever
+ * instant Peek gave each, in the same words or as the only scan either source
+ * tells of a step a day sees once, a delivery and not the round before it
+ * (`sameOfDay`). Of
  * several rows in other wording there, the one whose wording opens with every
  * word of the scan's, or the scan's with every word of its, is the match
  * (ParcelsApp dates two Chronopost scans to one minute, and adds the reason
@@ -1622,6 +1633,24 @@ export function sharedScans(
   const newAt = new Map<number, number>();
   for (const event of pending) newAt.set(instantOf(event), (newAt.get(instantOf(event)) ?? 0) + 1);
   const occupied = new Set(rows.map(instantOf));
+  // The scans each source tells of a day by that day alone, each once under the row that holds it.
+  const daysTold = new Map<string, JsonObject[]>();
+  const toldThatDay = (row: JsonObject) => [sourceOf(identity(row)), providerOf(row), dayOf(row)].join('\n');
+  for (const row of new Map([...stored, ...events].filter((row) => dayAlone(row) && !observedOnly(row))
+    .map((row) => [reused.get(identity(row)) ?? identity(row), row] as const)).values()) {
+    daysTold.set(toldThatDay(row), [...daysTold.get(toldThatDay(row)) ?? [], row]);
+  }
+  const onlyOfDay = (row: JsonObject) => daysTold.get(toldThatDay(row))?.filter((told) => stageOf(told) === stageOf(row)).length === 1;
+  const bothByDay = (scan: JsonObject, row: JsonObject) => dayAlone(scan) && dayAlone(row) && !sameSource(scan, row);
+  /**
+   * Whether two sources tell one scan of a day, each by that day alone, wherever the day starts on their clocks and
+   * whatever order Peek gave it there: from no conflicting place, in the same words, or as the only scan either tells of
+   * a step a day sees once. In other words, two "in transit" of a day can be two scans.
+   */
+  const sameOfDay = (scan: JsonObject, row: JsonObject) => bothByDay(scan, row) && dayOf(scan) === dayOf(row) && stageOf(scan) !== ''
+    && !placesApart(scan, row) && (sameWords(scan, row)
+      || (ONCE_A_DAY.has(stageOf(scan)) && stageOf(row) === stageOf(scan) && onlyOfDay(scan) && onlyOfDay(row)));
+  const copies = (scan: JsonObject, row: JsonObject) => copiesAtInstant(scan, row) || sameOfDay(scan, row);
   // A row the batch shows at its own instant is that scan's, not a shifted copy's.
   const shown = new Set(events.map(instantOf));
   // A provider's copy on a carrier scan's wall clock under another offset, from a provider that reads two of the
@@ -1693,7 +1722,9 @@ export function sharedScans(
     const universal = sourceOf(identity(event)) === UNIVERSAL;
     const at = instantOf(event);
     const eligible = universal ? rows : rows.filter((row) => sourceOf(identity(row)) === UNIVERSAL);
-    const exact = eligible.filter((row) => instantOf(row) === at);
+    // Two scans dated by their day alone share the start of that day by chance, unless they tell one step.
+    const exact = eligible.filter((row) => instantOf(row) === at
+      ? !bothByDay(event, row) || sameWords(event, row) || stagesAgree(stageOf(row), stageOf(event)) : sameOfDay(event, row));
     const worded = exact.filter((row) => sameWords(row, event));
     const truncated = occupied.has(at) || dayAlone(event) ? []
       : eligible.filter((row) => !dayAlone(row) && sameTruncated(at, instantOf(row)) && !shown.has(instantOf(row)));
@@ -1714,13 +1745,13 @@ export function sharedScans(
     const paired = (row: JsonObject) => (sourceOf(identity(row)) === UNIVERSAL) !== universal;
     const shifted = apart.filter((row) => sameWords(row, event) && (zoneApart(at, instantOf(row))
       || (paired(row) && (universal ? minuteApart(at, instantOf(row)) : minuteApart(instantOf(row), at)))));
-    const reclocked = Math.floor(at / 1_000) % 60 === 0 ? [] : zoned.filter((row) => (
-      (sourceOf(identity(row)) === UNIVERSAL) !== universal && Math.abs(at - instantOf(row)) >= HOUR_MS
+    const reclocked = Math.floor(at / 1_000) % 60 === 0 || dayAlone(event) ? [] : zoned.filter((row) => (
+      !dayAlone(row) && (sourceOf(identity(row)) === UNIVERSAL) !== universal && Math.abs(at - instantOf(row)) >= HOUR_MS
       && stagesAgree(stageOf(row), stageOf(event))
     ));
     const clocked = universal ? [] : apart.filter((row) => readsClock(row, event));
-    const staged = exact.length === 1 && alone && stageOf(event) !== '' && stagesAgree(stageOf(exact[0]!), stageOf(event))
-      && !eligible.some((row) => laterIn(at, row));
+    const staged = exact.length === 1 && stageOf(event) !== '' && stagesAgree(stageOf(exact[0]!), stageOf(event))
+      && (instantOf(exact[0]!) !== at || (alone && !eligible.some((row) => laterIn(at, row))));
     return worded.length === 1 ? worded[0]
       : worded.length === 0 && staged ? exact[0]
         : minuted.length > 0 ? (minuted.length === 1 ? minuted[0] : undefined)
@@ -1740,7 +1771,7 @@ export function sharedScans(
     const scan = scans[0]!;
     const id = identity(scan);
     const row = storedById.get(rowId)!;
-    const offset = instantOf(scan) !== instantOf(row) && !sameTruncated(instantOf(scan), instantOf(row))
+    const offset = !bothByDay(scan, row) && instantOf(scan) !== instantOf(row) && !sameTruncated(instantOf(scan), instantOf(row))
       && !nextMinute(instantOf(scan), instantOf(row));
     // Either way round: a copy that states the offset of the carrier's scan it meets, or the scan of a stored copy's.
     const restated = offset && (sourceOf(id) === UNIVERSAL ? restates(scan, row) : sourceOf(rowId) === UNIVERSAL && restates(row, scan));
@@ -1757,12 +1788,12 @@ export function sharedScans(
   // Each copy at a carrier's instant goes: a scan that matched no row takes one over, and the others are absorbed.
   const kept = new Set([...shared.reused.values(), ...shared.skipped.values()]);
   const waiting = new Set(pending.map(identity));
-  const carrierScans = byInstant(events.filter((event) => (
-    !['', 'app', UNIVERSAL].includes(sourceOf(identity(event))) && !observedOnly(event)
-  )));
-  for (const [at, scans] of carrierScans) {
+  const carrierScans = events.filter((event) => !['', 'app', UNIVERSAL].includes(sourceOf(identity(event))) && !observedOnly(event));
+  const carrierDays = new Map<string, JsonObject[]>();
+  for (const scan of carrierScans.filter(dayAlone)) carrierDays.set(dayOf(scan)!, [...carrierDays.get(dayOf(scan)!) ?? [], scan]);
+  for (const [at, scans] of [...byInstant(carrierScans.filter((scan) => !dayAlone(scan))), ...carrierDays]) {
     const copied = rows.filter((row) => (
-      instantOf(row) === at && sourceOf(identity(row)) === UNIVERSAL && !kept.has(identity(row))
+      sourceOf(identity(row)) === UNIVERSAL && !kept.has(identity(row))
       && scans.some((scan) => copies(scan, row))
     ));
     for (const scan of scans) {
@@ -1778,7 +1809,7 @@ export function sharedScans(
     // The provider of a copy of the one scan a carrier gives and holds at the instant tells it again in its other rows
     // there in a stage that agrees, from any place and in any words.
     const [only] = scans;
-    if (scans.length === 1 && only && stageOf(only) !== '' && ![...stored, ...events].some((row) => (
+    if (typeof at === 'number' && scans.length === 1 && only && stageOf(only) !== '' && ![...stored, ...events].some((row) => (
       heldByCarrier(row) && !observedOnly(row) && ((instantOf(row) === at && identity(row) !== identity(only)) || laterIn(at, row))))) {
       const taken = storedById.get(shared.reused.get(identity(only)) ?? shared.skipped.get(identity(only)) ?? reused.get(identity(only)) ?? '');
       const told = [...copied, ...(taken && instantOf(taken) === at ? [taken] : [])];

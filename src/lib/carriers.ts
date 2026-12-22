@@ -163,6 +163,7 @@ const OPTIONAL_POSTCODE_HELP: Readonly<Partial<Record<string, MessageKey>>> = {
   xdp: 'add.requirement.postcodeOnlyOptionalHelp',
   dx: 'add.requirement.postcodeOnlyOptionalHelp',
   relaytech: 'add.requirement.postcodeOnlyOptionalHelp',
+  trunkrs: 'add.requirement.postcodeOnlyOptionalHelp',
   'gebrueder-weiss': 'add.requirement.postcodeOnlyOptionalHelp',
   'a-tu-hora-express': 'add.requirement.postcodeOnlyOptionalHelp',
   'spring-gds': 'add.requirement.postnlPostcodeOptionalHelp',

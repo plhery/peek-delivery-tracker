@@ -748,6 +748,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         "xdp": "add.requirement.postcodeOnlyOptionalHelp",
         "dx": "add.requirement.postcodeOnlyOptionalHelp",
         "relaytech": "add.requirement.postcodeOnlyOptionalHelp",
+        "trunkrs": "add.requirement.postcodeOnlyOptionalHelp",
         "gebrueder-weiss": "add.requirement.postcodeOnlyOptionalHelp",
         "a-tu-hora-express": "add.requirement.postcodeOnlyOptionalHelp",
         "spring-gds": "add.requirement.postnlPostcodeOptionalHelp",
@@ -2206,7 +2207,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Meiteshun AMTS waybill's nine digits is a zero, and the waybill typed without its FS, its A or its S, or with ATMS
     /// for AMTS, gets it back;
     /// a letter O among a TopYou TYZR waybill's ten digits is a zero, and a letter O before eight digits its two
-    /// leading zeros;
+    /// leading zeros; an I or a V for the Y of its TYZRB before those zeros is that Y;
     /// a waybill whose letters are all one forwarder's own, typed with a slip in them, reads with them right
     /// (`withLettersRight`); a letter O among a YWE
     /// waybill's fourteen digits is a zero, and a letter J a one; YWE and thirteen digits opening with three
@@ -2297,6 +2298,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if digits.contains("O") { return String(compact.prefix(5)) + digits.replacingOccurrences(of: "O", with: "0") + "YQ" }
         }
         if matches(compact, pattern: "^TYZR[A-Z]O[0-9]{8}YQ$") { return String(compact.prefix(5)) + "00" + compact.dropFirst(6) }
+        if matches(compact, pattern: "^T[IV]ZRB00[0-9]{8}YQ$") { return "TYZRB" + compact.dropFirst(5) }
         if let lettersRight = withLettersRight(compact) { return lettersRight }
         if matches(compact, pattern: "^YWE[0-9OJ]{14}$") {
             let digits = compact.dropFirst(3)

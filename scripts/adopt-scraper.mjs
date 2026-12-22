@@ -410,6 +410,7 @@ export const INPUT_FIXTURES = [
   { carrier: 'paack', number: 'PK1234567890', postcode: 'e14 5ab' },
   { carrier: 'paack', number: 'PK1234567890', postcode: '28001' },
   { carrier: 'maersk-ecommerce', number: 'TYPTESA00000001', postcode: 'zz99 9zz' },
+  { carrier: 'trunkrs', number: '400000001', postcode: '1000zz' },
   { carrier: 'idexpress', number: 'IDE123456789012', phone: '1234' },
   { carrier: 'j-and-t-eg', number: 'JEG000000000000', phone: '1234' },
 ];

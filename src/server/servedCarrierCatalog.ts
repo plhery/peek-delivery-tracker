@@ -12,7 +12,7 @@
 /** The adapters the apps' code names: the help line under an optional postcode, and the universal providers. */
 export const APP_NAMED_ADAPTERS: ReadonlySet<string> = new Set([
   'universal', 'a-tu-hora-express', 'arrow-xl', 'asendia', 'canpar', 'dhl', 'dx', 'gebrueder-weiss', 'gls-de', 'paack',
-  'relaytech', 'spring-gds', 'xdp',
+  'relaytech', 'spring-gds', 'trunkrs', 'xdp',
 ]);
 
 export interface CatalogLinkRule { [field: string]: unknown; domains: string[] }

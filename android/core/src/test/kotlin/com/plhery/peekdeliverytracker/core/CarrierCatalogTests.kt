@@ -3186,6 +3186,10 @@ class CarrierCatalogTests {
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("TYZRBO099999999YQ"))
         assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("tyzrb o9999 9999 yq"))
         assertEquals("TYZRBO9999999999YQ", CarrierCatalog.normalize("TYZRBO9999999999YQ"))
+        // An I or a V typed for the Y before those zeros.
+        assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("TIZRB0099999999YQ"))
+        assertEquals("TYZRB0099999999YQ", CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"))
+        assertEquals("TIZRB9999999999YQ", CarrierCatalog.normalize("TIZRB9999999999YQ"))
         assertEquals("TYZSBO99999999YQ", CarrierCatalog.normalize("TYZSBO99999999YQ"))
         assertEquals("SWECN999999999970YQ", CarrierCatalog.normalize("SWENC 999999999970 YQ"))
         assertEquals("SWENC99999999970YQ", CarrierCatalog.normalize("SWENC99999999970YQ"))

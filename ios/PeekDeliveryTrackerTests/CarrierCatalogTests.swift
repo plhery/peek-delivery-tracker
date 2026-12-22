@@ -3398,6 +3398,10 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("TYZRBO099999999YQ"), "TYZRB0099999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("tyzrb o9999 9999 yq"), "TYZRB0099999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("TYZRBO9999999999YQ"), "TYZRBO9999999999YQ")
+        // An I or a V typed for the Y before those zeros.
+        XCTAssertEqual(CarrierCatalog.normalize("TIZRB0099999999YQ"), "TYZRB0099999999YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("tvzrb 0099 9999 99 yq"), "TYZRB0099999999YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("TIZRB9999999999YQ"), "TIZRB9999999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("TYZSBO99999999YQ"), "TYZSBO99999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWENC 999999999970 YQ"), "SWECN999999999970YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWENC99999999970YQ"), "SWENC99999999970YQ")

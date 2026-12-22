@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SUPPORTED_LOCALES, type Locale } from '../i18n';
 import { homeScreenPath, safariHandoff } from './homeScreen';
 
 const iphone = (rest: string) => `Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${rest}`;
@@ -59,5 +62,27 @@ describe('the way from an app’s own browser to Safari', () => {
     expect(safariHandoff(PAGE, iphone('Mobile/15E148 musical_ly_40.0.0 JsSdk/2.0 BytedanceWebview/d8a21c6'))).toBeNull();
     expect(safariHandoff(PAGE, iphone('Mobile/15E148 MicroMessenger/8.0.50(0x1800322d) NetType/WIFI'))).toBeNull();
     expect(safariHandoff(PAGE, iphone('Mobile/15E148 Snapchat/13.20.0.40 (like Safari/8618.1.15.10.15, panda)'))).toBeNull();
+  });
+});
+
+describe('the buttons the steps name', () => {
+  /** Share, View More and Add to Home Screen as iOS 27 labels them, read from its own string tables. */
+  const APPLE: Record<Locale, [share: string, more: string, add: string]> = {
+    en: ['Share', 'View More', 'Add to Home Screen'],
+    de: ['Teilen', 'Mehr anzeigen', 'Zum Home-Bildschirm'],
+    es: ['Compartir', 'Ver más', 'Añadir a pantalla de inicio'],
+    fr: ['Partager', 'En voir plus', 'Sur l’écran d’accueil'],
+    it: ['Condividi', 'Visualizza altro', 'Aggiungi alla schermata Home'],
+    pl: ['Udostępnij', 'Pokaż więcej', 'Do ekranu głównego'],
+    pt: ['Partilhar', 'Ver mais', 'Adicionar ao ecrã principal'],
+    'pt-br': ['Compartilhar', 'Ver Mais', 'Adicionar à Tela de Início'],
+    ru: ['Поделиться', 'Показать больше', 'На экран «Домой»'],
+    uk: ['Поширити', 'Переглянути ще', 'На Початковий екран'],
+    zh: ['共享', '查看更多', '添加到主屏幕'],
+  };
+
+  it.each([...SUPPORTED_LOCALES])('are called what the iPhone calls them (%s)', (locale) => {
+    const copy = JSON.parse(readFileSync(resolve(process.cwd(), `shared/locales/${locale}.json`), 'utf8')) as Record<string, string>;
+    expect([copy['homeScreen.safari.share'], copy['homeScreen.safari.more'], copy['homeScreen.safari.add']]).toEqual(APPLE[locale]);
   });
 });

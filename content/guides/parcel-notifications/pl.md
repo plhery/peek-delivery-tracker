@@ -53,17 +53,17 @@ Bez konta powiadomienia nigdy nie zawierają nazwy ani numeru przesyłki, Peek n
 
 ## Dlaczego przeglądarka na iPhonie nie pokazuje powiadomień?
 
-Bo na iPhonie i iPadzie karta przeglądarki nie może ich odbierać: Peek musi być na ekranie początkowym i być z niego otwierany. Jak mówi Peek: „iPhone wysyła powiadomienia tylko z witryn na ekranie początkowym”. Zespół WebKit w Apple wyjaśnia, jak taka aplikacja internetowa z ekranu początkowego prosi o zgodę: tylko wtedy, gdy stukniesz, by zasubskrybować.
+Bo na iPhonie i iPadzie karta przeglądarki nie może ich odbierać: Peek musi być na ekranie głównym i być z niego otwierany. Jak mówi Peek: „iPhone wysyła powiadomienia tylko z witryn na ekranie głównym”. Zespół WebKit w Apple wyjaśnia, jak taka aplikacja internetowa z ekranu głównego prosi o zgodę: tylko wtedy, gdy stukniesz, by zasubskrybować.
 
 Peek może najpierw zaproponować swoją aplikację, „Powiadomienia w aplikacji Peek”, z przyciskiem „Pobierz”; bez konta dodaje „Bez zakładania konta. Ta przesyłka trafi do aplikacji”. Aby zostać w przeglądarce, wybierz „Pokaż kroki” poniżej. Kroki Peek zależą od przeglądarki:
 
 :::steps
 - Otwórz menu Udostępnij | Safari 27 lub nowsze na iPhonie: stuknij menu strony (⋯) na pasku adresu, a potem „Udostępnij”. Chrome i Firefox na iPhonie lub iPadzie: stuknij „Udostępnij” na pasku adresu. Inne przeglądarki, starsze Safari i Safari na iPadzie: otwórz menu „Udostępnij” przeglądarki.
-- Dodaj Peek | Wybierz „Do ekranu początkowego”. W Safari 27 lub nowszym najpierw stuknij „Pokaż więcej”.
-- Otwórz stamtąd Peek | Otwórz Peek z ekranu początkowego i stuknij „Powiadom mnie” przy przesyłce albo włącz powiadomienia w Ustawieniach.
+- Dodaj Peek | Wybierz „Do ekranu głównego”. W Safari 27 lub nowszym najpierw stuknij „Pokaż więcej”.
+- Otwórz stamtąd Peek | Otwórz Peek z ekranu głównego i stuknij „Powiadom mnie” przy przesyłce albo włącz powiadomienia w Ustawieniach.
 :::
 
-W przeglądarce wbudowanej w inną aplikację, np. w Instagram czy TikTok, nie da się dotrzeć do ekranu początkowego: Peek pokazuje „Powiadomienia działają tylko w Safari” z przyciskiem „Otwórz w Safari” albo „Kopiuj link”. Poza iPhone’em i iPadem przeglądarka obsługująca powiadomienia odbiera je w zwykłej karcie.
+W przeglądarce wbudowanej w inną aplikację, np. w Instagram czy TikTok, nie da się dotrzeć do ekranu głównego: Peek pokazuje „Powiadomienia działają tylko w Safari” z przyciskiem „Otwórz w Safari” albo „Kopiuj link”. Poza iPhone’em i iPadem przeglądarka obsługująca powiadomienia odbiera je w zwykłej karcie.
 
 ## Czy Peek może wysłać mi e-mail, gdy przesyłka zostanie doręczona?
 
@@ -92,10 +92,10 @@ Wylogowanie ze strony wyłącza powiadomienia konta w tej przeglądarce. Wylogow
 - [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – każda cytowana tu etykieta
 - [Peek na GitHubie: co mówi powiadomienie](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/push.ts) – tytuły, jedno powiadomienie dla kilku skanów, powiadomienia z linku bez nazwy przesyłki
 - [Peek na GitHubie: okno „Powiadom mnie”](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/AlertsSheet.tsx) – powiadomienia bez konta, przeglądarki na iPhonie i iPadzie
-- [Peek na GitHubie: kroki dodawania do ekranu początkowego](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/homeScreen.ts) – kroki dla każdej przeglądarki, przeglądarki wbudowane w aplikacje
+- [Peek na GitHubie: kroki dodawania do ekranu głównego](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/homeScreen.ts) – kroki dla każdej przeglądarki, przeglądarki wbudowane w aplikacje
 - [Peek na GitHubie: aplikacja na iPhone’a](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – zgoda, przesyłki zapisane bez konta, wylogowanie
 - [Peek na GitHubie: aplikacja na Androida](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – usługi Google Play, F-Droid i UnifiedPush
 - [Peek na GitHubie: e-mail o doręczeniu](https://github.com/plhery/peek-delivery-tracker/blob/main/supabase/migrations/20261003160000_delivery_emails.sql) – wyłączony, dopóki go nie włączysz, bez e-maili o wcześniejszych skanach
 - [Peek: przykładowy e-mail o doręczeniu](https://peektracker.com/email/example?lang=pl) – temat i „Zobacz jej trasę”
-- [WebKit: Web Push for Web Apps on iOS and iPadOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) – powiadomienia push dla aplikacji internetowych z ekranu początkowego, włączane stuknięciem
+- [WebKit: Web Push for Web Apps on iOS and iPadOS](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) – powiadomienia push dla aplikacji internetowych z ekranu głównego, włączane stuknięciem
 :::

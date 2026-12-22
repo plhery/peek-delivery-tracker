@@ -97,7 +97,7 @@ Każdy ma „Preferencje”, z kontem lub bez, na stronie internetowej i w aplik
 - **„Kropka przy zaktualizowanych przesyłkach”**: „Kropka pojawia się przy przesyłce, w której coś się zmieniło od ostatniego otwarcia.”
 - **„Peek AI”**: „Gdy Peek ma mocną wskazówkę, podaje, kiedy jego zdaniem przyjdzie przesyłka.” Zobacz [prognozę dostawy Peek AI](guide:peek-ai).
 
-Żeby dodać Peeka do ekranu początkowego iPhone’a i dostawać powiadomienia, zobacz [powiadomienia o dostawie przesyłek](guide:parcel-notifications).
+Żeby dodać Peeka do ekranu głównego iPhone’a i dostawać powiadomienia, zobacz [powiadomienia o dostawie przesyłek](guide:parcel-notifications).
 
 :::sources
 - [Peek: strona główna](https://peektracker.com/pl) – bez konta, przesyłka zapominana 30 dni po dotarciu, demo

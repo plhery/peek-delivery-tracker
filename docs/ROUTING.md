@@ -1555,8 +1555,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   earlier carrier names another number for the next leg. A parcel matching more than one
   other, or two naming each other, stay apart (`is_later_leg`). The merge follows the check that stores the news,
   before that news goes out, and a scan both parcels held keeps the receipts of either
-  copy, so it is announced once. The merged parcel keeps both names and histories, a Live
-  Activity started on either leg, the numbers an email named with either and a same-parcel
+  copy, so it is announced once. The merged parcel keeps both names and histories, the shop
+  of either with its order link and stage, "Mark as delivered" unless a scan came after the
+  mark, the numbers an email named with either and a same-parcel
   merge the earlier leg held, with its Undo (when the delivery leg holds one of its own, the
   earlier leg's is undone first), and the earlier parcel's id still finds it: a change sent
   under that id applies to the merged parcel. Adding the earlier leg's number again opens the
@@ -1569,8 +1570,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   shipment: the catalog reads Quickpac through Planzer's adapter; the server passes these
   families). The same check merges them into the parcel added first, or the one already
   merged with another leg (`merge_same_parcels`). A shipment of several boxes never merges. Emails
-  naming the merged number find the kept parcel. The kept parcel's page says "Merged with …" with Undo for a week, until closed;
-  Undo brings the other parcel back with its history, notes and alerts, and keeps the two apart; a leg linked
+  naming the merged number find the kept parcel. The kept parcel's page says "Merged with …" with Undo for a week, until closed; it takes the other's shop, order link and mark as the merge of two legs does.
+  Undo brings the other parcel back with its history, notes, alerts, shop and mark, and keeps the two apart; a leg linked
   since keeps its own email note. When every scan of one open parcel is also another's (same wording, same minute,
   at least three), both pages ask whether to merge or keep both; merging keeps the parcel
   with more scans. The merged number is listed as the other number, and its parcel's id

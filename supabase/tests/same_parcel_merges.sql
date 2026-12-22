@@ -615,4 +615,49 @@ begin
 end;
 $$;
 
+-- "Mark as delivered" goes with the parcel, but not over a scan the other one brings from after the mark; Undo gives it back.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, marked_delivered_at) values
+  ('5a000000-0000-4000-8000-0000000001b1', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B1', 'planzer', '', now() - interval '9 days', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-0000000001b2', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B2', 'planzer', '', now() - interval '8 days', null),
+  ('5a000000-0000-4000-8000-0000000001b3', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B3', 'planzer', '', now() - interval '9 days', null),
+  ('5a000000-0000-4000-8000-0000000001b4', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B4', 'planzer', '', now() - interval '8 days', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-0000000001b5', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B5', 'dhl', '', now() - interval '9 days', null),
+  ('5a000000-0000-4000-8000-0000000001b6', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL1B6', 'planzer', '', now() - interval '8 days', now() - interval '2 days');
+insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at, created_at) values
+  -- Dated and stored after the mark of the parcel it joins.
+  ('5a000000-0000-4000-8000-0000000001b2', 'planzer:new', 'in_transit', 'Departed', now() - interval '1 day', now() - interval '1 day'),
+  ('5a000000-0000-4000-8000-0000000001b5', 'dhl:new', 'in_transit', 'Departed', now() - interval '1 day', now() - interval '1 day'),
+  -- Before the other parcel's mark, or dated after it but stored before it.
+  ('5a000000-0000-4000-8000-0000000001b3', 'planzer:old', 'in_transit', 'Departed', now() - interval '3 days', now() - interval '3 days'),
+  ('5a000000-0000-4000-8000-0000000001b3', 'planzer:ahead', 'in_transit', 'Expected', now() + interval '1 day', now() - interval '3 days');
+create function pg_temp.marked(p_id uuid) returns boolean language sql as $$ select marked_delivered_at is not null from public.packages where id = p_id $$;
+do $$
+begin
+  if not private.merge_same_parcel('5a000000-0000-4000-8000-0000000001b1', '5a000000-0000-4000-8000-0000000001b2', 'carrier')
+      or not private.merge_same_parcel('5a000000-0000-4000-8000-0000000001b3', '5a000000-0000-4000-8000-0000000001b4', 'carrier') then
+    raise exception 'The marked parcels did not merge';
+  end if;
+  if pg_temp.marked('5a000000-0000-4000-8000-0000000001b1') then
+    raise exception 'A scan the merge brought from after the mark left it';
+  end if;
+  if not pg_temp.marked('5a000000-0000-4000-8000-0000000001b3') then
+    raise exception 'The merge lost the other parcel''s mark';
+  end if;
+  perform private.undo_same_parcel_merge('5a000000-0000-4000-8000-0000000001b3');
+  if pg_temp.marked('5a000000-0000-4000-8000-0000000001b3') or not pg_temp.marked('5a000000-0000-4000-8000-0000000001b4') then
+    raise exception 'Undo did not give the mark back';
+  end if;
+end;
+$$;
+set local role service_role;
+do $$ begin perform public.link_package_tracking('5a000000-0000-4000-8000-0000000001b5', '5a000000-0000-4000-8000-0000000001b6'); end $$;
+reset role;
+do $$
+begin
+  if pg_temp.marked('5a000000-0000-4000-8000-0000000001b6') then
+    raise exception 'A scan the leg link brought from after the mark left it';
+  end if;
+end;
+$$;
+
 rollback;

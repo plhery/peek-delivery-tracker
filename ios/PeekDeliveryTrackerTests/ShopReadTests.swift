@@ -1763,11 +1763,19 @@ final class ShopReadTests: XCTestCase {
 
     // MARK: - The shared reader in WebKit
 
-    /// The shared fixtures in a web view, each under the address it stands for on a made-up site (`shop.invalid`,
-    /// which never resolves): no other page loads.
-    /// How long a read of the fixtures in WebKit may take: a CI runner can take half a minute to start WebKit's first page.
+    /// How long a read of the fixtures in WebKit may wait for a page, once WebKit has started.
     private static let webKitTimeout: Duration = .seconds(90)
 
+    /// Starts WebKit on `page` before a read is timed on it: a busy CI runner can take over three minutes to launch a
+    /// test run's first web process, more than a read waits for a page and than CI gives a test.
+    private func start(_ page: FixturePage) async {
+        executionTimeAllowance = 420
+        let started = await page.evaluate("'started'")
+        XCTAssertEqual(started, "started")
+    }
+
+    /// The shared fixtures in a web view, each under the address it stands for on a made-up site (`shop.invalid`,
+    /// which never resolves): no other page loads.
     private final class FixturePage: NSObject, ShopWebPage, WKNavigationDelegate {
         weak var owner: ShopRead?
         let web: WKWebView
@@ -1838,6 +1846,7 @@ final class ShopReadTests: XCTestCase {
                             pageTimeout: Self.webKitTimeout)
         page.owner = read
         read.page = page
+        await start(page)
 
         let readOutcome = await read.run(inPeek: [])
 
@@ -1867,6 +1876,7 @@ final class ShopReadTests: XCTestCase {
                             pageTimeout: Self.webKitTimeout)
         page.owner = read
         read.page = page
+        await start(page)
         let outcome = await read.run(inPeek: [])
         XCTAssertEqual(outcome, .read)
 

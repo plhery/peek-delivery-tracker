@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
+import { FEEDBACK_WORDS } from '../lib/feedbackWords';
 
 const request = vi.hoisted(() => ({ cookie: undefined as string | undefined, acceptLanguage: null as string | null, page: null as string | null }));
 vi.mock('next/headers', () => ({
@@ -9,7 +10,7 @@ vi.mock('next/headers', () => ({
   }),
 }));
 
-const { languageFor, namedLocale, requestLanguage, requestLocale, requestPageLanguage } = await import('./requestLocale');
+const { languageFor, namedLocale, requestFeedbackLanguage, requestLanguage, requestLocale, requestPageLanguage } = await import('./requestLocale');
 
 afterEach(() => {
   request.cookie = undefined;
@@ -49,6 +50,19 @@ it('sends messages only for languages the client does not ship', async () => {
   const polish = await requestLanguage();
   expect(polish.initialLocale).toBe('pl');
   expect(polish.initialMessages?.['app.emptyTitle']).toBe((await import('../../shared/locales/pl.json')).default['app.emptyTitle']);
+});
+
+it('sends the 404 page the words it can show and no others, in the request’s language', async () => {
+  request.acceptLanguage = 'pl-PL';
+  const polish = (await import('../../shared/locales/pl.json')).default;
+  const { initialLocale, initialWords } = await requestFeedbackLanguage();
+  expect(initialLocale).toBe('pl');
+  expect(initialWords).toEqual(Object.fromEntries(FEEDBACK_WORDS.map((key) => [key, polish[key]])));
+  // It goes with every page: a few words, never the language.
+  expect(JSON.stringify(initialWords).length).toBeLessThan(2_000);
+
+  request.acceptLanguage = 'en-GB';
+  await expect(requestFeedbackLanguage()).resolves.toEqual({ initialLocale: 'en' });
 });
 
 it('hands a page the messages of a language it names itself, whatever the request prefers', async () => {

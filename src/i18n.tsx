@@ -169,10 +169,15 @@ function rememberLocaleCookie(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
 }
 
-export function I18nProvider({ children, initialLocale, initialMessages, addressLocale, along }: {
+export function I18nProvider({ children, initialLocale, initialMessages, initialWords, addressLocale, along }: {
   children: ReactNode;
   initialLocale?: Locale;
   initialMessages?: Messages;
+  /**
+   * In place of `initialMessages`, only the messages the screens below can show, as the 404 page has them
+   * (`FEEDBACK_WORDS`). They stay with this provider: a screen elsewhere loads the whole language.
+   */
+  initialWords?: Partial<Messages>;
   /** The language the page's address names in its query, as a delivery email's link does: it decides like a language address. */
   addressLocale?: Locale;
   /**
@@ -189,7 +194,7 @@ export function I18nProvider({ children, initialLocale, initialMessages, address
   const [language, setLanguage] = useState(() => {
     const locale = initialLocale ?? 'en';
     if (initialMessages) dictionaries.set(locale, initialMessages);
-    const messages = dictionaries.get(locale);
+    const messages = dictionaries.get(locale) ?? initialWords as Messages | undefined;
     return messages ? { locale, messages } : { locale: 'en' as Locale, messages: en };
   });
   const requested = useRef(language.locale);
@@ -257,7 +262,7 @@ export function I18nProvider({ children, initialLocale, initialMessages, address
 
   const show = useCallback((next: Locale) => {
     requested.current = next;
-    const loaded = dictionaries.get(next);
+    const loaded = dictionaries.get(next) ?? (next === initialLocale ? initialWords as Messages | undefined : undefined);
     const more = along?.(next) ?? null;
     if (loaded && !more) {
       setLanguage((current) => current.locale === next ? current : { locale: next, messages: loaded });
@@ -270,7 +275,7 @@ export function I18nProvider({ children, initialLocale, initialMessages, address
       // language, so the current build renders it after a reload, at most once a minute.
       if (requested.current === next) reloadForNewCode('language');
     });
-  }, [along]);
+  }, [along, initialLocale, initialWords]);
 
   useLayoutEffect(() => {
     const saved = savedLocale();

@@ -140,7 +140,12 @@ test('the guides’ own page shows a card for every guide, and its pages answer'
   // The guides' own page in every language answers; English has no prefix, and a slug without a guide is no page.
   const indexes = pages.filter(({ url }) => /\/guides$/.test(url));
   expect(indexes.map(({ url }) => pathOf(url))).toEqual(LANGUAGES.map((language) => (language === 'en' ? '/guides' : `/${language}/guides`)));
-  for (const { url } of indexes) expect((await request.get(pathOf(url))).status(), url).toBe(200);
+  for (const { url } of indexes) {
+    const response = await request.get(pathOf(url));
+    expect(response.status(), url).toBe(200);
+    // Every page's data holds the 404 page, which brings its own few words and not its whole language.
+    if (pathOf(url) === '/pl/guides') expect(await response.text()).not.toContain(pl['account.actionFailed']);
+  }
   for (const missing of ['/en/guides', '/en/guides/x', '/nl/guides', '/guides/no-such-guide', '/pl/guides/no-such-guide']) {
     expect((await request.get(missing)).status(), missing).toBe(404);
   }

@@ -19,8 +19,9 @@ function onConnectivity(notify: () => void): () => void {
 const useOnline = () => useSyncExternalStore(onConnectivity, () => navigator.onLine, () => false);
 
 type FeedbackProps = { title: MessageKey; description: MessageKey; retry?: () => void };
-export function FeedbackScreen({ initialLocale, initialMessages, ...props }: FeedbackProps & { initialLocale?: Locale; initialMessages?: Messages }) {
-  return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}><AppearanceProvider><FeedbackContent {...props} /></AppearanceProvider></I18nProvider>;
+/** `initialWords` holds every word the screen can show in the page's language (`FEEDBACK_WORDS`): a message added below goes there too. */
+export function FeedbackScreen({ initialLocale, initialWords, ...props }: FeedbackProps & { initialLocale?: Locale; initialWords?: Partial<Messages> }) {
+  return <I18nProvider initialLocale={initialLocale} initialWords={initialWords}><AppearanceProvider><FeedbackContent {...props} /></AppearanceProvider></I18nProvider>;
 }
 function FeedbackContent({ title, description, retry }: FeedbackProps) {
   const { t } = useI18n();

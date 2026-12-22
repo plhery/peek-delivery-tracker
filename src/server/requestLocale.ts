@@ -1,5 +1,6 @@
 import { cookies, headers } from 'next/headers';
 import type { Messages } from '../i18n';
+import { FEEDBACK_WORDS } from '../lib/feedbackWords';
 import { acceptedLanguages, detectLocale, isLocale, isPageOnlyLanguage, LOCALE_COOKIE, PAGE_LANGUAGE_HEADER, type Locale, type PageLanguage } from '../lib/locale';
 import de from '../../shared/locales/de.json';
 import en from '../../shared/locales/en.json';
@@ -58,4 +59,12 @@ export function languageFor(locale: Locale): { initialLocale: Locale; initialMes
 /** The request's language with its messages. */
 export async function requestLanguage(): Promise<{ initialLocale: Locale; initialMessages?: Messages }> {
   return languageFor(await requestLocale());
+}
+
+/** The request's language with the words of `FeedbackScreen` alone: the 404 page goes with every page Next sends. */
+export async function requestFeedbackLanguage(): Promise<{ initialLocale: Locale; initialWords?: Partial<Messages> }> {
+  const locale = await requestLocale();
+  if (locale === 'en') return { initialLocale: locale };
+  const messages = MESSAGES[locale];
+  return { initialLocale: locale, initialWords: Object.fromEntries(FEEDBACK_WORDS.map((key) => [key, messages[key]])) };
 }

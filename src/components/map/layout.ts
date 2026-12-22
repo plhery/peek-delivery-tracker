@@ -1,5 +1,6 @@
 // What a map shows and where everything on it goes, worked out without a browser: the canvas map draws from it, and so does the server.
 import { geoDistance, geoInterpolate, geoPath } from 'd3-geo';
+import { countryName } from 'universal-parcel-scraper/app';
 import { CLOSE_UP_KM, fitCamera, projection, type Box, type Camera } from './camera';
 import type { Town } from './detail';
 import { PIP_FRAME, PIP_SPOTS, PIP_SPOT_BELOW, outlineDistance, pipExtents, pipOutlines, pipWidths, type PipMood, type PipSide } from './pipGeometry';
@@ -603,7 +604,7 @@ export function layout(route: Route, camera: Camera, size: Size, insets: Insets,
     // Names near the rim of the globe read as clutter.
     if (country.rank > maxRank || !country.label || seen.has(country.code) || geoDistance(country.label, camera.center) > 1.15) continue;
     const [x, y] = at(country.label);
-    const text = country.name.toUpperCase();
+    const text = countryName(country.code, languageTag).toLocaleUpperCase(languageTag);
     const width = textWidth(text) * .83 + text.length * .95 + 8;
     const box = { x: x - width / 2, y: y - 9, width, height: 18 };
     if (overlaps(box) || !inside([box.x, box.y], 6) || !inside([box.x + width, box.y + 18], 6)

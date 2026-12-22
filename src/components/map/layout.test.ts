@@ -51,6 +51,19 @@ describe('layout', () => {
     expect(narrow.legs).toHaveLength(1);
   });
 
+  it('writes the countries around the route in the reader\u2019s language', async () => {
+    await loadWorld();
+    const route = buildRoute([scan(city('Hamburg', 'DE', 9.99, 53.55)), scan(city('Madrid', 'ES', -3.7, 40.42))]);
+    const around = (languageTag: string) => {
+      const frame = targetCamera(route, 'journey', SIZE, NO_INSETS, 'rect');
+      return layout(route, frame, SIZE, NO_INSETS, 'rect', 'ends', false, 'journey', true, languageTag, null, (text) => text.length * 4)
+        .labels.filter(({ kind }) => kind === 'context').map(({ text }) => text);
+    };
+    expect(around('en')).toEqual(expect.arrayContaining(['GERMANY', 'UNITED KINGDOM']));
+    expect(around('fr')).toEqual(expect.arrayContaining(['ALLEMAGNE', 'ROYAUME-UNI']));
+    expect(around('ru')).toContain('ГЕРМАНИЯ');
+  });
+
   const scan = (place: Place, stage: 'in_transit' | 'out_for_delivery' = 'in_transit') => ({ at: '2026-09-28T10:00:00Z', description: 'Scan', stage, place });
   const lyon = city('Lyon', 'FR', 4.84, 45.76);
   const bern = city('Bern', 'CH', 7.45, 46.95);

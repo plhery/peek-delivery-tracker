@@ -1151,6 +1151,8 @@ The SDK is enabled only when `SENTRY_DSN` is set. Default integrations are on an
 off by default. Outgoing requests carry no `sentry-trace` or `baggage` header
 (`tracePropagationTargets: []`): carriers' bot protection refuses a request with `baggage`. Reports keep original errors, their causes and custom fields; `beforeSend`
 and `beforeBreadcrumb` shorten addresses and filter upstream request and reply details (below); reports keep tracking numbers.
+One unhandled rejection is left out: Playwright's assertion about the worker of an extension built into the browser,
+which nothing can catch and no lookup notices.
 Sentry's own limits and project-side scrubbing still apply. Automatic lookups wrap each
 provider failure in an `AggregateError` so every cause is visible.
 

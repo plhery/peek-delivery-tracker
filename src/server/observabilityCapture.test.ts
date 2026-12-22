@@ -48,6 +48,23 @@ afterEach(async () => {
   vi.restoreAllMocks();
 });
 
+it('leaves out only Playwright\'s assertion about a built-in extension\'s worker among the unhandled rejections', async () => {
+  vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
+  expect(initObservability()).toBe(true);
+  const target = (type: string, url: string) => `targetInfo: ${JSON.stringify({ targetId: 'T1', type, title: url, url, attached: true }, null, 2)}`;
+  const send = (value: string, handled = false) => Sentry.captureEvent({ exception: { values: [
+    { type: 'Error', value, mechanism: { type: handled ? 'generic' : 'auto.node.onunhandledrejection', handled } }] } });
+  const extension = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop/thunk.js';
+  send(target('service_worker', extension));
+  const reported = [target('service_worker', 'https://carrier.example.test/sw.js'), target('page', extension), 'Duplicate target T1',
+    'targetInfo: {', 'fetch failed'];
+  for (const value of reported) send(value);
+  send(target('service_worker', extension), true);
+  await flushObservability();
+  expect(captured.events.map((event) => event.exception?.values?.[0]?.value)).toEqual([...reported, target('service_worker', extension)]);
+  captured.events.length = 0;
+});
+
 it('retains original exceptions, provider causes, and SDK diagnostic context', async () => {
   vi.stubEnv('SENTRY_DSN', 'https://public@example.test/1');
   vi.stubEnv('SENTRY_ENVIRONMENT', 'test');

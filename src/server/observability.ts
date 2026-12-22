@@ -301,6 +301,21 @@ export function scrubSentryEvent(event: ErrorEvent): ErrorEvent {
 }
 
 /**
+ * Whether an event is Playwright's own assertion about the worker of an extension built into the browser it starts or
+ * joins (`_onAttachedToTarget`, a target without a browser context). Playwright throws it where nothing can
+ * catch it, and the lookup goes on. Any other unhandled rejection, Playwright's included, is reported.
+ */
+function builtInExtensionAssert(event: ErrorEvent): boolean {
+  const thrown = event.exception?.values;
+  const target = thrown?.length === 1 && thrown[0]!.mechanism?.handled === false ? /^targetInfo: (\{[\s\S]*\})$/.exec(thrown[0]!.value ?? '') : null;
+  if (!target) return false;
+  try {
+    const info: unknown = JSON.parse(target[1]!);
+    return isRecord(info) && info.type === 'service_worker' && String(info.url).startsWith('chrome-extension://');
+  } catch { return false; }
+}
+
+/**
  * Whether a request's body is text worth reading in an event: JSON, a form or plain text. A file's bytes, a photo or
  * PDF of a parcel's note above all, never leave, whatever it was sent as: no body of a route under `/files` does.
  */
@@ -385,7 +400,7 @@ export function initObservability(): boolean {
     // (user.ip_address). The SDK filters the values it knows for keys, tokens and sessions, and
     // scrubSentryEvent those it does not, such as Peek's own tokens. Cookies hold sessions only.
     dataCollection: { userInfo: true, cookies: false, httpBodies: ['incomingRequest'], urlQueryParams: true },
-    beforeSend: scrubSentryEvent,
+    beforeSend: (event) => builtInExtensionAssert(event) ? null : scrubSentryEvent(event),
     beforeBreadcrumb: scrubSentryBreadcrumb,
     // Sentry 11 turns on stack traces for messages. A message then arrives as an
     // untyped exception, and its issue is titled after a minified frame ("Object.l").

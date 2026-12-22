@@ -5429,6 +5429,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^NJVTT\\d{11}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^(?:NJV|SED)MY\\d{19}$",
+        "confidence": "high"
       }
     ],
     "trackingUrlTemplate": "https://www.ninjavan.co/en-my/tracking?id={trackingNumber}",
@@ -48310,14 +48314,14 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "odm-express"
     },
-    "trackingUrlTemplate": "https://odmexpress.com.mx/rastreo-2/?rastreo_fall={trackingNumber}",
+    "trackingUrlTemplate": "https://odmexpress.com.mx/rastreo/?rastreo_fall={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "odmexpress.com.mx",
           "www.odmexpress.com.mx"
         ],
-        "pathPattern": "^/rastreo-2/?$",
+        "pathPattern": "^/rastreo(?:-2)?/?$",
         "params": [
           "rastreo_fall"
         ]

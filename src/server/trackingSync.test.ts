@@ -13836,6 +13836,14 @@ describe('the pickup point a parcel was collected from', () => {
     expect(back.point(-1)).toBeUndefined();
   });
 
+  it('saves the last day to collect it, and keeps it once it was collected', async () => {
+    const { checks } = await follow({ id: 'deadline', carrier: 'la-poste' },
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT, pickup_deadline: '2026-10-16T23:59:59+02:00' }),
+      answer('ready_for_pickup', [arrived, waiting], { pickup_point: POINT, pickup_deadline: '2026-10-19' }),
+      answer('delivered', [arrived, waiting, collected]));
+    expect(checks.map((check) => (check.carrier_data as JsonObject).collect_by)).toEqual(['2026-10-16', '2026-10-19', '2026-10-19']);
+  });
+
   it('takes a point the carrier names later instead', async () => {
     const moved = scan('2026-10-03T10:00:00Z', 'ready_for_pickup', 'Moved to another pickup point');
     const { point } = await follow({ id: 'moved', carrier: 'la-poste' },

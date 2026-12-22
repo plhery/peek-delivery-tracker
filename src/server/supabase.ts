@@ -10,6 +10,7 @@ import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types
 import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
 import { assistantFamily, type AssistantFamily } from './assistants/family';
+import { COLLECT_BY } from './collectBy';
 import { recordProviderHourlyLimit, type SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
@@ -1047,6 +1048,18 @@ export class SupabaseClient {
       }
     }));
     return joined;
+  }
+
+  /** The last day each of these packages can be collected, as saved with its last check (`COLLECT_BY`). */
+  async lastDaysToCollect(packageIds: string[]): Promise<Map<string, string>> {
+    const ids = [...new Set(packageIds)];
+    const pages = Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
+    const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
+      ['id', `in.(${page.join(',')})`],
+      [`carrier_data->>${COLLECT_BY}`, 'not.is.null'],
+      ['select', `id,last_day:carrier_data->>${COLLECT_BY}`],
+    ])}`))));
+    return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && typeof row.last_day === 'string' ? [[row.id, row.last_day]] : []));
   }
 
   /** The packages among these that their account archived. */

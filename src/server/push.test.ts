@@ -196,6 +196,19 @@ describe('friendly parcel notifications', () => {
     expect(web.payload({ ...delivered, stage }).body).toBe(body);
   });
 
+  it('says until when a parcel ready for pickup can be collected, in the app\'s words', () => {
+    const ready = { ...delivered, stage: 'ready_for_pickup', location: 'Example Kiosk' };
+    const body = (collectBy: unknown, changes = {}) => web.payload({ ...ready, collect_by: collectBy, ...changes }).body;
+    expect(body('2026-09-14')).toBe('Coffee beans · collect by Mon 14 Sep\nExample Kiosk');
+    expect(alert(native.eventPayload({ ...ready, collect_by: '2026-09-14' })).body).toBe(body('2026-09-14'));
+    expect(body('2026-09-08')).toBe('Coffee beans · collect by tomorrow\nExample Kiosk');
+    expect(body('2026-09-07')).toBe('Coffee beans · last day to collect\nExample Kiosk');
+    expect(body('2026-09-14', { label: null })).toBe('Collect by Mon 14 Sep\nExample Kiosk');
+    expect(body('2026-09-14', { locale: 'fr' })).toBe('Coffee beans · à retirer jusqu’au lun 14 sept\nExample Kiosk');
+    // A day that has passed, or none, leaves the sentence as it was.
+    for (const none of ['2026-09-06', '', null, undefined]) expect(body(none)).toBe('Coffee beans · waiting at the pickup point\nExample Kiosk');
+  });
+
   it('gives a parcel out for delivery only the hours the carrier gives for today', () => {
     const row = { ...delivered, stage: 'out_for_delivery', expected_delivery_changed: false };
     const slot = { ...row, expected_delivery: '2026-09-07 14:00–16:00' };

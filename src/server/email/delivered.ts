@@ -77,6 +77,11 @@ function guessedTime(at: DateTime, zones: readonly string[]): DeliveredTime {
   return at.millisecond ? 'none' : 'timed';
 }
 
+/** The zone an email is written in: the account's, or Zurich's when it names none. */
+export function readerZone(timezone: string): string {
+  return IANAZone.isValidZone(timezone) ? timezone : 'Europe/Zurich';
+}
+
 /**
  * When the parcel was delivered, or reached its pickup point when `stage` says
  * so, for a reader in `timezone` at `now`. A scan served with its `day` is that
@@ -105,7 +110,7 @@ export function deliveredWhen(parcel: ParcelWithEvents, { stage = 'delivered', k
   const time = known ?? guessedTime(at, zones);
   if (time === 'none') return { kind: 'plain' };
   if (time === 'date') return { kind: 'day', date: written(scanDay(at, zones)) };
-  const zone = IANAZone.isValidZone(timezone) ? timezone : 'Europe/Zurich';
+  const zone = readerZone(timezone);
   const delivered = at.setZone(zone);
   const today = DateTime.fromJSDate(now, { zone });
   const clock = deliveryWallClock(delivered.toFormat('HH:mm'), languageTag, use24HourTime);

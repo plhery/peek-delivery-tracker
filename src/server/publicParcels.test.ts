@@ -482,6 +482,21 @@ describe('what a link shows', () => {
     expect(shown({ gift: true })).not.toHaveProperty('delivery_round_over_at');
   });
 
+  it('says until when a parcel can be collected, except to whom a gift is still wrapped', () => {
+    const scan = { id: 'ready', package_id: 'parcel', stage: 'ready_for_pickup', description: 'Ready for pickup', location: null,
+      occurred_at: new Date(Date.now() - 3_600_000).toISOString(), provider_event_id: 'swiss-post:ready', point: null, recipient_action: null };
+    const lastDay = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10);
+    const shown = (link: Record<string, unknown>) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-01T08:00:00Z', forget_at: null, ...link },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'swiss-post', sync_status: 'ok', current_stage: 'ready_for_pickup',
+        created_at: '2026-10-01T08:00:00Z', expected_delivery: null, carrier_data: { collect_by: lastDay, pickup_deadline: `${lastDay}T19:00:00+01:00` }, tracking_events: [scan] },
+    }, alerts).package;
+    expect(shown({}).pickup_deadline).toBe(lastDay);
+    expect(shown({ owner: true }).pickup_deadline).toBe(lastDay);
+    expect(shown({ gift: true })).not.toHaveProperty('pickup_deadline');
+    for (const link of [{}, { owner: true }, { gift: true }]) expect(JSON.stringify(shown(link))).not.toContain('collect_by');
+  });
+
   it('asks the owner to correct a placeholder number, showing nothing of the shipments merged under it', () => {
     const merged = { id: 'merged', package_id: 'parcel', stage: 'delivered', description: 'Delivered', location: 'Lyon',
       occurred_at: '2026-10-02T07:00:00+00:00', provider_event_id: 'unknown:merged', point: null };

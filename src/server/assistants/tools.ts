@@ -113,6 +113,7 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     deliveredAt: delivered ? delivered.day ?? delivered.occurredAt : null,
     lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: latest.description, location: latest.location ?? null } : null,
     pickupPoint: parcel.pickupPoint ?? null,
+    ...(parcel.pickupDeadline ? { lastDayToCollect: parcel.pickupDeadline } : {}),
     sender: parcel.senderName ?? null,
     ...(parcel.fromShop ? { shop: parcel.fromShop.name } : {}),
     archived: Boolean(parcel.archivedAt),

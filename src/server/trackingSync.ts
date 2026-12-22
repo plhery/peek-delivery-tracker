@@ -77,6 +77,7 @@ import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earli
 import { newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
+import { COLLECT_BY, lastDayKept } from './collectBy';
 import { collectedPickupPoint } from './collectedPickupPoint';
 import { afterSameDayScans } from './dayScans';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
@@ -4340,6 +4341,10 @@ export class TrackingSyncService {
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),
           fetched.correction?.carrier ?? carrierId, [...stored, ...events]);
         if (collectedAt) carrierData.pickup_point = collectedAt;
+        // The last day to collect it, which the apps show and Peek reminds its reader of (collectBy.ts).
+        const lastDay = lastDayKept(parcel, carrierData, String(values.current_stage ?? previousStage),
+          fetched.correction?.carrier ?? carrierId, deliveryClock({ ...parcel, carrier_data: carrierData }));
+        if (lastDay) carrierData[COLLECT_BY] = lastDay;
       } else if (selectedStage && (olderSnapshot || unprovenProviderSummary) && !keepSaved && !unprovenUpuSummary
         && !unprovenLocalSummary && !['delivered', 'returned'].includes(previousStage)) {
         // An answer set aside only as older, such as one a partner's copy of its scan seconds later

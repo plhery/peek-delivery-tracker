@@ -162843,6 +162843,7 @@ export interface ApiPackageRow {
   "created_at": string;
   "expected_delivery": string | null;
   "expected_delivery_passed"?: string;
+  "pickup_deadline"?: string;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -163414,6 +163415,7 @@ export interface ApiPublicPackage {
   "created_at": string;
   "expected_delivery": string | null;
   "expected_delivery_passed"?: string;
+  "pickup_deadline"?: string;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -163738,6 +163740,7 @@ export interface ApiTokenParcel {
   "deliveredAt": string | null;
   "lastUpdate": ApiTokenParcelUpdate | null;
   "pickupPoint": string | null;
+  "lastDayToCollect"?: string;
   "sender": string | null;
   "shop"?: string;
   "archived": boolean;

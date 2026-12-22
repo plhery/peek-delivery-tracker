@@ -6,6 +6,7 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';
 import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
+import { useCollectByShown } from '../lib/collectByShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -40,7 +41,7 @@ import {
   useI18n,
 } from '../i18n';
 import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/format';
-import { estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
+import { estimateDay, estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
 import { useShowPeekAi } from '../lib/peekAi';
@@ -48,6 +49,7 @@ import {
   awaitedCarrier,
   localizedParcelCompletionDate,
   parcelCompletionScan,
+  parcelCollectBy,
   parcelDeliveryEstimate,
   parcelPassedEstimate,
   parcelDisplayStatus,
@@ -101,7 +103,7 @@ import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
-import { estimateLine } from '../peek/parcel/summary';
+import { capitalized, estimateLine } from '../peek/parcel/summary';
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
@@ -289,6 +291,8 @@ export function ParcelDetail({
   useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   const estimate = parcelDeliveryEstimate(parcel);
+  const collectBy = parcelCollectBy(parcel, t, languageTag);
+  useCollectByShown(parcel.id, collectBy !== null);
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
   // An estimate whose day passed in the last week still says when the parcel was due, muted, on this page alone.
@@ -906,6 +910,7 @@ export function ParcelDetail({
               : <>{estimateLine(parcel, estimate!, { t, languageTag, use24HourTime }, true)}{doubt.mark}</>}
           </p>
         )}
+        {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
         <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} /></div>
       </section>

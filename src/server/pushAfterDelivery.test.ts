@@ -18,11 +18,11 @@ const delivery: Scan = { id: 'delivery', stage: 'delivered', at: '2026-11-05T10:
 const closing: Scan = { id: 'closing', stage: 'in_transit', at: '2026-11-05T10:52:00Z', stored: '2026-11-05T10:55:00Z' };
 
 /** The scans told when those named are pending, the parcel holding all of `scans`; and those recorded as handled. */
-async function told(scans: readonly Scan[], pending: readonly string[]) {
+async function told(scans: readonly Scan[], pending: readonly string[], said: 'title' | 'body' = 'title') {
   const client = new SupabaseServiceClient('https://example.test', 'test');
   const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-11-05T13:00:00Z'));
   const sent: string[] = [];
-  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(`${String(row.event_id)}: ${String(service.payload(row).title)}`); });
+  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(`${String(row.event_id)}: ${String(service.payload(row)[said])}`); });
   const recorded = vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
   vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
@@ -61,5 +61,17 @@ describe('a scan on the way within the hour after the delivery', () => {
   it('is news when it makes the parcel ready for pickup: its reader has to fetch it', async () => {
     const shelf: Scan = { ...closing, id: 'shelf', stage: 'ready_for_pickup' };
     expect((await told([round, delivery, shelf], ['shelf'])).sent).toEqual(['shelf: Ready for pickup']);
+  });
+
+  it('tells a parcel ready for pickup with the last day saved to collect it', async () => {
+    const shelf: Scan = { ...closing, id: 'shelf', stage: 'ready_for_pickup' };
+    const asked = vi.spyOn(SupabaseServiceClient.prototype, 'lastDaysToCollect').mockResolvedValue(new Map([['pkg', '2026-11-12']]));
+    try {
+      expect((await told([round, shelf], ['shelf'], 'body')).sent).toEqual(['shelf: Shoes · collect by Thu 12 Nov']);
+      expect(asked).toHaveBeenCalledWith(['pkg']);
+      asked.mockClear();
+      expect((await told([round, delivery], ['delivery'])).sent).toEqual(['delivery: It’s arrived']);
+      expect(asked).not.toHaveBeenCalled();
+    } finally { asked.mockRestore(); }
   });
 });

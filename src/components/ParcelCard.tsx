@@ -2,12 +2,14 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
-import { estimateDays, localizedRelativeTime, namelessParcel } from '../lib/messages';
+import { estimateDay, estimateDays, localizedRelativeTime, namelessParcel } from '../lib/messages';
+import { capitalized } from '../peek/parcel/summary';
 import { cardFlag } from '../lib/cardFlag';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { useCollectByShown } from '../lib/collectByShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
 import { shopReason, useShopShown } from '../lib/shopShown';
@@ -73,7 +75,11 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   const dateTitle = useDateTitle();
   const estimatedDays = estimate ? estimateDays(parcel.expectedDeliveryFrom, estimate) : null;
   const estimateTitle = dateTitle(estimatedDays && { date: estimatedDays.first, until: estimatedDays.last });
-  const shownDateTitle = expectedDelivery ? estimateTitle : dateTitle(parcelCompletionScan(parcel));
+  // The last day to collect one that waits at a pickup point: where a date stands on its card, under the status on Next up.
+  const collectBy = parcelCollectBy(parcel, t, languageTag);
+  useCollectByShown(parcel.id, collectBy !== null);
+  const lastDay = collectBy ? estimateDay(parcel.pickupDeadline!) : null;
+  const shownDateTitle = expectedDelivery ? estimateTitle : lastDay ? dateTitle({ date: lastDay }) : dateTitle(parcelCompletionScan(parcel));
   // Peek AI's own estimate, named as Peek's: under the carrier's date, or in its place; beside the status on Next up.
   // Its doubt on the carrier's date is a "?" after that date instead.
   const peekAi = useParcelPeekAi(parcel);
@@ -143,7 +149,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
 
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
-  const described = [statusAria, sweeping && t('check.aria', { carrier: carrier.name }), unanswered,
+  const described = [statusAria, collectBy, sweeping && t('check.aria', { carrier: carrier.name }), unanswered,
     peekAiWords ? t('peekAi.says', { words: peekAiWords }) : doubt.said, !unflagging && flag, fromShop && t('parcel.fromShop', { shop: fromShop.name }), stoppedWords, deliveryLabel].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
@@ -171,13 +177,13 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
           <ShopStoppedLine stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
-          <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{stageWords}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className={`parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}{doubt.mark}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>
+          <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{stageWords}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className={`parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}{doubt.mark}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}{collectBy && <span className={`parcel-card__eta parcel-card__collect${sweep}`} title={shownDateTitle}>{capitalized(collectBy, languageTag)}</span>}</span>
           {flagChip}
         </> : <>
           {placed && <CardRoute route={route} />}
           <span className="parcel-card__top"><span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={fromShop} /></span>{peekAiWords
             ? <span className="parcel-card__dates">{expectedDay && <span className={`parcel-card__eta${sweep}`} title={estimateTitle}>{expectedDay}</span>}<PeekAiPhrase words={peekAiWords} /></span>
-            : (expectedDay || completionDate) && <span className={completionDate ? 'parcel-card__completion' : `parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}{doubt.mark}</span>}</span>
+            : (expectedDay || completionDate || collectBy) && <span className={completionDate ? 'parcel-card__completion' : `parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate || collectBy}{doubt.mark}</span>}</span>
           <strong className="parcel-card__label">{shownName}</strong>
           {noteMatch}
           <ShopStoppedLine stopped={stoppedWords} />

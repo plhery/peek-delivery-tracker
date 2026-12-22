@@ -10,7 +10,7 @@ const named = (value: unknown): value is string => typeof value === 'string' && 
  * asked, else the parcel's own. Changing a parcel's carrier drops the partner
  * and leaves the routing, so a result saved before still names its carrier.
  */
-function deliveringCarrier(data: JsonObject, carrier: string): string {
+export function deliveringCarrier(data: JsonObject, carrier: string): string {
   if (named(data.active_tracking_carrier)) return data.active_tracking_carrier;
   const routed = isRecord(data.routing) ? data.routing.configured_carrier : undefined;
   return named(routed) ? routed : carrier;

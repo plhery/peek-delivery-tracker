@@ -511,6 +511,18 @@ describe('the MCP endpoint', () => {
     }
   });
 
+  it('gives the last day to collect a parcel only while it waits and its carrier names one', async () => {
+    const ready = (index: number, day: string | null) => {
+      const parcel = stored(index, 'ready_for_pickup');
+      return { ...parcel, carrier_data: { ...parcel.carrier_data, ...(day ? { collect_by: day } : {}) } };
+    };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([ready(1, dayFromToday(5)), ready(2, null), ready(3, dayFromToday(-3))]);
+    const answer = await call(connect(['parcels:read']), 'list_parcels');
+    const days = (answer.result!.structuredContent!.parcels as { trackingNumber: string; lastDayToCollect?: string }[])
+      .map(({ trackingNumber, lastDayToCollect }) => [trackingNumber, lastDayToCollect]);
+    expect(Object.fromEntries(days)).toEqual({ SYNTHETIC1: dayFromToday(5), SYNTHETIC2: undefined, SYNTHETIC3: undefined });
+  });
+
   it('says when the carrier picked by hand refuses the number and another carrier has its news', async () => {
     const picked = { ...stored(1, 'in_transit'), carrier: 'inpost', carrier_data: { sender_name: 'Example Shop',
       active_tracking_carrier: 'aliexpress', routing: { served_elsewhere: { picked: 'inpost', carrier: 'aliexpress' } } } };

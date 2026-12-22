@@ -313,6 +313,20 @@ describe('deliveryEmailContent for a parcel ready for pickup', () => {
     expect(cardInput()).toMatchObject({ stage: 'ready_for_pickup', when: 'Today, 14:12', timed: true });
   });
 
+  it('says until when it can be collected, on a line of its own', async () => {
+    const until = async (day: string) => {
+      const email = await deliveryEmailContent(waiting(KIOSK, { pickup_deadline: day }));
+      return { line: email.text.split('\n')[2], email };
+    };
+    const { line, email } = await until('2026-10-12');
+    expect(line).toBe('Collect by Mon 12 Oct');
+    const html = email.html.slice(email.html.indexOf('<body'));
+    expect(html.indexOf('>Collect by Mon 12 Oct</p>')).toBeGreaterThan(html.indexOf(`>${english('email.pickup.by.today', { carrier: 'DHL', time: '14:12' })}</p>`));
+    expect(html.indexOf('>Collect by Mon 12 Oct</p>')).toBeLessThan(html.indexOf('>Example Kiosk<'));
+    expect((await until('2026-10-04')).line).toBe('Collect by tomorrow');
+    expect((await until('2026-10-03')).line).toBe('Last day to collect');
+  });
+
   it('searches for a place the carrier only names, and leaves the place out when the carrier gives none', async () => {
     const named = await deliveryEmailContent(waiting('Example Kiosk'));
     const search = 'https://www.google.com/maps/search/?api=1&query=Example%20Kiosk';

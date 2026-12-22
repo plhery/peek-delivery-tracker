@@ -1,8 +1,10 @@
 import 'server-only';
 
+import { DateTime } from 'luxon';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, displayedCarrierId, type CarrierInfo } from '../../lib/carriers';
 import { documentLanguage, isLocale, type Locale } from '../../lib/locale';
 import { languageTags, translateMessage, withClockTime, type Translate } from '../../lib/messages';
+import { collectByWords } from '../../lib/parcelStatus';
 import { pickupPoint, pickupPointMapsUrl, type PickupPoint } from '../../lib/pickupPoint';
 import { shopLineShop } from '../../lib/shops';
 import { collectedFromPickupPoint, scansToDelivery } from '../../lib/stages';
@@ -14,7 +16,7 @@ import { notificationText } from '../push';
 import { messagesFor } from '../requestLocale';
 import { privacyAddress, sourceUrl } from '../siteSettings';
 import type { DeliveryCard, DeliveryCardInput } from './card';
-import { deliveredWhen, type DeliveredWhen } from './delivered';
+import { deliveredWhen, readerZone, type DeliveredWhen } from './delivered';
 import { emailHtml, emailText, type EmailWords } from './html';
 import type { DeliveryEmailContent, DeliveryEmailInput, DeliveryEmailShop } from './types';
 
@@ -105,6 +107,8 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
   const distanceUnit = input.distance ?? localeDistanceUnit(languageTag);
   const when = deliveredWhen(parcel, { stage, known: input.deliveredTime, timezone: input.timezone, now: input.now, languageTag, use24HourTime });
   const waitsAt = stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint) : null;
+  const collectBy = stage === 'ready_for_pickup' && parcel.pickupDeadline
+    ? collectByWords(parcel.pickupDeadline, DateTime.fromJSDate(input.now, { zone: readerZone(input.timezone) }).toISODate()!, t, languageTag) : null;
 
   let card: DeliveryCard | null = null;
   try {
@@ -125,6 +129,7 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
     sentence: withClockTime(t(told === 'collected' || !deliverer ? `email.${told}.line.${when.kind}` : `email.${told}.by.${when.kind}`, {
       carrier: deliverer?.name ?? '', time: '{{time}}', date: 'date' in when ? when.date : '',
     }), 'time' in when ? when.time : '', use24HourTime),
+    collectBy: collectBy && capitalized(collectBy, languageTag),
     place: waitsAt && placeWords(waitsAt, t),
     cardAlt: !card ? null : card.ends ? t('map.label', card.ends) : card.mapped ? t('email.delivered.cardAlt') : t(`stage.${stage}`),
     button: t('email.delivered.button'),
@@ -155,7 +160,7 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
  *
  * It names the parcel as its owner named it, and the shop it was bought from
  * as the app's card does, and, unless it was collected, the carrier, and says
- * when; a parcel ready to collect, the pickup point the carrier gave. It never carries the tracking number, the recipient, their
+ * when; a parcel ready to collect, the pickup point and the last day the carrier gave. It never carries the tracking number, the recipient, their
  * address or a pickup code, and none of the carrier's own scan text, which can
  * hold any of them.
  */

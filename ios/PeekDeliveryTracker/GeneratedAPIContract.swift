@@ -11396,6 +11396,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var createdAt: String
     var expectedDelivery: String? = nil
     var expectedDeliveryPassed: String? = nil
+    var pickupDeadline: String? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
     var peekAi: PeekAi? = nil
@@ -11442,6 +11443,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case createdAt
         case expectedDelivery
         case expectedDeliveryPassed
+        case pickupDeadline
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
         case peekAi
@@ -12181,6 +12183,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var createdAt: String
     var expectedDelivery: String? = nil
     var expectedDeliveryPassed: String? = nil
+    var pickupDeadline: String? = nil
     var deliveryRoundEndsAt: String? = nil
     var deliveryRoundOverAt: String? = nil
     var peekAi: PeekAi? = nil
@@ -12215,6 +12218,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case createdAt
         case expectedDelivery
         case expectedDeliveryPassed
+        case pickupDeadline
         case deliveryRoundEndsAt
         case deliveryRoundOverAt
         case peekAi
@@ -12613,6 +12617,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var deliveredAt: String? = nil
     var lastUpdate: TokenParcelUpdate? = nil
     var pickupPoint: String? = nil
+    var lastDayToCollect: String? = nil
     var sender: String? = nil
     var shop: String? = nil
     var archived: Bool
@@ -13472,6 +13477,7 @@ extension Parcel {
         createdAt = try values.decode(String.self, forKey: .createdAt)
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
+        pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)
@@ -13566,6 +13572,7 @@ extension PublicPackage {
         createdAt = try values.decode(String.self, forKey: .createdAt)
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)
         expectedDeliveryPassed = try values.decodeIfPresent(String.self, forKey: .expectedDeliveryPassed)
+        pickupDeadline = try values.decodeIfPresent(String.self, forKey: .pickupDeadline)
         deliveryRoundEndsAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundEndsAt)
         deliveryRoundOverAt = try values.decodeIfPresent(String.self, forKey: .deliveryRoundOverAt)
         peekAi = try? values.decodeIfPresent(PeekAi.self, forKey: .peekAi)

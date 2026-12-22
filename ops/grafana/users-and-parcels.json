@@ -7674,12 +7674,115 @@
     },
     {
       "type": "row",
+      "id": 160,
+      "title": "Last day to collect",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 398,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 161,
+      "title": "Collect by: shown and what readers did next, per week",
+      "description": "A parcel waiting at a pickup point whose carrier names its last day to collect: its card and its page say \"Collect by Mon 28 Dec\", \"Collect by tomorrow\" or \"Last day to collect\". Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to the way to the pickup point or copied its address. The apps count it from their release after this panel. From Umami's parcel-collect-by-shown, parcel-pickup-directions and parcel-pickup-copy events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 399,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-collect-by-shown', 'parcel-pickup-directions', 'parcel-pickup-copy')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'parcel-collect-by-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels,\n    bool_or(e.event_name = 'parcel-pickup-directions') as directions,\n    bool_or(e.event_name = 'parcel-pickup-copy') as copied\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name <> 'parcel-collect-by-shown' and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where directions) / count(*), 1) as \"Then directions\",\n  round(100.0 * count(*) filter (where copied) / count(*), 1) as \"Then copied the address\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then directions"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then copied the address"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "row",
       "id": 93,
       "title": "Timelines written in advance",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 398,
+        "y": 408,
         "w": 24,
         "h": 1
       },
@@ -7696,7 +7799,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 399,
+        "y": 409,
         "w": 24,
         "h": 9
       },
@@ -7834,7 +7937,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 408,
+        "y": 418,
         "w": 24,
         "h": 8
       },
@@ -7888,7 +7991,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 417,
+        "y": 427,
         "w": 24,
         "h": 1
       },
@@ -7905,7 +8008,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 418,
+        "y": 428,
         "w": 24,
         "h": 9
       },
@@ -7991,7 +8094,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 419,
+        "y": 429,
         "w": 24,
         "h": 1
       },
@@ -8008,7 +8111,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 420,
+        "y": 430,
         "w": 12,
         "h": 8
       },
@@ -8123,7 +8226,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 420,
+        "y": 430,
         "w": 12,
         "h": 8
       },
@@ -8206,7 +8309,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 428,
+        "y": 438,
         "w": 24,
         "h": 9
       },
@@ -8264,7 +8367,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 437,
+        "y": 447,
         "w": 24,
         "h": 8
       },
@@ -8322,7 +8425,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 445,
+        "y": 455,
         "w": 24,
         "h": 8
       },
@@ -8380,7 +8483,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 453,
+        "y": 463,
         "w": 24,
         "h": 9
       },
@@ -8438,7 +8541,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 462,
+        "y": 472,
         "w": 24,
         "h": 8
       },
@@ -8492,7 +8595,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 470,
+        "y": 480,
         "w": 24,
         "h": 1
       },
@@ -8509,7 +8612,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 471,
+        "y": 481,
         "w": 24,
         "h": 9
       },
@@ -8579,7 +8682,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 480,
+        "y": 490,
         "w": 24,
         "h": 1
       },
@@ -8596,7 +8699,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 481,
+        "y": 491,
         "w": 24,
         "h": 9
       },
@@ -8666,7 +8769,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 490,
+        "y": 500,
         "w": 24,
         "h": 1
       },
@@ -8683,7 +8786,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 491,
+        "y": 501,
         "w": 24,
         "h": 9
       },
@@ -8785,7 +8888,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 490,
+        "y": 500,
         "w": 24,
         "h": 1
       },
@@ -8802,7 +8905,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 491,
+        "y": 501,
         "w": 12,
         "h": 8
       },
@@ -8860,7 +8963,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 491,
+        "y": 501,
         "w": 6,
         "h": 8
       },
@@ -8923,7 +9026,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 491,
+        "y": 501,
         "w": 6,
         "h": 8
       },
@@ -8986,7 +9089,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 499,
+        "y": 509,
         "w": 24,
         "h": 9
       },
@@ -9044,7 +9147,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 508,
+        "y": 518,
         "w": 24,
         "h": 8
       },
@@ -9102,7 +9205,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 516,
+        "y": 526,
         "w": 24,
         "h": 9
       },
@@ -9176,7 +9279,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 525,
+        "y": 535,
         "w": 24,
         "h": 8
       },
@@ -9266,7 +9369,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 533,
+        "y": 543,
         "w": 24,
         "h": 9
       },
@@ -9340,7 +9443,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 542,
+        "y": 552,
         "w": 24,
         "h": 9
       },
@@ -9414,7 +9517,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 551,
+        "y": 561,
         "w": 24,
         "h": 8
       },
@@ -9488,7 +9591,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 559,
+        "y": 569,
         "w": 24,
         "h": 8
       },
@@ -9546,7 +9649,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 567,
+        "y": 577,
         "w": 24,
         "h": 8
       },
@@ -9620,7 +9723,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 575,
+        "y": 585,
         "w": 24,
         "h": 8
       },
@@ -9678,7 +9781,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 583,
+        "y": 593,
         "w": 24,
         "h": 8
       },
@@ -9732,7 +9835,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 591,
+        "y": 601,
         "w": 24,
         "h": 1
       },
@@ -9749,7 +9852,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 592,
+        "y": 602,
         "w": 24,
         "h": 8
       },
@@ -9814,7 +9917,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 600,
+        "y": 610,
         "w": 24,
         "h": 9
       },
@@ -9859,7 +9962,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 609,
+        "y": 619,
         "w": 24,
         "h": 8
       },
@@ -9933,7 +10036,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 617,
+        "y": 627,
         "w": 24,
         "h": 8
       },

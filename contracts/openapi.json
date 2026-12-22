@@ -168654,6 +168654,11 @@
             "format": "date",
             "description": "The day the carrier last expected to deliver the parcel (YYYY-MM-DD), once it has passed: from the day after it through the seventh day after, on the clock of the carrier delivering it, while the parcel is not delivered, returned, archived or waiting at a pickup point; absent otherwise. It is `expected_delivery`'s day once that has passed, or the day a check stopped keeping because the carrier's answer named none. The parcel's page shows it muted, \"Was expected Tue 17 Nov\", where it shows no estimate of its own; cards, widgets, share lines and the sort by delivery date do not."
           },
+          "pickup_deadline": {
+            "type": "string",
+            "format": "date",
+            "description": "The last day the parcel can be collected (YYYY-MM-DD), as its carrier states it, while it waits at a pickup point and that day has not passed on the clock of the carrier delivering it; absent otherwise, and where the carrier names none. Its page and its card write it (\"Collect by Mon 28 Dec\", \"Collect by tomorrow\", \"Last day to collect\")."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -171376,6 +171381,11 @@
             "format": "date",
             "description": "The day the carrier last expected to deliver the parcel (YYYY-MM-DD), once it has passed: from the day after it through the seventh day after, on the clock of the carrier delivering it, while the parcel is not delivered, returned, archived or waiting at a pickup point; absent otherwise. It is `expected_delivery`'s day once that has passed, or the day a check stopped keeping because the carrier's answer named none. The parcel's page shows it muted, \"Was expected Tue 17 Nov\", where it shows no estimate of its own; cards, widgets, share lines and the sort by delivery date do not. Not on a wrapped gift."
           },
+          "pickup_deadline": {
+            "type": "string",
+            "format": "date",
+            "description": "The last day the parcel can be collected (YYYY-MM-DD), as its carrier states it, while it waits at a pickup point and that day has not passed on the clock of the carrier delivering it; absent otherwise, and where the carrier names none. Its page and its card write it (\"Collect by Mon 28 Dec\", \"Collect by tomorrow\", \"Last day to collect\"). Not on a wrapped gift."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -172854,6 +172864,11 @@
               "null"
             ],
             "description": "Where to collect it, when it waits at a pickup point."
+          },
+          "lastDayToCollect": {
+            "type": "string",
+            "format": "date",
+            "description": "Only when known: the last day to collect it (YYYY-MM-DD), while it waits at its pickup point."
           },
           "sender": {
             "type": [

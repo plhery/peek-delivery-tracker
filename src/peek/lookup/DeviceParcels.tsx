@@ -26,7 +26,8 @@ import type { CardList } from '../../lib/deliveredMove';
 import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
-import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { useCollectByShown } from '../../lib/collectByShown';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
@@ -226,7 +227,10 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
-  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
+  const collectBy = stale ? null : parcelCollectBy(parcel, t, languageTag);
+  useCollectByShown(parcel.id, collectBy !== null);
+  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime)
+    : collectBy ?? localizedParcelCompletionDate(parcel, languageTag, t);
   const title = useParcelTitle(recent);
   const shop = useCardShop(recent, archived);
   const { placed, route } = useParcelRoute(parcel, languageTag);
@@ -284,8 +288,11 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
   const { route } = useParcelRoute(parcel, languageTag);
   const wording = { t, languageTag, locale, now, use24HourTime };
   const freshness = parcelFreshness({ parcel, checking: false, offline: false, trouble: false, seenAt: recent.lastSeenAt }, wording);
-  // A parcel waiting to be collected says where.
-  const detail = parcelDetail(parcel, wording) ?? (stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : null);
+  // A parcel waiting to be collected says where, and until when.
+  const collectBy = frozenOnTheWay(recent) ? null : parcelCollectBy(parcel, t, languageTag, now);
+  useCollectByShown(parcel.id, collectBy !== null);
+  const waitsAt = stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : null;
+  const detail = waitsAt ? [waitsAt, collectBy].filter(Boolean).join(' · ') : parcelDetail(parcel, wording);
   const mood = pipMood(stage ?? undefined);
   const news = useNewUpdate(recent);
   const peekAi = useParcelPeekAi(parcel);

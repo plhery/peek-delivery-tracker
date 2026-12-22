@@ -1724,6 +1724,14 @@ number, which no carrier tracks.
   provider. A partner reached since, or a carrier the owner or a correction chose instead,
   never shows it. A point the carrier names later replaces it
   ([`collectedPickupPoint.ts`](../src/server/collectedPickupPoint.ts)).
+- **The last day to collect a parcel** is saved with each check while its carrier names one
+  (`pickup_deadline`, a day or a moment; one in the night ends the day before). It stays while a
+  universal provider answers for that carrier and once the parcel was collected or went back.
+  The apps, the links and the assistants get it as a day (`pickup_deadline`, `lastDayToCollect`)
+  while the parcel waits and the day has not passed on the delivery carrier's clock: "Collect by
+  Mon 28 Dec", "Collect by tomorrow", then "Last day to collect". The "Ready for pickup"
+  notification and email say it too; a gift still wrapped does not
+  ([`collectBy.ts`](../src/server/collectBy.ts)).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token

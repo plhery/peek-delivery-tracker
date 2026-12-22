@@ -1,4 +1,4 @@
-import { localizedCalendarDate, scanDate } from './format';
+import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, stageMeta } from './stages';
@@ -54,6 +54,26 @@ export function parcelPassedEstimate(parcel: ParcelWithEvents, now = Date.now())
   const oldest = new Date(today);
   oldest.setDate(oldest.getDate() - PASSED_ESTIMATE_DAYS);
   return day && day < today && day >= oldest ? day : null;
+}
+
+/**
+ * The last day to collect a parcel as a sentence written on `today` goes on: "collect by Mon 28 Dec", "collect by
+ * tomorrow" on the day before, "last day to collect" on the day. Null once it has passed. Both are days, as `2026-12-28`.
+ */
+export function collectByWords(lastDay: string, today: string, t: Translate, languageTag: string): string | null {
+  const day = estimateDay(lastDay);
+  const written = estimateDay(today);
+  if (!day || !written || day < written) return null;
+  if (day.getTime() === written.getTime()) return t('parcel.collectToday');
+  const tomorrow = new Date(written.getFullYear(), written.getMonth(), written.getDate() + 1);
+  return day.getTime() === tomorrow.getTime() ? t('parcel.collectTomorrow')
+    : t('parcel.collectBy', { date: localizedCalendarDate(day, languageTag, written.getTime()) });
+}
+
+/** Until when a parcel waiting at its pickup point can be collected (`collectByWords`), where its carrier says. */
+export function parcelCollectBy(parcel: ParcelWithEvents, t: Translate, languageTag: string, now = Date.now()): string | null {
+  if (!parcel.pickupDeadline || parcel.archivedAt || currentEvent(parcel.events, parcel.returnHeld)?.stage !== 'ready_for_pickup') return null;
+  return collectByWords(parcel.pickupDeadline, isoDay(new Date(now)), t, languageTag);
 }
 
 /** How many days after its expected day the parcel's page still says when the parcel was expected. */

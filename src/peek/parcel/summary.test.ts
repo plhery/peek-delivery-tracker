@@ -68,6 +68,16 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail(parcel([]), wording)).toBeNull();
   });
 
+  it('says until when a parcel can be collected while it waits, and nothing once that day has passed', () => {
+    const waiting = (pickupDeadline: string) => parcel([['ready_for_pickup', at(1, 9)]], { pickupDeadline });
+    expect(parcelDetail(waiting('2026-10-06'), wording)).toBe('Collect by Tue 6 Oct');
+    expect(parcelDetail(waiting('2026-10-06'), { ...german, locale: 'de' })).toBe('Bis Di 6. Okt abholen');
+    expect(parcelDetail(waiting('2026-10-03'), wording)).toBe('Collect by tomorrow');
+    expect(parcelDetail(waiting('2026-10-02'), wording)).toBe('Last day to collect');
+    expect(parcelDetail(waiting('2026-10-01'), wording)).toBeNull();
+    expect(parcelDetail(parcel([['ready_for_pickup', at(1, 9)], ['delivered', at(2, 9, 12)]], { pickupDeadline: '2026-10-06' }), wording)).toBe('Today, 09:12');
+  });
+
   it('says when a parcel arrived, with the hour only where the reader’s clock is known', () => {
     const delivered = parcel([['in_transit', at(1, 9)], ['delivered', at(2, 9, 12)]]);
     expect(parcelDetail(delivered, wording)).toBe('Today, 09:12');

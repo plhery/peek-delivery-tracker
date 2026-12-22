@@ -14,6 +14,8 @@ export interface EmailWords {
   /** The shop it was bought from, under the title as under a name on the app's card ("From Amazon"); null for none. */
   shop: string | null;
   sentence: string;
+  /** The last day to collect it, on a line of its own: only when it is ready to collect and the carrier says. */
+  collectBy: string | null;
   /**
    * Where the parcel waits, and the way there: only when it is ready to collect
    * and the carrier says where. `text` is the same in plain text, one line each.
@@ -77,8 +79,8 @@ function footerHtml(words: EmailWords): string {
  * The shop the parcel was bought from stands under the title, as under its
  * name on the app's card.
  *
- * A parcel ready to collect has the place it waits at under the sentence, on
- * the ground's colour, with a link to it on a map.
+ * A parcel ready to collect has the last day to do so under the sentence, then
+ * the place it waits at, on the ground's colour, with a link to it on a map.
  *
  * Why the email came and how to stop it is a notice for whoever looks for it,
  * not part of the message: it sits under the panel, small, pale and centred.
@@ -127,7 +129,8 @@ ${gutter}
 <p style="margin: 2px 0 0; ${type(COLOR.soft)}; font-size: 10px; line-height: 1.1">${escapeHtml(words.tagline)}</p>
 <h1 style="margin: 26px 0 6px; ${type()}; font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -1px">${escapeHtml(words.title)}</h1>${words.shop === null ? '' : `
 <p style="margin: 0 0 4px; ${type(COLOR.soft)}; font-size: 13px; line-height: 1.4; font-weight: 600">${escapeHtml(words.shop)}</p>`}
-<p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.5">${escapeHtml(words.sentence)}</p>${place}${card}
+<p style="margin: 0; ${type(COLOR.soft)}; font-size: 14px; line-height: 1.5">${escapeHtml(words.sentence)}</p>${words.collectBy === null ? '' : `
+<p style="margin: 4px 0 0; ${type()}; font-size: 14px; line-height: 1.5; font-weight: 600">${escapeHtml(words.collectBy)}</p>`}${place}${card}
 <table ${table} width="100%" style="margin: 20px 0 0">
 <tr>
 <td align="center" bgcolor="${COLOR.yellow}" style="border-radius: 16px; background-color: ${COLOR.yellow}"><a href="${escapeHtml(words.journeyUrl)}" style="display: block; padding: 15px 20px; border-radius: 16px; ${type()}; font-size: 15px; line-height: 20px; font-weight: 600; text-align: center; text-decoration: none">${escapeHtml(words.button)}</a></td>
@@ -154,7 +157,7 @@ ${gutter}
 
 /**
  * The same email for a client that shows no HTML: the title, the shop, the
- * sentence, the place it waits at, and the way to the journey, then why it came, how to
+ * sentence, the last day to collect it, the place it waits at, and the way to the journey, then why it came, how to
  * stop it, and the two addresses its last line links.
  */
 export function emailText(words: EmailWords): string {
@@ -162,6 +165,7 @@ export function emailText(words: EmailWords): string {
     words.title,
     ...words.shop === null ? [] : [words.shop],
     words.sentence,
+    ...words.collectBy === null ? [] : [words.collectBy],
     ...words.place?.text ?? [],
     words.textJourney,
     '',

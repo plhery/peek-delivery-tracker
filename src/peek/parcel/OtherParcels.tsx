@@ -5,7 +5,8 @@ import { PeekAiPhrase, useParcelPeekAi, usePeekAiDoubt } from '../../components/
 import { localizedExpectedDay, useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
-import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { useCollectByShown } from '../../lib/collectByShown';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
@@ -25,7 +26,10 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
-  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
+  const collectBy = stale ? null : parcelCollectBy(parcel, t, languageTag);
+  useCollectByShown(parcel.id, collectBy !== null);
+  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime)
+    : collectBy ?? localizedParcelCompletionDate(parcel, languageTag, t);
   const peekAi = useParcelPeekAi(parcel);
   const doubt = usePeekAiDoubt(parcel.id, peekAi, !!estimate);
   const peekAiWords = peekAi && !stale && !peekAiDoubts(peekAi) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;

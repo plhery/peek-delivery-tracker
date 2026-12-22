@@ -9,7 +9,7 @@ import {
   type Translate,
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
-import { parcelArrivesToday, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { currentEvent, isFinal, parcelStage } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 
@@ -74,8 +74,8 @@ export function parcelHeadline(parcel: ParcelWithEvents, t: Translate, languageT
 }
 
 /**
- * The line under the headline: when it arrives, when it arrived, or that
- * nobody knows yet. `clockTime` is off where the reader's time zone is not
+ * The line under the headline: when it arrives, when it arrived, until when it
+ * can be collected, or that nobody knows yet. `clockTime` is off where the reader's time zone is not
  * known, as on the server.
  */
 export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTime = true, wholeWindow = false): string | null {
@@ -94,6 +94,8 @@ export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTi
   }
   const estimate = parcelDeliveryEstimate(parcel, now);
   if (estimate) return estimateLine(parcel, estimate, wording, wholeWindow);
+  const collectBy = parcelCollectBy(parcel, t, languageTag, now);
+  if (collectBy) return capitalized(collectBy, languageTag);
   return stage && ['registered', 'accepted', 'in_transit', 'customs'].includes(stage) ? t('link.noDate') : null;
 }
 

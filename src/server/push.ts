@@ -12,7 +12,8 @@ import { locatePlace } from 'universal-parcel-scraper/places';
 import { CARRIER_CAPABILITIES, type ApiParcelAlertPreset } from '../generated/apiContract';
 import { dayAndTime } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
-import { deliveryWallClock, languageTags, withClockTime } from '../lib/messages';
+import { deliveryWallClock, languageTags, translateMessage, withClockTime } from '../lib/messages';
+import { collectByWords } from '../lib/parcelStatus';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
@@ -780,11 +781,25 @@ function notificationTitle(row: JsonObject, locale: Locale): string {
   return notificationText(copy[`title_${news}`] ?? appWord(locale, `stage.${stage}`) ?? copy.update, 80);
 }
 
-/** What the step means: when the parcel arrives if that is known, the stage's own sentence otherwise. */
+/**
+ * Until when a parcel ready for pickup can be collected (`collect_by`, `toldScan`), in the app's words, on the clock a
+ * delivery's time is told on (`deliveryClock`).
+ */
+function collectBySentence(row: JsonObject, locale: Locale, now: number): string | null {
+  const today = DateTime.fromMillis(now, { zone: deliveryClock(row) }).toISODate();
+  return today && collectByWords(stringField(row, 'collect_by'), today,
+    (key, variables) => translateMessage(locale, key, variables, messagesFor(locale)), languageTags[locale]);
+}
+
+/**
+ * What the step means: when the parcel arrives, or until when it can be collected, if that is known, the stage's own
+ * sentence otherwise.
+ */
 function notificationDetail(row: JsonObject, locale: Locale, now: number, use24HourTime = true): string {
   const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
   if (stage === 'delivered') return deliveredMessage(row, locale, now, use24HourTime);
+  if (stage === 'ready_for_pickup') return collectBySentence(row, locale, now) ?? copy.body_ready_for_pickup!;
   const expected = ETA_NOTIFICATION_STAGES.has(stage)
     ? expectedDelivery(row.expected_delivery, row.expected_delivery_from, stage, locale,
       stringField(row, 'timezone') || 'Europe/Zurich', now, row.timezone_chosen === false, use24HourTime)
@@ -895,6 +910,8 @@ interface ParcelTimes {
   known: KnownScans;
   /** Each parcel's recent scans, which tell whether its delivery was a collection (`toldScan`). */
   recent: RecentScans;
+  /** The last day to collect each parcel that waits at its pickup point, where its carrier says (`toldScan`). */
+  collectBy: ReadonlyMap<string, string>;
   archived: ReadonlySet<string>;
 }
 
@@ -1046,13 +1063,15 @@ async function parcelTimes(
   const all = [...batches];
   const ids = batchParcels(all);
   const archivable = archivedAmong ? batchParcels(archivedAmong) : ids;
-  const [latest, joined, { known, recent, notices }, archived] = await Promise.all([
+  const ready = batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === 'ready_for_pickup')));
+  const [latest, joined, { known, recent, notices }, collectBy, archived] = await Promise.all([
     orNone(() => client.latestScanTimes(ids), new Map<string, string>()),
     orNone(() => client.packageJoinTimes(ids), new Map<string, string>()),
     scanNews(client, all),
+    ready.length ? orNone(() => client.lastDaysToCollect(ready), new Map<string, string>()) : new Map<string, string>(),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, archived };
+  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, collectBy, archived };
 }
 
 /**
@@ -1087,15 +1106,18 @@ function announcedScan(
  * return's trip back. Whether the batch is news is still judged on its newest scan. A delivery is told as a
  * collection (`collected`) when the parcel's last movement up to it, among its recent scans, made it ready for pickup
  * (`collectedFromPickupPoint`), as its email and its page say; taken back out for delivery, it was brought to the door.
+ * A parcel ready for pickup is told with its last day to collect (`collect_by`).
  */
 function toldScan(
-  newest: JsonObject, events: readonly JsonObject[], { known, recent }: Pick<ParcelTimes, 'known' | 'recent'>,
+  newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy }: Pick<ParcelTimes, 'known' | 'recent' | 'collectBy'>,
   batch: readonly JsonObject[] = events,
 ): JsonObject {
   const told = known(batch);
   const returned = returnUnderWay(events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents));
   if (returned) return returned;
   if (stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage)) return { ...newest, stage: 'returned' };
+  const lastDay = newest.stage === 'ready_for_pickup' ? collectBy.get(stringField(newest, 'package_id')) : undefined;
+  if (lastDay) return { ...newest, collect_by: lastDay };
   if (stringField(newest, 'stage') !== 'delivered') return newest;
   const at = Date.parse(stringField(newest, 'occurred_at'));
   const before = (recent.get(stringField(newest, 'package_id')) ?? []).filter((scan) => Date.parse(scan.occurredAt) <= at);
@@ -1484,15 +1506,15 @@ export class ParcelLinkAlertService {
     const title = gift ? appWord(locale, stage === 'delivered' ? 'share.gift.here' : 'share.gift.headline')! : news;
     const lead = gift && stage !== 'delivered' && stage !== 'in_transit' ? news : '';
     // Neither the parcel's name nor its number: both are its owner's, and a name given without an account never
-    // leaves its device, which leads the line with it (`afterName`). The scan's place, and the clock it
-    // was written on, are part of what a gift keeps to itself. The alert is worded in the time zone its browser or
+    // leaves its device, which leads the line with it (`afterName`). The scan's place, the clock it
+    // was written on and the last day to collect it are part of what a gift keeps to itself. The alert is worded in the time zone its browser or
     // phone sent, as an account's in the one it saved; without one, a delivery is told on the scan's clock and the
     // rest on Zurich's, as for an account without one.
     const zone = stringField(row, 'timezone');
     const chosen = IANAZone.isValidZone(zone);
     const told: JsonObject = {
       ...row, timezone: chosen ? zone : 'Europe/Zurich', timezone_chosen: chosen,
-      ...this.wrappedGift(row) ? { location: null, event_time: null } : {},
+      ...this.wrappedGift(row) ? { location: null, event_time: null, collect_by: null } : {},
     };
     const now = this.now();
     return {

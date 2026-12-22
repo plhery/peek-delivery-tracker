@@ -1,5 +1,5 @@
 import { deliveryWallClock, estimateDay, type MessageKey, type Translate } from './messages';
-import { localizedCalendarDate } from './format';
+import { isoDay, localizedCalendarDate } from './format';
 import { accountChoice } from './accountChoice';
 import type { ApiAuth } from './apiClient';
 import { saveShowPeekAi } from '../store/notificationPreferences';
@@ -25,10 +25,6 @@ export const useShowPeekAi: () => boolean = choice.useValue;
 export const useShowPeekAiChoice: (auth: ApiAuth | undefined) => [boolean, (enabled: boolean) => void] = choice.useChoice;
 
 const pad = (value: number) => String(value).padStart(2, '0');
-/** A day on this device's calendar, as the server writes days: "2026-11-24". */
-function isoDay(date: Date): string {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
 /** The day a time with its offset names, on its own clock: "2026-11-24T08:12:00+01:00" is the 24th. */
 const dayOf = (iso: string | undefined) => iso?.slice(0, 10);
 /** A day the server wrote, as a date on this device's calendar. */

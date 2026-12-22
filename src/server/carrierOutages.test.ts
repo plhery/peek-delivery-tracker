@@ -82,4 +82,26 @@ describe('carrier outages', () => {
     expect(JSON.stringify(shown({ owner: false }))).not.toContain('TESTCP00001');
     expect(shown({ owner: false, gift: true, show_number: true })).not.toHaveProperty('carrier_outage');
   });
+
+  it('never passes on the link the parcel was given to those its own link is shared with', async () => {
+    await loadCarrierOutages(client({ 'trans-o-flex': SINCE, 'colis-prive': SINCE }), NOW);
+    // Made up: the carrier's own link with a delivery postcode and house number, and one with a key.
+    const address = 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a';
+    const given = parcel({ carrier: 'trans-o-flex', tracking_number: '9000000001', tracking_url: address });
+    const handed = parcel({ carrier: 'planzer', tracking_number: 'TESTPL00001', tracking_url: address,
+      carrier_data: { active_tracking_carrier: 'colis-prive', active_tracking_number: 'TESTCP00001', original_carrier: 'planzer',
+        original_tracking_number: 'TESTPL00001', original_tracking_url: address } });
+    const alerts = { available: true, vapidPublicKey: `B${'A'.repeat(86)}` };
+    for (const [stored, carrier] of [[given, 'trans-o-flex'], [handed, 'colis-prive']] as const) {
+      expect(withEventPlaces(stored).carrier_outage).toMatchObject({ carrier });
+      for (const link of [{ owner: true }, { owner: false, show_number: true }, { owner: false }]) {
+        const answer = publicParcelResponse({ link: { id: 'k7Qm2xHd9RtW', created_at: '2026-11-18T08:00:00Z', forget_at: null, ...link },
+          package: stored } as unknown as Parameters<typeof publicParcelResponse>[0], alerts);
+        expect(answer.package.carrier_outage).toMatchObject({ carrier, since: SINCE });
+        expect(JSON.stringify(answer)).not.toMatch(/10115|12a/);
+      }
+    }
+    // The account that holds the parcel keeps its own link.
+    expect((withEventPlaces(given).carrier_outage as JsonObject).tracking_url).toBe(address);
+  });
 });

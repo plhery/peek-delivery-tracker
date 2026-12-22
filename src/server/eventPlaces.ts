@@ -615,7 +615,7 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * `servedWrittenSteps`) and, once the delivery it wrote passed long ago with no real scan since, when Peek stopped
  * checking the parcel on schedule (`checks_stopped_at`, `writtenDeliveryChecksStop`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`), and `checked_at` when Peek
  * last heard from its carrier (checkedAt.ts). A parcel whose carrier's
- * site is down says so (`carrier_outage`, carrierOutages.ts), one whose expected day passed up to a week ago names
+ * site is down says so (`carrier_outage`, carrierOutages.ts, without the link it was given where `storedLink` is false), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), and one Peek has a strong hint for says when Peek thinks it will
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
@@ -625,8 +625,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * (shopImport/served.ts). One its owner marked as delivered is served with the mark while nothing its carrier said
  * overtook it (`marked_delivered_at`, `servedMark`), and with no passed day, delivery round or Peek AI estimate.
  */
-export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false }:
-  { peekAi?: boolean; destination?: boolean } = {}): JsonObject {
+export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
+  { peekAi?: boolean; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
   row = withShopReading(row);
   const shown = shownEvents(row);
   const placed = placedEvents(row);
@@ -641,7 +641,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const ahead = servedWrittenAhead(answered);
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
   const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
-  const outage = servedCarrierOutage(row, shown);
+  const outage = servedCarrierOutage(row, shown, { storedLink });
   // A parcel its owner has in hand is expected no more.
   const passed = marked ? null : passedEstimateDay(row, served);
   const round = marked ? null : deliveryRound(row, served);

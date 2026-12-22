@@ -308,7 +308,8 @@ incident and every lookup that reached its site since it last answered found the
 maintenance page, a server error), for two numbers, or for one over three lookups and an hour. A bot check, a page
 Peek could not read or a not-found is no outage. Each server reads the list once a minute and serves it as
 `carrier_outage` on a parcel not yet delivered or returned that the carrier tracks now and no other source answered
-for since; a link's viewer not shown the number gets no page, a wrapped gift nothing. The carrier's first answer ends it.
+for since; a parcel's own link serves the carrier's public page, never the link the parcel was given, with the postcode
+or key it carries, a viewer not shown the number gets no page, a wrapped gift nothing. The carrier's first answer ends it.
 
 The carrier that answers for a parcel failing in passing (transport, a bot check) leaves a
 scheduled check without a provider: the check comes back at the carrier's retry time, an hour

@@ -46,16 +46,18 @@ export function forgetCarrierOutages(): void {
  * What a served parcel says of its carrier's outage (`carrier_outage`): the carrier tracking it now, whose site is down
  * (`loadCarrierOutages`), since when, and that carrier's own page for the number, where the reader can see it. None
  * once the parcel is delivered or returned (`events` as served), nor when it got an answer since the site went down,
- * from another source: it is not waiting for that carrier. It ends with the outage, on the next list read.
+ * from another source: it is not waiting for that carrier. It ends with the outage, on the next list read. A link the
+ * parcel was given opens it with the postcode or key it carries: a shared parcel's page (`storedLink: false`) is the
+ * carrier's public one for the number instead.
  */
-export function servedCarrierOutage(row: JsonObject, events: readonly JsonObject[]): JsonObject | null {
+export function servedCarrierOutage(row: JsonObject, events: readonly JsonObject[], { storedLink = true }: { storedLink?: boolean } = {}): JsonObject | null {
   if (!known?.outages.size || typeof row.carrier !== 'string' || typeof row.tracking_number !== 'string') return null;
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
   const text = (value: unknown) => typeof value === 'string' && value ? value : undefined;
   const parcel: TrackedParcel = {
     carrier: row.carrier as CarrierId,
     trackingNumber: row.tracking_number,
-    trackingUrl: text(row.tracking_url),
+    trackingUrl: storedLink ? text(row.tracking_url) : undefined,
     trackingSource: text(data.active_tracking_carrier) as CarrierId | undefined,
     trackingProvider: text(data.tracking_provider),
     carrierAnswered: data.carrier_answered === true ? true : undefined,
@@ -63,7 +65,7 @@ export function servedCarrierOutage(row: JsonObject, events: readonly JsonObject
     swissPostReady: data.swiss_post_ready === true ? true : undefined,
     originalCarrier: text(data.original_carrier) as CarrierId | undefined,
     originalTrackingNumber: text(data.original_tracking_number),
-    originalTrackingUrl: text(data.original_tracking_url),
+    originalTrackingUrl: storedLink ? text(data.original_tracking_url) : undefined,
     destinationCountry: text(data.destination_country),
   };
   const carrier = activeTrackingCarrierId(parcel);

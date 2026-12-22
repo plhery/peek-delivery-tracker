@@ -9072,6 +9072,44 @@ describe('TrackingSyncService', () => {
   });
 
   it.each([
+    ['origin has no news', false, [['11:00', true], ['12:50', true], ['16:30', true], ['22:30', false], ['23:50', true],
+      ['+14:25', false], ['+14:30', true], ['+38:25', false], ['+38:30', true]]],
+    ['origin is down', true, [['11:00', true], ['12:45', false], ['12:50', true], ['16:30', true], ['22:25', false], ['22:30', true]]],
+  ] as const)('asks a partner read only through its browser less and less while the %s', async (_, down, asks) => {
+    const client = fakeClient();
+    let now = new Date('2026-09-10T10:00:00Z');
+    let originUpdate = '2026-09-09T10:00:00+02:00';
+    const adapter = { browserOnly: (carrier: string) => carrier === 'royal-mail', fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'royal-mail') throw Object.assign(new Error('Shipment not found'), { status: 404 });
+      if (down) throw new ChallengeError('La Poste');
+      return { status: 'in_transit', delivery_carrier: 'royal-mail', last_update: originUpdate, timezone: 'Europe/Paris',
+        events: [{ time: originUpdate, description: 'In transit', stage: 'in_transit' }] };
+    }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'postal', carrier: 'la-poste', tracking_number: 'LX123456785FR', current_stage: 'in_transit',
+      carrier_data: { lookup_country_hint: 'GB' } };
+    const refresh = async (hours: number, minutes: number) => {
+      now = new Date(Date.UTC(2026, 8, 10, hours, minutes));
+      adapter.fetch.mockClear();
+      await service.syncPackage(parcel, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return adapter.fetch.mock.calls.map((call) => call[0]);
+    };
+
+    expect(await refresh(10, 0)).toEqual(['la-poste', 'royal-mail']);
+    // Up to a day while the origin answers without news, up to 6 h while it is down.
+    for (const [time, asked] of asks) {
+      const [hours, minutes] = time.replace('+', '').split(':').map(Number);
+      expect([time, await refresh(hours! + (time.startsWith('+') ? 24 : 0), minutes!)]).toEqual([time, asked ? ['la-poste', 'royal-mail'] : ['la-poste']]);
+    }
+    if (down) return;
+    // The origin's news still asks it, once Royal Mail's own minimum interval has passed.
+    originUpdate = '2026-09-12T12:30:00+02:00';
+    expect(await refresh(63, 40)).toEqual(['la-poste', 'royal-mail']);
+    expect(parcel.carrier_data).toMatchObject({ delivery_probe: { carrier: 'royal-mail', misses: 1 } });
+  });
+
+  it.each([
     ['wants an input nobody can give', () => new InputRequiredError('SwiftX', 'recipient verification')],
     ['withholds its scans', () => new IndeterminateError('SwiftX', 'No tracking for this item', { reason: 'tracking_withheld' })],
   ])('asks a partner that %s after 6 h, then 12 h, then daily, whatever the origin\'s news', async (_, refusal) => {

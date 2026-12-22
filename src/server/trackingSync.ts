@@ -291,6 +291,12 @@ const DELIVERY_PROBE_SHORT_INTERVAL_MS = 5 * 60 * 1_000;
  */
 const DELIVERY_PROBE_MAX_INTERVAL_MS = 6 * 60 * 60 * 1_000;
 /**
+ * A partner read only through its own browser (Royal Mail, Parcelforce) holds one of the few browser slots for each
+ * probe. While the origin has no news its gap goes on doubling up to this, and it doubles too, up to
+ * DELIVERY_PROBE_MAX_INTERVAL_MS, while the origin is down.
+ */
+const DELIVERY_PROBE_BROWSER_MAX_INTERVAL_MS = 24 * 60 * 60 * 1_000;
+/**
  * A partner asking for an input the probe cannot give it (anything but its brand's postcode: SwiftX's recipient
  * phone digits) answers the same until it scans the parcel, as does one that withholds its scans (WITHHELD_REASON).
  * It is asked again after this, doubling with each such answer up to a day, whatever news the origin has.
@@ -4813,10 +4819,13 @@ export class TrackingSyncService {
       // A partner that withheld the parcel, behind an input nobody can give or by showing no scan, is not asked again on the
       // origin's news.
       const withheld = previousProbe?.withheld === true;
-      // While the origin is down, the saved partner alone can show the delivery: its gap does not grow.
+      // While the origin is down, the saved partner alone can show the delivery: its gap does not grow, unless each
+      // probe takes a browser.
+      const inBrowser = candidate !== null && this.adapter.browserOnly?.(candidate.carrier) === true;
       const gap = byHand || previousProbe?.announced ? DELIVERY_PROBE_SHORT_INTERVAL_MS
         : withheld ? Math.min(DELIVERY_PROBE_WITHHELD_MAX_INTERVAL_MS, DELIVERY_PROBE_WITHHELD_INTERVAL_MS * 2 ** (misses - 1))
-          : Math.min(DELIVERY_PROBE_MAX_INTERVAL_MS, DELIVERY_PROBE_INTERVAL_MS * 2 ** (originError ? 0 : misses - 1));
+          : Math.min(inBrowser && !originError ? DELIVERY_PROBE_BROWSER_MAX_INTERVAL_MS : DELIVERY_PROBE_MAX_INTERVAL_MS,
+            DELIVERY_PROBE_INTERVAL_MS * 2 ** (originError && !inBrowser ? 0 : misses - 1));
       // The partner's minimum interval between two lookups of a number (Poste Italiane's searches an hour) holds
       // whatever would ask it sooner: the origin's news, its announcement, a refresh by hand. The probe waits, with
       // no miss counted, and the origin's news it waited through asks once the interval has passed.

@@ -1349,7 +1349,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   Failed confirmations wait 55 min, doubling with each miss up to 6 h, unless the origin
   history or the partner changes; the wait stays 55 min while the origin is down, from an
   ask the failed check saves too, and a check a provider answers in the meantime keeps the
-  misses and the last ask. It is
+  misses and the last ask. A partner read only through its own browser (Royal Mail,
+  Parcelforce) waits up to a day, and doubles its wait up to 6 h while the origin is down. It is
   5 min on a refresh by hand, and once the partner has announced the parcel: a dated
   record no older than the origin's newest scan, without a scan of its own. An origin
   asked without the parcel's data, as for a parcel filed under no carrier, keeps the same

@@ -3,7 +3,7 @@ import type { CarrierResult } from 'universal-parcel-scraper';
 import { readerLaneEnabled, SyncJobWorker, type BackgroundState } from './background';
 import { CheckHolds } from './checkHolds';
 import { SCHEDULED_SYNC_PRIORITY, type SupabaseServiceClient } from './supabase';
-import { TrackingSyncService } from './trackingSync';
+import { MAX_ONE_OFF_PACKAGES_PER_SYNC, TrackingSyncService } from './trackingSync';
 import type { JsonObject } from './types';
 
 // Readers' checks run beside the scheduled run, in a lane of their own, and share with it what keeps one number asked
@@ -159,6 +159,35 @@ describe('the limits the lanes share', () => {
     await gated.pass('dhl TEST0002');
     await Promise.all([scheduled, browser, plain]);
     expect(gated.peak()).toBe(3);
+  });
+
+  it('gives a lookup past the run\'s share the lane its parcels can\'t use while readers\' checks hold the browsers', async () => {
+    const gated = gatedAdapter();
+    const { db, sync } = service([parcel('a', 'one', 'la-poste', 'TEST0001', inBrowser), parcel('b', 'two', 'ups', '1Z0000000000000003', inBrowser)],
+      gated.adapter);
+    const lookup = (id: string, carrier: string, number: string, last: string, data?: JsonObject): JsonObject => (
+      { ...parcel(id, '', carrier, number, data), user_id: null, one_off: true, last_synced_at: last });
+    db.listFollowedOneOffPackages.mockResolvedValue([
+      ...Array.from({ length: MAX_ONE_OFF_PACKAGES_PER_SYNC }, (_, index) => lookup(`share-${index}`, 'swiss-post', `TEST${1000 + index}`, '2026-09-04T09:00:00Z', inBrowser)),
+      lookup('past', 'ctt', 'TEST0004', '2026-09-04T09:20:00Z'), lookup('next', 'evri', 'TEST0005', '2026-09-04T09:20:00Z')]);
+    const readers = ['dhl', 'dpd-de'].map((carrier, index) => sync.syncPackage(parcel(`r${index}`, `r${index}`, carrier, `TEST002${index}`, inBrowser), { trigger: 'refresh' }));
+    await vi.waitFor(() => expect(gated.asked()).toHaveLength(2));
+    const scheduled = sync.sync();
+    // Of the run's three lanes, its parcels can use two, one a browser: the third checks the lookup, and the two stay free for them.
+    await vi.waitFor(() => expect(gated.asked()).toHaveLength(3));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(gated.asked().slice(2)).toEqual(['ctt TEST0004']);
+    await gated.pass('dhl TEST0020');
+    await gated.pass('dpd-de TEST0021');
+    await vi.waitFor(() => expect(gated.asked()).toHaveLength(5));
+    expect(gated.asked().slice(3).sort()).toEqual(['la-poste TEST0001', 'ups 1Z0000000000000003']);
+    let ended = false;
+    void scheduled.finally(() => { ended = true; });
+    while (!ended) {
+      for (const running of [...gated.running]) await gated.pass(running);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+    await Promise.all([scheduled, ...readers]);
   });
 
   it('runs two readers\' checks at once, and two holding the same carrier one after the other', async () => {

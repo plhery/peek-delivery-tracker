@@ -4555,17 +4555,16 @@ describe('TrackingSyncService', () => {
         await expect(run).resolves.toMatchObject({ checked: LOOKUPS + 5, spare_lookups: 3 });
       });
 
-      it('leave the lanes idle when one check\'s end lets two accounts\' parcels start', async () => {
+      it('take only the lane that accounts\' parcels can\'t use, when one check\'s end lets two of them start', async () => {
         // The first account's second parcel waits for the account, the second account's for the carrier: one check holds both.
         const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('a2', 'a', 'dpd-de', 'TEST0013'), parcel('b', 'b', 'swiss-post', 'TEST0012')];
         const { asked, answer, run, drain } = setUp(accounts, [...later(), extra('late', 'ctt', 'TEST0001'), extra('later', 'la-poste', 'TEST0002')]);
-        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011']));
+        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011', 'ctt TEST0001']));
         await pause();
-        expect(asked).toHaveLength(1);
+        expect(asked).toHaveLength(2);
         await answer('swiss-post TEST0011');
-        // Both start, and only then a lookup in the lane left.
         await vi.waitFor(() => expect(asked).toHaveLength(4));
-        expect(asked.slice(1, 3).sort()).toEqual(['dpd-de TEST0013', 'swiss-post TEST0012']);
+        expect(asked.slice(2).sort()).toEqual(['dpd-de TEST0013', 'swiss-post TEST0012']);
         await drain(['swiss-post TEST0011']);
         await run;
       });

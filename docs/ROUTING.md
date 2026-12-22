@@ -873,7 +873,7 @@ carrier is known for asks every provider in turn. A scheduled run takes at most 
 for them or not, and checks them in its order (above). When each parcel it has left waits for a
 carrier, a provider or a browser in use, an idle lane checks the longest due of the next `MAX_SPARE_LOOKUPS_PER_SYNC`
 lookups past that share instead; while an account's parcel is among those left, only a lookup that holds none of them up:
-they can use no lane but those of the checks they wait for, nor need what the lookup uses. Never one of a carrier the catalog spaces out
+they can't use every lane at once, as they share carriers or the browsers, nor need what the lookup uses. Never one of a carrier the catalog spaces out
 (`tracking.refresh`), nor while a check waits ahead of the run. Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
 delivery only a provider reported and a return read lately (above); opening a link of one its carrier delivered

@@ -218,6 +218,40 @@ describe('the limits the lanes share', () => {
   });
 });
 
+describe('news stored while a reader\'s check of another account is still merging', () => {
+  /** A reader's check of b that stores no news and is held as it merges, with `other` run meanwhile. */
+  async function besideMerging(packages: JsonObject[], other: (sync: TrackingSyncService) => Promise<unknown>) {
+    const db = client(packages);
+    let merge!: () => void;
+    const held = new Promise<void>((resolve) => { merge = resolve; });
+    db.autoLinkPackages.mockImplementation(async (user?: string) => { if (user === 'two') await held; return 0; });
+    const adapter = { fetch: vi.fn(async (carrier: string) => ({ status: carrier === 'ctt' ? 'out_for_delivery' : 'in_transit' }) as CarrierResult) };
+    const notifier = { dispatch: vi.fn().mockResolvedValue({ sent: 0, failed: 0, expired: 0 }) };
+    const sync = new TrackingSyncService(db as unknown as SupabaseServiceClient, adapter, notifier as never, at, null, { readerLane: true });
+    const merging = sync.syncPackage({ ...parcel('b', 'two', 'swiss-post', 'TEST0002'), current_stage: 'in_transit' }, { trigger: 'refresh' });
+    await vi.waitFor(() => expect(db.autoLinkPackages).toHaveBeenCalledWith('two'));
+    await other(sync);
+    const before = notifier.dispatch.mock.calls.length;
+    merge();
+    expect(await merging).toMatchObject({ unchanged: 1 });
+    // Nothing is left owed: a check without news sends nothing again.
+    const sent = notifier.dispatch.mock.calls.length;
+    await sync.syncPackage({ ...parcel('c', 'three', 'swiss-post', 'TEST0003'), current_stage: 'in_transit' }, { trigger: 'refresh' });
+    expect(notifier.dispatch).toHaveBeenCalledTimes(sent);
+    return { before, sent };
+  }
+
+  it('goes out once that check has merged, though it stored none itself', async () => {
+    const news = { ...parcel('a', 'one', 'ctt', 'TEST0001'), current_stage: 'in_transit' };
+    expect(await besideMerging([], (sync) => sync.syncPackage(news, { trigger: 'refresh' }))).toEqual({ before: 0, sent: 1 });
+  });
+
+  it('goes out so at the scheduled run\'s end too', async () => {
+    const news = { ...parcel('a', 'one', 'ctt', 'TEST0001'), current_stage: 'in_transit' };
+    expect(await besideMerging([news], (sync) => sync.sync())).toEqual({ before: 0, sent: 1 });
+  });
+});
+
 describe('the shared holds', () => {
   it('keep a waiting check ahead of the run\'s next, for its keys and a browser slot', async () => {
     const holds = new CheckHolds(2);

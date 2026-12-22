@@ -2551,9 +2551,11 @@ export class TrackingSyncService {
   readonly #holds = new CheckHolds(BROWSER_CHECKS);
   /**
    * Account parcels a check has stored and not merged yet, whichever lane runs it: a dispatch meanwhile would send
-   * their news before the merge. The check that merges the last of them sends what waited.
+   * their news before the merge. The check that merges the last of them sends what waited (#newsOwed).
    */
   readonly #unmerged = new Set<JsonObject>();
+  /** Whether news waits for the checks of #unmerged: the one that ends last sends it, with news of its own or not. */
+  #newsOwed = false;
   /** The dispatch under way: the next one waits for it, rather than finding the dispatch lease taken and sending nothing. */
   #dispatching: Promise<void> = Promise.resolve();
   /**
@@ -2697,13 +2699,11 @@ export class TrackingSyncService {
       // A dispatch while a check under way, the run's or a reader's, has stored an account parcel it has not merged yet
       // (#unmerged) is owed, and goes out once none is left.
       const unmerged = this.#unmerged;
-      let owed = false;
       // A parcel's news goes out once it is stored, not after the slowest check of the run; the last check's
       // goes with the run's own dispatch, and at shutdown before the run stops.
       const notify = async () => {
         if (!(running.size > 1 || shutdown || (!stopped && waiting.length > 0))) return;
-        owed = unmerged.size > 0;
-        if (!owed) await this.dispatchNotifications(summary, context.signal);
+        await this.notifyOnceMerged(summary, context.signal);
       };
       const afterwards = async (step: () => Promise<void>) => {
         const steps = after.then(step);
@@ -2732,7 +2732,7 @@ export class TrackingSyncService {
         summary[outcome] += 1;
         if (release) await this.finishReleaseCheck(releaseJobs.get(parcel)!, outcome, context.signal);
         if (outcome !== 'updated') {
-          if (owed && !unmerged.size) await afterwards(notify);
+          if (this.#newsOwed && !unmerged.size) await afterwards(notify);
           return;
         }
         await afterwards(async () => {
@@ -2834,7 +2834,7 @@ export class TrackingSyncService {
       if (outOfTime && summary.checked > 0) summary.budget_left = true;
       await this.linkConfirmedParcels();
       // A reader's check that stored an account parcel it has not merged yet sends the news once merged.
-      if (unmerged.size === 0) await this.dispatchNotifications(summary, context.signal);
+      await this.notifyOnceMerged(summary, context.signal);
       return summary;
     });
   }
@@ -2913,10 +2913,16 @@ export class TrackingSyncService {
       release();
     }
     // An account parcel another check has stored and not merged yet: that check sends the news once merged. A check
-    // that stored no news, as most readers' checks, has none to send: what waits, such as a notice held for quiet
-    // hours, goes with the next dispatch, as a scheduled run's check without news leaves it.
-    if (this.#unmerged.size === 0 && summary.updated > 0) await this.dispatchNotifications(summary, context.signal);
+    // that stored no news, as most readers' checks, has none to send but what another left it: what waits, such as a
+    // notice held for quiet hours, goes with the next dispatch, as a scheduled run's check without news leaves it.
+    if (summary.updated > 0 || this.#newsOwed) await this.notifyOnceMerged(summary, context.signal);
     return summary;
+  }
+
+  /** Sends the news stored so far, or leaves it to the check under way that merges its account's parcels last. */
+  private async notifyOnceMerged(summary: SyncSummary, signal?: AbortSignal): Promise<void> {
+    this.#newsOwed = this.#unmerged.size > 0;
+    if (!this.#newsOwed) await this.dispatchNotifications(summary, signal);
   }
 
   /**

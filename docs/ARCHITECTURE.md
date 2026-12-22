@@ -169,6 +169,8 @@ Key server modules:
   parcel's notifications right after its check, without waiting for the parcels after it.
   A check that stored no news, the run's or a reader's, sends none: what waits, such as a
   notice held for quiet hours, goes with the next check that did, or at the run's end.
+  News stored while another check is still merging its account's parcels goes when the last
+  of them has merged, whether that one stored news or not.
   One server dispatches at a time, under a lease ([DEPLOYMENT.md](DEPLOYMENT.md)).
   A check that stores news first merges the parcel with another leg of its shipment, or
   with the same parcel under another number, in the same account ([ROUTING.md](ROUTING.md)),

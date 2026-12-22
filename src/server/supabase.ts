@@ -103,7 +103,7 @@ const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provid
 const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,shop_number,${SYNC_EVENT_IDENTITIES}`;
 
 /** Where each channel records that a scan was announced, or handled without an alert. */
-const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries'];
+const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries'] as const;
 
 /**
  * A parcel merged into another still answers to its old id and number: the kept parcel names them as the earlier leg
@@ -1149,14 +1149,42 @@ export class SupabaseClient {
   }
 
   async recordPushDeliveries(subscriptionId: string, eventIds: string[]): Promise<void> {
+    await this.recordScanReceipts('push_deliveries', 'subscription_id', subscriptionId, eventIds);
+  }
+
+  /**
+   * Records the scans a browser, device or link alert was told of, or that were put away for it. A receiver or scan
+   * deleted since the queue was read (its reader signed out, its parcel forgotten or moved to another by a postcode,
+   * its scan merged into a twin) has nothing left to hold back: each scan is then recorded on its own, and the ones
+   * gone are skipped.
+   */
+  protected async recordScanReceipts(
+    table: (typeof SCAN_RECEIPT_TABLES)[number],
+    receiver: 'subscription_id' | 'device_id' | 'alert_id',
+    receiverId: string,
+    eventIds: string[],
+  ): Promise<void> {
+    const record = (ids: string[]) => this.request(
+      `/rest/v1/${table}?${query({ on_conflict: `${receiver},event_id` })}`, {
+        method: 'POST',
+        body: ids.map((eventId) => ({ [receiver]: receiverId, event_id: eventId })),
+        prefer: 'resolution=ignore-duplicates,return=minimal',
+      });
+    const gone = (error: unknown) => error instanceof SupabaseError && error.code === '23503';
     if (eventIds.length === 0) return;
-    await this.request(`/rest/v1/push_deliveries?${query({
-      on_conflict: 'subscription_id,event_id',
-    })}`, {
-      method: 'POST',
-      body: eventIds.map((eventId) => ({ subscription_id: subscriptionId, event_id: eventId })),
-      prefer: 'resolution=ignore-duplicates,return=minimal',
-    });
+    try {
+      await record(eventIds);
+    } catch (error) {
+      if (!gone(error)) throw error;
+      if (eventIds.length === 1) return;
+      for (const eventId of eventIds) {
+        try {
+          await record([eventId]);
+        } catch (each) {
+          if (!gone(each)) throw each;
+        }
+      }
+    }
   }
 
   /**
@@ -1183,14 +1211,7 @@ export class SupabaseClient {
   }
 
   async recordNativePushDeliveries(deviceId: string, eventIds: string[]): Promise<void> {
-    if (eventIds.length === 0) return;
-    await this.request(`/rest/v1/native_push_deliveries?${query({
-      on_conflict: 'device_id,event_id',
-    })}`, {
-      method: 'POST',
-      body: eventIds.map((eventId) => ({ device_id: deviceId, event_id: eventId })),
-      prefer: 'resolution=ignore-duplicates,return=minimal',
-    });
+    await this.recordScanReceipts('native_push_deliveries', 'device_id', deviceId, eventIds);
   }
 
   async updatePushSubscription(subscriptionId: string, values: JsonObject): Promise<void> {
@@ -3676,33 +3697,8 @@ export class SupabaseServiceClient extends SupabaseClient {
     return new Map(found.flat().flatMap((row) => typeof row.id === 'string' && isRecord(row.package) ? [[row.id, row.package]] : []));
   }
 
-  /**
-   * Records the scans an alert handled. A scan or alert deleted since the queue was read (its parcel forgotten, or
-   * moved to another by a postcode, its scan merged into a twin) has nothing left to hold back: each scan is then
-   * recorded on its own, and the ones gone are skipped.
-   */
   async recordParcelLinkAlertDeliveries(alertId: string, eventIds: string[]): Promise<void> {
-    const record = (ids: string[]) => this.request(
-      `/rest/v1/parcel_link_alert_deliveries?${query({ on_conflict: 'alert_id,event_id' })}`, {
-        method: 'POST',
-        body: ids.map((eventId) => ({ alert_id: alertId, event_id: eventId })),
-        prefer: 'resolution=ignore-duplicates,return=minimal',
-      });
-    const gone = (error: unknown) => error instanceof SupabaseError && error.code === '23503';
-    if (eventIds.length === 0) return;
-    try {
-      await record(eventIds);
-    } catch (error) {
-      if (!gone(error)) throw error;
-      if (eventIds.length === 1) return;
-      for (const eventId of eventIds) {
-        try {
-          await record([eventId]);
-        } catch (each) {
-          if (!gone(each)) throw each;
-        }
-      }
-    }
+    await this.recordScanReceipts('parcel_link_alert_deliveries', 'alert_id', alertId, eventIds);
   }
 
   async setParcelLinkAlertFailures(alertId: string, failures: number): Promise<void> {

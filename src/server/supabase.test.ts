@@ -832,27 +832,35 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[3]).toEqual(['/rest/v1/parcel_link_alerts?id=eq.alert-1', { method: 'DELETE', prefer: 'return=minimal' }]);
   });
 
-  it('records what an alert handled scan by scan when one went since the queue was read, skipping the ones gone', async () => {
+  it.each([
+    ['a browser', 'recordPushDeliveries', '/rest/v1/push_deliveries?on_conflict=subscription_id%2Cevent_id', 'subscription_id'],
+    ['a device', 'recordNativePushDeliveries', '/rest/v1/native_push_deliveries?on_conflict=device_id%2Cevent_id', 'device_id'],
+    ['an alert', 'recordParcelLinkAlertDeliveries', '/rest/v1/parcel_link_alert_deliveries?on_conflict=alert_id%2Cevent_id', 'alert_id'],
+  ] as const)('records what %s was told scan by scan when one went since the queue was read, skipping the ones gone', async (_name, method, path, receiver) => {
     const client = service();
+    const record = (eventIds: string[]) => client[method]('receiver-1', eventIds);
     const gone = () => new SupabaseError('Supabase POST request failed (409)', 409, '23503');
     const request = vi.spyOn(client, 'request')
       .mockRejectedValueOnce(gone()).mockResolvedValueOnce(null).mockRejectedValueOnce(gone()).mockResolvedValueOnce(null);
-    await client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2', 'event-3']);
+    await record(['event-1', 'event-2', 'event-3']);
+    expect(request.mock.calls[1]).toEqual([path, {
+      method: 'POST', body: [{ [receiver]: 'receiver-1', event_id: 'event-1' }], prefer: 'resolution=ignore-duplicates,return=minimal',
+    }]);
     expect(request.mock.calls.map(([, init]) => (init!.body as JsonObject[]).map((row) => row.event_id))).toEqual([
       ['event-1', 'event-2', 'event-3'], ['event-1'], ['event-2'], ['event-3'],
     ]);
 
-    // An alert gone with its link, or its one scan gone, leaves nothing to record.
+    // A device signed out, an alert gone with its link, or its one scan gone, leaves nothing to record.
     request.mockReset().mockRejectedValue(gone());
-    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1'])).resolves.toBeUndefined();
-    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).resolves.toBeUndefined();
+    await expect(record(['event-1'])).resolves.toBeUndefined();
+    await expect(record(['event-1', 'event-2'])).resolves.toBeUndefined();
     expect(request).toHaveBeenCalledTimes(4);
 
     // Any other refusal still fails the record, whole or scan by scan.
     request.mockReset().mockRejectedValueOnce(new SupabaseError('down', 503));
-    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).rejects.toThrow('down');
+    await expect(record(['event-1', 'event-2'])).rejects.toThrow('down');
     request.mockReset().mockRejectedValueOnce(gone()).mockRejectedValueOnce(new SupabaseError('down', 503));
-    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).rejects.toThrow('down');
+    await expect(record(['event-1', 'event-2'])).rejects.toThrow('down');
   });
 
   it('reads the numbers of the alerts\' parcels only for the links that hide them', async () => {

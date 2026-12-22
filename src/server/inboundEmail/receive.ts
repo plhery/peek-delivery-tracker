@@ -385,9 +385,11 @@ export async function addFromMail(
  * request to confirm forwarding is kept for the owner instead, and the server's own emails are dropped. An email
  * whose subject and sender are about no parcel is read for its links to a carrier's site or a shop's tracking platform
  * alone, and is ignored, unread, counting only as received, when it has none or they name no parcel; one from a sender
- * whose emails are never about a parcel (senders.ts, Uber's receipts) is ignored unread. What an email did
+ * whose emails are never about a parcel (senders.ts, Uber's receipts) is ignored unread, as is a reply to one of the
+ * server's own delivery emails. A mail service's notice that it now forwards is logged as that. What an email did
  * is noted with its sender's name, and the email itself is kept 30 days, but for one ignored, one an allowance or the
- * parcel limit stopped, one read for its links that added no parcel, and Gmail's request, which holds a code.
+ * parcel limit stopped, one read for its links that added no parcel, a notice of forwarding, and Gmail's request, which
+ * holds a code.
  */
 export async function receiveInboundMail(
   service: SupabaseServiceClient,
@@ -422,12 +424,19 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'confirmation', 0, mail.confirmation, mail.sender);
     return finish('confirmation');
   }
+  if (mail.forwarding) {
+    await service.recordInboundMail(userId, 'forwarding', 0, null, mail.sender);
+    return finish('forwarding');
+  }
   const ignored = async (reason: string) => {
     await service.recordInboundMail(userId, 'ignored', 0, null, senderShop(mail));
     return finish('ignored', reason);
   };
   // A ride or meal receipt is about no parcel, whatever its subject: its links' tokens are never read as numbers.
   if (fromNoParcelSender(mail)) return ignored('sender');
+  // A reader's reply to a delivery email Peek sent, forwarded with the site's mail: a message, not a shop's word that
+  // its parcel was delivered.
+  if (mail.ownReply) return ignored('reply');
   const reading = mailReading(mail);
   const { carriers, linksOnly, label } = reading;
   if (linksOnly && !mail.trackingLinks.length) return ignored('subject');

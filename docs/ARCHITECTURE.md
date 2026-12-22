@@ -599,8 +599,14 @@ Key server modules:
     never about a parcel (`ignore` in `shared/email-senders.json`: Uber's ride, Uber Eats and Uber One
     receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
     subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
-    domain and is read. A run of ignored emails is one entry of the log, the newest. They still
+    domain and is read. So is a reply that quotes one of Peek's own delivery emails, by the link that email opens
+    its parcel with (`isDeliveryEmailLink`): its subject says "delivered", but it is a reader's message. A run of
+    ignored emails is one entry of the log, the newest. They still
     count against the allowance of emails received, which is claimed before an email is parsed.
+  - iCloud's notice that a rule now forwards, known by Apple's address and the two in its subject, is logged
+    `forwarding` and unkept. The account's log serves it as `ignored` with `forwarding`: the apps show "Forwarding is
+    set up" on its row, and apps from before say it is no shipping email. A run of them is one entry, as each rule
+    sends one.
   - The server reads the subject, the text part (else the HTML's text, as when the text part
     only says to open the email in a browser) and the links of
     both, a carrier's site first, never an attachment. The text part's addresses are read as

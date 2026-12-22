@@ -162932,6 +162932,7 @@ export interface ApiAddByEmailEntry {
   "account"?: string;
   "waiting"?: boolean;
   "deleted"?: boolean;
+  "forwarding"?: boolean;
 }
 
 export interface ApiForwardingConfirmation {

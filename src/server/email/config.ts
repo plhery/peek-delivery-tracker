@@ -94,6 +94,21 @@ export function ownSenderAddress(env: NodeJS.ProcessEnv = process.env): string |
   return addressPattern.test(bare) ? bare : null;
 }
 
+/**
+ * Whether a link is one the server's own delivery emails open their parcel with (`<site>/?parcel=<id>&from=email`), on
+ * the site's address or one it had before: nobody else's email holds one, but a reply that quotes it.
+ */
+export function isDeliveryEmailLink(link: string, env: NodeJS.ProcessEnv = process.env): boolean {
+  try {
+    const hosts = siteHosts(env);
+    const url = new URL(link);
+    return hosts !== null && (url.origin === hosts.canonicalOrigin || hosts.legacyHosts.includes(url.hostname))
+      && url.searchParams.has('parcel') && url.searchParams.get('from') === 'email';
+  } catch {
+    return false;
+  }
+}
+
 /** The same reading for request handling: a malformed set sends nothing, and startup reports it. */
 export function emailConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
   try {

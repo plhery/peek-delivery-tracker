@@ -259,6 +259,11 @@ final class AddByEmailDecodingTests: XCTestCase {
         XCTAssertTrue(deleted.namedOnlyDeletedParcels)
         XCTAssertFalse(deleted.heldNoNumberUnexplained)
         XCTAssertFalse(entry(.none).namedOnlyDeletedParcels)
+        // A mail service's notice that it now forwards says so, and any other ignored email that it was not read.
+        let forwarding = AddByEmailEntry(at: "2026-11-17T08:00:00Z", sender: "iCloud", result: .ignored, added: 0, forwarding: true)
+        XCTAssertEqual(forwarding.resultText(localizer), "Forwarding is set up")
+        XCTAssertEqual(entry(.ignored).resultText(localizer), "Not a shipping email: not read")
+        XCTAssertFalse(forwarding.heldNoNumberUnexplained)
         for language in AppLanguage.allCases {
             localizer.language = language
             XCTAssertFalse(deleted.resultText(localizer).hasPrefix("inbox."), "\(language)")

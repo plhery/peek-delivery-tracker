@@ -313,6 +313,16 @@ describe('adding parcels by email in Settings', () => {
     expect(shownAction.mock.calls.filter(([action]) => action === 'inbox-deleted-shown')).toHaveLength(1);
   });
 
+  it('says a mail service\'s notice that it now forwards set forwarding up', () => {
+    const shown: ApiAddByEmail = {
+      ...inbox, recent: [{ at: new Date().toISOString(), sender: 'iCloud', result: 'ignored', added: 0, forwarding: true }],
+    };
+    render(<AddByEmailPage apiAuth={apiAuth} email="owner@example.com" offer={offer(shown)} onChange={vi.fn()} />, { wrapper: servingGuides });
+    expect(within(screen.getByRole('region', { name: 'Recent emails' })).getByRole('listitem').querySelector('.add-by-email__what')?.textContent)
+      .toBe('iCloudForwarding is set up');
+    expect(screen.queryByText('Some shops, like Amazon, put no tracking number in their emails.')).not.toBeInTheDocument();
+  });
+
   it('counts no deleted line when the emails show none', () => {
     const shownAction = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
     const shown: ApiAddByEmail = {

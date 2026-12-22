@@ -12387,6 +12387,7 @@ data class AddByEmailEntry(
     val account: String? = null,
     val waiting: Boolean? = null,
     val deleted: Boolean? = null,
+    val forwarding: Boolean? = null,
 )
 
 @Serializable

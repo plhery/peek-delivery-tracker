@@ -12491,6 +12491,7 @@ struct AddByEmailEntry: Codable, Equatable, Hashable, Sendable {
     var account: String? = nil
     var waiting: Bool? = nil
     var deleted: Bool? = nil
+    var forwarding: Bool? = nil
 }
 
 struct ForwardingConfirmation: Codable, Equatable, Hashable, Sendable {

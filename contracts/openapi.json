@@ -171722,6 +171722,11 @@
             "type": "boolean",
             "const": true,
             "description": "When every parcel the email named was one the reader had deleted for good in the last 90 days: Peek did not add them again, and the result reads none. Missing otherwise."
+          },
+          "forwarding": {
+            "type": "boolean",
+            "const": true,
+            "description": "When the email was a mail service's notice that a rule now forwards the reader's emails (iCloud's): forwarding is set up, and the result reads ignored. A run of them is one entry, the newest. Missing otherwise."
           }
         }
       },

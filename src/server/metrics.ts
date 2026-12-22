@@ -974,7 +974,8 @@ export function recordDeliveryEmail(
  * An email received at an account's forwarding address, by how it ended (inboundEmail/receive.ts): a parcel added
  * (`added`), the parcel limit or an allowance (`full`, `limited`), a followed parcel named or already followed
  * (`named`, `known`), the shop still to ship (`waiting`), a delivery told of (`delivered`), nothing read (`none`),
- * left unread (`ignored`), Gmail's forwarding request (`confirmation`), or no account to take it (`dropped`), with
+ * left unread (`ignored`), Gmail's forwarding request (`confirmation`), a mail service's notice that it now forwards
+ * (`forwarding`), or no account to take it (`dropped`), with
  * the reason the log line gives, `none` without one. Never the address, the sender or the account.
  */
 export function recordInboundEmail(ending: string, reason = 'none'): void {

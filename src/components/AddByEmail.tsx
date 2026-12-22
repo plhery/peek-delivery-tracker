@@ -60,11 +60,13 @@ export function useAddByEmail(apiAuth: ApiAuth | undefined, open: boolean) {
 /**
  * What an email did, in a few words. One that held no number from a shop that shows it only in the reader's account
  * with it (`account`) says where it is; one whose shop link named no parcel yet says Peek waits for the shop (`waiting`);
- * one that named only parcels the reader had deleted for good says they were not added again (`deleted`).
+ * one that named only parcels the reader had deleted for good says they were not added again (`deleted`); a mail
+ * service's notice that it now forwards says that (`forwarding`).
  */
 function resultText(t: Translate, entry: ApiAddByEmailEntry): string {
   if (entry.result === 'none' && entry.waiting) return t('shopWait.status.unnamed');
   if (entry.result === 'none' && entry.deleted) return t('inbox.result.deleted');
+  if (entry.result === 'ignored' && entry.forwarding) return t('inbox.result.forwarding');
   if (entry.result === 'none' && entry.account) return t('inbox.result.account', { shop: entry.account });
   return entry.result === 'added' ? t('inbox.result.added.many', { count: entry.added }) : t(`inbox.result.${entry.result}`);
 }

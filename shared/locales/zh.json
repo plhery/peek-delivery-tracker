@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "未读取：今天的额度已用完",
   "inbox.result.full": "未添加：你的包裹列表已满",
   "inbox.result.confirmation": "Gmail 的验证码",
+  "inbox.result.forwarding": "转发已设置好",
   "inbox.result.ignored": "不是发货邮件：未读取",
   "inbox.noNumber": "有些商家（例如 Amazon）的邮件里没有运单号。",
   "inbox.usage": "今天已读 {{used}} / {{limit}} 封邮件",

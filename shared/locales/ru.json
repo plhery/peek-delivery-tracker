@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "Не прочитано: дневной лимит исчерпан",
   "inbox.result.full": "Не добавлено: список доставок заполнен",
   "inbox.result.confirmation": "Код подтверждения Gmail",
+  "inbox.result.forwarding": "Пересылка настроена",
   "inbox.result.ignored": "Письмо не о посылке: не прочитано",
   "inbox.noNumber": "Некоторые магазины, например Amazon, не указывают трек-номер в письмах.",
   "inbox.usage": "Сегодня прочитано {{used}} из {{limit}} писем",

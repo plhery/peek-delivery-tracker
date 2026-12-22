@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "Nie przeczytano: dzisiejszy limit wyczerpany",
   "inbox.result.full": "Nie dodano: lista dostaw jest pełna",
   "inbox.result.confirmation": "Kod potwierdzający z Gmaila",
+  "inbox.result.forwarding": "Przekazywanie jest włączone",
   "inbox.result.ignored": "To nie e-mail o wysyłce: nie przeczytano",
   "inbox.noNumber": "Niektóre sklepy, np. Amazon, nie podają numeru śledzenia w e-mailach.",
   "inbox.usage": "Dziś przeczytano {{used}} z {{limit}} e-maili",

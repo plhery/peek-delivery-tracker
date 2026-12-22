@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { carriersOfAddress } from './carrierSender';
 import { headerFromAddress, htmlLinks, htmlText, readInboundMail } from './mail';
@@ -442,6 +442,57 @@ describe('a hostile email', () => {
     const mail = await readInboundMail(mime({ From: `"${'Shop '.repeat(2_000)}via x" <a@example.com>`, Subject: 'Fwd: x' }, body, type));
     trackingNumbersInText(mail.text);
     expect(performance.now() - started).toBeLessThan(2_000);
+  });
+});
+
+describe('a mail service\'s notice that a rule now forwards', () => {
+  const notice = (from: string, subject: string) => readInboundMail(mime({ From: `iCloud <${from}>`, Subject: subject }, 'Change it in the settings.'));
+
+  it('is Apple\'s own, its subject naming both addresses, in any language', async () => {
+    expect((await notice('noreply@email.apple.com', 'A rule sends alex@example.com’s “Shipped” emails to parcels@example.net')).forwarding).toBe(true);
+    expect((await notice('NoReply@Email.Apple.com', 'Eine Regel leitet Mails an alex@example.com mit „Versandt“ an parcels@example.net weiter')).forwarding).toBe(true);
+  });
+
+  it('is no other email of Apple\'s, nor one that looks like it', async () => {
+    expect((await notice('noreply@email.apple.com', 'Your order has shipped')).forwarding).toBe(false);
+    expect((await notice('noreply@email.apple.com', 'A new sign-in to alex@example.com')).forwarding).toBe(false);
+    for (const from of ['alex@icloud.com', 'noreply@apple.com.example.net', 'noreply@notapple.com']) {
+      expect((await notice(from, 'A rule sends alex@example.com’s “Shipped” emails to parcels@example.net')).forwarding, from).toBe(false);
+    }
+  });
+});
+
+describe('a reply to one of Peek\'s own delivery emails', () => {
+  const link = 'https://peek.example/?parcel=11111111-2222-4333-8444-555555555555&from=email';
+  const reply = (headers: Record<string, string>, quoted: string) => readInboundMail(mime(
+    { From: 'Alex Sample <alex@example.com>', Subject: 'Re: Your parcel was delivered', 'In-Reply-To': '<1@mail.example>', ...headers },
+    `Thanks!\n\n> Your parcel was delivered\n> ${quoted}`,
+  ));
+
+  it('is one that quotes the link the email opens its parcel with, on the site\'s address or an earlier one', async () => {
+    vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example');
+    vi.stubEnv('LEGACY_HOSTS', 'old.peek.example');
+    try {
+      expect((await reply({}, link)).ownReply).toBe(true);
+      expect((await reply({}, link.replace('peek.example', 'old.peek.example'))).ownReply).toBe(true);
+      // Any other link to the site, another site's, or no link: a shop's own thread.
+      expect((await reply({}, 'https://peek.example/guides/lost-parcel')).ownReply).toBe(false);
+      expect((await reply({}, link.replace('peek.example', 'shop.example'))).ownReply).toBe(false);
+      expect((await reply({}, 'Order 1001')).ownReply).toBe(false);
+      // Passed on by hand, it is not a reply: its number is read as any forwarded email's.
+      expect((await reply({ Subject: 'Fwd: Your parcel was delivered' }, link)).ownReply).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('is none where the site has no address of its own', async () => {
+    vi.stubEnv('CANONICAL_ORIGIN', '');
+    try {
+      expect((await reply({}, link)).ownReply).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 

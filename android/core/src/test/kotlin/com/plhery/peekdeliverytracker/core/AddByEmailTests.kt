@@ -243,6 +243,10 @@ class AddByEmailTests {
         val waiting = other.copy(waiting = true)
         assertEquals("Waiting for the shop to ship", waiting.resultText(Localizer(AppLanguage.En)))
         assertFalse(waiting.heldNoNumberUnexplained)
+        // A mail service's notice that it now forwards says so, and any other ignored email that it was not read.
+        val ignored = other.copy(result = AddByEmailResult.Ignored)
+        assertEquals("Not a shipping email: not read", ignored.resultText(Localizer(AppLanguage.En)))
+        assertEquals("Forwarding is set up", ignored.copy(forwarding = true).resultText(Localizer(AppLanguage.En)))
         // The server's field reads, and an older server's entry without it reads as before.
         val read = ApiJson.decodeFromString(
             AddByEmailEntry.serializer(),

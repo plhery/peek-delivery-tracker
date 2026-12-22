@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "Non lu : limite du jour atteinte",
   "inbox.result.full": "Non ajouté : tes livraisons sont pleines",
   "inbox.result.confirmation": "Code de confirmation de Gmail",
+  "inbox.result.forwarding": "Le transfert est activé",
   "inbox.result.ignored": "Pas un e-mail d’expédition : non lu",
   "inbox.noNumber": "Certaines boutiques, comme Amazon, ne mettent pas de numéro de suivi dans leurs e-mails.",
   "inbox.usage": "{{used}} e-mails lus sur {{limit}} aujourd’hui",

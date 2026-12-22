@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "Nicht gelesen: Tageslimit erreicht",
   "inbox.result.full": "Nicht hinzugefügt: Deine Sendungen sind voll",
   "inbox.result.confirmation": "Bestätigungscode von Gmail",
+  "inbox.result.forwarding": "Die Weiterleitung ist eingerichtet",
   "inbox.result.ignored": "Keine Versandmail: nicht gelesen",
   "inbox.noNumber": "Manche Shops, etwa Amazon, schreiben keine Sendungsnummer in ihre E-Mails.",
   "inbox.usage": "{{used}} von {{limit}} E-Mails heute gelesen",

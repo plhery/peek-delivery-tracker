@@ -4,6 +4,7 @@ import { decodeHTMLStrict } from 'entities';
 import { Parser } from 'htmlparser2';
 import PostalMime, { type Address, type Email } from 'postal-mime';
 import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
+import { isDeliveryEmailLink } from '../email/config';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
@@ -38,6 +39,13 @@ export interface InboundMail {
   redirectLinks: ShopTrackingLink[];
   /** Gmail asking to confirm that it may forward to the address, with its code and link when they are there. */
   confirmation: { code: string | null; link: string | null } | null;
+  /** A mail service's notice that a rule now forwards the reader's emails (`forwardingNotice`): the forwarding works. */
+  forwarding: boolean;
+  /**
+   * A reply to one of the server's own delivery emails, which it quotes with its link (`isDeliveryEmailLink`): it says
+   * what a reader wrote to the site, whatever its subject says of the parcel.
+   */
+  ownReply: boolean;
   /**
    * Whether the reader wrote it: a message of their own to a Peek address, written in a mail app or marked as a
    * forward, in which no other sender was found. Its sender is the reader, who names no shop.
@@ -68,6 +76,9 @@ const MOST_LINK_WORDS = 120;
 const BODY_SHARE = 12_000;
 const LINKS_SHARE = 3_000;
 const GMAIL_FORWARDING = 'forwarding-noreply@google.com';
+/** Who writes iCloud's notices: Apple itself, not a reader at icloud.com. */
+const FORWARDING_SERVICE = /^[^@]+@(?:[a-z0-9-]+\.)*apple\.com$/;
+const ADDRESS = /[^\s<>()@“”"]{1,64}@[^\s<>()@“”"]{1,255}/g;
 /** Hosts Gmail's confirmation link may lead to: a link to anywhere else is never shown. */
 const GMAIL_CONFIRMATION_HOSTS = new Set(['mail-settings.google.com', 'mail.google.com', 'isolated.mail.google.com']);
 /** Subject prefixes a mail app puts on a message forwarded by hand, in the languages Peek speaks and a few more. */
@@ -385,7 +396,15 @@ function gmailConfirmation(email: Email, text: string, links: string[]): Inbound
   return code || link ? { code, link } : null;
 }
 
-/** Reads a raw email (MIME). Attachments are never opened. */
+/**
+ * iCloud's notice of a new mail rule, one for each rule, which the rule forwards as its subject holds the word it looks
+ * for. It is known by Apple's address, and the reader's and the one it forwards to in its subject, which hold in any
+ * language.
+ */
+function forwardingNotice(from: string, subject: string): boolean {
+  return FORWARDING_SERVICE.test(from) && (subject.match(ADDRESS) ?? []).length === 2;
+}
+
 /** How much of an email is searched for its own From header: a header block is far shorter. */
 const MOST_HEADER_BYTES = 65_536;
 
@@ -451,11 +470,11 @@ function bodyText(plain: string | null, html: string, linked: boolean): string {
 }
 
 /**
- * Reads an email. `inbox` says whether an address is a Peek address: an email written to one by hand, or forwarded to
- * it with no other sender found, is the reader's own (`byReader`), as is one the mailbox that forwards to Peek by a rule
- * wrote itself. `onAirmeeShortLink` hears of each Airmee short link
- * it holds, `read` when the scraper reads the parcel page it opens and `unread` when it reads none, as Airmee changing
- * its links' format would make them; never of the link itself, whose last characters open the delivery.
+ * Reads a raw email (MIME); its attachments are never opened. `inbox` says whether an address is a Peek address: an
+ * email written to one by hand, or forwarded to it with no other sender found, is the reader's own (`byReader`), as
+ * is one the mailbox that forwards to Peek by a rule wrote itself. `onAirmeeShortLink` hears of each Airmee short
+ * link it holds, `read` when the scraper reads the parcel page it opens and `unread` when it reads none, as Airmee
+ * changing its links' format would make them; never of the link itself, whose last characters open the delivery.
  */
 export async function readInboundMail(raw: Uint8Array, inbox: (address: string) => boolean = () => false,
   onAirmeeShortLink?: (outcome: 'read' | 'unread') => void): Promise<InboundMail> {
@@ -507,6 +526,8 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     trackingLinks: read.filter((link) => carriers.has(link)),
     redirectLinks: redirects,
     confirmation: gmailConfirmation(email, body, links),
+    forwarding: forwardingNotice(from, subject),
+    ownReply: Boolean(email.inReplyTo || email.references) && !FORWARDED_SUBJECT.test(subject) && links.some((link) => isDeliveryEmailLink(link)),
     byReader,
   };
 }

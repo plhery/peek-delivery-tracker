@@ -84,9 +84,9 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue({ ...mailbox, recent });
     const answer = await (await readInbox(signedIn('GET'), none)).json();
     expect(answer.inbox.recent.map((entry: { account?: string }) => entry.account ?? null)).toEqual(['Amazon', 'Amazon', 'Amazon', 'Amazon', null, null, null]);
-    // Every field the contract lists, but the wait an email whose shop hasn't shipped has instead, and the deleted parcels
-    // one that named only those has.
-    expect([...Object.keys(answer.inbox.recent[0]), 'waiting', 'deleted'].sort()).toEqual(Object.keys(contract.components.schemas.AddByEmailEntry.properties).sort());
+    // Every field the contract lists, but the wait an email whose shop hasn't shipped has instead, the deleted parcels
+    // one that named only those has, and the forwarding a mail service's notice says is set up.
+    expect([...Object.keys(answer.inbox.recent[0]), 'waiting', 'deleted', 'forwarding'].sort()).toEqual(Object.keys(contract.components.schemas.AddByEmailEntry.properties).sort());
     expect(answer.inbox.recent[4]).toEqual(recent[4]);
   });
 
@@ -106,6 +106,15 @@ describe('the account\'s forwarding address', () => {
     const answer = await (await readInbox(signedIn('GET'), none)).json();
     expect(answer.inbox.recent).toEqual([{ at, sender: 'Example Shop', result: 'none', added: 0, deleted: true }]);
     expect(answer.inbox.lastResult).toBe('none');
+  });
+
+  it('reads a mail service\'s notice that it now forwards as no shipping email, marked forwarding', async () => {
+    const at = '2026-11-03T11:00:00.000Z';
+    const recent = [{ at, sender: 'Example Mail', result: 'forwarding' as const, added: 0 }];
+    vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue({ ...mailbox, lastMailAt: at, lastResult: 'forwarding', lastAdded: 0, recent });
+    const answer = await (await readInbox(signedIn('GET'), none)).json();
+    expect(answer.inbox.recent).toEqual([{ at, sender: 'Example Mail', result: 'ignored', added: 0, forwarding: true }]);
+    expect(answer.inbox.lastResult).toBe('ignored');
   });
 
   it('is made once, and renewed only when asked', async () => {
@@ -1180,6 +1189,29 @@ describe('an email to a forwarding address', () => {
     expect(db.record).not.toHaveBeenCalled();
     await posted(mail('Peek fans <hello@peek-fans.example>', 'Shipped', `Your parcel ${UPS} is on its way.`));
     expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, expect.any(String));
+  });
+
+  it('logs a mail service\'s notice that it now forwards as that, unread and unkept', async () => {
+    const db = account();
+    await posted(mail('iCloud <noreply@email.apple.com>', 'A rule sends alex@example.com\'s "Shipped" emails to parcels@example.net', `Not a parcel: ${UPS}`));
+    expect(db.record).toHaveBeenCalledExactlyOnceWith(userId, 'forwarding', 0, null, 'iCloud');
+    expect(db.claimMail).not.toHaveBeenCalled();
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.keep).not.toHaveBeenCalled();
+  });
+
+  it('ignores a reader\'s reply to one of its own delivery emails, whose subject says the parcel was delivered', async () => {
+    vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example');
+    const db = account();
+    const reply = (quoted: string) => new TextEncoder().encode(['From: Alex Sample <alex@example.com>', 'To: hello@peek.example', 'Subject: Re: Your parcel was delivered',
+      'In-Reply-To: <1@mail.example>', 'Content-Type: text/plain; charset=utf-8', '', `Thank you!\n\n> ${quoted}`].join('\r\n'));
+    await posted(reply('https://peek.example/?parcel=11111111-2222-4333-8444-555555555555&from=email'));
+    expect(db.record).toHaveBeenCalledExactlyOnceWith(userId, 'ignored', 0, null, expect.any(String));
+    expect(db.claimMail).not.toHaveBeenCalled();
+    expect(db.keep).not.toHaveBeenCalled();
+    // A reply in a shop's own thread is read as before.
+    await posted(reply('Your order 1001'));
+    expect(db.record).toHaveBeenLastCalledWith(userId, 'delivered', 0, null, expect.any(String));
   });
 
   it('reads no order number as a tracking number', () => {

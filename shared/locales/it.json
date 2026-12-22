@@ -1592,6 +1592,7 @@
   "inbox.result.limited": "Non letta: limite di oggi raggiunto",
   "inbox.result.full": "Non aggiunto: le tue consegne sono al completo",
   "inbox.result.confirmation": "Codice di conferma di Gmail",
+  "inbox.result.forwarding": "L’inoltro è attivo",
   "inbox.result.ignored": "Non è un’e-mail di spedizione: non letta",
   "inbox.noNumber": "Alcuni negozi, come Amazon, non mettono il numero di tracciamento nelle e-mail.",
   "inbox.usage": "{{used}} e-mail lette su {{limit}} oggi",

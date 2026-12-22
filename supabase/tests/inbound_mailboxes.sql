@@ -215,6 +215,29 @@ begin
 end;
 $$;
 
+-- A mail service's notices that its rules now forward, one for each rule, are one line, the newest.
+do $$
+declare
+  one constant uuid := 'e9000000-0000-4000-8000-000000000001';
+  recent jsonb;
+  lines integer;
+begin
+  lines := jsonb_array_length(public.inbound_mailbox(one)->'recent');
+  perform public.record_inbound_mail(one, 'forwarding', 0, null, null, 'Example Mail');
+  perform public.record_inbound_mail(one, 'forwarding', 0, null, null, 'Example Mail');
+  recent := public.inbound_mailbox(one)->'recent';
+  if jsonb_array_length(recent) <> lines + 1 or recent->0->>'result' <> 'forwarding' or recent->0->>'sender' <> 'Example Mail'
+      or public.inbound_mailbox(one)->>'last_result' <> 'forwarding' then
+    raise exception 'A mail service''s forwarding notices were not folded into one line: %', recent;
+  end if;
+  perform public.record_inbound_mail(one, 'ignored', 0, null, null, 'Newsletter Four');
+  recent := public.inbound_mailbox(one)->'recent';
+  if recent->0->>'result' <> 'ignored' or recent->1->>'result' <> 'forwarding' then
+    raise exception 'An ignored email took a forwarding notice''s line: %', recent;
+  end if;
+end;
+$$;
+
 -- A new day gives a new allowance, and the first email of an hour forgets counts of over a week ago.
 update private.inbound_mail_days set day = day - 1;
 insert into private.inbound_mail_days (user_id, day, used)

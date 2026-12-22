@@ -271,7 +271,7 @@ function rows(value: unknown): JsonObject[] {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 }
 
-const INBOUND_MAIL_RESULTS = new Set(['added', 'known', 'named', 'delivered', 'none', 'limited', 'full', 'confirmation', 'ignored', 'waiting', 'deleted']);
+const INBOUND_MAIL_RESULTS = new Set(['added', 'known', 'named', 'delivered', 'none', 'limited', 'full', 'confirmation', 'ignored', 'waiting', 'deleted', 'forwarding']);
 
 function inboundMailbox(value: unknown): InboundMailbox | null {
   const row = Array.isArray(value) ? value[0] : value;
@@ -528,9 +528,10 @@ export interface InboundMailbox {
 /**
  * `waiting`: the email's shop link named no parcel yet, and the account waits for the shop (shop_waits). `deleted`: it
  * named only numbers whose parcel the account had deleted for good, and added none again (accountDeletedNumbers).
+ * `forwarding`: a mail service's notice that a rule now forwards the reader's emails.
  */
 export type InboundMailResult =
-  'added' | 'known' | 'named' | 'delivered' | 'none' | 'limited' | 'full' | 'confirmation' | 'ignored' | 'waiting' | 'deleted';
+  'added' | 'known' | 'named' | 'delivered' | 'none' | 'limited' | 'full' | 'confirmation' | 'ignored' | 'waiting' | 'deleted' | 'forwarding';
 
 /** One email to a forwarding address: when it came, who sent it and what it did. */
 export interface InboundMailEntry {

@@ -300,7 +300,8 @@ describe('the numbers a shipping email names', () => {
   });
 
   it('reads past the invisible padding of a preview line', async () => {
-    const padding = '&#847;&zwnj;&nbsp;&shy; \u200B'.repeat(4000);
+    const padding = '&#847;&zwnj;&nbsp;&shy; \u200B&#8199;'.repeat(4000);
+    expect((await readInboundMail(mime({}, `<p>On its way${padding}</p>`, 'text/html'))).text.trim()).toBe('On its way');
     expect(await numbers('Your parcel is on its way', `<div style="display:none">On its way${padding}</div><p>Parcel ${POSTAL}</p>`))
       .toEqual([{ number: POSTAL, carrier: expect.any(String) }]);
   });

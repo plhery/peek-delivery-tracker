@@ -29,9 +29,10 @@ const YOUR_PARCEL = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?!\s)
 /**
  * The space before a name in an email's text: a line break where the text wraps, but no blank line. A blank line ends
  * a paragraph, and what starts the next one is no name ("Questions about your parcel", then "When will my parcel
- * arrive?" under it).
+ * arrive?" under it). One way only to read a run of spaces: two runs side by side, with the break between them left
+ * out, tried every split of a long one and held the server for seconds.
  */
-const SAME_PARAGRAPH = String.raw`(?=\s)[^\S\n]*\n?[^\S\n]*`;
+const SAME_PARAGRAPH = String.raw`(?=\s)[^\S\n]*(?:\n[^\S\n]*)?`;
 /** "Ihre Sendung von X ist unterwegs": in the email's text only a parcel called yours names its shop. */
 const YOUR_PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "1234567890 von X wurde zugestellt": the shop right after the parcel's number. */

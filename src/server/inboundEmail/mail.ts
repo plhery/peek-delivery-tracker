@@ -123,8 +123,8 @@ const MAIL_SUBDOMAINS = /^(?:mail|email|e|em|info|news|newsletter|notify|notific
  * zero-width marks between spaces, which would use up the share of the body that is read.
  */
 const INVISIBLE = /[\u00AD\u034F\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
-/** The text without its invisible characters, and each run of spaces they leave as one space. */
-const withoutPadding = (text: string) => text.replace(INVISIBLE, '').replace(/[ \t\f\v\u00A0]{2,}/g, ' ');
+/** The text without its invisible characters, and each run of spaces they leave, of any width (U+2007, U+3000), as one space. */
+const withoutPadding = (text: string) => text.replace(INVISIBLE, '').replace(/[^\S\n\r\u2028\u2029]{2,}/g, ' ');
 
 /**
  * The text with HTML's entities written out, as the labels are read: a mailing tool writes a French email's accents

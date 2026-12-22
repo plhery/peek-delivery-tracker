@@ -148,6 +148,12 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'VOTRE COLIS EST EN ROUTE ET SERA LIVRÉ DEMAIN', post)).toBe('');
   });
 
+  it.each(['\u2007', '\u3000', '\r', ' \n'])('reads a long run of %j after the parcel in bounded time', (space) => {
+    const started = performance.now();
+    for (const words of ['Your parcel', 'Your parcel from', '1234567890 from']) shopNamedIn('Your parcel', `${words}${space.repeat(6_000)}x`, ['DHL']);
+    expect(performance.now() - started).toBeLessThan(1_000);
+  });
+
   it('reads a name on the next line where the text wraps, and none past a blank line or from a question', () => {
     expect(shopNamedIn('Info', 'Bonjour,\nVotre colis\nExample Shop est en chemin.')).toBe('Example Shop');
     expect(shopNamedIn('Info', 'Hello,\nYour parcel from\nExample Shop is on its way.')).toBe('Example Shop');

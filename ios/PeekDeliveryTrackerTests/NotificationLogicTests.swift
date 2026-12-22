@@ -480,6 +480,10 @@ final class NotificationLogicTests: XCTestCase {
             DeviceClock.body(german, now: twoDaysLater, timeZone: california),
             "Kitchen scale · am 6. September um 16:51 Uhr zugestellt"
         )
+        // "Uhr" goes with the 24-hour clock alone.
+        let german12Hour = DeviceClock.body(german, now: twoDaysLater, timeZone: california, use24HourTime: false)
+        XCTAssertEqual(german12Hour?.hasPrefix("Kitchen scale · am 6. September um 4:51"), true)
+        XCTAssertEqual(german12Hour?.contains("Uhr"), false)
 
         // The server's own sentence stays: a delivery after this device's clock, or a push without the fields.
         XCTAssertNil(DeviceClock.body(push, now: try instant("2026-09-06T23:00:00Z"), timeZone: california))

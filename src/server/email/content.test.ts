@@ -75,6 +75,9 @@ describe('deliveryEmailContent', () => {
     const shown = await deliveryEmailContent(input({ clock: '12', distance: 'mi' }));
     expect(sentence(shown.text)).toBe(english('email.delivered.by.today', { carrier: 'DHL', time: '2:12 PM' }));
     expect(cardInput()).toMatchObject({ when: 'Today, 2:12 PM', distanceUnit: 'mi' });
+    // German's "Uhr" goes with the 24-hour clock alone.
+    expect(sentence((await deliveryEmailContent(input({ locale: 'de', clock: '24' }))).text)).toContain(' um 14:12 Uhr ');
+    expect(sentence((await deliveryEmailContent(input({ locale: 'de', clock: '12' }))).text)).toMatch(/ um 2:12\sPM zugestellt\.$/);
     await deliveryEmailContent(input({ clock: '24', distance: 'km' }));
     expect(cardInput()).toMatchObject({ when: 'Today, 14:12', distanceUnit: 'km' });
     await deliveryEmailContent(input({ clock: null, distance: null }));

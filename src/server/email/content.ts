@@ -2,7 +2,7 @@ import 'server-only';
 
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, displayedCarrierId, type CarrierInfo } from '../../lib/carriers';
 import { documentLanguage, isLocale, type Locale } from '../../lib/locale';
-import { languageTags, translateMessage, type Translate } from '../../lib/messages';
+import { languageTags, translateMessage, withClockTime, type Translate } from '../../lib/messages';
 import { pickupPoint, pickupPointMapsUrl, type PickupPoint } from '../../lib/pickupPoint';
 import { shopLineShop } from '../../lib/shops';
 import { collectedFromPickupPoint, scansToDelivery } from '../../lib/stages';
@@ -122,9 +122,9 @@ async function emailContent(input: DeliveryEmailInput, draw = drawCard): Promise
     title: name ? t(`email.${told}.title`, { name }) : byShop ? t(`email.${told}.titleShop`, { shop: byShop }) : t(`email.${told}.titleUnnamed`),
     shop: shopLine && t('parcel.fromShop', { shop: shopLine.name }),
     // Whoever collected it, the carrier did not bring it: its sentence names nobody.
-    sentence: t(told === 'collected' || !deliverer ? `email.${told}.line.${when.kind}` : `email.${told}.by.${when.kind}`, {
-      carrier: deliverer?.name ?? '', time: 'time' in when ? when.time : '', date: 'date' in when ? when.date : '',
-    }),
+    sentence: withClockTime(t(told === 'collected' || !deliverer ? `email.${told}.line.${when.kind}` : `email.${told}.by.${when.kind}`, {
+      carrier: deliverer?.name ?? '', time: '{{time}}', date: 'date' in when ? when.date : '',
+    }), 'time' in when ? when.time : '', use24HourTime),
     place: waitsAt && placeWords(waitsAt, t),
     cardAlt: !card ? null : card.ends ? t('map.label', card.ends) : card.mapped ? t('email.delivered.cardAlt') : t(`stage.${stage}`),
     button: t('email.delivered.button'),

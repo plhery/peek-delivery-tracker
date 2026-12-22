@@ -122,6 +122,15 @@ export function deliveryWallClock(value: string, languageTag: string, use24HourT
   return Number.isNaN(date.getTime()) ? value : localizedClockTime(date, languageTag, false, 'UTC');
 }
 
+/**
+ * A sentence with its `{{time}}` written in. German's "Uhr" goes with the 24-hour clock alone: "um 14:32 Uhr", "um
+ * 2:32 PM". The push code of the apps (`DeviceClock.swift`, `AppNotifications.kt`) and the browser (`push-sw.js`)
+ * writes its times the same way.
+ */
+export function withClockTime(sentence: string, time: string, use24HourTime: boolean): string {
+  return sentence.replace(use24HourTime ? '{{time}}' : /\{\{time\}\}(?: Uhr)?/, () => time);
+}
+
 export function localizedExpectedDelivery(
   value: string,
   t: Translate,

@@ -132,6 +132,11 @@ class AppNotificationsTest {
             "Books · delivered on 6 September at 4:51 PM",
             AppNotifications.deviceClockBody(deliveredPush("2026-09-06T23:51:00.000Z"), now, pacific, use24HourTime = false),
         )
+        // German's "Uhr" goes with the 24-hour clock alone.
+        assertEquals(
+            "Books · am 6. September um 4:51 PM zugestellt",
+            AppNotifications.deviceClockBody(deliveredPush("2026-09-06T23:51:00.000Z", "de-CH"), now, pacific, use24HourTime = false),
+        )
         // A scan this clock calls the future, or a push without the fields, keeps the service's body.
         assertNull(told(deliveredPush("2026-09-07T12:50:00.000Z")))
         assertNull(told(deliveredPush("not a time")))

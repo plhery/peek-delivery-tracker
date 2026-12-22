@@ -56,16 +56,21 @@ enum DeviceClock {
             if day.locale.language.languageCode?.identifier == "en" { (formatter.amSymbol, formatter.pmSymbol) = ("AM", "PM") }
             time = formatter.string(from: scanned)
         }
-        return fill(calendar.isDate(scanned, inSameDayAs: now) ? sameDay : otherDay, time: time, date: day.string(from: scanned))
+        return fill(
+            calendar.isDate(scanned, inSameDayAs: now) ? sameDay : otherDay,
+            time: time, date: day.string(from: scanned), use24HourTime: use24HourTime
+        )
     }
 
     /// Writes the time and the day into the sentence alone: the end of the first line, after the parcel's name and
     /// its " · " (`notificationBody` in src/server/push.ts), or the whole line without a name. The name and the place
-    /// on the line under it read as they were written, even with `{{time}}` in them.
-    private static func fill(_ body: String, time: String, date: String) -> String {
+    /// on the line under it read as they were written, even with `{{time}}` in them. German's "Uhr" goes with the
+    /// 24-hour clock alone (`withClockTime` in src/lib/messages.ts).
+    private static func fill(_ body: String, time: String, date: String, use24HourTime: Bool) -> String {
         let lineEnd = body.firstIndex(of: "\n") ?? body.endIndex
         let start = body[..<lineEnd].range(of: " · ", options: .backwards)?.upperBound ?? body.startIndex
         let sentence = body[start..<lineEnd]
+            .replacingOccurrences(of: use24HourTime ? "{{time}}" : "{{time}} Uhr", with: time)
             .replacingOccurrences(of: "{{time}}", with: time)
             .replacingOccurrences(of: "{{date}}", with: date)
         return String(body[..<start]) + sentence + String(body[lineEnd...])

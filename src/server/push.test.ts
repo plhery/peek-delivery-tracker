@@ -146,6 +146,8 @@ describe('friendly parcel notifications', () => {
       .toMatchObject({ body_same_day: 'Delivered at {{time}}\nZürich', body_other_day: 'Delivered on {{date}} at {{time}}\nZürich' });
     expect(web.payload({ ...delivered, locale: 'de' })).toMatchObject({
       body_same_day: 'Coffee beans · um {{time}} Uhr zugestellt', date_locale: 'de-CH',
+      // "Uhr" goes with the 24-hour clock alone.
+      body: 'Coffee beans · um 14:32 Uhr zugestellt', body_12_hour: expect.stringMatching(/ um 2:32\sPM zugestellt$/),
     });
     for (const changes of [{ stage: 'out_for_delivery' }, { event_has_time: false }, { occurred_at: '2026-09-08T12:32:00Z' }]) {
       const payload = web.payload({ ...delivered, ...changes });
@@ -457,7 +459,7 @@ describe('service worker fallback copy', () => {
         // AM and PM in capitals, as the service writes them.
         'Coffee beans · delivered at 5:32 AM',
         'Coffee beans · delivered on 6 September at 4:51 PM',
-        'Coffee beans · am 6. September um 4:51 PM Uhr zugestellt',
+        'Coffee beans · am 6. September um 4:51 PM zugestellt',
         'Coffee beans · delivered at 2:32 PM',
         eta.body_12_hour,
       ]);

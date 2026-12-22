@@ -12,7 +12,7 @@ import { locatePlace } from 'universal-parcel-scraper/places';
 import { CARRIER_CAPABILITIES, type ApiParcelAlertPreset } from '../generated/apiContract';
 import { dayAndTime } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
-import { deliveryWallClock, languageTags } from '../lib/messages';
+import { deliveryWallClock, languageTags, withClockTime } from '../lib/messages';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
@@ -761,8 +761,7 @@ function deliveredMessage(row: JsonObject, locale: Locale, now: number, use24Hou
 
   const sameDay = delivered.toISODate() === current.toISODate();
   const template = sameDay ? sentences.time : sentences.date;
-  return template
-    .replace('{{time}}', deliveryWallClock(delivered.toFormat('HH:mm'), languageTags[locale], use24HourTime))
+  return withClockTime(template, deliveryWallClock(delivered.toFormat('HH:mm'), languageTags[locale], use24HourTime), use24HourTime)
     .replace('{{date}}', notificationDay(delivered, locale));
 }
 

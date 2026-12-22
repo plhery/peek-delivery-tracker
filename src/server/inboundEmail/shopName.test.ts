@@ -208,6 +208,26 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('On its way', notice('www.'), ['FedEx'])).toBe('');
   });
 
+  it('reads the sender at the top of its address when no sentence names it', () => {
+    const notice = (sender: string, from = 'De', to = 'À') => `FedEx\n\nVous recevez un envoi.\n\nNuméro de suivi\n\n*401234567890*\n\n${from}\n\n\t\n`
+      + `${sender}\n\n${to}\n\n\t\nALEX SAMPLE\n1 RUE DU TEST\nPARIS, FR\n75001\n\nNombre de pièces\n1`;
+    const read = (text: string) => shopNamedIn('Vous recevez un envoi 401234567890', text, ['FedEx']);
+    expect(read(notice('EXAMPLE SHOP SAS\n12 AVENUE DU TEST\nLYON, FR\n69001'))).toBe('Example Shop');
+    // A number is the name's when the street under it has its own.
+    expect(read(notice('EXAMPLE 24 TRADING\n12 AVENUE DU TEST\nZONE 3\nLYON, FR\n69001'))).toBe('Example 24 Trading');
+    expect(read(notice('*Example Shop*\nTeststraße 1\nBerlin, DE\n10115', 'Von', 'An'))).toBe('Example Shop');
+    // An address without a name starts with its street.
+    expect(read(notice('12 AVENUE DU TEST\nLYON, FR\n69001'))).toBe('');
+    expect(read(notice('AVENUE DU TEST 12\nZONE NORD\nLYON, FR\n69001'))).toBe('');
+    expect(read(notice('AVENUE DU TEST\nLYON, FR\n69001'))).toBe('');
+    expect(read(notice('FEDEX EXPRESS\n12 AVENUE DU TEST\nLYON, FR\n69001'))).toBe('');
+    // A forwarded email's own heading is no address.
+    expect(read('From\nAlex Sample <alex@example.com>\nSent\nMonday\nSubject\nFwd\nTo\nPeek')).toBe('');
+    expect(read('De\nExample Shop\n12 AVENUE DU TEST\nLYON, FR\n69001')).toBe('');
+    // A sentence that names the shop comes first.
+    expect(read(`Votre colis de Autre Boutique est en route.\n${notice('EXAMPLE SHOP\n12 AVENUE DU TEST\nLYON, FR\n69001')}`)).toBe('Autre Boutique');
+  });
+
   it('never takes the carrier\'s own name for a shop', () => {
     expect(shopNamedIn('Your Example Express shipment is on its way', '', ['Example Express'])).toBe('');
     expect(shopNamedIn('Ihre neue Example Express Sendung', '', ['Example Express'])).toBe('');

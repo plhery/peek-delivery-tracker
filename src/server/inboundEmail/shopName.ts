@@ -65,6 +65,12 @@ const SENDER_AND_NUMBER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LA
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
  */
 const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/** The lines that head the sender's and the recipient's address, each on its own, as FedEx's notices write them. */
+const SENDER_LINE = /^(?:from|de|von|da|van|från|fra|od)$/iu;
+const RECIPIENT_LINE = /^(?:to|à|a|an|aan|naar|para|till|til|do)$/iu;
+/** The lines of a sender's address with its name: at least the name, the street, the town and the country. */
+const LEAST_ADDRESS_LINES = 4;
+const MOST_ADDRESS_LINES = 8;
 /** A warehouse's code, capitals then digits as fulfilment centres are numbered: "TX1", "ONT8". */
 const WAREHOUSE_CODE = /^\p{Lu}{1,4}\d{1,3}$/u;
 /** A fulfilment programme's code before it: "FBX". */
@@ -273,6 +279,25 @@ function named(pattern: RegExp, text: string, whole = false, trim = (name: strin
 }
 
 /**
+ * The sender's name at the top of its address, between a line that says only "From" and one that says only "To" ("De",
+ * "À"). An address without a name starts with its street, which is no name: it is a line shorter, or holds a number the
+ * line under it doesn't.
+ */
+function namedInAddress(text: string): string {
+  const lines = text.split('\n').map((line) => line.replace(EMPHASIS, '$1').trim()).filter(Boolean);
+  for (const [index, line] of lines.entries()) {
+    if (!SENDER_LINE.test(line)) continue;
+    const after = lines.slice(index + 1, index + 2 + MOST_ADDRESS_LINES);
+    const address = after.slice(0, Math.max(after.findIndex((next) => RECIPIENT_LINE.test(next)), 0));
+    if (address.length < LEAST_ADDRESS_LINES || address.some((part) => part.length > MOST_NAME_LENGTH || /[@:]/.test(part))) continue;
+    if (/\d/.test(address[0]!) && !/\d/.test(address[1]!)) continue;
+    const name = nameAtStart(address[0]!);
+    if (name) return tidy(name);
+  }
+  return '';
+}
+
+/**
  * A post's notice names a marketplace's fulfilment centre as the shipper: its name, then the warehouse's code and the
  * programme's before it ("Example Market FBX TX1"). The shop is the name without them; a name of nothing but the codes
  * stays as it was.
@@ -441,6 +466,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(SENDER_AND_NUMBER_LABEL, body),
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),
     () => sellersHandle(title),
+    () => namedInAddress(body),
   ];
   for (const candidate of candidates) {
     const name = candidate();

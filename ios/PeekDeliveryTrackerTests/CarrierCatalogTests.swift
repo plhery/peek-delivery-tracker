@@ -79,6 +79,16 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertTrue(try link("649999999999999999999980").hasPrefix("https://inpost.pl/sledzenie-przesylek"))
     }
 
+    func testTrackYourParcelNumbersOpenItsForm() throws {
+        func link(_ number: String) throws -> String {
+            let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .maerskEcommerce,
+                createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            return try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .en).first).url.absoluteString
+        }
+        XCTAssertEqual(try link("TYPTESA00000001"), "https://www.trackyourparcel.eu/")
+        XCTAssertTrue(try link("1MTESTAAA0000000001").contains("maersk.com"))
+    }
+
     func testCourierGuyProductTrackingLinks() throws {
         for (number, native) in [("LD000001", "LD-000001"), ("DD000001", "DD-000001")] {
             let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .theCourierGuy,

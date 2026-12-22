@@ -3846,6 +3846,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
            normalized.range(of: "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$", options: .regularExpression) != nil {
             return "https://inpost.co.uk/tracking/result?parcel_code=\(urlEncode(normalized))"
         }
+        // Maersk's page knows none of TrackYourParcel's numbers, whose own page opens on its form.
+        if carrier == .maerskEcommerce, normalized.range(of: "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$", options: .regularExpression) != nil {
+            return "https://www.trackyourparcel.eu/"
+        }
         let code = postcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
         let page = code.flatMap { code in postcodeTemplate?.replacingOccurrences(of: "{postcode}", with: postcodeEncode(code)) } ?? template
         return page.replacingOccurrences(

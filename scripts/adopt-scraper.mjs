@@ -394,6 +394,9 @@ export const INPUT_FIXTURES = [
   { carrier: '7hours-express', number: 'XY7KP2QR9T', typed: 'Xy7Kp2Qr9T' },
   { carrier: 'trusk', number: 'AB3DE5GH7J', link: 'https://track.trusk.com/fr/aB3dE5gH7j/' },
   { carrier: 'trusk', number: 'AB3DE5GH7J', typed: 'aB3dE5gH7j' },
+  { carrier: 'maersk-ecommerce', number: 'TEST0001AB', link: 'https://www.trackyourparcel.eu/index.php?KC=Test-0001ab&AN=TESTSHOP01&utm_source=email' },
+  { carrier: 'maersk-ecommerce', number: 'TEST0001AB', link: 'https://trackyourparcel.eu/?an=TESTSHOP01&kc=Test-0001ab&hash=0123456789abcdef0123456789abcdef01234567' },
+  { carrier: 'maersk-ecommerce', number: 'TYPTESA00000001', link: 'https://www.trackyourparcel.eu/?country=GBR&postcode=zz99+9zz&orderref=TYPTESA00000001' },
   { carrier: 'mondial-relay', number: '12345678', postcode: 'f-75001' },
   { carrier: 'mondial-relay', number: '12345678', postcode: '1000' },
   { carrier: 'dpd', number: '05212345678901', postcode: 'sw1a 1aa' },
@@ -406,7 +409,9 @@ export const INPUT_FIXTURES = [
   { carrier: 'heppner', number: '123456789', postcode: '75001' },
   { carrier: 'paack', number: 'PK1234567890', postcode: 'e14 5ab' },
   { carrier: 'paack', number: 'PK1234567890', postcode: '28001' },
+  { carrier: 'maersk-ecommerce', number: 'TYPTESA00000001', postcode: 'zz99 9zz' },
   { carrier: 'idexpress', number: 'IDE123456789012', phone: '1234' },
+  { carrier: 'j-and-t-eg', number: 'JEG000000000000', phone: '1234' },
 ];
 
 /**

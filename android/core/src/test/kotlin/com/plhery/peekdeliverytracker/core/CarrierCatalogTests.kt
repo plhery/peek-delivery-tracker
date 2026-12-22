@@ -161,6 +161,16 @@ class CarrierCatalogTests {
     }
 
     @Test
+    fun trackYourParcelNumbersOpenItsForm() {
+        fun link(number: String): String {
+            val parcel = parcel(number, "Example", CarrierId.MaerskEcommerce, "2026-09-10T12:00:00Z")
+            return catalog.trackingLinks(parcel, AppLanguage.En).first().url
+        }
+        assertEquals("https://www.trackyourparcel.eu/", link("TYPTESA00000001"))
+        assertTrue(link("1MTESTAAA0000000001").contains("maersk.com"))
+    }
+
+    @Test
     fun courierGuyProductTrackingLinks() {
         for ((number, native) in listOf("LD000001" to "LD-000001", "DD000001" to "DD-000001")) {
             val parcel = parcel(number, "Example", CarrierId.TheCourierGuy, "2026-09-10T12:00:00Z")

@@ -2695,6 +2695,10 @@ class CarrierCatalog private constructor(
             ) {
                 return "https://inpost.co.uk/tracking/result?parcel_code=${urlEncode(normalized)}"
             }
+            // Maersk's page knows none of TrackYourParcel's numbers, whose own page opens on its form.
+            if (carrier == CarrierId.MaerskEcommerce && foundationMatches(normalized, "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$")) {
+                return "https://www.trackyourparcel.eu/"
+            }
             val code = postcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
             val page = code?.let { postcodeTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) } ?: template
             return page.replace("{trackingNumber}", urlEncode(linkNumber))

@@ -1,5 +1,6 @@
 import type { ImportCharges } from '../types';
 import type { Translate } from './messages';
+import { formatNumber } from './units';
 
 /** The line a parcel's import charges read as, and whether they can still be paid online. */
 export interface ImportChargesLine {
@@ -26,7 +27,7 @@ export function importChargesLine(
   const lower = amount === undefined || charges.carrier_fee_online === undefined ? undefined : customs + charges.carrier_fee_online;
   // Once delivered, unpaid charges were settled at the door or not at all: the online price no longer applies.
   const online = lower !== undefined && lower < amount! && (paid || !delivered) ? lower : undefined;
-  const money = (value: number) => new Intl.NumberFormat(languageTag, { style: 'currency', currency: charges.currency }).format(value);
+  const money = (value: number) => formatNumber(value, languageTag, { style: 'currency', currency: charges.currency });
   if (paid) {
     const text = amount === undefined ? t('detail.importChargesPaid')
       : online === undefined ? t('detail.importChargesPaidAmount', { amount: money(amount) })

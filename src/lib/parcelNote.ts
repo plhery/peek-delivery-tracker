@@ -1,5 +1,6 @@
 import { localizedCalendarDate } from './format';
 import type { MessageKey, Translate } from './messages';
+import { formatNumber } from './units';
 import type { EmailNote, Parcel, ParcelFileType } from '../types';
 
 /** A note holds up to 1,000 characters, counted as code points, as the server counts them. */
@@ -92,7 +93,7 @@ export function uploadProblem(status: number, code?: string): NoteFileProblem {
 /** A size in megabytes as people read it: one decimal under 20, whole above. */
 export function megabytes(bytes: number, languageTag: string, t: Translate): string {
   const value = Math.max(0.1, bytes / 1_048_576);
-  const size = new Intl.NumberFormat(languageTag, { maximumFractionDigits: value < 20 ? 1 : 0 }).format(value);
+  const size = formatNumber(value, languageTag, { maximumFractionDigits: value < 20 ? 1 : 0 });
   return t('note.files.megabytes', { size });
 }
 

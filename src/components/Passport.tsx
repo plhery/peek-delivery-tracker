@@ -6,6 +6,7 @@ import { carrierInfo } from '../lib/carriers';
 import { countrySeenKey, formatJourneyDuration, stampSeenKey, type StampProgress } from '../lib/passport';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import { placeBubble } from '../lib/bubble';
+import { formatNumber } from '../lib/units';
 import { PassportSeal } from './passport/PassportSeal';
 import { STAMP_COPY, stampDay, stampFullDay, stampProgress } from './passport/copy';
 import type { PassportNews } from './passport/news';
@@ -182,9 +183,9 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
   // A count that changed since the Numbers page was last shown counts to its new value; a time or a row cross-fades.
   const count = (key: string, value: number) => {
     const from = moved[key];
-    const text = value.toLocaleString(languageTag);
+    const text = formatNumber(value, languageTag);
     return typeof from === 'number' && from !== value
-      ? <CountUp key={`${from}>${value}`} from={from} to={value} delay={NUMBERS_DELAY} format={(shown) => shown.toLocaleString(languageTag)} />
+      ? <CountUp key={`${from}>${value}`} from={from} to={value} delay={NUMBERS_DELAY} format={(shown) => formatNumber(shown, languageTag)} />
       : text;
   };
   const fade = (key: string, text: string, render: (from: string) => string) => {
@@ -217,8 +218,8 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
     <div className="passport-cover">
       {button('delivered', 'passport-cover__main', `${stats.deliveredCount} ${t('passport.delivered', { count: stats.deliveredCount })}`, <>
         <span><strong className="passport-cover__count">{typeof cover.cover === 'number' && cover.cover !== stats.deliveredCount
-          ? <Changed key={`${cover.cover}>${stats.deliveredCount}`} kind="roll" delay={COVER_DELAY} from={cover.cover.toLocaleString(languageTag)}>{stats.deliveredCount.toLocaleString(languageTag)}</Changed>
-          : stats.deliveredCount.toLocaleString(languageTag)}</strong><span>{t('passport.delivered', { count: stats.deliveredCount })}</span></span><PassportSeal stamp={COVER_SEAL} size="cover" />
+          ? <Changed key={`${cover.cover}>${stats.deliveredCount}`} kind="roll" delay={COVER_DELAY} from={formatNumber(cover.cover, languageTag)}>{formatNumber(stats.deliveredCount, languageTag)}</Changed>
+          : formatNumber(stats.deliveredCount, languageTag)}</strong><span>{t('passport.delivered', { count: stats.deliveredCount })}</span></span><PassportSeal stamp={COVER_SEAL} size="cover" />
       </>)}
       {detail('delivered', t('passport.delivered', { count: stats.deliveredCount }), t('passport.deliveredExplanation'))}
     </div>

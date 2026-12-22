@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useI18n } from '../../i18n';
 import type { LandingPart } from '../../lib/analytics';
 import { appStoreLink, type AppStoreCampaign } from '../../lib/appStore';
+import { formatNumber } from '../../lib/units';
 import { useAppStore, useSite } from '../../SiteContext';
 import { PlatformLogo } from './glyphs';
 import { REVIEWED_APP, reviewsFor, type Review } from './appReviews';
@@ -24,14 +25,14 @@ export function Stars({ value = 5, label }: { value?: number; label?: string }) 
 
 /**
  * The iPhone app's rating on the App Store as the reader writes numbers, "4.8" or "4,8": null where the site states
- * none. The engine writes the number, and a browser may write it differently from the server (Safari gives Swiss
- * French a point, the server a comma): the element that holds it takes `suppressHydrationWarning`.
+ * none. The engine writes the number, and a browser may write it differently from the server: the element that holds it
+ * takes `suppressHydrationWarning`.
  */
 export function useRating(): { value: number; text: string } | null {
   const { appStoreRating } = useSite();
   const { languageTag } = useI18n();
   if (appStoreRating === undefined) return null;
-  return { value: appStoreRating, text: appStoreRating.toLocaleString(languageTag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) };
+  return { value: appStoreRating, text: formatNumber(appStoreRating, languageTag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) };
 }
 
 /**

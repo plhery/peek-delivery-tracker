@@ -10,6 +10,7 @@ import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink, useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
 import { STORE_APPS, type StoreApp } from '../../lib/storeApps';
+import { formatNumber } from '../../lib/units';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { seen, useSeen, useShown } from './counts';
@@ -129,7 +130,7 @@ export function More({ onSignIn, landed }: {
       </ul>
       <div className="landing-passport" aria-hidden="true">
         <div className="passport-cover landing-passport__cover">
-          <span><strong className="passport-cover__count">{DELIVERED.toLocaleString(languageTag)}</strong><span>{t('passport.delivered', { count: DELIVERED })}</span></span>
+          <span><strong className="passport-cover__count">{formatNumber(DELIVERED, languageTag)}</strong><span>{t('passport.delivered', { count: DELIVERED })}</span></span>
           <PassportSeal stamp={{ tone: 'green', glyph: 'parcel' }} size="cover" />
         </div>
         <div className="landing-passport__stamps">

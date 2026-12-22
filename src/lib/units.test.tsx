@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatKm } from '../components/map/route';
 import { I18nProvider, useI18n } from '../i18n';
 import { localizedClockTime } from './format';
+import type { Locale } from './locale';
+import { languageTags } from './messages';
 import {
   browserDistanceUnit, browserWeightUnit, clockPreference, distancePreference, formatDimensions, formatWeight, localeDistanceUnit, localeUses24HourTime,
   localeWeightUnit, weightFromDistance, weightPreference,
@@ -177,6 +179,16 @@ describe('the units of weight', () => {
       .toEqual(['2.6 lb', '0.8 lb', '0.044 lb', '1 lb', '19 lb', '55.1 lb']);
     expect(formatWeight(1.2, 'lb', 'es-US')).toBe('2.6 lb');
     expect(formatWeight(1.2, 'lb', 'de-DE')).toBe('2,6 lb');
+  });
+
+  it('writes numbers as each language does, though its dates take the Swiss form', () => {
+    const written = (locale: Locale) => [formatWeight(1.234, 'kg', languageTags[locale]), formatKm(12_345, languageTags[locale])].map((text) => text.replace(/\s/g, ' '));
+    expect(written('de')).toEqual(['1,234 kg', '12.300 km']);
+    expect(written('it')).toEqual(['1,234 kg', '12.300 km']);
+    expect(written('fr')).toEqual(['1,234 kg', '12 300 km']);
+    expect(written('en')).toEqual(['1.234 kg', '12,300 km']);
+    expect(written('pt-br')).toEqual(['1,234 kg', '12.300 km']);
+    expect(formatDimensions('40 × 30 × 20 cm', 'lb', languageTags.de)).toBe('15,7 × 11,8 × 7,9 in');
   });
 
   it('measures a carrier’s sides in centimetres in inches where weights are in pounds, and leaves any other text as written', () => {

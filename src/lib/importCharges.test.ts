@@ -31,7 +31,7 @@ describe('the import charges line', () => {
   });
 
   it('writes the amounts as the reader\'s language does', () => {
-    expect(importChargesLine(listed, false, italian, 'it-CH')?.text).toBe('€\u00a034.41 (€\u00a031.50 pagando online)');
-    expect(importChargesLine({ ...listed, paid: true }, false, italian, 'it-CH')?.text).toBe('Pagati (€\u00a034.41 alla consegna, €\u00a031.50 online)');
+    expect(importChargesLine(listed, false, italian, 'it-CH')?.text).toBe('34,41\u00a0€ (31,50\u00a0€ pagando online)');
+    expect(importChargesLine({ ...listed, paid: true }, false, italian, 'it-CH')?.text).toBe('Pagati (34,41\u00a0€ alla consegna, 31,50\u00a0€ online)');
   });
 });

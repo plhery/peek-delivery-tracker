@@ -96,14 +96,23 @@ const KILOGRAMS_PER_POUND = 0.45359237;
 const UNIT_SYMBOLS = { kilometer: 'km', mile: 'mi', kilogram: 'kg', pound: 'lb' } as const;
 
 /**
+ * A number in the digits of the reader's language, as the iPhone and Android apps write it: "9,300" in English, "1,4" in
+ * German. Dates take a language's Swiss form (`languageTags`), but numbers don't: its "1.234 kg" is more than a tonne to a
+ * reader in Germany or Italy.
+ */
+export function formatNumber(value: number, languageTag: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(languageTag.replace(/-CH$/, ''), options).format(value);
+}
+
+/**
  * `value` in `unit`, in the language's digits: "450 km". A browser that formats no units (Pale Moon throws a
  * RangeError) gets the number and the unit's symbol.
  */
 export function formatUnit(value: number, unit: keyof typeof UNIT_SYMBOLS, languageTag: string, maximumFractionDigits: number): string {
   try {
-    return new Intl.NumberFormat(languageTag, { style: 'unit', unit, maximumFractionDigits }).format(value);
+    return formatNumber(value, languageTag, { style: 'unit', unit, maximumFractionDigits });
   } catch {
-    return `${new Intl.NumberFormat(languageTag, { maximumFractionDigits }).format(value)} ${UNIT_SYMBOLS[unit]}`;
+    return `${formatNumber(value, languageTag, { maximumFractionDigits })} ${UNIT_SYMBOLS[unit]}`;
   }
 }
 
@@ -130,6 +139,5 @@ export function formatDimensions(text: string, unit: WeightUnit, languageTag: st
   const written = text.trim();
   const sides = unit === 'lb' ? SIDES_IN_CENTIMETRES.exec(written) : null;
   if (!sides) return written;
-  const inches = new Intl.NumberFormat(languageTag, { maximumFractionDigits: 1 });
-  return `${sides.slice(1).filter(Boolean).map((side) => inches.format(Number(side) / CENTIMETRES_PER_INCH)).join(' × ')} in`;
+  return `${sides.slice(1).filter(Boolean).map((side) => formatNumber(Number(side) / CENTIMETRES_PER_INCH, languageTag, { maximumFractionDigits: 1 })).join(' × ')} in`;
 }

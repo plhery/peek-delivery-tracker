@@ -11,11 +11,11 @@ const NOTE = {
   fr: { note: 'Tu lis une copie enregistrée de cette page. Peek est en maintenance pour quelques minutes : le suivi est en pause.', back: 'De retour vers {{time}}.' },
   it: { note: 'Stai leggendo una copia salvata di questa pagina. Peek è in manutenzione per qualche minuto, il tracciamento è in pausa.', back: 'Di nuovo attivo verso le {{time}}.' },
   es: { note: 'Estás leyendo una copia guardada de esta página. Peek está en mantenimiento unos minutos y el seguimiento está en pausa.', back: 'Vuelve hacia las {{time}}.' },
-  pt: { note: 'Estás a ler uma cópia guardada desta página. O Peek está em manutenção durante alguns minutos e o seguimento está em pausa.', back: 'Volta por volta das {{time}}.' },
-  'pt-br': { note: 'Você está lendo uma cópia salva desta página. O Peek está em manutenção por alguns minutos e o rastreamento está pausado.', back: 'Volta por volta das {{time}}.' },
+  pt: { note: 'Estás a ler uma cópia guardada desta página. O Peek está em manutenção durante alguns minutos e o seguimento está em pausa.', back: 'Deve voltar por volta das {{time}}.' },
+  'pt-br': { note: 'Você está lendo uma cópia salva desta página. O Peek está em manutenção por alguns minutos e o rastreamento está pausado.', back: 'Volta prevista: {{time}}.' },
   pl: { note: 'Czytasz zapisaną kopię tej strony. Peek ma kilkuminutową przerwę techniczną, śledzenie jest wstrzymane.', back: 'Wracamy około {{time}}.' },
-  ru: { note: 'Это сохранённая копия страницы. Peek на техобслуживании несколько минут, отслеживание приостановлено.', back: 'Вернёмся примерно в {{time}}.' },
-  zh: { note: '你正在阅读此页面的保存副本。Peek 正在进行几分钟的维护，包裹跟踪暂停。', back: '预计 {{time}} 左右恢复。' },
+  ru: { note: 'Это сохранённая копия страницы. В Peek идут технические работы на несколько минут, отслеживание приостановлено.', back: 'Вернёмся примерно в {{time}}.' },
+  zh: { note: '你看到的是这个页面的已存副本。Peek 正在维护，几分钟后恢复，期间暂停包裹跟踪。', back: '预计 {{time}} 左右恢复。' },
   uk: { note: 'Це збережена копія сторінки. Peek на технічному обслуговуванні кілька хвилин, відстеження призупинено.', back: 'Повернемося приблизно о {{time}}.' },
 };
 
@@ -28,8 +28,8 @@ const API = {
   pt: 'O Peek está em manutenção durante alguns minutos. Tenta novamente daqui a pouco.',
   'pt-br': 'O Peek está em manutenção por alguns minutos. Tente de novo daqui a pouco.',
   pl: 'Peek ma kilkuminutową przerwę techniczną. Spróbuj ponownie za chwilę.',
-  ru: 'Peek на техобслуживании несколько минут. Попробуйте чуть позже.',
-  zh: 'Peek 正在进行几分钟的维护，请稍后再试。',
+  ru: 'В Peek идут технические работы на несколько минут. Попробуйте чуть позже.',
+  zh: 'Peek 正在维护，几分钟后恢复，请稍后再试。',
   uk: 'Peek на технічному обслуговуванні кілька хвилин. Спробуйте трохи згодом.',
 };
 

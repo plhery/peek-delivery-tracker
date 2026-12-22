@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CarrierTruck } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
@@ -8,6 +8,7 @@ import { useI18n } from '../../i18n';
 import { useSite } from '../../SiteContext';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, type CarrierInfo } from '../../lib/carriers';
+import { closeSentCodeSheet } from '../../lib/codeFirst';
 import { useSheetDialog } from '../../lib/modal';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents } from '../../types';
@@ -70,11 +71,15 @@ export function KeepSheet({ linkId, carrier, title, summary, email = false, meth
   const { t } = useI18n();
   const what = t(email ? 'link.keep.sheetEmail' : 'link.keep.sheet');
   const close = useRef<HTMLButtonElement>(null);
+  const first = useRef<HTMLElement>(null);
   const [dialog, dismiss] = useSheetDialog<HTMLDivElement>(true, () => {
     // Closing the sheet takes the wish back: a later sign-in keeps nothing by surprise.
     clearPendingKeep(linkId);
+    closeSentCodeSheet();
     onClose();
-  }, close);
+  }, first);
+  // Open again for a code sent before the page loaded, the sheet starts in the code's field.
+  useLayoutEffect(() => { first.current = dialog.current?.querySelector<HTMLElement>('#sign-in-code') ?? close.current; }, [dialog]);
   const noted = <Arguments extends unknown[]>(signIn: ((...values: Arguments) => Promise<void>) | undefined) => signIn && ((...values: Arguments) => {
     rememberPendingKeep(linkId, { email });
     return signIn(...values);
@@ -92,7 +97,7 @@ export function KeepSheet({ linkId, carrier, title, summary, email = false, meth
         <span><strong>{title}</strong><small>{summary}</small></span>
       </div>
       <p className="peekp-keepsheet__what">{what}</p>
-      <SignInScreen {...methods} card title={t('link.keep.action')} subtitle={what}
+      <SignInScreen {...methods} card title={t('link.keep.action')} subtitle={what} codeSheet={email ? 'email' : 'keep'}
         signInWithGoogle={noted(methods.signInWithGoogle)} signInWithApple={noted(methods.signInWithApple)} signInWithOidc={noted(methods.signInWithOidc)} verifyCode={noted(methods.verifyCode)!} />
     </div>
   </div>, document.body);

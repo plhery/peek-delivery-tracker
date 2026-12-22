@@ -66,6 +66,10 @@ are virtual names, never real URLs.
   (`server-down`), no network (`network`), an answer the app could not read (`unreadable`), a
   sign-in the app let go of because the account on the device changed meanwhile (`dropped`), the
   keychain not keeping it (`keychain`), else `other`.
+  On the web, `sign-in-code-first-shown` counts the sign-in that offers the emailed code before Google and Apple
+  ([AUTHENTICATION.md](AUTHENTICATION.md)), and `sign-in-code-back` the field for a code already sent, on a page that
+  loaded again; the usage dashboard's "Sign-ins from iPhones" panel shows them per week beside how many tapped each
+  way in and signed in, from ChatGPT and from elsewhere.
   The offer of an account under the parcels someone follows without one, in both apps, counts
   `account-offer-shown` each visit it is drawn and `account-offer-open` as it is tapped; the usage
   dashboard's "Account offer under a guest's parcels" panel shows them per week and platform, with

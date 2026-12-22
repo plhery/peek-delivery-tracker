@@ -10,6 +10,7 @@ import { takeCarrierHandoff } from '../lib/carrierHandoff';
 import { saveDevicePostcode } from '../lib/devicePostcode';
 import { POSTCODES_STORAGE_KEY } from '../lib/postcodeMemory';
 import { carrierInfo } from '../lib/carriers';
+import { CHATGPT_VISIT_STORAGE_KEY, forgetSentCode, noteSentCode } from '../lib/codeFirst';
 import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
 import { ParcelLinkError, type ParcelLinkView } from './links';
@@ -1511,6 +1512,46 @@ describe('ParcelPage keeping', () => {
     await user.click(screen.getByRole('button', { name: 'View my parcels' }));
     expect(signInWith.verifyCode).toHaveBeenCalledWith('owner@example.test', '123456');
     expect(pendingKeep()).toBe(LINK_ID);
+  });
+
+  it('opens the sheet again with the field for the code, on a page an iPhone reader from ChatGPT comes back to', async () => {
+    const iPhone = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) Mobile/15E148 Safari/604.1');
+    sessionStorage.setItem(CHATGPT_VISIT_STORAGE_KEY, '1');
+    onTestFinished(() => {
+      iPhone.mockRestore();
+      sessionStorage.removeItem(CHATGPT_VISIT_STORAGE_KEY);
+      forgetSentCode();
+    });
+    mocks.read.mockResolvedValue(testView());
+    const user = userEvent.setup();
+    const signInWith = methods();
+    const session = { account: 'visitor', signIn: vi.fn(), signInWith } as const;
+    const { unmount } = open(session);
+    await user.click(await screen.findByRole('button', { name: /Create an account/ }));
+    await user.type(screen.getByLabelText('Email address'), 'reader@example.test');
+    await user.click(screen.getByRole('button', { name: 'Email me a code' }));
+    expect(await screen.findByLabelText('Sign-in code')).toBeVisible();
+    unmount();
+
+    const back = open(session);
+    const sheet = await screen.findByRole('dialog', { name: 'Sign in to keep it' });
+    expect(within(sheet).getByLabelText('Sign-in code')).toHaveFocus();
+    await user.type(within(sheet).getByLabelText('Sign-in code'), '123456');
+    await user.click(within(sheet).getByRole('button', { name: 'View my parcels' }));
+    expect(signInWith.verifyCode).toHaveBeenCalledWith('reader@example.test', '123456');
+    expect(pendingKeep()).toBe(LINK_ID);
+    back.unmount();
+    clearPendingKeep();
+
+    // A sheet the reader closed stays closed, and still has the code's field when they open it.
+    noteSentCode('reader@example.test', 'keep');
+    const closed = open(session);
+    await user.click(within(await screen.findByRole('dialog', { name: 'Sign in to keep it' })).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    closed.unmount();
+    open(session);
+    await user.click(await screen.findByRole('button', { name: /Create an account/ }));
+    expect(screen.getByLabelText('Sign-in code')).toBeVisible();
   });
 
   it('signs in for the email from the alerts: the sheet promises it, and the note carries the wish', async () => {

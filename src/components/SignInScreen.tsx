@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useI18n } from '../i18n';
 import Image from 'next/image';
 import { useSite } from '../SiteContext';
+import { trackAction } from '../lib/analytics';
+import { codeComesFirst, forgetSentCode, noteSentCode, sentCodeAddress, type CodeSheet } from '../lib/codeFirst';
 
 export function SignInScreen({
   configured,
@@ -23,6 +25,7 @@ export function SignInScreen({
   showConfigurationHelp = true,
   initialEmail = '',
   codeAction,
+  codeSheet,
 }: {
   card?: boolean;
   showConfigurationHelp?: boolean;
@@ -32,6 +35,8 @@ export function SignInScreen({
   initialEmail?: string;
   /** What the button that sends the code says, where it leads elsewhere than to the parcels. */
   codeAction?: string;
+  /** The sheet of a parcel's page this stands in, which opens again on a page loaded while the reader read the code. */
+  codeSheet?: CodeSheet;
   configured: boolean;
   googleEnabled?: boolean;
   appleEnabled?: boolean;
@@ -51,16 +56,24 @@ export function SignInScreen({
 }) {
   const { t } = useI18n();
   const { privacy } = useSite();
-  const [email, setEmail] = useState(initialEmail);
+  const socialEnabled = !!((googleEnabled && signInWithGoogle) || (appleEnabled && signInWithApple) || (oidcName && signInWithOidc));
+  // A sign-in asked for again, of an account whose address is known, keeps the usual order.
+  const [codeFirst] = useState(() => configured && emailOtpEnabled && socialEnabled && !initialEmail && codeComesFirst());
+  // The reader is back from the email with its code, on a page that loaded again meanwhile.
+  const [sentTo] = useState(() => codeFirst ? sentCodeAddress() : null);
+  const [email, setEmail] = useState(sentTo ?? initialEmail);
   const [code, setCode] = useState('');
-  const [codeSent, setCodeSent] = useState(false);
+  const [codeSent, setCodeSent] = useState(sentTo !== null);
   const [passwordAsked, setPasswordAsked] = useState(false);
   const [password, setPassword] = useState('');
-  const socialEnabled = !!((googleEnabled && signInWithGoogle) || (appleEnabled && signInWithApple) || (oidcName && signInWithOidc));
-  const [emailExpanded, setEmailExpanded] = useState(!socialEnabled);
+  const [emailExpanded, setEmailExpanded] = useState(!socialEnabled || codeFirst);
   const [working, setWorking] = useState<'google' | 'apple' | 'oidc' | 'email' | 'code' | 'password' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const emailVisible = emailOtpEnabled && (!socialEnabled || emailExpanded);
+
+  useEffect(() => {
+    if (codeFirst) trackAction(sentTo === null ? 'sign-in-code-first-shown' : 'sign-in-code-back');
+  }, [codeFirst, sentTo]);
 
   // Back from the provider's page without signing in: the browser may show this page as it was left, waiting for it.
   useEffect(() => {
@@ -98,6 +111,7 @@ export function SignInScreen({
         return;
       }
       await sendCode(address);
+      if (codeFirst) noteSentCode(address, codeSheet);
       setCodeSent(true);
     } catch (reason) {
       setError(userErrorMessage(reason, t, 'auth.sendFailed'));
@@ -121,6 +135,7 @@ export function SignInScreen({
   }
 
   function changeEmail() {
+    if (codeFirst) forgetSentCode();
     setCodeSent(false);
     setPasswordAsked(false);
     setCode('');
@@ -135,12 +150,39 @@ export function SignInScreen({
     setError(null);
     try {
       await verifyCode(email.trim().toLowerCase(), code.replace(/\s/g, ''));
+      if (codeFirst) forgetSentCode();
     } catch (reason) {
       setError(userErrorMessage(reason, t, 'auth.verifyFailed'));
     } finally {
       setWorking(null);
     }
   }
+
+  const failure = error && <p className="auth-flow__error" role="alert">{error}</p>;
+  const divider = socialEnabled && emailVisible && <div className="auth-flow__divider"><span>{t('auth.or')}</span></div>;
+  const emailForm = emailVisible && (
+    <form className="auth-flow__form auth-flow__form--email" onSubmit={(event) => void requestCode(event)}>
+      <p className="auth-flow__intro">
+        {t(card ? 'auth.emailIntroShort' : 'auth.emailIntro')}
+      </p>
+      <label htmlFor="sign-in-email">{t('auth.email')}</label>
+      <input
+        id="sign-in-email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        placeholder="you@example.com"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        // Shown before anyone asked for it, the empty field leaves the keyboard down and what is below it in sight.
+        autoFocus={!codeFirst || Boolean(email)}
+        required
+      />
+      <button className="button button--primary" type="submit" disabled={Boolean(working)}>
+        {working === 'email' ? t('auth.sending') : t('auth.send')}
+      </button>
+    </form>
+  );
 
   return (
         <section className={`auth-flow${card ? ' auth-flow--card' : ''}`} aria-labelledby="sign-in-title">
@@ -205,6 +247,9 @@ export function SignInScreen({
           </form>
         ) : (
           <div className="auth-flow__methods">
+            {codeFirst && emailForm}
+            {codeFirst && failure}
+            {codeFirst && divider}
             {oidcName && signInWithOidc && (
               <button
                 className="button button--primary"
@@ -248,32 +293,9 @@ export function SignInScreen({
                 {t('auth.emailOption')}
               </button>
             )}
-            {socialEnabled && emailVisible && (
-              <div className="auth-flow__divider"><span>{t('auth.or')}</span></div>
-            )}
-            {emailVisible && (
-              <form className="auth-flow__form auth-flow__form--email" onSubmit={(event) => void requestCode(event)}>
-                <p className="auth-flow__intro">
-                  {t(card ? 'auth.emailIntroShort' : 'auth.emailIntro')}
-                </p>
-                <label htmlFor="sign-in-email">{t('auth.email')}</label>
-                <input
-                  id="sign-in-email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  autoFocus
-                  required
-                />
-                <button className="button button--primary" type="submit" disabled={Boolean(working)}>
-                  {working === 'email' ? t('auth.sending') : t('auth.send')}
-                </button>
-              </form>
-            )}
-            {error && <p className="auth-flow__error" role="alert">{error}</p>}
+            {!codeFirst && divider}
+            {!codeFirst && emailForm}
+            {!codeFirst && failure}
           </div>
         )}
           <div className="auth-flow__privacy">

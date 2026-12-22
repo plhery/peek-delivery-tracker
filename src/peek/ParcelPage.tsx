@@ -29,6 +29,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { markableStage } from '../lib/markedDelivery';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
+import { sentCodeSheet } from '../lib/codeFirst';
 import { focusClickedButton } from '../lib/modal';
 import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
@@ -434,6 +435,14 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     else session.signIn(canKeep ? linkId : undefined, email);
   }
   const signInToKeep = () => signInFor(false);
+  // The page loaded again while the reader read an emailed code: the sheet that asked for it opens with the code's field.
+  const canSignInHere = session.account === 'visitor' && canKeep && !!session.signInWith?.configured;
+  const reopened = useRef(false);
+  useEffect(() => {
+    if (!canSignInHere || reopened.current) return;
+    reopened.current = true;
+    setKeepSheet((open) => open ?? sentCodeSheet());
+  }, [canSignInHere]);
 
   const stopListening = useRef<() => void>(() => undefined);
   const openDeliveries = session.openDeliveries;

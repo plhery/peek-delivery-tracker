@@ -133,6 +133,13 @@ GOTRUE_MAILER_SUBJECTS_CONFIRMATION=<same value as GOTRUE_MAILER_SUBJECTS_MAGIC_
 Auth caches the template and keeps the last good copy if a later fetch fails. The UI calls
 `signInWithOtp` then `verifyOtp` (type `email`). It never uses magic-link callbacks.
 
+On an iPhone, a reader who came from ChatGPT (its referrer or `utm_source`, remembered for the tab) gets the
+emailed code first and Google and Apple below it: ChatGPT opens links in a browser of its own, which often
+loses the way back from a provider, while a code never leaves the page. They leave ChatGPT to read the email,
+so the browser keeps the address for as long as the code works: the page they come back to shows the field for
+the code, and a parcel's page opens its sign-in sheet again
+([`codeFirst.ts`](../src/lib/codeFirst.ts)). Everyone else has Google and Apple first.
+
 **Use your own SMTP before enabling email-code sign-ups.** Supabase's default sender only reaches team
 addresses and is heavily rate-limited. Any SMTP service works. Use a dedicated sender
 address, publish SPF, DKIM and DMARC, and turn off link tracking.

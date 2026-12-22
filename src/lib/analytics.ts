@@ -1,4 +1,5 @@
 import catalog from '../../shared/analytics.json';
+import { noteChatGPTVisit } from './codeFirst';
 import { type CodeReloadCause, takeCodeReload } from './codeReloads';
 import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
@@ -122,7 +123,8 @@ let arrival: { referrer?: string; campaign: string } | null = typeof window === 
     referrer: outsideReferrer(document.referrer, location.hostname) ?? assistantReferrer(location.search),
     campaign: campaignQuery(location.search),
   };
-
+// Whatever is counted, a visit from ChatGPT on an iPhone signs in another way (codeFirst.ts).
+if (arrival?.referrer && new URL(arrival.referrer).hostname.replace(/^www\./, '') === 'chatgpt.com') noteChatGPTVisit();
 
 /** A browser whose reader once turned statistics off keeps them off. No screen sets it. */
 const analyticsPreferenceKey = 'sdt.analytics.enabled';

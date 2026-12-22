@@ -1,9 +1,11 @@
 import { act, render, screen } from '@testing-library/react';
 import { renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PLAIN_SITE } from '../lib/site';
 import { SiteProvider } from '../SiteContext';
+import * as analytics from '../lib/analytics';
+import { CHATGPT_VISIT_STORAGE_KEY, noteSentCode, SENT_CODE_STORAGE_KEY } from '../lib/codeFirst';
 import { SignInScreen } from './SignInScreen';
 
 describe('SignInScreen', () => {
@@ -250,5 +252,94 @@ describe('SignInScreen', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'You can explore the app with demo parcels while sign-in is unavailable.',
     );
+  });
+});
+
+describe('SignInScreen for an iPhone reader who came from ChatGPT', () => {
+  const methods = () => ({
+    configured: true, googleEnabled: true, appleEnabled: true, signInWithGoogle: vi.fn(async () => undefined), signInWithApple: vi.fn(async () => undefined),
+    sendCode: vi.fn(async () => undefined), verifyCode: vi.fn(async () => undefined),
+  });
+  const agent = vi.fn(() => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Version/27.2 Mobile/15E148 Safari/604.1');
+  let counted: ReturnType<typeof vi.spyOn>;
+  /** The form's fields and buttons, from the top. */
+  const order = () => [...document.querySelectorAll('.auth-flow__methods input, .auth-flow__methods button')]
+    .map((element) => element instanceof HTMLInputElement ? element.type : element.textContent);
+
+  beforeEach(() => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockImplementation(agent);
+    counted = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
+    sessionStorage.setItem(CHATGPT_VISIT_STORAGE_KEY, '1');
+  });
+  afterEach(() => {
+    sessionStorage.clear();
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('offers the emailed code first, with Google and Apple under it, and leaves the keyboard down', () => {
+    renderOnPeek(<SignInScreen {...methods()} />);
+    expect(order()).toEqual(['email', 'Email me a code', 'Continue with Google', 'Continue with Apple']);
+    expect(screen.getByText('or')).toBeVisible();
+    expect(screen.getByLabelText('Email address')).not.toHaveFocus();
+    expect(counted.mock.calls).toEqual([['sign-in-code-first-shown']]);
+  });
+
+  it.each([
+    ['on another device', () => agent.mockReturnValueOnce('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15'), {}],
+    ['from elsewhere', () => sessionStorage.clear(), {}],
+    ['asked to sign in again', () => undefined, { initialEmail: 'owner@example.test' }],
+  ])('keeps the usual order for a reader %s', (_, given, props) => {
+    given();
+    noteSentCode('reader@example.test');
+    renderOnPeek(<SignInScreen {...methods()} {...props} />);
+    expect(order()).toEqual(['Continue with Google', 'Continue with Apple', 'Sign in with email']);
+    expect(counted).not.toHaveBeenCalled();
+  });
+
+  it('has the address and the field for the code when the page loads again, until the code signs them in', async () => {
+    const user = userEvent.setup();
+    const first = methods();
+    const { unmount } = renderOnPeek(<SignInScreen {...first} />);
+    await user.type(screen.getByLabelText('Email address'), 'Reader@Example.test');
+    await user.click(screen.getByRole('button', { name: 'Email me a code' }));
+    expect(await screen.findByLabelText('Sign-in code')).toBeVisible();
+    unmount();
+
+    const again = methods();
+    again.verifyCode.mockRejectedValueOnce(new Error('Token has expired or is invalid'));
+    renderOnPeek(<SignInScreen {...again} />);
+    expect(screen.getByText('Enter the six-digit code sent to reader@example.test.')).toBeVisible();
+    expect(counted).toHaveBeenLastCalledWith('sign-in-code-back');
+    expect(again.sendCode).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText('Sign-in code'), '123456');
+    await user.click(screen.getByRole('button', { name: 'View my parcels' }));
+    // A code that was not the right one leaves the field for the next.
+    expect(await screen.findByRole('alert')).toBeVisible();
+    expect(localStorage.getItem(SENT_CODE_STORAGE_KEY)).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: 'View my parcels' }));
+    expect(again.verifyCode).toHaveBeenLastCalledWith('reader@example.test', '123456');
+    expect(localStorage.getItem(SENT_CODE_STORAGE_KEY)).toBeNull();
+  });
+
+  it('goes back to every way to sign in for another address', async () => {
+    noteSentCode('reader@example.test');
+    const user = userEvent.setup();
+    renderOnPeek(<SignInScreen {...methods()} />);
+    await user.click(screen.getByRole('button', { name: 'Use a different email' }));
+    expect(order()).toEqual(['email', 'Email me a code', 'Continue with Google', 'Continue with Apple']);
+    expect(screen.getByLabelText('Email address')).toHaveFocus();
+    expect(localStorage.getItem(SENT_CODE_STORAGE_KEY)).toBeNull();
+  });
+
+  it('says a code could not be sent right under its button', async () => {
+    const ways = methods();
+    ways.sendCode.mockRejectedValueOnce(new Error('refused'));
+    const user = userEvent.setup();
+    renderOnPeek(<SignInScreen {...ways} />);
+    await user.type(screen.getByLabelText('Email address'), 'reader@example.test');
+    await user.click(screen.getByRole('button', { name: 'Email me a code' }));
+    expect((await screen.findByRole('alert')).previousElementSibling).toHaveClass('auth-flow__form--email');
+    expect(localStorage.getItem(SENT_CODE_STORAGE_KEY)).toBeNull();
   });
 });

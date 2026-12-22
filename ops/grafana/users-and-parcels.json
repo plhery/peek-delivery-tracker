@@ -9979,6 +9979,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 155,
+      "title": "Sign-ins from iPhones: from ChatGPT and from elsewhere, tapped and signed in by way in, per week",
+      "description": "iPhone visits to the website that tried to sign in, each week (from Monday, UTC), by whether the visit came from ChatGPT (its referrer or utm_source). Those readers get the emailed code first, with Google and Apple below it, because ChatGPT's own browser often loses the way back from a provider; everyone else has Google and Apple first. A session counts once a week: that saw the code first, that tapped Google or Apple or asked for a code, and that signed in. A way in's Signed in counts the sessions whose last try before they were signed in was that way. Code field shown again is the field for a code already sent, on a page that loaded again while its reader read the email. From Umami's sign-in-code-first-shown, sign-in-code-back, sign-in-google, sign-in-apple, sign-in-code-send and sign-in-complete events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 625,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with events as materialized (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, e.event_name as name, e.created_at as at\n  from website_event e\n  join session s on s.session_id = e.session_id and s.os = 'iOS' and s.device = 'mobile'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid and $__timeFilter(e.created_at)\n    and e.event_name in ('sign-in-code-first-shown', 'sign-in-code-back', 'sign-in-google', 'sign-in-apple', 'sign-in-code-send', 'sign-in-complete')\n), sources as (\n  select r.session_id, exists (\n    select 1 from website_event v\n    where v.session_id = r.session_id and (v.referrer_domain in ('chatgpt.com', 'www.chatgpt.com') or lower(v.utm_source) in ('chatgpt.com', 'chatgpt', 'chat.openai.com'))\n  ) as chatgpt\n  from (select distinct session_id from events) r\n), sessions as (\n  select e.week, e.session_id, f.chatgpt,\n    count(*) filter (where e.name = 'sign-in-code-first-shown') > 0 as code_first,\n    count(*) filter (where e.name = 'sign-in-code-back') > 0 as code_back,\n    count(*) filter (where e.name = 'sign-in-google') > 0 as google,\n    count(*) filter (where e.name = 'sign-in-apple') > 0 as apple,\n    count(*) filter (where e.name = 'sign-in-code-send') > 0 as code,\n    max(e.at) filter (where e.name = 'sign-in-complete') as signed_in\n  from events e\n  join sources f on f.session_id = e.session_id\n  group by 1, 2, 3\n), tried as (\n  select s.*, (\n    select e.name from events e\n    where e.session_id = s.session_id and e.week = s.week and e.at <= s.signed_in and e.name in ('sign-in-google', 'sign-in-apple', 'sign-in-code-send')\n    order by e.at desc limit 1\n  ) as way\n  from sessions s\n)\nselect week as \"Week\", case when chatgpt then 'ChatGPT' else 'Elsewhere' end as \"From\",\n  count(*) filter (where code_first) as \"Saw the code first\",\n  count(*) filter (where google or apple or code) as \"Tried\",\n  count(*) filter (where (google or apple or code) and signed_in is not null) as \"Signed in\",\n  round(100.0 * count(*) filter (where (google or apple or code) and signed_in is not null) / nullif(count(*) filter (where google or apple or code), 0), 1) as \"Signed in of tried\",\n  count(*) filter (where google) as \"Google tapped\",\n  count(*) filter (where way = 'sign-in-google') as \"Google signed in\",\n  count(*) filter (where apple) as \"Apple tapped\",\n  count(*) filter (where way = 'sign-in-apple') as \"Apple signed in\",\n  count(*) filter (where code) as \"Code asked\",\n  count(*) filter (where way = 'sign-in-code-send') as \"Code signed in\",\n  count(*) filter (where code_back) as \"Code field shown again\"\nfrom tried\ngroup by week, chatgpt\norder by week desc, chatgpt desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Signed in of tried"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

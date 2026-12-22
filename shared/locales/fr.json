@@ -667,7 +667,7 @@
   "notifications.prompt.app": "Installer sur iPhone",
   "notifications.prompt.app.ipad": "Installer sur iPad",
   "notifications.prompt.description": "Sache quand ton colis arrive.",
-  "notifications.prompt.edge": "Clique sur la cloche à gauche de la barre d’adresse : Edge y a mis sa question.",
+  "notifications.prompt.edge": "Clique sur la cloche à gauche de la barre d’adresse : Edge y a mis sa question.",
   "notifications.prompt.gotIt": "Compris",
   "notifications.prompt.homeScreen": "Ou {{link}}",
   "notifications.prompt.homeScreenLink": "mets Peek sur ton écran d’accueil",

@@ -3,7 +3,7 @@ title: Chronopost tracking: numbers, statuses and pickup points
 description: Track a Chronopost France parcel in English: 13-character & 15-character DPD numbers, French status translations, 8-day Pickup relay holds and 09 69 39 13 91.
 slug: chronopost-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-22
 ---
 
 Chronopost is the express parcel carrier of France's La Poste Groupe (part of Geopost alongside DPD). Paste your 13-character (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12-digit or 14/15-character parcel number in the box above (or on chronopost.fr) to track your shipment — below you'll find English translations of Chronopost's French statuses, Pickup relay and locker holding limits (8 and 5 days) and support details.
@@ -80,7 +80,7 @@ If Chronopost leaves a written, dated and signed complaint unanswered for at lea
 
 For 14 digits and a valid check character, Peek asks Chronopost, [DPD Switzerland](carrier:dpd-ch) and [DPD Germany](carrier:dpd-de), plus [DPD UK](carrier:dpd-uk), [DPD Portugal](carrier:dpd-pt) or [DPD Austria](carrier:dpd-at) when you look it up from that country; if Chronopost alone knows it, Peek names Chronopost, and if another carrier knows it too, you choose yours. For plain 14 digits that don't start with `10` or `870`, Peek asks Chronopost alongside DPD and other carriers when you look it up from France or with no country known (outside France, only as a last resort unless a tracking service names it, or unless you type it in the box on this page). You can also press "Change" and pick Chronopost under "Fits this number". Chronopost and chronoshop2shop.fr tracking links work too. No postcode is needed.
 
-Wordings stay French, except the common ones, which Peek shows in English: `Colis en cours d'acheminement` and `Colis en transit` as "On the way", `Colis en cours de livraison` as "Out for delivery", `Colis remis au destinataire au point de retrait` as "Collected by the recipient" and `Livraison effectuée` as "Delivered". Peek maps each scan's office and shows the destination country, delivery time, the partner's number in Germany or Portugal and, while the parcel waits, the relay or locker's name and address.
+Some scans stay in French. Peek maps each scan's office and shows the destination country, delivery time, the partner's number in Germany or Portugal and, while the parcel waits, the relay or locker's name and address.
 
 While the parcel is on its way, Peek shows the delivery day Chronopost's tracking page estimates, with its time slot when it gives one; a booked redelivery day or delivery slot takes its place, as does the coming Monday when Chronopost writes `Livraison prévue lundi prochain` between Friday and Sunday. Peek drops your address and the point's contacts. A parcel to Germany or Portugal with a partner number can be followed to that country's DPD. After a return starts, delivery counts as returned to sender. A scan Chronopost gives without a time zone is read on the clock of its place.
 

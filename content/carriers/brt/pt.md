@@ -3,7 +3,7 @@ title: Rastreio BRT: encomenda de Itália, estados e contacto
 description: Segue a tua encomenda BRT vinda de Itália: onde encontrar o BRTcode, significado dos estados em inglês, entrega pela DPD Portugal e apoio ao cliente.
 slug: brt-rastreio
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 A BRT é uma transportadora expresso italiana que pertence ao grupo Geopost, tal como a [DPD Portugal](carrier:dpd-pt), a [SEUR](carrier:seur), a [Chronopost](carrier:chronopost) e a Jadlog. Podes seguir uma encomenda pela ligação enviada por SMS ou e-mail pela BRT, em [brt.it](https://www.brt.it/en/) ou colando o número acima. A BRT envia esse código — o *BRTcode* — assim que recebe o volume e o remetente partilha os teus contactos.
@@ -29,7 +29,7 @@ Se a BRT não devolver dados, confirma se há erro de digitação ou aguarda a r
 
 ## Estados de rastreio da BRT: o que significa cada mensagem
 
-O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou alemão (sem português). O Peek lê a versão inglesa, onde as colunas ficam em italiano: *Data* (data), *Ora* (hora), *Filiale* (filial BRT) e *Evento* (evento). O histórico do Peek mostra quase todas estas mensagens em inglês, mas as mais comuns em português: `SHIPPING INFO SENT TO BRT` como «Dados do envio recebidos», `COLLECTED` como «Recolhida pela transportadora», `DEPARTED` como «Saiu de uma instalação da transportadora», `FOR DELIVERY` como «Em distribuição» e qualquer entrega — incluindo num *BRT-fermopoint* ou *BRT Locker* — como «Entregue» (com o Peek em italiano vês os textos italianos da BRT e `Consegnata`, mantendo em inglês leituras conhecidas apenas nessa língua, como as de cacifo):
+O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou alemão (sem português). O Peek lê a versão inglesa, onde as colunas ficam em italiano: *Data* (data), *Ora* (hora), *Filiale* (filial BRT) e *Evento* (evento). Algumas leituras ficam em inglês no Peek. A coluna da direita dá a etapa que ele mostra:
 
 | O que a BRT escreve | O que significa para ti | Etapa no Peek |
 | --- | --- | --- |

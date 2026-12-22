@@ -3,7 +3,7 @@ title: Отслеживание посылки DHL Paket: статусы и Pack
 description: Отслеживание DHL Paket в Германии: трек-номер JJD и 00340434, расшифровка статусов, 7 дней в Filiale и Packstation, таможня из РФ (до 20 недель) и 0228 4333112.
 slug: dhl-paket-otslezhivanie
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 DHL Paket — посылочная служба DHL Group в Германии (обычно доставляет по стране за 1–2 рабочих дня). Отследить посылку по трек-номеру *Sendungsnummer* (от 10 до 39 символов из письма магазина) можно бесплатно на dhl.de, в приложении Post & DHL или прямо в поле выше — ниже разобраны английские и немецкие статусы, сроки хранения в Filiale и Packstation, таможенные сборы (включая задержки посылок из России) и телефон поддержки.
@@ -25,7 +25,7 @@ DHL Paket — посылочная служба DHL Group в Германии (�
 
 ## Статусы DHL Paket: что значат отметки
 
-На dhl.de отслеживание можно читать по-немецки или по-английски. Peek запрашивает отметки DHL по-английски, если приложение у вас на русском, и по-немецки, если оно на немецком. Большинство английских отметок Peek так и показывает, но шесть частых — по-русски: `The instruction data for this shipment have been provided by the sender to DHL electronically` как «Получены данные об отправлении», `The shipment will be transported to the destination country/destination area and, from there, handed over to the delivery organization.` как «В пути в страну назначения», `The shipment has arrived in the destination country/destination area.` как «Прибыла в страну назначения», `The shipment has been loaded into the delivery vehicle` как «Передана курьеру для доставки», `The shipment is ready for collection` как «Готова к выдаче» и `The shipment has been delivered` как «Доставлена». Поэтому в таблице фразы DHL на английском. Статус посылки Peek пишет по-русски, как в последнем столбце.
+На dhl.de отслеживание можно читать по-немецки или по-английски. Peek запрашивает отметки DHL по-английски, если приложение у вас на русском, и по-немецки, если оно на немецком. Часть отметок в Peek остаётся на английском. Поэтому в таблице фразы DHL на английском. Статус посылки Peek пишет по-русски, как в последнем столбце.
 
 | Отметка DHL | Что произошло | Статус в Peek |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: Chronopost tracking: pacco dalla Francia, stati e ritiro
 description: Segui un pacco Chronopost dalla Francia in Italia: com'è fatto il numero, cosa significano gli stati in francese, punti Pickup, problemi e contatti.
 slug: chronopost-tracking
 published: 2026-11-14
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 Chronopost è il corriere espresso francese del gruppo La Poste e fa parte di Geopost, la divisione pacchi a cui appartengono anche DPD e [BRT](carrier:brt). Questa guida è pensata per chi aspetta in Italia o nella Svizzera italiana una spedizione partita dalla Francia con Chronopost, per esempio da un negozio online, con una parte dedicata ai punti di ritiro in Francia. Segui il pacco su chronopost.fr o incolla il codice qui sopra. Anche laposte.fr risponde ai numeri Chronopost, ma può omettere scansioni e riferimenti presenti su Chronopost.
@@ -24,7 +24,7 @@ La struttura a 13 caratteri è il formato postale internazionale: un codice che 
 
 ## Stati del tracciamento Chronopost: cosa significano
 
-Chronopost scrive gli stati in francese; Peek ne conserva la maggior parte nella cronologia, ma traduce `Colis en cours d'acheminement` e `Colis en transit` in «In viaggio», `Colis en cours de livraison` in «In consegna», `Colis remis au destinataire au point de retrait` in «Ritirato dal destinatario» e `Livraison effectuée` in «Consegnato». Nell'ordine abituale della spedizione:
+Chronopost scrive gli stati in francese. Nell'ordine abituale della spedizione:
 
 | Chronopost scrive | Cosa significa per te | In Peek |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: Seguimiento BRT: paquete desde Italia, estados y contacto
 description: Sigue tu paquete de BRT desde Italia: dónde está el BRTcode, qué significan sus estados en inglés, relación con SEUR y DPD en España y cómo reclamar.
 slug: brt-seguimiento
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 BRT es una empresa italiana de transporte urgente integrada en el grupo Geopost, igual que DPD, [SEUR](carrier:seur) y [Chronopost](carrier:chronopost). Puedes seguir un paquete desde el enlace del SMS o correo de BRT, en [brt.it](https://www.brt.it/en/) o pegando el número arriba. BRT envía ese código —el *BRTcode*— en cuanto recibe el envío y el remitente ha facilitado tus datos de contacto.
@@ -29,7 +29,7 @@ Si BRT no muestra nada, comprueba posibles erratas o espera a que reciba el paqu
 
 ## Estados de seguimiento de BRT: qué significa cada mensaje
 
-El seguimiento en `vas.brt.it` abre en italiano y cambia a inglés, francés o alemán (sin español). Peek lee la versión inglesa, donde las columnas siguen en italiano: *Data* (fecha), *Ora* (hora), *Filiale* (delegación BRT) y *Evento* (evento). En el historial de Peek aparecen casi todos estos textos en inglés, pero los más comunes salen en español: `SHIPPING INFO SENT TO BRT` como «Datos del envío recibidos», `COLLECTED` como «Recogido por el transportista», `DEPARTED` como «Ha salido de una instalación del transportista», `FOR DELIVERY` como «En reparto» y cualquier entrega —incluida la recogida en *BRT-fermopoint* o *BRT Locker*— como «Entregado» (con Peek en italiano verás las etiquetas italianas de BRT y `Consegnata`, quedando en inglés lecturas como las de taquilla que solo existen en ese idioma):
+El seguimiento en `vas.brt.it` abre en italiano y cambia a inglés, francés o alemán (sin español). Peek lee la versión inglesa, donde las columnas siguen en italiano: *Data* (fecha), *Ora* (hora), *Filiale* (delegación BRT) y *Evento* (evento). Algunos escaneos se quedan en inglés en Peek. La columna de la derecha da la etapa que muestra:
 
 | Texto en BRT | Qué significa para ti | Etapa en Peek |
 | --- | --- | --- |

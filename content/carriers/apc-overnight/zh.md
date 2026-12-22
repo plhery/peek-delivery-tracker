@@ -3,7 +3,7 @@ title: APC Overnight 物流查询：单号格式、状态与派送未成功的�
 description: 查询英国 APC Overnight（The APC）包裹：7 位与 22 位单号、Carded 等状态含义、改派选项与本地分拨站联系。
 slug: apc-overnight-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 APC Overnight（现自称 The APC）是英国规模最大的独立包裹快递网络，由超过 90 家本地分拨站组成，多数包裹于次工作日送达。你可以凭托运单号（consignment number）和收件邮编在 APC Choice 查询，也可以直接将 22 位长单号或查询链接粘贴到上方输入框。单号位于寄件人的发货确认、APC 或网店发送的邮件/短信，以及 APC 留下的 “Sorry we missed you” 通知卡上。
@@ -84,7 +84,7 @@ APC 没有面向收件人的全国统一电话、在线聊天或通用邮箱，�
 
 将 22 位数字单号或带 `id=` 参数的 `apcchoice.apc-overnight.com` 链接粘贴到 [Peek](/) 即可，无需邮编。由于 22 位格式与其他快递共用，Peek 会同时询问 APC Overnight 和 Austrian Post，APC 查有记录时显示“APC Overnight 有这个包裹的记录。”开头不含有效日期的 22 位数字不会交给 APC 查询，也不是 APC 单号，请向网店核实。单独的 7 位托运单号无法在此跟踪，Peek 也不读取 `apc.co.uk` 链接。
 
-APC 的时间不带时区：Peek 按英国时间解析并列出 APC 自身轨迹，同时可显示重量。`Delivered` 和 `Out for delivery` 以 Peek 自身文案呈现，其余状态保留 APC 英文原文。页面不提供预计送达日、2 小时时段、自提点或签收证明，改派仍须在 APC Choice 完成。
+APC 的时间不带时区：Peek 按英国时间解析并列出 APC 自身轨迹，同时可显示重量。页面不提供预计送达日、2 小时时段、自提点或签收证明，改派仍须在 APC Choice 完成。
 
 当你正在 Peek 中查看包裹，或派送当天已开启通知时，Peek 最多每 10 分钟查询一次；在显示 `Out for delivery` 的当天，只要 APC Choice 正常响应，自英国时间早上 6 点起每 2 分钟查询一次（需要通过浏览器读取时每 5 分钟一次；只有物流查询服务响应时每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时候每小时查询一次。连续两天无新动态（或在“已生成面单”/“已揽收”停留满 12 小时）后也每小时一次，在“已生成面单”停留满 7 天后每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

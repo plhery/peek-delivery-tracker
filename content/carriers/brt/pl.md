@@ -3,7 +3,7 @@ title: Śledzenie przesyłek BRT: paczka z Włoch, statusy i kontakt
 description: Jak śledzić paczkę BRT z Włoch: gdzie znaleźć BRTcode, co oznaczają angielskie statusy, przekazanie do DPD Polska, odbiór w punkcie i reklamacja.
 slug: brt-sledzenie
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 BRT to włoska firma kurierska należąca – podobnie jak [DPD Polska](carrier:dpd-pl) i [Chronopost](carrier:chronopost) – do grupy Geopost. Przesyłkę możesz śledzić z linku w SMS-ie lub e-mailu od BRT, w wyszukiwarce na stronie [brt.it](https://www.brt.it/en/) albo wklejając numer w pole powyżej. Numer ten – *BRTcode* – BRT wysyła od razu po przejęciu paczki, jeśli nadawca przekazał twoje dane kontaktowe.
@@ -29,7 +29,7 @@ Jeśli BRT nic nie znajduje, sprawdź, czy nie ma literówki, lub poczekaj, aż 
 
 ## Statusy śledzenia BRT: co oznaczają komunikaty po angielsku
 
-Śledzenie na `vas.brt.it` otwiera się po włosku i pozwala przełączyć widok na angielski, francuski lub niemiecki (polskiej wersji nie ma). Peek odczytuje wersję angielską, w której nagłówki kolumn pozostają włoskie: *Data* (data), *Ora* (godzina), *Filiale* (oddział BRT) i *Evento* (zdarzenie). W historii w Peek zobaczysz większość opisów poniżej dokładnie tak, po angielsku, ale najczęstsze po polsku: `SHIPPING INFO SENT TO BRT` jako „Otrzymano dane przesyłki”, `COLLECTED` jako „Kurier odebrał przesyłkę”, `DEPARTED` jako „Opuściła oddział przewoźnika”, `FOR DELIVERY` jako „Wydana do doręczenia”, a każde wydanie paczki – także odbiór w *BRT-fermopoint* lub *BRT Locker* – jako „Dostarczona” (jeśli masz Peek ustawiony po włosku, zobaczysz włoskie komunikaty BRT oraz `Consegnata`, a zdarzenia znane tylko po angielsku, np. z automatu, pozostaną po angielsku). Po prawej stronie podajemy etap w Peek:
+Śledzenie na `vas.brt.it` otwiera się po włosku i pozwala przełączyć widok na angielski, francuski lub niemiecki (polskiej wersji nie ma). Peek odczytuje wersję angielską, w której nagłówki kolumn pozostają włoskie: *Data* (data), *Ora* (godzina), *Filiale* (oddział BRT) i *Evento* (zdarzenie). Niektóre skany pozostają w Peek po angielsku. Po prawej stronie podajemy etap w Peek:
 
 | Komunikat BRT | Co oznacza dla ciebie | Etap w Peek |
 | --- | --- | --- |

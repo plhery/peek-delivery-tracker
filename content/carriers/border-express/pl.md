@@ -3,7 +3,7 @@ title: Śledzenie Border Express (BEX): numery przesyłek i statusy
 description: Śledź przesyłkę Border Express (BEX) w Australii: wygląd numerów przesyłek i kodów kreskowych z etykiet, znaczenie statusów oraz śledzenie w Peek.
 slug: sledzenie-border-express
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 Border Express, w skrócie BEX, to przewoźnik, którego katalog Peek wymienia wyłącznie w Australii. Jeśli sklep internetowy wysłał zamówienie przez Border Express, numerem do śledzenia jest numer przesyłki (*consignment number*): wklej go w polu powyżej. Sklep podaje go w e-mailu wysyłkowym lub na stronie zamówienia. Własnym narzędziem śledzenia Border Express jest Quick Track w BEX Online (`bexonline.borderexpress.com.au`). Ponieważ Peek nie mógł sprawdzić strony internetowej Border Express na potrzeby tego opisu, poniższe informacje pochodzą z tego, co kod Peek wie o tym trackerze.
@@ -36,7 +36,7 @@ Tracker Border Express wyświetla pasek postępu i listę etapów od najnowszego
 | `Partially Delivered - Final` | Doręczenie zakończone: przesyłka zamyka się sztukami, które dotarły. Jeśli czegoś brakuje, zapytaj nadawcę. | „Dostarczona” |
 | `Delivered` | Doręczona. | „Dostarczona” |
 
-Peek zachowuje angielskie nazwy Border Express z własnym statusem powyżej, poza `Delivered`, które Peek tłumaczy („Dostarczona”). Etap spoza tej tabeli wyświetla się tak, jak go zapisano, a Peek odczytuje status ze słów, gdy to możliwe.
+Etap spoza tej tabeli wyświetla się tak, jak go zapisano, a Peek odczytuje status ze słów, gdy to możliwe.
 
 ## Dostawa Border Express w Australii
 

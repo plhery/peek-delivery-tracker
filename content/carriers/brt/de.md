@@ -3,7 +3,7 @@ title: BRT Sendungsverfolgung: Paket aus Italien, Status
 description: BRT Sendungsverfolgung (Italien → DE/AT/CH): Nummern mit 12, 14 oder 15 Ziffern, englische Status, Weiterleitung über DPD, 10 Tage Lagerfrist und Kontakt.
 slug: brt-sendungsverfolgung
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 BRT (ehemals Bartolini, Teil der Geopost-Gruppe wie DPD) nennt als Richtwerte innerhalb Italiens meist 24 bis 48 Stunden und auf der Straße in die meisten europäischen Länder 48 bis 72 Stunden; nach Deutschland, Österreich und in die Schweiz bringt es Pakete meist über das DPD-Netz. Verfolge deine BRT-Nummer (12, 14 oder 15 Ziffern oder `EOB…`) auf brt.it oder im Feld oben; unten findest du alle Statusmeldungen, die Übergabe an DPD und Kontaktwege.
@@ -29,7 +29,7 @@ Findet BRT nichts, ist die Nummer vielleicht vertippt oder die Sendung noch nich
 
 ## BRT Sendungsverfolgung: was die Statusmeldungen bedeuten
 
-BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich auf Englisch, Französisch oder Deutsch umstellen. Peek liest die englische Fassung, in der die Spaltenköpfe italienisch bleiben: Data (Datum), Ora (Uhrzeit), Filiale (die BRT-Filiale, bei der du nachfragen kannst) und Evento (Ereignis). Die Meldungen unten stehen dort wörtlich so. Peeks Verlauf zeigt die meisten ebenso auf Englisch, gängige aber auf Deutsch: `SHIPPING INFO SENT TO BRT` als „Sendungsdaten erhalten“, `COLLECTED` als „Vom Paketdienst abgeholt“, `DEPARTED` als „Hat das Paketzentrum verlassen“, `FOR DELIVERY` als „In Zustellung“ und jede Zustellung, auch die Abholung im BRT-fermopoint oder am Locker, als „Zugestellt“. Ist dein Peek auf Italienisch eingestellt, zeigt es stattdessen BRTs italienische Meldungen und eine Zustellung als „Consegnata“; hat ein Paket eine Meldung, die Peek nur auf Englisch kennt, etwa vom Locker, bleibt es auf Englisch. Rechts steht die Stufe, die Peek dafür zeigt.
+BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich auf Englisch, Französisch oder Deutsch umstellen. Peek liest die englische Fassung, in der die Spaltenköpfe italienisch bleiben: Data (Datum), Ora (Uhrzeit), Filiale (die BRT-Filiale, bei der du nachfragen kannst) und Evento (Ereignis). Die Meldungen unten stehen dort wörtlich so. Manche Scans bleiben auch in Peek auf Englisch. Rechts steht die Stufe, die Peek dafür zeigt.
 
 | BRT schreibt | Was es für dich heißt | In Peek |
 | --- | --- | --- |

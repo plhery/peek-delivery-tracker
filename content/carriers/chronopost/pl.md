@@ -3,7 +3,7 @@ title: Chronopost śledzenie paczki: z Francji do Polski i statusy
 description: Śledzenie paczki Chronopost z Francji do Polski: jak wygląda numer przesyłki, co oznaczają francuskie statusy, doręczenie przez DPD Polska i kontakt.
 slug: chronopost-sledzenie-paczki
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Chronopost to francuski kurier ekspresowy należący do grupy La Poste i będący częścią Geopost – tej samej sieci paczkowej, do której należy w Polsce [DPD Polska](carrier:dpd-pl). Paczkę nadesłaną z francuskiego sklepu, z Vinted czy z leboncoin sprawdzisz na stronie chronopost.fr albo tutaj: wklej numer przesyłki w pole powyżej.
@@ -24,7 +24,7 @@ Trzynastoznakowy zapis to zarazem międzynarodowy standard pocztowy. Numer zako�
 
 ## Statusy Chronopost: co oznaczają komunikaty po francusku
 
-Peek pobiera historię Chronopost po francusku i pokazuje większość komunikatów tak, jak zapisuje je przewoźnik, a najczęstsze po polsku: `Colis en cours d'acheminement` i `Colis en transit` jako „W drodze”, `Colis en cours de livraison` jako „Wydana do doręczenia”, `Colis remis au destinataire au point de retrait` jako „Odebrana przez adresata”, a `Livraison effectuée` jako „Dostarczona”; obok każdego zdarzenia przypisuje czytelny etap po polsku. Najczęstsze wpisy w kolejności, w jakiej zwykle przechodzi je paczka:
+Chronopost opisuje przesyłkę po francusku. Najczęstsze wpisy w kolejności, w jakiej zwykle przechodzi je paczka:
 
 | Chronopost pisze | Co to oznacza dla ciebie | Etap w Peek |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: Chronopost Sendungsverfolgung: Paket aus Frankreich, Status
 description: Chronopost-Sendungsverfolgung für Pakete aus Frankreich: Nummernformate, französische Status übersetzt, DPD-Übergabe in Deutschland, Pickup-Fristen und Kontakt.
 slug: chronopost-sendungsverfolgung
 published: 2026-11-04
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Chronopost ist der Express-Paketdienst der französischen La Poste Groupe innerhalb von Geopost (zu der auch DPD gehört) und liefert laut La Poste Groupe in 230 Länder; nach Deutschland stellt DPD zu, wenn Chronopost für das Paket eine DPD-Paketnummer nennt. Füge deine Sendungsnummer oben ins Feld ein oder prüfe sie auf chronopost.fr, um die französischen Statusmeldungen und den zuständigen Zusteller zu sehen.
@@ -24,7 +24,7 @@ Die 13-stellige Form ist das internationale Format der Postgesellschaften. Eine 
 
 ## Chronopost Sendungsverfolgung: was die Statusmeldungen bedeuten
 
-Peek liest Chronoposts Sendungsverfolgung auf Französisch und zeigt die meisten Meldungen im Verlauf so, wie Chronopost sie schreibt, gängige aber auf Deutsch: `Colis en cours d'acheminement` und `Colis en transit` als „Unterwegs“, `Colis en cours de livraison` als „In Zustellung“, `Colis remis au destinataire au point de retrait` als „Vom Empfänger abgeholt“ und `Livraison effectuée` als „Zugestellt“. Rechts steht die Stufe, die Peek dafür zeigt. In der Reihenfolge, in der ein Paket sie meist durchläuft:
+Chronopost schreibt seine Meldungen auf Französisch. Rechts steht die Stufe, die Peek dafür zeigt. In der Reihenfolge, in der ein Paket sie meist durchläuft:
 
 | Chronopost schreibt | Was es für dich heißt | In Peek |
 | --- | --- | --- |

@@ -3,7 +3,7 @@ title: APC Overnight tracking: nummers, statussen en bezorging
 description: Volg een APC Overnight (The APC)-pakket in het VK: 7- en 22-cijferige nummers, Carded, 2-uurstijdvakken, 3 dagen bewaring, Parcelly en depotcontact.
 slug: apc-overnight-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 APC Overnight (nu onder de merknaam The APC) is het grootste onafhankelijke pakketbezorgnetwerk van het Verenigd Koninkrijk, met meer dan 90 lokale aangesloten depots en een National Sortation Centre in Cannock voor bezorging meestal op de volgende werkdag. Volg je pakket op APC Choice met je 7-cijferige zendingsnummer en postcode, of plak het 22-cijferige boekingsnummer of de APC Choice-link in het vak hierboven. Je vindt het nummer in de verzendbevestiging, in de e-mail of sms van APC, of op een "Sorry we missed you"-kaartje.
@@ -84,7 +84,7 @@ APC heeft geen landelijke telefoonlijn, chat of algemeen e-mailadres voor ontvan
 
 Plak het 22-cijferige nummer of een link van apcchoice.apc-overnight.com met `id=` in [Peek](/); je hebt geen postcode nodig. Omdat de vorm van het nummer gedeeld wordt, vraagt Peek tegelijk aan APC Overnight en Austrian Post en toont het "APC Overnight has this parcel." zodra APC het kent. Een 22-cijferig nummer zonder echte datum wordt niet aan APC voorgelegd en is niet van APC: controleer het bij de winkel. Het 7-cijferige zendingsnummer alleen kan hier niet worden gevolgd, en links van apc.co.uk worden niet gelezen.
 
-De tijden van APC bevatten geen tijdzone: Peek leest ze als Britse tijd en toont de eigen geschiedenis van APC. Het kan ook het gewicht tonen. `Delivered` en `Out for delivery` verschijnen in de eigen woorden van Peek; andere statussen behouden de formulering van APC. Er is geen verwachte bezorgdag, geen 2-uurstijdvak, geen afhaalpunt en geen afleverbewijs, en het wijzigen van een bezorging blijft in APC Choice.
+De tijden van APC bevatten geen tijdzone: Peek leest ze als Britse tijd en toont de eigen geschiedenis van APC. Het kan ook het gewicht tonen. Er is geen verwachte bezorgdag, geen 2-uurstijdvak, geen afhaalpunt en geen afleverbewijs, en het wijzigen van een bezorging blijft in APC Choice.
 
 Terwijl je het pakket geopend hebt, of op de bezorgdag met meldingen ingeschakeld, controleert Peek tot elke 10 minuten, of elke 2 minuten vanaf 6:00 Britse tijd op de dag waarop het pakket `Out for delivery` toont, zolang APC Choice antwoordt (elke 5 minuten wanneer daar een browser voor nodig is; alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag); anders elk uur. Het controleert ook elk uur na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont), en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 

@@ -3,7 +3,7 @@ title: Amazon Shipping seguimento: número PT ou ES e o que fazer
 description: Seguir encomenda Amazon Shipping em Portugal sem conta Amazon: códigos PT, ES e TBA, diferença para Amazon Logistics, prazos na UE e a quem reclamar.
 slug: amazon-shipping-seguimento
 published: 2026-11-18
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Podes seguir uma encomenda da Amazon Shipping sem conta Amazon colando o código (`PT` ou `ES` + 10 algarismos, ou `TBA`/`TBC`/`TBM` + 12) na caixa acima ou no rastreador público (`track.amazon.es`, `track.amazon.fr`, `track.amazon.it` ou `track.amazon.co.uk`). A Amazon Shipping é a rede de última milha com que a Amazon entrega envios de outras empresas (comprados na Amazon ou noutras lojas); se o código der «não encontrado» e compraste na Amazon, segue-o em «Os meus pedidos» na [Amazon Logistics](carrier:amazon-logistics).
@@ -41,7 +41,7 @@ Para atrasos, extravios ou danos, contacta diretamente o vendedor.
 
 Cola o número ou um link de `track.amazon` (`/tracking/` e o código) no [Peek](/). Se o rastreador público da Amazon responder, vês «A Amazon Shipping disponibiliza seguimento público para esta encomenda. O Peek mantém esta entrega atualizada.» Se não conhecer o número, é tratado como entrega privada da [Amazon Logistics](carrier:amazon-logistics). Se a consulta falhar, toca em «Tentar novamente». A Amazon Shipping não consta de «Alterar transportadora» e não pede código postal.
 
-O Peek mostra estado, histórico com cidade, região e país num mapa, dia previsto (exceto `TBA`, `TBC` e `TBM`) e hora de entrega («Horas no teu fuso horário: …»). Usa etapas curtas em português («Em distribuição», «Entregue»), deixando em inglês apenas `Arrived at sorting center`, `Arrived at delivery center` e `Departed facility`, e omite loja, nome, morada, assinatura e foto. Quando o rastreador da Amazon deixa de dar o histórico (após 45 dias), o Peek avisa e pára de consultar.
+O Peek mostra estado, histórico com cidade, região e país num mapa, dia previsto (exceto `TBA`, `TBC` e `TBM`) e hora de entrega («Horas no teu fuso horário: …»). Usa etapas curtas em português («Em distribuição», «Entregue») e omite loja, nome, morada, assinatura e foto. Quando o rastreador da Amazon deixa de dar o histórico (após 45 dias), o Peek avisa e pára de consultar.
 
 O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas, e a cada hora nos outros casos (também após dois dias sem novidades ou 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada»). Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Com a encomenda aberta ou no dia da entrega com notificações ativas, em «Em distribuição» desde as 6:00 locais verifica até a cada 2 minutos. Pode enviar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega».
 

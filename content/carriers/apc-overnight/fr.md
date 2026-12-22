@@ -3,7 +3,7 @@ title: Suivi APC Overnight : numéros, statuts et livraisons
 description: Suivre un colis APC : numéro d’envoi à 7 chiffres et numéro à 22 chiffres, signification de Carded, reprogrammation d’une livraison manquée et dépôt local.
 slug: suivi-apc-overnight
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 APC Overnight, qui se fait désormais appeler The APC, est le plus grand réseau indépendant de livraison de colis du Royaume-Uni : plus de 90 dépôts détenus localement qui livrent pour la plupart le jour ouvré suivant. Suis un colis sur APC Choice avec le numéro d’envoi et ton code postal, ou colle le numéro long ou le lien de suivi dans le champ ci-dessus. Tu trouveras le numéro dans la confirmation d’expédition de l’expéditeur, dans un e-mail ou un SMS d’APC ou du commerçant, ou sur l’avis de passage « Sorry we missed you » d’APC.
@@ -84,7 +84,7 @@ APC ne dispose ni de ligne téléphonique nationale, ni de chat, ni d’adresse 
 
 Colle le numéro à 22 chiffres ou un lien `apcchoice.apc-overnight.com` avec `id=` dans [Peek](/), sans code postal. Comme ce format est partagé, Peek interroge à la fois APC Overnight et la Poste autrichienne, puis affiche « APC Overnight a ce colis. » dès qu’APC le reconnaît. Un numéro à 22 chiffres sans vraie date n’est pas proposé à APC et ne vient pas d’APC : vérifie-le auprès de la boutique. Le numéro d’envoi à 7 chiffres seul ne peut pas être suivi ici, et les liens `apc.co.uk` ne sont pas lus.
 
-Les heures d’APC n’indiquent pas de fuseau horaire : Peek les lit à l’heure britannique et affiche l’historique propre d’APC. Il peut aussi indiquer le poids. `Delivered` et `Out for delivery` apparaissent dans les mots de Peek (« Livré » et « En livraison ») ; les autres statuts gardent le libellé d’APC. Peek n’affiche pas de date de livraison prévue, de créneau de 2 heures, de point de retrait, de preuve de livraison ni de signataire, et la reprogrammation d’une livraison reste dans APC Choice.
+Les heures d’APC n’indiquent pas de fuseau horaire : Peek les lit à l’heure britannique et affiche l’historique propre d’APC. Il peut aussi indiquer le poids. Peek n’affiche pas de date de livraison prévue, de créneau de 2 heures, de point de retrait, de preuve de livraison ni de signataire, et la reprogrammation d’une livraison reste dans APC Choice.
 
 Tant que tu gardes le colis ouvert dans Peek, ou le jour de livraison si les notifications sont activées, Peek vérifie jusqu’à toutes les 10 minutes, et à partir de 6 h (heure britannique) le jour où le colis passe en livraison jusqu’à toutes les 2 minutes lorsque le suivi direct d’APC Choice répond (toutes les 5 minutes après une vérification par navigateur ; via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour calme et jusqu’à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Après deux jours sans nouvelle (12 heures tant que le colis reste à « Étiquette créée » ou « Pris en charge »), Peek passe à une vérification toutes les heures ; et s’il reste à « Étiquette créée » pendant sept jours, toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 

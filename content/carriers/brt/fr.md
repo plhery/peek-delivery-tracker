@@ -3,7 +3,7 @@ title: Suivi colis BRT : numéro, statuts et livraison d’Italie
 description: Suivre un colis BRT venu d’Italie : où trouver le BRTcode, sens des statuts anglais, relais par DPD en France, Belgique et Suisse, retrait et contact.
 slug: brt-suivi
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 BRT est un transporteur express italien qui appartient, comme DPD et [Chronopost](carrier:chronopost), au groupe Geopost. Tu suis un colis depuis le lien reçu par SMS ou e-mail de BRT, sur [brt.it](https://www.brt.it/en/) ou en collant ton numéro ci-dessus. BRT envoie ce numéro – le *BRTcode* – dès qu’il reçoit le colis et que l’expéditeur lui a transmis tes coordonnées.
@@ -29,7 +29,7 @@ Si BRT ne trouve rien, vérifie la saisie ou attends la remise du colis. La [rec
 
 ## Statuts de suivi BRT : que signifient les étapes ?
 
-Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou allemand. Peek lit la version anglaise, dont les colonnes restent en italien : *Data* (date), *Ora* (heure), *Filiale* (agence BRT) et *Evento* (événement). L’historique de Peek reprend la plupart de ces libellés anglais tels quels, mais affiche les plus courants en français : `SHIPPING INFO SENT TO BRT` comme « Informations sur l’envoi reçues », `COLLECTED` comme « Récupéré par le transporteur », `DEPARTED` comme « A quitté un site du transporteur », `FOR DELIVERY` comme « En cours de livraison » et toute remise effectuée – y compris en *BRT-fermopoint* ou *BRT Locker* – comme « Livré » (si Peek est réglé sur l’italien, il affiche les libellés italiens de BRT et `Consegnata`, en gardant l’anglais pour les scans connus seulement en anglais comme ceux d’un *Locker*) :
+Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou allemand. Peek lit la version anglaise, dont les colonnes restent en italien : *Data* (date), *Ora* (heure), *Filiale* (agence BRT) et *Evento* (événement). Certains scans restent en anglais dans Peek. La colonne de droite donne l’étape qu’il affiche :
 
 | Ce qu’écrit BRT | Signification pour toi | Étape dans Peek |
 | --- | --- | --- |

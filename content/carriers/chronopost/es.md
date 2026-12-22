@@ -3,7 +3,7 @@ title: Chronopost seguimiento: paquete desde Francia y estados
 description: Seguimiento de Chronopost desde Francia a España: formato del código, estados en francés traducidos, relación con SEUR y DPD, puntos Pickup y atención al cliente.
 slug: chronopost-seguimiento
 published: 2026-11-14
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Chronopost es el servicio de paquetería urgente del grupo francés La Poste dentro de Geopost (el mismo grupo de DPD y [SEUR](carrier:seur)) y, según La Poste Groupe, envía paquetes desde Francia a 230 países. Pega tu código en la casilla de arriba o consúltalo en chronopost.fr para ver qué significa cada estado en francés, qué ocurre al llegar a España y cómo actuar si hay retraso o incidencia.
@@ -24,7 +24,7 @@ El esquema de 13 caracteres es el formato postal internacional: un código acaba
 
 ## Estados del seguimiento de Chronopost: qué significan
 
-Chronopost muestra sus estados en francés; Peek mantiene la mayoría así en el historial, pero muestra en español `Colis en cours d'acheminement` y `Colis en transit` como «En camino», `Colis en cours de livraison` como «En reparto», `Colis remis au destinataire au point de retrait` como «Recogido por el destinatario» y `Livraison effectuée` como «Entregado». En el orden habitual de un paquete:
+Chronopost muestra sus estados en francés. En el orden habitual de un paquete:
 
 | Chronopost escribe | Qué significa para ti | En Peek |
 | --- | --- | --- |

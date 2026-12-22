@@ -17,7 +17,7 @@ vi.mock('next/headers', () => ({
 vi.mock('next/server', async (original) => ({ ...await original<typeof import('next/server')>(), connection: async () => undefined }));
 
 import { generateMetadata as demoMetadata } from '../app/demo/page';
-import { generateMetadata as layoutMetadata } from '../app/layout';
+import RootLayout, { generateMetadata as layoutMetadata } from '../app/layout';
 import { GET as englishManifest } from '../app/manifest.webmanifest/route';
 import LandingAddressPage, { generateMetadata as landingAddressMetadata } from '../app/home/page';
 import HomePage, { generateMetadata } from '../app/page';
@@ -64,6 +64,15 @@ async function structuredData(page: ReactElement | Promise<ReactElement>) {
   expect(type).toBe('application/ld+json');
   return { text: dangerouslySetInnerHTML.__html, application: application as ReactElement<Record<string, unknown>> };
 }
+
+describe('every page\'s head', () => {
+  it('asks an iPhone to leave phone numbers as text: a link it made of one before React starts has the page drawn again', async () => {
+    const page = await RootLayout({ children: null });
+    const head = [page.props.children].flat().find((element) => element?.type === 'head');
+    const metas = [head.props.children].flat().filter((element) => isValidElement(element) && element.type === 'meta');
+    expect(metas.map(({ props }) => props)).toContainEqual({ name: 'format-detection', content: 'telephone=no' });
+  });
+});
 
 describe('public product metadata', () => {
   // As Peek's own site is set up: each page says exactly what it says there.

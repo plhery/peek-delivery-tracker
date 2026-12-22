@@ -72,6 +72,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOTSTRAP }} />
         {/* Tells the stylesheet, before anything is painted, who is about to see the landing. */}
         <script dangerouslySetInnerHTML={{ __html: ENTRY_HINT_BOOTSTRAP }} />
+        {/* An iPhone would make links of the phone numbers it reads in a page, and of tracking numbers that look like
+            one, before React starts: the page would no longer be the one React expects, and be drawn again from nothing.
+            Here rather than in the metadata, which can follow the text. */}
+        <meta name="format-detection" content="telephone=no" />
         {authOrigin && <link rel="preconnect" href={authOrigin} crossOrigin="anonymous" />}
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>

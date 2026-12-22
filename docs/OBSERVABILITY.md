@@ -1316,6 +1316,15 @@ without a DSN report nothing.
 - **No `performance`**: Firefox with `dom.enable_performance` off gives `performance` as
   null, and React's scheduler would throw before the page starts. Such a browser gets a
   stand-in clock from `Date.now()` before React loads (`src/lib/performanceStandIn.ts`).
+- **No `AbortSignal.any`**: Safari before 17.4, Chrome before 116 and Firefox before 124
+  lack it, and every request uses it. Such a browser gets a stand-in at the same moment
+  (`src/lib/abortSignalStandIn.ts`). `e2e/older-browser.spec.ts` opens the deliveries
+  without what the oldest browsers the site is built for lack.
+- **Pages drawn again**: when something changes a page's text before React starts, React
+  reports error 418 and draws the whole page again. Cloudflare does so to an email address
+  outside `email_off` comments (`src/guides/emails.tsx`), an iPhone to a phone number
+  without the layout's `format-detection` tag. Sentry's inbound filter for hydration errors
+  drops these reports, so no issue tells: the project's Stats page counts them as filtered.
 - **Through the site**: the SDK posts to `/api/errors` (Sentry's `tunnel`), so the CSP
   names no other host and blockers leave reports alone. The route forwards a report only
   to the project of `SENTRY_DSN`, with the browser's address as the user's

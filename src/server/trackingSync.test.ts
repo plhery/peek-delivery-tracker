@@ -4483,6 +4483,98 @@ describe('TrackingSyncService', () => {
       expect(asked).toHaveLength(3);
     });
 
+    describe('lookups past the run\'s share', () => {
+      // The run's share, all of one carrier, so that two lanes have nothing of it to check while the third asks the carrier.
+      const share = (carrier = 'swiss-post') => Array.from({ length: LOOKUPS }, (_, index) => ({ ...parcel(`share-${index + 1}`, null, carrier,
+        `TEST${1000 + index}`), last_synced_at: '2026-09-04T08:00:00Z' }));
+      const past = (id: string, carrier: string, number: string, extra: JsonObject = {}): JsonObject => ({ ...parcel(id, null, carrier, number), ...extra });
+      const setUp = (owned: JsonObject[], lookups: JsonObject[]) => {
+        const { adapter, asked, answer } = answers();
+        const client = fakeClient(owned);
+        client.listFollowedOneOffPackages.mockResolvedValue(lookups);
+        const run = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
+        // Answers the lookups asked, but for the ones left out, until the run asks no more.
+        const drain = async (except: string[] = []) => {
+          for (let done = 0; ;) {
+            const next = asked.filter((lookup) => !except.includes(lookup))[done];
+            if (!next) {
+              await pause();
+              if (asked.filter((lookup) => !except.includes(lookup)).length === done) return;
+              continue;
+            }
+            await answer(next).catch(() => undefined);
+            done += 1;
+          }
+        };
+        return { client, asked, answer, run, drain };
+      };
+
+      it('fill the lanes the run has nothing to check in, the longest due first, but for a carrier that spaces its lookups out', async () => {
+        const { asked, run, drain } = setUp([], [...share(), past('poste', 'poste-italiane', 'TEST0004', { last_synced_at: '2026-09-04T08:30:00Z' }),
+          past('late', 'ctt', 'TEST0001', { last_synced_at: '2026-09-04T08:40:00Z' }), past('same-carrier', 'swiss-post', 'TEST0005'),
+          past('later', 'la-poste', 'TEST0002'), past('last', 'gls-de', 'TEST0003')]);
+        // The share's carrier answers one check at a time: the two lanes left take the first two lookups past the share it may.
+        await vi.waitFor(() => expect(asked).toHaveLength(3));
+        expect(asked).toEqual(['swiss-post TEST1000', 'ctt TEST0001', 'la-poste TEST0002']);
+        await pause();
+        expect(asked).toHaveLength(3);
+        await drain();
+        const summary = await run;
+        // Poste Italiane's and GLS's keep to the run's share, and Swiss Post's found its carrier taken by the share: left due.
+        expect(asked).not.toContain('poste-italiane TEST0004');
+        expect(asked).not.toContain('gls-de TEST0003');
+        expect(summary).toMatchObject({ checked: LOOKUPS + 2, spare_lookups: 2, lookups_left: true });
+      });
+
+      it('leave none due, the run is not queued again for them', async () => {
+        const { run, drain } = setUp([], [...share(), past('late', 'ctt', 'TEST0001')]);
+        await drain();
+        const summary = await run;
+        expect(summary).toMatchObject({ checked: LOOKUPS + 1, spare_lookups: 1 });
+        expect(summary).not.toHaveProperty('lookups_left');
+      });
+
+      it('start only once each account\'s parcel of the run has started, so they hold none up', async () => {
+        const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('b', 'b', 'swiss-post', 'TEST0012')];
+        const { asked, answer, run, drain } = setUp(accounts, [...share().map((lookup) => ({ ...lookup, last_synced_at: '2026-09-04T09:00:00Z' })),
+          past('late', 'ctt', 'TEST0001', { last_synced_at: '2026-09-04T09:20:00Z' }), past('later', 'la-poste', 'TEST0002', { last_synced_at: '2026-09-04T09:20:00Z' })]);
+        // Two lanes are idle, but the second account's parcel waits for the carrier.
+        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011']));
+        await pause();
+        expect(asked).toHaveLength(1);
+        await answer('swiss-post TEST0011');
+        await vi.waitFor(() => expect(asked).toHaveLength(4));
+        expect(asked).toEqual(['swiss-post TEST0011', 'swiss-post TEST0012', 'ctt TEST0001', 'la-poste TEST0002']);
+        await answer('swiss-post TEST0012');
+        await drain(['swiss-post TEST0011', 'swiss-post TEST0012']);
+        await expect(run).resolves.toMatchObject({ checked: LOOKUPS + 4, spare_lookups: 2 });
+      });
+
+      it('start no more once the run\'s 4 minutes are up, nor while a check waits ahead of it', async () => {
+        vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+        let elapsed = 0;
+        const clock = vi.spyOn(performance, 'now').mockImplementation(() => elapsed);
+        const first = setUp([], [...share(), past('late', 'ctt', 'TEST0001'), past('later', 'la-poste', 'TEST0002'), past('last', 'evri', 'TEST0003')]);
+        await vi.waitFor(() => expect(first.asked).toHaveLength(3));
+        elapsed = 4 * 60_000;
+        await first.answer('ctt TEST0001');
+        await pause();
+        expect(first.asked).toHaveLength(3);
+        await first.answer('la-poste TEST0002');
+        await first.answer('swiss-post TEST1000');
+        await expect(first.run).resolves.toMatchObject({ checked: 3, spare_lookups: 2, budget_left: true });
+        expect(first.asked).toHaveLength(3);
+        clock.mockRestore();
+        const second = setUp([], [...share(), past('late', 'ctt', 'TEST0001'), past('later', 'la-poste', 'TEST0002')]);
+        second.client.syncJobQueuedAhead.mockResolvedValue(-5);
+        await vi.waitFor(() => expect(second.asked).toEqual(['swiss-post TEST1000']));
+        await second.answer('swiss-post TEST1000');
+        const summary = await second.run;
+        expect(summary).toMatchObject({ checked: 1, gave_way: true });
+        expect(summary).not.toHaveProperty('spare_lookups');
+      });
+    });
+
     it('gives way once the checks under way end, starting no other', async () => {
       const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
       const { adapter, asked, answer } = answers();

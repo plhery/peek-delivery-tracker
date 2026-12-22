@@ -130,6 +130,13 @@ const BROWSER_CHECKS = 2;
  */
 export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 40;
 /**
+ * The due lookups past that share a scheduled run keeps at hand for a lane with nothing else to do: once the run has
+ * started every account's parcel it took, and each lookup it has left waits for what a check under way holds (its
+ * carrier, its provider or a browser), the lane checks one of these, the longest due first. None is of a carrier that
+ * spaces its lookups out (`refreshLimit`), whose places in a run stay those of the share.
+ */
+export const MAX_SPARE_LOOKUPS_PER_SYNC = 40;
+/**
  * A scheduled run checks the parcels it takes the longest due first, an account's as if it had come
  * due this much earlier: when the worker falls behind by less than this, the accounts' parcels wait
  * for no lookup, and behind by more, every kind waits about as long past its cadence, the accounts'
@@ -1543,6 +1550,8 @@ export interface SyncSummary extends JsonObject {
   gave_way?: true;
   /** A scheduled run checked every parcel it took and left lookups due beyond its share: it is queued again at once. */
   lookups_left?: true;
+  /** The lookups beyond its share a scheduled run started while each lookup it had left waited for a check under way. */
+  spare_lookups?: number;
   /** A scheduled run reached its 4 minutes with parcels it took left to check: it is queued again at once. */
   budget_left?: true;
   /** The out-for-delivery checks a scheduled run started while a check queued ahead of it waited. */
@@ -2528,14 +2537,15 @@ export class TrackingSyncService {
         ...oneOff.parcels.filter((parcel) => followed.has(String(parcel.id)) && schedule(true)(parcel, now) === 'last_mile')]);
       // Copies of one number, in several accounts or followed without one, share their lookups, with
       // those of the run that stopped for another check before this one, while its time lasts.
-      const lookups = new SharedLookups(parcels, earlier && performance.now() < earlier.until ? earlier : undefined);
+      const lookups = new SharedLookups([...parcels, ...oneOff.spare], earlier && performance.now() < earlier.until ? earlier : undefined);
       // The accounts whose parcels a merge changed during the run.
       const merged = new Set<string>();
       // The parcels not started yet, in the run's order, with what each holds while it is checked;
       // what the checks under way hold, and those checks.
       const waiting = [...parcels];
-      const keys = new Map(parcels.map((parcel) => [parcel, checkKeys(parcel, !askedForCheck(context.trigger))]));
-      const browser = new Map(parcels.map((parcel) => [parcel, this.opensBrowser(parcel)]));
+      const spare = [...oneOff.spare];
+      const keys = new Map([...parcels, ...spare].map((parcel) => [parcel, checkKeys(parcel, !askedForCheck(context.trigger))]));
+      const browser = new Map([...parcels, ...spare].map((parcel) => [parcel, this.opensBrowser(parcel)]));
       const running = new Set<Promise<void>>();
       // Whether the run starts no more checks, and why: shutdown, or a check that failed.
       let stopped = false;
@@ -2639,8 +2649,17 @@ export class TrackingSyncService {
           // ahead of the run; a recheck only once every other parcel has started.
           const others = waiting.some((parcel) => !rechecks.has(parcel));
           const eligible = (parcel: JsonObject) => (ahead === null || lastMile.has(parcel)) && !(others && rechecks.has(parcel));
-          const next = waiting.findIndex((parcel) => eligible(parcel) && this.#holds.free(keys.get(parcel)!, browser.get(parcel)!, true));
+          const free = (parcel: JsonObject) => this.#holds.free(keys.get(parcel)!, browser.get(parcel)!, true);
+          const next = waiting.findIndex((parcel) => eligible(parcel) && free(parcel));
           if (next < 0) {
+            // The lane would idle until a check under way ends: a lookup past the run's share takes it, unless a check
+            // waits ahead of the run, or an account's parcel is left, which the lookup could hold up.
+            const filler = ahead === null && waiting.every((parcel) => parcel.one_off === true) ? spare.findIndex(free) : -1;
+            if (filler >= 0) {
+              summary.spare_lookups = (summary.spare_lookups ?? 0) + 1;
+              start(spare.splice(filler, 1)[0]);
+              continue;
+            }
             blocked = waiting.some(eligible);
             break;
           }
@@ -2659,7 +2678,7 @@ export class TrackingSyncService {
       // every parcel it took and left lookups due, or ran out of its time with parcels it took left, is
       // queued again at once (background.ts). It checked one at least, so the next run finds that one
       // done and none goes round for ever.
-      if (!stopped && oneOff.more && summary.checked > 0) summary.lookups_left = true;
+      if (!stopped && oneOff.left > (summary.spare_lookups ?? 0) && summary.checked > 0) summary.lookups_left = true;
       if (outOfTime && summary.checked > 0) summary.budget_left = true;
       await this.linkConfirmedParcels();
       // A reader's check that stored an account parcel it has not merged yet sends the news once merged.
@@ -2906,7 +2925,7 @@ export class TrackingSyncService {
     late: Map<string, number>,
     signal?: AbortSignal,
     admit: (parcels: JsonObject[], limit: number) => JsonObject[] = (parcels) => parcels,
-  ): Promise<{ parcels: JsonObject[]; more: boolean; backlog?: { due: number; overdueMs: number } }> {
+  ): Promise<{ parcels: JsonObject[]; spare: JsonObject[]; left: number; backlog?: { due: number; overdueMs: number } }> {
     const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
     const unfollowed = new Set(unfiled.filter((parcel) => !listed.has(String(parcel.id)) && unfollowedDue(parcel, now)));
@@ -2923,17 +2942,18 @@ export class TrackingSyncService {
     // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.
     const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);
+    const past = due.slice(limit).filter((parcel) => refreshLimit(parcel) === undefined).slice(0, MAX_SPARE_LOOKUPS_PER_SYNC);
     // The unfiled list comes without the stored rows, which the cadence of a lookup nobody follows
     // does not read: the ones taken are read again with them, and checked if still due.
-    const ids = taken.filter((parcel) => unfollowed.has(parcel)).map((parcel) => String(parcel.id));
+    const ids = [...taken, ...past].filter((parcel) => unfollowed.has(parcel)).map((parcel) => String(parcel.id));
     const read = new Map((ids.length ? await list('read_unfiled_one_off_packages', () => this.client.listSyncCandidates(ids)) : [])
       .map((parcel) => [String(parcel.id), parcel]));
-    const parcels = taken.flatMap((parcel) => {
+    const current = (parcels: JsonObject[]) => parcels.flatMap((parcel) => {
       if (!unfollowed.has(parcel)) return [parcel];
-      const current = read.get(String(parcel.id));
-      return current && unfollowedDue(current, now) ? [current] : [];
+      const stored = read.get(String(parcel.id));
+      return stored && unfollowedDue(stored, now) ? [stored] : [];
     });
-    return { more: due.length > limit, parcels,
+    return { left: due.length - taken.length, parcels: current(taken), spare: current(past),
       ...followedRead ? { backlog: { due: followedNow.length, overdueMs: overdue } } : {} };
   }
 

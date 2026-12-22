@@ -1650,8 +1650,7 @@ private fun SharedImportCharges(charges: ImportChargesLine, asksForNumber: Boole
  * Android 13, whose system shows no copy, to TalkBack ([announce], [Device.confirmsCopies]). A carrier's page opened is
  * counted and told ([onVisit]). Not padded as the page's: its numbers reach the sheet's sides, a copy stays at its
  * number's line's end at every size, and its carriers' pages are 44 tall, with none of the page's 10 above and below,
- * their arrows silent to TalkBack. Under them, hidden or whole, what the carrier's statuses mean where its page says
- * ([StatusesLink]), as the web's link page.
+ * their arrows silent to TalkBack.
  */
 @Composable
 private fun SharedParcelNumber(
@@ -1671,7 +1670,6 @@ private fun SharedParcelNumber(
         source.action("parcel-carrier-link")
         onVisit(link)
     }
-    val statuses = carrierStatusesLink(parcel, source.linkBaseUrl) { source.action(it) }
     if (hint != null) {
         // A hidden number cannot be copied; the carrier's page takes one typed in.
         Column(Modifier.fillMaxWidth()) {
@@ -1680,7 +1678,6 @@ private fun SharedParcelNumber(
                 Text(hint.masked, color = colors.label, style = type.style(IosTextStyle.Caption, design = FontDesign.Monospaced).sfLines())
             }
             CarrierLinks(listOfNotNull(identities.catalog.searchLink(parcel, language)), own = true, tint, onLink, padded = false)
-            statuses?.let { StatusesLink(it, tint, padded = false) }
         }
         return
     }
@@ -1705,7 +1702,6 @@ private fun SharedParcelNumber(
         },
         onLink = onLink,
         padded = false,
-        statuses = statuses,
     )
 }
 

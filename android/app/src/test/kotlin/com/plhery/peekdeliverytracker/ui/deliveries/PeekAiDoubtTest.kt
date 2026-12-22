@@ -129,7 +129,7 @@ class PeekAiDoubtTest {
 
         openRolls()
         assertTrue(exists(PEEK_AI_DOUBT))
-        assertTrue(heard(PAGE_DATE).orEmpty().endsWith(", $SAYS"))
+        assertEquals("Expected: ${copy.parcelDeliveryWindow(rolls, CAPTURED)}, $SAYS", heard(PAGE_DATE))
         assertEquals(SAYS, heard(PEEK_AI_CARD))
         val why = copy.peekAiWhy(DOUBT, carrier, CAPTURED)
         assertEquals("An Post hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.", why)

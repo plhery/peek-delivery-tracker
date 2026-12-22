@@ -8,14 +8,16 @@ import { CarrierCard } from './CarrierIndex';
 import { CarrierTracker } from './CarrierTracker';
 import { carrierPath } from './paths';
 import { SectionReads } from './SectionReads';
-import { STATUS_ANCHOR } from './statuses';
+
+/** The second address of a carrier page's status section, beside its heading's own (`statusHeading`). */
+const STATUS_ANCHOR = 'statuses';
 
 /**
  * One carrier's page: its title, the tracker for its parcels right below, its
  * text, the way to the tracker again, and the language's other carriers. It
  * has no picture: the tracker stands where a guide's picture does. A page in
  * a language with pages alone has its title and text in that language, and
- * everything around them in `locale`. Its status section has a second address that a tracked parcel links,
+ * everything around them in `locale`. Its status section has a second address, which released apps link,
  * the same in every language (`STATUS_ANCHOR`), and the parts of the page that are read are counted (`SectionReads`).
  */
 export function CarrierPage({ text, carrier, locale, language = locale, t, guides, others, statuses }: {

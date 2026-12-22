@@ -2,9 +2,8 @@
 
 The app reads the data the iPhone app bundles (brand, carrier catalog, copy, map) from its assets: `:app` packages the
 files `:core` reads, synced from `ios/PeekDeliveryTracker/Resources` along with its own country names, under `peek/`,
-without the whitespace that lays the JSON out for people, and `SharedResources` reads them there. The web's list of
-the carriers whose page explains their statuses (`src/generated/carrierStatuses.ts`) goes with them, for a parcel's
-link to that section. The contract fixtures, read only by debug previews, ship in debug builds alone.
+without the whitespace that lays the JSON out for people, and `SharedResources` reads them there. The contract
+fixtures, read only by debug previews, ship in debug builds alone.
 
 ## Two builds
 

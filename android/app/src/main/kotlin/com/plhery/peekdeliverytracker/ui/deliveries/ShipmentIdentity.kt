@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,24 +28,18 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
-import com.plhery.peekdeliverytracker.core.CarrierStatusPages
 import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
 import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
-import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.trackingNumberLabel
 import com.plhery.peekdeliverytracker.core.trackingNumbers
-import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.FontDesign
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
-import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
-import com.plhery.peekdeliverytracker.ui.theme.guidePages
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
-import java.util.UUID
 
 /**
  * `shipmentIdentity` (B-S06): the parcel's numbers, each but an empty one (a number the link of someone else's parcel
@@ -58,8 +51,7 @@ import java.util.UUID
  * the number on the clipboard (B-H03).
  *
  * Under each number its carrier's own pages, and after the numbers the pages that are none of theirs
- * (`ParcelTrackingLink.byNumber`, [CarrierLinks]), in `tint`. Last, where the parcel's carrier has one, what its
- * statuses mean ([StatusesLink]), as the web's number section ends: not without a number or a page above it.
+ * (`ParcelTrackingLink.byNumber`, [CarrierLinks]), in `tint`.
  *
  * What a number is is in the secondary grey (`Brand.secondaryText`). `padded` is the page's look: 2 in from the sides
  * and, at the accessibility sizes, the number taking the line with its copy under it, saying what it does in footnote,
@@ -76,7 +68,6 @@ internal fun ShipmentNumbers(
     onLink: (ParcelTrackingLink) -> Unit,
     modifier: Modifier = Modifier,
     padded: Boolean = true,
-    statuses: CarrierStatusesLink? = null,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -140,71 +131,6 @@ internal fun ShipmentNumbers(
             }
         }
         CarrierLinks(pages.loose, own = false, tint, onLink, padded)
-        if (statuses != null && (numbers.isNotEmpty() || links.isNotEmpty())) StatusesLink(statuses, tint, padded)
-    }
-}
-
-/**
- * What a parcel's carrier's statuses mean, on its page on the site ([CarrierStatusPages]): the carrier's name for the
- * words, the address, the parcel it shows for, what its showing counts and what a tap does before the browser opens it.
- */
-internal class CarrierStatusesLink(val carrier: String, val url: String, val parcel: UUID, val onShown: () -> Unit, val onOpen: () -> Unit)
-
-/**
- * [CarrierStatusesLink] for the carrier [parcel] is followed on (`activeTrackingCarrier`, the web's
- * `activeTrackingCarrierId`) on the site at [baseUrl], in the app's language: only where the server serves the
- * carriers' pages ([guidePages]) and that carrier's page in the language explains its statuses. It is counted through
- * [count] as shown (`parcel-carrier-statuses-shown`) and as followed (`parcel-carrier-statuses`).
- */
-@Composable
-internal fun carrierStatusesLink(parcel: Parcel, baseUrl: String, count: (String) -> Unit): CarrierStatusesLink? {
-    val served = guidePages()
-    val language = LocalLanguage.current
-    val identities = LocalCarrierIdentities.current
-    if (!served || identities == null) return null
-    val carrier = parcel.activeTrackingCarrier
-    val url = CarrierStatusPages.shared.url(carrier, baseUrl, language) ?: return null
-    return CarrierStatusesLink(
-        identities.displayName(carrier, language), url, parcel.id,
-        onShown = { count("parcel-carrier-statuses-shown") },
-        onOpen = { count("parcel-carrier-statuses") },
-    )
-}
-
-/**
- * The web's "What {carrier}'s statuses mean" under the carriers' pages (`detail.carrierStatuses`), as one of
- * [CarrierLinks]: caption in `tint` with its arrow, 44 tall at least, 10 above and below where `padded`. It counts as
- * shown once for its parcel (`onShown`); a tap counts it (`onOpen`), then opens the status section in the browser.
- * TalkBack hears the words alone, as a button.
- */
-@Composable
-internal fun StatusesLink(link: CarrierStatusesLink, tint: Color, padded: Boolean = true) {
-    val type = PeekTheme.type
-    val uriHandler = LocalUriHandler.current
-    LaunchedEffect(link.parcel, link.url) { link.onShown() }
-    Row(
-        Modifier
-            .heightIn(min = LINK_HEIGHT)
-            .testTag(PAGE_CARRIER_STATUSES)
-            .button(interactionSource = null, indication = PlainPress, role = Role.Button) {
-                link.onOpen()
-                try {
-                    uriHandler.openUri(link.url)
-                } catch (_: IllegalArgumentException) {
-                    // Where no app opens web pages: nothing, as with the carriers' pages.
-                }
-            }
-            .padding(vertical = if (padded) 10.dp else 0.dp),
-        horizontalArrangement = Arrangement.spacedBy(LABEL_SPACING),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            LocalLocalizer.current.text("detail.carrierStatuses", mapOf("carrier" to link.carrier)),
-            Modifier.weight(1f, fill = false),
-            color = tint,
-            style = type.caption.sfLines(),
-        )
-        PeekSymbol("arrow.up.right", font = type.fixed(10f), tint = tint)
     }
 }
 
@@ -300,4 +226,3 @@ const val PAGE_NUMBER = "parcelPage.number"
 const val PAGE_COPY_NUMBER = "parcelPage.copyNumber"
 const val PAGE_CARRIER_LINK = "parcelPage.carrierLink"
 const val PAGE_CARRIER_ARROW = "parcelPage.carrierArrow"
-const val PAGE_CARRIER_STATUSES = "parcelPage.carrierStatuses"

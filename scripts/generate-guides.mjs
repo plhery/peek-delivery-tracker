@@ -5,7 +5,7 @@ import { CARRIER_CATALOG } from 'universal-parcel-scraper';
 
 import { GUIDE_LANGUAGES, interfaceLanguage, isPageOnlyLanguage, PAGE_LANGUAGES, SUPPORTED_LOCALES } from '../src/lib/locale.ts';
 import {
-  figureShape, GUIDE_SLUG, linkedCarriers, linkedGuides, parseCarrierText, parseGuide, questions, statusHeading, typeset, wordCount,
+  figureShape, GUIDE_SLUG, linkedCarriers, linkedGuides, parseCarrierText, parseGuide, questions, typeset, wordCount,
 } from '../src/guides/markdown.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +15,6 @@ const picturesRoot = path.join(root, 'public', 'guide-pictures');
 const outputPath = path.join(root, 'src', 'generated', 'guides.ts');
 const carriersOutputPath = path.join(root, 'src', 'generated', 'carriers.ts');
 const carrierLocalesOutputPath = path.join(root, 'src', 'generated', 'carrierLocales.ts');
-const statusesOutputPath = path.join(root, 'src', 'generated', 'carrierStatuses.ts');
 const claimsOutputPath = path.join(root, 'src', 'generated', 'carrierClaims.ts');
 
 /** What a search result shows before it cuts the text, and how much a page holds to be worth finding. */
@@ -374,27 +373,6 @@ export const CARRIER_LOCALES: readonly Locale[] = ${JSON.stringify(listed)};
 }
 
 /**
- * Where a tracked parcel leads to read what its carrier's statuses mean: in each of Peek's languages, the carriers
- * whose page in it has a status section (`statusHeading`). The parcel views load it only when they show a parcel.
- */
-export function carrierStatusesModule(carriers) {
-  const pages = Object.fromEntries(SUPPORTED_LOCALES.map((locale) => [
-    locale,
-    carriers.filter(({ pages }) => pages[locale] && statusHeading(pages[locale], pages.en))
-      .map(({ id, catalog }) => (id === catalog ? catalog : `${catalog}=${id}`)).join(' '),
-  ]));
-  return `// Generated from content/carriers by scripts/generate-guides.mjs. Do not edit.
-import type { Locale } from '../lib/locale';
-
-/**
- * In each of Peek's languages, the carriers whose page in it explains their statuses, by their id in Universal
- * Parcel Scraper's catalog, with \`=<page id>\` after it where the page's own id differs, separated by spaces.
- */
-export const CARRIER_STATUS_PAGES: Record<Locale, string> = ${written(pages)};
-`;
-}
-
-/**
  * Where a reader who did not receive a parcel its carrier says it delivered can claim or complain: the carriers whose
  * page cites their own page for it (`claim` in content/carriers/index.json). The parcel views load it only when they ask.
  */
@@ -414,7 +392,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   checkDated();
   const carriers = readCarriers();
   const outputs = [[outputPath, guidesModule(readGuides(contentRoot, carriers))], [carriersOutputPath, carriersModule(carriers)],
-    [carrierLocalesOutputPath, carrierLocalesModule(carriers)], [statusesOutputPath, carrierStatusesModule(carriers)], [claimsOutputPath, carrierClaimsModule(carriers)]];
+    [carrierLocalesOutputPath, carrierLocalesModule(carriers)], [claimsOutputPath, carrierClaimsModule(carriers)]];
   if (process.argv.includes('--check')) {
     for (const [output, expected] of outputs) {
       if (!existsSync(output) || readFileSync(output, 'utf8') !== expected) throw new Error(`${path.relative(root, output)} is stale. Run npm run guides.`);

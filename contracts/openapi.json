@@ -156440,7 +156440,7 @@
                     },
                     "carrierPages": {
                       "type": "object",
-                      "description": "The carriers' pages a client links, by the carrier's id in x-carriers, served only with guidePages. A page's status section is at /carriers/{page}#statuses in English and /{language}/carriers/{page}#statuses in another of its statuses languages; the site leads the page id on to the page's own address.",
+                      "description": "The carriers' pages a client links, by the carrier's id in x-carriers, served only with guidePages.",
                       "additionalProperties": {
                         "type": "object",
                         "required": [
@@ -156454,7 +156454,7 @@
                           },
                           "statuses": {
                             "type": "array",
-                            "description": "The languages whose page explains the carrier's statuses.",
+                            "description": "Always empty. Released apps need the field, and link the page's status section in the languages it names.",
                             "items": {
                               "type": "string"
                             }

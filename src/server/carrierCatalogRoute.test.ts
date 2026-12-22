@@ -57,13 +57,12 @@ describe('public carrier catalog route', () => {
     const off = await read();
     vi.stubEnv('GUIDE_PAGES', 'on');
     const on = await read();
-    const served = await on.json() as { guidePages: boolean; carrierPages: Record<string, { page: string; statuses: string[] }> };
+    const served = await on.json() as { guidePages: boolean; carrierPages: Record<string, unknown> };
     expect(served).toMatchObject({ guidePages: true });
     expect(on.headers.get('etag')).not.toBe(off.headers.get('etag'));
     // The carriers' pages come with them, by the carrier's id in the catalog, with the page's own id.
     expect(await off.json()).not.toHaveProperty('carrierPages');
-    expect(served.carrierPages.aliexpress).toMatchObject({ page: 'cainiao' });
-    expect(served.carrierPages.aliexpress.statuses).toContain('en');
+    expect(served.carrierPages['evri-uk']).toEqual({ page: 'evri', statuses: [], claim: expect.stringMatching(/^https:/) });
     // An app holding the catalog from before the change gets the whole catalog again.
     const kept = await GET(new NextRequest('https://delivery.example/api/carriers', { headers: { 'If-None-Match': off.headers.get('etag')! } }), context);
     expect(kept.status).toBe(200);
@@ -71,19 +70,12 @@ describe('public carrier catalog route', () => {
 });
 
 describe('the carriers’ pages the apps link', () => {
-  it('lists each carrier once, with its page’s id and the languages whose page explains its statuses', () => {
-    expect(servedCarrierPages({ en: 'example-post aliexpress=cainiao', fr: 'aliexpress=cainiao', de: '' })).toEqual({
-      'example-post': { page: 'example-post', statuses: ['en'] },
-      aliexpress: { page: 'cainiao', statuses: ['en', 'fr'] },
-    });
-  });
-
-  it('adds a carrier’s claim page, also for a carrier whose page explains no statuses', () => {
-    expect(servedCarrierPages({ en: 'example-post' }, {
+  it('lists each carrier with a claim page, with the empty languages released iPhone apps read a page by', () => {
+    expect(servedCarrierPages({
       'example-post': { page: 'example-post', url: 'https://post.example/claims' },
       'other-post': { page: 'other', url: 'https://other.example/complaints' },
     })).toEqual({
-      'example-post': { page: 'example-post', statuses: ['en'], claim: 'https://post.example/claims' },
+      'example-post': { page: 'example-post', statuses: [], claim: 'https://post.example/claims' },
       'other-post': { page: 'other', statuses: [], claim: 'https://other.example/complaints' },
     });
   });

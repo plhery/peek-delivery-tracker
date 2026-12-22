@@ -668,7 +668,8 @@ final class ParcelFeedbackTests: XCTestCase {
         let bundled = try XCTUnwrap(Bundle.main.url(forResource: "CarrierCatalog", withExtension: "json"))
         var served = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: bundled)) as? [String: Any])
         served["guidePages"] = true
-        served["carrierPages"] = ["dhl": ["page": "dhl", "statuses": ["en"], "claim": "https://claims.example/dhl"]]
+        // A page the server lists in a way this build cannot read is left out, and the others stay.
+        served["carrierPages"] = ["dhl": ["page": "dhl", "claim": "https://claims.example/dhl"], "gls-de": ["claim": 3]]
         let catalog = try CarrierCatalog(data: JSONSerialization.data(withJSONObject: served))
         let step = ParcelFeedbackMissingStep.of(parcel(stage: .delivered), carrier: "DHL", language: .en, catalog: catalog)
         XCTAssertEqual(step.claim?.url.absoluteString, "https://claims.example/dhl")

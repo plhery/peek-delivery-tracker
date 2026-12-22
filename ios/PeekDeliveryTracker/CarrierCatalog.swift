@@ -509,12 +509,8 @@ enum CarrierCatalogRefreshResult: Equatable, Sendable {
 
 /// A carrier's page on the site, as the catalog's `carrierPages` names it.
 struct CarrierSitePage: Codable, Equatable, Sendable {
-    /// The address of a carrier page's status section, beside its heading's own (the web's `STATUS_ANCHOR`).
-    static let statusAnchor = "statuses"
     /// The page's id, which the site leads on to its address in each language.
     let page: String
-    /// The languages whose page explains the carrier's statuses.
-    var statuses: [String] = []
     /// The carrier's own page for a claim or complaint about a parcel, which its page cites.
     var claim: String? = nil
 }
@@ -580,7 +576,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// (`guideURL`). Kept with the cached catalog; the bundled one doesn't say, so a new install links none until
     /// its first refresh.
     @Published private(set) var guidePages: Bool
-    /// The carriers' pages the site serves (`carrierStatusesURL`), kept with the cached catalog like `guidePages`.
+    /// The carriers' pages the site serves (`CarrierSitePage`), kept with the cached catalog like `guidePages`.
     @Published private(set) var carrierPages: [String: CarrierSitePage]
 
     /// Views ask for the same input's result many times per render and keystroke.
@@ -934,18 +930,6 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         guard guidePages else { return nil }
         let language = language.catalogLanguage
         return base.appending(path: language == .en ? "guides/\(id)" : "\(language.rawValue)/guides/\(id)")
-    }
-
-    /// The status section of `carrier`'s page on the site at `base`, for a reader of `language`, or nil where its page
-    /// in that language has none or the site serves no pages (`guidePages`), as the web's `carrierStatusesPath`.
-    /// English has no prefix; the site leads the page's id on to its address in that language.
-    func carrierStatusesURL(_ carrier: CarrierID, base: URL, language: AppLanguage) -> URL? {
-        guard guidePages, let page = carrierPages[carrier.rawValue], page.statuses.contains(language.rawValue),
-              page.page.range(of: "^[a-z0-9]+(?:-[a-z0-9]+)*$", options: .regularExpression) != nil else { return nil }
-        let url = base.appending(path: language == .en ? "carriers/\(page.page)" : "\(language.rawValue)/carriers/\(page.page)")
-        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        components?.fragment = CarrierSitePage.statusAnchor
-        return components?.url
     }
 
     /// Peek's guide to where an Amazon order's carrier and tracking number are, when the site serves it.

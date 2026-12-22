@@ -58,33 +58,17 @@ export function servedCarriers(carriers: Readonly<Record<string, CatalogCarrier>
   }));
 }
 
-/** A carrier's page on the site, as the apps read it beside the catalog: the page's id there, and its languages. */
+/** A carrier's page on the site, as the apps read it beside the catalog. */
 export interface ServedCarrierPage {
   /** The page's id, which the site leads on to its address in each language. */
   page: string;
-  /** The languages whose page explains the carrier's statuses, in a section at `#statuses` (`carrierStatusesPath`). */
-  statuses: string[];
+  /** Always empty: released iPhone apps read no page without it, and link the page's status section where it names a language. */
+  statuses: [];
   /** The carrier's own page for a claim or complaint about a parcel, which its page cites (`CARRIER_CLAIM_PAGES`). */
-  claim?: string;
+  claim: string;
 }
 
-/**
- * The carriers' pages the apps link, by the carrier's id in the catalog: from the web's lists by language
- * (`CARRIER_STATUS_PAGES`), `<catalog id>` or `<catalog id>=<page id>` separated by spaces, and its claim pages.
- */
-export function servedCarrierPages(lists: Readonly<Record<string, string>>,
-  claims: Readonly<Record<string, { page: string; url: string }>> = {}): Record<string, ServedCarrierPage> {
-  const pages: Record<string, ServedCarrierPage> = {};
-  for (const [language, list] of Object.entries(lists)) {
-    for (const entry of list.split(' ')) {
-      const [catalog, page = catalog] = entry.split('=');
-      if (!catalog) continue;
-      pages[catalog] ??= { page, statuses: [] };
-      pages[catalog].statuses.push(language);
-    }
-  }
-  for (const [catalog, { page, url }] of Object.entries(claims)) {
-    pages[catalog] = { ...pages[catalog] ?? { page, statuses: [] }, claim: url };
-  }
-  return pages;
+/** The carriers' pages the apps link, by the carrier's id in the catalog: those that cite a claim page (`CARRIER_CLAIM_PAGES`). */
+export function servedCarrierPages(claims: Readonly<Record<string, { page: string; url: string }>>): Record<string, ServedCarrierPage> {
+  return Object.fromEntries(Object.entries(claims).map(([catalog, { page, url }]) => [catalog, { page, statuses: [], claim: url }]));
 }

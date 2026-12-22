@@ -3309,11 +3309,11 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(published.listLine.status, localizer.widgetStatus(labelOnly, now: now))
         XCTAssertNil(published.dayAlone)
         XCTAssertEqual(localizer.sharedParcelDetail(labelOnly, now: now), "Prévu aujourd’hui")
-        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "aujourd’hui")
+        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "Prévu\u{00a0}: aujourd’hui")
         localizer.language = .en
         XCTAssertEqual(localizer.parcelExpectedDay(labelOnly, now: now), "expected today")
         XCTAssertEqual(localizer.parcelExpectedDay(labelOnly, peekAi: true, now: now), "expected today", "No “?” without Peek AI's doubt")
-        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "today")
+        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "Expected: today")
         XCTAssertFalse(localizer.parcelPeekAiDoubts(labelOnly, shown: true, now: now))
         localizer.language = .fr
 

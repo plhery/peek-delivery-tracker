@@ -28,9 +28,8 @@ final class AnalyticsTests: XCTestCase {
 
     func testCarrierLinksCountShownAndFollowedInTheSharedCatalog() throws {
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
-        // What a carrier's statuses mean, and its claim page under a delivered parcel that never came: each as it shows
-        // and as it is followed.
-        for name in ["parcel-carrier-statuses", "parcel-carrier-statuses-shown", "parcel-carrier-claim", "parcel-carrier-claim-shown"] {
+        // A carrier's claim page under a delivered parcel that never came: as it shows and as it is followed.
+        for name in ["parcel-carrier-claim", "parcel-carrier-claim-shown"] {
             XCTAssertTrue(catalog.actions.contains(name), name)
         }
     }

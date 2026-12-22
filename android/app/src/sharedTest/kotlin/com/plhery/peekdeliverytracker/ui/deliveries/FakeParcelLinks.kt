@@ -54,7 +54,6 @@ class FakeParcelLinks(
     override val pushAvailable: Boolean = true,
     override val asksParcelFeedback: Boolean = true,
 ) : ParcelLinkSource {
-    override val linkBaseUrl = "https://example.com/"
     val defaults = MemoryDefaults()
 
     /** What a read gives: a response, null for a link gone, or what it throws. */

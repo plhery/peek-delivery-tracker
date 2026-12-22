@@ -1028,7 +1028,6 @@ private struct SharedParcelNumber: View {
                     carrierLinks(pages.own[index], own: true)
                 }
                 carrierLinks(pages.loose, own: false)
-                CarrierStatusesLink(parcel: parcel, tint: tint)
             }
         }
     }

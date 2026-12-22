@@ -57,9 +57,7 @@ are virtual names, never real URLs.
   landing's foot is an action. A carrier's page counts the same way
   (`carriers/fr`, `carriers/fr/<id>`), under the language it is written in, including one
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
-  (`assistants/fr`). A tracked parcel's link to its carrier's status section counts
-  `parcel-carrier-statuses-shown` once as it shows for a parcel, and `parcel-carrier-statuses` as
-  it is followed, on the web and in both apps.
+  (`assistants/fr`).
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
   Apple, Google or OIDC that the reader closes before it comes back ends with outcome `cancelled`,
   not `error`. In the iPhone, iPad and Mac app a failed
@@ -440,13 +438,6 @@ id, its language and the parts read to `POST /api/public/page-reads` as the read
 it, under the same opt-outs as Umami and never from a browser a program drives. The request names
 no reader, and the server keeps only `metrics.carrier_page_reads`: readings each UTC day by page,
 language and part, which Grafana reads.
-
-A parcel's status link leads to `/carriers/<id>#statuses` (`/de/carriers/<id>#statuses` and so on
-outside English): `statuses` is a second
-address of the heading that opens the page's status section (`statusHeading` in
-[`src/guides/markdown.ts`](../src/guides/markdown.ts)), which the parcel views link only where the
-carrier's page in the reader's language has one (`src/generated/carrierStatuses.ts`, which the
-Android build copies in).
 
 ## Delivery email links followed
 

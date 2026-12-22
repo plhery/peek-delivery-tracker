@@ -1287,14 +1287,12 @@ final class Localizer: ObservableObject {
         return deliveryWindow(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
-    /// The date under the status on a parcel's page: the day it ended, else the window still to come, else, quieter
-    /// (`passed`), when it was expected. A copy no longer updated (`frozen`) has no estimate left to give, nor a day it
-    /// was expected.
+    /// The date under the status on a parcel's page: the day it ended, else the window still to come, which says it is
+    /// expected ("Expected: Wed 23 Dec"), as a bare day would read as the day the parcel came, else, quieter (`passed`),
+    /// when it was expected. A copy no longer updated (`frozen`) has no estimate left to give, nor a day it was expected.
     func parcelPageDate(_ parcel: Parcel, frozen: Bool, now: Date = Date()) -> (text: String, passed: Bool)? {
-        if let date = parcelCompletionDate(parcel, now: now)
-            ?? (frozen ? nil : parcelDeliveryWindow(parcel, now: now)) {
-            return (date, false)
-        }
+        if let ended = parcelCompletionDate(parcel, now: now) { return (ended, false) }
+        if !frozen, let window = parcelDeliveryWindow(parcel, now: now) { return (text("detail.expected", ["date": window]), false) }
         // Not beside a delivery round that is over, which names its day and says no delivery was recorded since.
         guard !frozen, !parcel.roundOver(now: now), let passed = parcelPassedEstimate(parcel, now: now) else { return nil }
         return (passed, true)

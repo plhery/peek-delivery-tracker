@@ -62,6 +62,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.WorldAtlas
@@ -659,6 +660,33 @@ class LivePassTest {
         assertFalse(exists(PAGE_PROMPT))
         assertFalse(textExists("Add postcode"))
         assertFalse(hasClick(PAGE_MARKS))
+    }
+
+    // The day the carrier expects.
+
+    /** An estimate says it is expected, also with its hours and to TalkBack; the day a parcel came stands on its own. */
+    @Test
+    fun anEstimateSaysItIsExpectedAndTheDayOfADeliveryStandsAlone() {
+        val lamp = DemoCards.parcel("Moon lamp").copy(expectedDelivery = "2026-11-04")
+        val hours = lamp.copy(
+            expectedDelivery = "2026-11-04T13:00:00Z",
+            carrierData = (lamp.carrierData ?: CarrierData()).copy(expectedDeliveryFrom = "2026-11-04T09:00:00Z"),
+        )
+        val beans = DemoCards.parcel("Coffee beans")
+        val localizer = Localizer(AppLanguage.En, variant = "android")
+        var shown by mutableStateOf(lamp)
+        card({ shown })
+        node(PAGE_DATE).assertTextEquals("Expected: Wed 4 Nov")
+
+        shown = hours
+        settle()
+        val window = requireNotNull(localizer.parcelDeliveryWindow(hours, CAPTURED))
+        assertTrue(window, window.startsWith("Wed 4 Nov, ") && "–" in window)
+        node(PAGE_DATE).assertTextEquals("Expected: $window")
+
+        shown = beans
+        settle()
+        node(PAGE_DATE).assertTextEquals(requireNotNull(localizer.parcelCompletionDate(beans, CAPTURED)))
     }
 
     // The day the carrier expected, once passed.

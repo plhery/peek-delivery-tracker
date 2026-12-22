@@ -517,10 +517,12 @@ internal fun LivePassCard(
                 checksStopped?.let {
                     Text(it, Modifier.testTag(PAGE_CHECKS_STOPPED), color = secondary, style = type.caption.sfLines())
                 }
-                // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A date
-                // Peek AI doubts takes its "?".
+                // An estimate says it is expected, as a bare day would read as the day the parcel came. A copy Peek no longer
+                // updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A date Peek AI doubts takes
+                // its "?".
                 val completion = localizer.parcelCompletionDate(parcel, now)
-                val date = completion ?: if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)
+                val estimate = if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)
+                val date = completion ?: estimate?.let { localizer.text("detail.expected", mapOf("date" to it)) }
                 if (date != null) {
                     val doubt = peekAiDoubt.takeIf { completion == null }
                     PeekAiDoubtedText(

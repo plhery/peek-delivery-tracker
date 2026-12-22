@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { READ_MS, SectionReads } from './SectionReads';
+import { READ_MS, readPart, SectionReads } from './SectionReads';
 
 const fetched = vi.fn();
 let visibility: DocumentVisibilityState = 'visible';
@@ -59,5 +59,15 @@ describe('the count of a carrier page’s parts read', () => {
     act(() => { vi.advanceTimersByTime(READ_MS * 2); });
     hide();
     expect(fetched).not.toHaveBeenCalled();
+  });
+});
+
+describe('the part of a carrier page being read', () => {
+  it('is the lead until a heading reaches the reading band, then the last heading in it', () => {
+    expect(readPart([500, 1200, 2000], 1000)).toBe(1);
+    expect(readPart([400, 1200, 2000], 1000)).toBe(2);
+    expect(readPart([-900, 100, 900], 1000)).toBe(3);
+    expect(readPart([-3000, -2000, -500], 1000)).toBe(4);
+    expect(readPart([], 1000)).toBe(1);
   });
 });

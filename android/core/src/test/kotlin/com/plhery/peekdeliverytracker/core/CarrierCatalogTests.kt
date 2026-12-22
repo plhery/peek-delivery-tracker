@@ -2371,8 +2371,8 @@ class CarrierCatalogTests {
         val folder = File(System.getProperty("java.io.tmpdir"), "carrier-catalog-${UUID.randomUUID()}")
         val cacheFile = CarrierCatalog.cacheFile(folder)
         try {
-            val pages = """{"swiss-post": {"page": "swiss-post", "statuses": ["en", "de"], "claim": "https://claims.example/swiss-post"},
-                "dhl": {"statuses": ["en"]}, "ups": 3}"""
+            val pages = """{"swiss-post": {"page": "swiss-post", "statuses": [], "claim": "https://claims.example/swiss-post"},
+                "dhl": {"claim": "https://claims.example/dhl"}, "ups": 3}"""
             val first = CarrierCatalog(
                 bundledCatalogData,
                 cacheFile = cacheFile,
@@ -2380,7 +2380,7 @@ class CarrierCatalogTests {
             )
             assertTrue(first.carrierPages.isEmpty())
             assertEquals(CarrierCatalogRefreshResult.Updated, first.refresh("https://delivery.example", force = true))
-            val read = mapOf("swiss-post" to CarrierSitePage("swiss-post", listOf("en", "de"), "https://claims.example/swiss-post"))
+            val read = mapOf("swiss-post" to CarrierSitePage("swiss-post", "https://claims.example/swiss-post"))
             assertEquals(read, first.carrierPages)
 
             val restarted = CarrierCatalog(cacheFile = cacheFile, loader = { CarrierCatalog.Response(304, body = ByteArray(0)) })

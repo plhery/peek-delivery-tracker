@@ -39,8 +39,6 @@ import kotlinx.serialization.json.jsonObject
 data class CarrierSitePage(
     /** The page's id, which the site leads on to its address in each language. */
     val page: String,
-    /** The languages whose page explains the carrier's statuses. */
-    val statuses: List<String> = emptyList(),
     /** The carrier's own page for a claim or complaint about a parcel, which its page cites. */
     val claim: String? = null,
 )

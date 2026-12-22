@@ -280,6 +280,8 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
     // parcel's own carrier gave no answer to the newest lookup.
     parcel: {
       ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined,
+      // Who delivers it is the owner's to say.
+      carrierQuestion: link.role === 'owner' && Array.isArray(link.carrierQuestion?.choices) ? link.carrierQuestion : undefined,
       ...(row.carrier_data?.carrier_unanswered ? { carrierUnanswered: true } : {}),
       ...postcode ? {
         dpdPostcode: postcode.postcode,

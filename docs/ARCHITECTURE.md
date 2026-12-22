@@ -523,8 +523,8 @@ Key server modules:
     hourly against the App Store). Its "Open" leads through a legacy host, since Safari opens
     the app only from a link to another site, and carries the owner key after `#k=`; the
     web never reads that key and takes it out of its own address.
-- **Reader feedback**: a parcel's page asks whether it is right, or who carries a parcel
-  no carrier was found for. An answer comes from the parcel's account
+- **Reader feedback**: a parcel's page asks whether it is right. App versions that don't ask
+  "Do you know who delivers it?" ([ROUTING.md](ROUTING.md)) ask who carries a parcel no carrier was found for here. An answer comes from the parcel's account
   (`/api/packages/{id}/feedback`) or from anyone holding its link
   (`/api/public/parcels/{linkId}/feedback`), never from a gift's recipient, who is not
   asked and is refused like a missing link.

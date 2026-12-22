@@ -1,6 +1,7 @@
 import type { Locale } from './lib/locale';
 import type {
   ApiCarrierId,
+  ApiCarrierQuestion,
   ApiEventPlace,
   ApiFromShop,
   ApiImportCharges,
@@ -43,6 +44,8 @@ export type SyncStatus = ApiSyncStatus;
  * peekAi.ts). Never the carrier's word: it is shown under the carrier's date, named as Peek's.
  */
 export type PeekAi = ApiPeekAi;
+/** What "Do you know who delivers it?" offers to tap (src/server/carrierQuestion.ts). */
+export type CarrierQuestion = ApiCarrierQuestion;
 
 /** The duties, taxes and fees the carrier lists for importing a parcel. */
 export type ImportCharges = ApiImportCharges;
@@ -139,6 +142,8 @@ export interface Parcel {
    * asked about it.
    */
   inputSuggested?: { carrier: CarrierId; field: 'dpdPostcode' | 'phoneDigits' };
+  /** For a parcel nobody answered for, what "Do you know who delivers it?" offers its owner. */
+  carrierQuestion?: CarrierQuestion;
   /** For a parcel filed under no carrier, the only carrier whose own format its number has, asked and not listing it since `since`. */
   likelyCarrier?: { carrier: CarrierId; since: string };
   /** The carrier whose tracker writes the parcel's timeline in advance: Peek shows its real scans as they arrive. */

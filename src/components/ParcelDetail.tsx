@@ -45,6 +45,7 @@ import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/fo
 import { estimateDay, estimateDays, namelessParcel, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
+import { settleCarrierPick } from '../lib/carrierAsk';
 import { useShowPeekAi } from '../lib/peekAi';
 import {
   awaitedCarrier,
@@ -56,10 +57,9 @@ import {
   parcelDisplayStatus,
   parcelStatusLabel,
   parcelRoundOver,
-  shownCarrier,
-  likelyCarrier,
   parcelHasCarrierUpdate,
   providerRequestText,
+  unfoundForAWeek,
   writtenAheadLine,
   writtenAheadOnly,
   writtenAheadPlanLine,
@@ -76,6 +76,7 @@ import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { DeleteDialog } from './DeleteDialog';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
+import { CarrierQuestion } from './CarrierQuestion';
 import { ShopBadge, useShopUnder } from './ShopBadge';
 import { openShopPage, shopPageReason, shopStageShown } from '../lib/shopPage';
 import { useShopShown, useShopStageShown } from '../lib/shopShown';
@@ -190,8 +191,6 @@ export function ParcelDetail({
   const { locale, languageTag, t, use24HourTime, weightUnit } = useI18n();
   const carrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
   const displayedCarrier = carrierInfo(displayedCarrierId(parcel), locale);
-  // While no carrier is known, the header names the one the number points to, as probable.
-  const headerCarrier = shownCarrier(parcel, displayedCarrier, t, locale);
   // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as its card in the list does.
   const deliveryId = deliveringCarrierId(parcel);
   const delivery = deliveryId ? carrierInfo(deliveryId, locale) : null;
@@ -251,9 +250,12 @@ export function ParcelDetail({
   const inputNeeded = parcel.inputNeeded?.field === 'dpdPostcode'
     && (!ownCarrierAsks || (!parcel.dpdPostcode && parcel.syncError !== 'carrier:input_required'))
     && !parcel.archivedAt && !['delivered', 'returned'].includes(current?.stage ?? '') ? parcel.inputNeeded : undefined;
-  // Or nobody has answered for the number yet, and its shape points to a carrier that cannot be asked without the
-  // postcode, or shows it only with the last 4 digits of a phone (J&T China's JT numbers).
-  const inputSuggested = !inputNeeded && ['dpdPostcode', 'phoneDigits'].includes(parcel.inputSuggested?.field ?? '')
+  // Or nobody has answered for the number yet: its owner may say who delivers it, and that carrier is asked at once.
+  const question = !inputNeeded && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
+    && !parcelHasCarrierUpdate(parcel) ? parcel.carrierQuestion : undefined;
+  // Without the question, a number whose shape points to a carrier that cannot be asked without the postcode, or shows
+  // it only with the last 4 digits of a phone (J&T China's JT numbers), asks for that.
+  const inputSuggested = !inputNeeded && !question && ['dpdPostcode', 'phoneDigits'].includes(parcel.inputSuggested?.field ?? '')
     && parcel.carrier === 'unknown' && !parcel.archivedAt && !current ? parcel.inputSuggested : undefined;
   const inputPrompt = inputNeeded ?? inputSuggested;
   // Or its carrier shows more with the delivery postcode it was saved without. An account's own postcode is given at
@@ -266,13 +268,10 @@ export function ParcelDetail({
   const phoneDigitsShowsMore = !inputPrompt && !postcodeShowsMore && !parcel.phoneDigits && !parcel.archivedAt
     && Boolean(parcel.lastSyncedAt) && parcel.syncError !== 'carrier:input_required' && !['delivered', 'returned'].includes(current?.stage ?? '')
     && carrierRequirements(parcel.carrier, parcel.trackingNumber).some(({ field }) => field === 'phoneDigits');
-  // Or the number has one carrier's own format, and that carrier does not list it yet: after a week, its owner is asked
-  // to choose another.
-  const likely = !inputPrompt && !parcel.archivedAt ? likelyCarrier(parcel) : null;
   // Or a number no carrier answered for that looks like a shop's order number or a shipping container's, or is shorter
   // than tracking numbers are: its owner is told where the tracking number is, and may choose the carrier. Only the
   // "Tracking added" event every saved parcel starts with is no answer.
-  const shape = !inputPrompt && !likely && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
+  const shape = !inputPrompt && !question && !parcel.likelyCarrier && !parcel.providerInputNeeded && parcel.carrier === 'unknown' && !parcel.archivedAt
     && !parcelHasCarrierUpdate(parcel) && !numberToCheck(parcel.syncError) ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
   // A shop's order number's note, a Shein package number's and an order reference's are counted once as they show for
   // the parcel, by shop, never with the number.
@@ -374,11 +373,14 @@ export function ParcelDetail({
   // shows for the parcel, and again as its reader archives, restores or deletes it from here.
   const toVerify = Boolean(parcel.toVerify && noteStore);
   useEffect(() => { if (toVerify) trackAction('parcel-to-verify-shown'); }, [toVerify, parcel.id]);
-  // The reader is asked whether the page is right, or who carries a parcel no carrier was found for: not about an
+  // The reader is asked whether the page is right: not about a parcel no carrier was found for, not about an
   // archived parcel, not before a first check, and not in the demo, whose parcels are stories.
   const feedbackNotes = useMemo(() => parcelFeedbackNotes(parcel.id), [parcel.id]);
   const sendFeedback = useMemo(() => apiAuth ? createAccountFeedback(apiAuth) : null, [apiAuth]);
   const moving = parcelHasCarrierUpdate(parcel);
+  // Whether the carrier the reader named for it turned out to have it, counted once its scans are here.
+  const answeredBy = moving ? parcel.carrier : null;
+  useEffect(() => { if (answeredBy && answeredBy !== 'unknown') settleCarrierPick(parcel.id, answeredBy); }, [answeredBy, parcel.id]);
   const showPeekAi = useShowPeekAi();
   // Re-checked on opening: the stage and date shimmer, the history holds a place for the news, the page says so from
   // 10 s, and Pip asks once the check has answered (parcelCheck.ts).
@@ -387,7 +389,7 @@ export function ParcelDetail({
   const sweep = sweeping ? ' check-sweep' : '';
   const feedback = useParcelFeedback({
     kind: !sendFeedback || parcel.archivedAt || !parcel.lastSyncedAt || sweeping ? null
-      : parcel.carrier === 'unknown' && !moving ? 'unknown' : automaticTracking || moving ? 'found' : null,
+      : (parcel.carrier !== 'unknown' && automaticTracking) || moving ? 'found' : null,
     update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
@@ -483,6 +485,15 @@ export function ParcelDetail({
   }
 
   // One tap moves the parcel to the carrier its number names; one that needs the postcode opens the sheet on it.
+  /** The carrier the reader says delivers it. It rejects with the words to show. */
+  async function askCarrier(id: CarrierId) {
+    try {
+      await onChangeCarrier(parcel, { carrier: id });
+    } catch (error) {
+      throw new Error(userErrorMessage(error, t, 'detail.changeCarrierFailed'));
+    }
+  }
+
   async function switchCarrier(id: CarrierId) {
     if (carrierRequirements(id, parcel.trackingNumber).length > 0) {
       setCarrierSheetInitial(id);
@@ -762,9 +773,9 @@ export function ParcelDetail({
             type="button"
             className="detail__carrier detail__carrier--editable"
             onClick={() => setEditingCarrier(true)}
-            aria-label={[t('detail.changeCarrierFrom', { carrier: headerCarrier.name }), deliveryLabel].filter(Boolean).join('. ')}
+            aria-label={[t('detail.changeCarrierFrom', { carrier: displayedCarrier.name }), deliveryLabel].filter(Boolean).join('. ')}
           >
-            <CarrierMark carrier={headerCarrier} />
+            <CarrierMark carrier={displayedCarrier} />
             {delivery && <span ref={deliveryMark} className="detail__delivery-mark" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
           </button>
           <ShopBadge ref={shopMark} shop={shop} className="detail__shop" />
@@ -815,12 +826,6 @@ export function ParcelDetail({
               setCarrierSheetInitial(inputPrompt.carrier);
               setEditingCarrier(true);
             }}>{t(inputPrompt.field === 'phoneDigits' ? 'detail.phoneDigitsAction' : 'detail.inputNeededAction')}</button>
-          </div>
-        )}
-        {likely && (
-          <div className="detail__input-needed" role="status">
-            <p>{t(likely.waited ? 'link.likely.week' : 'link.likely.body', { carrier: carrierInfo(likely.carrier, locale).name })}</p>
-            {likely.waited && <button type="button" className="text-button" onClick={() => setEditingCarrier(true)}>{t('link.likely.choose')}</button>}
           </div>
         )}
         {shape && (
@@ -919,6 +924,10 @@ export function ParcelDetail({
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
         <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} /></div>
       </section>
+      {question && <div className="detail__quiet"><CarrierQuestion question={question} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
+        note={question.kind === 'none' ? t('link.unknown.noFit') : unfoundForAWeek(parcel) ? t('link.unknown.week') : undefined}
+        used={usedCarriers} inputFor={parcel.inputSuggested?.carrier} onAsk={askCarrier}
+        onInput={(id) => { setCarrierSheetInitial(id); setEditingCarrier(true); }} /></div>}
       <ShopStoppedNotice parcel={parcel} className="detail__quiet" />
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
       {waitingAt && <PickupPointCard point={waitingAt} />}

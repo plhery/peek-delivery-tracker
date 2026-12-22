@@ -92,15 +92,13 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
+export function LinkCard({ parcel, stage, written, carrier, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
   /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
   written?: Stage | null;
   /** Null while no carrier is known. */
   carrier: CarrierInfo | null;
-  /** While none is, the carrier the number's own format points to, which the card names as probable. */
-  likely?: CarrierInfo | null;
   /** The carrier that delivers a parcel handed over by the first: its mark stands under the first one. */
   delivery: CarrierInfo | null;
   headline: string;
@@ -161,8 +159,7 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
         <ShopBadge ref={shopMark} shop={shopped || null} />
       </span>
         : carrier ? <CarrierMark carrier={carrier} />
-        : <span className="peekp-card__nocarrier"><Icon name="detect" />
-          {likely ? t('link.likely.carrier', { carrier: likely.name }) : t('link.unknown.carrier')}</span>}
+        : <span className="peekp-card__nocarrier"><Icon name="detect" />{t('link.unknown.carrier')}</span>}
       {bell}
     </div>
     {figure === 'hero' && <KraftPip carrier={carrier} number={number} open={delivered} hero sparks={false} ribbon={present} />}

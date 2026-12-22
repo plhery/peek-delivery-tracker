@@ -621,30 +621,72 @@ describe('shipment details', () => {
     expect(screen.queryByText(/may have this parcel/)).not.toBeInTheDocument();
   });
 
-  it('names the carrier a number’s own format points to, and after a week offers to choose another', async () => {
+  describe('the question about who delivers it', () => {
     const day = 24 * 3_600_000;
-    const view = show({ carrier: 'unknown', trackingNumber: 'EOB10293847561029384', likelyCarrier: { carrier: 'brt', since: new Date(Date.now() - day).toISOString() } });
-    expect(screen.getByText(/^Looks like a number from BRT, but it isn’t listed yet:/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Choose another carrier' })).not.toBeInTheDocument();
-    view.unmount();
-    show({ carrier: 'unknown', trackingNumber: 'EOB10293847561029384', likelyCarrier: { carrier: 'brt', since: new Date(Date.now() - 8 * day).toISOString() } });
-    expect(screen.getByText('BRT still doesn’t list it after a week. Check the number with the sender, or choose another carrier.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Choose another carrier' }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-  });
+    const asked = (values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) => show({ carrier: 'unknown', trackingNumber: '06080000000002',
+      syncStatus: 'waiting', createdAt: new Date(Date.now() - day).toISOString(), likelyCarrier: { carrier: 'dpd', since: '2026-09-10T10:00:00Z' },
+      events: [{ id: 'added', parcelId: 'parcel', stage: 'pending', description: 'Tracking added', occurredAt: '2026-09-10T12:00:00Z' }],
+      carrierQuestion: { kind: 'guess', choices: [{ carriers: ['dpd'] }, { carriers: ['seur'] }] }, ...values }, onChangeCarrier);
 
-  it('names the probable carrier where the header names the carrier, and waits for its first scan', () => {
-    // A synthetic number in DPD Switzerland's depot range, which no carrier has answered for yet.
-    const likely = { carrier: 'dpd' as const, since: new Date(Date.now() - 3_600_000).toISOString() };
-    const view = show({ carrier: 'unknown', trackingNumber: '06080000000002', syncStatus: 'waiting', likelyCarrier: likely });
-    expect(screen.getByRole('button', { name: 'Change carrier from Probably DPD Switzerland' })).toBeInTheDocument();
-    expect(screen.getAllByText('Waiting for DPD Switzerland’s first scan').length).toBeGreaterThan(0);
-    expect(screen.queryByText('No tracking history yet')).not.toBeInTheDocument();
-    view.unmount();
-    // Once another carrier answers for the number, the parcel is filed under it and the guess goes.
-    show({ carrier: 'seur', trackingNumber: '06080000000002', syncStatus: 'waiting', likelyCarrier: likely });
-    expect(screen.getByRole('button', { name: 'Change carrier from SEUR' })).toBeInTheDocument();
-    expect(screen.queryByText(/Probably|first scan/)).not.toBeInTheDocument();
+    it('asks the carrier tapped at once, and names none before', async () => {
+      const onChangeCarrier = vi.fn(async () => undefined);
+      asked({}, onChangeCarrier);
+      expect(screen.getByRole('button', { name: 'Change carrier from Unknown carrier' })).toBeInTheDocument();
+      expect(screen.queryByText(/Probably|first scan|may have this parcel|Looks like/)).not.toBeInTheDocument();
+      expect(screen.getByRole('region', { name: 'Do you know who delivers it?' })).toBeInTheDocument();
+      expect(screen.queryByText(/check the number with the sender/)).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'DPD Switzerland' }));
+      expect(onChangeCarrier).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: 'parcel' }), { carrier: 'dpd' });
+    });
+
+    it('says why when the carrier could not be saved', async () => {
+      asked({}, vi.fn(async () => { throw new Error('offline'); }));
+      await userEvent.click(screen.getByRole('button', { name: 'SEUR' }));
+      expect(await screen.findByRole('alert')).not.toBeEmptyDOMElement();
+      expect(screen.getByRole('button', { name: 'SEUR' })).toBeEnabled();
+    });
+
+    it('opens the field of a carrier that needs a postcode, in place of a prompt that names it', async () => {
+      const onChangeCarrier = vi.fn();
+      asked({ trackingNumber: '12345678', inputSuggested: { carrier: 'mondial-relay', field: 'dpdPostcode' },
+        carrierQuestion: { kind: 'several', choices: [{ carriers: ['mondial-relay'] }] } }, onChangeCarrier);
+      expect(screen.queryByText(/may have this parcel/)).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Mondial Relay' }));
+      expect(screen.getByRole('button', { name: 'Carrier Mondial Relay' })).toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: /^Delivery postcode/ })).toBeInTheDocument();
+      expect(onChangeCarrier).not.toHaveBeenCalled();
+    });
+
+    it('opens the field of a carrier that found the number only with phone digits', async () => {
+      const onChangeCarrier = vi.fn();
+      asked({ trackingNumber: 'JT0805136742918', inputSuggested: { carrier: 'j-and-t-cn', field: 'phoneDigits' },
+        carrierQuestion: { kind: 'several', choices: [{ carriers: ['j-and-t-cn'] }] } }, onChangeCarrier);
+      await userEvent.click(screen.getByRole('button', { name: 'J&T Express China' }));
+      expect(screen.getByRole('textbox', { name: /^Last 4 digits of the phone number/ })).toBeInTheDocument();
+      expect(onChangeCarrier).not.toHaveBeenCalled();
+    });
+
+    it('says to check a number after a week, or one of a kind no carrier uses', () => {
+      const old = asked({ createdAt: new Date(Date.now() - 8 * day).toISOString() });
+      expect(screen.getByText('Still not found after a week: check the number with the sender.')).toBeInTheDocument();
+      old.unmount();
+      asked({ carrierQuestion: { kind: 'none', choices: [] } });
+      expect(screen.getByText('Peek doesn’t recognize this number: check it against the shipping email.')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeInTheDocument();
+    });
+
+    it('goes once the parcel is archived, scanned or filed, or while a carrier that has it asks for a postcode', () => {
+      const values: Partial<ParcelWithEvents>[] = [
+        { archivedAt: '2026-09-12T10:00:00Z' }, { carrier: 'seur' },
+        { events: [{ id: 'event', parcelId: 'parcel', stage: 'registered', description: 'Label created', occurredAt: '2026-09-10T10:00:00Z' }] },
+        { inputNeeded: { carrier: 'mondial-relay', field: 'dpdPostcode' } },
+      ];
+      for (const value of values) {
+        const view = asked(value);
+        expect(screen.queryByText('Do you know who delivers it?')).not.toBeInTheDocument();
+        view.unmount();
+      }
+    });
   });
 
   it('tells an order number or a short number no carrier answered for, and offers to choose the carrier', async () => {

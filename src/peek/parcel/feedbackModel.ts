@@ -15,15 +15,15 @@ import type { ParcelWithEvents, Stage, TrackingEvent } from '../../types';
 import type { FeedbackMemory } from './feedbackMemory';
 
 /**
- * What a reader says of a parcel: that what is shown is right, what is off,
- * that it hasn't come, or who carries a parcel no carrier was found for. The question stands on
+ * What a reader says of a parcel: that what is shown is right, what is off, or
+ * that it hasn't come. The question stands on
  * the page whenever there is something to judge, until its reader answers it: then it waits
  * for the parcel's next update (`sameUpdate`), and the reader opens it again only by choice.
  * The one asked on the way back from the carrier's site keeps quiet about what was answered.
  */
 
 /** An answer as the page words it; sending adds the app and the language. */
-export type ParcelFeedback = Omit<ApiParcelFeedbackRequest, 'app' | 'locale'>;
+export type ParcelFeedback = Omit<ApiParcelFeedbackRequest, 'app' | 'locale' | 'answer'> & { answer: Exclude<ApiParcelFeedbackRequest['answer'], 'found_elsewhere'> };
 export type SendParcelFeedback = (feedback: ApiParcelFeedbackRequest) => Promise<void>;
 
 export const FEEDBACK_REASONS: readonly ApiParcelFeedbackReason[] = ['arrived', 'status', 'steps', 'time_place', 'estimate', 'carrier', 'other'];

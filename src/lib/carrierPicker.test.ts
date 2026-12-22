@@ -68,6 +68,19 @@ describe('carrier search', () => {
     expect(names('gls', ['gls-ch'])[0]).toBe('GLS Switzerland');
   });
 
+  it('finds the carrier of a tracking page or a site someone pastes', () => {
+    const ids = (query: string) => search(query).map((result) => result.carrier.id);
+    expect(ids('https://www.inpost.pl/sledzenie-przesylek?number=000000000000000000000001')[0]).toMatch(/^inpost/);
+    expect(ids('seur.com')).toContain('seur');
+    expect(ids('HTTPS://WWW.SEUR.COM/')).toContain('seur');
+    // Another host of the same site, and a page's own host before it.
+    expect(ids('dpd.de')).toContain('dpd-de');
+    expect(ids('dpd.de')).not.toContain('dhl');
+    // A site of no carrier finds none by its address, and a name with a dot is still a name.
+    expect(ids('shop.example.test/orders/1')).toEqual([]);
+    expect(names('st. ').length).toBeGreaterThan(0);
+  });
+
   it('finds nothing for text no carrier has', () => {
     expect(search('zzqx')).toEqual([]);
     expect(search('   ')).toEqual([]);

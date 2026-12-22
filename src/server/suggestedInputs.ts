@@ -1,11 +1,12 @@
 import 'server-only';
 import type { ApiCarrierDetectionResponse, ApiCarrierId } from '../generated/apiContract';
 import { detectCarrierMatch, phoneDigitsCandidate } from '../lib/carriers';
+import { carrierQuestion, carrierRows } from './carrierQuestion';
 import { AUTOMATIC_CARRIER_IDS } from './carriers';
 import { isRecord, type JsonObject } from './types';
 
-/** The inputs beyond the delivery postcode that the app sending a request can ask a reader for. */
-export type ClientInputs = { phoneDigits: boolean };
+/** What the app sending a request can ask a reader for, beyond the delivery postcode: phone digits, and who delivers the parcel. */
+export type ClientInputs = { phoneDigits: boolean; carrierQuestion?: boolean };
 
 /**
  * The inputs the app names in its `X-Peek-Inputs` header (comma-separated). An input that may find a parcel is
@@ -13,19 +14,13 @@ export type ClientInputs = { phoneDigits: boolean };
  */
 export function clientInputs(request: Request): ClientInputs {
   const named = (request.headers.get('x-peek-inputs') ?? '').split(',').map((name) => name.trim());
-  return { phoneDigits: named.includes('phoneDigits') };
+  return { phoneDigits: named.includes('phoneDigits'), carrierQuestion: named.includes('carrierQuestion') };
 }
 
 /** The one carrier that shows a number of this shape only with the last 4 digits of a phone (J&T China's JT numbers). */
 function phoneDigitsCarrier(number: string): ApiCarrierId | undefined {
   const carrier = phoneDigitsCandidate(detectCarrierMatch(number).candidates, number);
   return carrier && AUTOMATIC_CARRIER_IDS.has(carrier) ? carrier as ApiCarrierId : undefined;
-}
-
-/** Whether a carrier wrote any of the parcel's rows: Peek's own (`app:` source), such as "Tracking added", don't count. */
-function carrierRows(row: JsonObject): boolean {
-  return Array.isArray(row.tracking_events) && row.tracking_events.some((event) =>
-    !(isRecord(event) && typeof event.provider_event_id === 'string' && event.provider_event_id.startsWith('app:')));
 }
 
 /**
@@ -45,13 +40,19 @@ export function suggestedPhoneDigits(row: JsonObject): { carrier: ApiCarrierId; 
   return carrier ? { carrier, field: 'phoneDigits' } : undefined;
 }
 
-/** An owner's stored parcel with the phone digits it may give (`routing.input_suggested`) when the app asks for them, to be placed for serving. */
+/**
+ * An owner's stored parcel with what the app can ask for it, to be placed for serving: the phone digits it may give
+ * (`routing.input_suggested`), and who delivers it (`routing.carrier_question`, carrierQuestion.ts).
+ */
 export function withSuggestedInputs(row: JsonObject, inputs: ClientInputs): JsonObject {
   const suggested = inputs.phoneDigits ? suggestedPhoneDigits(row) : undefined;
-  if (!suggested) return row;
+  const question = inputs.carrierQuestion ? carrierQuestion(row, suggested?.carrier) : undefined;
+  if (!suggested && !question) return row;
   const metadata = isRecord(row.carrier_data) ? row.carrier_data : {};
   const routing = isRecord(metadata.routing) ? metadata.routing : {};
-  return { ...row, carrier_data: { ...metadata, routing: { ...routing, input_suggested: suggested } } };
+  return { ...row, carrier_data: { ...metadata, routing: {
+    ...routing, ...(suggested ? { input_suggested: suggested } : {}), ...(question ? { carrier_question: question } : {}),
+  } } };
 }
 
 /**

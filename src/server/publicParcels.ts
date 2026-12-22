@@ -35,6 +35,7 @@ import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
 import { loadCarrierOutages } from './carrierOutages';
+import { carrierQuestion } from './carrierQuestion';
 import { suggestedPhoneDigits, type ClientInputs } from './suggestedInputs';
 
 export { numberHint } from './hiddenNumbers';
@@ -538,9 +539,10 @@ function isoTime(value: unknown): string | null {
  * have the parcel, or, for an app that can ask for them, the one that shows its
  * number only with the last 4 digits of a phone (suggestedInputs.ts, from the
  * stored row). The
- * carrier's name and the input, nothing it told about the parcel.
+ * carrier's name and the input, nothing it told about the parcel. Beside a suggestion or without one, an app that can
+ * ask it is given "Do you know who delivers it?" (carrierQuestion.ts).
  */
-function inputAsked(row: JsonObject, stored: JsonObject, inputs: ClientInputs): Pick<ApiParcelLink, 'inputNeeded' | 'inputSuggested'> {
+function inputAsked(row: JsonObject, stored: JsonObject, inputs: ClientInputs): Pick<ApiParcelLink, 'inputNeeded' | 'inputSuggested' | 'carrierQuestion'> {
   const routing = isRecord(row.carrier_data) && isRecord(row.carrier_data.routing) ? row.carrier_data.routing : {};
   if (row.one_off !== true || row.current_stage === 'delivered' || row.current_stage === 'returned') return {};
   const needed = routing.input_needed;
@@ -548,11 +550,13 @@ function inputAsked(row: JsonObject, stored: JsonObject, inputs: ClientInputs): 
     && (needed.carrier !== row.carrier || !String(row.dpd_postcode ?? '').trim())) {
     return { inputNeeded: { carrier: needed.carrier as ApiCarrierId, field: 'dpdPostcode' } };
   }
+  const digits = inputs.phoneDigits ? suggestedPhoneDigits(stored) : undefined;
+  const question = inputs.carrierQuestion ? carrierQuestion(stored, digits?.carrier) : undefined;
+  const asked = question ? { carrierQuestion: question } : {};
   const suggested = routing.input_suggested;
   if (row.carrier === 'unknown' && !isRecord(needed) && isRecord(suggested) && suggested.field === 'dpdPostcode'
-    && typeof suggested.carrier === 'string') return { inputSuggested: { carrier: suggested.carrier as ApiCarrierId, field: 'dpdPostcode' } };
-  const digits = inputs.phoneDigits ? suggestedPhoneDigits(stored) : undefined;
-  return digits ? { inputSuggested: digits } : {};
+    && typeof suggested.carrier === 'string') return { inputSuggested: { carrier: suggested.carrier as ApiCarrierId, field: 'dpdPostcode' }, ...asked };
+  return { ...(digits ? { inputSuggested: digits } : {}), ...asked };
 }
 
 /**

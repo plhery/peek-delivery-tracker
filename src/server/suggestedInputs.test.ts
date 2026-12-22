@@ -18,6 +18,19 @@ describe('clientInputs', () => {
   });
 });
 
+describe('the question about who delivers it', () => {
+  const asking = (value?: string) => clientInputs(new Request('https://delivery.example/api/packages', { headers: value ? { 'X-Peek-Inputs': value } : {} }));
+
+  it('goes only to an app that names it, beside the digits it may give, with their carrier alone for its name', () => {
+    const both = withSuggestedInputs(checked, asking('phoneDigits, carrierQuestion'));
+    expect(both.carrier_data).toMatchObject({ lookup_country_hint: 'FR', routing: { input_suggested: { carrier: 'j-and-t-cn' },
+      carrier_question: { choices: [{ carriers: ['j-and-t-cn'] }] } } });
+    expect(withSuggestedInputs(checked, asking('phoneDigits')).carrier_data).not.toHaveProperty('routing.carrier_question');
+    expect(withSuggestedInputs(checked, asking('carrierQuestion')).carrier_data).not.toHaveProperty('routing.input_suggested');
+    expect(withSuggestedInputs(checked, asking())).toBe(checked);
+  });
+});
+
 describe('suggestedPhoneDigits', () => {
   it('names the carrier for a checked parcel filed under no carrier that nobody answered for', () => {
     expect(suggestedPhoneDigits(checked)).toEqual({ carrier: 'j-and-t-cn', field: 'phoneDigits' });

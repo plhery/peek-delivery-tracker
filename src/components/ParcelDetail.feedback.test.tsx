@@ -17,7 +17,6 @@ function open(values: Partial<ParcelWithEvents> = {}, signedIn = true, onPeek = 
 }
 const requests = (fetch: ReturnType<typeof vi.fn<typeof globalThis.fetch>>) => fetch.mock.calls.filter(([path]) => String(path).endsWith('/feedback'));
 const bubble = () => document.querySelector<HTMLElement>('.peekfb-bubble');
-const row = () => document.querySelector<HTMLElement>('.peekfb-ask');
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -55,19 +54,9 @@ describe('the question in the detail of an account’s parcel', () => {
     expect(screen.queryByRole('button', { name: 'Report a problem' })).toBeNull();
   });
 
-  it('asks who carries a parcel no carrier was found for', async () => {
-    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response(null, { status: 204 }));
-    vi.stubGlobal('fetch', fetch);
-    const user = userEvent.setup();
+  it('is not asked about a parcel no carrier was found for', () => {
     open({ carrier: 'unknown', events: [] });
-    expect(bubble()).toBeNull();
-    await user.click(within(row()!).getByRole('button', { name: 'Yes' }));
-    const sheet = screen.getByRole('dialog', { name: 'Who’s carrying it?' });
-    await user.type(within(sheet).getByLabelText('Carrier or shop'), 'Zephyr Express');
-    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
-    await waitFor(() => expect(requests(fetch)).toHaveLength(1));
-    expect(JSON.parse(String(requests(fetch)[0][1]!.body))).toMatchObject({ answer: 'found_elsewhere', carrierName: 'Zephyr Express' });
-    await waitFor(() => expect(within(row()!).getByRole('status')).toHaveTextContent('Thanks, that helps Peek learn this carrier.'));
+    expect(document.querySelector('.peekfb')).toBeNull();
   });
 
   it('is not asked about an archived parcel, about one the carrier was never asked for, nor in the demo', () => {
@@ -77,19 +66,13 @@ describe('the question in the detail of an account’s parcel', () => {
     const unchecked = open({ lastSyncedAt: undefined });
     expect(bubble()).toBeNull();
     unchecked.unmount();
-    // The demo's parcels are stories: its reader is asked nothing, found or not.
-    const demo = open({}, false);
+    // The demo's parcels are stories: its reader is asked nothing.
+    open({}, false);
     expect(bubble()).toBeNull();
-    demo.unmount();
-    open({ carrier: 'unknown', events: [] }, false);
-    expect(row()).toBeNull();
   });
 
   it('is not asked on a site that keeps no answers', () => {
-    const found = open({}, true, false);
+    open({}, true, false);
     expect(bubble()).toBeNull();
-    found.unmount();
-    open({ carrier: 'unknown', events: [] }, true, false);
-    expect(row()).toBeNull();
   });
 });

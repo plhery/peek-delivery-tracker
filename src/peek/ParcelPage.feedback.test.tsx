@@ -39,7 +39,6 @@ async function open(shown: ParcelLinkView, linkId = LINK_ID, onPeek = true) {
   return page;
 }
 const bubble = () => document.querySelector<HTMLElement>('.peekfb-bubble');
-const row = () => document.querySelector<HTMLElement>('.peekfb-ask');
 
 beforeEach(() => {
   mocks.read.mockReset();
@@ -111,22 +110,14 @@ describe('the question on a parcel’s page', () => {
     await waitFor(() => expect(mocks.feedback).toHaveBeenCalledExactlyOnceWith(LINK_ID, expect.objectContaining({ answer: 'wrong', reasons: ['steps'], asked: 'back' }), OWNER_KEY));
   });
 
-  it('asks in a row who carries a parcel no carrier was found for', async () => {
-    const user = userEvent.setup();
+  it('is not asked about a parcel no carrier was found for', async () => {
     await open(view({ events: [scan('pending', 60)], parcel: { carrier: 'unknown', syncStatus: 'waiting' } }));
-    expect(bubble()).toBeNull();
-    expect(within(row()!).getByText('Does the carrier’s own site show it?')).toBeVisible();
-    await user.click(within(row()!).getByRole('button', { name: 'Yes' }));
-    const sheet = screen.getByRole('dialog', { name: 'Who’s carrying it?' });
-    await user.type(within(sheet).getByLabelText('Carrier or shop'), 'Zephyr Express');
-    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
-    await waitFor(() => expect(mocks.feedback).toHaveBeenCalledExactlyOnceWith(LINK_ID, expect.objectContaining({ answer: 'found_elsewhere', carrierName: 'Zephyr Express' }), OWNER_KEY));
+    expect(document.querySelector('.peekfb')).toBeNull();
   });
 
   it('is not asked of a gift’s recipient, wrapped or opened, and is asked of who gave it', async () => {
     const wrapped = await open(view({ owner: false, link: { gift: true } }));
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
     wrapped.unmount();
     const opened = await open(view({ owner: false, link: { gift: true }, events: arrived }));
     expect(bubble()).toBeNull();
@@ -143,7 +134,6 @@ describe('the question on a parcel’s page', () => {
     renderOnPeek(<ParcelPage linkId={LINK_ID} />);
     await screen.findByRole('heading', { level: 1 });
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
     await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(2), { timeout: 4_000 });
     await waitFor(() => expect(within(bubble()!).getByText('Did I get this one right?')).toBeVisible());
   });
@@ -155,13 +145,11 @@ describe('the question on a parcel’s page', () => {
     sample.unmount();
     await open(view({ events: [scan('pending', 0)], parcel: { syncStatus: 'pending', lastSyncedAt: undefined } }));
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
   });
 
   it('is not asked on a site that keeps no answers', async () => {
     await open(view(), LINK_ID, false);
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
     expect(mocks.feedback).not.toHaveBeenCalled();
   });
 });

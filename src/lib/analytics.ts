@@ -24,7 +24,7 @@ export type LandingPart = 'pill-rating' | 'ways' | 'moves' | 'estimate' | 'revie
  * or what a link to a number filled: the front door's field (`door`) or the deliveries' Add (`add`).
  */
 export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app' | 'door' | 'add'
-  | LandingPart | PushKind | AppFunction;
+  | LandingPart | PushKind | AppFunction | CarrierAskSpot;
 /** A function an assistant calls in the page (pageTools.ts), sent with `app-function` as the Android app's are. */
 export type AppFunction = 'list-parcels' | 'get-parcel' | 'open-parcel' | 'add-parcel';
 /** Why an assistant's call failed, sent with `app-function` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
@@ -49,7 +49,14 @@ export type ShopReason = ShopId | 'other';
 export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
 /** Why a reader waits for a parcel's check, sent with the `parcel-checking-*` events: the apps or a link opened, or a refresh. */
 export type CheckReason = 'opened' | 'refresh';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
+/**
+ * What a parcel's number told when "Do you know who delivers it?" showed: one carrier (`guess`), several or none, sent
+ * with the `parcel-carrier-ask-*` events ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type CarrierAskReason = 'guess' | 'several' | 'none';
+/** Which of the question's buttons was tapped: a carrier by its place, or "Another carrier". */
+export type CarrierAskSpot = 'first' | 'second' | 'third' | 'other';
+export type AnalyticsReason = CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
   | AppFunctionFailure | CheckReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;

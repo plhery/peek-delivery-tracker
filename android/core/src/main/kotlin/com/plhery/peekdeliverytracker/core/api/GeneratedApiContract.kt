@@ -11276,6 +11276,12 @@ data class LikelyCarrier(
 )
 
 @Serializable
+data class CarrierQuestion(
+    val kind: CarrierQuestionKind,
+    val choices: List<CarrierQuestionChoicesItem>,
+)
+
+@Serializable
 data class TrackingEvent(
     val id: UUID,
     @SerialName("package_id") val packageId: UUID,
@@ -12075,6 +12081,7 @@ data class ParcelLink(
     val giftWords: GiftWords? = null,
     val inputNeeded: ParcelLinkInputNeeded? = null,
     @Serializable(with = LenientParcelLinkInputSuggestedSerializer::class) val inputSuggested: ParcelLinkInputSuggested? = null,
+    val carrierQuestion: CarrierQuestion? = null,
     val postcode: ParcelLinkPostcode? = null,
     @Serializable(with = LenientParcelLinkProviderInputNeededSerializer::class) val providerInputNeeded: ParcelLinkProviderInputNeeded? = null,
 )
@@ -12902,6 +12909,24 @@ enum class EventPlacePrecision(val rawValue: String) {
 }
 
 @Serializable
+enum class CarrierQuestionKind(val rawValue: String) {
+    @SerialName("guess") Guess("guess"),
+    @SerialName("several") Several("several"),
+    @SerialName("none") None("none"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): CarrierQuestionKind? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+data class CarrierQuestionChoicesItem(
+    val name: String? = null,
+    val carriers: List<CarrierId>,
+)
+
+@Serializable
 enum class PeekAiStepKind(val rawValue: String) {
     @SerialName("depot") Depot("depot"),
     @SerialName("customs") Customs("customs"),
@@ -13396,6 +13421,7 @@ data class CarrierDataRouting(
     @SerialName("postcode_refused") val postcodeRefused: CarrierPostcodeRefused? = null,
     @SerialName("served_elsewhere") val servedElsewhere: CarrierServedElsewhere? = null,
     @SerialName("input_suggested") @Serializable(with = LenientCarrierInputSuggestedSerializer::class) val inputSuggested: CarrierInputSuggested? = null,
+    @SerialName("carrier_question") val carrierQuestion: CarrierQuestion? = null,
     @SerialName("likely_carrier") val likelyCarrier: LikelyCarrier? = null,
     @SerialName("provider_input_needed") val providerInputNeeded: ProviderInputNeeded? = null,
     @SerialName("next_check_at") val nextCheckAt: String? = null,

@@ -162771,6 +162771,14 @@ export interface ApiLikelyCarrier {
   "since": string;
 }
 
+export interface ApiCarrierQuestion {
+  "kind": "guess" | "several" | "none";
+  "choices": Array<{
+  "name"?: string;
+  "carriers": Array<ApiCarrierId>;
+}>;
+}
+
 export interface ApiTrackingEventRow {
   "id": string;
   "package_id": string;
@@ -162944,6 +162952,7 @@ export interface ApiPackageRow {
   "carrier": ApiCarrierId;
   "field": "dpdPostcode" | "phoneDigits";
 };
+  "carrier_question"?: ApiCarrierQuestion;
   "likely_carrier"?: ApiLikelyCarrier;
   "provider_input_needed"?: {
   "provider": string;
@@ -163423,6 +163432,7 @@ export interface ApiParcelLink {
   "carrier": ApiCarrierId;
   "field": "dpdPostcode" | "phoneDigits";
 };
+  "carrierQuestion"?: ApiCarrierQuestion;
   "postcode"?: {
   "postcode": string;
   "country"?: string;

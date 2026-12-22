@@ -168195,6 +168195,50 @@
           }
         }
       },
+      "CarrierQuestion": {
+        "type": "object",
+        "description": "For a parcel filed under no carrier that nobody answered for yet, what the reader may tap under \"Do you know who delivers it?\", sent only to a client whose X-Peek-Inputs header names carrierQuestion. `kind` says what the number tells: that one carrier is likely (`guess`, the first choice), which ones it fits (`several`) or nothing (`none`, without choices). Nothing says that any of them has the parcel.",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "choices"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "guess",
+              "several",
+              "none"
+            ]
+          },
+          "choices": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "The names to tap, likeliest first.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "carriers"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name several of the catalog's carriers share, such as DPD: a tap on it lists `carriers`. Absent for one carrier, which the client names itself."
+                },
+                "carriers": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/components/schemas/CarrierId"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "TrackingEventRow": {
         "type": "object",
         "additionalProperties": false,
@@ -169144,6 +169188,9 @@
                         ]
                       }
                     }
+                  },
+                  "carrier_question": {
+                    "$ref": "#/components/schemas/CarrierQuestion"
                   },
                   "likely_carrier": {
                     "description": "For a parcel filed under no carrier, the carrier whose own number format the number has, or the only one detection prefers for it, which was asked and has not said it knows the number. `since` is when a check first found it so.",
@@ -171313,6 +171360,10 @@
                 ]
               }
             }
+          },
+          "carrierQuestion": {
+            "description": "Sent to the owner of a lookup only, who answers by changing its carrier.",
+            "$ref": "#/components/schemas/CarrierQuestion"
           },
           "postcode": {
             "type": "object",

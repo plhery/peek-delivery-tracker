@@ -2,7 +2,7 @@ import { carrierInfo, displayedCarrierId, type CarrierInfo } from './carriers';
 import type { Locale } from './locale';
 import { localizedDeliveryEstimate, type MessageKey, type Translate } from './messages';
 import { isActiveParcel, nextPriorityParcel, prioritizeActiveParcels } from './parcelPriority';
-import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelCompletionScan, parcelStatusLabel, shownCarrier } from './parcelStatus';
+import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelCompletionScan, parcelStatusLabel } from './parcelStatus';
 import { parcelPeekAi, peekAiCardWords, peekAiDoubts } from './peekAi';
 import { pickupPoint } from './pickupPoint';
 import { currentEvent, currentStage } from './stages';
@@ -134,7 +134,7 @@ function widgetData(parcels: ParcelWithEvents[], wording: WidgetWording, at: num
 
 function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: WidgetWording, at: number): Shown {
   const { t, locale, languageTag, use24HourTime } = wording;
-  const carrier = shownCarrier(parcel, carrierInfo(displayedCarrierId(parcel), locale), t, locale);
+  const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
   const estimate = parcelDeliveryEstimate(parcel, at);

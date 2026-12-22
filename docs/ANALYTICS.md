@@ -97,6 +97,14 @@ are virtual names, never real URLs.
   from the page's ••• menu (`parcel-carrier-help`), searches and the archived parcels opened. The usage
   dashboard's "Guests' lists and pages" table splits them by guest or account, beside another carrier chosen for a
   refused number (`parcel-link-choose-carrier`).
+  "Do you know who delivers it?", on the page of a parcel no carrier was found for, counts
+  `parcel-carrier-ask-shown` each time a page shows it, and `parcel-carrier-ask-pick` as one of its buttons is
+  tapped, with `spot` its place (`first`, `second`, `third`, or `other` for "Another carrier" and "Choose the
+  carrier"). Once a carrier's scans are on the page, `parcel-carrier-ask-answered` counts once per parcel whether they
+  come from the carrier tapped (outcome `success`) or another (`error`); the device remembers the tap for a month. All
+  three carry what the number told as their `reason`: one carrier (`guess`), several (`several`) or none (`none`),
+  never a carrier or the number. The usage dashboard's "Do you know who delivers it?" table counts them per platform,
+  page (a link's or the account's), reason and week.
   A parcel out for delivery on a round that is over ("Out for delivery yesterday", "No delivery
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per

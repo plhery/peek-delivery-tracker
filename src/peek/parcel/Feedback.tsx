@@ -24,21 +24,20 @@ import { Toast } from './Toast';
 /**
  * The question a parcel's page asks its reader. For a parcel a carrier
  * answers for, Pip asks where the history ends whether he got it right, and
- * the page asks once more on the way back from the carrier's own site. For a
- * parcel no carrier was found for, a row asks whether the carrier's site
- * shows it. Both stand on every visit, for what the reader tells only later,
- * except Pip's once its reader answered him: he waits for the parcel's next
- * update, and the reader opens him again from the page's menu, or from a
- * link in his place on a page without one. An answer is given in place; a sheet takes
- * the words. A reader who hasn't received the parcel is given the next step:
+ * the page asks once more on the way back from the carrier's own site. He
+ * stands on every visit, for what the reader tells only later, until its reader
+ * answered him: he waits for the parcel's next update, and the reader opens him
+ * again from the page's menu, or from a link in his place on a page without
+ * one. An answer is given in place; a sheet takes the words. A parcel no carrier
+ * was found for has a question of its own (CarrierQuestion.tsx). A reader who hasn't received the parcel is given the next step:
  * who to ask, in the words that fit what the page says. A wrong status or estimate
  * may hide a delivery issue: Pip's reply names the carrier to contact, and so
  * does a quiet line in his place until the next update, after either answer or
  * "I haven't received it".
  */
 export interface FeedbackSubject {
-  /** A carrier answers for the parcel, or none was found. Null asks nothing. */
-  kind: 'found' | 'unknown' | null;
+  /** A carrier answers for the parcel. Null asks nothing. */
+  kind: 'found' | null;
   /** What the page shows of the parcel (`updateIdentity`): an answer holds the question back until it changes. */
   update: string;
   /** The carrier's name, for the line that says what an answer carries. */
@@ -75,17 +74,16 @@ export interface DeliveryMark {
  * `held`: its reader answered about what the page shows, and the question waits for the next update (`heldBack`).
  * `missing`: its reader hasn't received the parcel and is shown the next step, until a note follows (`missing-noted`).
  */
-type Moment = 'ask' | 'held' | 'reasons' | 'sent' | 'noted' | 'missing' | 'missing-noted' | 'right' | 'early' | 'named';
+type Moment = 'ask' | 'held' | 'reasons' | 'sent' | 'noted' | 'missing' | 'missing-noted' | 'right';
 type Open =
   | { sheet: 'wrong'; id: string; reasons: readonly ApiParcelFeedbackReason[]; asked: 'page' | 'back' }
-  | { sheet: 'missing'; id: string; page: FeedbackPage }
-  | { sheet: 'carrier' };
+  | { sheet: 'missing'; id: string; page: FeedbackPage };
 type Word = { say: 'back'; site: string } | { say: 'back-right' | 'back-sent' | 'failed' };
 /** The carrier's help page, named as it is linked. */
 export interface CarrierContact { carrier: string; href: string }
 
 const ACTIONS = {
-  right: 'parcel-feedback-right', wrong: 'parcel-feedback-wrong', found_elsewhere: 'parcel-feedback-carrier', not_received: 'parcel-feedback-not-received',
+  right: 'parcel-feedback-right', wrong: 'parcel-feedback-wrong', not_received: 'parcel-feedback-not-received',
 } as const;
 /** What is off, said, may be a delivery issue rather than Peek's reading: the reply and the line after it name the carrier to contact. */
 const ISSUE_REASONS: readonly ApiParcelFeedbackReason[] = ['status', 'estimate'];
@@ -113,11 +111,9 @@ const AWAY_MS = 1_500;
 const NOTE_LIMIT = 4_000;
 /** A note this close to its limit shows how many characters are left, so nothing is cut off unseen. */
 const NOTE_WARNING = 200;
-const CARRIER_LIMIT = 120;
-const PAGE_LIMIT = 500;
 
 export interface ParcelFeedbackState {
-  kind: 'found' | 'unknown' | null;
+  kind: 'found' | null;
   carrier: string;
   /** What a reader may say is off. */
   reasons: readonly ApiParcelFeedbackReason[];
@@ -148,10 +144,7 @@ export interface ParcelFeedbackState {
   notReceived(): void;
   addNote(): void;
   wrongOnReturn(): void;
-  elsewhere(): void;
-  notYet(): void;
   sendWords(reasons: readonly ApiParcelFeedbackReason[], note: string): Promise<boolean>;
-  sendCarrier(name: string, page: string): Promise<boolean>;
   close(): void;
 }
 
@@ -188,7 +181,7 @@ export function useParcelFeedback({
   const [open, setOpen] = useState<Open | null>(null);
   const [word, setWord] = useState<Word | null>(null);
   // The answer given in place, for the note that may follow it.
-  const given = useRef<Exclude<Open, { sheet: 'carrier' }> | null>(null);
+  const given = useRef<Open | null>(null);
   const place = useRef<HTMLDivElement>(null);
   // What the question says once its sheet has closed. Said earlier, it would take away the button the sheet
   // hands the focus back to, and the page would jump to its first control instead.
@@ -318,9 +311,6 @@ export function useParcelFeedback({
       setReply(false);
       setOpen({ sheet: 'wrong', id: crypto.randomUUID(), reasons: [], asked: 'back' });
     },
-    elsewhere: () => setOpen({ sheet: 'carrier' }),
-    // Nothing to send: tomorrow the carrier's site may show it, and the row asks again.
-    notYet: () => go('early'),
     async sendWords(reasons, note) {
       const words = note.trim();
       if (open?.sheet === 'missing') {
@@ -334,14 +324,6 @@ export function useParcelFeedback({
       after.current = 'noted';
       if (open.asked === 'back') setWord({ say: 'back-sent' });
       return true;
-    },
-    async sendCarrier(name, page) {
-      const [who, where] = [name.trim(), page.trim()];
-      const sent = await deliver({
-        id: crypto.randomUUID(), answer: 'found_elsewhere', ...(who ? { carrierName: who } : {}), ...(where ? { trackingPage: where } : {}), asked: 'page',
-      });
-      if (sent) after.current = 'named';
-      return sent;
     },
     close() {
       setOpen(null);
@@ -420,7 +402,7 @@ function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbac
     const element = stand.current;
     if (!element?.animate || still()) return;
     const pip = element.querySelector('.small-pip');
-    const said = element.querySelector('.peekfb-bubble, .peekfb-ask');
+    const said = element.querySelector('.peekfb-bubble');
     const moves = [
       pip?.animate({ opacity: [0, 1, 1], transform: ['translateY(10px) scale(.9)', 'translateY(-5px) scale(1.03)', 'none'] },
         { duration: 520, easing: SETTLE, fill: 'backwards' }),
@@ -454,8 +436,7 @@ function useArrival(stand: RefObject<HTMLDivElement | null>, kind: ParcelFeedbac
 }
 
 /**
- * The standing question, where the history ends: Pip's for a parcel a carrier answers for, a row for one none was found
- * for. Held back by an answer, it leaves nothing on a page whose menu opens it again (`menu`), and a link to report a
+ * The standing question, where the history ends: Pip's, for a parcel a carrier answers for. Held back by an answer, it leaves nothing on a page whose menu opens it again (`menu`), and a link to report a
  * problem on one without.
  */
 export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelFeedbackState; menu?: boolean }) {
@@ -498,20 +479,6 @@ export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelF
   }, [moment, place]);
   if (!kind) return null;
 
-  if (kind === 'unknown') {
-    return <div ref={stand} className="peekfb">
-      <div ref={place} className="peekfb-ask" data-moment={moment} tabIndex={-1}>
-        <div key={moment} className="peekfb-say" data-moved={moved}>
-          {moment === 'early' ? <Said>{t('feedback.unknown.early')}</Said>
-            : moment === 'named' ? <Said>{t('feedback.unknown.sent')}</Said>
-              : <>
-                <p className="peekfb-question">{t('feedback.unknown.question')}</p>
-                <Answers yes={t('feedback.yes')} no={t('feedback.unknown.notYet')} onYes={feedback.elsewhere} onNo={feedback.notYet} />
-              </>}
-        </div>
-      </div>
-    </div>;
-  }
   if (held) {
     // After an answer that may hide a delivery issue, the carrier to contact, quietly, without Pip.
     const line = feedback.contactLine;
@@ -596,43 +563,6 @@ function WrongSheet({ feedback, initial, choose = true, dismiss }: {
   </>;
 }
 
-function CarrierSheet({ feedback, dismiss }: { feedback: ParcelFeedbackState; dismiss: () => void }) {
-  const { t } = useI18n();
-  const field = useId();
-  const [who, setWho] = useState('');
-  const [where, setWhere] = useState('');
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
-  async function send() {
-    setSending(true);
-    setFailed(false);
-    if (await feedback.sendCarrier(who, where)) dismiss();
-    else {
-      setFailed(true);
-      setSending(false);
-    }
-  }
-  return <form onSubmit={(event) => { event.preventDefault(); if (!sending && (who.trim() || where.trim())) void send(); }}>
-    <div className="peekfb-field peekfb-field--first">
-      <label htmlFor={`${field}-who`}>{t('feedback.unknown.who')}</label>
-      <input id={`${field}-who`} type="text" maxLength={CARRIER_LIMIT} value={who} onChange={(event) => setWho(event.target.value)} autoComplete="off" />
-    </div>
-    <div className="peekfb-field">
-      <label htmlFor={`${field}-where`}>{t('feedback.unknown.where')}</label>
-      {/* An address as the reader has it, with or without its scheme: it is read by a person, never opened. */}
-      <input id={`${field}-where`} type="text" inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={PAGE_LIMIT}
-        value={where} onChange={(event) => setWhere(event.target.value)} autoComplete="off" />
-    </div>
-    {failed && <p className="sheet__error" role="alert">{t('feedback.failed')}</p>}
-    <div className="peeks__actions">
-      <button type="submit" className="button button--primary" disabled={sending || (!who.trim() && !where.trim())}>
-        {t(sending ? 'feedback.sending' : 'feedback.send')}
-      </button>
-    </div>
-    <p className="peeks__promise">{t('feedback.unknown.promise')}</p>
-  </form>;
-}
-
 /** What lies over the page: the question asked on the way back, the sheets, and the words that follow them. */
 export function FeedbackOverlays({ feedback }: { feedback: ParcelFeedbackState }) {
   const { t } = useI18n();
@@ -653,9 +583,6 @@ export function FeedbackOverlays({ feedback }: { feedback: ParcelFeedbackState }
     </Sheet>}
     {open?.sheet === 'missing' && <Sheet title={t('feedback.addNote')} className="peekfb-sheet" onClose={feedback.close}>
       {(dismiss) => <WrongSheet feedback={feedback} initial={[]} choose={false} dismiss={dismiss} />}
-    </Sheet>}
-    {open?.sheet === 'carrier' && <Sheet title={t('feedback.unknown.title')} className="peekfb-sheet" onClose={feedback.close}>
-      {(dismiss) => <CarrierSheet feedback={feedback} dismiss={dismiss} />}
     </Sheet>}
   </>;
 }

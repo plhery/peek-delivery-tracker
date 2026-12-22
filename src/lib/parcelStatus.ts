@@ -98,17 +98,12 @@ export function parcelHasCarrierUpdate(parcel: ParcelWithEvents): boolean {
   return Boolean(current && current.stage !== 'pending');
 }
 
-/** How long a carrier may go without listing a number of its own format before the reader is asked to check it. */
-export const LIKELY_CARRIER_WAIT_MS = 7 * 24 * 60 * 60_000;
+/** How long a number may go without a carrier before its reader is asked to check it: nine in ten found later are by then. */
+const UNFOUND_WEEK_MS = 7 * 24 * 60 * 60_000;
 
-/**
- * The carrier a parcel filed under none probably travels with: the one its number points to, which does not list the
- * number yet. `waited` once it has not for a week.
- */
-export function likelyCarrier(parcel: ParcelWithEvents, now = Date.now()): { carrier: CarrierId; waited: boolean } | null {
-  const likely = parcel.likelyCarrier;
-  if (!likely || parcel.carrier !== 'unknown' || parcelHasCarrierUpdate(parcel)) return null;
-  return { carrier: likely.carrier, waited: now - Date.parse(likely.since) >= LIKELY_CARRIER_WAIT_MS };
+/** Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number. */
+export function unfoundForAWeek(parcel: ParcelWithEvents, now = Date.now()): boolean {
+  return parcel.carrier === 'unknown' && !parcelHasCarrierUpdate(parcel) && now - Date.parse(parcel.createdAt) >= UNFOUND_WEEK_MS;
 }
 
 /** Failures only the owner's details can fix. Any other failure of a parcel with no scans is its carrier's. */
@@ -308,8 +303,7 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
   if (!hasCarrierUpdate && parcel.syncStatus === 'waiting') {
     // A provider that refused the parcel's own postcode asks for it all the same: the owner should check that one.
     if (parcel.providerInputNeeded) return parcel.providerInputNeeded.refusedPostcode ? 'status.postcodeRefused' : 'status.inputNeeded';
-    return parcel.carrier !== 'unknown' ? 'status.unannounced'
-      : likelyCarrier(parcel) ? 'status.likelyCarrier' : 'status.noHistory';
+    return parcel.carrier !== 'unknown' ? 'status.unannounced' : 'status.noHistory';
   }
   return current ? (`stage.${current.stage}` as MessageKey) : 'status.unannounced';
 }
@@ -331,24 +325,14 @@ export function parcelRoundOver(parcel: ParcelWithEvents, now = Date.now()): boo
 }
 
 /**
- * The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that carrier's
- * first scan, and the day of a delivery round that is over with no scan since, given the reader's language.
+ * The status line, which names the carrier a parcel waits for, and the day of a delivery round that is over with no scan since, given the reader's language.
  */
 export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale?: string, languageTag?: string, now = Date.now()): string {
   const key = parcelDisplayStatusKey(parcel);
   const roundDay = key === 'stage.out_for_delivery' && languageTag ? roundOverDay(parcel, now) : null;
   if (roundDay) return t('status.outForDeliveryOn', { when: localizedDatePhrase(localizedDeliveryDate(roundDay, t, languageTag!, now), t) });
-  const named = key === 'status.waitingFor' ? awaitedCarrier(parcel) : key === 'status.likelyCarrier' ? likelyCarrier(parcel)?.carrier : null;
+  const named = key === 'status.waitingFor' ? awaitedCarrier(parcel) : null;
   return named ? t(key, { carrier: carrierInfo(named, locale).name }) : t(key);
-}
-
-/**
- * The carrier a card or a parcel's header shows: the parcel's own, or while none is known, the one it probably travels
- * with, named as probable, in the livery of no carrier.
- */
-export function shownCarrier<T extends { id: CarrierId; name: string }>(parcel: ParcelWithEvents, carrier: T, t: Translate, locale?: string): T {
-  const likely = carrier.id === 'unknown' ? likelyCarrier(parcel) : null;
-  return likely ? { ...carrier, name: t('link.likely.carrier', { carrier: carrierInfo(likely.carrier, locale).name }) } : carrier;
 }
 
 /** The actual completion date shown beside a final-state status tag. */

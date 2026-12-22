@@ -8,7 +8,7 @@ import { cardFlag } from '../lib/cardFlag';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
@@ -52,7 +52,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   footer?: ReactNode;
 }) {
   const { locale, languageTag, t, use24HourTime } = useI18n();
-  const carrier = shownCarrier(parcel, carrierInfo(displayedCarrierId(parcel), locale), t, locale);
+  const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const deliveryCarrier = deliveringCarrierId(parcel);
   const deliveryLabel = deliveryCarrier ? t(deliveryLineKey(parcel, current?.stage), { carrier: carrierInfo(deliveryCarrier, locale).name }) : null;

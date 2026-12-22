@@ -1040,6 +1040,25 @@ describe('the postcode another carrier asks for', () => {
     }
   });
 
+  it('asks the owner of a lookup nobody knew who delivers it, in an app that shows the question', async () => {
+    const opened = async (inputs: string, key?: string) => (await read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}`, {
+      headers: { 'x-real-ip': nextIp(), 'x-peek-inputs': inputs, ...(key ? { 'x-parcel-key': key } : {}) },
+    }), route(linkId))).json();
+    // Fourteen digits, which a dozen carriers use and none owns.
+    const unknown = { tracking_number: '48210937562814', carrier_data: {}, tracking_events: [] };
+    find({ owner: true }, unknown);
+    const { link } = await opened('phoneDigits, carrierQuestion', ownerKey);
+    expect(link.carrierQuestion).toMatchObject({ kind: 'several', choices: [{}, {}, {}] });
+    expect((await opened('phoneDigits', ownerKey)).link).not.toHaveProperty('carrierQuestion');
+    // Nor before the first check, nor once a carrier answered.
+    for (const parcel of [{ ...unknown, last_synced_at: null }, { ...unknown, carrier: 'dhl' }]) {
+      find({ owner: true }, parcel);
+      expect((await opened('carrierQuestion', ownerKey)).link).not.toHaveProperty('carrierQuestion');
+    }
+    find({}, unknown);
+    expect(JSON.stringify(await opened('phoneDigits, carrierQuestion'))).not.toContain('arrierQuestion');
+  });
+
   it('asks the carrier first, then files the lookup under it and checks it at once', async () => {
     const claimed = claim();
     const checked = check({ outcome: 'accepted' });

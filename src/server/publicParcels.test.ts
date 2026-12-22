@@ -291,9 +291,9 @@ describe('what a link shows', () => {
         created_at: '2026-10-02T08:00:00Z', carrier_data: {}, tracking_events: [] },
     }, alerts).link;
     // A gift's words, the postcode a carrier asks for, or may have the parcel with, and the postcode the parcel holds or
-    // a tracking service asks for come only when there are some.
+    // a tracking service asks for come only when there are some, as the question about who delivers it does.
     expect(Object.keys(shown({ owner: true })).sort())
-      .toEqual(Object.keys(link.properties).filter((key) => !['giftWords', 'inputNeeded', 'inputSuggested', 'postcode',
+      .toEqual(Object.keys(link.properties).filter((key) => !['carrierQuestion', 'giftWords', 'inputNeeded', 'inputSuggested', 'postcode',
         'providerInputNeeded'].includes(key)).sort());
     // Only the owner, who always reads the number, is told what viewers are shown.
     expect(shown({ owner: true, show_number: true })).toMatchObject({ showNumber: true, numberShown: true });

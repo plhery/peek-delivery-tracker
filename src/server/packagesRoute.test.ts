@@ -234,6 +234,17 @@ it('suggests the phone digits for a JT number nobody knew only to the apps that 
   expect(await suggested({})).toEqual([null, null]);
 });
 
+it('gives an app that asks it the question about who delivers a parcel nobody knew', async () => {
+  // Fourteen digits, which a dozen carriers use and none owns.
+  const unknown = { ...parcel, tracking_number: '48210937562814', carrier: 'unknown', current_stage: 'pending', last_synced_at: '2026-11-23T08:00:00Z', tracking_events: [] };
+  vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([unknown, { ...unknown, id: 'unchecked', last_synced_at: null }]);
+  vi.spyOn(SupabaseUserClient.prototype, 'recordOpened').mockResolvedValue(undefined);
+  const asked = async (headers: Record<string, string>) => ((await (await list('', headers)).json()).packages as Array<{
+    carrier_data: { routing?: { carrier_question?: { kind: string } } } }>).map((row) => row.carrier_data.routing?.carrier_question?.kind ?? null);
+  expect(await asked({ 'X-Peek-Inputs': 'phoneDigits, carrierQuestion' })).toEqual(['several', null]);
+  expect(await asked({ 'X-Peek-Inputs': 'phoneDigits' })).toEqual([null, null]);
+});
+
 it('answers 409 in the words the clients know when the account holds all the open parcels it can', async () => {
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
   vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage').mockRejectedValue(new SupabaseError('Parcel limit reached', 400, 'P0001'));

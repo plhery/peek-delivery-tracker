@@ -206,6 +206,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     nextCheckAt: row.carrier_data?.routing?.next_check_at,
     inputNeeded: row.carrier_data?.routing?.input_needed ?? undefined,
     inputSuggested: row.carrier_data?.routing?.input_suggested ?? undefined,
+    carrierQuestion: row.carrier_data?.routing?.carrier_question ?? undefined,
     likelyCarrier: row.carrier_data?.routing?.likely_carrier ?? undefined,
     writtenAheadBy: row.written_ahead_by ?? undefined,
     senderName: row.carrier_data?.sender_name?.trim() || undefined,

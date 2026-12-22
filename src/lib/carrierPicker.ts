@@ -3,10 +3,11 @@
  * countries, the A–Z sections, the carriers someone used before, and what the
  * Add sheet's carrier check has found so far. `CarrierPicker.swift` mirrors it.
  */
+import { carrierPages } from 'universal-parcel-scraper/pages';
 import type { ApiCarrierDetectionResponse } from '../generated/apiContract';
 import type { Translate } from '../i18n';
 import type { CarrierId } from '../types';
-import { carrierInfo, notTrackingNumber, recognitionAskedCarriers, type CarrierDetection, type CarrierInfo } from './carriers';
+import { carrierInfo, notTrackingNumber, parseTrackingInput, recognitionAskedCarriers, type CarrierDetection, type CarrierInfo } from './carriers';
 import { deviceRegion } from './postcodeExample';
 
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
@@ -128,10 +129,49 @@ function collator(languageTag: string): Intl.Collator {
   return value;
 }
 
+/** A web address as someone pastes it, with or without its scheme; the first group is its host. */
+const ADDRESS = /^(?:https?:\/\/)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?::\d+)?(?:[/?#]\S*)?$/iu;
+const bareHost = (host: string) => host.toLowerCase().replace(/^www\./, '');
+
+const hostsOf = new WeakMap<readonly CarrierInfo[], ReadonlyMap<CarrierId, readonly string[]>>();
+
+/** The hosts of each carrier's own pages: its tracking page, the page to type a number in and its help page. */
+function carrierHosts(carriers: readonly CarrierInfo[]): ReadonlyMap<CarrierId, readonly string[]> {
+  let hosts = hostsOf.get(carriers);
+  if (!hosts) {
+    hosts = new Map(carriers.map((carrier) => {
+      const { trackingSearchUrl, helpUrl } = carrierPages(carrier.id);
+      const pages = [trackingSearchUrl, helpUrl];
+      try { pages.push(carrier.trackingUrl?.('1')); } catch { /* A page that takes other numbers only. */ }
+      return [carrier.id, [...new Set(pages.flatMap((page) => page && URL.canParse(page) ? [bareHost(new URL(page).hostname)] : []))]];
+    }));
+    hostsOf.set(carriers, hosts);
+  }
+  return hosts;
+}
+
+/**
+ * The carriers whose site a pasted address is on: the one a tracking page's address names, then the ones with a page
+ * on that very host, then on another of the same site ("dpd.de" for "tracking.dpd.de").
+ */
+function carriersAtAddress(query: string, carriers: readonly CarrierInfo[]): CarrierSearchResult[] {
+  const host = bareHost(ADDRESS.exec(query)?.[1] ?? '');
+  if (!host) return [];
+  const linked = parseTrackingInput(query).carrier;
+  const hosts = carrierHosts(carriers);
+  return carriers.flatMap((carrier) => {
+    if (carrier.id === linked) return [{ carrier, score: -2 }];
+    const own = hosts.get(carrier.id) ?? [];
+    if (own.includes(host)) return [{ carrier, score: -1 }];
+    return own.some((other) => other.endsWith(`.${host}`) || host.endsWith(`.${other}`)) ? [{ carrier, score: -0.5 }] : [];
+  });
+}
+
 /**
  * Carriers matching a query, best first: the name's start, a word in it, an
  * other name ("Colissimo", "Hugger"), anywhere in the name, then a country.
- * The carriers that fit the number rank a little higher.
+ * The carriers that fit the number rank a little higher. The address of a
+ * tracking page, or of a carrier's site, finds the carriers it belongs to.
  */
 export function searchCarriers(
   query: string,
@@ -151,6 +191,8 @@ export function searchCarriers(
     compact: Array.from(text).filter((character) => LETTER_OR_DIGIT.test(character)).join(''),
     length: Array.from(text).length,
   };
+  const located = carriersAtAddress(query.trim(), carriers);
+  if (located.length) return located.sort((left, right) => left.score - right.score || compare.compare(left.carrier.name, right.carrier.name));
   return carriers
     .flatMap((carrier) => {
       const match = matchCarrier(carrier, prepared, options.countryNames);

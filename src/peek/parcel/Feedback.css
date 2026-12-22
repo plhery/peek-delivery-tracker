@@ -36,9 +36,7 @@
 .peekfb-report::before { content: ''; position: absolute; inset: -6px -8px; }
 .detail--postcard .peekfb:has(> .peekfb-quiet) { padding-top: 36px; }
 
-/* A row, for a parcel no carrier was found for. */
-.peekfb-ask { min-height: 52px; padding: 8px 8px 8px 16px; border-radius: 16px; background: var(--control); overflow: clip; }
-.peekfb-ask:focus, .peekfb-bubble:focus { outline: none; }
+.peekfb-bubble:focus { outline: none; }
 
 /* Pip asks: he stands beside what he says, and the bubble's tail is the corner by him. */
 .peekfb-pip { display: flex; align-items: flex-end; gap: 8px; }

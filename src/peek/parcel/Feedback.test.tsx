@@ -59,7 +59,6 @@ async function leaveAndReturn(user: ReturnType<typeof userEvent.setup>, away?: n
 }
 
 const bubble = () => document.querySelector<HTMLElement>('.peekfb-bubble')!;
-const row = () => document.querySelector<HTMLElement>('.peekfb-ask')!;
 
 beforeEach(() => { mocks.track.mockReset(); });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
@@ -352,7 +351,6 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
   it('asks nothing when the page has no question to ask', () => {
     open({ kind: null });
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
   });
 
   it('asks nothing, on the page or on the way back from the carrier’s site, where the site keeps no answers', async () => {
@@ -360,7 +358,6 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     const { send, notes } = open({}, false);
     const before = notes.memory;
     expect(bubble()).toBeNull();
-    expect(row()).toBeNull();
     await leaveAndReturn(user);
     expect(screen.queryByText('Does UPS say the same?')).toBeNull();
     expect(screen.queryByRole('status')).toBeNull();
@@ -368,15 +365,13 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(notes.memory).toBe(before);
   });
 
-  it('starts over for another parcel, and for a carrier found while the page was open', async () => {
+  it('starts over for another parcel', async () => {
     const user = userEvent.setup();
     const { subject, rerender } = open();
     await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
     expect(within(bubble()).getByText('What’s off?')).toBeVisible();
     rerender(<Page {...subject} notes={memoryNotes()} />);
     expect(within(bubble()).getByText('Did I get this one right?')).toBeVisible();
-    rerender(<Page {...subject} kind="unknown" />);
-    expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
   });
 });
 
@@ -554,8 +549,8 @@ describe('the question on the way back from the carrier’s site', () => {
     expect(screen.queryByText('Does UPS say the same?')).toBeNull();
     answered.unmount();
 
-    // A parcel no carrier was found for is never asked on the way back.
-    open({ kind: 'unknown' });
+    // A parcel with nothing to ask about is never asked on the way back.
+    open({ kind: null });
     await leaveAndReturn(user);
     expect(screen.queryByText(/say the same/)).toBeNull();
   });
@@ -570,59 +565,5 @@ describe('the question on the way back from the carrier’s site', () => {
     expect(screen.getByText('Does UPS say the same?')).toBeVisible();
     act(() => { vi.advanceTimersByTime(1_000); });
     expect(screen.queryByText('Does UPS say the same?')).toBeNull();
-  });
-});
-
-describe('the question about a parcel no carrier was found for', () => {
-  it('asks in a row whether the carrier’s site shows it, and takes who carries it in a sheet', async () => {
-    const user = userEvent.setup();
-    const { send, notes } = open({ kind: 'unknown', update: 'none', carrier: 'Unknown carrier' });
-    expect(bubble()).toBeNull();
-    expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
-    await user.click(within(row()).getByRole('button', { name: 'Yes' }));
-    const sheet = screen.getByRole('dialog', { name: 'Who’s carrying it?' });
-    expect(within(sheet).getByText('Sent with this parcel’s number. Nothing about you.')).toBeVisible();
-    expect(within(sheet).getByRole('button', { name: 'Send' })).toBeDisabled();
-    await user.type(within(sheet).getByLabelText('Carrier or shop'), ' Zephyr Express ');
-    await user.type(within(sheet).getByLabelText('Its tracking page, if you have the link'), 'zephyr.example.test/track{Enter}');
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(send).toHaveBeenCalledExactlyOnceWith({
-      id: expect.stringMatching(UUID), answer: 'found_elsewhere', carrierName: 'Zephyr Express', trackingPage: 'zephyr.example.test/track',
-      asked: 'page', app: 'web', locale: 'en',
-    });
-    await waitFor(() => expect(within(row()).getByRole('status')).toHaveTextContent('Thanks, that helps Peek learn this carrier.'));
-    expect(within(row()).queryByRole('button')).toBeNull();
-    expect(notes.memory).toEqual({ at: expect.any(String), scan: 'none' });
-    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-carrier', 'success');
-  });
-
-  it('sends a page alone, and keeps the sheet open when it could not be sent', async () => {
-    const user = userEvent.setup();
-    const send = vi.fn<(feedback: ApiParcelFeedbackRequest) => Promise<void>>().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
-    open({ kind: 'unknown', update: 'none', send });
-    await user.click(within(row()).getByRole('button', { name: 'Yes' }));
-    const sheet = screen.getByRole('dialog', { name: 'Who’s carrying it?' });
-    await user.type(within(sheet).getByLabelText('Its tracking page, if you have the link'), 'https://zephyr.example.test/t/1');
-    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
-    expect(await within(sheet).findByRole('alert')).toHaveTextContent('Couldn’t send that. Try again.');
-    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-feedback-carrier', 'error');
-    await user.click(within(sheet).getByRole('button', { name: 'Send' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(send).toHaveBeenLastCalledWith(expect.objectContaining({ answer: 'found_elsewhere', trackingPage: 'https://zephyr.example.test/t/1' }));
-    expect(send.mock.calls[1][0]).not.toHaveProperty('carrierName');
-  });
-
-  it('takes “not yet” without sending or keeping anything, and asks again on the next visit', async () => {
-    const user = userEvent.setup();
-    const { send, notes, unmount } = open({ kind: 'unknown', update: 'none' });
-    await user.click(within(row()).getByRole('button', { name: 'Not yet' }));
-    expect(within(row()).getByRole('status')).toHaveTextContent('Then it’s early days. Peek keeps asking.');
-    expect(row()).toHaveFocus();
-    expect(send).not.toHaveBeenCalled();
-    expect(mocks.track).not.toHaveBeenCalled();
-    expect(notes.memory).toEqual({});
-    unmount();
-    open({ kind: 'unknown', update: 'none', notes });
-    expect(within(row()).getByText('Does the carrier’s own site show it?')).toBeVisible();
   });
 });

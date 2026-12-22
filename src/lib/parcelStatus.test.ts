@@ -2,8 +2,7 @@ import en from '../../shared/locales/en.json';
 import frMessages from '../../shared/locales/fr.json';
 import { describe, expect, it } from 'vitest';
 import type { ParcelWithEvents, SyncStatus } from '../types';
-import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, shownCarrier, writtenAheadOnly } from './parcelStatus';
-import { carrierInfo } from './carriers';
+import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, parcelDisplayStatus, parcelDisplayStatusKey, parcelPassedEstimate, parcelRoundOver, parcelStatusLabel, roundOverDay, unfoundForAWeek, writtenAheadOnly } from './parcelStatus';
 import { parcelAttention } from './parcelPriority';
 import { translateMessage } from './messages';
 
@@ -116,20 +115,23 @@ describe('parcelDisplayStatus', () => {
     }
   });
 
-  it('waits for the first scan of the carrier a number points to, until a carrier answers', () => {
+  it('names no carrier for a number none has answered for, even one that points to a carrier', () => {
     const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
     const likely: ParcelWithEvents = { ...parcel('waiting'), carrier: 'unknown', trackingNumber: '06080000000002',
       likelyCarrier: { carrier: 'dpd', since: '2026-07-16T10:00:00Z' } };
-    expect(parcelStatusLabel(likely, t)).toBe('Waiting for DPD Switzerland’s first scan');
-    expect(shownCarrier(likely, carrierInfo('unknown'), t)).toMatchObject({ id: 'unknown', name: 'Probably DPD Switzerland' });
-    // A shape nobody leads keeps the words of a number no carrier knows yet.
-    const shared = { ...likely, likelyCarrier: undefined };
-    expect(parcelStatusLabel(shared, t)).toBe('No tracking history yet');
-    expect(shownCarrier(shared, carrierInfo('unknown'), t).name).toBe('Unknown carrier');
-    // Filed under the carrier that answered, the parcel shows it.
-    const filed = { ...likely, carrier: 'seur' as const };
-    expect(parcelStatusLabel(filed, t)).toBe('Waiting for SEUR');
-    expect(shownCarrier(filed, carrierInfo('seur'), t).name).toBe('SEUR');
+    expect(parcelStatusLabel(likely, t)).toBe('No tracking history yet');
+    // Filed under the carrier that answered, the parcel waits for it.
+    expect(parcelStatusLabel({ ...likely, carrier: 'seur' }, t)).toBe('Waiting for SEUR');
+  });
+
+  it('asks to check a number no carrier was found for in a week', () => {
+    const now = Date.parse('2026-07-20T10:00:00Z');
+    const added = (createdAt: string, values: Partial<ParcelWithEvents> = {}): ParcelWithEvents =>
+      ({ ...parcel('waiting'), carrier: 'unknown', createdAt, ...values });
+    expect(unfoundForAWeek(added('2026-07-13T10:00:00Z'), now)).toBe(true);
+    expect(unfoundForAWeek(added('2026-07-13T10:00:01Z'), now)).toBe(false);
+    expect(unfoundForAWeek(added('2026-07-01T10:00:00Z', { carrier: 'seur' }), now)).toBe(false);
+    expect(unfoundForAWeek({ ...parcel('waiting', 'in_transit'), carrier: 'unknown', createdAt: '2026-07-01T10:00:00Z' }, now)).toBe(false);
   });
 
   it('keeps a real carrier stage visible during later sync attempts or errors', () => {

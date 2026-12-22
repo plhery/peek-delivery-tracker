@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { CarrierQuestion } from '../components/CarrierQuestion';
 import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
 import { ShopStoppedNotice } from '../components/ShopStoppedNotice';
@@ -30,15 +31,16 @@ import { localizedCalendarDate } from '../lib/format';
 import { markableStage } from '../lib/markedDelivery';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
+import { settleCarrierPick } from '../lib/carrierAsk';
 import { sentCodeSheet } from '../lib/codeFirst';
 import { focusClickedButton } from '../lib/modal';
-import { likelyCarrier, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
+import { parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, unfoundForAWeek, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
-import { collapseGiftRows, isWrappedGift, maskedNumber, ParcelLinkError, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
+import { changeParcelCarrier, collapseGiftRows, isWrappedGift, maskedNumber, ParcelLinkError, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
 import { Actions, type PingAction } from './parcel/Actions';
 import { AlertsSheet } from './parcel/AlertsSheet';
 import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calendar';
@@ -328,22 +330,22 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const deliveringId = deliveringCarrierId(parcel);
   const delivering = carrierKnown && deliveringId ? carrierInfo(deliveringId, locale) : null;
   const deliveryNote = delivering ? t(deliveryLineKey(parcel, stage), { carrier: delivering.name }) : null;
-  // The carrier the number's own format points to, while it does not list the number yet. After a week, its owner,
-  // who reads the number, may choose another carrier at the front door.
-  const likely = !carrierKnown && !placeholder && !present ? likelyCarrier(parcel, now) : null;
-  const likelyName = likely ? carrierInfo(likely.carrier, locale) : null;
-  // Or a number that looks like a shop's order number or a shipping container's, or is shorter than tracking numbers
-  // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
-  const shape = !carrierKnown && !placeholder && !present && !likely && parcel.trackingNumber
-    ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
+  // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.
+  const key = owner ? recentFor(linkId)?.key ?? null : null;
   // The owner may take the number to another carrier: from the ••• menu at any time, and with a button of its own when
   // the page says to, as for a number its carrier refuses, still doesn't know after two days or doesn't show.
   const canChooseCarrier = owner && !sample && !frozen && !present && !!parcel.trackingNumber;
+  // No carrier was found for the number yet: its owner may say who delivers it, and that carrier is asked at once.
+  const question = !carrierKnown && !placeholder && canChooseCarrier && key && !offline && !afterwards ? parcel.carrierQuestion : undefined;
+  // Or a number that looks like a shop's order number or a shipping container's, or is shorter than tracking numbers
+  // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
+  const shape = !carrierKnown && !placeholder && !present && !parcel.likelyCarrier && !parcel.carrierQuestion && parcel.trackingNumber
+    ? unansweredShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
   const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
-  const choosing = ((!!likely?.waited || !!shape) && canChooseCarrier) || chooseAnother;
-  const unknownNote = likelyName ? t(!likely?.waited ? 'link.likely.body' : choosing ? 'link.likely.week' : 'link.likely.weekNoChoice', { carrier: likelyName.name })
-    : shape ? nonTrackingNote(shape, t, locale)
-      : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber');
+  const choosing = (!!shape && canChooseCarrier) || chooseAnother;
+  const waitedAWeek = !carrierKnown && unfoundForAWeek(parcel, now);
+  const unknownNote = shape ? nonTrackingNote(shape, t, locale) : question?.kind === 'none' ? t('link.unknown.noFit')
+    : waitedAWeek ? t('link.unknown.week') : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber');
   const notes = present ? (deliveryNote ? [deliveryNote] : []) : placeholder ? [trackingFailureMessage(parcel.syncError, t)] : !carrierKnown ? [unknownNote] : [
     previousEstimateLine(previousEstimate, parcel, wording),
     deliveryNote,
@@ -393,8 +395,6 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   }, [hint, linkId]);
 
   const address = parcelLinkURL(linkId);
-  // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.
-  const key = owner ? recentFor(linkId)?.key ?? null : null;
   const [sharing, setSharing] = useState(false);
   async function share() {
     // The owner chooses what the link shows; anyone else passes on the plain link.
@@ -545,11 +545,13 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   } : undefined;
 
   // The postcode another carrier holding the parcel asks for, or its own, or the one a carrier the number points to may
-  // have it with: the owner's to add, with the key.
-  const asked = key ? link.inputNeeded ?? (link.inputSuggested?.field === 'dpdPostcode' ? link.inputSuggested : null) : null;
+  // have it with, once its owner says it delivers the parcel: the owner's to add, with the key.
+  const [saidCarrier, setSaidCarrier] = useState<CarrierId | null>(null);
+  const suggestedInput = link.inputNeeded ? undefined : link.inputSuggested;
+  const asked = key ? link.inputNeeded ?? (suggestedInput?.field === 'dpdPostcode' && (!question || saidCarrier === suggestedInput.carrier) ? suggestedInput : null) : null;
   // Or the carrier the number points to that shows it only with the last 4 digits of a phone: the front door takes the
   // number with that carrier chosen, its field ready, and moves this link to it.
-  const digitsSuggested = key && !link.inputNeeded && link.inputSuggested?.field === 'phoneDigits' ? link.inputSuggested.carrier : null;
+  const digitsSuggested = key && !question && suggestedInput?.field === 'phoneDigits' ? suggestedInput.carrier : null;
   // Else a tracking service's ask, or the postcode its own carrier refused or could not check: the owner gives another.
   const requested = key ? postcodeRequest(parcel, asked && {
     carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
@@ -592,7 +594,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const ping: PingAction | undefined = canPing && !wrapped ? {
     label: t(alert ? 'alerts.action.on' : !carrierKnown ? 'alerts.action.found' : early ? 'alerts.action.moves' : 'alerts.action.ping'),
     long: !alert && owner && !early ? t('alerts.title') : undefined,
-    prominent: !alert && early,
+    prominent: !alert && early && !question,
     onOpen: openAlerts,
   } : undefined;
   const bell = canPing && wrapped && <CardBell label={t(alert ? 'alerts.action.on' : 'alerts.action.ping')} on={!!alert} onOpen={openAlerts} />;
@@ -615,17 +617,17 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const brand = carrierBrand(displayed).style;
   const summary = [headline, detail].filter(Boolean).join(' · ');
 
-  // The reader is asked whether the page is right, or who carries a parcel no carrier was found for. Not the one a
-  // gift is for, who is shown little of it; not about the sample; not before a first answer is on the page; and not
-  // while the check opening the link queued is on its way, as the page may still show the parcel as it stood weeks ago.
+  // The reader is asked whether the page is right. Not the one a gift is for, who is shown little of it; not about the
+  // sample; not before a carrier is found and a first answer is on the page; and not while the check opening the link
+  // queued is on its way, as the page may still show the parcel as it stood weeks ago.
   const feedbackNotes = useMemo(() => linkFeedbackNotes(linkId), [linkId]);
   const showPeekAi = useShowPeekAi();
   const contactHelp = carrierKnown ? carrierHelp(parcel, displayed, locale) : null;
   // The carrier's support, in the actions' ••• menu, as an account's parcel page has it; not for a gift's recipient.
   const supportHelp = present || sample ? null : contactHelp;
   const feedback = useParcelFeedback({
-    kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen ? null
-      : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
+    kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen || !carrierKnown ? null
+      : automatic || moving ? 'found' : null,
     update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
@@ -652,6 +654,28 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     writeCarrierHandoff(parcel.trackingNumber, Date.now(), { pick: true, link: linkId, ...(carrier ? { carrier } : {}) });
     toLanding();
   };
+  // The carrier its owner says delivers it: this link moves to it and it is asked at once, on this page.
+  const askCarrier = async (carrier: CarrierId) => {
+    if (!key) return;
+    try {
+      const { view: next } = await changeParcelCarrier(linkId, key, { trackingNumber: parcel.trackingNumber, carrier });
+      trackAction('parcel-link-choose-carrier', 'success');
+      adopt(next);
+    } catch (reason) {
+      trackAction('parcel-link-choose-carrier', 'error');
+      throw new Error(t(parcelLinkErrorKey(reason)));
+    }
+  };
+  // One that can't be asked without a postcode, phone digits or a link has its field opened instead.
+  const giveInput = (carrier: CarrierId) => {
+    if (suggestedInput?.carrier === carrier && suggestedInput.field === 'dpdPostcode') {
+      setSaidCarrier(carrier);
+      setAddingPostcode(true);
+    } else chooseCarrier(carrier);
+  };
+  // Whether the carrier the owner named turned out to have it, counted once its scans are here.
+  const answeredBy = owner && moving && carrierKnown ? parcel.carrier : null;
+  useEffect(() => { if (answeredBy && answeredBy !== 'unknown') settleCarrierPick(linkId, answeredBy); }, [answeredBy, linkId]);
   // The number its note suggests, with a digit typed twice taken out: the front door looks it up.
   const suggested = shape?.kind === 'mistyped' && shape.suggestion && !sample ? { number: shape.suggestion, carrier: shape.carrier } : null;
   const invitation = sample && <SampleInvitation carrier={displayed} onTrack={onHome} onSignIn={visitor ? signInToKeep : undefined} />;
@@ -680,7 +704,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       <div className="peekp-column">
         {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
-        <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
+        <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} delivery={delivering}
           headline={headline} name={name} shop={shop} detail={detail} detailMark={doubt.mark} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
           sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
             : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
@@ -695,19 +719,22 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
-        {requested && <PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
+        {requested && !question && <PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
         {digitsSuggested && <PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
-        {/* Peek keeps asking while no carrier lists the number, its likely one too. After a week, its words ask to check
-            the number instead; no carrier will answer for an order number. */}
-        {!carrierKnown && !placeholder && !likely?.waited && !shape && <p className="peekp-keeppage">{t('link.unknown.keep')}</p>}
+        {question && <CarrierQuestion question={question} parcelId={linkId} trackingNumber={parcel.trackingNumber}
+          inputFor={suggestedInput?.carrier} onAsk={askCarrier} onInput={giveInput} />}
+        {/* Opening the page asks the carriers again, and an alert keeps Peek asking. After a week, its words ask to check
+            the number instead; no carrier will answer for an order number, or one of a kind Peek does not know. */}
+        {!carrierKnown && !placeholder && !present && !shape && !waitedAWeek && question?.kind !== 'none'
+          && <p className="peekp-keeppage">{t(alert ? 'link.unknown.keepAlerts' : 'link.unknown.keep')}</p>}
         {suggested && <button type="button" className="button button--primary peekp-choose" onClick={() => {
           handSuggestion(suggested.number, suggested.carrier);
           toLanding();
         }}>
           {t('link.notTracking.trackSuggested', { number: suggested.number })}</button>}
         {choosing && <button type="button" className="button button--secondary peekp-choose" onClick={() => chooseCarrier()}>
-          {t(likely || chooseAnother ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
+          {t(chooseAnother ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
         {signedIn && !followed && canKeep && <AddToDeliveries busy={adding || pendingId === linkId} error={addError && t(addError)} onAdd={() => void add()} />}
         {/* Once the journey is over, the row keeps its ••• menu alone: an account's parcel page keeps it too. */}
         {!afterwards ? <Actions name={name} ping={ping}
@@ -777,7 +804,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       onClose={() => setAlerting(false)} />}
     {addingPostcode && requested && key && <PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
       provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
-      onAdded={adopt} onClose={() => setAddingPostcode(false)} />}
+      onAdded={adopt} onClose={() => { setAddingPostcode(false); setSaidCarrier(null); }} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}
     {mapOpen && route && <ParcelMapSheet route={route} stage={stage ?? undefined} brand={brand} onClose={() => setMapOpen(false)} />}
     <FeedbackOverlays feedback={feedback} />

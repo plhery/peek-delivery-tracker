@@ -11240,6 +11240,11 @@ struct LikelyCarrier: Codable, Equatable, Hashable, Sendable {
     var since: String
 }
 
+struct CarrierQuestion: Codable, Equatable, Hashable, Sendable {
+    var kind: CarrierQuestionKind
+    var choices: [CarrierQuestionChoicesItem]
+}
+
 struct TrackingEvent: Codable, Equatable, Hashable, Sendable, Identifiable {
     var id: UUID
     var packageID: UUID
@@ -12146,6 +12151,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
     var giftWords: GiftWords? = nil
     var inputNeeded: ParcelLinkInputNeeded? = nil
     var inputSuggested: ParcelLinkInputSuggested? = nil
+    var carrierQuestion: CarrierQuestion? = nil
     var postcode: ParcelLinkPostcode? = nil
     var providerInputNeeded: ParcelLinkProviderInputNeeded? = nil
 
@@ -12164,6 +12170,7 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
         case giftWords
         case inputNeeded
         case inputSuggested
+        case carrierQuestion
         case postcode
         case providerInputNeeded
     }
@@ -12968,6 +12975,19 @@ enum EventPlacePrecision: String, Codable, CaseIterable, Hashable, Sendable, Ide
     var id: String { rawValue }
 }
 
+enum CarrierQuestionKind: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case guess
+    case several
+    case none
+
+    var id: String { rawValue }
+}
+
+struct CarrierQuestionChoicesItem: Codable, Equatable, Hashable, Sendable {
+    var name: String? = nil
+    var carriers: [CarrierID]
+}
+
 enum PeekAiStepKind: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case depot
     case customs
@@ -13391,6 +13411,7 @@ struct CarrierDataRouting: Codable, Equatable, Hashable, Sendable {
     var postcodeRefused: CarrierPostcodeRefused? = nil
     var servedElsewhere: CarrierServedElsewhere? = nil
     var inputSuggested: CarrierInputSuggested? = nil
+    var carrierQuestion: CarrierQuestion? = nil
     var likelyCarrier: LikelyCarrier? = nil
     var providerInputNeeded: ProviderInputNeeded? = nil
     var nextCheckAt: String? = nil
@@ -13400,6 +13421,7 @@ struct CarrierDataRouting: Codable, Equatable, Hashable, Sendable {
         case postcodeRefused
         case servedElsewhere
         case inputSuggested
+        case carrierQuestion
         case likelyCarrier
         case providerInputNeeded
         case nextCheckAt
@@ -13563,6 +13585,7 @@ extension ParcelLink {
         giftWords = try values.decodeIfPresent(GiftWords.self, forKey: .giftWords)
         inputNeeded = try values.decodeIfPresent(ParcelLinkInputNeeded.self, forKey: .inputNeeded)
         inputSuggested = try? values.decodeIfPresent(ParcelLinkInputSuggested.self, forKey: .inputSuggested)
+        carrierQuestion = try values.decodeIfPresent(CarrierQuestion.self, forKey: .carrierQuestion)
         postcode = try values.decodeIfPresent(ParcelLinkPostcode.self, forKey: .postcode)
         providerInputNeeded = try? values.decodeIfPresent(ParcelLinkProviderInputNeeded.self, forKey: .providerInputNeeded)
     }
@@ -13624,6 +13647,7 @@ extension CarrierDataRouting {
         postcodeRefused = try values.decodeIfPresent(CarrierPostcodeRefused.self, forKey: .postcodeRefused)
         servedElsewhere = try values.decodeIfPresent(CarrierServedElsewhere.self, forKey: .servedElsewhere)
         inputSuggested = try? values.decodeIfPresent(CarrierInputSuggested.self, forKey: .inputSuggested)
+        carrierQuestion = try values.decodeIfPresent(CarrierQuestion.self, forKey: .carrierQuestion)
         likelyCarrier = try values.decodeIfPresent(LikelyCarrier.self, forKey: .likelyCarrier)
         providerInputNeeded = try values.decodeIfPresent(ProviderInputNeeded.self, forKey: .providerInputNeeded)
         nextCheckAt = try values.decodeIfPresent(String.self, forKey: .nextCheckAt)

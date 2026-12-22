@@ -23,10 +23,10 @@ const RECENT_SIGN_IN: NonNullable<ApiErrorResponse['code']> = 'recent_sign_in';
 
 /** The server's 401 for an action that needs a recent sign-in, which keeps the session. The body stays to be read. */
 /**
- * The inputs beyond the delivery postcode this client can ask a reader for, named to the server in `X-Peek-Inputs`:
- * it suggests one that may find a parcel only to the clients that name it.
+ * What this client can ask a reader for beyond the delivery postcode, named to the server in `X-Peek-Inputs`: phone
+ * digits, and who delivers a parcel nobody answered for. The server suggests one only to the clients that name it.
  */
-export const CLIENT_INPUTS = 'phoneDigits';
+export const CLIENT_INPUTS = 'phoneDigits, carrierQuestion';
 
 async function asksForRecentSignIn(response: Response): Promise<boolean> {
   if (response.status !== 401) return false;

@@ -1147,7 +1147,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   in a lookup's link for its owner, once a check has run and nobody answered, and while no postcode
   is asked or suggested. Nothing stores it. Only a client whose requests name the input in
   `X-Peek-Inputs` gets it, since app versions from before it reject an input they don't know; the
-  website and the apps name `phoneDigits`. The parcel page's prompt opens the carrier change on
+  website and the apps name `phoneDigits`. The parcel page's prompt, or the tap on that carrier
+  under "Do you know who delivers it?", opens the carrier change on
   that carrier with its digits field, and a lookup's page hands the number to the front door with
   the carrier chosen, which moves the link with the digits.
   An account's open parcel filed under a carrier that shows more with the delivery postcode
@@ -1193,12 +1194,23 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   such as DPD Switzerland's range within Geopost's shared 14 digits. A preference by check digit
   alone, or a shared shape no carrier leads, names none. Each check works it out again, so a
   carrier or provider that answers, a scan, a filed carrier or the carrier saying it knows the
-  number ends it. Links show it as `likely_carrier`. Where the web and the app name the
-  parcel's carrier (cards, the parcel page, the detail), they say "Probably <carrier>" in the
-  livery of no carrier, and the status says "Waiting for <carrier>'s first scan": the carrier
-  does not list the number yet, and Peek keeps asking it. After a week, the owner is asked to
-  check the number or choose another carrier; a link's owner chooses at the front door, which
-  takes the number back with its picker open and moves that same link to the carrier chosen.
+  number ends it. Links show it as `likely_carrier`. Peek keeps asking that carrier, and names it
+  to nobody as probable: the website asks the reader who delivers the parcel instead. App versions
+  that don't ask that question say "Probably <carrier>" and "Waiting for <carrier>'s first scan".
+  "Do you know who delivers it?" is asked of the owner of a parcel filed under no carrier, once a
+  check has run and nobody answered ([`carrierQuestion.ts`](../src/server/carrierQuestion.ts)):
+  up to three names to tap, likeliest first (a carrier that said it knows the number, without a scan
+  or a label that would file the parcel under it, the one the number points to, one that needs a
+  postcode or phone digits for it, those detection prefers, those recognition asks, then the
+  others the number fits), and "Another carrier", whose picker also takes the address of a tracking
+  page. Companies that share a name (DHL, DPD, GLS…) are offered as one, with the one at home in the
+  parcel's country alone, else with their list behind the name. A number no carrier's rules take
+  gets one button, "Choose the carrier". The carrier tapped is asked at once: an account's parcel
+  is filed under it, a link moves to it, and one that needs a postcode, phone digits or a link opens
+  its field first. The server works the question out as it serves the parcel (`carrier_question` in
+  the routing of an account's parcel, `carrierQuestion` in a link for its owner) and stores nothing;
+  a client gets it by naming `carrierQuestion` in `X-Peek-Inputs`. A week after the parcel was added,
+  its page asks to check the number with the sender.
   The link's page offers that choice at once for a refused number, `carrier:number_unknown` and
   `carrier:tracking_withheld`, and its ••• menu's "Change carrier" at any time, as an account's parcel page does.
   A number no carrier answered for that has a shop's order number shape (`shops` and

@@ -198,7 +198,7 @@ describe('the API backend', () => {
     expect(String(init!.body)).not.toContain('Mum');
     expect(new Headers(init!.headers).has('X-Parcel-Key')).toBe(false);
     // The server suggests the phone digits only to the clients that can ask for them.
-    expect(new Headers(init!.headers).get('X-Peek-Inputs')).toBe('phoneDigits');
+    expect(new Headers(init!.headers).get('X-Peek-Inputs')).toBe('phoneDigits, carrierQuestion');
   });
 
   it('sends the browser clock\'s country with a lookup, a carrier change and a detection, when one country keeps that clock', async () => {

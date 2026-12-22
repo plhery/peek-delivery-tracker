@@ -19,6 +19,7 @@ import { NoticeToast } from './parcel/Toast';
 import { clearPendingKeep, onKeepOutcome, PENDING_KEEP_STORAGE_KEY, pendingKeep, rememberPendingKeep, announceKeepOutcome, type KeepOutcome } from './pending';
 import { resetShopShown } from '../lib/shopShown';
 import { archiveRecent, forgetAllRecents, freezeRecent, MAX_RECENTS, recentFor, rememberParcel } from './recents';
+import { noteLink } from './deviceNotes';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
@@ -30,12 +31,13 @@ import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
 vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp'))
   .withoutPages(await original(), { helpUrl: ['gzyl', 'yunexpress'], trackingSearchUrl: ['ciblex'] }));
 
-const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn() }));
+const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn(), changeCarrier: vi.fn() }));
 vi.mock('./links', async (original) => ({
   ...await original<typeof import('./links')>(),
   readParcelLink: mocks.read,
   forgetParcelLink: mocks.forget,
   addParcelPostcode: mocks.addPostcode,
+  changeParcelCarrier: mocks.changeCarrier,
 }));
 
 const HOUR = 3_600_000;
@@ -66,6 +68,7 @@ beforeEach(() => {
   mocks.read.mockReset();
   mocks.forget.mockReset().mockResolvedValue(undefined);
   mocks.addPostcode.mockReset();
+  mocks.changeCarrier.mockReset();
   history.replaceState(null, '', `/p/${LINK_ID}`);
   document.title = 'Peek — Universal Parcel Tracker';
 });
@@ -504,44 +507,103 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByText('1 update')).toBeVisible();
   });
 
-  it('keeps a number no carrier knows on a neutral card, and says to keep the page', async () => {
+  it('keeps a number no carrier knows on a neutral card, and says to open the page again', async () => {
     await shown(view([scan('pending', 60, 'Tracking added; the carrier has not announced it yet')], { carrier: 'unknown', syncStatus: 'waiting' }));
     expect(screen.getByRole('heading', { level: 1, name: 'No tracking history yet' })).toBeVisible();
     expect(card()).toHaveClass('peekp-card--neutral');
     expect(within(card()).getByText('Carrier not found yet')).toBeVisible();
-    expect(within(card()).getByText('No carrier knows 1234567899 yet. That’s normal for a day or two after ordering.')).toBeVisible();
-    expect(screen.getByText(/^Keep this page: Peek keeps asking the carriers/)).toBeVisible();
+    expect(within(card()).getByText('Peek hasn’t found 1234567899 yet.')).toBeVisible();
+    expect(screen.getByText('Open this page tomorrow and Peek will ask the carriers again.')).toBeVisible();
     expect(document.querySelector('.parcel-illustration__label')).toBeNull();
     // The headline says it already: no flag, and no journal of one line.
     expect(card().querySelector('.peekp-card__flag')).toBeNull();
     expect(screen.queryByText('Tracking history')).toBeNull();
   });
 
-  it('names the carrier the number’s own format points to, and after a week lets its owner choose another', async () => {
-    const waiting = (likelyCarrier: ParcelWithEvents['likelyCarrier'], owner = true) =>
-      view([scan('pending', 60, 'Tracking added')], { carrier: 'unknown', syncStatus: 'waiting', likelyCarrier }, owner);
-    await shown(waiting({ carrier: 'brt', since: ago(30) }));
-    expect(card()).toHaveClass('peekp-card--neutral');
-    expect(within(card()).getByText('Probably BRT')).toBeVisible();
-    expect(within(card()).getByText('Looks like a number from BRT, but it isn’t listed yet: senders often create it before handover.')).toBeVisible();
-    // Peek keeps asking, as for any number no carrier lists yet, and it is early to choose another carrier.
-    expect(screen.getByText(/^Keep this page: Peek keeps asking the carriers/)).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Choose another carrier' })).toBeNull();
+  describe('the question about who delivers it', () => {
+    const asked = (values: Partial<ParcelWithEvents> = {}, owner = true, link: Partial<ParcelLinkView['link']> = {}): ParcelLinkView => {
+      const page = view([scan('pending', 60, 'Tracking added')], { carrier: 'unknown', syncStatus: 'waiting', likelyCarrier: { carrier: 'brt', since: ago(30) },
+        carrierQuestion: { kind: 'guess', choices: [{ carriers: ['brt'] }, { name: 'DPD', carriers: ['dpd-de', 'dpd-pl'] }] }, ...values }, owner);
+      return { ...page, link: { ...page.link, ...link } };
+    };
+    /** The owner's page, on the device that holds the link's key. */
+    const openAsked = async (page: ParcelLinkView) => {
+      rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: page });
+      await shown(page);
+    };
+    const question = () => screen.queryByRole('region', { name: 'Do you know who delivers it?' });
 
-    cleanup();
-    await shown(waiting({ carrier: 'brt', since: ago(8 * 24) }));
-    expect(within(card()).getByText('BRT still doesn’t list it after a week. Check the number with the sender, or choose another carrier.')).toBeVisible();
-    // A week on, the words ask to check the number rather than to keep the page.
-    expect(screen.queryByText(/^Keep this page/)).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Choose another carrier' }));
-    // The front door takes the number with its picker open, and the link the carrier chosen moves.
-    expect(takeCarrierHandoff()).toEqual({ text: '1234567899', pick: true, link: LINK_ID });
+    it('names no carrier as probable, asks the one tapped at once and shows its answer in place', async () => {
+      const user = userEvent.setup();
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      onTestFinished(() => counted.mockRestore());
+      mocks.changeCarrier.mockResolvedValue({ view: view(journey, { carrier: 'brt' }) });
+      await openAsked(asked());
+      expect(within(card()).getByText('Carrier not found yet')).toBeVisible();
+      expect(within(card()).getByText('Peek hasn’t found 1234567899 yet.')).toBeVisible();
+      expect(screen.queryByText(/Probably|Looks like/)).toBeNull();
+      expect(within(question()!).getAllByRole('button').map((button) => button.textContent)).toEqual(['BRT', 'DPD', 'Another carrier']);
+      await user.click(within(question()!).getByRole('button', { name: 'BRT' }));
+      expect(mocks.changeCarrier).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY, { trackingNumber: '1234567899', carrier: 'brt' });
+      expect(await screen.findByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+      expect(question()).toBeNull();
+      expect(window.location.pathname).toBe(`/p/${LINK_ID}`);
+      const answered = counted.mock.calls.filter(([name]) => name === 'parcel-carrier-ask-answered');
+      expect(answered).toEqual([['parcel-carrier-ask-answered', 'success', 'first', 'guess']]);
+    });
 
-    // Someone the parcel is shared with reads the number masked, and cannot choose.
-    cleanup();
-    await shown(waiting({ carrier: 'brt', since: ago(8 * 24) }, false));
-    expect(within(card()).getByText('BRT still doesn’t list it after a week. Check the number with the sender.')).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Choose another carrier' })).toBeNull();
+    it('says how the page learns of it: by opening it again, or from the alert this device has', async () => {
+      await openAsked(asked());
+      expect(screen.getByText('Open this page tomorrow and Peek will ask the carriers again.')).toBeVisible();
+      act(() => noteLink(LINK_ID, { alert: { preset: 'important', endpoint: 'https://push.example.test/1' } }));
+      expect(screen.getByText('Peek keeps asking the carriers and tells you when it’s found.')).toBeVisible();
+      expect(screen.queryByText(/^Open this page tomorrow/)).toBeNull();
+    });
+
+    it('says why when the change is refused, and keeps the question', async () => {
+      mocks.changeCarrier.mockRejectedValue(new ParcelLinkError('offline'));
+      await openAsked(asked());
+      await userEvent.click(within(question()!).getByRole('button', { name: 'BRT' }));
+      expect(await within(question()!).findByRole('alert')).not.toBeEmptyDOMElement();
+      expect(within(question()!).getByRole('button', { name: 'BRT' })).toBeEnabled();
+    });
+
+    it('opens the postcode field of a carrier that needs one, and names it nowhere before', async () => {
+      const user = userEvent.setup();
+      await openAsked(asked({ likelyCarrier: undefined, carrierQuestion: { kind: 'several', choices: [{ carriers: ['mondial-relay'] }] } }, true,
+        { inputSuggested: { carrier: 'mondial-relay', field: 'dpdPostcode' } }));
+      expect(screen.queryByText(/may have this parcel/)).toBeNull();
+      await user.click(within(question()!).getByRole('button', { name: 'Mondial Relay' }));
+      expect(await screen.findByRole('dialog', { name: 'Add postcode' })).toBeVisible();
+      expect(mocks.changeCarrier).not.toHaveBeenCalled();
+    });
+
+    it('takes a carrier that needs phone digits to the front door, its field ready', async () => {
+      await openAsked(asked({ likelyCarrier: undefined, trackingNumber: 'JT0805136742918', carrierQuestion: { kind: 'several', choices: [{ carriers: ['j-and-t-cn'] }] } }, true,
+        { inputSuggested: { carrier: 'j-and-t-cn', field: 'phoneDigits' } }));
+      expect(screen.queryByText(/may have this parcel/)).toBeNull();
+      await userEvent.click(within(question()!).getByRole('button', { name: 'J&T Express China' }));
+      expect(takeCarrierHandoff()).toEqual({ text: 'JT0805136742918', pick: true, link: LINK_ID, carrier: 'j-and-t-cn' });
+      expect(mocks.changeCarrier).not.toHaveBeenCalled();
+    });
+
+    it('says to check the number after a week, or when no carrier’s numbers look like it', async () => {
+      await openAsked(asked({ createdAt: ago(8 * 24) }));
+      expect(within(card()).getByText('Still not found after a week: check the number with the sender.')).toBeVisible();
+      expect(question()).toBeVisible();
+      expect(screen.queryByText(/^Open this page again/)).toBeNull();
+      cleanup();
+      await openAsked(asked({ likelyCarrier: undefined, carrierQuestion: { kind: 'none', choices: [] } }));
+      expect(within(card()).getByText('Peek doesn’t recognize this number: check it against the shipping email.')).toBeVisible();
+      expect(within(question()!).getAllByRole('button').map((button) => button.textContent)).toEqual(['Choose the carrier']);
+      expect(screen.queryByText(/^Open this page again/)).toBeNull();
+    });
+
+    it('is not asked of someone the parcel is shared with, who reads the number masked', async () => {
+      await shown(asked({}, false));
+      expect(question()).toBeNull();
+      expect(screen.queryByText(/BRT/)).toBeNull();
+    });
   });
 
   it('says where the tracking number is when the number no carrier knows looks like an order number, and lets its owner choose the carrier', async () => {
@@ -551,7 +613,7 @@ describe('ParcelPage stages and troubles', () => {
     await shown(unknown('30245719832294617'));
     expect(within(card()).getByText('Carrier not found yet')).toBeVisible();
     expect(within(card()).getByText('This looks like an order number from Amazon. The tracking number is in the shipping email or on the order page.')).toBeVisible();
-    expect(screen.queryByText(/^Keep this page/)).toBeNull();
+    expect(screen.queryByText(/^Open this page again/)).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Choose the carrier' }));
     expect(takeCarrierHandoff()).toEqual({ text: '30245719832294617', pick: true, link: LINK_ID });
 
@@ -597,13 +659,13 @@ describe('ParcelPage stages and troubles', () => {
     // A carrier's number keeps the usual words, and the carrier the number's own format points to wins.
     cleanup();
     await shown(unknown('12345678'));
-    expect(within(card()).getByText(/^No carrier knows 12345678 yet/)).toBeVisible();
+    expect(within(card()).getByText('Peek hasn’t found 12345678 yet.')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Choose the carrier' })).toBeNull();
     cleanup();
     await shown(view([scan('pending', 60, 'Tracking added')], { carrier: 'unknown', syncStatus: 'waiting', trackingNumber: '10293',
       likelyCarrier: { carrier: 'brt', since: ago(1) } }));
-    expect(within(card()).getByText('Probably BRT')).toBeVisible();
-    expect(screen.queryByText(/^This is shorter/)).toBeNull();
+    expect(within(card()).getByText('Carrier not found yet')).toBeVisible();
+    expect(screen.queryByText(/BRT|^This is shorter/)).toBeNull();
   });
 
   it('says plainly that the chosen carrier does not issue the number, once and without a failed update', async () => {

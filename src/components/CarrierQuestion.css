@@ -1,0 +1,12 @@
+/* "Do you know who delivers it?" with up to three carriers to tap, on the parcel page of an account and of a link. */
+.carrier-question { display: grid; gap: 10px; }
+.carrier-question__title { margin: 0 4px; font-size: 15px; font-weight: 550; line-height: 1.35; }
+.carrier-question__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.carrier-question__choice { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 13px; font-weight: 550; text-align: start; transition: scale .18s var(--spring); }
+.carrier-question__choice:active { scale: .975; }
+.carrier-question__choice:disabled { opacity: .55; }
+.carrier-question__choice > svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.carrier-question__only { justify-self: start; }
+.carrier-question__note { margin: 0 4px; color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
+.carrier-question__error { margin: 0 4px; color: var(--orange-text); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .carrier-question__choice { transition: none; } }

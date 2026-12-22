@@ -533,9 +533,9 @@ order by parcels desc, could_take, provider;
 \echo '   an account''s parcel with a scan, or a lookup with an alert or a link opened in 24 h; never-checked Amazon parcels'
 \echo '   and routing deferrals left out, a hold until every source''s turn (quiet_until) to the parcel''s next hour after it.'
 \echo '   Lookups nobody follows leave the schedule (the dormant lane above); a parcel whose check was queued in the last'
-\echo '   hour, as opening a link queues one, is left out until that check has come, and so is one a hand fix reopened in'
-\echo '   the last hour (the stored-scan replay taking a delivery back), which the schedule takes up again. A held return'
-\echo '   (return_held) is open: the schedule keeps it, here and in the list below.'
+\echo '   hour, as opening a link queues one or moves up a release''s, is left out until that check has come, and so is'
+\echo '   one a hand fix reopened in the last hour (the stored-scan replay taking a delivery back), which the schedule'
+\echo '   takes up again. A held return (return_held) is open: the schedule keeps it, here and in the list below.'
 \echo '   One whose scheduled checks Peek stopped, 30 days past a delivery its carrier wrote in advance with no real scan'
 \echo '   since (card 718), is left out here and below: a refresh or an opened link still checks it. So is one its owner'
 \echo '   marked as delivered (marked_delivered_at), which only a check of that parcel alone reads again.'
@@ -575,10 +575,12 @@ where package.archived_at is null
       and step->>'stage' = 'delivered' and coalesce(step->>'time', step->>'local_time') ~ '^\d{4}-\d\d-\d\d'
   ), false)
   -- A dormant lookup's reopened link queues its check, which a scheduled run makes way for after its current check:
-  -- the check is coming.
-  -- One queued for over an hour stays listed, since the queue is stuck.
+  -- the check is coming. So is one of a release's re-check the opening moved up, which keeps the time it was queued.
+  -- One still waiting an hour after either stays listed, since the queue is stuck.
   and not exists (select 1 from public.sync_jobs as job where job.package_id = package.id and job.state in ('queued', 'running')
-    and job.requested_at > now() - interval '1 hour')
+    and (job.requested_at > now() - interval '1 hour' or (job.reason = 'release' and job.priority > -30 and exists (
+      select 1 from public.parcel_links as opened
+      where opened.package_id = package.id and opened.last_opened_at > now() - interval '1 hour'))))
   -- A delivered or returned parcel leaves the schedule and keeps its last check; a hand fix that reopens it (the
   -- stored-scan replay reading a delivery as a shop arrival) puts it back with that old check: the check is coming.
   -- One still unchecked an hour after the fix stays listed.
@@ -603,9 +605,9 @@ having count(*) >= 3 and min(started_at) <= now() - interval '20 minutes' and mi
 
 \echo '== Followed lookups not checked for 8 h to 24 h: two hours past the 6 h of one nobody waits for, or one stuck at its'
 \echo '   label, none expected (new: added in the window). A lookup with a scan, an alert or a link opened in 24 h; routing'
-\echo '   deferrals, a delivery postcode awaited, scans over 14 days old, a check queued in the last hour and a hand fix'
-\echo '   reopening the lookup in the last hour left out, and so is one its own carrier dropped a week after its newest scan,'
-\echo '   which the schedule checks daily. Many at once: the runs can''t keep up (Lookups behind schedule).'
+\echo '   deferrals, a delivery postcode awaited, scans over 14 days old, a check queued or moved up in the last hour and a'
+\echo '   hand fix reopening the lookup in the last hour left out, and so is one its own carrier dropped a week after its'
+\echo '   newest scan, which the schedule checks daily. Many at once: the runs can''t keep up (Lookups behind schedule).'
 select package.carrier, package.sync_status,
        count(*) filter (where package.created_at >= :since and package.created_at < :upto) as new, count(*) as parcels,
        min(package.last_synced_at)::timestamp(0) as oldest_check
@@ -656,7 +658,9 @@ where package.one_off and package.archived_at is null
     where link.package_id = package.id and (link.last_opened_at > now() - interval '24 hours' or exists (
       select 1 from public.parcel_link_alerts as alert where alert.link_id = link.id and (link.shared or alert.owner))))
   and not exists (select 1 from public.sync_jobs as job where job.package_id = package.id and job.state in ('queued', 'running')
-    and job.requested_at > now() - interval '1 hour')
+    and (job.requested_at > now() - interval '1 hour' or (job.reason = 'release' and job.priority > -30 and exists (
+      select 1 from public.parcel_links as opened
+      where opened.package_id = package.id and opened.last_opened_at > now() - interval '1 hour'))))
   and not exists (select 1 from private.hand_stage_changes as hand where hand.package_id = package.id
     and hand.changed_at > package.last_synced_at and hand.changed_at > now() - interval '1 hour')
 group by 1, 2

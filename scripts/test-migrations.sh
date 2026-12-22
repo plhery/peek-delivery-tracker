@@ -686,6 +686,21 @@ if [[ "$unchecked" != "1" ]]; then
   exit 1
 fi
 
+# An opening that meets a release's re-check already queued moves it up, and the re-check keeps the time it was queued:
+# the check is coming, so neither list names the lookup. One whose re-check nothing moved up, or that still waits two
+# hours after it was, is listed.
+psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_opened_release_check.sql"
+review=$(psql "$database_url" -X -A -F '|' -v hours=24 -f "$repo_root/ops/review/signals.sql")
+unchecked=$(awk '/^== Followed parcels not checked for 24 h/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
+  | awk '/^lookup\|mrw\|/' | cut -d '|' -f 6)
+late=$(awk '/^== Followed lookups not checked for 8 h to 24 h/ { section = 1; next } /^== / { section = 0 } section' <<< "$review" \
+  | awk '/^mrw\|ok\|/' | cut -d '|' -f 4)
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.packages where tracking_number like 'EXAMPLEOPENED0_'"
+if [[ "$unchecked|$late" != "2|1" ]]; then
+  echo "lookups whose re-check an opening moved up: not checked for 24 h = '$unchecked' (2), for 8 h = '$late' (1)" >&2
+  exit 1
+fi
+
 # Lookups behind schedule: listed when every scheduled run of the last 30 minutes, from 20 minutes back at least, found a
 # followed lookup due for over an hour; not once a run finds them on time.
 psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "

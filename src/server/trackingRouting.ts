@@ -1105,6 +1105,11 @@ export class TrackingRouter {
     observed?: (carrier: string) => Partial<Record<UniversalSource, ObservedCoverage>> | undefined;
     /** `TRACKING_UNIVERSAL_PROVIDERS`: the universal providers a check may ask (providerPolicy.ts); all of them when unset. */
     providers?: string;
+    /**
+     * A refresh by hand, or an email about the parcel, asked for this check: the parcel's own carrier, which last did
+     * not know the number, is asked again before its wait is over (`askedEarly`).
+     */
+    refreshed?: boolean;
   }) {}
 
   /**
@@ -1283,6 +1288,11 @@ export class TrackingRouter {
     // A carrier a provider named for the number, other than the filed one and not confirmed for it.
     const providerNamed = (carrier: string) => carrier !== declared && carrier === state.discovered_carrier
       && !(state.confirmed_carrier === carrier && state.confirmed_number === number);
+    // The parcel's own carrier, asked on a refresh before the wait its last "not found" set is over: whoever refreshes
+    // often knows the parcel is on its way. Finding nothing again, it keeps that wait and its count, and the check is
+    // no new failure, so refreshes put no scheduled check off.
+    let askedEarly: string | undefined;
+    let nothingEarly = false;
     const fail = (provider: string, error: unknown, universalSource = false): Failure => {
       const classified = routingFailure(error);
       const kind = classified.kind === 'transport' && answeredWithoutHistory(error, !universalSource)
@@ -1362,6 +1372,11 @@ export class TrackingRouter {
         ...(passing ? { passing: true as const } : {}),
         retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
           : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
+      if (provider === askedEarly && previous && (kind === 'not_found' || kind === 'no_history')) {
+        nothingEarly = true;
+        failure.count = previous.count;
+        failure.retry_at = iso(Math.max(now().getTime() + retryAfterMs, millis(previous.retry_at)));
+      }
       state.failures[provider] = failure;
       // A provider sent the parcel's own postcode that asks for one all the same asks its owner to check it, in the
       // carrier's field. One sent the postcode given it in a field of its own beside the parcel's asks nothing.
@@ -1584,9 +1599,10 @@ export class TrackingRouter {
     const attempted = () => attemptedDirect.size - pacedDirect.size - probeContacts + attempts;
     const defer = (stale = !recent(), awaitsCarrier = false): never => {
       const contacts = attempted();
-      const first = contacts > 0 && state.consecutive_failures === 0;
-      // A cooldown-only check supplies no new evidence of failure.
-      if (contacts > 0) state.consecutive_failures = Math.min(20, state.consecutive_failures + 1);
+      // A cooldown-only check supplies no new evidence of failure, nor does a carrier asked early that still knows nothing.
+      const missed = contacts - (nothingEarly ? 1 : 0) > 0;
+      const first = missed && state.consecutive_failures === 0;
+      if (missed) state.consecutive_failures = Math.min(20, state.consecutive_failures + 1);
       let shown = stale && state.consecutive_failures >= 2;
       // The first missed check of a parcel nothing has answered for over 3 h brings the next one forward, to when a
       // source is free, rather than leave it to the parcel's cadence (3 to 6 h on); the chip shows if that check
@@ -1645,7 +1661,7 @@ export class TrackingRouter {
       if (candidate && !ownInputs && requiredRequirements(carrier, number).length) {
         report('carrier_input_required', carrier); return null;
       }
-      if (millis(state.failures[carrier]?.retry_at) > now().getTime()) {
+      if (millis(state.failures[carrier]?.retry_at) > now().getTime() && carrier !== askedEarly) {
         limitAwaited(carrier);
         return null;
       }
@@ -1901,6 +1917,10 @@ export class TrackingRouter {
     // release's adapter may date the scans it gave on local clocks. A carrier whose lookup can
     // open a browser keeps it, and a failure's own retry time still holds.
     if (released && !opensBrowser(primary)) delete state.direct_retry_at;
+    const unknownYet = state.failures[primary];
+    // One whose lookup can open a browser keeps its wait, as does one that knows the parcel but withholds its scans.
+    if (this.options.refreshed && (unknownYet?.kind === 'not_found' || unknownYet?.kind === 'no_history') && !unknownYet.withheld
+      && !opensBrowser(primary) && millis(unknownYet.retry_at) > now().getTime()) askedEarly = primary;
     if (!state.preferred_provider || changed || servedBy || millis(state.direct_retry_at) <= now().getTime()) {
       const value = await tryDirect(primary, primary !== declared);
       const filed = value && primary === declared && universalNumber === number ? value : null;

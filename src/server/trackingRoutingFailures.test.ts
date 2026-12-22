@@ -433,3 +433,56 @@ describe('the first missed check of a parcel nothing has answered for over 3 h',
     expect(held.routing).not.toHaveProperty('early_recheck');
   });
 });
+
+describe('a refresh by hand of a parcel its carrier does not know yet', () => {
+  const HELD = '2026-09-10T15:00:00.000Z';
+  const pending = (failure: JsonObject = {}, routing: JsonObject = {}): JsonObject => ({
+    id: 'pending', carrier: 'la-poste', tracking_number: 'TEST1234', current_stage: 'pending', sync_status: 'waiting',
+    last_synced_at: success, created_at: '2026-09-09T10:00:00.000Z',
+    carrier_data: { routing: { version: 1, configured_carrier: 'la-poste', rules: catalogRules(), consecutive_failures: 4,
+      failures: { 'la-poste': { count: 4, kind: 'not_found', retry_at: HELD, ...failure },
+        ...Object.fromEntries(['ParcelsApp', 'Ship24', '17TRACK', 'Track123', 'Postal Ninja'].map((source) => [source,
+          { count: 1, kind: 'not_found', retry_at: '2026-09-11T10:00:00.000Z' }])) }, ...routing } },
+  });
+  const refresh = (run: ReturnType<typeof setup>, refreshed = true) => new TrackingRouter({
+    direct: run.direct, universal: run.universal, health: run.health, now: () => new Date('2026-09-10T11:00:00.000Z'), refreshed });
+  const kept = (error: RoutingDeferred) => error.routing.failures['la-poste'];
+
+  it('asks the carrier before its wait is over, and shows what it now has', async () => {
+    const run = setup();
+    run.direct.mockResolvedValue({ result: { status: 'in_transit', current_stage: 'in_transit' },
+      sourceCarrierId: 'la-poste', swissPostReady: null, handoffFallbackErrorType: null });
+    const found = await refresh(run).fetch(pending(), false);
+    expect(run.direct).toHaveBeenCalledTimes(1);
+    expect(run.universal).not.toHaveBeenCalled();
+    expect(found.result.current_stage).toBe('in_transit');
+    expect((found.result.routing as JsonObject).failures).not.toHaveProperty('la-poste');
+  });
+
+  it('leaves the wait, its count and the streak as they were when the carrier still finds nothing', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(new UpstreamHttpError('La Poste', 404));
+    const missedCheck = await missed(refresh(run), pending());
+    expect(run.direct).toHaveBeenCalledTimes(1);
+    expect(kept(missedCheck)).toMatchObject({ count: 4, kind: 'not_found', retry_at: HELD });
+    expect(missedCheck.routing.consecutive_failures).toBe(4);
+  });
+
+  it('records any other failure as usual', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(new UpstreamHttpError('La Poste', 429));
+    const limited = await missed(refresh(run), pending());
+    expect(kept(limited)).toMatchObject({ kind: 'rate_limited' });
+    expect(limited.routing.consecutive_failures).toBe(5);
+  });
+
+  it.each([
+    ['a check nobody refreshed', {}, false],
+    ['a carrier that failed otherwise', { kind: 'verification' }, true],
+    ['a carrier that withholds the scans of a parcel it knows', { kind: 'no_history', withheld: true }, true],
+  ])('waits as before for %s', async (_, failure, refreshed) => {
+    const run = setup();
+    expect(kept(await missed(refresh(run, refreshed), pending(failure)))).toMatchObject({ count: 4, retry_at: HELD });
+    expect(run.direct).not.toHaveBeenCalled();
+  });
+});

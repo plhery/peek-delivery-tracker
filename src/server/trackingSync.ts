@@ -3499,6 +3499,7 @@ export class TrackingSyncService {
             enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
             enableTrack123: true,
             providers: process.env.TRACKING_UNIVERSAL_PROVIDERS,
+            refreshed: context.trigger === 'refresh',
           }).fetch(subject, !askedFor(context), context.signal, addition, sparse)
           : await this.fetchResult(subject, carrierId, checks, askedFor(context), lookupCountry, keep));
       } catch (error) {

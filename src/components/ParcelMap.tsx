@@ -10,7 +10,7 @@ import { Icon } from './Icon';
 import { countryLabel, useWorld } from './map/geography';
 import { countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, remainingKmAt, routeFromEvents, type MapMode, type Route } from './map/route';
 import { pipMood } from './map/Pip';
-import { WorldMap, type PipPlacing, type Rect } from './map/WorldMap';
+import { routeLabel, WorldMap, type PipPlacing, type Rect } from './map/WorldMap';
 
 /**
  * The parcel's route once its scans have places and the map data has loaded.
@@ -35,16 +35,6 @@ export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wa
     return routeFromEvents(parcel.events, destination, (code) => countryName(code, languageTag));
   }, [placed, ready, parcel.events, parcel.destinationCountry, parcel.destinationPlace, parcel.usualPlace, near, languageTag]);
   return { placed, route };
-}
-
-/** The opened map has room for a facility's own name, so it says "Zürich-Mülligen" where the card says "Zürich". */
-function useRouteLabel(route: Route): string {
-  const { t } = useI18n();
-  const origin = route.origin ? placeName(route.origin.place, true) : '';
-  if (route.destination?.estimate) return t('map.labelUsual', { from: origin, to: route.destination.name });
-  const finish = route.destination ?? route.current?.place;
-  const end = finish ? placeName(finish, true) : origin;
-  return end === origin ? t('map.labelOne', { place: origin }) : t('map.label', { from: origin, to: end });
 }
 
 /** Pip keeps below the top row of the parcel's page, and of Next up alike, so both show the same picture. */
@@ -220,7 +210,8 @@ export function ParcelMapSheet({ route, stage, brand, onClose }: {
   const [recenter, setRecenter] = useState(0);
   const [insets, setInsets] = useState({ top: 64, right: 0, bottom: 220, left: 0 });
   const mode = chosen ?? defaultMode(route, stage);
-  const label = useRouteLabel(route);
+  // The opened map has room for a facility's own name, so it says "Zürich-Mülligen" where the card says "Zürich".
+  const label = routeLabel(route, t, true);
 
   // The summary sits along the bottom on a phone and beside the map on a wide screen;
   // either way the route is framed in the space it leaves.

@@ -3,6 +3,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { countryPlace, buildRoute, distanceKm, formatKm, type Place, type Route, type Scan } from './route';
 import { PIP_FRAME, outlineDistance, pipExtents, pipOutlines, type PipMood, type PipSide } from './Pip';
+import { I18nProvider } from '../../i18n';
+import fr from '../../../shared/locales/fr.json';
 import * as errorReports from '../../lib/errorReports';
 import { canvasRatio, circleOf, targetCamera, WorldMap, type PipPlacing } from './WorldMap';
 
@@ -73,7 +75,7 @@ describe('WorldMap', () => {
     const route = buildRoute([scan(kyoto), scan(leipzig), scan(zurich)]);
     const { container, rerender } = render(<WorldMap route={route} mode="journey" time={time} night />);
     await waitFor(() => expect(container.querySelectorAll('path[data-kind="travelled"]')).toHaveLength(2));
-    expect(screen.getByRole('img', { name: `Map: from Kyoto to Zürich, ${formatKm(route.km)} so far` })).toHaveAttribute('data-scale', 'world');
+    expect(screen.getByRole('img', { name: 'Map of the journey from Kyoto to Zürich' })).toHaveAttribute('data-scale', 'world');
     expect(screen.getByText('Kyoto')).toBeInTheDocument();
     expect(screen.getByText('Zürich')).toHaveAttribute('data-kind', 'current');
     expect(container.querySelector('[data-kind="origin"]')).not.toBeNull();
@@ -136,7 +138,13 @@ describe('WorldMap', () => {
     expect(screen.getByText('CHINA')).toHaveAttribute('data-kind', 'area');
     expect(screen.getByText('SWITZERLAND')).toHaveAttribute('data-kind', 'area');
     expect(container.querySelector('g[data-kind="destination"]')).not.toBeNull();
-    expect(screen.getByRole('img')).toHaveAccessibleName('Map: from China to Switzerland');
+    expect(screen.getByRole('img')).toHaveAccessibleName('Map of the journey from China to Switzerland');
+  });
+
+  it('says what it shows in the reader’s language', async () => {
+    const route = buildRoute([scan(kyoto), scan(zurich)]);
+    render(<I18nProvider initialLocale="fr" initialMessages={fr}><WorldMap route={route} mode="journey" time={time} /></I18nProvider>);
+    expect(await screen.findByRole('img', { name: 'Carte du trajet de Kyoto à Zürich' })).toBeInTheDocument();
   });
 
   it('names the parcel\u2019s place inside the frame', async () => {
@@ -332,9 +340,9 @@ describe('WorldMap', () => {
     expect(screen.getByText('Zürich')).toHaveAttribute('data-kind', 'current');
     expect(screen.queryByText('Mülligen')).toBeNull();
     rerender(<WorldMap route={buildRoute([scan(zurich)])} mode="journey" time={time} />);
-    expect(screen.getByRole('img')).toHaveAccessibleName('Map: Zürich');
+    expect(screen.getByRole('img')).toHaveAccessibleName('Map showing Zürich');
     rerender(<WorldMap route={buildRoute([])} mode="journey" time={time} />);
-    expect(screen.getByRole('img')).toHaveAccessibleName('Map: no places reported yet');
+    expect(screen.getByRole('img')).not.toHaveAccessibleName();
     await waitFor(() => expect(container.querySelector('svg path')).toBeNull());
   });
 

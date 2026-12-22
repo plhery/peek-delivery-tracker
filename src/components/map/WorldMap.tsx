@@ -1,6 +1,6 @@
 'use client';
 
-import { useI18n } from '../../i18n';
+import { useI18n, type Translate } from '../../i18n';
 import { geoCircle, geoDistance, geoGraticule, geoPath } from 'd3-geo';
 import { Component, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { easeInOut, interpolateCamera, projection, subsolarPoint, zoomCamera, type Camera } from './camera';
@@ -8,7 +8,7 @@ import { detailRead, levelStrengths, loadDetail, noDetail, onDetailLoaded, paint
 import { geography, useWorld, type Coordinate } from './geography';
 import { circleOf, dotRadius, layout, mapView, shownOf, targetCamera, type Insets, type Overlay, type PipPlacing, type PipSpot, type Rect, type Shape, type Size } from './layout';
 import { InkPip } from './Pip';
-import { formatKm, type DistanceUnit, type MapMode, type Route } from './route';
+import { placeName, type MapMode, type Route } from './route';
 import { reportCaughtError } from '../../lib/errorReports';
 import { springAt, springSettleTime, type Spring } from '../../lib/spring';
 import styles from './map.module.css';
@@ -72,7 +72,7 @@ function MapView({
   onFreeChange?: (free: boolean) => void;
   className?: string;
   style?: CSSProperties;
-  /** What the map shows, for screen readers. */
+  /** What the map shows, for screen readers: its route, unless it is given. */
   label?: string;
   /** Formats the distances on edge pointers. */
   languageTag?: string;
@@ -93,7 +93,7 @@ function MapView({
   /** A box the card writes over the map, such as a second carrier's mark: the route, the names and Pip keep clear of it. */
   covered?: Rect | null;
 }) {
-  const { distanceUnit } = useI18n();
+  const { t, distanceUnit } = useI18n();
   const ready = useWorld();
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -349,7 +349,7 @@ function MapView({
   }
 
   return <div ref={root} className={`${styles.worldMap} ${className}`} style={style} data-shape={shape} data-look={look}
-    role="img" aria-label={label ?? describe(route, languageTag, distanceUnit)}
+    role="img" aria-label={label ?? routeLabel(route, t, sites)}
     data-interactive={interactive || undefined} data-peek={peek || undefined} data-quiet={quiet || undefined} data-scale={route.scale} data-mode={mode}
     onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}
     onLostPointerCapture={onLostCapture} onClickCapture={onClickCapture}>
@@ -460,11 +460,14 @@ function Leg({ leg: { d, kind, pen, estimate }, late }: { leg: Overlay['legs'][n
     style={pen && { '--pen-from': pen.from.toFixed(4), '--pen-share': pen.share.toFixed(4), '--pen-reach': pen.reach.toFixed(4) } as CSSProperties} />;
 }
 
-function describe(route: Route, languageTag: string, distanceUnit: DistanceUnit): string {
-  if (!route.origin) return 'Map: no places reported yet';
-  const end = route.destination ?? route.current!.place;
-  if (end === route.origin.place) return `Map: ${end.name}`;
-  return `Map: from ${route.origin.place.name} to ${end.name}${route.km >= 1 ? `, ${formatKm(route.km, languageTag, distanceUnit)} so far` : ''}`;
+/** What a map of the route shows, for screen readers; nothing for a route with no place yet. `sites` as the map writes its places. */
+export function routeLabel(route: Route, t: Translate, sites: boolean): string | undefined {
+  if (!route.origin) return undefined;
+  const from = placeName(route.origin.place, sites);
+  if (route.destination?.estimate) return t('map.labelUsual', { from, to: route.destination.name });
+  const end = route.destination ?? route.current?.place;
+  const to = end ? placeName(end, sites) : from;
+  return to === from ? t('map.labelOne', { place: from }) : t('map.label', { from, to });
 }
 
 /** Where zooming settles a globe that no longer fills the view, and how much view there is. */

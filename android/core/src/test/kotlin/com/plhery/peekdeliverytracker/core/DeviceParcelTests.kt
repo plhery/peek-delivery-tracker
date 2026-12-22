@@ -1359,6 +1359,41 @@ class DeviceParcelTests {
         assertFalse(device.isChecking)
     }
 
+    /** Of two checks a guest's pull asked for, the one that lands first shows at once, and the slow one is still checking. */
+    @Test
+    fun aGuestsListRefreshShowsEachCheckAsItLandsAndSaysOneIsStillRunning() = runTest {
+        val transport = RecordingTransport { jsonResponse(404) }
+        val quick = UUID.randomUUID()
+        val slow = UUID.randomUUID()
+        val start = Instant.ofEpochSecond(1_800_000_000)
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key, "22222222222B" to key)
+        storage.parcels = listOf(parcel("22222222222A", "Lamp", quick, date(start)), parcel("22222222222B", "Shoes", slow, date(start)))
+        fun answer(linkId: String): PublicParcelResponse {
+            val id = if (linkId == "22222222222A") quick else slow
+            val landed = id == quick && testScheduler.currentTime >= 1_500
+            return PublicParcelResponse(
+                link = link(linkId),
+                parcel = if (landed) pkg(id, stage = TrackingStage.OutForDelivery).copy(lastSyncedAt = "2026-11-20T09:00:00Z") else pkg(id),
+                checkQueued = if (landed) null else true,
+            )
+        }
+        val device = device(
+            client(Calls(), read = { answer(it) }, check = { answer(it) }), storage, backgroundScope,
+            now = { start.plusMillis(testScheduler.currentTime) },
+        )
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
+
+        val pull = async { store.refreshAll() }
+        advanceTimeBy(6_000)
+        runCurrent()
+        assertFalse("The slow check still runs", pull.isCompleted)
+        assertEquals(TrackingStage.OutForDelivery, store.parcels.single { it.id == quick }.currentStage)
+        assertEquals(ParcelStore.RefreshStart.Completed(ParcelStore.RefreshResult.StillChecking), pull.await())
+    }
+
     @Test
     fun aCheckSaidToBeOnItsWayAfterTheLastRanOutOfTimeIsReadSoonToo() = runTest {
         val mine = UUID.randomUUID()

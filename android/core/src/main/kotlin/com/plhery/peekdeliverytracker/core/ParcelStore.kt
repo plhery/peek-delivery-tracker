@@ -1692,9 +1692,11 @@ class ParcelStore(
             try {
                 contacted = askingAgainIfUnanswered { device.refresh(all = true, check = true) }
                 // The checks this phone's own lookups asked for are read as they land, after 2 s and then more slowly,
-                // for a minute at most, and the refresh reports what they found, as an account's does.
+                // for a minute at most, each shown at once, and the refresh reports what they found, as an account's does.
                 for (wait in listOf(2, 3, 5, 8, 13, 20)) {
                     if (!device.isChecking || generation != session.generation) break
+                    parcels = deviceList()
+                    listReadAt = device.lastCheckedAt
                     delay(wait.seconds)
                     if (device.refresh()) contacted = true
                 }
@@ -1709,6 +1711,7 @@ class ParcelStore(
             val givenUp = trouble is CancellationException && !currentCoroutineContext().isActive
             val result = when {
                 trouble != null -> RefreshResult.Failed(localizer.errorMessage(trouble))
+                device.isChecking -> RefreshResult.StillChecking
                 Parcel.trackingChanged(before, parcels) -> RefreshResult.Updated
                 else -> RefreshResult.Unchanged
             }

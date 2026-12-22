@@ -3,7 +3,7 @@ title: Aramex Neuseeland Sendungsverfolgung: Status & Kontakte
 description: Aramex New Zealand (ehemals Fastway) Paket verfolgen: Nummernformat, englische Status auf Deutsch, verpasste Zustellung, ländliche Gebiete & Depots.
 slug: aramex-neuseeland-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 Aramex New Zealand, ehemals Fastway Couriers, ist ein Franchise-Kuriernetz, das Pakete für Shops von Kaitaia bis Bluff ausliefert. Verfolge ein Paket mit seiner Etikettennummer auf [aramex.co.nz](https://www.aramex.co.nz/tools/track/) oder füge sie oben ein. Da der Shop das Etikett erstellt, steht die Nummer in der Versandmail oder auf deiner Bestellseite.
@@ -87,7 +87,7 @@ Auf der Kontaktseite von Aramex New Zealand stehen weder nationale Rufnummer noc
 
 [Peek](/) liest das Tracking von Aramex New Zealand direkt aus. Ein Code mit `MX` und 10 Ziffern (wie `MX4829173654`) erkennt Aramex New Zealand sofort („Erkannter Paketdienst“). Andere 12-stellige Muster teilt es mit Aramex Australia und Colis Privé, sodass Peek diese gemeinsam abfragt und den passenden nennt; kennen beide Aramex-Netze die Nummer, fragt Peek nach dem richtigen. Nummern mit Buchstabe und Ziffer (`A94829173654`) bietet Peek nicht automatisch an: Füge den Link von aramex.co.nz mit `?l=` und der Nummer (auch alte fastway.co.nz-Links funktionieren) ein oder wähle Aramex New Zealand manuell. Die lange SSCC-Nummer (`00` und 18 Ziffern) funktioniert nicht: Nutze die Etikettennummer.
 
-Peek zeigt Status, Depot jedes Scans auf der Karte und ein voraussichtliches Lieferdatum, sobald beide Depots bekannt sind und der Tag noch nicht vorbei ist. `Delivered` und `In transit` erscheinen in Peeks eigener Sprache, `In transit with our freight partners` als in Zustellung, die übrigen in Aramex’ Wortlaut. Abholstelle, Adresse, Öffnungszeiten, Abholcode, Übernehmer, Foto/Unterschrift, Zustellanweisungen und Referenzen lässt Peek weg.
+Peek zeigt Status, Depot jedes Scans auf der Karte und ein voraussichtliches Lieferdatum, sobald beide Depots bekannt sind und der Tag noch nicht vorbei ist. `In transit with our freight partners` erscheint als „In Zustellung“. Abholstelle, Adresse, Öffnungszeiten, Abholcode, Übernehmer, Foto/Unterschrift, Zustellanweisungen und Referenzen lässt Peek weg.
 
 Bei ländlichen Paketen, die an NZ Post mit NZ-Post-Nummer übergeben werden, zeigt Peek „Zustellung durch NZ Post“ und kann dort weiterverfolgen, während Aramex’ Scans erhalten bleiben. Inlandsscans werden in Auckland-Zeit gelesen und in deiner Zeitzone angezeigt (der Verlauf endet mit „Uhrzeiten in deiner Zeitzone:“ samt ihrem Namen); Auslandsscans ohne Zeitzone liest Peek auf der Uhrzeit ihres Orts (oder einer Zone des Landes).
 

@@ -3,7 +3,7 @@ title: Śledzenie TForce Freight: numery PRO, statusy i szkody
 description: Śledź ładunek TForce Freight w USA lub Kanadzie: numer PRO, znaczenie komunikatów, dostawy pod adres prywatny i reklamacje frachtu.
 slug: sledzenie-tforce-freight
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 TForce Freight to przewoźnik drobnicy ciężkiej (LTL): przewozi palety i ciężkie ładunki między centrami serwisowymi w całych Stanach Zjednoczonych i Kanadzie oraz do ponad 600 punktów w Meksyku. Jeśli duże zamówienie lub inny ładunek jedzie do ciebie przez TForce, śledź je po numerze PRO otrzymanym od sklepu lub firmy zlecającej transport — wklej go powyżej. Własna wyszukiwarka TForce znajduje się na stronie Tracking pod adresem www.tforcefreight.com.
@@ -40,7 +40,7 @@ Strona TForce wyświetla status obok numeru PRO, np. `In Transit` lub `Delivered
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | Niedoręczony w tym kursie. Każdy wpis zaczynający się od `Shipment not delivered.` oznacza nieudaną próbę z podaniem przyczyny. | „Próba doręczenia” |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | Doręczony. Strona TForce pokazuje, kto podpisał odbiór. | „Dostarczona” |
 
-Status `Delivered` obok PRO zawsze wyświetla się jako „Dostarczona”; w pozostałych przypadkach decyduje najnowszy wpis rozpoznany przez Peek, a pozostałe zachowują oryginalny tekst TForce. Strona TForce może też wysyłać powiadomienia e-mailem. Więcej w [znaczeniu statusów](guide:tracking-statuses).
+Status `Delivered` obok PRO zawsze wyświetla się jako „Dostarczona”; w pozostałych przypadkach decyduje najnowszy wpis rozpoznany przez Peek. Strona TForce może też wysyłać powiadomienia e-mailem. Więcej w [znaczeniu statusów](guide:tracking-statuses).
 
 ## Jak doręcza TForce Freight
 

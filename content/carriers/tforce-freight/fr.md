@@ -3,7 +3,7 @@ title: Suivi TForce Freight : numéros PRO, statuts et litiges
 description: Suis un envoi de fret TForce Freight aux États-Unis ou au Canada : numéro PRO, signification des statuts, livraisons à domicile et réclamations.
 slug: suivi-tforce-freight
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 TForce Freight est un transporteur de fret en lots partiels (LTL) : il achemine palettes et marchandises lourdes entre ses centres de service aux États-Unis et dans tout le Canada, ainsi que vers plus de 600 points au Mexique. Si une commande volumineuse ou une expédition de fret t'est adressée via TForce, suis-la grâce à son numéro PRO, communiqué par la boutique ou l'entreprise qui a réservé le transport, en le collant dans le champ ci-dessus. Le suivi officiel de TForce correspond à la page Tracking de www.tforcefreight.com.
@@ -40,7 +40,7 @@ Le suivi de TForce affiche un statut à côté du PRO, comme `In Transit` ou `De
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | Non livré lors de cette tournée. Toute ligne commençant par `Shipment not delivered.` correspond à un échec, suivi du motif. | « Tentative de livraison » |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | Livré. La page de TForce indique qui a signé. | « Livré » |
 
-Un statut `Delivered` à côté du PRO s'affiche toujours comme « Livré » ; sinon la ligne la plus récente reconnue par Peek décide, et les autres lignes restent telles que TForce les publie. La page de suivi TForce peut aussi envoyer des alertes par e-mail. Voir [la signification des statuts de suivi](guide:tracking-statuses).
+Un statut `Delivered` à côté du PRO s'affiche toujours comme « Livré » ; sinon la ligne la plus récente reconnue par Peek décide. La page de suivi TForce peut aussi envoyer des alertes par e-mail. Voir [la signification des statuts de suivi](guide:tracking-statuses).
 
 ## Comment TForce Freight livre
 

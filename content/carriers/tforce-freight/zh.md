@@ -3,7 +3,7 @@ title: TForce Freight 物流查询：PRO 单号、状态与货运理赔
 description: 查询美国与加拿大 TForce Freight 零担货运：9 位 PRO 单号与 PARS 编号格式、物流状态含义、住宅送货规则、货损索赔与客服电话。
 slug: tforce-freight-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 TForce Freight 是一家零担货运（LTL，less-than-truckload）承运商，在美国全境、加拿大全境的各服务中心之间以及墨西哥超过 600 个目的地承运托盘货与重型大件货物。如果有大件网购订单或其他货运经由 TForce 运来，请使用网店或订舱企业提供的 PRO 单号追踪：直接将单号粘贴到上方输入框，或前往 www.tforcefreight.com 的 Tracking 页面查询。
@@ -40,7 +40,7 @@ TForce 查询页在 PRO 单号旁显示总体状态（如 `In Transit` 或 `Deli
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | 本趟未能完成派送。所有以 `Shipment not delivered.` 开头的记录均按此处理，后附具体原因。 | “派送未成功” |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | 已交付签收；TForce 页面会列出签收人姓名。 | “已签收” |
 
-只要 PRO 旁显示 `Delivered`，Peek 必定归为“已签收”；其余情况由 Peek 能理解的最新一行决定，无法识别的行按 TForce 原文展示。TForce 查询页也支持邮件订阅更新。详见[物流状态含义指南](guide:tracking-statuses)（英文）。
+只要 PRO 旁显示 `Delivered`，Peek 必定归为“已签收”；其余情况由 Peek 能理解的最新一行决定。TForce 查询页也支持邮件订阅更新。详见[物流状态含义指南](guide:tracking-statuses)（英文）。
 
 ## TForce Freight 派送方式
 

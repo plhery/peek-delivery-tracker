@@ -3,7 +3,7 @@ title: Spåra SpeedX-paket: statusar, missade leveranser, kontakt
 description: Spåra ett SpeedX-paket i USA: hur ett SPX-spårningsnummer ser ut, vad SpeedX statusar betyder, leveransförsök, foton och hur du når kundtjänst.
 slug: speedx-spara-paket
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) är ett last-mile-leveransföretag som levererar onlinebeställningar till dörren i USA. Spåra ett paket på [tracking.speedx.io](https://tracking.speedx.io/) eller klistra in numret i fältet ovan. Numret kommer från butiken du beställde från: SpeedX skapar etiketten åt butiken, så butiken har det innan SpeedX har paketet.
@@ -88,7 +88,7 @@ SpeedX kanaler för mottagare i USA, som anges på dess [supportsida](https://sp
 
 [Peek](/) anger SpeedX direkt från ett SPX-nummer i något av formaten, eller från en tracking.speedx.io-länk med numret i.
 
-Det läser SpeedX egen spårningssida och visar status och varje skanning med dess ort på en karta vid den tidpunkt SpeedX registrerade den, plus leveranstiden och, när SpeedX sida anger en, den beräknade leveransdagen. Det utelämnar leveransfotot, så titta på SpeedX sida för fotot. Medan paketet är på väg kan rutten på din egen karta sluta i din ort; delade länkar visar den inte. När SpeedX lägger till en notering om var paketet lämnades behåller leveransraden den ordagrant; på en delad länk visas bara "Delivered". Övriga rader visas som SpeedX skriver dem, inklusive `Out for Delivery`. Det finns ingen överlämning till någon annan transportör att följa.
+Det läser SpeedX egen spårningssida och visar status och varje skanning med dess ort på en karta vid den tidpunkt SpeedX registrerade den, plus leveranstiden och, när SpeedX sida anger en, den beräknade leveransdagen. Det utelämnar leveransfotot, så titta på SpeedX sida för fotot. Medan paketet är på väg kan rutten på din egen karta sluta i din ort; delade länkar visar den inte. När SpeedX lägger till en notering om var paketet lämnades behåller leveransraden den ordagrant; på en delad länk visas bara "Delivered". Det finns ingen överlämning till någon annan transportör att följa.
 
 Medan du har paketet öppet, eller på dess leveransdag med aviseringar på, kontrollerar Peek upp till var 10:e minut, eller upp till varannan minut från kl. 06.00 lokal tid den dag SpeedX skannar paketet som ute för leverans, så länge SpeedX egen spårning svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. Det kan avisera dig när statusen ändras. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter på "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Efter fyra dagar utan ny skanning medan paketet visar "Label created", "Received by carrier" eller "In transit" säger Peek att det har blivit tyst och länkar till SpeedX supportsida ("Get help from SpeedX"). Ett paket som fortfarande står på "Label created" får inget sådant besked: Peek säger "The sender hasn’t handed it to SpeedX yet." Om SpeedX sida inte svarar innehåller andra spårningskällor sällan SpeedX-paket, så inget nytt dyker kanske upp förrän den gör det.
 

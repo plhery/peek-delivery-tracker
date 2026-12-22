@@ -24,6 +24,8 @@ const LIMITS = { title: 60, description: [110, 165], words: 600, translated: [.6
  * similar pages left as they were: only a translation too short for its English page stops the build.
  */
 const LEANER_ENGLISH = new Set(['a-tu-hora-express', 'china-post', 'fsqh', 'gofo', 'hywl', 'mayiyinfu', 'ozon-logistics', 'pengyou', 'posta-srbije', 'qlgj', 'xinghe-freight', 'ywe']);
+/** Carriers on trial whose page still names the scans Peek leaves in the carrier's words. */
+const NAMES_UNTRANSLATED = new Set(['jcex']);
 /** Chinese characters are about twice as wide as Latin letters: a search result shows about half as many. */
 const CHINESE_DESCRIPTION = [60, 85];
 
@@ -237,6 +239,18 @@ export function questionMark(language) {
 }
 
 /**
+ * The sentence of an English carrier page that names which scans Peek leaves in the carrier's words, such as
+ * "`Delivered` shows in Peek's words, the others as Yodel writes them". Scraper releases translate more scans,
+ * so it goes wrong unnoticed; "some scans stay in Chinese" names none and stays true.
+ */
+export function untranslatedScans(source) {
+  const lines = source.split('\n').filter((line) => !/^(?:\||- \[|title: )/.test(line));
+  return lines.flatMap((line) => line.split(/(?<=[.!?]) +(?=\S)/)).find((sentence) => sentence.includes('`')
+    && /\b(?:except|only|the others|the rest|other (?:lines|scans|statuses|rows|steps))\b/i.test(sentence)
+    && /\b(?:own words|own label|as \S+(?: \S+)? writes? (?:them|it)|keeps? \S+(?: \S+)? (?:English|Chinese|Spanish|wording|text|headings)|stays? in \S+(?: \S+)? (?:English|Chinese|Spanish))\b/i.test(sentence));
+}
+
+/**
  * Every carrier's page in each of its languages, read and checked as the guides are, and its questions too:
  * a page that would publish half-made, link nowhere or ask what it does not answer stops the build here.
  * A page in a language with pages alone links a carrier written in its language or, failing that, in the
@@ -270,6 +284,8 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
     }));
     const words = wordCount(pages.en.blocks);
     if (words < LIMITS.words) throw new Error(`content/carriers/${carrier.id}/en.md has ${words} words; a page worth finding has at least ${LIMITS.words}`);
+    const named = NAMES_UNTRANSLATED.has(carrier.id) ? undefined : untranslatedScans(readFileSync(path.join(directory, carrier.id, 'en.md'), 'utf8'));
+    if (named) throw new Error(`content/carriers/${carrier.id}/en.md names the scans Peek leaves in the carrier's words, which scraper releases change: leave the sentence out, in every language ("${named}")`);
     for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page', LEANER_ENGLISH.has(carrier.id));
     // The claim page is one the carrier's page cites, so a source replaced on the page leads the list to change it too.
     if (carrier.claim && !carrier.languages.some((locale) => citedSources(pages[locale]).includes(carrier.claim))) {

@@ -3,7 +3,7 @@ title: SpeedX praćenje: statusi, propuštene dostave i kontakt
 description: Pratite SpeedX paket u SAD: kako izgleda SPX broj za praćenje, šta znače SpeedX statusi, pokušaji dostave, fotografije i kako doći do podrške.
 slug: speedx-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, Njujork) je dostavna kompanija poslednje milje koja donosi onlajn porudžbine na vrata u Sjedinjenim Državama. Pratite paket na [tracking.speedx.io](https://tracking.speedx.io/) ili nalepite njegov broj u polje iznad. Broj dolazi iz prodavnice u kojoj ste naručili: SpeedX pravi nalepnicu za prodavnicu, pa ga prodavnica ima pre nego što SpeedX dobije paket.
@@ -88,7 +88,7 @@ Kanali SpeedX-a za primaoce u SAD, kako su navedeni na njegovoj [stranici za pod
 
 [Peek](/) odmah prepoznaje SpeedX iz SPX broja bilo kog oblika, ili iz linka tracking.speedx.io sa brojem u njemu.
 
-Čita sopstvenu stranicu za praćenje SpeedX-a i prikazuje status i svako skeniranje sa njegovim gradom na mapi u vreme koje je SpeedX zabeležio, plus vreme dostave i, kad ga stranica SpeedX-a navede, procenjeni dan dostave. Izostavlja fotografiju dostave, pa za nju pogledajte stranicu SpeedX-a. Dok je paket na putu, ruta na vašoj sopstvenoj mapi može da se završi u vašem gradu; deljeni linkovi ga ne prikazuju. Kada SpeedX doda napomenu gde je paket ostavljen, red dostave je zadržava kako je napisana; na deljenom linku prikazuje samo "Delivered". Ostali redovi prikazuju se kako ih piše SpeedX, uključujući `Out for Delivery`. Nema predaje drugom prevozniku za praćenje.
+Čita sopstvenu stranicu za praćenje SpeedX-a i prikazuje status i svako skeniranje sa njegovim gradom na mapi u vreme koje je SpeedX zabeležio, plus vreme dostave i, kad ga stranica SpeedX-a navede, procenjeni dan dostave. Izostavlja fotografiju dostave, pa za nju pogledajte stranicu SpeedX-a. Dok je paket na putu, ruta na vašoj sopstvenoj mapi može da se završi u vašem gradu; deljeni linkovi ga ne prikazuju. Kada SpeedX doda napomenu gde je paket ostavljen, red dostave je zadržava kako je napisana; na deljenom linku prikazuje samo "Delivered". Nema predaje drugom prevozniku za praćenje.
 
 Dok držite paket otvoren, ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili do svaka 2 minuta od 6:00 po lokalnom vremenu na dan kada SpeedX skenira paket za dostavu, dok god odgovara sopstveni alat SpeedX-a (samo preko servisa za praćenje, svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače svakog sata. Može da vas obavesti kada se status promeni. Posle dva dana bez novosti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), Peek proverava svakog sata, i na svakih 6 sati posle sedam dana bez novosti na "Label created". Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Posle četiri dana bez novog skeniranja dok paket prikazuje "Label created", "Received by carrier" ili "In transit", Peek kaže da je utihnuo i daje link ka stranici za podršku SpeedX-a ("Get help from SpeedX"). Paket koji i dalje prikazuje "Label created" ne dobija takvu napomenu: Peek piše "The sender hasn’t handed it to SpeedX yet." Ako stranica SpeedX-a ne odgovara, drugi izvori praćenja retko drže SpeedX pakete, pa možda neće biti ništa novo dok ne odgovori.
 

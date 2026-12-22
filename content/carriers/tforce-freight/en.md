@@ -3,7 +3,7 @@ title: TForce Freight tracking: PRO numbers, statuses and claims
 description: Track TForce Freight (formerly UPS Freight) by 9-digit PRO or PARS number: US/Canada LTL status meanings, home delivery appointments, claims and 800-333-7400.
 slug: tforce-freight-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 TForce Freight (formerly UPS Freight) is an LTL freight carrier moving pallets and heavy shipments across the United States, all of Canada and over 600 points in Mexico. Track a delivery with the 9-digit PRO number (or 13-digit `2205` Canadian PARS number) from your shop or shipper in the box above, or look it up by PRO, BOL or PO number on www.tforcefreight.com.
@@ -40,7 +40,7 @@ TForce's tracker shows a status beside the PRO, such as `In Transit` or `Deliver
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | Not delivered on this run. Any line starting `Shipment not delivered.` reads this way, with the reason after it. | "Delivery attempted" |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | Delivered. TForce's page shows who signed. | "Delivered" |
 
-A `Delivered` status beside the PRO always shows as "Delivered"; otherwise the newest line Peek can read decides, and other lines show as TForce writes them. TForce's tracking page can also email you updates. More in [tracking statuses explained](guide:tracking-statuses).
+A `Delivered` status beside the PRO always shows as "Delivered"; otherwise the newest line Peek can read decides. TForce's tracking page can also email you updates. More in [tracking statuses explained](guide:tracking-statuses).
 
 ## How TForce Freight delivers
 

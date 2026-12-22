@@ -3,7 +3,7 @@ title: Rastreamento TForce Freight: códigos PRO e status
 description: Rastreie cargas da TForce Freight nos EUA ou Canadá: formato do código PRO, significado das etapas de rastreamento, entregas residenciais e pedidos de indenização.
 slug: tforce-freight-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 A TForce Freight é uma transportadora de carga fracionada (LTL, less-than-truckload): transporta paletes e cargas pesadas entre seus centros de serviço nos Estados Unidos e em todo o Canadá, além de mais de 600 localidades no México. Se um pedido grande ou outra carga está vindo pela TForce, acompanhe pelo código PRO informado pela loja ou empresa contratante: cole-o na caixa acima ou acesse a página Tracking em www.tforcefreight.com.
@@ -40,7 +40,7 @@ O rastreador da TForce exibe um status ao lado do PRO (como `In Transit` ou `Del
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | Não entregue nesta rota. Toda linha iniciada por `Shipment not delivered.` segue esse padrão, com o motivo em seguida. | "Tentativa de entrega" |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | Entregue. A página da TForce informa quem assinou. | "Entregue" |
 
-Um status `Delivered` junto ao PRO aparece sempre como "Entregue"; nos demais casos vale a linha mais recente compreendida pelo Peek, mantendo outras linhas no texto original da TForce. O site da TForce também envia alertas por e-mail. Veja [status de rastreamento explicados](guide:tracking-statuses).
+Um status `Delivered` junto ao PRO aparece sempre como "Entregue"; nos demais casos vale a linha mais recente compreendida pelo Peek. O site da TForce também envia alertas por e-mail. Veja [status de rastreamento explicados](guide:tracking-statuses).
 
 ## Como a TForce Freight realiza entregas
 

@@ -3,7 +3,7 @@ title: DPD Schweiz Tracking: Status, Zustellung und Kontakt
 description: DPD-Paket in der Schweiz verfolgen: wo die 14-stellige Paketnummer steht, was die Status heißen, wie Pickup Locations funktionieren und wen du fragst.
 slug: dpd-schweiz-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 DPD Schweiz ist die DPD (Schweiz) AG aus Buchs ZH, ein Paketdienst im Geopost-Netz mit über 1000 DPD Pickup Locations im ganzen Land. Dein Paket verfolgst du auf [myDPD](https://www.dpdgroup.com/ch/mydpd/) mit der 14-stelligen Paketnummer, oder du fügst sie oben ins Feld ein. Die Nummer kommt meist per E-Mail, und hat DPD dich verpasst, steht sie auf der Paketinfokarte im Briefkasten.
@@ -23,7 +23,7 @@ Findet myDPD nichts, nennt DPD drei Gründe: Das Paket wurde DPD noch nicht übe
 
 ## DPD Sendungsverfolgung Schweiz: was die Status bedeuten
 
-myDPD gibt es auf Deutsch, Französisch, Italienisch und Englisch. Auf Deutsch zeigt es den ersten Text jeder Zeile. Peek fragt DPD auf Englisch ab und zeigt DPDs englischen Text, der danach steht (außer beim schlichten `Delivered`, siehe unten). Hier die Status in der Reihenfolge, in der ein Paket sie durchläuft:
+myDPD gibt es auf Deutsch, Französisch, Italienisch und Englisch. Auf Deutsch zeigt es den ersten Text jeder Zeile. Peek fragt DPD auf Englisch ab; DPDs englischer Text steht jeweils danach. Hier die Status in der Reihenfolge, in der ein Paket sie durchläuft:
 
 | DPD schreibt | Was es für dich heißt |
 | --- | --- |
@@ -86,7 +86,7 @@ So stand es am 10. Oktober 2026 auf den Seiten von DPD Schweiz, für alle Sprach
 
 Das Feld „Postleitzahl der Lieferadresse“ ist optional und nimmt Postleitzahlen jedes Landes an. Sie geht an DPD und bei Bedarf an Tracking-Dienste, auf geteilten Links ist sie nie zu sehen. Ohne sie gibt DPD nur eine Zeile pro Schritt, ohne Orte, und den erwarteten Tag, wenn es einen nennt. Mit ihr prüft DPD die Adresse und liefert seine einzelnen Scans mit Ort und Land für die Karte, seine Hinweise wie die E-Mail mit dem Zustelltag, das Zeitfenster mit Tag und Uhrzeit, den Namen des Absenders und das Gewicht. Lehnt DPD die Postleitzahl ab, sagt die Paketseite das und bietet „Postleitzahl ändern“ an.
 
-Die Scans bleiben in DPDs Englisch, etwa `Your parcel arrived at our hub`. Der Hinweis `Your parcel will be delivered to a safe place according to your instructions` heißt, dass deine Abstellgenehmigung gilt. Von DPDs Zeilen erscheint nur das schlichte `Delivered` übersetzt, als „Zugestellt“. Wartet das Paket in einer Pickup Location (`Ready for collection`, Status in Peek „Abholbereit“), steht der Shop da, wenn DPD ihn nennt, seine Adresse meist nur, wenn du die Postleitzahl angegeben hast. Die Scans tragen DPDs Zeitzone und erscheinen zur richtigen Uhrzeit in deiner Zeit, das Zeitfenster gilt in Schweizer Zeit. Dein Name, deine Adresse und der Link zum Zustellnachweis werden nicht übernommen.
+Der Hinweis `Your parcel will be delivered to a safe place according to your instructions` heißt, dass deine Abstellgenehmigung gilt. Wartet das Paket in einer Pickup Location (`Ready for collection`, Status in Peek „Abholbereit“), steht der Shop da, wenn DPD ihn nennt, seine Adresse meist nur, wenn du die Postleitzahl angegeben hast. Die Scans tragen DPDs Zeitzone und erscheinen zur richtigen Uhrzeit in deiner Zeit, das Zeitfenster gilt in Schweizer Zeit. Dein Name, deine Adresse und der Link zum Zustellnachweis werden nicht übernommen.
 
 Peek schaut bis zu alle 10 Minuten nach, bis zu alle 2 Minuten, sobald das Paket in Zustellung ist (alle 5 Minuten, wenn DPDs Abfrage einen Browser braucht), und schickt dir auf Wunsch Mitteilungen: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Das gilt am Tag der Zustelltour ab 6:00 Uhr Ortszeit (nennt DPD ein Zeitfenster, erst ab einer halben Stunde vor dessen Beginn) und solange DPD selbst antwortet; über Tracking-Dienste allein fragt Peek stündlich nach, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Einem anderen Paketdienst folgt es nicht, und DPD für dich kontaktieren kann es auch nicht.
 

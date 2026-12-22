@@ -3,7 +3,7 @@ title: Rastreamento SunYou (SYPost): códigos SY, status e entrega
 description: Rastreie encomendas SunYou (SYPost) da China: formato dos códigos SY, significado dos status em inglês, qual transportadora entrega e o que fazer em atrasos.
 slug: rastreamento-sunyou
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-22
 ---
 
 A SunYou, também chamada de SYPost, é uma empresa de logística de Shenzhen que transporta pequenas encomendas para lojas online da China e as repassa a uma transportadora local no seu país para o trecho final. Seus códigos começam com SY: consulte o seu no site de rastreamento da SunYou, [sypost.net](https://www.sypost.net), ou na caixa acima. A loja fornece o código nos detalhes de envio do pedido.
@@ -84,7 +84,7 @@ Para qualquer providência prática, fale com o vendedor e com a transportadora 
 
 O [Peek](/) identifica a SunYou de imediato nos dois formatos SY, que nenhuma outra transportadora do catálogo compartilha. Também é possível colar um link de sypost.net com o código, como o gerado por "Copy Link".
 
-As linhas da SunYou aparecem em inglês em qualquer idioma, exceto correspondências exatas como `Delivered`, exibidas no texto do próprio Peek. O Peek mostra o status, o histórico (até 20 movimentações, sem localidade em cada linha), o país de destino, a hora da entrega e a transportadora local com seu código. Não exibe data prevista de entrega nem ponto de retirada para envios SunYou. Os horários são lidos no fuso informado pela SunYou — primeiro o da China e depois o do seu país — e exibidos no fuso horário do seu aparelho.
+O Peek mostra o status, o histórico (até 20 movimentações, sem localidade em cada linha), o país de destino, a hora da entrega e a transportadora local com seu código. Não exibe data prevista de entrega nem ponto de retirada para envios SunYou. Os horários são lidos no fuso informado pela SunYou — primeiro o da China e depois o do seu país — e exibidos no fuso horário do seu aparelho.
 
 Quando a SunYou informa o código da transportadora local, o Peek pode consultar essa empresa (Royal Mail, DHL na Alemanha, Canada Post, USPS ou os correios nacionais, por exemplo) e passar a acompanhá-la assim que ela registrar avanço mais recente. O pacote mantém o código SunYou, a página mostra "Entrega por" seguido da transportadora e lista o código dela com link. Enquanto essa empresa tiver apenas o anúncio do envio, sem registro próprio, a página mostra "Anunciada a …, ainda não recebida". Isso não ocorre em todos os envios: a Meest na Grécia, por exemplo, não é acompanhada.
 

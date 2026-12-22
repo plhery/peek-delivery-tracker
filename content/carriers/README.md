@@ -73,4 +73,7 @@ The answer, its first sentence answering the question.
 - `title` at most 60 characters; the English text at least 600 words, each translation
   between 0.6 and 1.6 times as many (only the lower bound for the leaner English pages on trial,
   `LEANER_ENGLISH` in [`scripts/generate-guides.mjs`](../../scripts/generate-guides.mjs)); it ends with its `:::sources`.
+- It never lists which scans Peek shows in the reader's language and which stay in the carrier's words:
+  scraper releases change that. Where a reader needs to know, "some scans stay in Chinese" is enough.
+  `npm run guides` refuses the English sentences it recognises.
 - Every tracking number is made up. A real one is someone's parcel.

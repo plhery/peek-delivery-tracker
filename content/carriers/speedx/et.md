@@ -3,7 +3,7 @@ title: SpeedX paki jälgimine: staatused, tarnekatsed ja kontakt
 description: Jälgi SpeedX-i pakki USAs: kuidas SPX jälgimisnumber välja näeb, mida SpeedX-i staatused tähendavad, tarnekatsed, fotod ja kuidas toega ühendust võtta.
 slug: speedx-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) on viimase miili kullerfirma, mis toob veebitellimused ukseni Ameerika Ühendriikides. Jälgi pakki aadressil [tracking.speedx.io](https://tracking.speedx.io/) või kleebi selle number ülalolevasse lahtrisse. Number tuleb poest, kust tellisid: SpeedX teeb sildi poe jaoks, nii et poel on number käes enne, kui SpeedX saab paki.
@@ -88,7 +88,7 @@ SpeedX-i kanalid saajatele USAs, nagu on loetletud tema [tugilehel](https://spee
 
 [Peek](/) nimetab SpeedX-i kohe kummagi kujuga SPX numbri või numbrit sisaldava tracking.speedx.io lingi põhjal.
 
-See loeb SpeedX-i enda jälgimislehte ja näitab staatust ning iga skannimist koos linnaga kaardil SpeedX-i salvestatud ajal, lisaks tarneaega ja — kui SpeedX-i leht selle annab — eeldatavat tarnepäeva. See jätab välja tarnefoto, nii et foto nägemiseks vaata SpeedX-i lehte. Kuni pakk on teel, võib marsruut sinu enda kaardil lõppeda sinu linnas; jagatud lingid seda ei näita. Kui SpeedX lisab märkuse paki jätmise koha kohta, säilitab tarnerida selle kirjapandud kujul; jagatud lingil kuvatakse ainult "Delivered". Teised read kuvatakse nii, nagu SpeedX need kirjutab, kaasa arvatud `Out for Delivery`. Teisele vedajale üleandmist, mida jälgida, ei ole.
+See loeb SpeedX-i enda jälgimislehte ja näitab staatust ning iga skannimist koos linnaga kaardil SpeedX-i salvestatud ajal, lisaks tarneaega ja — kui SpeedX-i leht selle annab — eeldatavat tarnepäeva. See jätab välja tarnefoto, nii et foto nägemiseks vaata SpeedX-i lehte. Kuni pakk on teel, võib marsruut sinu enda kaardil lõppeda sinu linnas; jagatud lingid seda ei näita. Kui SpeedX lisab märkuse paki jätmise koha kohta, säilitab tarnerida selle kirjapandud kujul; jagatud lingil kuvatakse ainult "Delivered". Teisele vedajale üleandmist, mida jälgida, ei ole.
 
 Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või kuni iga 2 minuti järel alates kella 6.00 kohaliku aja järgi päeval, mil SpeedX skannib paki jaotusse, seni kuni SpeedX-i enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, iga 3 tunni järel pärast vaikset päeva ja sel päeval kuni iga 15 minuti järel); muul ajal kord tunnis. See võib teavitada sind staatuse muutumisel. Pärast kaht päeva ilma uudisteta (12 tundi, kui pakk näitab endiselt "Label created" või "Received by carrier") kontrollib Peek kord tunnis ja iga 6 tunni järel pärast seitset päeva ilma uudisteta olekus "Label created". Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. Pärast nelja päeva ilma uue skannimiseta, kui pakk näitab "Label created", "Received by carrier" või "In transit", ütleb Peek, et see on vaikseks jäänud, ja lingib SpeedX-i tugilehele ("Get help from SpeedX"). Pakk, mis näitab endiselt "Label created", sellist teadet ei saa: Peek kirjutab "The sender hasn’t handed it to SpeedX yet." Kui SpeedX-i leht ei vasta, on teistel jälgimisallikatel harva SpeedX-i pakke, nii et kuni see vastab, ei pruugi midagi uut ilmuda.
 

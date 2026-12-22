@@ -3,7 +3,7 @@ title: Tracciamento TForce Freight: numeri PRO, stati e reclami
 description: Traccia una spedizione TForce Freight in USA o Canada: numero PRO, significato degli stati, consegne a domicilio e reclami merci.
 slug: tracciamento-tforce-freight
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 TForce Freight è un vettore di trasporto merci LTL (less-than-truckload): movimenta pallet e spedizioni pesanti tra i propri centri servizi negli Stati Uniti e in tutto il Canada, raggiungendo anche oltre 600 località in Messico. Se un ordine voluminoso o una spedizione merci arriva con TForce, tracciala con il numero PRO fornito dal negozio o dall'azienda che ha prenotato il trasporto, incollandolo qui sopra. Il tracker ufficiale è nella pagina Tracking di www.tforcefreight.com.
@@ -40,7 +40,7 @@ Il tracker di TForce mostra uno stato accanto al PRO, come `In Transit` o `Deliv
 | `Shipment not delivered. Delivery attempted after normal business hours. Tforce will attempt delivery on next business day we service this area.` | Non consegnata in questo giro. Ogni riga che inizia con `Shipment not delivered.` segnala un tentativo fallito seguito dal motivo. | «Tentativo di consegna» |
 | `SHIPMENT HAS BEEN DELIVERED TO THE CONSIGNEE.` | Consegnata. La pagina TForce mostra chi ha firmato. | «Consegnato» |
 
-Uno stato `Delivered` accanto al PRO appare sempre come «Consegnato»; altrimenti decide la riga più recente riconosciuta da Peek e le altre compaiono così come le scrive TForce. Il sito TForce può anche inviare aggiornamenti via e-mail. Vedi [significato degli stati di tracciamento](guide:tracking-statuses).
+Uno stato `Delivered` accanto al PRO appare sempre come «Consegnato»; altrimenti decide la riga più recente riconosciuta da Peek. Il sito TForce può anche inviare aggiornamenti via e-mail. Vedi [significato degli stati di tracciamento](guide:tracking-statuses).
 
 ## Come consegna TForce Freight
 

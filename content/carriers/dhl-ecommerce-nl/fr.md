@@ -3,7 +3,7 @@ title: DHL eCommerce Netherlands suivi colis : statuts et contact
 description: Suivre un colis DHL eCommerce (ex-DHL Parcel) en Belgique ou aux Pays-Bas : le numéro JVGL, ce que veut dire chaque statut, les points bpost et qui contacter.
 slug: dhl-ecommerce-netherlands-suivi-colis
 published: 2026-10-12
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 DHL eCommerce, l'ancien DHL Parcel, livre les colis des boutiques en ligne en Belgique et aux Pays-Bas ; son site belge signe « DHL eCommerce Benelux (anciennement DHL Parcel Benelux) ». Pour suivre ton colis, saisis le numéro de suivi et ton code postal sur le [Track & Trace de DHL](https://www.dhlecommerce.be/fr/particuliers/track-trace), ou colle-le dans le champ ci-dessus. Ce numéro t'est envoyé par la boutique ou par DHL dans l'e-mail d'expédition.
@@ -85,7 +85,7 @@ Garde ton numéro de suivi sous la main. Pour une réclamation, passe par la bou
 
 Peek interroge DHL sans ton code postal : DHL n'affiche alors ni le destinataire, ni l'adresse, ni la signature, ni le point de retrait. Tu vois le statut, l'historique, la livraison prévue (un créneau ou un moment, quand DHL en planifie une) et l'heure de livraison. L'historique n'indique pas le lieu des scans. Tant que tu as le colis ouvert, ou le jour de sa livraison avec les notifications activées, il est vérifié jusqu'à toutes les 10 minutes, puis jusqu'à toutes les 2 minutes quand il est en cours de livraison (le jour même, dès 6 h, heure néerlandaise, ou, quand DHL planifie un créneau, à partir d'une demi-heure avant son début, et tant que c'est le suivi de DHL qui répond ; via des services de suivi, toutes les heures, toutes les 3 heures après une journée sans nouveau scan, et jusqu'à toutes les 15 minutes le jour où il est en cours de livraison, aux mêmes conditions) ; sinon, toutes les heures ; les notifications te préviennent quand le statut change : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après deux jours sans nouvelles, ou après 12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge », Peek ne vérifie plus que toutes les heures, et toutes les 6 heures après sept jours sans nouvelles sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
-Peek affiche les scans avec les libellés anglais de DHL, pas les français (sauf `Delivered` et `Returned to sender`, affichés « Livré » et « Retourné à l’expéditeur ») : `Delivered at DHL ServicePoint` plutôt que `Livré au DHL ServicePoint`, par exemple. Au-dessus, le titre est toujours celui de Peek, comme « En transit » ou « Prêt à être retiré ». Peek compte `Delivered at DHL ServicePoint` comme prêt à être retiré. Quand un colis belge passe chez bpost, Peek ne le suit pas chez bpost.
+Au-dessus des scans, le titre est toujours celui de Peek, comme « En transit » ou « Prêt à être retiré ». Peek compte `Delivered at DHL ServicePoint` comme prêt à être retiré. Quand un colis belge passe chez bpost, Peek ne le suit pas chez bpost.
 
 ## Questions sur le suivi DHL eCommerce Netherlands
 

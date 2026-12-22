@@ -3,7 +3,7 @@ title: Śledzenie Venipak: statusy, automaty paczkowe i kontakt
 description: Śledź paczkę Venipak na Litwie, Łotwie lub w Estonii: gdzie znaleźć numer, co oznaczają statusy, automaty paczkowe, punkty odbioru i kontakt z Venipak.
 slug: sledzenie-venipak
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Venipak to firma kurierska dostarczająca paczki ze sklepów na Litwie, Łotwie i w Estonii pod drzwi, do własnych automatów paczkowych lub do punktów odbioru. Wpisz numer na stronie śledzenia Venipak dla swojego kraju albo wklej go w pole powyżej. Numer podaje sklep albo — na Litwie — sam Venipak w wiadomości SMS.
@@ -87,7 +87,7 @@ Skany Venipak nie zawierają strefy czasowej: Peek odczytuje je według lokalneg
 
 Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), a po etapie „Zarejestrowana” także dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Venipak o pomoc”.
 
-Peek potrafi pokazać automat paczkowy lub punkt odbioru wraz z miastem, gdzie czeka przesyłka. Statusy zachowują angielskie brzmienie Venipak z wyjątkiem `Delivered` i `Out for delivery`, wyświetlanych w słowach Peek. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+Peek potrafi pokazać automat paczkowy lub punkt odbioru wraz z miastem, gdzie czeka przesyłka. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 Venipak nie podaje przewidywanej daty dostawy ani wagi. Peek pomija współrzędne na mapie, liczbę paczek i weryfikację odbiorcy; nie pokazuje też kodu PIN ani kodu QR do automatu (wysyła je Venipak SMS-em lub e-mailem) i nie może skontaktować się z Venipak w Twoim imieniu.
 

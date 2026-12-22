@@ -3,7 +3,7 @@ title: Aramex New Zealand tracking number: statuses, contacts
 description: Track an Aramex New Zealand (Fastway) parcel: 12-character label numbers, status meanings, NZ Post rural hand-off, redelivery and local depot phone numbers.
 slug: aramex-new-zealand-tracking-number
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Aramex New Zealand (formerly Fastway Couriers) is a franchise courier network delivering parcels from Kaitaia to Bluff, with rural addresses onforwarded through NZ Post. Paste the label number in the box above or look it up on [aramex.co.nz](https://www.aramex.co.nz/tools/track/); the number comes from the sender's shipping email or a missed-delivery calling card.
@@ -87,7 +87,7 @@ Aramex New Zealand's Contact page lists no national phone number, no 0800 line a
 
 [Peek](/) reads Aramex New Zealand's own tracking. A label starting `MX` is named Aramex New Zealand at once. Otherwise the 12-character shape is shared with Aramex Australia and Colis Privé, so it asks them at once and names the one that has the parcel; if both Aramex networks know it, you choose with "Change carrier". A label starting with a letter then a digit isn't offered as Aramex: paste its aramex.co.nz tracking link (`?l=` followed by the label) or pick Aramex New Zealand with "Change carrier". Old fastway.co.nz links work too. The sender's long SSCC barcode number (`00` and 18 digits) doesn't work for Aramex New Zealand: use the label number.
 
-It shows the status, the depot of each scan and an expected day when Aramex knows both depots. `Delivered` and `In transit` appear in its own words, `In transit with our freight partners` as out for delivery, the others as Aramex writes them. It drops the collection point and its address, opening hours, pickup code, signatory, photo or signature proof, delivery instructions and references.
+It shows the status, the depot of each scan and an expected day when Aramex knows both depots. `In transit with our freight partners` shows as "Out for delivery". It drops the collection point and its address, opening hours, pickup code, signatory, photo or signature proof, delivery instructions and references.
 
 For rural parcels handed to NZ Post, it can follow the NZ Post label ("Delivery with NZ Post"). Domestic scans are read on Auckland time. Scans on journeys from abroad carry no time zone, so Peek reads them on the clock of the scan's place. Either way it lists Aramex's own history. Each scan shows on a map, and it can notify you when the status changes.
 

@@ -3,7 +3,7 @@ title: Suivi Venipak : statuts, consignes et livraisons manquées
 description: Suivez un colis Venipak en Lituanie, Lettonie ou Estonie : numéro de suivi, statuts, consignes, points relais, livraison manquée et service client.
 slug: suivi-venipak
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Venipak est un transporteur qui livre des colis pour des boutiques en Lituanie, en Lettonie et en Estonie, à domicile, dans l’une de ses consignes automatiques ou dans un point de retrait. Saisissez le numéro sur la page de suivi Venipak de votre pays, ou collez-le dans le champ ci-dessus. Il est fourni par la boutique ou, en Lituanie, par Venipak par SMS.
@@ -87,7 +87,7 @@ Les scans Venipak ne comportent pas de fuseau horaire : Peek les lit à l’heur
 
 Si quatre jours passent sans nouvelle mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), et une fois passé « Étiquette créée », accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et du lien « Demande de l’aide à Venipak ».
 
-Peek peut indiquer la consigne ou le point de retrait où le colis attend, avec sa ville. Les statuts conservent les libellés anglais de Venipak, sauf `Delivered` et `Out for delivery`, traduits dans les propres termes de Peek. Vous pouvez choisir des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+Peek peut indiquer la consigne ou le point de retrait où le colis attend, avec sa ville. Vous pouvez choisir des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 Venipak ne fournit ni date de livraison prévue ni poids. Peek omet les coordonnées cartographiques, le nombre de colis et la vérification du destinataire ; il n’affiche pas non plus le code PIN ou QR de la consigne (envoyé par Venipak par SMS ou e-mail) et ne peut pas contacter Venipak à votre place.
 

@@ -3,7 +3,7 @@ title: SunYou tracking: numer SY, statusy i kontakt
 description: Paczka SunYou (SYPost) z Chin: jak wygląda numer SY, co znaczą angielskie statusy, kto doręcza ostatni odcinek i do kogo pisać, gdy paczka stoi.
 slug: sunyou-sledzenie
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 SunYou, pisane też SYPost, to firma logistyczna z Shenzhen, która wysyła małe paczki za granicę dla sprzedawców internetowych z Chin, a ostatni odcinek oddaje lokalnemu przewoźnikowi w kraju odbiorcy. Jej numery zaczynają się od SY: wpisz swój na stronie śledzenia SunYou, [sypost.net](https://www.sypost.net), albo wklej go w pole powyżej. Numer dostajesz od sklepu, razem z danymi wysyłki zamówienia.
@@ -86,7 +86,7 @@ Strony kontaktowej po polsku nie ma. W sprawie zamówienia odpowie sklep, a w sp
 
 [Peek](/) od razu rozpoznaje oba kształty SY jako SunYou, bo żaden inny przewoźnik w jego katalogu ich nie używa. Możesz też wkleić link z sypost.net z numerem, na przykład ten z przycisku „Copy Link”.
 
-Linie SunYou pojawiają się po angielsku, poza dokładnymi dopasowaniami, takimi jak `Delivered`, które aplikacja pokazuje własnymi słowami. Widzisz status, historię (do 20 skanów, bez miejsca przy każdym), kraj docelowy, godzinę doręczenia i lokalnego przewoźnika z jego numerem. Przewidywanej daty doręczenia ani punktu odbioru przy paczkach SunYou nie ma. Godziny skanów Peek odczytuje w strefie czasowej podanej przez SunYou (najpierw chińskiej, potem kraju docelowego) i pokazuje w strefie czasowej twojego urządzenia.
+Widzisz status, historię (do 20 skanów, bez miejsca przy każdym), kraj docelowy, godzinę doręczenia i lokalnego przewoźnika z jego numerem. Przewidywanej daty doręczenia ani punktu odbioru przy paczkach SunYou nie ma. Godziny skanów Peek odczytuje w strefie czasowej podanej przez SunYou (najpierw chińskiej, potem kraju docelowego) i pokazuje w strefie czasowej twojego urządzenia.
 
 Gdy SunYou podaje numer lokalnego przewoźnika, aplikacja może zapytać tego przewoźnika i przełączyć się na niego, gdy pokaże nowsze postępy. Gdy tym numerem jest numer pocztowy (dwie litery, 9 cyfr, dwie litery) paczki do Polski, pyta [Pocztę Polską](carrier:poczta-polska). Paczka zachowuje numer SunYou, a jej strona pokazuje „Doręcza:” z nazwą przewoźnika oraz jego numer z linkiem. Dopóki Peek widzi paczkę u tego przewoźnika tylko jako zgłoszoną, bez jego własnego skanu, strona pokazuje zamiast tego „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”. Nie dzieje się tak przy każdej paczce.
 

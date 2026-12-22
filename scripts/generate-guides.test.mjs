@@ -358,6 +358,19 @@ test('an English page has 600 words, a translation about as many, and two pages 
   }, /Two en carrier pages share the address/);
 });
 
+test('an English page never names the scans Peek leaves in the carrier’s words, as scraper releases change them', () => {
+  const says = (sentence) => ({ first, edit }) => edit(first.id, 'en', /\n## /, `\n${sentence}\n\n## `);
+  const refused = new RegExp(`${carrierIndex()[0].id}/en\\.md names the scans Peek leaves in the carrier's words`);
+  refusesCarriers(says('Times are local. `Delivered` appears in Peek\'s own words, the others as Example Post writes them.'), refused);
+  refusesCarriers(says('Scans keep the carrier\'s wording, except `Delivered`.'), refused);
+  const directory = copyCarriers(says('Some scans stay in Chinese, in the carrier\'s own words. `已签收` means the parcel was delivered.'));
+  try {
+    assert.doesNotThrow(() => readCarriers(directory));
+  } finally {
+    carriersCopy.putBack();
+  }
+});
+
 test('the list the app links holds, in each language, its carriers in order with their name and brand colour, French titles set as French is', () => {
   const directory = copyCarriers(({ index, first: carrier, file, list }) => {
     if (!carrier.languages.includes('fr')) {

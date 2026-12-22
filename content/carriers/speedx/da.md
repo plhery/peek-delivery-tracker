@@ -3,7 +3,7 @@ title: SpeedX-sporing: statusser, mislykkede leveringer, kontakt
 description: Spor en SpeedX-pakke i USA: hvordan et SPX-sporingsnummer ser ud, hvad SpeedX' statusser betyder, leveringsforsøg, fotos og kontakt til kundeservice.
 slug: speedx-sporing
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-22
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) er et last-mile-leveringsfirma, der bringer onlineordrer til døren i USA. Spor en pakke på [tracking.speedx.io](https://tracking.speedx.io/) eller indsæt dens nummer i feltet ovenfor. Nummeret kommer fra butikken, du bestilte hos: SpeedX opretter etiketten for butikken, så butikken har det, før SpeedX har pakken.
@@ -88,7 +88,7 @@ SpeedX' kanaler for modtagere i USA, som anført på dets [supportside](https://
 
 [Peek](/) angiver straks SpeedX ud fra et SPX-nummer i begge former, eller fra et tracking.speedx.io-link med nummeret i.
 
-Den læser SpeedX' egen sporingsside og viser statussen samt hver scanning med dens by på et kort på det tidspunkt, SpeedX registrerede den, plus leveringstidspunktet og, når SpeedX' side angiver en, den anslåede leveringsdag. Den udelader leveringsfotoet, så kig på SpeedX' side for fotoet. Mens pakken er på vej, kan ruten på dit eget kort ende i din by; delte links viser den ikke. Når SpeedX tilføjer en note om, hvor pakken blev lagt, beholder leveringslinjen den som skrevet; på et delt link vises kun "Delivered". Andre linjer vises, som SpeedX skriver dem, inklusiv `Out for Delivery`. Der er ingen overdragelse til et andet fragtfirma at følge.
+Den læser SpeedX' egen sporingsside og viser statussen samt hver scanning med dens by på et kort på det tidspunkt, SpeedX registrerede den, plus leveringstidspunktet og, når SpeedX' side angiver en, den anslåede leveringsdag. Den udelader leveringsfotoet, så kig på SpeedX' side for fotoet. Mens pakken er på vej, kan ruten på dit eget kort ende i din by; delte links viser den ikke. Når SpeedX tilføjer en note om, hvor pakken blev lagt, beholder leveringslinjen den som skrevet; på et delt link vises kun "Delivered". Der er ingen overdragelse til et andet fragtfirma at følge.
 
 Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, eller op til hvert 2. minut fra kl. 06.00 lokal tid den dag SpeedX scanner pakken ude til levering, så længe SpeedX' egen sporing svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Den kan give dig besked, når statussen ændres. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt ved "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Efter fire dage uden ny scanning, mens pakken viser "Label created", "Received by carrier" eller "In transit", siger Peek, at den er blevet stille, og linker til SpeedX' supportside ("Get help from SpeedX"). En pakke, der stadig står på "Label created", får ikke den besked: Peek siger "The sender hasn’t handed it to SpeedX yet." Hvis SpeedX' side ikke svarer, har andre sporingskilder sjældent SpeedX-pakker, så der er måske intet nyt, før den gør det.
 

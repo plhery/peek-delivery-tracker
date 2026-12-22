@@ -3,7 +3,7 @@ title: Tracciamento Venipak: stati, locker e consegne mancate
 description: Traccia un pacco Venipak in Lituania, Lettonia o Estonia: numero di tracciamento, stati, armadietti, punti di ritiro, consegna mancata e contatti.
 slug: tracciamento-venipak
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Venipak è un corriere che consegna pacchi per negozi online in Lituania, Lettonia ed Estonia, a domicilio, presso uno dei suoi armadietti automatici (locker) o in un punto di ritiro. Inserisci il numero sulla pagina di tracciamento Venipak del tuo paese oppure incollalo nella casella qui sopra. Lo ricevi dal negozio oppure, in Lituania, da Venipak via SMS.
@@ -87,7 +87,7 @@ Le scansioni di Venipak non includono il fuso orario: Peek le interpreta sull’
 
 Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»); oltre «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a Venipak».
 
-Peek può indicare il locker o il punto di ritiro in cui il pacco attende, completo di città. Gli stati conservano il testo inglese di Venipak, tranne `Delivered` e `Out for delivery`, mostrati con le diciture di Peek. Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
+Peek può indicare il locker o il punto di ritiro in cui il pacco attende, completo di città. Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
 Venipak non fornisce né la data di arrivo prevista né il peso. Peek omette le coordinate sulla mappa, il numero di colli e la verifica del destinatario; non mostra nemmeno il PIN o il codice QR del locker (che Venipak invia via SMS o e-mail) e non può contattare Venipak al posto tuo.
 

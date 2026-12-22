@@ -3,7 +3,7 @@ title: Tracciamento FAN Courier: codici AWB, stati e FANbox
 description: Traccia un pacco FAN Courier in Romania: dove trovare il numero AWB, significato degli stati, locker FANbox, consegne mancate e contatti.
 slug: tracciamento-fan-courier
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 FAN Courier (ragione sociale FAN Courier Express S.R.L.) è un corriere rumeno fondato nel 1998 con oltre 3.000 locker FANbox nel paese; si definisce leader delle spedizioni in Romania dal 2006. Traccia un pacco con il suo numero AWB sulla [pagina AWB Tracking di fancourier.ro](https://www.fancourier.ro/en/awb-track/), dal link nell'SMS di FAN oppure nell'app FAN Courier. L'AWB proviene dal negozio o dal mittente.
@@ -83,7 +83,7 @@ Canali indicati sul sito di FAN Courier:
 
 [Peek](/) interroga FAN Courier per ogni numero a 13 cifre che inizia con `2`, `3`, `4`, `5` o `7`. Se la regione del telefono o la connessione è in Italia o in Romania, interroga solo FAN Courier (e iMile se inizia per `3`); in Bulgaria interroga anche Econt, per primo tranne se il numero inizia per `7000`. Se solo FAN lo conosce, compare «FAN Courier ha questo pacco.»; se lo riconosce anche un altro corriere, scegli tu. Un AWB di forma diversa non viene riconosciuto da solo: incollalo comunque (Peek traccia oltre 5.500 corrieri), premi «Cambia» e scegli «FAN Courier». Un link dal tracking rumeno (`/awb-tracking/`) o inglese (`/en/awb-track/`) con `tracking=` o `awb=`, oppure con un AWB a 13 cifre dopo `/awb-tracking/`, punta subito a FAN Courier.
 
-Peek mostra ogni scansione FAN con città e ora. Gli orari FAN non indicano il fuso, quindi Peek li legge nell'ora del luogo indicato (ora rumena per una città della Romania) e li mostra nel fuso del tuo dispositivo; su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome. Le scansioni mantengono il testo inglese di FAN, tranne `Shipment picked up` e `Delivered`, mostrati come «Spedizione presa in carico» e «Consegnato». Se il pacco resta fermo, la nota della sua scheda propone «Chiedi aiuto a FAN Courier», che apre la pagina contatti di FAN.
+Peek mostra ogni scansione FAN con città e ora. Gli orari FAN non indicano il fuso, quindi Peek li legge nell'ora del luogo indicato (ora rumena per una città della Romania) e li mostra nel fuso del tuo dispositivo; su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome. Se il pacco resta fermo, la nota della sua scheda propone «Chiedi aiuto a FAN Courier», che apre la pagina contatti di FAN.
 
 Finché tieni il pacco aperto sullo schermo, o nel giorno di consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, o ogni 2 minuti dalle 6:00 ora rumena nel giorno in cui FAN scansiona il pacco in consegna finché il tracker di FAN risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti, e dopo due giorni senza novità (12 ore finché mostra ancora «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi impostare le notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 

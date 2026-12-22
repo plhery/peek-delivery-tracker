@@ -3,7 +3,7 @@ title: TIPSA rastreio: número, estados, agências e contactos
 description: Rastreio TIPSA em Portugal: o número de 22 algarismos, os estados em espanhol explicados, entregas falhadas, levantamento na agência e contactos.
 slug: tipsa-rastreio
 published: 2026-10-26
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 A TIPSA (Transporte Integral de Paquetería) é uma transportadora espanhola de encomendas urgentes, da rede Geopost, com agências em Espanha, Portugal e Andorra. Para seguir a encomenda, escreve o número de 22 algarismos no [localizador de envios](https://www.tip-sa.com/pt/localizador-envios) do site português da TIPSA ou cola-o na caixa acima. Quem te dá o número é o remetente, por exemplo, a loja onde compraste. Se não o tens, pede-o à loja ou à delegação da TIPSA que entrega na tua zona, que encontras escrevendo a tua morada no [localizador de agências](https://www.tip-sa.com/pt/agencias-de-transporte). É também com essa delegação que combinas a entrega se o seguimento disser `Ausente`, ou o levantamento se preferires ir lá buscá-la; se a encomenda se perder ou chegar danificada, avisa a loja.
@@ -30,7 +30,7 @@ Os 22 algarismos também têm a forma dos números da Austrian Post, da USPS e d
 
 ## Estados TIPSA: o que querem dizer
 
-Segundo a FAQ da TIPSA, a página do envio a que o localizador te leva mostra o estado e a data prevista de entrega. O Peek lê o seguimento da TIPSA em espanhol e mostra os estados tal como a TIPSA os escreve. Estes são os que já registou:
+Segundo a FAQ da TIPSA, a página do envio a que o localizador te leva mostra o estado e a data prevista de entrega. O Peek lê o seguimento da TIPSA em espanhol. Estes são os estados que já registou:
 
 | Estado TIPSA | O que quer dizer para ti |
 | --- | --- |

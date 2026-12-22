@@ -3,7 +3,7 @@ title: TIPSA tracking: numbers, statuses and missed deliveries
 description: Track a TIPSA parcel in Spain or Portugal: 22-digit number vs 10-digit waybill, Spanish statuses like Ausente, 15-day agency hold, SEUR Pickup and phone 900.
 slug: tipsa-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 TIPSA is a Spanish express parcel carrier in the Geopost group, with over 300 agencies across Spain, Portugal and Andorra. Track a parcel using its full 22-digit shipment number on TIPSA's [Delivery locator](https://www.tip-sa.com/en/delivery-locator) (with your destination postcode) or paste it in the box above. If you lack the number or need to rearrange delivery after an `Ausente`, contact the shop or your local TIPSA agency through TIPSA's [agency finder](https://www.tip-sa.com/es/agencias-de-transporte).
@@ -95,7 +95,7 @@ Filed under TIPSA, a parcel not yet listed shows "Waiting for TIPSA" while Peek 
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to TIPSA yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from TIPSA" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-Peek shows the status, the history with each scan's town on a map, the sender's name unless TIPSA masks it, and the weight. Statuses stay in TIPSA's Spanish, as written, and Peek also sums each one up in its own words: `PENDIENTE DE ENTREGAR A TIPSA` shows as "Label created"; `REPARTO` as "Out for delivery"; `Ausente`, `Cerrado` and `Faltan Datos / Datos incorrectos` as "Delivery attempted"; `DISPONIBLE` and `Pendiente de recoger en Tipsa` as "Ready for pickup"; `Devolver a Origen` as "Needs attention"; `ENTREGADO` as "Delivered"; and the other scans as "In transit".
+Peek shows the status, the history with each scan's town on a map, the sender's name unless TIPSA masks it, and the weight. Some scans stay in Spanish, in TIPSA's own words. Peek sums each one up: `PENDIENTE DE ENTREGAR A TIPSA` shows as "Label created"; `REPARTO` as "Out for delivery"; `Ausente`, `Cerrado` and `Faltan Datos / Datos incorrectos` as "Delivery attempted"; `DISPONIBLE` and `Pendiente de recoger en Tipsa` as "Ready for pickup"; `Devolver a Origen` as "Needs attention"; `ENTREGADO` as "Delivered"; and the other scans as "In transit".
 
 Peek reads every scan time as Madrid time, Portuguese agencies included, and shows it in your device's time zone; the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date, recipient, address, postcodes, reference, parcel count, volume or proof of delivery, and doesn't follow the parcel to another carrier.
 

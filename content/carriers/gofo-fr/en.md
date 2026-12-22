@@ -3,7 +3,7 @@ title: GOFO France tracking: GFFR numbers, statuses and help
 description: Track a GOFO parcel in France: what GFFR and CIFR numbers look like, what GOFO's French statuses mean, and who to ask when a parcel is late or lost.
 slug: gofo-france-tracking
 published: 2026-10-11
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 GOFO France is the French network of GOFO, a parcel carrier with networks in several countries, and it delivers parcels within France. Peek's carrier list also knows it as CIRRO Parcel France. Its tracking numbers start with `GFFR` or `CIFR`: track one on [GOFO's French tracking page](https://www.gofo.com/fr/tracking-results/), or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -41,7 +41,7 @@ Peek reads GOFO's French tracking, so the scans appear in GOFO's French words wh
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Not delivered: nobody was home. |
 | `Livré` | Delivered. |
 
-The first two lines trip people up: until `Arrivé au site de prise en charge` or the sorting centre's scan appears, GOFO doesn't have the parcel, and Peek shows it as "Label created". A delivery shows as `Livré` alone, in every language: GOFO's own delivery line can say more, including details about the recipient, which Peek leaves out.
+The first two lines trip people up: until `Arrivé au site de prise en charge` or the sorting centre's scan appears, GOFO doesn't have the parcel, and Peek shows it as "Label created".
 
 GOFO's tracking also sorts parcels into broad categories. `Alerte` is a problem GOFO has flagged, which Peek shows as "Needs attention"; on its own it doesn't mean a delivery was attempted. `Retourné` is a parcel going back to the sender, shown as "Returned to sender".
 

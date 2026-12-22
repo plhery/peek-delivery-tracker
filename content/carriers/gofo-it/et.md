@@ -3,7 +3,7 @@ title: GOFO Italy jälgimine: GFIT-numbrid, staatused ja kaebused
 description: Jälgi GOFO Italy (CIRRO Parcel Italy) pakki: GFIT- ja CIIT-numbrid, itaalia staatuste tõlked, luhtunud tarned, EL-i 30 päeva reegel ja AGCOM-i kaebused.
 slug: gofo-italy-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (märgitud ka kui CIRRO Parcel Italy, haldaja GOFO Italia s.r.l.) on GOFO riigisisene tarnevõrk üle kogu Itaalia. Jälgi `GFIT`- või `CIIT`-pakki GOFO Expressi itaaliakeelsel jälgimislehel aadressil gofo.com või kleebi jälgimisnumber ülalolevasse kasti. Kui sul veel numbrit pole, vaata, [kuidas jälgimisnumbrit leida](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek loeb GOFO itaaliakeelset jälgimist, seega ilmuvad skaneeringud GOFO itaali
 | `Il pacco è stato restituito al centro di smistamento` | Tagasi GOFO sorteerimiskeskuses pärast ebaõnnestunud tarnet. |
 | `Consegnato` | Kohale toimetatud. |
 
-Kaks rida ajavad inimesi tihti segadusse. Kuni esimesele reale ei järgne uut skaneeringut, ei ole pakk GOFO käes ja Peek näitab seda kui „Label created“. Ja `Il pacco è stato restituito al centro di smistamento` ei tähenda, et pakk läheb tagasi poodi: see on tagasi GOFO sorteerimiskeskuses ja Peek näitab seda kui „Needs attention“. Kohaletoimetamine ilmub igas keeles üksnes sõnana `Consegnato`: GOFO enda tarnerida võib öelda rohkem, sealhulgas andmeid saaja kohta, mille Peek jätab välja.
+Kaks rida ajavad inimesi tihti segadusse. Kuni esimesele reale ei järgne uut skaneeringut, ei ole pakk GOFO käes ja Peek näitab seda kui „Label created“. Ja `Il pacco è stato restituito al centro di smistamento` ei tähenda, et pakk läheb tagasi poodi: see on tagasi GOFO sorteerimiskeskuses ja Peek näitab seda kui „Needs attention“.
 
 GOFO jälgimine jaotab pakke ka laiematesse kategooriatesse. `Avviso` on GOFO märgitud probleem, mida Peek näitab kui „Needs attention“; iseenesest ei tähenda see, et tarnet prooviti. `Restituito` on saatjale tagasi minev pakk, mida näidatakse kui „Returned to sender“.
 

@@ -3,7 +3,7 @@ title: Rastreamento GOFO France: códigos GFFR, status e ajuda
 description: Rastreie encomendas da GOFO na França: formatos GFFR e CIFR, significado dos status em francês, entregas não realizadas e contato em caso de atraso ou extravio.
 slug: rastreamento-gofo-franca
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 A GOFO France é a rede francesa da GOFO, transportadora presente em vários países, responsável por entregar encomendas dentro da França. Na lista de transportadoras do Peek, ela também aparece como CIRRO Parcel France. Seus códigos de rastreamento começam com `GFFR` ou `CIFR`: acompanhe na página francesa de rastreamento da GOFO, em gofo.com, ou cole o código na caixa acima. Ainda não tem o número? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
@@ -39,7 +39,7 @@ O Peek consulta o rastreamento francês da GOFO, portanto os eventos aparecem na
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Entrega sem sucesso: ninguém estava em casa. |
 | `Livré` | Entregue. |
 
-As duas primeiras mensagens costumam gerar dúvida: até aparecer `Arrivé au site de prise en charge` ou a leitura do centro de triagem, a GOFO ainda não tem o pacote e o Peek o mostra como "Etiqueta criada". Quando entregue, aparece apenas `Livré`, em qualquer idioma: a linha original da GOFO pode trazer detalhes sobre quem recebeu, que o Peek omite.
+As duas primeiras mensagens costumam gerar dúvida: até aparecer `Arrivé au site de prise en charge` ou a leitura do centro de triagem, a GOFO ainda não tem o pacote e o Peek o mostra como "Etiqueta criada".
 
 O sistema da GOFO também classifica encomendas em categorias amplas. `Alerte` indica um problema sinalizado pela GOFO, exibido pelo Peek como "Precisa de atenção", e por si só não significa que houve tentativa de entrega. `Retourné` indica retorno ao remetente, exibido como "Devolvida ao remetente".
 

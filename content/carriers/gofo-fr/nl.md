@@ -3,7 +3,7 @@ title: GOFO France volgen: GFFR-nummers, statussen en hulp
 description: Volg een GOFO-pakket in Frankrijk: hoe GFFR- en CIFR-nummers eruitzien, wat GOFO's Franse statussen betekenen en wie je vraagt bij vertraging of verlies.
 slug: gofo-france-pakket-volgen
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France is het Franse netwerk van GOFO, een pakketvervoerder met netwerken in meerdere landen, en bezorgt pakketten binnen Frankrijk. De vervoerderslijst van Peek kent het ook als CIRRO Parcel France. De trackingnummers beginnen met `GFFR` of `CIFR`: volg ze op de Franse trackingpagina van GOFO, op gofo.com, of plak het nummer in het vak hierboven. Nog geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek leest de Franse tracking van GOFO, dus de scans verschijnen in de Franse wo
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Niet bezorgd: er was niemand thuis. |
 | `Livré` | Bezorgd. |
 
-De eerste twee regels zetten mensen op het verkeerde been: totdat `Arrivé au site de prise en charge` of de scan van het sorteercentrum verschijnt, heeft GOFO het pakket niet en toont Peek het als "Label created". Een bezorging wordt in elke taal enkel als `Livré` getoond: GOFO's eigen bezorgregel kan meer vermelden, waaronder gegevens over de ontvanger, die Peek weglaat.
+De eerste twee regels zetten mensen op het verkeerde been: totdat `Arrivé au site de prise en charge` of de scan van het sorteercentrum verschijnt, heeft GOFO het pakket niet en toont Peek het als "Label created".
 
 De tracking van GOFO deelt pakketten ook in brede categorieën in. `Alerte` is een probleem dat GOFO heeft gemarkeerd en dat Peek als "Needs attention" toont; op zichzelf betekent het niet dat er een bezorgpoging is gedaan. `Retourné` is een pakket dat teruggaat naar de afzender, weergegeven als "Returned to sender".
 

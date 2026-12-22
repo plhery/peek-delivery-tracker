@@ -3,7 +3,7 @@ title: Seguimiento GOFO Italy: códigos GFIT, estados y reclamos
 description: Sigue un paquete de GOFO en Italia: cómo son los números GFIT y CIIT, qué significan sus estados en italiano, reclamación ante AGCOM y Peek.
 slug: seguimiento-gofo-italy
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO Italy es la red italiana de GOFO, un transportista de paquetería presente en varios países, que entrega paquetes dentro de Italia. La lista de transportistas de Peek también lo recoge como CIRRO Parcel Italy. Sus códigos de seguimiento empiezan por `GFIT` o `CIIT`: consulta tu envío en la página italiana de seguimiento de GOFO, en gofo.com, o pega el código en la casilla de arriba. ¿Aún no tienes el código? Mira [cómo encontrar tu número de seguimiento](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek lee el seguimiento italiano de GOFO, por lo que los escaneos aparecen con l
 | `Il pacco è stato restituito al centro di smistamento` | Devuelto al centro de clasificación de GOFO tras una entrega fallida. |
 | `Consegnato` | Entregado. |
 
-Dos mensajes suelen confundir. Mientras no aparezca otro escaneo tras el primero, GOFO aún no tiene el paquete y Peek lo muestra como «Etiqueta creada». Además, `Il pacco è stato restituito al centro di smistamento` no significa que vuelva a la tienda: ha regresado al centro de clasificación de GOFO y Peek lo muestra como «Requiere atención». Una entrega aparece simplemente como `Consegnato` en todos los idiomas: la línea de GOFO puede incluir detalles adicionales sobre el destinatario que Peek descarta.
+Dos mensajes suelen confundir. Mientras no aparezca otro escaneo tras el primero, GOFO aún no tiene el paquete y Peek lo muestra como «Etiqueta creada». Además, `Il pacco è stato restituito al centro di smistamento` no significa que vuelva a la tienda: ha regresado al centro de clasificación de GOFO y Peek lo muestra como «Requiere atención».
 
 El seguimiento de GOFO clasifica también los paquetes en categorías amplias. `Avviso` indica un problema señalado por GOFO, que Peek muestra como «Requiere atención»; por sí solo no implica que hubiera intento de entrega. `Restituito` indica un paquete en devolución al remitente («Devuelto al remitente»).
 

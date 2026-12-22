@@ -3,7 +3,7 @@ title: GOFO Italy Sendungsverfolgung: GFIT-Nummern und Status
 description: GOFO-Paket in Italien verfolgen: Aufbau der GFIT- und CIIT-Nummern, Bedeutung der italienischen Status, AGCOM-Beschwerdeweg und Tracking in Peek.
 slug: gofo-italy-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO Italy ist das italienische Netz von GOFO, einem Paketdienst mit Netzen in mehreren Ländern, und stellt Sendungen innerhalb Italiens zu. In der Paketdienstliste von Peek erscheint es auch als CIRRO Parcel Italy. Die Sendungsnummern beginnen mit `GFIT` oder `CIIT`: Verfolge ein Paket auf der italienischen Tracking-Seite von GOFO unter gofo.com oder füge die Nummer oben ein. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek liest das italienische Tracking von GOFO aus, sodass die Scans unabhängig 
 | `Il pacco è stato restituito al centro di smistamento` | Nach einem fehlgeschlagenen Versuch zurück im GOFO-Sortierzentrum. |
 | `Consegnato` | Zugestellt. |
 
-Zwei Zeilen führen oft in die Irre. Solange der ersten Zeile kein weiterer Scan folgt, hat GOFO das Paket noch nicht, und Peek zeigt „Etikett erstellt“. Und `Il pacco è stato restituito al centro di smistamento` bedeutet nicht, dass das Paket an den Shop zurückgeht: Es liegt wieder im GOFO-Sortierzentrum, und Peek zeigt „Handlungsbedarf“. Eine Zustellung erscheint in jeder Sprache schlicht als `Consegnato`: GOFOs eigene Zustellzeile kann weitere Angaben (etwa zum Empfänger) enthalten, die Peek weglässt.
+Zwei Zeilen führen oft in die Irre. Solange der ersten Zeile kein weiterer Scan folgt, hat GOFO das Paket noch nicht, und Peek zeigt „Etikett erstellt“. Und `Il pacco è stato restituito al centro di smistamento` bedeutet nicht, dass das Paket an den Shop zurückgeht: Es liegt wieder im GOFO-Sortierzentrum, und Peek zeigt „Handlungsbedarf“.
 
 GOFO ordnet Sendungen zudem groben Kategorien zu. `Avviso` meldet ein von GOFO vermerktes Problem, das Peek als „Handlungsbedarf“ zeigt; für sich allein bedeutet es keinen Zustellversuch. `Restituito` steht für ein Paket auf dem Rückweg zum Absender („Zurück an Absender“).
 

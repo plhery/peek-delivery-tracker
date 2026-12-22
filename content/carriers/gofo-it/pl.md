@@ -3,7 +3,7 @@ title: Śledzenie GOFO Italy: numery GFIT, statusy i reklamacje
 description: Śledź przesyłkę GOFO we Włoszech: format numerów GFIT i CIIT, znaczenie włoskich statusów, procedura reklamacyjna AGCOM i śledzenie w Peek.
 slug: sledzenie-gofo-italy
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO Italy to włoska sieć przewoźnika GOFO, obecnego w kilku krajach, doręczająca paczki na terenie Włoch. Lista przewoźników Peek zna ją również pod nazwą CIRRO Parcel Italy. Jej numery śledzenia zaczynają się od `GFIT` lub `CIIT`: sprawdź przesyłkę na włoskiej stronie śledzenia GOFO w serwisie gofo.com albo wklej numer w pole powyżej. Nie masz jeszcze numeru? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek odczytuje włoskie śledzenie GOFO, więc skany pojawiają się w oryginaln
 | `Il pacco è stato restituito al centro di smistamento` | Wróciła do sortowni GOFO po nieudanej próbie doręczenia. |
 | `Consegnato` | Dostarczona. |
 
-Dwa komunikaty często mylą odbiorców. Dopóki po pierwszym wpisie nie pojawi się kolejny skan, GOFO nie ma jeszcze paczki i Peek pokazuje „Zarejestrowana”. Z kolei `Il pacco è stato restituito al centro di smistamento` nie oznacza zwrotu do sklepu: paczka wróciła do sortowni GOFO i Peek pokazuje „Wymaga uwagi”. Doręczenie wyświetla się jako samo `Consegnato` w każdym języku: własny opis GOFO może zawierać dodatkowe dane o odbiorcy, które Peek pomija.
+Dwa komunikaty często mylą odbiorców. Dopóki po pierwszym wpisie nie pojawi się kolejny skan, GOFO nie ma jeszcze paczki i Peek pokazuje „Zarejestrowana”. Z kolei `Il pacco è stato restituito al centro di smistamento` nie oznacza zwrotu do sklepu: paczka wróciła do sortowni GOFO i Peek pokazuje „Wymaga uwagi”.
 
 Śledzenie GOFO przypisuje też paczki do ogólnych kategorii. `Avviso` to problem oznaczony przez GOFO, który Peek wyświetla jako „Wymaga uwagi”; samo w sobie nie oznacza próby doręczenia. `Restituito` to przesyłka wracająca do nadawcy („Zwrócona nadawcy”).
 

@@ -3,7 +3,7 @@ title: GOFO France nyomkövetés: GFFR számok, állapotok
 description: Kövesd nyomon GOFO-csomagodat Franciaországban: hogyan néznek ki a GFFR és CIFR számok, mit jelentenek a francia állapotok, és kihez fordulj gond esetén.
 slug: gofo-france-nyomkovetes
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 A GOFO France a több országban hálózattal rendelkező GOFO csomagszállító francia hálózata, amely Franciaországon belül kézbesít csomagokat. A Peek fuvarozólistája CIRRO Parcel France néven is ismeri. Nyomkövetési számai `GFFR` vagy `CIFR` karakterekkel kezdődnek: kövesd a számot a GOFO francia nyomkövetési oldalán, a gofo.com címen, vagy illeszd be a fenti mezőbe. Még nincs számod? Lásd: [hogyan találod meg a nyomkövetési számot](guide:find-tracking-number).
@@ -39,7 +39,7 @@ A Peek a GOFO francia nyomkövetését olvassa, ezért a szkennelések a nyelved
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Sikertelen kézbesítés: senki sem volt otthon. |
 | `Livré` | Kézbesítve. |
 
-Az első két sor sokakat megtéveszt: amíg meg nem jelenik az `Arrivé au site de prise en charge` vagy a válogatóközpont szkennelése, a GOFO-nál még nincs ott a csomag, és a Peek „Label created” állapotban mutatja. A kézbesítés minden nyelven csak `Livré` formában jelenik meg: a GOFO saját kézbesítési sora többet is tartalmazhat, például a címzettre vonatkozó részleteket, amelyeket a Peek elhagy.
+Az első két sor sokakat megtéveszt: amíg meg nem jelenik az `Arrivé au site de prise en charge` vagy a válogatóközpont szkennelése, a GOFO-nál még nincs ott a csomag, és a Peek „Label created” állapotban mutatja.
 
 A GOFO nyomkövetése tág kategóriákba is sorolja a csomagokat. Az `Alerte` a GOFO által jelzett probléma, amelyet a Peek „Needs attention” állapotként mutat; önmagában nem jelenti azt, hogy volt kézbesítési kísérlet. A `Retourné` a feladóhoz visszaküldött csomagot jelzi, „Returned to sender” állapotként.
 

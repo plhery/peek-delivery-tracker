@@ -3,7 +3,7 @@ title: GOFO Italy-sporing: GFIT-numre, statuser og klager
 description: Spor en GOFO Italy-pakke (CIRRO Parcel Italy): GFIT- og CIIT-numre, italienske statusoversettelser, mislykkede leveringer, EUs 30-dagersregel og AGCOM-klager.
 slug: gofo-italy-sporing
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (også oppført som CIRRO Parcel Italy, drevet av GOFO Italia s.r.l.) er GOFOs innenlandske leveringsnettverk i hele Italia. Spor en `GFIT`- eller `CIIT`-pakke på GOFO Express sin italienske sporing på gofo.com, eller lim inn sporingsnummeret i feltet over. Hvis du ikke har et nummer ennå, se [hvordan du finner et sporingsnummer](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek leser GOFOs italienske sporing, så skanningene vises med GOFOs italienske 
 | `Il pacco è stato restituito al centro di smistamento` | Tilbake på GOFOs sorteringssenter etter en levering som ikke gikk gjennom. |
 | `Consegnato` | Levert. |
 
-To linjer lurer ofte folk. Inntil en skanning følger etter den første, har ikke GOFO pakken, og Peek viser den som «Label created». Og `Il pacco è stato restituito al centro di smistamento` betyr ikke at pakken er på vei tilbake til butikken: den er tilbake på GOFOs sorteringssenter, og Peek viser den som «Needs attention». En levering vises på alle språk bare som `Consegnato`: GOFOs egen leveringslinje kan si mer, blant annet detaljer om mottakeren, som Peek utelater.
+To linjer lurer ofte folk. Inntil en skanning følger etter den første, har ikke GOFO pakken, og Peek viser den som «Label created». Og `Il pacco è stato restituito al centro di smistamento` betyr ikke at pakken er på vei tilbake til butikken: den er tilbake på GOFOs sorteringssenter, og Peek viser den som «Needs attention».
 
 GOFOs sporing sorterer også pakker i brede kategorier. `Avviso` er et problem GOFO har flagget, som Peek viser som «Needs attention»; alene betyr det ikke at levering ble forsøkt. `Restituito` er en pakke på vei tilbake til avsenderen, vist som «Returned to sender».
 

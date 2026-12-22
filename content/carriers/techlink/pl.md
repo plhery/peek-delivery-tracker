@@ -3,7 +3,7 @@ title: Śledzenie Techlink: numery ZHPHD…ML, statusy i dostawa
 description: Śledź paczkę Techlink (智禾) z Chin: jak wygląda numer ZHPHD…ML, co znaczą skany po angielsku i chińsku, kto doręcza przesyłkę i co zrobić, gdy utknie.
 slug: sledzenie-techlink
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 Techlink (智禾国际物流, Zhihe International Logistics) to firma logistyczna z Shenzhen w Chinach kontynentalnych, wysyłająca paczki sprzedawców internetowych do Europy i Ameryki. Jej numery zaczynają się od `ZHPHD` i kończą na `ML`: wpisz swój kod na stronie śledzenia Techlink (`www.techlinksz.cn/trajectory`) albo wklej go w pole powyżej. Numer przekazuje sklep w szczegółach wysyłki zamówienia.
@@ -79,7 +79,7 @@ W sprawach dotyczących zamówienia pisz bezpośrednio do sprzedawcy, natomiast 
 
 [Peek](/) natychmiast rozpoznaje każdy numer `ZHPHD…ML` jako przesyłkę Techlink — żaden inny przewoźnik w katalogu nie używa tego układu — i wyświetla „Wykryty przewoźnik” z przyciskiem „Zmień”. Nie ma linku Techlink do wklejenia, ponieważ `www.techlinksz.cn/trajectory` nie umieszcza numeru w adresie strony.
 
-Peek odczytuje ten sam system śledzenia co strona Techlink i pokazuje aktualny status, każdy skan z krajem oraz kraj docelowy. Angielskie komunikaty wyświetlają się tak, jak zapisuje je Techlink (pod udostępnionym linkiem doręczenie pokazuje wyłącznie `Delivered`). Własne skany Techlink w Chinach kontynentalnych, początkowe zgłoszenie elektroniczne bez lokalizacji oraz skany zagraniczne zaczynające się nazwą centrum w nawiasach (`【…】`) są odczytywane według czasu pekińskiego; przekazywane skany J&T Express Australia dla paczek do Australii według czasu Sydney niezależnie od stanu magazynu; pozostałe zachowują lokalny zegar swojego kraju, a Peek przelicza godziny ze znaną strefą na strefę Twojego urządzenia — na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida pod historią widnieje dopisek „Godziny w twojej strefie czasowej: …”. Techlink nie podaje przewidywanej daty doręczenia, wagi ani nazwy usługi.
+Peek odczytuje ten sam system śledzenia co strona Techlink i pokazuje aktualny status, każdy skan z krajem oraz kraj docelowy. Własne skany Techlink w Chinach kontynentalnych, początkowe zgłoszenie elektroniczne bez lokalizacji oraz skany zagraniczne zaczynające się nazwą centrum w nawiasach (`【…】`) są odczytywane według czasu pekińskiego; przekazywane skany J&T Express Australia dla paczek do Australii według czasu Sydney niezależnie od stanu magazynu; pozostałe zachowują lokalny zegar swojego kraju, a Peek przelicza godziny ze znaną strefą na strefę Twojego urządzenia — na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida pod historią widnieje dopisek „Godziny w twojej strefie czasowej: …”. Techlink nie podaje przewidywanej daty doręczenia, wagi ani nazwy usługi.
 
 Dopóki Techlink nie zna numeru, Peek pokazuje „Oczekiwanie na przewoźnika Techlink”; jeśli odpowiedź oznacza brak zamówienia i po dwóch dniach żadne inne źródło nie odpowie, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 

@@ -3,7 +3,7 @@ title: Urmărire GOFO France: numere GFFR, statusuri și contact
 description: Urmărește un colet GOFO în Franța: cum arată numerele GFFR și CIFR, ce înseamnă statusurile GOFO în franceză și cui te adresezi dacă întârzie sau se pierde.
 slug: gofo-france-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 GOFO France este rețeaua franceză a GOFO, un curier cu rețele în mai multe țări, și livrează colete pe teritoriul Franței. Lista de curieri din Peek o cunoaște și sub numele CIRRO Parcel France. Numerele sale de urmărire încep cu `GFFR` sau `CIFR`: urmărește-l pe pagina de urmărire în franceză a GOFO, pe gofo.com, sau lipește-l în caseta de mai sus. Nu ai încă numărul? Vezi [cum găsești numărul de urmărire](guide:find-tracking-number) (în engleză).
@@ -39,7 +39,7 @@ Peek citește urmărirea GOFO în franceză, așa că scanările apar cu formul�
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Nelivrat: nu era nimeni acasă. |
 | `Livré` | Livrat. |
 
-Primele două linii îi induc în eroare pe oameni: până nu apare `Arrivé au site de prise en charge` sau scanarea centrului de sortare, GOFO nu are coletul, iar Peek îl afișează ca „Label created”. O livrare apare doar ca `Livré`, în orice limbă: linia proprie a GOFO poate conține mai multe informații, inclusiv detalii despre destinatar, pe care Peek le omite.
+Primele două linii îi induc în eroare pe oameni: până nu apare `Arrivé au site de prise en charge` sau scanarea centrului de sortare, GOFO nu are coletul, iar Peek îl afișează ca „Label created”.
 
 Urmărirea GOFO grupează coletele și în categorii largi. `Alerte` este o problemă semnalată de GOFO, pe care Peek o afișează ca „Needs attention”; de una singură nu înseamnă că s-a încercat livrarea. `Retourné` este un colet care se întoarce la expeditor, afișat ca „Returned to sender”.
 

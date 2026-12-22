@@ -3,7 +3,7 @@ title: Śledzenie GOFO France: numery GFFR, statusy i pomoc
 description: Śledź paczkę GOFO we Francji: jak wygląda numer GFFR lub CIFR, co oznaczają francuskie statusy GOFO i do kogo się zwrócić, gdy przesyłka się opóźnia lub ginie.
 slug: gofo-france-sledzenie
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO France to francuska sieć kurierska firmy GOFO, działającej w kilku krajach, która doręcza przesyłki na terenie Francji. Na liście przewoźników w Peek znajdziesz ją również pod nazwą CIRRO Parcel France. Jej numery śledzenia zaczynają się od `GFFR` lub `CIFR`: paczkę sprawdzisz na francuskiej stronie śledzenia GOFO w serwisie gofo.com albo wklejając numer w polu powyżej. Nie masz jeszcze numeru? Zobacz, [jak namierzyć przesyłkę bez numeru śledzenia](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek pobiera dane z francuskiego systemu GOFO, dlatego skany wyświetlają się 
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Nieudana próba doręczenia: nikogo nie było w domu. |
 | `Livré` | Dostarczona. |
 
-Dwa pierwsze wiersze często mylą kupujących: dopóki nie pojawi się `Arrivé au site de prise en charge` albo skan z sortowni, GOFO nie ma jeszcze paczki u siebie, a Peek wyświetla etap „Zarejestrowana”. Doręczenie widnieje w historii wyłącznie jako `Livré`, w każdym języku, ze statusem „Dostarczona”: jeśli GOFO dopisze dalszy ciąg – w tym dane odbiorcy – Peek go pomija.
+Dwa pierwsze wiersze często mylą kupujących: dopóki nie pojawi się `Arrivé au site de prise en charge` albo skan z sortowni, GOFO nie ma jeszcze paczki u siebie, a Peek wyświetla etap „Zarejestrowana”.
 
 System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) oznacza problem odnotowany przez GOFO i w Peek ma postać „Wymaga uwagi”; sam w sobie nie oznacza, że podjęto już próbę doręczenia. `Retourné` (zwrócona) to paczka wracająca do nadawcy, widoczna w Peek jako „Zwrócona nadawcy”.
 

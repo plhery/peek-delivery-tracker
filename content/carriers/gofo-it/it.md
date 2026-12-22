@@ -3,7 +3,7 @@ title: GOFO Italy tracking: codici GFIT, stati e reclami
 description: Traccia un pacco GOFO Italy (codici GFIT e CIIT, anche CIRRO Parcel Italy): significato degli stati, giorni di consegna, reclami AGCOM e assistenza clienti.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 GOFO Italy (GOFO Italia s.r.l., nota nell'elenco di Peek anche come CIRRO Parcel Italy) è la rete italiana di GOFO e consegna pacchi con codici di tracking che iniziano con `GFIT` o `CIIT`. Per tracciare il pacco inserisci il codice sulla pagina italiana di GOFO su gofo.com oppure incollalo nel campo qui sopra, dove vedi ogni stato in italiano e, quando GOFO la indica, la data di consegna prevista. Non hai ancora il codice? Leggi [codice tracking, dove si trova](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek legge il tracciamento italiano di GOFO e ne riporta le parole così come so
 | `Il pacco è stato restituito al centro di smistamento` | È tornato al centro di smistamento di GOFO dopo una consegna non riuscita. |
 | `Consegnato` | Consegnato. |
 
-Due righe possono trarre in inganno. Finché alla prima non ne segue un'altra, GOFO non ha il pacco, e Peek lo mostra come «Etichetta creata». E `Il pacco è stato restituito al centro di smistamento` non vuol dire che il pacco torna al negozio: è di nuovo al centro di smistamento di GOFO, e Peek lo mostra come «Da controllare». Una consegna appare come `Consegnato` e basta, in ogni lingua: la riga di consegna di GOFO può dire di più, anche dettagli sul destinatario, che Peek lascia fuori.
+Due righe possono trarre in inganno. Finché alla prima non ne segue un'altra, GOFO non ha il pacco, e Peek lo mostra come «Etichetta creata». E `Il pacco è stato restituito al centro di smistamento` non vuol dire che il pacco torna al negozio: è di nuovo al centro di smistamento di GOFO, e Peek lo mostra come «Da controllare».
 
 Il tracciamento di GOFO raggruppa anche i pacchi in grandi categorie. `Avviso` è un problema segnalato da GOFO, che Peek mostra come «Da controllare»; da solo non vuol dire che c'è stato un tentativo di consegna. `Restituito` è un pacco che torna al mittente, mostrato come «Restituito al mittente».
 

@@ -3,7 +3,7 @@ title: GOFO Italy sekimas: GFIT numeriai, statusai ir skundai
 description: Sekite GOFO Italy (CIRRO Parcel Italy) siuntą: GFIT ir CIIT numeriai, itališkų statusų vertimai, praleisti pristatymai, ES 30 dienų taisyklė ir AGCOM.
 slug: gofo-italy-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (taip pat nurodomas kaip CIRRO Parcel Italy, valdomas GOFO Italia s.r.l.) yra vidinis GOFO pristatymo tinklas visoje Italijoje. Sekite `GFIT` arba `CIIT` siuntą itališkame GOFO Express sekimo puslapyje adresu gofo.com arba įklijuokite sekimo numerį į laukelį viršuje. Jei dar neturite numerio, skaitykite, [kaip rasti sekimo numerį](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek skaito itališką GOFO sekimą, todėl skenavimai rodomi itališkais GOFO �
 | `Il pacco è stato restituito al centro di smistamento` | Grįžo į GOFO rūšiavimo centrą po nepavykusio pristatymo. |
 | `Consegnato` | Pristatyta. |
 
-Dvi eilutės dažnai suklaidina. Kol po pirmosios eilutės nepasirodo naujas skenavimas, GOFO siuntos neturi, o Peek ją rodo kaip „Label created“. O `Il pacco è stato restituito al centro di smistamento` nereiškia, kad siunta grįžta į parduotuvę: ji grįžo į GOFO rūšiavimo centrą, ir Peek ją rodo kaip „Needs attention“. Pristatymas kiekviena kalba rodomas vien kaip `Consegnato`: pačios GOFO pristatymo eilutėje gali būti daugiau informacijos, įskaitant duomenis apie gavėją, kuriuos Peek praleidžia.
+Dvi eilutės dažnai suklaidina. Kol po pirmosios eilutės nepasirodo naujas skenavimas, GOFO siuntos neturi, o Peek ją rodo kaip „Label created“. O `Il pacco è stato restituito al centro di smistamento` nereiškia, kad siunta grįžta į parduotuvę: ji grįžo į GOFO rūšiavimo centrą, ir Peek ją rodo kaip „Needs attention“.
 
 GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Avviso` yra GOFO pažymėta problema, kurią Peek rodo kaip „Needs attention“; pati savaime ji nereiškia, kad buvo bandyta pristatyti. `Restituito` yra siuntėjui grįžtanti siunta, rodoma kaip „Returned to sender“.
 

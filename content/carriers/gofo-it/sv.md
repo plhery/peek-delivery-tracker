@@ -3,7 +3,7 @@ title: Spåra GOFO Italy: GFIT-nummer, statusar och klagomål
 description: Spåra ett GOFO Italy-paket (CIRRO Parcel Italy): GFIT- och CIIT-nummer, italienska statusar, missade leveranser, EU:s 30-dagarsregel och AGCOM-klagomål.
 slug: gofo-italy-spara-paket
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (även listat som CIRRO Parcel Italy, drivet av GOFO Italia s.r.l.) är GOFO:s inrikes leveransnätverk i hela Italien. Spåra ett `GFIT`- eller `CIIT`-paket på GOFO Express italienska spårningssida på gofo.com, eller klistra in spårningsnumret i rutan ovan. Har du inget nummer än, se [hur du hittar ett spårningsnummer](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek läser GOFO:s italienska spårning, så skanningarna visas med GOFO:s itali
 | `Il pacco è stato restituito al centro di smistamento` | Tillbaka på GOFO:s sorteringscentral efter en leverans som inte gick fram. |
 | `Consegnato` | Levererat. |
 
-Två rader brukar lura mottagare. Tills en skanning följer efter den första har GOFO inte paketet, och Peek visar det som "Label created". Och `Il pacco è stato restituito al centro di smistamento` betyder inte att paketet är på väg tillbaka till butiken: det är tillbaka på GOFO:s sorteringscentral, och Peek visar det som "Needs attention". En leverans visas på alla språk enbart som `Consegnato`: GOFO:s egen leveransrad kan innehålla mer, däribland uppgifter om mottagaren, vilket Peek utelämnar.
+Två rader brukar lura mottagare. Tills en skanning följer efter den första har GOFO inte paketet, och Peek visar det som "Label created". Och `Il pacco è stato restituito al centro di smistamento` betyder inte att paketet är på väg tillbaka till butiken: det är tillbaka på GOFO:s sorteringscentral, och Peek visar det som "Needs attention".
 
 GOFO:s spårning delar också in paket i breda kategorier. `Avviso` är ett problem som GOFO flaggat, vilket Peek visar som "Needs attention"; i sig betyder det inte att ett leveransförsök gjorts. `Restituito` är ett paket på väg tillbaka till avsändaren, visat som "Returned to sender".
 

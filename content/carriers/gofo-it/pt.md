@@ -3,7 +3,7 @@ title: Rastreio GOFO Italy: códigos GFIT, estados e reclamações
 description: Segue uma encomenda GOFO em Itália: formato dos números GFIT e CIIT, significado dos estados em italiano, reclamação na AGCOM e seguimento no Peek.
 slug: rastreio-gofo-italy
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 A GOFO Italy é a rede italiana da GOFO, uma transportadora de encomendas presente em vários países, que faz entregas em Itália. A lista de transportadoras do Peek também a conhece como CIRRO Parcel Italy. Os seus códigos de seguimento começam por `GFIT` ou `CIIT`: segue a encomenda na página de rastreio italiana da GOFO, em gofo.com, ou cola o número na caixa acima. Ainda não tens o número? Vê [onde encontrar o número de seguimento](guide:find-tracking-number).
@@ -38,7 +38,7 @@ O Peek lê o seguimento italiano da GOFO, pelo que os registos aparecem nas pala
 | `Il pacco è stato restituito al centro di smistamento` | Regressou ao centro de triagem da GOFO após entrega falhada. |
 | `Consegnato` | Entregue. |
 
-Duas linhas costumam baralhar. Enquanto nenhum outro registo se seguir ao primeiro, a GOFO ainda não tem a encomenda e o Peek mostra «Etiqueta criada». E `Il pacco è stato restituito al centro di smistamento` não quer dizer que voltou à loja: está de volta ao centro de triagem da GOFO, e o Peek mostra-o como «Precisa de atenção». Uma entrega surge apenas como `Consegnato`, em qualquer idioma: a linha da GOFO pode trazer mais detalhes sobre o destinatário, que o Peek deixa de fora.
+Duas linhas costumam baralhar. Enquanto nenhum outro registo se seguir ao primeiro, a GOFO ainda não tem a encomenda e o Peek mostra «Etiqueta criada». E `Il pacco è stato restituito al centro di smistamento` não quer dizer que voltou à loja: está de volta ao centro de triagem da GOFO, e o Peek mostra-o como «Precisa de atenção».
 
 O rastreio da GOFO agrupa também as encomendas em categorias gerais. `Avviso` assinala um problema marcado pela GOFO, mostrado pelo Peek como «Precisa de atenção»; por si só não implica uma tentativa de entrega. `Restituito` indica devolução ao remetente («Devolvida ao remetente»).
 

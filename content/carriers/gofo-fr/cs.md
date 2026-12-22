@@ -3,7 +3,7 @@ title: Sledování GOFO France: čísla GFFR, stavy a pomoc
 description: Sledujte balík GOFO ve Francii: jak vypadají čísla GFFR a CIFR, co znamenají francouzské stavy GOFO a koho se ptát při zpoždění či ztrátě.
 slug: gofo-france-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France je francouzská síť společnosti GOFO, balíkového dopravce se sítěmi v několika zemích, a doručuje balíky v rámci Francie. Seznam dopravců v Peeku ji zná také jako CIRRO Parcel France. Její sledovací čísla začínají na `GFFR` nebo `CIFR`: sledujte je na francouzské sledovací stránce GOFO, na gofo.com nebo číslo vložte do pole výše. Ještě nemáte číslo? Podívejte se, [jak najít sledovací číslo](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek čte francouzské sledování GOFO, takže skeny se zobrazují ve francouzs
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Nedoručeno: nikdo nebyl doma. |
 | `Livré` | Doručeno. |
 
-První dva řádky lidi často matou: dokud se neobjeví `Arrivé au site de prise en charge` nebo sken třídicího centra, GOFO balík nemá a Peek jej zobrazuje jako „Label created“. Doručení se v každém jazyce ukazuje jen jako `Livré`: vlastní řádek doručení u GOFO může obsahovat více informací včetně údajů o příjemci, které Peek vynechává.
+První dva řádky lidi často matou: dokud se neobjeví `Arrivé au site de prise en charge` nebo sken třídicího centra, GOFO balík nemá a Peek jej zobrazuje jako „Label created“.
 
 Sledování GOFO také řadí balíky do širších kategorií. `Alerte` označuje problém nahlášený GOFO, který Peek zobrazuje jako „Needs attention“; samo o sobě to neznamená, že proběhl pokus o doručení. `Retourné` znamená balík vracející se odesílateli, zobrazený jako „Returned to sender“.
 

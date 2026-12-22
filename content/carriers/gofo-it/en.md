@@ -3,7 +3,7 @@ title: GOFO Italy tracking: GFIT numbers, statuses and complaints
 description: Track a GOFO Italy (CIRRO Parcel Italy) parcel: GFIT and CIIT numbers, Italian status translations, missed deliveries, EU 30-day rule and AGCOM complaints.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 GOFO Italy (also listed as CIRRO Parcel Italy, operated by GOFO Italia s.r.l.) is GOFO's domestic delivery network across Italy. Track a `GFIT` or `CIIT` parcel on GOFO Express's Italian tracker on gofo.com, or paste the tracking number in the box above. If you don't have a number yet, see [how to find a tracking number](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek reads GOFO's Italian tracking, so the scans appear in GOFO's Italian words 
 | `Il pacco è stato restituito al centro di smistamento` | Back at GOFO's sorting centre after a delivery that didn't work. |
 | `Consegnato` | Delivered. |
 
-Two lines trip people up. Until a scan follows the first one, GOFO doesn't have the parcel, and Peek shows it as "Label created". And `Il pacco è stato restituito al centro di smistamento` doesn't mean the parcel is going back to the shop: it's back at GOFO's sorting centre, and Peek shows it as "Needs attention". A delivery shows as `Consegnato` alone, in every language: GOFO's own delivery line can say more, including details about the recipient, which Peek leaves out.
+Two lines trip people up. Until a scan follows the first one, GOFO doesn't have the parcel, and Peek shows it as "Label created". And `Il pacco è stato restituito al centro di smistamento` doesn't mean the parcel is going back to the shop: it's back at GOFO's sorting centre, and Peek shows it as "Needs attention".
 
 GOFO's tracking also sorts parcels into broad categories. `Avviso` is a problem GOFO has flagged, which Peek shows as "Needs attention"; on its own it doesn't mean a delivery was attempted. `Restituito` is a parcel going back to the sender, shown as "Returned to sender".
 

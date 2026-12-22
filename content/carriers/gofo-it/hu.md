@@ -3,7 +3,7 @@ title: GOFO Italy követés: GFIT számok, állapotok és panaszok
 description: Kövesse GOFO Italy (CIRRO Parcel Italy) csomagját: GFIT és CIIT számok, olasz állapotfordítások, sikertelen kézbesítések, EU 30 napos szabály és AGCOM.
 slug: gofo-italy-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 A GOFO Italy (CIRRO Parcel Italy néven is szerepel, üzemeltetője a GOFO Italia s.r.l.) a GOFO belföldi kézbesítési hálózata Olaszország-szerte. Kövesse `GFIT` vagy `CIIT` csomagját a GOFO Express olasz nyomkövetőjén a gofo.com oldalon, vagy illessze be a követési számot a fenti mezőbe. Ha még nincs száma, nézze meg, [hogyan találhatja meg a követési számot](guide:find-tracking-number).
@@ -38,7 +38,7 @@ A Peek a GOFO olasz nyomkövetését olvassa, így a beolvasások az Ön nyelvé
 | `Il pacco è stato restituito al centro di smistamento` | Visszakerült a GOFO elosztóközpontjába egy sikertelen kézbesítés után. |
 | `Consegnato` | Kézbesítve. |
 
-Két sor gyakran megtévesztő. Amíg az első sort nem követi újabb beolvasás, a csomag még nincs a GOFO-nál, és a Peek „Label created” állapotként mutatja. Az `Il pacco è stato restituito al centro di smistamento` pedig nem jelenti azt, hogy a csomag már visszamegy a boltba: visszakerült a GOFO elosztóközpontjába, és a Peek „Needs attention” állapotként jeleníti meg. A kézbesítés minden nyelven önmagában `Consegnato` formában látszik: a GOFO saját kézbesítési sora többet is mondhat, beleértve a címzett adatait, amelyeket a Peek elhagy.
+Két sor gyakran megtévesztő. Amíg az első sort nem követi újabb beolvasás, a csomag még nincs a GOFO-nál, és a Peek „Label created” állapotként mutatja. Az `Il pacco è stato restituito al centro di smistamento` pedig nem jelenti azt, hogy a csomag már visszamegy a boltba: visszakerült a GOFO elosztóközpontjába, és a Peek „Needs attention” állapotként jeleníti meg.
 
 A GOFO követése tágabb kategóriákba is sorolja a csomagokat. Az `Avviso` a GOFO által jelzett probléma, amelyet a Peek „Needs attention” állapotként mutat; önmagában nem jelenti azt, hogy kézbesítést kíséreltek meg. A `Restituito` a feladóhoz visszaküldött csomagot jelöli, amely „Returned to sender” állapotként jelenik meg.
 

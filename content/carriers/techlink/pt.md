@@ -3,7 +3,7 @@ title: Seguimento Techlink: números ZHPHD…ML, estados e entrega
 description: Segue uma encomenda Techlink (智禾) enviada da China: formato do código ZHPHD…ML, significado das leituras, quem entrega no destino e o que fazer se parar.
 slug: seguimento-techlink
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 A Techlink (智禾国际物流, Zhihe International Logistics) é uma empresa de logística de Shenzhen, na China continental, que expede encomendas de vendedores online para a Europa e a América. Os seus códigos começam por `ZHPHD` e terminam em `ML`: introduz o teu na página de seguimento da Techlink (`www.techlinksz.cn/trajectory`) ou cola-o na caixa acima. A loja que enviou a compra fornece este número nos dados de expedição.
@@ -79,7 +79,7 @@ Para questões sobre a encomenda, fala sempre com o vendedor. Para problemas na 
 
 O [Peek](/) identifica de imediato qualquer código `ZHPHD…ML` como pertencente à Techlink — nenhuma outra transportadora do catálogo utiliza este formato — e mostra «Transportadora detetada» com o botão «Alterar». Não existe uma ligação da Techlink para colar, pois `www.techlinksz.cn/trajectory` não coloca o código no endereço da página.
 
-O Peek lê o mesmo sistema de seguimento da página da Techlink e apresenta o estado atual, cada leitura com o respetivo país e o país de destino. As linhas em inglês surgem tal como a Techlink as escreve (numa ligação partilhada, uma entrega concluída mostra apenas `Delivered`). As leituras próprias na China continental, a receção eletrónica inicial sem local e qualquer leitura no estrangeiro iniciada pelo nome de um centro entre parênteses (`【…】`) são lidas na hora de Pequim; as leituras retransmitidas da J&T Express Australia para a Austrália usam a hora de Sydney qualquer que seja o estado australiano do depósito; as restantes mantêm o relógio local do respetivo país e o Peek converte cada hora associada a um fuso para o fuso horário do teu dispositivo — em `peektracker.com` e nas aplicações para iPhone e Android, o final do histórico indica «Horas no teu fuso horário: …». A Techlink não fornece data prevista de entrega, peso nem designação do serviço.
+O Peek lê o mesmo sistema de seguimento da página da Techlink e apresenta o estado atual, cada leitura com o respetivo país e o país de destino. As leituras próprias da Techlink na China continental, a receção eletrónica inicial sem local e qualquer leitura no estrangeiro iniciada pelo nome de um centro entre parênteses (`【…】`) são lidas na hora de Pequim; as leituras retransmitidas da J&T Express Australia para a Austrália usam a hora de Sydney qualquer que seja o estado australiano do depósito; as restantes mantêm o relógio local do respetivo país e o Peek converte cada hora associada a um fuso para o fuso horário do teu dispositivo — em `peektracker.com` e nas aplicações para iPhone e Android, o final do histórico indica «Horas no teu fuso horário: …». A Techlink não fornece data prevista de entrega, peso nem designação do serviço.
 
 Enquanto a Techlink ainda não conhecer o número, o Peek mostra «À espera de Techlink»; se a resposta indicar inexistência de encomenda e ao fim de dois dias mais nenhuma fonte responder, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer.
 

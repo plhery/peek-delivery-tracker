@@ -3,7 +3,7 @@ title: GOFO Italy -seuranta: GFIT-numerot, tilat ja valitukset
 description: Seuraa GOFO Italy (CIRRO Parcel Italy) -pakettia: GFIT- ja CIIT-numerot, italian tilakäännökset, epäonnistuneet toimitukset, EU:n 30 päivän sääntö ja AGCOM.
 slug: gofo-italy-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (esiintyy myös nimellä CIRRO Parcel Italy, operaattorina GOFO Italia s.r.l.) on GOFO:n kotimaan jakeluverkosto koko Italiassa. Seuraa `GFIT`- tai `CIIT`-pakettia GOFO Expressin italiankielisessä seurannassa osoitteessa gofo.com tai liitä seurantanumero yllä olevaan kenttään. Jos sinulla ei vielä ole numeroa, katso [miten löydät seurantanumeron](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek lukee GOFO:n italiankielistä seurantaa, joten skannaukset näkyvät GOFO:n
 | `Il pacco è stato restituito al centro di smistamento` | Palautunut GOFO:n lajittelukeskukseen epäonnistuneen toimituksen jälkeen. |
 | `Consegnato` | Toimitettu. |
 
-Kaksi riviä johtaa usein harhaan. Kunnes ensimmäistä riviä seuraa uusi skannaus, paketti ei ole GOFO:lla, ja Peek näyttää sen tilana "Label created". Ja `Il pacco è stato restituito al centro di smistamento` ei tarkoita, että paketti olisi palaamassa kauppaan: se on palannut GOFO:n lajittelukeskukseen, ja Peek näyttää sen tilana "Needs attention". Toimitus näkyy jokaisella kielellä yksinomaan muodossa `Consegnato`: GOFO:n oma toimitusmerkintä voi sisältää enemmän tietoa, kuten vastaanottajan tietoja, jotka Peek jättää pois.
+Kaksi riviä johtaa usein harhaan. Kunnes ensimmäistä riviä seuraa uusi skannaus, paketti ei ole GOFO:lla, ja Peek näyttää sen tilana "Label created". Ja `Il pacco è stato restituito al centro di smistamento` ei tarkoita, että paketti olisi palaamassa kauppaan: se on palannut GOFO:n lajittelukeskukseen, ja Peek näyttää sen tilana "Needs attention".
 
 GOFO:n seuranta jakaa paketit myös laajoihin luokkiin. `Avviso` on GOFO:n merkitsemä ongelma, jonka Peek näyttää tilana "Needs attention"; yksinään se ei tarkoita, että toimitusyritystä olisi tehty. `Restituito` on lähettäjälle palaava paketti, joka näkyy tilana "Returned to sender".
 

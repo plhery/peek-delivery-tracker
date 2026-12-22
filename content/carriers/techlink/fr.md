@@ -3,7 +3,7 @@ title: Suivi Techlink : numéros ZHPHD…ML, statuts et livraison
 description: Suivre un colis Techlink (智禾) expédié de Chine : format du numéro ZHPHD…ML, sens des scans en anglais et chinois, transporteur final et colis bloqué.
 slug: suivi-techlink
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 Techlink (智禾国际物流, Zhihe International Logistics) est une société de logistique établie à Shenzhen, en Chine continentale, qui achemine les petits colis de vendeurs en ligne vers l'Europe et l'Amérique. Ses numéros de suivi commencent par `ZHPHD` et se terminent par `ML` : saisis le tien sur la page de suivi de Techlink (`www.techlinksz.cn/trajectory`) ou colle-le directement dans le champ ci-dessus. La boutique qui a expédié ta commande fournit ce code dans les détails d'envoi.
@@ -79,7 +79,7 @@ Pour toute question sur ta commande, contacte le vendeur chez qui tu as acheté.
 
 [Peek](/) reconnaît immédiatement un numéro `ZHPHD…ML` comme appartenant à Techlink — aucun autre transporteur de son catalogue n'utilise ce format — et affiche « Transporteur détecté » avec le bouton « Changer ». Il n'existe pas de lien de suivi Techlink à coller, car `www.techlinksz.cn/trajectory` n'inclut pas le numéro dans l'adresse de la page.
 
-Peek interroge directement le suivi de Techlink et affiche le statut, chaque scan avec son pays ainsi que le pays de destination. Les libellés anglais de Techlink apparaissent tels qu'elle les écrit (sur un lien partagé, une livraison finale n'affiche que `Delivered`). Ses propres scans en Chine continentale, l'enregistrement électronique initial et tout scan à l'étranger commençant par un centre entre crochets (`【…】`) sont lus à l'heure de Pékin ; les scans relayés de J&T Express Australia vers l'Australie sont lus à l'heure de Sydney quel que soit l'État australien du dépôt ; les autres gardent l'horloge locale de leur pays, puis Peek convertit chaque heure rattachée à un fuseau dans celui de ton appareil — sur `peektracker.com` et dans les applications iPhone et Android, une ligne sous l'historique précise « Heures dans ton fuseau horaire : … ». Techlink ne communique ni date de livraison prévue, ni poids, ni nom de service.
+Peek interroge directement le suivi de Techlink et affiche le statut, chaque scan avec son pays ainsi que le pays de destination. Les scans de Techlink en Chine continentale, l'enregistrement électronique initial et tout scan à l'étranger commençant par un centre entre crochets (`【…】`) sont lus à l'heure de Pékin ; les scans relayés de J&T Express Australia vers l'Australie sont lus à l'heure de Sydney quel que soit l'État australien du dépôt ; les autres gardent l'horloge locale de leur pays, puis Peek convertit chaque heure rattachée à un fuseau dans celui de ton appareil — sur `peektracker.com` et dans les applications iPhone et Android, une ligne sous l'historique précise « Heures dans ton fuseau horaire : … ». Techlink ne communique ni date de livraison prévue, ni poids, ni nom de service.
 
 Tant que Techlink ne connaît pas encore le numéro, Peek affiche « En attente de Techlink » ; si la réponse indique que la commande n'existe pas encore et qu'aucune source ne la reconnaît deux jours plus tard, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 

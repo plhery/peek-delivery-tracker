@@ -3,7 +3,7 @@ title: GOFO France seguimiento: número GFFR, estados y ayuda
 description: Sigue tu paquete de GOFO en Francia: cómo es un número GFFR o CIFR, qué significan los estados de GOFO en francés y a quién acudir si se retrasa o se pierde.
 slug: gofo-france-seguimiento
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France es la red francesa de GOFO, una empresa de paquetería con redes en varios países, y reparte paquetes dentro de Francia. En la lista de transportistas de Peek también la encuentras como CIRRO Parcel France. Sus números de seguimiento empiezan por `GFFR` o `CIFR`: puedes rastrear el paquete en la página de seguimiento francesa de GOFO, en gofo.com, o pegar el número en la casilla de arriba. ¿Aún no tienes número? Mira [cómo localizar un paquete sin número de seguimiento](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek lee el seguimiento de GOFO en francés, así que los escaneos aparecen en f
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | No se ha entregado: no había nadie en casa. |
 | `Livré` | Entregado. |
 
-Las dos primeras líneas suelen confundir: hasta que aparece `Arrivé au site de prise en charge` o el escaneo del centro de clasificación, GOFO no tiene el paquete, y Peek lo muestra como «Etiqueta creada». La entrega aparece en el historial solo como `Livré`, en cualquier idioma, con el estado «Entregado»: GOFO puede añadir más texto, incluso datos del destinatario, y Peek lo deja fuera.
+Las dos primeras líneas suelen confundir: hasta que aparece `Arrivé au site de prise en charge` o el escaneo del centro de clasificación, GOFO no tiene el paquete, y Peek lo muestra como «Etiqueta creada».
 
 El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `Alerte` (alerta) es un problema que GOFO ha detectado, y Peek lo muestra como «Requiere atención»; por sí sola no significa que haya habido un intento de entrega. `Retourné` (devuelto) es un paquete que vuelve al remitente, y Peek lo muestra como «Devuelto al remitente».
 

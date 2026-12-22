@@ -3,7 +3,7 @@ title: GOFO France 物流查询：GFFR 单号、状态与客服
 description: 查询法国 GOFO France 包裹：GFFR 与 CIFR 单号格式、法语状态说明、三次派送与改地址规则，以及法国客服电话和邮箱。
 slug: gofo-france-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 GOFO France 是跨国快递品牌 GOFO 在法国的派送网络，负责法国境内的包裹派送。Peek 的快递公司列表中也将其称为 CIRRO Parcel France。它的运单号以 `GFFR` 或 `CIFR` 开头：你可以在 gofo.com 的法国查询页面查件，或直接粘贴到上方输入框中。还没找到单号？请参阅[如何查找运单号](guide:find-tracking-number)（英文）。
@@ -39,7 +39,7 @@ Peek 直接读取 GOFO 的法语物流接口，因此无论界面语言是什么
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | 派送未成功：收件人不在家。 |
 | `Livré` | 已签收。 |
 
-前两条状态最容易引起误解：在出现 `Arrivé au site de prise en charge` 或分拣中心扫描之前，GOFO 尚未拿到包裹，Peek 会将其显示为“已生成面单”。签收状态在所有语言下都只显示 `Livré`：GOFO 网站的签收记录有时会包含收件人等更多细节，Peek 会自动省略这些信息。
+前两条状态最容易引起误解：在出现 `Arrivé au site de prise en charge` 或分拣中心扫描之前，GOFO 尚未拿到包裹，Peek 会将其显示为“已生成面单”。
 
 GOFO 查询系统还会给包裹标注大类状态。`Alerte` 表示 GOFO 标记了异常，Peek 显示为“需要留意”，它本身并不一定意味着已尝试过派送。`Retourné` 表示包裹正在退回寄件人，显示为“已退回寄件人”。
 

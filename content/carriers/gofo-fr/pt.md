@@ -3,7 +3,7 @@ title: Rastreio GOFO France: códigos GFFR, estados e apoio
 description: Segue a tua encomenda GOFO em França: formato dos códigos GFFR e CIFR, significado dos estados em francês e a quem recorrer se atrasar ou se perder.
 slug: gofo-france-rastreio
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 A GOFO France é a rede francesa da GOFO, uma transportadora de encomendas com operações em vários países, e faz entregas em território francês. Na lista de transportadoras do Peek também a encontras sob o nome CIRRO Parcel France. Os seus códigos de seguimento começam por `GFFR` ou `CIFR`: podes acompanhar o envio na página francesa de seguimento da GOFO, em gofo.com, ou colar o código na caixa acima. Ainda não tens código? Vê [como localizar uma encomenda sem número de seguimento](guide:find-tracking-number).
@@ -39,7 +39,7 @@ O Peek lê o seguimento da GOFO em francês, pelo que as leituras aparecem no te
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Entrega não conseguida: não estava ninguém em casa. |
 | `Livré` | Entregue. |
 
-As duas primeiras linhas costumam gerar dúvidas: até aparecer `Arrivé au site de prise en charge` ou a leitura do centro de triagem, a GOFO ainda não tem a encomenda consigo e o Peek apresenta «Etiqueta criada». A entrega aparece no histórico apenas como `Livré`, em qualquer idioma, com o estado «Entregue»: mesmo que a GOFO acrescente mais texto, incluindo dados do destinatário, o Peek deixa-os de fora.
+As duas primeiras linhas costumam gerar dúvidas: até aparecer `Arrivé au site de prise en charge` ou a leitura do centro de triagem, a GOFO ainda não tem a encomenda consigo e o Peek apresenta «Etiqueta criada».
 
 O seguimento da GOFO agrupa ainda os envios em categorias gerais. `Alerte` (alerta) assinala um problema detetado pela GOFO e surge no Peek como «Precisa de atenção»; por si só, não quer dizer que tenha havido uma tentativa de entrega. `Retourné` (devolvido) indica uma encomenda a regressar ao remetente e surge no Peek como «Devolvida ao remetente».
 

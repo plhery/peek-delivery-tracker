@@ -3,7 +3,7 @@ title: Tracciamento GOFO France: codici GFFR, stati e assistenza
 description: Segui il tuo pacco GOFO in Francia: formato dei codici GFFR e CIFR, significato degli stati in francese e a chi rivolgerti in caso di ritardo o smarrimento.
 slug: gofo-france-tracciamento
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO France è la rete francese di GOFO, un corriere attivo con reti proprie in diversi Paesi, e consegna pacchi all’interno della Francia. Nell’elenco dei corrieri di Peek la trovi anche come CIRRO Parcel France. I suoi codici di tracciamento iniziano con `GFFR` o `CIFR`: puoi seguire la spedizione sulla pagina francese di GOFO su gofo.com oppure incollare il codice nel riquadro qui sopra. Non hai ancora il codice? Leggi [come trovare un pacco senza numero di tracciamento](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek legge il tracciamento di GOFO in francese, quindi le scansioni compaiono ne
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Consegna non riuscita: non c’era nessuno in casa. |
 | `Livré` | Consegnato. |
 
-Le prime due righe traggono spesso in inganno: finché non compaiono `Arrivé au site de prise en charge` o la scansione del centro di smistamento, GOFO non ha ancora il pacco in mano e Peek mostra «Etichetta creata». La consegna appare nella cronologia semplicemente come `Livré`, in qualsiasi lingua, con lo stato «Consegnato»: eventuali dettagli aggiuntivi inseriti da GOFO, inclusi i dati del destinatario, vengono lasciati fuori da Peek.
+Le prime due righe traggono spesso in inganno: finché non compaiono `Arrivé au site de prise en charge` o la scansione del centro di smistamento, GOFO non ha ancora il pacco in mano e Peek mostra «Etichetta creata».
 
 Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` indica un imprevisto rilevato da GOFO e su Peek appare come «Da controllare»; da sola non significa che ci sia stato un tentativo di consegna. `Retourné` indica un pacco in rientro al mittente, mostrato su Peek come «Restituito al mittente».
 

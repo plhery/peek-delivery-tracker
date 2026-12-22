@@ -3,7 +3,7 @@ title: Suivi GOFO Italy : numéros GFIT, statuts et réclamations
 description: Suivre un colis GOFO en Italie : format des numéros GFIT et CIIT, signification des statuts en italien, recours AGCOM et suivi avec Peek.
 slug: suivi-gofo-italy
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 ---
 
 GOFO Italy est le réseau italien de GOFO, un transporteur de colis présent dans plusieurs pays, qui assure des livraisons en Italie. La liste des transporteurs de Peek le connaît aussi sous le nom de CIRRO Parcel Italy. Ses numéros de suivi commencent par `GFIT` ou `CIIT` : suis ton colis sur la page de suivi italienne de GOFO, sur gofo.com, ou colle le numéro dans le champ ci-dessus. Tu n'as pas encore de numéro ? Consulte [comment trouver ton numéro de suivi](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek lit le suivi italien de GOFO : les scans apparaissent donc dans les mots it
 | `Il pacco è stato restituito al centro di smistamento` | Revenu au centre de tri GOFO après un échec de livraison. |
 | `Consegnato` | Livré. |
 
-Deux lignes prêtent souvent à confusion. Tant qu'aucun scan ne suit la première, GOFO n'a pas encore le colis, et Peek affiche « Étiquette créée ». Quant à `Il pacco è stato restituito al centro di smistamento`, cela ne signifie pas que le colis repart chez le vendeur : il est revenu au centre de tri de GOFO, et Peek l'affiche comme « À vérifier ». Une livraison apparaît sous le seul mot `Consegnato`, dans toutes les langues : la ligne de GOFO peut en dire davantage (notamment sur le destinataire), ce que Peek laisse de côté.
+Deux lignes prêtent souvent à confusion. Tant qu'aucun scan ne suit la première, GOFO n'a pas encore le colis, et Peek affiche « Étiquette créée ». Quant à `Il pacco è stato restituito al centro di smistamento`, cela ne signifie pas que le colis repart chez le vendeur : il est revenu au centre de tri de GOFO, et Peek l'affiche comme « À vérifier ».
 
 Le suivi de GOFO regroupe aussi les colis en grandes catégories. `Avviso` signale un problème relevé par GOFO, affiché par Peek comme « À vérifier » ; à lui seul, il n'implique pas qu'une tentative de livraison ait eu lieu. `Restituito` désigne un colis retourné à l'expéditeur, affiché comme « Retourné à l’expéditeur ».
 

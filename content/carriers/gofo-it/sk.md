@@ -3,7 +3,7 @@ title: Sledovanie GOFO Italy: čísla GFIT, stavy a sťažnosti
 description: Sledujte balík GOFO Italy (CIRRO Parcel Italy): čísla GFIT a CIIT, preklady talianskych stavov, zmeškané doručenia, 30-dňové pravidlo EÚ a sťažnosti AGCOM.
 slug: gofo-italy-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (uvádzané aj ako CIRRO Parcel Italy, prevádzkované spoločnosťou GOFO Italia s.r.l.) je vnútroštátna doručovacia sieť GOFO po celom Taliansku. Sledujte balík `GFIT` alebo `CIIT` v talianskom sledovaní GOFO Express na gofo.com, alebo vložte sledovacie číslo do poľa vyššie. Ak číslo ešte nemáte, pozrite si, [ako nájsť sledovacie číslo](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek číta talianske sledovanie GOFO, takže skeny sa zobrazujú v talianskych 
 | `Il pacco è stato restituito al centro di smistamento` | Späť v triediacom centre GOFO po doručení, ktoré nevyšlo. |
 | `Consegnato` | Doručené. |
 
-Dva riadky ľudí často mätú. Kým po prvom riadku nenasleduje ďalší sken, GOFO balík nemá a Peek ho zobrazuje ako „Label created“. A `Il pacco è stato restituito al centro di smistamento` neznamená, že sa balík vracia do obchodu: je späť v triediacom centre GOFO a Peek ho zobrazuje ako „Needs attention“. Doručenie sa v každom jazyku zobrazuje samotné ako `Consegnato`: vlastný doručovací riadok GOFO môže obsahovať viac informácií vrátane údajov o príjemcovi, ktoré Peek vynecháva.
+Dva riadky ľudí často mätú. Kým po prvom riadku nenasleduje ďalší sken, GOFO balík nemá a Peek ho zobrazuje ako „Label created“. A `Il pacco è stato restituito al centro di smistamento` neznamená, že sa balík vracia do obchodu: je späť v triediacom centre GOFO a Peek ho zobrazuje ako „Needs attention“.
 
 Sledovanie GOFO tiež radí balíky do širších kategórií. `Avviso` je problém označený GOFO, ktorý Peek zobrazuje ako „Needs attention“; samo o sebe to neznamená, že prebehol pokus o doručenie. `Restituito` označuje balík vracajúci sa odosielateľovi, zobrazený ako „Returned to sender“.
 

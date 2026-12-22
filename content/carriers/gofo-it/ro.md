@@ -3,7 +3,7 @@ title: Urmărire GOFO Italy: numere GFIT, statusuri și reclamații
 description: Urmărește un colet GOFO Italy (CIRRO Parcel Italy): numere GFIT și CIIT, traduceri statusuri italiene, livrări ratate, regula UE de 30 de zile și AGCOM.
 slug: gofo-italy-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (listat și ca CIRRO Parcel Italy, operat de GOFO Italia s.r.l.) este rețeaua internă de livrare GOFO din toată Italia. Urmărește un colet `GFIT` sau `CIIT` pe pagina italiană de urmărire GOFO Express de pe gofo.com sau lipește numărul de urmărire în caseta de mai sus. Dacă nu ai încă un număr, vezi [cum să găsești un număr de urmărire](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek citește urmărirea italiană a GOFO, astfel că scanările apar în cuvint
 | `Il pacco è stato restituito al centro di smistamento` | Întors la centrul de sortare GOFO după o livrare care nu a reușit. |
 | `Consegnato` | Livrat. |
 
-Două rânduri induc adesea în eroare. Până când după primul rând nu apare o scanare, GOFO nu are coletul, iar Peek îl arată ca „Label created”. Iar `Il pacco è stato restituito al centro di smistamento` nu înseamnă că coletul se întoarce la magazin: este înapoi la centrul de sortare GOFO, iar Peek îl arată ca „Needs attention”. O livrare apare în orice limbă simplu ca `Consegnato`: propria linie de livrare a GOFO poate spune mai mult, inclusiv detalii despre destinatar, pe care Peek le omite.
+Două rânduri induc adesea în eroare. Până când după primul rând nu apare o scanare, GOFO nu are coletul, iar Peek îl arată ca „Label created”. Iar `Il pacco è stato restituito al centro di smistamento` nu înseamnă că coletul se întoarce la magazin: este înapoi la centrul de sortare GOFO, iar Peek îl arată ca „Needs attention”.
 
 Urmărirea GOFO grupează coletele și în categorii largi. `Avviso` este o problemă semnalată de GOFO, pe care Peek o arată ca „Needs attention”; de una singură nu înseamnă că s-a încercat o livrare. `Restituito` este un colet care se întoarce la expeditor, afișat ca „Returned to sender”.
 

@@ -3,7 +3,7 @@ title: Sledenje GOFO Italy: številke GFIT, statusi in pritožbe
 description: Sledite paketu GOFO Italy (CIRRO Parcel Italy): številke GFIT in CIIT, prevodi italijanskih statusov, zgrešene dostave, 30-dnevno pravilo EU in AGCOM.
 slug: gofo-italy-sledenje-posiljki
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (naveden tudi kot CIRRO Parcel Italy, ki ga upravlja GOFO Italia s.r.l.) je domača dostavna mreža GOFO po vsej Italiji. Paketu `GFIT` ali `CIIT` sledite na italijanskem sledenju GOFO Express na gofo.com ali prilepite številko za sledenje v zgornje polje. Če številke še nimate, si oglejte, [kako najti številko za sledenje](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek bere italijansko sledenje GOFO, zato se skeniranja prikažejo v italijanski
 | `Il pacco è stato restituito al centro di smistamento` | Nazaj v sortirnem centru GOFO po dostavi, ki ni uspela. |
 | `Consegnato` | Dostavljeno. |
 
-Dve vrstici pogosto zavedeta. Dokler prvi vrstici ne sledi novo skeniranje, GOFO paketa nima in ga Peek prikaže kot »Label created«. In `Il pacco è stato restituito al centro di smistamento` ne pomeni, da se paket vrača v trgovino: vrnil se je v sortirni center GOFO in Peek ga prikaže kot »Needs attention«. Dostava je v vsakem jeziku prikazana sama kot `Consegnato`: lastna vrstica dostave GOFO lahko vsebuje več, vključno s podatki o prejemniku, ki jih Peek izpusti.
+Dve vrstici pogosto zavedeta. Dokler prvi vrstici ne sledi novo skeniranje, GOFO paketa nima in ga Peek prikaže kot »Label created«. In `Il pacco è stato restituito al centro di smistamento` ne pomeni, da se paket vrača v trgovino: vrnil se je v sortirni center GOFO in Peek ga prikaže kot »Needs attention«.
 
 Sledenje GOFO razvršča pakete tudi v širše kategorije. `Avviso` je težava, ki jo je označil GOFO, in jo Peek prikaže kot »Needs attention«; sama po sebi ne pomeni, da je bil opravljen poskus dostave. `Restituito` pomeni paket, ki se vrača pošiljatelju, prikazan kot »Returned to sender«.
 

@@ -3,7 +3,7 @@ title: Praćenje GOFO France: brojevi GFFR, statusi i pomoć
 description: Pratite GOFO pošiljku u Francuskoj: kako izgledaju brojevi GFFR i CIFR, što znače francuski statusi GOFO-a i kome se javiti kod kašnjenja ili gubitka.
 slug: gofo-france-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France je francuska mreža GOFO-a, paketnog dostavljača s mrežama u više zemalja, i dostavlja pošiljke unutar Francuske. Popis dostavljača u Peeku poznaje ga i kao CIRRO Parcel France. Njegovi brojevi za praćenje počinju s `GFFR` ili `CIFR`: pratite broj na francuskoj stranici za praćenje GOFO-a, na gofo.com ili ga zalijepite u polje iznad. Još nemate broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek čita francusko praćenje GOFO-a, pa se skeniranja prikazuju francuskim rij
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Nije dostavljeno: nikoga nije bilo kod kuće. |
 | `Livré` | Dostavljeno. |
 
-Prva dva retka često zbunjuju ljude: dok se ne pojavi `Arrivé au site de prise en charge` ili skeniranje sortirnog centra, GOFO nema pošiljku i Peek ju prikazuje kao „Label created“. Dostava se na svakom jeziku prikazuje samo kao `Livré`: vlastiti redak dostave GOFO-a može sadržavati više, uključujući podatke o primatelju koje Peek izostavlja.
+Prva dva retka često zbunjuju ljude: dok se ne pojavi `Arrivé au site de prise en charge` ili skeniranje sortirnog centra, GOFO nema pošiljku i Peek ju prikazuje kao „Label created“.
 
 Praćenje GOFO-a razvrstava pošiljke i u široke kategorije. `Alerte` je problem koji je GOFO označio, a Peek ga prikazuje kao „Needs attention“; samo po sebi to ne znači da je pokušana dostava. `Retourné` je pošiljka koja se vraća pošiljatelju, prikazana kao „Returned to sender“.
 

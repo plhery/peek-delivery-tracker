@@ -3,7 +3,7 @@ title: GOFO Italy-sporing: GFIT-numre, statusser og klager
 description: Spor en GOFO Italy-pakke (CIRRO Parcel Italy): GFIT- og CIIT-numre, italienske statusoversættelser, mislykkede leveringer, EU's 30-dagesregel og AGCOM-klager.
 slug: gofo-italy-sporing
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (også opført som CIRRO Parcel Italy, drevet af GOFO Italia s.r.l.) er GOFO's indenrigs leveringsnetværk i hele Italien. Spor en `GFIT`- eller `CIIT`-pakke på GOFO Express' italienske sporing på gofo.com, eller indsæt sporingsnummeret i feltet ovenfor. Hvis du ikke har et nummer endnu, se [hvordan du finder et sporingsnummer](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek læser GOFO's italienske sporing, så scanningerne vises med GOFO's italien
 | `Il pacco è stato restituito al centro di smistamento` | Tilbage på GOFO's sorteringscenter efter en levering, der mislykkedes. |
 | `Consegnato` | Leveret. |
 
-To linjer snyder ofte folk. Indtil en scanning følger efter den første, har GOFO ikke pakken, og Peek viser den som "Label created". Og `Il pacco è stato restituito al centro di smistamento` betyder ikke, at pakken er på vej tilbage til butikken: den er tilbage på GOFO's sorteringscenter, og Peek viser den som "Needs attention". En levering vises på alle sprog som `Consegnato` alene: GOFO's egen leveringslinje kan sige mere, herunder oplysninger om modtageren, som Peek udelader.
+To linjer snyder ofte folk. Indtil en scanning følger efter den første, har GOFO ikke pakken, og Peek viser den som "Label created". Og `Il pacco è stato restituito al centro di smistamento` betyder ikke, at pakken er på vej tilbage til butikken: den er tilbage på GOFO's sorteringscenter, og Peek viser den som "Needs attention".
 
 GOFO's sporing inddeler også pakker i brede kategorier. `Avviso` er et problem, GOFO har markeret, som Peek viser som "Needs attention"; i sig selv betyder det ikke, at levering blev forsøgt. `Restituito` er en pakke på vej tilbage til afsenderen, vist som "Returned to sender".
 

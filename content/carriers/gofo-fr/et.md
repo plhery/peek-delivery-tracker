@@ -3,7 +3,7 @@ title: GOFO France jälgimine: GFFR-numbrid, staatused, abi
 description: Jälgi GOFO pakki Prantsusmaal: kuidas näevad välja GFFR- ja CIFR-numbrid, mida tähendavad prantsuskeelsed staatused ning kelle poole mure korral pöörduda.
 slug: gofo-france-paki-jalgimine
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France on mitmes riigis tegutseva pakivedaja GOFO Prantsusmaa võrgustik, mis tarnib pakke Prantsusmaa piires. Peeki vedajate nimekiri tunneb seda ka nimega CIRRO Parcel France. Selle jälgimisnumbrid algavad tähtedega `GFFR` või `CIFR`: jälgi numbrit GOFO Prantsuse jälgimislehel, aadressil gofo.com või kleebi see ülalolevasse kasti. Pole veel numbrit? Vaata [kuidas leida jälgimisnumber](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek loeb GOFO Prantsusmaa jälgimist, nii et skaneeringud ilmuvad GOFO prantsus
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Ei toimetatud kohale: kedagi polnud kodus. |
 | `Livré` | Kohale toimetatud. |
 
-Kaks esimest rida ajavad sageli segadusse: kuni ei ilmu `Arrivé au site de prise en charge` või sorteerimiskeskuse skaneering, ei ole pakki GOFO käes ja Peek näitab seda olekus „Label created“. Kohaletoimetamine kuvatakse igas keeles üksnes kujul `Livré`: GOFO enda tarnerida võib sisaldada enamat, sealhulgas saaja andmeid, mille Peek jätab välja.
+Kaks esimest rida ajavad sageli segadusse: kuni ei ilmu `Arrivé au site de prise en charge` või sorteerimiskeskuse skaneering, ei ole pakki GOFO käes ja Peek näitab seda olekus „Label created“.
 
 GOFO jälgimine jaotab pakid ka laiematesse kategooriatesse. `Alerte` on GOFO märgitud probleem, mida Peek näitab olekuna „Needs attention“; iseenesest ei tähenda see, et tarnekatse oleks tehtud. `Retourné` on saatjale tagasi minev pakk, mida kuvatakse olekuna „Returned to sender“.
 

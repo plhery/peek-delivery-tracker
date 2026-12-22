@@ -3,7 +3,7 @@ title: GOFO Italy izsekošana: GFIT numuri, statusi un sūdzības
 description: Izsekojiet GOFO Italy (CIRRO Parcel Italy) sūtījumu: GFIT un CIIT numuri, itāļu statusu tulkojumi, neizdevušās piegādes, ES 30 dienu noteikums un AGCOM.
 slug: gofo-italy-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (norādīts arī kā CIRRO Parcel Italy, ko pārvalda GOFO Italia s.r.l.) ir GOFO iekšzemes piegādes tīkls visā Itālijā. Izsekojiet `GFIT` vai `CIIT` paku GOFO Express itāļu izsekošanā vietnē gofo.com vai ielīmējiet izsekošanas numuru augstāk esošajā laukā. Ja Jums vēl nav numura, skatiet, [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek lasa GOFO itāļu izsekošanu, tāpēc skenēšanas parādās GOFO itāļu 
 | `Il pacco è stato restituito al centro di smistamento` | Atgriezta GOFO šķirošanas centrā pēc neveiksmīgas piegādes. |
 | `Consegnato` | Piegādāta. |
 
-Divas rindas bieži mulsina. Kamēr pēc pirmās rindas neseko jauna skenēšana, GOFO pakas vēl nav, un Peek to rāda kā „Label created“. Un `Il pacco è stato restituito al centro di smistamento` nenozīmē, ka paka dodas atpakaļ uz veikalu: tā ir atpakaļ GOFO šķirošanas centrā, un Peek to rāda kā „Needs attention“. Piegāde katrā valodā parādās tikai kā `Consegnato`: paša GOFO piegādes rindā var būt vairāk informācijas, tostarp ziņas par saņēmēju, kuras Peek izlaiž.
+Divas rindas bieži mulsina. Kamēr pēc pirmās rindas neseko jauna skenēšana, GOFO pakas vēl nav, un Peek to rāda kā „Label created“. Un `Il pacco è stato restituito al centro di smistamento` nenozīmē, ka paka dodas atpakaļ uz veikalu: tā ir atpakaļ GOFO šķirošanas centrā, un Peek to rāda kā „Needs attention“.
 
 GOFO izsekošana arī sadala pakas plašās kategorijās. `Avviso` ir GOFO atzīmēta problēma, ko Peek rāda kā „Needs attention“; pati par sevi tā nenozīmē, ka piegāde tikusi mēģināta. `Restituito` ir paka, kas atgriežas pie sūtītāja, parādīta kā „Returned to sender“.
 

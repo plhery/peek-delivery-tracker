@@ -3,7 +3,7 @@ title: GOFO Italy 意大利快递查询：GFIT 单号、状态与投诉指南
 description: 查询意大利 GOFO Italy（CIRRO Parcel）包裹：GFIT 与 CIIT 单号格式、意语物流状态含义、延误或丢失时如何投诉。
 slug: gofo-it-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-22
 ---
 
 GOFO Italy 是多国快递网络 GOFO 在意大利的分支，负责意大利境内派送。在 Peek 的快递目录中，它也称为 CIRRO Parcel Italy。其单号以 `GFIT` 或 `CIIT` 开头：可在 gofo.com 的意大利查询页查询，或直接把单号粘贴到上方查询框。还没有单号？请看[如何查找运单号](guide:find-tracking-number)（英文）。
@@ -38,7 +38,7 @@ Peek 读取的是 GOFO 意大利语查询数据，因此不论你使用何种界
 | `Il pacco è stato restituito al centro di smistamento` | 派送未果后退回 GOFO 分拨中心。 |
 | `Consegnato` | 已签收。 |
 
-有两条状态容易产生误解。在第一条状态之后出现新扫描前，GOFO 尚未拿到实物包裹，Peek 会显示为“已生成面单”。另外，`Il pacco è stato restituito al centro di smistamento` 并不代表包裹退回商家，而是退回了 GOFO 分拨中心，Peek 会将其显示为“需要留意”。所有语言界面中，签收均只显示简洁的 `Consegnato`：GOFO 原文的签收行可能带有收件人相关信息，Peek 会将其隐去。
+有两条状态容易产生误解。在第一条状态之后出现新扫描前，GOFO 尚未拿到实物包裹，Peek 会显示为“已生成面单”。另外，`Il pacco è stato restituito al centro di smistamento` 并不代表包裹退回商家，而是退回了 GOFO 分拨中心，Peek 会将其显示为“需要留意”。
 
 GOFO 查询系统还会把包裹归入大类状态：`Avviso` 表示 GOFO 标记了异常，Peek 显示为“需要留意”，单独出现并不代表已尝试派送；`Restituito` 表示正在退回寄件人，显示为“已退回寄件人”。
 

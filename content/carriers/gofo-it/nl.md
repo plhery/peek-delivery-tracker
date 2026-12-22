@@ -3,7 +3,7 @@ title: GOFO Italy volgen: GFIT-nummers, statussen en klachten
 description: Volg een GOFO Italy-pakket (CIRRO Parcel Italy): GFIT- en CIIT-nummers, Italiaanse statusvertalingen, gemiste bezorgingen, EU 30-dagenregel en AGCOM-klachten.
 slug: gofo-italy-pakket-volgen
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-22
 ---
 
 GOFO Italy (ook vermeld als CIRRO Parcel Italy, geëxploiteerd door GOFO Italia s.r.l.) is het binnenlandse bezorgnetwerk van GOFO in heel Italië. Volg een `GFIT`- of `CIIT`-pakket op de Italiaanse tracker van GOFO Express op gofo.com, of plak het trackingnummer in het vak hierboven. Heb je nog geen nummer, zie dan [hoe je een trackingnummer vindt](guide:find-tracking-number).
@@ -38,7 +38,7 @@ Peek leest de Italiaanse tracking van GOFO, dus de scans verschijnen in de Itali
 | `Il pacco è stato restituito al centro di smistamento` | Terug bij het sorteercentrum van GOFO na een mislukte bezorging. |
 | `Consegnato` | Bezorgd. |
 
-Twee regels zorgen vaak voor verwarring. Totdat er een scan volgt na de eerste regel, heeft GOFO het pakket niet en toont Peek het als "Label created". En `Il pacco è stato restituito al centro di smistamento` betekent niet dat het pakket teruggaat naar de winkel: het is terug bij het sorteercentrum van GOFO, en Peek toont het als "Needs attention". Een bezorging verschijnt in elke taal enkel als `Consegnato`: de eigen bezorgregel van GOFO kan meer zeggen, waaronder gegevens over de ontvanger, die Peek weglaat.
+Twee regels zorgen vaak voor verwarring. Totdat er een scan volgt na de eerste regel, heeft GOFO het pakket niet en toont Peek het als "Label created". En `Il pacco è stato restituito al centro di smistamento` betekent niet dat het pakket teruggaat naar de winkel: het is terug bij het sorteercentrum van GOFO, en Peek toont het als "Needs attention".
 
 De tracking van GOFO sorteert pakketten ook in brede categorieën. `Avviso` is een probleem dat GOFO heeft gemarkeerd, wat Peek toont als "Needs attention"; op zichzelf betekent het niet dat er een bezorgpoging is gedaan. `Restituito` is een pakket dat teruggaat naar de afzender, getoond als "Returned to sender".
 

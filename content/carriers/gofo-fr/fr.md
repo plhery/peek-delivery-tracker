@@ -3,7 +3,7 @@ title: GOFO France suivi colis : numéros GFFR, statuts et aide
 description: Suivi colis GOFO France (CIRRO Parcel France) : numéros GFFR et CIFR, statuts, délais (3 à 5 jours ouvrables), 3 tentatives et service client +33 9 70 70 90 65.
 slug: gofo-france-suivi
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Pour le suivi d'un colis GOFO France (aussi appelé CIRRO Parcel France), colle ton numéro commençant par `GFFR` ou `CIFR` (13 ou 14 chiffres) — ou une référence `PK` à 20 chiffres — sur gofo.com ou dans le champ ci-dessus. GOFO annonce en général une livraison sous 3 à 5 jours ouvrables après l'arrivée en France, fait jusqu'à 3 tentatives puis conserve le colis 14 jours à l'entrepôt ; pour joindre le service client GOFO France, appelle le +33 9 70 70 90 65 ou écris à cs@fr.gofo.com.
@@ -39,7 +39,7 @@ Peek lit le suivi de GOFO en français et garde ses mots tels quels. Les étapes
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Pas livré : personne n'était là. |
 | `Livré` | Ton colis est livré. |
 
-Les deux premières lignes trompent souvent : tant que ni `Arrivé au site de prise en charge` ni le scan du centre de tri n'apparaissent, GOFO n'a pas le colis, et Peek l'affiche comme « Étiquette créée ». Une livraison s'affiche `Livré` tout court : la ligne de livraison de GOFO peut en dire plus, y compris des détails sur le destinataire, que Peek laisse de côté.
+Les deux premières lignes trompent souvent : tant que ni `Arrivé au site de prise en charge` ni le scan du centre de tri n'apparaissent, GOFO n'a pas le colis, et Peek l'affiche comme « Étiquette créée ».
 
 Le suivi de GOFO range aussi les colis dans de grandes catégories. `Alerte` signale un souci repéré par GOFO, que Peek affiche comme « À vérifier » ; à elle seule, elle ne veut pas dire qu'une livraison a été tentée. `Retourné` désigne un colis qui repart chez l'expéditeur, affiché « Retourné à l’expéditeur ».
 

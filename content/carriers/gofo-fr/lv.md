@@ -3,7 +3,7 @@ title: GOFO France izsekošana: GFFR numuri, statusi, palīdzība
 description: Izsekojiet GOFO sūtījumu Francijā: kā izskatās GFFR un CIFR numuri, ko nozīmē GOFO franču statusi un kur vērsties kavējuma vai pazušanas gadījumā.
 slug: gofo-france-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 GOFO France ir Francijas tīkls, kas pieder GOFO, paku pārvadātājam ar tīkliem vairākās valstīs, un tas piegādā sūtījumus Francijā. Peek pārvadātāju sarakstā tas pazīstams arī kā CIRRO Parcel France. Tā izsekošanas numuri sākas ar `GFFR` vai `CIFR`: izsekojiet numuru GOFO Francijas izsekošanas lapā, vietnē gofo.com vai ielīmējiet to augšējā lodziņā. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -39,7 +39,7 @@ Peek lasa GOFO Francijas izsekošanu, tāpēc skenējumi parādās GOFO franču 
 | `Échec de la livraison, motif : Le destinataire n'est pas chez lui` | Nav piegādāts: neviena nebija mājās. |
 | `Livré` | Piegādāts. |
 
-Pirmās divas rindas bieži mulsina: kamēr neparādās `Arrivé au site de prise en charge` vai šķirošanas centra skenējums, GOFO sūtījuma nav un Peek to rāda kā „Label created“. Piegāde katrā valodā rādās tikai kā `Livré`: paša GOFO piegādes rindā var būt vairāk informācijas, tostarp ziņas par saņēmēju, ko Peek izlaiž.
+Pirmās divas rindas bieži mulsina: kamēr neparādās `Arrivé au site de prise en charge` vai šķirošanas centra skenējums, GOFO sūtījuma nav un Peek to rāda kā „Label created“.
 
 GOFO izsekošana sūtījumus iedala arī plašās kategorijās. `Alerte` ir GOFO atzīmēta problēma, kuru Peek rāda kā „Needs attention“; pati par sevi tā nenozīmē, ka veikts piegādes mēģinājums. `Retourné` ir sūtījums ceļā atpakaļ pie sūtītāja, parādīts kā „Returned to sender“.
 

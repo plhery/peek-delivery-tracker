@@ -3,7 +3,7 @@ title: GOFO France -seuranta: GFFR-numerot, tilat ja apu
 description: Seuraa GOFO-pakettia Ranskassa: miltä GFFR- ja CIFR-numerot näyttävät, mitä GOFO:n ranskankieliset tilat tarkoittavat ja keneen ottaa yhteyttä ongelmissa.
 slug: gofo-france-paketin-seuranta
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France on useissa maissa toimivan pakettikuljetusyhtiö GOFO:n ranskalainen verkosto, ja se toimittaa paketteja Ranskan sisällä. Peekin kuljetusyhtiöluettelo tuntee sen myös nimellä CIRRO Parcel France. Sen seurantanumerot alkavat merkeillä `GFFR` tai `CIFR`: seuraa numeroa GOFO:n ranskalaisella seurantasivulla, osoitteessa gofo.com tai liitä se yllä olevaan kenttään. Eikö numeroa vielä ole? Katso [mistä löydät seurantanumeron](guide:find-tracking-number).
@@ -25,7 +25,7 @@ GOFO:n muut verkostot noudattavat samaa kaavaa omalla maakoodillaan `GF`- tai `C
 
 ## GOFO-seurantatilat: mitä ranskankieliset tekstit tarkoittavat
 
-Peek lukee GOFO:n ranskankielistä seurantaa, joten skannaukset näkyvät GOFO:n ranskankielisinä teksteinä kielestäsi riippumatta. Yleisimmät tilat siinä järjestyksessä kuin paketti kohtaa ne:
+Peek lukee GOFO:n ranskankielistä seurantaa. Yleisimmät tilat siinä järjestyksessä kuin paketti kohtaa ne:
 
 | GOFO näyttää | Mitä se tarkoittaa sinulle |
 | --- | --- |

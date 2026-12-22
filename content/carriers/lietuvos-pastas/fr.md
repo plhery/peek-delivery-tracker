@@ -3,7 +3,7 @@ title: Suivi colis Lietuvos paštas : poste lituanienne, LP EXPRESS
 description: Suivre un colis Lietuvos paštas, la poste lituanienne (LP EXPRESS) : le numéro, ce que veut dire chaque statut, les consignes, la douane et qui contacter.
 slug: lietuvos-pastas-suivi
 published: 2026-11-02
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Lietuvos paštas est la poste nationale de Lituanie, et LP EXPRESS sa marque pour les consignes, les coursiers et l'envoi en libre-service. Pour suivre un colis, saisis son numéro sur [lpexpress.lt/track](https://lpexpress.lt/track) (en anglais) ou colle-le dans le champ ci-dessus. Il figure dans le SMS ou l'e-mail de Lietuvos paštas, ou sur le reçu remis à l'expéditeur.
@@ -93,7 +93,7 @@ La marque de Lietuvos paštas pour ses consignes, coursiers et envois en libre-s
 
 ### Le suivi Lietuvos paštas existe-t-il en français ?
 
-Non : lpexpress.lt/track est en anglais, lituanien, letton ou estonien, post.lt en lituanien. Dans Peek, les statuts sont en français et les lignes d'étape en anglais.
+Non : lpexpress.lt/track est en anglais, lituanien, letton ou estonien, post.lt en lituanien. Dans Peek, les statuts sont en français.
 
 ### Combien de temps met un colis LP EXPRESS ?
 

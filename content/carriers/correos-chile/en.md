@@ -83,7 +83,7 @@ When you have the parcel open in Peek, or on its delivery day with notifications
 
 ### How do I track a Correos de Chile parcel in English?
 
-Paste the number into Peek above. The lines stay in Spanish, but Peek files every scan it knows under English stages and the table above explains each wording.
+Paste the number into Peek above. Peek files every scan it knows under English stages and the table above explains each wording.
 
 ### What does "ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS" mean on Correos de Chile?
 

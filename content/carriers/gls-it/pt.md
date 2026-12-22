@@ -3,7 +3,7 @@ title: Seguimento GLS Italy: números, estados e entregas
 description: Segue uma encomenda da GLS em Itália: número de envio, estados em inglês da GLS Italy, entregas falhadas, GLS Points, giacenza e contactos.
 slug: seguimento-gls-italy
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 A GLS Italy é o ramo italiano do grupo GLS, uma rede de depósitos locais (cada um chamado *Sede*) geridos em regime de franchising sob a GLS Italy S.p.A. Segue uma encomenda na [página Track & Trace da GLS](https://gls-group.com/IT/en/online-services/track-trace/), na app gratuita GLS ou colando o número na caixa acima. O número é enviado pelo remetente — geralmente a loja — quando a encomenda parte.
@@ -81,7 +81,7 @@ Canais da GLS Italy:
 
 O [Peek](/) pergunta à GLS Italy tanto pelos números nacionais de duas letras e nove dígitos como pelo formato de uma letra, um dígito e nove dígitos, mostrando «GLS Italy tem esta encomenda.» quando a GLS a conhece. Para um número nacional com menos de nove dígitos, escolhe GLS Italy com «Alterar»; o Peek não segue o ID Collo, por isso usa o número de envio. Uma ligação de gls-group.com ou gls-group.eu com /IT/ no caminho também funciona; ligações de gls-italy.com não. Para números internacionais de 11 dígitos o Peek consulta a GLS França, Alemanha e Suíça, nunca a GLS Italy; se a GLS Germany a conhecer, o Peek pede o código postal de entrega.
 
-As horas dos registos da GLS Italy não têm fuso horário: o Peek lê-as na hora italiana e mostra o histórico da GLS Italy. Quando o último registo tem data sem hora, o Peek obtém as horas junto de serviços de seguimento universais que conheçam a encomenda. As linhas do histórico mantêm o texto inglês da GLS; o estado da encomenda aparece na tua língua, por exemplo «Entregue». Mostra-se também o peso.
+As horas dos registos da GLS Italy não têm fuso horário: o Peek lê-as na hora italiana e mostra o histórico da GLS Italy. Quando o último registo tem data sem hora, o Peek obtém as horas junto de serviços de seguimento universais que conheçam a encomenda. Mostra-se também o peso.
 
 O único dia previsto mostrado é o da nova entrega que marcas após uma tentativa falhada: a GLS escreve-o como `Consegna prenotata il` e a data, em italiano mesmo entre estados em inglês. Não mostra ponto de levantamento nem remetente e descarta o teu nome; a tua cidade, que a GLS dá com a morada de entrega, marca o fim do percurso no teu próprio mapa, e as ligações partilhadas nunca a mostram. Não acompanha envios reencaminhados ou devolvidos sob novo número, e envios antigos surgem como não encontrados.
 

@@ -3,7 +3,7 @@ title: Praćenje GOFO Italy: GFIT brojevi, statusi i pritužbe
 description: Pratite GOFO Italy (CIRRO Parcel Italy) paket: GFIT i CIIT brojevi, prevodi italijanskih statusa, propuštene dostave, EU pravilo od 30 dana i AGCOM.
 slug: gofo-italy-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (naveden i kao CIRRO Parcel Italy, kojim upravlja GOFO Italia s.r.l.) domaća je dostavna mreža GOFO-a širom Italije. Pratite paket `GFIT` ili `CIIT` na italijanskom praćenju GOFO Expressa na gofo.com ili nalepite broj za praćenje u polje iznad. Ako još nemate broj, pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
@@ -23,7 +23,7 @@ Ostale mreže GOFO-a prate isti obrazac sa svojim kodom zemlje posle `GF` ili `C
 
 ## GOFO statusi praćenja: šta znače italijanske reči
 
-Peek čita italijansko praćenje GOFO-a, pa se skeniranja prikazuju na italijanskom jeziku GOFO-a bez obzira na vaš jezik. Uobičajeni statusi redosledom kojim ih paket prolazi:
+Peek čita italijansko praćenje GOFO-a. Uobičajeni statusi redosledom kojim ih paket prolazi:
 
 | Reči GOFO-a | Šta to znači za vas |
 | --- | --- |

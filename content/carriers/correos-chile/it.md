@@ -83,7 +83,7 @@ Finché tieni aperto il pacco in Peek, o nel giorno di consegna con le notifiche
 
 ### Come traccio un pacco Correos de Chile in italiano?
 
-Incolla il codice su Peek. Le righe originali restano in spagnolo, ma Peek classifica i passaggi noti sotto fasi in italiano, spiegate nella tabella sopra.
+Incolla il codice su Peek. Peek classifica i passaggi noti sotto fasi in italiano, spiegate nella tabella sopra.
 
 ### Cosa significa «ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS»?
 

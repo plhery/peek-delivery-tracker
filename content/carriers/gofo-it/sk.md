@@ -3,7 +3,7 @@ title: Sledovanie GOFO Italy: čísla GFIT, stavy a sťažnosti
 description: Sledujte balík GOFO Italy (CIRRO Parcel Italy): čísla GFIT a CIIT, preklady talianskych stavov, zmeškané doručenia, 30-dňové pravidlo EÚ a sťažnosti AGCOM.
 slug: gofo-italy-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (uvádzané aj ako CIRRO Parcel Italy, prevádzkované spoločnosťou GOFO Italia s.r.l.) je vnútroštátna doručovacia sieť GOFO po celom Taliansku. Sledujte balík `GFIT` alebo `CIIT` v talianskom sledovaní GOFO Express na gofo.com, alebo vložte sledovacie číslo do poľa vyššie. Ak číslo ešte nemáte, pozrite si, [ako nájsť sledovacie číslo](guide:find-tracking-number).
@@ -23,7 +23,7 @@ Toto sú tvary, ktoré Peek zaraďuje pod GOFO Italy, veľkými aj malými písm
 
 ## Stavy sledovania GOFO: čo znamenajú talianske výrazy
 
-Peek číta talianske sledovanie GOFO, takže skeny sa zobrazujú v talianskych slovách GOFO bez ohľadu na váš jazyk. Obvyklé stavy v poradí, v akom sa pri balíku objavujú:
+Peek číta talianske sledovanie GOFO. Obvyklé stavy v poradí, v akom sa pri balíku objavujú:
 
 | Slová GOFO | Čo to znamená pre vás |
 | --- | --- |

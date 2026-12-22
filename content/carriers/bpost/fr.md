@@ -49,7 +49,7 @@ Le Track & Trace de bpost existe en français, en néerlandais, en anglais et en
 
 Après `Votre envoi est arrivé chez l'opérateur postal du pays de destination et sera livré dans les prochains jours`, bpost dépend des informations de la poste étrangère. bpost conseille alors d'essayer aussi l'outil de suivi de cette poste.
 
-Dans Peek, qui affiche les libellés anglais de bpost, une tournée interrompue tient en deux lignes : `Delivery interrupted due to unforeseen circumstances`, la tournée du facteur s'est arrêtée avant d'arriver à ton colis, pour une raison du côté de bpost, et un nouveau jour de livraison suit ; puis `New delivery scheduled`, ce nouveau jour est fixé et ton colis l'attend.
+Dans Peek, une tournée interrompue tient en deux lignes : `Delivery interrupted due to unforeseen circumstances`, la tournée du facteur s'est arrêtée avant d'arriver à ton colis, pour une raison du côté de bpost, et un nouveau jour de livraison suit ; puis `New delivery scheduled`, ce nouveau jour est fixé et ton colis l'attend.
 
 ## Livraison bpost, point relais et absence
 

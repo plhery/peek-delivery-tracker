@@ -3,7 +3,7 @@ title: Parcelforce Worldwide tracking: statuses and customs
 description: Track a Parcelforce Worldwide parcel via Royal Mail: …GB and PB numbers, status meanings, 3-week customs hold and 03457 740 740.
 slug: parcelforce-worldwide-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Parcelforce Worldwide is part of [Royal Mail](carrier:royal-mail) Group, so track your parcel number (13 characters ending `GB`, such as `EA482917367GB`, or 14 starting `PB`) on Royal Mail's Track your item page, or paste it in the box above. Below are status meanings, delivery options in the Royal Mail app, UK customs bills (held for about 3 weeks) and Royal Mail Customer Services (03457 740 740).
@@ -72,7 +72,7 @@ For a claim or a complaint, go through Parcelforce's own website.
 
 Peek reads Parcelforce on Royal Mail's tracking site by opening it in a real browser on its server, so a check takes longer and can fail when the site blocks automated visits. Peek then tries universal tracking services, which hold little for Parcelforce.
 
-Peek shows the status, each scan with its place (no postcodes), the expected delivery day (and time window when Royal Mail gives one), the delivery time and the destination country, and puts each scan on a map. Statuses keep Royal Mail's English wording, and signer and recipient details are left out. A scan from abroad that comes without a time zone is dated on its place's local clock. For an export with an `EA482917367GB`-style number, Peek can also ask the national post of the destination Parcelforce reports (if it reports none, that of the country Peek places you in, other than the UK) and follow it once it shows a scan no older than Parcelforce's newest.
+Peek shows the status, each scan with its place (no postcodes), the expected delivery day (and time window when Royal Mail gives one), the delivery time and the destination country, and puts each scan on a map. Peek leaves out signer and recipient details. A scan from abroad that comes without a time zone is dated on its place's local clock. For an export with an `EA482917367GB`-style number, Peek can also ask the national post of the destination Parcelforce reports (if it reports none, that of the country Peek places you in, other than the UK) and follow it once it shows a scan no older than Parcelforce's newest.
 
 While Parcelforce's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Parcelforce scans the parcel out for delivery, from 6 a.m. UK time (or from half an hour before a delivery time window Royal Mail gives opens), those 10-minute checks step up to every 5 minutes (and, where no time window is given, return to the regular pace once Peek has stored no new scan for 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a destination post abroad takes over, that post's pace applies.
 

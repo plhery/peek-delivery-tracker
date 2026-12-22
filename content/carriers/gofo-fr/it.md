@@ -3,7 +3,7 @@ title: Tracciamento GOFO France: codici GFFR, stati e assistenza
 description: Segui il tuo pacco GOFO in Francia: formato dei codici GFFR e CIFR, significato degli stati in francese e a chi rivolgerti in caso di ritardo o smarrimento.
 slug: gofo-france-tracciamento
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France è la rete francese di GOFO, un corriere attivo con reti proprie in diversi Paesi, e consegna pacchi all’interno della Francia. Nell’elenco dei corrieri di Peek la trovi anche come CIRRO Parcel France. I suoi codici di tracciamento iniziano con `GFFR` o `CIFR`: puoi seguire la spedizione sulla pagina francese di GOFO su gofo.com oppure incollare il codice nel riquadro qui sopra. Non hai ancora il codice? Leggi [come trovare un pacco senza numero di tracciamento](guide:find-tracking-number).
@@ -25,7 +25,7 @@ Le altre reti nazionali di GOFO seguono lo stesso schema, con la sigla del Paese
 
 ## Stati di tracciamento GOFO: cosa significano le diciture in francese
 
-Peek legge il tracciamento di GOFO in francese, quindi le scansioni compaiono nel testo originale francese scritto da GOFO, qualunque sia la tua lingua. Le righe più frequenti, nell’ordine in cui solitamente si presentano:
+Peek legge il tracciamento di GOFO in francese. Le righe più frequenti, nell’ordine in cui solitamente si presentano:
 
 | GOFO scrive | Cosa significa per te |
 | --- | --- |

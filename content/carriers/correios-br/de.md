@@ -3,7 +3,7 @@ title: Correios Brasilien Sendungsverfolgung: Codes, Status, Zoll
 description: Correios-Paket aus oder nach Brasilien verfolgen: BR-Codes, Bedeutung portugiesischer Status, Einfuhrsteuern, Minhas Importações und Kontakt.
 slug: correios-brasilien-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) ist die brasilianische Post. Pakete aus Brasilien behalten ihren Correios-Code auf dem gesamten Weg, und die Post des Ziellands liefert sie aus. Pakete aus dem Ausland behalten den Code der Absenderpost, und Correios stellt sie in Brasilien zu. Verfolge Sendungen im [Correios-Tracker](https://rastreamento.correios.com.br/app/index.php) (bis zu 20 Codes oder CPF/CNPJ nach Eingabe eines Bildcodes) oder oben im Eingabefeld.
@@ -102,7 +102,7 @@ Sortier- und Zustellzentren nehmen keine Anrufe entgegen.
 
 [Peek](/) verfolgt über 5.500 Paketdienste und erkennt zwei Buchstaben, neun Ziffern und `BR` bei gültiger Prüfziffer sofort als Correios („Erkannter Paketdienst“). Stimmt die Prüfziffer nicht, nennt Peek keinen Dienst, und wenn du Correios über „Ändern“ wählst, heißt es, Correios „vergibt keine Nummern wie diese“ — prüfe den Code. Correios-Links mit `objetos=` funktionieren ebenfalls.
 
-Peek ruft den Verlauf bei Correios ab und zeigt Status, jeden Scan auf Portugiesisch mit Ort und Bundesstaat, die Zustellzeit sowie das erwartete Lieferdatum von Correios, solange das Paket pünktlich unterwegs ist. Scan-Zeiten werden in der Zeitzone gelesen, die Correios für jeden Scan in Brasilien angibt, bei Scans der Absenderpost in der Zeit des Landes, das den Code vergeben hat, und in deiner Zeitzone angezeigt („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen).
+Peek ruft den Verlauf bei Correios ab und zeigt Status, jeden Scan mit Ort und Bundesstaat, die Zustellzeit sowie das erwartete Lieferdatum von Correios, solange das Paket pünktlich unterwegs ist. Scan-Zeiten werden in der Zeitzone gelesen, die Correios für jeden Scan in Brasilien angibt, bei Scans der Absenderpost in der Zeit des Landes, das den Code vergeben hat, und in deiner Zeitzone angezeigt („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen).
 
 Da Correios Peek das Zielland nicht nennt, fragt Peek außerhalb Brasiliens mit demselben Code auch deine Landespost (etwa Deutsche Post, USPS, Royal Mail, Canada Post, An Post oder Australia Post) und wechselt, sobald sie einen Scan liefert, der nicht älter ist als der letzte von Correios, unter Erhalt der Correios-Historie. Ein Paket nach Brasilien mit fremdem Postcode wird bei jener Post verfolgt; Peek fragt auch bei Correios nach, sobald diese Brasilien als Ziel nennt (oder ohne Zielangabe, wenn du in Brasilien suchst).
 

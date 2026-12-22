@@ -3,7 +3,7 @@ title: GOFO Italy -seuranta: GFIT-numerot, tilat ja valitukset
 description: Seuraa GOFO Italy (CIRRO Parcel Italy) -pakettia: GFIT- ja CIIT-numerot, italian tilakäännökset, epäonnistuneet toimitukset, EU:n 30 päivän sääntö ja AGCOM.
 slug: gofo-italy-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (esiintyy myös nimellä CIRRO Parcel Italy, operaattorina GOFO Italia s.r.l.) on GOFO:n kotimaan jakeluverkosto koko Italiassa. Seuraa `GFIT`- tai `CIIT`-pakettia GOFO Expressin italiankielisessä seurannassa osoitteessa gofo.com tai liitä seurantanumero yllä olevaan kenttään. Jos sinulla ei vielä ole numeroa, katso [miten löydät seurantanumeron](guide:find-tracking-number).
@@ -23,7 +23,7 @@ GOFO:n muut verkostot noudattavat samaa kaavaa omalla maakoodillaan kirjainyhdis
 
 ## GOFO-seurantatilat: mitä italiankieliset ilmaukset tarkoittavat
 
-Peek lukee GOFO:n italiankielistä seurantaa, joten skannaukset näkyvät GOFO:n italiankielisinä sanoina kielestäsi riippumatta. Tavallisimmat niistä siinä järjestyksessä kuin paketti ne kohtaa:
+Peek lukee GOFO:n italiankielistä seurantaa. Tavallisimmat skannaukset siinä järjestyksessä kuin paketti ne kohtaa:
 
 | GOFO:n sanat | Mitä se tarkoittaa sinulle |
 | --- | --- |

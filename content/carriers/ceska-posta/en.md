@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) tracking: numbers and statuses
 description: Czech Post (Česká pošta) and Balíkovna tracking on postaonline.cz: tracking number formats, English statuses, pickup deadlines (15 or 7 days) and contacts.
 slug: ceska-posta-czech-post-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 For Czech Post tracking (Česká pošta, the Czech national post, and its parcel brand Balíkovna), enter your tracking number on Czech Post's English [Track & Trace](https://www.postaonline.cz/en/trackandtrace) on postaonline.cz, in the Pošta Online app, or in the box above. The number is on the shipping label, in Czech Post's SMS or email, or on the notice in your mailbox.
@@ -74,7 +74,7 @@ Czech Post's channels, as listed on its sites:
 
 [Peek](/) recognises Czech Post's domestic numbers starting with `B` or `D`, or with `NB`, `NP` or `NR`, straight away. Other letters in that shape name no carrier: pick "Česká pošta" with "Change". For international numbers ending `CZ` with a valid check digit, Peek asks Czech Post (and [Chronopost](carrier:chronopost)) and shows "Česká pošta has this parcel." when it knows the number, or "Not found at … yet" until it does. A number from another country's post stays with that post and is handed to Czech Post once the post abroad gives Czechia as the destination (or gives none and you're in Czechia) and Czech Post shows a dated scan no older than that post's newest; otherwise use "Change". Links from postaonline.cz with `/trackandtrace/-/zasilka/` and the number can be pasted too.
 
-Czech Post dates each step by its day, with no time. Peek asks Czech Post and also looks for a history with times at [universal tracking services](guide:universal-tracker): when one adds steps or another status, Peek shows it and asks Czech Post again every 6 hours; when one only dates the same steps, Peek shows those times and still asks Czech Post first; when none has it, Peek lists Czech Post's own steps, each under its day with no time. Statuses keep Czech Post's English wording. Peek can show the post office or Balíkovna point where the parcel waits (by name, not address) and the weight. Czech Post gives no expected delivery day. Peek leaves out postcodes, cash-on-delivery details and the parcel count, and can notify you when the status changes.
+Czech Post dates each step by its day, with no time. Peek asks Czech Post and also looks for a history with times at [universal tracking services](guide:universal-tracker): when one adds steps or another status, Peek shows it and asks Czech Post again every 6 hours; when one only dates the same steps, Peek shows those times and still asks Czech Post first; when none has it, Peek lists Czech Post's own steps, each under its day with no time. Peek can show the post office or Balíkovna point where the parcel waits (by name, not address) and the weight. Czech Post gives no expected delivery day. Peek leaves out postcodes, cash-on-delivery details and the parcel count, and can notify you when the status changes.
 
 ## Questions about Czech Post tracking
 

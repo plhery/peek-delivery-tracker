@@ -3,7 +3,7 @@ title: GOFO Italy Sendungsverfolgung: GFIT-Nummern und Status
 description: GOFO-Paket in Italien verfolgen: Aufbau der GFIT- und CIIT-Nummern, Bedeutung der italienischen Status, AGCOM-Beschwerdeweg und Tracking in Peek.
 slug: gofo-italy-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy ist das italienische Netz von GOFO, einem Paketdienst mit Netzen in mehreren Ländern, und stellt Sendungen innerhalb Italiens zu. In der Paketdienstliste von Peek erscheint es auch als CIRRO Parcel Italy. Die Sendungsnummern beginnen mit `GFIT` oder `CIIT`: Verfolge ein Paket auf der italienischen Tracking-Seite von GOFO unter gofo.com oder füge die Nummer oben ein. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -23,7 +23,7 @@ Die übrigen Netze von GOFO folgen demselben Muster mit ihrem eigenen Länderkü
 
 ## GOFO-Statusmeldungen: Was die italienischen Texte bedeuten
 
-Peek liest das italienische Tracking von GOFO aus, sodass die Scans unabhängig von deiner Sprache in GOFOs italienischem Wortlaut erscheinen. Die üblichen Meldungen in typischer Reihenfolge:
+Peek liest das italienische Tracking von GOFO aus. Die üblichen Meldungen in typischer Reihenfolge:
 
 | GOFOs Wortlaut | Was das für dich bedeutet |
 | --- | --- |

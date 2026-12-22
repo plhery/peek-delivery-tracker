@@ -3,7 +3,7 @@ title: Suivi Andreani : numéros de colis et statuts en Argentine
 description: Suivre un colis Andreani en Argentine : format des numéros à 15 chiffres, sens des statuts en espagnol et démarches si le suivi n’avance plus.
 slug: suivi-andreani
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Andreani est un transporteur de colis en Argentine. Le catalogue de Peek le répertorie en Argentine et au Brésil, aussi sous les noms Correo Andreani et Grupo Logístico Andreani. Si tu as commandé en ligne, la boutique peut expédier ton colis avec Andreani : le numéro de suivi se trouve dans son e-mail d’expédition ou sur ta page de commande. Colle le numéro, ou un lien de suivi andreani.com, dans la case ci-dessus. Le suivi d’Andreani est sur andreani.com ; Peek interroge ce suivi et cette page explique chaque étape en français.
@@ -115,7 +115,7 @@ La boutique n’a peut-être pas encore remis le colis, ou Andreani n’a pas de
 
 ### Comment suivre un colis Andreani en français ?
 
-Colle le numéro dans Peek. Les lignes d’Andreani restent en espagnol, mais Peek place chacune sous une étape en français, et le tableau ci-dessus les traduit.
+Colle le numéro dans Peek. Peek place chaque ligne d’Andreani sous une étape en français, et le tableau ci-dessus les traduit.
 
 :::sources
 - [Universal Parcel Scraper : Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – noms et pays, format à 15 chiffres, autres références, liens andreani.com, interrogation du suivi, lignes et en-têtes espagnols et leurs étapes, retrait des numéros de téléphone et d’identité, heure d’Argentine, ce que le suivi affiche et ce que Peek ignore, pas de date de livraison

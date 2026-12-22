@@ -3,7 +3,7 @@ title: Rastreamento Foxpost: status, lockers e contatos na Hungria
 description: Rastreie encomendas da Foxpost na Hungria: onde achar o código CLFOX, tradução dos status em húngaro, retirada em lockers, prazos, reclamações e contatos.
 slug: foxpost-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Foxpost é um serviço húngaro de entregas para armários inteligentes (lockers) e domicílios em toda a Hungria; desde janeiro de 2026 incorporou também a Packeta Hungria. Rastreie em [foxpost.hu](https://foxpost.hu/csomagkovetes/) ou cole o código na caixa acima. O número aparece no final do e-mail enviado pela Foxpost quando o envio é criado e normalmente começa com `CLFOX`.
@@ -76,7 +76,7 @@ Nas páginas de contato da Foxpost:
 
 O [Peek](/) identifica a Foxpost na hora em códigos `CLFOX`. Para códigos residenciais começados por `66639` (de 10 a 20 dígitos), o Peek consulta primeiro a Foxpost junto com outras transportadoras do mesmo tamanho e a confirma assim que ela reconhece o código; enquanto a Foxpost ainda não o reconhece, exibe "Provavelmente Foxpost" e continua verificando. Você também pode escolher "Foxpost" em "Trocar" ou colar um link de rastreamento de foxpost.hu com `code=` (de `/csomagkovetes/` ou `/en/parcel-tracking`), que aponta sempre para a Foxpost. Códigos iniciados por `Z` vão para a Packeta.
 
-O Peek exibe o histórico próprio da Foxpost lido no horário de Budapeste. As linhas do histórico mantêm o húngaro original da Foxpost em qualquer idioma do Peek, enquanto o status principal aparece no seu idioma, como "Pronta para retirada". O Peek pode mostrar o remetente (geralmente a loja) e o locker de destino ou guarda, e pode avisar você quando o status mudar. O Peek não exibe data prevista nem peso, omitindo número do pedido e dados de pagamento.
+O Peek exibe o histórico próprio da Foxpost lido no horário de Budapeste. Algumas leituras ficam em húngaro. O Peek pode mostrar o remetente (geralmente a loja) e o locker de destino ou guarda, e pode avisar você quando o status mudar. O Peek não exibe data prevista nem peso, omitindo número do pedido e dados de pagamento.
 
 ## Perguntas sobre o rastreamento da Foxpost
 

@@ -3,7 +3,7 @@ title: GOFO France tracking: GFFR numbers, statuses and help
 description: Track a GOFO parcel in France: what GFFR and CIFR numbers look like, what GOFO's French statuses mean, and who to ask when a parcel is late or lost.
 slug: gofo-france-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France is the French network of GOFO, a parcel carrier with networks in several countries, and it delivers parcels within France. Peek's carrier list also knows it as CIRRO Parcel France. Its tracking numbers start with `GFFR` or `CIFR`: track one on [GOFO's French tracking page](https://www.gofo.com/fr/tracking-results/), or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -27,7 +27,7 @@ GOFO's other networks follow the same pattern, with their own country after `GF`
 
 ## GOFO tracking statuses: what the French words mean
 
-Peek reads GOFO's French tracking, so the scans appear in GOFO's French words whatever your language. The usual ones, in the order a parcel meets them:
+Peek reads GOFO's French tracking. The usual scans, in the order a parcel meets them:
 
 | GOFO's words | What it means for you |
 | --- | --- |

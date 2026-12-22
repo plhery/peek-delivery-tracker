@@ -3,7 +3,7 @@ title: Andreani tracking: Argentina parcel numbers and statuses
 description: Track an Andreani parcel in Argentina: what its 15-digit numbers look like, what its Spanish tracking lines mean in English, and what to do when it stops moving.
 slug: andreani-tracking
 published: 2026-11-03
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Andreani is a parcel carrier in Argentina. Peek's catalog lists it in Argentina and Brazil, also as Correo Andreani and Grupo Logístico Andreani. If you bought something online, the shop may send it with Andreani: the tracking number is in the shop's shipping email or on your order page. Paste the number, or an andreani.com tracking link, in the box above. Andreani's own tracker is on andreani.com. Peek reads that tracker, and this page explains each step in English.
@@ -115,7 +115,7 @@ The shop may not have handed the parcel over yet, or Andreani has no new step to
 
 ### How do I track an Andreani parcel in English?
 
-Paste the number into Peek. Andreani's lines stay in Spanish, but Peek puts each one under an English stage, and the table above explains them.
+Paste the number into Peek. Peek puts each of Andreani's lines under an English stage, and the table above explains them.
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – names and countries, the 15-digit shape, other references, andreani.com links, the tracker's lookup, Spanish lines and headings and their stages, phone and identity numbers removed, Argentina's clock, what the tracker shows and Peek leaves out, no delivery date

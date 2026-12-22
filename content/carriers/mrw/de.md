@@ -3,7 +3,7 @@ title: MRW Sendungsverfolgung: 12-stellige Nummer, Status & Kontakt
 description: MRW Paket verfolgen (Spanien & Portugal): wo die 12-stellige Sendungsnummer steht, spanische Statusmeldungen auf Deutsch, MRW Point, Reklamation und Peek.
 slug: mrw-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 MRW ist ein spanisches Express-Franchisenetzwerk mit mehr als 550 Niederlassungen in Spanien, Portugal, Andorra und Gibraltar. Um ein Paket zu verfolgen, gibst du die Sendungsnummer im Feld „No abonados“ auf der [Tracking-Seite von MRW](https://www.mrw.es/seguimiento/) ein (in Portugal im Feld „Não assinante“ auf [mrw.pt](https://www.mrw.pt/seguimiento/)) oder fügst sie direkt oben in das Suchfeld ein. Du findest die Nummer in der Versandmail des Onlineshops, in der SMS von MRW oder – falls du selbst versendet hast – auf dem Einlieferungsbeleg der MRW-Filiale.
@@ -30,7 +30,7 @@ Meldet MRW „Envío no encontrado“ (`mrw.es`) bzw. „Envio não encontrado�
 
 ## MRW Statusmeldungen auf Deutsch übersetzt
 
-Auf `mrw.es` (und in Peek) erscheinen die Statuszeilen auf Spanisch, auf `mrw.pt` auf Portugiesisch. Das sind die in Peek hinterlegten spanischen Statusmeldungen in der üblichen Reihenfolge:
+Auf `mrw.es` erscheinen die Statuszeilen auf Spanisch, auf `mrw.pt` auf Portugiesisch. Das sind die in Peek hinterlegten spanischen Statusmeldungen in der üblichen Reihenfolge:
 
 | Status auf mrw.es | Bedeutung für dich |
 | --- | --- |
@@ -77,7 +77,7 @@ Laut den spanischen und portugiesischen MRW-Websites:
 
 [Peek](/) erkennt die Form aus fünf Ziffern, einem Buchstaben und sechs Ziffern (`48291A573649`) sofort als MRW. Eine reine 12-stellige Nummer (`482910573649`, oder `48291/0573649`, woraus Peek den Schrägstrich entfernt) passt auf viele Paketdienste, und Peek kann MRW bei der automatischen Erkennung nicht vorab abfragen – wähle MRW daher selbst über „Paketdienst ändern“ aus. Ein Tracking-Link von `mrw.es` funktioniert nur, wenn er die Form mit Buchstabe enthält; die Termin-Links aus MRW-SMS funktionieren nicht.
 
-Peek fragt das spanische Tracking von MRW ab, das auch für Sendungen von MRW Portugal antwortet. Die Statusmeldungen erscheinen auf Spanisch; unbekannte Zeilen ersetzt Peek durch „Actualización de seguimiento“. Jede MRW-Niederlassung (Postleitzahl und Ort, bei Hubs mit `(Plataforma)`) wird auf einer Karte gezeigt, während Straßenadressen von `PointCorner`-Läden weggelassen werden; ein voraussichtliches Lieferdatum gibt MRW nicht an. Liefert `mrw.es` nur eine Kurzübersicht ohne Verlaufstabelle, ergänzt Peek den Verlauf über universelle Tracking-Dienste oder zeigt sonst den aktuellen Status von MRW an.
+Peek fragt das spanische Tracking von MRW ab, das auch für Sendungen von MRW Portugal antwortet. Jede MRW-Niederlassung (Postleitzahl und Ort, bei Hubs mit `(Plataforma)`) wird auf einer Karte gezeigt, während Straßenadressen von `PointCorner`-Läden weggelassen werden; ein voraussichtliches Lieferdatum gibt MRW nicht an. Liefert `mrw.es` nur eine Kurzübersicht ohne Verlaufstabelle, ergänzt Peek den Verlauf über universelle Tracking-Dienste oder zeigt sonst den aktuellen Status von MRW an.
 
 Da MRW-Uhrzeiten keine Zeitzone mitführen, liest Peek sie in der Ortszeit der jeweiligen Niederlassung (umgerechnet in deine Gerätezeitzone: „Uhrzeiten in deiner Zeitzone: …“). Solange du die Sendung geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen prüft Peek bis zu alle 10 Minuten und in der Zustellung ab 6:00 Uhr Ortszeit bis zu alle 2 Minuten, solange MRWs eigener Tracker antwortet (über Tracking-Dienste an diesem Tag bis zu alle 15 Minuten, sonst stündlich oder nach einem Tag ohne Neuigkeiten alle 3 Stunden); ansonsten sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden auf „Etikett erstellt“ bzw. „Beim Paketdienst eingegangen“) prüft Peek stündlich, mit Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“.
 

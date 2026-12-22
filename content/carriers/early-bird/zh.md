@@ -3,7 +3,7 @@ title: Early Bird 物流查询：瑞典夜间派送、状态与快递柜
 description: 查询瑞典 Early Bird 包裹：20 位单号查找方法、英文与瑞典语状态含义、夜间与清晨投递、iBoxen 快递柜取件规则及客服联系。
 slug: early-bird-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 Early Bird 是一家瑞典包裹公司。其派送员随晨报一同送达网购订单，因此包裹通常在夜间或清晨送至你家门口或信箱。你可以在 [Early Bird 查件与帮助页](https://earlybird.se/en/track-and-help)（瑞典语版为 earlybird.se/spara-och-hjalp）、点击 Early Bird 短信或邮件中的链接，或把单号粘贴到上方输入框查件。单号位于 Early Bird 通知或商家的订单信息中。
@@ -89,7 +89,7 @@ Early Bird 的[联系我们页面](https://earlybird.se/en/contact-us)未公布�
 - **其他参考号。** 照样可以粘贴：Peek 跟踪 5,500 多家快递公司。要在 Early Bird 查件，点“更换”搜索 Early Bird，或稍后使用“更换快递公司”。Peek 的 Early Bird 查询接受 8 至 30 位字母和数字，且以 `00` 开头的 20 位数字须具备有效校验位，否则提示 Early Bird “不使用这种格式的单号”。
 - **尚未收录。** 归入 Early Bird 后在收录前显示“等待 Early Bird 更新”，Peek 会继续查询。如果 Early Bird 返回单号错误，Peek 会显示“请检查运单号”。
 
-**Peek 显示哪些内容。** 每一步按 Early Bird 英文原文（旧系统保留瑞典语）显示，附带时间、场站扫描地点及签收时间。下单显示为“已生成面单”，收寄为“已揽收”，场站及前往快递柜途中为“运输中”，派送失败为“派送未成功”，到达快递柜为“待取件”，送达或取件为“已签收”；安排新派送会保留先前阶段。Peek 不显示预计派送日，也不标明快递柜名称——预计日期在 Early Bird 短信或邮件的链接中，快递柜位置在通知和 iBoxen 应用中。
+**Peek 显示哪些内容。** 显示每一步，附带时间、场站扫描地点及签收时间。下单显示为“已生成面单”，收寄为“已揽收”，场站及前往快递柜途中为“运输中”，派送失败为“派送未成功”，到达快递柜为“待取件”，送达或取件为“已签收”；安排新派送会保留先前阶段。Peek 不显示预计派送日，也不标明快递柜名称——预计日期在 Early Bird 短信或邮件的链接中，快递柜位置在通知和 iBoxen 应用中。
 
 **转交其他承运商时。** Early Bird 查询页会链接到对方查询页。Peek 代码认识三家：PostNord、DSV 和 DB Schenker（后两者在 Peek 中归入 [DSV](carrier:dsv)）。卡片会显示“由 PostNord 派送”或“由 DSV 派送”，并在对方出现新扫描后用同一单号继续跟进。在对方仅收到预报、尚无自身扫描期间，卡片显示“PostNord 已收到预报，尚未收到包裹”或“DSV 已收到预报，尚未收到包裹”。
 

@@ -3,7 +3,7 @@ title: Rastreamento Techlink: códigos ZHPHD, status e ajuda
 description: Rastreie encomendas Techlink (智禾) da China: formato ZHPHD, significado das etapas em inglês, quem entrega no destino e o que fazer se parar.
 slug: rastreamento-techlink
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Techlink (智禾国际物流, Zhihe International Logistics) é uma empresa de logística de Shenzhen que transporta encomendas da China para Europa e América para vendedores online. Seus códigos começam com ZHPHD e terminam em ML: digite o seu na página de rastreamento da Techlink, www.techlinksz.cn/trajectory, ou na caixa acima. A loja que enviou seu pedido fornece o código nos detalhes de envio.
@@ -81,7 +81,7 @@ Sobre o seu pedido, fale com o vendedor. Para problemas de entrega no seu país,
 
 O [Peek](/) identifica Techlink na hora para códigos ZHPHD: nenhuma outra transportadora no catálogo usa esse formato. Não há link da Techlink para colar, pois a página de rastreamento não inclui o código no endereço.
 
-O Peek lê o próprio rastreador da Techlink — o mesmo usado pela página de rastreamento dela — e mostra o status, cada movimentação com o país e o país de destino. As linhas em inglês aparecem como a Techlink as escreve. Leituras na China e qualquer linha no exterior iniciada pelo nome do centro entre colchetes (`【…】`) são lidas no relógio da China; leituras da J&T Express Australia em envios à Austrália, no horário de Sydney (independentemente do estado do depósito); as demais, no relógio do país correspondente. O Peek exibe tudo no fuso horário do seu aparelho. A Techlink não informa data prevista, peso nem nome do serviço, portanto o Peek não mostra nenhum deles.
+O Peek lê o próprio rastreador da Techlink — o mesmo usado pela página de rastreamento dela — e mostra o status, cada movimentação com o país e o país de destino. Leituras na China e qualquer linha no exterior iniciada pelo nome do centro entre colchetes (`【…】`) são lidas no relógio da China; leituras da J&T Express Australia em envios à Austrália, no horário de Sydney (independentemente do estado do depósito); as demais, no relógio do país correspondente. O Peek exibe tudo no fuso horário do seu aparelho. A Techlink não informa data prevista, peso nem nome do serviço, portanto o Peek não mostra nenhum deles.
 
 Quando o registro da Techlink traz o código da transportadora entregadora, o Peek analisa o formato: um número postal internacional (duas letras, nove dígitos e duas letras) aponta para os correios do país de destino; um formato exclusivo de uma transportadora no catálogo aponta para ela. Quando o Peek lê o próprio rastreador dessa empresa, ele a consulta e migra para ela assim que surgir progresso tão recente quanto o da Techlink; a encomenda mantém o código ZHPHD e mostra o outro ao lado. Sem essa correspondência, o Peek permanece no rastreador da Techlink, cujas linhas conhecidas terminam em `Arrive at the destination airport` ou poucos passos depois no país de destino.
 

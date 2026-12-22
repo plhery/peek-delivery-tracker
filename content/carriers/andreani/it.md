@@ -3,7 +3,7 @@ title: Tracciamento Andreani: numeri e stati in Argentina
 description: Traccia un pacco Andreani in Argentina: come sono i numeri a 15 cifre, cosa significano gli stati in spagnolo e cosa fare se il pacco è fermo.
 slug: tracciamento-andreani
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Andreani è un corriere di pacchi in Argentina. Il catalogo di Peek lo elenca in Argentina e Brasile, anche come Correo Andreani e Grupo Logístico Andreani. Se hai fatto un acquisto online, il negozio potrebbe spedire con Andreani: il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine. Incolla il numero, oppure un link di tracciamento andreani.com, nella casella qui sopra. Il tracciamento di Andreani è su andreani.com; Peek legge direttamente quel servizio e questa pagina spiega ogni passaggio in italiano.
@@ -115,7 +115,7 @@ Il negozio potrebbe non aver ancora consegnato il pacco, oppure Andreani non ha 
 
 ### Come posso tracciare un pacco Andreani in italiano?
 
-Incolla il numero in Peek. Le righe di Andreani restano in spagnolo, ma Peek inserisce ognuna sotto una fase in italiano, e la tabella qui sopra le traduce.
+Incolla il numero in Peek. Peek inserisce ogni riga di Andreani sotto una fase in italiano, e la tabella qui sopra le traduce.
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomi e paesi, formato a 15 cifre, altri riferimenti, link andreani.com, interrogazione del tracciamento, righe e titoli spagnoli con le rispettive fasi, rimozione di numeri di telefono e documenti, fuso orario argentino, cosa mostra il tracciamento e cosa Peek omette, nessuna data di consegna

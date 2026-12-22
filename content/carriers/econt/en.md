@@ -3,7 +3,7 @@ title: Econt tracking: shipment number, statuses and offices
 description: Track an Econt parcel in Bulgaria: where to find the shipment number, what Econt's English statuses mean, offices, Econtomats, claims and contacts.
 slug: econt-tracking
 published: 2026-10-13
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Econt Express is a Bulgarian courier, founded in 1993, that delivers to your door, to its offices and to Econtomat parcel lockers. Track a parcel with "Track a shipment" on [econt.com](https://www.econt.com/en/services/track-shipment), with the link in Econt's email or SMS, or by pasting the shipment number in the box above. The number comes from Econt's notification or the shop's shipping email.
@@ -73,7 +73,7 @@ Typed in the box on this page, Peek asks Econt straight away wherever you are (o
 
 Peek shows its own status, set from Econt's summary when that settles one, the history with the office of each office scan on a map (an office Econt names in Bulgarian shows as its town where Peek can place it), and the delivery time. While the parcel waits, it shows the name of the Econt office storing it. Peek shows no expected delivery day or weight for Econt parcels. The parcel count, the courier's name, sender and order references are left out. If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient"; without an account or on a shared link, it is hidden.
 
-Scans keep the English labels above; a delivery Econt signs with a name shows as `Delivered: <name>` to whoever added the parcel, and in Peek's own words without a name or on a shared link; `Return receipt: …` lines change nothing. Times are read as Sofia time.
+A delivery Econt signs with a name shows as `Delivered: <name>` to whoever added the parcel, and in Peek's own words without a name or on a shared link; `Return receipt: …` lines change nothing. Times are read as Sofia time.
 
 While Econt's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Econt scans the parcel out for delivery, from 6 a.m. Sofia time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

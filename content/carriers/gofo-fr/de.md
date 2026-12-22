@@ -3,7 +3,7 @@ title: GOFO France Sendungsverfolgung: GFFR-Nummern, Status & Hilfe
 description: GOFO-Paket in Frankreich verfolgen: Aufbau von GFFR- und CIFR-Nummern, Bedeutung der französischen Statusmeldungen und an wen du dich bei Verspätung wendest.
 slug: gofo-france-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France ist das französische Zustellnetz von GOFO, einem Paketdienst mit Netzen in mehreren Ländern, und stellt Sendungen innerhalb Frankreichs zu. In der Paketdienst-Auswahl von Peek findest du das Unternehmen auch unter dem Namen CIRRO Parcel France. Seine Sendungsnummern beginnen mit `GFFR` oder `CIFR`: Du kannst dein Paket auf der französischen Tracking-Seite von GOFO unter gofo.com verfolgen oder die Nummer oben ins Suchfeld einfügen. Noch keine Sendungsnummer erhalten? Lies [Paket ohne Sendungsnummer finden](guide:find-tracking-number).
@@ -25,7 +25,7 @@ Die übrigen Landesgesellschaften von GOFO folgen demselben Muster mit dem jewei
 
 ## GOFO-Sendungsstatus: was die französischen Meldungen bedeuten
 
-Peek liest die französische Sendungsverfolgung von GOFO aus; deshalb erscheinen die einzelnen Scans im Originalwortlaut auf Französisch. Die häufigsten Meldungen in der Reihenfolge, in der sie üblicherweise auftreten:
+Peek liest die französische Sendungsverfolgung von GOFO aus. Die häufigsten Meldungen in der Reihenfolge, in der sie üblicherweise auftreten:
 
 | GOFO schreibt | Was das für dich bedeutet |
 | --- | --- |

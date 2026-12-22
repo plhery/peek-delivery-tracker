@@ -3,7 +3,7 @@ title: GOFO Nederland pakket volgen: GFNL-nummers en hulp
 description: Volg een GOFO Nederland (CIRRO Parcel NL)-pakket: GFNL- en CINL-codes, Nederlandse statussen, 3 bezorgpogingen, 14 dagen depot en klantenservice.
 slug: gofo-nederland-pakket-volgen
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Nederland (`GOFO Netherlands B.V.`, in Peek ook **GOFO Netherlands**, **GOFO NL** en **CIRRO Parcel Netherlands**) is het Nederlandse bezorgnetwerk van GOFO, dat werkt met lokale bezorgpartners (DSP's). Codes beginnen met `GFNL` of `CINL`: volg je pakket op [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) of plak de code hierboven in [Peek](/). Nog geen code? Zie [how to find a tracking number](guide:find-tracking-number) (in het Engels).
@@ -24,7 +24,7 @@ GOFO Nederland-nummers beginnen met `GFNL` of `CINL` gevolgd door 13 of 14 cijfe
 
 ## Wat de Nederlandse GOFO-statussen betekenen
 
-De scanregels van GOFO blijven in Peek in het Nederlands, onder de Engelse fasen van de app:
+Dit betekenen de scans van GOFO, met de fase die Peek erbij toont:
 
 | Tekst van GOFO | Betekenis | Fase in Peek |
 | --- | --- | --- |

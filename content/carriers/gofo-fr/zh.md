@@ -3,7 +3,7 @@ title: GOFO France 物流查询：GFFR 单号、状态与客服
 description: 查询法国 GOFO France 包裹：GFFR 与 CIFR 单号格式、法语状态说明、三次派送与改地址规则，以及法国客服电话和邮箱。
 slug: gofo-france-tracking
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France 是跨国快递品牌 GOFO 在法国的派送网络，负责法国境内的包裹派送。Peek 的快递公司列表中也将其称为 CIRRO Parcel France。它的运单号以 `GFFR` 或 `CIFR` 开头：你可以在 gofo.com 的法国查询页面查件，或直接粘贴到上方输入框中。还没找到单号？请参阅[如何查找运单号](guide:find-tracking-number)（英文）。
@@ -25,7 +25,7 @@ GOFO 的其他国家网络也遵循相同命名规则，在 `GF` 或 `CI` 后加
 
 ## GOFO 物流状态：法语原文含义
 
-Peek 直接读取 GOFO 的法语物流接口，因此无论界面语言是什么，扫描记录都以 GOFO 的法语原文显示。以下按包裹常见流转顺序列出主要状态：
+Peek 直接读取 GOFO 的法语物流接口。以下按包裹常见流转顺序列出主要状态：
 
 | GOFO 原文 | 对你的含义 |
 | --- | --- |

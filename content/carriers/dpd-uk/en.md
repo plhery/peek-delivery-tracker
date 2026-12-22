@@ -3,7 +3,7 @@ title: DPD UK tracking: statuses, Pickup shops and contact
 description: Track a DPD UK parcel with your parcel number or calling card: what each status means, 1-hour Predict slots, 6,000+ Pickup shops and 0121 275 0500.
 slug: dpd-uk-tracking
 published: 2026-10-11
-updated: 2026-12-14
+updated: 2026-12-23
 ---
 
 DPD UK (part of Geopost and the La Poste group) delivers parcels across the UK for online shops. Track your parcel on [DPD's tracking page](https://track.dpd.co.uk/) with its parcel number (those seen have 14 digits, many starting `1550` or `1597`) or the "sorry we missed you" calling card number and postcode, or paste the parcel number in the box above. On delivery day, DPD Predict sends a one-hour delivery window by SMS and email, and lets you redirect to a neighbour, a safe place or one of more than 6,000 DPD Pickup shops.
@@ -81,7 +81,7 @@ As read on dpd.co.uk on 14 December 2026:
 
 [Peek](/) knows DPD UK's 14-digit and 10-digit shapes, though both are shared with other carriers, so Peek asks the matching carriers whether they know the number: DPD UK first when a 14-digit number starts `1550` or `1597`, and otherwise only for UK lookups. When DPD UK knows it, the carrier line says DPD UK "has this parcel" and Peek follows it there. If the line says "not found yet · Peek keeps checking" or names another carrier, press "Change" and pick "DPD UK". A track.dpd.co.uk or tracking.dpd.co.uk link with `reference=` or `parcelNumber=`, or a track.dpdlocal.co.uk link with `reference=`, names DPD UK straight away. Order and collection references that need a postcode aren't tracked.
 
-DPD UK's own scans carry no time zone: Peek reads them on UK time (and scans from a DPD network abroad on that country's clock), shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Statuses keep DPD's English wording, and a cancelled delivery shows as "Needs attention". The "Open the DPD UK website" link opens the parcel on DPD's tracking page, or on the DPD or DPD Local link you added it from.
+DPD UK's own scans carry no time zone: Peek reads them on UK time (and scans from a DPD network abroad on that country's clock), shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. A cancelled delivery shows as "Needs attention". The "Open the DPD UK website" link opens the parcel on DPD's tracking page, or on the DPD or DPD Local link you added it from.
 
 DPD gives no place for its scans. Peek doesn't read DPD's Predict one-hour window, though it picks up a new delivery day you requested (`As requested, your parcel will now be delivered on …`). It drops your details, references and delivery photos. Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
 

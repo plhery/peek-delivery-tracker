@@ -3,7 +3,7 @@ title: POST Luxembourg tracking: numbers, statuses and contacts
 description: Track a POST Luxembourg parcel or registered letter: LU tracking numbers, English status meanings, PackUp 24/24 lockers, customs fees, claims and 8002 8004.
 slug: post-luxembourg-tracking
 published: 2026-10-13
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 POST Luxembourg is Luxembourg's national post, which also runs a telecom network and a bank. Track a registered item (`RR…LU`), parcel (`CP…LU`), FollowMe item (`LX…LU`) or incoming foreign postal parcel on its [Track and Trace page](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (`trackandtrace.lu`), in the POST Parcel & Mail app, or by pasting the number in the box above. The number comes from the sender's dispatch slip.
@@ -92,7 +92,7 @@ For a number ending `LU` with a valid check digit, [Peek](/) asks POST Luxembour
 
 A parcel from abroad stays with its foreign post, but POST's lookup takes it: pick "POST Luxembourg" with "Change", or paste a post.lu link. Peek also asks POST by itself when the post abroad names POST or, for a postal number with a valid check digit, reports Luxembourg as the destination, or reports none or doesn't answer while Peek places you in Luxembourg. It switches to POST, keeping the history from abroad, once POST shows a dated scan at least as recent as the foreign post's latest.
 
-POST's scans carry a day but no time: Peek lists POST's own history, each scan under its day, in POST's order. Statuses keep POST's English wording. There's no expected delivery day, no pickup point and no weight.
+POST's scans carry a day but no time: Peek lists POST's own history, each scan under its day, in POST's order. There's no expected delivery day, no pickup point and no weight.
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Luxembourg time on the day POST shows `Item out for delivery`, while POST's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

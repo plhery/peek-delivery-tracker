@@ -3,7 +3,7 @@ title: Rastreio Landmark Global: estados, parceiros e alfândega
 description: Rastreio Landmark Global em Portugal: código LTN, estados em inglês, quem entrega em Portugal (CTT/parceiro), taxas aduaneiras (3 € e 2 € + IVA) e contacto.
 slug: landmark-global-rastreio
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A Landmark Global — operadora internacional de comércio eletrónico integrada desde 2016 no grupo belga Bnode (casa-mãe da [bpost](carrier:bpost)) — transporta encomendas para mais de 220 destinos e entrega o último troço em Portugal através de um operador postal ou transportadora local. Cola o código `LTN` da loja na caixa acima ou pesquisa-o no [portal de seguimento da Landmark Global](https://track.landmarkglobal.com/?lang=en) para ver o estado, o `Delivery Partner` em Portugal e eventuais encargos aduaneiros.
@@ -26,7 +26,7 @@ No portal da Landmark podes pesquisar até 25 números de uma só vez, separados
 
 ## Estados do rastreio Landmark Global: o que significam
 
-O Peek, tal como a versão inglesa do portal da Landmark, apresenta os estados em inglês (e os registos do parceiro final surgem nas palavras desse operador). Ordem habitual:
+O Peek lê a versão inglesa do portal da Landmark. Ordem habitual:
 
 | O que mostra a Landmark | O que significa para ti |
 | --- | --- |

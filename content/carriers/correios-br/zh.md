@@ -3,7 +3,7 @@ title: Correios 巴西邮政物流查询：单号、状态与清关指南
 description: 查询巴西邮政 Correios 包裹：BR 国际单号格式、葡语状态中文对照、CPF 与 Minhas Importações 缴税流程以及客服电话。
 slug: correios-brazil-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 Correios（全称 Empresa Brasileira de Correios e Telégrafos）是巴西国家邮政。从巴西寄往海外的包裹全程沿用同一个 Correios 单号，由目的国邮政完成末端派送；在海外购买、寄往巴西的包裹则保留发件国邮政单号，入境后由 Correios 派送。你可以在 [Correios 官方查询页面](https://rastreamento.correios.com.br/app/index.php)输入最多 20 个单号或 CPF/CNPJ 号码（需输入图片验证码）查询，或直接把单号粘贴到上方输入框中。
@@ -102,7 +102,7 @@ Correios 公布的葡萄牙语服务渠道如下（均为巴西利亚时间）�
 
 对于 2 位字母、9 位数字加 `BR` 且校验位正确的单号，[Peek](/) 会直接识别为 Correios。校验位有误时 Peek 不会认出任何快递公司；如果点击“更换”手动选择 Correios，Peek 会提示其“不使用这种格式的单号”，请重新核对单号。带有 `objetos=` 参数的 Correios 查询链接同样可直接粘贴。
 
-Peek 会抓取 Correios 的物流历史，显示最新状态、每条扫描的城镇与州名，以及包裹在途且未逾期时的预计送达日期。巴西境内的扫描按 Correios 标注的时区解析，发件国邮政的扫描按发件国时区解析，统一换算为你设备的本地时区显示；状态原文保留葡萄牙语。
+Peek 会抓取 Correios 的物流历史，显示最新状态、每条扫描的城镇与州名，以及包裹在途且未逾期时的预计送达日期。巴西境内的扫描按 Correios 标注的时区解析，发件国邮政的扫描按发件国时区解析，统一换算为你设备的本地时区显示；
 
 由于 Correios 不会向 Peek 透露包裹的目的国，在巴西以外地区查询时，Peek 还会用同一单号向你所在国家的邮政（如 USPS、Royal Mail、Canada Post、An Post 或 Australia Post）查询，一旦对方出现不早于 Correios 最新记录的扫描即切换追踪，同时保留 Correios 的历史记录。以其他国家邮政单号寄往巴西的包裹会先在发件国邮政下追踪；待对方标出目的地为巴西（或未标目的地而你位于巴西）时，Peek 会同步向 Correios 查询。
 

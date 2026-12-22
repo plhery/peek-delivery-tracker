@@ -3,7 +3,7 @@ title: CTTYEX tracking: CTTY numbers, scans and Beijing time
 description: Track a CTTYEX (诚泰通运) parcel from China: CTTY…CN 16-character format, Beijing time stamps, "查询不到" not-found error, local delivery handover and support.
 slug: cttyex-tracking
 published: 2026-10-28
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Track a CTTYEX (Shenzhen Chengtai Tongyun International Logistics / 深圳诚泰通运国际物流, which says it was founded in 2011) parcel from China by pasting its 16-character `CTTY` + ten digits + `CN` number in the box above or on [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) (capitals only, last two months of parcels). CTTYEX flies parcels for sellers on platforms such as Amazon, Wish, Tophatter, VOVA and Shopify and logs every scan — even local scans in your country — in Beijing time (`UTC+8`), which Peek converts to your device's time zone.
@@ -90,7 +90,7 @@ As read on cttyvip888.com on 17 December 2026, CTTYEX's [联系我们 (contact u
 
 [Peek](/) names CTTYEX straight away from the number alone: CTTY, ten digits and CN is a shape no other carrier Peek follows uses. You can also paste a cttyvip888.com tracker link carrying the number.
 
-Peek reads the parcel from CTTYEX's tracker: its status, its scans and the country it's going to. Where a row opens with a town, or a town and state, Peek makes that the scan's place and drops the ZIP code; a processing centre's town stays in the wording. Peek also leaves out phone numbers. Duplicate rows are shown once, and each scan stays in CTTYEX's English. Each time is read on Beijing time and shown in your device's time zone, so the dates line up with your day; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
+Peek reads the parcel from CTTYEX's tracker: its status, its scans and the country it's going to. Where a row opens with a town, or a town and state, Peek makes that the scan's place and drops the ZIP code; a processing centre's town stays in the wording. Peek also leaves out phone numbers. Duplicate rows are shown once. Each time is read on Beijing time and shown in your device's time zone, so the dates line up with your day; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
 
 Peek's status follows the newest scan it understands, and the summary only when it understands none. `Order information received` counts as "Label created", the two receiving-point lines as "Received by carrier", `Import customs clearance` as "At customs", `Accepted at logistics carrier Regional Destination Facility` and `Internationaliy Package received at processing center` as "In transit", and `Delivered` as "Delivered". A line Peek doesn't know is read by its words, so one saying the parcel was delivered counts as delivered.
 

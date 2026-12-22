@@ -3,7 +3,7 @@ title: Andreani Sendungsverfolgung: Nummern & Status Argentinien
 description: Andreani-Paket in Argentinien verfolgen: 15-stellige Nummern, spanische Statuszeilen auf Deutsch erklärt und was du tun kannst, wenn nichts passiert.
 slug: andreani-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Andreani ist ein Paketdienst in Argentinien. Im Katalog von Peek steht er für Argentinien und Brasilien, auch unter den Namen Correo Andreani und Grupo Logístico Andreani. Wenn du online eingekauft hast, verschickt der Shop vielleicht mit Andreani: Die Sendungsnummer steht in der Versandmail oder auf deiner Bestellseite. Füge die Nummer oder einen andreani.com-Tracking-Link oben ein. Das eigene Tracking von Andreani liegt auf andreani.com; Peek liest es direkt aus, und diese Seite erklärt jeden Schritt auf Deutsch.
@@ -115,7 +115,7 @@ Vielleicht hat der Shop das Paket noch nicht übergeben, oder Andreani hat noch 
 
 ### Wie kann ich ein Andreani-Paket auf Deutsch verfolgen?
 
-Füge die Nummer in Peek ein. Die Texte von Andreani bleiben auf Spanisch, aber Peek ordnet jede Zeile einer deutschen Stufe zu, und die Tabelle oben übersetzt sie.
+Füge die Nummer in Peek ein. Peek ordnet jede Zeile von Andreani einer deutschen Stufe zu, und die Tabelle oben übersetzt sie.
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – Namen und Länder, 15-stelliges Format, andere Referenzen, andreani.com-Links, Tracking-Abruf, spanische Zeilen und Überschriften samt Stufen, Entfernung von Telefon- und Ausweisnummern, argentinische Zeit, was das Tracking zeigt und Peek weglässt, kein Lieferdatum

@@ -83,7 +83,7 @@ Correos de Chile 追踪页以西班牙语大写字母倒序列出各条扫描，
 
 ### 如何用中文或英文看懂 Correos de Chile 追踪状态？
 
-将单号粘贴到 Peek 中即可。扫描原文保留西班牙语，但 Peek 会将已识别状态归入统一阶段，并可对照上表查看中文解释。
+将单号粘贴到 Peek 中即可。Peek 会将已识别状态归入统一阶段，并可对照上表查看中文解释。
 
 ### “ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS”是什么意思？
 

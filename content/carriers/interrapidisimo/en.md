@@ -3,7 +3,7 @@ title: Inter Rapidísimo tracking: statuses, pickup and PQRS
 description: Track an Inter Rapidísimo parcel in Colombia: 12-digit guide numbers, Spanish status meanings, office pickup, delivery changes, PQRS claims and support.
 slug: inter-rapidisimo-tracking
 published: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-23
 ---
 
 Inter Rapidísimo (`Inter Rapidísimo S.A.`) is a licensed Colombian express courier and cargo operator serving all 1,104 municipalities in Colombia with more than 4,000 sales points (`canales de venta`). Check a shipment on **Sigue tu envío** at [interrapidisimo.com](https://interrapidisimo.com/), or paste your guide number (`número de guía`) in the box above. Don't have a number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -20,7 +20,7 @@ More than a dozen carriers worldwide share 12-digit numbers — including [FedEx
 
 ## Inter Rapidísimo tracking statuses: what the Spanish words mean
 
-Peek reads Inter Rapidísimo's live tracker directly, so scan lines stay in Spanish whatever your language:
+Peek reads Inter Rapidísimo's live tracker directly. Its scans mean:
 
 | Inter Rapidísimo's words | What it means for you | Peek shows |
 | --- | --- | --- |

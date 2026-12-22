@@ -3,7 +3,7 @@ title: GOFO Italy követés: GFIT számok, állapotok és panaszok
 description: Kövesse GOFO Italy (CIRRO Parcel Italy) csomagját: GFIT és CIIT számok, olasz állapotfordítások, sikertelen kézbesítések, EU 30 napos szabály és AGCOM.
 slug: gofo-italy-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A GOFO Italy (CIRRO Parcel Italy néven is szerepel, üzemeltetője a GOFO Italia s.r.l.) a GOFO belföldi kézbesítési hálózata Olaszország-szerte. Kövesse `GFIT` vagy `CIIT` csomagját a GOFO Express olasz nyomkövetőjén a gofo.com oldalon, vagy illessze be a követési számot a fenti mezőbe. Ha még nincs száma, nézze meg, [hogyan találhatja meg a követési számot](guide:find-tracking-number).
@@ -23,7 +23,7 @@ A GOFO többi hálózata ugyanezt a mintát követi a saját országkódjával a
 
 ## GOFO követési állapotok: mit jelentenek az olasz kifejezések
 
-A Peek a GOFO olasz nyomkövetését olvassa, így a beolvasások az Ön nyelvétől függetlenül a GOFO olasz szavaival jelennek meg. A leggyakoribbak abban a sorrendben, ahogyan egy csomag találkozik velük:
+A Peek a GOFO olasz nyomkövetését olvassa. A leggyakoribb beolvasások abban a sorrendben, ahogyan egy csomag találkozik velük:
 
 | A GOFO szavai | Mit jelent ez Önnek |
 | --- | --- |

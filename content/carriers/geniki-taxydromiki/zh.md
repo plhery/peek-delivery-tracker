@@ -3,7 +3,7 @@ title: Geniki Taxydromiki 物流查询：运单号、状态与联系
 description: 查询希腊和塞浦路斯的 Geniki Taxydromiki 包裹：10 位运单号、各状态含义、派送未成功、理赔与联系方式。
 slug: geniki-taxydromiki-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Geniki Taxydromiki（Γενική Ταχυδρομική，有时称为 General Post）是一家希腊快递公司，在希腊、塞浦路斯、保加利亚和罗马尼亚拥有自有派送网络。你可以在 taxydromiki.com 的 Track & Trace 页面输入 10 位运单号（voucher）查询包裹，或直接粘贴到上方输入框。单号由下单寄件的一方提供，通常是你购物的商家。
@@ -82,7 +82,7 @@ taxydromiki.com 公布的联系方式：
 
 [Peek](/) 无法仅凭 10 位数字确定是 Geniki 运单。当末位数字通过 Geniki 与 ACS、DHL Express 共用的校验规则时，Peek 会同时向 Geniki、DHL Express、ACS 以及其他符合该格式的公司——如 [DHL eCommerce Iberia](carrier:dhl-ecommerce-es)，以及首位不为 0 时的 [Packeta](carrier:packeta)——查询是否有此包裹。若只有 Geniki 查到，页面会显示“Geniki Taxydromiki 有这个包裹的记录。”；若多家快递同时查到（包括 DHL Express），则需要你手动选择。否则点击“更换”选择“Geniki Taxydromiki”：搜索 Bulgaria、Cyprus 或 Romania 也能找到，输入保加利亚语名称 Геники Тахидромики 同样可以。你也可以直接粘贴完整查询链接，如 `https://taxydromiki.com/track/4829173650`（或 `/en/track/`、`/bg/track/`、`/ro/track/`），Peek 会立刻识别为 Geniki。在“符合这个单号”列表中，位于希腊、保加利亚、塞浦路斯或罗马尼亚的用户会看到 Geniki 排在 Peek 目录中未覆盖该国的快递前面。包含多个用 `-` 连接单号的链接无法跟踪，请逐个粘贴单号。
 
-Geniki 查询页的时间不带时区：Peek 按希腊时间读取，并列出 Geniki 自己的历史记录。扫描记录保留 Geniki 的英文原文，如上表所示。表中未列出的扫描也会保留 Geniki 原文，但不单独归入某一阶段。被 Geniki 撤销的扫描会连同撤销记录一起隐藏。
+Geniki 查询页的时间不带时区：Peek 按希腊时间读取，并列出 Geniki 自己的历史记录。表中未列出的扫描也会保留 Geniki 原文，但不单独归入某一阶段。被 Geniki 撤销的扫描会连同撤销记录一起隐藏。
 
 Geniki 不提供预计送达日期、取件点或重量信息，因此 Peek 无法显示。只有过去 60 天内有过扫描的运单，Peek 才会识别为 Geniki；更早的单号请点“更换”手动选择 Geniki。你可以让 Peek 通知你每次扫描、仅重要环节，或仅派送当天。在 Geniki 自己的查件系统正常响应期间，当你打开包裹页或派送当天开启通知时，Peek 最多每 10 分钟查询一次，在包裹进入 `Out for Delivery` 当天的希腊时间早上 6 点起最多每 2 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）；其余时间每小时查询一次。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后，同样改为每小时查询一次；停在“已生成面单”七天无新动态后，改为每 6 小时查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

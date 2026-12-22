@@ -3,7 +3,7 @@ title: Śledzenie MRW: 12-cyfrowy numer, statusy, Point i kontakt
 description: Śledź przesyłkę MRW z Hiszpanii i Portugalii: gdzie jest 12-cyfrowy numer, tłumaczenie hiszpańskich statusów, odbiór w MRW Point, reklamacje i kontakt.
 slug: sledzenie-mrw
 published: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-23
 ---
 
 MRW to iberyjska franczyzowa sieć kurierska obejmująca ponad 550 oddziałów w Hiszpanii, Portugalii, Andorze i na Gibraltarze. Aby sprawdzić status paczki, wpisz numer w polu „No abonados” na [stronie śledzenia MRW](https://www.mrw.es/seguimiento/) (w Portugalii w polu „Não assinante” na [mrw.pt](https://www.mrw.pt/seguimiento/)) albo wklej go bezpośrednio w pole powyżej. Numer znajdziesz w wiadomości e-mail ze sklepu internetowego, w SMS-ie od MRW lub — gdy nadajesz osobiście — na potwierdzeniu nadania z placówki MRW.
@@ -30,7 +30,7 @@ Gdy `mrw.es` wyświetla komunikat „Envío no encontrado” (`mrw.pt`: „Envio
 
 ## Statusy MRW: hiszpańskie komunikaty po polsku
 
-Na `mrw.es` (oraz w Peek) wpisy pojawiają się po hiszpańsku, a na `mrw.pt` po portugalsku. Oto hiszpańskie statusy rozpoznawane przez Peek w typowej kolejności:
+Na `mrw.es` wpisy pojawiają się po hiszpańsku, a na `mrw.pt` po portugalsku. Oto hiszpańskie statusy rozpoznawane przez Peek w typowej kolejności:
 
 | Status na `mrw.es` | Co to oznacza dla ciebie |
 | --- | --- |
@@ -77,7 +77,7 @@ Według oficjalnych stron MRW w Hiszpanii i Portugalii:
 
 [Peek](/) od razu rozpoznaje MRW po formacie złożonym z pięciu cyfr, litery i sześciu cyfr (`48291A573649`). Zwykły 12-cyfrowy numer (`482910573649`, albo `48291/0573649`, z którego Peek usuwa ukośnik) dzieli format z wieloma kurierami, a Peek nie może odpytać MRW w tle na etapie automatycznego rozpoznawania — wybierz więc MRW ręcznie przyciskiem „Zmień” lub „Zmień przewoźnika”. Link ze strony `mrw.es` wskazuje MRW od razu tylko wtedy, gdy zawiera wariant z literą; linki z SMS-ów do umawiania doręczenia nie zawierają numeru przesyłki.
 
-Peek odpytuje hiszpańską wyszukiwarkę MRW, która zwraca dane również dla paczek MRW Portugalia. Opisy zdarzeń pozostają po hiszpańsku (niesklasyfikowane wiersze pojawiają się jako `Actualización de seguimiento`), każdy oddział MRW (kod pocztowy i miejscowość, przy hubach z dopiskiem `(Plataforma)`) trafia na mapę z pominięciem ulicznych adresów sklepów `PointCorner`, a MRW nie podaje przewidywanej daty dostawy. Gdy `mrw.es` zwraca jedynie skrócone podsumowanie bez tabeli historii, Peek uzupełnia przebieg z uniwersalnych serwisów śledzenia albo pokazuje bieżący status z MRW.
+Peek odpytuje hiszpańską wyszukiwarkę MRW, która zwraca dane również dla paczek MRW Portugalia. Każdy oddział MRW (kod pocztowy i miejscowość, przy hubach z dopiskiem `(Plataforma)`) trafia na mapę z pominięciem ulicznych adresów sklepów `PointCorner`, a MRW nie podaje przewidywanej daty dostawy. Gdy `mrw.es` zwraca jedynie skrócone podsumowanie bez tabeli historii, Peek uzupełnia przebieg z uniwersalnych serwisów śledzenia albo pokazuje bieżący status z MRW.
 
 Ponieważ godziny z MRW nie zawierają strefy czasowej, Peek odczytuje je w czasie lokalnym danej placówki i przelicza na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”). Gdy masz przesyłkę otwartą albo w dniu dostawy przy włączonych powiadomieniach, Peek sprawdza status nawet co 10 minut, a na etapie „W doręczeniu” od 6:00 czasu lokalnego nawet co 2 minuty, dopóki odpowiada bezpośrednio serwis MRW (przez zewnętrzne serwisy śledzenia tego dnia nawet co 15 minut, a poza tym co godzinę lub co 3 godziny po dniu bez skanu); w pozostałym czasie oraz po dwóch dniach bez nowości — lub po 12 godzinach na „Zarejestrowana” bądź „Przyjęta przez przewoźnika” — sprawdza co godzinę, z powiadomieniami „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”.
 

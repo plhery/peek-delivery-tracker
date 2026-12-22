@@ -3,7 +3,7 @@ title: Urmărire GOFO Italy: numere GFIT, statusuri și reclamații
 description: Urmărește un colet GOFO Italy (CIRRO Parcel Italy): numere GFIT și CIIT, traduceri statusuri italiene, livrări ratate, regula UE de 30 de zile și AGCOM.
 slug: gofo-italy-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (listat și ca CIRRO Parcel Italy, operat de GOFO Italia s.r.l.) este rețeaua internă de livrare GOFO din toată Italia. Urmărește un colet `GFIT` sau `CIIT` pe pagina italiană de urmărire GOFO Express de pe gofo.com sau lipește numărul de urmărire în caseta de mai sus. Dacă nu ai încă un număr, vezi [cum să găsești un număr de urmărire](guide:find-tracking-number).
@@ -23,7 +23,7 @@ Celelalte rețele GOFO urmează același tipar, cu propriul cod de țară după 
 
 ## Statusurile de urmărire GOFO: ce înseamnă expresiile în italiană
 
-Peek citește urmărirea italiană a GOFO, astfel că scanările apar în cuvintele italiene ale GOFO indiferent de limba ta. Cele obișnuite, în ordinea în care le întâlnește un colet:
+Peek citește urmărirea italiană a GOFO. Scanările obișnuite, în ordinea în care le întâlnește un colet:
 
 | Ce scrie GOFO | Ce înseamnă pentru tine |
 | --- | --- |

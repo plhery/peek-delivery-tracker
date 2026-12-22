@@ -3,7 +3,7 @@ title: Techlink tracking: ZHPHD numbers, statuses and delivery
 description: Track a Techlink (智禾) ZHPHD parcel from China: number format, status meanings, who delivers in your country and what to do when tracking stops.
 slug: techlink-tracking
 published: 2026-10-22
-updated: 2026-12-13
+updated: 2026-12-23
 ---
 
 Techlink (智禾国际物流, Zhihe International Logistics) is a Shenzhen logistics company that ships parcels from China to Europe and America for online sellers. Its numbers start with ZHPHD and end in ML: type yours on Techlink's tracking page, www.techlinksz.cn/trajectory, or in the box above. The shop that sent your order gives the number with its shipping details.
@@ -81,7 +81,7 @@ For anything about your order, the seller is the one to ask. For a delivery prob
 
 [Peek](/) names Techlink straight away for a ZHPHD number: no other carrier in its catalog uses that shape. There's no Techlink link to paste, as its tracking page doesn't put the number in its address.
 
-Peek reads Techlink's own tracker, the same one its tracking page uses, and shows the status, each scan with its country, and the destination country. Techlink's English lines show as it writes them. Its own scans, in China, and any scan abroad that opens with a centre's name in brackets (`【…】`) are read on China's clock; J&T Express Australia's scans of a parcel to Australia on Sydney's, whichever state the depot is in; any other scan on the clock of its country. Peek shows each in your device's time zone. Techlink gives no expected delivery date, weight or service name, so Peek shows none.
+Peek reads Techlink's own tracker, the same one its tracking page uses, and shows the status, each scan with its country, and the destination country. Techlink's own scans, in China, and any scan abroad that opens with a centre's name in brackets (`【…】`) are read on China's clock; J&T Express Australia's scans of a parcel to Australia on Sydney's, whichever state the depot is in; any other scan on the clock of its country. Peek shows each in your device's time zone. Techlink gives no expected delivery date, weight or service name, so Peek shows none.
 
 When Techlink's record holds the delivering carrier's number, Peek looks at its shape. An international postal number (two letters, nine digits, two letters) points to the post of the destination country; a number only one carrier in Peek's catalog uses points to that carrier. When Peek reads that carrier's own tracking, it asks it and switches to it once it shows progress as recent as Techlink's. The parcel keeps its ZHPHD number and shows the other one with it. Otherwise Peek stays on Techlink's tracker, whose lines seen so far end at `Arrive at the destination airport` or a few steps later, in the destination country: expect its history to end there.
 

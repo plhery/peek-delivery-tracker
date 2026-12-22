@@ -3,7 +3,7 @@ title: GOFO Netherlands tracking: GFNL numbers, statuses and help
 description: Track a GOFO Netherlands (CIRRO Parcel NL) parcel: GFNL and CINL codes, Dutch scan meanings, 3 delivery attempts, 14-day warehouse hold and customer support.
 slug: gofo-netherlands-tracking
 published: 2026-12-08
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Netherlands (`GOFO Netherlands B.V.`, also listed in Peek as **GOFO NL** and **CIRRO Parcel Netherlands**) is the Dutch delivery network of GOFO, a U.S.-founded last-mile carrier launched in August 2023 that partners with local Delivery Service Providers across the Netherlands. Its tracking numbers begin with `GFNL` or `CINL`: track one on [GOFO Netherlands' tracking page](https://www.gofo.com/nl/tracking-results/) or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -23,7 +23,7 @@ GOFO Netherlands codes start with `GFNL` or `CINL` followed by 13 or 14 digits, 
 
 ## GOFO Netherlands tracking statuses: what the Dutch words mean
 
-Peek reads GOFO's Dutch tracker directly, so scan descriptions stay in Dutch whatever your language:
+Peek reads GOFO's Dutch tracker directly. Its scans mean:
 
 | GOFO's Dutch wording | What it means for you | Peek shows |
 | --- | --- | --- |

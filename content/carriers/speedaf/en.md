@@ -3,7 +3,7 @@ title: Speedaf Express tracking: numbers, statuses and contacts
 description: Track a Speedaf Express (速达非) parcel from China to Nigeria, Kenya, Ghana, Pakistan or the UAE: NG/KE/PK numbers, pending Tax status, 3 attempts and hotlines.
 slug: speedaf-tracking
 published: 2026-10-28
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Speedaf Express (速达非, founded in 2019 with ZTO among its original shareholders) flies e-commerce parcels from China to Africa, the Middle East, Pakistan and parts of Europe, delivering them through its own couriers (5–10 working days reference time on eParcel). Track your country-coded waybill (`NG…`, `KE…`, `PK…`, `AE…`) in capitals on [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in Speedaf's app or in the box above.
@@ -111,7 +111,7 @@ Peek reads Speedaf's own tracking: the status, the history, the destination coun
 
 If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; a 12-digit number that isn't filed under Speedaf shows "Waiting for Speedaf’s first scan" while Speedaf doesn't know it yet. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
-Speedaf's lines appear as written, in English or else Chinese, minus the courier's and clerk's names and the courier's phone. The name of whoever signed for the parcel stays in the delivery scan for you; a shared link hides it and shows that scan as `Delivered`. Peek also leaves out the proof of delivery, the duty payment link and the box count, and follows only the number you added, not a waybill's other boxes. Speedaf delivers itself, so there's no second carrier.
+The name of whoever signed for the parcel stays in the delivery scan for you; a shared link hides it and shows that scan as `Delivered`. Peek also leaves out the proof of delivery, the duty payment link and the box count, and follows only the number you added, not a waybill's other boxes. Speedaf delivers itself, so there's no second carrier.
 
 While Speedaf's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Speedaf scans the parcel out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 

@@ -83,7 +83,7 @@ Gdy masz paczkę otwartą w Peek albo w dniu doręczenia z włączonymi powiadom
 
 ### Jak śledzić paczkę Correos de Chile po polsku?
 
-Wklej numer do Peek. Oryginalne opisy pozostają po hiszpańsku, ale Peek przyporządkowuje znane etapy do polskich kategorii, a tabela wyżej je wyjaśnia.
+Wklej numer do Peek. Peek przyporządkowuje znane etapy do polskich kategorii, a tabela wyżej je wyjaśnia.
 
 ### Co oznacza „ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS”?
 

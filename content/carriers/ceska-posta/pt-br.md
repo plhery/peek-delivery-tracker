@@ -3,7 +3,7 @@ title: Rastreamento Česká pošta (Correios da Tchéquia) e status
 description: Rastreie encomendas da Česká pošta ou Balíkovna: onde achar o código, significado dos status em inglês, entregas não realizadas, prazos de retirada e contatos.
 slug: ceska-posta-czech-post-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A Česká pošta (Correios da Tchéquia / Czech Post) é o operador postal nacional da República Tcheca, e a Balíkovna é sua marca de encomendas. Rastreie no [Track & Trace em inglês](https://www.postaonline.cz/en/trackandtrace), no aplicativo Pošta Online ou colando o código na caixa acima. O código está na etiqueta de envio, no SMS ou e-mail da Česká pošta ou no aviso deixado na caixa de correio.
@@ -74,7 +74,7 @@ Canais publicados nos sites da Česká pošta:
 
 O [Peek](/) reconhece de imediato códigos domésticos da Česká pošta iniciados por `B`, `D`, `NB`, `NP` ou `NR`; outras letras nesse formato não indicam nenhuma transportadora — escolha "Česká pošta" em "Trocar". Em códigos internacionais terminados em `CZ` com dígito verificador válido, o Peek consulta Česká pošta (e [Chronopost](carrier:chronopost)), exibindo "Česká pošta está com esta encomenda." quando ela reconhece o código, ou "Ainda não encontrada em …" até reconhecer. Envios de correios estrangeiros ficam primeiro no correio de origem e passam à Česká pošta assim que o correio estrangeiro indica destino Tchéquia (ou não indica destino e você está na Tchéquia) e a Česká pošta apresenta movimentação datada tão recente quanto a última do correio de origem; senão, use "Trocar". Links de `postaonline.cz` com `/trackandtrace/-/zasilka/` seguido do código também funcionam.
 
-A Česká pošta informa apenas o dia de cada etapa, sem horário. O Peek consulta a Česká pošta e também busca um histórico com horários em [serviços universais de rastreamento](guide:universal-tracker): quando um serviço traz etapas extras ou novo status, o Peek exibe esse histórico e reconsulta a Česká pošta a cada 6 horas; quando apenas completa os horários das mesmas etapas, exibe os horários mantendo prioridade à Česká pošta; sem alternativa, lista as etapas da Česká pošta por data sem horário. Os status preservam o inglês da Česká pošta, podendo mostrar o nome da agência ou ponto Balíkovna (sem endereço) e o peso. A Česká pošta não informa data prevista; códigos postais, dados de contra reembolso e número de volumes ficam de fora, com alertas de mudança de status.
+A Česká pošta informa apenas o dia de cada etapa, sem horário. O Peek consulta a Česká pošta e também busca um histórico com horários em [serviços universais de rastreamento](guide:universal-tracker): quando um serviço traz etapas extras ou novo status, o Peek exibe esse histórico e reconsulta a Česká pošta a cada 6 horas; quando apenas completa os horários das mesmas etapas, exibe os horários mantendo prioridade à Česká pošta; sem alternativa, lista as etapas da Česká pošta por data sem horário. O Peek pode mostrar o nome da agência ou ponto Balíkovna (sem endereço) e o peso. A Česká pošta não informa data prevista; códigos postais, dados de contra reembolso e número de volumes ficam de fora, com alertas de mudança de status.
 
 ## Perguntas sobre o rastreamento da Česká pošta
 

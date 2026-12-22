@@ -3,7 +3,7 @@ title: GOFO France izsekošana: GFFR numuri, statusi, palīdzība
 description: Izsekojiet GOFO sūtījumu Francijā: kā izskatās GFFR un CIFR numuri, ko nozīmē GOFO franču statusi un kur vērsties kavējuma vai pazušanas gadījumā.
 slug: gofo-france-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France ir Francijas tīkls, kas pieder GOFO, paku pārvadātājam ar tīkliem vairākās valstīs, un tas piegādā sūtījumus Francijā. Peek pārvadātāju sarakstā tas pazīstams arī kā CIRRO Parcel France. Tā izsekošanas numuri sākas ar `GFFR` vai `CIFR`: izsekojiet numuru GOFO Francijas izsekošanas lapā, vietnē gofo.com vai ielīmējiet to augšējā lodziņā. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -25,7 +25,7 @@ Citi GOFO tīkli ievēro to pašu modeli ar savu valsts kodu aiz `GF` vai `CI`. 
 
 ## GOFO izsekošanas statusi: ko nozīmē franču vārdi
 
-Peek lasa GOFO Francijas izsekošanu, tāpēc skenējumi parādās GOFO franču valodas formulējumos neatkarīgi no jūsu valodas. Parastie statusi secībā, kādā sūtījums tos iziet:
+Peek lasa GOFO Francijas izsekošanu. Parastie statusi secībā, kādā sūtījums tos iziet:
 
 | GOFO raksta | Ko tas nozīmē jums |
 | --- | --- |

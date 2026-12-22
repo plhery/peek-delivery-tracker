@@ -3,7 +3,7 @@ title: GOFO France jälgimine: GFFR-numbrid, staatused, abi
 description: Jälgi GOFO pakki Prantsusmaal: kuidas näevad välja GFFR- ja CIFR-numbrid, mida tähendavad prantsuskeelsed staatused ning kelle poole mure korral pöörduda.
 slug: gofo-france-paki-jalgimine
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France on mitmes riigis tegutseva pakivedaja GOFO Prantsusmaa võrgustik, mis tarnib pakke Prantsusmaa piires. Peeki vedajate nimekiri tunneb seda ka nimega CIRRO Parcel France. Selle jälgimisnumbrid algavad tähtedega `GFFR` või `CIFR`: jälgi numbrit GOFO Prantsuse jälgimislehel, aadressil gofo.com või kleebi see ülalolevasse kasti. Pole veel numbrit? Vaata [kuidas leida jälgimisnumber](guide:find-tracking-number).
@@ -25,7 +25,7 @@ GOFO teised võrgustikud järgivad sama mustrit oma riigikoodiga `GF` või `CI` 
 
 ## GOFO jälgimisstaatused: mida prantsuskeelsed tekstid tähendavad
 
-Peek loeb GOFO Prantsusmaa jälgimist, nii et skaneeringud ilmuvad GOFO prantsuskeelsetes sõnades sõltumata sinu keelest. Tavapärased staatused järjekorras, nagu pakk neid kohtab:
+Peek loeb GOFO Prantsusmaa jälgimist. Tavapärased staatused järjekorras, nagu pakk neid kohtab:
 
 | GOFO ütleb | Mida see sinu jaoks tähendab |
 | --- | --- |

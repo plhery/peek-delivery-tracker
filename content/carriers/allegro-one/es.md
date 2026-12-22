@@ -3,7 +3,7 @@ title: Seguimiento Allegro One: One Box, One Punkt y One Kurier
 description: Sigue un paquete de Allegro One en Polonia: formatos del número, qué significa cada estado, recogida en One Box o One Punkt, plazos, reclamaciones y ayuda.
 slug: seguimiento-allegro-one
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Allegro One es la red propia de reparto de Allegro, el mercado online polaco operado por Allegro sp. z o.o. (con sede en Poznań): taquillas Allegro One Box, puntos de recogida Allegro One Punkt y entrega a domicilio Allegro One Kurier, integrados en Allegro Delivery dentro de Polonia. Sigue tu envío en allegro.pl o en la app de Allegro bajo *Moje przesyłki* (Mis envíos), en la página de seguimiento de Allegro Delivery o pegando el número arriba. El número figura en los detalles de tu compra, en la app y en el correo que Allegro envía al añadirse.
@@ -31,7 +31,7 @@ En Allegro Delivery también reparten socios: DPD en Allegro One Punkt; DPD, DHL
 
 ## Estados de Allegro One: qué significan
 
-El seguimiento de Allegro publica cada escaneo en polaco o en inglés. En español, Peek muestra los textos en inglés de Allegro:
+El seguimiento de Allegro publica cada escaneo en polaco o en inglés. En español, Peek lee los textos en inglés de Allegro:
 
 | Estado en Allegro One | Qué significa | Etapa en Peek |
 | --- | --- | --- |

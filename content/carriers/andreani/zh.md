@@ -3,7 +3,7 @@ title: Andreani 物流查询：阿根廷运单号与状态说明
 description: 查询阿根廷 Andreani 快递包裹：15 位运单号形态、西班牙语物流状态中文解释、停更或丢失后的处理方式及 Peek 跟踪方法。
 slug: andreani-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 Andreani 是一家阿根廷快递公司。Peek 目录在阿根廷和巴西收录了它，也以 Correo Andreani 和 Grupo Logístico Andreani 的名称收录。网购订单可能由 Andreani 承运：运单号在商家的发货邮件或订单页里。将单号或 andreani.com 查询链接粘贴到上方输入框即可。Andreani 自己的查询页在 andreani.com，Peek 读取的就是它，本页为你逐条解释各项状态。
@@ -43,7 +43,7 @@ Andreani 查询系统用西班牙语标题为记录分组。Peek 已知的四组
 
 表中的网点与城镇仅为示例，你的记录会显示实际途经的网点。`C.a.b.a.` 指布宜诺斯艾利斯自治市（Ciudad Autónoma de Buenos Aires）。
 
-Peek 会保留 Andreani 的西班牙语原文，并将其归入 Peek 的状态阶段。Peek 尚未单独映射的句子会沿用其所在分组的阶段：例如 `En camino` 下的任意记录均显示为“运输中”。Peek 会去掉记录中的电话号码和身份证件号。更多见[物流状态含义](guide:tracking-statuses)（英文）。
+Peek 会将 Andreani 的记录归入 Peek 的状态阶段。Peek 尚未单独映射的句子会沿用其所在分组的阶段：例如 `En camino` 下的任意记录均显示为“运输中”。Peek 会去掉记录中的电话号码和身份证件号。更多见[物流状态含义](guide:tracking-statuses)（英文）。
 
 ## Andreani 在阿根廷如何派送
 
@@ -115,7 +115,7 @@ Peek 会保留 Andreani 的西班牙语原文，并将其归入 Peek 的状态�
 
 ### 怎么看懂 Andreani 的西班牙语物流？
 
-把单号粘贴到 Peek 即可。Andreani 原文保留西班牙语，但 Peek 会为每条记录标上中文阶段，同时上方表格也解释了这些句子。
+把单号粘贴到 Peek 即可。Peek 会为 Andreani 的每条记录标上中文阶段，同时上方表格也解释了这些句子。
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – 名称与国家、15 位形态、其他参考号、andreani.com 链接、查询请求、西班牙语记录与分组及其阶段、隐藏电话与证件号、阿根廷时区、其网站展示与 Peek 省略内容、无预计送达日

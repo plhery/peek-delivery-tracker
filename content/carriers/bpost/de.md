@@ -27,7 +27,7 @@ Beginnt dein Strichcode mit U, dient er nur dem Zoll: Absender oder Käufer habe
 
 ## Was die Status bei bpost bedeuten
 
-In Track & Trace stehen die Schritte in der Sprache, die du dort wählst: Deutsch, Französisch, Niederländisch oder Englisch. Peek zeigt immer die englischen Texte von bpost, und so stehen sie auch hier, ungefähr in der Reihenfolge, in der ein Paket sie sammelt:
+In Track & Trace stehen die Schritte in der Sprache, die du dort wählst: Deutsch, Französisch, Niederländisch oder Englisch. Das sind die englischen Texte von bpost, ungefähr in der Reihenfolge, in der ein Paket sie sammelt:
 
 | bpost schreibt | Was es für dich heißt |
 | --- | --- |
@@ -121,7 +121,7 @@ Halt den Strichcode bereit.
 
 Schickt eine Post im Ausland das Paket mit ihrer eigenen Nummer (zwei Buchstaben, neun Ziffern, ihr Länderkürzel), verfolgt Peek es zuerst dort. Bei gültiger Prüfziffer fragt Peek auch bpost, wenn diese Post Belgien als Ziel meldet. Meldet sie kein Ziel oder antwortet sie nicht, fragt Peek bpost, wenn es dich in Belgien verortet. Zeigt bpost einen datierten Schritt, der mindestens so neu ist wie der letzte aus dem Ausland, wechselt Peek zu bpost und behält den Verlauf.
 
-Peek fragt bpost direkt, ohne Postleitzahl, und zeigt die Scans auf Englisch, mit Ort, Gewicht und Maßen. Scans in Belgien liest Peek in belgischer Zeit und zeigt sie in der Zeitzone deines Geräts. Wartet das Paket an einer Abholstelle oder in einem bbox-Automaten, siehst du deren Namen und Adresse, auch nach dem Abholen. `The postman's delivery round for your item has started` setzt das Paket auf „In Zustellung“, `Item available at …` auf „Abholbereit“, `Item delivered` auf „Zugestellt“, ein Paket, das wieder beim Absender ist, auf „Zurück an Absender“.
+Peek fragt bpost direkt, ohne Postleitzahl, und zeigt die Scans mit Ort, Gewicht und Maßen. Scans in Belgien liest Peek in belgischer Zeit und zeigt sie in der Zeitzone deines Geräts. Wartet das Paket an einer Abholstelle oder in einem bbox-Automaten, siehst du deren Namen und Adresse, auch nach dem Abholen. `The postman's delivery round for your item has started` setzt das Paket auf „In Zustellung“, `Item available at …` auf „Abholbereit“, `Item delivered` auf „Zugestellt“, ein Paket, das wieder beim Absender ist, auf „Zurück an Absender“.
 
 Bei geöffnetem Paket oder am Liefertag mit aktiven Mitteilungen prüft Peek bis zu alle 10 Minuten, in Zustellung bis zu alle 2 Minuten (am Tag der Zustelltour ab 6:00 Uhr Ortszeit und solange bpost selbst antwortet; über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Mitteilungen wählst du selbst: „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Ein voraussichtliches Lieferdatum zeigt Peek nicht. Zoll zahlen und Optionen ändern kannst du nur bei bpost, und kontaktieren musst du bpost selbst.
 

@@ -3,7 +3,7 @@ title: GOFO Italy tracking: GFIT numbers, statuses and complaints
 description: Track a GOFO Italy (CIRRO Parcel Italy) parcel: GFIT and CIIT numbers, Italian status translations, missed deliveries, EU 30-day rule and AGCOM complaints.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (also listed as CIRRO Parcel Italy, operated by GOFO Italia s.r.l.) is GOFO's domestic delivery network across Italy. Track a `GFIT` or `CIIT` parcel on GOFO Express's Italian tracker on gofo.com, or paste the tracking number in the box above. If you don't have a number yet, see [how to find a tracking number](guide:find-tracking-number).
@@ -23,7 +23,7 @@ GOFO's other networks follow the same pattern, with their own country after `GF`
 
 ## GOFO tracking statuses: what the Italian words mean
 
-Peek reads GOFO's Italian tracking, so the scans appear in GOFO's Italian words whatever your language. The usual ones, in the order a parcel meets them:
+Peek reads GOFO's Italian tracking. The usual scans, in the order a parcel meets them:
 
 | GOFO's words | What it means for you |
 | --- | --- |

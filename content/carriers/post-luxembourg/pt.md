@@ -3,7 +3,7 @@ title: Seguimento POST Luxembourg: números, estados e contacto
 description: Segue uma encomenda ou correio registado POST Luxembourg: formato LU, estados, PackUp, avisos, alfândega e contactos.
 slug: seguimento-post-luxembourg
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A POST Luxembourg é o serviço postal nacional do Luxemburgo, que também gere uma rede de telecomunicações e um banco. Segue uma encomenda ou envio registado na sua [página Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu leva lá também), na app POST Parcel & Mail ou colando o número na caixa acima. O número vem de quem enviou o objeto e está impresso no talão de expedição.
@@ -32,7 +32,7 @@ Nenhum número da loja? Vê [onde encontrar um número de seguimento](guide:find
 
 ## O que significam os estados de seguimento POST Luxembourg
 
-Os estados da POST são os [nomes dos eventos postais internacionais (UPU)](guide:tracking-statuses), indicados aqui em inglês tal como o Peek os apresenta. Cada registo traz o dia mas não a hora, por vezes com o posto ou centro postal que o registou. Por ordem:
+Os estados da POST são os [nomes dos eventos postais internacionais (UPU)](guide:tracking-statuses), indicados aqui em inglês. Cada registo traz o dia mas não a hora, por vezes com o posto ou centro postal que o registou. Por ordem:
 
 | Estado POST Luxembourg | O que significa para ti |
 | --- | --- |

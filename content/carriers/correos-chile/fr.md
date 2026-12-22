@@ -83,7 +83,7 @@ Tant que tu gardes le colis ouvert dans Peek, ou le jour de sa livraison avec le
 
 ### Comment suivre un colis Correos de Chile en français ?
 
-Colle le numéro dans Peek. Les libellés restent en espagnol, mais Peek classe les lignes reconnues sous des étapes en français, et le tableau ci-dessus les explique.
+Colle le numéro dans Peek. Peek classe les lignes reconnues sous des étapes en français, et le tableau ci-dessus les explique.
 
 ### Que signifie « ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS » ?
 

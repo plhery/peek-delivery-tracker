@@ -3,7 +3,7 @@ title: Seguimiento POST Luxembourg: números, estados y contacto
 description: Sigue un paquete o envío certificado de POST Luxembourg: formato LU, estados, PackUp, avisos, aduanas y teléfonos de contacto.
 slug: seguimiento-post-luxembourg
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 POST Luxembourg es el servicio postal nacional de Luxemburgo, que también opera una red de telecomunicaciones y un banco. Sigue un paquete o envío certificado en su [página Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu también lleva allí), en la app POST Parcel & Mail o pegando el número en el recuadro de arriba. El número te lo facilita quien hizo el envío y figura impreso en el resguardo de expedición.
@@ -32,7 +32,7 @@ Un paquete que llega a Luxemburgo desde el extranjero conserva el número asigna
 
 ## Qué significan los estados de seguimiento de POST Luxembourg
 
-Los estados de POST son los [eventos postales internacionales (UPU)](guide:tracking-statuses), mostrados aquí en inglés tal como los enseña Peek. Cada escaneo indica el día pero no la hora, a veces con la oficina postal o centro que lo registró. En el orden en que suelen aparecer:
+Los estados de POST son los [eventos postales internacionales (UPU)](guide:tracking-statuses), mostrados aquí en inglés. Cada escaneo indica el día pero no la hora, a veces con la oficina postal o centro que lo registró. En el orden en que suelen aparecer:
 
 | Estado de POST Luxembourg | Qué significa para ti |
 | --- | --- |
@@ -91,7 +91,7 @@ Para un número acabado en `LU` con dígito de control válido, [Peek](/) pregun
 
 Un paquete procedente del extranjero queda asignado a su correo de origen, pero la consulta de POST lo admite: elige «POST Luxembourg» con «Cambiar» o pega un enlace de post.lu. Peek también pregunta a POST por su cuenta cuando el correo extranjero nombra a POST o, en un número postal con dígito de control válido, indica Luxemburgo como destino, o no indica país o no responde mientras Peek te sitúa en Luxemburgo. Cambia a POST, conservando el historial extranjero, en cuanto POST muestra un escaneo con fecha al menos tan reciente como el último del correo extranjero.
 
-Los escaneos de POST llevan día pero no hora: Peek muestra el historial propio de POST, cada escaneo bajo su día y en el orden de POST, conservando los textos en inglés. No hay fecha estimada de entrega, punto de recogida ni peso. Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos — y cada 2 minutos desde las 6:00 hora de Luxemburgo el día en que aparece `Item out for delivery`, mientras responda el seguimiento propio de POST (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). En el resto de casos, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin nuevos escaneos, Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el…» con la fecha) y, una vez superada «Etiqueta creada», también «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a POST Luxembourg». Puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega».
+Los escaneos de POST llevan día pero no hora: Peek muestra el historial propio de POST, cada escaneo bajo su día y en el orden de POST. No hay fecha estimada de entrega, punto de recogida ni peso. Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos — y cada 2 minutos desde las 6:00 hora de Luxemburgo el día en que aparece `Item out for delivery`, mientras responda el seguimiento propio de POST (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). En el resto de casos, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), comprueba cada hora, y cada 6 horas tras siete días en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Si un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin nuevos escaneos, Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el…» con la fecha) y, una vez superada «Etiqueta creada», también «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a POST Luxembourg». Puede avisarte con «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
 ## Preguntas sobre el seguimiento de POST Luxembourg
 

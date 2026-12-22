@@ -3,7 +3,7 @@ title: GLS Italy Sendungsverfolgung: Nummern, Status & Kontakt
 description: GLS-Paket in Italien verfolgen: Sendungsnummer, Bedeutung der Status, verpasste Zustellung, GLS Points, Giacenza und Kontakt.
 slug: gls-italy-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 GLS Italy ist die italienische Gesellschaft der GLS-Gruppe, ein Netz lokaler Depots (jeweils *Sede* genannt), die als Franchise-Betriebe unter GLS Italy S.p.A. arbeiten. Verfolge ein Paket auf der [Track-&-Trace-Seite von GLS](https://gls-group.com/IT/en/online-services/track-trace/), in der kostenlosen GLS-App oder indem du die Nummer oben einfügst. Die Nummer erhältst du beim Versand vom Absender, meist vom Shop.
@@ -81,7 +81,7 @@ Kanäle von GLS Italy:
 
 [Peek](/) fragt GLS Italy sowohl bei nationalen Nummern mit zwei Buchstaben und neun Ziffern als auch beim Format aus einem Buchstaben, einer Ziffer und neun Ziffern ab und zeigt „GLS Italy hat dieses Paket.“, sobald GLS es kennt. Für eine nationale Nummer mit weniger als neun Ziffern wähle GLS Italy über „Ändern“; die ID Collo kann Peek nicht verfolgen, nimm also die Sendungsnummer. Auch Tracking-Links von gls-group.com oder gls-group.eu mit /IT/ im Pfad funktionieren, Links von gls-italy.com dagegen nicht. Bei 11-stelligen internationalen Nummern fragt Peek GLS Frankreich, Deutschland und Schweiz ab, nie GLS Italy; kennt GLS Germany deine Nummer, fragt Peek nach der Lieferpostleitzahl.
 
-Die Scan-Zeiten von GLS Italy enthalten keine Zeitzone: Peek liest sie in italienischer Zeit und zeigt GLS Italys eigenen Verlauf. Hat der neueste Scan ein Datum ohne Uhrzeit, ergänzt Peek Zeiten aus universellen Tracking-Diensten, die das Paket kennen. Die Einträge im Verlauf bleiben im englischen Wortlaut von GLS; den Status des Pakets zeigt Peek in deiner Sprache, etwa „Zugestellt“. Auch das Gewicht wird angezeigt.
+Die Scan-Zeiten von GLS Italy enthalten keine Zeitzone: Peek liest sie in italienischer Zeit und zeigt GLS Italys eigenen Verlauf. Hat der neueste Scan ein Datum ohne Uhrzeit, ergänzt Peek Zeiten aus universellen Tracking-Diensten, die das Paket kennen. Auch das Gewicht wird angezeigt.
 
 Der einzige angezeigte voraussichtliche Liefertag ist der nach einer verpassten Zustellung gebuchte Termin: GLS schreibt ihn `Consegna prenotata il` samt Datum auf Italienisch, auch zwischen englischen Status. Abholstelle und Absender zeigt Peek nicht, und deinen Namen lässt es weg; deine Stadt, die GLS mit der Lieferadresse angibt, markiert das Ende der Route auf deiner eigenen Karte, und geteilte Links zeigen sie nie. Ein unter neuer Nummer weitergeleitetes oder zurückgesandtes Paket wird nicht verfolgt, und alte Sendungen erscheinen als nicht gefunden.
 

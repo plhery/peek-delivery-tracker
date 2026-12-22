@@ -3,7 +3,7 @@ title: GOFO Italy jälgimine: GFIT-numbrid, staatused ja kaebused
 description: Jälgi GOFO Italy (CIRRO Parcel Italy) pakki: GFIT- ja CIIT-numbrid, itaalia staatuste tõlked, luhtunud tarned, EL-i 30 päeva reegel ja AGCOM-i kaebused.
 slug: gofo-italy-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (märgitud ka kui CIRRO Parcel Italy, haldaja GOFO Italia s.r.l.) on GOFO riigisisene tarnevõrk üle kogu Itaalia. Jälgi `GFIT`- või `CIIT`-pakki GOFO Expressi itaaliakeelsel jälgimislehel aadressil gofo.com või kleebi jälgimisnumber ülalolevasse kasti. Kui sul veel numbrit pole, vaata, [kuidas jälgimisnumbrit leida](guide:find-tracking-number).
@@ -23,7 +23,7 @@ GOFO teised võrgud järgivad sama mustrit oma riigikoodiga `GF` või `CI` järe
 
 ## GOFO jälgimisstaatused: mida itaaliakeelsed sõnad tähendavad
 
-Peek loeb GOFO itaaliakeelset jälgimist, seega ilmuvad skaneeringud GOFO itaalia sõnades olenemata sinu keelest. Tavapärased read selles järjekorras, nagu pakk neid läbib:
+Peek loeb GOFO itaaliakeelset jälgimist. Tavapärased read selles järjekorras, nagu pakk neid läbib:
 
 | GOFO sõnad | Mida see sinu jaoks tähendab |
 | --- | --- |

@@ -3,7 +3,7 @@ title: Rastreamento Allegro One: One Box, One Punkt e One Kurier
 description: Rastreie encomendas Allegro One na Polônia: onde achar o código, significado dos status, códigos e prazos do One Box, atrasos, reclamações e contato.
 slug: rastreamento-allegro-one
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A Allegro One é a rede própria de entregas do marketplace polonês Allegro: armários de encomendas Allegro One Box, pontos de retirada Allegro One Punkt e entrega domiciliar Allegro One Kurier, todos integrados ao Allegro Delivery. Rastreie uma encomenda na Allegro em "Moje przesyłki" (Minhas encomendas), na página de rastreamento da Allegro ou colando o código na caixa acima. O número aparece nos detalhes da sua compra, no aplicativo e no e-mail enviado pela Allegro assim que o código é registrado.
@@ -31,7 +31,7 @@ O Allegro Delivery também opera com ORLEN Paczka, DHL e DPD. Os envios dessas p
 
 ## Status de rastreamento da Allegro One explicados
 
-O sistema da Allegro publica cada leitura em polonês ou em inglês. Estas são as mensagens em inglês — exibidas pelo Peek salvo se você usar o app em polonês — na ordem em que o pacote passa por elas:
+O sistema da Allegro publica cada leitura em polonês ou em inglês. Estas são as mensagens em inglês, na ordem em que o pacote passa por elas:
 
 | Status da Allegro One | O que significa para você |
 | --- | --- |

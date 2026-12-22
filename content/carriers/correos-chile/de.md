@@ -83,7 +83,7 @@ Solange du das Paket in Peek geöffnet hast, oder am Liefertag mit aktiven Benac
 
 ### Wie verfolge ich ein Correos de Chile Paket auf Deutsch?
 
-Füge die Nummer in Peek ein. Die Originalzeilen bleiben auf Spanisch, doch Peek ordnet bekannte Schritte deutschen Etappen zu, und die Tabelle oben erklärt sie.
+Füge die Nummer in Peek ein. Peek ordnet bekannte Schritte deutschen Etappen zu, und die Tabelle oben erklärt sie.
 
 ### Was bedeutet „ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS“?
 

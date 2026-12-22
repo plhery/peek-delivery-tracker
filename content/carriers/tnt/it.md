@@ -25,7 +25,7 @@ TNT gestisce oltre 2 milioni di spedizioni internazionali al mese, perciò i cod
 
 ## Stati del tracciamento TNT: cosa significano
 
-Peek legge il tracciamento internazionale di `tnt.com` in inglese, quindi gli eventi compaiono con la dicitura originale inglese di TNT mentre la fase generale è tradotta in italiano:
+Peek legge il tracciamento internazionale di `tnt.com` in inglese. Queste sono le diciture di TNT, con la fase che mostra Peek:
 
 | Messaggio TNT in Peek (`tnt.com`) | Fase in Peek | Cosa significa per te |
 | --- | --- | --- |

@@ -26,7 +26,7 @@ Sur la page de suivi d'iMile, saisis le code sous « TYPE YOUR ORDER NUMBER » ;
 
 ## Statuts du suivi iMile : ce qu'ils veulent dire
 
-Les scans d'iMile s'affichent en anglais, tels que Peek les lit. Les mentions entre crochets `【】` désignent un centre iMile ou un code d'aéroport : ton suivi indiquera donc d'autres lieux. Voici les lignes les plus fréquentes, dans l'ordre du parcours :
+Les scans d'iMile sont en anglais, tels que Peek les lit. Les mentions entre crochets `【】` désignent un centre iMile ou un code d'aéroport : ton suivi indiquera donc d'autres lieux. Voici les lignes les plus fréquentes, dans l'ordre du parcours :
 
 | iMile écrit | Ce que ça veut dire pour toi |
 | --- | --- |

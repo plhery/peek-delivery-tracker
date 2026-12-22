@@ -83,7 +83,7 @@ Enquanto tiveres a encomenda aberta no Peek, ou no dia da entrega com as notific
 
 ### Como seguir uma encomenda Correos de Chile em português?
 
-Cola o número no Peek. Os textos originais ficam em espanhol, mas o Peek agrupa as linhas conhecidas em etapas em português, explicadas na tabela acima.
+Cola o número no Peek. O Peek agrupa as linhas conhecidas em etapas em português, explicadas na tabela acima.
 
 ### O que significa «ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS»?
 

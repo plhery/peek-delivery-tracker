@@ -3,7 +3,7 @@ title: GOFO France nyomkövetés: GFFR számok, állapotok
 description: Kövesd nyomon GOFO-csomagodat Franciaországban: hogyan néznek ki a GFFR és CIFR számok, mit jelentenek a francia állapotok, és kihez fordulj gond esetén.
 slug: gofo-france-nyomkovetes
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A GOFO France a több országban hálózattal rendelkező GOFO csomagszállító francia hálózata, amely Franciaországon belül kézbesít csomagokat. A Peek fuvarozólistája CIRRO Parcel France néven is ismeri. Nyomkövetési számai `GFFR` vagy `CIFR` karakterekkel kezdődnek: kövesd a számot a GOFO francia nyomkövetési oldalán, a gofo.com címen, vagy illeszd be a fenti mezőbe. Még nincs számod? Lásd: [hogyan találod meg a nyomkövetési számot](guide:find-tracking-number).
@@ -25,7 +25,7 @@ A GOFO többi hálózata ugyanazt a mintát követi, a saját országkódjával 
 
 ## GOFO nyomkövetési állapotok: mit jelentenek a francia kifejezések
 
-A Peek a GOFO francia nyomkövetését olvassa, ezért a szkennelések a nyelvedtől függetlenül a GOFO francia szövegével jelennek meg. A leggyakoribbak abban a sorrendben, ahogyan egy csomag végighalad rajtuk:
+A Peek a GOFO francia nyomkövetését olvassa. A leggyakoribb szkennelések abban a sorrendben, ahogyan egy csomag végighalad rajtuk:
 
 | A GOFO ezt írja | Mit jelent ez neked |
 | --- | --- |

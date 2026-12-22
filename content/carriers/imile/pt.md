@@ -26,7 +26,7 @@ Na página de rastreio da iMile, introduz o código em «TYPE YOUR ORDER NUMBER�
 
 ## Estados do rastreio iMile: o que quer dizer cada um
 
-As leituras da iMile aparecem em inglês, tal como o Peek as lê. Os nomes entre parênteses `【】` indicam centros da iMile ou códigos de aeroporto, pelo que na tua encomenda vais ver outros locais. Eis as linhas mais habituais, pela ordem do percurso:
+As leituras da iMile estão em inglês, tal como o Peek as lê. Os nomes entre parênteses `【】` indicam centros da iMile ou códigos de aeroporto, pelo que na tua encomenda vais ver outros locais. Eis as linhas mais habituais, pela ordem do percurso:
 
 | A iMile escreve | O que significa para ti |
 | --- | --- |

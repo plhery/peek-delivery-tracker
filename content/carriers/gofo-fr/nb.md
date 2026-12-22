@@ -3,7 +3,7 @@ title: GOFO France sporing: GFFR-numre, statuser og hjelp
 description: Spor en GOFO-pakke i Frankrike: hvordan GFFR- og CIFR-numre ser ut, hva GOFOs franske statuser betyr, og hvem du spør ved forsinkelse eller tap.
 slug: gofo-france-sporing
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France er det franske nettverket til GOFO, en pakketransportør med nettverk i flere land, og leverer pakker innenfor Frankrike. Peeks transportørliste kjenner det også som CIRRO Parcel France. Sporingsnumrene starter med `GFFR` eller `CIFR`: spor et på GOFOs franske sporingsside, på gofo.com, eller lim det inn i feltet over. Ikke noe nummer ennå? Se [hvordan du finner et sporingsnummer](guide:find-tracking-number).
@@ -25,7 +25,7 @@ GOFOs øvrige nettverk følger samme mønster med sin egen landskode etter `GF` 
 
 ## GOFO-sporingsstatuser: hva de franske ordene betyr
 
-Peek leser GOFOs franske sporing, så skanningene vises med GOFOs franske ordlyd uansett hvilket språk du bruker. De vanligste, i den rekkefølgen en pakke møter dem:
+Peek leser GOFOs franske sporing. De vanligste skanningene, i den rekkefølgen en pakke møter dem:
 
 | GOFO sier | Hva det betyr for deg |
 | --- | --- |

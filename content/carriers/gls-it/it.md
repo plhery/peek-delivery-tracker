@@ -3,7 +3,7 @@ title: GLS Italy tracking: pacco, stati, giacenza e contatti
 description: Tracking GLS Italy: codice spedizione nazionale o 11 cifre, stati e giacenza (10 giorni lavorativi), GLS Point, consegna 24/48 h e numero verde 800 184726.
 slug: gls-italy-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Per tracciare un pacco **GLS Italy**, incolla nel riquadro qui sopra il numero di spedizione nazionale (due lettere — o una lettera e una cifra — seguite da fino a 9 cifre) o internazionale a 11 cifre ricevuto dal mittente, oppure cercalo nella [Ricerca Spedizione](https://gls-group.com/IT/it/servizi-online/ricerca-spedizioni/) o sull'app gratuita GLS. GLS consegna indicativamente dal lunedì al venerdì dalle 8.30 alle 18.30 (24 h sul continente, 48 h in Sicilia, Calabria e Sardegna) e conta oltre 10.000 GLS Shop in Italia, oltre ai locker.
@@ -82,7 +82,7 @@ Chat o WhatsApp: GLS Italy non ne indica.
 
 [Peek](/) chiede a GLS Italy i numeri di due lettere e nove cifre, o di una lettera, una cifra e nove cifre, e scrive «GLS Italy ha questo pacco.» quando GLS lo conosce. Per un numero nazionale con meno di nove cifre, scegli GLS Italy con «Cambia»; Peek non segue l'ID Collo, quindi indica il numero di spedizione. Funzionano anche i link di tracciamento di gls-group.com o gls-group.eu con /IT/ nel percorso, non quelli di gls-italy.com. I numeri internazionali di 11 cifre Peek li chiede a GLS Francia, Germania e Svizzera, mai a GLS Italy; se li conosce GLS Germania e non GLS Francia, ti chiede il codice postale di consegna.
 
-Gli orari di GLS Italy non hanno fuso orario: Peek li legge nell'ora italiana e mostra la cronologia di GLS Italy. Quando l'ultima scansione ha la data ma non l'ora, Peek prende le date dai servizi di tracciamento universali che conoscono il pacco. Le righe della cronologia restano nella dicitura inglese di GLS Italy, così come sono scritte; lo stato del pacco appare nella tua lingua, per esempio «Consegnato». Si vedono anche la città di ogni scansione e il peso, e puoi ricevere notifiche quando lo stato cambia.
+Gli orari di GLS Italy non hanno fuso orario: Peek li legge nell'ora italiana e mostra la cronologia di GLS Italy. Quando l'ultima scansione ha la data ma non l'ora, Peek prende le date dai servizi di tracciamento universali che conoscono il pacco. Si vedono anche la città di ogni scansione e il peso, e puoi ricevere notifiche quando lo stato cambia.
 
 L'unico giorno di consegna previsto che mostra è quello per cui prenoti la riconsegna dopo un tentativo non riuscito: GLS lo scrive `Consegna prenotata il` con la data, in italiano anche tra gli stati in inglese. Non mostra il punto di ritiro né il mittente, e lascia fuori il tuo nome; la tua città, che GLS indica con l'indirizzo di consegna, segna la fine del percorso sulla tua mappa, e i link condivisi non la mostrano mai. Non segue una spedizione inoltrata o resa con un nuovo numero, e le spedizioni vecchie risultano non trovate.
 

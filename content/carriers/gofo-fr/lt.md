@@ -3,7 +3,7 @@ title: GOFO France sekimas: GFFR numeriai, būsenos, pagalba
 description: Sekite GOFO siuntą Prancūzijoje: kaip atrodo GFFR ir CIFR numeriai, ką reiškia prancūziškos GOFO būsenos ir kur kreiptis vėluojant ar dingus siuntai.
 slug: gofo-france-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France yra siuntų vežėjo GOFO, turinčio tinklus keliose šalyse, Prancūzijos tinklas, pristatantis siuntas Prancūzijoje. Peek vežėjų sąraše jis taip pat žinomas kaip CIRRO Parcel France. Jo sekimo numeriai prasideda `GFFR` arba `CIFR`: sekite numerį GOFO Prancūzijos sekimo puslapyje, svetainėje gofo.com arba įklijuokite jį į laukelį aukščiau. Dar neturite numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number).
@@ -25,7 +25,7 @@ Kiti GOFO tinklai laikosi to paties modelio su savo šalies kodu po `GF` arba `C
 
 ## GOFO sekimo būsenos: ką reiškia prancūziški žodžiai
 
-Peek skaito GOFO Prancūzijos sekimą, todėl skenavimai rodomi prancūziškais GOFO žodžiais nepriklausomai nuo jūsų kalbos. Įprastos būsenos tokia tvarka, kokia siunta jas praeina:
+Peek skaito GOFO Prancūzijos sekimą. Įprastos būsenos tokia tvarka, kokia siunta jas praeina:
 
 | GOFO rašo | Ką tai reiškia jums |
 | --- | --- |

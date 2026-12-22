@@ -3,7 +3,7 @@ title: Sledování GOFO France: čísla GFFR, stavy a pomoc
 description: Sledujte balík GOFO ve Francii: jak vypadají čísla GFFR a CIFR, co znamenají francouzské stavy GOFO a koho se ptát při zpoždění či ztrátě.
 slug: gofo-france-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO France je francouzská síť společnosti GOFO, balíkového dopravce se sítěmi v několika zemích, a doručuje balíky v rámci Francie. Seznam dopravců v Peeku ji zná také jako CIRRO Parcel France. Její sledovací čísla začínají na `GFFR` nebo `CIFR`: sledujte je na francouzské sledovací stránce GOFO, na gofo.com nebo číslo vložte do pole výše. Ještě nemáte číslo? Podívejte se, [jak najít sledovací číslo](guide:find-tracking-number).
@@ -25,7 +25,7 @@ Další sítě GOFO používají stejný vzorec s kódem své země za `GF` nebo
 
 ## Stavy sledování GOFO: co znamenají francouzské výrazy
 
-Peek čte francouzské sledování GOFO, takže skeny se zobrazují ve francouzském znění GOFO bez ohledu na váš jazyk. Obvyklé stavy v pořadí, v jakém jimi balík prochází:
+Peek čte francouzské sledování GOFO. Obvyklé stavy v pořadí, v jakém jimi balík prochází:
 
 | GOFO uvádí | Co to znamená pro vás |
 | --- | --- |

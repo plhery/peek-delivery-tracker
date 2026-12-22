@@ -3,7 +3,7 @@ title: Śledzenie Andreani: numery i statusy w Argentynie
 description: Śledź paczkę Andreani w Argentynie: jak wyglądają 15-cyfrowe numery, co oznaczają hiszpańskie statusy i co zrobić, gdy przesyłka stoi.
 slug: sledzenie-andreani
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Andreani to firma kurierska w Argentynie. Katalog Peek wymienia ją w Argentynie i Brazylii, także jako Correo Andreani i Grupo Logístico Andreani. Jeśli kupiłeś coś w internecie, sklep może wysłać paczkę przez Andreani: numer śledzenia znajdziesz w e-mailu wysyłkowym sklepu lub na stronie zamówienia. Wklej numer albo link śledzenia z andreani.com w pole powyżej. Własna wyszukiwarka Andreani działa na andreani.com; Peek odczytuje ten serwis, a ta strona wyjaśnia każdy etap po polsku.
@@ -115,7 +115,7 @@ Sklep mógł jeszcze nie przekazać paczki albo Andreani nie dodał nowego kroku
 
 ### Jak śledzić paczkę Andreani po polsku?
 
-Wklej numer w Peek. Opisy Andreani pozostają po hiszpańsku, ale Peek przypisuje każdy z nich do polskiego etapu, a tabela powyżej tłumaczy komunikaty.
+Wklej numer w Peek. Peek przypisuje każdy opis Andreani do polskiego etapu, a tabela powyżej tłumaczy komunikaty.
 
 :::sources
 - [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nazwy i kraje, 15-cyfrowy format, inne referencje, linki andreani.com, zapytanie do śledzenia, hiszpańskie opisy i nagłówki wraz z etapami, usuwanie numerów telefonów i dokumentów, czas Argentyny, co pokazuje śledzenie i co pomija Peek, brak daty dostawy

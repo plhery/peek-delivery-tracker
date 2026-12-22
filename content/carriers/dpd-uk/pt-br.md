@@ -3,7 +3,7 @@ title: Rastreamento DPD UK: status, lojas Pickup e contato
 description: Rastreie um pacote da DPD UK no Reino Unido: código de 14 dígitos, significado dos status, opções Predict, lojas Pickup e atendimento.
 slug: rastreamento-dpd-uk
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A DPD UK é uma transportadora britânica que entrega para muitas lojas online. Rastreie uma encomenda na [página de rastreamento da DPD](https://track.dpd.co.uk/) com o número do pacote e seu código postal, ou cole o número na caixa acima. O código vem da loja, do SMS ou e-mail da DPD ou do cartão "sorry we missed you".
@@ -80,7 +80,7 @@ Canais divulgados em dpd.co.uk:
 
 O [Peek](/) reconhece códigos DPD de 14 dígitos, mas como o formato é compartilhado, consulta as transportadoras que o utilizam: DPD UK primeiro quando começa com `1550` ou `1597`, ou as transportadoras do seu país primeiro nos demais casos. Quando a DPD UK reconhece o número, a linha exibe "DPD UK está com esta encomenda" e o Peek acompanha por lá. Se aparecer "ainda não encontrada · o Peek continua verificando" ou outra transportadora, toque em "Trocar" e escolha "DPD UK". Links de track.dpd.co.uk ou tracking.dpd.co.uk com `reference=` ou `parcelNumber=` identificam a DPD UK de imediato. Referências de pedido ou coleta que exigem código postal não são rastreadas.
 
-As leituras da DPD UK não trazem fuso horário: o Peek as lê no horário do Reino Unido, converte para o seu fuso e exibe o histórico da própria DPD. Em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Os textos mantêm o inglês da DPD, entregas canceladas aparecem como "Precisa de atenção" e você pode ativar notificações de mudança de status.
+As leituras da DPD UK não trazem fuso horário: o Peek as lê no horário do Reino Unido, converte para o seu fuso e exibe o histórico da própria DPD. Em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. Entregas canceladas aparecem como "Precisa de atenção" e você pode ativar notificações de mudança de status.
 
 A DPD não informa localidade nos eventos, e o Peek não lê o dia previsto nem a janela Predict da DPD. Ele omite seus dados, referências e fotos da entrega. O Peek mostra a loja que contratou o envio como "De …", conforme o nome na página da DPD, exceto em pacotes deixados pelo remetente em uma Pickup Shop (pois a conta que gerou a etiqueta não é quem enviou; em uma etiqueta de devolução, essa conta é a loja para onde o pacote volta). A DPD reutiliza códigos após alguns meses, então um número antigo pode exibir um pacote mais novo.
 

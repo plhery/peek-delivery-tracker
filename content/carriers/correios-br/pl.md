@@ -3,7 +3,7 @@ title: Śledzenie Correios Brazylia: kody, statusy i cło
 description: Śledzenie paczki Correios z lub do Brazylii: format kodów BR, znaczenie portugalskich statusów, podatki, Minhas Importações i kontakt.
 slug: sledzenie-correios-brazylia
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) to narodowa poczta Brazylii. Paczka nadana z Brazylii zachowuje kod Correios przez całą drogę i doręcza ją poczta kraju docelowego. Paczka kupiona za granicą zachowuje kod poczty nadawcy, a w Brazylii doręcza ją Correios. Śledź ją w [śledzeniu Correios](https://rastreamento.correios.com.br/app/index.php), które przyjmuje do 20 kodów albo CPF lub CNPJ po przepisaniu znaków z obrazka, albo wklej kod w polu powyżej.
@@ -102,7 +102,7 @@ Sortownie i jednostki doręczeniowe nie odbierają telefonów.
 
 [Peek](/) obsługuje ponad 5500 przewoźników i od razu rozpoznaje Correios dla dwóch liter, dziewięciu cyfr i `BR` przy poprawnej cyfrze kontrolnej („Wykryty przewoźnik”). Przy błędnej cyfrze nie wskazuje przewoźnika, a po wyborze Correios przez „Zmień” informuje, że Correios „nie wydaje takich numerów” — sprawdź kod. Działają też linki Correios z parametrem `objetos=`.
 
-Peek pobiera historię z Correios i pokazuje status, każdy skan po portugalsku z miastem i stanem, godzinę doręczenia oraz przewidywany termin podany przez Correios, dopóki przesyłka jest w drodze bez opóźnienia. Czasy skanów odczytywane są według strefy, którą Correios podaje dla każdego skanu w Brazylii, a dla skanów poczty nadania według czasu kraju, który wydał kod, i wyświetlane w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa).
+Peek pobiera historię z Correios i pokazuje status, każdy skan z miastem i stanem, godzinę doręczenia oraz przewidywany termin podany przez Correios, dopóki przesyłka jest w drodze bez opóźnienia. Czasy skanów odczytywane są według strefy, którą Correios podaje dla każdego skanu w Brazylii, a dla skanów poczty nadania według czasu kraju, który wydał kod, i wyświetlane w twojej strefie („Godziny w twojej strefie czasowej:” i jej nazwa).
 
 Ponieważ Correios nie podaje Peekowi kraju docelowego, poza Brazylią Peek pyta tym samym kodem także twoją pocztę krajową (np. USPS, Royal Mail, Canada Post, An Post czy Australia Post) i przełącza się na nią, gdy pokaże skan nie starszy niż ostatni skan Correios, zachowując historię Correios. Paczka zmierzająca do Brazylii z kodem innej poczty śledzona jest u tamtej poczty; Peek pyta także Correios, gdy tamta poczta wskaże Brazylię jako cel (lub bez wskazania celu, jeśli szukasz z Brazylii).
 

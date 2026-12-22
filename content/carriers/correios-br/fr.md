@@ -3,7 +3,7 @@ title: Suivi Correios Brésil : codes, statuts et douane
 description: Suivre un colis Correios depuis ou vers le Brésil : format des codes BR, sens des statuts portugais, taxes d’importation, Minhas Importações et contacts.
 slug: suivi-correios-bresil
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) est la poste du Brésil. Un colis expédié depuis le Brésil conserve son code Correios tout au long du trajet, et la poste du pays de destination assure la livraison. Un colis acheté à l’étranger garde le code de la poste expéditrice, et Correios le livre au Brésil. Suis-le sur le [suivi Correios](https://rastreamento.correios.com.br/app/index.php), qui accepte jusqu’à 20 codes ou un CPF ou CNPJ après recopie d’un texte sur image, ou colle le code dans la case ci-dessus.
@@ -102,7 +102,7 @@ Les centres de tri et unités de distribution ne prennent pas d’appels.
 
 [Peek](/) suit plus de 5 500 transporteurs et identifie aussitôt Correios pour un code de deux lettres, neuf chiffres et `BR` lorsque le chiffre de contrôle est exact (« Transporteur détecté »). S’il est faux, Peek ne nomme aucun transporteur et, si tu choisis Correios via « Changer », il indique que Correios « n’émet pas de numéros comme celui-ci » : vérifie le code. Les liens Correios contenant `objetos=` fonctionnent aussi.
 
-Peek récupère l’historique chez Correios et affiche le statut, chaque scan en portugais avec sa ville et son État, l’heure de livraison ainsi que la date de livraison prévue par Correios tant que le colis est en transit et sans retard. Les horaires sont lus sur le fuseau que Correios indique pour chaque scan au Brésil, et sur l’heure du pays qui a émis le code pour les scans de la poste d’origine, puis affichés dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom).
+Peek récupère l’historique chez Correios et affiche le statut, chaque scan avec sa ville et son État, l’heure de livraison ainsi que la date de livraison prévue par Correios tant que le colis est en transit et sans retard. Les horaires sont lus sur le fuseau que Correios indique pour chaque scan au Brésil, et sur l’heure du pays qui a émis le code pour les scans de la poste d’origine, puis affichés dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom).
 
 Correios n’indiquant pas à Peek le pays de destination, hors du Brésil Peek interroge aussi ta poste nationale (La Poste, USPS, Royal Mail, Postes Canada, An Post ou Australia Post, par exemple) avec le même code et bascule dès qu’elle affiche un scan au moins aussi récent que le dernier de Correios, en gardant l’historique Correios. Un colis entrant au Brésil sous le code d’une autre poste est suivi chez cette poste ; Peek interroge aussi Correios dès que celle-ci nomme le Brésil comme destination (ou, si elle n’en nomme aucune, quand tu recherches depuis le Brésil).
 

@@ -3,7 +3,7 @@ title: GOFO Italy-sporing: GFIT-numre, statuser og klager
 description: Spor en GOFO Italy-pakke (CIRRO Parcel Italy): GFIT- og CIIT-numre, italienske statusoversettelser, mislykkede leveringer, EUs 30-dagersregel og AGCOM-klager.
 slug: gofo-italy-sporing
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (også oppført som CIRRO Parcel Italy, drevet av GOFO Italia s.r.l.) er GOFOs innenlandske leveringsnettverk i hele Italia. Spor en `GFIT`- eller `CIIT`-pakke på GOFO Express sin italienske sporing på gofo.com, eller lim inn sporingsnummeret i feltet over. Hvis du ikke har et nummer ennå, se [hvordan du finner et sporingsnummer](guide:find-tracking-number).
@@ -23,7 +23,7 @@ GOFOs andre nettverk følger samme mønster med sin egen landskode etter `GF` el
 
 ## GOFO-sporingsstatuser: hva de italienske ordene betyr
 
-Peek leser GOFOs italienske sporing, så skanningene vises med GOFOs italienske ord uansett språk. De vanligste, i den rekkefølgen en pakke møter dem:
+Peek leser GOFOs italienske sporing. De vanligste skanningene, i den rekkefølgen en pakke møter dem:
 
 | GOFOs ord | Hva det betyr for deg |
 | --- | --- |

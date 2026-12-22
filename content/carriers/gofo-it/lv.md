@@ -3,7 +3,7 @@ title: GOFO Italy izsekošana: GFIT numuri, statusi un sūdzības
 description: Izsekojiet GOFO Italy (CIRRO Parcel Italy) sūtījumu: GFIT un CIIT numuri, itāļu statusu tulkojumi, neizdevušās piegādes, ES 30 dienu noteikums un AGCOM.
 slug: gofo-italy-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GOFO Italy (norādīts arī kā CIRRO Parcel Italy, ko pārvalda GOFO Italia s.r.l.) ir GOFO iekšzemes piegādes tīkls visā Itālijā. Izsekojiet `GFIT` vai `CIIT` paku GOFO Express itāļu izsekošanā vietnē gofo.com vai ielīmējiet izsekošanas numuru augstāk esošajā laukā. Ja Jums vēl nav numura, skatiet, [kā atrast izsekošanas numuru](guide:find-tracking-number).
@@ -23,7 +23,7 @@ Citi GOFO tīkli izmanto to pašu modeli ar savu valsts kodu aiz `GF` vai `CI`. 
 
 ## GOFO izsekošanas statusi: ko nozīmē itāļu vārdi
 
-Peek lasa GOFO itāļu izsekošanu, tāpēc skenēšanas parādās GOFO itāļu vārdos neatkarīgi no Jūsu valodas. Parastie statusi tādā secībā, kādā paka ar tiem sastopas:
+Peek lasa GOFO itāļu izsekošanu. Parastie statusi tādā secībā, kādā paka ar tiem sastopas:
 
 | GOFO vārdi | Ko tas nozīmē Jums |
 | --- | --- |

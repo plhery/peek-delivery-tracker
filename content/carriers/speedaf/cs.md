@@ -3,7 +3,7 @@ title: Sledování Speedaf Express: čísla, stavy a kontakty
 description: Sledujte balík Speedaf Express (速达非) z Číny do Nigérie, Keni, Ghany, Pákistánu nebo SAE: čísla NG/KE/PK, stav pending Tax, 3 pokusy a linky.
 slug: speedaf-sledovani-zasilky
 published: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 Speedaf Express (速达非, založená v roce 2019 se ZTO mezi původními akcionáři) přepravuje letecky e-commerce balíky z Číny do Afriky, na Blízký východ, do Pákistánu a částí Evropy a doručuje je vlastními kurýry (orientační doba u eParcel 5–10 pracovních dnů). Sledujte svůj nákladní list s kódem země (`NG…`, `KE…`, `PK…`, `AE…`) velkými písmeny na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaci Speedaf nebo v poli výše.
@@ -109,7 +109,7 @@ Centrum nápovědy Speedaf přidává horkou linku pro ostatní země na seznamu
 
 Peek čte vlastní sledování Speedaf: stav, historii, cílovou zemi a čas doručení. Každý sken nese čas své pobočky – čínský ve skladech, pak čas vaší země – a Peek ho ukáže v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem "Times are in your time zone:" a jejím názvem. Speedaf uvádí pobočky jen uvnitř řádků, takže mapa chybí a neudává ani očekávané datum doručení. Pokud Speedaf číslo zná, ale neukazuje skeny, jako u některých starších balíků, Peek zobrazí "Waiting for Speedaf" a pokračuje v kontrolách; u 12místného čísla nezařazeného pod Speedaf ukazuje "Waiting for Speedaf’s first scan", dokud ho Speedaf nezná. Pokud Speedaf ani o dva dny později nezná číslo balíku vedeného pod Speedaf a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. V účtu Peek se pak číslo znovu ověří jen 3 a 7 dní po přidání a po 14 dnech už ne, pokud zásilku nikdo neobnoví ani neotevře její odkaz.
 
-Řádky Speedaf se zobrazují tak, jak jsou zapsány, v angličtině nebo čínštině, bez jmen kurýra a pracovníka a bez telefonu kurýra. Jméno toho, kdo balík podepsal, zůstává pro vás ve skenu doručení; sdílený odkaz ho skryje a ukáže tento sken jako `Delivered`. Peek rovněž vynechává potvrzení o doručení, odkaz k platbě cla a počet krabic a sleduje jen přidané číslo, nikoli další krabice nákladního listu. Speedaf doručuje sám, takže druhý dopravce není.
+Jméno toho, kdo balík podepsal, zůstává pro vás ve skenu doručení; sdílený odkaz ho skryje a ukáže tento sken jako `Delivered`. Peek rovněž vynechává potvrzení o doručení, odkaz k platbě cla a počet krabic a sleduje jen přidané číslo, nikoli další krabice nákladního listu. Speedaf doručuje sám, takže druhý dopravce není.
 
 Když máte balík otevřený nebo v den doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut a až každé 2 minuty od 6:00 místního času v den, kdy Speedaf naskenuje balík do rozvozu, dokud odpovídá vlastní sledování Speedaf (jen přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den); jinak každou hodinu. Po dvou dnech bez zpráv (12 hodin, dokud balík stále ukazuje "Label created" nebo "Received by carrier") Peek kontroluje každou hodinu a každých 6 hodin po sedmi dnech bez zpráv ve stavu "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Může vás upozorňovat na každý sken, jen důležité kroky nebo "Delivery only". Nemůže za vás zaplatit clo, přeobjednat doručení ani kontaktovat Speedaf či obchod.
 

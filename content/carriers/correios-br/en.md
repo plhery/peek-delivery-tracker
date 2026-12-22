@@ -3,7 +3,7 @@ title: Correios Brazil tracking: codes, statuses and customs
 description: Track a Correios Brazil parcel in English: 13-character BR codes, Portuguese status translations, Minhas Importações taxes (Remessa Conforme), CPF and SAC.
 slug: correios-brazil-tracking
 published: 2026-10-23
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) is Brazil's national post. Outbound parcels keep their 13-character `BR` code for delivery by the destination country's post, while inbound parcels from abroad are delivered in Brazil under the sending post's code. Track up to 20 codes (or a CPF/CNPJ) on [Correios' tracker](https://rastreamento.correios.com.br/app/index.php) or paste the code in the box above. Below: English translations of Portuguese statuses, Minhas Importações and Remessa Conforme taxes, and customer service numbers.
@@ -102,7 +102,7 @@ Sorting and delivery units take no calls.
 
 [Peek](/) names Correios Brazil at once for two letters, nine digits and `BR` when the check digit is right, except codes starting `PS` (checked with [Bulgarian Posts](carrier:bulgarian-posts) first) and `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` (checked with [Chronopost](carrier:chronopost) first), followed by tracking services when that carrier doesn't know the parcel; if none finds it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Correios Brazil with "Change". With a wrong check digit, Peek names no carrier (Bulgarian Posts for a code starting `PS`), and if you pick Correios Brazil with "Change" it says Correios Brazil "doesn’t issue numbers like this one": check the code. Picked by hand, Peek accepts any code of two letters, nine digits and two letters whose check digit is right, whichever post issued it. Pasting a Correios tracking link from correios.com.br that carries the code works too. "Open the Correios Brazil website" opens the parcel's page on rastreamento.correios.com.br (in Portuguese), or the Correios link you added it from (the tracking service's site while only a tracking service has answered).
 
-Peek fetches Correios' history and shows the status, each scan with its town and state, and Correios' expected delivery date while the parcel is in transit and not late. Scan times are read on the zone Correios gives each scan in Brazil (on its town's own clock when none is given, such as Manaus time for a scan in Manaus), and on the main clock of the country that issued the code for the sending post's scans abroad, and shown in your device's time zone. Statuses stay in Portuguese.
+Peek fetches Correios' history and shows the status, each scan with its town and state, and Correios' expected delivery date while the parcel is in transit and not late. Scan times are read on the zone Correios gives each scan in Brazil (on its town's own clock when none is given, such as Manaus time for a scan in Manaus), and on the main clock of the country that issued the code for the sending post's scans abroad, and shown in your device's time zone.
 
 Correios doesn't tell Peek where a parcel is going, so outside Brazil Peek also asks your national post (USPS, Royal Mail, Canada Post, An Post or Australia Post, for example) with the same code and switches once it shows a scan no older than Correios' newest, keeping Correios' history. A parcel coming into Brazil under another post's code is followed on that post; Peek also asks Correios once that post names Brazil as the destination (or, if it names none, when you're in Brazil).
 

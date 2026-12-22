@@ -3,7 +3,7 @@ title: Tracciamento Correios Brasile: codici, stati e dogana
 description: Traccia un pacco Correios da o verso il Brasile: formato dei codici BR, stati in portoghese, dazi di importazione, Minhas Importações e contatti.
 slug: tracciamento-correios-brasile
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) è la posta nazionale del Brasile. Un pacco spedito dal Brasile mantiene il codice Correios lungo tutto il percorso ed è consegnato dalla posta del paese di destinazione. Un pacco acquistato all’estero mantiene il codice della posta di partenza ed è consegnato da Correios in Brasile. Traccialo sul [tracker Correios](https://rastreamento.correios.com.br/app/index.php), che accetta fino a 20 codici o un CPF o CNPJ dopo la verifica da immagine, oppure incolla il codice nel campo sopra.
@@ -102,7 +102,7 @@ I centri di smistamento e le unità di consegna non ricevono telefonate.
 
 [Peek](/) segue oltre 5.500 corrieri e riconosce subito Correios per due lettere, nove cifre e `BR` con cifra di controllo valida («Corriere rilevato»). Se la cifra è errata, Peek non assegna alcun corriere e, scegliendo Correios con «Cambia», avvisa che Correios «non emette numeri come questo»: ricontrolla il codice. Funzionano anche i link Correios con `objetos=`.
 
-Peek recupera la cronologia da Correios e mostra stato, ogni scansione in portoghese con città e stato, ora di consegna e data di consegna prevista da Correios mentre il pacco è in transito e non in ritardo. Gli orari sono letti sul fuso che Correios indica per ogni scansione in Brasile, e sull’ora del paese che ha emesso il codice per le scansioni della posta d’origine, e convertiti nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome).
+Peek recupera la cronologia da Correios e mostra stato, ogni scansione con città e stato, ora di consegna e data di consegna prevista da Correios mentre il pacco è in transito e non in ritardo. Gli orari sono letti sul fuso che Correios indica per ogni scansione in Brasile, e sull’ora del paese che ha emesso il codice per le scansioni della posta d’origine, e convertiti nel tuo fuso («Orari nel tuo fuso orario:» seguito dal nome).
 
 Poiché Correios non comunica a Peek la destinazione, fuori dal Brasile Peek interroga con lo stesso codice anche la tua posta nazionale (Poste Italiane, USPS, Royal Mail, Canada Post, An Post o Australia Post, per esempio) e passa a quella non appena presenta una scansione non più vecchia dell’ultima di Correios, conservando la cronologia Correios. Un pacco diretto in Brasile con codice di un’altra posta è seguito su quella posta; Peek interroga anche Correios appena l’altra posta indica il Brasile come destinazione (o senza destinazione se cerchi dal Brasile).
 

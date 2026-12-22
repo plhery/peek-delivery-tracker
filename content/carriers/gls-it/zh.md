@@ -3,7 +3,7 @@ title: GLS 意大利快递查询：单号、状态、GLS Point 与客服
 description: 查询意大利 GLS Italy 包裹：国内与国际单号格式、英语物流状态中文解读、派送未成功、GLS Point 自提点、滞留保管与客服电话。
 slug: gls-yidali-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 GLS 意大利（GLS Italy）是 GLS 包裹物流集团在意大利的分支机构，由 GLS Italy S.p.A. 统筹全国特许经营的地方网点（意大利语称 *Sede*）。你可以在 GLS 官方 [Track & Trace 页面](https://gls-group.com/IT/en/online-services/track-trace/)、免费的 GLS 手机应用中查件，或直接将单号粘贴到上方输入框。运单号由寄件人（通常是网店）在发货时提供。
@@ -81,7 +81,7 @@ GLS 意大利官方客服渠道：
 
 [Peek](/) 会针对“两位字母 + 9 位数字”以及“一位字母 + 一位数字 + 9 位数字”的单号询问 GLS Italy，GLS 查到时显示“GLS Italy 有这个包裹的记录。”如果国内单号不足 9 位数字，请点击“更换”手动选择 GLS Italy；Peek 无法查询 ID Collo，请输入运单号。也可以粘贴路径含 `/IT/` 的 gls-group.com 或 gls-group.eu 查件链接（gls-italy.com 链接不行）。对于 11 位国际单号，Peek 会询问法国、德国和瑞士 GLS 而不会问 GLS 意大利；若德国 GLS 查到你的包裹，Peek 会提示输入收件邮编。
 
-GLS 意大利扫描时间不带时区，Peek 按意大利时间解析并展示 GLS 意大利官方历史。当最新扫描只给日期不给时刻时，Peek 会借助查到该包裹的物流查询服务补全时间轴。轨迹保留 GLS 英文原文，主状态则以中文展示（如“已签收”），同时显示包裹重量。
+GLS 意大利扫描时间不带时区，Peek 按意大利时间解析并展示 GLS 意大利官方历史。当最新扫描只给日期不给时刻时，Peek 会借助查到该包裹的物流查询服务补全时间轴。Peek 也会显示包裹重量。
 
 Peek 唯一显示的预计派送日期是派送未成功后你自行预约的新派送日：GLS 即使在英文轨迹中也以意大利语写作 `Consegna prenotata il` 加日期。Peek 不显示自提点名称或寄件人，也会隐去你的姓名；GLS 随收件地址给出的城镇只用于在你本人的地图上标出路线终点，绝不会出现在分享链接里。转寄或退回时若换了新单号，Peek 不会继续跟踪，过久的历史运单也会返回未找到。
 

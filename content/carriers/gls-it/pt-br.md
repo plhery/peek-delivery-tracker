@@ -3,7 +3,7 @@ title: Rastreamento GLS Itália: códigos, status e pontos GLS
 description: Rastreie encomendas da GLS na Itália: formatos de código, status em inglês explicados, entregas não realizadas, GLS Points, giacenza, reclamações e contatos.
 slug: rastreamento-gls-italia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A GLS Itália é o braço italiano do grupo GLS, uma rede de depósitos locais (cada unidade chamada *Sede*) operados em franquia sob a GLS Italy S.p.A. Você pode rastrear um pacote na [página Track & Trace da GLS](https://gls-group.com/IT/en/online-services/track-trace/), no app gratuito da GLS ou colando o código na caixa acima. O código vem do remetente (geralmente a loja) quando o pacote sai.
@@ -81,7 +81,7 @@ Canais oficiais da GLS Itália:
 
 O [Peek](/) consulta a GLS Itália para códigos de duas letras e nove dígitos, ou uma letra, um dígito e nove dígitos, exibindo "GLS Italy está com esta encomenda." quando ela confirma. Para códigos nacionais com menos de nove dígitos, escolha GLS Italy em "Trocar"; o Peek não rastreia ID Collo, então use o número de envio. Links de gls-group.com ou gls-group.eu com `/IT/` no caminho funcionam (links de gls-italy.com não). Para códigos internacionais de 11 dígitos, o Peek consulta GLS França, Alemanha e Suíça, nunca a GLS Itália; se a GLS Alemanha reconhecer o envio, o Peek solicita o código postal de entrega.
 
-Os horários da GLS Itália não trazem fuso: o Peek lê no horário italiano e mostra o histórico oficial. Quando a leitura mais recente tem data sem hora, o Peek complementa as datas pelos serviços universais de rastreamento. As linhas mantêm o inglês da GLS, enquanto o status principal aparece no seu idioma (como "Entregue"), junto ao peso.
+Os horários da GLS Itália não trazem fuso: o Peek lê no horário italiano e mostra o histórico oficial. Quando a leitura mais recente tem data sem hora, o Peek complementa as datas pelos serviços universais de rastreamento. O peso também aparece.
 
 A única previsão de entrega exibida é a data que você agenda para reentrega após uma entrega não realizada — registrada pela GLS como `Consegna prenotata il` seguida da data, em italiano mesmo entre textos em inglês. Não aparecem ponto de retirada, remetente nem seu nome; a cidade informada pela GLS marca o fim da rota apenas no seu mapa, nunca em links compartilhados. Pacotes reencaminhados ou devolvidos sob novo código não são seguidos adiante, e envios antigos retornam como não encontrados.
 

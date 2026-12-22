@@ -598,5 +598,41 @@
     "line": "o plenário do tribunal ainda vai analisá-la",
     "until": "2027-02-28",
     "then": "Say whether the CBS and the IBS started on 1 March 2027, as the Supreme Court's plenary decided, and drop the sentence on the earlier date and its source. Add the same line to the other pages that give Brazil's import tax: spx-br, correios-br, anjun and j-and-t-br in every language, imile and yto in Brazilian Portuguese."
+  },
+  {
+    "page": "carriers/tiptop/ru.md",
+    "line": "до 1 июля 2028 года",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/tiptop/fr.md",
+    "line": "jusqu'au 1er juillet 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/tiptop/de.md",
+    "line": "bis zum 1. Juli 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/yypost/pt.md",
+    "line": "até 1 de julho de 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/yypost/fr.md",
+    "line": "jusqu'au 1er juillet 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/shengao/de.md",
+    "line": "bis zum 1. Juli 2028",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
   }
 ]

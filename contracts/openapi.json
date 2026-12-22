@@ -157185,7 +157185,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Owned synchronization job statuses",
+            "description": "The account's synchronization job statuses. A job the account does not have, as after its parcel's deletion, is left out",
             "content": {
               "application/json": {
                 "schema": {
@@ -157195,9 +157195,6 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "404": {
             "$ref": "#/components/responses/ApiError"
           },
           "429": {

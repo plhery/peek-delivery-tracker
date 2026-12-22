@@ -14,7 +14,6 @@ export const GET = apiRoute(async (context) => {
   }
   const jobIds = [...new Set(ids.map((id) => parseUuid(id, 'sync job id').toLowerCase()))];
   const jobs = await requireService(context).getSyncJobs(jobIds, requireUser(context).id);
-  // Never reveal whether an absent id exists for a different account.
-  if (jobs.length !== jobIds.length) throw new HttpError(404, 'Sync job not found');
+  // A check the account does not have is left out, whether it went with its parcel or is another account's: which is never told.
   return json({ jobs: jobs.map(syncJobResponse) });
 }, { serviceRequired: true });

@@ -870,6 +870,31 @@ describe('createApiRepo', () => {
     await expect(last).resolves.toMatchObject([{ label: 'Fifth' }]);
   });
 
+  it('waits for the other checks when a parcel is deleted while it is checked', async () => {
+    const kept = '00000000-0000-4000-8000-000000000001';
+    const gone = '00000000-0000-4000-8000-000000000002';
+    const start = Date.now();
+    const elapsed = () => Date.now() - start;
+    const fetch = vi.fn(async (path: string) => {
+      if (path === '/api/sync') return response({ jobIds: [kept, gone] });
+      if (path.startsWith('/api/sync/jobs?')) {
+        const ids = new URL(path, 'https://delivery.test').searchParams.get('ids')!.split(',');
+        // The parcel's check went with it: the service leaves it out.
+        const known = ids.filter((id) => id !== gone || elapsed() < 3_000);
+        return response({ jobs: known.map((id) => ({ ...contractFixture.job, id, status: elapsed() < (id === kept ? 6_000 : 20_000) ? 'running' : 'succeeded' })) });
+      }
+      return response({ packages: [packageRow] });
+    });
+    vi.stubGlobal('fetch', fetch);
+    let ended = 0;
+    const refresh = createApiRepo().refresh().finally(() => { ended = elapsed(); });
+    const settled = expect(refresh).resolves.toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(10_000);
+    await settled;
+    // Once the other parcel's check has ended, not before.
+    expect(ended).toBeGreaterThanOrEqual(6_000);
+  });
+
   it('ends a refresh that queued nothing at once', async () => {
     const fetch = vi.fn(async (path: string) => path === '/api/sync'
       ? response({ queued: false, pending: 0, jobIds: [] })

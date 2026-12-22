@@ -506,17 +506,15 @@ export function createApiRepo(
           { signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]) },
         );
         signal.throwIfAborted();
-        if (!Array.isArray(jobs) || jobs.length !== ids.length || ids.some((id) => !jobs.some((job) => job.id === id))) {
-          throw new Error('The delivery service returned incomplete job statuses');
-        }
+        if (!Array.isArray(jobs)) throw new Error('The delivery service returned no job statuses');
         const failed = jobs.find((job) => job.status === 'failed' || (job.result?.errors ?? 0) > 0);
         if (failed) {
           notifySubscriber?.();
           throw new Error(failed.error ?? 'Tracking refresh failed. Try again.');
         }
-        for (const job of jobs) {
-          if (job.status === 'succeeded') pending.delete(job.id);
-        }
+        // A check left out went with its parcel, deleted meanwhile: there is no end to wait for.
+        const underWay = new Set(jobs.filter((job) => job.status !== 'succeeded').map((job) => job.id));
+        for (const id of ids) if (!underWay.has(id)) pending.delete(id);
         if (pending.size === 0) return;
       } catch (error) {
         if (signal.aborted) throw error;

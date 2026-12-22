@@ -51,11 +51,18 @@ describe('batch sync status route', () => {
     },
   );
 
-  it('does not disclose unowned or absent jobs in a mixed batch', async () => {
-    vi.spyOn(SupabaseServiceClient.prototype, 'getSyncJobs').mockResolvedValue([{ id: jobId }]);
+  it('leaves out a check that went with its parcel, or is another account\u2019s, and answers for the others', async () => {
+    const read = vi.spyOn(SupabaseServiceClient.prototype, 'getSyncJobs').mockResolvedValue([{ id: jobId, state: 'running' }]);
     const response = await get(`?ids=${jobId},${secondId}`);
-    expect(response.status).toBe(404);
-    await expect(response.json()).resolves.toEqual({ error: 'Sync job not found' });
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body.jobs).toMatchObject([{ id: jobId, status: 'running' }]);
+    expect(JSON.stringify(body)).not.toContain(secondId);
+
+    read.mockResolvedValue([]);
+    const none = await get(`?ids=${secondId}`);
+    expect(none.status).toBe(200);
+    await expect(none.json()).resolves.toEqual({ jobs: [] });
   });
 
   it('requires authentication before reading jobs', async () => {

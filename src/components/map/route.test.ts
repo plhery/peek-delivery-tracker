@@ -184,6 +184,16 @@ describe('routeFromEvents', () => {
     expect(route.current?.place.name).toBe('Zürich');
   });
 
+  it('ends at a delivery the round’s next scans leave standing', () => {
+    const bern = place('Bern', 46.95, 7.45, 'CH');
+    const scans = [event('2026-09-28T08:00:00Z', place('Zürich', 47.37, 8.55, 'CH')), { ...event('2026-09-28T12:00:00Z', bern), stage: 'delivered' as const }];
+    // Within the hour, a shelf in another town and a scan with no place are the round's own bookkeeping.
+    const stands = routeFromEvents([...scans, event('2026-09-28T12:12:00Z', place('Thun', 46.76, 7.63, 'CH')), event('2026-09-28T12:20:00Z')]);
+    expect([stands.current?.place.name, stands.latestLocated, stands.movedOnAt]).toEqual(['Bern', true, undefined]);
+    // An hour or more after it, the carrier has the parcel on its way again.
+    expect(routeFromEvents([...scans, event('2026-09-28T19:00:00Z', place('Thun', 46.76, 7.63, 'CH'))]).current?.place.name).toBe('Thun');
+  });
+
   it('calls a facility by its town on a card and by its own name on the opened map', () => {
     const centre = placeFromEvent({ ...place('Zürich', 47.3959, 8.4695, 'CH'), site: 'Zürich-Mülligen' });
     expect([placeName(centre, false), placeName(centre, true)]).toEqual(['Zürich', 'Zürich-Mülligen']);

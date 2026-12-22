@@ -76,6 +76,24 @@ final class ParcelRouteTests: XCTestCase {
         XCTAssertEqual(sameSecond.stops.map(\.place.name), ["Bern", "Zürich"])
     }
 
+    func testTheRouteEndsAtADeliveryTheRoundsNextScansLeaveStanding() {
+        func event(_ time: String, _ stage: TrackingStage, _ place: EventPlace?) -> TrackingEvent {
+            TrackingEvent(id: UUID(), packageID: UUID(), stage: stage, description: "Scan", location: nil,
+                          occurredAt: "2026-09-28T\(time):00Z", place: place)
+        }
+        let zurich = EventPlace(latitude: 47.37, longitude: 8.55, precision: .city, country: "CH", name: "Zürich")
+        let bern = EventPlace(latitude: 46.95, longitude: 7.45, precision: .city, country: "CH", name: "Bern")
+        let thun = EventPlace(latitude: 46.76, longitude: 7.63, precision: .city, country: "CH", name: "Thun")
+        let scans = [event("08:00", .inTransit, zurich), event("12:00", .delivered, bern)]
+        // Within the hour, a shelf in another town and a scan with no place are the round's own bookkeeping.
+        let stands = ParcelRoute(events: scans + [event("12:12", .inTransit, thun), event("12:20", .inTransit, nil)], countryName: { $0 })
+        XCTAssertEqual(stands.current?.place.name, "Bern")
+        XCTAssertTrue(stands.latestLocated)
+        XCTAssertNil(stands.movedOnAt)
+        // An hour or more after it, the carrier has the parcel on its way again.
+        XCTAssertEqual(ParcelRoute(events: scans + [event("19:00", .inTransit, thun)], countryName: { $0 }).current?.place.name, "Thun")
+    }
+
     func testADeliveryNoScanPlacesIsInTheDestinationCountry() {
         var hub = zurich
         hub.site = "Zürich-Mülligen"

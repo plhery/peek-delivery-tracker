@@ -272,9 +272,13 @@ class ParcelRoute(places: List<RoutePlace?>, deliveries: Int = 0, destination: R
         movedOnAt = journal.movedOnAt,
     )
 
-    /** A generated track's places are left out: the route ends where the parcel really was last. */
+    /**
+     * A generated track's places are left out, and so are the scans past a delivery that stands: the route ends where
+     * the parcel really was last.
+     */
     private class Journal(events: List<TrackingEvent>) {
-        val newestFirst: List<TrackingEvent> = GeneratedTrack.without(events).sortedWith(eventOrderComparator)
+        val newestFirst: List<TrackingEvent> =
+            withoutScansPastDelivery(GeneratedTrack.without(events).sortedWith(eventOrderComparator))
 
         val movedOnAt: Instant? = newestFirst.takeWhile { it.place == null }.mapNotNull { event ->
             movesOnAfter(event.stage)?.let { after ->

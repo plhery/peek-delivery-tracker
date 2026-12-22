@@ -5,9 +5,9 @@ included, so deleting a parcel can take a stamp or a country away. The web
 ([`passport.ts`](../src/lib/passport.ts)), the iPhone and Android engines replay the same
 cases ([`passport-cases.json`](../shared/passport-cases.json)).
 
-- **Deliveries.** A parcel counts once it is delivered, at its first delivered scan. Its
-  journey time runs from the first physical scan to that one; a parcel with an undated scan
-  counts but is never timed.
+- **Deliveries.** A parcel counts once its card says delivered, at its first delivered scan,
+  or at its owner's mark when no scan says so. Its journey time runs from the first physical
+  scan to that one; a parcel with an undated scan counts but is never timed.
 - **Countries.** Every country a delivered parcel was scanned in before its delivery, transit
   countries included: the scan's own country field, or else the country the server placed
   the scan in. Registration and pending scans don't count. Each country keeps the first day

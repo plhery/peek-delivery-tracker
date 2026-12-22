@@ -30,6 +30,7 @@ final class PassportTests: XCTestCase {
             let label: String
             let carrier: String
             let archivedAt: String?
+            let markedDeliveredAt: String?
             let createdAt: String?
             let scans: [[String?]]
         }
@@ -50,7 +51,7 @@ final class PassportTests: XCTestCase {
         for (input, expected) in zip(cases, expectations) {
             let expected = try XCTUnwrap(expected, input.name)
             let actual = try outcome(input)
-            for key in ["deliveredCount", "carrierCount", "stamps", "countries", "numbers", "year2026"] {
+            for key in ["deliveredCount", "activeCount", "carrierCount", "stamps", "countries", "numbers", "year2026"] {
                 XCTAssertEqual(try json(actual[key] as Any), try json(expected[key] as Any), "\(input.name): \(key)")
             }
         }
@@ -74,8 +75,10 @@ final class PassportTests: XCTestCase {
                 }
                 return event
             }
-            return Self.parcel(id: id, label: parcel.label, carrier: CarrierID(rawValue: parcel.carrier), archivedAt: parcel.archivedAt,
-                               createdAt: parcel.createdAt ?? "2026-01-01T00:00:00Z", events: events)
+            var made = Self.parcel(id: id, label: parcel.label, carrier: CarrierID(rawValue: parcel.carrier), archivedAt: parcel.archivedAt,
+                                   createdAt: parcel.createdAt ?? "2026-01-01T00:00:00Z", events: events)
+            made.markedDeliveredAt = parcel.markedDeliveredAt
+            return made
         }
         let book = PassportBook(parcels: parcels, timeZone: try XCTUnwrap(TimeZone(identifier: input.timeZone)))
         let year = book.year(2026)
@@ -85,6 +88,7 @@ final class PassportTests: XCTestCase {
         func name(_ id: UUID?) -> Any { id.flatMap { names[$0] } ?? NSNull() }
         return [
             "deliveredCount": book.stats.deliveredCount,
+            "activeCount": book.stats.activeCount,
             "carrierCount": book.stats.carrierCount,
             "stamps": Dictionary(uniqueKeysWithValues: book.stamps.map { stamp in
                 (stamp.key, ["count": stamp.count, "earned": stamp.earned, "earnedAt": iso(stamp.earnedAt), "parcel": name(stamp.parcelID)] as [String: Any])

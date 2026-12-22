@@ -203,8 +203,9 @@ struct ParcelRoute: Sendable {
 
     /// A parcel's scans, in the journal's order. Country-only places take the reader's name for the country.
     init(events: [TrackingEvent], destination: RoutePlace? = nil, countryName: (String) -> String) {
-        // A generated track's places are left out: the route ends where the parcel really was last.
-        let newestFirst = GeneratedTrack.without(events).sorted(by: Parcel.eventPrecedes)
+        // A generated track's places are left out, and so are the scans past a delivery that stands: the route ends
+        // where the parcel really was last.
+        let newestFirst = Parcel.withoutScansPastDelivery(GeneratedTrack.without(events).sorted(by: Parcel.eventPrecedes))
         var movedOnAt: Date?
         for event in newestFirst {
             guard event.place == nil else { break }

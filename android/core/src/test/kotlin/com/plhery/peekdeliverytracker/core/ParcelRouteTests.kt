@@ -144,6 +144,22 @@ class ParcelRouteTests {
      * received leave it there, and a scan placed again measures it from there (route.test.ts tells the web map the same).
      */
     @Test
+    fun theRouteEndsAtADeliveryTheRoundsNextScansLeaveStanding() {
+        fun event(time: String, stage: TrackingStage, place: EventPlace?): TrackingEvent = event(stage, "2026-09-28T$time:00Z", place)
+        val zurich = EventPlace(latitude = 47.37, longitude = 8.55, precision = EventPlacePrecision.City, country = "CH", name = "Zürich")
+        val bern = EventPlace(latitude = 46.95, longitude = 7.45, precision = EventPlacePrecision.City, country = "CH", name = "Bern")
+        val thun = EventPlace(latitude = 46.76, longitude = 7.63, precision = EventPlacePrecision.City, country = "CH", name = "Thun")
+        val scans = listOf(event("08:00", TrackingStage.InTransit, zurich), event("12:00", TrackingStage.Delivered, bern))
+        // Within the hour, a shelf in another town and a scan with no place are the round's own bookkeeping.
+        val stands = ParcelRoute(scans + event("12:12", TrackingStage.InTransit, thun) + event("12:20", TrackingStage.InTransit, null)) { it }
+        assertEquals("Bern", stands.current?.place?.name)
+        assertTrue(stands.latestLocated)
+        assertNull(stands.movedOnAt)
+        // An hour or more after it, the carrier has the parcel on its way again.
+        assertEquals("Thun", ParcelRoute(scans + event("19:00", TrackingStage.InTransit, thun)) { it }.current?.place?.name)
+    }
+
+    @Test
     fun theWayLeftHoldsUntilScansWithNoPlaceHaveLikelyTakenTheParcelOn() {
         val start = Instant.parse("2026-09-28T00:00:00Z")
         fun hours(count: Long): Instant = start.plusSeconds(count * 3_600)

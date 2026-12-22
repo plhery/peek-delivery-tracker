@@ -99,15 +99,16 @@ struct PassportStatistics {
         day.dateFormat = "yyyy-MM-dd"
 
         for parcel in parcels {
-            let meaningful = parcel.trackingEvents.filter { $0.stage != .pending }
+            // Its scans, and the delivery its owner marked, as the web and Android count it.
+            let meaningful = parcel.sortedEvents.filter { $0.stage != .pending }
             let dated = meaningful.compactMap { event -> DatedEvent? in
                 guard let date = DateParser.date(event.occurredAt) else { return nil }
                 return DatedEvent(event: event, date: date)
             }.sorted(by: Self.earlier)
             let datesAreComplete = dated.count == meaningful.count
-            // A malformed date must not turn a return into an earned delivery.
-            // Keep the app's status fallback when chronology cannot be established.
-            let currentStage = datesAreComplete ? dated.last?.event.stage : parcel.currentStage
+            // The stage its card says, which isn't always the newest scan's: a delivery holds over the round's scans
+            // after it.
+            let currentStage = parcel.currentStage
             if currentStage == .delivered {
                 delivered += 1
                 if !Self.placeholderCarriers.contains(parcel.carrier) { carriers.insert(parcel.carrier) }

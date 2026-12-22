@@ -200,6 +200,15 @@ function deliveryKept<T extends CurrentScanInput>(newestFirst: readonly T[]): T 
   return before?.stage === 'delivered' && at(newest) - at(before) < MOVED_AFTER_DELIVERY_MS ? before : undefined;
 }
 
+/**
+ * The scans, newest first, without those logged after the delivery they leave current (`deliveryKept`): they are the
+ * round's next stop or a shelf, nowhere the parcel went on to.
+ */
+export function withoutScansPastDelivery<T extends CurrentScanInput>(newestFirst: readonly T[]): readonly T[] {
+  const current = currentScan(newestFirst.filter((scan) => scan.stage !== 'pending'));
+  return current?.stage === 'delivered' ? newestFirst.slice(newestFirst.indexOf(current)) : newestFirst;
+}
+
 /** Stages of the scans that carry a parcel back to its sender once its return started. */
 const RETURN_TRIP: ReadonlySet<unknown> = new Set<Stage>(['in_transit', 'customs']);
 

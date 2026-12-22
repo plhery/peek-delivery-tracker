@@ -69,7 +69,7 @@ class PassportCasesTests {
             id = uuid(id), trackingNumber = "T$id", label = parcel.getValue("label").jsonPrimitive.content,
             carrier = CarrierId(parcel.getValue("carrier").jsonPrimitive.content), createdAt = parcel["createdAt"]?.jsonPrimitive?.content ?: "2026-01-01T00:00:00Z",
             syncStatus = SyncStatus.Ok, archivedAt = parcel["archivedAt"]?.jsonPrimitive?.content, notificationsMuted = false,
-            trackingEvents = events,
+            trackingEvents = events, markedDeliveredAt = parcel["markedDeliveredAt"]?.jsonPrimitive?.content,
         )
     }
 
@@ -83,6 +83,7 @@ class PassportCasesTests {
         val year = YearInParcels(book, 2026)
         return buildJsonObject {
             put("deliveredCount", book.stats.deliveredCount)
+            put("activeCount", book.stats.activeCount)
             put("carrierCount", book.stats.carrierCount)
             put(
                 "stamps",

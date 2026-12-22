@@ -131,9 +131,9 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
             val dated = meaningful.mapNotNull { event -> DateParser.date(event.occurredAt)?.let { DatedEvent(event, it) } }
                 .sortedWith(earlier)
             val datesAreComplete = dated.size == meaningful.size
-            // A malformed date must not turn a return into an earned delivery.
-            // Keep the app's status fallback when chronology cannot be established.
-            val currentStage = if (datesAreComplete) dated.lastOrNull()?.event?.stage else parcel.currentStage
+            // The stage its card says, which isn't always the newest scan's: a delivery holds over the round's scans
+            // after it.
+            val currentStage = parcel.currentStage
             if (currentStage == TrackingStage.Delivered) {
                 delivered += 1
                 if (parcel.carrier !in placeholderCarriers) deliveredCarriers += parcel.carrier.rawValue

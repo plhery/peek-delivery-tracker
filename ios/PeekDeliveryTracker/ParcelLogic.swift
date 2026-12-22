@@ -710,6 +710,16 @@ extension Parcel {
     }
 }
 
+extension Parcel {
+    /// The scans, newest first, without those logged after the delivery they leave current (`deliveryKept`): they are the
+    /// round's next stop or a shelf, nowhere the parcel went on to.
+    static func withoutScansPastDelivery(_ newestFirst: [TrackingEvent]) -> [TrackingEvent] {
+        guard let current = LatestEventCache.current(newestFirst: newestFirst.filter { $0.stage != .pending }), current.stage == .delivered,
+              let index = newestFirst.firstIndex(where: { $0.id == current.id }) else { return newestFirst }
+        return Array(newestFirst[index...])
+    }
+}
+
 /// Filters, sorts and every card ask for a parcel's latest event several times
 /// per render. Keep each answer until the parcel's history changes: copies of a
 /// list share their event arrays, so a hit compares storage, not events.
@@ -751,7 +761,7 @@ private final class LatestEventCache: @unchecked Sendable {
     /// or a reworded scan, not a step back: the scan before it still says where
     /// the parcel is. After a problem, a return or a delivery, a new label starts over. A delivery holds over the
     /// scans on the way the carrier logs within the hour after it (`deliveryKept`).
-    private static func current(newestFirst carrier: [TrackingEvent]) -> TrackingEvent? {
+    static func current(newestFirst carrier: [TrackingEvent]) -> TrackingEvent? {
         guard var current = carrier.first else { return nil }
         for event in carrier.dropFirst() {
             guard let rank = early.firstIndex(of: current.stage) else { break }

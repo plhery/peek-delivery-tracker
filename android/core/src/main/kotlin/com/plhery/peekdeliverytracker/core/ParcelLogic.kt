@@ -875,6 +875,16 @@ val Parcel.searchText: String
         .lowercase()
 
 /**
+ * The scans, newest first, without those logged after the delivery they leave current (`deliveryKept`): they are the
+ * round's next stop or a shelf, nowhere the parcel went on to.
+ */
+fun withoutScansPastDelivery(newestFirst: List<TrackingEvent>): List<TrackingEvent> {
+    val current = LatestEventCache.current(newestFirst.filter { it.stage != TrackingStage.Pending })
+    if (current?.stage != TrackingStage.Delivered) return newestFirst
+    return newestFirst.subList(newestFirst.indexOf(current), newestFirst.size)
+}
+
+/**
  * Filters, sorts and every card ask for a parcel's latest event several times per render. Keep each answer until
  * the parcel's history changes: copies of a parcel share their event list, so a hit compares the list, not events.
  */
@@ -921,7 +931,7 @@ private object LatestEventCache {
      * the scan before it still says where the parcel is. After a problem, a return or a delivery, a new label starts
      * over. A delivery holds over the scans on the way the carrier logs within the hour after it ([deliveryKept]).
      */
-    private fun current(newestFirst: List<TrackingEvent>): TrackingEvent? {
+    fun current(newestFirst: List<TrackingEvent>): TrackingEvent? {
         var current = newestFirst.firstOrNull() ?: return null
         for (event in newestFirst.drop(1)) {
             val rank = early.indexOf(current.stage)

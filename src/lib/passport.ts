@@ -73,7 +73,8 @@ export function passportStatistics(parcels: readonly ParcelWithEvents[], timeZon
       .filter(({ date }) => Number.isFinite(date))
       .sort((a, b) => a.date - b.date || stageOrder.indexOf(a.event.stage) - stageOrder.indexOf(b.event.stage) || a.event.id.localeCompare(b.event.id));
     const datesAreComplete = dated.length === meaningful.length;
-    const stage = datesAreComplete ? dated.at(-1)?.event.stage : currentStage(parcel.events, parcel.returnHeld);
+    // The stage its card says, which isn't always the newest scan's: a delivery holds over the round's scans after it.
+    const stage = currentStage(parcel.events, parcel.returnHeld);
     if (stage === 'delivered') {
       deliveredCount += 1;
       if (!PLACEHOLDER_CARRIERS.has(parcel.carrier)) deliveredCarriers.add(parcel.carrier);

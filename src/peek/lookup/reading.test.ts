@@ -228,6 +228,26 @@ describe('reading the field', () => {
     ]) expect(labelled(text), text).toEqual([]);
   });
 
+  it('reads every number one label lists, each printed as the first', () => {
+    const labelled = (text: string) => labelledNumbersInText(text).map(({ normalized }) => normalized);
+    const listed = ['1234567899', '9987654321', '5544332211'];
+    for (const text of [
+      'Tracking numbers: 1234567899, 9987654321, 5544332211', 'Tracking number: 1234567899,9987654321,5544332211.',
+      'Tracking numbers: 1234567899; 9987654321 and 5544332211', 'Sendungsnummern: 1234567899 / Sendungsnummer: 9987654321 und 5544332211',
+      'Numéro de suivi : 1234567899, 9987654321 et 5544332211 arrivent demain',
+    ]) expect(labelled(text).slice(-2), text).toEqual(listed.slice(-2));
+    expect(labelled('Tracking numbers: 1234567899, 9987654321, 5544332211')).toEqual(listed);
+    expect(labelled('Tracking number: 1234 5678 9012, 2345 6789 0123')).toEqual(['123456789012', '234567890123']);
+    expect(labelledNumbersInText('DPD tracking numbers: 01538729460317, 01538729460324').map(({ normalized, match }) => `${normalized} ${match.carrier}`))
+      .toEqual(['01538729460317 dpd-de', '01538729460324 dpd-de']);
+    // A count, a price, a phone number, another label's number, a sentence's or two to choose from is none of the list.
+    for (const text of [
+      'Tracking number: 1234567899, 2 items', 'Tracking number: 1234567899, 12.99 EUR', 'Tracking number: 1234567899, 0441234567',
+      'Tracking number: 1234567899, order 9987654321', 'Tracking number: 1234567899, 99876543210', 'Tracking number: 1234567899 9987654321',
+      'Tracking number: 1234567899, 9987654321 or 5544332211', 'Tracking number: 1234567899. 9987654321',
+    ]) expect(labelled(text), text).toEqual(['1234567899']);
+  });
+
   it('names the carrier a label names, when the number fits it', () => {
     // Synthetic numbers: a DPD parcel number with a German depot, and twelve digits FedEx's check digit fits.
     const carrier = (text: string) => labelledNumbersInText(text).map(({ normalized, match }) => `${normalized} ${match.carrier} ${match.confidence}`);

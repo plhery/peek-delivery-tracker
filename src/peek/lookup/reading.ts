@@ -549,6 +549,24 @@ function numberSpan(prose: string, number: string): [number, number] {
   return found ? [found.index, found.index + found[0].length] : [prose.length, prose.length];
 }
 
+/** The most numbers one label gives, as a business's email lists a day's parcels: "Tracking number(s): A, B, C". */
+const MOST_NUMBERS_PER_LABEL = 20;
+/** What parts the numbers of a list: a comma, a semicolon, a stroke, an ampersand or a word for "and". */
+const LIST_SEPARATOR = String.raw`\s*(?:[,;/&+](?:\s*(?:and|und|et|y|e|en|i|и|та)(?=\s))?|(?<=\s)(?:and|und|et|y|e|en|i|и|та)(?=\s))\s*`;
+
+/**
+ * How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), or 0 when none
+ * follows. The next is printed exactly as the first is, its digits, letters and groups in the same places, so a count,
+ * a price or a phone number after it is none; nor is a number that opens with a 0 where the first does not.
+ */
+function separatorBeforeNext(printed: string, rest: string): number {
+  const alike = [...printed].map((char, index) => {
+    if (/\d/.test(char)) return index ? String.raw`\d` : char === '0' ? '0' : '[1-9]';
+    return /\p{L}/u.test(char) ? String.raw`\p{L}` : /\s/.test(char) ? String.raw`\s` : `[${literal(char)}]`;
+  }).join('');
+  return new RegExp(String.raw`^(${LIST_SEPARATOR})${alike}(?![\p{L}\d]|[.\-]\d)`, 'iu').exec(rest)?.[1]!.length ?? 0;
+}
+
 /** A number a label stands right before, and the line's words up to it. */
 interface LabelRead {
   match: TrackingInputMatch;
@@ -558,8 +576,8 @@ interface LabelRead {
 
 /**
  * The numbers labels stand right before, as the parser reads one (`keywordNumberMatchInText`), at most
- * MOST_LABELS_PER_LINE on each line, in the order written. Order numbers, bank accounts, shipping dates and links are
- * no part of a line's words.
+ * MOST_LABELS_PER_LINE on each line, in the order written, and after each those its label lists ("Tracking number(s):
+ * 1234567899, 9987654321"). Order numbers, bank accounts, shipping dates and links are no part of a line's words.
  */
 function* labelReads(text: string): Generator<LabelRead> {
   for (const line of text.split(/\r?\n/)) {
@@ -568,8 +586,19 @@ function* labelReads(text: string): Generator<LabelRead> {
       const match = keywordNumberMatchInText(prose);
       if (!match) break;
       const [start, end] = numberSpan(prose, match.trackingNumber);
-      yield { match, before: prose.slice(0, start) };
+      const before = prose.slice(0, start);
+      yield { match, before };
+      // A list's next number is read as the first one is, with its label put right before it.
+      const printed = prose.slice(start, end);
       prose = prose.slice(end);
+      for (let listed = 1; listed < MOST_NUMBERS_PER_LABEL && printed; listed += 1) {
+        const parted = separatorBeforeNext(printed, prose);
+        const number = prose.slice(parted, parted + printed.length);
+        const next = parted ? keywordNumberMatchInText(before + prose.slice(parted)) : undefined;
+        if (!next || normalizeTrackingNumber(next.trackingNumber) !== normalizeTrackingNumber(number)) break;
+        yield { match: next, before };
+        prose = prose.slice(parted + printed.length);
+      }
     }
   }
 }

@@ -3,7 +3,7 @@ title: FIRST LINE seguimiento: números 1ST, estados y entrega
 description: Sigue tu paquete de FIRST LINE (壹号专线) desde China: cómo es un número 1ST, qué significa cada estado, quién lo entrega y a quién preguntar si se para.
 slug: first-line-seguimiento
 published: 2026-11-02
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) es una empresa de logística de Shenzhen, fundada en 2018, que envía paquetes de tiendas online desde China, sobre todo a Estados Unidos, y en destino se los da a un transportista local. Forma parte del grupo 1ST (一代国际集团). Para seguir tu paquete, pega el número en la casilla de arriba o búscalo en la web de seguimiento de firstline56.com, que admite hasta 5 números a la vez.
@@ -85,7 +85,7 @@ Son canales para los vendedores que contratan a FIRST LINE: pregúntale al vende
 
 [Peek](/) reconoce al momento un número 1ST con 11 cifras, en mayúsculas o minúsculas, con o sin espacios, y lo sigue con FIRST LINE. Peek no lee enlaces de la web de FIRST LINE: pega solo el número.
 
-Peek muestra el estado, el historial (hasta 100 escaneos) y el lugar de cada escaneo sin su código postal. Lee cada hora con el reloj del lugar del escaneo (en China y Hong Kong, la hora de China) y te la muestra en la zona horaria de tu dispositivo. Las líneas salen tal como las escribe FIRST LINE, también las de USPS, GOFO o UniUni que reenvía; solo una línea que diga exactamente `Delivered` aparece con las palabras de Peek: «Entregado».
+Peek muestra el estado, el historial (hasta 100 escaneos) y el lugar de cada escaneo sin su código postal. Lee cada hora con el reloj del lugar del escaneo (en China y Hong Kong, la hora de China) y te la muestra en la zona horaria de tu dispositivo.
 
 La web no da país de destino, empresa que reparte, número del último tramo ni prueba de entrega, así que Peek tampoco los muestra. Su única previsión de entrega es un escaneo de USPS reenviado, «Out for Delivery, Expected Delivery …»: mientras sea el más reciente, Peek muestra la franja horaria de ese día si el escaneo la indica; si solo da una hora límite, Peek no añade previsión, porque «En reparto» ya quiere decir hoy. Peek no pasa a USPS, a GOFO ni a UniUni: si el vendedor te da el número del último tramo, añádelo como otro paquete.
 

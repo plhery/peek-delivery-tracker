@@ -3,7 +3,7 @@ title: Tracciamento Latvijas Pasts: numeri, stati e locker
 description: Traccia un pacco Latvijas Pasts (poste lettoni): formato del codice, significato degli stati, locker, mancate consegne e contatti.
 slug: tracciamento-latvijas-pasts
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Latvijas Pasts è la posta nazionale statale della Lettonia e gestisce la rete di locker più estesa del Paese. Puoi tracciare una spedizione su [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB), che si apre in lettone ma permette di cambiare lingua (incluso l’inglese), oppure incollare il codice nel campo qui sopra. Il numero arriva via e-mail dal negozio o dal mittente, oppure nell’SMS del corriere prima della consegna.
@@ -99,7 +99,7 @@ I canali pubblicati su pasts.lv:
 
 Un pacco dall’estero viene seguito prima presso la posta di origine. Quando quella posta indica la Lettonia come destinazione (o non indica destinazione e ti trovi in Lettonia), Peek interroga anche Latvijas Pasts con lo stesso numero e vi passa non appena registra una nuova scansione, conservando la cronologia precedente. Per seguirlo subito con Latvijas Pasts, seleziona «Latvijas Pasts» tramite «Cambia» in aggiunta o «Cambia corriere» sul pacco già salvato.
 
-Gli orari di Latvijas Pasts non riportano il fuso: Peek li legge sull’orologio del luogo della scansione (ora lettone per gli uffici lettoni) e conserva i testi inglesi di Latvijas Pasts, incluso `Item delivered`. Può indicare l’ufficio dove il pacco attende il ritiro, ma non fornisce data di consegna prevista né peso.
+Gli orari di Latvijas Pasts non riportano il fuso: Peek li legge sull’orologio del luogo della scansione (ora lettone per gli uffici lettoni). Può indicare l’ufficio dove il pacco attende il ritiro, ma non fornisce data di consegna prevista né peso.
 
 Peek controlla fino a ogni 10 minuti mentre il pacco è aperto in Peek o nel giorno della consegna con le notifiche attive; il giorno in cui Latvijas Pasts mette il pacco in consegna, dalle 6:00 ora locale (ora lettone per gli uffici lettoni), controlla ogni 2 minuti finché il tracker ufficiale di Latvijas Pasts risponde. Altrimenti controlla ogni ora. Dopo 12 ore su «Etichetta creata» o «Preso in carico», o dopo due giorni senza novità, controlla ogni ora anche con il pacco aperto, e ogni 6 ore trascorsi sette giorni su «Etichetta creata». Se il tracker di Latvijas Pasts non risponde e Peek deve ricorrere ai servizi di tracciamento, controlla ogni ora, ogni 3 ore passato un giorno senza nuove scansioni e, nel giorno della consegna, fino a ogni 15 minuti mentre il pacco è aperto o ha le notifiche attive. Quando un altro corriere subentra nella consegna, Peek ne segue il ritmo. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna.
 

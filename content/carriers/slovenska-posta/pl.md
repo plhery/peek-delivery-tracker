@@ -3,7 +3,7 @@ title: Śledzenie Slovenská pošta: numery, statusy i BalíkoBOX
 description: Śledź przesyłkę Slovenská pošta (Poczta Słowacka): format numeru, angielskie statusy, odbiór w BalíkoBOX, cło, reklamacje i dane kontaktowe.
 slug: sledzenie-slovenska-posta
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 Slovenská pošta (Poczta Słowacka) to narodowy operator pocztowy Słowacji. Przesyłkę możesz śledzić na jej angielskiej stronie [Tracking of Items](https://www.posta.sk/en/tracking-of-items), w aplikacji mobilnej albo wklejając numer w pole powyżej. Numer podaje nadawca — znajdziesz go w e-mailu wysyłkowym lub na stronie zamówienia.
@@ -86,7 +86,7 @@ Kanały kontaktu Poczty Słowackiej (strony pomocy i kontaktu działają wyłąc
 
 Gdy masz aplikację Peek otwartą na ekranie — albo w dniu doręczenia z włączonymi powiadomieniami — Peek odpytuje Slovenská pošta bezpośrednio nawet co 10 minut, a od 6:00 czasu lokalnego w dniu skanu wydania do doręczenia co 2 minuty, dopóki odpowiada własne śledzenie Slovenská pošta. W pozostałym czasie oraz po dwóch dniach bez zmian (lub 12 godzinach, gdy przesyłka ma jeszcze status „Zarejestrowana” albo „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości w stanie „Zarejestrowana” — co 6 godzin. Wyłącznie przez serwisy śledzące sprawdza co godzinę, co 3 godziny po dniu bez skanu, a w dniu doręczenia nawet co 15 minut, gdy przesyłka jest otwarta lub powiadomienia są włączone. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia ustawisz na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Gdy doręczenie przejmuje inny przewoźnik, Peek przechodzi na rytm tego przewoźnika.
 
-Każdy krok trafia na mapę z nazwą placówki, automatu BalíkoBOX lub punktu PoštaPOINT na Słowacji albo kraju za granicą, wraz z wagą, krajem docelowym, godziną doręczenia i nazwą punktu odbioru (bez jego adresu i terminu odbioru). Slovenská pošta nie podaje przewidywanej daty doręczenia. Godziny na Słowacji są czytane według czasu bratysławskiego i pokazywane w twojej strefie czasowej (na dole historii widnieje „Godziny w twojej strefie czasowej:” z jej nazwą); kroki za granicą Peek czyta według czasu ich kraju (w kraju z kilkoma strefami według jednej z nich: Nowy Jork dla USA, Moskwa dla Rosji) i również pokazuje w twojej strefie czasowej. Statusy zachowują angielskie brzmienie Poczty Słowackiej (lub słowackie, gdy brak angielskiego), poza `In transit` i `Out for delivery`, które Peek tłumaczy; `Picked up` nadal liczy się jako doręczone. Przesyłkę do kraju, którego poczta narodowa jest w Peek, można śledzić także u niej.
+Każdy krok trafia na mapę z nazwą placówki, automatu BalíkoBOX lub punktu PoštaPOINT na Słowacji albo kraju za granicą, wraz z wagą, krajem docelowym, godziną doręczenia i nazwą punktu odbioru (bez jego adresu i terminu odbioru). Slovenská pošta nie podaje przewidywanej daty doręczenia. Godziny na Słowacji są czytane według czasu bratysławskiego i pokazywane w twojej strefie czasowej (na dole historii widnieje „Godziny w twojej strefie czasowej:” z jej nazwą); kroki za granicą Peek czyta według czasu ich kraju (w kraju z kilkoma strefami według jednej z nich: Nowy Jork dla USA, Moskwa dla Rosji) i również pokazuje w twojej strefie czasowej. `Picked up` nadal liczy się jako doręczone. Przesyłkę do kraju, którego poczta narodowa jest w Peek, można śledzić także u niej.
 
 ## Pytania o śledzenie Slovenská pošta
 

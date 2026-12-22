@@ -3,7 +3,7 @@ title: LinHan International tracking: LHGJ numbers and statuses
 description: Track a LinHan International parcel from Shenzhen: what an LHGJ number looks like, what each scan means and why its times are on Beijing time.
 slug: linhan-tracking
 published: 2026-10-28
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, roughly Shenzhen LinHan International Logistics Co., Ltd.) is a forwarder in Shenzhen, China, that flies parcels for online sellers out of China and hands them to an agent in the buyer's country for customs and delivery. Its numbers start with LHGJ: type yours on LinHan's tracker, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), or in the box above.
@@ -93,7 +93,7 @@ LinHan's home page, in Chinese only, ends with a 联系我们 (Contact us) block
 
 [Peek](/) recognises a LinHan number by its shape: LHGJ, eight digits and CD, which no other carrier in its catalog uses. A link to LinHan's tracker with `nos=` and the number in it can be pasted too.
 
-Peek reads LinHan's own tracker and shows the status, each scan with its town where LinHan gives one, and the destination country. It moves the town out of the wording into the scan's place and leaves out the postcode, so a delivery reads `Delivered` at its town. A row LinHan lists twice shows once, and the scans keep LinHan's English, `Internationaliy` included. If LinHan's delivery line names who signed (`Delivered, signed by …`), the name stays in that line and shows nowhere else; a shared link shows the line without it. Peek reads every time on Beijing time, as the tracker writes it, and shows it in your device's time zone.
+Peek reads LinHan's own tracker and shows the status, each scan with its town where LinHan gives one, and the destination country. It moves the town out of the wording into the scan's place and leaves out the postcode. A row LinHan lists twice shows once. If LinHan's delivery line names who signed (`Delivered, signed by …`), the name stays in that line and shows nowhere else; a shared link shows the line without it. Peek reads every time on Beijing time, as the tracker writes it, and shows it in your device's time zone.
 
 Some lines count differently from how they sound. `Order information received` is "Label created". `Internationaliy Package received at processing center` and `Accepted at logistics carrier Regional Destination Facility` are "In transit", not a new acceptance. The two customs lines are "At customs". `package is on the way` stays "In transit", as it doesn't say the parcel is out for delivery.
 

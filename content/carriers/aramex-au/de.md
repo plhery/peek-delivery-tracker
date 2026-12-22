@@ -3,7 +3,7 @@ title: Aramex Australien Tracking: Nummern, Status & Kontakt
 description: Aramex-Australia-Paket (ehemals Fastway) verfolgen: Etikettennummer finden, Status erklärt, verpasste Zustellungen, Verspätungen und Depot-Kontakte.
 slug: aramex-australien-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Aramex Australien (Aramex Australia, früher Fastway Couriers) ist ein Franchise-Kuriernetz, das Pakete für australische Shops zustellt. Du verfolgst eine Sendung mit ihrer Etikettennummer auf [aramex.com.au](https://www.aramex.com.au/tools/track/) oder indem du sie oben einfügst. Die Nummer bekommst du vom absendenden Shop: schau in die Versandmail oder auf deine Bestellseite.
@@ -88,7 +88,7 @@ Die Kontaktseite von Aramex nennt weder eine landesweite Hotline noch eine E-Mai
 
 [Peek](/) liest das eigene Tracking von Aramex Australien aus. Da sich Aramex Australien das 12-Zeichen-Muster mit Aramex Neuseeland und Colis Privé teilt, fragt Peek sie gleichzeitig an – für Leser in Australien zuerst Aramex Australien – und zeigt den Dienst an, der das Paket führt; kennen beide Aramex-Netze die Nummer, wählst du mit „Ändern“. Ein Etikett aus Buchstabe, Ziffer und 10 Ziffern (wie `A94829103756`) wird nicht automatisch als Aramex vorgeschlagen: füge den `aramex.com.au`-Tracking-Link ein oder wähle „Aramex Australia“ über „Ändern“. Alte `fastway.com.au`-Links funktionieren ebenfalls. Für die lange SSCC-Nummer des Absenders schlägt Peek Aramex nicht vor. Hat sie 20 Ziffern und beginnt mit `00`, kannst du „Aramex Australia“ über „Ändern“ wählen: Peek verfolgt das Paket dann und zeigt „Aramex Australia führt die Sendung unter“ mit der Aramex-Etikettennummer.
 
-Peek kann den Status und den voraussichtlichen Liefertag zeigen; die Versandart (`Priority Delivery` oder `Economy Delivery`) zeigt keine App. `Delivered` und `In transit` erscheinen in Peeks eigenen Worten („Zugestellt“, „Unterwegs“), die übrigen wie bei Aramex. Abholstelle samt Adresse, Öffnungszeiten, Abholcode, Empfängerunterschrift, Foto- oder Unterschriftsnachweis, Lieferhinweise und Referenzen blendet Peek aus.
+Peek kann den Status und den voraussichtlichen Liefertag zeigen; die Versandart (`Priority Delivery` oder `Economy Delivery`) zeigt keine App. Abholstelle samt Adresse, Öffnungszeiten, Abholcode, Empfängerunterschrift, Foto- oder Unterschriftsnachweis, Lieferhinweise und Referenzen blendet Peek aus.
 
 Da Aramex keine Zeitzonen mitliefert, liest Peek jede Scan-Zeit auf der Ortszeit des Scan-Ortes (ein Scan ohne Ort nimmt die eines benachbarten Scans, sonst Sydney-Zeit) und zeigt den Verlauf auf einer Karte. Bei Statusänderungen kann Peek dich benachrichtigen.
 

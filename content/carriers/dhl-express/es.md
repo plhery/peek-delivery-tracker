@@ -3,7 +3,7 @@ title: DHL Express seguimiento: número de albarán y estados
 description: Seguimiento de DHL Express: dónde está el albarán de 10 cifras, qué significan sus estados, aduanas, entregas fallidas y qué hacer si el paquete se pierde.
 slug: dhl-express-seguimiento
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Pega un número de albarán de DHL Express, o un enlace de seguimiento de MyDHL+, en la casilla de arriba para seguir el paquete. El seguimiento propio de DHL está en su web (MyDHL+) y en la app de DHL Express.
@@ -69,7 +69,7 @@ Si compraste en una tienda, es ella quien responde de que el paquete te llegue, 
 
 Peek lee DHL Express a través del servicio de su app móvil o, si no, abre la página de seguimiento de dhl.com en un navegador de su servidor, que es más lento y que DHL puede rechazar; en ese caso, los datos llegan de servicios de seguimiento. Con el paquete abierto o el día de entrega con notificaciones activas, lo consulta hasta una vez cada 10 minutos, o hasta una vez cada 2 a 5 minutos cuando el paquete está en reparto (5 si tiene que abrir dhl.com en un navegador), desde las 6:00, hora local, el día en que DHL lo escanea en reparto, mientras responda el propio seguimiento de DHL Express (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día); si no, cada hora. Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Las notificaciones las eliges tú: cada escaneo, solo los pasos importantes o solo el día de entrega.
 
-Ves el estado, cada escaneo en un mapa con el centro donde se hizo, y el país de destino. La hora de cada escaneo se sitúa según la ciudad del centro o, si no basta, según los escaneos de alrededor. Los escaneos salen en el inglés de DHL, salvo `Delivered`, `Shipment picked up` y `Shipment information received`, que Peek muestra con sus propias palabras. Peek no guarda la firma, ignora los escaneos antiguos de un albarán reutilizado y no muestra peso ni Service Point. El día de entrega previsto por DHL aparece cuando Peek lee la página de seguimiento de dhl.com; el servicio de la app de DHL no lo da. Tampoco paga aranceles ni cambia la entrega: eso se hace con DHL.
+Ves el estado, cada escaneo en un mapa con el centro donde se hizo, y el país de destino. La hora de cada escaneo se sitúa según la ciudad del centro o, si no basta, según los escaneos de alrededor. Peek no guarda la firma, ignora los escaneos antiguos de un albarán reutilizado y no muestra peso ni Service Point. El día de entrega previsto por DHL aparece cuando Peek lee la página de seguimiento de dhl.com; el servicio de la app de DHL no lo da. Tampoco paga aranceles ni cambia la entrega: eso se hace con DHL.
 
 ## Preguntas sobre el seguimiento de DHL Express
 

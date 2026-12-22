@@ -3,7 +3,7 @@ title: Tracciamento Aramex Australia: numeri, stati e contatti
 description: Traccia un pacco Aramex Australia (ex Fastway): dove trovare il numero di etichetta, significato degli stati, consegne mancate, ritardi e depositi.
 slug: tracciamento-aramex-australia
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Aramex Australia, in precedenza Fastway Couriers, è una rete di corrieri in franchising che consegna pacchi per negozi australiani. Traccia un pacco con il suo numero di etichetta su [aramex.com.au](https://www.aramex.com.au/tools/track/) oppure incollandolo nella casella qui sopra. Il numero arriva dal negozio che ha spedito il pacco: cercalo nell’e-mail di spedizione o nella pagina dell’ordine.
@@ -88,7 +88,7 @@ La pagina Contact di Aramex non indica alcun numero nazionale né indirizzo e-ma
 
 [Peek](/) legge direttamente il tracciamento di Aramex Australia. Poiché la forma di 12 caratteri è condivisa con Aramex Nuova Zelanda e Colis Privé, Peek li interroga insieme — Aramex Australia per primo per chi consulta dall’Australia — e indica quello che ha il pacco; se entrambe le reti Aramex lo conoscono, scegli con «Cambia». Un’etichetta che inizia con una lettera seguita da una cifra (come `A94829103756`) non viene proposta automaticamente come Aramex: incolla il link di tracciamento `aramex.com.au` o scegli «Aramex Australia» con «Cambia». Funzionano anche i vecchi link `fastway.com.au`. Peek non propone Aramex per il lungo codice SSCC del mittente. Se ha 20 cifre e inizia con `00`, puoi scegliere «Aramex Australia» con «Cambia»: Peek segue allora il pacco e mostra «Aramex Australia lo traccia con il numero» con l’etichetta Aramex.
 
-Peek può mostrare lo stato e il giorno previsto; il servizio (`Priority Delivery` o `Economy Delivery`) non lo mostra nessuna app. `Delivered` e `In transit` compaiono nelle parole di Peek («Consegnato», «In transito»), gli altri nel testo di Aramex. Omette il punto di ritiro e il relativo indirizzo, gli orari di apertura, il codice di ritiro, chi ha firmato, la prova fotografica o di firma, le istruzioni di consegna e i riferimenti.
+Peek può mostrare lo stato e il giorno previsto; il servizio (`Priority Delivery` o `Economy Delivery`) non lo mostra nessuna app. Peek omette il punto di ritiro e il relativo indirizzo, gli orari di apertura, il codice di ritiro, chi ha firmato, la prova fotografica o di firma, le istruzioni di consegna e i riferimenti.
 
 Gli orari di scansione di Aramex non includono il fuso orario: Peek legge ciascuno sull’orologio del luogo della scansione (una scansione senza luogo prende quello di una scansione vicina, o l’ora di Sydney) ed elenca la cronologia su una mappa. Può anche avvisarti quando lo stato cambia.
 

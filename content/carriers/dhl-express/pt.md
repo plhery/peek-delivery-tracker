@@ -3,7 +3,7 @@ title: DHL Express tracking: carta de porte, estados e alfândega
 description: DHL Express tracking em Portugal: onde está a carta de porte de 10 algarismos, o que querem dizer os estados, alfândega, entregas falhadas e encomendas perdidas.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Cola uma carta de porte da DHL Express, ou um link de seguimento do MyDHL+, na caixa acima para seguir a encomenda. O seguimento da própria DHL está no seu site (MyDHL+) e na aplicação da DHL Express.
@@ -69,7 +69,7 @@ O [Peek](/) reconhece uma carta de porte de 10 algarismos que passa no algarismo
 
 O Peek lê a DHL Express pelo serviço da sua aplicação móvel ou, se não der, abre a página de seguimento do dhl.com num navegador no seu servidor, o que é mais lento e pode ser recusado; nesse caso, serviços de seguimento preenchem o histórico. Com a encomenda aberta ou no dia da entrega com as notificações ligadas, verifica até de 10 em 10 minutos, ou a cada 2 a 5 minutos (de 5 em 5 quando tem de abrir o dhl.com num navegador) a partir das 6h00, hora local, no dia em que a DHL Express regista a saída para entrega, enquanto for o próprio seguimento da DHL Express a responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); caso contrário, de hora a hora. Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. As notificações escolhes tu: cada leitura, só os passos importantes ou só o dia da entrega.
 
-Vês o estado, cada leitura com o seu centro num mapa e o país de destino. O Peek acerta as horas pela cidade e pelo país do centro, Açores incluídos, e, quando isso não chega, pelas leituras vizinhas. As leituras aparecem no inglês da DHL, menos `Delivered`, `Shipment picked up` e `Shipment information received`, que aparecem com as palavras do próprio Peek. Não mostra a assinatura, ignora leituras antigas de uma carta de porte reutilizada e não dá peso nem Service Point. O dia de entrega previsto pela DHL aparece quando o Peek lê a página de seguimento do dhl.com; o serviço da aplicação da DHL não o dá. Não paga direitos nem altera entregas.
+Vês o estado, cada leitura com o seu centro num mapa e o país de destino. O Peek acerta as horas pela cidade e pelo país do centro, Açores incluídos, e, quando isso não chega, pelas leituras vizinhas. Não mostra a assinatura, ignora leituras antigas de uma carta de porte reutilizada e não dá peso nem Service Point. O dia de entrega previsto pela DHL aparece quando o Peek lê a página de seguimento do dhl.com; o serviço da aplicação da DHL não o dá. Não paga direitos nem altera entregas.
 
 ## Perguntas sobre o DHL Express tracking
 

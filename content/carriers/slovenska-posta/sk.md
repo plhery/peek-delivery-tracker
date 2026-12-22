@@ -3,7 +3,7 @@ title: Slovenská pošta sledovanie zásielok: podacie číslo a stavy
 description: Sledovanie zásielky Slovenskej pošty (posta.sk): kde nájsť podacie a sledovacie číslo (13 znakov, na konci SK), čo znamenajú stavy, BalíkoBOX, uloženie a kontakt.
 slug: slovenska-posta-sledovanie-zasielok
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Slovenská pošta je národný poštový operátor. Na sledovanie zásielky potrebujete podacie číslo (sledovacie číslo s 13 znakmi, pri zásielkach zo Slovenska zakončené `SK`), ktoré zadáte na stránke [Sledovanie zásielok](https://www.posta.sk/sledovanie-zasielok) na posta.sk, v mobilnej aplikácii Slovenskej pošty alebo do poľa vyššie. Podacie číslo vám dá odosielateľ: e-shop ho zvyčajne uvedie v e-maile o odoslaní alebo pri objednávke.
@@ -28,7 +28,7 @@ Pozor na podobné čísla. Číslo zo 14 číslic, ktoré sa začína na `703`, 
 
 Okrem zoznamu udalostí ukazuje Sledovanie zásielok na posta.sk aj celkový stav zásielky: `Podaná`, `V preprave`, `Prevzatá na doručenie`, `Uložená na pošte`, `Uložená v BalíkoBOXe`, `Uložená na výdajnom mieste`, `Doručená`, `V preprave späť`, `Vrátená`, `Nedoručiteľná`, `Zrušená` alebo `eColné konanie`. Pri uloženej zásielke uvidíte aj, koľko dní ešte počká, napríklad „ešte zajtra“.
 
-Peek číta údaje Slovenskej pošty v angličtine, takže v ňom uvidíte udalosti anglicky (po slovensky len tie, ktoré Slovenská pošta po anglicky neuvádza). Tabuľka preto uvádza anglické znenie Slovenskej pošty a vedľa neho slovenský názov tej istej udalosti z číselníka, ktorý Slovenská pošta zverejňuje k API sledovania zásielok. Na posta.sk môže byť udalosť opísaná podrobnejšie, napríklad s názvom pošty. Kroky v zahraničí hlási zahraničná pošta a uvádzajú len krajinu; slovenský názov pri nich v tabuľke neuvádzame.
+Peek číta údaje Slovenskej pošty v angličtine. Tabuľka preto uvádza anglické znenie Slovenskej pošty a vedľa neho slovenský názov tej istej udalosti z číselníka, ktorý Slovenská pošta zverejňuje k API sledovania zásielok. Na posta.sk môže byť udalosť opísaná podrobnejšie, napríklad s názvom pošty. Kroky v zahraničí hlási zahraničná pošta a uvádzajú len krajinu; slovenský názov pri nich v tabuľke neuvádzame.
 
 | V Peeku (anglicky) | Názov v číselníku Slovenskej pošty | Čo to znamená pre vás |
 | --- | --- | --- |

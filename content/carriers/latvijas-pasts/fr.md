@@ -3,7 +3,7 @@ title: Suivi Latvijas Pasts : numéros, statuts et consignes
 description: Suivre un colis Latvijas Pasts (poste lettone) : format du numéro, sens des statuts, consignes, livraisons manquées et contacts.
 slug: suivi-latvijas-pasts
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Latvijas Pasts est la poste nationale publique de Lettonie et exploite le plus grand réseau de consignes automatiques du pays. Tu peux suivre un envoi sur [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB), qui s’ouvre en letton avec un sélecteur de langue proposant notamment le français et l’anglais, ou coller le numéro dans le champ ci-dessus. Le numéro figure dans l’e-mail d’expédition de la boutique ou de l’expéditeur, ou dans le SMS envoyé par le livreur avant son passage.
@@ -99,7 +99,7 @@ Voici les coordonnées publiées sur pasts.lv :
 
 Un colis venu de l’étranger est d’abord suivi chez sa poste d’origine. Dès que celle-ci indique la Lettonie comme destination (ou sans destination si tu es en Lettonie), Peek interroge aussi Latvijas Pasts avec le même numéro et bascule dessus dès son premier scan récent, tout en conservant l’historique antérieur. Pour le suivre directement chez Latvijas Pasts, sélectionne « Latvijas Pasts » via « Changer » à l’ajout ou « Changer de transporteur » sur le colis déjà ajouté.
 
-Les horaires de Latvijas Pasts ne comportent pas de fuseau : Peek les lit à l’heure locale du lieu de scan (heure lettone pour les bureaux lettons) et affiche l’historique dans le libellé anglais de Latvijas Pasts, y compris `Item delivered`. Peek peut afficher le bureau où le colis attend, mais ne montre ni date d’arrivée estimée ni poids.
+Les horaires de Latvijas Pasts ne comportent pas de fuseau : Peek les lit à l’heure locale du lieu de scan (heure lettone pour les bureaux lettons). Peek peut afficher le bureau où le colis attend, mais ne montre ni date d’arrivée estimée ni poids.
 
 Peek vérifie jusqu’à toutes les 10 minutes tant que le colis est ouvert dans l’application ou le jour de livraison avec les notifications activées ; le jour où Latvijas Pasts remet le colis en livraison, à partir de 6 h heure locale (heure lettone pour les bureaux lettons), il vérifie toutes les 2 minutes tant que le suivi officiel répond. Sinon, il vérifie toutes les heures. Après 12 heures à « Étiquette créée » ou « Pris en charge », ou deux jours sans nouvelle, il vérifie toutes les heures même si le colis est ouvert, puis toutes les 6 heures après sept jours à « Étiquette créée ». Si le suivi de Latvijas Pasts ne répond pas et que Peek passe par des services de suivi tiers, il vérifie toutes les heures, toutes les 3 heures au bout d’un jour sans nouveau scan et, le jour de la livraison, jusqu’à toutes les 15 minutes tant que le colis est ouvert ou notifié. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Lorsqu’un autre transporteur prend le relais, Peek suit son rythme.
 

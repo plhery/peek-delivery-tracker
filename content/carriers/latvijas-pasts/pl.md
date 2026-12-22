@@ -3,7 +3,7 @@ title: Śledzenie Latvijas Pasts: numery, statusy i automaty
 description: Śledź przesyłkę Latvijas Pasts (poczty łotewskiej): format numeru, znaczenie statusów, automaty paczkowe, nieudane doręczenia i kontakt.
 slug: sledzenie-latvijas-pasts
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-22
 ---
 
 Latvijas Pasts to państwowy operator pocztowy Łotwy z największą w kraju siecią automatów paczkowych. Przesyłkę sprawdzisz na [mans.pasts.lv/track](https://mans.pasts.lv/track?locale=en-GB) — strona otwiera się po łotewsku, ale ma przełącznik języka, m.in. na angielski — albo wklejając numer w pole powyżej. Numer znajdziesz w wiadomości od sklepu lub nadawcy albo w SMS-ie od kuriera przed doręczeniem.
@@ -99,7 +99,7 @@ Kanały kontaktu podane na pasts.lv:
 
 Przesyłkę z zagranicy Peek śledzi najpierw u poczty nadania. Gdy ta wskaże Łotwę jako kraj docelowy (albo nie poda kraju, a ty jesteś na Łotwie), Peek odpytuje również Latvijas Pasts tym samym numerem i przełącza się na nie przy pierwszym nowym skanie, zachowując wcześniejszą historię. Aby od razu śledzić ją w Latvijas Pasts, wybierz „Latvijas Pasts” przyciskiem „Zmień” podczas dodawania lub „Zmień przewoźnika” na już dodanej przesyłce.
 
-Czasy Latvijas Pasts nie mają strefy czasowej: Peek odczytuje je według zegara miejsca skanu (czas łotewski dla łotewskich placówek) i prezentuje oryginalne angielskie opisy Latvijas Pasts, w tym `Item delivered`. Może pokazać placówkę, w której przesyłka czeka na odbiór, nie podaje jednak przewidywanego dnia doręczenia ani wagi.
+Czasy Latvijas Pasts nie mają strefy czasowej: Peek odczytuje je według zegara miejsca skanu (czas łotewski dla łotewskich placówek). Może pokazać placówkę, w której przesyłka czeka na odbiór, nie podaje jednak przewidywanego dnia doręczenia ani wagi.
 
 Peek sprawdza status nawet co 10 minut, gdy przesyłka jest otwarta w aplikacji lub w dniu doręczenia przy włączonych powiadomieniach; w dniu, gdy Latvijas Pasts przekazuje paczkę do doręczenia, od 6:00 czasu lokalnego (czasu łotewskiego dla łotewskich placówek) sprawdza co 2 minuty, dopóki odpowiada oficjalny tracker Latvijas Pasts. W przeciwnym razie sprawdza co godzinę. Po 12 godzinach w statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika” albo po dwóch dniach bez nowości sprawdza co godzinę nawet wtedy, gdy przesyłka jest otwarta, a po siedmiu dniach w statusie „Zarejestrowana” — co 6 godzin. Jeśli tracker Latvijas Pasts nie odpowiada i Peek musi korzystać z zewnętrznych usług śledzenia, sprawdza co godzinę, co 3 godziny po dniu bez nowego skanu, a w dniu doręczenia nawet co 15 minut, gdy przesyłka jest otwarta lub ma włączone powiadomienia. Gdy doręczenie przejmuje inny przewoźnik, Peek przejmuje jego tempo. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

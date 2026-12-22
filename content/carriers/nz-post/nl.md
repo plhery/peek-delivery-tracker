@@ -3,7 +3,7 @@ title: NZ Post tracking: nummers, statussen en gemiste pakketten
 description: Volg een pakket van NZ Post of CourierPost: waar het trackingnummer staat, wat elke status betekent, kaartje in de bus, Collect my parcel en contact.
 slug: nz-post-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-22
 ---
 
 NZ Post is de postdienst van Nieuw-Zeeland, een staatsbedrijf, en de koeriersdiensten van CourierPost worden op dezelfde manier gevolgd. Je kunt een pakket volgen met de tool [Track a parcel](https://www.nzpost.co.nz/tools/tracking) van NZ Post op nzpost.co.nz, in de [NZ Post-app](https://www.nzpost.co.nz/personal/app) of door het nummer in het vak hierboven te plakken.
@@ -93,7 +93,7 @@ Volgens nzpost.co.nz, maandag tot en met vrijdag van 8:00 tot 17:30 Nieuw-Zeelan
 
 [Peek](/) herkent NZ Post meteen bij internationale postale nummers die eindigen op `NZ` en bij koeriersetiketten van 24 tekens. Een 20-cijferig nummer wordt gedeeld met USPS en anderen, dus vraagt Peek eerst NZ Post en noemt het zodra het pakket daar bekend is; als het niet zeker kan kiezen, kies dan NZ Post via "Change". Links van nzpost.co.nz met `trackid=` werken ook.
 
-Peek leest de eigen tracking van NZ Post en toont de status, elke scan met zijn depot op een kaart en het tijdstip van bezorging. `Delivered` verschijnt in de eigen woorden van Peek; de rest zoals NZ Post het schrijft. Het laat de ontvanger, handtekeningen en de bezorgfoto weg, toont geen verwachte bezorgdatum of afhaallocatie, en kan een pakket niet omleiden of Leave my parcel instellen.
+Peek leest de eigen tracking van NZ Post en toont de status, elke scan met zijn depot op een kaart en het tijdstip van bezorging. Het laat de ontvanger, handtekeningen en de bezorgfoto weg, toont geen verwachte bezorgdatum of afhaallocatie, en kan een pakket niet omleiden of Leave my parcel instellen.
 
 Terwijl je het pakket open hebt in Peek, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, en tot elke 2 minuten vanaf 6:00 Nieuw-Zeelandse tijd op de dag waarop NZ Post `With courier for delivery` toont, zolang de eigen tracker van NZ Post antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur zodra het pakket zeven dagen op "Label created" heeft gestaan. Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 

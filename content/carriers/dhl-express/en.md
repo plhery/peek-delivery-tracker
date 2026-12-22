@@ -3,7 +3,7 @@ title: DHL Express tracking: waybill numbers and statuses
 description: Track a DHL Express parcel: where to find the 10-digit waybill number, what DHL Express scans mean, customs charges, missed deliveries and lost parcels.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Paste a DHL Express waybill number, or a MyDHL+ tracking link, in the box above to follow the parcel. DHL's own tracking is on its website (MyDHL+) and in the DHL Express mobile app.
@@ -75,7 +75,7 @@ Marked `Delivered` but not there? DHL's tracking page can show the signature, wh
 
 Peek reads DHL Express through the service behind its mobile app, or else opens dhl.com's tracking page in a browser on its server, which is slower and can be refused; then tracking services fill in. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 to 5 minutes (5 when it has to open dhl.com's tracking page in a browser) from 6 a.m. local time on the day DHL scans the parcel out for delivery, while DHL's own tracking answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you at every scan, at important steps or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-It shows the status, each scan with its facility on a map and the destination country. Scan times are read on the clock of the facility's town or, when that isn't enough, of the scans around it. Scans read in DHL's English, except `Delivered`, `Shipment picked up` and `Shipment information received`, which appear in Peek's own words. Peek drops the signature, ignores old scans from a recycled waybill, and shows no weight or Service Point. It shows DHL's expected delivery day when it reads dhl.com's tracking page; the service behind DHL's app gives none. It can't pay duties or change a delivery.
+It shows the status, each scan with its facility on a map and the destination country. Scan times are read on the clock of the facility's town or, when that isn't enough, of the scans around it. Peek drops the signature, ignores old scans from a recycled waybill, and shows no weight or Service Point. It shows DHL's expected delivery day when it reads dhl.com's tracking page; the service behind DHL's app gives none. It can't pay duties or change a delivery.
 
 ## Questions about DHL Express tracking
 

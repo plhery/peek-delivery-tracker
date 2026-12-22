@@ -3,7 +3,7 @@ title: DHL Express suivi : numéro de bordereau et statuts
 description: Suivre un colis DHL Express : où trouver le numéro de bordereau à 10 chiffres, le sens des statuts, la douane, les livraisons manquées et le contact.
 slug: dhl-express-suivi
 published: 2026-10-13
-updated: 2026-11-29
+updated: 2026-12-22
 ---
 
 Colle un numéro de bordereau DHL Express, ou un lien de suivi MyDHL+, dans le champ ci-dessus pour suivre ton colis. DHL propose aussi son propre suivi, sur son site (MyDHL+) et dans l'application DHL Express.
@@ -84,7 +84,7 @@ En Belgique et en Suisse, cherche les contacts de DHL Express sur le site de DHL
 
 Peek lit DHL Express par le service de l'application mobile de DHL Express, sinon en ouvrant la page de suivi de dhl.com dans un navigateur sur son serveur, ce qui est plus lent et peut être refusé : des services de suivi prennent alors le relais. Tant que tu gardes le colis ouvert, ou le jour de sa livraison avec les notifications activées, il vérifie le suivi jusqu'à toutes les 10 minutes, ou toutes les 2 à 5 minutes (5 quand il doit ouvrir dhl.com dans un navigateur) dès 6 h, heure locale, le jour où DHL Express met le colis en livraison, tant que c'est le suivi de DHL Express qui répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon toutes les heures. Il peut t'envoyer des notifications : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Après deux jours sans nouvelles, ou après 12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge », Peek ne vérifie plus que toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
-Tu vois le statut, chaque scan sur une carte avec son site, et le pays de destination. L'heure d'un scan est placée d'après la ville du site ou, à défaut, d'après les scans qui l'entourent. Les scans restent dans l'anglais de DHL, sauf `Delivered`, `Shipment picked up` et `Shipment information received`, que Peek écrit avec ses propres mots. Peek ne garde pas la signature, ignore les vieux scans d'un bordereau réutilisé et n'affiche ni poids ni Service Point. La date de livraison prévue par DHL apparaît quand Peek lit la page de suivi de dhl.com ; le service de l'application de DHL n'en donne pas. Il ne peut ni payer les droits ni modifier une livraison.
+Tu vois le statut, chaque scan sur une carte avec son site, et le pays de destination. L'heure d'un scan est placée d'après la ville du site ou, à défaut, d'après les scans qui l'entourent. Peek ne garde pas la signature, ignore les vieux scans d'un bordereau réutilisé et n'affiche ni poids ni Service Point. La date de livraison prévue par DHL apparaît quand Peek lit la page de suivi de dhl.com ; le service de l'application de DHL n'en donne pas. Il ne peut ni payer les droits ni modifier une livraison.
 
 ## Questions sur le suivi DHL Express
 

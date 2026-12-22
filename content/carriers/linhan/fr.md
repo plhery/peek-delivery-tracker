@@ -3,7 +3,7 @@ title: Suivi LinHan International : numéros LHGJ et statuts
 description: Suis un colis LinHan International depuis Shenzhen : format LHGJ, sens de chaque scan et pourquoi ses heures sont à l’heure de Pékin.
 slug: suivi-linhan
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 LinHan International (深圳市林瀚国际物流有限公司, Shenzhen LinHan International Logistics Co., Ltd.) est un transitaire basé à Shenzhen, en Chine, qui expédie par avion les colis de vendeurs en ligne hors de Chine puis les remet à un agent dans le pays de l’acheteur pour le dédouanement et la livraison. Ses numéros commencent par `LHGJ` : saisis le tien sur le suivi de LinHan, [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track), ou dans le champ ci-dessus.
@@ -93,7 +93,7 @@ La page d’accueil de LinHan, uniquement en chinois, se termine par un bloc 联
 
 [Peek](/) reconnaît un numéro LinHan à sa forme (`LHGJ`, huit chiffres et `CD`), qu’aucun autre transporteur de son catalogue n’utilise, et affiche aussitôt « Transporteur détecté ». Un lien vers le suivi de LinHan contenant `nos=` et le numéro peut aussi être collé.
 
-Peek lit le suivi de LinHan et affiche le statut, chaque scan avec sa ville quand LinHan la fournit, et le pays de destination. Il sépare la ville du libellé pour l’afficher comme lieu et retire les codes postaux, de sorte qu’une ligne `Delivered` s’affiche « Livré » avec sa ville. Une ligne listée deux fois par LinHan n’apparaît qu’une fois, et les autres scans gardent l’anglais d’origine de LinHan, `Internationaliy` compris. Si la ligne de livraison de LinHan nomme la personne qui a signé (`Delivered, signed by …`), ce nom reste dans cette ligne en anglais et n’est affiché nulle part ailleurs ; un lien partagé montre la ligne sans ce nom. Peek lit chaque heure sur l’heure de Pékin (UTC+8), telle que le suivi l’écrit, puis l’affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »).
+Peek lit le suivi de LinHan et affiche le statut, chaque scan avec sa ville quand LinHan la fournit, et le pays de destination. Il sépare la ville du libellé pour l’afficher comme lieu et retire les codes postaux. Une ligne listée deux fois par LinHan n’apparaît qu’une fois. Si la ligne de livraison de LinHan nomme la personne qui a signé (`Delivered, signed by …`), ce nom reste dans cette ligne et n’est affiché nulle part ailleurs ; un lien partagé montre la ligne sans ce nom. Peek lit chaque heure sur l’heure de Pékin (UTC+8), telle que le suivi l’écrit, puis l’affiche dans ton fuseau horaire (« Heures dans ton fuseau horaire : »).
 
 Certaines lignes comptent différemment de ce qu’elles suggèrent : `Order information received` correspond à « Étiquette créée » ; `Internationaliy Package received at processing center` et `Accepted at logistics carrier Regional Destination Facility` restent « En transit », et non une nouvelle prise en charge ; les deux lignes douanières passent en « À la douane » ; `package is on the way` reste « En transit », car il n’indique pas une tournée de livraison aujourd’hui.
 

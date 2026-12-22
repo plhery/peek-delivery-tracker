@@ -3,7 +3,7 @@ title: GLS Spain tracking: statuses, Parcel Shops and contact
 description: Track a GLS Spain parcel with your tracking number and postcode: status meanings, GLS's 24h mainland standard, 7–9 day Parcel Shops and lockers, phone support.
 slug: gls-spain-tracking
 published: 2026-10-11
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
 GLS Spain is the Spanish parcel network of the GLS Group (which acquired ASM Transporte Urgente in 2016), and says it has more than 10,500 GLS Points across Spain. To track a parcel on GLS Spain's site, in the My GLS app or in Peek, you need both the tracking number (from the shop or your nota de paso) and the delivery postcode.
@@ -76,7 +76,7 @@ GLS says 911 118 768 is a genuine number it uses only for quality calls.
 
 [Peek](/) reads GLS Spain's own tracking, without an account. Like GLS, it needs the delivery postcode (all seven digits for Portugal): once GLS Spain is the carrier, a "Delivery postcode" field appears, filled in if you gave one before. It goes to GLS and, when needed, to tracking services. A wrong postcode looks like an unknown number.
 
-You then see each scan's time and GLS's English wording, such as `At delivery agency`, under a headline in Peek's words ("In transit", or "Ready for pickup" once GLS says `Received in` a Parcel Shop or locker), with the expected delivery day, the weight and the Parcel Shop or locker where the parcel waits. GLS gives no scan places, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Spain website" link (GLS's Spanish tracking search page without the number pre-filled, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
+You then see each scan's time under a headline in Peek's words ("In transit", or "Ready for pickup" once GLS says `Received in` a Parcel Shop or locker), with the expected delivery day, the weight and the Parcel Shop or locker where the parcel waits. GLS gives no scan places, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Spain website" link (GLS's Spanish tracking search page without the number pre-filled, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
 While GLS's own tracker answers, Peek checks up to every 10 minutes while the parcel is open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GLS scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days without news at "Label created", every 6 hours. If GLS still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

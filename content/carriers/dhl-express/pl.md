@@ -3,7 +3,7 @@ title: DHL Express śledzenie przesyłki: numer, statusy i kontakt
 description: DHL Express śledzenie przesyłki: gdzie jest 10-cyfrowy numer listu przewozowego, co znaczą statusy, cło, nieudane doręczenie, reklamacja i infolinia w Polsce.
 slug: dhl-express-sledzenie-przesylki
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Wklej w pole powyżej numer listu przewozowego DHL Express albo link do śledzenia z MyDHL+ lub z dhlexpress.pl, a Peek będzie śledzić paczkę. DHL ma też własne śledzenie na swojej stronie i w aplikacji DHL Express. Według dhlexpress.pl odbiorcy indywidualni dostają też od DHL Express e-mail lub SMS z planowanym czasem doręczenia.
@@ -83,7 +83,7 @@ DHL Parcel / eCommerce to inny operator, z własną obsługą klienta.
 
 Peek odczytuje DHL Express przez usługę, z której korzysta aplikacja mobilna DHL, a gdy to się nie uda, serwer Peek otwiera stronę śledzenia dhl.com w przeglądarce. To trwa dłużej i DHL może odmówić; wtedy historię uzupełniają serwisy śledzenia przesyłek. Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami Peek sprawdza paczkę nawet co 10 minut, lub co 2–5 minut (co 5, gdy musi otworzyć dhl.com w przeglądarce) od 6:00 czasu lokalnego w dniu wydania do doręczenia, dopóki odpowiada własne śledzenie DHL Express (przez same serwisy śledzenia przesyłek co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut tego dnia); w pozostałych przypadkach co godzinę. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może cię powiadamiać o każdym skanie, tylko o ważnych krokach albo tylko w dniu dostawy.
 
-Widzisz status, każdy skan z placówką na mapie i kraj docelowy. Godzina skanu jest ustawiana według miasta placówki, a gdy to nie wystarcza, według sąsiednich skanów. Skany są po angielsku, jak pisze je DHL, z wyjątkiem `Delivered`, `Shipment picked up` i `Shipment information received`, pokazywanych własnymi słowami Peek. Pomija podpis i stare skany z ponownie użytego numeru, a nie pokazuje wagi ani punktu odbioru. Planowany przez DHL dzień doręczenia widać, gdy Peek odczytuje stronę śledzenia dhl.com; usługa aplikacji DHL go nie podaje. Nie zapłaci cła ani nie zmieni doręczenia.
+Widzisz status, każdy skan z placówką na mapie i kraj docelowy. Godzina skanu jest ustawiana według miasta placówki, a gdy to nie wystarcza, według sąsiednich skanów. Peek pomija podpis i stare skany z ponownie użytego numeru, a nie pokazuje wagi ani punktu odbioru. Planowany przez DHL dzień doręczenia widać, gdy Peek odczytuje stronę śledzenia dhl.com; usługa aplikacji DHL go nie podaje. Nie zapłaci cła ani nie zmieni doręczenia.
 
 ## Pytania o DHL Express śledzenie
 

@@ -3,7 +3,7 @@ title: 林瀚国际（LinHan）快递查询：LHGJ 单号与物流状态
 description: 查询深圳林瀚国际物流（LinHan International）跨境包裹：LHGJ 开头单号格式、中英文状态含义、为何时间按北京时间显示及联系渠道。
 slug: linhan-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 林瀚国际物流（LinHan International，深圳市林瀚国际物流有限公司）是一家总部位于中国深圳的跨境货代公司，为跨境电商卖家提供中国出境空运服务，并将包裹交由买家所在国的当地代理进行清关和派送。其单号以 `LHGJ` 开头：你可以在林瀚查询页 [linhan56.com/index/tracknumber/track](https://www.linhan56.com/index/tracknumber/track) 或上方输入框中查询。
@@ -93,7 +93,7 @@ updated: 2026-11-27
 
 [Peek](/) 可直接凭格式识别林瀚单号：`LHGJ` 加 8 位数字和 `CD`，目录中没有其他快递公司使用此格式。包含 `nos=` 和单号的林瀚查询页链接也可直接粘贴。
 
-Peek 读取林瀚自己的查询页，展示当前阶段、带城镇地点的各条扫描（如林瀚有提供）以及目的国。Peek 会把城镇名称从文本中提取到地点栏并去掉邮编，因此送达记录会清晰显示在对应城镇下的 `Delivered`。林瀚重复列出的扫描行在 Peek 中只显示一次，文字保留林瀚原始英文（包括 `Internationaliy`）。若林瀚送达行中注明了签收人（`Delivered, signed by …`），该姓名仅保留在该行内，不出现在其他位置，且通过分享链接查看时会被隐藏。Peek 会按林瀚原样使用的北京时间解析每一条时间，并换算为你设备的本地时区显示。
+Peek 读取林瀚自己的查询页，展示当前阶段、带城镇地点的各条扫描（如林瀚有提供）以及目的国。Peek 会把城镇名称从文本中提取到地点栏并去掉邮编。林瀚重复列出的扫描行在 Peek 中只显示一次。若林瀚送达行中注明了签收人（`Delivered, signed by …`），该姓名仅保留在该行内，不出现在其他位置，且通过分享链接查看时会被隐藏。Peek 会按林瀚原样使用的北京时间解析每一条时间，并换算为你设备的本地时区显示。
 
 部分轨迹的阶段判定与字面含义不同：`Order information received` 归为“已生成面单”；`Internationaliy Package received at processing center` 与 `Accepted at logistics carrier Regional Destination Facility` 归为“运输中”，而非重新收件；两条清关记录归为“清关中”；`package is on the way` 保持为“运输中”，因为它并不说明包裹已由派送员带出派送。
 

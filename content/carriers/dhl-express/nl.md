@@ -3,7 +3,7 @@ title: DHL Express pakket volgen: 10-cijferige waybill en status
 description: Volg een DHL Express pakket: waar je het 10-cijferige waybill-nummer vindt, betekenis van DHL Express-scans, douanekosten, gemiste bezorging en hulp.
 slug: dhl-express-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Plak een DHL Express waybill-nummer of een MyDHL+-trackinglink in het zoekvak hierboven om je pakket te volgen. De eigen tracking van DHL staat op de website (MyDHL+) en in de mobiele app van DHL Express.
@@ -75,7 +75,7 @@ Staat er `Delivered` maar heb je niets ontvangen? De trackingpagina van DHL kan 
 
 Peek leest DHL Express uit via de dienst achter de mobiele app, of opent anders de trackingpagina van dhl.com in een browser op de eigen server (wat trager is en geweigerd kan worden; dan vullen trackingdiensten aan). Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of elke 2 tot 5 minuten (5 wanneer dhl.com in een browser geopend moet worden) vanaf 6:00 uur lokale tijd op de dag dat DHL het pakket als uit voor bezorging scant, zolang de eigen tracking van DHL antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag); anders elk uur. Het kan meldingen sturen bij elke scan, bij belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is.
 
-Peek toont de status, elke scan met vestiging op een kaart en het bestemmingsland. Scantijden worden gelezen op de lokale klok van de plaats van de vestiging of, als dat niet volstaat, van de omliggende scans. Scans blijven in het Engels van DHL, behalve `Delivered`, `Shipment picked up` en `Shipment information received`, die in Peek's eigen woorden verschijnen. Peek laat de handtekening weg, negeert oude scans van een hergebruikte waybill en toont geen gewicht of Service Point. De verwachte bezorgdag verschijnt wanneer Peek de pagina van dhl.com leest; de dienst achter de DHL-app geeft die niet. Peek kan geen invoerrechten betalen of een bezorging wijzigen.
+Peek toont de status, elke scan met vestiging op een kaart en het bestemmingsland. Scantijden worden gelezen op de lokale klok van de plaats van de vestiging of, als dat niet volstaat, van de omliggende scans. Peek laat de handtekening weg, negeert oude scans van een hergebruikte waybill en toont geen gewicht of Service Point. De verwachte bezorgdag verschijnt wanneer Peek de pagina van dhl.com leest; de dienst achter de DHL-app geeft die niet. Peek kan geen invoerrechten betalen of een bezorging wijzigen.
 
 ## Veelgestelde vragen over DHL Express tracking
 

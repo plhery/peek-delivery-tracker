@@ -345,7 +345,7 @@
   { "id": "starlinks-global", "catalog": "starlinks-global", "name": "Starlinks Global", "languages": ["en"] },
   { "id": "gfs-express", "catalog": "gfs-express", "name": "GFS Express", "languages": ["en"] },
   { "id": "kazpost", "catalog": "kazpost", "name": "Kazpost", "languages": ["en", "ru"] },
-  { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en", "es"] },
+  { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en", "es", "it"] },
   { "id": "dongdu", "catalog": "dongdu", "name": "Dongdu Logistics", "languages": ["en", "zh"] },
   { "id": "zecheng", "catalog": "zecheng", "name": "Zecheng International Logistics", "languages": ["en", "zh", "es"] },
   { "id": "intel-valley", "catalog": "intel-valley", "name": "Intel-Valley", "languages": ["en", "zh"] },
@@ -359,10 +359,11 @@
   { "id": "mailamericas", "catalog": "mailamericas", "name": "MailAmericas", "languages": ["en", "es", "pt-br"] },
   { "id": "aramex", "catalog": "aramex", "name": "Aramex", "languages": ["en"] },
   { "id": "veho", "catalog": "veho", "name": "Veho", "languages": ["en"] },
-  { "id": "yusuda", "catalog": "yusuda", "name": "Yusuda", "languages": ["en", "fr", "es", "de", "it", "ru", "pt", "pl"] },
+  { "id": "yusuda", "catalog": "yusuda", "name": "Yusuda", "languages": ["en", "fr", "es", "de", "it", "ru", "pt", "pl", "ro", "el", "nl"] },
   { "id": "interrapidisimo", "catalog": "interrapidisimo", "name": "Inter Rapidísimo", "languages": ["en"], "claim": "https://interrapidisimo.com/centro-de-ayuda/pqrs" },
   { "id": "boxtal", "catalog": "boxtal", "name": "Boxtal", "languages": ["en"] },
   { "id": "passport", "catalog": "passport", "name": "Passport", "languages": ["en"] },
   { "id": "feima", "catalog": "feima", "name": "Feima", "languages": ["en"] },
-  { "id": "gofo-nl", "catalog": "gofo-nl", "name": "GOFO Netherlands", "languages": ["en"] }
+  { "id": "gofo-nl", "catalog": "gofo-nl", "name": "GOFO Netherlands", "languages": ["en", "nl"] },
+  { "id": "freightways-global", "catalog": "freightways-global", "name": "Freightways Global", "languages": ["en"] }
 ]

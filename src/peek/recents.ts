@@ -256,7 +256,7 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, sugge
   const kept = typeof existing?.openedNews === 'string' && !firstAnswer ? existing.openedNews : null;
   const number = view.parcel.trackingNumber;
   const superseded = (candidate: RecentParcel) => !!number && !!candidate.frozen && candidate.snapshot.parcel.trackingNumber === number;
-  // A new lookup that takes a frozen copy's place takes its note and files along.
+  // A new lookup that takes a frozen copy's place takes its name, note, shop and files along.
   const replaced = list.filter((candidate) => candidate.id !== id && superseded(candidate));
   const note = existing?.note ?? replaced.find((candidate) => candidate.note)?.note;
   const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop
@@ -266,7 +266,8 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, sugge
     id,
     // A parcel saved in a way this version could not read gets its key back.
     key: key ?? existing?.key ?? stranded.find((entry) => entry.id === id)?.key ?? null,
-    name: (name !== undefined ? cleanParcelName(name) : existing?.name) ?? cleanParcelName(suggestedName),
+    name: (name !== undefined ? cleanParcelName(name) : existing?.name) ?? replaced.find((candidate) => candidate.name)?.name
+      ?? cleanParcelName(suggestedName),
     carrier: view.parcel.carrier,
     stage: current?.stage ?? null,
     syncStatus: view.parcel.syncStatus,

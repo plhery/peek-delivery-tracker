@@ -248,6 +248,14 @@ describe('a lookup the service has forgotten', () => {
     freezeRecent(LINK_ID);
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }), now: NOW + 1 });
     expect(recentFor(LINK_ID)).toBeNull();
+    // Its name goes along, unless the new lookup was given one.
+    renameParcel(OTHER_LINK_ID, 'Lamp');
+    freezeRecent(OTHER_LINK_ID);
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), suggestedName: 'Boots', now: NOW + 2 });
+    expect(recentFor(LINK_ID)?.name).toBe('Lamp');
+    freezeRecent(LINK_ID);
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }), name: 'Desk lamp', now: NOW + 3 });
+    expect(recentFor(OTHER_LINK_ID)?.name).toBe('Desk lamp');
 
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { trackingNumber: '1234567898' } }), now: NOW - 1 });
     freezeRecent(LINK_ID);

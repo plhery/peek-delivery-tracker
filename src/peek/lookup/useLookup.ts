@@ -55,7 +55,7 @@ export interface Lookup {
  * things that take time: asking the carriers, the lookup itself, and the
  * countdown of a refusal. Each request is started by the event that calls for
  * it and happens once. A number the device already follows opens its link,
- * which `onOpened` hears of.
+ * which `onOpened` hears of; a copy no longer updated is looked up again.
  *
  * What reads the field (`works`) is fetched after the page: until it is here,
  * the lookup stands as an empty field's, and takes no event.
@@ -64,8 +64,8 @@ export function useLookup(
   works: DoorWorks | undefined, onTracked: (lookup: ParcelLookup) => void, relinking?: { readonly current: Relinking | null }, onOpened?: (id: string) => void,
 ): Lookup {
   const recents = useRecents();
-  const device = useMemo<DeviceParcel[]>(() => works ? recents.flatMap(({ id, snapshot: { parcel } }) =>
-    parcel.trackingNumber ? [{ id, number: works.normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []) : NO_PARCELS, [recents, works]);
+  const device = useMemo<DeviceParcel[]>(() => works ? recents.flatMap(({ id, frozen, snapshot: { parcel } }) =>
+    parcel.trackingNumber && !frozen ? [{ id, number: works.normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []) : NO_PARCELS, [recents, works]);
   const given = useSyncExternalStore(works?.postcodeStore.subscribe ?? noChanges, works?.postcodeStore.read ?? noPostcodes, noPostcodes);
   // The delivery postcode saved in this device's Settings first, as an account's is, then the ones it gave carriers.
   const kept = useDevicePostcode();

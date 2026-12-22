@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LINK_ID, OWNER_KEY, pendingView } from '../../test/parcelLinks';
-import { forgetAllRecents } from '../recents';
+import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../../test/parcelLinks';
+import { forgetAllRecents, freezeRecent, rememberParcel } from '../recents';
 import * as works from './doorWorks';
 import { unanswered } from './machine';
 import { RECOGNISE_BEAT_MS, useLookup } from './useLookup';
@@ -35,5 +35,25 @@ describe('useLookup', () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(RECOGNISE_BEAT_MS); });
     expect(onTracked).toHaveBeenCalledOnce();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('opens a number the device follows, and looks up one whose copy is no longer updated', async () => {
+    const trackingNumber = '1234577899';
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID, parcel: { trackingNumber } }) });
+    const track = async () => {
+      const onTracked = vi.fn();
+      const onOpened = vi.fn();
+      const view = renderHook(() => useLookup(works, onTracked, undefined, onOpened));
+      act(() => {
+        view.result.current.send({ type: 'edit', text: trackingNumber, via: 'typing' });
+        view.result.current.send({ type: 'submit' });
+      });
+      await act(async () => { await vi.advanceTimersByTimeAsync(RECOGNISE_BEAT_MS * 3); });
+      view.unmount();
+      return { opened: onOpened.mock.calls.length, tracked: onTracked.mock.calls.length };
+    };
+    expect(await track()).toEqual({ opened: 1, tracked: 0 });
+    freezeRecent(OTHER_LINK_ID);
+    expect(await track()).toEqual({ opened: 0, tracked: 1 });
   });
 });

@@ -130,10 +130,10 @@ const BROWSER_CHECKS = 2;
  */
 export const MAX_ONE_OFF_PACKAGES_PER_SYNC = 40;
 /**
- * The due lookups past that share a scheduled run keeps at hand for a lane with nothing else to do: once the run has
- * started every account's parcel it took, and each lookup it has left waits for what a check under way holds (its
- * carrier, its provider or a browser), the lane checks one of these, the longest due first. None is of a carrier that
- * spaces its lookups out (`refreshLimit`), whose places in a run stay those of the share.
+ * The due lookups past that share a scheduled run keeps at hand for a lane with nothing else to do: when each parcel it
+ * has left waits for what a check under way holds (its carrier, its provider or a browser), the lane checks one of these,
+ * the longest due first, while no account's parcel is left or the lane is one they can't use (`othersKeepLanes`). None is
+ * of a carrier that spaces its lookups out (`refreshLimit`), whose places in a run stay those of the share.
  */
 export const MAX_SPARE_LOOKUPS_PER_SYNC = 40;
 /**
@@ -1047,6 +1047,22 @@ function checkKeys(parcel: JsonObject, background: boolean): string[] {
     numberKey(parcel),
     ...(typeof parcel.user_id === 'string' ? [`account:${parcel.user_id}`] : []),
     ...reserved.map((source) => `provider:${source}`)];
+}
+
+/** What a check of a parcel needs, or one under way holds: its keys (checkKeys), and whether it takes a browser slot. */
+interface CheckNeeds { readonly keys: readonly string[]; readonly browser: boolean }
+
+/**
+ * Whether the run's parcels left need no lane but those of its checks under way (`holding`): a check of another parcel,
+ * needing nothing they do, then holds none of them up in an idle lane. Each must wait for a browser slot, with every slot
+ * held by those checks, or for one key of a check, the same for all that wait for that check: only one of them starts
+ * once it ends, in its lane.
+ */
+function othersKeepLanes(waiting: readonly CheckNeeds[], holding: readonly CheckNeeds[], browserSlots: number): boolean {
+  const browsers = waiting.some((parcel) => parcel.browser) && holding.filter((check) => check.browser).length >= browserSlots;
+  const covered = (left: readonly CheckNeeds[], checks: readonly CheckNeeds[]): boolean => left.length === 0
+    || (checks.length > 0 && checks[0].keys.some((key) => covered(left.filter((parcel) => !parcel.keys.includes(key)), checks.slice(1))));
+  return browsers ? covered(waiting.filter((parcel) => !parcel.browser), holding.filter((check) => !check.browser)) : covered(waiting, holding);
 }
 
 /** The parcels the longest due first (`late`, by id), the others in their order. */
@@ -2547,6 +2563,8 @@ export class TrackingSyncService {
       const keys = new Map([...parcels, ...spare].map((parcel) => [parcel, checkKeys(parcel, !askedForCheck(context.trigger))]));
       const browser = new Map([...parcels, ...spare].map((parcel) => [parcel, this.opensBrowser(parcel)]));
       const running = new Set<Promise<void>>();
+      // What the run's checks under way hold.
+      const holding = new Set<CheckNeeds>();
       // Whether the run starts no more checks, and why: shutdown, or a check that failed.
       let stopped = false;
       // Whether the run reached its 4 minutes with parcels left to start.
@@ -2612,8 +2630,9 @@ export class TrackingSyncService {
         const release = this.#holds.take(hold);
         const task: Promise<void> = check(parcel, touched, hold)
           .catch((error: unknown) => { failed ??= { error }; stopped = true; })
-          .finally(() => { release(); running.delete(task); });
+          .finally(() => { release(); running.delete(task); holding.delete(hold); });
         running.add(task);
+        holding.add(hold);
       };
       for (;;) {
         // Whether the run could start none of the parcels it has left because checks outside it, a reader's, hold what they need.
@@ -2652,9 +2671,18 @@ export class TrackingSyncService {
           const free = (parcel: JsonObject) => this.#holds.free(keys.get(parcel)!, browser.get(parcel)!, true);
           const next = waiting.findIndex((parcel) => eligible(parcel) && free(parcel));
           if (next < 0) {
+            // The lookups past the share that need nothing the parcels left do, when these need no more lanes.
+            const besides = () => {
+              const left = waiting.map((parcel): CheckNeeds => ({ keys: keys.get(parcel)!, browser: browser.get(parcel)! }));
+              if (!othersKeepLanes(left, [...holding], this.#holds.browserSlots)) return () => false;
+              const needed = new Set(left.flatMap((parcel) => parcel.keys));
+              const browserNeeded = left.some((parcel) => parcel.browser);
+              return (parcel: JsonObject) => free(parcel) && !(browserNeeded && browser.get(parcel)) && !keys.get(parcel)!.some((key) => needed.has(key));
+            };
             // The lane would idle until a check under way ends: a lookup past the run's share takes it, unless a check
-            // waits ahead of the run, or an account's parcel is left, which the lookup could hold up.
-            const filler = ahead === null && waiting.every((parcel) => parcel.one_off === true) ? spare.findIndex(free) : -1;
+            // waits ahead of the run. With an account's parcel left, only a lookup that holds none of the parcels left up:
+            // they need no lane but those of the run's checks, and nothing the lookup would hold.
+            const filler = ahead !== null ? -1 : spare.findIndex(waiting.every((parcel) => parcel.one_off === true) ? free : besides());
             if (filler >= 0) {
               summary.spare_lookups = (summary.spare_lookups ?? 0) + 1;
               start(spare.splice(filler, 1)[0]);

@@ -4488,11 +4488,12 @@ describe('TrackingSyncService', () => {
       const share = (carrier = 'swiss-post') => Array.from({ length: LOOKUPS }, (_, index) => ({ ...parcel(`share-${index + 1}`, null, carrier,
         `TEST${1000 + index}`), last_synced_at: '2026-09-04T08:00:00Z' }));
       const past = (id: string, carrier: string, number: string, extra: JsonObject = {}): JsonObject => ({ ...parcel(id, null, carrier, number), ...extra });
-      const setUp = (owned: JsonObject[], lookups: JsonObject[]) => {
+      const setUp = (owned: JsonObject[], lookups: JsonObject[], browserOnly: string[] = []) => {
         const { adapter, asked, answer } = answers();
         const client = fakeClient(owned);
         client.listFollowedOneOffPackages.mockResolvedValue(lookups);
-        const run = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
+        const run = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+          { ...adapter, browserOnly: (carrier: string) => browserOnly.includes(carrier) }, null, at).sync();
         // Answers the lookups asked, but for the ones left out, until the run asks no more.
         const drain = async (except: string[] = []) => {
           for (let done = 0; ;) {
@@ -4534,20 +4535,66 @@ describe('TrackingSyncService', () => {
         expect(summary).not.toHaveProperty('lookups_left');
       });
 
-      it('start only once each account\'s parcel of the run has started, so they hold none up', async () => {
+      // The run's share, due after the accounts' parcels, and two lookups past it.
+      const later = (carrier?: string) => share(carrier).map((lookup) => ({ ...lookup, last_synced_at: '2026-09-04T09:00:00Z' }));
+      const extra = (id: string, carrier: string, number: string) => past(id, carrier, number, { last_synced_at: '2026-09-04T09:20:00Z' });
+
+      it('leave the lane of an account\'s parcel that waits for its carrier: it starts as the check before it ends', async () => {
         const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('b', 'b', 'swiss-post', 'TEST0012')];
-        const { asked, answer, run, drain } = setUp(accounts, [...share().map((lookup) => ({ ...lookup, last_synced_at: '2026-09-04T09:00:00Z' })),
-          past('late', 'ctt', 'TEST0001', { last_synced_at: '2026-09-04T09:20:00Z' }), past('later', 'la-poste', 'TEST0002', { last_synced_at: '2026-09-04T09:20:00Z' })]);
-        // Two lanes are idle, but the second account's parcel waits for the carrier.
+        const { asked, answer, run, drain } = setUp(accounts, [...later(), extra('late', 'ctt', 'TEST0001'), extra('later', 'la-poste', 'TEST0002'),
+          extra('last', 'evri', 'TEST0003')]);
+        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011', 'ctt TEST0001', 'la-poste TEST0002']));
+        await pause();
+        expect(asked).toHaveLength(3);
+        // Every lane is taken, and the second account's parcel starts all the same.
+        await answer('swiss-post TEST0011');
+        await vi.waitFor(() => expect(asked).toHaveLength(4));
+        expect(asked[3]).toBe('swiss-post TEST0012');
+        await answer('swiss-post TEST0012');
+        await drain(['swiss-post TEST0011', 'swiss-post TEST0012']);
+        await expect(run).resolves.toMatchObject({ checked: LOOKUPS + 5, spare_lookups: 3 });
+      });
+
+      it('leave the lanes idle when one check\'s end lets two accounts\' parcels start', async () => {
+        // The first account's second parcel waits for the account, the second account's for the carrier: one check holds both.
+        const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('a2', 'a', 'dpd-de', 'TEST0013'), parcel('b', 'b', 'swiss-post', 'TEST0012')];
+        const { asked, answer, run, drain } = setUp(accounts, [...later(), extra('late', 'ctt', 'TEST0001'), extra('later', 'la-poste', 'TEST0002')]);
         await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011']));
         await pause();
         expect(asked).toHaveLength(1);
         await answer('swiss-post TEST0011');
+        // Both start, and only then a lookup in the lane left.
         await vi.waitFor(() => expect(asked).toHaveLength(4));
-        expect(asked).toEqual(['swiss-post TEST0011', 'swiss-post TEST0012', 'ctt TEST0001', 'la-poste TEST0002']);
-        await answer('swiss-post TEST0012');
-        await drain(['swiss-post TEST0011', 'swiss-post TEST0012']);
-        await expect(run).resolves.toMatchObject({ checked: LOOKUPS + 4, spare_lookups: 2 });
+        expect(asked.slice(1, 3).sort()).toEqual(['dpd-de TEST0013', 'swiss-post TEST0012']);
+        await drain(['swiss-post TEST0011']);
+        await run;
+      });
+
+      it('hold nothing an account\'s parcel waits to use, its carrier or a browser', async () => {
+        // The account's second parcel waits for the first, the share for its own carrier, which opens a browser.
+        const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('a2', 'a', 'ctt', 'TEST0012')];
+        const { asked, answer, run, drain } = setUp(accounts, [...later('dpd-de'), extra('late', 'ctt', 'TEST0001'), extra('later', 'la-poste', 'TEST0002'),
+          extra('last', 'evri', 'TEST0003')], ['dpd-de', 'la-poste']);
+        await vi.waitFor(() => expect(asked).toEqual(['swiss-post TEST0011', 'dpd-de TEST1000', 'evri TEST0003']));
+        await answer('swiss-post TEST0011');
+        await vi.waitFor(() => expect(asked).toHaveLength(4));
+        expect(asked[3]).toBe('ctt TEST0012');
+        await drain(['swiss-post TEST0011']);
+        await run;
+      });
+
+      it('take the lane that accounts\' parcels waiting for a browser can\'t use', async () => {
+        const accounts = [parcel('a', 'a', 'swiss-post', 'TEST0011'), parcel('b', 'b', 'ctt', 'TEST0012'), parcel('c', 'c', 'dpd-de', 'TEST0013')];
+        const { asked, answer, run, drain } = setUp(accounts, [...later(), extra('late', 'evri', 'TEST0003'), extra('later', 'la-poste', 'TEST0002')],
+          ['swiss-post', 'ctt', 'dpd-de', 'evri']);
+        await vi.waitFor(() => expect(asked).toHaveLength(3));
+        expect(asked[2]).toBe('la-poste TEST0002');
+        const left = ['swiss-post TEST0011', 'ctt TEST0012', 'dpd-de TEST0013'].find((lookup) => !asked.includes(lookup));
+        await answer(asked[0]);
+        await vi.waitFor(() => expect(asked).toHaveLength(4));
+        expect(asked[3]).toBe(left);
+        await drain([asked[0]]);
+        await run;
       });
 
       it('start no more once the run\'s 4 minutes are up, nor while a check waits ahead of it', async () => {

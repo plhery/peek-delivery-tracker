@@ -870,9 +870,10 @@ past its hourly checks unseen, alert on or not, or the daily check of one with a
 contacts one universal provider at most, picked as for an account's recheck (below). One whose links nobody opened in the last hour and that has no alert
 on is checked every 6 hours, as an account's parcel nobody waits for is (above): nobody reads it, and a number no
 carrier is known for asks every provider in turn. A scheduled run takes at most `MAX_ONE_OFF_PACKAGES_PER_SYNC` lookups (`src/server/trackingSync.ts`), the longest due, whether someone waits
-for them or not, and checks them in its order (above). Once it has started every account's parcel it took, and each lookup it
-has left waits for a carrier, a provider or a browser in use, an idle lane checks the longest due of the next
-`MAX_SPARE_LOOKUPS_PER_SYNC` lookups past that share instead: never one of a carrier the catalog spaces out
+for them or not, and checks them in its order (above). When each parcel it has left waits for a
+carrier, a provider or a browser in use, an idle lane checks the longest due of the next `MAX_SPARE_LOOKUPS_PER_SYNC`
+lookups past that share instead; while an account's parcel is among those left, only a lookup that holds none of them up:
+they can use no lane but those of the checks they wait for, nor need what the lookup uses. Never one of a carrier the catalog spaces out
 (`tracking.refresh`), nor while a check waits ahead of the run. Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
 delivery only a provider reported and a return read lately (above); opening a link of one its carrier delivered

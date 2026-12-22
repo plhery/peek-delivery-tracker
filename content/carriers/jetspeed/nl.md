@@ -39,7 +39,7 @@ De tracker van JETSPEED toont Engelstalige regels, de nieuwste bovenaan. Afhanke
 | `During the panel removal process` | Op het vliegveld van aankomst wordt de luchtvracht van de pallets gehaald. | "In transit" |
 | `The panel has been removed and is awaiting customs inspection.` | Van de pallet af; wacht op controle door de douane bij invoer. | "At customs" |
 | `Customs clearance is in progress`, `Inspection documents are being submitted`, `The customs clearance is in good condition` | De inklaring in het land van bestemming loopt. | "At customs" |
-| `Customs clearance pending: required paperwork not received.`, `Import clearance failed: insufficient documentation submitted.` | Er ontbreken documenten voor de invoer. Het pakket blijft bij de douaneafhandeling en is niet teruggestuurd. | "At customs" |
+| `Customs clearance pending: required paperwork not received.`, `Import clearance failed: insufficient documentation submitted.`, `Customs clearance failed: incomplete documentation provided.`, `Customs clearance delayed: incomplete shipping documents.` | Er ontbreken documenten voor de invoer. Het pakket blijft bij de douaneafhandeling en is niet teruggestuurd. | "At customs" |
 | `Clearance in the destination country has been completed` | De inklaring is afgerond. | "In transit" |
 | `Shipment arrived at the … destination processing facility.`, `Arrival processing is in progress.`, `Destination processing completed.` | Aangekomen en verwerkt in het centrum van bestemming; de landcode staat in de regel. | "In transit" |
 | `Shipment transferred to the carrier.` | Overgedragen aan de vervoerder die in het land van bestemming bezorgt. | "In transit" |

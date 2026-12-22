@@ -35,13 +35,13 @@ O rastreador da JETSPEED exibe linhas em inglês (da mais recente para a mais an
 | `During the panel removal process` | Carga aérea sendo retirada do palete no aeroporto de destino. | "Em trânsito" |
 | `The panel has been removed and is awaiting customs inspection.` | Aguardando inspeção aduaneira de importação. | "Na alfândega" |
 | `Customs clearance is in progress` / `Inspection documents are being submitted` / `The customs clearance is in good condition` | Desembaraço de importação em andamento. | "Na alfândega" |
-| `Customs clearance pending: required paperwork not received.` / `Import clearance failed: insufficient documentation submitted.` / `Customs clearance unsuccessful due to missing documents.` / `Clearance issue: documents required by customs are incomplete.` | Retido na alfândega por falta ou incompletude de documentos (não foi devolvido). | "Na alfândega" |
+| `Customs clearance pending: required paperwork not received.` / `Import clearance failed: insufficient documentation submitted.` / `Customs clearance unsuccessful due to missing documents.` / `Clearance issue: documents required by customs are incomplete.` / `Customs clearance failed: incomplete documentation provided.` / `Customs clearance delayed: incomplete shipping documents.` | Retido na alfândega por falta ou incompletude de documentos (não foi devolvido). | "Na alfândega" |
 | `Clearance in the destination country has been completed` | Liberação alfandegária concluída. | "Em trânsito" |
 | `Shipment arrived at the … destination processing facility.`, `Arrival processing is in progress.`, `Destination processing completed.` | Processamento no centro de destino. | "Em trânsito" |
 | `Shipment transferred to the carrier.`, `Shipment arrived at the local warehouse; inbound processing is in progress.`, `Shipment entered the local delivery network.`, `Arrived at the delivery station …`, `Delivery has been scheduled with the carrier.` | Repasse ao operador local e agendamento da entrega. | "Em trânsito" |
 | `… Out for Delivery` / `Out for delivery in …`, `…,Delivered …` | Etapas do plano de rota, não leituras reais (veja abaixo). | separadas das leituras reais |
 
-**Fuso horário.** O rastreador da JETSPEED grava os horários no fuso da China (UTC+8); o Peek converte para o seu fuso no Brasil (e data leituras sem fuso vindas de serviços de rastreamento pelo local).
+**Fuso horário.** O rastreador da JETSPEED grava os horários no fuso da China (UTC+8); o Peek converte para o seu fuso no Brasil.
 
 **Etapas escritas com antecedência.** A JETSPEED pode publicar etapas futuras no fuso da China, bem como `Out for Delivery` e `Delivered` gerados pelo plano da rota. Essas linhas não são leituras físicas: mesmo após a data passar, um `Delivered` pré-escrito não prova entrega. O Peek retém etapas futuras até vencerem e nunca conta `Out for Delivery` nem `Delivered` da JETSPEED como leituras reais, mantendo o estágio da última leitura verdadeira.
 
@@ -58,11 +58,14 @@ Na [página de serviços](https://www.jetspeed-express.com/cms/c/services), a JE
 
 **Quem entrega no Brasil.** A JETSPEED cita agentes parceiros no exterior (polos nas Américas em Los Angeles e Nova York) para desembaraço e entrega final, sem nomear uma transportadora fixa no Brasil em suas páginas; o Peek também não recebe transportadora nem código nacional do rastreador da JETSPEED. Pergunte ao vendedor quem fará a entrega e se há um código local.
 
-**Impostos de importação no Brasil (Receita Federal).** Pelo manual [Tributação da Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao), remessas até **US$ 3.000** (valor aduaneiro = bens + frete + seguro) entram por padrão no Regime de Tributação Simplificada (RTS, isento de IPI, PIS e COFINS):
+**Impostos de importação no Brasil.** Segundo a [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao), para remessas de até **US$ 3.000** (produtos + frete + seguro):
 
-- **Sites certificados (pessoa física):** em lojas do [Programa Remessa Conforme (PRC)](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/empresas-certificadas-no-programa-remessa-conforme-prc), **0%** de Imposto de Importação até **US$ 50** e **60%** com **desconto de US$ 30** acima de US$ 50 (DIR a partir de 12/05/2026), pagos no ato da compra.
-- **Fora do PRC ou pessoa jurídica:** **60%** de Imposto de Importação, pagos no site dos Correios ou courier em **até 20 dias** após a liberação (entrega condicionada ao pagamento).
-- **ICMS e despacho:** **ICMS de 17% a 20%** conforme o Estado (dentro e fora do PRC), além de eventuais tarifas privadas de despacho aduaneiro cobradas por Correios ou couriers.
+- **Loja certificada no [Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/empresas-certificadas-no-programa-remessa-conforme-prc), compra de pessoa física:** Imposto de Importação de **0%** até **US$ 50**; acima disso, **60%** com **desconto de US$ 30** no imposto. Você paga tudo no ato da compra.
+- **Outra loja ou compra de pessoa jurídica:** **60%** de Imposto de Importação, sem desconto, a pagar no site dos Correios ou da empresa de courier em **até 20 dias** após a liberação. A entrega só acontece depois do pagamento.
+- **Nos dois casos:** **ICMS de 17% a 20%**, conforme o estado, e eventuais tarifas de despacho dos Correios ou do courier.
+- **A partir de 1º de janeiro de 2027:** somam-se a CBS (**10,4% em 2027**) e o IBS (0,1%), mesmo em compras de até US$ 50. Na compra por plataforma digital, é ela a responsável pelo pagamento.
+
+A Receita Federal não envia boletos, não liga e não manda e-mail cobrando esses valores: desconfie de quem fizer isso.
 
 Veja mais em [encomendas na alfândega](guide:customs) e [rastrear encomendas da China](guide:tracking-from-china).
 
@@ -70,7 +73,7 @@ Veja mais em [encomendas na alfândega](guide:customs) e [rastrear encomendas da
 
 - **Não encontrado.** Sem registro, a JETSPEED exibe `未查询到对应订单，请确认您输入的单号无误。` ("Pedido não encontrado"). Confirme os doze dígitos após `JSD` e aguarde dois dias antes de falar com a loja.
 - **Falta de documentos.** Mensagens de `required paperwork not received` ou `insufficient documentation submitted` pedem papéis do remetente (fatura comercial, romaneio e autorização aduaneira): avise a loja. Para pausas em trânsito, veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
-- **Atraso, extravio, avaria ou arrependimento (CDC).** Resolva reembolso ou reenvio com a loja ou marketplace. Pelo [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm), se o fornecedor descumprir a oferta (art. 35), você pode exigir cumprimento forçado, produto equivalente ou rescisão com restituição atualizada; em compras fora do estabelecimento (art. 49), há **7 dias** do recebimento para desistir com devolução imediata; para vícios aparentes (art. 26), **30 dias** (não duráveis) ou **90 dias** (duráveis; vício oculto conta da descoberta). Veja [entregue, mas não recebido](guide:delivered-not-received), [encomenda danificada](guide:damaged-parcel) e [encomenda extraviada](guide:lost-parcel).
+- **Atraso, extravio, avaria ou arrependimento (CDC).** Resolva reembolso ou reenvio com a loja ou marketplace. Pelo [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm), se a loja descumprir a oferta (art. 35), você escolhe entre exigir a entrega, aceitar um produto equivalente ou cancelar, com o valor pago de volta corrigido e perdas e danos. Em compras fora da loja física (art. 49), você tem **7 dias** a partir do recebimento para desistir e receber tudo de volta. Para defeito aparente (art. 26), reclame em até **30 dias** da entrega (produto não durável) ou **90 dias** (durável); se o defeito estava oculto, o prazo começa quando ele aparece. Veja [entregue, mas não recebido](guide:delivered-not-received), [encomenda danificada](guide:damaged-parcel) e [encomenda extraviada](guide:lost-parcel).
 
 ## Contato da JETSPEED
 
@@ -82,15 +85,15 @@ Para compras online, fale primeiro com o vendedor. Lido em 22 de dezembro de 202
 
 ## Rastrear uma encomenda JETSPEED com o Peek
 
-Cole seu código `JSD` (`JSD482917360514`, inventado) ou link de `jetspeed-express.com` no [Peek](/). Para outra referência (6–40 letras e dígitos), toque em "Trocar" ao adicionar (ou "Trocar transportadora" depois) e escolha JETSPEED (`Jetspeed Express` ou `捷速达`).
+Cole seu código `JSD` (`JSD482917360514`, inventado) ou link de `jetspeed-express.com` no [Peek](/). Para outra referência (6–40 letras e dígitos), toque em "Trocar" ao adicionar (ou "Trocar transportadora" depois) e escolha JETSPEED (a busca por `Jetspeed Express` ou `捷速达` também funciona).
 
-O Peek lê o rastreador da JETSPEED diretamente, exibe estágio, local e país de destino em seu fuso horário e separa etapas pré-escritas das leituras reais. "Abrir o site de JETSPEED" abre o pacote no rastreador da JETSPEED. O Peek não exibe previsão de entrega, não recebe código local da JETSPEED (adicione o código nacional da loja como outra encomenda) e não contata a JETSPEED nem a loja por você.
+O Peek lê o rastreador da JETSPEED diretamente, mostra o estágio, os locais, o país de destino e os horários no seu fuso, e separa as etapas pré-escritas das leituras reais. "Abrir o site de JETSPEED" abre o pacote no rastreador da JETSPEED. O Peek não exibe previsão de entrega, não recebe código local da JETSPEED (adicione o código nacional da loja como outra encomenda) e não contata a JETSPEED nem a loja por você.
 
 ## Perguntas sobre o rastreamento JETSPEED
 
 ### A JETSPEED (`捷速达国际快运`) é uma empresa real?
 
-Sim. Segundo a página "Sobre", a `捷速达国际快运有限公司` foi fundada em 2012 com linhas do Sul da China para Hong Kong, adicionou frete aéreo em 2016, e-commerce internacional em 2019, rede global de agentes em 2022 e rastreamento digital unificado em 2025.
+Segundo a página "Sobre" do próprio site, a `捷速达国际快运有限公司` foi fundada em 2012 com linhas do Sul da China para Hong Kong, adicionou frete aéreo em 2016, e-commerce internacional em 2019, rede global de agentes em 2022 e rastreamento digital unificado em 2025.
 
 ### O que significa `During the panel removal process` no rastreamento?
 
@@ -106,8 +109,10 @@ Segundo as páginas "Sobre" e "Serviços", remessas com exceção vão para acom
 - [JETSPEED: Serviços](https://www.jetspeed-express.com/cms/c/services) – prazos (2–7 dias úteis expresso, 3–8 dias aéreo, mesmo/próximo dia Delta do Rio das Pérolas–Hong Kong), exclusões, documentos aduaneiros e busca em lote com `;`
 - [JETSPEED: Consulta de pedidos](https://www.jetspeed-express.com/cms/c/orders) – busca online, dica de formato `JSD` e onde achar o número
 - [JETSPEED: Contato](https://www.jetspeed-express.com/cms/c/contactus) – telefone `（852）26681868` (seg.–sáb. 09:00–18:00), e-mail `jetspeed-express@126.com`, horários de Shenzhen e Xangai, resposta em 1 dia útil
-- [Receita Federal: Tributação](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao) – RTS até US$ 3.000, PRC 0% até US$ 50 e 60% com desconto de US$ 30 acima (DIR a partir de 12/05/2026), 60% fora do PRC, ICMS 17%–20%, prazo de 20 dias e tarifas privadas de despacho
+- [Receita Federal: Tributação](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/topicos/tributacao) – limite de US$ 3.000, 0% até US$ 50 e 60% com desconto de US$ 30 acima no Remessa Conforme, 60% nos demais casos, ICMS de 17% a 20%, prazo de 20 dias, tarifas de despacho e alerta de golpes
 - [Receita Federal: Empresas certificadas no PRC](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/empresas-certificadas-no-programa-remessa-conforme-prc) – lista oficial do Programa Remessa Conforme
+- [Ministério da Fazenda: CBS, perguntas e respostas](https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/arquivo/cartilha-cbs-perguntas-e-respostas/) – CBS de 10,4% e IBS de 0,1% a partir de 1º de janeiro de 2027
+- [Câmara dos Deputados: Lei Complementar nº 214/2025](https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-publicacaooriginal-174141-pl.html) – arts. 94 a 97: CBS e IBS nas remessas internacionais e responsabilidade da plataforma digital
 - [Planalto: Código de Defesa do Consumidor (Lei nº 8.078/1990)](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm) – art. 26 (30 e 90 dias para vícios), art. 35 (descumprimento da oferta) e art. 49 (7 dias de arrependimento)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato `JSD` + 12 dígitos, referências de 6–40 caracteres, links `jetspeed-express.com`, status em inglês, fuso da China, etapas pré-escritas (`Out for Delivery` / `Delivered`) e erro `未查询到对应订单，请确认您输入的单号无误。`
 :::

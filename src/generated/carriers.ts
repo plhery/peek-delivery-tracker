@@ -7902,6 +7902,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#044c94"
     },
     {
+      "id": "takesend",
+      "catalog": "takesend",
+      "slug": "suivi-take-send",
+      "title": "Suivi Take Send\u00a0: numéros TS, statuts et livraison",
+      "name": "Take Send",
+      "color": "#6638b6"
+    },
+    {
       "id": "dpd-cn",
       "catalog": "dpd-cn",
       "slug": "suivi-dpd-chine",
@@ -10414,6 +10422,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Tracciamento PWB (Paiwanbang): numeri PWB…CN e stati",
       "name": "PWB",
       "color": "#ff0000"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "tracking-yusuda",
+      "title": "Tracking Yusuda: numeri SYD…YQ, tempi e consegna",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "es": [
@@ -15402,6 +15418,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Shipter: números H3 da Coreia do Sul e estados",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "seguimento-yusuda",
+      "title": "Seguimento Yusuda: códigos SYD…YQ, prazos e entrega",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "pt-br": [
@@ -17844,6 +17868,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Shipter: códigos coreanos H3 e status",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "rastreamento-jetspeed",
+      "title": "Rastreamento JETSPEED no Brasil: código JSD e alfândega",
+      "name": "JETSPEED",
+      "color": "#044c94"
     },
     {
       "id": "mandae",
@@ -20342,6 +20374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Quick Fort śledzenie przesyłki do UK: numer QFT i pomoc",
       "name": "Quick Fort",
       "color": "#0a275f"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "yusuda-sledzenie",
+      "title": "Yusuda śledzenie przesyłki: numery SYD…YQ, czas i cło",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "ru": [
@@ -21152,6 +21192,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание Казпочты (QazPost): трек-номера и статусы",
       "name": "Kazpost",
       "color": "#0157a5"
+    },
+    {
+      "id": "yusuda",
+      "catalog": "yusuda",
+      "slug": "otslezhivanie-yusuda",
+      "title": "Отслеживание Yusuda: номера SYD…YQ, сроки и доставка",
+      "name": "Yusuda",
+      "color": "#0b2338"
     }
   ],
   "zh": [

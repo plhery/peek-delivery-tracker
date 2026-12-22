@@ -586,5 +586,11 @@
     "line": "jusqu'au 1er juillet 2028",
     "until": "2028-07-01",
     "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/jetspeed/pt-br.md",
+    "line": "10,4% em 2027",
+    "until": "2027-12-31",
+    "then": "Give the CBS and IBS rates of the new year, from the Senate's resolution and the finance ministry's page, and drop the start date."
   }
 ]

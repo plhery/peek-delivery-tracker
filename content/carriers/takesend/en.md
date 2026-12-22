@@ -3,10 +3,10 @@ title: Take Send tracking: TS numbers, statuses and handoffs
 description: Track a Take Send (泰嘉物流) TS parcel from China: 15-character TS2YMMDD format, scan wordings, last-mile handoffs, shipping lines and Shenzhen contact info.
 slug: takesend-tracking
 published: 2026-11-28
-updated: 2026-12-15
+updated: 2026-12-22
 ---
 
-Track a Take Send (泰嘉物流, 深圳市泰嘉物流有限公司, Takesend Logistics, founded in Shenzhen in 2009) parcel by pasting its 15-character `TS` tracking number in the box above. Take Send is a Chinese cross-border e-commerce freight forwarder operating from Shenzhen, Guangzhou, Yiwu and Hong Kong across postal channels, international express and dedicated parcel lines. Peek reads Take Send's own Kingtrans tracking page directly, dates scans abroad on their airport's or country's clock and follows the delivering partner when Take Send's record names a number Peek recognises.
+Track a Take Send (泰嘉物流, 深圳市泰嘉物流有限公司, Takesend Logistics, founded in Shenzhen in 2009) parcel by pasting its 15-character `TS` tracking number in the box above. Take Send is a Chinese cross-border e-commerce freight forwarder operating from Shenzhen, Guangzhou, Yiwu and Hong Kong across postal channels, international express and dedicated parcel lines. Peek reads Take Send's own Kingtrans tracking page directly, dates scans abroad on their airport's or country's clock and names the delivering partner when Take Send's record gives a number Peek recognises.
 
 ## Take Send tracking number: what it looks like
 
@@ -59,7 +59,7 @@ Take Send is a forwarder and first-tier agent, not a local delivery courier abro
 - **Japan & Russia:** Sagawa Express in Japan (5–7 days cited); postal/dedicated delivery in Russia (15–25 days cited).
 - **Postal & global express channels:** [China Post](carrier:china-post), [EMS](carrier:ems), [PostNL](carrier:postnl), [Singapore Post](carrier:singapore-post), Hong Kong Post, DHL Express, UPS, FedEx and Aramex.
 
-When Take Send's tracking record includes a partner's tracking number in its transfer field whose format another carrier claims uniquely (such as a [YWE](carrier:ywe) number on a US line), Peek picks it up automatically and follows the delivery leg on that carrier too.
+When Take Send's tracking record includes a partner's tracking number in its transfer field whose format another carrier claims uniquely (such as a [YWE](carrier:ywe) number on a US line), Peek shows that carrier and its number. It follows the parcel there once that carrier has scanned it, if Peek can read its tracking.
 
 **Customs and import charges.** Take Send offers VAT-prepaid (DDP) European lines and commercial clearance on dedicated routes, as well as a duty-payment service for DHL and UPS shippers, but whether taxes or handling fees are prepaid depends on what the seller booked. For what recipients may have to pay at import, see [parcels held at customs](guide:customs).
 
@@ -77,7 +77,7 @@ As read on takesend.com on 15 December 2026, Take Send's [about](https://www.tak
 - **National hotline (China):** 400-098-5699, Monday–Friday 09:00–18:00, Saturday 09:00–16:00, Sunday 11:00–18:00 (China time).
 - **Shenzhen Longhua headquarters:** 0755-83895699 (+86 755 8389 5699 from abroad), operations 0755-86180676 — Building B, Zhiyuan Yungu, No. 73 Guanlan Avenue, Longhua District, Shenzhen, Guangdong.
 - **Other self-operated branches:** Shenzhen Futian 0755-83249387, Guangzhou 020-81002670, Yiwu (Zhejiang) 0579-85812895.
-- **Online & WeChat:** [takesend.com/kefu/](https://www.takesend.com/kefu/) (support centre with online chat and Enterprise WeChat); official WeChat ID takesend.
+- **Online & WeChat:** online chat (`在线客服`) and Enterprise WeChat (`企业微信`) on [takesend.com](https://www.takesend.com/); official WeChat ID takesend.
 
 Take Send's support serves Chinese e-commerce shippers and account holders. If you are an overseas buyer waiting on an online order, contact the seller or marketplace first.
 
@@ -89,7 +89,7 @@ Take Send's support serves Chinese e-commerce shippers and account holders. If y
 
 Peek queries Take Send's Kingtrans K5 tracker directly in English and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered", "Needs attention", "Returned to sender"), the scan history with wording and place (omitting Take Send's own company name when written in the place column, and holding back future-dated rows until that time passes), and the destination country. Peek shows no expected delivery date, weight or service name (the tracker doesn't provide them). Because Take Send has no direct public tracking link in Peek's catalog, Peek shows no "Open the Take Send website" button when Take Send's own tracker answers whether you typed the number or pasted a k5.takesend.com link; while only a tracking service has answered, the link under the number opens that service's site (such as "Open the 17TRACK website"), and once handed over to a delivering partner with a tracking page, it opens that carrier's site.
 
-When Take Send's record names a partner's tracking number that Peek recognises at high confidence (such as [YWE](carrier:ywe) on a US line), Peek shows "Delivery with YWE" (or "Announced to YWE, not received yet" before the partner scans it) and follows the partner leg automatically.
+When Take Send's record names a partner's tracking number that Peek recognises at high confidence (such as [YWE](carrier:ywe) on a US line), Peek shows "Delivery with YWE" (or "Announced to YWE, not received yet" before the partner scans it). It follows the parcel on the partner's tracking once the partner has scanned it, if Peek can read that tracking.
 
 While Take Send has no record yet, Peek shows "Waiting for Take Send" and keeps checking; after two days not found, Peek shows "Check the tracking number" and adds that a parcel from abroad can take days to show up. As long as Take Send's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Take Send says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. on that scan's clock (or Beijing time when no zone is given). That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. Once another carrier takes over delivery, Peek follows that carrier's pace and limits instead, and "Get help from …" switches to that carrier's help page if it has one.
 
@@ -109,7 +109,7 @@ Take Send waybills carry `TS`, a six-digit date (`2YMMDD`) and seven digits — 
 
 ### Who delivers Take Send parcels after they arrive in my country?
 
-It depends on the line the seller booked: for example USPS, DHL, UPS, FedEx or YWE in the US; Royal Mail or Yodel in the UK; DPD in Germany and France; Canada Post, Australia Post or NZ Post in those countries. When Take Send's record carries a partner's high-confidence tracking number, Peek tracks that leg automatically.
+It depends on the line the seller booked: for example USPS, DHL, UPS, FedEx or YWE in the US; Royal Mail or Yodel in the UK; DPD in Germany and France; Canada Post, Australia Post or NZ Post in those countries. When Take Send's record gives a tracking number only one partner uses, Peek shows that partner, and follows the parcel there once the partner has scanned it, if Peek can read its tracking.
 
 ### Why does Take Send say `Export customs declaration completed`?
 

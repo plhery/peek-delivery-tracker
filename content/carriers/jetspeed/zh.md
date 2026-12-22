@@ -41,7 +41,7 @@ Peek 自动归入 JETSPEED 的单号格式固定为 `JSD` 加 12 位数字，共
 | `During the panel removal process` | 空运货物正在目的国机场拆板（从航空集装板卸下）。 | “运输中” |
 | `The panel has been removed and is awaiting customs inspection.` | 拆板完成，等待目的国海关查验。 | “清关中” |
 | `Customs clearance is in progress` / `Inspection documents are being submitted` / `The customs clearance is in good condition` | 目的国进口清关与单证提交正在进行中。 | “清关中” |
-| `Customs clearance pending: required paperwork not received.` / `Import clearance failed: insufficient documentation submitted.` | 进口清关在等待尚未收到的单证，或因单证不足而暂停；包裹仍扣在海关，并未退回。 | “清关中” |
+| `Customs clearance pending: required paperwork not received.` / `Import clearance failed: insufficient documentation submitted.` / `Customs clearance failed: incomplete documentation provided.` / `Customs clearance delayed: incomplete shipping documents.` | 进口清关在等待尚未收到的单证，或因单证不足而暂停；包裹仍扣在海关，并未退回。 | “清关中” |
 | `Clearance in the destination country has been completed` | 目的国进口清关已完成，准备转交当地处理。 | “运输中” |
 | `Shipment arrived at the FR destination processing facility.` / `Arrival processing is in progress.` / `Destination processing completed.` | 包裹已在目的国处理中心完成到达与分拣操作。 | “运输中” |
 | `Shipment transferred to the carrier.` | 目的国处理完毕，已交接给当地派送商。 | “运输中” |

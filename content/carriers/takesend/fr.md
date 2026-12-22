@@ -6,7 +6,7 @@ published: 2026-12-22
 updated: 2026-12-22
 ---
 
-Take Send (`泰嘉物流`, `深圳市泰嘉物流有限公司`, Takesend Logistics, fondée en 2009 à Shenzhen) est un transitaire chinois implanté à Shenzhen, Guangzhou, Yiwu et Hong Kong pour les lignes dédiées, la poste et l'express international. Colle ton numéro `TS` de 15 caractères (ou un lien `k5.takesend.com`) ci-dessus dans [Peek](/). Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
+Take Send (`泰嘉物流`, `深圳市泰嘉物流有限公司`, Takesend Logistics, fondée en 2009 à Shenzhen) est un transitaire chinois implanté à Shenzhen, Guangzhou, Yiwu et Hong Kong pour les lignes dédiées, la poste et l'express international. Colle ton numéro `TS` de 15 caractères (ou un lien `k5.takesend.com`) dans la case ci-dessus. Pas encore de numéro ? Voir [où trouver un numéro de suivi](guide:find-tracking-number).
 
 ## Numéros de suivi Take Send
 
@@ -75,25 +75,25 @@ Contacte d'abord le vendeur. Tels que lus le 22 décembre 2026 sur l'accueil, [�
 
 Colle ton numéro `TS` (`TS2610154829173`, inventé) ou un lien `k5.takesend.com` dans [Peek](/). Si Take Send n'est pas choisi d'emblée — ou pour tout autre `TS` + 13 chiffres — appuie sur « Changer » à l'ajout (ou « Changer de transporteur » ensuite) et sélectionne Take Send (`Takesend Logistics` ou `泰嘉物流`). Si tu as un numéro DPD, DHL, UPS, FedEx ou postal, colle-le directement.
 
-Peek lit le suivi de Take Send en anglais et affiche étape, lieux (sans répéter le nom de Take Send), pays de destination et éventuel partenaire avec son numéro, en séparant les lignes futures. Peek n'affiche ni date prévue, ni poids, ni nom de service, ni bouton « Ouvrir le site Take Send » quand Take Send répond directement (le lien ouvre le service de suivi tant qu'il répond seul, puis le site du transporteur local après reprise s'il en a un). Peek ne contacte ni Take Send ni le vendeur.
+Peek lit le suivi de Take Send et affiche l'étape, les lieux, le pays de destination et l'éventuel partenaire avec son numéro ; les lignes datées dans le futur restent à part. Il n'affiche ni date prévue, ni poids, ni nom de service, et ne peut contacter ni Take Send ni le vendeur.
 
 ## Questions fréquentes sur Take Send
 
 ### Qu'est-ce que Take Send (`泰嘉物流`) ?
 
-Take Send (`深圳市泰嘉物流有限公司`, Takesend Logistics) est un transitaire chinois fondé en 2009 à Shenzhen (le site affiche le numéro ICP `粤ICP备12027267号`), avec des agences à Guangzhou, Yiwu et Hong Kong, proposant lignes dédiées, canaux postaux, entrepôt cloud et messagerie express.
+Un transitaire chinois fondé en 2009 à Shenzhen (`深圳市泰嘉物流有限公司`, Takesend Logistics), avec des agences à Guangzhou, Yiwu et Hong Kong. Il travaille pour les vendeurs en ligne : pour un colis en retard ou perdu, c'est donc le vendeur qui peut agir auprès de lui.
 
-### Quels canaux Take Send acceptent les produits avec batterie ou cosmétiques ?
+### Mon suivi affiche `Export customs declaration completed` : le colis est-il à la douane française ?
 
-Selon les pages de services de `takesend.com`, la ligne Europe DDP accepte les batteries intégrées ou associées ; le petit paquet postal PostNL (Pays-Bas) accepte batteries, batteries seules, batteries externes, liquides et cosmétiques ; et FedEx (Chine/Hong Kong) accepte batteries, électronique et cosmétiques.
+Non. Cette ligne confirme le dédouanement à l'export en Chine, avant le vol. La douane à l'arrivée s'affiche plus tard, avec `Custom clearance in process - import`, puis `Customs clearance completed`.
 
 ### À quoi sert le service de paiement de droits proposé par Take Send ?
 
-Sur [takesend.com/payduty/](https://www.takesend.com/payduty/), Take Send propose aux expéditeurs DHL et UPS de régler pour eux les droits de douane à destination (frais de service de 50 ¥ contre 150 ¥ de frais officiels cités par Take Send) afin d'éviter le refus du colis.
+Sur [takesend.com/payduty/](https://www.takesend.com/payduty/), Take Send propose aux expéditeurs DHL et UPS de régler pour eux les droits de douane à destination (frais de service de 50 ¥ contre 150 ¥ de frais officiels cités par Take Send) afin d'éviter le refus du colis. Si DHL ou UPS te réclame des droits, demande au vendeur s'il a pris ce service avant de payer.
 
 :::sources
 - [Take Send : Accueil](https://www.takesend.com/) – présentation, siège à Shenzhen, agences, services, ligne nationale 400-098-5699 et chat en ligne
-- [Take Send : À propos](https://www.takesend.com/about/) – fondation en 2009, agences Shenzhen/Guangzhou/Yiwu, numéros de téléphone, adresse à Shenzhen Longhua, horaires par jour (lun–ven, sam, dim), WeChat `takesend`, numéro ICP du site `粤ICP备12027267号`
+- [Take Send : À propos](https://www.takesend.com/about/) – fondation en 2009, agences Shenzhen/Guangzhou/Yiwu, numéros de téléphone, adresse à Shenzhen Longhua, horaires par jour (lun–ven, sam, dim), WeChat `takesend`
 - [Take Send : Centre d'aide](https://www.takesend.com/kefu/) – centre d'aide, Enterprise WeChat, ligne 400-098-5699 et horaires
 - [Take Send : Lignes dédiées](https://www.takesend.com/zhuanxian/) – lignes France/Allemagne (DPD), Espagne/Italie (poste ou DPD), Royaume-Uni (Royal Mail ou Yodel), États-Unis, Canada, Australie, Nouvelle-Zélande (6–9 jours), Japon (5–7 jours), Russie (15–25 jours), Brésil, ligne Europe DDP
 - [Take Send : Canaux postaux](https://www.takesend.com/youzheng/) – China Post, EMS, Hong Kong Post, Singapore Post, PostNL et DHL Allemagne petit paquet

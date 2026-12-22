@@ -221,7 +221,7 @@ describe('adding parcels by email in Settings', () => {
 
     await user.click(within(services).getByRole('button', { name: 'iCloud' }));
     expect(screen.getByRole('link', { name: /Open iCloud Mail/ })).toHaveAttribute('href', 'https://www.icloud.com/mail');
-    expect(screen.getByText('Access iCloud Data on the Web').tagName).toBe('STRONG');
+    expect(screen.getByText('Allow Data Access').tagName).toBe('STRONG');
     expect(screen.getByText(/Each rule looks for one word/)).toBeInTheDocument();
 
     // Yahoo forwards no chosen email: it says so and asks for nothing else.

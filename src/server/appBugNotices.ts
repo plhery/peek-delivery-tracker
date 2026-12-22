@@ -96,7 +96,7 @@ const COPY: Record<Locale, Record<`${AppNotice}_${'title' | 'body'}`, string>> =
   },
   zh: {
     bug_title: '这个版本的 {{site}} 有错误',
-    bug_body: '打开包裹时应用会退出。修复版本正在路上，一发布我们就通知你。',
+    bug_body: '打开包裹时 App 会闪退。修复版本正在路上，一发布我们就通知你。',
     fixed_title: '{{site}} 已修复',
     fixed_body: '在 App Store 更新 {{site}}，即可重新打开包裹。',
   },

@@ -436,27 +436,28 @@ describe('the first missed check of a parcel nothing has answered for over 3 h',
 
 describe('a refresh by hand of a parcel its carrier does not know yet', () => {
   const HELD = '2026-09-10T15:00:00.000Z';
-  const pending = (failure: JsonObject = {}, routing: JsonObject = {}): JsonObject => ({
-    id: 'pending', carrier: 'la-poste', tracking_number: 'TEST1234', current_stage: 'pending', sync_status: 'waiting',
+  const pending = (failure: JsonObject = {}, carrier = 'la-poste'): JsonObject => ({
+    id: 'pending', carrier, tracking_number: 'TEST1234', current_stage: 'pending', sync_status: 'waiting',
     last_synced_at: success, created_at: '2026-09-09T10:00:00.000Z',
-    carrier_data: { routing: { version: 1, configured_carrier: 'la-poste', rules: catalogRules(), consecutive_failures: 4,
-      failures: { 'la-poste': { count: 4, kind: 'not_found', retry_at: HELD, ...failure },
+    carrier_data: { routing: { version: 1, configured_carrier: carrier, rules: catalogRules(), consecutive_failures: 4,
+      failures: { [carrier]: { count: 4, kind: 'not_found', retry_at: HELD, ...failure },
         ...Object.fromEntries(['ParcelsApp', 'Ship24', '17TRACK', 'Track123', 'Postal Ninja'].map((source) => [source,
-          { count: 1, kind: 'not_found', retry_at: '2026-09-11T10:00:00.000Z' }])) }, ...routing } },
+          { count: 1, kind: 'not_found', retry_at: '2026-09-11T10:00:00.000Z' }])) } } },
   });
   const refresh = (run: ReturnType<typeof setup>, refreshed = true) => new TrackingRouter({
     direct: run.direct, universal: run.universal, health: run.health, now: () => new Date('2026-09-10T11:00:00.000Z'), refreshed });
   const kept = (error: RoutingDeferred) => error.routing.failures['la-poste'];
 
-  it('asks the carrier before its wait is over, and shows what it now has', async () => {
+  // DHL's lookup can open a browser, La Poste's never does.
+  it.each(['la-poste', 'dhl'])('asks %s before its wait is over, and shows what it now has', async (carrier) => {
     const run = setup();
     run.direct.mockResolvedValue({ result: { status: 'in_transit', current_stage: 'in_transit' },
-      sourceCarrierId: 'la-poste', swissPostReady: null, handoffFallbackErrorType: null });
-    const found = await refresh(run).fetch(pending(), false);
+      sourceCarrierId: carrier, swissPostReady: null, handoffFallbackErrorType: null });
+    const found = await refresh(run).fetch(pending({}, carrier), false);
     expect(run.direct).toHaveBeenCalledTimes(1);
     expect(run.universal).not.toHaveBeenCalled();
     expect(found.result.current_stage).toBe('in_transit');
-    expect((found.result.routing as JsonObject).failures).not.toHaveProperty('la-poste');
+    expect((found.result.routing as JsonObject).failures).not.toHaveProperty(carrier);
   });
 
   it('leaves the wait, its count and the streak as they were when the carrier still finds nothing', async () => {

@@ -274,9 +274,9 @@ of the parcel's own carrier ends that carrier's wait, whatever the failure, sinc
 for the old one, so the check that follows asks it again. A carrier often doesn't know a label
 before its first scan, hence its shorter not-found wait. A refresh by hand, or an email about the
 parcel, asks the parcel's own carrier again before a not-found or `no_history` wait is over, as
-whoever refreshes often knows the parcel is on its way; a carrier whose lookup can open a browser,
-or that withholds the scans of a parcel it knows, keeps its wait. Finding nothing again leaves the
-wait and the streak of missed checks as they were. A carrier's not found within the hour
+whoever refreshes often knows the parcel is on its way; one that withholds the scans of a parcel it
+knows keeps its wait. Finding nothing again leaves the wait and the streak of missed checks as they
+were. A carrier's not found within the hour
 after it answered for the number itself (not a provider for it), the carrier confirmed for it with no failure since, is a passing
 miss, as a lost connection is (a load balancer's empty reply between full ones): it waits 15
 minutes, and the parcel keeps its stage, its confirmation, what the carrier planned and its

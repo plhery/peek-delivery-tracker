@@ -1918,9 +1918,9 @@ export class TrackingRouter {
     // open a browser keeps it, and a failure's own retry time still holds.
     if (released && !opensBrowser(primary)) delete state.direct_retry_at;
     const unknownYet = state.failures[primary];
-    // One whose lookup can open a browser keeps its wait, as does one that knows the parcel but withholds its scans.
+    // One that knows the parcel but withholds its scans keeps its wait.
     if (this.options.refreshed && (unknownYet?.kind === 'not_found' || unknownYet?.kind === 'no_history') && !unknownYet.withheld
-      && !opensBrowser(primary) && millis(unknownYet.retry_at) > now().getTime()) askedEarly = primary;
+      && millis(unknownYet.retry_at) > now().getTime()) askedEarly = primary;
     if (!state.preferred_provider || changed || servedBy || millis(state.direct_retry_at) <= now().getTime()) {
       const value = await tryDirect(primary, primary !== declared);
       const filed = value && primary === declared && universalNumber === number ? value : null;

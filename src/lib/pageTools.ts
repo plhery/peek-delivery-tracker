@@ -224,7 +224,7 @@ export function pageTools(source: () => PageToolSource, { t, locale }: PageToolW
         + 'user\'s, or null), carrier, trackingNumber (a number Peek shows only in part is masked with •••), status '
         + '(pending, registered, accepted, in_transit, out_for_delivery, delivered, customs, failed_attempt, '
         + 'ready_for_pickup, returned or exception), statusText (its latest scan as the carrier words it), needsAttention '
-        + '(why it needs the user, if it does: sync_error, failed_attempt, customs_tax_id, customs_duties, '
+        + '(why it needs the user, if it does: returning, on its way back to its sender, sync_error, failed_attempt, customs_tax_id, customs_duties, '
         + 'customs_documents, ready_for_pickup, customs, exception, generated, stalled or not_announced), '
         + 'expectedDelivery, deliveredAt, lastUpdateAt, lastUpdateLocation, pickupPoint (where it waits, while it waits '
         + 'at one) and archived; total counts every parcel that matches, listed or not. Dates are ISO 8601; '

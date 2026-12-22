@@ -39,7 +39,7 @@ De hasta diez pasos del seguimiento, según lo que elijas:
 | «Pasos importantes» | «Entregas, paquetes listos para recoger, aduanas, intentos fallidos y devoluciones.» | En aduanas, incidencia, en reparto, intento de entrega, listo para recoger, entregado, devuelto |
 | «Solo la entrega» | «Cuando el paquete sale a reparto y cuando llega.» | En reparto, entregado |
 
-Una cuenta que nunca ha elegido recibe todos los pasos. Seis pasos tienen título propio: «Etiqueta creada», «En camino», «Listo para recoger», «Ha llegado», «Entrega fallida» y «Camino de vuelta»; los demás usan el nombre del paso, como «En reparto».
+Una cuenta que nunca ha elegido recibe todos los pasos. Seis pasos tienen título propio: «Etiqueta creada», «En camino», «Listo para recoger», «Ha llegado», «Entrega fallida» y «Ha vuelto al remitente»; los demás usan el nombre del paso, como «En reparto».
 
 Qué significa cada paso: [los estados del seguimiento, explicados](guide:tracking-statuses). Después de «Entrega fallida», mira [qué hacer tras una entrega fallida](guide:missed-delivery); después de «Listo para recoger», [los paquetes en taquilla](guide:parcel-lockers) o [los paquetes no recogidos](guide:uncollected-parcel). Reenviar correos de envío a Peek añade uno más, «Añadido desde tu correo»: mira la guía [Sigue tus paquetes desde el correo](guide:add-parcels-by-email).
 

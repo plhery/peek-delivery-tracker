@@ -8,8 +8,10 @@
  * it announces nothing, at the check that brings it or a later one (push.ts). A scan in transit is
  * none of them, as one no rule reads is in transit in `none` too, and news that the parcel moves,
  * but for one stored as a notice its carrier's map says keeps the stage (`kept_stage`, keptNotices).
- * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too.
+ * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too. A scan that tells
+ * of a return (`return_state`) is news in any stage.
  */
+import { returnState } from './returnState';
 import { scanSource } from './scanRepeats';
 import type { JsonObject } from './types';
 
@@ -17,6 +19,8 @@ export type NoticeScan = {
   id: string; source: string; stage: string; stageSource: string | null; at: number;
   /** Stored as a notice its carrier's map says keeps the stage of the scan before it. */
   kept?: boolean;
+  /** Says that a return starts or was called off (returnInProgress.ts). */
+  tellsReturn?: boolean;
 };
 
 /**
@@ -36,7 +40,7 @@ export function noticeScan(event: JsonObject): NoticeScan {
   return {
     id: String(event.id), source: scanSource(event.provider_event_id, event.universal_provider), stage: String(event.stage ?? ''),
     stageSource: typeof event.stage_source === 'string' ? event.stage_source : null, at: Date.parse(String(event.occurred_at)),
-    ...(keptStage(event.kept_stage) ? { kept: true } : {}),
+    ...(keptStage(event.kept_stage) ? { kept: true } : {}), ...(returnState(event) ? { tellsReturn: true } : {}),
   };
 }
 
@@ -57,7 +61,7 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
   const ordered = scans.filter((scan) => Number.isFinite(scan.at)).sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
   const notices = new Map<string, string>();
   for (const notice of ordered) {
-    if (notice.stageSource !== 'none' || notice.source === '' || notice.source === 'app' || paired.has(notice.id)
+    if (notice.stageSource !== 'none' || notice.tellsReturn || notice.source === '' || notice.source === 'app' || paired.has(notice.id)
       || (NOT_NOTICES.has(notice.stage) && !notice.kept)) continue;
     let lead: NoticeScan | undefined;
     for (const scan of ordered) {
@@ -65,7 +69,7 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
       if (scan === notice || (scan.source !== notice.source && scan.source !== ADD_TIME_SOURCE) || scan.stage === 'pending'
         || notices.has(scan.id)) continue;
       // Another notice of the same instant in the same stage goes under the scan too.
-      if (scan.at === notice.at && scan.stageSource === 'none' && scan.stage === notice.stage) continue;
+      if (scan.at === notice.at && scan.stageSource === 'none' && !scan.tellsReturn && scan.stage === notice.stage) continue;
       if (!lead || scan.at > lead.at || (scan.at === lead.at && scan.stage === notice.stage)) lead = scan;
     }
     if (lead && (lead.stage === notice.stage || (notice.stage === 'pending' && ENDS.has(lead.stage)))) notices.set(notice.id, lead.id);

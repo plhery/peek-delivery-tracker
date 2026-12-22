@@ -327,3 +327,17 @@ describe('a timeline its carrier wrote in advance', () => {
     expect(writtenAheadOnly({ ...scripted(), writtenAheadBy: undefined })).toBe(false);
   });
 });
+
+describe('a return in progress', () => {
+  const back = (stage: 'in_transit' = 'in_transit'): ParcelWithEvents => ({ ...parcel('ok', stage), returnScan: 'event-1', expectedDelivery: '2026-07-20' });
+  const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
+
+  it('is the parcel\'s status in place of its stage, and needs no expected day', () => {
+    expect(parcelDisplayStatus(back())).toEqual({ label: 'Return in progress', tone: 'warn', syncing: false });
+    expect(parcelStatusLabel(back(), t)).toBe('Return in progress');
+    expect(attentionLabel('returning', back(), t, 'en-GB')).toBe('Return in progress');
+    const now = Date.parse('2026-07-18T10:00:00Z');
+    expect(parcelDeliveryEstimate(back(), now)).toBeNull();
+    expect(parcelDeliveryEstimate({ ...back(), returnScan: undefined }, now)).toBe('2026-07-20');
+  });
+});

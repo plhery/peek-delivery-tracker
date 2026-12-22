@@ -536,6 +536,20 @@ describe('the MCP endpoint', () => {
     expect(parcels.find((parcel) => parcel.id === moved.id)).not.toHaveProperty('carrierWarning');
   });
 
+  it('says a parcel is on its way back to its sender from the scan that says so, and lists it among those that need the user', async () => {
+    const back = stored(1, 'in_transit');
+    const scans = back.tracking_events as Array<Record<string, unknown>>;
+    const returning = { ...back, tracking_events: scans.map((scan) => scan.stage === 'in_transit' ? { ...scan, return_state: 'under_way' } : scan) };
+    const moving = stored(2, 'in_transit');
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([returning, moving]);
+    const secret = connect(['parcels:read']);
+    const attention = await call(secret, 'list_parcels', { status: 'attention' });
+    expect(attention.result!.structuredContent).toMatchObject({ total: 1, parcels: [{ id: back.id, needsAttention: 'returning', expectedDelivery: null }] });
+    expect(JSON.stringify(attention)).not.toContain('return_state');
+    const active = await call(secret, 'list_parcels', { status: 'active' });
+    expect(active.result!.structuredContent).toMatchObject({ total: 2 });
+  });
+
   it('says when a tracking service or the carrier needs the delivery postcode, as the app asks for it, and never the postcode', async () => {
     const asking = (index: number, carrier: string, routing: Record<string, unknown>, postcode: string | null = null) => {
       const base = stored(index, 'pending');

@@ -1,0 +1,69 @@
+import { render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetReturningShown } from '../lib/returningShown';
+import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
+import { ParcelCard } from './ParcelCard';
+import { ParcelDetail } from './ParcelDetail';
+
+const tracked = vi.hoisted(() => vi.fn());
+vi.mock('../lib/analytics', async (importOriginal) => ({ ...await importOriginal<typeof import('../lib/analytics')>(), trackAction: tracked }));
+
+const scan = (id: string, stage: Stage, description: string, hoursAgo: number): TrackingEvent => (
+  { id, parcelId: 'parcel-back', stage, description, occurredAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
+const parcel: ParcelWithEvents = {
+  id: 'parcel-back', carrier: 'postnord', trackingNumber: 'TEST00000002', label: 'Winter boots', createdAt: '2026-09-10T12:00:00Z',
+  syncStatus: 'ok', returnScan: 'refused',
+  events: [scan('sent', 'in_transit', 'Departed', 90), scan('refused', 'exception', 'Refused by the recipient', 60), scan('back', 'in_transit', 'Arrived at the terminal', 30)],
+};
+const shown = () => tracked.mock.calls.filter(([name]) => name === 'parcel-returning-shown').length;
+
+const page = (values: Partial<ParcelWithEvents> = {}) => (
+  <ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
+    onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />
+);
+
+beforeEach(() => { resetReturningShown(); tracked.mockClear(); });
+afterEach(() => { resetReturningShown(); });
+
+describe('a parcel on its way back to its sender', () => {
+  it('says so on its page in place of its stage, since when, why and what to do', () => {
+    render(page());
+    expect(screen.getAllByText('Return in progress').length).toBeGreaterThan(0);
+    expect(screen.getByText(/^On its way back since /)).toHaveClass('detail__arrival');
+    const says = document.querySelector('.detail__carrier-says');
+    expect(says).toHaveTextContent('What PostNord says');
+    expect(says).toHaveTextContent('Refused by the recipient');
+    expect(screen.getByText('PostNord is taking it back to the sender. Contact the sender about a refund or a new delivery.')).toBeInTheDocument();
+    expect(document.querySelector('.progress-track--warn')).not.toBeNull();
+    expect(screen.queryByText(/Needs attention/)).toBeNull();
+  });
+
+  it('says so on its card, without a second mark for the problem', () => {
+    const { container, rerender } = render(<ParcelCard parcel={parcel} onOpen={vi.fn()} />);
+    expect(screen.getAllByText('Return in progress')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /Return in progress/ })).toBeInTheDocument();
+    // Its newest scan is the problem that started it: the card says no "Needs attention" beside the return.
+    rerender(<ParcelCard parcel={{ ...parcel, events: parcel.events.slice(0, 2) }} onOpen={vi.fn()} />);
+    expect(container).toHaveTextContent('Return in progress');
+    expect(container).not.toHaveTextContent('Needs attention');
+  });
+
+  it('is a returned parcel once its carrier has it back, and a problem where no return started', () => {
+    const { container, rerender } = render(<ParcelCard parcel={{ ...parcel, events: [...parcel.events, scan('end', 'returned', 'Returned', 1)] }} onOpen={vi.fn()} />);
+    expect(container).toHaveTextContent('Returned to sender');
+    expect(container).not.toHaveTextContent('Return in progress');
+    rerender(<ParcelCard parcel={{ ...parcel, returnScan: undefined, events: parcel.events.slice(0, 2) }} onOpen={vi.fn()} />);
+    expect(container).toHaveTextContent('Needs attention');
+  });
+
+  it('is counted shown once a day for each parcel, however often it is drawn, and not without a return', () => {
+    const view = render(page());
+    view.rerender(page({ label: 'Boots' }));
+    render(<ParcelCard parcel={parcel} onOpen={vi.fn()} />);
+    expect(shown()).toBe(1);
+    render(<ParcelCard parcel={{ ...parcel, id: 'another' }} onOpen={vi.fn()} />);
+    expect(shown()).toBe(2);
+    render(<ParcelCard parcel={{ ...parcel, id: 'silent', returnScan: undefined }} onOpen={vi.fn()} />);
+    expect(shown()).toBe(2);
+  });
+});

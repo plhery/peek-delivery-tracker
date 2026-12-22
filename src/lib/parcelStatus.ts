@@ -1,7 +1,7 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
-import { currentEvent, stageMeta } from './stages';
+import { currentEvent, returnInProgress, stageMeta } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
 import type { ParcelAttention } from './parcelPriority';
 
@@ -15,7 +15,7 @@ export interface ParcelDisplayStatus {
 function liveEstimate(parcel: ParcelWithEvents, now: number): { value: string; day: Date; today: Date } | null {
   const value = parcel.expectedDelivery;
   const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
-  if (!value || (stage && ['delivered', 'returned', 'ready_for_pickup', 'failed_attempt', 'exception'].includes(stage))) return null;
+  if (!value || returnInProgress(parcel) || (stage && ['delivered', 'returned', 'ready_for_pickup', 'failed_attempt', 'exception'].includes(stage))) return null;
   const day = estimateDay(value);
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
@@ -122,6 +122,7 @@ export function awaitedCarrier(parcel: ParcelWithEvents): CarrierId | null {
 }
 
 const ATTENTION_LABELS: Record<ParcelAttention, MessageKey> = {
+  returning: 'stage.returning',
   sync_error: 'attention.sync_error',
   failed_attempt: 'attention.failed_attempt',
   customs_tax_id: 'attention.customs_tax_id',
@@ -154,12 +155,12 @@ export function writtenAheadLine(parcel: ParcelWithEvents, t: Translate): string
 /**
  * How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of the
  * written steps whose time has passed (`writtenAheadEvents`), dated after every scan the carrier made and no step back
- * from the parcel's stage. Readers expect to see the parcel move, so the card's flag and the page name its stage, as
+ * from the parcel's stage; none for a parcel on its way back. Readers expect to see the parcel move, so the card's flag and the page name its stage, as
  * pre-written and no real scan (`writtenAheadStepLine`), the progress track draws it dashed, and the history shows the
  * written steps open. Every carrier that writes its route ahead alike. Open parcels only.
  */
 export function writtenAheadStep(parcel: ParcelWithEvents): PlannedEvent | null {
-  if (!parcel.writtenAheadBy || parcel.archivedAt || !parcel.writtenAheadEvents?.length) return null;
+  if (!parcel.writtenAheadBy || parcel.archivedAt || !parcel.writtenAheadEvents?.length || returnInProgress(parcel)) return null;
   const current = currentEvent(parcel.events, parcel.returnHeld);
   if (current?.stage === 'delivered' || current?.stage === 'returned') return null;
   // A status seen at a check carries the check's time, not the carrier's.
@@ -275,6 +276,7 @@ export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStat
     };
   }
 
+  if (returnInProgress(parcel)) return { label: 'Return in progress', tone: 'warn', syncing: false };
   const meta = current ? stageMeta(current.stage) : null;
   return {
     label: meta?.label ?? 'Waiting for the carrier',
@@ -305,6 +307,7 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
     if (parcel.providerInputNeeded) return parcel.providerInputNeeded.refusedPostcode ? 'status.postcodeRefused' : 'status.inputNeeded';
     return parcel.carrier !== 'unknown' ? 'status.unannounced' : 'status.noHistory';
   }
+  if (returnInProgress(parcel)) return 'stage.returning';
   return current ? (`stage.${current.stage}` as MessageKey) : 'status.unannounced';
 }
 

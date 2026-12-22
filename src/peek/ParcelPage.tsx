@@ -19,6 +19,7 @@ import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFail
 import { trackAction, trackScreen } from '../lib/analytics';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
+import { useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -36,7 +37,7 @@ import { sentCodeSheet } from '../lib/codeFirst';
 import { focusClickedButton } from '../lib/modal';
 import { parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, unfoundForAWeek, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, sortEventsDesc } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, returnInProgress, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
@@ -286,6 +287,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   useRoundOverShown(parcel.id, roundOver);
   // Until when it can be collected is the line under the headline while it waits at a pickup point (`parcelDetail`).
   useCollectByShown(parcel.id, !present && parcelCollectBy(parcel, t, languageTag, now) !== null);
+  useReturningShown(parcel.id, returnInProgress(parcel));
   const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
     ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
@@ -304,7 +306,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // The carrier's own site down, for every parcel it tracks: the page says so in place of a failed check, unless the
   // carrier waits on the reader, and links the carrier's page for the number.
   const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? parcel.carrierOutage : undefined;
-  const outageFlag = outage && !scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'
+  const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'))
     ? t('attention.carrier_outage', { carrier: carrierInfo(outage.carrier, locale).name }) : null;
   // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
   // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the

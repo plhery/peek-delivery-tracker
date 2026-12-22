@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { expectedDeliveryDay, nextPriorityParcel, parcelAttention, prioritizeActiveParcels } from './parcelPriority';
+import { expectedDeliveryDay, nextPriorityParcel, parcelAttention, parcelOnDeliveryRound, prioritizeActiveParcels } from './parcelPriority';
 import type { ParcelWithEvents, Stage } from '../types';
 
 const NOW = new Date(2026, 7, 5, 12).getTime();
@@ -26,6 +26,21 @@ describe('parcel priority', () => {
       expect(parcelAttention({ ...parcel('action', stage), syncStatus: 'error' }, NOW)).toBe(stage);
     },
   );
+
+  it('lists a parcel on its way back among those that need a look, whatever its newest scan or check says', () => {
+    for (const stage of ['exception', 'in_transit', 'customs'] as const) {
+      const back = { ...parcel('back', stage), returnScan: 'event-back', expectedDelivery: '2026-08-05' };
+      expect(parcelAttention(back, NOW)).toBe('returning');
+      expect(parcelAttention({ ...back, syncStatus: 'error' }, NOW)).toBe('returning');
+      expect(nextPriorityParcel([back], NOW)).toBeNull();
+      expect(prioritizeActiveParcels([back], NOW).attention).toHaveLength(1);
+    }
+    // Back with its sender, it is over.
+    expect(parcelAttention({ ...parcel('back', 'returned'), returnScan: 'event-back' }, NOW)).toBeNull();
+    const round = { ...parcel('back', 'out_for_delivery'), deliveryRoundOverAt: new Date(NOW + 3_600_000).toISOString() };
+    expect(parcelOnDeliveryRound(round, NOW)).toBe(true);
+    expect(parcelOnDeliveryRound({ ...round, returnScan: 'event-back' }, NOW)).toBe(false);
+  });
 
   it('highlights an immediate delivery before a sync outage, but preserves pickup urgency', () => {
     const outage = { ...parcel('outage'), syncStatus: 'error' as const };

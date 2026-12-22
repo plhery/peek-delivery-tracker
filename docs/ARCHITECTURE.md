@@ -1738,6 +1738,13 @@ number, which no carrier tracks.
   Mon 28 Dec", "Collect by tomorrow", then "Last day to collect". The "Ready for pickup"
   notification and email say it too; a gift still wrapped does not
   ([`collectBy.ts`](../src/server/collectBy.ts)). Its reader is reminded the day before (Notifications).
+- **A return in progress**: the scraper marks on a scan that its carrier takes the parcel back to its sender, or no longer
+  does (`return_state`), whatever the scan's stage. From the first such scan until the parcel is back (`returned`), is
+  delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without
+  an expected day, Peek AI, steps ahead, a pickup point or the town it was addressed to. The web says "Return in progress"
+  in place of the stage, keeps the parcel among the active ones and quotes that scan; notifications and the assistants say
+  it too, but a gift still wrapped does not. A carrier that never tells when the parcel is back is `returned` from the start
+  ([`returnInProgress.ts`](../src/server/returnInProgress.ts)).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token

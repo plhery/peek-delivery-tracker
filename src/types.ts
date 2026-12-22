@@ -107,6 +107,11 @@ export interface Parcel {
   /** The last day to collect the parcel (YYYY-MM-DD), while it waits at its pickup point (`pickup_deadline`, collectBy.ts). */
   pickupDeadline?: string;
   /**
+   * The scan that started the parcel's return, while it is on its way back to its sender (`return_scan`,
+   * returnInProgress.ts): the apps say "Return in progress" (`returnInProgress`, stages.ts).
+   */
+  returnScan?: string;
+  /**
    * While the newest scan is out for delivery: when that round is over, the end of the scan's day on the parcel's clock,
    * days later for a carrier whose rounds last days (`delivery_round_ends_at`, deliveryRound.ts). Past it, the parcel has
    * had no tracking update since (`parcelAttention`).

@@ -39,7 +39,7 @@ Jusqu'à dix étapes du suivi, selon ton choix :
 | « Étapes importantes » | « Livraison, retrait, douane, tentatives de livraison échouées et retours. » | À la douane, à vérifier, en livraison, tentative de livraison, prêt à être retiré, livré, retourné à l'expéditeur |
 | « Livraison seulement » | « Quand ton colis part en livraison et quand il arrive. » | En livraison, livré |
 
-Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « Sur le chemin du retour » ; les autres prennent le nom de l'étape, comme « En livraison ».
+Un compte qui n'a jamais choisi reçoit toutes les étapes. Six étapes ont leur propre titre : « Étiquette créée », « En route », « Prêt à être retiré », « Bien arrivé », « Livraison manquée » et « De retour chez l’expéditeur » ; les autres prennent le nom de l'étape, comme « En livraison ».
 
 Ce que veut dire chaque étape : [les statuts de suivi expliqués](guide:tracking-statuses). Après « Livraison manquée », va voir [que faire après un avis de passage](guide:missed-delivery) ; après « Prêt à être retiré », [les consignes à colis](guide:parcel-lockers) ou [les colis non retirés](guide:uncollected-parcel). Transférer tes e-mails d'expédition à Peek en ajoute une, « Ajouté depuis ton e-mail » : voir le guide [Suivre ses colis depuis ses e-mails](guide:add-parcels-by-email).
 

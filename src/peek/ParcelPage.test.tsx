@@ -817,6 +817,18 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).queryByText(/still scanning it on its way back/)).toBeNull();
   });
 
+  it('says a return is in progress from its start, since when, in the carrier\'s words and with what to do', async () => {
+    const refused = scan('exception', 30, 'Refused by the recipient');
+    await shown(view([...journey.slice(0, 2), refused, scan('in_transit', 2, 'Arrived at the terminal')], { returnScan: refused.id }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Return in progress' })).toBeVisible();
+    expect(within(card()).getByText(/^On its way back since /)).toBeVisible();
+    expect(card().querySelector('.peekp-card__flag')).toBeNull();
+    const notes = screen.getAllByRole('note');
+    expect(notes.map((note) => note.querySelector('blockquote')?.textContent).filter(Boolean)).toEqual(['Refused by the recipient']);
+    expect(notes.at(-1)).toHaveTextContent('DHL is taking it back to the sender. Contact the sender about a refund or a new delivery.');
+    expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
+  });
+
   it('says a held return is still scanned on its way back, stays returned and keeps its alerts', async () => {
     await shown(view([...journey, scan('returned', 3), scan('in_transit', 1)], { returnHeld: true }));
     expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();

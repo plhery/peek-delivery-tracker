@@ -39,7 +39,7 @@ Up to ten tracking steps, depending on your choice:
 | "Important steps" | "Delivery, pickup, customs, missed attempts and returns." | At customs, needs attention, out for delivery, delivery attempted, ready for pickup, delivered, returned |
 | "Delivery only" | "When your parcel goes out for delivery and when it arrives." | Out for delivery, delivered |
 
-An account that never chose gets every step. Six steps have titles of their own: "Label created", "On its way", "Ready for pickup", "It’s arrived", "Delivery missed" and "On its way back"; the others use the step's name, such as "Out for delivery".
+An account that never chose gets every step. Six steps have titles of their own: "Label created", "On its way", "Ready for pickup", "It’s arrived", "Delivery missed" and "Back with the sender"; the others use the step's name, such as "Out for delivery".
 
 What each step means: [tracking statuses explained](guide:tracking-statuses). After "Delivery missed", see [missed deliveries](guide:missed-delivery); after "Ready for pickup", [parcel lockers](guide:parcel-lockers) or [uncollected parcels](guide:uncollected-parcel). Forwarding shipping emails to Peek adds one more, "Added from your email": see [tracking parcels from your email](guide:add-parcels-by-email).
 

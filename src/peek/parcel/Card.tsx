@@ -10,6 +10,7 @@ import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import type { CarrierInfo } from '../../lib/carriers';
 import { attentionLabel } from '../../lib/parcelStatus';
+import { returnInProgress } from '../../lib/stages';
 import type { FromShop, ParcelWithEvents, Stage } from '../../types';
 import { PIP_TRANSITION_NAME } from '../route';
 import { Glyph } from './glyphs';
@@ -83,6 +84,7 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
   customs_documents: <Glyph name="warning" />,
   customs: <Glyph name="warning" />,
   ready_for_pickup: <Icon name="location" />,
+  returning: <Icon name="back" />,
 };
 
 /**
@@ -177,6 +179,6 @@ export function LinkCard({ parcel, stage, written, carrier, delivery, headline, 
     </div>
     {outage ? <p className="peekp-card__flag peekp-card__flag--calm"><Icon name="refresh" /><span>{outage}</span></p>
       : flag && <p className="peekp-card__flag">{FLAG_ICONS[flag]}<span>{attentionLabel(flag, parcel, t, languageTag)}</span></p>}
-    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} written={written} /></div>}
+    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} written={written} returning={returnInProgress(parcel)} /></div>}
   </section>;
 }

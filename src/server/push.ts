@@ -1,5 +1,5 @@
 import { generatedScans } from '../lib/generatedTrack';
-import { carriesBack, collectedFromPickupPoint, currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, returnUnderWay, sortEventsDesc } from '../lib/stages';
+import { carriesBack, collectedFromPickupPoint, currentScan, isFinal, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, returnUnderWay, sortEventsDesc } from '../lib/stages';
 import 'server-only';
 
 import { connect, constants as http2Constants } from 'node:http2';
@@ -28,10 +28,12 @@ import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent 
 import { errorType, logOperationalEvent } from './observability';
 import { providerCopyScans } from './providerCopies';
 import { checkVapidKeys, pushSettings } from './pushSettings';
-import { copyTellsProblem, lateScans, providerTwins, relayRepeats } from './relayCopies';
+import { copyTellsProblem, lateScans, providerTwins, relayCopies, relayRepeats } from './relayCopies';
 import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
+import { QUIET_STAGES, returnStart, returnStep } from './returnInProgress';
+import type { ReturnState } from './returnState';
 import { siteName } from './siteSettings';
 import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
 import { EXPIRED_PUSH_ENDPOINT, type AppDeviceBuild, type NativePushRetry, type RecentScan, type SupabaseServiceClient } from './supabase';
@@ -62,7 +64,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'It’s arrived',
     title_collected: 'Picked up',
     title_failed_attempt: 'Delivery missed',
-    title_returning: 'On its way back',
+    title_back: 'Back with the sender',
     body_update: 'tap to see what’s new',
     body_pending: 'waiting for the carrier’s first scan',
     body_registered: 'the carrier doesn’t have it yet',
@@ -77,6 +79,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'the carrier couldn’t deliver it. Tap to see what happens next.',
     body_returning: 'returning to the sender',
     body_returned: 'the carrier sent it back',
+    body_back: 'the return is complete',
     delivered_time: 'delivered at {{time}}',
     delivered_date: 'delivered on {{date}} at {{time}}',
     collected_time: 'picked up at {{time}}',
@@ -107,7 +110,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Angekommen',
     title_collected: 'Abgeholt',
     title_failed_attempt: 'Zustellung verpasst',
-    title_returning: 'Auf dem Rückweg',
+    title_back: 'Wieder beim Absender',
     body_update: 'tippe, um zu sehen, was sich getan hat',
     body_pending: 'wartet auf den ersten Scan des Paketdienstes',
     body_registered: 'der Paketdienst hat es noch nicht',
@@ -122,6 +125,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'der Paketdienst konnte es nicht zustellen. Tippe, um zu sehen, wie es weitergeht.',
     body_returning: 'geht zurück an den Absender',
     body_returned: 'der Paketdienst hat es zurückgeschickt',
+    body_back: 'die Rücksendung ist abgeschlossen',
     delivered_time: 'um {{time}} Uhr zugestellt',
     delivered_date: 'am {{date}} um {{time}} Uhr zugestellt',
     collected_time: 'um {{time}} Uhr abgeholt',
@@ -152,7 +156,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Bien arrivé',
     title_collected: 'Colis retiré',
     title_failed_attempt: 'Livraison manquée',
-    title_returning: 'Sur le chemin du retour',
+    title_back: 'De retour chez l’expéditeur',
     body_update: 'touche pour voir ce qui a changé',
     body_pending: 'en attente du premier scan du transporteur',
     body_registered: 'le transporteur ne l’a pas encore reçu',
@@ -167,6 +171,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'le transporteur n’a pas pu le livrer. Touche pour voir la suite.',
     body_returning: 'il repart chez l’expéditeur',
     body_returned: 'le transporteur l’a renvoyé',
+    body_back: 'le retour est terminé',
     delivered_time: 'livré à {{time}}',
     delivered_date: 'livré le {{date}} à {{time}}',
     collected_time: 'retiré à {{time}}',
@@ -197,7 +202,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'È arrivato',
     title_collected: 'Ritirato',
     title_failed_attempt: 'Consegna mancata',
-    title_returning: 'Sulla via del ritorno',
+    title_back: 'Tornato al mittente',
     body_update: 'tocca per vedere cos’è cambiato',
     body_pending: 'in attesa della prima scansione del corriere',
     body_registered: 'il corriere non ce l’ha ancora',
@@ -212,6 +217,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'il corriere non è riuscito a consegnarlo. Tocca per vedere cosa succede ora.',
     body_returning: 'sta tornando al mittente',
     body_returned: 'il corriere lo ha rispedito indietro',
+    body_back: 'la restituzione è completata',
     delivered_time: 'consegnato alle {{time}}',
     delivered_date: 'consegnato il giorno {{date}} alle {{time}}',
     collected_time: 'ritirato alle {{time}}',
@@ -242,7 +248,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Ha llegado',
     title_collected: 'Recogido',
     title_failed_attempt: 'Entrega fallida',
-    title_returning: 'Camino de vuelta',
+    title_back: 'Ha vuelto al remitente',
     body_update: 'toca para ver qué hay de nuevo',
     body_pending: 'esperando el primer escaneo del transportista',
     body_registered: 'el transportista aún no lo tiene',
@@ -257,6 +263,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'el transportista no ha podido entregarlo. Toca para ver qué pasa ahora.',
     body_returning: 'se devuelve al remitente',
     body_returned: 'el transportista lo ha devuelto',
+    body_back: 'la devolución ha terminado',
     delivered_time: 'entregado a las {{time}}',
     delivered_date: 'entregado el {{date}} a las {{time}}',
     collected_time: 'recogido a las {{time}}',
@@ -287,7 +294,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Chegou',
     title_collected: 'Levantada',
     title_failed_attempt: 'Entrega falhada',
-    title_returning: 'De regresso',
+    title_back: 'Regressou ao remetente',
     body_update: 'toca para ver as novidades',
     body_pending: 'à espera do primeiro registo da transportadora',
     body_registered: 'a transportadora ainda não a tem',
@@ -302,6 +309,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'a transportadora não conseguiu entregá-la. Toca para ver o que se segue.',
     body_returning: 'a ser devolvida ao remetente',
     body_returned: 'a transportadora devolveu-a',
+    body_back: 'a devolução está concluída',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue a {{date}} às {{time}}',
     collected_time: 'levantada às {{time}}',
@@ -332,7 +340,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Dotarła',
     title_collected: 'Paczka odebrana',
     title_failed_attempt: 'Nieudane doręczenie',
-    title_returning: 'W drodze powrotnej',
+    title_back: 'Wróciła do nadawcy',
     body_update: 'stuknij, aby zobaczyć szczegóły',
     body_pending: 'czeka na pierwszy skan przewoźnika',
     body_registered: 'przewoźnik jeszcze nie ma przesyłki',
@@ -347,6 +355,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'przewoźnikowi nie udało się doręczyć przesyłki. Stuknij, aby zobaczyć, co dalej.',
     body_returning: 'wraca do nadawcy',
     body_returned: 'przewoźnik ją odesłał',
+    body_back: 'zwrot zakończony',
     delivered_time: 'dostarczono o {{time}}',
     delivered_date: 'dostarczono {{date}} o {{time}}',
     collected_time: 'odebrano o {{time}}',
@@ -377,7 +386,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Chegou',
     title_collected: 'Retirada',
     title_failed_attempt: 'Entrega não realizada',
-    title_returning: 'Em devolução',
+    title_back: 'Voltou para o remetente',
     body_update: 'toque para ver as novidades',
     body_pending: 'aguardando a primeira movimentação da transportadora',
     body_registered: 'a transportadora ainda não recebeu a encomenda',
@@ -392,6 +401,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'a transportadora não conseguiu entregar. Toque para ver o que acontece agora.',
     body_returning: 'voltando para o remetente',
     body_returned: 'a transportadora devolveu a encomenda',
+    body_back: 'a devolução foi concluída',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue em {{date}} às {{time}}',
     collected_time: 'retirada às {{time}}',
@@ -422,7 +432,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Посылка прибыла',
     title_collected: 'Посылка получена',
     title_failed_attempt: 'Не удалось вручить',
-    title_returning: 'Едет обратно',
+    title_back: 'Снова у отправителя',
     body_update: 'нажмите, чтобы узнать, что нового',
     body_pending: 'ждём первой отметки службы доставки',
     body_registered: 'служба доставки ещё не получила посылку',
@@ -437,6 +447,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'служба доставки не смогла вручить посылку. Нажмите, чтобы узнать, что дальше.',
     body_returning: 'возвращается отправителю',
     body_returned: 'служба доставки отправила её обратно',
+    body_back: 'возврат завершён',
     delivered_time: 'доставлено в {{time}}',
     delivered_date: 'доставлено {{date}} в {{time}}',
     collected_time: 'получено в {{time}}',
@@ -467,7 +478,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: 'Посилка прибула',
     title_collected: 'Посилку отримано',
     title_failed_attempt: 'Не вдалося вручити',
-    title_returning: 'Повертається',
+    title_back: 'Знову у відправника',
     body_update: 'натисніть, щоб побачити, що нового',
     body_pending: 'чекаємо першої відмітки служби доставки',
     body_registered: 'служба доставки ще не отримала посилку',
@@ -482,6 +493,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: 'служба доставки не змогла вручити посилку. Натисніть, щоб дізнатися, що далі.',
     body_returning: 'повертається відправнику',
     body_returned: 'служба доставки відправила її назад',
+    body_back: 'повернення завершено',
     delivered_time: 'доставлено о {{time}}',
     delivered_date: 'доставлено {{date}} о {{time}}',
     collected_time: 'отримано о {{time}}',
@@ -512,7 +524,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_delivered: '包裹到了',
     title_collected: '已取件',
     title_failed_attempt: '派送未成功',
-    title_returning: '正在退回',
+    title_back: '已回到寄件人处',
     body_update: '轻点查看最新动态',
     body_pending: '等待快递公司的首次扫描',
     body_registered: '快递公司还没收到包裹',
@@ -527,6 +539,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_failed_attempt: '快递公司没能送达。轻点查看后续安排。',
     body_returning: '正在退回寄件人',
     body_returned: '快递公司已将它退回',
+    body_back: '退回已完成',
     delivered_time: '已于 {{time}} 送达',
     delivered_date: '已于 {{date}} {{time}} 送达',
     collected_time: '已于 {{time}} 取件',
@@ -830,21 +843,21 @@ const ETA_NOTIFICATION_STAGES = new Set([
 ]);
 
 /**
- * The step a notification words: the scan's stage, but for a parcel collected from its pickup point (`collected`) and
- * one on its way back to its sender (`returning`), both told by `toldScan`.
+ * The step a notification words: the scan's stage, but for a parcel collected from its pickup point (`collected`), one
+ * on its way back to its sender (`returning`) and one that came back to them (`back`), all told by `toldScan`.
  */
 function toldStep(row: JsonObject): string {
   const stage = stringField(row, 'stage');
   if (stage === 'delivered' && row.collected === true) return 'collected';
-  return stage === 'returned' && row.returning === true ? 'returning' : stage;
+  if (row.returning === true) return 'returning';
+  return stage === 'returned' && row.back === true ? 'back' : stage;
 }
 
-/** The news a notification leads with: a title of its own (`toldStep`), or the app's word for the stage. */
+/** The news a notification leads with: a title of its own (`toldStep`), or the app's word for the step. */
 function notificationTitle(row: JsonObject, locale: Locale): string {
-  const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
   const news = toldStep(row);
-  return notificationText(copy[`title_${news}`] ?? appWord(locale, `stage.${stage}`) ?? copy.update, 80);
+  return notificationText(copy[`title_${news}`] ?? appWord(locale, `stage.${news}`) ?? copy.update, 80);
 }
 
 /**
@@ -865,8 +878,8 @@ function notificationDetail(row: JsonObject, locale: Locale, now: number, use24H
   const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
   if (stage === 'delivered') return deliveredMessage(row, locale, now, use24HourTime);
-  if (stage === 'ready_for_pickup') return collectBySentence(row, locale, now) ?? copy.body_ready_for_pickup!;
-  const expected = ETA_NOTIFICATION_STAGES.has(stage)
+  if (stage === 'ready_for_pickup' && row.returning !== true) return collectBySentence(row, locale, now) ?? copy.body_ready_for_pickup!;
+  const expected = ETA_NOTIFICATION_STAGES.has(stage) && row.returning !== true
     ? expectedDelivery(row.expected_delivery, row.expected_delivery_from, stage, locale,
       stringField(row, 'timezone') || 'Europe/Zurich', now, row.timezone_chosen === false, use24HourTime)
     : null;
@@ -977,6 +990,8 @@ interface ParcelTimes {
   known: KnownScans;
   /** Each parcel's recent scans, which tell whether its delivery was a collection (`toldScan`). */
   recent: RecentScans;
+  /** What a scan is to its parcel's return. */
+  returnStep: ReturnType<typeof scanReturns>;
   /** The last day to collect each parcel that waits at its pickup point, where its carrier says (`toldScan`). */
   collectBy: ReadonlyMap<string, string>;
   archived: ReadonlySet<string>;
@@ -994,27 +1009,31 @@ type RecentScans = Awaited<ReturnType<SupabaseServiceClient['recentScans']>>;
 type KnownScans = (batch: readonly JsonObject[]) => ReadonlySet<string>;
 const NO_SCANS: RecentScans = new Map();
 
-/** The parcels' notices in the stage of their scan before them (stageNotices.ts). */
-function noticesIn(recent: RecentScans): Set<string> {
-  return new Set([...recent.values()].flatMap((scans) => [...stageNotices(scans.map((scan) => ({
+/** The parcels' notices in the stage of their scan before them, each with that scan (stageNotices.ts). */
+function noticesIn(recent: RecentScans): Map<string, string> {
+  return new Map([...recent.values()].flatMap((scans) => [...stageNotices(scans.map((scan) => ({
     id: scan.id, source: scan.source, stage: scan.stage, stageSource: scan.stageSource ?? null, at: Date.parse(scan.occurredAt),
-    ...(scan.kept ? { kept: true } : {}),
-  }))).keys()]));
+    ...(scan.kept ? { kept: true } : {}), ...(scan.returnState ? { tellsReturn: true } : {}),
+  })))]));
 }
 
-/**
- * The rows just stored (`fresh`) of two universal providers' rows of one scan that the timeline shows as one step
- * (`providerTwins`), when the other row was stored before: the step's news was the parcel's already.
- */
-function twinRepeats(scans: readonly RecentScan[], fresh: ReadonlySet<string>): string[] {
-  const rows = scans.flatMap((scan) => {
+/** Two or more universal providers' rows of one scan, each with the row it is shown under (`providerTwins`). */
+function twinRows(scans: readonly RecentScan[], paired?: ReadonlySet<string>): Map<string, string> {
+  return providerTwins(scans.flatMap((scan) => {
     const slash = scan.source.indexOf('/');
     return slash < 0 ? [] : [{
       id: scan.id, provider_event_id: `${scan.source.slice(0, slash)}:`, universal_provider: scan.source.slice(slash + 1),
       stage: scan.stage, occurred_at: scan.occurredAt, ...(scan.location ? { location: scan.location } : {}),
     }];
-  });
-  return [...providerTwins(rows)].flatMap(([copy, lead]) => fresh.has(copy) === fresh.has(lead) ? [] : [fresh.has(copy) ? copy : lead]);
+  }), paired);
+}
+
+/**
+ * The rows just stored (`fresh`) of two universal providers' rows of one scan that the timeline shows as one step
+ * (`twinRows`), when the other row was stored before: the step's news was the parcel's already.
+ */
+function twinRepeats(scans: readonly RecentScan[], fresh: ReadonlySet<string>): string[] {
+  return [...twinRows(scans)].flatMap(([copy, lead]) => fresh.has(copy) === fresh.has(lead) ? [] : [fresh.has(copy) ? copy : lead]);
 }
 
 /**
@@ -1064,7 +1083,7 @@ const CLOSING_STAGES: ReadonlySet<unknown> = new Set(['in_transit', 'customs', '
  * dated after it was stored (a forecast). A late scan that tells a problem the newer one doesn't stays news, and so
  * does a delivery published after the scan on the way that followed it within the hour (`closesDelivery`).
  */
-export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<string> = new Set()): string[] {
+export function storedLate(scans: readonly RecentScan[], notices: ReadonlyMap<string, string> = new Map()): string[] {
   const dated = scans.flatMap((scan) => {
     const at = Date.parse(scan.occurredAt);
     const stored = Date.parse(scan.storedAt ?? '');
@@ -1075,6 +1094,40 @@ export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<st
     && newer.at > late.at && !copyTellsProblem({ stage: late.scan.stage }, { stage: newer.scan.stage })
     && !(late.scan.stage === 'delivered' && closesDelivery(newer.scan.stage, newer.at - late.at))))
     .map(({ scan }) => scan.id);
+}
+
+/**
+ * What a scan is to its parcel's return (`returnStep`), read over the parcel's recent scans as its page lists them:
+ * without the provider copies it leaves out (`hidden`), each row of a scan told twice (`relayCopies`, `twinRows`) or
+ * notice standing for the one it is shown under (`id`), with what either says of a return. `current` tells whether the
+ * parcel is still on that return.
+ */
+function scanReturns(recent: RecentScans, relayed: readonly JsonObject[], hidden: ReadonlyMap<string, unknown>,
+  notices: ReadonlyMap<string, string>) {
+  const read = new Map([...recent].filter(([, scans]) => scans.some((scan) => scan.returnState)).map(([packageId, scans]) => {
+    const relays = new Map(relayed.filter((row) => row.id === packageId).flatMap((row) => [...relayCopies(row)]));
+    const pairs = new Map([...twinRows(scans, new Set([...relays.keys(), ...relays.values()])), ...notices, ...relays]);
+    const ids = new Set(scans.map((scan) => scan.id));
+    const shownAs = (id: string) => {
+      const seen = new Set([id]);
+      let at = id;
+      for (let next = pairs.get(at); next && ids.has(next) && !seen.has(next); next = pairs.get(at)) seen.add(at = next);
+      return at;
+    };
+    const said = new Map<string, ReturnState>();
+    for (const scan of scans) if (scan.returnState && !hidden.has(scan.id)) said.set(shownAs(scan.id), scan.returnState);
+    const listed = scans.filter((scan) => !hidden.has(scan.id) && shownAs(scan.id) === scan.id)
+      .map((scan) => ({ ...scan, returnState: said.get(scan.id) }));
+    const current = currentScan(sortEventsDesc(listed.filter((scan) => scan.stage !== 'pending')));
+    return [packageId, { listed, shownAs, start: current && !isFinal(current.stage) ? returnStart(listed) : null }] as const;
+  }));
+  return (scan: JsonObject) => {
+    const parcel = read.get(stringField(scan, 'package_id'));
+    if (!parcel) return null;
+    const id = parcel.shownAs(stringField(scan, 'event_id'));
+    const step = returnStep(id, parcel.listed);
+    return step && { ...step, id, current: step.start === parcel.start };
+  };
 }
 
 async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObject[][]) {
@@ -1088,7 +1141,7 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
   const copies = new Map(copied.flatMap((row) => [...providerCopyScans(row)]));
   const always = new Set([...relayed.flatMap((row) => [...relayRepeats(row, copies), ...lateScans(row)]),
     ...copies.keys(),
-    ...notices,
+    ...notices.keys(),
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);
   const copiedFirst = copiedScans(copied);
   const known: KnownScans = (batch) => {
@@ -1099,7 +1152,7 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
-  return { known, recent, notices };
+  return { known, recent, notices, returnStep: scanReturns(recent, relayed, copies, notices) };
 }
 
 /**
@@ -1107,7 +1160,7 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
  * not older than the notice. Read from the parcel's recent scans when it has such a notice, as
  * `latestScanTimes` reads the stored ones otherwise.
  */
-function newestNews(latest: ReadonlyMap<string, string>, recent: RecentScans, notices: ReadonlySet<string>, now: number): Map<string, string> {
+function newestNews(latest: ReadonlyMap<string, string>, recent: RecentScans, notices: ReadonlyMap<string, string>, now: number): Map<string, string> {
   const newest = new Map(latest);
   for (const [packageId, scans] of recent) {
     if (!scans.some((scan) => notices.has(scan.id))) continue;
@@ -1131,14 +1184,14 @@ async function parcelTimes(
   const ids = batchParcels(all);
   const archivable = archivedAmong ? batchParcels(archivedAmong) : ids;
   const ready = batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === 'ready_for_pickup')));
-  const [latest, joined, { known, recent, notices }, collectBy, archived] = await Promise.all([
+  const [latest, joined, { known, recent, notices, returnStep }, collectBy, archived] = await Promise.all([
     orNone(() => client.latestScanTimes(ids), new Map<string, string>()),
     orNone(() => client.packageJoinTimes(ids), new Map<string, string>()),
     scanNews(client, all),
     ready.length ? orNone(() => client.lastDaysToCollect(ready), new Map<string, string>()) : new Map<string, string>(),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, collectBy, archived };
+  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, returnStep, collectBy, archived };
 }
 
 /**
@@ -1149,21 +1202,41 @@ async function parcelTimes(
  * out. None when that is all the batch holds. A scan on the way within the
  * hour after the parcel's delivery is no news either, as its page keeps it
  * delivered (`currentScan`): the batch then announces the delivery it holds,
- * or nothing once that was told.
+ * or nothing once that was told. A batch that is the first to tell its reader
+ * of the return its parcel is on (`returnStep`) announces it, as `returning`,
+ * whatever else it holds, but to a viewer of a gift still wrapped; a later
+ * scan that only says it again is no news, but in a stage many readers aren't
+ * told of (`QUIET_STAGES`), nor is one whose return is over.
  */
 function announcedScan(
-  events: readonly JsonObject[], { known, recent }: Pick<ParcelTimes, 'known' | 'recent'>, batch: readonly JsonObject[] = events,
+  events: readonly JsonObject[], { known, recent, returnStep: stepOf }: Pick<ParcelTimes, 'known' | 'recent' | 'returnStep'>,
+  batch: readonly JsonObject[] = events,
 ): JsonObject | undefined {
   const told = known(batch);
-  const news = events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents);
+  const unheard = events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents);
+  const fresh = new Set(unheard.map((event) => stepOf(event)?.id));
+  const first = (event: JsonObject) => {
+    const back = stepOf(event);
+    return back?.says === true && back.current && back.toldBy.every((id) => fresh.has(id));
+  };
+  if (unheard.some(first) && !wrappedGift(unheard[0]!)) {
+    return { ...unheard.find((event) => stepOf(event)?.current)!, returning: true };
+  }
+  const news = unheard.filter((event) => QUIET_STAGES.has(event.stage) || !stepOf(event)?.says || first(event));
   const newest = news[0];
   if (!newest || !CLOSING_STAGES.has(newest.stage)) return newest;
+  const scans = recent.get(stringField(newest, 'package_id')) ?? [];
   const at = Date.parse(stringField(newest, 'occurred_at'));
-  const before = (recent.get(stringField(newest, 'package_id')) ?? []).filter((scan) => scan.stage !== 'pending' && scan.source !== 'app'
+  const before = scans.filter((scan) => scan.stage !== 'pending' && scan.source !== 'app'
     && Date.parse(scan.occurredAt) <= at);
   const delivery = currentScan(sortEventsDesc(before));
   if (delivery?.stage !== 'delivered') return newest;
   return news.find((event) => event.stage === 'delivered' && closesDelivery(newest.stage, at - Date.parse(stringField(event, 'occurred_at'))));
+}
+
+/** A link's gift that has not arrived, for everyone but the lookup's owner. */
+function wrappedGift(row: JsonObject): boolean {
+  return row.gift === true && row.owner !== true && stringField(row, 'package_stage') !== 'delivered';
 }
 
 /**
@@ -1174,16 +1247,23 @@ function announcedScan(
  * sent it back, which holds from its start to its end. Whether the batch is news is still judged on its newest scan. A
  * delivery is told as a collection (`collected`) when the parcel's last movement up to it, among its recent scans, made
  * it ready for pickup (`collectedFromPickupPoint`), as its email and its page say; taken back out for delivery, it was
- * brought to the door. A parcel ready for pickup is told with its last day to collect (`collect_by`).
+ * brought to the door. A parcel ready for pickup is told with its last day to collect (`collect_by`). A scan that starts
+ * a return or goes on with it, as its carrier says, is told as `returning` too, and the return that ends it as `back`
+ * (`returnStep`). A problem on the way back that says nothing of the return is told as one. A gift still wrapped is not
+ * told of a return before its page is.
  */
 function toldScan(
-  newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy }: Pick<ParcelTimes, 'known' | 'recent' | 'collectBy'>,
+  newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy, returnStep: stepOf }: Pick<ParcelTimes, 'known' | 'recent' | 'collectBy' | 'returnStep'>,
   batch: readonly JsonObject[] = events,
 ): JsonObject {
+  if (newest.returning === true) return newest;
   const told = known(batch);
   const returned = returnUnderWay(events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents));
   if (returned) return { ...returned, returning: true };
   if (stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage)) return { ...newest, stage: 'returned', returning: true };
+  const back = stepOf(newest);
+  if (back?.step === 'ends') return { ...newest, back: true };
+  if (back && back.step !== 'problem' && !wrappedGift(newest)) return { ...newest, returning: true };
   const lastDay = newest.stage === 'ready_for_pickup' ? collectBy.get(stringField(newest, 'package_id')) : undefined;
   if (lastDay) return { ...newest, collect_by: lastDay };
   if (stringField(newest, 'stage') !== 'delivered') return newest;
@@ -1203,7 +1283,8 @@ const DAY_MS = 24 * 60 * 60 * 1_000;
  *
  * - Backfilled: older than the parcel's newest scan, give or take an hour of
  *   clock skew (partner scans can run ahead). A carrier change backfills
- *   history, a provider reports a scan late.
+ *   history, a provider reports a scan late. The start of the return a parcel
+ *   is still on (`returning`) stays news over the scans that carry it back.
  * - Known when added: from before the parcel joined its account, and either
  *   stored by the check that runs as it is added (the carrier had it then; a
  *   scan with a clock must also be from before) or more than a day older than
@@ -1215,13 +1296,14 @@ const DAY_MS = 24 * 60 * 60 * 1_000;
  *   reports days late is stored and shown, but no longer worth a
  *   notification. A scan without a clock has no age to judge.
  */
-export function isOldNews(newest: JsonObject, { latest, joined }: ParcelTimes, now: number): boolean {
+function isOldNews(newest: JsonObject, { latest, joined }: ParcelTimes, now: number): boolean {
   const packageId = stringField(newest, 'package_id');
   const scanned = Date.parse(stringField(newest, 'occurred_at'));
   const clockless = newest.event_has_time === false;
   if (!clockless && scanned < now - DAY_MS) return true;
   const parcel = Date.parse(latest.get(packageId) ?? '');
-  if (Number.isFinite(scanned) && Number.isFinite(parcel) && scanned < parcel - BACKFILL_TOLERANCE_MS) return true;
+  if (Number.isFinite(scanned) && Number.isFinite(parcel) && scanned < parcel - BACKFILL_TOLERANCE_MS
+    && !(newest.returning === true && scanned + (clockless ? DAY_MS : 0) >= now - DAY_MS)) return true;
   const since = Date.parse(joined.get(packageId) ?? '');
   if (!Number.isFinite(since)) return false;
   const stored = Date.parse(stringField(newest, 'event_created_at'));
@@ -1535,7 +1617,7 @@ export class ParcelLinkAlertService {
     const stage = stringField(row, 'stage');
     const stages: readonly string[] = Object.hasOwn(ALERT_PRESET_STAGES, preset)
       ? ALERT_PRESET_STAGES[preset as ApiParcelAlertPreset] : [];
-    return stages.includes(stage) && !(this.wrappedGift(row) && stage === 'registered');
+    return stages.includes(stage) && !(wrappedGift(row) && stage === 'registered');
   }
 
   /**
@@ -1558,11 +1640,6 @@ export class ParcelLinkAlertService {
     return { ...row, location: mask(location) };
   }
 
-  /** A gift that has not arrived, for everyone but the lookup's owner. */
-  private wrappedGift(row: JsonObject): boolean {
-    return row.gift === true && row.owner !== true && stringField(row, 'package_stage') !== 'delivered';
-  }
-
   payload(row: JsonObject): JsonObject {
     const locale = notificationLocale(row.locale);
     const linkId = stringField(row, 'link_id');
@@ -1582,7 +1659,7 @@ export class ParcelLinkAlertService {
     const chosen = IANAZone.isValidZone(zone);
     const told: JsonObject = {
       ...row, timezone: chosen ? zone : 'Europe/Zurich', timezone_chosen: chosen,
-      ...this.wrappedGift(row) ? { location: null, event_time: null, collect_by: null } : {},
+      ...wrappedGift(row) ? { location: null, event_time: null, collect_by: null } : {},
     };
     const now = this.now();
     return {

@@ -10,7 +10,7 @@ import {
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
 import { parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
-import { currentEvent, heldReturn, isFinal, parcelStage } from '../../lib/stages';
+import { currentEvent, heldReturn, isFinal, parcelStage, returnInProgress, returnStart } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 
 export { parcelStage };
@@ -73,6 +73,13 @@ export function parcelHeadline(parcel: ParcelWithEvents, t: Translate, languageT
   return parcelStatusLabel(parcel, t, undefined, languageTag, now);
 }
 
+/** "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. */
+export function returningSince(parcel: ParcelWithEvents, { t, languageTag, now = Date.now() }: Wording): string | null {
+  const start = returnStart(parcel);
+  const when = start && scanDate(start);
+  return when ? t('link.returningSince', { date: localizedDeliveryDate(when.date, t, languageTag, now) }) : null;
+}
+
 /**
  * The line under the headline: when it arrives, when it arrived or was returned, since when it is on its way back,
  * until when it can be collected, or that nobody knows yet. `clockTime` is off where the reader's time zone is not
@@ -82,6 +89,7 @@ export function parcelDetail(parcel: ParcelWithEvents, wording: Wording, clockTi
   const { t, languageTag, now = Date.now(), use24HourTime } = wording;
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const stage = parcelStage(parcel);
+  if (returnInProgress(parcel)) return returningSince(parcel, wording);
   const when = current ? scanDate(current) : null;
   const dated = when?.date ?? null;
   if (dated && heldReturn(parcel, stage)) return t('link.returningSince', { date: localizedDeliveryDate(dated, t, languageTag, now) });
@@ -104,10 +112,10 @@ export function previousEstimateLine(previous: string | null, parcel: ParcelWith
   return t('link.was', { date: localizedDeliveryWindow(undefined, previous, t, languageTag, now, use24HourTime) });
 }
 
-/** What needs a word on the card, as the deliveries list would flag it. Waiting at a pickup point is the headline already. */
-export function parcelFlag(parcel: ParcelWithEvents, now = Date.now()): Exclude<ParcelAttention, 'ready_for_pickup'> | null {
+/** What needs a word on the card, as the deliveries list would flag it. Waiting at a pickup point and a return in progress are the headline already. */
+export function parcelFlag(parcel: ParcelWithEvents, now = Date.now()): Exclude<ParcelAttention, 'ready_for_pickup' | 'returning'> | null {
   const reason = parcelAttention(parcel, now);
-  return reason === 'ready_for_pickup' ? null : reason;
+  return reason === 'ready_for_pickup' || reason === 'returning' ? null : reason;
 }
 
 /** Whether the journey ended long enough ago for the page to wind down. */

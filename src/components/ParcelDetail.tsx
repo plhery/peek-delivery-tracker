@@ -8,6 +8,7 @@ import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
+import { useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -65,7 +66,7 @@ import {
   writtenAheadPlanLine,
   writtenAheadStep,
 } from '../lib/parcelStatus';
-import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, lookStage, returnInProgress, returnStart } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -105,7 +106,7 @@ import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
-import { capitalized, estimateLine } from '../peek/parcel/summary';
+import { capitalized, estimateLine, returningSince } from '../peek/parcel/summary';
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
@@ -204,10 +205,13 @@ export function ParcelDetail({
   const outage = parcel.carrierOutage && !['delivered', 'returned'].includes(current?.stage ?? '') ? parcel.carrierOutage : undefined;
   // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
   const waitingAt = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint) : null;
+  // A return in progress names the day it started and quotes the words that started it, which say why.
+  const returning = returnInProgress(parcel);
   // After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
   // the page says so and quotes it.
-  const carrierWaits = !parcel.archivedAt
+  const carrierWaits = !parcel.archivedAt && !returning
     && (current?.recipientAction || current?.stage === 'failed_attempt' || current?.stage === 'exception') ? current : null;
+  const carrierSays = (parcel.archivedAt ? null : returning ? returnStart(parcel) : carrierWaits)?.description.trim();
   // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting for its
   // handover has not gone quiet on the way: its stage note says the sender still has it.
   const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
@@ -229,13 +233,14 @@ export function ParcelDetail({
   // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
   // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and the
   // seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps
-  // following it. A carrier that wrote its route ahead past the scans: a line names how far it goes, as no real scan; with
+  // following it. One in progress sends the reader to the sender. A carrier that wrote its route ahead past the scans: a line names how far it goes, as no real scan; with
   // no such step and nothing confirmed past the order's registration, it says the timeline is pre-written. The note then
   // says only who to ask, once that route holds the delivery.
   const writtenOnly = writtenAheadOnly(parcel);
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
-  const stageNote = writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
+  const stageNote = returning ? (parcel.archivedAt ? null : t('link.returning', { carrier: displayedCarrier.name }))
+    : writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
     : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
     : !parcel.archivedAt && awaitingHandover(parcel.events)
@@ -293,6 +298,8 @@ export function ParcelDetail({
   const estimate = parcelDeliveryEstimate(parcel);
   const collectBy = parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
+  useReturningShown(parcel.id, returning);
+  const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
   // An estimate whose day passed in the last week still says when the parcel was due, muted, on this page alone.
@@ -668,7 +675,7 @@ export function ParcelDetail({
     <div
       ref={dialog}
       style={carrierBrand(displayedCarrier).style}
-      className={`detail detail--postcard tone-${parcelTone(current?.stage)}${openingOrigin ? ' detail--from-card' : ''}`}
+      className={`detail detail--postcard tone-${parcelTone(lookStage(parcel))}${openingOrigin ? ' detail--from-card' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={parcel.label || t('common.parcel')}
@@ -910,6 +917,7 @@ export function ParcelDetail({
         {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadPlanLine(parcel, writtenStep, t, languageTag)}</p>
           : writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
         {writtenStep && parcel.checksStoppedAt && <p className="detail__arrival detail__arrival--passed">{t('detail.checksStopped')}</p>}
+        {backSince && <p className="detail__arrival">{backSince}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}
@@ -922,7 +930,7 @@ export function ParcelDetail({
         )}
         {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
-        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} /></div>
+        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} /></div>
       </section>
       {question && <div className="detail__quiet"><CarrierQuestion question={question} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
         note={question.kind === 'none' ? t('link.unknown.noFit') : unfoundForAWeek(parcel) ? t('link.unknown.week') : undefined}
@@ -931,9 +939,9 @@ export function ParcelDetail({
       <ShopStoppedNotice parcel={parcel} className="detail__quiet" />
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
       {waitingAt && <PickupPointCard point={waitingAt} />}
-      {carrierWaits?.description.trim() && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
+      {carrierSays && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
         <span className="peekp-note__icon" aria-hidden="true"><Glyph name="info" /></span>
-        <div><strong>{t('link.carrierSays', { carrier: carrier.name })}</strong><blockquote>{carrierWaits.description.trim()}</blockquote></div>
+        <div><strong>{t('link.carrierSays', { carrier: carrier.name })}</strong><blockquote>{carrierSays}</blockquote></div>
       </div>}
       {quiet && <div className="detail__quiet"><NoteCard note={quiet} /></div>}
       {noteStore && <ParcelNote

@@ -66,11 +66,11 @@ const NOT_DUE: ReadonlySet<string> = new Set(['delivered', 'returned', 'ready_fo
 
 /**
  * Peek AI's estimate for a parcel while it holds, and while the parcel is still on its way: a copy kept from before a
- * scan that delivered it, or an archived parcel, says none.
+ * scan that delivered it, an archived parcel or one on its way back says none.
  */
-export function parcelPeekAi(parcel: Pick<ParcelWithEvents, 'peekAi' | 'events' | 'returnHeld' | 'archivedAt'>, now = Date.now()): PeekAi | null {
+export function parcelPeekAi(parcel: Pick<ParcelWithEvents, 'peekAi' | 'events' | 'returnHeld' | 'returnScan' | 'archivedAt'>, now = Date.now()): PeekAi | null {
   const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
-  if (parcel.archivedAt || (stage && NOT_DUE.has(stage))) return null;
+  if (parcel.archivedAt || parcel.returnScan || (stage && NOT_DUE.has(stage))) return null;
   return currentPeekAi(parcel.peekAi, now);
 }
 

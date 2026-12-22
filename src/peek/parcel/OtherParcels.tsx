@@ -7,10 +7,12 @@ import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useCollectByShown } from '../../lib/collectByShown';
+import { useReturningShown } from '../../lib/returningShown';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import { maskedNumber } from '../links';
+import { returnInProgress } from '../../lib/stages';
 import { shortNumber } from '../lookup/DeviceParcels';
 import { watchDeviceParcels } from '../lookup/deviceList';
 import { frozenOnTheWay, useRecents, type RecentParcel } from '../recents';
@@ -28,6 +30,7 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
   const collectBy = stale ? null : parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
+  useReturningShown(parcel.id, returnInProgress(parcel));
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime)
     : collectBy ?? localizedParcelCompletionDate(parcel, languageTag, t);
   const peekAi = useParcelPeekAi(parcel);

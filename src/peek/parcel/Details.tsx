@@ -27,7 +27,7 @@ import {
 } from '../../lib/carriers';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
-import { awaitingHandover, currentEvent, heldReturn } from '../../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, returnInProgress, returnStart } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
 import { Glyph } from './glyphs';
@@ -236,10 +236,13 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDeliv
   const quiet = quietShown ? quietNote(parcel, carrier, t, locale) : null;
   if (quiet) notes.push(onMarkDelivered ? { ...quiet, action: { label: t('link.quietHaveIt'), run: onMarkDelivered } } : quiet);
   if (flag === 'generated') notes.push({ id: 'generated', icon: <Glyph name="warning" />, body: t('link.generated', { carrier: carrier.name }), paper: true });
-  if ((stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction) && scan?.description.trim()) {
-    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: carrier.name }), body: scan.description.trim(), quoted: true, paper: true });
+  // On a return, the words that started it say why.
+  const returning = returnInProgress(parcel);
+  const quoted = returning ? returnStart(parcel) : stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction ? scan : null;
+  if (quoted?.description.trim()) {
+    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: carrier.name }), body: quoted.description.trim(), quoted: true, paper: true });
   }
-  if (stage === 'returned') notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
+  if (returning || stage === 'returned') notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
   if (!notes.length) return null;
 
   return <div className="peekp-notes">

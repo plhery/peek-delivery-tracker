@@ -154,12 +154,12 @@ export function postcodeAsk(parcel: ParcelWithEvents): ApiTokenPostcodeAsk | nul
 }
 
 /**
- * What a parcel needs of the user, as a tool says it: where the carrier waits on the user first, then a postcode its
- * lookup asks for (`postcodeAsk`), then the app's other reasons (`parcelAttention`).
+ * What a parcel needs of the user, as a tool says it: where the carrier waits on the user or takes the parcel back to its
+ * sender first, then a postcode its lookup asks for (`postcodeAsk`), then the app's other reasons (`parcelAttention`).
  */
 function tokenAttention(parcel: ParcelWithEvents, now: number, ask = postcodeAsk(parcel)): string | null {
   const attention = parcelAttention(parcel, now);
-  const carrierWaits = attention !== null && (attention.startsWith('customs') || ['failed_attempt', 'ready_for_pickup', 'exception'].includes(attention));
+  const carrierWaits = attention !== null && (attention.startsWith('customs') || ['failed_attempt', 'ready_for_pickup', 'exception', 'returning'].includes(attention));
   if (!ask || carrierWaits) return attention;
   return ask.refused ? 'postcode_refused' : 'postcode_needed';
 }

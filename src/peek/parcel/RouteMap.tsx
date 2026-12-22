@@ -4,7 +4,7 @@ import { defaultMode, formatKm, type Route } from '../../components/map/route';
 import { WorldMap, type Rect } from '../../components/map/WorldMap';
 import { useI18n } from '../../i18n';
 import { formatJourneyDuration } from '../../lib/passport';
-import { isFinal } from '../../lib/stages';
+import { isFinal, lookStage } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
 
 const INSETS = {
@@ -42,7 +42,7 @@ export function RouteMap({ route, parcel, stage, shape, pip, covered, room = 0, 
   const [time] = useState(() => new Date());
   const current = stage ?? undefined;
   const finished = !!stage && isFinal(stage);
-  const mood = pip ? pipMood(current) : null;
+  const mood = pip ? pipMood(lookStage(parcel) ?? undefined) : null;
   const duration = finished ? journeyDuration(parcel, languageTag) : null;
   const insets = { ...INSETS[shape], top: INSETS[shape].top + room };
   return <div className={`peekp-map peekp-map--${shape}`} data-card-picture={shape === 'card' ? '' : undefined}>

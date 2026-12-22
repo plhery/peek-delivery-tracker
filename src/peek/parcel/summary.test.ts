@@ -89,6 +89,14 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail({ ...delivered, events: [{ ...delivered.events[1], occurredAt: 'not a date' }] }, wording)).toBeNull();
   });
 
+  it('says since when a return is in progress, by the scan that started it, and flags nothing beside that status', () => {
+    const back = parcel([['in_transit', at(1, 8)], ['exception', at(1, 9)], ['in_transit', at(2, 9)]], { returnScan: 'e1', expectedDelivery: '2026-10-02' });
+    expect(parcelDetail(back, wording)).toBe('On its way back since yesterday');
+    expect(parcelFlag(back, NOW)).toBeNull();
+    expect(parcelTabTitle({ parcel: back }, wording)).toBe('Return in progress · Peek');
+    expect(parcelPreviewText(back, 'DHL', wording)).toMatchObject({ title: 'Return in progress · DHL', detail: 'On its way back since yesterday' });
+  });
+
   it('tells the estimate from before a change, and only while the new one still stands', () => {
     const changed = moving({ expectedDelivery: '2026-10-03' });
     expect(previousEstimateLine('2026-10-02 13:00-17:00', changed, wording)).toBe('Was: today, 13:00–17:00');

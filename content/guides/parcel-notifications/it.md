@@ -39,7 +39,7 @@ Fino a dieci passaggi del tracking, a seconda della tua scelta:
 | «Passaggi importanti» | «Consegna, ritiro, dogana, tentativi non riusciti e resi.» | In dogana, da controllare, in consegna, tentativo di consegna, pronto per il ritiro, consegnato, restituito al mittente |
 | «Solo la consegna» | «Quando il pacco è in consegna e quando arriva.» | In consegna, consegnato |
 
-Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Sulla via del ritorno»; gli altri usano il nome del passaggio, come «In consegna».
+Un account che non ha mai scelto riceve ogni passaggio. Sei passaggi hanno un titolo proprio: «Etichetta creata», «In viaggio», «Pronto per il ritiro», «È arrivato», «Consegna mancata» e «Tornato al mittente»; gli altri usano il nome del passaggio, come «In consegna».
 
 Cosa significa ogni passaggio: [gli stati del tracking spiegati](guide:tracking-statuses). Dopo «Consegna mancata», vedi [la mancata consegna](guide:missed-delivery); dopo «Pronto per il ritiro», [i pacchi nel locker](guide:parcel-lockers) o [i pacchi non ritirati](guide:uncollected-parcel). Inoltrare a Peek le e-mail di spedizione ne aggiunge un altro, «Aggiunto dalla tua e-mail»: vedi la guida [Tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email).
 

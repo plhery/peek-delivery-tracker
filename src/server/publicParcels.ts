@@ -713,6 +713,8 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.delivery_round_over_at === 'string' ? { delivery_round_over_at: row.delivery_round_over_at } : {}),
       // Nor until when it waits.
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
+      // Nor that it is on its way back.
+      ...(!wrapped && typeof row.return_scan === 'string' ? { return_scan: row.return_scan } : {}),
       // Nor when Peek thinks it will come.
       ...(!wrapped && isRecord(row.peek_ai) ? { peek_ai: row.peek_ai as unknown as ApiPeekAi } : {}),
       // The carrier's status line can name the place the newest scan was made.

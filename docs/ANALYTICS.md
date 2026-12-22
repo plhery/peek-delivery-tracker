@@ -112,6 +112,9 @@ are virtual names, never real URLs.
   A parcel at a pickup point whose card or page names its last day to collect ("Collect by Mon 28 Dec") counts
   `parcel-collect-by-shown` the same way. The dashboard's "Last day to collect" row counts, per platform, the
   sessions that then opened the way there or copied the address.
+  A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way. The
+  dashboard's "Return in progress" table counts the sessions and parcels it showed for, and the sessions that then opened
+  the carrier's link or help page.
   A parcel whose carrier writes its timeline in advance counts `parcel-written-ahead-step-shown` the same way when
   a card or its page names how far that route goes ("Carrier’s plan: Delivered 1 Dec (not a scan)"), on the web
   and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the

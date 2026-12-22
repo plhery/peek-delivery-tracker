@@ -19,6 +19,7 @@ import type { PeekAiCallRecord, PeekAiCase, PeekAiEstimate } from './peekAi';
 import { DIRECT_HISTORY, heldRows } from './providerCopies';
 import { providerLimit } from './providerPolicy';
 import { withReviewDemo } from './reviewDemo';
+import { isReturnState, type ReturnState } from './returnState';
 import { keptStage } from './stageNotices';
 import { ASSISTANT_NOTE_EMBED, NOTE_EMBED, withOwnerNote } from './parcelNotes';
 import type { SyncReason } from './trackingAudit';
@@ -68,9 +69,10 @@ const PACKAGE_COLUMNS = [
  * carrier re-dated it from (`retimed_from`) or the instant its provider gave it (`provider_time_iso`), which tell a row
  * stored ahead (`shownEvents`).
  * The scraper's `recipient_action` and `tie_order` are served as they were stored. Peek AI reads a scan's status code
- * (`provider_code`) and when the carrier's system wrote it (`written_at`), which the response leaves out too (peekAi.ts).
+ * (`provider_code`) and when the carrier's system wrote it (`written_at`), and what a scan says of a return
+ * (`return_state`) tells where one started (returnInProgress.ts): the response leaves them out too.
  */
-const PACKAGE_EVENTS = 'tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,recipient_action:raw_data->>recipient_action,tie_order:raw_data->tie_order,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
+const PACKAGE_EVENTS = 'tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,recipient_action:raw_data->>recipient_action,return_state:raw_data->>return_state,tie_order:raw_data->tie_order,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
 const PACKAGE_SELECT = `${PACKAGE_COLUMNS},${PACKAGE_EVENTS}`;
 /**
  * What a shared Passport is worked out from (`withSharedPassports` in friends.ts): the parcel's account, its scans
@@ -497,8 +499,8 @@ export type DeliveryEmailOutcome = 'sent' | 'failed' | 'skipped';
 
 /** One of a package's newest scans, with its words and its source (`scanSource`). */
 /** A stored scan as push reads it; `held`: a universal row its carrier's answer took over (`heldRows`), that carrier's scan. */
-export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description'>
-  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean };
+export type RecentScan = Pick<TrackingEvent, 'id' | 'stage' | 'location' | 'occurredAt' | 'description' | 'tieOrder'>
+  & { source: string; stageSource?: string; kept?: boolean; storedAt?: string; held?: boolean; returnState?: ReturnState };
 
 /** A connected assistant or personal token of an account, as its owner sees it in Settings. */
 export interface AssistantGrant {
@@ -1026,25 +1028,26 @@ export class SupabaseClient {
 
   /**
    * Each package's newest scans, enough to tell a generated track by (`generatedScans`), a carrier's
-   * repeats of a scan (`repeatedScans`), its notices in the stage of the scan before them (`stageNotices`)
-   * and its scans stored after a newer one (`storedLate`).
+   * repeats of a scan (`repeatedScans`), its notices in the stage of the scan before them (`stageNotices`),
+   * its scans stored after a newer one (`storedLate`) and where a return starts and ends (`returnStep`).
    */
   async recentScans(packageIds: string[]): Promise<Map<string, RecentScan[]>> {
     const ids = [...new Set(packageIds)];
     const [held, found] = await Promise.all([this.heldScans(ids), Promise.all(ids.map(async (packageId) => [packageId, rows(await this.request(
       `/rest/v1/tracking_events?${query([
         ['package_id', `eq.${packageId}`],
-        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage'],
+        ['select', 'id,stage,location,occurred_at,created_at,description,provider_event_id,universal_provider:raw_data->>universal_provider,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,return_state:raw_data->>return_state,tie_order:raw_data->tie_order'],
         ['order', 'occurred_at.desc'],
         ['limit', '60'],
       ])}`))] as const))]);
-    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage }) =>
+    return new Map(found.map(([packageId, events]) => [packageId, events.flatMap(({ id, stage, location, occurred_at, created_at, description, provider_event_id, universal_provider, stage_source, kept_stage, return_state, tie_order }) =>
       typeof id === 'string' && typeof occurred_at === 'string' ? [{
         id, stage: stage as TrackingEvent['stage'], occurredAt: occurred_at, ...(typeof location === 'string' ? { location } : {}),
         ...(typeof created_at === 'string' ? { storedAt: created_at } : {}),
         description: typeof description === 'string' ? description.trim() : '', source: scanSource(provider_event_id, universal_provider),
         ...(typeof stage_source === 'string' ? { stageSource: stage_source } : {}),
         ...(keptStage(kept_stage) ? { kept: true } : {}),
+        ...(isReturnState(return_state) ? { returnState: return_state } : {}), ...(typeof tie_order === 'number' ? { tieOrder: tie_order } : {}),
         ...(typeof provider_event_id === 'string' && held.get(packageId)?.has(provider_event_id) ? { held: true } : {}),
       }] : [])]));
   }

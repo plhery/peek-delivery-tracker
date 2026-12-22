@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { TrackingEvent } from '../types';
+import type { ParcelWithEvents, TrackingEvent } from '../types';
 import {
   awaitingHandover,
   collectedFromPickupPoint,
@@ -9,7 +9,10 @@ import {
   isDelivered,
   isFinal,
   latestEvent,
+  lookStage,
   progressIndex,
+  returnInProgress,
+  returnStart,
   sortEventsDesc,
   STAGE_META,
 } from './stages';
@@ -333,5 +336,37 @@ describe('awaitingHandover', () => {
     expect(awaitingHandover([at('registered', '2026-05-30T10:00:00.000Z'), at('exception', '2026-06-01T10:00:00.000Z')], now)).toBe(false);
     expect(awaitingHandover([at('pending', '2026-05-30T10:00:00.000Z')], now)).toBe(false);
     expect(awaitingHandover([], now)).toBe(false);
+  });
+});
+
+describe('returnInProgress', () => {
+  const problem = makeEvent({ id: 'refused', stage: 'exception', occurredAt: '2026-06-03T08:00:00.000Z' });
+  const onItsWay = makeEvent({ id: 'back', stage: 'in_transit', occurredAt: '2026-06-04T08:00:00.000Z' });
+  const parcel = (events: TrackingEvent[], returnScan?: string): ParcelWithEvents => ({
+    id: 'p1', trackingNumber: 'TEST00000001', label: 'Boots', carrier: 'postnord', createdAt: '2026-06-01T08:00:00.000Z', syncStatus: 'ok', events,
+    ...returnScan ? { returnScan } : {},
+  });
+
+  it('holds from the scan that started the return, whatever the newest one says, and looks like a return', () => {
+    for (const events of [[problem], [problem, onItsWay]]) {
+      expect(returnInProgress(parcel(events, 'refused'))).toBe(true);
+      expect(returnStart(parcel(events, 'refused'))).toBe(problem);
+      expect(lookStage(parcel(events, 'refused'))).toBe('returned');
+    }
+  });
+
+  it('ends with the parcel back at its sender or delivered, and never holds without that scan', () => {
+    for (const stage of ['returned', 'delivered'] as const) {
+      const over = parcel([problem, makeEvent({ id: 'end', stage, occurredAt: '2026-06-05T08:00:00.000Z' })], 'refused');
+      expect(returnInProgress(over)).toBe(false);
+      expect(returnStart(over)).toBeNull();
+      expect(lookStage(over)).toBe(stage);
+    }
+    expect(returnInProgress(parcel([problem]))).toBe(false);
+    expect(lookStage(parcel([problem]))).toBe('exception');
+    expect(returnInProgress(parcel([], 'refused'))).toBe(false);
+    // A scan the history no longer holds starts it still, without a day.
+    expect(returnInProgress(parcel([onItsWay], 'gone'))).toBe(true);
+    expect(returnStart(parcel([onItsWay], 'gone'))).toBeNull();
   });
 });

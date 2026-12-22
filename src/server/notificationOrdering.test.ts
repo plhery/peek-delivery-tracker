@@ -95,7 +95,7 @@ it.each(['web', 'native'] as const)('tells a held return\'s later batch carrying
     const send = vi.spyOn(service, 'send').mockResolvedValue();
     await service.dispatch();
     expect(send).toHaveBeenCalledWith(told);
-    expect(service.payload(told).title).toBe('On its way back');
+    expect(service.payload(told).title).toBe('Return in progress');
   } else {
     vi.spyOn(client, 'listPendingNativePushNotifications').mockResolvedValue(events);
     vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();

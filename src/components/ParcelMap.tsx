@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { withoutGeneratedScans } from '../lib/generatedTrack';
 import { useNear } from '../lib/inView';
 import { useModalDialog } from '../lib/modal';
+import { returnInProgress } from '../lib/stages';
 import { countryName } from 'universal-parcel-scraper/app';
 import type { ParcelWithEvents, Stage } from '../types';
 import { Icon } from './Icon';
@@ -22,18 +23,20 @@ export function useParcelRoute(parcel: ParcelWithEvents, languageTag: string, wa
   const placed = wanted && withoutGeneratedScans(parcel.events).some((event) => event.place);
   const ready = useWorld(placed);
   const near = parcel.usualPlace ? t('map.usualPlace', { place: parcel.usualPlace.name }) : undefined;
+  const back = returnInProgress(parcel);
   const route = useMemo(() => {
     if (!placed || !ready) return null;
     // The town the parcel is addressed to says more than its country: "To Lyon, 340 km to go". Without it, once the
     // parcel is in the country of the town where the account's parcels are usually delivered, the server names that
     // town, which the map heads for as an estimate: "Usually delivered near Lyon".
+    // One on its way back heads for none of them.
     const label = parcel.destinationCountry ? countryLabel(parcel.destinationCountry) : null;
-    const destination = parcel.destinationPlace ? placeFromEvent(parcel.destinationPlace)
+    const destination = back ? undefined : parcel.destinationPlace ? placeFromEvent(parcel.destinationPlace)
       : parcel.usualPlace ? { ...placeFromEvent(parcel.usualPlace), estimate: near }
         : parcel.destinationCountry && label
           ? countryPlace(parcel.destinationCountry, countryName(parcel.destinationCountry, languageTag), label) : undefined;
     return routeFromEvents(parcel.events, destination, (code) => countryName(code, languageTag));
-  }, [placed, ready, parcel.events, parcel.destinationCountry, parcel.destinationPlace, parcel.usualPlace, near, languageTag]);
+  }, [placed, ready, back, parcel.events, parcel.destinationCountry, parcel.destinationPlace, parcel.usualPlace, near, languageTag]);
   return { placed, route };
 }
 

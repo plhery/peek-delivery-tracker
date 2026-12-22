@@ -39,7 +39,7 @@ O maksymalnie dziesięciu etapach śledzenia, zależnie od twojego wyboru:
 | „Ważne etapy” | „Dostawa, odbiór, odprawa celna, nieudane doręczenia i zwroty.” | W urzędzie celnym, wymaga uwagi, w doręczeniu, próba doręczenia, do odbioru, dostarczona, zwrócona |
 | „Tylko doręczenie” | „Gdy przesyłka trafia do doręczenia i gdy dociera.” | W doręczeniu, dostarczona |
 
-Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „W drodze powrotnej”; pozostałe mają nazwę etapu, np. „W doręczeniu”.
+Konto, na którym nigdy nie dokonano wyboru, dostaje wszystkie etapy. Sześć etapów ma własne tytuły: „Zarejestrowana przez nadawcę”, „W drodze”, „Do odbioru”, „Dotarła”, „Nieudane doręczenie” i „Wróciła do nadawcy”; pozostałe mają nazwę etapu, np. „W doręczeniu”.
 
 Co oznacza każdy etap: [statusy śledzenia wyjaśnione](guide:tracking-statuses). Po powiadomieniu „Nieudane doręczenie” zobacz, [co zrobić po nieudanym doręczeniu](guide:missed-delivery); po powiadomieniu „Do odbioru” – [przesyłki w automatach paczkowych](guide:parcel-lockers) lub [nieodebrane przesyłki](guide:uncollected-parcel). Przekazywanie e-maili o wysyłce do Peek dodaje jeszcze jedno, „Dodano z e-maila”: zobacz poradnik [Śledź przesyłki z e-maila](guide:add-parcels-by-email).
 

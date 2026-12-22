@@ -102,9 +102,9 @@ export function latestEvent(events: TrackingEvent[]): TrackingEvent | null {
 }
 
 /** Carrier stages before the parcel moves, in order. */
-const EARLY_STAGES: readonly Stage[] = ['registered', 'accepted'];
+export const EARLY_STAGES: readonly Stage[] = ['registered', 'accepted'];
 /** Stages of a parcel on its way, short of a final one. */
-const MOVING_STAGES: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
+export const MOVING_STAGES: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt', 'ready_for_pickup']);
 
 /** What the server holds a return over (`return_held`): the trip back, customs, or a problem. */
 const RETURN_HOLDING: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'customs', 'exception']);
@@ -254,6 +254,25 @@ export function awaitingHandover(events: readonly Pick<TrackingEvent, 'stage' | 
  */
 export function heldReturn(parcel: Pick<Parcel, 'returnHeld'>, stage: Stage | null | undefined): boolean {
   return stage === 'returned' && parcel.returnHeld === true;
+}
+
+/**
+ * Whether the parcel is on its way back to its sender (`returnScan`): its carrier announced the return and has not
+ * brought it back yet. The apps say "Return in progress" in place of its stage, and it stays among the active parcels.
+ */
+export function returnInProgress(parcel: ParcelWithEvents): boolean {
+  const stage = parcel.returnScan ? parcelStage(parcel) : null;
+  return stage !== null && !isFinal(stage);
+}
+
+/** The scan that started the return the parcel is on, where its history holds it. */
+export function returnStart(parcel: ParcelWithEvents): TrackingEvent | null {
+  return returnInProgress(parcel) ? parcel.events.find((event) => event.id === parcel.returnScan) ?? null : null;
+}
+
+/** The stage a parcel takes its colours and Pip's mood from: a return's from the day it starts. */
+export function lookStage(parcel: ParcelWithEvents): Stage | null {
+  return returnInProgress(parcel) ? 'returned' : parcelStage(parcel);
 }
 
 /**

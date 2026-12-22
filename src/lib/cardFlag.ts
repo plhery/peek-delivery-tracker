@@ -2,7 +2,7 @@ import { carrierInfo } from './carriers';
 import { numberToCheck, type Translate } from './messages';
 import type { ParcelAttention } from './parcelPriority';
 import { attentionLabel, awaitedCarrier } from './parcelStatus';
-import { currentEvent } from './stages';
+import { currentEvent, returnInProgress } from './stages';
 import type { ParcelWithEvents } from '../types';
 
 /** The chip under a card's status: its words, whether they are calm, and its icon. */
@@ -23,15 +23,17 @@ export function attentionNotice(parcel: ParcelWithEvents, reason: ParcelAttentio
 
 /**
  * The chip a parcel's card shows, on the account's list and on a visitor's: `notice` (attentionNotice) unless the status
- * line already says it all, as for customs or a pickup; else the carrier's site being down, which tells why no update
- * comes, unless the carrier waits on the reader; else a check that failed. A number to check, or a carrier not reached
- * yet, says so in the status line instead.
+ * line already says it all, as for customs, a pickup or a return in progress; else the carrier's site being down, which
+ * tells why no update comes, unless the carrier waits on the reader; else a check that failed. A number to check, or a
+ * carrier not reached yet, says so in the status line instead.
  */
 export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t: Translate, locale?: string): CardFlag | null {
   const current = currentEvent(parcel.events, parcel.returnHeld);
-  // After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader.
-  const actionNeeded = Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? '');
-  const carrierIssue = !actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? '');
+  const returning = returnInProgress(parcel);
+  // After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader,
+  // but not while it takes the parcel back.
+  const actionNeeded = !returning && (Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? ''));
+  const carrierIssue = returning || (!actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? ''));
   const outage = parcel.carrierOutage && !actionNeeded
     ? t('attention.carrier_outage', { carrier: carrierInfo(parcel.carrierOutage.carrier, locale).name }) : null;
   const text = (notice && !carrierIssue && !outage ? notice : null) ?? outage

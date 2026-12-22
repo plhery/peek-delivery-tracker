@@ -1,11 +1,12 @@
 import { generatedScans } from './generatedTrack';
-import { currentEvent, currentStage } from './stages';
+import { currentEvent, currentStage, returnInProgress } from './stages';
 import { awaitedCarrier, parcelIsUnannounced } from './parcelStatus';
 import type { ParcelWithEvents, RecipientAction } from '../types';
 
 const DAY = 86_400_000;
 
 export type ParcelAttention =
+  | 'returning'
   | 'sync_error'
   | 'failed_attempt'
   | `customs_${RecipientAction}`
@@ -39,6 +40,8 @@ export function parcelAttention(
   const current = currentEvent(parcel.events, parcel.returnHeld);
   // Its reader has the parcel, by their own word (markedDelivery.ts).
   if (current?.marked) return null;
+  // On its way back to its sender, whatever its newest scan says.
+  if (returnInProgress(parcel)) return 'returning';
   // The carrier waits on the recipient until a later scan says it moved on.
   if (current?.recipientAction) return `customs_${current.recipientAction}`;
   switch (current?.stage) {
@@ -105,7 +108,7 @@ export function compareParcelPriority(
  */
 export function parcelOnDeliveryRound(parcel: ParcelWithEvents, now = Date.now()): boolean {
   const current = currentEvent(parcel.events, parcel.returnHeld);
-  if (current?.stage !== 'out_for_delivery') return false;
+  if (current?.stage !== 'out_for_delivery' || returnInProgress(parcel)) return false;
   const over = Date.parse(parcel.deliveryRoundOverAt ?? parcel.deliveryRoundEndsAt ?? '');
   if (Number.isFinite(over)) return now < over;
   const sent = new Date(current.occurredAt);

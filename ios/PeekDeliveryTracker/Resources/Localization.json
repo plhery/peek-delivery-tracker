@@ -1989,6 +1989,7 @@
     "stage.ready_for_pickup": "Ready for pickup",
     "stage.registered": "Label created",
     "stage.returned": "Returned to sender",
+    "stage.returning": "Return in progress",
     "status.checkNumber": "Check the tracking number",
     "status.failed": "Update unavailable",
     "status.inputNeeded": "Delivery postcode needed",
@@ -2099,7 +2100,8 @@
     "widget.stage.pending": "Added",
     "widget.stage.ready_for_pickup": "To pick up",
     "widget.stage.registered": "Label made",
-    "widget.stage.returned": "Returned"
+    "widget.stage.returned": "Returned",
+    "widget.stage.returning": "Returning"
   },
   "de": {
     "account.actionFailed": "Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.",
@@ -4091,6 +4093,7 @@
     "stage.ready_for_pickup": "Abholbereit",
     "stage.registered": "Etikett erstellt",
     "stage.returned": "Zurück an Absender",
+    "stage.returning": "Rücksendung läuft",
     "status.checkNumber": "Sendungsnummer prüfen",
     "status.failed": "Aktualisierung nicht verfügbar",
     "status.inputNeeded": "Postleitzahl der Lieferadresse erforderlich",
@@ -4201,7 +4204,8 @@
     "widget.stage.pending": "Hinzugefügt",
     "widget.stage.ready_for_pickup": "Abholbereit",
     "widget.stage.registered": "Angekündigt",
-    "widget.stage.returned": "Retoure"
+    "widget.stage.returned": "Retoure",
+    "widget.stage.returning": "Geht zurück"
   },
   "fr": {
     "account.actionFailed": "Impossible de terminer cette action. Réessaie.",
@@ -6193,6 +6197,7 @@
     "stage.ready_for_pickup": "Prêt à être retiré",
     "stage.registered": "Étiquette créée",
     "stage.returned": "Retourné à l’expéditeur",
+    "stage.returning": "Retour en cours",
     "status.checkNumber": "Numéro de suivi à vérifier",
     "status.failed": "Mise à jour indisponible",
     "status.inputNeeded": "Code postal de livraison requis",
@@ -6303,7 +6308,8 @@
     "widget.stage.pending": "Ajouté",
     "widget.stage.ready_for_pickup": "À retirer",
     "widget.stage.registered": "Étiqueté",
-    "widget.stage.returned": "Retourné"
+    "widget.stage.returned": "Retourné",
+    "widget.stage.returning": "En retour"
   },
   "it": {
     "account.actionFailed": "Impossibile completare questa operazione. Riprova.",
@@ -8295,6 +8301,7 @@
     "stage.ready_for_pickup": "Pronto per il ritiro",
     "stage.registered": "Etichetta creata",
     "stage.returned": "Restituito al mittente",
+    "stage.returning": "Restituzione in corso",
     "status.checkNumber": "Controlla il numero di tracciamento",
     "status.failed": "Aggiornamento non disponibile",
     "status.inputNeeded": "Codice postale di consegna richiesto",
@@ -8405,7 +8412,8 @@
     "widget.stage.pending": "Aggiunto",
     "widget.stage.ready_for_pickup": "Da ritirare",
     "widget.stage.registered": "Etichettato",
-    "widget.stage.returned": "Restituito"
+    "widget.stage.returned": "Restituito",
+    "widget.stage.returning": "In rientro"
   },
   "es": {
     "account.actionFailed": "No se ha podido completar la acción. Inténtalo de nuevo.",
@@ -10397,6 +10405,7 @@
     "stage.ready_for_pickup": "Listo para recoger",
     "stage.registered": "Etiqueta creada",
     "stage.returned": "Devuelto al remitente",
+    "stage.returning": "Devolución en curso",
     "status.checkNumber": "Revisa el número de seguimiento",
     "status.failed": "Actualización no disponible",
     "status.inputNeeded": "Se necesita el código postal de entrega",
@@ -10507,7 +10516,8 @@
     "widget.stage.pending": "Añadido",
     "widget.stage.ready_for_pickup": "Por recoger",
     "widget.stage.registered": "Etiquetado",
-    "widget.stage.returned": "Devuelto"
+    "widget.stage.returned": "Devuelto",
+    "widget.stage.returning": "En devolución"
   },
   "pt": {
     "account.actionFailed": "Não foi possível concluir a ação. Tenta novamente.",
@@ -12499,6 +12509,7 @@
     "stage.ready_for_pickup": "Pronta para levantamento",
     "stage.registered": "Etiqueta criada",
     "stage.returned": "Devolvida ao remetente",
+    "stage.returning": "Devolução em curso",
     "status.checkNumber": "Verifica o número de seguimento",
     "status.failed": "Atualização indisponível",
     "status.inputNeeded": "Código postal de entrega necessário",
@@ -12609,7 +12620,8 @@
     "widget.stage.pending": "Adicionada",
     "widget.stage.ready_for_pickup": "Por levantar",
     "widget.stage.registered": "Etiquetada",
-    "widget.stage.returned": "Devolvida"
+    "widget.stage.returned": "Devolvida",
+    "widget.stage.returning": "Em devolução"
   },
   "pt-br": {
     "account.actionFailed": "Não foi possível concluir esta ação. Tente novamente.",
@@ -14601,6 +14613,7 @@
     "stage.ready_for_pickup": "Pronta para retirada",
     "stage.registered": "Etiqueta criada",
     "stage.returned": "Devolvida ao remetente",
+    "stage.returning": "Devolução em andamento",
     "status.checkNumber": "Confira o código de rastreamento",
     "status.failed": "Atualização indisponível",
     "status.inputNeeded": "Falta o código postal de entrega",
@@ -14711,7 +14724,8 @@
     "widget.stage.pending": "Adicionada",
     "widget.stage.ready_for_pickup": "Para retirar",
     "widget.stage.registered": "Etiquetada",
-    "widget.stage.returned": "Devolvida"
+    "widget.stage.returned": "Devolvida",
+    "widget.stage.returning": "Em devolução"
   },
   "pl": {
     "account.actionFailed": "Nie udało się wykonać tej czynności. Spróbuj ponownie.",
@@ -16703,6 +16717,7 @@
     "stage.ready_for_pickup": "Do odbioru",
     "stage.registered": "Zarejestrowana",
     "stage.returned": "Zwrócona nadawcy",
+    "stage.returning": "Zwrot w toku",
     "status.checkNumber": "Sprawdź numer śledzenia",
     "status.failed": "Aktualizacja niedostępna",
     "status.inputNeeded": "Wymagany kod pocztowy odbiorcy",
@@ -16813,7 +16828,8 @@
     "widget.stage.pending": "Dodana",
     "widget.stage.ready_for_pickup": "Do odbioru",
     "widget.stage.registered": "Utworzona",
-    "widget.stage.returned": "Zwrócona"
+    "widget.stage.returned": "Zwrócona",
+    "widget.stage.returning": "Wraca"
   },
   "ru": {
     "account.actionFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
@@ -18805,6 +18821,7 @@
     "stage.ready_for_pickup": "Готова к выдаче",
     "stage.registered": "Этикетка создана",
     "stage.returned": "Возвращена отправителю",
+    "stage.returning": "Идёт возврат",
     "status.checkNumber": "Проверьте трек-номер",
     "status.failed": "Обновление недоступно",
     "status.inputNeeded": "Нужен индекс получателя",
@@ -18915,7 +18932,8 @@
     "widget.stage.pending": "Добавлена",
     "widget.stage.ready_for_pickup": "К выдаче",
     "widget.stage.registered": "Оформлена",
-    "widget.stage.returned": "Возврат"
+    "widget.stage.returned": "Возвращена",
+    "widget.stage.returning": "Едет назад"
   },
   "zh": {
     "account.actionFailed": "无法完成此操作，请重试。",
@@ -20907,6 +20925,7 @@
     "stage.ready_for_pickup": "待取件",
     "stage.registered": "已生成面单",
     "stage.returned": "已退回寄件人",
+    "stage.returning": "退回中",
     "status.checkNumber": "请检查运单号",
     "status.failed": "无法获取动态",
     "status.inputNeeded": "需要收件邮编",
@@ -21017,7 +21036,8 @@
     "widget.stage.pending": "已添加",
     "widget.stage.ready_for_pickup": "待取件",
     "widget.stage.registered": "已生成面单",
-    "widget.stage.returned": "已退回"
+    "widget.stage.returned": "已退回",
+    "widget.stage.returning": "退回中"
   },
   "uk": {
     "account.actionFailed": "Не вдалося виконати дію. Спробуйте ще раз.",
@@ -23009,6 +23029,7 @@
     "stage.ready_for_pickup": "Готова до видачі",
     "stage.registered": "Етикетку створено",
     "stage.returned": "Повернута відправникові",
+    "stage.returning": "Триває повернення",
     "status.checkNumber": "Перевірте трек-номер",
     "status.failed": "Оновлення недоступне",
     "status.inputNeeded": "Потрібен індекс отримувача",
@@ -23119,6 +23140,7 @@
     "widget.stage.pending": "Додана",
     "widget.stage.ready_for_pickup": "До видачі",
     "widget.stage.registered": "Оформлена",
-    "widget.stage.returned": "Повернена"
+    "widget.stage.returned": "Повернена",
+    "widget.stage.returning": "Їде назад"
   }
 }

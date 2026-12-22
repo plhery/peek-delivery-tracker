@@ -28,6 +28,7 @@ import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useCollectByShown } from '../../lib/collectByShown';
+import { useReturningShown } from '../../lib/returningShown';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
@@ -43,7 +44,7 @@ import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
 import { ShopStoppedLine } from '../../components/ShopStoppedNotice';
 import { ShopBadge } from '../../components/ShopBadge';
 import { fromShop, type FromShop } from '../../lib/shops';
-import { currentStage, isDelivered, isFinal } from '../../lib/stages';
+import { currentStage, isDelivered, isFinal, returnInProgress } from '../../lib/stages';
 import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
 import { REFRESH_MESSAGES, refreshOutcome, type RefreshOutcome } from '../../lib/userMessages';
 import type { ParcelWithEvents } from '../../types';
@@ -229,6 +230,7 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
   const collectBy = stale ? null : parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
+  useReturningShown(parcel.id, returnInProgress(parcel));
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime)
     : collectBy ?? localizedParcelCompletionDate(parcel, languageTag, t);
   const title = useParcelTitle(recent);
@@ -323,7 +325,7 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
       {!arrived && <CardFlag parcel={parcel} />}
     </span>
     {/* The headline already says how far the parcel is. */}
-    <div className="door-nextup__progress" aria-hidden="true"><ProgressTrack stage={stage} /></div>
+    <div className="door-nextup__progress" aria-hidden="true"><ProgressTrack stage={stage} returning={returnInProgress(parcel)} /></div>
   </a></Swipeable>;
 }
 

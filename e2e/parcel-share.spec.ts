@@ -337,7 +337,7 @@ test('alerts: desktop Edge, which may hold the request behind a bell in its addr
   await actions(page).getByRole('button', { name: /^Notify me/ }).click();
   const sheet = page.getByRole('dialog', { name: 'Notify me when it arrives' });
   await sheet.getByRole('button', { name: 'Turn on' }).click();
-  await expect(sheet.getByRole('alert')).toHaveText('The browser didn’t get a yes. Edge may have put the request behind the bell at the left of the address bar. Choose Turn on to be asked again.');
+  await expect(sheet.getByRole('alert')).toHaveText('Click the bell at the left of the address bar: Edge put its question there.');
   await expect(sheet.getByRole('button', { name: 'Turn on' })).toBeEnabled();
   expect(errors.get(page)).toEqual([]);
   await context.close();

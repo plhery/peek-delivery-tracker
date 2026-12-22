@@ -3,7 +3,7 @@ title: Japan Post Sendungsverfolgung: EMS-Nummern und Status
 description: Japan-Post- oder EMS-Paket aus Japan verfolgen: JP-Nummernformat, Bedeutung der Status, wer in deinem Land zustellt, Zoll und Kontakt.
 slug: japan-post-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-22
 ---
 
 Japan Post (日本郵便, *Japan Post Co., Ltd.*) ist das japanische Postunternehmen im Besitz der Japan Post Holdings mit 24.115 Postfilialen (Stand 31. März 2026). Es versendet EMS, *International Air Packets* und Pakete ins Ausland sowie Yu-Pack-Pakete innerhalb Japans. Verfolge Sendungen über den [Track & Trace Service](https://trackings.post.japanpost.jp/services/srv/search/input?locale=en) von Japan Post (bis zu zehn Nummern gleichzeitig) oder füge die Nummer oben ein. In einem japanischen Shop bestellt? Frag den Verkäufer nach der Nummer.
@@ -88,7 +88,7 @@ Aus dem Ausland wende dich an Absender oder Shop, die im Aufgabepostamt eine Nac
 
 Eine 12-stellige Inlandsnummer gehört nicht eindeutig Japan Post. Füge sie dennoch ein: Peek fragt passende Dienste ab (aus Japan Yamato und Japan Post zuerst) und zeigt „Japan Post hat dieses Paket.“, sobald Japan Post sie kennt. Bei 11 Ziffern fragt Peek Japan Post nicht automatisch — wähle es über „Ändern“. Unter Japan Post eingeordnet zeigt ein Paket „Warten auf Japan Post“ bis zum ersten Scan oder „Sendungsnummer prüfen“, wenn Japan Post die Nummer nach zwei Tagen noch nicht kennt.
 
-Peek zeigt jeden Scan im englischen Wortlaut von Japan Post mit Postamt und Ort (außer `Returned to sender`, angezeigt als „Zurück an Absender“) und ordnet die Meldungen eigenen Phasen zu („Unterwegs“, „Beim Zoll“ usw.). Die Spalte „Details“ von Japan Post (die Gründe wie eine unbekannte Adresse nennen kann) bleibt weg. Zeiten werden nach der Ortszeit des genannten Orts (oder benachbarter Scans) gelesen und in deiner Zeitzone angezeigt („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen). Bei Inlandspaketen mit vom Absender gewähltem Liefertag zeigt Peek Tag und Zeitfenster bis zur Zustellung oder bis zum Tagesablauf als erwartete Lieferung.
+Peek zeigt jeden Scan mit Postamt und Ort und ordnet die Meldungen eigenen Phasen zu („Unterwegs“, „Beim Zoll“ usw.). Die Spalte „Details“ von Japan Post (die Gründe wie eine unbekannte Adresse nennen kann) bleibt weg. Zeiten werden nach der Ortszeit des genannten Orts (oder benachbarter Scans) gelesen und in deiner Zeitzone angezeigt („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen). Bei Inlandspaketen mit vom Absender gewähltem Liefertag zeigt Peek Tag und Zeitfenster bis zur Zustellung oder bis zum Tagesablauf als erwartete Lieferung.
 
 Aus vielen Ländern fragt Peek mit derselben `JP`-Nummer auch deine Landespost: USPS (USA), [Royal Mail](carrier:royal-mail) (UK, bzw. Parcelforce bei Nummern mit `E` für EMS), An Post (Irland), Canada Post, Australia Post, NZ Post, [DHL](carrier:dhl) (Deutschland), [La Poste](carrier:la-poste) (Frankreich) und jede weitere EU-Post außer der niederländischen. Sobald diese neuere Scans hat, wechselt Peek unter Erhalt der Japan-Post-Historie dorthin. Aus Korea, China, Hongkong oder Singapur wird keine andere Post gefragt. Umgekehrt fragt Peek Japan Post bei fremden Postnummern (außer `U`-Nummern), sobald deren Tracking Japan als Ziel nennt — oder ohne Zielangabe, wenn du aus Japan suchst.
 

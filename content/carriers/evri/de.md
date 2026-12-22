@@ -3,7 +3,7 @@ title: Evri Sendungsverfolgung: Nummer, Status, Zoll und Zustellung
 description: Evri Sendungsverfolgung (ehem. Hermes UK): 16-stelliger Code, GlobalEco- und UK-Status, Laufzeiten nach DE/AT/CH, EU-Zoll und 0330 808 5456.
 slug: evri-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Evri (bis März 2022 Hermes UK, eigenständig neben [Hermes in Deutschland](carrier:hermes-de)) übernimmt häufig den Versand britischer Shops nach Deutschland, Österreich und in die Schweiz (laut Evris Länderseiten 5 bis 8 Tage, in die Schweiz 7 bis 10, vorbehaltlich Zoll und Feiertagen) und übergibt die Pakete dort an lokale Zustellpartner. Internationale Pakete verfolgst du im [GlobalEco-Portal](https://globaleco.app/track/), innerbritische Sendungen (oder 8-stellige *calling cards*) auf [evri.com](https://www.evri.com/track-a-parcel) – oder du gibst deinen 16-stelligen Code direkt oben ein.
@@ -93,7 +93,7 @@ Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Benachric
 
 Bei **Evri International** zeigt Peek den GlobalEco-Verlauf (die meisten Ereignisse bleiben auf Englisch, allgemeine Meldungen wie „Unterwegs“, „In Zustellung“ oder „Zugestellt“ erscheinen auf Deutsch), die Scan-Orte, das Paketgewicht und ein in den Kommentaren genanntes Lieferdatum (`Estimated delivery date is: …`) bis zur Zustellung oder Rücksendung; Absendername und Zielort entfallen. Da GlobalEco keine Zeitzone mitliefert, übernimmt Peek die angegebenen Ortszeiten unverändert.
 
-Bei **Evri UK** siehst du Status und Verlauf. Da Evri UK keine Scan-Orte nennt, bleibt die Karte leer. Jede Kurierzustellung und jede Abholung im ParcelShop oder Locker erscheint als „Zugestellt“ ohne Ablageort; ein abholbereites Paket im ParcelShop oder Locker steht auf „Abholbereit“. Andere Meldungen, die den Empfänger nennen, lauten „Delivery update“, alle übrigen behalten den englischen Evri-Satz. Name, Adresse, Zustellfoto und Abholcodes werden verworfen. Auf peektracker.com und in den Apps für iPhone und Android endet ein Verlauf mit Zeitzonenangabe auf „Uhrzeiten in deiner Zeitzone: …“, und für Benachrichtigungen wählst du zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“.
+Bei **Evri UK** siehst du Status und Verlauf. Da Evri UK keine Scan-Orte nennt, bleibt die Karte leer. Jede Kurierzustellung und jede Abholung im ParcelShop oder Locker erscheint als „Zugestellt“ ohne Ablageort; ein abholbereites Paket im ParcelShop oder Locker steht auf „Abholbereit“. Andere Meldungen, die den Empfänger nennen, lauten „Delivery update“. Name, Adresse, Zustellfoto und Abholcodes werden verworfen. Auf peektracker.com und in den Apps für iPhone und Android endet ein Verlauf mit Zeitzonenangabe auf „Uhrzeiten in deiner Zeitzone: …“, und für Benachrichtigungen wählst du zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“.
 
 ## Häufige Fragen zur Evri-Sendungsverfolgung
 

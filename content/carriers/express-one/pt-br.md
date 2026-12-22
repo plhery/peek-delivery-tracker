@@ -3,7 +3,7 @@ title: Rastreamento Express One: status, pontos de coleta e ajuda
 description: Rastreie encomendas da Express One na Hungria: onde encontrar o código, significado dos status, pontos e armários Exopoint, entregas não realizadas e contatos.
 slug: express-one-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 A Express One Hungary é uma transportadora húngara pertencente à [Austrian Post](carrier:austrian-post), que entrega pedidos de lojas virtuais com cerca de 700 entregadores e mais de 2.300 pontos de retirada e armários de encomendas. Rastreie uma encomenda pelo ID do pacote em [tracking.expressone.hu](https://tracking.expressone.hu/) ou cole o código na caixa acima. O número chega no e-mail que a Express One envia assim que o volume é registrado e chega à transportadora.
@@ -82,7 +82,7 @@ A página de rastreamento da Express One também lista o telefone +36 1 8 777 44
 
 O [Peek](/) não consulta a Express One por conta própria para um código de 13 dígitos: ele o oferece a outras transportadoras. Um código de 24 dígitos vai primeiro para a Express One quando você busca da Hungria, antes de Austrian Post, InPost e Ciblex; fora da Hungria, o Peek consulta essas três primeiro e depois a Express One. Se nenhuma reconhecer, você verá "ainda não encontrada · o Peek continua verificando": escolha "Express One" com "Trocar". Ou cole um link de tracking.expressone.hu com `?plc_number=`, que identifica a Express One qualquer que seja o número.
 
-As movimentações da Express One vêm sem fuso horário: o Peek interpreta cada uma no relógio do local da leitura (horário da Hungria para leituras na Hungria) e exibe o histórico próprio da Express One. Ele lê o status e, nas leituras de hub, a cidade e o país. Os textos permanecem como a Express One os envia, exceto `Out for delivery`; `Successful delivery` conta como entregue e um trajeto de retorno conta como devolvida. Uma leitura desconhecida pelo Peek exibe o texto da Express One sem etapa. Você pode ativar notificações de mudança de status. Não há previsão de entrega, peso nem ponto de coleta, e a barra de progresso e a assinatura ficam de fora.
+As movimentações da Express One vêm sem fuso horário: o Peek interpreta cada uma no relógio do local da leitura (horário da Hungria para leituras na Hungria) e exibe o histórico próprio da Express One. Ele lê o status e, nas leituras de hub, a cidade e o país. `Successful delivery` conta como entregue e um trajeto de retorno conta como devolvida. Uma leitura desconhecida pelo Peek exibe o texto da Express One sem etapa. Você pode ativar notificações de mudança de status. Não há previsão de entrega, peso nem ponto de coleta, e a barra de progresso e a assinatura ficam de fora.
 
 ## Perguntas sobre o rastreamento da Express One
 

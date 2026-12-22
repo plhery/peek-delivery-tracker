@@ -3,7 +3,7 @@ title: Landmark Global tracking: stati, consegna, dogana e aiuto
 description: Traccia un pacco Landmark Global in Italia o Svizzera: codice LTN, significato degli stati in inglese, corriere finale, contrassegno, dogana e contatti.
 slug: landmark-global-tracking
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Landmark Global spedisce oltre confine gli ordini dei negozi online verso più di 220 destinazioni. Parte dal 2016 del gruppo belga Bnode (lo stesso di [bpost](carrier:bpost)), gestisce il trasporto internazionale e lo sdoganamento, affidando poi l'ultimo miglio in Italia o in Svizzera a un operatore postale o corriere locale. Puoi seguire il pacco con il codice LTN ricevuto dal negozio sul [sito di tracciamento Landmark Global in italiano](https://track.landmarkglobal.com/?lang=it) oppure incollandolo nel riquadro qui sopra.
@@ -26,7 +26,7 @@ Sul portale Landmark puoi inserire fino a 25 codici contemporaneamente, separati
 
 ## Stati del tracking Landmark Global: cosa significano
 
-Il sito di Landmark offre anche l'interfaccia in italiano, ma Peek legge la pagina inglese (traducendo le consegne di Landmark in «Consegnato» e lasciando le scansioni del partner locale nelle sue parole originali). Ecco le tappe nell'ordine consueto:
+Il sito di Landmark offre anche l'interfaccia in italiano, ma Peek legge la pagina inglese. Ecco le tappe nell'ordine consueto:
 
 | Landmark scrive | Cosa significa per la tua spedizione |
 | --- | --- |
@@ -79,7 +79,7 @@ La pagina generale Contact di Landmark accetta solo richieste commerciali B2B e 
 
 [Peek](/) riconosce subito ogni codice `LTN` (con o senza `N1`) e legge anche i link di `track.landmarkglobal.com` o `landmarkglobal.com` contenenti `search=` o `trck=`. Se inserisci solo il riferimento d'ordine o di collo del negozio, premi «Cambia» e scegli Landmark Global.
 
-Peek interroga la pagina inglese di Landmark: vedi lo stato, le scansioni in inglese sulla mappa (con le consegne di Landmark mostrate come «Consegnato»), il Paese di destinazione e il corriere finale con il suo numero. Non c'è una data di consegna prevista e Peek scarta i riferimenti d'ordine e di collo.
+Peek interroga la pagina inglese di Landmark: vedi lo stato, le scansioni in inglese sulla mappa, il Paese di destinazione e il corriere finale con il suo numero. Non c'è una data di consegna prevista e Peek scarta i riferimenti d'ordine e di collo.
 
 Quando il partner finale è supportato direttamente da Peek (come [Poste Italiane](carrier:poste-italiane), [bpost](carrier:bpost), [Evri](carrier:evri) o [UPS](carrier:ups)), la scheda può passare a «Consegna con …» non appena quel corriere pubblica scansioni più recenti (non avviene per ogni pacco). Finché risponde Landmark, Peek controlla **fino a ogni 10 minuti** — o **fino a ogni 2 minuti** dalle 6:00 del giorno di consegna (**fino a ogni 15 minuti** tramite i servizi universali), ma **fino a una volta all'ora** quando il pacco passa a [Poste Italiane](carrier:poste-italiane) — con notifiche «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Dopo due giorni senza novità (o 12 ore su «Etichetta creata» o «Preso in carico»), controlla ogni ora. Peek non può contattare Landmark né il venditore per te.
 

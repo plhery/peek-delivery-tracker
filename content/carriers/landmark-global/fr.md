@@ -3,7 +3,7 @@ title: Landmark Global suivi : statuts, livreur et contact
 description: Suivi colis Landmark Global (numéro LTN) en France, Belgique et Suisse : où suivre sur track.landmarkglobal.com, statuts, livreur local et service client.
 slug: landmark-global-suivi
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Pour le suivi d'un colis Landmark Global, prends le numéro LTN envoyé par la boutique (en général dans la confirmation de commande) et colle-le sur [track.landmarkglobal.com](https://track.landmarkglobal.com/?lang=fr) ou dans le champ ci-dessus. Filiale de Bnode (le groupe bruxellois qui gère aussi bpost), Landmark Global transporte les commandes en ligne d'un pays à l'autre puis confie le plus souvent ton colis à un livreur local pour la fin du trajet.
@@ -26,7 +26,7 @@ Un LTN avec 7 ou 10 chiffres, ou qui finit autrement que par N1, n'a pas la form
 
 ## Suivi colis Landmark Global : ce que veulent dire les statuts
 
-Le site de suivi a un menu de langues, dont le français. Mais Peek lit la page anglaise de Landmark : dans Peek, tu verras ces étapes en anglais, telles quelles, sauf les livraisons, affichées « Livré ». Sur la page française de Landmark, la même étape peut être formulée autrement, et les étapes du livreur gardent ses propres mots. Voici celles de Landmark, dans l'ordre où un colis les rencontre :
+Le site de suivi a un menu de langues, dont le français. Mais Peek lit la page anglaise de Landmark. Sur la page française de Landmark, la même étape peut être formulée autrement, et les étapes du livreur gardent ses propres mots. Voici celles de Landmark, dans l'ordre où un colis les rencontre :
 
 | Statut (en anglais) | Ce que ça veut dire pour toi |
 | --- | --- |
@@ -86,7 +86,7 @@ La page « Contact » générale de Landmark sert aux demandes commerciales : le
 
 [Peek](/) reconnaît tout de suite un LTN. Un lien de track.landmarkglobal.com ou de landmarkglobal.com contenant `search=` ou `trck=` marche aussi, même avec une référence de la boutique dedans. Pour une référence de commande ou de colis tapée seule, choisis Landmark Global avec « Changer ».
 
-Peek lit la page anglaise de Landmark : tu y verras ses étapes en anglais et celles du livreur dans ses mots. Seules les livraisons écrites par Landmark, comme `Delivered`, deviennent « Livré ». Il affiche le statut, le lieu de chaque étape, le pays de destination et le livreur avec son numéro, mais aucune date de livraison prévue, et il laisse de côté les références de commande et les demandes de paiement. Un colis renvoyé apparaît comme retourné.
+Peek lit la page anglaise de Landmark : certains scans restent en anglais, et ceux du livreur dans ses mots. Il affiche le statut, le lieu de chaque étape, le pays de destination et le livreur avec son numéro, mais aucune date de livraison prévue, et il laisse de côté les références de commande et les demandes de paiement. Un colis renvoyé apparaît comme retourné.
 
 Landmark écrit l'heure de chaque scan à l'heure du centre des États-Unis : Peek la lit ainsi, affiche l'historique de Landmark et montre les heures dans le fuseau horaire de ton appareil.
 

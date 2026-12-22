@@ -3,7 +3,7 @@ title: FedEx śledzenie: numer przesyłki, statusy i cło
 description: Śledzenie przesyłki FedEx: jak wygląda 12-cyfrowy numer, co znaczą „Delivery exception” i inne skany, cło za paczki spoza UE i twoje prawa, gdy paczka zaginie.
 slug: fedex-sledzenie
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-22
 ---
 
 Żeby śledzić paczkę, wklej numer przesyłki FedEx albo link do śledzenia FedEx w pole powyżej. Własne śledzenie FedEx działa na fedex.com.
@@ -67,7 +67,7 @@ Przy zakupach w sklepie to sprzedawca odpowiada za to, żeby paczka do ciebie do
 
 Przy otwartej paczce lub w dniu dostawy z włączonymi powiadomieniami serwer Peek otwiera stronę śledzenia fedex.com w przeglądarce nawet co 10 minut, a gdy paczka jest w doręczeniu, nawet co 5 minut (tylko w dniu wydania do doręczenia, od 6:00 czasu lokalnego, i dopóki odpowiada własne śledzenie FedEx); w pozostałych przypadkach co godzinę. Przez same serwisy śledzenia przesyłek Peek sprawdza co godzinę, co 3 godziny po dniu bez nowości, a w dniu doręczenia nawet co 15 minut. Jeśli przez dwa dni nie ma nowych informacji (albo przez 12 godzin, gdy paczka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”), Peek sprawdza ją już tylko co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. FedEx często odmawia takich wizyt. Gdy odmówi albo zażąda weryfikacji odbiorcy, historię uzupełniają serwisy śledzenia przesyłek.
 
-Widzisz status, każdy skan z miejscem i godziną podaną przez FedEx (w strefie czasowej twojego urządzenia), trasę przez te miejsca na mapie, przewidywany dzień doręczenia, godzinę doręczenia i, dopóki paczka czeka, nazwę i adres placówki FedEx, jeśli FedEx je podaje. Powiadomienia możesz dostawać o każdym skanie, tylko o ważnych etapach albo tylko w dniu dostawy. Nie ma tam twojego imienia i adresu, nadawcy, podpisu, wagi ani wymiarów. Skany są po angielsku, tak jak zapisuje je FedEx, poza sześcioma, które Peek pokazuje po polsku: skan doręczenia (`Delivered`) jako „Dostarczona”, `Departed FedEx location` jako „Opuściła oddział przewoźnika”, `On the way` jako „W drodze”, `On FedEx vehicle for delivery` (wydanie do doręczenia) jako „Wydana do doręczenia”, `Ready for pickup` jako „Gotowa do odbioru” i `Shipment exception` jako „Problem z przesyłką”. Zmianę doręczenia, cło i reklamację załatwisz tylko w FedEx albo u nadawcy.
+Widzisz status, każdy skan z miejscem i godziną podaną przez FedEx (w strefie czasowej twojego urządzenia), trasę przez te miejsca na mapie, przewidywany dzień doręczenia, godzinę doręczenia i, dopóki paczka czeka, nazwę i adres placówki FedEx, jeśli FedEx je podaje. Powiadomienia możesz dostawać o każdym skanie, tylko o ważnych etapach albo tylko w dniu dostawy. Nie ma tam twojego imienia i adresu, nadawcy, podpisu, wagi ani wymiarów. Zmianę doręczenia, cło i reklamację załatwisz tylko w FedEx albo u nadawcy.
 
 ## Pytania o FedEx śledzenie
 

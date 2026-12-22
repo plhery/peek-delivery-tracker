@@ -3,7 +3,7 @@ title: Rastreamento Landmark Global: status, parceiros e contato
 description: Rastreie uma encomenda Landmark Global: de onde vem o código LTN, o que cada status significa, quem entrega no seu país e quem procurar se travar.
 slug: rastreamento-landmark-global
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-22
 ---
 
 A Landmark Global transporta pedidos de lojas virtuais entre países. Ela faz parte da Bnode, o grupo de Bruxelas que também controla a bpost, e geralmente entrega o pacote a uma transportadora local do seu país para o trecho final. Rastreie com o Landmark Tracking Number (LTN) enviado no e-mail de confirmação da loja, no [site de rastreamento da Landmark](https://track.landmarkglobal.com/) ou colando o código no campo acima.
@@ -81,7 +81,7 @@ A página geral de contato da Landmark é apenas para consultas comerciais: dúv
 
 O [Peek](/) identifica a Landmark Global na hora para um código LTN. Links de track.landmarkglobal.com ou landmarkglobal.com (com `search=` ou `trck=`) também funcionam, mesmo trazendo uma referência da loja. Se você digitar apenas a referência do pedido ou do pacote da loja, escolha Landmark Global em "Trocar".
 
-Ele lê a página em inglês da Landmark, então os textos aparecem em inglês, as leituras de parceiros vêm nas palavras deles e a confirmação de entrega da Landmark aparece como "Entregue". O Peek exibe o status, o local de cada etapa, o país de destino e o parceiro de entrega com seu código, mas sem dia previsto de entrega, e omite referências de pedido/pacote e avisos de pagamento.
+Ele lê a página em inglês da Landmark; algumas leituras ficam em inglês, e as de parceiros vêm nas palavras deles. O Peek exibe o status, o local de cada etapa, o país de destino e o parceiro de entrega com seu código, mas sem dia previsto de entrega, e omite referências de pedido/pacote e avisos de pagamento.
 
 A Landmark registra todos os horários no fuso Central dos EUA. O Peek lê os horários assim, lista o histórico da própria Landmark e converte cada horário para o seu fuso.
 

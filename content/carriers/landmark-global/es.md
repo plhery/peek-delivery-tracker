@@ -3,7 +3,7 @@ title: Landmark Global seguimiento: estados, entrega y contacto
 description: Seguimiento de Landmark Global en España: código LTN, estados en inglés traducidos, qué empresa reparte, aduanas (IVA, 3 € y 2 €) y correo de atención.
 slug: landmark-global-seguimiento
 published: 2026-10-27
-updated: 2026-11-27
+updated: 2026-12-22
 ---
 
 Landmark Global —filial internacional del grupo belga Bnode (matriz de bpost)— transporta pedidos online entre países y para el último tramo suele confiar el paquete a un socio local. Para seguir tu envío, pega el código `LTN` (8 o 9 cifras) en la casilla de arriba o en [la web de seguimiento de Landmark](https://track.landmarkglobal.com/?lang=es), donde también aparece el transportista local y su código.
@@ -27,7 +27,7 @@ Un LTN con 7 o 10 cifras, o que termina en algo distinto de N1, no tiene la form
 
 ## Estados del seguimiento de Landmark Global: qué significa cada uno
 
-Peek consulta la versión inglesa de la web de Landmark, así que en Peek verás estos estados en inglés, tal cual, salvo las entregas, que salen como «Entregado». En la web de Landmark en español puede que el mismo paso salga con otras palabras. Los pasos de la empresa de reparto llegan con su propio texto. Por orden de recorrido:
+Peek consulta la versión inglesa de la web de Landmark. En la web de Landmark en español puede que el mismo paso salga con otras palabras. Los pasos de la empresa de reparto llegan con su propio texto. Por orden de recorrido:
 
 | Estado (en inglés) | Qué significa para ti |
 | --- | --- |

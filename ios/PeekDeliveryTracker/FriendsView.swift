@@ -667,8 +667,8 @@ struct FriendPassportComparison {
 
 /// A friend's Passport beside the reader's, as `FriendPassportComparison` sorts it: each stamp is the reader's own seal,
 /// with no postmark since a friend's days are not shared, and each country the friend's ink with only its code. The
-/// cells rise in as the page opens, the stamps first, then the countries. With neither of them holding a shared stamp,
-/// the friend's collection shows instead.
+/// cells rise in as the page opens, the stamps first, then the countries. Each stamp opens what it stands for. With
+/// neither of them holding a shared stamp, the friend's collection shows instead.
 private struct FriendPassportCompare: View {
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -680,6 +680,8 @@ private struct FriendPassportCompare: View {
     let book: PassportBook
     /// The cells' width: on a page narrower than 360 points, three stamps to a row; from 560, three countries.
     @State private var width: CGFloat?
+    /// The stamp whose bubble is open.
+    @State private var stamp: FriendStamp?
     /// The page's margins around the cells.
     private static let margins: CGFloat = 48
 
@@ -716,6 +718,7 @@ private struct FriendPassportCompare: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .modifier(FriendStampBubbles(stamp: $stamp))
     }
 
     /// Four stamps to a row, three on a narrow page; fewer as the text grows, so their names have room.
@@ -741,16 +744,20 @@ private struct FriendPassportCompare: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    private func stampCell(_ stamp: PassportBook.StampProgress, progress: String?) -> some View {
-        VStack(spacing: 6) {
-            PassportSeal(stamp: stamp.stamp, earned: stamp.earned, postmark: false)
-            Text(PassportStampCopy(localizer: localizer).title(stamp.key)).font(.caption2).foregroundStyle(Brand.ink)
-            if let progress { Text(progress).font(.system(size: progressSize)).foregroundStyle(Brand.secondaryText) }
+    @ViewBuilder private func stampCell(_ stamp: PassportBook.StampProgress, progress: String?) -> some View {
+        if let value = FriendStamp(rawValue: stamp.key) {
+            FriendStampButton(value: value, progress: progress, accessibilityLabel: [localizer.text(value.titleKey), progress].compactMap { $0 }.joined(separator: ", "),
+                              open: $stamp) {
+                VStack(spacing: 6) {
+                    PassportSeal(stamp: stamp.stamp, earned: stamp.earned, postmark: false)
+                    Text(localizer.text(value.titleKey)).font(.caption2).foregroundStyle(Brand.ink)
+                    if let progress { Text(progress).font(.system(size: progressSize)).foregroundStyle(Brand.secondaryText) }
+                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .top)
+            }
         }
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity, alignment: .top)
-        .accessibilityElement(children: .combine)
     }
 
     private func countryCell(_ country: FriendPassportComparison.Country) -> some View {
@@ -792,42 +799,75 @@ private struct FriendStampCollection: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), alignment: .top), count: dynamicTypeSize.isAccessibilitySize ? 2 : dynamicTypeSize >= .xxLarge ? 3 : 4), spacing: 16) {
                 ForEach(visibleStamps(stats.stamps)) { value in
                     let earned = stats.stamps.contains(value)
-                    Button { CrashReports.opens(.friendBubble); stamp = value } label: {
+                    let progress = progress(value, earned: earned, count: stats.deliveredCount)
+                    FriendStampButton(value: value, progress: progress, accessibilityLabel: stampLabel(value, earned: earned, progress: progress), open: $stamp) {
                         VStack(spacing: 10) {
                             // The passport's own seal for the stamp, in its tone; no postmark, as a friend's days are not shared.
                             if let seal = PassportData.shared.stamp(value.rawValue) { PassportSeal(stamp: seal, earned: earned, postmark: false) }
                             Text(localizer.text(value.titleKey)).font(.caption2).foregroundStyle(earned ? Brand.ink : Brand.secondaryText).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                         }.frame(maxWidth: .infinity, minHeight: 96, alignment: .top)
-                    }.buttonStyle(PassportPressStyle()).accessibilityLabel(stampLabel(value, earned: earned, count: stats.deliveredCount))
-                        .popover(isPresented: Binding(get: { stamp == value }, set: { if !$0 { stamp = nil } })) {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(localizer.text(value.titleKey)).font(.headline)
-                                Text(localizer.text(value.explanationKey) + progress(value, earned: earned, count: stats.deliveredCount)).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                            }.fixedSize(horizontal: false, vertical: true).frame(idealWidth: 260, maxWidth: 280, alignment: .leading).padding(20).foregroundStyle(Brand.ink).presentationBackground(Brand.raised).presentationCompactAdaptation(.popover)
-                        }
+                    }
                 }
             }
             if FriendStamp.allCases.filter({ !stats.stamps.contains($0) }).count > 3 {
                 Button(localizer.text(showAllStamps ? "passport.showLess" : "passport.showAll")) { showAllStamps.toggle() }.font(.caption).foregroundStyle(Brand.secondaryText).frame(minHeight: 44).buttonStyle(PassportPressStyle())
             }
-        }.sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: stamp)
-            // A stamp's bubble doesn't stay over the deliveries, come forward for a notification.
-            .onDisappear { stamp = nil }
+        }.modifier(FriendStampBubbles(stamp: $stamp))
     }
     private func visibleStamps(_ earned: [FriendStamp]) -> [FriendStamp] {
         let upcoming = Set(FriendStamp.allCases.filter { !earned.contains($0) }.prefix(3))
         return showAllStamps ? FriendStamp.allCases : FriendStamp.allCases.filter { earned.contains($0) || upcoming.contains($0) }
     }
     /// A stamp is read as Passport reads one: its title, and while it isn't earned, how far along it is, or that it isn't.
-    private func stampLabel(_ stamp: FriendStamp, earned: Bool, count: Int) -> String {
+    private func stampLabel(_ stamp: FriendStamp, earned: Bool, progress: String?) -> String {
         let title = localizer.text(stamp.titleKey)
-        guard !earned else { return title }
-        let along = progress(stamp, earned: earned, count: count).trimmingCharacters(in: .newlines)
-        return "\(title), \(along.nonEmpty ?? localizer.text("passport.notEarned"))"
+        return earned ? title : "\(title), \(progress ?? localizer.text("passport.notEarned"))"
     }
-    private func progress(_ stamp: FriendStamp, earned: Bool, count: Int) -> String {
-        guard !earned else { return "" }
-        switch stamp { case .first: return "\n\(min(count, 1)) / 1"; case .ten: return "\n\(min(count, 10)) / 10"; case .express: return "\n" + localizer.text("passport.underTwoDays"); case .theRegular: return "\n\(min(count, 25)) / 25"; default: return "" }
+    private func progress(_ stamp: FriendStamp, earned: Bool, count: Int) -> String? {
+        guard !earned else { return nil }
+        switch stamp { case .first: return "\(min(count, 1)) / 1"; case .ten: return "\(min(count, 10)) / 10"; case .express: return localizer.text("passport.underTwoDays"); case .theRegular: return "\(min(count, 25)) / 25"; default: return nil }
+    }
+}
+
+/// A stamp on a friend's page, pressed as one on the reader's own Passport: it opens what the stamp stands for in a
+/// bubble at the stamp, with how far along it is under that. Words only: no date and no parcel of either side.
+private struct FriendStampButton<Label: View>: View {
+    @EnvironmentObject private var localizer: Localizer
+    let value: FriendStamp
+    let progress: String?
+    let accessibilityLabel: String
+    @Binding var open: FriendStamp?
+    @ViewBuilder let label: Label
+
+    var body: some View {
+        Button { CrashReports.opens(.friendBubble); open = value } label: { label }
+            .buttonStyle(PassportPressStyle())
+            .accessibilityLabel(accessibilityLabel)
+            .accessibilityHint(localizer.text("passport.detailsHint"))
+            .popover(isPresented: Binding(get: { open == value }, set: { if !$0 { open = nil } })) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(localizer.text(value.titleKey)).font(.headline)
+                    Text([localizer.text(value.explanationKey), progress].compactMap { $0 }.joined(separator: "\n")).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(idealWidth: 260, maxWidth: 280, alignment: .leading)
+                .padding(20)
+                .foregroundStyle(Brand.ink)
+                .presentationBackground(Brand.raised)
+                .presentationCompactAdaptation(.popover)
+            }
+    }
+}
+
+/// Around the stamps that open a bubble: a light touch as one opens or closes, and none stays open over the deliveries,
+/// come forward for a notification.
+private struct FriendStampBubbles: ViewModifier {
+    @Binding var stamp: FriendStamp?
+
+    func body(content: Content) -> some View {
+        content
+            .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: stamp)
+            .onDisappear { stamp = nil }
     }
 }
 

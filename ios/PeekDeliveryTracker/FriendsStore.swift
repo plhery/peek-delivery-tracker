@@ -216,8 +216,9 @@ extension FriendStamp {
     var titleKey: String {
         switch self { case .first: "passport.firstArrival"; case .ten: "passport.doubleDigits"; case .connected: "passport.wellConnected"; case .express: "passport.expressArrival"; case .acrossBorders: "passport.acrossBorders"; case .aroundWorld: "passport.aroundWorld"; case .theRegular: "passport.theRegular"; case .rightNextDoor: "passport.rightNextDoor"; case .worthTheWait: "passport.worthTheWait"; case .busyDoorstep: "passport.busyDoorstep"; case .pickedUp: "passport.pickedUp"; case .homeForHolidays: "passport.homeForHolidays" }
     }
+    /// What earns it, in words that never say "you": on a friend's page the stamp may be the friend's alone.
     var explanationKey: String {
-        switch self { case .first: "passport.firstExplanation"; case .ten: "passport.tenExplanation"; case .connected: "passport.carrierExplanation"; case .express: "passport.expressExplanation"; case .acrossBorders: "passport.acrossExplanation"; case .aroundWorld: "passport.aroundExplanation"; case .theRegular: "passport.regularExplanation"; case .rightNextDoor: "passport.domesticExplanation"; case .worthTheWait: "passport.waitExplanation"; case .busyDoorstep: "passport.busyExplanation"; case .pickedUp: "passport.pickupExplanation"; case .homeForHolidays: "passport.holidayExplanation" }
+        switch self { case .first: "friends.firstExplanation"; case .ten: "passport.tenExplanation"; case .connected: "passport.carrierExplanation"; case .express: "passport.expressExplanation"; case .acrossBorders: "passport.acrossExplanation"; case .aroundWorld: "passport.aroundExplanation"; case .theRegular: "passport.regularExplanation"; case .rightNextDoor: "passport.domesticExplanation"; case .worthTheWait: "passport.waitExplanation"; case .busyDoorstep: "passport.busyExplanation"; case .pickedUp: "friends.pickupExplanation"; case .homeForHolidays: "passport.holidayExplanation" }
     }
 }
 

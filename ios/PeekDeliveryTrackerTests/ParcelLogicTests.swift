@@ -8712,6 +8712,50 @@ extension ParcelLogicTests {
         XCTAssertNil(host.presentedViewController, "The bubble stayed over the other tab")
     }
 
+    /// Each stamp of a friend's beside the reader's, whoever has it, VoiceOver reads as a button and presses: its bubble
+    /// says what the stamp stands for, with the reader's own progress under one only the friend has, and nothing of the
+    /// reader's deliveries.
+    @MainActor func testAStampBesideTheReadersOpensWhatItStandsFor() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let id = UUID()
+        let book = PassportBook(parcels: [PassportTests.parcel(id: id, label: "Tea", carrier: .dhl, events: [
+            TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "Sorted", location: "Bonn, Germany", occurredAt: "2026-09-01T00:00:00Z"),
+            TrackingEvent(id: UUID(), packageID: id, stage: .delivered, description: "Delivered", location: "Berlin, Germany", occurredAt: "2026-09-01T12:00:00Z"),
+        ])])
+        let friend = FriendCard(id: UUID(), nickname: "Mila", stats: FriendStats(deliveredCount: 12, averageDays: 3, stamps: [.first, .ten, .connected, .express]))
+        let host = UIHostingController(rootView: ScrollView { FriendDetailView(friend: friend, book: book, busy: false) {} }.environmentObject(localizer))
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = host
+        window.isHidden = false
+        defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+        for (label, title, words) in [
+            ("First arrival", "First arrival", "The first parcel delivered. The start of a passport."),
+            ("Double digits, You’re at 1 of 10", "Double digits", "Ten delivered parcels, archived ones included.\nYou’re at 1 of 10"),
+            ("Right next door", "Right next door", "A parcel first scanned and delivered in the same country."),
+        ] {
+            let stamp = { self.accessibilityElements(host.view).first { $0.accessibilityLabel == label } }
+            for _ in 0..<200 where stamp() == nil { try await Task.sleep(for: .milliseconds(50)) }
+            // A bubble asked for before the page has settled never opens.
+            try await Task.sleep(for: .seconds(1))
+            let button = try XCTUnwrap(stamp(), "\(label): \(accessibilityLabels(host.view))")
+            XCTAssertTrue(button.accessibilityTraits.contains(.button), label)
+            XCTAssertTrue(button.accessibilityActivate(), label)
+            for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
+            let bubble = try XCTUnwrap(host.presentedViewController, "\(label): its bubble is open")
+            for _ in 0..<200 where accessibilityLabels(bubble.view).count < 2 { try await Task.sleep(for: .milliseconds(20)) }
+            XCTAssertEqual(accessibilityLabels(bubble.view).filter { $0 == title || $0 == words }, [title, words], "\(accessibilityLabels(bubble.view))")
+            try await Task.sleep(for: .seconds(1))
+            bubble.dismiss(animated: false)
+            for _ in 0..<200 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
+            XCTAssertNil(host.presentedViewController, label)
+        }
+    }
+
     /// What the passport explains with a bubble, VoiceOver reads as a button by its own label and presses: the cover,
     /// the countries, the stamps and the times. The bubble closes as the deliveries come forward.
     @MainActor func testThePassportsButtonsAreReadAndPressedAsButtons() async throws {

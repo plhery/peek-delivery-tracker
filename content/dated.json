@@ -592,5 +592,11 @@
     "line": "10,4% em 2027",
     "until": "2027-12-31",
     "then": "Give the CBS and IBS rates of the new year, from the Senate's resolution and the finance ministry's page, and drop the start date."
+  },
+  {
+    "page": "carriers/jetspeed/pt-br.md",
+    "line": "o plenário do tribunal ainda vai analisá-la",
+    "until": "2027-02-28",
+    "then": "Say whether the CBS and the IBS started on 1 March 2027, as the Supreme Court's plenary decided, and drop the sentence on the earlier date and its source."
   }
 ]

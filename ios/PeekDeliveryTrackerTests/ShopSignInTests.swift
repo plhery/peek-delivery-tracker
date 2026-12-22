@@ -494,7 +494,8 @@ final class ShopSignInTests: XCTestCase {
     func testTheMacShowsShopsAnIPhonesWebView() async throws {
         func agent(_ page: WebKitShopPage) async throws -> String? {
             page.web.loadHTMLString("<html><body></body></html>", baseURL: nil)
-            for _ in 0..<100 {
+            // Up to 30 seconds: WebKit's first page takes more than 5 on a busy build Mac.
+            for _ in 0..<600 {
                 if !page.web.isLoading, let agent = await page.evaluate("navigator.userAgent") { return agent }
                 try await Task.sleep(for: .milliseconds(50))
             }

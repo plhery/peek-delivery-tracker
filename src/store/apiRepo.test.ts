@@ -77,6 +77,19 @@ describe('createApiRepo', () => {
     }
   });
 
+  it('lets a read of the list already on its way land when a parcel is marked as seen', async () => {
+    let answer: (value: unknown) => void = () => undefined;
+    vi.stubGlobal('fetch', vi.fn((path: string) => path.endsWith('/seen')
+      ? Promise.resolve(response({ seen_at: '2026-11-15T10:30:00+00:00' }))
+      : new Promise((resolve) => { answer = resolve; })));
+    const repo = createApiRepo(undefined, undefined, null);
+    const reading = repo.list();
+    await Promise.resolve();
+    await repo.markSeen!(packageRow.id);
+    answer(response({ packages: [packageRow] }));
+    await expect(reading).resolves.toHaveLength(1);
+  });
+
   it('loads and maps the account package collection', async () => {
     const fetch = vi.fn().mockResolvedValue(response({ packages: [{ ...packageRow, carrier_data: { ...packageRow.carrier_data, sender_name: 'Example sender', pickup_point: ' Shop ', receiver_name: ' Alex ', weight_kg: 1.25, dimensions_text: '20 × 30 × 10 cm', expected_delivery_from: '2026-07-15', tracking_provider: 'Ship24', original_carrier: 'gls-de', original_tracking_number: '12345678901' } }] }));
     vi.stubGlobal('fetch', fetch);
@@ -812,6 +825,49 @@ describe('createApiRepo', () => {
     await vi.advanceTimersByTimeAsync(60_000);
     expect(onChange).toHaveBeenCalledTimes(2);
     unsubscribe();
+  });
+
+  it('ends a refresh whose list another read or a change overtook with the newest list', async () => {
+    const answers: ((value: unknown) => void)[] = [];
+    const fetch = vi.fn((path: string, init?: RequestInit) => {
+      if (path === '/api/sync') return Promise.resolve(response({ jobIds: [] }));
+      if (init?.method === 'PATCH') return Promise.resolve(response(packageRow));
+      return new Promise((resolve) => { answers.push(resolve); });
+    });
+    vi.stubGlobal('fetch', fetch);
+    const repo = createApiRepo();
+    const named = (label: string) => response({ packages: [{ ...packageRow, label }] });
+    const refresh = repo.refresh();
+    await vi.advanceTimersByTimeAsync(0);
+    // The parcel's check ended: the page reads the list again beside the refresh.
+    const beside = repo.list();
+    await vi.advanceTimersByTimeAsync(0);
+    answers[0](named('First'));
+    answers[1](named('Second'));
+    await expect(refresh).resolves.toMatchObject([{ label: 'Second' }]);
+    await expect(beside).resolves.toMatchObject([{ label: 'Second' }]);
+
+    // An alert switched off meanwhile: the list is read once more.
+    const again = repo.refresh();
+    await vi.advanceTimersByTimeAsync(0);
+    await repo.setNotificationsMuted!(packageRow.id, true);
+    answers[2](named('Third'));
+    await vi.advanceTimersByTimeAsync(0);
+    answers[3](named('Fourth'));
+    await expect(again).resolves.toMatchObject([{ label: 'Fourth' }]);
+
+    // A list read beside it landed before the parcel got its new name: it is read once more too.
+    const last = repo.refresh();
+    await vi.advanceTimersByTimeAsync(0);
+    const before = repo.list();
+    await vi.advanceTimersByTimeAsync(0);
+    answers[5](named('Fourth'));
+    await before;
+    await repo.rename(packageRow.id, 'Fifth');
+    answers[4](named('Fourth'));
+    await vi.advanceTimersByTimeAsync(0);
+    answers[6](named('Fifth'));
+    await expect(last).resolves.toMatchObject([{ label: 'Fifth' }]);
   });
 
   it('ends a refresh that queued nothing at once', async () => {

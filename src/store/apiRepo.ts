@@ -426,6 +426,11 @@ async function apiRequest<T>(path: string, auth: ApiAuth | undefined, init?: Req
   return payload;
 }
 
+/** A read of the list that a newer read or a change overtook: its parcels may be older than those on screen. */
+class OvertakenReadError extends DOMException {
+  constructor() { super('A newer parcel request or mutation completed', 'AbortError'); }
+}
+
 export function createApiRepo(
   pollIntervalMs = 30_000,
   jobPollIntervalMs = 1_000,
@@ -443,20 +448,28 @@ export function createApiRepo(
   let lifecycle = new AbortController();
   let revision = 0;
   let listSequence = 0;
+  let newestRead: Promise<ParcelWithEvents[]> | null = null;
   // An unchanged poll returns the same array, so the screen does not re-render.
   let latest: { serialized: string; parcels: ParcelWithEvents[] } | null = null;
   const cacheKey = auth ? `${API_CACHE_KEY}.${auth.userId}` : API_CACHE_KEY;
 
-  async function request<T>(path: string, requestAuth: ApiAuth | undefined, init?: RequestInit): Promise<T> {
+  /** The account's parcels changed: a list read before is no longer theirs. */
+  function changed(): void {
+    revision += 1;
+    latest = null;
+    newestRead = null;
+  }
+
+  /** `overtakes`: whether a change makes the reads of the list already on their way too old to show. */
+  async function request<T>(path: string, requestAuth: ApiAuth | undefined, init?: RequestInit, overtakes = true): Promise<T> {
     // Capture this lifecycle: StrictMode may subscribe again before an old response arrives.
     const signal = AbortSignal.any([lifecycle.signal, ...(init?.signal ? [init.signal] : []),
       ...(auth?.signal ? [auth.signal] : [])]);
     signal.throwIfAborted();
     const value = await apiRequest<T>(path, requestAuth, { ...init, signal });
     signal.throwIfAborted();
-    if (init?.method && init.method !== 'GET') {
-      revision += 1;
-      latest = null;
+    if (overtakes && init?.method && init.method !== 'GET') {
+      changed();
     }
     return value;
   }
@@ -590,7 +603,24 @@ export function createApiRepo(
     })();
   }
 
-  async function list(): Promise<ParcelWithEvents[]> {
+  function list(): Promise<ParcelWithEvents[]> {
+    newestRead = readList();
+    return newestRead;
+  }
+
+  /** The list as a refresh's checks left it. The refresh worked though another read or a change overtakes its own. */
+  async function listAfterChecks(): Promise<ParcelWithEvents[]> {
+    for (let read = list(); ;) {
+      try {
+        return await read;
+      } catch (error) {
+        if (!(error instanceof OvertakenReadError)) throw error;
+        read = newestRead && newestRead !== read ? newestRead : list();
+      }
+    }
+  }
+
+  async function readList(): Promise<ParcelWithEvents[]> {
     const sequence = ++listSequence;
     const startedRevision = revision;
     const signal = lifecycle.signal;
@@ -602,7 +632,7 @@ export function createApiRepo(
     signal.throwIfAborted();
     auth?.signal?.throwIfAborted();
     if (sequence !== listSequence || startedRevision !== revision) {
-      throw new DOMException('A newer parcel request or mutation completed', 'AbortError');
+      throw new OvertakenReadError();
     }
     const parcels = payload.packages.map(toParcel);
     if (payload.checking?.length) followChecks(payload.checking.map((check) => check.jobId));
@@ -716,16 +746,14 @@ export function createApiRepo(
         method: 'POST', body: JSON.stringify(body),
       });
       // Another parcel came or went: the next read asks the server.
-      revision += 1;
-      latest = null;
+      changed();
       return rememberParcel(toParcel(row));
     },
 
     async addFile(id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal): Promise<ParcelWithEvents> {
       const stop = AbortSignal.any([lifecycle.signal, ...(signal ? [signal] : [])]);
       const added = await uploadPackageFile(id, file, name, auth, onProgress, stop);
-      revision += 1;
-      latest = null;
+      changed();
       return rememberParcel(toParcel(added.package));
     },
 
@@ -774,8 +802,9 @@ export function createApiRepo(
 
     async markSeen(id: string, newsAt?: string): Promise<string> {
       const body: ApiPackageSeenRequest = { news_at: newsAt };
+      // A read already on its way still lands: the page lays its mark over it (ParcelsContext.tsx).
       const { seen_at: seenAt } = await request<ApiPackageSeenResponse>(
-        `/api/packages/${encodeURIComponent(id)}/seen`, auth, { method: 'POST', ...(newsAt ? { body: JSON.stringify(body) } : {}) });
+        `/api/packages/${encodeURIComponent(id)}/seen`, auth, { method: 'POST', ...(newsAt ? { body: JSON.stringify(body) } : {}) }, false);
       const cached = cachedParcels(storage, cacheKey);
       if (cached) saveCachedParcels(storage, cacheKey, cached.map((parcel) => parcel.id === id ? { ...parcel, seenAt } : parcel));
       return seenAt;
@@ -830,7 +859,7 @@ export function createApiRepo(
       const queued = await request<ApiQueueResponse>('/api/sync', auth, { method: 'POST' });
       followChecks(queued.jobIds, true);
       await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
-      return list();
+      return listAfterChecks();
     },
 
     async refreshParcel(id: string): Promise<ParcelWithEvents> {
@@ -841,7 +870,7 @@ export function createApiRepo(
       );
       followChecks(queued.jobIds, true);
       await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
-      const parcels = await list();
+      const parcels = await listAfterChecks();
       const parcel = parcels.find((candidate) => candidate.id === id || candidate.originalParcelId === id
         || candidate.mergedParcel?.id === id);
       if (!parcel) throw new Error('Package not found after queueing its tracking check');

@@ -46,6 +46,16 @@
 .add-parcel-carrier--account .add-parcel-carrier__hint { color: var(--ink-soft); }
 .add-parcel-carrier__app { margin-top: 10px; }
 .add-parcel-carrier__account-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 550; text-underline-offset: 3px; }
+.add-several { display: grid; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.add-several legend { margin-bottom: 10px; padding: 0 2px; font-size: 13px; font-weight: 600; }
+.add-several__row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 14px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.add-several__row:has(input:disabled) { cursor: default; }
+.add-several__row input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--ochre); }
+.add-several__row .carrier-mark__truck { display: block; width: 27px; height: 18px; overflow: visible; }
+.add-several__row .add-parcel-carrier__detect svg { width: 18px; height: 18px; }
+.add-several__text { display: grid; gap: 1px; min-width: 0; }
+.add-several__text strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.add-several__text small { color: var(--ink-soft); font-size: 12px; }
 .add-parcel-sheet .sheet__actions { flex-shrink: 0; justify-content: flex-end; align-items: center; gap: 16px; padding-top: 24px; }
 .add-parcel-sheet .sheet__actions > * { flex: none; }
 .add-parcel-sheet .add-parcel-cancel { color: var(--ink-soft); font-size: 13px; font-weight: 400; padding-inline: 8px; }

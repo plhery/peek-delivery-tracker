@@ -172,11 +172,22 @@ are virtual names, never real URLs.
   `welcome-ways-open` as one is pressed, with the same `reason` and `spot`; the usage dashboard's "Add's other ways
   on the apps' first screen" panel shows them per week and platform, with the sessions that then signed in or
   connected a shop.
-- **Links to a number** (`/track#<number>`): the number put in the front door's field (`spot` `door`) or in the
-  deliveries' Add on the web and in the apps (`spot` `add`) counts `track-link-shown`, and the parcel it then adds,
-  by the door's lookup or Add's button, `track-link-add`, with the same `spot`. On a phone the door's row that opens
-  the number in the app counts once a page load as it shows (`track-link-app-shown`) and as it is followed
-  (`track-link-app-open`), by phone (`reason`: `iphone` or `android`).
+- **Several numbers in Add**: a text pasted in the web's Add that names several parcels offers them all, each to leave
+  out, and counts `add-several-shown` once per text. Adding them counts `add-several-add` (`success` or `error`), with
+  `all`, `some` or `one` of them as `reason`.
+- **Links to a number** (`/track#<number>`, `/track/<number>`): the number put in the front door's field (`spot`
+  `door`) or in the deliveries' Add on the web and in the apps (`spot` `add`) counts `track-link-shown`, and the
+  parcel it then adds, by the door's lookup or Add's button, `track-link-add`, with the same `spot`. Each press of the
+  door's Track counts `track-link-tap`. Where the number stood in the address (`/track/<number>`) they carry `reason`
+  `address`, and the door's browser check, which starts with the field, counts `track-link-check` as it ends
+  (`success`, or `error` with its reason): robots and assistants open these addresses too. The usage dashboard's
+  "Links to a number" panel shows them per week, beside every visit the server counted (`track_address_total`). On a
+  phone the door's row that opens the number in the app counts once a page load as it shows (`track-link-app-shown`)
+  and as it is followed (`track-link-app-open`), by phone (`reason`: `iphone` or `android`).
+- **Phone numbers on carrier pages**: on a phone, a tap on a phone number in a carrier page's text calls it
+  ([`src/carriers/phoneNumbers.ts`](../src/carriers/phoneNumbers.ts) says which numbers count as one). The first of a
+  page to come into view counts `carrier-phone-shown` once a visit, and each tap `carrier-phone-call`, with the page as
+  their screen. The usage dashboard's "Phone numbers on carrier pages" panel shows them per week.
 - **Import from shops offered in Add**: a number that is a shop's own, an Amazon tracking number only Amazon's
   account tracks (`spot` `account`) or a shop's order number (`spot` `order`), offers the import where the apps
   import from that shop: the apps' row opens Import from shops on the shop's page, the web's field and Add sheet
@@ -378,7 +389,10 @@ path, such as `/front-door`, or an action:
    panel shows them per week.
    Settings and the deliveries' invitation offer the app to an account in Safari outside the
    Home Screen: `notifications-app-get` (campaigns `web-settings` and `web-invite`, screens
-   `notifications` and `deliveries`).
+   `notifications` and `deliveries`). Where Edge put its question behind the bell in its address
+   bar, `notifications-silent-shown` counts the sentence that says so, and
+   `notifications-silent-allowed` the notifications turned on (or failing) after a yes there, both
+   with the place as `spot`: the invitation (`card`), the settings (`settings`) or a parcel's page (`page`).
 
 Umami's funnel report chains these steps within one property, by its own estimate of a
 visitor: no client sends an identifier, so steps join per visit, never per person.

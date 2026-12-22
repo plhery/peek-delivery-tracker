@@ -44,7 +44,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 31;
+const RUNTIME_VERSION = 32;
 
 interface PrometheusRuntime {
   version: number;
@@ -67,6 +67,7 @@ interface PrometheusRuntime {
   publicLookupTotal: Counter<'outcome'>;
   publicDetectionTotal: Counter<'outcome'>;
   publicParcelReadTotal: Counter<'outcome'>;
+  trackAddressTotal: Counter;
   peekAiServedTotal: Counter<'says'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
@@ -251,6 +252,11 @@ function createRuntime(): PrometheusRuntime {
       name: 'public_parcel_read_total',
       help: 'Reads of a parcel link by outcome (ok, not_found, stopped).',
       labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    trackAddressTotal: new Counter({
+      name: 'track_address_total',
+      help: 'Visits to /track/<number>, by people, assistants and robots alike.',
       registers: [registry],
     }),
     peekAiServedTotal: new Counter({
@@ -830,6 +836,11 @@ export function recordLookupProof(kind: 'lookup' | 'detection', proof: LookupPro
 
 export function recordPublicParcelRead(outcome: 'ok' | 'not_found' | 'stopped'): void {
   count(runtime.publicParcelReadTotal, 'public_parcel_read_total', { outcome });
+}
+
+/** A visit to `/track/<number>`, whoever makes it: never its number. */
+export function recordTrackAddress(): void {
+  count<string>(runtime.trackAddressTotal, 'track_address_total', {});
 }
 
 /** A parcel served with Peek AI's estimate. */

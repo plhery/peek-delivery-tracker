@@ -2,6 +2,7 @@ import { authenticatedFetch, type ApiAuth } from './apiClient';
 import type { Locale } from '../i18n';
 import { linkAlertsUse, moveLinkAlerts, prepareLinkAlertMove } from '../peek/alerts';
 import { decodePublicKey } from './pushKey';
+import { askForNotifications, SilentRequestError } from './silentRequest';
 import type {
   ApiOkResponse,
   ApiNotificationPreferences,
@@ -164,9 +165,8 @@ export async function enablePushNotifications(
   auth?: ApiAuth,
   locale: Locale = 'en',
 ): Promise<boolean> {
-  const permission = Notification.permission === 'granted'
-    ? 'granted'
-    : await Notification.requestPermission();
+  const { permission, silent } = await askForNotifications();
+  if (silent) throw new SilentRequestError();
   if (permission !== 'granted') throw new Error('Notifications were not allowed');
   const registration = await navigator.serviceWorker.ready;
   const subscribe = () => registration.pushManager.subscribe({

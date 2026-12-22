@@ -57,6 +57,11 @@ export function namesIPhoneOrIPad(userAgent: string): boolean {
   return /\b(?:iPhone|iPad|iPod)\b/.test(userAgent);
 }
 
+/** Whether a user agent names a phone, which can call a number: an iPhone, or an Android that is no tablet. */
+export function namesPhone(userAgent: string): boolean {
+  return /\b(?:iPhone|iPod)\b|\bAndroid\b.*\bMobile\b/.test(userAgent);
+}
+
 /** Where `/app` sends an iPhone or an iPad: the App Store, or the site's home page while the site holds the app back. */
 export function iPhoneAppDestination(app: AppStoreApp, heldBack: boolean, source?: string): string {
   return heldBack ? '/' : phoneAppStoreLink(app, source);

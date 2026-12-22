@@ -736,6 +736,46 @@ function neverTracked(normalized: string): boolean {
 const PRINTED_DATE = /^(?:\d{1,2}([./-])\d{1,2}\1\d{2,4}|\d{4}([./-])\d{1,2}\2\d{1,2})$/;
 
 /**
+ * A page's name at a link's end, which the parser reads as a number after a tracking word in it: "your-parcel-2" in a
+ * carrier's help page "…/help/track-your-parcel-2". Words in small letters joined by hyphens, then a short number: no
+ * carrier writes its number so.
+ */
+const PAGE_NAME = /^\p{Ll}+(?:-\p{Ll}+)*-\d{1,3}$/u;
+
+/** The numbers of a message a parcel can be added by: `numbersInText` without a shop's order number or a page's name. */
+export function certainNumbers(text: string): NumberInText[] {
+  return numbersInText(text)
+    .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !PAGE_NAME.test(match.trackingNumber));
+}
+
+/** The shortest part of a text's number that a link may name its parcel by: Planzer's shipment half. */
+const SHORTEST_LINKED_PART = 8;
+
+/**
+ * A text's numbers with a link's read once when it names a parcel the text prints, by part of the printed number or
+ * by a value that holds it: Planzer's emails print `reference.shipment` and link the shipment alone, and a DPD link
+ * adds the check digit. The printed number stays, with the link's carrier when the text named none.
+ */
+export function linkedNumbersOnce(numbers: readonly NumberInText[]): NumberInText[] {
+  const printed = numbers.filter(({ match }) => match.source !== 'link');
+  const surer = new Map<NumberInText, NumberInText>();
+  const read = numbers.filter((link) => {
+    if (link.match.source !== 'link') return true;
+    const number = printed.find(({ normalized }) => {
+      const [shorter, longer] = normalized.length < link.normalized.length ? [normalized, link.normalized] : [link.normalized, normalized];
+      return shorter.length >= SHORTEST_LINKED_PART && shorter.length < longer.length && longer.includes(shorter);
+    });
+    if (!number) return true;
+    if (number.match.carrier === 'unknown' && link.match.confidence === 'high') surer.set(number, link);
+    return false;
+  });
+  return read.map((number) => {
+    const link = surer.get(number);
+    return link ? { ...number, match: { ...link.match, trackingNumber: number.match.trackingNumber } } : number;
+  });
+}
+
+/**
  * The number a text is, when it is one tracking number and nothing else, as the Add sheet takes a number typed on its
  * own, whatever carrier its shape fits or none: one word, or groups that each hold a digit ("1234 5678 9012"), so no
  * sentence; no link, no date, no shop's order number and no shipping container's. It is as long as tracking numbers

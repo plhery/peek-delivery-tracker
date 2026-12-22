@@ -9,6 +9,7 @@ import {
   subscribeToNotificationInvitation,
 } from '../lib/notificationInvitation';
 import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
+import { SilentRequestError, useOnceAllowed } from '../lib/silentRequest';
 import { useAppStore } from '../SiteContext';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { Icon } from './Icon';
@@ -27,6 +28,9 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
   const [help, setHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Edge put its question behind the bell in its address bar: the card says where, until the reader answers there.
+  const [silent, setSilent] = useState(false);
+  const onceAllowed = useOnceAllowed();
   const inFlight = useRef(false);
   const alive = useRef(true);
   const revision = useRef(0);
@@ -78,21 +82,29 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
     window.setTimeout(dismiss);
   }
 
-  async function enable() {
+  /** `bell`: Edge's question behind its bell was just answered with a yes. */
+  async function enable(bell = false) {
     if (state?.kind !== 'prompt' || inFlight.current) return;
     inFlight.current = true;
     ++revision.current;
     setBusy(true);
     setFailed(false);
+    setSilent(false);
     try {
       // Keep this call directly in the click handler for browser user activation.
       await enablePushNotifications(state.publicKey, apiAuth, locale);
       trackAction('notifications-enable', 'success');
+      if (bell) trackAction('notifications-silent-allowed', 'success', 'card');
       if (alive.current) dismiss();
-    } catch {
+    } catch (reason) {
       trackAction('notifications-enable', 'error');
+      if (bell) trackAction('notifications-silent-allowed', 'error', 'card');
       if (!alive.current) return;
-      if (Notification.permission !== 'granted') dismiss();
+      if (reason instanceof SilentRequestError) {
+        trackAction('notifications-silent-shown', undefined, 'card');
+        setSilent(true);
+        onceAllowed(() => void enable(true));
+      } else if (Notification.permission !== 'granted') dismiss();
       else setFailed(true);
     } finally {
       inFlight.current = false;
@@ -119,17 +131,17 @@ export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; el
         <Icon name="close" />
       </button>
       <h2 id="notification-prompt-title">{t(steps ? 'notifications.prompt.installTitle' : 'notifications.prompt.title')}</h2>
-      {steps ? <HomeScreenSteps then="notifications" /> : <p>{t('notifications.prompt.description')}</p>}
+      {steps ? <HomeScreenSteps then="notifications" /> : <p role={silent ? 'status' : undefined}>{t(silent ? 'notifications.prompt.edge' : 'notifications.prompt.description')}</p>}
       {failed && <p className="notification-prompt__error" role="alert">{t('notifications.error.enable')}</p>}
       <div className="notification-prompt__actions">
         {offer
           ? <a className="button button--primary" href={appStoreLink(offer, 'web-invite')} onClick={getApp}>
             {t(onIPad() ? 'notifications.prompt.app.ipad' : 'notifications.prompt.app')}
           </a>
-          : <button ref={primary} className="button button--primary" type="button" disabled={busy} aria-busy={busy} onClick={steps ? dismiss : () => void enable()}>
-            {t(steps ? 'notifications.prompt.gotIt' : busy ? 'notifications.enabling' : failed ? 'common.retry' : 'notifications.enable')}
+          : <button ref={primary} className="button button--primary" type="button" disabled={busy} aria-busy={busy} onClick={steps || silent ? dismiss : () => void enable()}>
+            {t(steps || silent ? 'notifications.prompt.gotIt' : busy ? 'notifications.enabling' : failed ? 'common.retry' : 'notifications.enable')}
           </button>}
-        {!steps && <button className="notification-prompt__later" type="button" disabled={busy} onClick={dismiss}>{t('onboarding.notifications.notNow')}</button>}
+        {!steps && !silent && <button className="notification-prompt__later" type="button" disabled={busy} onClick={dismiss}>{t('onboarding.notifications.notNow')}</button>}
       </div>
       {offer && <p className="notification-prompt__or">
         {orBefore}<button type="button" onClick={() => setHelp(true)}>{t('notifications.prompt.homeScreenLink')}</button>{orAfter}

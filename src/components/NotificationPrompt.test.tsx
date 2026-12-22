@@ -6,7 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { dismissNotificationInvitation, notificationInvitationDismissed } from '../lib/notificationInvitation';
 import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
-import { IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27 } from '../test/alertBrowser';
+import { SilentRequestError } from '../lib/silentRequest';
+import { IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, restoreAlertBrowser, stubBell } from '../test/alertBrowser';
 import { NotificationPrompt } from './NotificationPrompt';
 
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
@@ -26,7 +27,7 @@ beforeEach(() => {
   vi.mocked(trackAction).mockClear();
   vi.stubGlobal('Notification', { permission: 'default', requestPermission: vi.fn() });
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(restoreAlertBrowser);
 
 describe('NotificationPrompt', () => {
   it('waits for eligibility without requesting permission or taking focus', async () => {
@@ -116,6 +117,37 @@ describe('NotificationPrompt', () => {
     expect(popup()).not.toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(notificationInvitationDismissed(apiAuth.userId)).toBe(true);
+  });
+
+  it('says where Edge put its question, and turns alerts on once it is answered there', async () => {
+    const bell = stubBell();
+    vi.mocked(enablePushNotifications).mockRejectedValueOnce(new SilentRequestError()).mockResolvedValue(true);
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationPrompt apiAuth={apiAuth} eligible />);
+    await user.click(await screen.findByRole('button', { name: 'Enable notifications' }));
+    expect(await screen.findByText('Click the bell at the left of the address bar: Edge put its question there.')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Enable notifications' })).not.toBeInTheDocument();
+    expect(notificationInvitationDismissed(apiAuth.userId)).toBe(false);
+    expect(trackAction).toHaveBeenLastCalledWith('notifications-silent-shown', undefined, 'card');
+    await bell.answer('default');
+    expect(enablePushNotifications).toHaveBeenCalledTimes(1);
+    await bell.answer('granted');
+    await waitFor(() => expect(popup()).not.toBeInTheDocument());
+    expect(enablePushNotifications).toHaveBeenCalledTimes(2);
+    expect(trackAction).toHaveBeenLastCalledWith('notifications-silent-allowed', 'success', 'card');
+    expect(notificationInvitationDismissed(apiAuth.userId)).toBe(true);
+  });
+
+  it('closes on "Got it" and still turns alerts on when the bell is answered later', async () => {
+    const bell = stubBell();
+    vi.mocked(enablePushNotifications).mockRejectedValueOnce(new SilentRequestError()).mockResolvedValue(true);
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationPrompt apiAuth={apiAuth} eligible />);
+    await user.click(await screen.findByRole('button', { name: 'Enable notifications' }));
+    await user.click(await screen.findByRole('button', { name: 'Got it' }));
+    expect(popup()).not.toBeInTheDocument();
+    await bell.answer('granted');
+    expect(enablePushNotifications).toHaveBeenCalledTimes(2);
   });
 
   it('keeps a retry when permission was granted but registration failed', async () => {

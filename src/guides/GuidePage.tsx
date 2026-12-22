@@ -30,10 +30,12 @@ export function GuideMeta({ updated, blocks, locale, t }: { updated: string; blo
  * A page's text: its first paragraph, the answer, then the list of its sections and the rest. A text in a
  * language with pages alone (`language`) says so, inside the words of `locale` around it.
  */
-export function GuideText({ blocks, locale, language = locale, t, links, anchors }: {
+export function GuideText({ blocks, locale, language = locale, t, links, anchors, calls }: {
   blocks: readonly Block[]; locale: Locale; language?: PageLanguage; t: Translate; links: readonly GuideLink[];
   /** Second addresses for headings, by their own (`GuideBody`). */
   anchors?: Readonly<Record<string, string>>;
+  /** Whether a phone can call the phone numbers in the text. */
+  calls?: boolean;
 }) {
   const lang = language === locale ? undefined : documentLanguage(language);
   const contents = blocks.filter((block) => block.type === 'heading' && block.level === 2);
@@ -53,14 +55,14 @@ export function GuideText({ blocks, locale, language = locale, t, links, anchors
   };
   return <>
     {/* The answer comes first, before the list of what else the page holds. */}
-    <div className="guide-body guide-lead" lang={lang}><GuideBody blocks={lead} locale={locale} language={language} links={links} sources={sources} checker={checker} /></div>
+    <div className="guide-body guide-lead" lang={lang}><GuideBody blocks={lead} locale={locale} language={language} links={links} sources={sources} checker={checker} calls={calls} /></div>
     <div className="guide__columns">
       {contents.length > 2 && <nav className="guide-contents" aria-labelledby="guide-contents">
         <strong id="guide-contents">{t('guides.contents')}</strong>
         <ol lang={lang}>{contents.map((block) => block.type === 'heading' && <li key={block.id}><a href={`#${block.id}`}>{block.plain}</a></li>)}</ol>
       </nav>}
       <div className="guide-body" lang={lang}>
-        <GuideBody blocks={rest} locale={locale} language={language} links={links} sources={sources} checker={checker} anchors={anchors} />
+        <GuideBody blocks={rest} locale={locale} language={language} links={links} sources={sources} checker={checker} anchors={anchors} calls={calls} />
       </div>
     </div>
   </>;

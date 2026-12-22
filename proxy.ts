@@ -12,6 +12,7 @@ import { isPageOnlyLanguage, LOCALE_COOKIE, PAGE_LANGUAGE_HEADER, pathLanguage }
 import { MAIL_LINK_BOOTSTRAP } from './src/lib/mailLinkConfig';
 import { PHONE_APP_PATH, phoneAppDestination, phoneAppSource } from './src/lib/phoneApp';
 import { LEGAL_PAGE_PATHS } from './src/lib/site';
+import { TRACK_PATH, trackPathNumber } from './src/peek/trackAddress';
 import { assistantsConfigured } from './src/server/assistants/settings';
 import { guidePagesOn } from './src/server/guideSettings';
 import { pageSupabaseOrigins } from './src/server/runtime';
@@ -100,11 +101,12 @@ export function proxy(request: NextRequest) {
   // An address below a language's guides that names none of them is the site's 404 page, written whole by the
   // server, and so is one below its carriers that names no carrier written in that language, every guides and
   // carriers address on a site that serves none (`GUIDE_PAGES`), the page on connecting an assistant where none
-  // can connect, `/app` on a site without an iPhone app, and the operator's documents on a site that serves none
-  // (`LEGAL_PAGES`).
+  // can connect, `/app` on a site without an iPhone app, `/track/<text>` where the text is no number's, and the
+  // operator's documents on a site that serves none (`LEGAL_PAGES`).
   const missing = (pages ? namesNoGuide(pathname) || namesNoCarrier(pathname) : guidePathLanguage(pathname) !== null || carrierPageLanguage(pathname) !== null)
     || (assistants !== null && !assistantsConfigured())
     || (pathname === PHONE_APP_PATH && !appStore)
+    || (pathname.startsWith(`${TRACK_PATH}/`) && !trackPathNumber(pathname))
     || (LEGAL_PAGE_PATHS.includes(pathname) && !legalPagesOn());
   // A carrier's page in a language with pages alone declares its text's language for the whole document, and the
   // page learns which from here alone: a client's own header is never passed on.

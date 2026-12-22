@@ -3,7 +3,7 @@ import type { AddWay } from '../lib/addWays';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
 import { userErrorMessage } from '../lib/userMessages';
-import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
   type CarrierInputField,
@@ -43,11 +43,13 @@ import { useTypingPause } from '../lib/typingPause';
 import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
+import { oneOfSeveral, severalNumbers } from '../lib/severalNumbers';
 import type { ApiAuth } from '../lib/apiClient';
 import type { ApiCarrierDetectionResponse, ApiParcelOrder, ApiShopWaitsResponse } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
 import { ShopImportOffer } from './ShopImportOffer';
 import { AddWays } from './AddWays';
+import { SeveralNumbers } from './SeveralNumbers';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
 /** Scroll only the sheet's field list, never the page under the fixed sheet. */
@@ -212,11 +214,29 @@ export function AddParcelSheet({
 
   useTypingPause(trackingInputValue, setSettledTrackingInput);
 
-  const parsedTracking = readTrackingInput(trackingInputValue);
+  // A text that names several parcels offers them all, each to leave out; one left alone is added as if typed.
+  const settledSeveral = useMemo(() => severalNumbers(settledTrackingInput, dialling).length > 0, [settledTrackingInput, dialling]);
+  const several = useMemo(() => settledSeveral ? severalNumbers(trackingInputValue, dialling) : [], [settledSeveral, trackingInputValue, dialling]);
+  const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
+  /** Those a try that then failed has added already. */
+  const [addedNow, setAddedNow] = useState<ReadonlySet<string>>(new Set());
+  const held = (number: string) => Boolean(heldNumbers?.has(number)) || addedNow.has(number);
+  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !held(normalized));
+  const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
+  const together = several.length > 0 && !alone;
+  const severalCounted = useRef<string | null>(null);
+  const severalNamed = several.map(({ normalized }) => normalized).join(' ');
+  useEffect(() => {
+    if (!severalNamed || severalCounted.current === severalNamed) return;
+    severalCounted.current = severalNamed;
+    trackAction('add-several-shown');
+  }, [severalNamed]);
+
+  const parsedTracking: ReturnType<typeof readTrackingInput> = alone?.match ?? readTrackingInput(together ? '' : trackingInputValue);
   const trackingNumber = parsedTracking.trackingNumber;
   // Half-typed input is not a mistake: the notice and the carrier picker wait
   // for a pause or a paste, then stay put while editing continues.
-  const settledTrackingNumber = readTrackingInput(settledTrackingInput).trackingNumber;
+  const settledTrackingNumber = alone?.match.trackingNumber ?? readTrackingInput(settledTrackingInput).trackingNumber;
   // A shop's tracking-page link names its parcel through the shop's platform, or says it hasn't shipped yet.
   const shopLink = useShopLinkReading(settledTrackingInput, Boolean(settledTrackingNumber), apiAuth, (filled, carrier) => {
     const number = normalizeTrackingNumber(readTrackingInput(filled).trackingNumber);
@@ -225,10 +245,10 @@ export function AddParcelSheet({
     setRecognitionNumber(number);
     if (carrier) setChosenCarrier({ carrier, number });
   });
-  const waitForShop = shopLink.canWait && !trackingNumber;
+  const waitForShop = shopLink.canWait && !trackingNumber && !together;
   // With no number at all, an account keeps the order by its name until the shop sends one.
   const keepingOrder = Boolean(onKeepOrder) && !order && !trackingInputValue.trim();
-  const trackingNotFound = Boolean(trackingInputValue.trim() && !trackingNumber
+  const trackingNotFound = Boolean(trackingInputValue.trim() && !together && !trackingNumber
     && settledTrackingInput.trim() && !settledTrackingNumber) && !shopLink.applies;
   const normalizedNumber = normalizeTrackingNumber(trackingNumber);
   const selectedCarrier = chosenCarrier.number && chosenCarrier.number !== normalizedNumber ? 'auto' : chosenCarrier.carrier;
@@ -244,9 +264,11 @@ export function AddParcelSheet({
   const sentCountry = picked ?? clockCountry;
   const currentRecognition = recognizable && recognition?.answer.trackingNumber === normalizedNumber
     && recognition.country === sentCountry ? recognition.answer : undefined;
+  // A number left alone of several was pasted with the others: its carriers are asked at once.
+  const asked = alone ? normalizedNumber : recognitionNumber;
   const check = carrierCheck({
     applies: recognizable,
-    settled: recognitionNumber === normalizedNumber,
+    settled: asked === normalizedNumber,
     answer: currentRecognition,
     failed: recognitionFailure?.number === normalizedNumber && recognitionFailure.country === sentCountry,
   });
@@ -304,7 +326,7 @@ export function AddParcelSheet({
     return () => { clearTimeout(timer); controller.abort(); };
   }, [shouldLookup, normalizedNumber, apiAuth, amazonNumber, lookupAttempt]);
   useEffect(() => {
-    if (!recognizable || !apiAuth || saving || recognitionNumber !== normalizedNumber) return;
+    if (!recognizable || !apiAuth || saving || asked !== normalizedNumber) return;
     const controller = new AbortController();
     // A tap on Add also blurs the field; the short wait lets that save go
     // first instead of asking the carriers the first sync asks anyway.
@@ -322,7 +344,7 @@ export function AddParcelSheet({
       });
     }, 200);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [recognizable, recognitionNumber, normalizedNumber, trackingNumber, sentCountry, apiAuth, saving]);
+  }, [recognizable, asked, normalizedNumber, trackingNumber, sentCountry, apiAuth, saving]);
   const knownElsewhere = selectedCarrier !== 'auto' && check.status === 'found' && check.carrier !== selectedCarrier
     ? carrierInfo(check.carrier, locale) : null;
   const carrier = trackingNumber ? carrierInfo(resolvedCarrier, locale) : null;
@@ -465,6 +487,44 @@ export function AddParcelSheet({
     }
   }
 
+  /** Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. */
+  async function addTogether() {
+    if (saving || !pickedNumbers.length) return;
+    setSaving(true);
+    setError(null);
+    const reason = pickedNumbers.length === several.length ? 'all' : 'some';
+    let first: string | null = null;
+    let added = 0;
+    try {
+      for (const number of pickedNumbers) {
+        try {
+          const parcel = await onAdd({
+            ...oneOfSeveral(number, postcodes, region),
+            label: label.trim(),
+            // The order becomes the first; the others are its other parcels.
+            ...(order && !added ? { orderId: order.id } : {}),
+          });
+          first ??= parcel?.id ?? null;
+          added += 1;
+        } catch (err) {
+          if (!(err instanceof ParcelAlreadyExistsError)) throw err;
+        }
+        if (mounted.current) setAddedNow((current) => new Set(current).add(number.normalized));
+      }
+      trackAction('add-several-add', 'success', undefined, reason);
+      if (!mounted.current) return;
+      if (added) {
+        saved.current = first;
+        onClose();
+      } else setSaving(false);
+    } catch (err) {
+      trackAction('add-several-add', 'error', undefined, reason);
+      if (!mounted.current) return;
+      setError(userErrorMessage(err, t, 'add.failed'));
+      setSaving(false);
+    }
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (keepingOrder && onKeepOrder) {
@@ -494,6 +554,10 @@ export function AddParcelSheet({
       } finally {
         if (mounted.current) setSaving(false);
       }
+      return;
+    }
+    if (together) {
+      await addTogether();
       return;
     }
     if (accountRequired || pickupCode || placeholder || !trackingNumber.trim() || lookingUp || requiresCarrierConfirmation || !requirementsSatisfied || saving) return;
@@ -532,6 +596,7 @@ export function AddParcelSheet({
         ...(order ? { orderId: order.id } : {}),
       });
       if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
+      if (alone) trackAction('add-several-add', 'success', undefined, 'one');
       if (!mounted.current) return;
       saved.current = parcel?.id ?? null;
       onClose();
@@ -624,7 +689,13 @@ export function AddParcelSheet({
                   <p role="status">{t('add.notFound')}</p>
                 </div>
               )}
-              {!trackingNumber && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}
+              {several.length > 0 && <SeveralNumbers numbers={several} held={held} leftOut={leftOut} disabled={saving}
+                onChange={(number, checked) => setLeftOut((current) => {
+                  const next = new Set(current);
+                  if (checked) next.delete(number); else next.add(number);
+                  return next;
+                })} />}
+              {!trackingNumber && !together && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}
               {pickupNotice && (
                 <div className="add-parcel-notice">
                   <p role="status"><strong>{t('add.pickupCode.title')}</strong><br />{t('add.pickupCode.body')}</p>
@@ -635,7 +706,7 @@ export function AddParcelSheet({
                   <p role="status">{t('tracking.failure.placeholderNumber')}</p>
                 </div>
               )}
-              {parsedTracking.source !== 'number' && trackingNumber && (
+              {parsedTracking.source !== 'number' && trackingNumber && !alone && (
                 <FoundNumber className="sheet__carrier-hint" number={formatTrackingNumber(trackingNumber, resolvedCarrier)}
                   source={parsedTracking.source === 'link' ? 'link' : 'text'} />
               )}
@@ -851,7 +922,7 @@ export function AddParcelSheet({
             <button
               type="submit"
               className="button button--primary"
-              disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : (
+              disabled={keepingOrder ? saving || !label.trim() : waitForShop ? saving : together ? saving || !pickedNumbers.length : (
                 !trackingNumber
                 || accountRequired || pickupCode || placeholder || lookingUp || requiresCarrierConfirmation
                 || !requirementsSatisfied
@@ -860,7 +931,8 @@ export function AddParcelSheet({
             >
               {waitForShop
                 ? (shopLink.shop ? t('shopLink.wait', { shop: shopLink.shop }) : t('shopLink.wait.unnamed'))
-                : saving ? t('add.adding') : order ? t('order.addNumber') : t('app.addParcel')}
+                : saving ? t('add.adding') : pickedNumbers.length > 1 ? t('link.bring.add.many', { count: pickedNumbers.length })
+                  : order ? t('order.addNumber') : t('app.addParcel')}
             </button>
           </div>
           {onWay && !order && !waitForShop && <AddWays signedIn onOpen={onWay} />}

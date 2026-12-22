@@ -1,11 +1,11 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
 import en from '../../shared/locales/en.json';
-import { CARRIER_LINKS } from '../generated/carriers';
-import { parseCarrierText } from '../guides/markdown';
+import { CARRIER_LINKS, type CarrierLink } from '../generated/carriers';
+import { parseCarrierText, type CarrierText } from '../guides/markdown';
 import { CARRIER_HANDOFF_STORAGE_KEY } from '../lib/carrierHandoff';
 import type { Locale } from '../lib/locale';
 import { translateMessage, type Messages, type Translate } from '../lib/messages';
@@ -70,6 +70,54 @@ describe('a carrier’s page', () => {
     // A heading that already has the address keeps it alone.
     const statuses = render(<CarrierPage text={text} carrier={carrier} locale="en" t={t('en', en)} guides={guides} others={[]} statuses="statuses" />);
     expect(statuses.container.querySelectorAll('#statuses')).toHaveLength(1);
+  });
+
+  describe('phone numbers in its text', () => {
+    const called: CarrierText = { ...text, blocks: [
+      { type: 'heading', level: 2, id: 'contact', text: [{ type: 'text', text: 'Call 0121 275 0500' }], plain: 'Call 0121 275 0500' },
+      { type: 'list', ordered: false, items: [
+        [{ type: 'strong', children: [{ type: 'text', text: 'Phone:' }] }, { type: 'text', text: ' 0121 275 0500 or +44 (0)333 888 0016, or help@post.example.' }],
+        [{ type: 'strong', children: [{ type: 'text', text: 'Fax:' }] }, { type: 'text', text: ' 0121 275 0501' }],
+      ] },
+      { type: 'sources', items: [[{ type: 'text', text: 'The number 0121 275 0502' }]] },
+    ] };
+    const page = (id: CarrierLink['id'] = 'dpd-uk') => <CarrierPage text={called} carrier={{ ...carrier, id }} locale="en" t={t('en', en)} guides={guides} others={[]} />;
+    const calls = (container: HTMLElement) => [...container.querySelectorAll('a[href^="tel:"]')].map((link) => [link.textContent, link.getAttribute('href')]);
+    const agent = (value: string) => vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(value);
+    afterEach(() => { vi.restoreAllMocks(); });
+
+    it.each([
+      ['an iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) Mobile/15E148 Safari/604.1'],
+      ['an Android phone', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/143.0.0.0 Mobile Safari/537.36'],
+    ])('call on a tap on %s, and count as shown once and at each call', (phone, value) => {
+      agent(value);
+      vi.stubGlobal('location', { ...window.location, pathname: `/carriers/${phone}` });
+      const { container } = render(page());
+      // Not the heading's, the fax or the source's.
+      expect(calls(container)).toEqual([['0121 275 0500', 'tel:01212750500'], ['+44 (0)333 888 0016', 'tel:+443338880016']]);
+      expect(container.querySelector('li')).toHaveTextContent('Phone: 0121 275 0500 or +44 (0)333 888 0016, or help@post.example.');
+      expect(mocks.track.mock.calls).toEqual([['carrier-phone-shown']]);
+      const link = container.querySelector<HTMLAnchorElement>('a[href^="tel:"]')!;
+      link.addEventListener('click', (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(mocks.track.mock.calls).toEqual([['carrier-phone-shown'], ['carrier-phone-call']]);
+    });
+
+    it.each([
+      ['a computer', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15'],
+      ['a tablet', 'Mozilla/5.0 (Linux; Android 15; SM-X710) AppleWebKit/537.36 Chrome/143.0.0.0 Safari/537.36'],
+    ])('stay text on %s', (_name, value) => {
+      agent(value);
+      const { container } = render(page());
+      expect(calls(container)).toEqual([]);
+      expect(mocks.track).not.toHaveBeenCalled();
+    });
+
+    it('stay text in what the server sends, and on the English pages held back', () => {
+      agent('Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) Mobile/15E148');
+      expect(renderToStaticMarkup(page())).not.toContain('tel:');
+      expect(calls(render(page('speedy')).container)).toEqual([]);
+    });
   });
 
   it('leads to the other carriers of its language, each by a dot of its colour that only decorates', () => {

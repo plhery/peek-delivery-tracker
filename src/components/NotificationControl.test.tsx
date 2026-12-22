@@ -11,7 +11,8 @@ import {
 } from '../lib/pushNotifications';
 import { NotificationControl } from './NotificationControl';
 import { notificationInvitationDismissed } from '../lib/notificationInvitation';
-import { IPHONE_LINKEDIN, IPHONE_SAFARI_27 } from '../test/alertBrowser';
+import { SilentRequestError } from '../lib/silentRequest';
+import { IPHONE_LINKEDIN, IPHONE_SAFARI_27, restoreAlertBrowser, stubBell } from '../test/alertBrowser';
 
 const mocks = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
@@ -275,6 +276,22 @@ describe('NotificationControl', () => {
     await user.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(await screen.findByRole('switch', { name: 'Notifications' })).toBeVisible();
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('says where Edge put its question, and turns alerts on once it is answered there', async () => {
+    vi.stubGlobal('Notification', { permission: 'default' });
+    const bell = stubBell();
+    vi.mocked(inspectPushState).mockResolvedValue({ kind: 'prompt', publicKey: 'public' });
+    vi.mocked(enablePushNotifications).mockRejectedValueOnce(new SilentRequestError()).mockResolvedValue(true);
+    const user = userEvent.setup();
+    renderOnPeek(<NotificationControl />);
+    await user.click(screen.getByRole('button', { name: 'Notifications' }));
+    await user.click(await screen.findByRole('switch', { name: 'Notifications' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Click the bell at the left of the address bar: Edge put its question there.');
+    await bell.answer('granted');
+    expect(await screen.findByRole('switch', { name: 'Notifications' })).toBeChecked();
+    expect(screen.queryByRole('alert')).toBeNull();
+    restoreAlertBrowser();
   });
 
   it('says how to allow notifications once they were refused, not to open the settings again', async () => {

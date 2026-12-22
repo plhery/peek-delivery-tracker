@@ -1,0 +1,138 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { trackAction } from '../lib/analytics';
+import { lookupCarrier } from '../lib/carrierDetection';
+import { severalNumbers, oneOfSeveral } from '../lib/severalNumbers';
+import { ParcelAlreadyExistsError } from '../types';
+import { AddParcelSheet } from './AddParcelSheet';
+
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
+vi.mock('../lib/carrierDetection', () => ({ lookupCarrier: vi.fn(async (trackingNumber: string) => ({ trackingNumber, carrier: 'unknown' })) }));
+afterEach(() => vi.clearAllMocks());
+
+// Every number here is fictional.
+const UPS = '1ZDEMO202600000001';
+const POST = 'LF123436785DE';
+const PLAIN = '00000000000001';
+const MESSAGE = `Two parcels are on their way: ${UPS} and ${POST}.`;
+const read = (text: string) => severalNumbers(text, 'CH').map(({ normalized }) => normalized);
+
+describe('the numbers of a pasted text', () => {
+  it('reads those a message names, and a list of numbers whatever their carriers', () => {
+    expect(read(MESSAGE)).toEqual([UPS, POST]);
+    for (const list of [`${UPS}\n${PLAIN}`, `${UPS}, ${PLAIN}`, ` ${UPS} ; ${PLAIN};\n`, `${UPS} ${PLAIN}`, `${UPS}\n${PLAIN}\n${UPS}`]) expect(read(list), list).toEqual([UPS, PLAIN]);
+  });
+
+  it('leaves one number, its groups, an order’s number and what Add holds back as they were', () => {
+    for (const text of ['', UPS, `${UPS}\n${UPS}`, '1Z DEMO 2026 0000 0001', '0000 0000 0000 01', '0000000 0000001',
+      `Order 304-1234567-1234567, parcel ${UPS}`, `${UPS}\nTBA123456789012`, `${UPS}\n123456`, `Hello\n${UPS}`]) expect(read(text), text).toEqual([]);
+  });
+
+  it('offers at most ten', () => {
+    expect(read(Array.from({ length: 14 }, (_, index) => `000000000000${10 + index}`).join('\n'))).toHaveLength(10);
+  });
+
+  it('names a carrier only where it needs nothing more, and gives it the postcode given before', () => {
+    const number = (trackingNumber: string, carrier: 'ups' | 'gls-de' | 'unknown', confidence: 'high' | 'low' = 'high') =>
+      ({ normalized: trackingNumber, match: { trackingNumber, source: 'text' as const, carrier, confidence, candidates: [], preferred: [] } });
+    expect(oneOfSeveral(number(UPS, 'ups'), [], 'CH')).toEqual({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' });
+    expect(oneOfSeveral(number(UPS, 'ups', 'low'), [], 'CH')).toEqual({ trackingNumber: UPS, carrier: 'unknown', carrierFrom: 'none' });
+    expect(oneOfSeveral(number(PLAIN, 'unknown'), [], 'CH')).toEqual({ trackingNumber: PLAIN, carrier: 'unknown', carrierFrom: 'none' });
+    expect(oneOfSeveral(number('01234567890', 'gls-de'), [], 'DE')).toEqual({ trackingNumber: '01234567890', carrier: 'unknown', carrierFrom: 'none' });
+    expect(oneOfSeveral(number('01234567890', 'gls-de'), [{ carrier: 'gls-de', postcode: '10115', country: 'DE' }], 'DE'))
+      .toEqual({ trackingNumber: '01234567890', carrier: 'gls-de', carrierFrom: 'format', dpdPostcode: '10115' });
+  });
+});
+
+describe('Add given several numbers', () => {
+  const sheet = (props: Partial<Parameters<typeof AddParcelSheet>[0]> = {}) => {
+    const onAdd = vi.fn<Parameters<typeof AddParcelSheet>[0]['onAdd']>(async ({ trackingNumber }) => ({ id: `id-${trackingNumber}` }));
+    const onClose = vi.fn();
+    const onAdded = vi.fn();
+    render(<AddParcelSheet onAdd={onAdd} onClose={onClose} onAdded={onAdded} initialTrackingInput={MESSAGE} {...props} />);
+    return { onAdd: (props.onAdd ?? onAdd) as typeof onAdd, onClose, onAdded, user: userEvent.setup() };
+  };
+  const list = () => screen.getByRole('group', { name: '2 tracking numbers in this text' });
+  const counted = () => vi.mocked(trackAction).mock.calls.filter(([name]) => name.startsWith('add-several-'));
+
+  it('offers them all and adds both under the name given', async () => {
+    const { onAdd, onClose, onAdded, user } = sheet();
+    expect(within(list()).getAllByRole('checkbox').every((box) => (box as HTMLInputElement).checked)).toBe(true);
+    expect(screen.queryByRole('button', { name: /Change$/ })).not.toBeInTheDocument();
+    expect(counted()).toEqual([['add-several-shown']]);
+    await user.type(screen.getByRole('textbox', { name: /What’s inside|Title|Name/i }), 'Shoes');
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+    expect(onAdd.mock.calls.map(([input]) => input)).toEqual([
+      { trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format', label: 'Shoes' },
+      expect.objectContaining({ trackingNumber: POST, label: 'Shoes' }),
+    ]);
+    expect(onAdded).toHaveBeenCalledExactlyOnceWith(`id-${UPS}`);
+    expect(counted()).toEqual([['add-several-shown'], ['add-several-add', 'success', undefined, 'all']]);
+    expect(JSON.stringify(vi.mocked(trackAction).mock.calls)).not.toContain('DEMO');
+  });
+
+  it('treats the one left as a number typed alone', async () => {
+    const apiAuth = { userId: 'test-user', getAccessToken: async () => 'test-token' };
+    const { onAdd, user } = sheet({ apiAuth, initialTrackingInput: `${UPS}\n${PLAIN}` });
+    expect(lookupCarrier).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('checkbox', { name: /^1Z/ }));
+    await waitFor(() => expect(vi.mocked(lookupCarrier).mock.calls.map(([number]) => number)).toEqual([PLAIN]));
+    expect(screen.getByRole('button', { name: /Change$/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ trackingNumber: PLAIN, carrier: 'unknown' })));
+    expect(counted().at(-1)).toEqual(['add-several-add', 'success', undefined, 'one']);
+  });
+
+  it('adds nothing with every number left out, and all again once picked', async () => {
+    const { user } = sheet();
+    for (const box of within(list()).getAllByRole('checkbox')) await user.click(box);
+    expect(screen.getByRole('button', { name: 'Add parcel' })).toBeDisabled();
+    expect(screen.queryByText('Peek couldn’t find a tracking number. Paste the number or a tracking link.')).not.toBeInTheDocument();
+    for (const box of within(list()).getAllByRole('checkbox')) await user.click(box);
+    expect(screen.getByRole('button', { name: 'Add 2 parcels' })).toBeEnabled();
+  });
+
+  it('says which one is followed already, and offers the other', () => {
+    sheet({ heldNumbers: new Map([[UPS, 'held']]) });
+    const row = screen.getByRole('checkbox', { name: /You’re already tracking this parcel\.$/ });
+    expect(row).toBeDisabled();
+    expect(row).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Add parcel' })).toBeEnabled();
+  });
+
+  it('passes over one the server says is followed', async () => {
+    const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+      if (trackingNumber === UPS) throw new ParcelAlreadyExistsError('held', 'held');
+      return { id: 'second' };
+    });
+    const { onAdded, user } = sheet({ onAdd });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(onAdded).toHaveBeenCalledExactlyOnceWith('second'));
+  });
+
+  it('keeps what a failure left, and adds no parcel twice', async () => {
+    let offline = true;
+    const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+      if (trackingNumber === POST && offline) throw new Error('offline');
+      return { id: trackingNumber };
+    });
+    const { onAdded, user } = sheet({ onAdd });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(counted().at(-1)).toEqual(['add-several-add', 'error', undefined, 'all']);
+    offline = false;
+    await user.click(screen.getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(onAdded).toHaveBeenCalledExactlyOnceWith(POST));
+    expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, POST]);
+  });
+
+  it('gives an order its first number and adds the other beside it', async () => {
+    const order = { id: 'order-1', label: 'Lamp' } as Parameters<typeof AddParcelSheet>[0]['order'];
+    const { onAdd, user } = sheet({ order });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
+    expect(onAdd.mock.calls.map(([{ orderId, label }]) => [orderId, label])).toEqual([['order-1', 'Lamp'], [undefined, 'Lamp']]);
+  });
+});

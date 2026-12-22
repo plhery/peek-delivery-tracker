@@ -1,12 +1,13 @@
 import { Fragment, type ReactNode } from 'react';
 import { carrierPath } from '../carriers/paths';
+import { withPhones } from '../carriers/phones';
 import { CARRIER_LINKS } from '../generated/carriers';
 import type { GuideLink } from '../generated/guides';
 import { appStorePageId } from '../lib/appStore';
 import { documentLanguage, guideLanguage, languagePath, type Locale, type PageLanguage } from '../lib/locale';
 import { AppStorePageLink } from './AppStorePageLink';
 import { withEmails } from './emails';
-import type { Block, Inline, JourneyIcon } from './markdown';
+import { plainText, type Block, type Inline, type JourneyIcon } from './markdown';
 import { NumberChecker, type CheckerWords } from './NumberChecker';
 import { guidePath } from './paths';
 
@@ -51,7 +52,7 @@ function codeText(text: string): ReactNode {
  * pages alone leads to a carrier's page in its language where there is one,
  * and everywhere else to `locale`, the language around it.
  */
-export function GuideBody({ blocks, locale, language = locale, links, sources, checker, anchors }: {
+export function GuideBody({ blocks, locale, language = locale, links, sources, checker, anchors, calls = false }: {
   blocks: readonly Block[];
   locale: Locale;
   /** The language the blocks are written in, when it is not `locale`. */
@@ -63,21 +64,25 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
   checker: CheckerWords;
   /** A second address for a heading, by its own: one that stays the same in every language (`STATUS_ANCHOR`). */
   anchors?: Readonly<Record<string, string>>;
+  /** Whether a phone can call the phone numbers in the text (`PhoneNumber`): on a carrier's page. */
+  calls?: boolean;
 }) {
   function carrierAddress(id: string): string {
     const own = CARRIER_LINKS[language].find((link) => link.id === id);
     return own ? carrierPath(language, own.slug) : carrierPath(locale, CARRIER_LINKS[locale].find((link) => link.id === id)?.slug);
   }
 
-  function inline(nodes: readonly Inline[]): ReactNode {
+  /** `phones` says whether its phone numbers are to call: not in a heading, a source or a link. `before` is the text before it. */
+  function inline(nodes: readonly Inline[], phones = false, before = ''): ReactNode {
     return nodes.map((node, index) => {
+      const said = phones ? before + plainText(nodes.slice(0, index)) : '';
       switch (node.type) {
-        case 'text': return <Fragment key={index}>{withEmails(node.text)}</Fragment>;
+        case 'text': return <Fragment key={index}>{phones ? withPhones(node.text, said, withEmails) : withEmails(node.text)}</Fragment>;
         case 'code': return <code key={index} className={WORDS.test(node.text) || EVENT_CODE.test(node.text) ? 'guide-words' : undefined}>
           {codeText(node.text)}
         </code>;
-        case 'strong': return <strong key={index}>{inline(node.children)}</strong>;
-        case 'em': return <em key={index}>{inline(node.children)}</em>;
+        case 'strong': return <strong key={index}>{inline(node.children, phones, said)}</strong>;
+        case 'em': return <em key={index}>{inline(node.children, phones, said)}</em>;
         case 'guide': return <a key={index} href={guidePath(guideLanguage(locale), links.find((link) => link.id === node.id)?.slug)}>{inline(node.children)}</a>;
         case 'carrier': return <a key={index} href={carrierAddress(node.id)}>{inline(node.children)}</a>;
         case 'section': return <a key={index} href={`#${node.id}`}>{inline(node.children)}</a>;
@@ -95,25 +100,25 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
       case 'heading': return block.level === 2
         ? <h2 key={index} id={block.id}>{anchors?.[block.id] && anchors[block.id] !== block.id && <span id={anchors[block.id]} className="guide-anchor" />}{inline(block.text)}</h2>
         : <h3 key={index} id={block.id}>{inline(block.text)}</h3>;
-      case 'paragraph': return <p key={index}>{inline(block.text)}</p>;
+      case 'paragraph': return <p key={index}>{inline(block.text, calls)}</p>;
       case 'list': {
-        const items = block.items.map((item, at) => <li key={at}>{inline(item)}</li>);
+        const items = block.items.map((item, at) => <li key={at}>{inline(item, calls)}</li>);
         return block.ordered ? <ol key={index}>{items}</ol> : <ul key={index}>{items}</ul>;
       }
-      case 'note': return <aside key={index} className="guide-note">{inline(block.text)}</aside>;
+      case 'note': return <aside key={index} className="guide-note">{inline(block.text, calls)}</aside>;
       case 'table': return <div key={index} className="guide-table" tabIndex={0}>
         <table>
           <thead><tr>{block.head.map((cell, at) => <th key={at} scope="col">{inline(cell)}</th>)}</tr></thead>
           <tbody>{block.rows.map((row, at) => <tr key={at}>{row.map((cell, column) => column === 0
-            ? <th key={column} scope="row">{inline(cell)}</th>
-            : <td key={column}>{inline(cell)}</td>)}</tr>)}</tbody>
+            ? <th key={column} scope="row">{inline(cell, calls)}</th>
+            : <td key={column}>{inline(cell, calls)}</td>)}</tr>)}</tbody>
         </table>
       </div>;
       case 'steps': return <ol key={index} className="guide-steps">
         {block.items.map(({ title, note }, at) => <li key={at}>
           <span className="guide-steps__mark" aria-hidden="true">{at + 1}</span>
           <strong>{inline(title)}</strong>
-          <span>{inline(note)}</span>
+          <span>{inline(note, calls)}</span>
         </li>)}
       </ol>;
       case 'anatomy': return <figure key={index} className="guide-anatomy">
@@ -131,7 +136,7 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
         {block.stops.map(({ icon, title, note }, at) => <li key={at} className={`tone-${TONES[at % TONES.length]}`}>
           <span className="guide-journey__stop"><JourneyGlyph name={icon} /></span>
           <strong>{inline(title)}</strong>
-          <span>{inline(note)}</span>
+          <span>{inline(note, calls)}</span>
         </li>)}
       </ol>;
       case 'checker': return <NumberChecker key={index} locale={locale} words={checker} carrier={block.carrier} />;

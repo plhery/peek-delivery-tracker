@@ -10536,6 +10536,380 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 167,
+      "title": "Small website improvements",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 670,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 168,
+      "title": "Edge's question behind its bell, per week",
+      "description": "Edge may put its question about notifications behind the bell in its address bar instead of showing it. Peek then says where it is, on the deliveries' invitation, in the notification settings or in a parcel page's \"Notify me\". Per week (from Monday, UTC), by place: sessions told so, sessions that then allowed notifications there and got them (Turned on), and those whose notifications failed after the yes. From Umami's notifications-silent-shown and notifications-silent-allowed events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 671,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('week', e.created_at)::date as \"Week\",\n  case s.string_value when 'card' then 'Invitation' when 'settings' then 'Settings' else 'Notify me' end as \"Place\",\n  count(distinct e.session_id) filter (where e.event_name = 'notifications-silent-shown') as \"Sessions told\",\n  count(distinct e.session_id) filter (where e.event_name = 'notifications-silent-allowed' and o.string_value = 'success') as \"Turned on\",\n  count(distinct e.session_id) filter (where e.event_name = 'notifications-silent-allowed' and o.string_value = 'error') as \"Failed\",\n  round(100.0 * count(distinct e.session_id) filter (where e.event_name = 'notifications-silent-allowed' and o.string_value = 'success')\n    / nullif(count(distinct e.session_id) filter (where e.event_name = 'notifications-silent-shown'), 0), 1) as \"Turned on %\"\nfrom website_event e\nleft join event_data s on s.website_event_id = e.event_id and s.data_key = 'spot'\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nwhere $__timeFilter(e.created_at) and e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2\n  and e.event_name in ('notifications-silent-shown', 'notifications-silent-allowed')\ngroup by 1, 2\norder by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Turned on %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 169,
+      "title": "Links to a number: opened, checked and tapped, per week",
+      "description": "A link to a number fills the field and waits for the reader. Address: /track/<number>, which robots and assistants open too, so the browser check that starts with the field tells them from people; Link: /track#<number>. Per week (from Monday, UTC) on the website: sessions it filled a field for, sessions whose browser check passed or failed (Address without an account only), sessions that pressed Track, and those a parcel came of. From Umami's track-link-shown, -check, -tap and -add events. A robot that runs no scripts is in none of them: the panel of daily visits counts every one.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 671,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with event as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, e.event_name as name, o.string_value as outcome,\n    bool_or(r.string_value = 'address') over (partition by e.session_id, date_trunc('week', e.created_at)) as address\n  from website_event e\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where $__timeFilter(e.created_at) and e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2\n    and e.event_name in ('track-link-shown', 'track-link-check', 'track-link-tap', 'track-link-add')\n)\nselect week as \"Week\", case when address then 'Address' else 'Link' end as \"From\",\n  count(distinct session_id) filter (where name = 'track-link-shown') as \"Opened\",\n  count(distinct session_id) filter (where name = 'track-link-check' and outcome = 'success') as \"Check passed\",\n  count(distinct session_id) filter (where name = 'track-link-check' and outcome = 'error') as \"Check failed\",\n  count(distinct session_id) filter (where name = 'track-link-tap') as \"Tapped Track\",\n  count(distinct session_id) filter (where name = 'track-link-add') as \"Parcel\",\n  round(100.0 * count(distinct session_id) filter (where name = 'track-link-tap')\n    / nullif(count(distinct session_id) filter (where name = 'track-link-shown'), 0), 1) as \"Tapped %\"\nfrom event\ngroup by 1, 2\norder by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 170,
+      "title": "Visits to /track/<number>, daily",
+      "description": "Every visit to /track/<number>, by people, assistants and robots alike, as the server counts it before it leads on to the page. The panel of links to a number says how many opened the page and passed its browser check.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 679,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(track_address_total[1d]))",
+          "legendFormat": "Visits",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#3987e5"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "table",
+      "id": 171,
+      "title": "Several numbers pasted in Add, per week",
+      "description": "A text pasted in the website's Add that names several parcels offers them all. Per week (from Monday, UTC): sessions it offered several numbers, sessions that added all of them, some of them or one, and those where an addition failed. From Umami's add-several-shown and add-several-add events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 679,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('week', e.created_at)::date as \"Week\",\n  count(distinct e.session_id) filter (where e.event_name = 'add-several-shown') as \"Offered\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'all') as \"Added all\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'some') as \"Added some\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'one') as \"Added one\",\n  count(distinct e.session_id) filter (where o.string_value = 'error') as \"Failed\",\n  round(100.0 * count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value in ('all', 'some'))\n    / nullif(count(distinct e.session_id) filter (where e.event_name = 'add-several-shown'), 0), 1) as \"Added several %\"\nfrom website_event e\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2\n  and e.event_name in ('add-several-shown', 'add-several-add')\ngroup by 1\norder by 1 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Added several %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 172,
+      "title": "Phone numbers on carrier pages, per week",
+      "description": "On a phone, a tap on a phone number in a carrier page's text calls it. Per week (from Monday, UTC): sessions that saw such a number, sessions that tapped one, their share, and the carrier page tapped most. From Umami's carrier-phone-shown and carrier-phone-call events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 687,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select date_trunc('week', e.created_at)::date as \"Week\",\n  count(distinct e.session_id) filter (where e.event_name = 'carrier-phone-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'carrier-phone-call') as \"Tapped\",\n  round(100.0 * count(distinct e.session_id) filter (where e.event_name = 'carrier-phone-call')\n    / nullif(count(distinct e.session_id) filter (where e.event_name = 'carrier-phone-shown'), 0), 1) as \"Tapped %\",\n  mode() within group (order by e.url_path) filter (where e.event_name = 'carrier-phone-call') as \"Page tapped most\"\nfrom website_event e\nwhere $__timeFilter(e.created_at) and e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2\n  and e.event_name in ('carrier-phone-shown', 'carrier-phone-call')\ngroup by 1\norder by 1 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tapped %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

@@ -5,7 +5,7 @@ import { PEEK_SITE, renderOnPeek } from '../../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  IPHONE_CHROME, IPHONE_FACEBOOK, IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, IPHONE_X, restoreAlertBrowser, stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY,
+  DESKTOP_EDGE, IPHONE_CHROME, IPHONE_FACEBOOK, IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, IPHONE_X, restoreAlertBrowser, stubAlertBrowser, stubBell, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY,
 } from '../../test/alertBrowser';
 import type { ApiPublicParcelResponse } from '../../generated/apiContract';
 import { LINK_ID, OWNER_KEY } from '../../test/parcelLinks';
@@ -168,6 +168,20 @@ describe('the Notify me sheet', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('The browser didn’t get a yes. Choose Turn on to be asked again.');
     expect(screen.getByRole('button', { name: 'Turn on' })).toBeEnabled();
     expect(mocks.track).toHaveBeenCalledExactlyOnceWith('parcel-link-alerts', 'error', undefined, 'dismissed');
+  });
+
+  it('says where Edge put its question, and turns the alert on once it is answered there', async () => {
+    stubAlertBrowser({ answer: 'default', userAgent: DESKTOP_EDGE });
+    const bell = stubBell();
+    const user = userEvent.setup();
+    open();
+    await user.click(screen.getByRole('button', { name: 'Turn on' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Click the bell at the left of the address bar: Edge put its question there.');
+    expect(mocks.track.mock.calls).toEqual([['parcel-link-alerts', 'error', undefined, 'silent'], ['notifications-silent-shown', undefined, 'page']]);
+    await bell.answer('granted');
+    expect(await screen.findByText('Notifications are on in this browser')).toBeVisible();
+    expect(mocks.set).toHaveBeenCalledTimes(1);
+    expect(mocks.track).toHaveBeenLastCalledWith('notifications-silent-allowed', 'success', 'page');
   });
 
   it('opens on plain guidance where notifications are blocked, missing, or not sent by this server', () => {

@@ -38,13 +38,14 @@ import { countdown } from './lookup/resting';
 import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
+import { canVerifyLookup, getLookupProof, LookupVerificationError } from './lookup/verification';
 import { parcelCode } from './parcelCode';
 import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { askedAdd, onAskedAdd, takeAskedAdd } from './askedAdd';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
 import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, shopParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
-import { takeTrackLink } from './trackAddress';
+import { takeTrackLink, type TrackLink } from './trackAddress';
 import { TrackLinkApp } from './TrackLinkApp';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 
@@ -139,12 +140,16 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   useEffect(() => { filled.current = filling?.id ?? null; });
   // The number a link to it put in the field (`/track#<number>`), offered to the app on a phone; its first lookup is counted.
   const [linked, setLinked] = useState<string | null>(null);
-  const fromLink = useRef(false);
+  const fromLink = useRef<TrackLink | null>(null);
+  /** Counts what became of a link to a number, and whether the number stood in the address. */
+  const countLink = useCallback((name: string) => {
+    if (fromLink.current) trackAction(name, undefined, 'door', ...fromLink.current.address ? ['address'] as const : []);
+  }, []);
   const lookup = useLookup(works, useCallback(({ id, key, view }: ParcelLookup) => {
-    if (fromLink.current) trackAction('track-link-add', undefined, 'door');
-    fromLink.current = false;
+    countLink('track-link-add');
+    fromLink.current = null;
     onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) });
-  }, [onTracked]), relinking,
+  }, [onTracked, countLink]), relinking,
   useCallback((id: string) => { if (filled.current) foldOrder(filled.current, id); }, []));
   const { state, found: surveyed, retryIn, send } = lookup;
   // What signing in unlocks is asked here, over the door, and what was typed waits for the deliveries' add sheet.
@@ -337,17 +342,25 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   // the visitor's allowance until they do.
   useEffect(() => {
     if (account === 'checking' || covered || !works) return;
-    const text = takeTrackLink();
-    if (!text) return;
+    const link = takeTrackLink();
+    if (!link) return;
+    const { text } = link;
     if (field.current) field.current.value = text;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address, which only the live page can read
     touch();
     send({ type: 'edit', text, via: 'typing' });
     send({ type: 'pause', text });
-    trackAction('track-link-shown', undefined, 'door');
-    fromLink.current = true;
+    fromLink.current = link;
+    countLink('track-link-shown');
     setLinked(text);
-  }, [account, covered, works, send, touch]);
+    // Robots and assistants open these addresses too: how the browser check the field just started ends tells them from people.
+    if (link.address && canVerifyLookup()) {
+      void getLookupProof().then((proof) => { if (proof) trackAction('track-link-check', 'success', 'door', 'address'); }, (error: unknown) => {
+        const reason = error instanceof LookupVerificationError ? error.reason : 'other';
+        if (reason !== 'other') trackAction('track-link-check', 'error', 'door', reason);
+      });
+    }
+  }, [account, covered, works, send, touch, countLink]);
 
   // An assistant in the browser asked Add to hold a number (devicePageTools.ts), once a parcel's page over the door has
   // closed: the number goes in the field as if typed, under the same wait, and waits there for the reader to track it.
@@ -362,7 +375,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'edit', text, via: 'typing' });
     send({ type: 'pause', text });
     // The number is no link's: what it adds is not counted as one.
-    fromLink.current = false;
+    fromLink.current = null;
     form.current?.scrollIntoView?.({ block: 'center', behavior: still ? 'instant' : 'smooth' });
     field.current?.focus({ preventScroll: true });
   }, [asked, account, covered, works, send, touch, still]);
@@ -415,6 +428,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     }
     const typed = field.current?.value ?? '';
     if (typed !== state.text) send({ type: 'edit', text: typed, via: 'typing' });
+    countLink('track-link-tap');
     send({ type: 'submit' });
   }
 

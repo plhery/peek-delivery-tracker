@@ -435,6 +435,20 @@ describe('App', () => {
     expect(counted).not.toHaveBeenCalledWith('track-link-add', undefined, 'add');
   });
 
+  it('counts apart a link whose number stood in the address', async () => {
+    const counted = vi.spyOn(await import('./lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    window.history.replaceState({}, '', '/track#/LF123436785DE');
+    holdTrackLink();
+    const user = userEvent.setup();
+    renderApp(createDemoRepo(window.localStorage));
+    const sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('LF123436785DE');
+    expect(counted).toHaveBeenCalledWith('track-link-shown', undefined, 'add', 'address');
+    await user.click(within(sheet).getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('track-link-add', undefined, 'add', 'address'));
+  });
+
   it('says in the add sheet, once, why content shared to the installed PWA did not come through', async () => {
     const fetch = vi.fn().mockResolvedValue(new Response(null, { status: 404 }));
     vi.stubGlobal('fetch', fetch);

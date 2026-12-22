@@ -3,7 +3,8 @@ import 'server-only';
 import { isAmazonTrackingNumber } from '../lib/amazon';
 import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber } from '../lib/carriers';
 import {
-  carrierNumberInText, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText,
+  carrierNumberInText, certainNumbers, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText,
+  linkedNumbersOnce, nonTrackingShape, numberAlone,
   type LabelledCode, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
@@ -68,12 +69,6 @@ export type ParcelAddition =
  * ("01234567890128Example Shop", "1Z999AA10123456784Example Shop"). The number is read on its own line.
  */
 const GLUED_CELL = /^([ \t]*(?=(?:[A-Z]*\d){8})[0-9A-Z]{9,39}\d)(?=\p{Lu}\p{Ll}{2})/gmu;
-/**
- * A page's name at a link's end, which the parser reads as a number after a tracking word in it: "your-parcel-2" in a
- * carrier's help page "…/help/track-your-parcel-2". Words in small letters joined by hyphens, then a short number: no
- * carrier writes its number so.
- */
-const PAGE_NAME = /^\p{Ll}+(?:-\p{Ll}+)*-\d{1,3}$/u;
 /** A label that ends its line, as an email's plain text prints a table: "Sendungsnummer:" and the number below. */
 const LABEL_ENDING_ITS_LINE = /:[ \t]*(?:\r?\n[ \t]*){1,2}(?=\S)/g;
 /**
@@ -104,7 +99,7 @@ function underLastColumn(header: string, row: string): string {
 /**
  * The tracking numbers a text names: those a carrier claims with certainty, read as the Add sheet reads a pasted
  * message (`numbersInText`) with its guards that a shop's order number is never one, nor a page's name a link ends
- * with (PAGE_NAME), and after them those the text's own label calls a tracking number though their shape proves no
+ * with (`certainNumbers`), and after them those the text's own label calls a tracking number though their shape proves no
  * carrier (`labelledNumbersInText`). Each once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the
  * text. A label alone on its line names the number on the next, and a number glued to the next cell's words stands on
  * its own (GLUED_CELL). A link that names a printed number's parcel by another value adds nothing (`linkedNumbersOnce`).
@@ -122,8 +117,7 @@ function underLastColumn(header: string, row: string): string {
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
   const read = readPart(text);
-  const certain = numbersInText(read)
-    .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !PAGE_NAME.test(match.trackingNumber));
+  const certain = certainNumbers(read);
   const named = new Set(certain.map(({ normalized }) => normalized));
   const joined = labelsJoined(read);
   const labelled = labelledNumbersInText(joined, trust)
@@ -324,33 +318,6 @@ const labelsJoined = (read: string) => read.replace(EMPHASIS, '$2').replace(LABE
  */
 export function labelledCodes(text: string): LabelledCode[] {
   return labelledCodesInText(labelsJoined(readPart(text)));
-}
-
-/** The shortest part of a text's number that a link may name its parcel by: Planzer's shipment half. */
-const SHORTEST_LINKED_PART = 8;
-
-/**
- * A text's numbers with a link's read once when it names a parcel the text prints, by part of the printed number or
- * by a value that holds it: Planzer's emails print `reference.shipment` and link the shipment alone, and a DPD link
- * adds the check digit. The printed number stays, with the link's carrier when the text named none.
- */
-function linkedNumbersOnce(numbers: readonly NumberInText[]): NumberInText[] {
-  const printed = numbers.filter(({ match }) => match.source !== 'link');
-  const surer = new Map<NumberInText, NumberInText>();
-  const read = numbers.filter((link) => {
-    if (link.match.source !== 'link') return true;
-    const number = printed.find(({ normalized }) => {
-      const [shorter, longer] = normalized.length < link.normalized.length ? [normalized, link.normalized] : [link.normalized, normalized];
-      return shorter.length >= SHORTEST_LINKED_PART && shorter.length < longer.length && longer.includes(shorter);
-    });
-    if (!number) return true;
-    if (number.match.carrier === 'unknown' && link.match.confidence === 'high') surer.set(number, link);
-    return false;
-  });
-  return read.map((number) => {
-    const link = surer.get(number);
-    return link ? { ...number, match: { ...link.match, trackingNumber: number.match.trackingNumber } } : number;
-  });
 }
 
 /** The longest labelled number that a shop's email must back with a courier's name: an order's or a shop's own shipment's length. */

@@ -57,7 +57,7 @@ import {
   type SharedParcel,
 } from './lib/shareTarget';
 import { takePendingAdd } from './peek/pendingAdd';
-import { takeTrackLink } from './peek/trackAddress';
+import { takeTrackLink, type TrackLink } from './peek/trackAddress';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
@@ -193,8 +193,8 @@ export default function App({
   // The add sheet opened from the app icon's "Paste tracking number" pastes as it opens.
   const [pasteOnOpen, setPasteOnOpen] = useState(false);
   // The add sheet a link to a number opened, until it has closed: the parcel it adds is counted.
-  const fromLink = useRef(false);
-  useEffect(() => { if (!adding) fromLink.current = false; }, [adding]);
+  const fromLink = useRef<TrackLink | null>(null);
+  useEffect(() => { if (!adding) fromLink.current = null; }, [adding]);
   const closeAdd = () => {
     setAdding(false);
     setShared(null);
@@ -204,7 +204,7 @@ export default function App({
   // Settings asked to open on a page: Add's Emails or ChatGPT.
   const [settingsAt, setSettingsAt] = useState<{ page: 'inbox' | 'assistants'; at: number }>();
   const appShortcut = useRef<AppShortcut | null>(null);
-  const trackLink = useRef<string | null | undefined>(undefined);
+  const trackLink = useRef<TrackLink | null | undefined>(undefined);
   const [parcelBurst, setParcelBurst] = useState<string | null>(null);
   const finishParcelBurst = useCallback(() => setParcelBurst(null), []);
   // What was just archived, a parcel or an order: the toast offers to bring it back.
@@ -295,11 +295,11 @@ export default function App({
       if (!active) return;
       if (received && 'input' in received) trackAction('parcel-share-received');
       const typed = received ? null : takePendingAdd();
-      const given = typed ?? (received ? null : linked);
+      const given = typed ?? (received ? null : linked?.text ?? null);
       const opened = received ?? (given ? { input: { label: '', trackingInput: given } } : null);
       if (!received && !typed && linked) {
-        trackAction('track-link-shown', undefined, 'add');
-        fromLink.current = true;
+        trackAction('track-link-shown', undefined, 'add', ...linked.address ? ['address'] as const : []);
+        fromLink.current = linked;
       }
       if (opened) {
         setShared(opened);
@@ -415,7 +415,7 @@ export default function App({
   // number, which the reader then adds or not (pageTools.ts). Add opens again with a new number.
   const [addSheet, setAddSheet] = useState(0);
   // The number an assistant gave is no link's: what it adds is not counted as one.
-  useEffect(() => { if (addSheet) fromLink.current = false; }, [addSheet]);
+  useEffect(() => { if (addSheet) fromLink.current = null; }, [addSheet]);
   usePageTools(listedSource({ mode, readAt, retryLoad, currentParcels }, {
     open: (id) => {
       closeAdd();
@@ -974,8 +974,8 @@ export default function App({
           onAdd={addParcel}
           onClose={closeAdd}
           onAdded={(id) => {
-            if (fromLink.current) trackAction('track-link-add', undefined, 'add');
-            fromLink.current = false;
+            if (fromLink.current) trackAction('track-link-add', undefined, 'add', ...fromLink.current.address ? ['address'] as const : []);
+            fromLink.current = null;
             // The order whose number this was is the parcel now: its card and its page go.
             if (numberFor) {
               parcelOrders.taken(numberFor.order.id);

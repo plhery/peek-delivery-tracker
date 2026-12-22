@@ -2,6 +2,7 @@ import type { Locale } from '../i18n';
 import type { AlertsReason } from '../lib/analytics';
 import { pageLocale } from '../lib/locale';
 import { decodePublicKey } from '../lib/pushKey';
+import { askForNotifications } from '../lib/silentRequest';
 import { uid } from '../lib/uid';
 import { linkNote, notedAlerts, noteLink, type DeviceAlert } from './deviceNotes';
 import { ParcelLinkError, parcelAlertActive, removeParcelAlert, setParcelAlert, type ParcelAlertPreset, type ParcelAlerts } from './links';
@@ -21,24 +22,17 @@ export type AlertSupport = 'ready' | 'install' | 'blocked' | 'unsupported' | 'un
 
 /**
  * Why turning alerts on stopped short of the server. A refused request reaches the caller as its `ParcelLinkError`.
- * `worker`: the page's service worker wasn't ready in time; the reader is told as for `unsupported`.
+ * `silent`: Edge put its question behind the bell in its address bar. `worker`: the page's service worker wasn't ready
+ * in time; the reader is told as for `unsupported`.
  */
 export class AlertError extends Error {
-  constructor(readonly kind: 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'failed', cause?: unknown) {
+  constructor(readonly kind: 'blocked' | 'dismissed' | 'silent' | 'unsupported' | 'worker' | 'failed', cause?: unknown) {
     super(`Parcel alert: ${kind}`, { cause });
     this.name = 'AlertError';
   }
 }
 
 const REFUSED_KINDS: readonly string[] = ['unavailable', 'stopped', 'full', 'burst', 'daily', 'refused', 'validation'];
-
-/**
- * Desktop Edge, which may answer a site's notification request with a crossed-out bell at the left of
- * its address bar instead of a prompt: the page hears no yes while the bell holds the request.
- */
-export function quietRequests(userAgent = navigator.userAgent): boolean {
-  return /\bEdg\//.test(userAgent);
-}
 
 /** Why turning alerts on failed, as analytics counts it: one fixed word, never the error itself. */
 export function alertFailure(error: unknown): AlertsReason {
@@ -153,7 +147,8 @@ export async function turnOnAlert({ linkId, key, alerts, preset, locale }: {
   const support = alertSupport(alerts);
   if (support === 'blocked') throw new AlertError('blocked');
   if (support !== 'ready') throw new AlertError('unsupported');
-  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  const { permission, silent } = await askForNotifications();
+  if (silent) throw new AlertError('silent');
   if (permission !== 'granted') throw new AlertError(permission === 'denied' ? 'blocked' : 'dismissed');
 
   let subscription: PushSubscription | null = null;

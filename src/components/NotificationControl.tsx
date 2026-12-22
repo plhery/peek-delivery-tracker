@@ -25,6 +25,7 @@ import {
   useNotificationPreferences,
 } from '../store/notificationPreferences';
 import { type MessageKey, type Translate, useI18n } from '../i18n';
+import { SilentRequestError, useOnceAllowed } from '../lib/silentRequest';
 import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer, HomeScreenInstead } from './AppOffer';
 import { HomeScreenSteps } from './HomeScreenSteps';
@@ -54,6 +55,7 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
   const [error, setError] = useState<string | null>(null);
   // Opening the sheet again after an error asks again.
   const [attempt, setAttempt] = useState(0);
+  const onceAllowed = useOnceAllowed();
   // The saved preferences are the account's shared copy; the radios hold a draft until it is saved.
   const preferences = useNotificationPreferences(apiAuth);
   const [draft, setDraft] = useState<EventPreset | null>(null);
@@ -100,7 +102,8 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
     setPreferencesNotice(null);
   }
 
-  async function enable() {
+  /** `bell`: Edge's question behind its bell was just answered with a yes. */
+  async function enable(bell = false) {
     if (!state || state.kind !== 'prompt') return;
     setBusy(true);
     setError(null);
@@ -108,11 +111,18 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
       const testSent = await enablePushNotifications(state.publicKey, apiAuth, locale);
       if (apiAuth) dismissNotificationInvitation(apiAuth.userId);
       trackAction('notifications-enable', 'success');
+      if (bell) trackAction('notifications-silent-allowed', 'success', 'settings');
       setState({ kind: 'enabled', publicKey: state.publicKey });
       if (!testSent) setError(t('notifications.error.welcome'));
     } catch (reason) {
       trackAction('notifications-enable', 'error');
-      setError(userErrorMessage(reason, t, 'notifications.error.enable'));
+      if (bell) trackAction('notifications-silent-allowed', 'error', 'settings');
+      const silent = reason instanceof SilentRequestError;
+      setError(silent ? t('notifications.prompt.edge') : userErrorMessage(reason, t, 'notifications.error.enable'));
+      if (silent) {
+        trackAction('notifications-silent-shown', undefined, 'settings');
+        onceAllowed(() => void enable(true));
+      }
       setState(await inspectPushState(apiAuth));
     } finally {
       setBusy(false);

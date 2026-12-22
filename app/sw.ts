@@ -211,7 +211,7 @@ const serwist: Serwist = new Serwist({
       matcher: ({ sameOrigin, url }) => (
         !sameOrigin || url.pathname.startsWith('/api/') || url.pathname === '/health' || url.pathname === '/invite'
           || url.pathname === '/maintenance.json'
-          || url.pathname.startsWith('/i/') || url.pathname.startsWith('/p/') || url.pathname.startsWith('/oauth/')
+          || url.pathname.startsWith('/i/') || url.pathname.startsWith('/p/') || url.pathname.startsWith('/track/') || url.pathname.startsWith('/oauth/')
       ),
       handler: new NetworkOnly(),
     },

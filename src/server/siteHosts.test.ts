@@ -192,6 +192,13 @@ describe('the page proxy', () => {
     for (const path of ['/', '/privacy', '/apps']) expect(rewrite(path), path).toBeNull();
   });
 
+  it('answers `/track/<text>` with the 404 page where the text is no number’s', () => {
+    const rewrite = (path: string) => page(`https://peek.example.test${path}`, { headers: { host: 'peek.example.test' } }).headers.get('x-middleware-rewrite');
+    for (const path of ['/track', '/track/TEST0001', '/track/0123%204567%208901']) expect(rewrite(path), path).toBeNull();
+    for (const path of ['/track/hello', '/track/%3Cnumber%3E', '/track/TEST0001/map']) expect(rewrite(path), path).toBe('https://peek.example.test/_not-found');
+    expect(unstable_doesMiddlewareMatch({ config, url: '/track/hello' })).toBe(true);
+  });
+
   it('sends an iPhone from `/app` to the App Store where the site holds no version back, and leaves it to the page where it does', () => {
     const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
     const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36';

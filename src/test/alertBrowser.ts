@@ -1,3 +1,4 @@
+import { act } from '@testing-library/react';
 import { vi } from 'vitest';
 
 type Permission = 'default' | 'granted' | 'denied';
@@ -7,6 +8,8 @@ export const TEST_PUSH_ENDPOINT = 'https://push.example.test/send/abc';
 /** A VAPID public key's shape, made of nothing. */
 export const TEST_PUSH_KEY = `B${'A'.repeat(86)}`;
 export const IPHONE_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+/** Edge on a computer, which may answer a request without showing it. */
+export const DESKTOP_EDGE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0';
 /** Safari 27, whose bar keeps Share inside its page menu. */
 export const IPHONE_SAFARI_27 = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
 /** Chrome on iPhone, whose Share button sits in its address bar. */
@@ -55,9 +58,23 @@ export function stubAlertBrowser({ permission = 'default', answer = 'granted', e
   return { state, subscription, pushManager, requestPermission, drop: () => { current = null; } };
 }
 
+/** The bell in Edge's address bar: `answer` is what the reader chooses there, after the page's request was settled. */
+export function stubBell() {
+  const status = new EventTarget();
+  Object.defineProperty(navigator, 'permissions', { configurable: true, value: { query: vi.fn(async () => status) } });
+  return {
+    answer: (permission: Permission) => act(async () => {
+      const { requestPermission } = Notification;
+      vi.stubGlobal('Notification', { permission, requestPermission });
+      status.dispatchEvent(new Event('change'));
+    }),
+  };
+}
+
 export function restoreAlertBrowser(): void {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   Reflect.deleteProperty(navigator, 'serviceWorker');
   Reflect.deleteProperty(navigator, 'standalone');
+  Reflect.deleteProperty(navigator, 'permissions');
 }

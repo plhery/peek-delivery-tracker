@@ -497,9 +497,10 @@ Key server modules:
     link a link's alert is for: an open page of that parcel reads it at once, and so does the
     device's list that holds it, fresh or not (`serverUpdates.ts`).
     The calendar file is made in the browser. A request the browser leaves unanswered
-    says so, and desktop Edge, which may hold it behind a crossed-out bell at the left of its
-    address bar instead of asking, names that bell; Edge blocks the site after a few such
-    requests, and the reader then gets the blocked guidance.
+    says so. Desktop Edge may hold it behind a crossed-out bell at the left of its address bar
+    instead of asking; when it stayed silent (`silentRequest.ts`), the page names that bell, as the
+    account's settings and invitation do, and finishes once the reader allows notifications there.
+    Edge blocks the site after a few such requests, and the reader then gets the blocked guidance.
   - The iPhone app follows a link without an account and holds its alert with its APNs
     device token in place of a browser's subscription (`/api/public/parcels/{id}/app-alerts`),
     the Android app with its FCM token, or its installation token with a UnifiedPush
@@ -1427,6 +1428,7 @@ Key server modules:
 | `/de`, `/fr`, `/it`, `/es`, `/pt`, `/pt-br`, `/pl`, `/ru`, `/zh` | The landing in that language to anyone, whatever the browser prefers. English is at `/`, where `/en` leads |
 | `/p/<id>` | One parcel, to anyone with the link |
 | `/track#<number>` | A link to a number: the landing, its field filled with the number after the `#` as if typed, which waits there to be tracked, and on a phone a row that opens it in the app's Add (the apps' own scheme on an iPhone, an intent link with the app's page as fallback on Android). Someone signed in gets their deliveries with Add filled. The number, percent-encoded, stays after the `#`, which no server reads: `instrumentation-client.ts` takes it out of the address before the router reads it, and the page moves to `/` once it has put it in the field. The apps open the address in Add, filled; the Android app claims it, while the iPhone's association doesn't list it yet. `noindex` |
+| `/track/<number>` | The same link as people and assistants guess it: the server answers a redirect to `/track#/<number>` ([route](../app/track/%5Bnumber%5D/route.ts)), so the page opens with the number in the field and looks nothing up by itself. It takes letters, digits, spaces, dots and dashes with at least four digits; any other text gets the 404 page (`proxy.ts`). The number is in no log, error report, count or cache; `noindex` |
 | `/sample` | A made-up parcel on a parcel page, told by the browser: nothing is asked of the server or kept on the device. Its "Home page" link leads back to the landing |
 | `/i/<key>`, `/invite` | A friend invitation ([FRIENDS.md](FRIENDS.md)) |
 | `/demo` | The demo deliveries, kept on the device, to anyone; leaving the demo returns to `/` |

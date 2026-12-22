@@ -7,6 +7,7 @@ import type { Translate } from '../lib/messages';
 import { CarrierCard } from './CarrierIndex';
 import { CarrierTracker } from './CarrierTracker';
 import { carrierPath } from './paths';
+import { callsNumbers } from './phones';
 import { SectionReads } from './SectionReads';
 
 /** The second address of a carrier page's status section, beside its heading's own (`statusHeading`). */
@@ -19,6 +20,7 @@ const STATUS_ANCHOR = 'statuses';
  * a language with pages alone has its title and text in that language, and
  * everything around them in `locale`. Its status section has a second address, which released apps link,
  * the same in every language (`STATUS_ANCHOR`), and the parts of the page that are read are counted (`SectionReads`).
+ * On a phone, a tap on a phone number in the text calls it (`callsNumbers`).
  */
 export function CarrierPage({ text, carrier, locale, language = locale, t, guides, others, statuses }: {
   text: CarrierText;
@@ -44,7 +46,7 @@ export function CarrierPage({ text, carrier, locale, language = locale, t, guide
       <CarrierTracker locale={locale} carrier={carrier.id} color={carrier.color} label={t('carriers.track.label', { carrier: carrier.name })}
         placeholder={t('add.trackingPlaceholder')} action={t('sample.yours.action')} note={t('carriers.independent', { carrier: carrier.name })} />
       <GuideText blocks={text.blocks} locale={locale} language={language} t={t} links={guides}
-        anchors={statuses ? { [statuses]: STATUS_ANCHOR } : undefined} />
+        anchors={statuses ? { [statuses]: STATUS_ANCHOR } : undefined} calls={callsNumbers(carrier.id, language)} />
       <GuideCta locale={locale} t={t} />
       <SectionReads page={carrier.id} language={language} />
     </article>

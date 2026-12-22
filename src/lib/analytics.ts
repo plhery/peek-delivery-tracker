@@ -30,7 +30,7 @@ export type AppFunction = 'list-parcels' | 'get-parcel' | 'open-parcel' | 'add-p
 /** Why an assistant's call failed, sent with `app-function` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AppFunctionFailure = 'invalid' | 'not-found' | 'demo' | 'failed';
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
-export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
+export type AlertsReason = 'blocked' | 'dismissed' | 'silent' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
 type WidgetFamily = '100' | '102' | '103' | '104' | '105' | '106' | '110' | '120' | '200' | '300' | '400' | '600';
 /**
@@ -56,7 +56,11 @@ export type CheckReason = 'opened' | 'refresh';
 export type CarrierAskReason = 'guess' | 'several' | 'none';
 /** Which of the question's buttons was tapped: a carrier by its place, or "Another carrier". */
 export type CarrierAskSpot = 'first' | 'second' | 'third' | 'other';
-export type AnalyticsReason = CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
+/** Which of a pasted text's several numbers Add added: all of them, some or one, sent with `add-several-add`. */
+export type AddSeveralReason = 'all' | 'some' | 'one';
+/** A link to a number whose number stood in the address (`/track/<number>`), sent with the `track-link-*` events. */
+export type TrackLinkReason = 'address';
+export type AnalyticsReason = AddSeveralReason | TrackLinkReason | CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
   | AppFunctionFailure | CheckReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;

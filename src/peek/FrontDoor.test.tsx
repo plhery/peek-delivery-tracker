@@ -19,7 +19,7 @@ import { forgetDeviceChecks } from './lookup/deviceList';
 import { LookupVerificationError } from './lookup/verification';
 import { takePendingAdd } from './pendingAdd';
 import { askAdd, askedAdd, takeAskedAdd } from './askedAdd';
-import { holdTrackLink, takeTrackLink } from './trackAddress';
+import { holdTrackLink, takeTrackLink, trackLinkOf } from './trackAddress';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
 import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
 import { archiveRecent, forgetAllRecents, freezeRecent, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
@@ -1105,7 +1105,71 @@ describe('FrontDoor', () => {
       await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
       expect(screen.getByRole('textbox', { name: 'Tracking number or link' })).toHaveValue('');
       view.unmount();
-      expect(takeTrackLink()).toBe(UPS);
+      expect(takeTrackLink()).toEqual({ text: UPS, address: false });
+    });
+
+    describe('whose number stood in the address', () => {
+      const linkAt = (number: string) => {
+        window.history.replaceState(null, '', trackLinkOf(number, new URLSearchParams()));
+        holdTrackLink();
+        onTestFinished(() => { takeTrackLink(); });
+      };
+      const checked = async (answer: () => Promise<string | null>) => {
+        const asked = vi.spyOn(await import('./lookup/verification'), 'getLookupProof').mockImplementation(answer);
+        const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+        onTestFinished(() => { asked.mockRestore(); counted.mockRestore(); });
+        return { asked, links: () => counted.mock.calls.filter(([name]) => name.startsWith('track-link-')), counted };
+      };
+
+      it('fills the field and looks nothing up, and counts the browser check, each press of Track and the parcel', async () => {
+        const { links, counted } = await checked(async () => 'proof');
+        linkAt(UPS);
+        const { field, user } = door();
+        await waitFor(() => expect(links()).toEqual([
+          ['track-link-shown', undefined, 'door', 'address'],
+          ['track-link-check', 'success', 'door', 'address'],
+        ]));
+        expect(field).toHaveValue(UPS);
+        expect(window.location.href).toBe(`${window.location.origin}/`);
+        expect(mocks.lookup).not.toHaveBeenCalled();
+        expect(mocks.detect).not.toHaveBeenCalled();
+        mocks.lookup.mockRejectedValueOnce(new ParcelLinkError('server'));
+        await user.click(screen.getByRole('button', { name: 'Track' }));
+        await user.click(await screen.findByRole('button', { name: 'Try again' }));
+        await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+        expect(links().slice(2)).toEqual([
+          ['track-link-tap', undefined, 'door', 'address'],
+          ['track-link-tap', undefined, 'door', 'address'],
+          ['track-link-add', undefined, 'door', 'address'],
+        ]);
+        expect(JSON.stringify(counted.mock.calls)).not.toContain(UPS);
+      });
+
+      it('counts why the browser check failed, and nothing for one the page itself ended or never needed', async () => {
+        for (const [answer, last] of [
+          [async () => { throw new LookupVerificationError('widget-600010'); }, ['track-link-check', 'error', 'door', 'widget-600010']],
+          [async () => { throw new LookupVerificationError('other'); }, ['track-link-shown', undefined, 'door', 'address']],
+          [async () => null, ['track-link-shown', undefined, 'door', 'address']],
+        ] as const) {
+          const { asked, links, counted } = await checked(answer);
+          linkAt(UPS);
+          const { view } = door();
+          await waitFor(() => expect(asked).toHaveBeenCalled());
+          await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+          await waitFor(() => expect(links().at(-1)).toEqual(last));
+          view.unmount();
+          asked.mockRestore();
+          counted.mockRestore();
+        }
+      });
+
+      it('asks nothing more of a number after the `#`', async () => {
+        const { asked, links } = await checked(async () => 'proof');
+        linkTo(UPS);
+        door();
+        await waitFor(() => expect(links()).toEqual([['track-link-shown', undefined, 'door']]));
+        expect(asked).not.toHaveBeenCalled();
+      });
     });
   });
 

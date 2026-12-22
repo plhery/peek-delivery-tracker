@@ -1,0 +1,54 @@
+import { certainNumbers, linkedNumbersOnce, numberAlone, type NumberInText } from '../peek/lookup/reading';
+import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
+import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
+import { carrierRequirements, isPickupCode, notTrackingNumber, requirementSatisfied } from './carriers';
+import { initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
+import { rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
+
+/** The most numbers Add offers at once, as many as an email adds. */
+const MOST_NUMBERS = 10;
+/** The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter. */
+const SHORTEST_BETWEEN_SPACES = 10;
+
+/** The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit. */
+function listed(text: string): NumberInText[] | null {
+  const parts = text.split(/[\r\n,;\t]+/).map((part) => part.trim()).filter(Boolean);
+  const words = parts.length === 1 ? parts[0]!.split(/\s+/) : [];
+  const numbers = (words.length > 1 && words.every((word) => word.length >= SHORTEST_BETWEEN_SPACES) ? words : parts).map((part) => numberAlone(part));
+  return numbers.length > 1 && numbers.every((number) => number !== null) ? numbers : null;
+}
+
+/**
+ * The parcels' numbers a text pasted in Add names, when there are several: a list of numbers, or those a message names,
+ * read as an email's. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
+ */
+export function severalNumbers(text: string, country: string | null): NumberInText[] {
+  if (!text.trim()) return [];
+  const each = new Map((listed(text) ?? linkedNumbersOnce(certainNumbers(text)))
+    .filter(({ normalized, match }) => !isAmazonTrackingNumber(normalized) && !requiresAmazonAccount(match.carrier)
+      && !isPickupCode(normalized) && !notTrackingNumber(normalized, country))
+    .map((number) => [number.normalized, number]));
+  return each.size > 1 ? [...each.values()].slice(0, MOST_NUMBERS) : [];
+}
+
+/**
+ * One of several numbers as Add sends it: with the carrier its format names, and the postcode given before where that
+ * carrier needs one. Without what its carrier needs it goes under none, and the parcel's page asks, as for an email's.
+ */
+export function oneOfSeveral({ normalized, match }: NumberInText, postcodes: readonly GivenPostcode[], region: string | null):
+Pick<NewParcelInput, 'trackingNumber' | 'trackingUrl' | 'dpdPostcode' | 'dpdPostcodeCountry'> & { carrier: CarrierId; carrierFrom: CarrierFrom } {
+  const trackingNumber = match.trackingNumber.trim();
+  const { carrier } = match;
+  const unnamed = { trackingNumber, carrier: 'unknown', carrierFrom: 'none' } as const;
+  if (carrier === 'unknown' || match.confidence === 'low') return unnamed;
+  const fields = carrierRequirements(carrier, normalized);
+  const { value, country } = rememberedPostcodeField(carrier, normalized, fields.find(({ field }) => field === 'dpdPostcode'), undefined, postcodes);
+  const from = initialPostcodeCountry(carrier, normalized, [country, region]);
+  const given = { dpdPostcode: value.trim().toUpperCase(), trackingUrl: match.trackingUrl ?? '', phoneDigits: '' };
+  if (!fields.every((field) => requirementSatisfied(postcodeFieldFor(field, carrier, normalized, from), given[field.field]))) return unnamed;
+  return {
+    trackingNumber, carrier, carrierFrom: 'format',
+    ...fields.some(({ field }) => field === 'trackingUrl') && given.trackingUrl ? { trackingUrl: given.trackingUrl } : {},
+    ...given.dpdPostcode ? { dpdPostcode: given.dpdPostcode, dpdPostcodeCountry: sentPostcodeCountry(carrier, from) } : {},
+  };
+}

@@ -7,8 +7,9 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { appStoreLink } from '../../lib/appStore';
 import { homeScreenPath } from '../../lib/homeScreen';
+import { useOnceAllowed } from '../../lib/silentRequest';
 import { useAppStore } from '../../SiteContext';
-import { AlertError, alertFailure, alertSupport, deviceAlert, quietRequests, turnOffAlert, turnOnAlert, type AlertSupport } from '../alerts';
+import { AlertError, alertFailure, alertSupport, deviceAlert, turnOffAlert, turnOnAlert, type AlertSupport } from '../alerts';
 import { alertsForAll, setAlertsForAll, useAlertsForAll } from '../alertsForAll';
 import { appParcelURL, appStoreVisited, noteAppStoreVisit } from '../appLink';
 import { noteLink, useLinkNote } from '../deviceNotes';
@@ -31,8 +32,7 @@ const SUPPORT_GUIDANCE: Partial<Record<AlertSupport, MessageKey>> = {
 
 function failureKey(error: unknown): MessageKey {
   if (error instanceof AlertError) {
-    // Desktop Edge may have put the request behind a bell in its address bar: the reader is told where.
-    return error.kind === 'blocked' ? 'alerts.blocked' : error.kind === 'dismissed' ? quietRequests() ? 'alerts.dismissed.edge' : 'alerts.dismissed'
+    return error.kind === 'blocked' ? 'alerts.blocked' : error.kind === 'dismissed' ? 'alerts.dismissed' : error.kind === 'silent' ? 'notifications.prompt.edge'
       : error.kind === 'unsupported' || error.kind === 'worker' ? 'alerts.unsupported' : 'notifications.error.enable';
   }
   if (error instanceof ParcelLinkError && ['full', 'unconfigured', 'stopped', 'unavailable', 'burst', 'offline'].includes(error.kind)) return parcelLinkErrorKey(error);
@@ -95,6 +95,7 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
   const [error, setError] = useState<MessageKey | null>(null);
   const [said, setSaid] = useState<MessageKey | null>(null);
   const [visited, setVisited] = useState(appStoreVisited);
+  const onceAllowed = useOnceAllowed();
   const on = noted ?? null;
   const demo = !!alerts?.available && !alerts.vapidPublicKey;
   // The server offers the app only where the site has one.
@@ -109,7 +110,8 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
     return () => { disposed = true; };
   }, [linkId]);
 
-  async function turnOn(next: ParcelAlertPreset, changing: boolean) {
+  /** `bell`: Edge's question behind its bell was just answered with a yes. */
+  async function turnOn(next: ParcelAlertPreset, changing: boolean, bell = false) {
     if (busy) return;
     setBusy(true);
     setError(null);
@@ -122,10 +124,16 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
       setPreset(next);
       if (changing) setSaid('notifications.saved');
       else trackAction('parcel-link-alerts', 'success');
+      if (bell) trackAction('notifications-silent-allowed', 'success', 'page');
     } catch (reason) {
       if (!changing) trackAction('parcel-link-alerts', 'error', undefined, alertFailure(reason));
+      if (bell) trackAction('notifications-silent-allowed', 'error', 'page');
       setError(failureKey(reason));
       setSupport(alertSupport(alerts));
+      if (reason instanceof AlertError && reason.kind === 'silent') {
+        trackAction('notifications-silent-shown', undefined, 'page');
+        onceAllowed(() => void turnOn(next, changing, true));
+      }
     } finally {
       setBusy(false);
     }

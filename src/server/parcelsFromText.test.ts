@@ -70,6 +70,29 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read(notice('par Mondial Relay.'), ['colisweb'])).toEqual(['48371926 colisweb']);
   });
 
+  it('reads a labelled number no carrier is known to write so as the one carrier\'s the text names or comes from', () => {
+    // A sender's own barcode, which Veho's tracker takes: three letters and thirteen digits fit no carrier's shape.
+    const number = 'XQZ0483920175536';
+    const notice = (carrier: string, label = 'Tracking number:') => `Carrier: ${carrier}\n${label}\n${number}\nOrder #211870`;
+    expect(read(notice('Veho'))).toEqual([`${number} veho`]);
+    expect(read(`Your parcel was shipped with Veho.\nTracking number: ${number}`)).toEqual([`${number} veho`]);
+    // A carrier's own email, in a format its shapes don't hold yet.
+    expect(read('Votre colis est en route.\n# de suivi : ABCDE482917305164829', ['intelcom'])).toEqual(['ABCDE482917305164829 intelcom']);
+    // No carrier, two of them, a group's name or a carrier's email that may be several units' says nothing.
+    expect(read(`Tracking number: ${number}`)).toEqual([]);
+    for (const carrier of ['Veho or UPS', 'GLS', 'Example Express']) expect(read(notice(carrier)), carrier).toEqual([]);
+    expect(read(`Tracking number: ${number}`, ['dpd-de', 'dpd-fr'])).toEqual([]);
+    // An order's, a customer's or a parcel locker's label, no label, or a code too short or with few digits.
+    for (const label of ['Order number:', 'Customer number:', 'Pickup code:', '']) expect(read(notice('Veho', label)), label).toEqual([]);
+    expect(read(`${notice('Veho')}\nOrder number: ${number}`)).toEqual([]);
+    for (const code of ['XQZ048392', 'EXAMPLESHOP12345']) expect(read(notice('Veho').replace(number, code)), code).toEqual([]);
+    // A number a carrier claims is read alone.
+    expect(read(`${notice('Veho')}\n${UPS}`)).toEqual([`${UPS} ups`]);
+    // A text someone chose to send gave it without a carrier.
+    expect(read(notice('Veho'), [], 'sent')).toEqual([`${number} veho`]);
+    expect(read(`Tracking number: ${number}`, [], 'sent')).toEqual([`${number} unknown`]);
+  });
+
   it('reads a number right after a carrier\'s name in that carrier\'s shape, though an order\'s words open the line', () => {
     // Letters and digits in Speedaf's shape, which proves no carrier.
     const number = 'PK482917305164';

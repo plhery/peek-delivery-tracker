@@ -3,7 +3,7 @@ import 'server-only';
 import { isAmazonTrackingNumber } from '../lib/amazon';
 import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber } from '../lib/carriers';
 import {
-  carrierNumberInText, fromCarrier, labelledCodesInText, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText,
+  carrierNumberInText, codeFollowsOtherLabel, fromCarrier, labelledCodesInText, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText,
   type LabelledCode, type NumberInText, type TextTrust,
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
@@ -114,6 +114,8 @@ function underLastColumn(header: string, row: string): string {
  * their shape is taken (`carrierNumberInText`). In any other text, a number right after a carrier's name in that
  * carrier's shape is that carrier's (`numbersAfterNames`), and a line or sentence that names the carrier ("Transporteur :
  * Mondial Relay", "expédiée par Mondial Relay") names it for a number whose shape fits it and others (`fromCarrierLine`).
+ * When nothing else was read, a number a tracking label stands before is the one carrier's the text comes from or names,
+ * though no carrier is known to write numbers so (`numbersOfNamedCarrier`).
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
  * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
@@ -137,6 +139,7 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
     if (bare) numbers.push(bare);
   }
   const lines = carriers.length ? [] : carriersOfLines(read);
+  if (!numbers.length) numbers.push(...numbersOfNamedCarrier(joined, carriers.length ? carriers : lines));
   return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers)))
     .map((number) => fromCarrierLine(number, lines)).slice(0, MOST_NUMBERS_PER_TEXT);
 }
@@ -227,12 +230,32 @@ function carriersOfLines(text: string): CarrierId[] {
 
 /**
  * A number whose shape fits several carriers and proved none, with the one a carrier line of its text names among
- * them: an eight-digit number may be Mondial Relay's or another courier's, and the seller's line says which.
+ * them: an eight-digit number may be Mondial Relay's or another courier's, and the seller's line says which. A number
+ * whose shape fits none, which only a text someone chose to send gives here, is the one carrier's its lines name.
  */
 function fromCarrierLine(number: NumberInText, carriers: readonly CarrierId[]): NumberInText {
   if (number.match.confidence === 'high' || number.match.carrier !== 'unknown' || !carriers.length) return number;
-  const named = number.match.candidates.filter((candidate) => carriers.includes(candidate));
+  const named = number.match.confidence === 'none' ? carriers : number.match.candidates.filter((candidate) => carriers.includes(candidate));
   return named.length === 1 ? { ...number, match: { ...number.match, carrier: named[0]! } } : number;
+}
+
+/** A number of capitals and digits a carrier may have given though its shape is none Peek knows: ten characters or more, six of them digits. */
+const NAMED_CARRIERS_NUMBER = /^(?=(?:[A-Z]*\d){6})[A-Z0-9]{10,40}$/;
+
+/**
+ * The numbers a tracking label stands right before though their shape fits no carrier's, in a text that says whose they
+ * are: the one carrier that wrote it, or the one its carrier lines name ("Carrier: Veho", then "Tracking number:" and a
+ * barcode in the sender's own format). A label alone may stand before anything, and a carrier's name alone names no
+ * number; the two together do. A locker's code, or one that an order's or a customer's label stands before too, is none.
+ */
+function numbersOfNamedCarrier(text: string, carriers: readonly CarrierId[]): NumberInText[] {
+  const [carrier, ...others] = carriers;
+  if (!carrier || others.length) return [];
+  return labelledCodesInText(text).flatMap(({ normalized, tracking, pickup }) => {
+    if (!tracking || pickup || !NAMED_CARRIERS_NUMBER.test(normalized) || nonTrackingShape(normalized)
+      || detectCarrierMatch(normalized, { inText: true }).confidence !== 'none' || codeFollowsOtherLabel(text, normalized)) return [];
+    return [{ normalized, match: { trackingNumber: normalized, source: 'text', carrier, confidence: 'low', candidates: [carrier], preferred: [] } }];
+  });
 }
 
 /** A number of capitals and digits, both, after a space, a colon, "#" or an opening bracket, and no part of a longer code. */

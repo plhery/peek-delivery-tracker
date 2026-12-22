@@ -629,7 +629,9 @@ Key server modules:
     DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
     and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number of
     letters and digits right after a carrier's name ("View details on Speedaf PK482917305164") is read without a label
-    when it fits that carrier's shape, whatever the line says before the name. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
+    when it fits that carrier's shape, whatever the line says before the name. When nothing else was read, a number of ten
+    characters or more that a tracking label stands before, in no known shape (a sender's own barcode at Veho), is read as
+    the one carrier's that sent the email or that its lines and sentences name. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
     word (a mailing tool's click domain) is none, nor is a help page's name at a link's end ("track-your-parcel-2"), in a
     text the server reads. A link whose number is part of a number the text prints, or holds

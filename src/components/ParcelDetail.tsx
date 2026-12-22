@@ -32,7 +32,6 @@ import {
   type ParcelTrackingLink,
 } from '../lib/carriers';
 import {
-  localizedDeliveryWindow,
   trackingFailureMessage,
   localizedDatePhrase,
   localizedRelativeTime,
@@ -101,6 +100,7 @@ import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
 import { AccountShareSheet } from '../peek/parcel/ShareSheet';
+import { estimateLine } from '../peek/parcel/summary';
 import { useDeliveryEmail, useNotificationPreferences } from '../store/notificationPreferences';
 import { EmailOffer } from './EmailOffer';
 import { noteFilesOf, ParcelNote, type NoteStore } from './note/ParcelNote';
@@ -901,7 +901,7 @@ export function ParcelDetail({
           <p className={`detail__arrival${sweep}`} title={arrivalTitle}>
             {completionDate
               ? localizedDatePhrase(completionDate, t)
-              : <>{localizedDeliveryWindow(parcel.expectedDeliveryFrom, estimate!, t, languageTag, undefined, use24HourTime)}{doubt.mark}</>}
+              : <>{estimateLine(parcel, estimate!, { t, languageTag, use24HourTime }, true)}{doubt.mark}</>}
           </p>
         )}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}

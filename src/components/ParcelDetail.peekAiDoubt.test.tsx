@@ -30,7 +30,7 @@ afterEach(() => { resetPeekAiDoubtShown(); localStorage.removeItem(SHOW_PEEK_AI_
 describe('the carrier’s day while the parcel has only its label', () => {
   it('is given as any other day, with no word on whose estimate it is', () => {
     render(page());
-    expect(arrival()).toHaveTextContent(/^Mon 5 Jan/);
+    expect(arrival()).toHaveTextContent(/^Expected: Mon 5 Jan/);
     expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
     expect(screen.queryByText(/estimate:/)).toBeNull();
     expect(shown()).toBe(0);

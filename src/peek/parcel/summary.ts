@@ -56,9 +56,10 @@ export function momentLabel(at: string | Pick<TrackingEvent, 'occurredAt' | 'day
 
 /**
  * An estimate the way the card writes it: "Today, 13:00–17:00" for a day close by, "By Fri 6 Nov" in a window of days
- * that has begun, "Expected: Fri 2 Oct" otherwise. `whole` gives a window of days whole, as the parcel's page does.
+ * that has begun, "Expected: Fri 2 Oct" otherwise. `whole` gives a window of days whole, as the parcel's page does,
+ * signed in or not.
  */
-function estimateLine(parcel: ParcelWithEvents, estimate: string, wording: Wording, whole = false): string {
+export function estimateLine(parcel: ParcelWithEvents, estimate: string, wording: Wording, whole = false): string {
   const { t, languageTag, now = Date.now(), use24HourTime } = wording;
   const from = parcel.expectedDeliveryFrom;
   const open = !whole && deliveryWindowOpen(from, estimate, now);

@@ -28,7 +28,7 @@ test('localizes carrier details and opens the missing-input editor without overf
   await expect(detail.getByText('Point de retrait', { exact: true })).toBeVisible();
   await expect(detail.getByText('Alex Martin', { exact: true })).toBeVisible();
   await expect(detail.getByText('Rendez-vous de livraison modifié', { exact: true })).toBeVisible();
-  await expect(detail.locator('.detail__arrival')).toContainText('demain –');
+  await expect(detail.locator('.detail__arrival')).toContainText('Demain –');
   await expect(detail).not.toContainText('carrier:input_required');
   expect(await detail.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await detail.screenshot({ path: `/tmp/carrier-details-${testInfo.project.name}.png` });

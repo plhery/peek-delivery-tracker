@@ -3,7 +3,7 @@ title: Seguimento Forza Delivery: números de guía, estados, ajuda
 description: Segue uma encomenda Forza Delivery Express na Guatemala, El Salvador ou Honduras: formato da guía FD, estados em espanhol e telefones.
 slug: seguimento-forza-delivery
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 A Forza Delivery Express é uma transportadora de encomendas na Guatemala, em El Salvador e nas Honduras. Nasceu na Guatemala em 2020 e integra o Grupo Forza Logistics. Faz envios para lojas online e vendedores, entrega porta a porta ou numa agência Express Center e pode cobrar o valor do pedido na entrega. Segue a encomenda no [seguimento da Forza](https://rastreo.forzadelivery.com/) com o número de *guía* dado pela loja, ou cola-o na caixa acima.
@@ -36,7 +36,7 @@ A Forza apresenta os estados em espanhol. O seu seguimento lista-os do mais rece
 | `En ruta` | A encomenda está na rota do estafeta. A entrega é o passo seguinte. | «Em distribuição» |
 | `Entregado` | Entregue. | «Entregue» |
 
-Quando a Forza acrescenta uma descrição, o Peek mostra o estado, dois pontos e a descrição, sem o nome do destinatário nem números de telefone. Num incidente, a Forza indica tipo e descrição, e o Peek mostra ambos. O Peek interpreta incidentes e outras frases segundo regras gerais; alguns podem aparecer sem etapa própria.
+Quando a Forza acrescenta uma descrição, o Peek mostra o estado, dois pontos e a descrição. Num incidente, a Forza indica tipo e descrição, e o Peek mostra ambos. O Peek interpreta incidentes e outras frases segundo regras gerais; alguns podem aparecer sem etapa própria.
 
 ## Entrega Forza na Guatemala, em El Salvador e nas Honduras
 
@@ -86,7 +86,7 @@ O [Peek](/) não consegue identificar a Forza apenas pela guía `FD`. Cola-a na 
 
 Se o Peek ainda não a encontrar, prime «Alterar» e escolhe Forza Delivery Express em «Corresponde a este número», ou em «Todas as transportadoras» para uma guía de nove dígitos (pesquisar «Forza» encontra-a). Numa encomenda já adicionada, usa «Alterar transportadora». Se escolheres Forza para um número que não seja `FD` e seis a nove dígitos, o Peek diz que a Forza «não emite números como este»: confirma o número.
 
-O Peek consulta o seguimento da Forza só com a guía, sem telefone nem código postal. Mostra o estado e cada linha com as palavras espanholas da Forza e a hora. As linhas da Forza não indicam local. O site da Forza pode apresentar mais dados, como data prevista, destino, pontos no mapa, nomes, quem assinou e detalhes de pagamento: o Peek omite-os, não mostrando data prevista de entrega nem mapa.
+O Peek consulta o seguimento da Forza só com a guía, sem telefone nem código postal. Mostra o estado e cada linha com as palavras espanholas da Forza e a hora. As linhas da Forza não indicam local. O site da Forza pode apresentar mais dados, como data prevista, destino, pontos no mapa e detalhes de pagamento: o Peek omite-os, não mostrando data prevista de entrega nem mapa.
 
 As horas da Forza não incluem fuso horário: o Peek lê-as pela hora da Guatemala e apresenta-as no fuso do teu dispositivo. Guatemala, El Salvador e Honduras partilham esse fuso (UTC−6, sem hora de verão), pelo que qualquer registo nos três países aparece à hora certa.
 

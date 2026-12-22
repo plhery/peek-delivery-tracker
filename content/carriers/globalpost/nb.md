@@ -3,7 +3,7 @@ title: GlobalPost-sporing: GP-numre og hvem som leverer
 description: Spor en GlobalPost-pakke (GP…US/GB eller SDC): hvorfor Economy stopper etter toll, lokale leveringspartnere, leveringstider, tapte pakker og kundestøtte.
 slug: globalpost-sporing
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Spor en pakke fra GlobalPost (en del av Auctane, brukt av selgere via ShipStation og Stamps.com) ved å lime inn `GP`-nummeret (`GP`, fire tjenestebokstaver, ti sifre og `US` eller `GB` — eller en eldre etikett med `SDC` + 15 sifre) i feltet over eller på goglobalpost.com/tracking. GlobalPost behandler pakker på sine forsendelsessentre og overleverer sluttleveringen til et lokalt postvesen eller budfirma (vist under "Final Mile Tracking By" på sporingen); med GlobalPost Economy slutter sporingen normalt etter importtollen. Hvis en pakke ikke har kommet frem innen 30 dager fra avsendelse, kontakt selgeren først.
@@ -93,7 +93,7 @@ For en pakke som ikke har kommet, viser GlobalPost deg først til selgeren: selg
 
 [Peek](/) angir GlobalPost med én gang fra et GP-nummer ("Detected carrier") og spør GlobalPosts sporing med det nummeret alene: verken postnummer eller konto trengs. En lenke fra GlobalPosts sporing fungerer også. For et eldre SDC-nummer, velg GlobalPost med "Change". Hvis alt du har er leveringsselskapets nummer, lim det inn likevel: Peek følger mer enn 5 500 transportører.
 
-Peek viser statusen, hver skanning med stedet sitt, mottakerlandet og leveringsselskapet med nummeret sitt når GlobalPost oppgir dem. Den utelater fremdriftslinjen, avsenderens og ditt sted samt postnumre. GlobalPost gir ingen forventet leveringsdato, vekt eller leveringsbevis, så Peek viser ingen av delene. "Open the GlobalPost website" åpner nummeret på GlobalPosts sporing.
+Peek viser statusen, hver skanning med stedet sitt, mottakerlandet og leveringsselskapet med nummeret sitt når GlobalPost oppgir dem. GlobalPost gir ingen forventet leveringsdato, vekt eller leveringsbevis, så Peek viser ingen av delene. "Open the GlobalPost website" åpner nummeret på GlobalPosts sporing.
 
 GlobalPosts klokkeslett har ingen tidssone: Peek leser hver skanning etter klokken på stedet sitt, eller etappen pakken var på, og viser den i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den.
 

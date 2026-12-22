@@ -3,7 +3,7 @@ title: Urmărire GlobalPost: numere GP și cine livrează
 description: Urmărește un colet GlobalPost (GP…US/GB sau SDC): de ce Economy se oprește după vamă, parteneri locali, termene de livrare, colete pierdute și suport.
 slug: globalpost-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Urmărește un colet GlobalPost (parte din Auctane, folosit de vânzătorii de pe ShipStation și Stamps.com) lipind numărul său `GP` (`GP`, patru litere pentru serviciu, zece cifre și `US` sau `GB` — sau o etichetă mai veche `SDC` + 15 cifre) în caseta de mai sus sau pe goglobalpost.com/tracking. GlobalPost procesează coletele în centrele sale de expediere și predă livrarea finală unei poște locale sau unui curier (afișat sub "Final Mile Tracking By" în sistemul său de urmărire); la GlobalPost Economy, urmărirea se oprește de regulă după vama de import. Dacă un colet nu a sosit în termen de 30 de zile de la expediere, contactează mai întâi vânzătorul.
@@ -93,7 +93,7 @@ Pentru un colet care nu a sosit, GlobalPost te trimite mai întâi la vânzător
 
 [Peek](/) numește GlobalPost imediat dintr-un număr GP ("Detected carrier") și întreabă sistemul de urmărire GlobalPost doar după acel număr: nu este nevoie de cod poștal sau cont. Funcționează și un link din sistemul de urmărire GlobalPost. Pentru un număr SDC mai vechi, alege GlobalPost cu "Change". Dacă tot ce ai este numărul companiei de livrare, lipește-l oricum: Peek urmărește peste 5.500 de curieri.
 
-Peek afișează statusul, fiecare scanare cu locul ei, țara de destinație și compania de livrare cu numărul ei atunci când GlobalPost le numește. Omite bara de progres, orașul expeditorului și orașul tău și codurile poștale. GlobalPost nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că Peek nu afișează niciuna. "Open the GlobalPost website" deschide numărul în sistemul de urmărire GlobalPost.
+Peek afișează statusul, fiecare scanare cu locul ei, țara de destinație și compania de livrare cu numărul ei atunci când GlobalPost le numește. GlobalPost nu oferă dată estimată de livrare, greutate sau dovadă de livrare, așa că Peek nu afișează niciuna. "Open the GlobalPost website" deschide numărul în sistemul de urmărire GlobalPost.
 
 Orele GlobalPost nu poartă fus orar: Peek citește fiecare scanare pe ceasul locului ei sau al segmentului pe care se afla coletul și o afișează în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se termină cu "Times are in your time zone:" și numele acestuia.
 

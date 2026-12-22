@@ -3,7 +3,7 @@ title: SEKO Logistics Sendungsverfolgung: Nummern & OmniParcel
 description: Verfolge SEKO Logistics und SEKO OmniParcel Sendungen: Nummernformate, GX-Codes, Statusmeldungen, US- und UK-Hotlines sowie Liefertermine.
 slug: seko-logistics-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 SEKO Logistics startete 1976 mit einem einzigen Büro in Chicago und betreibt heute mehr als 150 Büros in über 60 Ländern sowie 15 Haupt-Hubs. Zum Angebot gehören Luft-, See- und Landfracht, E-Commerce, *White Glove & Specialty Delivery* sowie *Home Delivery & Last Mile*. Sendungen lassen sich auf [sekologistics.com/en/track](https://www.sekologistics.com/en/track/) verfolgen, grenzüberschreitende E-Commerce-Pakete über SEKOs [OmniParcel-Tracker](https://track.omniparcel.com/).
@@ -58,7 +58,7 @@ Wenn für einen anderen Abschnitt deiner internationalen Bestellung ein großer 
 
 Da sich SEKO-Nummern mit anderen Diensten überschneiden und kein durchgängiges Präfix tragen, füge möglichst deinen vollständigen Link `sekologistics.com/en/track/?trackingNumbers=...` oder `track.omniparcel.com/...` ein. Bei einer bloßen Nummer — ob `WFY4829173`, `482917360` oder `GX...` — wähle SEKO Logistics manuell über „Ändern“ beim Hinzufügen oder „Paketdienst ändern“ auf der Paketseite.
 
-Peek fragt beide Portale direkt über den Open-Source-[SEKO-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko) ab: `GX`-Nummern mit 17 oder 18 Ziffern gehen automatisch an OmniParcel (in UTC abgefragt, inklusive Scan-Orten, Dienstname, Gewicht in Kilogramm und Zielland), während SEKO-Sendungsnummern an SEKOs Trackingseite gehen (voraussichtliches Ankunftsdatum oder Lieferfenster, Dienstname, Zielland und bereinigte Schritte ohne die Verwaltungszeilen `POD Image Attached` / `POD IMAGED` sowie ohne Unterschriftsnamen und Postleitzahlen).
+Peek fragt beide Portale direkt über den Open-Source-[SEKO-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko) ab: `GX`-Nummern mit 17 oder 18 Ziffern gehen automatisch an OmniParcel (in UTC abgefragt, inklusive Scan-Orten, Dienstname, Gewicht in Kilogramm und Zielland), während SEKO-Sendungsnummern an SEKOs Trackingseite gehen (voraussichtliches Ankunftsdatum oder Lieferfenster, Dienstname, Zielland und bereinigte Schritte ohne die Verwaltungszeilen `POD Image Attached` / `POD IMAGED`).
 
 Peek ordnet SEKO- und OmniParcel-Einträge klaren Stufen zu: „Etikett erstellt“ für erfasste Daten, angelegte Sendungen und Fahrer am Abholort; „Beim Paketdienst eingegangen“ für Abholung und Eingang im Ursprungslager; „Unterwegs“ für Hub-, Flug-, Transfer-, Zielterminal-, Lagerankunfts-, Verzollungsabschluss- und Übergabescans; „Beim Zoll“ für Zollprüfungen im Zielland; „In Zustellung“ für Zustellfahrt und Fahrer vor Ort; „Abholbereit“ für Abholpunkt oder Paketschließfach; „Zustellversuch“ für erfolglose Versuche; „Handlungsbedarf“ für vorübergehende Sperren; „Zugestellt“ für Zustellung und Abstellung; sowie „Zurück an Absender“ für Rücksendungen.
 

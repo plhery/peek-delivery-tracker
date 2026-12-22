@@ -3,7 +3,7 @@ title: Forza Delivery Tracking: Guía-Nummern, Status und Kontakt
 description: Verfolge ein Forza Delivery Express-Paket in Guatemala, El Salvador oder Honduras: FD-Guía, spanische Status und Telefonnummern.
 slug: forza-delivery-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Forza Delivery Express ist ein Paketdienst in Guatemala, El Salvador und Honduras. Das Unternehmen entstand 2020 in Guatemala und gehört zur Grupo Forza Logistics. Es liefert für Online-Shops und Händler an die Haustür oder an Express-Center-Agenturen und kann den Kaufpreis bei Übergabe einziehen. Verfolge dein Paket im [Forza-Tracker](https://rastreo.forzadelivery.com/) mit der *Guía*-Nummer vom Shop oder füge sie oben ins Feld ein.
@@ -36,7 +36,7 @@ Forza schreibt seine Statusmeldungen auf Spanisch. Der Tracker führt sie mit de
 | `En ruta` | Das Paket ist auf der Zustelltour. Die Zustellung folgt als Nächstes. | „In Zustellung“ |
 | `Entregado` | Zugestellt. | „Zugestellt“ |
 
-Fügt Forza eine Beschreibung hinzu, zeigt Peek Status, Doppelpunkt und Beschreibung, ohne Empfängernamen oder Telefonnummern. Bei einem Vorfall nennt Forza Typ und Beschreibung, und Peek zeigt beides. Vorfälle und andere Texte ordnet Peek nach allgemeinen Regeln ein; manche erscheinen ohne eigene Stufe.
+Fügt Forza eine Beschreibung hinzu, zeigt Peek Status, Doppelpunkt und Beschreibung. Bei einem Vorfall nennt Forza Typ und Beschreibung, und Peek zeigt beides. Vorfälle und andere Texte ordnet Peek nach allgemeinen Regeln ein; manche erscheinen ohne eigene Stufe.
 
 ## Forza Zustellung in Guatemala, El Salvador und Honduras
 
@@ -86,7 +86,7 @@ In der Kopfzeile der Website nennt Forza Montag bis Samstag von 7:00 bis 19:00 U
 
 Findet Peek das Paket noch nicht, tippe auf „Ändern“ und wähle Forza Delivery Express unter „Passt zu dieser Nummer“ – oder unter „Alle Paketdienste“ bei einer neunstelligen Guía (die Suche nach „Forza“ findet ihn). Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Wählst du Forza für eine Nummer, die nicht aus `FD` und sechs bis neun Ziffern besteht, meldet Peek, Forza „vergibt keine Nummern wie diese“: prüfe die Nummer.
 
-Peek fragt den Forza-Tracker allein mit der Guía ab – ohne Telefonnummer oder Postleitzahl. Angezeigt werden Status und jede Zeile mit den spanischen Texten von Forza und Uhrzeit. Forza nennt in den Zeilen keine Orte. Der eigene Tracker kann mehr zeigen, etwa ein voraussichtliches Datum, Zielort, Kartenpunkte, Namen, Unterzeichner und Zahlungsdaten: Peek lässt all das weg und zeigt daher weder ein voraussichtliches Lieferdatum noch eine Karte.
+Peek fragt den Forza-Tracker allein mit der Guía ab – ohne Telefonnummer oder Postleitzahl. Angezeigt werden Status und jede Zeile mit den spanischen Texten von Forza und Uhrzeit. Forza nennt in den Zeilen keine Orte. Der eigene Tracker kann mehr zeigen, etwa ein voraussichtliches Datum, Zielort, Kartenpunkte und Zahlungsdaten: Peek lässt all das weg und zeigt daher weder ein voraussichtliches Lieferdatum noch eine Karte.
 
 Die Zeiten von Forza tragen keine Zeitzone: Peek liest sie nach guatemaltekischer Zeit und zeigt sie in der Zeitzone deines Geräts. Guatemala, El Salvador und Honduras teilen dieselbe Zeit (UTC−6, ohne Sommerzeit), sodass Scans aus allen drei Ländern zur richtigen Uhrzeit erscheinen.
 

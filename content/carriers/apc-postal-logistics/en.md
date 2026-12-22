@@ -3,7 +3,7 @@ title: APC Postal Logistics tracking: statuses, customs and help
 description: Track an APC Postal Logistics parcelConnect shipment: 22-character and 15–16-character formats, status meanings, local carrier handoff, DDP/DDU customs and support.
 slug: apc-postal-logistics-tracking
 published: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Track an APC Postal Logistics shipment by pasting your tracking number into the box above. Founded in 2001, APC Postal Logistics is a US-based international parcel and mail consolidator operating three US processing facilities and exporting e-commerce orders (`parcelConnect™`) and international mail (`MagTrac`) to more than 200 countries worldwide. You can check a shipment on [tracking.apc-pli.com](https://tracking.apc-pli.com/) or track it in Peek to see estimated delivery dates, customs progress and, when APC reports a destination carrier Peek recognises, follow the local delivery leg too.
@@ -43,7 +43,7 @@ APC Postal Logistics displays English milestones covering US facility consolidat
 | `Order is ready for pickup at a collection point.` | Held at a post office or local pickup location for collection. | "Ready for pickup" |
 | `Delivered.` | Delivered to the recipient or designated drop-off point. | "Delivered" |
 
-**Times and places.** APC's own US facility scans carry true UTC timestamps, while airline and destination-partner scans often arrive as local wall-clock times. To protect address privacy, Peek leaves out locations on label-created, delivered, failed-attempt and returned scans and omits place labels containing street numbers or postcodes.
+**Times.** APC's own US facility scans carry true UTC timestamps, while airline and destination-partner scans often arrive as local wall-clock times.
 
 ## How APC Postal Logistics works: US hubs, DDP/DDU and handoff
 

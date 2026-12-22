@@ -3,7 +3,7 @@ title: Śledzenie SEKO Logistics: numery, OmniParcel i doręczenie
 description: Śledź przesyłki SEKO Logistics i SEKO OmniParcel: formaty numerów, kody GX, znaczenie statusów, infolinie USA i UK oraz szacowane terminy.
 slug: sledzenie-seko-logistics
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 SEKO Logistics powstało w 1976 roku z jednym biurem w Chicago, a dziś ma ponad 150 oddziałów w przeszło 60 krajach oraz 15 głównych hubów. Firma oferuje fracht lotniczy, morski i drogowy, obsługę e-commerce, *White Glove & Specialty Delivery* oraz *Home Delivery & Last Mile*. Przesyłki można śledzić na [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), a transgraniczne paczki e-commerce w [trackerze OmniParcel](https://track.omniparcel.com/) należącym do SEKO.
@@ -58,7 +58,7 @@ Jeśli inny odcinek międzynarodowego zamówienia obsługuje duży kurier ekspre
 
 Ponieważ numery SEKO pokrywają się z innymi przewoźnikami i nie mają jednego wspólnego prefiksu, najlepiej wkleić pełny link `sekologistics.com/en/track/?trackingNumbers=...` lub `track.omniparcel.com/...`. Jeśli wpisujesz goły numer — `WFY4829173`, `482917360` albo kod `GX...` z OmniParcel — wybierz SEKO Logistics ręcznie przez „Zmień” przy dodawaniu przesyłki lub „Zmień przewoźnika” na ekranie śledzenia.
 
-Peek odpytuje oba portale bezpośrednio przez otwarty [adapter SEKO z universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): kody `GX` + 17–18 cyfr trafiają automatycznie do OmniParcel (pobierane w UTC wraz z miejscem skanu, nazwą usługi, wagą w kilogramach i krajem docelowym), a numery przesyłek SEKO na stronę śledzenia SEKO (przewidywana data lub przedział doręczenia, nazwa usługi, kraj docelowy i zdeduplikowane etapy, z pominięciem wierszy administracyjnych `POD Image Attached` / `POD IMAGED` oraz imion podpisujących i kodów pocztowych).
+Peek odpytuje oba portale bezpośrednio przez otwarty [adapter SEKO z universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): kody `GX` + 17–18 cyfr trafiają automatycznie do OmniParcel (pobierane w UTC wraz z miejscem skanu, nazwą usługi, wagą w kilogramach i krajem docelowym), a numery przesyłek SEKO na stronę śledzenia SEKO (przewidywana data lub przedział doręczenia, nazwa usługi, kraj docelowy i zdeduplikowane etapy, z pominięciem wierszy administracyjnych `POD Image Attached` / `POD IMAGED`).
 
 Peek przekłada kroki SEKO i OmniParcel na standardowe etapy: „Zarejestrowana” dla otrzymanych danych, utworzenia przesyłki i dojazdu kierowcy na odbiór; „Przyjęta przez przewoźnika” dla odbioru i przyjęcia w magazynie nadawczym; „W transporcie” dla skanów w hubach, lotów, przeładunków, terminalu docelowego, przyjęcia do magazynu, zakończonej odprawy celnej i przekazania na ostatnią milę; „W urzędzie celnym” dla kontroli celnej w kraju docelowym; „W doręczeniu” dla wyjścia do doręczenia i obecności kierowcy na miejscu; „Do odbioru” dla oczekiwania w punkcie lub automacie; „Próba doręczenia” dla nieudanych prób; „Wymaga uwagi” dla wstrzymań w terminalu nadawczym lub docelowym; „Dostarczona” dla doręczenia i pozostawienia za zgodą; oraz „Zwrócona nadawcy” dla zwrotów.
 

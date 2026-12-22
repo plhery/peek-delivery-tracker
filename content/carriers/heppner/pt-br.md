@@ -3,7 +3,7 @@ title: Rastreamento Heppner: código, código postal e agendamento
 description: Rastreie uma entrega Heppner na França ou Suíça: onde achar o código de 8 dígitos, por que pede o código postal, status, faixas horárias e contatos.
 slug: heppner-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A Heppner é uma transportadora rodoviária francesa que movimenta de pequenos pacotes a paletes e cargas fechadas; seu serviço Heppner CONNECT entrega pedidos on-line em residências, inclusive volumes acima de 30 kg. Ela atua na França e, por meio de sua empresa suíça SAFRAM, na Suíça. Acompanhe seu pedido na [página de rastreamento para destinatários da Heppner](https://www.heppner-group.com/en/consignee-track-your-order/) com o código das notificações da Heppner e o seu código postal de entrega, ou cole o código na caixa acima.
@@ -87,7 +87,7 @@ O [Peek](/) não consegue perguntar à Heppner, à Mondial Relay ou à Colisweb 
 
 Em seguida, o Peek pede o código postal de entrega e não consegue consultar a Heppner sem ele: 5 dígitos são buscados na França; 4 dígitos primeiro na Suíça e depois na Bélgica e em Luxemburgo. Um código postal incorreto aparece como código desconhecido.
 
-O Peek mostra o status e o histórico com horários exatos, cada etapa com as palavras do próprio Peek: Encomenda coletada, Em trânsito, Encomenda encaminhada, Saiu para entrega, Entregue, Devolvida ao remetente, Aguardando instruções de entrega e Problema com a encomenda. Aguardar instruções, problema na leitura de entrada e envio cancelado ("Shipment cancelled") entram como problema. A mensagem da Heppner de que o pedido seguirá para novo endereço sob nova referência aparece como "Forwarded to a new address under a new reference", ainda em trânsito. Não há locais de leitura, data prevista nem ponto de retirada, e o Peek omite remetente, endereço e instruções.
+O Peek mostra o status e o histórico com horários exatos, cada etapa com as palavras do próprio Peek: Encomenda coletada, Em trânsito, Encomenda encaminhada, Saiu para entrega, Entregue, Devolvida ao remetente, Aguardando instruções de entrega e Problema com a encomenda. Aguardar instruções, problema na leitura de entrada e envio cancelado ("Shipment cancelled") entram como problema. A mensagem da Heppner de que o pedido seguirá para novo endereço sob nova referência aparece como "Forwarded to a new address under a new reference", ainda em trânsito. Não há locais de leitura, data prevista nem ponto de retirada, e o Peek omite remetente e instruções.
 
 Com o pedido aberto, ou no dia da entrega com notificações ativas, o Peek verifica a cada 10 minutos no máximo — ou a cada 2 minutos a partir das 6h no horário local no dia em que a Heppner registra saída para entrega — enquanto o portal responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora disso, de hora em hora. Você pode escolher avisos em cada leitura, etapas importantes ou somente no dia da entrega. Após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações do pedido estão desativadas e ninguém abriu o Peek nem o link dele na última hora, o Peek o verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek não agenda horários: faça isso na página da Heppner.
 

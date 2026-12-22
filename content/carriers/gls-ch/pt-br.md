@@ -3,7 +3,7 @@ title: Rastreamento GLS Suíça: status, Swiss Post e contato
 description: Rastreie encomendas GLS na Suíça: formatos de número, por que informar o código postal, status em inglês, entrega pela Swiss Post, alfândega e contato.
 slug: gls-switzerland-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A GLS é uma rede internacional de encomendas sediada em Amsterdã sem subsidiária própria na Suíça: sua parceira, a Swiss Post, faz o desembaraço aduaneiro e entrega os pacotes que a GLS leva ao país. Acompanhe o envio na [página de rastreamento da GLS](https://gls-group.com/EU/en/parcel-tracking) informando o número da encomenda e o seu código postal, ou cole o código na caixa acima. O número vem do remetente, portanto comece verificando o e-mail de envio da loja.
@@ -79,7 +79,7 @@ O [Peek](/) aceita os quatro formatos e consulta as transportadoras prováveis. 
 
 A GLS exibe o histórico de leituras somente com o código postal de entrega, por isso o campo "Código postal de entrega" é obrigatório: quatro dígitos, como 8000. Ele é enviado à GLS e, quando necessário, aos serviços de rastreamento; se não corresponder à encomenda, o Peek avisa ("GLS Switzerland não encontrou esta encomenda com o código postal ….") para que você corrija.
 
-Em seguida, você vê o status, a cidade e o país de cada leitura no mapa, o dia previsto de entrega, o peso e o horário de entrega, sem expor seu nome, endereço, dados de contato ou assinatura. Os status mantêm o texto original em inglês da GLS; o status de ParcelShop aparece no Peek como "Pronta para retirada". A GLS é consultada cerca de uma vez por hora, inclusive no dia da entrega (4 horas após uma consulta com falha), e atualizar manualmente não antecipa a verificação; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando outra transportadora assume a entrega, o Peek acompanha no ritmo da transportadora que realiza a entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode receber alertas de cada leitura, etapas importantes ou apenas no dia da entrega.
+Em seguida, você vê o status, a cidade e o país de cada leitura no mapa, o dia previsto de entrega, o peso e o horário de entrega. Os status mantêm o texto original em inglês da GLS; o status de ParcelShop aparece no Peek como "Pronta para retirada". A GLS é consultada cerca de uma vez por hora, inclusive no dia da entrega (4 horas após uma consulta com falha), e atualizar manualmente não antecipa a verificação; após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando outra transportadora assume a entrega, o Peek acompanha no ritmo da transportadora que realiza a entrega. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode receber alertas de cada leitura, etapas importantes ou apenas no dia da entrega.
 
 Quando a GLS indica a Swiss Post como responsável pela entrega, a página do pacote exibe "Entrega por Swiss Post" (ou "Anunciada a Swiss Post, ainda não recebida" enquanto a Swiss Post tem apenas o anúncio da encomenda, sem leitura própria), e o Peek pode acompanhar o envio no rastreamento da Swiss Post com o mesmo número assim que a Swiss Post registrar uma leitura ao menos tão recente quanto a última da GLS.
 

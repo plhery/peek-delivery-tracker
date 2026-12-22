@@ -3,7 +3,7 @@ title: GlobalPost 物流查询：GP 运单号、状态与末端派送公司
 description: 查询 GlobalPost 国际包裹：GP 与 SDC 运单号格式、物流状态含义、不同服务清关规则、各国末端派送伙伴及联系 GlobalPost 客服。
 slug: globalpost-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 GlobalPost 隶属 Auctane 集团，是面向网店卖家的跨境物流服务，卖家通常通过 ShipStation 或 Stamps.com 等平台下单。包裹会先发往 GlobalPost 发货中心，由其贴上国际面单并制作报关单，随后交由 GlobalPost 合作的邮政或商业快递公司运往海外，最终由你所在国家的邮政或快递公司投递上门。卖家提供的单号通常以 `GP` 开头：直接粘贴到上方输入框即可查询，GlobalPost 自己的查件页面在 goglobalpost.com/tracking。
@@ -93,7 +93,7 @@ GlobalPost 客服邮箱为 `info@goglobalpost.com`，电话为 `(888) 899-1255`�
 
 输入 `GP` 开头单号后，[Peek](/) 会立刻识别为 GlobalPost（“识别出的快递公司”），仅凭单号即可查询，无需邮编或账号；直接粘贴 GlobalPost 查询链接也可以。较早期的 `SDC` 单号需点击“更换”手动选择 GlobalPost。如果你手上只有末端派送公司的单号，也尽管粘贴：Peek 跟踪 5,500 多家快递公司。
 
-Peek 会显示包裹状态、附带地点的每条扫描、目的地国家，以及 GlobalPost 公布时的末端派送公司与单号；进度条、收寄城镇与邮编均会被剔除。GlobalPost 不提供预计送达日期、重量或签收凭证，因此 Peek 也不会显示。点击“打开 GlobalPost 官网”会在 GlobalPost 的查件页面打开该单号。
+Peek 会显示包裹状态、附带地点的每条扫描、目的地国家，以及 GlobalPost 公布时的末端派送公司与单号。GlobalPost 不提供预计送达日期、重量或签收凭证，因此 Peek 也不会显示。点击“打开 GlobalPost 官网”会在 GlobalPost 的查件页面打开该单号。
 
 GlobalPost 返回的时间不含时区：Peek 会按扫描地点或当前航段所在时区解析，并换算为你的设备本地时间；在 peektracker.com 及 iPhone、Android 应用中，历史记录底部会写明“时间按你所在的时区显示：”加时区名称。
 

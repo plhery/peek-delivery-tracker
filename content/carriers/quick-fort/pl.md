@@ -3,7 +3,7 @@ title: Quick Fort śledzenie przesyłki do UK: numer QFT i pomoc
 description: Śledź paczkę Quick Fort (QFT) z Chin do Wielkiej Brytanii: format numeru, angielskie i francuskie statusy, cło w UK, prawa konsumenta i kontakt.
 slug: quick-fort-sledzenie
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Quick Fort (`速丰捷运国际物流有限公司`, QuickFort) to spedytor z Hongkongu i Chin kontynentalnych obsługujący przesyłki ekspresowe, fracht lotniczy i morski oraz paczki ze sklepów internetowych. Jeśli mieszkasz w Wielkiej Brytanii i czekasz na przesyłkę Quick Fort, wklej 15-znakowy numer `QFT` (lub link z `quick-fort.com`) w pole powyżej albo sprawdź go na [stronie śledzenia Quick Fort](https://www.quick-fort.com/cms/c/orders). Nie masz numeru? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
@@ -81,7 +81,7 @@ W sprawie zakupu online pisz najpierw do sklepu. Na [stronie kontaktowej Quick F
 
 Wklej 15-znakowy numer `QFT` (`QFT482917360514`, wymyślony) lub link z `quick-fort.com` do [Peek](/). Dla innego numeru (6–40 liter i cyfr) kliknij „Zmień” przy dodawaniu (albo „Zmień przewoźnika” później) i wybierz Quick Fort (`QuickFort` lub `速丰捷运`).
 
-Peek odczytuje wpisy angielskie i francuskie, przelicza czas Hongkongu na Twoją strefę czasową, usuwa z wpisów nazwę ulicy i kod pocztowy (zostawiając miejscowość i kraj) oraz oddziela zaplanowane etapy doręczenia od prawdziwych skanów. Ponieważ tracker Quick Fort nie przekazuje brytyjskiego numeru kurierskiego, lokalny numer od sprzedawcy dodaj w Peek jako osobną paczkę. Przycisk „Otwórz stronę przewoźnika Quick Fort” otwiera tracker Quick Fort; Peek nie kontaktuje się z przewoźnikiem ani ze sklepem za Ciebie.
+Peek odczytuje wpisy angielskie i francuskie, przelicza czas Hongkongu na Twoją strefę czasową i oddziela zaplanowane etapy doręczenia od prawdziwych skanów. Ponieważ tracker Quick Fort nie przekazuje brytyjskiego numeru kurierskiego, lokalny numer od sprzedawcy dodaj w Peek jako osobną paczkę. Przycisk „Otwórz stronę przewoźnika Quick Fort” otwiera tracker Quick Fort; Peek nie kontaktuje się z przewoźnikiem ani ze sklepem za Ciebie.
 
 ## Pytania o śledzenie Quick Fort w UK
 
@@ -107,5 +107,5 @@ Według GOV.UK możesz wystąpić o zwrot VAT lub cła, jeśli towar odesłałe�
 - [UK Legislation: Consumer Rights Act 2015, section 28](https://www.legislation.gov.uk/ukpga/2015/15/section/28) – 30-dniowy termin dostawy i prawo odstąpienia
 - [UK Legislation: Consumer Rights Act 2015, section 29](https://www.legislation.gov.uk/ukpga/2015/15/section/29) – ryzyko po stronie sprzedawcy do fizycznego odbioru
 - [GOV.UK: Accepting returns and giving refunds](https://www.gov.uk/accepting-returns-and-giving-refunds) – 14 dni na odstąpienie, odesłanie i zwrot, wyłączenia, 6 lat (5 lat w Szkocji)
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format `QFT`, numery 6–40 znaków, linki `quick-fort.com`, czas Hongkongu, zaplanowane kroki (`Out for delivery`/`Delivered`) i usuwanie ulicy/kodu pocztowego
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – format `QFT`, numery 6–40 znaków, linki `quick-fort.com`, czas Hongkongu, zaplanowane kroki (`Out for delivery`/`Delivered`)
 :::

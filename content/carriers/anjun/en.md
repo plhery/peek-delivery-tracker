@@ -118,5 +118,5 @@ Yes. Some cross-border parcels clear customs and show `Objeto recebido pelos Cor
 - [Anjun Express: Collection Points](https://anjunexpress.com/collectionPoint) – partner collection point network
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – Brazilian import duty and ICMS rules
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – public consumer mediation platform (10-day response, silver/gold gov.br account)
-- [Universal Parcel Scraper: anjun](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anjun) – `AJ` and `KW…BR` format detection, dual-portal lookup, `anjuntrack.com/trackQuery` link, status mapping and stripped personal fields
+- [Universal Parcel Scraper: anjun](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anjun) – `AJ` and `KW…BR` format detection, dual-portal lookup, `anjuntrack.com/trackQuery` link and status mapping
 :::

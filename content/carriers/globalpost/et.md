@@ -3,7 +3,7 @@ title: GlobalPost paki jälgimine: GP numbrid ja kes tarnib
 description: Jälgi GlobalPost (GP…US/GB või SDC) pakki: miks Economy peatub pärast tolli, kohalikud partnerid, tarneajad, kadunud pakid ja klienditugi.
 slug: globalpost-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Jälgi GlobalPost pakki (Auctane'i osa, mida kasutavad ShipStationi ja Stamps.com-i müüjad), kleepides selle `GP` numbri (`GP`, neli teenusetähte, kümme numbrit ja `US` või `GB` — või vanema `SDC` + 15-numbrilise sildi) ülalolevasse kasti või lehele goglobalpost.com/tracking. GlobalPost töötleb pakke oma saatmiskeskustes ja annab lõpptarne üle kohalikule postile või kullerile (kuvatud jälgijas jaotise "Final Mile Tracking By" all); GlobalPost Economy puhul lõpeb jälgimine tavaliselt pärast imporditolli. Kui pakk pole saabunud 30 päeva jooksul alates saatmisest, võta esmalt ühendust müüjaga.
@@ -93,7 +93,7 @@ Saabumata jäänud paki korral suunab GlobalPost sind esmalt müüja juurde: mü
 
 [Peek](/) nimetab GlobalPosti kohe GP-numbri põhjal ("Detected carrier") ja küsib GlobalPosti jälgijalt ainuüksi selle numbriga: postiindeksit ega kontot pole vaja. Toimib ka link GlobalPosti jälgijast. Vanema SDC-numbri puhul vali GlobalPost nupuga "Change". Kui sul on ainult tarneettevõtte number, kleebi see siiski: Peek jälgib enam kui 5 500 vedajat.
 
-Peek kuvab staatuse, iga skannimise koos kohaga, sihtriigi ning tarneettevõtte koos tema numbriga, kui GlobalPost neid nimetab. Ta jätab välja edenemisriba, saatja ja sinu linna ning postiindeksid. GlobalPost ei anna eeldatavat tarnekuupäeva, kaalu ega kättetoimetamise tõendit, nii et Peek ei kuva neist ühtegi. "Open the GlobalPost website" avab numbri GlobalPosti jälgijas.
+Peek kuvab staatuse, iga skannimise koos kohaga, sihtriigi ning tarneettevõtte koos tema numbriga, kui GlobalPost neid nimetab. GlobalPost ei anna eeldatavat tarnekuupäeva, kaalu ega kättetoimetamise tõendit, nii et Peek ei kuva neist ühtegi. "Open the GlobalPost website" avab numbri GlobalPosti jälgijas.
 
 GlobalPosti kellaaegadel ei ole ajavööndit: Peek loeb iga skannimise selle koha või paki etapi kella järgi ja kuvab selle sinu seadme ajavööndis; lehel peektracker.com ning iPhone'i ja Androidi rakendustes lõpeb ajalugu tekstiga "Times are in your time zone:" ja selle nimega.
 

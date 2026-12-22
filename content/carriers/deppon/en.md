@@ -100,5 +100,5 @@ Call Deppon's national China hotline on `95353`, check your parcel at [deppon.co
 - [Deppon Express: Products & Services](https://www.deppon.com/productsInfo?source=footer&menu=PRODUCTS&pos=KD) – `大件快递` (3 kg+), `大件标快`, `大件特快`, `精准卡航`, `特快当日` (6–12h), `特快次日`, `特快专递` (48h)
 - [Deppon Express: Heavy Express (`大件特快`)](https://www.deppon.com/product125/detail/DJTK?source=home) – air-and-rail next-day delivery, upstairs delivery, airport pickup, warehouse drop-off
 - [Deppon Express: Shipping Standards (`收寄标准`)](https://www.deppon.com/forbidden?source=footer&menu=FORBIDDEN) – prohibited and restricted goods guide
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 15-character `DPK` format, accepted waybill length, Chinese status mappings, expected delivery forecast, name and phone removal, and scan timestamps
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 15-character `DPK` format, accepted waybill length, Chinese status mappings, expected delivery forecast and scan timestamps
 :::

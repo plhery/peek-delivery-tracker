@@ -3,7 +3,7 @@ title: GlobalPost praćenje: GP brojevi i ko dostavlja
 description: Pratite GlobalPost (GP…US/GB ili SDC) paket: zašto Economy staje posle carine, lokalni partneri, rokovi dostave, izgubljeni paketi i podrška.
 slug: globalpost-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Pratite paket GlobalPosta (deo Auctanea, koji koriste prodavci na ShipStationu i Stamps.comu) tako što ćete nalepiti njegov `GP` broj (`GP`, četiri slova usluge, deset cifara i `US` ili `GB` — ili stariju nalepnicu `SDC` + 15 cifara) u polje iznad ili na goglobalpost.com/tracking. GlobalPost obrađuje pakete u svojim centrima za slanje i predaje završnu dostavu lokalnoj pošti ili kuriru (prikazanom pod "Final Mile Tracking By" u alatu za praćenje); kod usluge GlobalPost Economy praćenje obično završava posle uvozne carine. Ako paket nije stigao u roku od 30 dana od slanja, prvo kontaktirajte prodavca.
@@ -93,7 +93,7 @@ Za paket koji nije stigao GlobalPost vas prvo upućuje na prodavca: prodavac je 
 
 [Peek](/) odmah imenuje GlobalPost po GP broju ("Detected carrier") i pita alat za praćenje GlobalPosta samo po tom broju: poštanski broj ni nalog nisu potrebni. Radi i link iz alata za praćenje GlobalPosta. Za stariji SDC broj izaberite GlobalPost preko "Change". Ako imate samo broj dostavne kompanije, svejedno ga nalepite: Peek prati više od 5.500 prevoznika.
 
-Peek prikazuje status, svako skeniranje sa njegovim mestom, odredišnu zemlju i dostavnu kompaniju sa njenim brojem kada ih GlobalPost navede. Izostavlja traku napretka, mesta pošiljaoca i vaše mesto kao i poštanske brojeve. GlobalPost ne daje očekivani datum dostave, težinu ni dokaz o dostavi, pa ih ne prikazuje ni Peek. "Open the GlobalPost website" otvara broj u alatu za praćenje GlobalPosta.
+Peek prikazuje status, svako skeniranje sa njegovim mestom, odredišnu zemlju i dostavnu kompaniju sa njenim brojem kada ih GlobalPost navede. GlobalPost ne daje očekivani datum dostave, težinu ni dokaz o dostavi, pa ih ne prikazuje ni Peek. "Open the GlobalPost website" otvara broj u alatu za praćenje GlobalPosta.
 
 Vremena GlobalPosta nemaju vremensku zonu: Peek čita svako skeniranje po satu njegovog mesta ili deonice na kojoj je paket bio i prikazuje ga u vremenskoj zoni vašeg uređaja; na peektracker.com i u aplikacijama za iPhone i Android istorija se završava sa "Times are in your time zone:" i njenim nazivom.
 

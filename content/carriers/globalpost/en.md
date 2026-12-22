@@ -3,7 +3,7 @@ title: GlobalPost tracking: GP numbers and who delivers
 description: Track a GlobalPost parcel (GP…US/GB or SDC): why Economy tracking stops after customs, local delivery partners, transit times, lost parcels and support.
 slug: globalpost-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Track a GlobalPost parcel (part of Auctane, used by ShipStation and Stamps.com sellers) by pasting its `GP` number (`GP`, four service letters, ten digits and `US` or `GB` — or an older `SDC` + 15-digit label) in the box above or at goglobalpost.com/tracking. GlobalPost processes parcels at its shipping centres and hands final delivery to a local post or courier (shown under "Final Mile Tracking By" on its tracker); on GlobalPost Economy, tracking normally ends after import customs. If a parcel hasn't arrived within 30 days of shipping, contact the seller first.
@@ -93,7 +93,7 @@ For a parcel that hasn't come, GlobalPost sends you to the seller first: the sel
 
 [Peek](/) names GlobalPost at once from a GP number ("Detected carrier") and asks GlobalPost's tracker by that number alone: no postcode or account. A link from GlobalPost's tracker works too. For an older SDC number, choose GlobalPost with "Change". If all you have is the delivery company's number, paste it all the same: Peek follows more than 5,500 carriers.
 
-Peek shows the status, each scan with its place, the destination country, and the delivery company with its number when GlobalPost names them. It leaves out the progress bar, the sender's and your towns, and postcodes. GlobalPost gives no expected delivery date, weight or proof of delivery, so Peek shows none. "Open the GlobalPost website" opens the number on GlobalPost's tracker.
+Peek shows the status, each scan with its place, the destination country, and the delivery company with its number when GlobalPost names them. GlobalPost gives no expected delivery date, weight or proof of delivery, so Peek shows none. "Open the GlobalPost website" opens the number on GlobalPost's tracker.
 
 GlobalPost's times carry no time zone: Peek reads each scan on the clock of its place, or of the leg the parcel was on, and shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
 

@@ -3,7 +3,7 @@ title: Suivi Ciblex : numéro, statuts du colis et contact
 description: Suivi Ciblex Express en France et en Belgique : quel code-barres saisir, ce que veulent dire les statuts, livraison, relais C Dispo, réclamations et contact.
 slug: suivi-ciblex
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Ciblex, ou Ciblex Express, est un transporteur express français créé en 1977, spécialisé dans la livraison entre professionnels en France, en Belgique et à l'étranger, souvent tôt le matin. Pour suivre ton colis, saisis le code-barres de son étiquette sur [la page de suivi de Ciblex](https://ciblex.eu/suivi-colis-express/), gratuite, ou colle le numéro dans la case ci-dessus. Ce numéro vient de l'expéditeur : si tu ne l'as pas, demande-le au fournisseur ou à la boutique qui a envoyé le colis.
@@ -77,7 +77,7 @@ Le formulaire de contact de ciblex.eu sert aux demandes commerciales des entrepr
 
 Tant que tu as le colis ouvert, ou le jour de sa livraison avec les notifications activées, Peek vérifie le suivi Ciblex jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes une fois le colis en livraison (le jour même, dès 6 h, heure locale, et tant que c'est le suivi de Ciblex qui répond ; via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là) ; sinon, toutes les heures. Après deux jours sans nouvelles, ou après 12 heures si le colis en est encore à « Étiquette créée » ou à « Pris en charge », Peek ne vérifie plus que toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Il montre le statut, l'historique avec la ville du dépôt de chaque scan sur une carte, et l'heure de livraison. Les heures sont lues à l'heure de Paris et affichées dans le fuseau horaire de ton appareil ; sur peektracker.com et dans les applications iPhone et Android, une ligne sous l'historique le nomme (« Heures dans ton fuseau horaire : … »). Il peut t'envoyer des notifications : à chaque scan, pour les étapes importantes ou le jour de livraison uniquement.
 
-Pas de date de livraison prévue, ni de nom ou d'adresse de relais, ni de poids. Ton adresse n'est pas reprise quand Ciblex la met dans la colonne du lieu.
+Pas de date de livraison prévue, ni de nom ou d'adresse de relais, ni de poids.
 
 ## Questions sur le suivi Ciblex
 

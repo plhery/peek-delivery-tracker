@@ -3,7 +3,7 @@ title: Seguimento APC Overnight: números, estados e entregas
 description: Acompanha uma encomenda APC: número de envio de 7 e 22 dígitos, significado de Carded, reagendar uma entrega falhada e contactar o depósito local.
 slug: seguimento-apc-overnight
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A APC Overnight, que agora se apresenta como The APC, é a maior rede independente de entregas de encomendas do Reino Unido: mais de 90 depósitos de gestão local que entregam, na maioria dos casos, no dia útil seguinte. Acompanha uma encomenda no APC Choice com o número de envio e o teu código postal, ou cola o número longo ou a ligação de seguimento na caixa acima. Encontras o número na confirmação de envio do remetente, num e-mail ou SMS da APC ou da loja, ou no cartão «Sorry we missed you» da APC.
@@ -84,7 +84,7 @@ A APC não tem linha telefónica nacional, chat nem e-mail geral para destinatá
 
 Cola o número de 22 dígitos ou uma ligação `apcchoice.apc-overnight.com` com `id=` no [Peek](/), sem código postal. Como o formato é partilhado, o Peek pergunta ao mesmo tempo à APC Overnight e aos Correios da Áustria e mostra «APC Overnight tem esta encomenda.» quando a APC a reconhece. Um número de 22 dígitos sem data real não é enviado à APC e não é da APC: confirma-o com a loja. O número de envio de 7 dígitos sozinho não pode ser seguido aqui e ligações de `apc.co.uk` não são lidas.
 
-As horas da APC não trazem fuso horário: o Peek lê-as na hora do Reino Unido e mostra o histórico próprio da APC. Também pode apresentar o peso. Não há data prevista de entrega, janela de 2 horas, ponto de levantamento, prova de entrega nem quem assinou, e reagendar uma entrega continua a fazer-se no APC Choice.
+As horas da APC não trazem fuso horário: o Peek lê-as na hora do Reino Unido e mostra o histórico próprio da APC. Também pode apresentar o peso. Não há data prevista de entrega, janela de 2 horas, ponto de levantamento nem prova de entrega, e reagendar uma entrega continua a fazer-se no APC Choice.
 
 Enquanto manténs a encomenda aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até de 10 em 10 minutos, e a partir das 6:00 (hora do Reino Unido) do dia em que sai para distribuição até de 2 em 2 minutos quando o site direto do APC Choice responde (de 5 em 5 minutos após uma verificação por navegador; apenas por serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); fora disso, de hora a hora. Após dois dias sem novidades (12 horas enquanto a encomenda continuar em «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora em hora; e se ficar em «Etiqueta criada» durante sete dias, de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição.
 

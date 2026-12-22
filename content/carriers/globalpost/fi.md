@@ -3,7 +3,7 @@ title: GlobalPost paketin seuranta: GP-numerot ja jakelu
 description: Seuraa GlobalPost-pakettia (GP…US/GB tai SDC): miksi Economy pysähtyy tullin jälkeen, paikalliset jakelukumppanit, toimitusajat, kadonneet paketit ja tuki.
 slug: globalpost-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Seuraa GlobalPost-pakettia (osa Auctanea, jota ShipStation- ja Stamps.com-myyjät käyttävät) liittämällä sen `GP`-numero (`GP`, neljä palvelukirjainta, kymmenen numeroa ja `US` tai `GB` — tai vanhempi `SDC` + 15-numeroinen osoitekortti) yllä olevaan kenttään tai sivulle goglobalpost.com/tracking. GlobalPost käsittelee paketit lähetyskeskuksissaan ja luovuttaa loppujakelun paikalliselle postille tai kuriirille (näkyy seurannassa kohdassa "Final Mile Tracking By"); GlobalPost Economy -palvelussa seuranta päättyy yleensä tuontitullauksen jälkeen. Jos paketti ei ole saapunut 30 päivän kuluessa lähettämisestä, ota ensin yhteyttä myyjään.
@@ -93,7 +93,7 @@ Saapumatta jääneen paketin osalta GlobalPost ohjaa sinut ensin myyjän puoleen
 
 [Peek](/) tunnistaa GlobalPostin heti GP-numerosta ("Detected carrier") ja kysyy GlobalPostin seurannalta pelkällä numerolla: postinumeroa tai tiliä ei tarvita. Myös linkki GlobalPostin seurannasta toimii. Vanhemmalle SDC-numerolle valitse GlobalPost painikkeella "Change". Jos sinulla on vain jakeluyhtiön numero, liitä se silti: Peek seuraa yli 5 500 kuljetusyhtiötä.
 
-Peek näyttää tilan, jokaisen skannauksen paikkoineen, kohdemaan sekä jakeluyhtiön ja sen numeron, kun GlobalPost nimeää ne. Se jättää pois edistymispalkin, lähettäjän ja sinun paikkakuntasi sekä postinumerot. GlobalPost ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. "Open the GlobalPost website" avaa numeron GlobalPostin seurannassa.
+Peek näyttää tilan, jokaisen skannauksen paikkoineen, kohdemaan sekä jakeluyhtiön ja sen numeron, kun GlobalPost nimeää ne. GlobalPost ei anna arvioitua toimituspäivää, painoa eikä toimitustodistusta, joten Peekkään ei näytä niitä. "Open the GlobalPost website" avaa numeron GlobalPostin seurannassa.
 
 GlobalPostin kellonajoissa ei ole aikavyöhykettä: Peek lukee jokaisen skannauksen sen paikan kellonajassa tai sen osuuden ajassa, jolla paketti oli, ja näyttää sen laitteesi aikavyöhykkeessä; peektracker.com-sivustolla sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja sen nimeen.
 

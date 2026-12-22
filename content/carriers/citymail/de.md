@@ -3,7 +3,7 @@ title: CityMail Sendungsverfolgung: Nummern & Status Schweden
 description: CityMail-Paket in Schweden verfolgen: BCM-Nummer, schwedische Status erklärt, Lieferzeiten, Paketshops, Paketstationen und Kontakt.
 slug: citymail-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 CityMail ist ein schwedisches Unternehmen, das Pakete und Briefe zustellt. Es startete 1991 und zählt 1.200 Beschäftigte, 104 örtliche Büros und vier Terminals. Online-Shops verschicken Pakete über CityMail, und Unternehmen versenden Briefe, Werbung und Zeitschriften. Du verfolgst ein Paket auf der [Tracking-Seite von CityMail](https://www.citymail.se/spara-paket/) (*Spåra paket*), über den Link in der SMS von CityMail oder indem du die Nummer oben einfügst. Die Nummer steht in der SMS oder E-Mail, die CityMail dir geschickt hat.
@@ -81,7 +81,7 @@ Peek kann weder CityMail noch den Shop für dich kontaktieren. Laut citymail.se:
 
 **Was Peek zeigt.** Den Status und jeden Scan mit Zeit und Ort im schwedischen Wortlaut von CityMail. Da CityMail keine Zeitzone nennt, liest Peek die Zeiten als schwedische Zeit. Buchung und Ankündigung erscheinen als „Etikett erstellt“. Terminal und Weg zum Paketshop erscheinen als „Unterwegs“: kein CityMail-Text in Peek bedeutet „In Zustellung“. `Paketet har levererats till ombud` erscheint als „Abholbereit“ mit dem Namen des Paketshops, Zustellungen als „Zugestellt“, die gescheiterte Zustellung als „Zustellversuch“ mit dem CityMail-Text unter „Das sagt CityMail“, und die Rücksendung als „Zurück an Absender“.
 
-Peek zeigt außerdem den Namen des Absenders und – solange das Paket unterwegs ist – den geschätzten Liefertag von CityMail. Deine Postleitzahl und den Zustellnachweis lässt Peek weg: dafür nutze „Website von CityMail öffnen“, womit deine Nummer direkt im CityMail-Tracking aufgeht.
+Peek zeigt außerdem den Namen des Absenders und – solange das Paket unterwegs ist – den geschätzten Liefertag von CityMail. Den Zustellnachweis lässt Peek weg: dafür nutze „Website von CityMail öffnen“, womit deine Nummer direkt im CityMail-Tracking aufgeht.
 
 Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktivierten Benachrichtigungen, prüft Peek es bis zu alle 10 Minuten, solange CityMails eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und am Liefertag bis zu alle 15 Minuten). Sonst, und nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt das Paket vier Tage ohne neue Zeile bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Keine Aktualisierung seit …“ mit dem Tag dieser Zeile und einen Link „Hol dir Hilfe bei CityMail“. Benachrichtigungen können „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ folgen.
 

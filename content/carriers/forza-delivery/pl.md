@@ -3,7 +3,7 @@ title: Śledzenie Forza Delivery: numery guía, statusy i kontakt
 description: Śledź paczkę Forza Delivery Express w Gwatemali, Salwadorze lub Hondurasie: format guía FD, hiszpańskie statusy i telefony kontaktowe.
 slug: sledzenie-forza-delivery
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Forza Delivery Express to firma kurierska działająca w Gwatemali, Salwadorze i Hondurasie. Powstała w Gwatemali w 2020 r. i należy do Grupo Forza Logistics. Obsługuje sklepy internetowe i sprzedawców, doręcza pod drzwi lub do placówki Express Center i może pobrać zapłatę za zamówienie przy doręczeniu. Paczkę wyśledzisz na [stronie śledzenia Forza](https://rastreo.forzadelivery.com/) po numerze *guía* otrzymanym ze sklepu albo wklejając ten numer w pole powyżej.
@@ -36,7 +36,7 @@ Forza podaje statusy po hiszpańsku. Jej tracker wyświetla je od najnowszego, k
 | `En ruta` | Paczka jest w trasie u kuriera. Następny krok to doręczenie. | „W doręczeniu” |
 | `Entregado` | Doręczono. | „Dostarczona” |
 
-Gdy Forza dodaje opis, Peek pokazuje status, dwukropek i opis, bez nazwiska odbiorcy ani numerów telefonu. Przy incydencie Forza wpisuje rodzaj i opis, a Peek pokazuje oba. Incydenty i inne komunikaty Peek klasyfikuje według ogólnych reguł; część może pojawić się bez osobnego etapu.
+Gdy Forza dodaje opis, Peek pokazuje status, dwukropek i opis. Przy incydencie Forza wpisuje rodzaj i opis, a Peek pokazuje oba. Incydenty i inne komunikaty Peek klasyfikuje według ogólnych reguł; część może pojawić się bez osobnego etapu.
 
 ## Doręczenia Forza w Gwatemali, Salwadorze i Hondurasie
 
@@ -86,7 +86,7 @@ Nagłówek strony Forza podaje godziny od poniedziałku do soboty 7:00–19:00 (
 
 Jeśli Peek jeszcze jej nie znajdzie, kliknij „Zmień” i wybierz Forza Delivery Express pod „Pasują do numeru” albo pod „Wszyscy przewoźnicy” dla guíi 9-cyfrowej (wyszukanie „Forza” ją znajduje). W już dodanej paczce użyj „Zmień przewoźnika”. Jeśli wybierzesz Forza dla numeru innego niż `FD` i sześć do dziewięciu cyfr, Peek poinformuje, że Forza „nie wydaje takich numerów” — sprawdź numer.
 
-Peek pyta stronę Forza samą guíą — bez telefonu i bez kodu pocztowego. Pokazuje status oraz każdą linię po hiszpańsku wraz z godziną. Wpisy Forza nie podają miejscowości. Jej własny tracker może zawierać więcej danych, jak przewidywaną datę, cel, punkty na mapie, nazwiska, osobę podpisującą czy dane płatności: Peek je pomija, więc nie wyświetla przewidywanej daty doręczenia ani mapy.
+Peek pyta stronę Forza samą guíą — bez telefonu i bez kodu pocztowego. Pokazuje status oraz każdą linię po hiszpańsku wraz z godziną. Wpisy Forza nie podają miejscowości. Jej własny tracker może zawierać więcej danych, jak przewidywaną datę, cel, punkty na mapie czy dane płatności: Peek je pomija, więc nie wyświetla przewidywanej daty doręczenia ani mapy.
 
 Godziny Forza nie mają strefy czasowej: Peek czyta je w czasie gwatemalskim i wyświetla w strefie twojego urządzenia. Gwatemala, Salwador i Honduras dzielą ten sam czas (UTC−6, bez zmiany na czas letni), więc skany ze wszystkich trzech krajów mają właściwą godzinę.
 

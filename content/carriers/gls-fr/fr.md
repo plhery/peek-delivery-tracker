@@ -3,7 +3,7 @@ title: GLS France suivi colis : statuts, relais et contact
 description: Suivre un colis GLS en France : quel numéro utiliser, ce que veulent dire les statuts, l'avis de passage, les Relais GLS et lockers, et comment joindre GLS.
 slug: gls-france-suivi-colis
 published: 2026-10-11
-updated: 2026-10-11
+updated: 2026-12-23
 ---
 
 GLS France, filiale du groupe GLS, ne travaille qu'avec des professionnels : ton colis vient donc d'une boutique ou d'une entreprise. Pour le suivre, saisis son numéro sur [la page de suivi de GLS France](https://gls-group.com/FR/fr/suivi-colis/), sans code postal, ou colle-le dans le champ ci-dessus. Ce numéro se trouve dans l'e-mail de confirmation du vendeur, ou dans l'e-mail ou le SMS de GLS qui annonce la livraison.
@@ -84,7 +84,7 @@ Relevé sur les pages de GLS France :
 
 [Peek](/) interroge GLS France en premier, avec GLS Germany et GLS Suisse, pour un numéro de 8 caractères formé de `00` puis de six lettres et chiffres mêlés. Pour les autres codes à 8 caractères comptant au moins une lettre, les 11 chiffres et les 12 chiffres avec la clé de GLS, il interroge les transporteurs probables, GLS France en premier si tu es en France, et retient GLS France dès qu'il connaît le colis (« GLS France a ce colis. »). GLS France ne demande aucun code postal ; si c'est GLS Germany ou GLS Suisse qui connaît le numéro, Peek te demande le code postal de livraison. Les liens de moncolis.gls-france.com, de gls-france.com et des pages gls-group en /FR/ marchent aussi ; la référence de l'avis de passage, non.
 
-Tu vois le statut, l'historique, le jour de livraison prévu (jusqu'à la livraison, l'arrivée en point de retrait ou un problème), le nom de l'expéditeur, l'heure de livraison et, pendant que le colis attend, le nom et l'adresse du relais, du locker ou de l'agence. GLS nomme ses sites par des codes comme `FR0012`, pas par des villes : rien ne s'affiche sur la carte. GLS France n'envoie que des codes de statut, donc les libellés sont ceux de Peek, en français. Ton nom, ton adresse, tes coordonnées, ta signature et tes instructions ne sont pas gardés, et il n'y a pas de poids.
+Tu vois le statut, l'historique, le jour de livraison prévu (jusqu'à la livraison, l'arrivée en point de retrait ou un problème), le nom de l'expéditeur, l'heure de livraison et, pendant que le colis attend, le nom et l'adresse du relais, du locker ou de l'agence. GLS nomme ses sites par des codes comme `FR0012`, pas par des villes : rien ne s'affiche sur la carte. GLS France n'envoie que des codes de statut, donc les libellés sont ceux de Peek, en français. Tes coordonnées et tes instructions ne sont pas gardées, et il n'y a pas de poids.
 
 Peek consulte GLS France environ une fois par heure, jour de livraison compris (4 heures après une consultation qui a échoué), et actualiser à la main ne fait pas consulter GLS plus tôt ; après sept jours sans nouvelle sur « Étiquette créée », il vérifie toutes les 6 heures. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Notifications au choix : « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Les anciens colis disparaissent du suivi de GLS, et Peek ne suit pas un colis confié à un autre transporteur.
 

@@ -3,7 +3,7 @@ title: Suivi GlobalPost : numéros GP, statuts et livraison
 description: Suis un colis GlobalPost : format des numéros GP et SDC, sens des étapes en anglais, services Economy à Plus, douane et suivi du transporteur final avec Peek.
 slug: suivi-globalpost
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 GlobalPost, filiale du groupe Auctane, est un service d'expédition internationale proposé aux vendeurs en ligne sur des plateformes comme ShipStation et Stamps.com (plus de 220 pays desservis et plus de 60 millions d'envois livrés selon le site de GlobalPost). Le colis passe d'abord par un centre d'expédition GlobalPost, où l'étiquette internationale et les documents douaniers sont apposés, puis des partenaires postaux et commerciaux assurent le trajet jusqu'à la poste ou au transporteur local qui te livre. Le vendeur te communique le numéro, qui commence généralement par `GP` : colle-le dans le champ ci-dessus. Le traceur officiel se trouve sur `goglobalpost.com/tracking` ; dans le catalogue de Peek, chercher `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` ou `GlobalPost UK` trouve aussi GlobalPost.
@@ -95,7 +95,7 @@ Pour un colis en retard ou manquant, GlobalPost renvoie d'abord vers le vendeur 
 
 [Peek](/) identifie immédiatement un numéro `GP` (« Transporteur détecté ») et interroge le traceur de GlobalPost sans compte ni code postal (le site met en cache une page trouvée pendant quelques minutes). Un lien `goglobalpost.com/track-detail/?t=` ou `/track/?t=` fonctionne aussi ; pour un ancien numéro `SDC`, choisis GlobalPost via « Changer ». Si tu n'as que le numéro du transporteur final, colle-le quand même : Peek suit plus de 5 500 transporteurs.
 
-Peek affiche le statut, chaque scan avec son lieu (en coupant les codes postaux), le pays de destination ainsi que le transporteur final et son numéro lorsque GlobalPost les indique. Il écarte la barre de progression, les villes d'origine et de destination de l'en-tête (lues uniquement pour détecter un retour) et les codes postaux ; GlobalPost ne fournit ni date de livraison prévue, ni poids, ni preuve de livraison. Le bouton « Ouvrir le site GlobalPost » ouvre ton numéro sur `goglobalpost.com`.
+Peek affiche le statut, chaque scan avec son lieu, le pays de destination ainsi que le transporteur final et son numéro lorsque GlobalPost les indique. GlobalPost ne fournit ni date de livraison prévue, ni poids, ni preuve de livraison. Le bouton « Ouvrir le site GlobalPost » ouvre ton numéro sur `goglobalpost.com`.
 
 Les horaires de GlobalPost n'indiquent pas de fuseau : Peek lit chaque scan sur l'horloge de son lieu, ou de l'étape où se trouvait le colis, et l'affiche dans le fuseau de ton appareil ; sur `peektracker.com` comme dans les applications iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : … ».
 

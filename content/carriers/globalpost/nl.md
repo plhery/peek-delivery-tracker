@@ -3,7 +3,7 @@ title: GlobalPost pakket volgen: GP-nummers en wie bezorgt
 description: Volg een GlobalPost-pakket (GP…US/GB of SDC): waarom Economy stopt na de douane, lokale bezorgpartners, levertijden, verloren pakketten en support.
 slug: globalpost-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Volg een GlobalPost-pakket (onderdeel van Auctane, gebruikt door verkopers via ShipStation en Stamps.com) door het `GP`-nummer (`GP`, vier serviceletters, tien cijfers en `US` of `GB` — of een ouder `SDC` + 15-cijferig label) in het vak hierboven of op goglobalpost.com/tracking te plakken. GlobalPost verwerkt pakketten in zijn verzendcentra en draagt de eindbezorging over aan een lokale postdienst of koerier (vermeld onder "Final Mile Tracking By" op de tracker); bij GlobalPost Economy stopt de tracking normaal gesproken na de invoerdouane. Als een pakket binnen 30 dagen na verzending niet is aangekomen, neem dan eerst contact op met de verkoper.
@@ -93,7 +93,7 @@ Voor een pakket dat niet is aangekomen stuurt GlobalPost je eerst naar de verkop
 
 [Peek](/) noemt GlobalPost meteen aan de hand van een GP-nummer ("Detected carrier") en vraagt de tracker van GlobalPost op basis van dat nummer alleen: geen postcode of account. Een link van de tracker van GlobalPost werkt ook. Kies voor een ouder SDC-nummer GlobalPost met "Change". Heb je alleen het nummer van het bezorgbedrijf, plak het toch: Peek volgt meer dan 5.500 vervoerders.
 
-Peek toont de status, elke scan met zijn plaats, het land van bestemming en het bezorgbedrijf met zijn nummer wanneer GlobalPost die noemt. Het laat de voortgangsbalk, de plaatsen van afzender en ontvanger en postcodes weg. GlobalPost geeft geen verwachte bezorgdatum, gewicht of bezorgbewijs, dus toont Peek geen van die dingen. "Open the GlobalPost website" opent het nummer op de tracker van GlobalPost.
+Peek toont de status, elke scan met zijn plaats, het land van bestemming en het bezorgbedrijf met zijn nummer wanneer GlobalPost die noemt. GlobalPost geeft geen verwachte bezorgdatum, gewicht of bezorgbewijs, dus toont Peek geen van die dingen. "Open the GlobalPost website" opent het nummer op de tracker van GlobalPost.
 
 De tijden van GlobalPost dragen geen tijdzone: Peek leest elke scan op de klok van zijn plaats, of van het traject waarop het pakket zich bevond, en toont die in de tijdzone van je apparaat; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan.
 

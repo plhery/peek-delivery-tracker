@@ -3,7 +3,7 @@ title: GlobalPost sekimas: GP numeriai ir kas pristato
 description: Sekite GlobalPost (GP…US/GB arba SDC) siuntą: kodėl Economy sustoja po muitinės, vietiniai partneriai, pristatymo laikas, dingusios siuntos ir pagalba.
 slug: globalpost-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Sekite GlobalPost siuntą (Auctane dalis, kurią naudoja ShipStation ir Stamps.com pardavėjai) įklijuodami jos `GP` numerį (`GP`, keturios paslaugos raidės, dešimt skaitmenų ir `US` arba `GB` — arba senesnę etiketę `SDC` + 15 skaitmenų) į laukelį viršuje arba svetainėje goglobalpost.com/tracking. GlobalPost apdoroja siuntas savo siuntimo centruose ir galutinį pristatymą perduoda vietiniam paštui arba kurjeriui (rodomam sekime po "Final Mile Tracking By"); naudojant GlobalPost Economy, sekimas paprastai baigiasi po importo muitinės. Jei siunta neatvyko per 30 dienų nuo išsiuntimo, pirmiausia susisiekite su pardavėju.
@@ -93,7 +93,7 @@ Dėl neatvykusios siuntos GlobalPost pirmiausia nukreipia pas pardavėją: parda
 
 [Peek](/) iškart įvardija GlobalPost iš GP numerio ("Detected carrier") ir klausia GlobalPost sekimo sistemos vien pagal tą numerį: nereikia pašto kodo nei paskyros. Nuoroda iš GlobalPost sekimo sistemos taip pat veikia. Senesniam SDC numeriui pasirinkite GlobalPost paspaudę "Change". Jei turite tik pristatančios įmonės numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 5 500 vežėjų.
 
-Peek rodo būseną, kiekvieną nuskaitymą su jo vieta, paskirties šalį ir pristatančią įmonę su jos numeriu, kai GlobalPost juos nurodo. Jis praleidžia eigos juostą, siuntėjo ir jūsų miestus bei pašto kodus. GlobalPost nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų nerodo. "Open the GlobalPost website" atidaro numerį GlobalPost sekimo sistemoje.
+Peek rodo būseną, kiekvieną nuskaitymą su jo vieta, paskirties šalį ir pristatančią įmonę su jos numeriu, kai GlobalPost juos nurodo. GlobalPost nepateikia numatomos pristatymo datos, svorio ar pristatymo įrodymo, todėl Peek jų nerodo. "Open the GlobalPost website" atidaro numerį GlobalPost sekimo sistemoje.
 
 GlobalPost laikai neturi laiko juostos: Peek kiekvieną nuskaitymą skaito pagal jo vietos arba tos atkarpos, kurioje buvo siunta, laikrodį ir rodo jūsų įrenginio laiko juostoje; svetainėje peektracker.com ir iPhone bei Android programėlėse istorija baigiasi tekstu "Times are in your time zone:" ir jos pavadinimu.
 

@@ -3,7 +3,7 @@ title: SEKO Logistics tracking — numbers, OmniParcel, and delivery
 description: Track SEKO Logistics and SEKO OmniParcel shipments. Check tracking formats, GX numbers, milestone meanings, US and UK hotlines, and delivery estimates.
 slug: seko-logistics-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 SEKO Logistics began in 1976 with a single office in Chicago and now has more than 150 offices in over 60 countries and 15 primary hubs. Its services include air, ocean and ground freight, e-commerce, White Glove & Specialty Delivery, and Home Delivery & Last Mile. Shipments are tracked on [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), and cross-border e-commerce parcels on SEKO's [OmniParcel tracker](https://track.omniparcel.com/).
@@ -58,7 +58,7 @@ If your cross-border order uses a separate major courier for another part of the
 
 Because SEKO's shipment codes overlap with other carriers and carry no universal prefix, paste your full `sekologistics.com/en/track/?trackingNumbers=...` or `track.omniparcel.com/...` link when you have one. If you paste a bare tracking number — whether `WFY4829173`, `482917360`, or an OmniParcel `GX...` code — choose SEKO Logistics manually via **Change** when adding the parcel or **Change carrier** on the tracking screen.
 
-Peek queries both portals directly through the open-source [universal-parcel-scraper SEKO adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): `GX` + 17–18 digit numbers automatically route to OmniParcel (requested in UTC, reading scan locations, service name, weight in kilograms, and destination country), while SEKO shipment numbers route to SEKO's tracking page (reading expected arrival date or delivery window, service name, destination country, and deduplicated milestones, while filtering out `POD Image Attached` / `POD IMAGED` bookkeeping rows and discarding signatory names and postcodes).
+Peek queries both portals directly through the open-source [universal-parcel-scraper SEKO adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): `GX` + 17–18 digit numbers automatically route to OmniParcel (requested in UTC, reading scan locations, service name, weight in kilograms, and destination country), while SEKO shipment numbers route to SEKO's tracking page (reading expected arrival date or delivery window, service name, destination country, and deduplicated milestones, while filtering out `POD Image Attached` / `POD IMAGED` bookkeeping rows).
 
 Peek maps SEKO and OmniParcel milestones into standard stages: **Label created** for data received, created, and driver-at-pickup notices, **Received by carrier** for pickup and origin warehouse intake, **In transit** for hub, flight, transfer, delivery-terminal, warehouse-arrival, customs-cleared, and last-mile handover scans, **At customs** for destination customs inspection, **Out for delivery** for out-for-delivery and driver-on-site scans, **Ready for pickup** for collection-point or locker holds, **Delivery attempted** for failed attempts, **Needs attention** for origin or destination holds, **Delivered** for delivery and safe-drop scans, and **Returned to sender** for returns.
 

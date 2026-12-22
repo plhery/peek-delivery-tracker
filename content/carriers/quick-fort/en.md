@@ -3,10 +3,10 @@ title: Quick Fort tracking: QFT numbers, statuses and contact
 description: Track a Quick Fort (速丰捷运) QFT parcel from China: 15-character format, English and French scan wordings, planned-step handling, transit times and contact.
 slug: quick-fort-tracking
 published: 2026-11-28
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
-Track a Quick Fort (速丰捷运国际物流有限公司, QuickFort) parcel by pasting its 15-character `QFT` tracking number (or a `quick-fort.com` tracking link) in the box above. Quick Fort is a Hong Kong and Mainland China cross-border logistics forwarder handling international express, air and ocean freight, Mainland–Hong Kong lines and e-commerce parcels. You can also check a shipment on [Quick Fort's order tracking page](https://www.quick-fort.com/cms/c/orders); Peek reads that tracker for you in Hong Kong time, removes personal street addresses and postcodes from displayed rows, and keeps the steps Quick Fort writes in advance, `Delivered` included, apart from real scans.
+Track a Quick Fort (速丰捷运国际物流有限公司, QuickFort) parcel by pasting its 15-character `QFT` tracking number (or a `quick-fort.com` tracking link) in the box above. Quick Fort is a Hong Kong and Mainland China cross-border logistics forwarder handling international express, air and ocean freight, Mainland–Hong Kong lines and e-commerce parcels. You can also check a shipment on [Quick Fort's order tracking page](https://www.quick-fort.com/cms/c/orders); Peek reads that tracker for you in Hong Kong time and keeps the steps Quick Fort writes in advance, `Delivered` included, apart from real scans.
 
 ## Quick Fort tracking number: what it looks like
 
@@ -85,7 +85,7 @@ Quick Fort's website serves commercial shippers and e-commerce sellers rather th
 - **A Quick Fort tracking link:** Pasting a `quick-fort.com/search_kuai_di/search/orderid/…` URL selects Quick Fort straight away, whatever format the reference uses.
 - **Another reference:** Paste it all the same — Peek follows more than 5,500 carriers. To track another reference of 6 to 40 letters and digits under Quick Fort by hand, tap "Change" when adding the parcel (or "Change carrier" later) and search for Quick Fort (`QuickFort` or `速丰捷运` also finds it).
 
-Peek reads Quick Fort's tracking page directly in Hong Kong time (UTC+8), converts timestamps to your device's time zone, and maps both English and French rows to Peek's stages ("Label created", "Received by carrier", "In transit", "At customs"). Where Quick Fort's English rows include postcodes or your street and house number after `Delivered`, Peek extracts only the town and country as the location and strips out postcodes and street addresses. Peek shows up to 100 events and doesn't hand the parcel over to a local courier automatically because Quick Fort's tracker gives no local tracking number.
+Peek reads Quick Fort's tracking page directly in Hong Kong time (UTC+8), converts timestamps to your device's time zone, and maps both English and French rows to Peek's stages ("Label created", "Received by carrier", "In transit", "At customs"). Peek shows up to 100 events and doesn't hand the parcel over to a local courier automatically because Quick Fort's tracker gives no local tracking number.
 
 Steps Quick Fort writes in advance stay folded at the top of the history, behind "Show them", under "Quick Fort’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." They change neither the status nor your alerts.
 
@@ -121,5 +121,5 @@ For an online order, contact the seller or marketplace first. Quick Fort's conta
 - [Quick Fort: 运营项目 (services)](https://www.quick-fort.com/cms/c/services) – reference transit times (2–7 business days express, 3–8 days air, same/next day Pearl River Delta–Hong Kong, 1–3 days domestic), calculation start and exclusions, batch lookup with `;`
 - [Quick Fort: 订单查询 (order tracking)](https://www.quick-fort.com/cms/c/orders) – online tracking page, `QFT` + 12-digit format hint and where to find the waybill number
 - [Quick Fort: 联系我们 (contact us)](https://www.quick-fort.com/cms/c/contactus) – hotline `（852）26681868`, Mon–Sat 09:00–18:00, email `quick-fort@126.com`, Shenzhen and Shanghai hub hours, same-day or next-working-day response
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `QFT` + 12-digit high-confidence detection, link rule, English and French scan wordings, Hong Kong clock, steps written in advance and expected delivery date, postcode/street stripping, help page and `未查询到对应订单` not-found handling
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `QFT` + 12-digit high-confidence detection, link rule, English and French scan wordings, Hong Kong clock, steps written in advance and expected delivery date, help page and `未查询到对应订单` not-found handling
 :::

@@ -3,7 +3,7 @@ title: Rastreio SEKO Logistics: números, OmniParcel e entrega
 description: Acompanha envios SEKO Logistics e SEKO OmniParcel: formatos de números, códigos GX, estados, linhas EUA e Reino Unido e prazos estimados.
 slug: rastreio-seko-logistics
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A SEKO Logistics começou em 1976 com um único escritório em Chicago e conta hoje com mais de 150 escritórios em mais de 60 países e 15 hubs principais. Os seus serviços incluem carga aérea, marítima e terrestre, comércio eletrónico, *White Glove & Specialty Delivery* e *Home Delivery & Last Mile*. Os envios são seguidos em [sekologistics.com/en/track](https://www.sekologistics.com/en/track/), e as encomendas transfronteiriças de comércio eletrónico no [rastreio OmniParcel](https://track.omniparcel.com/) da SEKO.
@@ -58,7 +58,7 @@ Se a tua encomenda internacional usar outra grande transportadora noutra parte d
 
 Como os códigos da SEKO se sobrepõem a outras transportadoras e não têm um prefixo universal, cola sempre que possível a ligação completa `sekologistics.com/en/track/?trackingNumbers=...` ou `track.omniparcel.com/...`. Se colares um número isolado — `WFY4829173`, `482917360` ou um código `GX...` do OmniParcel — seleciona SEKO Logistics manualmente em «Alterar» ao adicionar a encomenda ou em «Alterar transportadora» no ecrã de rastreio.
 
-O Peek consulta ambos os portais diretamente através do [adaptador SEKO em código aberto no universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): os códigos `GX` + 17–18 dígitos seguem automaticamente para o OmniParcel (pedido em UTC, lendo locais de registo, nome do serviço, peso em quilogramas e país de destino), enquanto os números de envio SEKO seguem para a página da SEKO (data prevista de chegada ou janela de entrega, nome do serviço, país de destino e marcos sem duplicados, filtrando as linhas administrativas `POD Image Attached` / `POD IMAGED` e descartando nomes de signatários e códigos postais).
+O Peek consulta ambos os portais diretamente através do [adaptador SEKO em código aberto no universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko): os códigos `GX` + 17–18 dígitos seguem automaticamente para o OmniParcel (pedido em UTC, lendo locais de registo, nome do serviço, peso em quilogramas e país de destino), enquanto os números de envio SEKO seguem para a página da SEKO (data prevista de chegada ou janela de entrega, nome do serviço, país de destino e marcos sem duplicados, filtrando as linhas administrativas `POD Image Attached` / `POD IMAGED`).
 
 O Peek mapeia os marcos da SEKO e do OmniParcel para etapas padrão: «Etiqueta criada» para dados recebidos, criação e chegada do motorista à recolha; «Aceite pela transportadora» para recolha e entrada no armazém de origem; «Em trânsito» para hub, voo, transferência, terminal de entrega, chegada a armazém, desalfandegamento concluído e entrega à última milha; «Na alfândega» para inspeção aduaneira no destino; «Em distribuição» para saída para entrega e motorista no local; «Pronta para levantamento» para depósito, ponto de recolha ou cacifo; «Tentativa de entrega» para tentativas falhadas; «Precisa de atenção» para retenções na origem ou no destino; «Entregue» para entrega e entrega segura autorizada; e «Devolvida ao remetente» para devoluções.
 

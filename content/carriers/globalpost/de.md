@@ -3,7 +3,7 @@ title: GlobalPost Sendungsverfolgung: GP-Nummern, Status & Zoll
 description: Verfolge dein GlobalPost-Paket: Aufbau von GP- und SDC-Nummern, Bedeutung der englischen Statusmeldungen, Tarife, Zoll und Zustellung mit Peek.
 slug: globalpost-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 GlobalPost gehört zu Auctane und ist ein internationaler Versandservice, den Online-Händler über Plattformen wie ShipStation und Stamps.com buchen (über 220 belieferte Länder und mehr als 60 Millionen zugestellte Sendungen laut Website). Das Paket geht zuerst an ein Versandzentrum von GlobalPost, wo das internationale Etikett und die Zollpapiere angebracht werden; anschließend übernehmen Post- und Logistikpartner den Weitertransport, bis die Post oder ein Paketdienst im Zielland zustellt. Der Verkäufer gibt dir die Sendungsnummer, die meist mit `GP` beginnt: Füge sie oben ins Suchfeld ein. Den eigenen Tracker findest du unter `goglobalpost.com/tracking`; in Peeks Katalog lässt sich GlobalPost auch unter `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` oder `GlobalPost UK` auswählen.
@@ -95,7 +95,7 @@ Bei ausbleibenden Paketen verweist GlobalPost zuerst an den Verkäufer. Außerde
 
 [Peek](/) erkennt eine `GP`-Nummer sofort („Erkannter Paketdienst“) und fragt den GlobalPost-Tracker ohne Konto oder Postleitzahl ab (gefundene Seiten speichert die Website einige Minuten im Cache). Ein Link von `goglobalpost.com/track-detail/?t=` oder `/track/?t=` klappt ebenso; für eine ältere `SDC`-Nummer wählst du GlobalPost über „Ändern“. Hast du nur die Nummer des Endzustellers, füge sie trotzdem ein – Peek unterstützt über 5.500 Paketdienste.
 
-Peek zeigt den Status, jeden Scan mit seinem Ort (ohne Postleitzahlen), das Zielland sowie den benannten Endzusteller samt Nummer. Fortschrittsbalken, Absender- und Empfängerort aus dem Seitenkopf (nur zur Rücksenderkennung ausgewertet) und Postleitzahlen lässt Peek weg; Lieferdatum, Gewicht oder Zustellnachweis liefert GlobalPost nicht. „Website von GlobalPost öffnen“ öffnet deine Nummer auf `goglobalpost.com`.
+Peek zeigt den Status, jeden Scan mit seinem Ort, das Zielland sowie den benannten Endzusteller samt Nummer. Lieferdatum, Gewicht oder Zustellnachweis liefert GlobalPost nicht. „Website von GlobalPost öffnen“ öffnet deine Nummer auf `goglobalpost.com`.
 
 Die Zeitangaben von GlobalPost tragen keine Zeitzone: Peek liest jeden Scan auf der Uhr seines Orts oder des Abschnitts, auf dem das Paket gerade war, und zeigt ihn in der Zeitzone deines Geräts; auf `peektracker.com` sowie in der iPhone- und Android-App endet der Verlauf mit „Uhrzeiten in deiner Zeitzone: …“.
 

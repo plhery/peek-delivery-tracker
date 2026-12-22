@@ -3,7 +3,7 @@ title: Śledzenie APC Overnight: numery, statusy i doręczenia
 description: Śledź przesyłkę APC: 7- i 22-cyfrowy numer przesyłki, znaczenie statusu Carded, zmiana terminu nieudanego doręczenia i kontakt z lokalnym oddziałem.
 slug: sledzenie-apc-overnight
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 APC Overnight, występująca obecnie jako The APC, to największa niezależna sieć kurierska w Wielkiej Brytanii: ponad 90 lokalnie prowadzonych oddziałów, które zazwyczaj doręczają paczki następnego dnia roboczego. Przesyłkę możesz sprawdzić w APC Choice po numerze przesyłki i kodzie pocztowym albo wkleić długi numer lub link do śledzenia w pole powyżej. Numer znajdziesz w potwierdzeniu nadania od sprzedawcy, w e-mailu lub SMS-ie od APC albo sklepu, bądź na awizo APC „Sorry we missed you”.
@@ -84,7 +84,7 @@ APC nie ma ogólnokrajowej infolinii, czatu ani ogólnego adresu e-mail dla odbi
 
 Wklej 22-cyfrowy numer albo link `apcchoice.apc-overnight.com` z parametrem `id=` do [Peek](/); kod pocztowy nie jest potrzebny. Ponieważ taki format jest współdzielony, Peek pyta jednocześnie APC Overnight i Pocztę Austriacką, a gdy APC zna paczkę, pokazuje „APC Overnight ma tę przesyłkę.”. 22-cyfrowy numer bez prawdziwej daty nie jest wysyłany do APC i nie pochodzi od APC: sprawdź go w sklepie. Sam 7-cyfrowy numer przesyłki nie może być tu śledzony, a linki `apc.co.uk` nie są odczytywane.
 
-Godziny podawane przez APC nie mają strefy czasowej: Peek odczytuje je w czasie brytyjskim i wyświetla własną historię APC. Może też pokazać wagę. Nie ma przewidywanej daty dostawy, 2-godzinnego okna, punktu odbioru, potwierdzenia doręczenia ani podpisu odbiorcy, a zmianę terminu nadal wykonuje się w APC Choice.
+Godziny podawane przez APC nie mają strefy czasowej: Peek odczytuje je w czasie brytyjskim i wyświetla własną historię APC. Może też pokazać wagę. Nie ma przewidywanej daty dostawy, 2-godzinnego okna, punktu odbioru ani potwierdzenia doręczenia, a zmianę terminu nadal wykonuje się w APC Choice.
 
 Dopóki masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza ją nawet co 10 minut, a od 6:00 czasu brytyjskiego w dniu wyjścia paczki do doręczenia nawet co 2 minuty przy bezpośredniej odpowiedzi APC Choice (co 5 minut po sprawdzeniu przez przeglądarkę; wyłącznie przez serwisy śledzące co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w tym dniu); w pozostałym czasie co godzinę. Po dwóch dniach bez wieści (po 12 godzinach, gdy przesyłka nadal ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a jeśli przez siedem dni pozostaje na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 

@@ -3,7 +3,7 @@ title: Tracciamento Ciblex: numeri, stati in francese e contatti
 description: Traccia un pacco Ciblex Express in Francia o Belgio: quale codice a barre usare, stati in francese, punti C Dispo, reclami e contatti.
 slug: tracciamento-ciblex
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Ciblex (o Ciblex Express) è un corriere espresso francese fondato nel 1977 che consegna tra aziende in Francia, Belgio e all'estero, spesso di mattina presto. Traccia un pacco con il codice a barre dell'etichetta gratis sulla [pagina di tracciamento di Ciblex](https://ciblex.eu/en/fast-tracking-of-your-parcels/) oppure incolla il numero nel riquadro qui sopra. Il codice arriva dal mittente: se non lo hai, chiedilo al negozio o al fornitore.
@@ -79,7 +79,7 @@ Il modulo di contatto su ciblex.eu è riservato a richieste commerciali aziendal
 
 [Peek](/) riconosce i numeri Ciblex a 14 e 24 cifre, ma altri corrieri condividono entrambi i formati, quindi interroga subito i candidati probabili (Peek traccia oltre 5.500 corrieri). Per 14 cifre in Francia interroga per primi Chronopost e Ciblex (dopo DPD, DHL o un'altra rete solo se le prime cifre la indicano); altrove Ciblex compare dall'undicesima posizione in poi e può quindi essere interrogata solo dopo il salvataggio. Fa eccezione un numero a 14 cifre iniziato per 10, in Francia o altrove: Peek chiede a Ciblex, SEUR e BRT, non a Chronopost, e solo se né loro né i servizi di tracciamento lo conoscono interroga DPD France tramite browser. Per 24 cifre chiede a Ciblex, Austrian Post e InPost, e a bpost per prima solo per numeri che iniziano per 3232 o 3299. Se due corrieri riconoscono il numero, Peek ti chiede di scegliere. Funzionano anche i link `secure.extranet.ciblex.fr` con `colis=`; le pagine `ciblex.eu` no.
 
-Peek mostra stato, cronologia con la città di ogni deposito sulla mappa e ora di consegna, leggendo gli orari sull'ora di Parigi e mostrandoli nel fuso del tuo dispositivo (su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome). Alcune scansioni restano in francese. Mancano data prevista, nome o indirizzo del relais e peso, e il tuo indirizzo viene scartato se Ciblex lo inserisce nella colonna del luogo.
+Peek mostra stato, cronologia con la città di ogni deposito sulla mappa e ora di consegna, leggendo gli orari sull'ora di Parigi e mostrandoli nel fuso del tuo dispositivo (su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome). Alcune scansioni restano in francese. Mancano data prevista, nome o indirizzo del relais e peso.
 
 Finché tieni il pacco aperto sullo schermo, o nel giorno di consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora di Parigi nel giorno in cui Ciblex scansiona il pacco in consegna finché il tracking di Ciblex risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Altrimenti, e dopo due giorni senza novità (12 ore finché mostra ancora «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi attivare le notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 

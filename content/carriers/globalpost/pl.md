@@ -3,7 +3,7 @@ title: Śledzenie GlobalPost: numery GP, statusy i doręczenie
 description: Śledź paczkę GlobalPost: jak wyglądają numery GP i SDC, co oznaczają angielskie statusy, czym różnią się usługi, cło w Polsce i śledzenie w Peek.
 slug: sledzenie-globalpost
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 GlobalPost, część grupy Auctane, to międzynarodowa usługa wysyłkowa kupowana przez sprzedawców internetowych za pośrednictwem platform takich jak ShipStation oraz Stamps.com (GlobalPost obsługuje ponad 220 krajów i podaje ponad 60 milionów doręczonych przesyłek). Paczka trafia najpierw do centrum wysyłkowego GlobalPost, gdzie otrzymuje międzynarodową etykietę i dokumentację celną, a następnie partnerzy pocztowi i komercyjni przewożą ją za granicę do lokalnej poczty lub firmy kurierskiej w kraju docelowym. Sprzedawca przekazuje ci numer zaczynający się zazwyczaj od `GP` — wklej go w polu powyżej. Oficjalny tracker działa pod adresem `goglobalpost.com/tracking`; w katalogu Peek znajdziesz przewoźnika także pod nazwami `Go GlobalPost`, `GoGlobalPost`, `Global Post`, `Go Global Post` i `GlobalPost UK`.
@@ -95,7 +95,7 @@ W sprawie niedostarczonej paczki GlobalPost odsyła najpierw do sprzedawcy, któ
 
 [Peek](/) od razu rozpoznaje numer `GP` („Wykryty przewoźnik”) i odpytuje tracker GlobalPost bez konta ani kodu pocztowego (znalezioną kartę strona przechowuje przez kilka minut w pamięci podręcznej). Działa też link `goglobalpost.com/track-detail/?t=` lub `/track/?t=`; dla starszego numeru `SDC` wybierz GlobalPost przez „Zmień”. Jeśli masz tylko numer firmy doręczającej, wklej go tak samo — Peek obsługuje ponad 5 500 przewoźników.
 
-Peek pokazuje status, każdy skan z lokalizacją (obcinając kody pocztowe), kraj docelowy oraz firmę doręczającą wraz z jej numerem, gdy podaje je GlobalPost. Pomija pasek postępu, miasta nadawcy i odbiorcy z nagłówka (odczytywane wyłącznie do rozpoznania zwrotu) oraz kody pocztowe; GlobalPost nie podaje przewidywanej daty dostawy, wagi ani potwierdzenia doręczenia. Przycisk „Otwórz stronę przewoźnika GlobalPost” otwiera twój numer na `goglobalpost.com`.
+Peek pokazuje status, każdy skan z lokalizacją, kraj docelowy oraz firmę doręczającą wraz z jej numerem, gdy podaje je GlobalPost. GlobalPost nie podaje przewidywanej daty dostawy, wagi ani potwierdzenia doręczenia. Przycisk „Otwórz stronę przewoźnika GlobalPost” otwiera twój numer na `goglobalpost.com`.
 
 Godziny w GlobalPost nie mają strefy czasowej: Peek odczytuje każdy skan według zegara jego miejsca albo odcinka, na którym była wtedy paczka, i pokazuje go w strefie czasowej twojego urządzenia; na `peektracker.com` oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej: …”.
 

@@ -3,7 +3,7 @@ title: Sledování GlobalPost: čísla GP a kdo doručuje
 description: Sledujte balík GlobalPost (GP…US/GB nebo SDC): proč Economy končí po celnici, místní doručovací partneři, dodací lhůty, ztracené balíky a podpora.
 slug: globalpost-sledovani-zasilky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Sledujte balík GlobalPost (součást Auctane, využívaná prodejci přes ShipStation a Stamps.com) vložením jeho čísla `GP` (`GP`, čtyři písmena služby, deset číslic a `US` nebo `GB` — nebo staršího štítku `SDC` + 15 číslic) do pole výše nebo na goglobalpost.com/tracking. GlobalPost zpracovává balíky ve svých odesílacích centrech a předává konečné doručení místní poště nebo kurýrovi (uvedenému v sledování pod "Final Mile Tracking By"); u služby GlobalPost Economy sledování obvykle končí po dovozním celním řízení. Pokud balík nedorazil do 30 dnů od odeslání, kontaktujte nejprve prodejce.
@@ -93,7 +93,7 @@ U balíku, který nedorazil, vás GlobalPost nejprve posílá za prodejcem: prod
 
 [Peek](/) okamžitě určí GlobalPost z čísla GP ("Detected carrier") a zeptá se sledování GlobalPost pouze podle tohoto čísla: není potřeba PSČ ani účet. Funguje také odkaz ze sledování GlobalPost. Pro starší číslo SDC zvolte GlobalPost pomocí "Change". Pokud máte jen číslo doručující společnosti, vložte ho přesto: Peek sleduje více než 5 500 dopravců.
 
-Peek zobrazuje stav, každý sken s jeho místem, cílovou zemi a doručující společnost s jejím číslem, když je GlobalPost uvede. Vynechává ukazatel průběhu, města odesílatele i vaše a PSČ. GlobalPost neposkytuje očekávané datum doručení, hmotnost ani doklad o doručení, takže Peek nezobrazuje nic z toho. "Open the GlobalPost website" otevře číslo ve sledování GlobalPost.
+Peek zobrazuje stav, každý sken s jeho místem, cílovou zemi a doručující společnost s jejím číslem, když je GlobalPost uvede. GlobalPost neposkytuje očekávané datum doručení, hmotnost ani doklad o doručení, takže Peek nezobrazuje nic z toho. "Open the GlobalPost website" otevře číslo ve sledování GlobalPost.
 
 Časy GlobalPost nenesou časové pásmo: Peek čte každý sken podle hodin jeho místa nebo úseku, na kterém balík byl, a zobrazí ho v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem "Times are in your time zone:" a jeho názvem.
 

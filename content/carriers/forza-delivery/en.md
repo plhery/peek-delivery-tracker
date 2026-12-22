@@ -3,7 +3,7 @@ title: Forza Delivery tracking: guía numbers, statuses, contact
 description: Track a Forza Delivery Express parcel in Guatemala, El Salvador or Honduras: what an FD guía looks like, what each Spanish status means and who to call.
 slug: forza-delivery-tracking
 published: 2026-11-02
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 Forza Delivery Express is a parcel courier in Guatemala, El Salvador and Honduras. It started in Guatemala in 2020 and is part of Grupo Forza Logistics. It ships for online shops and sellers, delivers to your door or to an Express Center agency, and can collect the price of the order on delivery. Track your parcel on [Forza's tracker](https://rastreo.forzadelivery.com/) with the guía number the shop gave you, or paste the number in the box above.
@@ -36,7 +36,7 @@ Forza writes its statuses in Spanish. Its tracker lists them with the newest fir
 | `En ruta` | The parcel is on the courier's delivery round. Delivery is next. | "Out for delivery" |
 | `Entregado` | Delivered. | "Delivered" |
 
-When Forza adds a description, Peek shows the status, a colon, then the description, without the receiver's name or phone numbers. For an incident, Forza writes a type and a description, and Peek shows both. Peek reads incidents and any other wording with its general rules; some may show with no step of their own.
+When Forza adds a description, Peek shows the status, a colon, then the description. For an incident, Forza writes a type and a description, and Peek shows both. Peek reads incidents and any other wording with its general rules; some may show with no step of their own.
 
 ## Forza delivery in Guatemala, El Salvador and Honduras
 
@@ -86,7 +86,7 @@ Forza's site header shows Monday to Saturday, 7:00 to 19:00, Central America tim
 
 If Peek doesn't find it, press "Change" and pick Forza Delivery Express under "Fits this number", or under "All carriers" for a guía with nine digits (typing "Forza" finds it). On a parcel you've already added, use "Change carrier". If you pick Forza for a number that isn't FD and six to nine digits, Peek says Forza "doesn’t issue numbers like this one": check the number.
 
-Peek asks Forza's tracker with the guía alone: no phone number or postcode. It shows the status and each line with Forza's Spanish words and time. Forza's lines name no place. Its tracker can show more, such as an expected date, the destination, map points, names, who signed and payment details. Peek leaves these out, so it shows no expected delivery date and no map.
+Peek asks Forza's tracker with the guía alone: no phone number or postcode. It shows the status and each line with Forza's Spanish words and time. Forza's lines name no place. Its tracker can show more, such as an expected date, the destination, map points and payment details. Peek leaves these out, so it shows no expected delivery date and no map.
 
 Forza's times name no time zone: Peek reads them on Guatemala's clock and shows them in your device's. Guatemala, El Salvador and Honduras share that clock (UTC−6, with no summer time), so a scan in any of the three shows at the right time.
 

@@ -3,7 +3,7 @@ title: Rastreamento GlobalPost: códigos GP e quem faz a entrega
 description: Rastreie encomendas da GlobalPost: formato dos códigos GP e SDC, significado das etapas de rastreamento, alfândega e quem faz a entrega no seu país.
 slug: globalpost-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A GlobalPost, parte do grupo Auctane, é um serviço de envios internacionais contratado por vendedores on-line por meio de plataformas como ShipStation e Stamps.com. A encomenda vai primeiro para um centro de expedição da GlobalPost, onde recebe a etiqueta internacional e a declaração aduaneira. Parceiros postais e transportadoras comerciais da GlobalPost assumem o trajeto a partir daí, e um correio ou transportadora no seu país realiza a entrega final. O vendedor fornece o código, normalmente iniciado por `GP`: cole-o na caixa acima. O rastreador próprio da GlobalPost fica em goglobalpost.com/tracking.
@@ -93,7 +93,7 @@ Se o pacote não chegou, procure primeiro o vendedor, responsável pela contrata
 
 O [Peek](/) identifica GlobalPost imediatamente em códigos `GP` ("Transportadora detectada") e consulta o próprio rastreador da GlobalPost apenas com o código, sem exigir código postal nem conta; links do rastreador da GlobalPost também funcionam. Para códigos antigos `SDC`, selecione GlobalPost em "Trocar". Se você só tiver o código da transportadora local, cole assim mesmo: o Peek acompanha mais de 5.500 transportadoras.
 
-O Peek exibe o status, cada movimentação com o local, o país de destino e a transportadora local com seu código quando a GlobalPost os informa. Barra de progresso, cidades de remetente/destinatário e códigos postais são omitidos. Como a GlobalPost não fornece data prevista, peso nem comprovante de entrega, o Peek não os exibe. "Abrir o site de GlobalPost" abre o código no rastreador da GlobalPost.
+O Peek exibe o status, cada movimentação com o local, o país de destino e a transportadora local com seu código quando a GlobalPost os informa. Como a GlobalPost não fornece data prevista, peso nem comprovante de entrega, o Peek não os exibe. "Abrir o site de GlobalPost" abre o código no rastreador da GlobalPost.
 
 Os horários da GlobalPost não trazem fuso horário: o Peek interpreta cada movimentação pelo relógio do local ou do trecho da viagem e converte para o fuso do seu aparelho; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso.
 

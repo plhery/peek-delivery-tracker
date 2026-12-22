@@ -3,7 +3,7 @@ title: GLS Switzerland tracking: statuses, Swiss Post and contact
 description: Track a GLS Switzerland (GLS Schweiz) parcel with Swiss Post GLS: parcel numbers, why GLS asks for your postcode, English statuses, customs fees and contact.
 slug: gls-switzerland-tracking
 published: 2026-10-11
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 
 GLS is an international parcel network based in Amsterdam with no company of its own in Switzerland (GLS Schweiz): its partner, Swiss Post GLS (a Swiss Post unit in Basel), clears and delivers incoming GLS parcels in Switzerland and Liechtenstein. For Swiss Post GLS tracking, enter your parcel number and delivery postcode on [GLS's tracking page](https://gls-group.com/EU/en/parcel-tracking), or paste the number in the box above. The number comes from the sender, so start with the shop's shipping email.
@@ -79,7 +79,7 @@ GLS has no Swiss hotline of its own. Its contact page points to "the website of 
 
 GLS shows its scan history only with the delivery postcode, so the "Delivery postcode" field is required: four digits, like 8000. It goes to GLS and, when needed, to tracking services; if it doesn't match the parcel, Peek says so ("GLS Switzerland didn’t find this parcel with postcode …") so you can correct it.
 
-You then see the status, each scan's town and country on a map, the expected delivery day, the weight, the delivery time and, when the parcel waits at a ParcelShop, its name and address, without your name, address, contact details or signature. Statuses keep GLS's English wording; Peek shows the ParcelShop one as "Ready for pickup". Under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Switzerland website" link (GLS's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
+You then see the status, each scan's town and country on a map, the expected delivery day, the weight, the delivery time and, when the parcel waits at a ParcelShop, its name and address. Statuses keep GLS's English wording; Peek shows the ParcelShop one as "Ready for pickup". Under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Switzerland website" link (GLS's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
 While GLS's own tracker answers, Peek checks about once an hour, delivery day included (every 4 hours after a failed check), and refreshing by hand doesn't make it check sooner; after seven days without news at "Label created", it checks every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and no more than hourly on the delivery day either. If you picked GLS Switzerland by hand, or added the number from a GLS Switzerland link, and GLS still hasn't listed the parcel two days after its first not-found answer, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 

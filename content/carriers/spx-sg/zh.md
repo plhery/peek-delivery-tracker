@@ -3,7 +3,7 @@ title: 新加坡 SPX Express（Shopee Xpress）单号查询与状态说明
 description: 查询新加坡 SPX Express（Shopee Xpress）包裹：SPXSG 与 SG 单号区别、中国发往新加坡轨迹状态、400 新元 GST 消费税规则及追踪指南。
 slug: spx-express-singapore-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 SPX Express Singapore（亦称 Shopee Xpress 或 Shopee Express）负责新加坡境内的包裹派送，主要承运 Shopee 订单，包括由中国卖家发出、经 Shopee 香港分拣中心中转后运往新加坡的跨境包裹。SPX 官方查询网站为 `spx.sg`，你也可以直接把运单号粘贴到上方查询框中追踪。如果是 Shopee 订单，请在 Shopee App 中打开对应订单，从物流信息栏复制运单号。
@@ -90,7 +90,7 @@ Shopee 订单请直接通过 Shopee App 客服处理；其他网店订单请先�
 
 添加时若暂未确定承运商，包裹会先显示“暂无物流记录”，同时 Peek 会向聚合追踪服务查询；只要追踪服务唯一返回 SPX Express Singapore 并附带日期节点，Peek 就会自动归入 SPX。
 
-**Peek 展示的内容。** 标准阶段、SPX 英文原文描述，以及仓库、口岸和分拣中心的扫描地点。SPX 每条记录自带精确时间，Peek 会自动换算为你设备的本地时间。Peek 还会保留 SPX 网站页面隐藏的部分步骤（如进口清关与退回途中），同时隐藏卖家所在地、网点办公地址与签收人姓名。SPX 本身不提供预计送达日期、重量或自提点信息，因此 Peek 也不显示。
+**Peek 展示的内容。** 标准阶段、SPX 英文原文描述，以及仓库、口岸和分拣中心的扫描地点。SPX 每条记录自带精确时间，Peek 会自动换算为你设备的本地时间。Peek 还会保留 SPX 网站页面隐藏的部分步骤（如进口清关与退回途中），同时隐藏卖家所在地与网点办公地址。SPX 本身不提供预计送达日期、重量或自提点信息，因此 Peek 也不显示。
 
 **从 Janio 交接至 SPX。** 当 Janio 包裹轨迹标明交由 SPX 并给出新加坡 `SPX` 单号时，包裹卡片会显示“由 SPX Express Singapore 派送”并同步向 SPX 查询；若 SPX 仅有预报尚未产生实际扫描，则显示“SPX Express Singapore 已收到预报，尚未收到包裹”。一旦 SPX 出现不早于 Janio 最新记录的扫描，Peek 会改由 SPX 跟进并保留 Janio 前程历史。
 

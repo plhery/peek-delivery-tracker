@@ -3,7 +3,7 @@ title: SEKO Logistics 物流查询：单号格式、OmniParcel 与派送
 description: 查询 SEKO Logistics 与 SEKO OmniParcel 货运与跨境包裹：了解常规单号与 GX 格式、状态含义、美英客服热线及预计送达。
 slug: seko-logistics-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 SEKO Logistics 始创于 1976 年芝加哥的一间办公室，如今在 60 多个国家设有 150 余个网点及 15 座主要枢纽。其业务涵盖空运、海运和陆运货运、跨境电商、白手套及特种派送（White Glove & Specialty Delivery）以及送货上门与末端派送（Home Delivery & Last Mile）。常规货运可在 [sekologistics.com/en/track](https://www.sekologistics.com/en/track/) 查询，跨境电商包裹则在 SEKO 的 [OmniParcel 追踪页](https://track.omniparcel.com/) 查询。
@@ -58,7 +58,7 @@ SEKO 的网站在其服务列表中列出白手套与特种派送、送货上门
 
 由于 SEKO 单号与其他承运商重叠且没有统一前缀，有完整链接时请优先粘贴 `sekologistics.com/en/track/?trackingNumbers=...` 或 `track.omniparcel.com/...`。若只粘贴裸单号（无论是 `WFY4829173`、`482917360` 还是 OmniParcel `GX...`），请在添加时点击**更换**或在追踪页点击**更换快递公司**手动选择 SEKO Logistics。
 
-Peek 通过开源的 [universal-parcel-scraper SEKO 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko) 直接查询两套门户：`GX` 加 17–18 位数字自动走 OmniParcel（以 UTC 查询，读取扫描地点、服务名称、公斤重量及目的国）；其余 SEKO 货运单号走 SEKO 主追踪页（读取预计到达日或送达日期区间、服务名称、目的国及去重后的节点，同时过滤 `POD Image Attached` / `POD IMAGED` 归档条目并舍去签收人姓名与邮编）。
+Peek 通过开源的 [universal-parcel-scraper SEKO 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seko) 直接查询两套门户：`GX` 加 17–18 位数字自动走 OmniParcel（以 UTC 查询，读取扫描地点、服务名称、公斤重量及目的国）；其余 SEKO 货运单号走 SEKO 主追踪页（读取预计到达日或送达日期区间、服务名称、目的国及去重后的节点，同时过滤 `POD Image Attached` / `POD IMAGED` 归档条目）。
 
 Peek 将 SEKO 与 OmniParcel 节点统一归类为：**已生成面单**（数据接收、创建订单、司机到达取货点）、**已揽收**（揽收及始发仓入库）、**运输中**（枢纽、航班、中转、目的站、入仓、清关放行与末端交接）、**清关中**（目的国海关查验）、**派送中**（外出派送及司机到达现场）、**待取件**（网点、自提点或快递柜待领）、**派送未成功**（投递失败）、**需要留意**（始发站或目的站暂扣）、**已签收**（送达与免签放门）以及**已退回寄件人**（退件）。
 

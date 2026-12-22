@@ -3,7 +3,7 @@ title: Tracciamento Forza Delivery: guía, stati e contatti
 description: Traccia un pacco Forza Delivery Express in Guatemala, El Salvador o Honduras: formato guía FD, stati in spagnolo e numeri di telefono.
 slug: tracciamento-forza-delivery
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 Forza Delivery Express è un corriere operativo in Guatemala, El Salvador e Honduras. Nato in Guatemala nel 2020, fa parte di Grupo Forza Logistics. Spedisce per negozi online e venditori, consegna a domicilio o presso un’agenzia Express Center e può incassare l’importo dell’ordine alla consegna. Traccia il pacco sul [tracker di Forza](https://rastreo.forzadelivery.com/) con il numero di *guía* ricevuto dal negozio, oppure incollalo nel campo qui sopra.
@@ -36,7 +36,7 @@ Forza scrive i propri stati in spagnolo. Il suo tracker li elenca dal più recen
 | `En ruta` | Il pacco è nel giro del corriere. La consegna è il passo successivo. | «In consegna» |
 | `Entregado` | Consegnato. | «Consegnato» |
 
-Quando Forza aggiunge una descrizione, Peek mostra lo stato, i due punti e la descrizione, rimuovendo nome del destinatario e numeri di telefono. Per un’incidenza Forza indica un tipo e una descrizione, e Peek li mostra entrambi. Peek classifica incidenze e altri testi con regole generali; alcuni possono apparire senza una fase dedicata.
+Quando Forza aggiunge una descrizione, Peek mostra lo stato, i due punti e la descrizione. Per un’incidenza Forza indica un tipo e una descrizione, e Peek li mostra entrambi. Peek classifica incidenze e altri testi con regole generali; alcuni possono apparire senza una fase dedicata.
 
 ## Consegna Forza in Guatemala, El Salvador e Honduras
 
@@ -86,7 +86,7 @@ L’intestazione del sito Forza indica dal lunedì al sabato, dalle 7:00 alle 19
 
 Se Peek non lo trova ancora, premi «Cambia» e scegli Forza Delivery Express in «Compatibili con questo numero», oppure in «Tutti i corrieri» per una guía a nove cifre (cercare «Forza» lo trova). Su un pacco già aggiunto usa «Cambia corriere». Se scegli Forza per un codice che non è `FD` e sei fino a nove cifre, Peek segnala che Forza «non emette numeri come questo»: controlla il codice.
 
-Peek interroga il tracker Forza con la sola guía, senza numero di telefono né codice postale. Mostra lo stato e ogni riga con il testo spagnolo di Forza e l’orario. Le righe di Forza non indicano luoghi. Il tracker sul sito può mostrare di più, come data prevista, destinazione, punti su mappa, nomi, firmatario e dettagli di pagamento: Peek li omette, quindi non mostra data di consegna prevista né mappa.
+Peek interroga il tracker Forza con la sola guía, senza numero di telefono né codice postale. Mostra lo stato e ogni riga con il testo spagnolo di Forza e l’orario. Le righe di Forza non indicano luoghi. Il tracker sul sito può mostrare di più, come data prevista, destinazione, punti su mappa e dettagli di pagamento: Peek li omette, quindi non mostra data di consegna prevista né mappa.
 
 Gli orari di Forza non portano fuso orario: Peek li legge sull’ora del Guatemala e li mostra nel fuso del tuo dispositivo. Guatemala, El Salvador e Honduras condividono lo stesso orario (UTC−6, senza ora legale), quindi ogni scansione nei tre paesi compare all’ora corretta.
 

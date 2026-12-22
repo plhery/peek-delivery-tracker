@@ -3,7 +3,7 @@ title: Royal Mail rastreio: estados, IVA e entrega em Portugal
 description: Rastreio Royal Mail para Portugal: código GB de 13 caracteres, estados em inglês, entrega pelos CTT, IVA e taxas aduaneiras (3 € + 2 €) e prazos para reclamar.
 slug: royal-mail-rastreio
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A Royal Mail é o serviço postal do Reino Unido; quando uma encomenda chega a Portugal, a entrega e o desalfandegamento ficam a cargo dos [CTT](carrier:ctt) com o mesmo código terminado em `GB`. Acompanha o envio no Track your item da Royal Mail, no Seguir objeto dos CTT ou colando o número na caixa acima. Abaixo explicamos o que significam os estados em inglês, quanto pagas de IVA, direitos e taxa dos CTT na alfândega e como reclamar se a encomenda parar.
@@ -89,7 +89,7 @@ Segundo as páginas dos CTT e do Citizens Advice:
 
 O [Peek](/) reconhece logo a Royal Mail num número como `RR000000005GB` com o algarismo de controlo certo; se não a reconhecer, confirma o número ou escolhe a Royal Mail em «Alterar transportadora». Com as referências de 21 e 16 caracteres, pergunta primeiro a serviços de rastreio e só no fim ao site da Royal Mail, por isso pode demorar. Os links do rastreio da Royal Mail com `trackNumber=` também funcionam.
 
-O Peek abre o site da Royal Mail num navegador no seu servidor e consulta automaticamente cada encomenda mais ou menos de hora a hora, mesmo no dia da entrega, e atualizar à mão não verifica mais cedo; após sete dias sem novidades em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Mostra o estado, cada leitura no mapa (sem códigos postais), o dia previsto, a hora de entrega e, quando a Royal Mail o indica, o país de destino. A entrega aparece como `Delivered`, sem quem assinou nem os dados do destinatário. Avisa-te com «Todos os registos», «Passos importantes» ou «Só a entrega».
+O Peek abre o site da Royal Mail num navegador no seu servidor e consulta automaticamente cada encomenda mais ou menos de hora a hora, mesmo no dia da entrega, e atualizar à mão não verifica mais cedo; após sete dias sem novidades em «Etiqueta criada», verifica de 6 em 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Mostra o estado, cada leitura no mapa, o dia previsto, a hora de entrega e, quando a Royal Mail o indica, o país de destino. A entrega aparece como `Delivered`, sem os dados do destinatário. Avisa-te com «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 Com um número `…GB` a caminho de Portugal, o Peek pode procurá-lo também nos CTT e passar a segui-lo aí quando os CTT mostrarem eventos mais recentes. Quando outra transportadora fica com a entrega, o Peek segue o ritmo da que entrega a encomenda. O Peek não paga a alfândega nem fala com a Royal Mail, os CTT ou a loja por ti.
 

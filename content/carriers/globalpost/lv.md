@@ -3,7 +3,7 @@ title: GlobalPost izsekošana: GP numuri un kas piegādā
 description: Izsekojiet GlobalPost (GP…US/GB vai SDC) paku: kāpēc Economy apstājas pēc muitas, vietējie partneri, piegādes laiki, pazudušas pakas un atbalsts.
 slug: globalpost-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-23
 ---
 
 Izsekojiet GlobalPost paku (daļa no Auctane, ko izmanto ShipStation un Stamps.com pārdevēji), ielīmējot tās `GP` numuru (`GP`, četri pakalpojuma burti, desmit cipari un `US` vai `GB` — vai vecāku etiķeti `SDC` + 15 cipari) augstāk redzamajā laukā vai vietnē goglobalpost.com/tracking. GlobalPost apstrādā pakas savos nosūtīšanas centros un nodod galīgo piegādi vietējam pastam vai kurjeram (norādīts sadaļā "Final Mile Tracking By" tā izsekotājā); GlobalPost Economy izsekošana parasti beidzas pēc importa muitas. Ja paka nav pienākusi 30 dienu laikā kopš nosūtīšanas, vispirms sazinieties ar pārdevēju.
@@ -93,7 +93,7 @@ Par paku, kas nav pienākusi, GlobalPost vispirms novirza pie pārdevēja: pārd
 
 [Peek](/) uzreiz nosauc GlobalPost pēc GP numura ("Detected carrier") un jautā GlobalPost izsekotājam pēc šī numura vien: pasta indekss vai konts nav vajadzīgs. Darbojas arī saite no GlobalPost izsekotāja. Vecākam SDC numuram izvēlieties GlobalPost ar "Change". Ja jums ir tikai piegādes uzņēmuma numurs, ielīmējiet to tik un tā: Peek seko vairāk nekā 5 500 pārvadātājiem.
 
-Peek rāda statusu, katru skenējumu ar tā vietu, galamērķa valsti un piegādes uzņēmumu ar tā numuru, kad GlobalPost tos nosauc. Tas izlaiž progresa joslu, nosūtītāja un jūsu pilsētas, kā arī pasta indeksus. GlobalPost nesniedz paredzamo piegādes datumu, svaru vai piegādes apliecinājumu, tāpēc Peek neko no tā nerāda. "Open the GlobalPost website" atver numuru GlobalPost izsekotājā.
+Peek rāda statusu, katru skenējumu ar tā vietu, galamērķa valsti un piegādes uzņēmumu ar tā numuru, kad GlobalPost tos nosauc. GlobalPost nesniedz paredzamo piegādes datumu, svaru vai piegādes apliecinājumu, tāpēc Peek neko no tā nerāda. "Open the GlobalPost website" atver numuru GlobalPost izsekotājā.
 
 GlobalPost laikos nav norādīta laika josla: Peek katru skenējumu lasa pēc tā vietas vai pakas posma pulksteņa un parāda to jūsu ierīces laika joslā; vietnē peektracker.com un iPhone un Android lietotnēs vēsture beidzas ar "Times are in your time zone:" un tās nosaukumu.
 

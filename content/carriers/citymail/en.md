@@ -3,7 +3,7 @@ title: CityMail tracking: numbers, statuses and delivery in Sweden
 description: Track a CityMail parcel in Sweden: what the BCM number looks like, what CityMail's Swedish statuses mean, delivery times, service points and contact.
 slug: citymail-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-23
 ---
 
 CityMail is a Swedish company that delivers parcels and letters. It started in 1991 and has 1,200 employees, 104 local offices and four terminals. Web shops send parcels with it, and companies send letters, advertising and magazines. Track a parcel on [CityMail's tracking page](https://www.citymail.se/spara-paket/) (Spåra paket), with the link in CityMail's SMS, or paste the number in the box above. The tracking number is in the SMS or email CityMail sent you about the parcel.
@@ -81,7 +81,7 @@ Peek can't contact CityMail or the shop for you. On citymail.se:
 
 **What Peek shows.** CityMail's status and each scan with its time and place, in CityMail's Swedish words. CityMail's tracker gives no time zone, so Peek reads its times as Swedish time. The booking and the announced parcel show as "Label created". The terminal and the way to the service point show as "In transit": no CityMail wording in Peek's code means "Out for delivery". `Paketet har levererats till ombud` shows as "Ready for pickup", with the service point's name. The delivered wordings show as "Delivered". The failed delivery shows as "Delivery attempted", with CityMail's words under "What CityMail says". The return shows as "Returned to sender".
 
-Peek also shows the sender's name and, while the parcel is on its way, CityMail's estimated delivery day. It leaves out your postcode and CityMail's proof of delivery: for those, use "Open the CityMail website", which opens your number on CityMail's tracker.
+Peek also shows the sender's name and, while the parcel is on its way, CityMail's estimated delivery day. It leaves out CityMail's proof of delivery: for that, use "Open the CityMail website", which opens your number on CityMail's tracker.
 
 While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes while CityMail's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day and a "Get help from CityMail" link. Notifications can follow "Every scan", "Important steps" or "Delivery only".
 

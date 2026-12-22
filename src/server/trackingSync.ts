@@ -4091,7 +4091,11 @@ export class TrackingSyncService {
           last_update: new Date(Date.parse(String(lineInstead.occurred_at))).toISOString(),
         };
       }
-      const eventsToPersist = keepSaved || (preserveSummary && (result.tracking_provider === 'UPU' || localOnlyFallback)) ? [] : events;
+      // Beside a provider's history kept between its rounds, the carrier's same answer writes only the places it now
+      // gives scans of its own that were stored without one.
+      const setAside = keepSaved || (preserveSummary && (result.tracking_provider === 'UPU' || localOnlyFallback));
+      const eventsToPersist = !setAside ? events
+        : fetched.preserveHistory === true && carrierAnswer ? events.filter((event) => givesPlace(event, stored, matches.reused, takenOver)) : [];
       const persistedIds = new Set(eventsToPersist.map((event) => String(event.provider_event_id)));
       // The copies the carrier's scans absorbed go with the batch that holds those scans. So does a
       // stage change this carrier was seen to make without a time, once it dates that scan by its day.
@@ -4107,7 +4111,7 @@ export class TrackingSyncService {
       const relayed = (event: JsonObject) => normalized.relays.has(String(event.provider_event_id));
       const dated = datedObservations(eventsToPersist.filter((event) => !relayed(event)),
         stored, { ...matches, absorbed: shared.absorbed, relays: eventsToPersist.filter(relayed) });
-      const absorbed = eventsToPersist.length > 0 ? [...new Set([...shared.absorbed, ...undated, ...dated.absorbed])] : [];
+      const absorbed = !setAside && eventsToPersist.length > 0 ? [...new Set([...shared.absorbed, ...undated, ...dated.absorbed])] : [];
       const removed = preserveSummary ? absorbed : [...absorbed, ...disputedRows];
       const keptEvents = eventsToPersist.filter((event) => !matches.skipped.has(String(event.provider_event_id))
         && !dated.skipped.has(String(event.provider_event_id)));
@@ -4396,7 +4400,7 @@ export class TrackingSyncService {
         events_new: eventsNew,
         identities_reused: [...matches.reused.keys()].filter((id) => persistedIds.has(id)).length,
         copies_skipped: [...matches.skipped.keys()].filter((id) => persistedIds.has(id)).length,
-        copies_absorbed: eventsToPersist.length > 0 ? shared.absorbed.size : 0,
+        copies_absorbed: !setAside && eventsToPersist.length > 0 ? shared.absorbed.size : 0,
         atomic_with_package: true,
         ...reannounced,
       });
@@ -5103,6 +5107,17 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
     for (const [id, saved] of supersededSnapshots(events, stored, retimeFor, new Map([...matched, ...retimed]))) retimed.set(id, saved);
   }
   return { reworded, held, shared, retimed, matches: { reused: new Map([...reworded, ...shared.reused, ...retimed]), skipped: shared.skipped } };
+}
+
+/**
+ * Whether a carrier's scan gives the stored row it takes over, its own (or one its answer holds, `taken`), a place the
+ * row lacks, in the row's stage: China Post's delivery, stored before the scraper read its postcode.
+ */
+function givesPlace(event: JsonObject, stored: readonly JsonObject[], reused: ReadonlyMap<string, string>, taken: ReadonlySet<string>): boolean {
+  const id = reused.get(String(event.provider_event_id));
+  const row = id === undefined ? undefined : stored.find((other) => other.provider_event_id === id);
+  return row !== undefined && (taken.has(id!) || id!.split(':')[0] === String(event.provider_event_id).split(':')[0])
+    && row.stage === event.stage && !String(row.location ?? '').trim() && String(event.location ?? '').trim() !== '';
 }
 
 /**

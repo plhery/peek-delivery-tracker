@@ -11743,6 +11743,58 @@ it.each([false, true])('retains China Post provider history between backfills (l
   expect(store.rows.size).toBe(3);
 });
 
+it('gives China Post\'s own stored scan its place beside a provider\'s kept history', async () => {
+  vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+  vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+  const store = eventStore();
+  const client = { ...store.client,
+    acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+    finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+  const delivery = { time: '2026-09-10T11:00:00Z', description: 'Delivered', stage: 'delivered' };
+  const older = { time: '2026-09-08T08:00:00Z', description: 'Collected', stage: 'accepted' };
+  const direct: CarrierResult = { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: delivery.time,
+    events: [{ ...delivery, provider_code: 'O_016' }] };
+  const provider: CarrierResult = { ...direct, events: [delivery, older] };
+  const adapter = { fetch: vi.fn(async () => structuredClone(direct)), fetchUniversal: vi.fn(async () => structuredClone(provider)) };
+  let now = new Date('2026-09-10T12:00:00Z');
+  const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+  let parcel: JsonObject = { id: 'placed-later', carrier: 'china-post', tracking_number: 'ZA00000000001', current_stage: 'in_transit' };
+  const sync = async () => {
+    await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+    parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+  };
+  // China Post's own delivery, stored without a place; its answer is then the newest scans alone, and Ship24 serves the rest.
+  await sync();
+  const [own] = [...store.rows.keys()];
+  expect(own).toMatch(/^china-post:/);
+  direct.history_truncated = true;
+  now = new Date('2026-09-10T13:00:00Z');
+  await sync();
+  // China Post's answer then names the place. Ship24's round beside it brings nothing new, so its next is an hour later.
+  direct.events = [{ ...delivery, provider_code: 'O_016', location: 'AB1 2CD, GB' }];
+  now = new Date('2026-09-10T13:56:00Z');
+  await sync();
+  expect(parcel.carrier_data).toMatchObject({ routing: { label_rounds: { served: 'Ship24', empty: 1 } } });
+  expect(adapter.fetchUniversal).toHaveBeenCalledTimes(2);
+  expect(store.rows.size).toBe(2);
+  // Until then the parcel keeps Ship24's history, and China Post's row takes the place.
+  now = new Date('2026-09-10T14:52:00Z');
+  await sync();
+  expect(adapter.fetchUniversal).toHaveBeenCalledTimes(2);
+  expect(store.batch().map((event) => event.provider_event_id)).toEqual([own]);
+  const placed = { location: 'AB1 2CD, GB', description: 'Delivered', stage: 'delivered' };
+  expect(store.rows.get(own!)).toMatchObject(placed);
+  // The same answer writes nothing more, and Ship24's next round leaves the row its place.
+  now = new Date('2026-09-10T15:48:00Z');
+  await sync();
+  expect(store.batch()).toEqual([]);
+  now = new Date('2026-09-11T14:00:00Z');
+  await sync();
+  expect(adapter.fetchUniversal).toHaveBeenCalledTimes(3);
+  expect(store.rows.get(own!)).toMatchObject(placed);
+  expect(store.rows.size).toBe(2);
+});
+
 it('stores China Post\'s new scan itself once the rows hold what its window leaves out', async () => {
   vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
   vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });

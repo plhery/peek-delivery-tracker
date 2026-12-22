@@ -4743,6 +4743,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SPNDD\\d{8}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^SPQSHK\\d{9}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "https://www.singpost.com/track-items?tracknumber={trackingNumber}",
@@ -8801,9 +8805,13 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^MYCV\\d{9}GB$",
+        "pattern": "^MYCV\\d{9}(?:GB|PL)$",
         "confidence": "low",
         "checksum": "s10-serial"
+      },
+      {
+        "pattern": "^CV\\d{9}US$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://t.meest-group.com/n/",
@@ -10355,6 +10363,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^0037072476\\d{10}$",
         "confidence": "high",
         "checksum": "sscc"
+      },
+      {
+        "pattern": "^7072476\\d{10}$",
+        "confidence": "high",
+        "checksum": "gs1"
       }
     ],
     "trackingSearchUrl": "https://helthjem.no/sporing",
@@ -12765,7 +12778,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^CP[A-Z][A-Z0-9]{5,10}\\d{6}$",
+        "pattern": "^CP(?!R\\d+$)[A-Z][A-Z0-9]{5,10}\\d{6}$",
         "confidence": "high"
       }
     ],
@@ -13605,7 +13618,12 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:coklu-)?gonderi-takibi/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:CPR\\d{11,13}|ITX\\d{15})$",
+        "confidence": "low"
+      }
+    ],
     "trackingUrlTemplate": "https://www.hepsijet.com/gonderi-takibi/{trackingNumber}",
     "trackingSearchUrl": "https://www.hepsijet.com/",
     "helpUrl": "https://www.hepsijet.com/bize-ulasin"
@@ -14772,10 +14790,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "palletways"
+      "adapter": "palletways",
+      "recognitionRank": 559
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^600[4-9]\\d{7}$",
+        "confidence": "low",
+        "preferred": true,
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://track2.palletways.com/",
     "helpUrl": "https://www.palletways.com/contact/",
     "trackingUrlTemplate": "https://track2.palletways.com/index.php?dc_syscon={trackingNumber}"
@@ -15799,7 +15825,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^SF(?:\\d{9,12}[A-Z]{3}|\\d{10}[A-Z]{1,2})$",
+        "pattern": "^SF(?:\\d{11}|\\d{9,12}[A-Z]{3}|\\d{10}[A-Z]{1,2})$",
         "confidence": "high"
       },
       {
@@ -16275,6 +16301,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^GO\\d[A-Z]\\d{6}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^B[A-Z]{3}\\d{6}$",
         "confidence": "low",
         "servedCountriesOnly": true
       },
@@ -18110,6 +18141,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^DOMC\\d{9}R$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^MAIL\\d{9}TX$",
         "confidence": "high"
       },
       {
@@ -26791,6 +26826,16 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^IHB\\d{10}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^0(?:2|9)(?:00[1-9]|0[1-9]\\d|[12]\\d{2}|3[0-5]\\d|36[0-6])17\\d{7}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      },
+      {
+        "pattern": "^(?:16|19)\\d{3}00\\d{7}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.hrparcel.com/traccia-spedizioni/",
@@ -63579,6 +63624,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^GE\\d{13}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^DGFS\\d{12}$",
         "confidence": "low"
       }
     ],

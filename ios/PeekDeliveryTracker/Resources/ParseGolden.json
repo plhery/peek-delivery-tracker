@@ -1244,7 +1244,7 @@
 {"input":"https://parcel.one/de/tracking/?trackno=1000000000017","trackingNumber":"1000000000017","carrier":"parcel-one","confidence":"high","candidates":["parcel-one"],"source":"link"},
 {"input":"https://parcel.one/tracking?trackno=1000000000017","trackingNumber":"1000000000017","carrier":"parcel-one","confidence":"high","candidates":["parcel-one"],"source":"link"},
 {"input":"https://parcel.trunkrs.nl/400000001/0000AA","trackingNumber":"400000001","carrier":"trunkrs","confidence":"high","candidates":["trunkrs"],"source":"link"},
-{"input":"https://parcel.trunkrs.nl/barcode/400000001","trackingNumber":"","carrier":"unknown","confidence":"none","candidates":[],"source":"none"},
+{"input":"https://parcel.trunkrs.nl/barcode/400000001","trackingNumber":"400000001","carrier":"trunkrs","confidence":"high","candidates":["trunkrs"],"source":"link"},
 {"input":"https://parcelrig.ht/NZC100000017","trackingNumber":"NZC100000017","carrier":"dai-post","confidence":"high","candidates":["dai-post"],"source":"link"},
 {"input":"https://parcelright.com.au/track?tracknbr=NZC100000017","trackingNumber":"NZC100000017","carrier":"dai-post","confidence":"high","candidates":["dai-post"],"source":"link"},
 {"input":"https://parcelsapp.com/en/tracking/aalzjr","trackingNumber":"aalzjr","carrier":"unknown","confidence":"low","candidates":["gls-de","gls-ch"],"source":"link"},

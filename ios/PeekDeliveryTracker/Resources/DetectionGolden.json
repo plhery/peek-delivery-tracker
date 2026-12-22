@@ -144162,6 +144162,14 @@
     ]
   },
   {
+    "input": "TH99999999980CN",
+    "carrier": "thhy",
+    "confidence": "high",
+    "candidates": [
+      "thhy"
+    ]
+  },
+  {
     "input": "THATXW10000000ABC",
     "carrier": "unknown",
     "confidence": "none",

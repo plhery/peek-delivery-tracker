@@ -1835,7 +1835,8 @@ export const CARRIER_CAPABILITIES = {
       "LU"
     ],
     "trackingSearchUrl": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx",
-    "helpUrl": "https://colisprive.fr/aide/mon-colis-a-du-retard/"
+    "helpUrl": "https://colisprive.fr/aide/mon-colis-a-du-retard/",
+    "postcodeTrackingUrlTemplate": "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis={trackingNumber}{postcode}&lang=fr"
   },
   "geodis": {
     "displayName": "GEODIS",
@@ -9607,7 +9608,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://xdp.co.uk/track/",
-    "helpUrl": "https://xdp.co.uk/contact/"
+    "helpUrl": "https://xdp.co.uk/contact/",
+    "postcodeTrackingUrlTemplate": "https://xdp.co.uk/track.php?c={trackingNumber}&code={postcode}"
   },
   "xpo-ltl": {
     "displayName": "XPO",
@@ -17280,6 +17282,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^AT\\d{10}TH$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^TH\\d{11}CN$",
         "confidence": "high"
       }
     ],
@@ -25556,7 +25562,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://relaytech.co/track-order",
     "helpUrl": "https://www.relaytech.co/track-order-contact-form",
-    "trackingUrlTemplate": "https://track.relaytech.co/orders/{trackingNumber}"
+    "trackingUrlTemplate": "https://track.relaytech.co/orders/{trackingNumber}",
+    "postcodeTrackingUrlTemplate": "https://track.relaytech.co/orders/{trackingNumber}?pcv={postcode}"
   },
   "dpd-nl": {
     "displayName": "DPD Netherlands",
@@ -34685,7 +34692,24 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Amsterdam",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "trunkrs",
+      "requirements": [
+        {
+          "field": "dpdPostcode",
+          "whenTrackingNumber": "^\\d{9}$",
+          "validator": "internationalPostcode",
+          "optional": true,
+          "showsMore": true,
+          "label": "Delivery postcode",
+          "type": "text",
+          "placeholder": "1234 AB",
+          "help": "Trunkrs shows a parcel only with its delivery postcode. Without it, other sources are asked.",
+          "pattern": "^[1-9][0-9]{3}(?: ?[A-Za-z]{2})?$",
+          "maxLength": 7,
+          "inputMode": "text",
+          "autoComplete": "postal-code"
+        }
+      ]
     },
     "linkRules": [
       {
@@ -34693,11 +34717,19 @@ export const CARRIER_CAPABILITIES = {
           "parcel.trunkrs.nl"
         ],
         "path": "^/(?!barcode/)([A-Za-z0-9]{5,40})/[^/?#]+/?$"
+      },
+      {
+        "domains": [
+          "parcel.trunkrs.nl"
+        ],
+        "path": "^/barcode/([A-Za-z0-9]{5,40})/?$"
       }
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://parcel.trunkrs.nl/",
-    "helpUrl": "https://trunkrs.nl/klantenservice"
+    "helpUrl": "https://trunkrs.nl/klantenservice",
+    "trackingUrlTemplate": "https://parcel.trunkrs.nl/barcode/{trackingNumber}",
+    "postcodeTrackingUrlTemplate": "https://parcel.trunkrs.nl/{trackingNumber}/{postcode}"
   },
   "zto-international": {
     "displayName": "ZTO International",

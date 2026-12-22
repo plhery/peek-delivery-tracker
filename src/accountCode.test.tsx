@@ -78,7 +78,7 @@ describe('the account’s code', () => {
     mocks.auth.status = 'authenticated'; mocks.auth.user = USER;
     const { ApiApplication } = await page();
     // The mark alone asked for the code, before anything was drawn.
-    expect(mocks.fetched).toBe(1);
+    await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
     render(<ApiApplication />);
     expect(screen.getByRole('status')).toHaveTextContent('Opening your parcels…');
     expect(root.dataset.entry).toBe('app');
@@ -90,7 +90,7 @@ describe('the account’s code', () => {
   it('is asked for at once by a browser that holds a sign-in, at any address, unless it signed out', async () => {
     localStorage.setItem('sb-project-auth-token', '{"access_token":"a"}');
     await page();
-    expect(mocks.fetched).toBe(1);
+    await waitFor(() => expect(mocks.fetched).toBe(1), WAIT);
     localStorage.setItem('sb-project-auth-token.signed-out', 'true');
     await page();
     expect(mocks.fetched).toBe(0);

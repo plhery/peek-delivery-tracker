@@ -176,9 +176,9 @@ class AddLinkTest {
         assertEquals(1, window.get().opened)
     }
 
-    /** `.onChange(of: draft) { fill(draft) }`: the link's text in place of what Add holds, even none; its name stays. */
+    /** `.onChange(of: draft) { fill(draft) }`: the link's text in place of what Add holds, even none, its name included. */
     @Test
-    fun aLinkWhileAddIsUpFillsItInPlaceAndLeavesItsName() {
+    fun aLinkWhileAddIsUpFillsItInPlaceAsAnotherParcel() {
         val window = window()
         compose.onNodeWithTag(ADD_BUTTON).performClick()
         settle()
@@ -191,13 +191,13 @@ class AddLinkTest {
         settle()
         assertEquals("The same Add", opening, deliveries.addition?.id)
         assertEquals("TEST 0001", fieldText(ADD_TRACKING))
-        assertEquals("Lamp", fieldText(ADD_NAME))
+        assertEquals("", fieldText(ADD_NAME))
 
         window.newIntent(addLink(tracking = ""))
         settle()
         assertEquals(opening, deliveries.addition?.id)
         assertEquals("", fieldText(ADD_TRACKING))
-        assertEquals("Lamp", fieldText(ADD_NAME))
+        assertEquals("", fieldText(ADD_NAME))
     }
 
     /**
@@ -386,7 +386,7 @@ class AddLinkTest {
         assertEquals(emptyList<String?>(), counted("track-link-shown"))
     }
 
-    /** `.onChange(of: draft) { fill(draft) }`: the number in place of what Add holds, its name kept, counted shown. */
+    /** `.onChange(of: draft) { fill(draft) }`: the number in place of what Add holds, its name included, counted shown. */
     @Test
     fun aLinkToANumberWhileAddIsUpFillsItInPlaceCountedShown() {
         val window = window()
@@ -401,7 +401,7 @@ class AddLinkTest {
         settle()
         assertEquals("The same Add", opening, deliveries.addition?.id)
         assertEquals("TEST 0001", fieldText(ADD_TRACKING))
-        assertEquals("Lamp", fieldText(ADD_NAME))
+        assertEquals("", fieldText(ADD_NAME))
         assertEquals(listOf<String?>("add"), counted("track-link-shown"))
     }
 

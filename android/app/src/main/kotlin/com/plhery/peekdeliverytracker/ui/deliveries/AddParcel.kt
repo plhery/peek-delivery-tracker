@@ -874,17 +874,26 @@ private class AddActions(
     }
 
     /**
-     * `fill(_:)`: what another app shared, in the field on the snappy spring, at once under Reduce Motion, its name in
-     * the name's where it has one, no error, and the number settled.
+     * `fill(_:)`: what another app shared, in the field on the snappy spring, at once under Reduce Motion, with its name,
+     * no error, and the number settled. It is another parcel: nothing typed or chosen for the one before, its name, link,
+     * postcode, house number, phone digits or carrier, goes with it.
      */
     fun fill(label: String, text: String) {
         motion.duration = if (reduceMotion) null else FILL_MOTION
         clearErrors()
-        // As `onChange(of: trackingInput)`, which a text that doesn't change doesn't run.
-        if (text != form.trackingInput) form.take(current().typing(text))
+        form.label = label
+        form.pick = null
+        form.asTyped = null
+        form.pickedCountry = null
+        form.trackingUrl = ""
+        form.postcodes = CarrierPostcodes()
+        form.postcodeFills = emptyMap()
+        form.phoneDigits = ""
+        form.addressInput = ParcelAddressInput()
+        form.shopLink = null
+        form.take(current().typing(text).settling(text))
         form.shopLinkAtOnce = form.trackingInput
-        if (label.isNotEmpty()) form.label = label
-        form.take(current().settling(text))
+        prepareRequiredDetails(form, current(), state.source.givenPostcodes)
     }
 
     /** The scan button: the scanner opens over Add, the keyboard gone. */

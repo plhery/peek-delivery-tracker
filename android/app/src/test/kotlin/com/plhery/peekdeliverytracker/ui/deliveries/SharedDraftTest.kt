@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -20,6 +21,8 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
+import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -208,8 +211,32 @@ class SharedDraftTest {
         share("1Z999AA10123456793")
         comeBack()
         assertEquals("1Z999AA10123456793", fieldText(ADD_TRACKING))
-        assertEquals("A draft without a name leaves the name", "Running shoes", fieldText(ADD_NAME))
+        assertEquals("Another parcel, without the name of the one before", "", fieldText(ADD_NAME))
         assertEquals(2, received())
+    }
+
+    /** `fill(_:)`: what was typed or chosen for the number before doesn't go with the one shared. */
+    @Test
+    fun aDraftSharedWhileAddIsUpTakesNothingTypedForTheNumberBefore() {
+        val number = "12345478901"
+        val next = "12345478902"
+        show()
+        for (each in listOf(number, next)) source.detections[each] = CarrierDetectionResponse(each, carrier = CarrierId.GlsCh)
+        compose.onNodeWithTag(ADD_BUTTON).performClick()
+        settle()
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement(number)
+        compose.onNodeWithTag(ADD_NAME).performClick()
+        settle()
+        compose.onNodeWithTag(ADD_POSTCODE).performTextReplacement("8000")
+        compose.onNodeWithTag(ADD_NAME).performTextReplacement("Lamp")
+        settle()
+
+        share(next)
+        comeBack()
+        assertEquals(next, fieldText(ADD_TRACKING))
+        assertEquals("", fieldText(ADD_NAME))
+        assertEquals("", fieldText(ADD_POSTCODE))
+        compose.onNodeWithTag(ADD_SAVE).assertIsNotEnabled()
     }
 
     /** Add from the +, with `number` typed and saving until the test lets the save go. */

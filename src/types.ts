@@ -303,6 +303,8 @@ export interface TrackingEvent {
   recipientAction?: RecipientAction;
   /** The scan's place among those its source dated alike, from the oldest, in the order the source listed them. */
   tieOrder?: number;
+  /** A position the carrier's system posts on a timer while the parcel rides, not a scan of the parcel. */
+  timedPosition?: true;
   /** The common scan this one is, which the reader of another language than its words' reads in theirs. */
   template?: ApiScanTemplate;
   /** No scan: the delivered step its owner's mark makes (`markedDeliveredAt`), worded "Marked as delivered by you". */

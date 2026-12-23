@@ -647,7 +647,7 @@ do once it leaves the schedule unanswered, still reaches the carriers' review.
 a window of hours (1 by default, 24 for the daily review) ending at `until` (now by default, so
 that a round that starts late can still read its own hour) it lists routing signals (with their parcels' short ids), sync
 anomalies (with `looping_track` for a parcel whose moves in transit, each to a new place, repeat one
-interval to within 2 s three times or more: a generated track, which the app also flags to the parcel's readers,
+interval to within 2 s three times or more, the positions a carrier posts on a timer (`timed_position`) aside: a generated track, which the app also flags to the parcel's readers,
 leaving it off the map and its moves unannounced ([generatedTrack.ts](../src/lib/generatedTrack.ts))), the parcels first flagged in the window with a scan
 dated over an hour after its check (`future_event_timestamp`, by short id, with the provider that dated it), parcels whose saved
 stage went back in the window (to an earlier one of pending, registered and accepted, or from delivered or returned, read

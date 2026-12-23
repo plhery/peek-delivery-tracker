@@ -1112,7 +1112,8 @@ data class ParcelDisplayStatus(val key: String, val tone: ParcelTone, val syncin
  * each moved it on in transit to a new place, each instant at one place, one hour to two days after the scan before
  * and not in whole minutes, and three of those gaps are one interval to within 2 s. The track runs from the oldest
  * move at a repeated interval to the newest scan. No network moves a parcel on at one interval to the second; a
- * carrier that rounds its clock gives whole minutes. None unless the newest scan is such a move.
+ * carrier that rounds its clock gives whole minutes, and the positions a carrier posts on a timer (`timedPosition`) are
+ * left out, their rhythm being the timer's. None unless the newest scan is such a move.
  */
 object GeneratedTrack {
     private class Moment {
@@ -1127,7 +1128,7 @@ object GeneratedTrack {
         // Peek's own rows and notices are not the carrier moving the parcel.
         val instants = HashMap<Instant, Moment>()
         for (event in events) {
-            if (event.stage == TrackingStage.Pending) continue
+            if (event.stage == TrackingStage.Pending || event.timedPosition == true) continue
             val at = DateParser.date(event.occurredAt) ?: continue
             val instant = instants.getOrPut(at) { Moment() }
             instant.scans.add(event)

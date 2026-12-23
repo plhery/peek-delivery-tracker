@@ -11263,6 +11263,7 @@ struct TrackingEvent: Codable, Equatable, Hashable, Sendable, Identifiable {
     var firstOfRun: UUID? = nil
     var recipientAction: RecipientAction? = nil
     var tieOrder: Int? = nil
+    var timedPosition: Bool? = nil
     var template: ScanTemplate? = nil
     var writtenPlace: WrittenPlace? = nil
 
@@ -11280,6 +11281,7 @@ struct TrackingEvent: Codable, Equatable, Hashable, Sendable, Identifiable {
         case firstOfRun
         case recipientAction
         case tieOrder
+        case timedPosition
         case template
         case writtenPlace
     }

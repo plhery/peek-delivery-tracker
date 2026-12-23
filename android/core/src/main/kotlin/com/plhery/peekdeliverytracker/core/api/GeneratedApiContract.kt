@@ -11300,6 +11300,7 @@ data class TrackingEvent(
     @SerialName("first_of_run") val firstOfRun: UUID? = null,
     @SerialName("recipient_action") val recipientAction: RecipientAction? = null,
     @SerialName("tie_order") val tieOrder: Int? = null,
+    @SerialName("timed_position") val timedPosition: Boolean? = null,
     val template: ScanTemplate? = null,
     @SerialName("written_place") val writtenPlace: WrittenPlace? = null,
 )

@@ -43,7 +43,8 @@ order by new desc, numbers desc, signal, carrier, subject;
 -- `looping_track` is no check's own: a parcel checked in the window whose moves in transit, each
 -- to a new place, come at one interval, to within 2 s, three times or more, the latest in the last
 -- 3 days. No network moves a parcel on at the same interval to the second: the track is generated.
--- Intervals in whole minutes are left out, as a carrier that rounds its clock gives them.
+-- Intervals in whole minutes are left out, as a carrier that rounds its clock gives them, and so are the
+-- positions a carrier posts on a timer (`timed_position`), such as SF Express's truck every four hours.
 -- A label withdrawn while the parcel waits names the sources whose rows showed it, not the carrier asked.
 with checks as (
   select package_id, configured_carrier as carrier, coalesce(case when 'scans_withdrawn' = any(a.anomaly_codes) then (
@@ -56,7 +57,7 @@ scans as (
   select package_id, occurred_at, bool_and(stage = 'in_transit') as transit,
          min(lower(trim(location))) as place, count(distinct lower(trim(location))) as places
   from public.tracking_events
-  where package_id in (select package_id from checks)
+  where package_id in (select package_id from checks) and raw_data ->> 'timed_position' is distinct from 'true'
   group by package_id, occurred_at
 ),
 moves as (

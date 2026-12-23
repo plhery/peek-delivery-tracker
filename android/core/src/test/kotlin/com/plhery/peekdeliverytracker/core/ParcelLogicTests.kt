@@ -2109,6 +2109,8 @@ class ParcelLogicTests {
         assertEquals(ParcelAttention.Generated, generated.attention(now))
         // Two moves at the interval are not yet a track.
         assertEquals(ParcelAttention.Stalled, makeParcel(trackId, events = moves.take(3)).attention(now))
+        // Nor are the positions a carrier posts on a timer.
+        assertEquals(ParcelAttention.Stalled, makeParcel(trackId, events = moves.map { it.copy(timedPosition = true) }).attention(now))
 
         val announcedId = UUID.randomUUID()
         val announced = makeParcel(announcedId, events = listOf(event(announcedId, TrackingStage.Pending, "2026-08-01T08:00:00Z")))

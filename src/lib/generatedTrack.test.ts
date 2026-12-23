@@ -45,6 +45,14 @@ describe('generated tracks', () => {
     expect(generatedScans([...scans, scan('unplaced', last / 1_000 + 86_111, '')])).toEqual([]);
   });
 
+  it('leaves the positions a carrier posts on a timer, and reads the scans among them for themselves', () => {
+    // SF Express says every four hours, to the second, which city the truck is near.
+    const timed = track(14_401, 14_399, 14_401, 14_402).map((event) => ({ ...event, timedPosition: true as const }));
+    expect(generatedScans(timed)).toEqual([]);
+    const made = track(86_111, 86_111, 86_111);
+    expect(ids(generatedScans([...made, { ...scan('truck', 100_000), timedPosition: true }]))).toEqual(['move-3', 'move-2', 'move-1']);
+  });
+
   it("reads past Peek's own rows and a place told twice at one instant", () => {
     const scans = track(86_111, 86_111, 86_111);
     const added = scan('added', 100, 'Peek', 'pending');

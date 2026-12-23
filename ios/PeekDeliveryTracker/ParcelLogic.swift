@@ -894,7 +894,8 @@ struct ParcelDisplayStatus: Sendable {
 /// moved it on in transit to a new place, each instant at one place, one hour to two days after the scan before and not
 /// in whole minutes, and three of those gaps are one interval to within 2 s. The track runs from the oldest move at a
 /// repeated interval to the newest scan. No network moves a parcel on at one interval to the second; a carrier that
-/// rounds its clock gives whole minutes. None unless the newest scan is such a move.
+/// rounds its clock gives whole minutes, and the positions a carrier posts on a timer (`timedPosition`) are left out,
+/// their rhythm being the timer's. None unless the newest scan is such a move.
 enum GeneratedTrack {
     private struct Instant {
         var scans: [TrackingEvent] = []
@@ -905,7 +906,7 @@ enum GeneratedTrack {
     static func scans(_ events: [TrackingEvent]) -> [TrackingEvent] {
         // Peek's own rows and notices are not the carrier moving the parcel.
         var instants: [TimeInterval: Instant] = [:]
-        for event in events where event.stage != .pending {
+        for event in events where event.stage != .pending && event.timedPosition != true {
             guard let at = DateParser.date(event.occurredAt)?.timeIntervalSince1970 else { continue }
             var instant = instants[at] ?? Instant()
             instant.scans.append(event)

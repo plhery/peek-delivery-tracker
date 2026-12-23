@@ -1927,6 +1927,13 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(generated.attention(now: now), .generated)
         // Two moves at the interval are not yet a track.
         XCTAssertEqual(makeParcel(id: trackID, events: Array(moves.prefix(3))).attention(now: now), .stalled)
+        // Nor are the positions a carrier posts on a timer.
+        let timed = moves.map { move in
+            var position = move
+            position.timedPosition = true
+            return position
+        }
+        XCTAssertEqual(makeParcel(id: trackID, events: timed).attention(now: now), .stalled)
 
         let announcedID = UUID()
         let announced = makeParcel(

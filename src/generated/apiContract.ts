@@ -163423,6 +163423,7 @@ export interface ApiTrackingEventRow {
   "first_of_run"?: string;
   "recipient_action"?: ApiRecipientAction;
   "tie_order"?: number;
+  "timed_position"?: boolean;
   "template"?: ApiScanTemplate;
   "written_place"?: ApiWrittenPlace;
 }

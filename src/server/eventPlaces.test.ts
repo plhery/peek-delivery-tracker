@@ -326,6 +326,14 @@ describe('withEventPlaces', () => {
     expect(served.filter((scan) => 'tie_order' in scan)).toHaveLength(2);
   });
 
+  it('serves the mark of a position posted on a timer, and nothing else in its stead', () => {
+    const marks = [true, null, 'true', undefined];
+    const row = { id: 'parcel', carrier: 'sf-express', tracking_events: marks.map((timed_position, index) => (
+      { ...event(String(index), null, `2026-01-0${index + 1}T09:00:00+00:00`), description: 'Near a city', timed_position })) };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(served.filter((scan) => 'timed_position' in scan)).toEqual([expect.objectContaining({ id: '0', timed_position: true })]);
+  });
+
   it('dates the parcel\'s news by when its latest scan was first stored, and serves no row with that time (#72)', () => {
     const stored = (id: string, occurredAt: string, storedAt: string, source = `swiss-post:${id}`) => ({
       ...event(id, null, occurredAt), provider_event_id: source, stored_at: storedAt,

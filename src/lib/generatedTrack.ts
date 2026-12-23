@@ -1,6 +1,6 @@
 import type { TrackingEvent } from '../types';
 
-type Scan = Pick<TrackingEvent, 'stage' | 'location' | 'occurredAt'>;
+type Scan = Pick<TrackingEvent, 'stage' | 'location' | 'occurredAt' | 'timedPosition'>;
 
 const SHORTEST_S = 3_600;
 const LONGEST_S = 172_800;
@@ -12,7 +12,8 @@ const REPEATS = 3;
  * The scans of a generated track. The parcel's newest scans each moved it on in transit to a new place, each instant
  * at one place, one hour to two days after the scan before and not in whole minutes, and three of those gaps are one
  * interval to within 2 s. The track runs from the oldest move at a repeated interval to the newest scan. No network
- * moves a parcel on at one interval to the second; a carrier that rounds its clock gives whole minutes. None unless
+ * moves a parcel on at one interval to the second; a carrier that rounds its clock gives whole minutes, and the
+ * positions a carrier posts on a timer (`timedPosition`) are left out, their rhythm being the timer's. None unless
  * the newest scan is such a move. The hourly review counts the same parcels (`looping_track` in ops/review/signals.sql).
  */
 export function generatedScans<T extends Scan>(events: readonly T[]): T[] {
@@ -20,7 +21,7 @@ export function generatedScans<T extends Scan>(events: readonly T[]): T[] {
   const instants = new Map<number, { scans: T[]; places: Set<string>; transit: boolean }>();
   for (const event of events) {
     const at = Date.parse(event.occurredAt);
-    if (event.stage === 'pending' || !Number.isFinite(at)) continue;
+    if (event.stage === 'pending' || event.timedPosition || !Number.isFinite(at)) continue;
     const instant = instants.get(at) ?? { scans: [], places: new Set<string>(), transit: true };
     instant.scans.push(event);
     const place = event.location?.trim().toLowerCase();

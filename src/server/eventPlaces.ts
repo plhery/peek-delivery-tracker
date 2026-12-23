@@ -66,6 +66,7 @@ function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words:
   delete rest.provider_code;
   delete rest.written_at;
   if (tieOrder(rest.tie_order) < 0) delete rest.tie_order;
+  if (rest.timed_position !== true) delete rest.timed_position;
   return action ? { ...rest, recipient_action: action } : rest;
 }
 

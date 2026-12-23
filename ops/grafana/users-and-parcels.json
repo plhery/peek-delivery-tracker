@@ -10850,16 +10850,16 @@
     {
       "type": "table",
       "id": 171,
-      "title": "Several numbers pasted in Add, per week",
-      "description": "A text pasted in the website's Add that names several parcels offers them all. Per week (from Monday, UTC): sessions it offered several numbers, sessions that added all of them, some of them or one, and those where an addition failed. From Umami's add-several-shown and add-several-add events.",
+      "title": "Several numbers in Add: offered and added, per week",
+      "description": "A text pasted in Add that names several parcels offers them all, each to leave out. Per week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it offered several numbers, sessions that added all of them, some of them or one, and those where an addition failed. The apps count from their release that offers them. From Umami's add-several-shown and add-several-add events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
       },
       "gridPos": {
-        "x": 12,
-        "y": 687,
-        "w": 12,
+        "x": 0,
+        "y": 703,
+        "w": 24,
         "h": 8
       },
       "targets": [
@@ -10872,7 +10872,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "select date_trunc('week', e.created_at)::date as \"Week\",\n  count(distinct e.session_id) filter (where e.event_name = 'add-several-shown') as \"Offered\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'all') as \"Added all\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'some') as \"Added some\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'one') as \"Added one\",\n  count(distinct e.session_id) filter (where o.string_value = 'error') as \"Failed\",\n  round(100.0 * count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value in ('all', 'some'))\n    / nullif(count(distinct e.session_id) filter (where e.event_name = 'add-several-shown'), 0), 1) as \"Added several %\"\nfrom website_event e\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2\n  and e.event_name in ('add-several-shown', 'add-several-add')\ngroup by 1\norder by 1 desc"
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  count(distinct e.session_id) filter (where e.event_name = 'add-several-shown') as \"Offered\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'all') as \"Added all\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'some') as \"Added some\",\n  count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value = 'one') as \"Added one\",\n  count(distinct e.session_id) filter (where o.string_value = 'error') as \"Failed\",\n  round(100.0 * count(distinct e.session_id) filter (where o.string_value = 'success' and r.string_value in ('all', 'some'))\n    / nullif(count(distinct e.session_id) filter (where e.event_name = 'add-several-shown'), 0), 1) as \"Added several %\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('add-several-shown', 'add-several-add')\ngroup by 1, s.platform\norder by 1 desc, s.platform"
         }
       ],
       "fieldConfig": {
@@ -10931,8 +10931,8 @@
         "uid": "${umami}"
       },
       "gridPos": {
-        "x": 0,
-        "y": 695,
+        "x": 12,
+        "y": 687,
         "w": 12,
         "h": 8
       },
@@ -11006,7 +11006,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 703,
+        "y": 695,
         "w": 24,
         "h": 8
       },
@@ -11052,6 +11052,80 @@
           "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  coalesce(p.string_value, 'not sent') as \"Where\",\n  count(*) filter (where e.event_name = 'house-number-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'house-number-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'house-number-given') as \"Given\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('house-number-shown', 'house-number-given')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": 175,
+      "title": "A number shared while Add is open for an order: asked and answered, per week",
+      "description": "A number shared from another app, or opened from a link, while the app's Add is open for an order: Add asks which parcel it is for. Per week (from Monday, UTC), in the iPhone, iPad and Mac app and in the Android app: how often it asked, how often the number was for the order and how often for another parcel. The apps count from their release that asks. From Umami's add-order-ask-shown and add-order-ask-answer events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 711,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '1 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '2 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  count(*) filter (where e.event_name = 'add-order-ask-shown') as \"Asked\",\n  count(*) filter (where r.string_value = 'order') as \"For the order\",\n  count(*) filter (where r.string_value = 'parcel') as \"Another parcel\",\n  round(100.0 * count(*) filter (where r.string_value = 'parcel')\n    / nullif(count(*) filter (where e.event_name = 'add-order-ask-answer'), 0), 1) as \"Another parcel %\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('add-order-ask-shown', 'add-order-ask-answer')\ngroup by 1, s.platform\norder by 1 desc, s.platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Another parcel %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

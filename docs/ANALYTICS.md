@@ -175,9 +175,11 @@ are virtual names, never real URLs.
   `welcome-ways-open` as one is pressed, with the same `reason` and `spot`; the usage dashboard's "Add's other ways
   on the apps' first screen" panel shows them per week and platform, with the sessions that then signed in or
   connected a shop.
-- **Several numbers in Add**: a text pasted in the web's Add that names several parcels offers them all, each to leave
-  out, and counts `add-several-shown` once per text. Adding them counts `add-several-add` (`success` or `error`), with
-  `all`, `some` or `one` of them as `reason`.
+- **Several numbers in Add**: a text pasted in Add that names several parcels offers them all, each to leave out, on
+  the web and in both apps, and counts `add-several-shown`, once per text on the web and once per opening in the apps.
+  Adding them counts `add-several-add` (`success` or `error`), with `all`, `some` or `one` of them as `reason`.
+- **A number shared while Add is open for an order**: the apps ask which parcel it is for, which counts
+  `add-order-ask-shown`, and the answer `add-order-ask-answer`, with `order` or `parcel` (another one) as `reason`.
 - **Links to a number** (`/track#<number>`, `/track/<number>`): the number put in the front door's field (`spot`
   `door`) or in the deliveries' Add on the web and in the apps (`spot` `add`) counts `track-link-shown`, and the
   parcel it then adds, by the door's lookup or Add's button, `track-link-add`, with the same `spot`. Each press of the

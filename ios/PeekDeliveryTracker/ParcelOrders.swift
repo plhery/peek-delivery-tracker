@@ -685,7 +685,7 @@ enum OrderNumberEntry: Equatable {
 
     @MainActor static func reading(_ input: String, demo: Bool, catalog: CarrierCatalog = .shared) -> OrderNumberEntry {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, catalog.numbers(in: text).isEmpty, catalog.order(in: text) == nil else { return .sheet }
+        guard !text.isEmpty, catalog.severalNumbers(in: text).isEmpty, catalog.order(in: text) == nil else { return .sheet }
         let parsed = catalog.read(text)
         let number = CarrierCatalog.normalize(parsed.trackingNumber)
         guard !number.isEmpty,

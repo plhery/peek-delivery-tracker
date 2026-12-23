@@ -8690,38 +8690,6 @@ extension ParcelLogicTests {
         return (countriesEnd, numbersEnd)
     }
 
-    /// Turns the app's accessibility on, as a screen reader does; the result turns it back as it was.
-    @MainActor private func turnOnAccessibility() throws -> () -> Void {
-        let library = try XCTUnwrap(dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW))
-        let get = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilityEnabled")), to: (@convention(c) () -> Bool).self)
-        let set = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilitySetEnabled")), to: (@convention(c) (Bool) -> Void).self)
-        let was = get()
-        set(true)
-        return { set(was) }
-    }
-
-    /// What a screen reader finds in `view`, in order.
-    @MainActor private func accessibilityElements(_ view: UIView) -> [NSObject] {
-        var found: [NSObject] = []
-        func visit(_ object: NSObject, depth: Int) {
-            guard depth < 80 else { return }
-            if object.isAccessibilityElement { found.append(object) }
-            if let elements = object.accessibilityElements as? [NSObject] {
-                elements.forEach { visit($0, depth: depth + 1) }
-            } else if object.accessibilityElementCount() > 0, object.accessibilityElementCount() != NSNotFound {
-                (0..<object.accessibilityElementCount()).compactMap { object.accessibilityElement(at: $0) as? NSObject }.forEach { visit($0, depth: depth + 1) }
-            } else if let view = object as? UIView {
-                view.subviews.forEach { visit($0, depth: depth + 1) }
-            }
-        }
-        visit(view, depth: 0)
-        return found
-    }
-
-    @MainActor private func accessibilityLabels(_ view: UIView) -> [String] {
-        accessibilityElements(view).compactMap(\.accessibilityLabel)
-    }
-
     /// Friends' new parts over the demo, as pictures kept with the results: the demo Mila's page, her stamps beside the
     /// demo's and her countries; the sharing form with its Countries switch; and the sample pair before a profile. A run
     /// that sets `PASSPORT_PICTURES` (`TEST_RUNNER_PASSPORT_PICTURES` for xcodebuild) gets them there as PNGs.
@@ -9347,17 +9315,17 @@ extension ParcelLogicTests {
         XCTAssertEqual(change.accessibilityValue, ups.accessibilityLabel)
         XCTAssertTrue(change.accessibilityActivate())
 
-        // Two numbers pasted into Add: the first is the one chosen, until the other is pressed.
-        show(AddParcelView(draft: SharedParcelDraft(trackingInput: "1ZDEMO202600000001 RR123456785CH")))
-        let first = try await button(CarrierCatalog.shared.info(for: .ups, language: .en).displayName)
-        XCTAssertTrue(first.accessibilityTraits.contains(.selected))
-        let other = try XCTUnwrap(accessibilityElements(window).first { $0.accessibilityValue?.hasPrefix("RR") == true && $0.accessibilityTraits.contains(.button) },
-                                  "\(accessibilityLabels(window))")
-        XCTAssertFalse(other.accessibilityTraits.contains(.selected))
-        XCTAssertTrue(other.accessibilityActivate())
-        let picked = { self.accessibilityElements(window).first { $0.accessibilityValue?.hasPrefix("RR") == true }?.accessibilityTraits.contains(.selected) }
-        for _ in 0..<100 where picked() != true { try await Task.sleep(for: .milliseconds(50)) }
-        XCTAssertEqual(picked(), true)
+        // Two numbers pasted into Add: each is a switch, on until it is pressed.
+        show(AddParcelView(draft: SharedParcelDraft(trackingInput: "1Z999AA10123456784 LF123436785DE")))
+        let ending = { (end: String) in self.accessibilityElements(window).first { $0.accessibilityLabel?.hasSuffix(end) == true } }
+        for _ in 0..<200 where ending("6785DE") == nil { try await Task.sleep(for: .milliseconds(50)) }
+        let post = try XCTUnwrap(ending("6785DE"), "\(accessibilityLabels(window))")
+        XCTAssertTrue(post.accessibilityTraits.contains(.toggleButton))
+        XCTAssertEqual(post.accessibilityValue, "1")
+        XCTAssertTrue(post.accessibilityActivate())
+        for _ in 0..<100 where ending("6785DE")?.accessibilityValue != "0" { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertEqual(ending("6785DE")?.accessibilityValue, "0")
+        XCTAssertEqual(ending("6784")?.accessibilityValue, "1", "\(accessibilityLabels(window))")
     }
 }
 
@@ -9541,5 +9509,40 @@ extension ParcelLogicTests {
         for method in ["PUT", "DELETE"] {
             XCTAssertNil(catalog.event(path: "/api/packages/43000000-0000-0000-0000-000000000006/delivered", method: method, body: nil))
         }
+    }
+}
+
+/// The screen as a screen reader finds it.
+extension XCTestCase {
+    /// Turns the app's accessibility on, as a screen reader does; the result turns it back as it was.
+    @MainActor func turnOnAccessibility() throws -> () -> Void {
+        let library = try XCTUnwrap(dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW))
+        let get = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilityEnabled")), to: (@convention(c) () -> Bool).self)
+        let set = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilitySetEnabled")), to: (@convention(c) (Bool) -> Void).self)
+        let was = get()
+        set(true)
+        return { set(was) }
+    }
+
+    /// What a screen reader finds in `view`, in order.
+    @MainActor func accessibilityElements(_ view: UIView) -> [NSObject] {
+        var found: [NSObject] = []
+        func visit(_ object: NSObject, depth: Int) {
+            guard depth < 80 else { return }
+            if object.isAccessibilityElement { found.append(object) }
+            if let elements = object.accessibilityElements as? [NSObject] {
+                elements.forEach { visit($0, depth: depth + 1) }
+            } else if object.accessibilityElementCount() > 0, object.accessibilityElementCount() != NSNotFound {
+                (0..<object.accessibilityElementCount()).compactMap { object.accessibilityElement(at: $0) as? NSObject }.forEach { visit($0, depth: depth + 1) }
+            } else if let view = object as? UIView {
+                view.subviews.forEach { visit($0, depth: depth + 1) }
+            }
+        }
+        visit(view, depth: 0)
+        return found
+    }
+
+    @MainActor func accessibilityLabels(_ view: UIView) -> [String] {
+        accessibilityElements(view).compactMap(\.accessibilityLabel)
     }
 }

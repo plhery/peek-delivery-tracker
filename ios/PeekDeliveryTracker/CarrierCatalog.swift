@@ -367,6 +367,12 @@ struct TrackingInputMatch: Equatable, Sendable {
     /// The delivery postcode the carrier's own link holds beside the number, in capitals: private, as the number is.
     var postcode: String? = nil
 
+    /// The same parcel under the number its text prints.
+    func naming(_ number: String) -> TrackingInputMatch {
+        TrackingInputMatch(trackingNumber: number, carrier: carrier, confidence: confidence, candidates: candidates,
+                           trackingURL: trackingURL, source: source, unrecognized: unrecognized, postcode: postcode)
+    }
+
     /// The delivery postcode a pasted link of `carrier`'s own holds, where the carrier's field (`requirement`) takes it
     /// (`linkedPostcode` in src/lib/postcodeMemory.ts).
     func linkedPostcode(for carrier: CarrierID, requirement: CarrierRequirement?) -> String? {
@@ -673,6 +679,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             readings.removeAllObjects()
             orders.removeAllObjects()
             numbersRead.removeAllObjects()
+            severalRead.removeAllObjects()
             carriersByNameMemo.removeAllObjects()
         }
     }
@@ -694,6 +701,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private let readings = NSCache<NSString, Memo<TrackingInputMatch>>()
     private let orders = NSCache<NSString, Memo<OrderShop?>>()
     private let numbersRead = NSCache<NSString, Memo<[NumberInText]>>()
+    private let severalRead = NSCache<NSString, Memo<[NumberInText]>>()
     private let carriersByNameMemo = NSCache<NSString, Memo<[String: Set<CarrierID>]>>()
     private static let expressions = NSCache<NSString, NSRegularExpression>()
 
@@ -1444,8 +1452,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return order
     }
 
-    /// Every number a text names with certainty, in the order written, when it names two or more: Add lists them
-    /// to choose from, as the front door does (`numbersInText` in src/peek/lookup/reading.ts). Links count through
+    /// Every number a message names with certainty, in the order written, when it names two or more, as the front door
+    /// reads them (`numbersInText` in src/peek/lookup/reading.ts); `severalNumbers` is what Add offers. Links count through
     /// their own number; each line is read on its own, so numbers on neighbouring lines never run together. A percent
     /// escape is no part of a number, in a link read as text or in the rest of one an email's text wrapped onto the next line.
     /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
@@ -1493,10 +1501,118 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 keep(makeMatch(candidate.number, source: .text))
             }
         }
+        found.removeAll { number in
+            if case .order = Self.nonTrackingShape(number.normalized, catalog: self) { return true }
+            return Self.matches(number.match.trackingNumber, pattern: Self.pageNamePattern)
+        }
         if found.count < 2 { raw.components(separatedBy: "\n").flatMap(listedNumbers).forEach(keep) }
         let numbers = found.count > 1 ? found : []
         numbersRead.setObject(Memo(numbers), forKey: raw as NSString)
         return numbers
+    }
+
+    /// The most numbers Add offers at once, as many as an email adds.
+    private static let mostNumbers = 10
+    /// The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter.
+    private static let shortestBetweenSpaces = 10
+    /// The shortest part of a text's number that a link may name its parcel by.
+    private static let shortestLinkedPart = 8
+
+    /// The parcels' numbers a text pasted in Add names, when there are several (`severalNumbers` in
+    /// src/lib/severalNumbers.ts): a list of numbers, or those a message names (`numbers(in:)`). One that Add adds only
+    /// with more, or never, is left out: Amazon's own, a pickup code, a placeholder or a phone's as it is dialled in
+    /// `country`.
+    func severalNumbers(in raw: String, country: String? = ParcelLookupCountry.hint()) -> [NumberInText] {
+        let key = "\(country ?? "")\n\(raw)" as NSString
+        if let memo = severalRead.object(forKey: key) { return memo.value }
+        var each: [NumberInText] = []
+        for number in listOfNumbers(raw) ?? Self.linkedNumbersOnce(numbers(in: raw)) {
+            guard !isAmazonTrackingNumber(number.normalized), !requiresAmazonAccount(number.match.carrier),
+                  !Self.isPickupCode(number.normalized), !Self.isPlaceholderNumber(number.normalized),
+                  !isPhoneNumber(number.normalized, country: country),
+                  !each.contains(where: { $0.normalized == number.normalized }) else { continue }
+            each.append(number)
+        }
+        let several = each.count > 1 ? Array(each.prefix(Self.mostNumbers)) : []
+        severalRead.setObject(Memo(several), forKey: key)
+        return several
+    }
+
+    /// The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit.
+    private func listOfNumbers(_ raw: String) -> [NumberInText]? {
+        let parts = raw.components(separatedBy: CharacterSet(charactersIn: "\r\n,;\t")).map(Self.trimmed).filter { !$0.isEmpty }
+        let words = parts.count == 1 ? Self.words(parts[0]) : []
+        let list = words.count > 1 && words.allSatisfy { $0.utf16.count >= Self.shortestBetweenSpaces } ? words : parts
+        let numbers = list.compactMap(numberAlone)
+        guard numbers.count > 1, numbers.count == list.count, !brokenOverLines(raw, numbers) else { return nil }
+        return numbers
+    }
+
+    /// One number an email or a narrow label broke over its lines: whole, it names its carrier, and no line of it does.
+    private func brokenOverLines(_ raw: String, _ lines: [NumberInText]) -> Bool {
+        !Self.matches(raw, pattern: "[,;\\t]") && lines.allSatisfy { $0.match.confidence != .high }
+            && numberAlone(Self.words(raw).joined(separator: " "))?.match.confidence == .high
+    }
+
+    /// The number a text is, when it is one tracking number and nothing else, whatever carrier its shape fits or none
+    /// (`numberAlone` in src/peek/lookup/reading.ts): one word, or groups that each hold a digit, so no sentence; no link,
+    /// no date, no shop's order number, no shipping container's and none a character off a carrier's.
+    private func numberAlone(_ raw: String) -> NumberInText? {
+        let whole = Self.trimmed(raw)
+        guard !whole.isEmpty, !whole.contains("://"), Self.words(whole).allSatisfy({ Self.matches($0, pattern: "[0-9]") }),
+              !Self.matches(whole, pattern: Self.printedDatePattern), Self.orderShop(in: whole) == nil, valid(whole) else { return nil }
+        let normalized = Self.normalize(whole)
+        guard !normalized.isEmpty, Self.nonTrackingShape(normalized, catalog: self) == nil else { return nil }
+        return NumberInText(normalized: normalized, match: makeMatch(whole, source: .number))
+    }
+
+    /// A date as a carrier prints one: "14.11.2026", "2026-11-14".
+    private static let printedDatePattern =
+        "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$"
+
+    /// A text's numbers with a link's read once when it names a parcel the text prints, by part of the printed number or by
+    /// a value that holds it (`linkedNumbersOnce` in src/peek/lookup/reading.ts): a DPD link adds the check digit. The
+    /// printed number stays, with the link's carrier when the text named none.
+    private static func linkedNumbersOnce(_ numbers: [NumberInText]) -> [NumberInText] {
+        let printed = numbers.filter { $0.match.source != .link }
+        var surer: [String: TrackingInputMatch] = [:]
+        let read = numbers.filter { link in
+            guard link.match.source == .link, let number = printed.first(where: { number in
+                let (shorter, longer) = number.normalized.count < link.normalized.count
+                    ? (number.normalized, link.normalized) : (link.normalized, number.normalized)
+                return shorter.count >= shortestLinkedPart && shorter.count < longer.count && longer.contains(shorter)
+            }) else { return true }
+            if number.match.carrier == .unknown, link.match.confidence == .high { surer[number.normalized] = link.match }
+            return false
+        }
+        return read.map { number in
+            guard number.match.source != .link, let link = surer[number.normalized] else { return number }
+            return NumberInText(normalized: number.normalized, match: link.naming(number.match.trackingNumber))
+        }
+    }
+
+    /// Whether the number is a mobile number of `country`, the reader's, as it is dialled at home, and none that a carrier
+    /// serving the country, or one without a country, could have issued (`isPhoneNumber` in the scraper).
+    private func isPhoneNumber(_ number: String, country: String?) -> Bool {
+        // Paraguay: the trunk 0, then 9, an operator's range and six digits.
+        guard country == "PY", Self.matches(number, pattern: "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$") else { return false }
+        return !definitions.values.contains { definition in
+            let countries = definition.countries ?? []
+            return (countries.isEmpty || countries.contains("PY")) && definition.detectionRules.contains { rule in
+                Self.matches(number, pattern: rule.pattern) && (rule.rawPattern.map { Self.matches(number, pattern: $0) } ?? true)
+                    && (rule.checksum.map { Self.checksumPasses($0, number) == true } ?? true)
+            }
+        }
+    }
+
+    /// A text without the white space around it, as JavaScript trims it.
+    private static func trimmed(_ text: String) -> String {
+        text.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{FEFF}")))
+    }
+
+    /// The words of a text, parted by any white space.
+    private static func words(_ text: String) -> [String] {
+        text.components(separatedBy: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\u{FEFF}"))).filter { !$0.isEmpty }
     }
 
     /// The numbers one tracking label lists on a line, when it lists several, as the front door reads them

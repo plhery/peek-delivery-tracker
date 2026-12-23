@@ -1,5 +1,6 @@
-import Foundation
 import CryptoKit
+import Foundation
+import SwiftUI
 
 /// The web addresses whose links open in the app: the site itself, and the hosts it answered on
 /// before, so links shared from there keep working. Those hosts are only ever read from an
@@ -338,6 +339,57 @@ struct TrackLinkAdd {
         guard let id = draft?.id, id == self.draft else { return }
         self.draft = nil
         (send ?? { DeliveryAnalytics.shared.action($0, spot: $1) })("track-link-add", Self.spot)
+    }
+}
+
+/// A number shared, linked or pasted from the menu bar while Add was open for an order: Add asks which parcel it is for
+/// before it takes it (`ArrivingNumberQuestion`).
+struct ArrivingNumber: Equatable {
+    let draft: SharedParcelDraft
+    /// Whether it came from a link Add counts (`TrackLinkAdd`).
+    var counted = false
+
+    /// The number, as the question shows it; none for several numbers, or a text that names none.
+    @MainActor var number: String? {
+        let catalog = CarrierCatalog.shared
+        guard catalog.severalNumbers(in: draft.trackingInput).isEmpty else { return nil }
+        let read = catalog.readTrackingInput(draft.trackingInput)
+        return CarrierCatalog.format(read.trackingNumber, carrier: read.carrier).nonEmpty
+    }
+}
+
+/// Over Add open for an order, asks whether a number that arrived is the order's or another parcel's. Counted as it asks
+/// (`add-order-ask-shown`) and with the answer (`add-order-ask-answer`). Where Add's order no longer waits for its number,
+/// it is another parcel's.
+struct ArrivingNumberQuestion: ViewModifier {
+    let arriving: ArrivingNumber?
+    let order: ParcelOrder?
+    /// Clears what stands over Add, which would keep the question from showing.
+    var asking: () -> Void = {}
+    let answer: (_ forOrder: Bool) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    func body(content: Content) -> some View {
+        content
+            .alert(localizer.text("add.arriving.title"), isPresented: Binding(get: { arriving != nil && order != nil }, set: { _ in }),
+                   presenting: arriving) { _ in
+                Button(order?.label ?? "") { reply(forOrder: true) }
+                Button(localizer.text("add.arriving.other")) { reply(forOrder: false) }
+            } message: { arrived in
+                if let number = arrived.number { Text(verbatim: number) }
+            }
+            .onChange(of: arriving?.draft.id, initial: true) { _, id in
+                guard id != nil else { return }
+                guard order != nil else { return answer(false) }
+                asking()
+                DeliveryAnalytics.shared.action("add-order-ask-shown")
+            }
+    }
+
+    private func reply(forOrder: Bool) {
+        DeliveryAnalytics.shared.action("add-order-ask-answer", reason: forOrder ? "order" : "parcel")
+        answer(forOrder)
     }
 }
 

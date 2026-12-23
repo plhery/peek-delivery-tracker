@@ -3325,27 +3325,33 @@ extension CarrierCatalogTests {
         }
     }
 
-    /// The front door's lists of several numbers in one text (shared/reading.json): Add lists the same, in the
-    /// same order, and the first is the one it adds unless another is chosen.
-    func testSeveralNumbersAreListedAsTheFrontDoorListsThem() throws {
+    /// The numbers one text names, in the order written, and those of them Add offers together (shared/reading.json): the
+    /// front door and the website's Add read the same.
+    func testSeveralNumbersAreReadAsTheWebsiteReadsThem() throws {
         struct Number: Decodable, Equatable {
             let number: String
             let carrier: String
+
+            init(_ number: NumberInText) { self.number = number.normalized; carrier = number.match.carrier.rawValue }
         }
         struct Example: Decodable {
             let text: String
+            let country: String?
             let numbers: [Number]
+            /// What Add offers, where it isn't the same.
+            let add: [Number]?
         }
         struct File: Decodable {
             let several: [Example]
         }
         let url = try XCTUnwrap(Bundle.main.url(forResource: "Reading", withExtension: "json"))
         let file = try JSONDecoder().decode(File.self, from: Data(contentsOf: url))
-        XCTAssertGreaterThan(file.several.count, 5)
+        XCTAssertGreaterThan(file.several.compactMap(\.add).count, 5)
         for example in file.several {
             let listed = catalog.numbers(in: example.text)
-            XCTAssertEqual(listed.map { Number(number: $0.normalized, carrier: $0.match.carrier.rawValue) }, example.numbers,
-                           String(reflecting: example.text))
+            XCTAssertEqual(listed.map(Number.init), example.numbers, String(reflecting: example.text))
+            XCTAssertEqual(catalog.severalNumbers(in: example.text, country: example.country).map(Number.init),
+                           example.add ?? example.numbers, String(reflecting: example.text))
             // Only one label's own list vouches for a number whose shape proves no carrier.
             XCTAssertTrue(listed.allSatisfy { $0.match.confidence == .high || $0.match.carrier == .unknown }, String(reflecting: example.text))
         }

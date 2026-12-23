@@ -1,0 +1,351 @@
+import SwiftUI
+import XCTest
+@testable import PeekDeliveryTracker
+
+/// Add given a text with several tracking numbers, and a number that arrives while Add is open for an order. Every
+/// number here is fictional.
+@MainActor final class SeveralNumbersTests: XCTestCase {
+    private static let ups = "1ZDEMO202600000001"
+    private static let post = "LF123436785DE"
+    private static let plain = "00000000000001"
+    private static let message = "Two parcels are on their way: \(ups) and \(post)."
+
+    private var defaults: UserDefaults!
+    private var suite = ""
+    private var localizer: Localizer!
+    private var previousLanguage: AppLanguage!
+    private var window: UIWindow!
+    private var restoreAccessibility: (() -> Void)?
+
+    override func setUp() async throws {
+        suite = "several-numbers-\(UUID().uuidString)"
+        defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        localizer = Localizer()
+        previousLanguage = localizer.language
+        localizer.language = .en
+        window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.isHidden = false
+        restoreAccessibility = try turnOnAccessibility()
+    }
+
+    override func tearDown() async throws {
+        window.rootViewController?.dismiss(animated: false)
+        window.isHidden = true
+        window.rootViewController = nil
+        restoreAccessibility?()
+        localizer.language = previousLanguage
+        defaults.removePersistentDomain(forName: suite)
+        ParcelOrderTestURLProtocol.handler = nil
+    }
+
+    // MARK: - The choice
+
+    func testEachNumberIsPickedUntilLeftOutHeldOrAdded() {
+        let numbers = CarrierCatalog.shared.severalNumbers(in: Self.message)
+        XCTAssertEqual(numbers.map(\.normalized), [Self.ups, Self.post])
+        var choice = SeveralChoice()
+        XCTAssertEqual(choice.picked(of: numbers), numbers)
+        choice.toggle(Self.ups)
+        XCTAssertEqual(choice.standing(of: Self.ups), .leftOut)
+        XCTAssertEqual(choice.picked(of: numbers).map(\.normalized), [Self.post])
+        choice.toggle(Self.ups)
+        XCTAssertEqual(choice.picked(of: numbers), numbers)
+        choice.hold([Self.ups])
+        XCTAssertEqual(choice.standing(of: Self.ups), .held)
+        choice.add(Self.post)
+        XCTAssertEqual(choice.standing(of: Self.post), .added)
+        XCTAssertEqual(choice.picked(of: numbers), [])
+    }
+
+    /// `oneOfSeveral` in src/lib/severalNumbers.test.ts.
+    func testANumberNamesItsCarrierOnlyWhereItNeedsNothingMore() {
+        let catalog = CarrierCatalog.shared
+        func number(_ trackingNumber: String, _ carrier: CarrierID, _ confidence: CarrierMatch.Confidence = .high) -> NumberInText {
+            NumberInText(normalized: trackingNumber, match: TrackingInputMatch(trackingNumber: trackingNumber, carrier: carrier, confidence: confidence,
+                                                                              candidates: [], trackingURL: nil, source: .text))
+        }
+        // Each goes with the postcode its own link holds, ahead of one given before.
+        let links = catalog.severalNumbers(in: "https://parcel.trunkrs.nl/400000001/1234AB\nhttps://parcel.trunkrs.nl/400000002/5678CD", country: "NL")
+        let given = [GivenPostcode(carrier: .trunkrs, postcode: "1011 EF")]
+        XCTAssertEqual(links.map { catalog.oneOfSeveral($0, given: given, settings: nil, region: "NL") }, [
+            OneOfSeveral(trackingNumber: "400000001", carrier: .trunkrs, postcode: "1234AB", carrierFrom: .format),
+            OneOfSeveral(trackingNumber: "400000002", carrier: .trunkrs, postcode: "5678CD", carrierFrom: .format),
+        ])
+        XCTAssertEqual(catalog.oneOfSeveral(number(Self.ups, .ups), given: [], settings: nil, region: "CH"),
+                       OneOfSeveral(trackingNumber: Self.ups, carrier: .ups, carrierFrom: .format))
+        for unnamed in [number(Self.ups, .ups, .low), number(Self.plain, .unknown), number("01234567890", .glsDe)] {
+            XCTAssertEqual(catalog.oneOfSeveral(unnamed, given: [], settings: nil, region: "DE"), OneOfSeveral(trackingNumber: unnamed.normalized))
+        }
+        XCTAssertEqual(catalog.oneOfSeveral(number("01234567890", .glsDe), given: [GivenPostcode(carrier: .glsDe, postcode: "10115", country: "DE")],
+                                            settings: nil, region: "DE"),
+                       OneOfSeveral(trackingNumber: "01234567890", carrier: .glsDe, postcode: "10115", carrierFrom: .format))
+    }
+
+    // MARK: - Add
+
+    func testOneTapAddsThemAllUnderTheNameGiven() async throws {
+        let add = try await open(Self.message)
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.sent.map(\.path), ["/api/packages", "/api/packages"])
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post])
+        XCTAssertEqual(add.sent.map(\.label), ["Shoes", "Shoes"])
+        XCTAssertEqual(add.sent.first?.carrier, "ups")
+        XCTAssertEqual(add.added, [add.ids[Self.ups]], "The list shows the first")
+    }
+
+    func testTheOneLeftIsAddedAsOneTypedAlone() async throws {
+        let add = try await open(Self.message)
+        try await press(ending: Self.post)
+        try await press("Add parcel")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups])
+    }
+
+    func testNothingIsAddedWithEveryNumberLeftOut() async throws {
+        _ = try await open(Self.message)
+        for number in [Self.ups, Self.post] { try await press(ending: number) }
+        try await wait("The button stayed on") { self.element("Add parcel")?.accessibilityTraits.contains(.notEnabled) == true }
+        XCTAssertNil(element(localizer.text("add.notFound")))
+        for number in [Self.ups, Self.post] { try await press(ending: number) }
+        try await wait("The button stayed off") { self.element("Add 2 parcels")?.accessibilityTraits.contains(.notEnabled) == false }
+    }
+
+    func testOneFollowedAlreadySaysSoAndIsPassedOver() async throws {
+        let add = try await open(Self.message)
+        add.refusals[Self.ups] = (409, #"{"error":"Already tracked","packageId":"\#(UUID().uuidString)"}"#)
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.added, [add.ids[Self.post]])
+
+        // Read again, its row can't be picked.
+        let again = try await open(Self.message, over: add)
+        try await wait("The number followed can be picked") { self.element(ending: Self.post)?.accessibilityValue == self.localizer.text("add.alreadyExists") }
+        XCTAssertEqual(element(ending: Self.post)?.accessibilityTraits.contains(.toggleButton), false)
+        XCTAssertEqual(element("Add parcel")?.accessibilityTraits.contains(.notEnabled), false)
+        XCTAssertTrue(again.sent.isEmpty)
+    }
+
+    func testTheDaysLimitSaysWhichWereAddedAndKeepsTheRest() async throws {
+        let add = try await open([Self.ups, Self.post, Self.plain].joined(separator: "\n"))
+        add.refusals[Self.post] = (429, #"{"error":"Today’s allowance is used up","scope":"daily"}"#)
+        try await press("Add 3 parcels")
+        let limit = localizer.errorMessage(DeliveryAPIError.allowanceUsed)
+        try await wait("What was added isn't told") { self.element(containing: "Added 1 of 3. \(limit)") != nil }
+        XCTAssertFalse(add.closed)
+        XCTAssertEqual(element(ending: Self.ups)?.accessibilityValue, "Added")
+        XCTAssertEqual(element(ending: Self.post)?.accessibilityValue, "1", "Still picked")
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post], "Nothing is asked for past the limit")
+
+        // Tried again, no parcel is added twice.
+        add.refusals = [:]
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post, Self.post, Self.plain])
+    }
+
+    func testAnOrderTakesTheFirstNumberAndTheOthersStandBesideIt() async throws {
+        let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")
+        let add = try await open(Self.message, order: order)
+        add.refusals[Self.post] = (500, #"{"error":"Unavailable"}"#)
+        try await press("Add 2 parcels")
+        try await wait("The failure isn't told") { self.element(containing: "Added 1 of 2.") != nil }
+        add.refusals = [:]
+        try await press("Add parcel")
+        try await wait("Add stayed open") { add.closed }
+        let ofOrder = "/api/orders/\(order.id.uuidString.lowercased())/number"
+        XCTAssertEqual(add.sent.map(\.path), [ofOrder, "/api/packages", "/api/packages"])
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post, Self.post])
+        XCTAssertEqual(add.sent.last?.label, "Desk lamp")
+    }
+
+    // MARK: - A number for the order, or for another parcel
+
+    func testTheQuestionShowsTheNumberThatArrived() {
+        func number(_ text: String) -> String? { ArrivingNumber(draft: SharedParcelDraft(trackingInput: text)).number }
+        XCTAssertEqual(number(" \(Self.ups) "), Self.ups)
+        XCTAssertEqual(number("Your parcel \(Self.ups) is on its way"), Self.ups)
+        XCTAssertNil(number(Self.message))
+        XCTAssertNil(number("Hello"))
+    }
+
+    func testANumberThatArrivesForAnOrderAsksWhichParcelItIsFor() async throws {
+        let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")
+        for (press, forOrder) in [("Desk lamp", true), ("Another parcel", false)] {
+            var answered: Bool?
+            window.rootViewController = UIHostingController(rootView: Color.clear
+                .modifier(ArrivingNumberQuestion(arriving: ArrivingNumber(draft: SharedParcelDraft(trackingInput: Self.ups)), order: order) { answered = $0 })
+                .environmentObject(localizer))
+            func alert() -> UIAlertController? { window.rootViewController?.presentedViewController as? UIAlertController }
+            try await wait("Nothing was asked") { alert()?.isBeingPresented == false && alert()?.view.window != nil }
+            let shown = try XCTUnwrap(alert())
+            XCTAssertEqual(shown.title, "Which parcel is this number for?")
+            XCTAssertEqual(shown.message, Self.ups)
+            XCTAssertEqual(shown.actions.map(\.title), ["Desk lamp", "Another parcel"], "No way out that leaves it unanswered")
+            try answer(shown, press)
+            try await wait("The answer was lost") { answered == forOrder }
+            window.rootViewController?.dismiss(animated: false)
+            window.rootViewController = nil
+        }
+    }
+
+    /// The carrier picker, which stands over Add, gives way to the question.
+    func testTheCarrierPickerGivesWayToTheQuestion() async throws {
+        let add = try await open(Self.message, order: ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z"))
+        try await press(ending: Self.post)
+        try await press { self.element { $0.hasPrefix("UPS, ") && !$0.hasSuffix(Self.ups) } }
+        func over() -> UIViewController? { window.rootViewController?.presentedViewController?.presentedViewController }
+        try await wait("The picker didn't open") { over()?.isBeingPresented == false && over()?.view.window != nil }
+        add.arriving = ArrivingNumber(draft: SharedParcelDraft(trackingInput: Self.plain))
+        try await wait("Nothing was asked") { over() is UIAlertController && over()?.isBeingPresented == false }
+        try answer(try XCTUnwrap(over() as? UIAlertController), "Desk lamp")
+        try await wait("The answer was lost") { add.answers == [true] }
+    }
+
+    /// A number that arrives while Add saves waits, then is asked about only where the order still waits for its own.
+    func testANumberThatArrivesWhileAddSavesWaits() async throws {
+        let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")
+        for (refused, asked) in [(Self.ups, true), (Self.post, false)] {
+            let add = try await open(Self.message, order: order)
+            add.refusals[refused] = (500, #"{"error":"Unavailable"}"#)
+            let held = DispatchSemaphore(value: 0)
+            add.held = held
+            try await press("Add 2 parcels")
+            add.arriving = ArrivingNumber(draft: SharedParcelDraft(trackingInput: Self.plain))
+            func alert() -> UIAlertController? { window.rootViewController?.presentedViewController?.presentedViewController as? UIAlertController }
+            try await Task.sleep(for: .milliseconds(400))
+            XCTAssertNil(alert(), "Asked while Add saves")
+            held.signal()
+            held.signal()
+            if asked {
+                try await wait("Nothing was asked") { alert()?.isBeingPresented == false }
+                XCTAssertEqual(add.answers, [])
+                try answer(try XCTUnwrap(alert()), "Another parcel")
+                try await wait("The answer was lost") { add.answers == [false] && alert() == nil }
+            } else {
+                try await wait("It isn't another parcel's") { add.answers == [false] }
+                XCTAssertNil(alert())
+            }
+        }
+    }
+
+    // MARK: - Add over a stubbed service
+
+    /// What Add sent and reported.
+    private final class Opened: ObservableObject {
+        struct Sent { let path, number, label, carrier: String }
+
+        let session: SessionStore
+        let store: ParcelStore
+        var added: [UUID] = []
+        var closed = false
+        /// A number that arrived while Add is open, and what the reader said of it.
+        @Published var arriving: ArrivingNumber?
+        var answers: [Bool] = []
+        /// Holds each request until signalled.
+        nonisolated(unsafe) var held: DispatchSemaphore?
+        nonisolated(unsafe) var sent: [Sent] = []
+        nonisolated(unsafe) var refusals: [String: (Int, String)] = [:]
+        nonisolated(unsafe) var ids: [String: UUID] = [:]
+
+        init(session: SessionStore, store: ParcelStore) {
+            self.session = session
+            self.store = store
+        }
+    }
+
+    private struct Host: View {
+        let add: (ArrivingNumber?) -> AddParcelView
+        @ObservedObject var opened: Opened
+        @State private var showing = true
+
+        var body: some View {
+            Color.clear.sheet(isPresented: $showing, onDismiss: { opened.closed = true }) { add(opened.arriving) }
+        }
+    }
+
+    /// Add as it opens filled with `text`, over an account: a new one, or the one of `before`.
+    private func open(_ text: String, order: ParcelOrder? = nil, over before: Opened? = nil) async throws -> Opened {
+        let opened = before.map { Opened(session: $0.session, store: $0.store) } ?? account()
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
+            refreshToken: "refresh", user: AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        ))
+        ParcelOrderTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            guard request.httpMethod == "POST", path == "/api/packages" || path.hasSuffix("/number"),
+                  let body = ParcelOrderTestURLProtocol.body(of: request).flatMap({ try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }),
+                  let number = body["trackingNumber"] as? String else { return (404, Data(#"{"error":"Not found"}"#.utf8)) }
+            let carrier = body["carrier"] as? String ?? "unknown"
+            opened.sent.append(.init(path: path, number: number, label: body["label"] as? String ?? "", carrier: carrier))
+            opened.held?.wait()
+            if let (status, answer) = opened.refusals[number] { return (status, Data(answer.utf8)) }
+            let id = UUID()
+            opened.ids[number] = id
+            let parcel = Parcel(id: id, trackingNumber: number, label: "Shoes", carrier: CarrierID(rawValue: carrier) ?? .unknown,
+                                createdAt: "2026-12-05T10:00:00Z", syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
+            let answer = try? JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: parcel, jobIDs: []))
+            return (201, answer ?? Data())
+        }
+        if before == nil { try await opened.session.verifyCode(email: "test@example.test", code: "123456") }
+        let draft = SharedParcelDraft(label: order == nil ? "Shoes" : "", trackingInput: text)
+        let add = { arriving in
+            AddParcelView(draft: draft, order: order, arriving: arriving, onAdded: { opened.added.append($0) }, onArriving: {
+                opened.answers.append($0)
+                opened.arriving = nil
+            })
+        }
+        window.rootViewController?.dismiss(animated: false)
+        window.rootViewController = UIHostingController(rootView: Host(add: add, opened: opened)
+            .environmentObject(opened.session).environmentObject(opened.store).environmentObject(localizer))
+        try await wait("Add didn't open") { self.element(ending: Self.ups) != nil }
+        return opened
+    }
+
+    private func account() -> Opened {
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let transport = ParcelOrderTestURLProtocol.transport()
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        return Opened(session: session, store: ParcelStore(
+            configuration: configuration, session: session, localizer: localizer, transport: transport,
+            device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+            deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil })
+        ))
+    }
+
+    // MARK: - The screen, as a screen reader finds it
+
+    /// Only in the sheet open now: one closed just before leaves the window a moment later.
+    private func element(where matches: (String) -> Bool) -> NSObject? {
+        guard let sheet = window.rootViewController?.presentedViewController else { return nil }
+        return accessibilityElements(sheet.view).first { $0.accessibilityLabel.map(matches) == true }
+    }
+
+    private func element(_ label: String) -> NSObject? { element { $0 == label } }
+    /// A number's row, whose label ends with the number as printed.
+    private func element(ending number: String) -> NSObject? { element { $0.hasSuffix(", \(number)") } }
+    private func element(containing text: String) -> NSObject? { element { $0.contains(text) } }
+
+    private func press(_ label: String) async throws { try await press { self.element(label) } }
+    private func press(ending number: String) async throws { try await press { self.element(ending: number) } }
+
+    private func press(_ find: () -> NSObject?) async throws {
+        try await wait("Nothing to press: \(accessibilityLabels(window))") { find()?.accessibilityTraits.contains(.notEnabled) == false }
+        XCTAssertEqual(find()?.accessibilityActivate(), true)
+        try await Task.sleep(for: .milliseconds(100))
+    }
+
+    /// Presses a button of an alert, which has no way to be pressed from a test but its action's own.
+    private func answer(_ alert: UIAlertController, _ title: String) throws {
+        let action = try XCTUnwrap(alert.actions.first { $0.title == title })
+        typealias Handler = @convention(block) (UIAlertAction) -> Void
+        let handler = try XCTUnwrap(action.value(forKey: "handler"))
+        unsafeBitCast(handler as AnyObject, to: Handler.self)(action)
+    }
+
+    private func wait(_ failure: String, until done: () -> Bool) async throws {
+        for _ in 0..<200 where !done() { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertTrue(done(), failure)
+    }
+}

@@ -110,7 +110,10 @@ and says where the tracking number is instead. So is a placeholder such as the d
 outside the demo. A postal number whose check digit doesn't add up is
 questioned, never refused: Add offers the number a lookalike letter suggests, with the characters it
 changes marked, and adding the parcel takes it as typed. A text that names several numbers lists
-them in the order written, and Add adds the first unless another is chosen. An ID of 6 to 40
+them in the order written, each with a tick, and one tap adds those ticked, one after the other
+(`SeveralNumbers.swift`); where one fails, as at the day's limit, Add says how many were added and keeps the
+rest. Add open for an order that waits for its number asks which parcel a number shared then is for
+(`ArrivingNumberQuestion`). An ID of 6 to 40
 letters alone that no carrier's rule claims is taken as the web's Add takes it (`unrecognized` in
 `shared/reading.json`): asked about by nobody, sent as typed under "Detect automatically" or the
 carrier picked, with a note once the number settles.

@@ -21,8 +21,15 @@ enum FirstParcelRequest: Equatable {
         let pieces = items.compactMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
             .reduce(into: [String]()) { pieces, piece in if !pieces.contains(piece) { pieces.append(piece) } }
         let text = String(pieces.joined(separator: "\n").prefix(pasteLimit))
-        let named = !catalog.read(text).trackingNumber.isEmpty || catalog.order(in: text) != nil || ShopLink.request(in: text) != nil
+        let named = !catalog.read(text).trackingNumber.isEmpty || !catalog.severalNumbers(in: text).isEmpty
+            || catalog.order(in: text) != nil || ShopLink.request(in: text) != nil
         return named ? .paste(text) : nil
+    }
+
+    /// What Add opens with: the text pasted, where there is any.
+    var draft: SharedParcelDraft? {
+        guard case .paste(let text) = self, let pasted = text.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty else { return nil }
+        return SharedParcelDraft(trackingInput: String(pasted.prefix(Self.pasteLimit)))
     }
 }
 

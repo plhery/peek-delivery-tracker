@@ -40,8 +40,12 @@ struct AddParcelView: View {
     private let draft: SharedParcelDraft?
     /// Opens on the camera, for someone who asked to scan a label.
     private let scanning: Bool
-    /// The order without a number this sheet adds the number of: the parcel takes its place, named as it is.
-    private let orderForNumber: ParcelOrder?
+    /// The order without a number this sheet was opened for.
+    private let openedFor: ParcelOrder?
+    /// A number shared or linked while the sheet is open for that order, and what the reader says of it: the order's, or
+    /// another parcel's.
+    private let arriving: ArrivingNumber?
+    private let onArriving: (_ forOrder: Bool) -> Void
     /// Opens Import from shops on a shop's page, for a number only the reader's account with that shop tracks; none
     /// where Add can't open it.
     private let onImport: ((String) -> Void)?
@@ -93,8 +97,15 @@ struct AddParcelView: View {
     @State private var unrecognizedShown: String?
     /// The number a parcel in Peek holds whose note was last counted as it showed (`add-existing-shown`).
     @State private var existingShown: String?
-    /// The number chosen among several in one text.
-    @State private var pick: String?
+    /// What becomes of each of several numbers in one text.
+    @State private var choice = SeveralChoice()
+    /// Whether the list of several numbers was counted as it showed (`add-several-shown`): once each time Add opens.
+    @State private var severalCounted = false
+    /// The order this sheet was opened for took the first of several numbers, and a later one failed.
+    @State private var orderTaken = false
+    /// Several numbers are being added, one after the other: the last of them is not one left alone.
+    @State private var addingTogether = false
+    private static let errorPlace = "error"
     /// The number and spot Import from shops' offer was last counted for as it showed (`shop-import-offer-shown`).
     @State private var shopImportShown: String?
     /// What the shop's tracking-page links in the field name (`ShopLinks.swift`).
@@ -118,12 +129,15 @@ struct AddParcelView: View {
         case phoneDigits
     }
 
-    init(draft: SharedParcelDraft?, order: ParcelOrder? = nil, scanning: Bool = false,
+    init(draft: SharedParcelDraft?, order: ParcelOrder? = nil, arriving: ArrivingNumber? = nil, scanning: Bool = false,
          onOpenParcel: @escaping (UUID) -> Void = { _ in }, onAdded: @escaping (UUID) -> Void = { _ in },
+         onArriving: @escaping (_ forOrder: Bool) -> Void = { _ in },
          onKept: @escaping ([UUID]) -> Void = { _ in },
          onImport: ((String) -> Void)? = nil, onWay: ((AddWay) -> Void)? = nil) {
         self.draft = draft
-        self.orderForNumber = order
+        self.openedFor = order
+        self.arriving = arriving
+        self.onArriving = onArriving
         self.onImport = onImport
         self.onWay = onWay
         self.scanning = scanning
@@ -145,44 +159,59 @@ struct AddParcelView: View {
             VStack(spacing: 0) {
                 if !dynamicTypeSize.isAccessibilitySize { heading }
 
-                ScrollView {
-                    VStack(spacing: 0) {
-                        // At the largest text sizes the heading wraps and scrolls with the form, leaving room above the keyboard.
-                        if dynamicTypeSize.isAccessibilitySize { heading }
-                        VStack(alignment: .leading, spacing: 20) {
-                            VStack(alignment: .leading, spacing: 6) {
-                                trackingField
-                                if !parsed.trackingNumber.isEmpty {
-                                    carrierFeedback
+                ScrollViewReader { scroller in
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            // At the largest text sizes the heading wraps and scrolls with the form, leaving room above the keyboard.
+                            if dynamicTypeSize.isAccessibilitySize { heading }
+                            VStack(alignment: .leading, spacing: 20) {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    trackingField
+                                    if !several.isEmpty {
+                                        numberChoice
+                                            .transition(reduceMotion ? .opacity : .offset(y: 6).combined(with: .opacity))
+                                    }
+                                    if !parsed.trackingNumber.isEmpty {
+                                        carrierFeedback
+                                            .transition(reduceMotion ? .opacity : .offset(y: 6).combined(with: .opacity))
+                                    }
+                                }
+
+                                if needsRequiredDetails {
+                                    requiredDetails
                                         .transition(reduceMotion ? .opacity : .offset(y: 6).combined(with: .opacity))
                                 }
+
+                                nameField
+
+                                if let errorMessage {
+                                    errorBanner(errorMessage)
+                                        .id(Self.errorPlace)
+                                        .transition(.opacity)
+                                }
+
+                                // At the largest text sizes the other ways scroll with the form too, as the heading does.
+                                if dynamicTypeSize.isAccessibilitySize { waysRow }
                             }
-
-                            if needsRequiredDetails {
-                                requiredDetails
-                                    .transition(reduceMotion ? .opacity : .offset(y: 6).combined(with: .opacity))
-                            }
-
-                            nameField
-
-                            if let errorMessage {
-                                errorBanner(errorMessage)
-                                    .transition(.opacity)
-                            }
-
-                            // At the largest text sizes the other ways scroll with the form too, as the heading does.
-                            if dynamicTypeSize.isAccessibilitySize { waysRow }
+                            .disabled(saving)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 4)
+                            .padding(.bottom, 24)
+                            .frame(maxWidth: 560)
+                            .frame(maxWidth: .infinity)
                         }
-                        .disabled(saving)
-                        .padding(.horizontal, 20)
-                        .padding(.top, 4)
-                        .padding(.bottom, 24)
-                        .frame(maxWidth: 560)
-                        .frame(maxWidth: .infinity)
+                    }
+                    .scrollIndicators(.hidden)
+                    .scrollDismissesKeyboard(.interactively)
+                    .onChange(of: errorMessage) { _, message in
+                        guard message != nil else { return }
+                        // Under a long list, what went wrong comes in out of view: the form follows it once it has grown.
+                        Task {
+                            try? await Task.sleep(for: .milliseconds(350))
+                            withAnimation(reduceMotion ? nil : .snappy(duration: 0.3)) { scroller.scrollTo(Self.errorPlace) }
+                        }
                     }
                 }
-                .scrollIndicators(.hidden)
-                .scrollDismissesKeyboard(.interactively)
             }
             .sheetGround()
             .toolbar(.hidden, for: .navigationBar)
@@ -332,6 +361,12 @@ struct AddParcelView: View {
                 refusedQuestion = refuses ? question : nil
             }
         }
+        // While Add saves, a number that arrived waits.
+        .modifier(ArrivingNumberQuestion(arriving: saving ? nil : arriving, order: orderForNumber, asking: {
+            showingCarrierPicker = false
+            showingScanner = false
+            focusedField = nil
+        }, answer: onArriving))
     }
 
     private var heading: some View {
@@ -446,8 +481,6 @@ struct AddParcelView: View {
                 errorMessage = nil
                 // A carrier picked by hand goes with the number it was picked for; one a shop's link named stays with its number.
                 carrierOverride = shopLink.carrier(for: value)
-                // A number chosen among several stays chosen while the text still names it.
-                if !several.contains(where: { $0.normalized == pick }) { pick = nil }
             }
             .padding(14)
             .background(Brand.raised, in: RoundedRectangle(cornerRadius: 14))
@@ -457,7 +490,7 @@ struct AddParcelView: View {
             }
 
             // While a shop's link is read or answered, its notice says what there is instead.
-            if parsed.trackingNumber.isEmpty && !cleanedInput.isEmpty && order == nil && shopLinkReading == .none {
+            if notFound {
                 Text(localizer.text("add.notFound"))
                     .font(.caption)
                     .foregroundStyle(Brand.warning)
@@ -511,6 +544,7 @@ struct AddParcelView: View {
     /// What Add read once the number has settled, then the note under the field, as VoiceOver reads them out.
     private var spokenNotice: String? {
         if let shopLinkNotice { return shopLinkNotice.spoken }
+        if !several.isEmpty { return spokenReading }
         guard recognition.settledNumber == normalizedNumber else { return nil }
         let words = [spokenReading, settledNote].compactMap { $0 }
         return words.isEmpty ? nil : words.joined(separator: "\n")
@@ -526,11 +560,16 @@ struct AddParcelView: View {
         ])
     }
 
+    /// The field holds a text that names no number, no order and no shop's page.
+    private var notFound: Bool {
+        parsed.trackingNumber.isEmpty && several.isEmpty && !cleanedInput.isEmpty && order == nil && shopLinkReading == .none
+    }
+
     /// The note under the settled number: none found, held back, or questioned.
     private var settledNote: String? {
         // A note's title and its words are read one after the other, as two lines.
         let note = { (title: String, body: String) in "\(localizer.text(title))\n\(localizer.text(body))" }
-        if parsed.trackingNumber.isEmpty && !cleanedInput.isEmpty && order == nil && shopLinkReading == .none { return localizer.text("add.notFound") }
+        if notFound { return localizer.text("add.notFound") }
         if pickupCode { return note("add.pickupCode.title", "add.pickupCode.body") }
         if placeholderNumber { return localizer.text("tracking.failure.placeholderNumber") }
         if let order { return note("door.order.\(order.rawValue).title", "door.order.\(order.rawValue).body") }
@@ -542,7 +581,7 @@ struct AddParcelView: View {
     /// The carrier line once the number has settled and the check has answered: what was found, or what was not. A carrier
     /// picked by hand is read out only when it issues no number like this one.
     private var spokenCarrierLine: String? {
-        guard several.isEmpty, !normalizedNumber.isEmpty, recognition.settledNumber == normalizedNumber, !checking,
+        guard !normalizedNumber.isEmpty, recognition.settledNumber == normalizedNumber, !checking,
               carrierOverride == nil || refused, let detail = lineDetail else { return nil }
         let name = lineCarrier.map { catalog.info(for: $0, language: localizer.language).displayName } ?? localizer.text("add.detect")
         return "\(name), \(detail)"
@@ -622,19 +661,16 @@ struct AddParcelView: View {
         let existing = accountNote ? existingParcelID : nil
 
         return VStack(alignment: .leading, spacing: 10) {
-            if several.isEmpty {
-                carrierLine
+            carrierLine
 
-                if parsed.source == .link || parsed.source == .text {
-                    Label(CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier), systemImage: "barcode")
-                        .font(.caption.monospaced())
-                        .textSelection(.enabled)
-                        .accessibilityLabel(localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
-                            "number": CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier),
-                        ]))
-                }
-            } else {
-                numberChoice
+            // The list shows the one number left of several.
+            if several.isEmpty, parsed.source == .link || parsed.source == .text {
+                Label(CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier), systemImage: "barcode")
+                    .font(.caption.monospaced())
+                    .textSelection(.enabled)
+                    .accessibilityLabel(localizer.text(parsed.source == .link ? "add.foundLink" : "add.foundText", [
+                        "number": CarrierCatalog.format(parsed.trackingNumber, carrier: resolvedCarrier),
+                    ]))
             }
 
             // A number only an Amazon account follows that a parcel in Peek holds already opens that parcel.
@@ -830,66 +866,26 @@ struct AddParcelView: View {
         }
     }
 
-    /// Several numbers in one text, in the order written: the first is added unless another is chosen, as on the
-    /// front door. Each one's carrier is certain, so the carrier line gives way to the list.
+    /// Several numbers in one text, all added unless one is left out. The one left alone is added as if typed, so the
+    /// carriers are asked about it at once.
     private var numberChoice: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(localizer.text("door.several.title.many", ["count": several.count]))
-                .font(.subheadline.weight(.semibold))
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(several, id: \.normalized) { number in
-                numberRow(number, chosen: number.normalized == picked?.normalized)
+        SeveralNumbersList(numbers: several, choice: choice, toggle: toggle, signIn: store.isGuest ? { unlock = .several } : nil)
+            .onChange(of: several.map(\.normalized), initial: true) { _, numbers in holdFollowed(among: numbers) }
+            .onChange(of: alone?.normalized, initial: true) { _, number in recognition.settledNumber = number ?? "" }
+            .onAppear {
+                guard !severalCounted else { return }
+                severalCounted = true
+                DeliveryAnalytics.shared.action("add-several-shown")
             }
-            // Someone signed in keeps them together already.
-            if store.isGuest {
-                let question = Text(localizer.text("door.several.question")).foregroundStyle(Brand.secondaryText)
-                let signIn = Button(localizer.text("door.several.signIn")) { unlock = .several }
-                .fontWeight(.medium)
-                .underline()
-                .frame(minHeight: 44)
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline, spacing: 4) { question; signIn }
-                    VStack(alignment: .leading, spacing: 0) { question.padding(.top, 6); signIn }
-                }
-                .font(.caption)
-            }
-        }
     }
 
-    private func numberRow(_ number: NumberInText, chosen: Bool) -> some View {
-        let carrier = number.match.carrier
-        let name = catalog.info(for: carrier, language: localizer.language).displayName
-        let printed = CarrierCatalog.format(number.match.trackingNumber, carrier: carrier)
-        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
-        return Button { choose(number) } label: {
-            HStack(spacing: 12) {
-                CarrierTruckMark(identity: CarrierVisualIdentity.of(carrier, language: localizer.language))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(name).font(.subheadline.weight(.semibold))
-                    Text(printed)
-                        .font(.caption.monospaced().weight(.medium))
-                        .foregroundStyle(Brand.inkSoft)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 8)
-                Image(systemName: chosen ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(chosen ? ExperimentalPalette.ochre : Brand.separator)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .frame(minHeight: 56)
-            .background(chosen ? ExperimentalPalette.ochreSurface : Brand.raised, in: shape)
-            .overlay(shape.strokeBorder(chosen ? ExperimentalPalette.ochre : Brand.sheetLine(0.3), lineWidth: chosen ? 1.5 : 1))
-            .contentShape(shape)
-        }
-        .buttonStyle(TactileButtonStyle(scale: 0.98))
-        .foregroundStyle(Brand.ink)
-        .accessibilityLabel(name)
-        .accessibilityValue(printed)
-        .accessibilityAddTraits(chosen ? [.isButton, .isSelected] : .isButton)
-        .accessibilityIdentifier("addParcel.number.\(number.normalized)")
+    /// Those of `numbers` a parcel in Peek holds already.
+    private func holdFollowed(among numbers: [String]) {
+        let numbers = Set(numbers)
+        choice.hold(store.parcels.flatMap { parcel in
+            (parcel.trackingNumbers.map(\.number) + [parcel.carrierData?.deliveryTrackingNumber].compactMap { $0 })
+                .map(CarrierCatalog.normalize).filter(numbers.contains)
+        })
     }
 
     /// One quiet line under the number: the carrier once one is known, and
@@ -1207,15 +1203,15 @@ struct AddParcelView: View {
         let keeps = keepingOrder
         let ready = waits || ParcelOrders.canAdd(keepsOrders: store.keepsOrders, addingNumberTo: orderForNumber,
                                                  label: label, input: trackingInput, canSave: canSave)
-        return Button(action: waits ? waitForShopToShip : keeps ? keepOrder : save) {
+        return Button(action: waits ? waitForShopToShip : keeps ? keepOrder : picked.count > 1 ? addTogether : save) {
             HStack(spacing: 10) {
                 if saving { ProgressView().tint(Brand.onAccent) }
                 if waits {
                     Text(ShopLinkNoticeText.waitAction(shopLinkReading, localizer: localizer))
                 } else if saving {
                     Text(localizer.text("add.adding"))
-                } else if !several.isEmpty {
-                    Text(localizer.text("door.several.track"))
+                } else if picked.count > 1 {
+                    Text(localizer.text("link.bring.add.many", ["count": picked.count]))
                 } else {
                     Text(localizer.text(orderForNumber == nil ? "app.addParcel" : "order.addNumber"))
                 }
@@ -1250,20 +1246,30 @@ struct AddParcelView: View {
         LabelScanner.isAvailable
     }
 
-    /// Every number the field names with certainty, when it names two or more: one is to be chosen.
-    private var several: [NumberInText] { catalog.numbers(in: trackingInput) }
+    /// The parcels' numbers the field names, when it names two or more: all are added, but those left out.
+    private var several: [NumberInText] { catalog.severalNumbers(in: trackingInput) }
 
-    /// The number chosen among several: the first, unless another was chosen.
-    private var picked: NumberInText? { several.first { $0.normalized == pick } ?? several.first }
+    /// The order this sheet adds the number of: the parcel takes its place, named as it is.
+    private var orderForNumber: ParcelOrder? { orderTaken ? nil : openedFor }
+
+    /// The numbers of several to add.
+    private var picked: [NumberInText] { choice.picked(of: several) }
+
+    /// The one left of several, added as if it were typed alone.
+    private var alone: NumberInText? {
+        let picked = picked
+        return picked.count == 1 && !addingTogether ? picked[0] : nil
+    }
 
     /// The shop whose order number the field holds. No carrier tracks one, so nothing asks about it and it is not saved.
     /// A text that names several numbers is about them.
-    private var order: OrderShop? { picked == nil ? catalog.order(in: trackingInput) : nil }
+    private var order: OrderShop? { several.isEmpty ? catalog.order(in: trackingInput) : nil }
 
-    /// The number in play: the one chosen among several, or none for an order number; an ID of letters alone that no
-    /// carrier's rule claims is taken as typed (`CarrierCatalog.readTrackingInput`).
+    /// The number in play: the one left alone of several, or none for more of them or an order number; an ID of letters
+    /// alone that no carrier's rule claims is taken as typed (`CarrierCatalog.readTrackingInput`).
     private var parsed: TrackingInputMatch {
-        picked?.match ?? (order == nil ? catalog.readTrackingInput(trackingInput) : CarrierCatalog.emptyMatch)
+        guard several.isEmpty else { return alone?.match ?? CarrierCatalog.emptyMatch }
+        return order == nil ? catalog.readTrackingInput(trackingInput) : CarrierCatalog.emptyMatch
     }
 
     /// An ID no carrier's rule recognises, while the carrier is left to automatic detection, once settled (the web's
@@ -1274,10 +1280,10 @@ struct AddParcelView: View {
 
     private var normalizedNumber: String { CarrierCatalog.normalize(parsed.trackingNumber) }
 
-    /// The number Add reads in a text, normalized: the first of several, none for an order number.
+    /// The number Add reads in a text, normalized: none for an order number, or for several.
     static func trackingNumber(in input: String) -> String {
         let catalog = CarrierCatalog.shared
-        if let first = catalog.numbers(in: input).first { return first.normalized }
+        guard catalog.severalNumbers(in: input).isEmpty else { return "" }
         return catalog.order(in: input) == nil ? CarrierCatalog.normalize(catalog.readTrackingInput(input).trackingNumber) : ""
     }
 
@@ -1285,7 +1291,7 @@ struct AddParcelView: View {
 
     /// The shop links to read: the field's, when it holds one and no number.
     private var shopLinkQuestion: String? {
-        store.readsShopLinks ? ShopLinkField.question(in: trackingInput, number: parsed.trackingNumber) : nil
+        store.readsShopLinks && several.isEmpty ? ShopLinkField.question(in: trackingInput, number: parsed.trackingNumber) : nil
     }
 
     private var shopLinkReading: ShopLinkReading { shopLink.reading(for: shopLinkQuestion) }
@@ -1304,10 +1310,9 @@ struct AddParcelView: View {
 
     private var trimmedLabel: String { label.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    /// A postal number whose check digit doesn't add up, until it is added as typed. A number chosen among several
-    /// is certain of its carrier.
+    /// A postal number whose check digit doesn't add up, until it is added as typed. Several numbers are never asked about.
     private var typo: CheckDigitTrouble? {
-        normalizedNumber.isEmpty || picked != nil || asTyped == normalizedNumber ? nil : catalog.checkDigitTrouble(normalizedNumber)
+        normalizedNumber.isEmpty || !several.isEmpty || asTyped == normalizedNumber ? nil : catalog.checkDigitTrouble(normalizedNumber)
     }
 
     /// "Did you mean …?", with the number set in monospace and each character the suggestion changes marked, as on
@@ -1647,6 +1652,7 @@ struct AddParcelView: View {
     }
 
     private var canSave: Bool {
+        if picked.count > 1 { return true }
         guard !accountRequired, !pickupCode, !placeholderNumber, !parsed.trackingNumber.isEmpty else { return false }
         if let number = lookupTrackingNumber, verifiedCarrier?.trackingNumber != number { return false }
         for requirement in requirements {
@@ -1709,7 +1715,7 @@ struct AddParcelView: View {
         }
         focusedField = .tracking
         shopLink.arrived(value)
-        recognition.settledNumber = Self.trackingNumber(in: value)
+        recognition.settledNumber = alone?.normalized ?? Self.trackingNumber(in: value)
     }
 
     /// A number shared, linked or asked for while Add is open is another parcel: nothing typed for the one
@@ -1724,14 +1730,16 @@ struct AddParcelView: View {
             trackingURL = ""
             carrierOverride = nil
             asTyped = nil
-            pick = nil
+            choice = SeveralChoice()
             pickedCountry = nil
             postcodes = CarrierPostcodes()
             phoneInput = ParcelPhoneInput()
             addressInput = ParcelAddressInput()
             shopLink = ShopLinkField(arriving: draft.trackingInput)
         }
-        recognition.settledNumber = Self.trackingNumber(in: draft.trackingInput)
+        // The same text shared again changes no list, which is what holds those followed.
+        holdFollowed(among: several.map(\.normalized))
+        recognition.settledNumber = alone?.normalized ?? Self.trackingNumber(in: draft.trackingInput)
         prepareRequiredDetails(for: inputCarrier)
     }
 
@@ -1757,17 +1765,13 @@ struct AddParcelView: View {
         duplicateParcelID = nil
     }
 
-    /// Chooses one of several numbers in the text: the carriers are asked about it at once, and the keyboard
-    /// leaves the list and the button in view.
-    private func choose(_ number: NumberInText) {
-        withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
-            pick = number.normalized
-        }
+    /// Leaves one of several numbers out, or takes it back: the keyboard leaves the list and the button in view.
+    private func toggle(_ number: String) {
+        withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) { choice.toggle(number) }
         focusedField = nil
         carrierOverride = nil
         errorMessage = nil
         duplicateParcelID = nil
-        recognition.settledNumber = number.normalized
     }
 
     /// Puts the number the check digit suggests in the field, as a paste would.
@@ -1841,6 +1845,75 @@ struct AddParcelView: View {
         }
     }
 
+    /// Adds the numbers picked, one after the other, all under the name given; the first becomes the order this sheet adds
+    /// the number of. One followed already is passed over; where one fails, as at the day's limit, those added say so and
+    /// the others stay picked.
+    private func addTogether() {
+        let several = several, numbers = picked
+        guard numbers.count > 1, !saving else { return }
+        let reason = numbers.count == several.count ? "all" : "some"
+        let total = choice.addedCount(of: several) + numbers.count
+        focusedField = nil
+        saving = true
+        addingTogether = true
+        errorMessage = nil
+        duplicateParcelID = nil
+        lookupsSpent = false
+        Task {
+            var first: UUID?
+            do {
+                for number in numbers {
+                    do {
+                        let id = try await add(number, to: first == nil ? orderForNumber?.id : nil)
+                        first = first ?? id
+                        choice.add(number.normalized)
+                    } catch DeliveryAPIError.duplicateTracking {
+                        choice.hold([number.normalized])
+                    }
+                }
+                DeliveryAnalytics.shared.action("add-several-add", .success, reason: reason)
+                guard let first else {
+                    saving = false
+                    addingTogether = false
+                    return
+                }
+                onAdded(first)
+                dismiss()
+            } catch {
+                // Once Add closes, the list shows the first of those added.
+                if let first {
+                    orderTaken = true
+                    onAdded(first)
+                }
+                saving = false
+                addingTogether = false
+                guard !error.isCancellation else { return }
+                DeliveryAnalytics.shared.action("add-several-add", .error, reason: reason)
+                let message = localizer.errorMessage(error)
+                let added = choice.addedCount(of: several)
+                errorMessage = added == 0 ? message
+                    : localizer.text("add.several.stopped", ["count": added, "total": total, "message": message])
+                lookupsSpent = error is DeviceLookupsSpent
+            }
+        }
+    }
+
+    /// Adds one of several numbers, to `order` for the first of them.
+    private func add(_ number: NumberInText, to order: UUID?) async throws -> UUID {
+        let one = catalog.oneOfSeveral(number, given: store.givenPostcodes, settings: store.settingsPostcode)
+        let parcel = try await store.add(
+            trackingNumber: one.trackingNumber,
+            label: label,
+            carrier: one.carrier,
+            trackingURL: one.trackingURL,
+            dpdPostcode: one.postcode,
+            dpdPostcodeCountry: one.postcodeCountry,
+            orderID: order,
+            carrierFrom: one.carrierFrom
+        )
+        return parcel.id
+    }
+
     private func save() {
         guard canSave, !saving else { return }
         focusedField = nil
@@ -1879,6 +1952,7 @@ struct AddParcelView: View {
                     asTyped: parsed.unrecognized
                 )
                 if parsed.unrecognized { DeliveryAnalytics.shared.action("parcel-add-unrecognized") }
+                if !several.isEmpty { DeliveryAnalytics.shared.action("add-several-add", .success, reason: "one") }
                 // That one went with a parcel, never the number itself.
                 if added.deliveryAddress != nil { DeliveryAnalytics.shared.action("house-number-given", spot: "add") }
                 onAdded(parcel.id)

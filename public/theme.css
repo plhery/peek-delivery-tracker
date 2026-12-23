@@ -7,6 +7,8 @@
   color-scheme: light;
   --yellow: #f3cf48; --on-yellow: #20251e; --yellow-soft: #ffebab;
   --ink: #20251e; --ink-soft: #657060; --canvas: #f4f5f1; --paper: #fff; --raised: #fff;
+  /* The soft ink on a tinted ground (a carrier's card, a control, a chosen row), where --ink-soft reads under 4.5:1. */
+  --ink-soft-on-tint: #586253;
   --control: #eceee7; --line: #dce0d5; --green: #24613e; --green-soft: #dcf0d7;
   --blue: #22588a; --blue-soft: #daeafe; --orange: #963e19; --orange-text: #963e19; --orange-soft: #ffddc7;
   --lilac: #654299; --lilac-soft: #e9deff; --rose: #9a3d5c; --rose-soft: #fadde7;
@@ -24,7 +26,7 @@
 }
 :root[data-appearance="dark"] {
   color-scheme: dark;
-  --ink: #faf6eb; --ink-soft: #c2baaa; --canvas: #13110e; --paper: #1f1c17; --raised: #292620;
+  --ink: #faf6eb; --ink-soft: #c2baaa; --ink-soft-on-tint: #c2baaa; --canvas: #13110e; --paper: #1f1c17; --raised: #292620;
   --control: #322f28; --line: #433f38; --green: #9be0b5; --green-soft: #142a1d;
   --blue: #9bcbff; --blue-soft: #152636; --orange: #ffb184; --orange-text: #ffb184; --orange-soft: #341f14;
   --lilac: #d1b5ff; --lilac-soft: #272034; --rose: #ffadc8; --rose-soft: #331d27; --red: #ff4245;
@@ -38,7 +40,7 @@
 @media (prefers-color-scheme: dark) {
   :root[data-appearance="system"] {
     color-scheme: dark;
-    --ink: #faf6eb; --ink-soft: #c2baaa; --canvas: #13110e; --paper: #1f1c17; --raised: #292620;
+    --ink: #faf6eb; --ink-soft: #c2baaa; --ink-soft-on-tint: #c2baaa; --canvas: #13110e; --paper: #1f1c17; --raised: #292620;
     --control: #322f28; --line: #433f38; --green: #9be0b5; --green-soft: #142a1d;
     --blue: #9bcbff; --blue-soft: #152636; --orange: #ffb184; --orange-text: #ffb184; --orange-soft: #341f14;
     --lilac: #d1b5ff; --lilac-soft: #272034; --rose: #ffadc8; --rose-soft: #331d27; --red: #ff4245;

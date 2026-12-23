@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
 import {
@@ -76,6 +77,19 @@ describe('carrier brand', () => {
       // The words on the card are lighter than the card, so a darker card only adds contrast.
       expect(luminance(palette['ink-dark']), id).toBeGreaterThan(luminance(palette['surface-dark']));
       expect(luminance(palette['brand-dark']), id).toBeGreaterThan(luminance(palette['surface-dark']));
+    }
+  });
+
+  it('keeps the soft ink of the words on every carrier card, a control and a chosen row at 4.5:1 or more', () => {
+    const [light, ...darks] = readFileSync('public/theme.css', 'utf8').split(/^\s*color-scheme: /m).slice(1);
+    const palettes = Object.entries(CARRIER_DEFINITIONS).map(([id, { color }]) => [id, carrierBrand(color, CARRIER_PALETTES[id])] as const);
+    // Dark is written twice, chosen and followed from the system.
+    expect(darks).toHaveLength(2);
+    for (const [look, surface] of [[light, 'surface-light'], [darks[0], 'surface-dark'], [darks[1], 'surface-dark']] as const) {
+      const token = (name: string) => look.match(new RegExp(`--${name}: (#[\\da-f]{3,6});`))![1];
+      const ink = token('ink-soft-on-tint');
+      for (const ground of ['control', 'yellow-soft', 'canvas']) expect(contrast(ink, token(ground)), ground).toBeGreaterThanOrEqual(4.5);
+      for (const [id, palette] of palettes) expect(contrast(ink, palette[surface]), `${id}'s ${surface}`).toBeGreaterThanOrEqual(4.5);
     }
   });
 

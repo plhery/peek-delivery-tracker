@@ -40,14 +40,14 @@
 .peekp-card__marks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px 8px; min-width: 0; padding-top: 9px; }
 .peekp-card__carriers { display: grid; justify-items: start; gap: 7px; min-width: 0; }
 .peekp-card__delivery { display: flex; min-width: 0; --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark)); }
-.peekp-card__nocarrier { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink-soft); font-size: 12px; font-weight: 650; }
+.peekp-card__nocarrier { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink-soft-on-tint); font-size: 12px; font-weight: 650; }
 .peekp-card__nocarrier svg { width: 18px; height: 18px; flex: 0 0 auto; }
 .peekp-card__body { position: relative; display: flex; align-items: center; gap: 16px; margin-top: 14px; }
 .peekp-card__text { flex: 1; min-width: 0; }
 .peekp-card h1 { margin: 0; font-size: 28px; line-height: 1.12; letter-spacing: -.8px; font-weight: 650; text-wrap: balance; overflow-wrap: anywhere; }
 .peekp-card__name { margin: 0 0 4px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .peekp-card__detail { margin: 8px 0 0; color: var(--tone); font-size: 15px; font-weight: 500; line-height: 1.35; }
-.peekp-card__detail--muted { color: var(--ink-soft); font-weight: 400; }
+.peekp-card__detail--muted { color: var(--ink-soft-on-tint); font-weight: 400; }
 .peekp-card__note { display: block; margin: 6px 0 0; color: var(--tone); font-size: 12px; line-height: 1.45; opacity: .9; overflow-wrap: anywhere; }
 .peekp-card__check { margin: 6px 0 0; color: var(--tone); font-size: 12px; line-height: 1.45; }
 .peekp-card__check--failed { color: var(--orange-text); }
@@ -195,7 +195,7 @@
 .peekp-note--stopped .peekp-note__icon { color: var(--orange-text); }
 .peekp-note > div, .peekp-already > div { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .peekp-note strong, .peekp-already strong { font-size: 13px; font-weight: 600; }
-.peekp-note p, .peekp-note blockquote, .peekp-already p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.peekp-note p, .peekp-note blockquote, .peekp-already p { margin: 0; color: var(--ink-soft-on-tint); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .peekp-note blockquote { quotes: '“' '”'; }
 .peekp-note blockquote::before { content: open-quote; }
 .peekp-note__link { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 32px; margin-top: 2px; color: var(--tone); font-size: 12.5px; font-weight: 600; text-decoration: none; }

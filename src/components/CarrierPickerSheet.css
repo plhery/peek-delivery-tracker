@@ -22,9 +22,9 @@
 .carrier-picker__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .carrier-picker__name { font-size: 15px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .carrier-picker__name mark { padding: 0 1px; border-radius: 3px; background: color-mix(in srgb, var(--yellow) 45%, transparent); color: inherit; font-weight: 650; }
-.carrier-picker__sub { color: var(--ink-soft); font-size: 12px; line-height: 1.35; }
+.carrier-picker__sub { color: var(--ink-soft-on-tint); font-size: 12px; line-height: 1.35; }
 .carrier-picker__tag { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 550; white-space: nowrap; }
-.carrier-picker__tag--quiet { background: var(--control); color: var(--ink-soft); }
+.carrier-picker__tag--quiet { background: var(--control); color: var(--ink-soft-on-tint); }
 .carrier-picker__tag--found { background: var(--green-soft); color: var(--green); }
 .carrier-picker__option[aria-selected="true"] .carrier-picker__tag--quiet { background: var(--canvas); }
 .carrier-picker__sub .carrier-picker__tag { display: inline-block; margin: 2px 2px 2px 0; padding: 0 7px; font-size: 10.5px; line-height: 17px; }

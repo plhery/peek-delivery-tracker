@@ -29,6 +29,14 @@ describe('the numbers of a pasted text', () => {
       `Order 304-1234567-1234567, parcel ${UPS}`, `${UPS}\nTBA123456789012`, `${UPS}\n123456`, `Hello\n${UPS}`]) expect(read(text), text).toEqual([]);
   });
 
+  it('reads one number broken over two lines as the one it is', () => {
+    expect(read('0034 0434 1610\n9400 0007')).toEqual([]);
+    expect(read('003404341610\r\n94000007')).toEqual([]);
+    // Parted by a comma they are two, and so are two whole numbers, one per line.
+    expect(read('003404341610, 94000007')).toEqual(['003404341610', '94000007']);
+    expect(read(`00340434161094000007\n${PLAIN}`)).toEqual(['00340434161094000007', PLAIN]);
+  });
+
   it('offers at most ten', () => {
     expect(read(Array.from({ length: 14 }, (_, index) => `000000000000${10 + index}`).join('\n'))).toHaveLength(10);
   });
@@ -140,5 +148,35 @@ describe('Add given several numbers', () => {
     await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
     await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(2));
     expect(onAdd.mock.calls.map(([{ orderId, label }]) => [orderId, label])).toEqual([['order-1', 'Lamp'], [undefined, 'Lamp']]);
+  });
+
+  it('gives an order one number alone when the next failed and is tried again', async () => {
+    const order = { id: 'order-1', label: 'Lamp' } as Parameters<typeof AddParcelSheet>[0]['order'];
+    let offline = true;
+    const onAdd = vi.fn<Parameters<typeof AddParcelSheet>[0]['onAdd']>(async ({ trackingNumber }) => {
+      if (trackingNumber === POST && offline) throw new Error('offline');
+      return { id: trackingNumber };
+    });
+    const { onClose, user } = sheet({ order, onAdd });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    offline = false;
+    await user.click(screen.getByRole('button', { name: 'Add tracking number' }));
+    await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+    expect(onAdd.mock.calls.map(([{ trackingNumber, orderId }]) => [trackingNumber, orderId]))
+      .toEqual([[UPS, 'order-1'], [POST, undefined], [POST, undefined]]);
+  });
+
+  it('counts its numbers as shown once, however the text is then edited', async () => {
+    const { user } = sheet({ initialTrackingInput: '' });
+    const field = screen.getByRole('textbox', { name: /Tracking/i });
+    await user.click(field);
+    await user.paste(MESSAGE);
+    await screen.findByRole('group', { name: '2 tracking numbers in this text' });
+    await user.paste(` ${PLAIN}`);
+    await user.clear(field);
+    await user.paste(`${UPS}\n${PLAIN}`);
+    await screen.findByRole('group', { name: '2 tracking numbers in this text' });
+    expect(counted()).toEqual([['add-several-shown']]);
   });
 });

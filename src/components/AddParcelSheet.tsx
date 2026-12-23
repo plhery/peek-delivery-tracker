@@ -224,17 +224,19 @@ export function AddParcelSheet({
   const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
   /** Those a try that then failed has added already. */
   const [addedNow, setAddedNow] = useState<ReadonlySet<string>>(new Set());
+  /** The order became one of them: what is added after it is a parcel of its own. */
+  const orderTaken = useRef(false);
   const held = (number: string) => Boolean(heldNumbers?.has(number)) || addedNow.has(number);
   const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !held(normalized));
   const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
   const together = several.length > 0 && !alone;
-  const severalCounted = useRef<string | null>(null);
-  const severalNamed = several.map(({ normalized }) => normalized).join(' ');
+  const severalCounted = useRef(false);
+  const severalShown = several.length > 0;
   useEffect(() => {
-    if (!severalNamed || severalCounted.current === severalNamed) return;
-    severalCounted.current = severalNamed;
+    if (!severalShown || severalCounted.current) return;
+    severalCounted.current = true;
     trackAction('add-several-shown');
-  }, [severalNamed]);
+  }, [severalShown]);
 
   const parsedTracking: ReturnType<typeof readTrackingInput> = alone?.match ?? readTrackingInput(together ? '' : trackingInputValue);
   const trackingNumber = parsedTracking.trackingNumber;
@@ -520,8 +522,9 @@ export function AddParcelSheet({
             ...oneOfSeveral(number, postcodes, region),
             label: label.trim(),
             // The order becomes the first; the others are its other parcels.
-            ...(order && !added ? { orderId: order.id } : {}),
+            ...(order && !orderTaken.current ? { orderId: order.id } : {}),
           });
+          orderTaken.current = true;
           first ??= parcel?.id ?? null;
           added += 1;
         } catch (err) {
@@ -614,7 +617,7 @@ export function AddParcelSheet({
         phoneDigits,
         lookupCountry: picked,
         carrierFrom,
-        ...(order ? { orderId: order.id } : {}),
+        ...(order && !orderTaken.current ? { orderId: order.id } : {}),
       });
       if (parsedTracking.unrecognized) trackAction('parcel-add-unrecognized');
       if (alone) trackAction('add-several-add', 'success', undefined, 'one');

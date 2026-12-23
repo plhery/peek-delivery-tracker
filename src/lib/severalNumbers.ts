@@ -10,12 +10,18 @@ const MOST_NUMBERS = 10;
 /** The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter. */
 const SHORTEST_BETWEEN_SPACES = 10;
 
+/** One number an email or a narrow label broke over its lines: whole, it names its carrier, and no line of it does. */
+function brokenOverLines(text: string, lines: readonly (NumberInText | null)[]): boolean {
+  return !/[,;\t]/.test(text) && lines.every((line) => line?.match.confidence !== 'high')
+    && numberAlone(text.replace(/\s+/g, ' '))?.match.confidence === 'high';
+}
+
 /** The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit. */
 function listed(text: string): NumberInText[] | null {
   const parts = text.split(/[\r\n,;\t]+/).map((part) => part.trim()).filter(Boolean);
   const words = parts.length === 1 ? parts[0]!.split(/\s+/) : [];
   const numbers = (words.length > 1 && words.every((word) => word.length >= SHORTEST_BETWEEN_SPACES) ? words : parts).map((part) => numberAlone(part));
-  return numbers.length > 1 && numbers.every((number) => number !== null) ? numbers : null;
+  return numbers.length > 1 && numbers.every((number) => number !== null) && !brokenOverLines(text, numbers) ? numbers : null;
 }
 
 /**

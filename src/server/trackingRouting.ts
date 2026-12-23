@@ -1501,7 +1501,7 @@ export class TrackingRouter {
       return failure;
     };
     // The origin this check asks while the filed carrier, which issues the number, knows nothing of it yet (Cainiao
-    // or 360Lion before J&T Mexico): its answer naming no other carrier for the last leg is the leg before the filed carrier.
+    // or 360Lion before J&T Mexico, SXW Express before Aramex New Zealand): its answer naming no other carrier for the last leg is the leg before the filed carrier.
     let originBeforeIssuer: string | undefined;
     // A carrier that hands the parcel to the filed one under this same number,
     // such as a customs agent before the local courier, is an earlier leg of
@@ -2259,13 +2259,13 @@ export class TrackingRouter {
     // every check, whatever Cainiao says of the destination. An answer it set aside (its label alone, an older
     // one) waits an hour, then 6 h, as the providers beside a partial answer that filled nothing do; its "not found"
     // waits as its failure says. 360Lion is asked after it in the same way, for the J&T Colombia and J&T Mexico
-    // waybills its parcels carry.
+    // waybills its parcels carry, and SXW Express for the Aramex New Zealand labels of its line there.
     const issuerFailure = state.failures[declared];
     const issuerSilent = !partialDirect && primary === declared && universalNumber === number && !metadata.original_carrier
       && typeof metadata.tracking_provider !== 'string' && detected.confidence === 'high' && detected.carrier === declared
       && (issuerFailure?.kind === 'no_history'
         || issuerFailure?.kind === 'input_required' || (issuerFailure?.kind === 'not_found' && !issuerFailure.passing));
-    for (const origin of ['aliexpress', '360lion'] as const) {
+    for (const origin of ['aliexpress', '360lion', 'sxw-express'] as const) {
       const named = Boolean(detected.origins?.includes(origin));
       const aside = state.set_aside?.[origin];
       const due = !aside || now().getTime() - millis(aside.checked_at) >= (aside.count > 1 ? 6 * HOUR : HOUR);

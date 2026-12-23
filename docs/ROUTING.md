@@ -557,7 +557,9 @@ unless Cainiao names another carrier for the last leg. After an answer the check
 label alone, an older one) Cainiao waits an hour, then 6 h after another; after its "not found",
 its failure's backoff. 360Lion is asked after Cainiao in the same way when detection names it as an
 origin: its parcels to Colombia and Mexico carry J&T Express's `JTC` and `JMX` waybills, and its
-tracker follows some of them from the legs J&T does not show.
+tracker follows some of them from the legs J&T does not show. So is SXW Express for Aramex New
+Zealand's `MX` labels: Aramex does not know the parcels SXW brings from China before their customs
+clearance.
 
 **Rate limits (429).** If the last successful retrieval is recent (under 1 h), the parcel keeps its progress and skips fallback until that window or the
 retry time runs out, unless its own carrier has just answered in part or on local clocks: that answer is

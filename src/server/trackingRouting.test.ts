@@ -3870,6 +3870,25 @@ describe('persistent tracking routing', () => {
         expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
       });
 
+      it('asks SXW Express when Aramex New Zealand does not know its MX label, with Aramex New Zealand still filed', async () => {
+        fixedPlan('ParcelsApp');
+        // Named here, so the test holds whether or not the installed release's detection names it.
+        const detection = scraper.detectCarrierMatch('MX9999999980');
+        expect(detection).toMatchObject({ carrier: 'aramex-nz', confidence: 'high' });
+        vi.spyOn(scraper, 'detectCarrierMatch').mockReturnValue({ ...detection, origins: ['sxw-express'] });
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === 'sxw-express') return { ...cainiao({ destination_country_name: 'New Zealand' }), sourceCarrierId: 'sxw-express' };
+          throw new NotFoundError(carrier);
+        });
+        const result = await router.fetch(parcel({ carrier: 'aramex-nz', tracking_number: 'MX9999999980' }), false);
+        expect(asked(direct)).toEqual(['aramex-nz', 'sxw-express']);
+        expect(result.sourceCarrierId).toBe('sxw-express');
+        expect(result).not.toHaveProperty('correction');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'aramex-nz' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
       it('asks no Cainiao for a number detection names it no origin of', async () => {
         fixedPlan('ParcelsApp');
         const { router, direct } = setup();

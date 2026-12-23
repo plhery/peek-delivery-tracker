@@ -75,6 +75,15 @@ describe('reading a forwarded shipping email', () => {
     expect(named.sender).toBe('Example Shop (orders@example-shop.com)');
   });
 
+  it('leaves the one letter a mail system puts before the shop\'s domain out of its name, never a domain\'s own part', async () => {
+    for (const [from, sender] of [
+      ['go@t.example-shop.com', 'example-shop.com'],
+      ['go@e1.mail.example-shop.co.uk', 'example-shop.co.uk'],
+      ['orders@x.com', 'x.com'],
+      ['orders@post.co.uk', 'post.co.uk'],
+    ]) expect((await readInboundMail(mime({ From: from!, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
+  });
+
   it('names a sender whose display name is only a role by its domain, forwarded or not', async () => {
     const block = '---------- Forwarded message ---------\nFrom: Customer Support <support@mail.example-shop.com>\nDate: Fri, 27 Nov 2026';
     const forwarded = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: 'Fwd: Your order has shipped' }, `${block}\n\nTracking: ${UPS}`));
@@ -143,6 +152,15 @@ describe('reading a forwarded shipping email', () => {
     ['on a 24-hour clock', '01.11.2026 09:15:42'],
     ['on a 12-hour clock', '11/01/2026 9:15:42 PM'],
     ['on a 12-hour clock without seconds', '11/01/2026 9:15 a.m.'],
+    ['with its month in English letters', 'Nov 1, 2026 09:15:42'],
+    ['with its month in English letters, on a 12-hour clock', 'Nov 1, 2026 9:15:42\u202fPM'],
+    ['with its month in British letters', '1 Nov 2026 09:15:42'],
+    ['with its month in French letters', '1 déc. 2026 09:15:42'],
+    ['with its month in Danish letters', '1. dec. 2026 09:15:42'],
+    ['with its month in Brazilian letters', '1 de dez. de 2026 09:15:42'],
+    ['with its month in Russian letters', '1 дек. 2026 г. 09:15:42'],
+    ['in Chinese', '2026年11月1日 09:15:42'],
+    ['in Japanese', '2026/11/01 09:15:42'],
   ])('labels a message forwarded whole under its own subject with the sender on its opening dated line %s', async (_, stamp) => {
     const mail = await readInboundMail(mime(
       { From: 'Alex Example <alex@example.com>', Subject: 'Alex: Parcel 1234: at the sorting centre' },
@@ -223,11 +241,12 @@ describe('reading a forwarded shipping email', () => {
     });
   });
 
-  it('names the sender, not who passed it on, in a display name "<sender> via <them>" or "<sender> (via <them>)"', async () => {
+  it('names the sender, not who passed it on, in a display name "<sender> via <them>", "(via <them>)" or "[via <them>]"', async () => {
     for (const [from, sender] of [
       ['"Example Shop via Example Group" <group@example.com>', 'Example Shop'],
       ['"Example Shop (via Alex Example)" <alex@example.com>', 'Example Shop'],
       ['"InPost (via Alex Example)" <alex@example.com>', 'InPost'],
+      ['"Example Shop [via Relay]" <k2q9r7x2@relay.example>', 'Example Shop'],
       ['"Via Example" <orders@via-example.com>', 'Via Example'],
       ['"Example Viaduct Shop" <orders@example.com>', 'Example Viaduct Shop'],
     ]) expect((await readInboundMail(mime({ From: from, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
@@ -248,6 +267,14 @@ describe('reading a forwarded shipping email', () => {
     expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
       `---------- Forwarded message ---------\nFrom: Example Shop - orders(a)example-shop.com <r7x2@alias.example>\nSubject: Shipped\n\n${UPS}`))
       .toEqual(['Example Shop', 'orders@example-shop.com']);
+    expect(await read('"Example Shop <orders@example-shop.com> [via Relay]" <k2q9r7x2@relay.example>')).toEqual(['Example Shop', 'orders@example-shop.com']);
+    expect(await read('"Orders@mail.example-shop.com [via Relay]" <k2q9r7x2@relay.example>')).toEqual(['example-shop.com', 'orders@mail.example-shop.com']);
+    // The same, under the line a mail app opens a forwarded message with.
+    for (const [written, sender] of [['orders@example-shop.com', 'example-shop.com'], ['Example Shop <orders@example-shop.com>', 'Example Shop']]) {
+      expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
+        `Nov 1, 2026 09:15:42 ${written} [via Relay] <k2q9r7x2@relay.example>:\n\nYour parcel ${UPS} is on its way.`))
+        .toEqual([sender, 'orders@example-shop.com']);
+    }
     // A name with a dash, or an address written another way, is the name as it is.
     expect(await read('"Example - Shop" <orders@example-shop.com>')).toEqual(['Example - Shop', 'orders@example-shop.com']);
     expect(await read('"Example Shop - orders(a)example" <orders@example-shop.com>')).toEqual(['Example Shop - orders(a)example', 'orders@example-shop.com']);

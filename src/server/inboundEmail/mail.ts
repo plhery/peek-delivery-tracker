@@ -7,7 +7,7 @@ import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-
 import { isDeliveryEmailLink } from '../email/config';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
-import { carrierLink } from './carrierSender';
+import { carrierLink, site } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
 import { isRoleName } from './shopName';
 
@@ -104,9 +104,16 @@ const QUOTED_SENDER_BEFORE = /,|\b(?:schrieb|schreef)\b|\d{1,2}[:.]\d{2}(?:[:.]\
 /**
  * The line some mail apps open a message forwarded whole with, under its own subject: its date and time, on a 24- or
  * 12-hour clock, then its sender ("22.11.2026 17:43:04 Example Shop <notice@example-shop.com>:"), or its address alone
- * when the message named none ("22.11.2026 17:43:04 notice@example-shop.com:").
+ * when the message named none ("22.11.2026 17:43:04 notice@example-shop.com:"). The date is the phone's own medium one,
+ * its month in digits or in letters ("Nov 22, 2026", "22 nov. 2026", "22 de nov. de 2026", "22 нояб. 2026 г.").
  */
-const DATED_SENDER = /^[\s>*]*(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}-\d{1,2}-\d{1,2})[,\s]+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AaPp]\.?[Mm]\.?)?\s+([^<>]+<[^\s<>]+@[^\s<>]+>|[^\s<>@:]+@[^\s<>@:]+)\s*:\s*$/;
+const DATED_SENDER = new RegExp(String.raw`^[\s>*]*(?:${[
+  String.raw`\d{1,2}[./-]\d{1,2}[./-]\d{2,4}`,
+  String.raw`\d{4}[/-]\d{1,2}[/-]\d{1,2}`,
+  String.raw`\d{4}年\d{1,2}月\d{1,2}日`,
+  String.raw`\p{L}{3,10}\.?\s\d{1,2},?\s\d{4}`,
+  String.raw`\d{1,2}\.?\s(?:de\s)?\p{L}{3,10}\.?\s(?:de\s)?\d{4}(?:\s\p{L}\.)?`,
+].join('|')})[,\s]+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AaPp]\.?[Mm]\.?)?\s+(\S.*<[^\s<>]+@[^\s<>]+>|[^\s<>@:]+@[^\s<>@:]+)\s*:\s*$`, 'u');
 /** That line opens the forwarded message: it is among the body's first lines with words. */
 const DATED_SENDER_LINES = 3;
 /**
@@ -116,8 +123,8 @@ const DATED_SENDER_LINES = 3;
 const MAIL_APP = /^(?:i(?:Phone|Pad) Mail|Apple Mail|Microsoft Outlook|Microsoft Windows (?:Live )?Mail|Outlook for (?:iOS|Android)|K-9 Mail|Roundcube Webmail|eM Client|Mailspring|Postbox|Airmail|Canary Mail|Spark|BlueMail|Mailbird|Evolution|Claws Mail|Mutt)\b|(?:Thunderbird|Betterbird)\//i;
 /** The Message-ID's host Gmail's web page and apps give an email a person writes there: they send no X-Mailer. */
 const GMAIL_WRITTEN = /@mail\.gmail\.com>?$/i;
-/** Parts of a sender's domain that name the mail system rather than the shop. */
-const MAIL_SUBDOMAINS = /^(?:mail|email|e|em|info|news|newsletter|notify|notifications?|noreply|no-reply|delivery|shipping|track|tracking|orders?|mailer|bounce|post)$/i;
+/** Parts of a sender's domain that name the mail system rather than the shop, as one letter does ("t.example.com"). */
+const MAIL_SUBDOMAINS = /^(?:[a-z]\d?|mail|email|em|info|news|newsletter|notify|notifications?|noreply|no-reply|delivery|shipping|track|tracking|orders?|mailer|bounce|post)$/i;
 
 /**
  * Characters that show nothing: a marketing email pads its preview line with thousands of them, soft hyphens and
@@ -254,15 +261,16 @@ function mailbox(address: Address | undefined): { name: string; address: string 
 function domainName(address: string): string {
   const domain = address.split('@')[1]?.toLowerCase() ?? '';
   const labels = domain.split('.').filter(Boolean);
-  while (labels.length > 2 && MAIL_SUBDOMAINS.test(labels[0]!)) labels.shift();
+  const own = site(domain)?.domain.split('.').length ?? 2;
+  while (labels.length > own && MAIL_SUBDOMAINS.test(labels[0]!)) labels.shift();
   return labels.join('.');
 }
 
 function cleanLabel(name: string): string {
   const words = name.slice(0, MOST_LINE_LENGTH)
     .replace(/["“”«»]/g, '')
-    // "Example Shop via Example Group" and "Example Shop (via Alex Example)": the sender, not who passed it on.
-    .replace(/\s+\(?via\s+.*$/i, '')
+    // "Example Shop via Example Group", "Example Shop (via Alex Example)", "[via Alex]": the sender, not who passed it on.
+    .replace(/\s+[([]?via\s+.*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
   return [...words].slice(0, LABEL_LENGTH).join('').trim();
@@ -282,11 +290,13 @@ function senderName(name: string, address: string): string {
 
 /**
  * A display name an alias service writes the sender's address into, sending from an address of its own: "Example Shop -
- * orders(a)example-shop.com" or "Example Shop 'orders at example-shop.com'", or the address alone.
+ * orders(a)example-shop.com", "Example Shop 'orders at example-shop.com'" or "Example Shop <orders@example-shop.com>
+ * [via Relay]", or the address alone.
  */
 const ALIASED_NAMES = [
   /^\s*["“]?(?:(.*?)\s+-\s+)?([^\s@()<>"]+)\(a\)([a-z0-9-]+(?:\.[a-z0-9-]+)+)["”]?\s*$/i,
   /^\s*["“]?(?:(.*?)\s+)?['‘]([^\s@'‘’()<>"]+) at ([a-z0-9-]+(?:\.[a-z0-9-]+)+)['’]["”]?\s*$/i,
+  /^\s*["“]?(?:(.*?)\s+)?<?([^\s@()<>"]+)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)>?\s+\[via\s[^[\]]+\]["”]?\s*$/i,
 ];
 
 /** The sender an alias service passed the email on for (`ALIASED_NAMES`), else the name and address as they are. */

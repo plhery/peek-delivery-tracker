@@ -101,6 +101,7 @@ import com.plhery.peekdeliverytracker.ui.escapeBeforeKeyboard
 import com.plhery.peekdeliverytracker.ui.settings.AccountSheetHost
 import com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
+import com.plhery.peekdeliverytracker.ui.tabs.PutAwayWithTab
 import com.plhery.peekdeliverytracker.ui.tabs.TabReselectionEffect
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.LocalCarrierIdentities
@@ -158,6 +159,7 @@ fun DeliveriesTab(
     // Under the tabs, the first open is the shell's, which asks this tab for the first parcel; on its own, it has none.
     val firstOpen = LocalFirstOpen.current ?: rememberFirstOpen(source.launch)
     val state = rememberDeliveriesState(source, firstOpen, firstOpen.adding)
+    PutAwayWithTab(state::putAway)
     val navigator = state.navigator
     val now = LocalNow.current
     val scope = state.scope
@@ -352,11 +354,13 @@ fun DeliveriesTab(
 internal fun rememberDeliveriesState(source: DeliveriesSource, firstOpen: FirstOpen, adding: MutableState<String?>): DeliveriesState {
     val launch = source.launch
     val navigator = rememberSaveable(launch, saver = DeliveriesNavigator.saver(launch)) { DeliveriesNavigator() }
+    val prompts = rememberPromptStates(launch, adding)
     navigator.left = { pageId ->
         source.pageWork.forget(pageId)
         source.feedbacks.forget(pageId)
         // What the page's note left waiting for its Undo goes now.
         source.notes.pageLeft(source, pageId)
+        prompts.peekAi.value = null
     }
     navigator.opened = source.feedbacks::open
     val listState = rememberLazyListState()
@@ -365,7 +369,6 @@ internal fun rememberDeliveriesState(source: DeliveriesSource, firstOpen: FirstO
     val sampleShown = rememberForLaunch(launch, false)
     val mapCover = rememberForLaunch<String?>(launch, null)
     val views = rememberListViewStates(launch)
-    val prompts = rememberPromptStates(launch, adding)
     val now = LocalNow.current
     val scope = rememberCoroutineScope()
     val state = remember(source, navigator, listState) {

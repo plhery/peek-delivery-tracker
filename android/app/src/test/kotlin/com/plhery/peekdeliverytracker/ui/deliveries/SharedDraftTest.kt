@@ -3,10 +3,13 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -366,6 +369,26 @@ class SharedDraftTest {
         tap(ADD_ARRIVING_ORDER)
         assertEquals(second, fieldText(ADD_TRACKING))
         assertEquals(2, source.actions.count { it == "add-order-ask-shown" })
+    }
+
+    /** A friend's notification puts Add and its question away: back on the deliveries, Add opens for the order afresh. */
+    @Test
+    fun theQuestionLeftForFriendsIsNotAskedAgain() {
+        shareWhileAnOrderWaits(ups)
+        assertTrue(exists(ADD_ARRIVING))
+        compose.runOnIdle { source.friendsActivity.reveal(UUID(0, 303)) }
+        settle()
+        assertTrue(exists(PeekTab.Friends.screen))
+        assertFalse(exists(ADD_ARRIVING))
+        val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
+        compose.onNode(hasContentDescription(localizer.text(PeekTab.Deliveries.copyKey)) and tab).performClick()
+        settle()
+        assertFalse(exists(ADD_PARCEL))
+        compose.runOnIdle { deliveries.addNumber(shoes) }
+        settle()
+        assertTrue(exists(ADD_PARCEL))
+        assertFalse(exists(ADD_ARRIVING))
+        assertEquals("", fieldText(ADD_TRACKING))
     }
 
     /** Several numbers or none are asked about without one to show; both answers take the whole text. */

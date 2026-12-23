@@ -5,7 +5,15 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -18,9 +26,12 @@ import com.plhery.peekdeliverytracker.platform.notificationTap
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
+import com.plhery.peekdeliverytracker.ui.passport.PASSPORT_ACCOUNT_BUTTON
+import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_SHEET
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -37,11 +48,16 @@ class NotifiedWindow : ComponentActivity() {
     val views = mutableListOf<String>()
     val opened = mutableListOf<PushKind>()
     lateinit var inbox: DeliveriesInbox
+    internal lateinit var deliveries: DeliveriesState
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         inbox = DeliveriesInbox.of(this, sharedDraftWaiting = { sharedDraftWaits }, notificationOpened = { opened += it })
-        setContent { RootHost(state = state, onView = { views += it }, source = source, inbox = inbox, links = links) }
+        setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = state, onView = { views += it }, source = source, inbox = inbox, links = links)
+            }
+        }
     }
 
     companion object {
@@ -51,6 +67,9 @@ class NotifiedWindow : ComponentActivity() {
         var sharedDraftWaits = false
     }
 }
+
+/** A sheet, by its tag, and how it comes up over the deliveries. */
+private data class LeftOpen(val sheet: String, val cover: DeliveriesState.() -> Unit)
 
 /**
  * A notification opened (C-W15, A-W04, A-L10): the window opens with the push's data, whether it starts the window
@@ -86,8 +105,8 @@ class NotificationTapTest {
      */
     private fun tapped(data: Map<String, String>): Intent = notificationTap(data)
 
-    private fun parcelPush(kind: String? = "delivery") =
-        mapOf("title" to "Kind of Blue", "body" to "Out for delivery", "parcel_id" to "$parcel") + listOfNotNull(kind?.let { "push_kind" to it })
+    private fun parcelPush(kind: String? = "delivery", id: UUID = parcel) =
+        mapOf("title" to "Kind of Blue", "body" to "Out for delivery", "parcel_id" to "$id") + listOfNotNull(kind?.let { "push_kind" to it })
 
     private fun linkPush() = mapOf("title" to "Books", "body" to "Delivered", "link_id" to link, "push_kind" to "link")
 
@@ -116,6 +135,13 @@ class NotificationTapTest {
     }
 
     private fun links(session: AuthenticationState): FakeParcelLinks = FakeParcelLinks(session = session).also { NotifiedWindow.links = it }
+
+    private fun exists(tag: String): Boolean = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun tab(label: String) {
+        compose.onNode(hasContentDescription(label) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
+        settle()
+    }
 
     @Test
     fun aParcelsNotificationThatStartsTheWindowOpensTheParcel() {
@@ -295,6 +321,88 @@ class NotificationTapTest {
         window.resume()
         settle()
         assertNull("Another app's text", links.links.route)
+    }
+
+    /** A sheet left open over a parcel's page: that parcel's notification, or another's, shows the page without it. */
+    @Test
+    fun aParcelsNotificationPutsAwayTheSheetLeftOpenOverAPage() {
+        val gift = DemoCards.parcel("Birthday gift")
+        val sheets = listOf(
+            LeftOpen(PARCEL_SHARE) { shareOnPage(gift.id, focus = null) },
+            LeftOpen(CHANGE_CARRIER_SHEET) { editCarrier(gift.id) },
+            LeftOpen(PARCEL_NOTE_SHEET) { openNote(gift, pageId = gift.id) },
+            LeftOpen(PEEK_AI_SHEET) { peekAiOpened.value = "${gift.id}" },
+        )
+        val window = window()
+        for ((sheet, cover) in sheets) {
+            for (notified in listOf(gift.id, parcel)) {
+                compose.runOnIdle { window.get().deliveries.show(gift.id) }
+                settle()
+                compose.runOnIdle { window.get().deliveries.cover() }
+                settle()
+                assertTrue(sheet, exists(sheet))
+                window.newIntent(tapped(parcelPush(id = notified)))
+                settle()
+                assertFalse("$sheet, by ${if (notified == gift.id) "its own parcel" else "another"}", exists(sheet))
+                assertEquals(sheet, notified, window.get().deliveries.navigator.navigation.shown)
+            }
+        }
+    }
+
+    /**
+     * A sheet left open over the list: a parcel's notification opens the parcel without it, and a friend's brings Friends
+     * forward without it, nor does it come back with the deliveries.
+     */
+    @Test
+    fun aNotificationPutsAwayTheSheetLeftOpenOverTheList() {
+        val source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo).also { NotifiedWindow.source = it }
+        val gift = DemoCards.parcel("Birthday gift")
+        val sheets = listOf(
+            LeftOpen(ADD_PARCEL) { add() },
+            LeftOpen(SETTINGS_SHEET) { account() },
+            LeftOpen(PARCEL_NOTE_SHEET) { openNote(gift, pageId = null) },
+        )
+        val window = window()
+        for ((sheet, cover) in sheets) {
+            compose.runOnIdle { window.get().deliveries.cover() }
+            settle()
+            assertTrue(sheet, exists(sheet))
+            window.newIntent(tapped(parcelPush()))
+            settle()
+            assertFalse("$sheet, by a parcel", exists(sheet))
+            assertEquals(sheet, parcel, window.get().deliveries.navigator.navigation.shown)
+
+            compose.runOnIdle { window.get().deliveries.showList() }
+            settle()
+            compose.runOnIdle { window.get().deliveries.cover() }
+            settle()
+            assertTrue(sheet, exists(sheet))
+            compose.runOnIdle { source.friendsActivity.reveal(friend) }
+            settle()
+            assertFalse("$sheet, by a friend", exists(sheet))
+            assertFalse(sheet, exists(PARCEL_LIST))
+            tab("Deliveries")
+            assertTrue(sheet, exists(PARCEL_LIST))
+            assertFalse("$sheet, back on the deliveries", exists(sheet))
+        }
+    }
+
+    /** Settings left open over the passport: a parcel's notification puts it away, and it isn't there on the way back. */
+    @Test
+    fun aParcelsNotificationPutsAwaySettingsLeftOpenOverThePassport() {
+        val window = window()
+        tab("Passport")
+        compose.onNodeWithTag(PASSPORT_ACCOUNT_BUTTON).performClick()
+        settle()
+        assertTrue(exists(SETTINGS_SHEET))
+        window.newIntent(tapped(parcelPush()))
+        settle()
+        assertFalse(exists(SETTINGS_SHEET))
+        assertEquals(parcel, window.get().deliveries.navigator.navigation.shown)
+        compose.runOnIdle { window.get().deliveries.showList() }
+        settle()
+        tab("Passport")
+        assertFalse(exists(SETTINGS_SHEET))
     }
 
     /** The sheet that asks a guest to sign in, left open: a parcel's notification puts it away. */

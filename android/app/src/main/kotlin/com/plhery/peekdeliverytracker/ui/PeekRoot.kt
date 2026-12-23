@@ -82,10 +82,12 @@ import com.plhery.peekdeliverytracker.ui.settings.ContainerServerChooser
 import com.plhery.peekdeliverytracker.ui.settings.LocalServerChooser
 import com.plhery.peekdeliverytracker.ui.settings.SERVER_TOO_OLD
 import com.plhery.peekdeliverytracker.ui.settings.SERVER_TOO_OLD_CLOSE
+import com.plhery.peekdeliverytracker.ui.tabs.LocalTabCovers
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowLayers
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
+import com.plhery.peekdeliverytracker.ui.tabs.TabCovers
 import com.plhery.peekdeliverytracker.ui.tabs.TabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.TabShell
 import com.plhery.peekdeliverytracker.ui.tabs.WindowLayers
@@ -179,15 +181,19 @@ internal fun PeekRoot(
     var tab by rememberSaveable { mutableIntStateOf(PeekTab.Deliveries.ordinal) }
     // Each time the passport's tab is chosen from another, it opens afresh ([PassportTab]); a window made again keeps it.
     var passportVisit by rememberSaveable { mutableIntStateOf(0) }
+    // What the tab left has open over it closes, as each tab's `.onChange(of: isSelected)` does.
+    val covers = remember { TabCovers() }
     val choose = { next: Int ->
+        if (tab != next) covers.putAway()
         if (next == PeekTab.Passport.ordinal && tab != next) passportVisit++
         tab = next
     }
+    val bring = { next: PeekTab -> choose(next.ordinal) }
     // A parcel asked for on another tab, from a shop's screen in its Settings, opens as a link's does.
     val openParcel = remember(inbox) { { id: UUID -> inbox?.open(id) ?: Unit } }
     LaunchedEffect(inbox) {
         inbox ?: return@LaunchedEffect
-        merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { tab = PeekTab.Deliveries.ordinal }
+        merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { bring(PeekTab.Deliveries) }
     }
     // `uncover()`: what a notification, the widget, a link or another app asks for shows on a tab, so a parcel's link
     // open over the tabs goes, but while it adds its parcel, when nothing closes it, and so does the unlock sheet, but
@@ -219,7 +225,7 @@ internal fun PeekRoot(
     val presenting = invitation?.presentingFlow?.collectAsState()?.value == true
     val presentation = invitation?.presentationIdFlow?.collectAsState()?.value
     LaunchedEffect(invitation) {
-        invitation?.completedFlow?.drop(1)?.collect { tab = PeekTab.Friends.ordinal }
+        invitation?.completedFlow?.drop(1)?.collect { bring(PeekTab.Friends) }
     }
     LaunchedEffect(invitation, uncover) {
         invitation?.presentationIdFlow?.drop(1)?.collect { uncover() }
@@ -231,7 +237,7 @@ internal fun PeekRoot(
     LaunchedEffect(inbox) {
         val inbox = inbox ?: return@LaunchedEffect
         combine(inbox.add, snapshotFlow { addScreen }) { add, screen -> add to screen }.collect { (add, screen) ->
-            if (add != null && screen == RootScreen.Tabs) tab = PeekTab.Deliveries.ordinal
+            if (add != null && screen == RootScreen.Tabs) bring(PeekTab.Deliveries)
         }
     }
     LaunchedEffect(inbox, uncover) {
@@ -247,7 +253,7 @@ internal fun PeekRoot(
     if (source != null) {
         FriendsActivityEffects(source, state, share, inbox) {
             uncover()
-            tab = PeekTab.Friends.ordinal
+            bring(PeekTab.Friends)
         }
         FriendLinkEffects(source, inbox)
         FriendsDemoEffects(source, state)
@@ -257,7 +263,7 @@ internal fun PeekRoot(
         val store = links?.links ?: return@LaunchedEffect
         store.arrivalFlow.filterNotNull().collect { arrival ->
             store.consumeArrival()
-            tab = PeekTab.Deliveries.ordinal
+            bring(PeekTab.Deliveries)
             when (arrival) {
                 is ParcelLinkStore.Arrival.Open -> inbox?.open(arrival.id)
                 is ParcelLinkStore.Arrival.Added -> inbox?.added(arrival.id)
@@ -291,7 +297,7 @@ internal fun PeekRoot(
                                         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
                                             if (inbox.sharedDraftWaits()) {
                                                 uncover()
-                                                tab = PeekTab.Deliveries.ordinal
+                                                bring(PeekTab.Deliveries)
                                             }
                                         }
                                     }
@@ -299,14 +305,14 @@ internal fun PeekRoot(
                                     val linkOpen = links?.links?.routeFlow?.collectAsState()?.value != null
                                     val firstOpen = source?.let { rememberFirstOpen(it.launch) }
                                     val arrangement = source?.let { rememberSaveable(it.launch, saver = WindowArrangement.saver(it.launch)) { WindowArrangement() } }
-                                    firstOpen?.chooseDeliveries = { tab = PeekTab.Deliveries.ordinal }
+                                    firstOpen?.chooseDeliveries = { bring(PeekTab.Deliveries) }
                                     val covered = if (source != null && firstOpen != null) firstOpen.covers(source, shownState) else false
                                     // The passport's news, on the delivered cards and the tab, until the passport opens.
-                                    val passportNews = source?.let { rememberPassportNews(it) { choose(PeekTab.Passport.ordinal) } }
+                                    val passportNews = source?.let { rememberPassportNews(it) { bring(PeekTab.Passport) } }
                                     val dotted = PeekTab.Passport.takeIf { passportNews?.news?.unseen?.isNotEmpty() == true && tab != it.ordinal }
                                     CompositionLocalProvider(
                                         LocalLabelScanner provides scanner, LocalParcelLinkOpen provides linkOpen, LocalFirstOpen provides firstOpen,
-                                        LocalWindowArrangement provides arrangement, LocalPassportNews provides passportNews,
+                                        LocalWindowArrangement provides arrangement, LocalPassportNews provides passportNews, LocalTabCovers provides covers,
                                     ) {
                                         TabShell(
                                             selection = tab, onSelect = choose, labels = labels, onView = onView,

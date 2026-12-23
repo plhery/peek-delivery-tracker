@@ -819,6 +819,25 @@ class ParcelShareTest {
         assertTrue("${panel.bottom - panel.top}", panel.bottom - panel.top < 660.dp)
     }
 
+    /** A parcel added from its link arrives on the list; the page beside it keeps its sheet. */
+    @Test
+    @Config(qualifiers = "w1376dp-h1032dp-land-xhdpi")
+    fun besideTheListAParcelAddedFromItsLinkLeavesThePagesSheet() {
+        show()
+        compose.runOnUiThread { deliveries.show(gift) }
+        settle()
+        compose.runOnUiThread { deliveries.shareOnPage(gift, focus = null) }
+        settle()
+        assertTrue(exists(PARCEL_SHARE))
+        compose.runOnUiThread { deliveries.linkAdded(null) }
+        settle()
+        assertTrue(exists(PARCEL_SHARE))
+        assertEquals(gift, deliveries.navigator.navigation.shown)
+        compose.runOnUiThread { deliveries.showList() }
+        settle()
+        assertFalse(exists(PARCEL_SHARE))
+    }
+
     @Test
     fun whileSharingIsUnderWayNothingSendsTheSheetAway() {
         show { shareSaving = CompletableDeferred() }

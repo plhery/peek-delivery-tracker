@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -437,15 +438,15 @@ private fun peekAiClock(watching: Boolean, next: (Instant) -> Instant?): Instant
 internal fun PeekAiPageCard(state: DeliveriesState, parcel: Parcel, modifier: Modifier = Modifier) =
     PeekAiPageCard(
         parcel, state.source.showPeekAi, state.source::setShowPeekAi, state.source::action, "peekAi", modifier,
-        offered = state.source.offersPeekAi,
+        offered = state.source.offersPeekAi, opened = state.peekAiOpened,
     ) {
         state.peekAiShown = it
     }
 
 /**
  * The same card on any page: Peek AI shown while `showPeekAi`, switched with `setShowPeekAi` where the server
- * `offered` it, its opens and switches counted with `action`, its sheet the window's layer `sheetId`, and `cover` told
- * while the sheet covers the page, until it has gone down.
+ * `offered` it, its opens and switches counted with `action`, its sheet the window's layer `sheetId`, open
+ * while `opened` holds the parcel's id, and `cover` told while the sheet covers the page, until it has gone down.
  */
 @Composable
 internal fun PeekAiPageCard(
@@ -456,6 +457,7 @@ internal fun PeekAiPageCard(
     sheetId: String,
     modifier: Modifier = Modifier,
     offered: Boolean = true,
+    opened: MutableState<String?> = rememberSaveable { mutableStateOf(null) },
     cover: (Boolean) -> Unit = {},
 ) {
     val localizer = LocalLocalizer.current
@@ -463,14 +465,16 @@ internal fun PeekAiPageCard(
     LocalUse24HourTime.current
     val identities = LocalCarrierIdentities.current ?: return
     val shown by showPeekAi.collectAsState()
-    var open by rememberSaveable(parcel.id) { mutableStateOf(false) }
+    val id = parcel.id.toString()
+    val open = opened.value == id
+    val close = { if (opened.value == id) opened.value = null }
     val now = peekAiMinute(parcel, shown || open)
     // The estimate while it holds, which the sheet keeps showing once Peek AI is switched off there.
     val current = parcelPeekAi(parcel, now)
     val ai = if (shown) current else null
     // The call the sheet opened on, kept while it goes; a sheet open again after the activity is recreated keeps its own.
     var kept by remember(parcel.id) { mutableStateOf(if (open) current else null) }
-    LaunchedEffect(current == null) { if (current == null) open = false }
+    LaunchedEffect(current == null) { if (current == null) close() }
     // Up, or on its way down: the page's keys and Escape rest under it, as under the page's other sheets.
     if (open || kept != null) {
         DisposableEffect(Unit) {
@@ -507,7 +511,7 @@ internal fun PeekAiPageCard(
                         .testTag(PEEK_AI_INFO)
                         .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = CircleShape) {
                             kept = ai
-                            open = true
+                            opened.value = id
                             action("peek-ai-open")
                         }
                         .semantics { contentDescription = about },
@@ -527,7 +531,7 @@ internal fun PeekAiPageCard(
     val sheet = current ?: kept
     Sheet(
         visible = open && current != null,
-        onDismiss = { open = false },
+        onDismiss = close,
         paneTitle = localizer.text("peekAi.name"), id = sheetId,
         detents = listOf(SheetDetent.Fitted, SheetDetent.Large),
         onClosed = { kept = null },
@@ -537,7 +541,7 @@ internal fun PeekAiPageCard(
             PeekAiSheet(parcel, sheet, carrier, shown, now, offered = offered, onShow = { on ->
                 setShowPeekAi(on)
                 action(if (on) "peek-ai-on" else "peek-ai-off")
-            }, close = { open = false })
+            }, close = close)
         }
     }
 }

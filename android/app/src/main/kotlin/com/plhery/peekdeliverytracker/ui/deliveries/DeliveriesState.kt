@@ -339,7 +339,8 @@ internal fun rememberListViewStates(launch: UUID): ListViewStates = ListViewStat
  * the iPhone's `@State` is through a rotation: the delete it asks about, the parcel being named, the carrier editor
  * open, a parcel's alerts open, its share sheet open and Add open ([DeleteRequest.saved], [RenameRequest.saved],
  * [CarrierEditorRequest.saved], [AlertsRequest.saved], [ShareRequest.saved], [AddRequest.saved]), its note sheet open
- * ([NoteRequest.saved]), the list of who may deliver it open ([CarrierPickRequest.saved]), and the name typed so far.
+ * ([NoteRequest.saved]), the list of who may deliver it open ([CarrierPickRequest.saved]), its page's Peek AI sheet
+ * open ([DeliveriesState.peekAiOpened]), and the name typed so far.
  * Add open is [adding], which the first open over the tabs reads too ([FirstOpen.adding]); a number that came while it
  * was open for an order is [arriving], as the Add it may open ([AddRequest.saved]). The note sheet whose
  * person has gone to the camera or a chooser ([noteAway]) is kept past the process too.
@@ -355,6 +356,7 @@ internal class PromptStates(
     val adding: MutableState<String?>,
     val arriving: MutableState<String?>,
     val noting: MutableState<String?>,
+    val peekAi: MutableState<String?>,
     val noteAway: MutableState<NoteAway?>,
 )
 
@@ -370,6 +372,7 @@ internal fun rememberPromptStates(launch: UUID, adding: MutableState<String?>): 
     adding = adding,
     arriving = rememberForLaunch<String?>(launch, null),
     noting = rememberForLaunch<String?>(launch, null),
+    peekAi = rememberForLaunch<String?>(launch, null),
     noteAway = rememberSaveable(saver = NoteAway.saver) { mutableStateOf<NoteAway?>(null) },
 )
 
@@ -1069,7 +1072,7 @@ internal class DeliveriesState(
      * already up, takes the draft ([addSharedDraft]).
      */
     fun receiveSharedDraft(draft: SharedParcelDraft) {
-        closeListCovers(keepAdd = true)
+        closeCovers(keepAdd = true)
         if (!listShown) navigator.pop(emptyList())
         addSharedDraft(draft)
     }
@@ -1081,7 +1084,7 @@ internal class DeliveriesState(
      */
     fun receiveAdd(add: AddLink) {
         if (add.trackingInput.isEmpty() && addition != null) return
-        closeListCovers(keepAdd = true)
+        closeCovers(keepAdd = true)
         if (!listShown) navigator.pop(emptyList())
         addSharedDraft(SharedParcelDraft(trackingInput = add.trackingInput), trackLink = add.trackLink)
     }
@@ -1541,11 +1544,12 @@ internal class DeliveriesState(
      * filters, a card's menu and what it opened close (`prompts = CardPrompts()`), a parcel open over the list goes back
      * to it, the list says "link.added" and tells TalkBack, and, while the window is in front, brings the card to its
      * middle, clearing a search or filters that would hide it: 500 ms later where any of those stood over the list
-     * (`elsewhere`), once it is back rather than under what closes ([revealWaits]).
+     * (`elsewhere`), once it is back rather than under what closes ([revealWaits]). A page beside the list keeps what it
+     * has open.
      */
     fun linkAdded(parcelId: UUID?) {
         val elsewhere = !listShown || showingFilters || modal
-        closeListCovers()
+        closeCovers(keepPage = listShown)
         if (!listShown) navigator.pop(emptyList())
         show(text("link.added"))
         if (parcelId == null || !inFront) return
@@ -1562,11 +1566,11 @@ internal class DeliveriesState(
 
     /**
      * `show(_:)`: a parcel asked for from outside the list, by a notification, a link or Add's "Open existing", opens on
-     * the deliveries with nothing left over them: Add, the account, the filters, and a card's menu and what it opened
-     * close first. TalkBack goes on to the page.
+     * the deliveries with nothing left over them ([putAway]), its own page's sheet included where it is the parcel open
+     * already. TalkBack goes on to the page.
      */
     fun show(parcelId: UUID) {
-        closeListCovers()
+        closeCovers()
         returnFocus = null
         navigator.open(parcelId)
     }
@@ -1576,20 +1580,48 @@ internal class DeliveriesState(
      * parcel open over the list goes back to it. Beside a parcel, it is in view already.
      */
     fun showList() {
-        closeListCovers()
+        closeCovers()
         if (!listShown) navigator.pop(emptyList())
     }
 
-    /** Add (but where it is to stay, [keepAdd]), the account, the filters, and a card's menu and what it opened close. */
-    private fun closeListCovers(keepAdd: Boolean = false) {
-        if (!keepAdd) closeAdd()
+    /**
+     * `putAway()`: closes what the deliveries have open over the list or over a parcel's page, a sheet with something
+     * typed in it included: what was asked for from outside shows, on another tab too ([PutAwayWithTab]), and nothing
+     * comes back over it.
+     */
+    fun putAway() = closeCovers()
+
+    /**
+     * Add (but where it is to stay, [keepAdd]) with the number that arrived for it, the account, the filters, a card's
+     * menu and what it opened close; and, unless the page keeps them ([keepPage]), its own menu and what it opened, and
+     * what stands over the page itself (its map, a photo of its note, its question's sheet, Peek AI's).
+     */
+    private fun closeCovers(keepAdd: Boolean = false, keepPage: Boolean = false) {
+        if (!keepAdd) {
+            closeAdd()
+            // A tab left at once never hears that Add has gone ([addClosed]).
+            arriving = null
+        }
         closeAccount()
         showingFilters = false
         menu = null
-        if (deleting?.pageId == null) deleting = null
-        if (renaming?.pageId == null) cancelRename()
-        if (sharing?.pageId == null) closeShare()
-        if (carrierEditor?.pageId == null) closeCarrierEditor()
+        if (!keepPage || deleting?.pageId == null) deleting = null
+        if (!keepPage || renaming?.pageId == null) cancelRename()
+        if (!keepPage || sharing?.pageId == null) closeShare()
+        if (!keepPage || carrierEditor?.pageId == null) closeCarrierEditor()
+        if (!keepPage || noting?.pageId == null) closeNote()
+        if (keepPage) return
+        pageMenu = null
+        noteFileMenu = null
+        closeCarrierPicker()
+        closeAlerts()
+        // What a camera or a chooser in front brings back has no sheet to join any more.
+        noteAway = null
+        noteAsked = null
+        source.notes.viewing = null
+        mapCover = null
+        navigator.navigation.shown?.let { source.feedbacks.of(it)?.dismissWords() }
+        peekAiOpened.value = null
     }
 
     /**
@@ -2180,6 +2212,9 @@ internal class DeliveriesState(
 
     /** A page's Peek AI sheet is up in this window, or still on its way down until it has gone ([PeekAiPageCard]). */
     var peekAiShown: Boolean by mutableStateOf(false)
+
+    /** The parcel whose page has Peek AI's sheet open, by its id, kept with the window. */
+    val peekAiOpened: MutableState<String?> get() = prompts.peekAi
 
     /**
      * The parcel the share sheet `request` shows, with its `work`: the page's as it is now (`if let parcel`), none once

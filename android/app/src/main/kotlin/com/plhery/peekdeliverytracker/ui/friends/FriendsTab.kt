@@ -134,6 +134,7 @@ import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabBarPadding
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
 import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
+import com.plhery.peekdeliverytracker.ui.tabs.PutAwayWithTab
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
@@ -297,6 +298,12 @@ internal class FriendsState(
         friend.value = null
     }
 
+    /** Settings, the panel and the friend's page close, as another tab comes forward. */
+    fun putAway() {
+        closeAccount()
+        hide()
+    }
+
     /** `panel = nil; openFriend = nil`, as the tab goes or the app leaves the foreground. */
     fun hide() {
         shownPanel.value = null
@@ -379,6 +386,7 @@ internal class CardPlaces {
 @Composable
 internal fun FriendsTab(source: DeliveriesSource, share: InvitationShare, openParcel: (UUID) -> Unit = {}) {
     val state = rememberFriendsState(source, share, openParcel)
+    PutAwayWithTab(state::putAway)
     val session by source.session.collectAsState()
     val guest = session == AuthenticationState.Welcome
     // The demo's bar, and the cream behind the bar that goes with it, unless left out for the store's screenshots.

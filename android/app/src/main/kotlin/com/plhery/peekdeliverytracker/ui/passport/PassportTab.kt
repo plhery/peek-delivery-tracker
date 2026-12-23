@@ -61,6 +61,7 @@ import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_PAGE
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabBarPadding
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowHinge
 import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
+import com.plhery.peekdeliverytracker.ui.tabs.PutAwayWithTab
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
@@ -134,6 +135,12 @@ internal class PassportState(
 
     override fun closeAccount() {
         showing.value = false
+    }
+
+    /** Settings and the popover close, as another tab comes forward. */
+    fun putAway() {
+        closeAccount()
+        expandedCard.value = null
     }
 
     /** Settings closes, and the deliveries come forward with the page, as a link to the parcel brings them. */
@@ -238,6 +245,7 @@ internal fun newsPage(unseen: List<PassportNews.Item>): Int? = when {
 @Composable
 internal fun PassportTab(source: DeliveriesSource, visit: Int = 0, openParcel: (UUID) -> Unit = {}) {
     val state = rememberPassportState(source, openParcel)
+    PutAwayWithTab(state::putAway)
     val session by source.session.collectAsState()
     val parcels by source.parcels.collectAsState()
     // The tabs' passport, and what in it is new; on its own where no tabs share it.

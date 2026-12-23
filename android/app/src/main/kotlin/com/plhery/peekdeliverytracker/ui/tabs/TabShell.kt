@@ -367,6 +367,32 @@ val LocalTabsCovered = staticCompositionLocalOf<() -> Boolean> { { false } }
 val LocalWindowOverlay = staticCompositionLocalOf<TabOverlay?> { null }
 
 /**
+ * What closes all the tab chosen has open over it ([PutAwayWithTab]). Under a sheet the tab bar takes no tap, but a
+ * notification or a link brings another tab forward with it open: it closes for good, rather than wait for its tab to
+ * come back.
+ */
+@Stable
+class TabCovers {
+    internal var close: (() -> Unit)? = null
+
+    fun putAway() {
+        close?.invoke()
+    }
+}
+
+val LocalTabCovers = staticCompositionLocalOf<TabCovers?> { null }
+
+/** `.onChange(of: isSelected) { if !selected { … } }`: runs `close` as another tab comes in place of the one drawing this. */
+@Composable
+fun PutAwayWithTab(close: () -> Unit) {
+    val covers = LocalTabCovers.current ?: return
+    DisposableEffect(covers, close) {
+        covers.close = close
+        onDispose { if (covers.close === close) covers.close = null }
+    }
+}
+
+/**
  * Whether the tab bar shows: hidden while anything in the tab asks so ([TabBarHidden]), as a parcel's page hides the
  * iPhone's with `.toolbar(.hidden, for: .tabBar)`.
  */

@@ -77,8 +77,17 @@ const RECIPIENT_LINE = /^(?:to|à|a|an|aan|naar|para|till|til|do)$/iu;
 /** The lines of a sender's address with its name: at least the name, the street, the town and the country. */
 const LEAST_ADDRESS_LINES = 4;
 const MOST_ADDRESS_LINES = 8;
+/**
+ * "From EXAMPLE SHOP", alone on its line, as UPS's notices print the shipper, in capitals and with no colon, over the
+ * day of delivery. A code of the shipper's may follow the name ("EXAMPLE SP. Z O.O. 230-1234B"). With a comma, as a
+ * place has its country, or over a line that says where the parcel goes, it names nobody.
+ */
+const FROM_LINE = /^(?:From|Von|De|Da|Van|Od|Från|Fra)\s+(?!\s)([^,:@]{2,80})$/u;
+const TO_LINE = /^(?:to|nach|an|à|au|a|al|naar|do|till|til)\s/iu;
 /** A warehouse's code, capitals then digits as fulfilment centres are numbered: "TX1", "ONT8". */
 const WAREHOUSE_CODE = /^\p{Lu}{1,4}\d{1,3}$/u;
+/** A distribution or fulfilment centre and its number at a name's end: "Example DC 4". */
+const NUMBERED_CENTRE = /\s(?:R?DC|C?FC|WH)\s?\d{1,3}$/iu;
 /** A fulfilment programme's code before it: "FBX". */
 const PROGRAMME_CODE = /^\p{Lu}{2,4}$/u;
 /**
@@ -159,6 +168,9 @@ const startsName = (word: string) => /^\p{Lu}/u.test(word) && !NOT_A_NAME.test(w
  */
 const LEADING_TITLES = /^(?:(?:Dipl\.-Ing|DI|MMag|Mag|Dr|Prof|Ing|Hr|Fr|Mr|Mrs|Ms|Mme|Mlle|M|Dott|Sig|Sr|Sra)\.\s+)+(?=\p{Lu})/u;
 
+/** The Polish legal form and what follows it, whose periods would end the name in its middle: "Example Sp. z o.o.". */
+const POLISH_FORM = /\s+sp\.?\s*z\s*o\.?\s*o(?![\p{L}]).*$/iu;
+
 /** A shop named by its web address, as it writes it, with no "www.": "www.example-shop.com" is "example-shop.com". */
 const WEB_ADDRESS = /^(?:www\.)?((?:[\p{L}\p{N}-]+\.)+\p{L}{2,24})$/iu;
 
@@ -201,7 +213,7 @@ function nameAfterCode(start: string): string {
  * on the way").
  */
 function nameAtStart(rest: string): string {
-  const start = rest.trim().replace(LEADING_TITLES, '');
+  const start = rest.trim().replace(LEADING_TITLES, '').replace(POLISH_FORM, '');
   const bang = nameWithBang(start);
   if (bang) return bang;
   const coded = nameAfterCode(start);
@@ -283,7 +295,7 @@ function saidAloud(name: string): string {
 function tidy(name: string): string {
   const words = name.replace(/[®™©℠]/g, ' ').replace(/\s+sp\.?\s*z\s*o\.?\s*o\.?$/i, '').split(/\s+/).filter(Boolean);
   // "Example USA, Inc." ends its name with a comma before the form, which goes with it.
-  while (words.length > 1 && LEGAL_FORMS.has(words.at(-1)!.replace(/[.,]/g, '').toLowerCase())) {
+  while (words.length > 1 && LEGAL_FORMS.has(words.at(-1)!.replace(/[.,/]/g, '').toLowerCase())) {
     words.pop();
     words.push(words.pop()!.replace(/,+$/, ''));
   }
@@ -326,14 +338,26 @@ function namedInAddress(text: string): string {
   return '';
 }
 
+/** The shipper alone on its line after "From" (FROM_LINE). */
+function namedOnItsLine(text: string): string {
+  const lines = text.split('\n').map((line) => line.replace(EMPHASIS, '$1').trim()).filter(Boolean);
+  for (const [index, line] of lines.entries()) {
+    const rest = FROM_LINE.exec(line)?.[1];
+    if (!rest || rest !== rest.toUpperCase() || TO_LINE.test(lines[index + 1] ?? '')) continue;
+    const name = nameAtStart(rest);
+    if (/\p{L}{2}/u.test(name)) return tidy(withoutWarehouse(name));
+  }
+  return '';
+}
+
 /**
  * A post's notice names a marketplace's fulfilment centre as the shipper: its name, then the warehouse's code and the
  * programme's before it ("Example Market FBX TX1"). The shop is the name without them; a name of nothing but the codes
  * stays as it was.
  */
 function withoutWarehouse(name: string): string {
-  const words = name.split(' ');
-  if (!WAREHOUSE_CODE.test(words.at(-1)!)) return name;
+  const words = name.replace(NUMBERED_CENTRE, '').split(' ');
+  if (!WAREHOUSE_CODE.test(words.at(-1)!)) return words.join(' ');
   words.pop();
   if (PROGRAMME_CODE.test(words.at(-1) ?? '')) words.pop();
   return words.length ? words.join(' ') : name;
@@ -519,6 +543,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),
     () => sellersHandle(title),
     () => namedInAddress(body),
+    () => namedOnItsLine(body),
   ];
   for (const candidate of candidates) {
     const name = candidate();

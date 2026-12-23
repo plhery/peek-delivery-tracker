@@ -786,7 +786,8 @@ Key server modules:
     "Votre colis EXAMPLE SHOP n° …", "Votre colis Example est en chemin", "Versender & Paketnummer: Example Shop" up to the number after it, `inboundEmail/shopName.ts`; a sender's reference or number, such as
     "Référence expéditeur", names nobody, and neither does a line past a blank one or a question, as a help section asks "When will my parcel arrive?" under "Questions about your parcel"), without its legal form and any slogan after it, a short title before a seller's name ("Dr.") or a sole trader's owner after it ("Inh."), as written when a legal form shows a name that starts in small letters is a company's, with its "!" when a word that follows names comes right after it ("Paket von Example mal! ist unterwegs"), or by its web address without "www." when the email names it
     so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or, when no words name it, after the first line of the sender's address
-    between a line that says only "From" and one that says only "To" ("De", "À"), never a street; or after the seller its schema.org
+    between a line that says only "From" and one that says only "To" ("De", "À"), never a street, or the shipper in capitals
+    alone on its line ("From EXAMPLE SHOP", as UPS prints it); or after the seller its schema.org
     data names (below); or left unnamed: a carrier's mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay
     address ("eBay - <member>", from its members' domain) is named after the seller it says
     the parcel comes from, else "eBay": the member's name is never the shop's.

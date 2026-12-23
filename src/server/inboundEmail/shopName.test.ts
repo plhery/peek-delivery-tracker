@@ -189,6 +189,7 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: EXAMPLE MART FBX ONT8'))).toBe('Example Mart');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Mart ONT8'))).toBe('Example Mart');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example B2B'))).toBe('Example B2B');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Mart FC 12'))).toBe('Example Mart');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: FBX TX1'))).toBe('FBX TX1');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from:'))).toBe('');
     // The service that printed the label is no shop.
@@ -197,6 +198,19 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Stamps'))).toBe('Example Stamps');
     expect(shopNamedIn('In transit', notice('Your package shipped from Exampleton, CA on Monday.'))).toBe('');
     expect(shopNamedIn('Info', 'Absender: *Example Shop GmbH*')).toBe('Example Shop');
+  });
+
+  it('reads the shipper alone on its line after "From", in capitals, as UPS\'s notices print it', () => {
+    const notice = (line: string, under = 'Estimated Delivery') => `Your Package Is Arriving Today\nHi Alex,\n${line}\n${under}\nFriday 01/02/2026`;
+    const read = (line: string, under?: string) => shopNamedIn('UPS Update: Package Scheduled for Delivery Today', notice(line, under), ['UPS']);
+    expect(read('From EXAMPLE OUTFITTERS')).toBe('Example Outfitters');
+    expect(read('From *EXAMPLE TOYS SP. Z O.O. 230-1234B *')).toBe('Example Toys');
+    expect(read('From ABC DC 4 - NORTH')).toBe('ABC');
+    expect(read('Von EXAMPLE WERKSTATT GMBH', 'Voraussichtliche Zustellung')).toBe('Example Werkstatt');
+    // A sentence, a place, a route, the carrier itself and a banner name nobody.
+    for (const line of ['From Monday', 'From Example Outfitters to your door', 'From EXAMPLETON, US', 'From UPS', 'FROM NOW ON', 'From 09:00', 'From $9.99'])
+      expect(read(line)).toBe('');
+    expect(read('From EXAMPLETON', 'To SAMPLEVILLE')).toBe('');
   });
 
   it('reads the shop of a parcel the text calls yours', () => {
@@ -264,6 +278,7 @@ describe('the shop a carrier\'s email names', () => {
 
 describe('a shop\'s own name, as its emails sign them', () => {
   it.each([
+    ['Example Shop A/S', 'Example Shop'],
     ['EXAMPLE® SHOP CH', 'Example Shop CH'],
     ['Example Shop AG', 'Example Shop'],
     ['EXAMPLE USA, Inc', 'Example USA'],

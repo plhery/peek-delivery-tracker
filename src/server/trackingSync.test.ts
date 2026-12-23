@@ -7772,6 +7772,39 @@ describe('TrackingSyncService', () => {
     expect(parcel).toMatchObject({ carrier: 'unknown', carrier_data: { delivery_probe: { carrier: 'la-poste', at: '2026-01-12T11:47:00.000Z' } } });
   });
 
+  it('keeps the earlier carrier whose scans a parcel shows when the post that issued its number knows nothing of it', async () => {
+    const number = 'RR123456785LV';
+    const delivery: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-12T09:42:00Z',
+      events: [{ time: '2026-01-12T09:42:00Z', description: 'Arrived at the sorting centre', stage: 'in_transit' }] };
+    const row = (provider_event_id: string) => ({ provider_event_id, stage: 'in_transit', occurred_at: '2026-01-11T08:00:04Z', description: 'Departed' });
+    const checked = async (stored: ReturnType<typeof row>[], issuer: CarrierResult | Error) => {
+      const client = { ...fakeClient(), acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: null }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+      const adapter = { fetch: vi.fn(async (carrier: string) => {
+        if (carrier === 'ukrposhta') return delivery;
+        if (issuer instanceof Error) throw issuer;
+        return issuer;
+      }), fetchUniversal: vi.fn().mockRejectedValue(new NoHistoryError('UPU', 'No history')) };
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-01-12T10:00:00Z')).syncPackage({
+        id: 'filed-under-its-partner', carrier: 'ukrposhta', tracking_number: number, current_stage: 'in_transit', created_at: '2026-01-08T10:00:00Z',
+        [STORED_EVENT_IDENTITIES]: stored, carrier_data: { lookup_country_hint: 'UA', original_carrier: 'aliexpress', original_tracking_number: number,
+          active_tracking_carrier: 'ukrposhta', active_tracking_number: number, handed_over_at: '2026-01-12T09:50:00.000Z',
+          routing: { version: 1, configured_carrier: 'ukrposhta', failures: {}, confirmed_carrier: 'aliexpress', confirmed_number: number,
+            last_success_at: '2026-01-12T09:50:00Z', last_event_at: '2026-01-12T08:00:00Z', paced_asks: { aliexpress: '2026-01-12T09:50:00Z' } } } });
+      // AliExpress was asked ten minutes ago, so the number's issuer is asked in its turn.
+      expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['latvijas-pasts', 'ukrposhta']);
+      return client.updatePackage.mock.calls.at(-1)![1].carrier_data;
+    };
+    const silent = new NoHistoryError('Latvijas Pasts', 'No history');
+    expect(await checked([row('aliexpress:1')], silent)).toMatchObject({ original_carrier: 'aliexpress', original_tracking_number: number,
+      active_tracking_carrier: 'ukrposhta', handed_over_at: '2026-01-12T09:50:00.000Z' });
+    // One with scans of its own is the carrier the parcel came from, as is one asked before any other showed a scan.
+    const exported: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-10T07:00:00Z',
+      events: [{ time: '2026-01-10T07:00:00Z', description: 'Sent abroad', stage: 'in_transit' }] };
+    expect(await checked([row('aliexpress:1')], exported)).toMatchObject({ original_carrier: 'latvijas-pasts' });
+    expect(await checked([], silent)).toMatchObject({ original_carrier: 'latvijas-pasts' });
+  });
+
   it('asks the earlier carrier hourly for a day after a handoff, for its late scans only', async () => {
     const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
     let now = new Date('2026-01-12T10:30:00Z');

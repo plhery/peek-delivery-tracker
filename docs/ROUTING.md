@@ -1467,6 +1467,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   number and hands the parcel on in the same lookup, files it as it would without the
   handoff, and the parcel keeps the handoff. The database takes such a correction only when
   the handoff starts from the new carrier under the parcel's own number.
+- A parcel filed under its partner keeps the origin whose scans it shows. While AliExpress waits
+  out its interval, the post that issued the number is asked in its place: one that tells no scan
+  and names the same partner does not become the origin (`keepsEarlierCarrier`), or AliExpress's
+  copies of the partner's scans would show beside them.
 - Once adopted (`handed_over_at`), the partner answers for the parcel. The origin publishes
   some scans late, so for a day it is still asked alongside the partner, at most every 55 min,
   or its own minimum interval when longer (`earlier_checked_at`). After that day, while the partner has scanned nothing past the label

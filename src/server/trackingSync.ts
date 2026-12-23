@@ -757,6 +757,23 @@ function handedTo(parcel: JsonObject): string | null {
     ? active : null;
 }
 
+/** What a handoff says of the carrier the parcel came from. */
+const HANDED_OVER_FROM = ['original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_canonical_tracking_number', 'handed_over_at'];
+
+/**
+ * Whether a handoff names as the earlier carrier one that told no scan of the parcel, while the parcel already shows the
+ * scans of the carrier that had handed it to the same partner: the post that issued a number, asked for a parcel filed
+ * under its delivery post while AliExpress waits out its interval. The parcel still came from the carrier with the scans.
+ */
+function keepsEarlierCarrier(parcel: JsonObject, result: CarrierResult, earlierResult: CarrierResult | undefined): boolean {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  const kept = data.original_carrier;
+  return typeof kept === 'string' && typeof result.original_carrier === 'string' && result.original_carrier !== kept
+    && !earlierResult?.events?.length
+    && data.active_tracking_carrier === result.active_tracking_carrier && data.active_tracking_number === result.active_tracking_number
+    && storedEventIdentities(parcel).some((row) => String(row.provider_event_id).startsWith(`${kept}:`));
+}
+
 /**
  * When the persisted cooldown lets the parcel be checked again, as epoch
  * milliseconds: a routing deferral or the carrier's refresh interval, which holds
@@ -3827,6 +3844,10 @@ export class TrackingSyncService {
         fetched = { ...fetched, result: { ...fetched.result, earlier_checked_at: earlierInOutage.at },
           ...(earlierInOutage.answer && fetched.sourceCarrierId !== earlierInOutage.carrier
             ? { earlierResult: earlierInOutage.answer, earlierCarrierId: earlierInOutage.carrier, earlierFollowUp: true } : {}) };
+      }
+      if (keepsEarlierCarrier(parcel, fetched.result, fetched.earlierResult)) {
+        fetched = { ...fetched, earlierResult: undefined, earlierCarrierId: undefined,
+          result: Object.fromEntries(Object.entries(fetched.result).filter(([key]) => !HANDED_OVER_FROM.includes(key))) as CarrierResult };
       }
       ({ result, sourceCarrierId } = fetched);
       // A universal provider keeps a scan it can't place on its wall clock alone (`local_time`), as Ship24 and ParcelsApp

@@ -20,7 +20,9 @@ function clockedAfter(instants: readonly (string | null)[], days: readonly (stri
  * The instants of an answer's scans (`instants`, as `buildEvents` dates them) once a scan its carrier
  * dates by its day alone (`days`, which start on `dayZone`) also follows the newest scan of that day
  * in a stage no further on than its own (`stages`), of the answer or stored from any source: a second
- * after it. FedEx gives its pickup by its day; 17TRACK timed the label that day. A delivery follows
+ * after it. FedEx gives its pickup by its day; 17TRACK timed the label that day. A scan Peek has had
+ * since `firstReads` follows none of its own stage dated later than that: Česká pošta's morning scan
+ * is not the step after the one DHL timed that evening. A delivery follows
  * the delivery another source timed that day, whatever was scanned after it. A scan dated after
  * the check (`now`) leads none. The answer's own order stands: such a scan stays at its date when the
  * move would take it past the next scan the answer lists after it, a scan of that day in a later
@@ -36,6 +38,7 @@ export function afterSameDayScans(
   instants: readonly (string | null)[],
   stages: readonly string[],
   stored: readonly JsonObject[],
+  firstReads: readonly (number | null)[],
   now?: Date,
 ): (string | null)[] {
   const rank = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
@@ -65,10 +68,11 @@ export function afterSameDayScans(
     const nextDay = start.plus({ days: 1 }).toMillis();
     const ofDay = (row: { at: number }) => row.at >= start.toMillis() && row.at < nextDay;
     const own = rank(stages[index]);
-    const newest = (leads: (rank: number) => boolean) => Math.max(...clocked
-      .filter((row) => ofDay(row) && leads(row.rank) && (!now || row.at <= now.getTime())).map((row) => row.at));
+    const newest = (leads: (rank: number) => boolean, until = Number.POSITIVE_INFINITY) => Math.max(...clocked
+      .filter((row) => ofDay(row) && leads(row.rank) && row.at <= until && (!now || row.at <= now.getTime())).map((row) => row.at));
     const delivery = stages[index] === 'delivered' ? newest((other) => other === own) : Number.NEGATIVE_INFINITY;
-    const lead = Number.isFinite(delivery) ? delivery : newest((other) => other <= own);
+    const lead = Number.isFinite(delivery) ? delivery
+      : Math.max(newest((other) => other < own), newest((other) => other === own, firstReads[index] ?? undefined));
     const to = Math.min(nextDay - 1, Math.max(given, ofDay({ at: older }) ? older + SECOND_MS : given, lead + SECOND_MS));
     const passed = (row: { at: number }) => row.at <= older;
     const bound = Math.min(nextClocked[index]!, ...clocked.filter((row) => ofDay(row) && row.rank > own && !passed(row)).map((row) => row.at),

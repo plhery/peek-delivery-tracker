@@ -56,7 +56,7 @@ import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, dayScanFirstRead, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placelessScans, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameDayScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -1884,15 +1884,19 @@ export function buildEvents(
   const stages = scanStages(read, instants);
   // Such a scan also follows the scans of its day before it from any source, stored or of the other leg of the check
   // (`beside`: BRT gives its relay of the partner's delivery round by its day); the stages stay as read.
-  const ordered = afterSameDayScans(read, days, dayZone, instants, stages, [...storedEventIdentities(parcel), ...beside.map(asStoredRow)],
-    observedAt);
+  const stored = storedEventIdentities(parcel);
+  const worded = read.map((raw) => ({ description: String(raw.description ?? UNWORDED_STEP).trim(), location: String(raw.location ?? '').trim() }));
+  const identityOf = (index: number) => providerEventId(carrierId, clockDays[index] ? read[index].local_time : days[index] ?? read[index].time,
+    worded[index].location, worded[index].description);
+  const firstReads = days.map((day, index) => day && !clockDays[index]
+    ? dayScanFirstRead({ ...worded[index], ...provider, provider_event_id: identityOf(index) }, day, stored) : null);
+  const ordered = afterSameDayScans(read, days, dayZone, instants, stages, [...stored, ...beside.map(asStoredRow)], firstReads, observedAt);
   const dated = scanStages(read, ordered).every((stage, index) => stage === stages[index]) ? ordered : instants;
   for (const [index, raw] of read.entries()) {
-    const description = String(raw.description ?? UNWORDED_STEP).trim();
-    const location = String(raw.location ?? '').trim();
+    const { description, location } = worded[index];
     const occurredAt = dated[index];
     if (!occurredAt) continue;
-    const identity = providerEventId(carrierId, clockDays[index] ? raw.local_time : days[index] ?? raw.time, location, description);
+    const identity = identityOf(index);
     if (identities.has(identity)) continue;
     identities.add(identity);
     const declaredStage = String(raw.stage ?? '');

@@ -394,7 +394,9 @@ day on the clock of the carrier the provider names, not in the zone its answer d
 the other carrier's answer in the check of a handoff, or stored from any source, whose
 stage is no further on than its own, by a second (FedEx gives its pickup by its day after
 17TRACK timed the label; BRT gives its copy of the partner's delivery round by its day; Colis Privé
-gives its delivery by its day after JS Express timed the morning at the depot). A delivery follows the delivery
+gives its delivery by its day after JS Express timed the morning at the depot). A scan Peek has already
+stored follows none of its own stage dated later than its first read: Česká pošta's step of the
+morning is not the step after the one DHL timed that evening. A delivery follows the delivery
 another source timed that day, whatever was scanned after it. The answer's order stands: the scans of a day
 keep their dates when the move would take one past the next scan the answer lists, a scan
 of that day in a later stage, or a stage change seen that day without a time in its stage

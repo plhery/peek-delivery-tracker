@@ -504,6 +504,36 @@ describe('tracking event normalization', () => {
       stored('Collected', '2026-11-18T08:00:00+00:00', 'accepted')])).toEqual(['2026-11-18T08:00:01Z']);
   });
 
+  it('leaves a scan known by its day alone before a scan of its stage dated after Peek first read it', () => {
+    // Česká pošta tells its morning step by the day; DHL times its own that evening (synthetic scans).
+    const morning = { local_time: '2026-11-18', description: 'Taken over', stage: 'in_transit' };
+    const row = (id: string, at: string, stage: string): JsonObject => ({ provider_event_id: `dhl:${id}`, occurred_at: at, stage, description: id });
+    const evening = row('Sorted', '2026-11-18T19:21:00+00:00', 'in_transit');
+    const own = (created: string, more: JsonObject = {}): JsonObject => ({
+      provider_event_id: providerEventId('ceska-posta', '2026-11-18', '', 'Taken over'), occurred_at: '2026-11-17T23:00:00+00:00',
+      stage: 'in_transit', description: 'Taken over', location: null, local_time: '2026-11-18', created_at: created, ...more });
+    const dated = (rows: JsonObject[], events: JsonObject[] = [morning]) => buildEvents(
+      { id: 'package-1', carrier: 'ceska-posta', current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: rows },
+      { status: 'in_transit', current_stage: events[0]!.stage, last_status_text: 'Step', last_update: null, events } as CarrierResult,
+      'ceska-posta', new Date('2026-11-18T21:12:00Z')).map((event) => event.occurred_at);
+    const early = own('2026-11-18T05:45:00+00:00');
+    expect(dated([evening])).toEqual(['2026-11-18T19:21:01Z']);
+    expect(dated([evening, early])).toEqual(['2026-11-17T23:00:00Z']);
+    expect(dated([evening, row('Arrived', '2026-11-18T03:10:00+00:00', 'in_transit'), early])).toEqual(['2026-11-18T03:10:01Z']);
+    expect(dated([evening, own('2026-11-18T20:00:00+00:00')])).toEqual(['2026-11-18T19:21:01Z']);
+    // Stored under another identity, it is the same scan; told at another place, it is another one.
+    expect(dated([evening, { ...early, provider_event_id: 'ceska-posta:older' }])).toEqual(['2026-11-17T23:00:00Z']);
+    expect(dated([evening, { ...early, location: 'Brno' }])).toEqual(['2026-11-18T19:21:01Z']);
+    // A scan the answer adds later that day follows the evening's, and the morning's stays where it was.
+    expect(dated([evening, early], [{ ...morning, description: 'At the post office' }, morning]))
+      .toEqual(['2026-11-18T19:21:01Z', '2026-11-17T23:00:00Z']);
+    // The parcel does not go back a stage: a round stays after a depot scan timed later, a delivery after another's.
+    const step = (stage: string) => dated([row('Sorted', '2026-11-18T19:21:00+00:00', stage === 'delivered' ? stage : 'in_transit'), { ...early, stage }],
+      [{ ...morning, stage }]);
+    expect(step('out_for_delivery')).toEqual(['2026-11-18T19:21:01Z']);
+    expect(step('delivered')).toEqual(['2026-11-18T19:21:01Z']);
+  });
+
   it('starts a day on the carrier\'s home clock, not its catalog zone of UTC', () => {
     // USPS dates pre-shipment info by its day alone; its catalog zone is UTC (synthetic scans).
     const rows = buildEvents({ id: 'package-1', carrier: 'usps', current_stage: 'registered' }, {

@@ -633,6 +633,14 @@ export function sameDayScans(
   return matched;
 }
 
+/** When Peek first stored a scan dated by its day alone (`created_at` of the row the same source told that day in the same words and place), or null. */
+export function dayScanFirstRead(scan: JsonObject, day: string, stored: readonly JsonObject[]): number | null {
+  const reads = stored.filter((row) => sameSource(scan, row) && !observedOnly(row) && dayOf(row) === day
+    && wordingOf(row) === wordingOf(scan) && placeOf(row) === placeOf(scan))
+    .map((row) => Date.parse(String(row.created_at ?? ''))).filter(Number.isFinite);
+  return reads.length ? Math.min(...reads) : null;
+}
+
 /** A placeholder of a carrier's text template that an adapter left unfilled, such as `{{bboxRebrand}}`. */
 const PLACEHOLDER = /\{\{[^{}]*\}\}/;
 

@@ -15,11 +15,11 @@ import { SAMPLE_LINK_ID } from './sample';
 import { onServerUpdate } from './serverUpdates';
 
 /**
- * Until the first check lands the page asks again after 2 s, then ever more slowly up to 10 s. So it does while
+ * Until the first check lands the page asks again after 1 s, then ever more slowly up to 10 s. So it does while
  * an answer says a check is queued or under way (`checkQueued`), as opening the link queues one when the parcel
  * is due: its result shows as it lands rather than at the next 30 s. That lasts a minute at most.
  */
-const FIRST_CHECK_MS = 2_000;
+const FIRST_CHECK_MS = 1_000;
 const FIRST_CHECK_MAX_MS = 10_000;
 const QUEUED_CHECK_MS = 60_000;
 /** The page is catching up with a check on its way for two minutes at most: nearly every one opening a link queues lands within it. */

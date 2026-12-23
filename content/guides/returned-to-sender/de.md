@@ -4,7 +4,7 @@ description: Paket geht zurück an Absender (DHL, Hermes, DPD, GLS, Post): Grün
 slug: paket-zurueck-an-absender
 picture: Ein Lieferwagen mit einem Paket mit rundem Rücksendestempel fährt einen gebogenen Pfeil entlang zurück zu einem Laden, und Pip schaut ihm nach.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 „Zurück an Absender“ bedeutet, dass der Paketdienst dein Paket nicht zustellen konnte — meist wegen Adressfehler, verweigerter Annahme, abgelaufener Lagerfrist (bei DHL 7 Werktage in der Filiale und 7 Kalendertage in der Packstation, bei Hermes 7 Werktage, bei GLS mindestens 7 Werktage, im Amazon Locker 3 Kalendertage) oder unbezahltem Zoll. Läuft die Rücksendung bei DHL einmal, lässt sie sich nicht mehr stoppen. Schreib dem Shop sofort schriftlich, ob er neu schicken oder erstatten soll: Annahmeverweigerung oder Nichtabholen gilt in Deutschland und Österreich nicht als Widerruf.
@@ -105,7 +105,7 @@ Achte auf den letzten Scan: Bei der Österreichischen Post heißt `Sendung wurde
 
 [Peek](/) meldet dir Rücksendungen schon mit der Einstellung „Wichtige Schritte“, so merkst du, wenn ein Paket kehrtmacht. Aufhalten kann Peek es nicht.
 
-Sobald der Paketdienst die Rücksendung meldet, zeigt Peek „Zurück an Absender“, bei DHL schon mit `Die Sendung wurde nicht abgeholt und wird zurückgesandt.` Auf peektracker.com steht darunter „Auf dem Rückweg seit“ und das Datum, dazu der Hinweis „DHL bringt es zum Absender zurück. Frag beim Absender nach einer Erstattung oder einer neuen Lieferung.“, und in deiner Liste steht das Paket unter „Zurückgesendet“. Scans, die es danach nur zurücktransportieren, ändern daran nichts. DPD meldet die Rücksendung anders: Bei `At parcel delivery centre. (Return to sender)` zeigt Peek „Handlungsbedarf“ und darunter, was DPD schreibt. „Zurück an Absender“ kommt erst mit `Delivered. (Return to sender)`, wenn der Absender das Paket wiederhat.
+Sobald der Paketdienst die Rücksendung meldet, zeigt die Seite des Pakets auf peektracker.com „Rücksendung läuft“ und „Auf dem Rückweg seit“ mit dem Datum. Bei DHL ist das zum Beispiel `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`, bei DPD `At parcel delivery centre. (Return to sender)`. Ein Hinweis sagt, was zu tun ist, etwa „DHL bringt es zum Absender zurück. Frag beim Absender nach einer Erstattung oder einer neuen Lieferung.“ Hat der Absender das Paket wieder (bei DPD: `Delivered. (Return to sender)`), zeigt Peek „Zurück an Absender“, und in deiner Liste steht es unter „Zurückgesendet“. Manche Paketdienste melden diesen letzten Schritt nie: Bei ihnen zeigt Peek von Anfang an „Zurück an Absender“.
 
 ## Wie lange dauert die Rücksendung an den Absender?
 

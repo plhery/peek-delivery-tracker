@@ -99,7 +99,7 @@ Każdy przewoźnik ma własne słowa. Gdy korzystasz z Peek po polsku, statusy I
 - W drodze do automatu | Status o wydaniu paczki do doręczenia (w innych językach `Handed over for delivery`), etap „W doręczeniu”. Kurier wiezie paczkę do automatu albo pod drzwi.
 - W automacie | Status o paczce gotowej do odbioru (w innych językach `Ready for collection`), etap „Do odbioru”. Paczka czeka w skrytce albo w punkcie.
 - Przypomnienie | Status z przypomnieniem o czekającej paczce (w innych językach `Reminder of a waiting parcel`), etap nadal „Do odbioru”. Paczka wciąż czeka na odbiór.
-- Czas minął, paczka wraca | Status o drodze powrotnej (w innych językach `On the way back to the Sender`), etap „Zwrócona nadawcy”. Paczka jedzie z powrotem do nadawcy.
+- Czas minął, paczka wraca | Status o drodze powrotnej (w innych językach `On the way back to the Sender`), na peektracker.com etap „Zwrot w toku”. Paczka jedzie z powrotem do nadawcy.
 - Zwrot | Status o zwrocie (w innych językach `Returned to Sender`), etap „Zwrócona nadawcy”. Tak InPost oznacza zwrot do nadawcy.
 :::
 

@@ -4,7 +4,7 @@ description: Paquete devuelto al remitente: motivos habituales, si se puede fren
 slug: paquete-devuelto-al-remitente
 picture: Una furgoneta con un paquete con un sello redondo de devolución vuelve hacia una tienda siguiendo una flecha curva, y Pip la mira alejarse.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Cuando un envío figura como «Devuelto al remitente», el transportista no ha podido entregarlo — por un problema con la dirección, rechazo, plazo de recogida agotado o aduanas sin pagar — y lo lleva de vuelta a quien lo envió. Una vez iniciada la devolución, transportistas como DHL avisan de que no se puede detener; escribe hoy mismo al vendedor y dile por escrito si quieres un reenvío o el reembolso.
@@ -106,7 +106,7 @@ Eso confunde a mucha gente: Correos cierra una devolución con `Entregado al rem
 
 Con las notificaciones en «Pasos importantes», [Peek](/) te avisa de las devoluciones, así que te enteras de cuándo el paquete da la vuelta. Lo que no puede es pararla.
 
-Cuando Correos escribe `En proceso de devolución`, `Finalizado plazo retirada` o, al final, `Entregado al remitente`, Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos»; en peektracker.com, su página añade «Devolución iniciada:» con la fecha y la nota «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Con CTT Express, `En devolución` sale primero como «Requiere atención»: «Devuelto al remitente» llega con `Devuelto a remitente`.
+Cuando el seguimiento dice que el paquete vuelve, como `En proceso de devolución` en Correos o `En devolución` en CTT Express, su página en peektracker.com muestra «Devolución en curso» y «Devolución iniciada:» con la fecha. Una nota te dice qué hacer, por ejemplo «Correos lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.» Cuando el remitente ya lo tiene (`Entregado al remitente` en Correos, `Devuelto a remitente` en CTT Express), Peek muestra «Devuelto al remitente», no «Entregado», y en tu lista el paquete pasa a «Devueltos». Algunos transportistas nunca comunican ese último paso: con ellos, Peek muestra «Devuelto al remitente» desde el principio.
 
 ## ¿Cuánto tarda un paquete devuelto al remitente?
 
@@ -133,9 +133,9 @@ El Reglamento postal solo prevé devolverlo «cuando conste la dirección» del 
 - [Correos: Envíos estacionados](https://www.correos.es/es/es/atencion-al-cliente/recibir/envios-estacionados) – motivos, 5 días naturales, Mi Oficina, Gestión de estacionados, PIN, 915 197 197
 - [Correos: Paq Estándar](https://www.correos.es/es/es/empresas/enviar/envios-nacionales/paquete-estandar) – APE, 48 a 72 horas, devolución en el plazo de ida más 24 horas, Canarias, Ceuta y Melilla
 - [Correos: Aviso de llegada y SMS](https://www.correos.es/es/es/atencion-al-cliente/recibir/aviso-de-llegada) – 15 días, devolución al remitente al acabar el plazo
-- [Universal Parcel Scraper: estados de Correos](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/correos-spain/statuses.json) – Finalizado plazo retirada, En proceso de devolución, Entregado al remitente; Finalizado plazo retirada, En proceso de devolución y Entregado al remitente, leídos por Peek como devolución (leído el 10 de noviembre de 2026)
+- [Universal Parcel Scraper: estados de Correos](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/correos-spain/statuses.json) – Finalizado plazo retirada, En proceso de devolución, Entregado al remitente; En proceso de devolución, leído por Peek como devolución en curso hasta la entrega al remitente (leído el 23 de diciembre de 2026)
 - [Universal Parcel Scraper: estados de Correos Express](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/correos-express/statuses.json) – fin del periodo de recogida y devolución a origen
-- [Universal Parcel Scraper: estados de CTT Express](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/ctt-express/statuses.json) – En devolución, Devuelto a remitente; En devolución leído como incidencia hasta la entrega al remitente (leído el 10 de noviembre de 2026)
+- [Universal Parcel Scraper: estados de CTT Express](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/ctt-express/statuses.json) – En devolución, Devuelto a remitente; En devolución leído como devolución en curso hasta la entrega al remitente (leído el 23 de diciembre de 2026)
 - [DHL: Ayuda con una devolución (en alemán)](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/empfangen/hilfe-ruecksendung.html) – una devolución no se puede parar
 - [Unión Postal Universal: Manual del Convenio (en inglés)](https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/06-manualsInThreeVolumes/actInThreeVolumesConventionManual202609En.pdf) – motivos en francés, plazos de espera, vía de vuelta, gastos del remitente
 - [About Amazon España: Diez cosas de Amazon que no sabías, mejoran tu experiencia de compra y te ayudan a ahorrar cada día](https://www.aboutamazon.es/noticias/noticias-de-la-compania/diez-cosas-amazon-mejoran-tu-experiencia-compra-ahorrar-cada-dia) – Garantía de la A a la Z para vendedores externos, problemas con el tiempo de entrega

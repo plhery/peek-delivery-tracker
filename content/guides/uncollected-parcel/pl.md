@@ -22,7 +22,7 @@ Wraca do nadawcy. Zwykle odwozi ją ta sama firma, która ją przywiozła.
 - shop | Nadawca | Decyduje, czy oddać ci pieniądze, czy wysłać paczkę jeszcze raz.
 :::
 
-- **[InPost](carrier:inpost):** gdy paczka wraca, Peek pokazuje ją z etapem „Zwrócona nadawcy” (statusy InPost są po polsku, gdy korzystasz z Peek po polsku).
+- **[InPost](carrier:inpost):** gdy paczka wraca, peektracker.com pokazuje „Zwrot w toku”, a gdy jest już u nadawcy, „Zwrócona nadawcy” (statusy InPost są po polsku, gdy korzystasz z Peek po polsku).
 - **[Poczta Polska](carrier:poczta-polska)** zwraca nadawcy przesyłkę poleconą, której nikt nie odebrał w ciągu 14 dni. Nieodebraną paczkę Pocztex zwraca nadawcy na jego koszt.
 - **[DPD](carrier:dpd-pl)** po terminie odsyła paczkę z punktu albo automatu DPD Pickup do nadawcy. W Peek zobaczysz wtedy `Zwrot przesyłki` (albo `Parcel return`, gdy Peek pobiera historię tej paczki po angielsku), z etapem „Zwrócona nadawcy”.
 - **[Allegro One](carrier:allegro-one)** i inni przewoźnicy z programu Allegro Delivery odsyłają paczkę do sprzedającego.

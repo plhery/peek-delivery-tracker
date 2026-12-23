@@ -4,7 +4,7 @@ description: Pourquoi un colis est retourné à l'expéditeur, si on peut annule
 slug: colis-retourne-expediteur
 picture: Une camionnette chargée d'un colis au tampon rond de retour repart le long d'une flèche courbe vers une boutique, et Pip la regarde s'éloigner.
 published: 2026-10-14
-updated: 2026-11-10
+updated: 2026-12-23
 ---
 
 « Retourné à l'expéditeur » veut dire que le transporteur n'a pas pu te remettre ton colis et le rapporte à celui qui l'a envoyé : adresse incomplète, colis refusé, délai de retrait dépassé ou frais de douane impayés. Une fois lancé, un retour va en pratique jusqu'au bout : seul l'expéditeur peut rappeler un colis, et seulement avant. Écris tout de suite au vendeur, et dis-lui par écrit si tu veux un nouvel envoi ou un remboursement.
@@ -102,7 +102,7 @@ C'est le piège : à la fin d'un retour, La Poste comme La Poste suisse marquent
 
 [Peek](/) peut t'envoyer une notification pour les retours avec le réglage « Étapes importantes » : tu sais quand un colis fait demi-tour. Il ne peut pas l'arrêter.
 
-Quand Mondial Relay écrit `Retour à l'expéditeur`, Peek affiche « Retourné à l’expéditeur », avec, sur peektracker.com, « Sur le chemin du retour depuis » et la date, et la note « Mondial Relay le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison. » ; dans ta liste, le colis passe dans « Retournés ». Chez Chronopost, `Colis en retour expéditeur` s'affiche d'abord comme « À vérifier » : « Retourné à l’expéditeur » ne vient qu'avec la livraison chez l'expéditeur.
+Quand le suivi dit que le colis repart vers l'expéditeur, comme `Retour à l'expéditeur` chez Mondial Relay ou `Colis en retour expéditeur` chez Chronopost, sa page sur peektracker.com affiche « Retour en cours » et « Sur le chemin du retour depuis » avec la date. Une note te dit quoi faire, par exemple « Mondial Relay le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison. » Une fois le colis revenu chez l'expéditeur, Peek affiche « Retourné à l’expéditeur » et, dans ta liste, le colis passe dans « Retournés ». Certains transporteurs n'annoncent jamais cette dernière étape : pour eux, Peek affiche « Retourné à l’expéditeur » dès le début du retour.
 
 ## Retour à l'expéditeur : quel délai ?
 
@@ -131,7 +131,7 @@ La Poste suisse peut ouvrir un colis renvoyé pour trouver son expéditeur. Si e
 - [Mondial Relay Belgique : Délai de garde en Locker ou Point Relais](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/quel-est-le-d%C3%A9lai-de-garde-dun-colis-en-locker-ou-point-relais/) – 5 jours en Belgique, puis retour à l'expéditeur
 - [Mondial Relay Belgique : Modifier le Point Relais de livraison](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/je-souhaite-modifier-le-point-relais-de-livraison-est-ce-possible/) – plus de changement de Point Relais une fois le colis pris en charge
 - [Universal Parcel Scraper : libellés Mondial Relay](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/mondial-relay/statuses.json) – « Retour à l'expéditeur », « Colis refusé »
-- [Universal Parcel Scraper : libellés Chronopost](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/chronopost/statuses.json) – « Colis en retour expéditeur », lu comme un problème, puis le retour à la livraison chez l'expéditeur
+- [Universal Parcel Scraper : libellés Chronopost](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/chronopost/statuses.json) – « Colis en retour expéditeur », lu comme un retour en cours jusqu'à la livraison chez l'expéditeur
 - [Universal Parcel Scraper : codes La Poste](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/la-poste/statuses.json) – retour (adresse incorrecte, délai de retrait dépassé, documents d'import non conformes), puis livraison à l'expéditeur
 - [Universal Parcel Scraper : statuts La Poste suisse](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/swiss-post/statuses.json) – un renvoi finit en « distribué » chez l'expéditeur
 - [bpost : Mon colis a été renvoyé à l'expéditeur](https://www.bpost.be/fr/faq/mon-colis-aurait-du-etre-livre-domicile-mais-ete-renvoye-lexpediteur-pourquoi-et-comment-puis-je) – raisons, 14 et 5 jours, retour par erreur

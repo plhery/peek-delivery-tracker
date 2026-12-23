@@ -1381,7 +1381,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     }
 
     func parse(_ raw: String) -> TrackingInputMatch {
-        let input = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let input = Self.replacing(Self.copiedPattern, in: raw.trimmingCharacters(in: .whitespacesAndNewlines), with: "", caseInsensitive: true)
         guard !input.isEmpty else { return Self.emptyMatch }
         if let memo = parsedInputs.object(forKey: input as NSString) { return memo.value }
         let match = parseTrimmed(input)
@@ -2023,7 +2023,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private func labelledNumberInText(_ raw: String) -> LabelledNumber? {
         let none = LabelledNumber(number: "", carriers: [])
         var from = 0
-        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["carrier", "bracketed", "number"], caseInsensitive: true) {
+        while let match = Self.namedMatch(in: raw, pattern: Self.labelledNumberPattern, from: from, names: ["wide", "carrier", "bracketed", "number"], caseInsensitive: true) {
             from = max(NSMaxRange(match.range), match.range.location + 1)
             guard let number = match.groups["number"] else { return nil }
             // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
@@ -2047,6 +2047,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             }
             let units = raw as NSString
             let start = NSMaxRange(match.range) - (number as NSString).length
+            // A number sign after a wide label is an order's: "Tracking information #1234567899".
+            if let wide = match.groups["wide"] {
+                let label = units.substring(with: NSRange(location: match.range.location, length: start - match.range.location))
+                if label.contains("#") || !followsWideLabel(wide, units.substring(from: start)) {
+                    from = match.range.location + 1
+                    continue
+                }
+            }
             let end = start + (groups.joined(separator: " ") as NSString).length
             if Self.matches(units.substring(from: end), pattern: Self.alternativeNumberPattern, caseInsensitive: true) { return none }
             // A sentence can end right after its number.
@@ -2081,6 +2089,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         return nil
     }
+
+    /// Whether the text from a wide label's number on (`labelledNumberPattern`) starts with one a parcel can have, as the
+    /// shared engine tells it (`followsWideLabel`): ten digits or more in one run that no letter, further group or decimal
+    /// continues, in some carrier's shape and no phone number, and after "Identcode" one with DHL's check digit.
+    private func followsWideLabel(_ label: String, _ after: String) -> Bool {
+        guard let digits = Self.capture(after, pattern: "^([0-9]{10,40})(?![\\p{L}0-9]|[.,/-][0-9]|[ \\t]+[0-9])"),
+              !Self.matches(digits, pattern: Self.phoneDigitsPattern) else { return false }
+        return label.lowercased() == "identcode" ? Self.isValidDhlIdentcode(digits) : detect(digits, inText: true).confidence != .none
+    }
+
+    /// A phone number written whole: at home, from abroad ("0049…"), or toll-free in North America and Russia.
+    private static let phoneDigitsPattern = "^(?:0[0-9]{8,12}|00[1-9][0-9]{8,12}|1?8(?:00|33|44|55|66|77|88)[0-9]{7}|8800[0-9]{7})$"
 
     /// Words that offer a second number: "1234567899 or 9987654321" holds two.
     private static let alternativeWords: Set<String> = ["or", "oder", "ou", "o", "of", "lub"]
@@ -2144,10 +2164,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 return numberBesideName(entry) ?? numberOfNamed(labelled.number, labelled.carriers) ?? makeMatch(labelled.number, source: .text)
             }
         }
-        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        // A tracking word pasted onto a number a carrier confidently claims, before or after it, its space lost: "SuiviJRT…MM".
         if !claimed, let glued = Self.capture(input, pattern: Self.gluedTrackingWordPattern, caseInsensitive: true),
            valid(glued), detect(glued).confidence == .high {
             return makeMatch(glued, source: .text)
+        }
+        if !claimed, let number = Self.capture(input, pattern: Self.trailingTrackingWordPattern, caseInsensitive: true),
+           valid(number), detect(number).confidence == .high {
+            return makeMatch(number, source: .text)
         }
         // A carrier's name vouches for the number before it, whatever the words' length.
         let whole = parts.carriers.isEmpty ? input : parts.number
@@ -2188,6 +2212,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR".
     private static let gluedTrackingWordPattern = "^(?:\(trackedWords))[.:#_-]*(?=\\p{L})([\\s\\S]*)"
+
+    /// The number before the same word, as a shop's "Tracking" link beside it copies: "YWE…Tracking".
+    private static let trailingTrackingWordPattern = "^([\\s\\S]+?)[.:#_-]*(?:\(trackedWords))$"
+
+    /// What a page's copy button says once pressed, selected with the number beside it: "01234567890128Copied!".
+    private static let copiedPattern =
+        "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
 
     /// A word among the groups of an entry. The letters a number prints apart are fewer,
     /// "RR 123 456 789 FR", and GLS's lettered Track IDs stand alone.
@@ -3141,14 +3172,30 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
     }
 
-    /// A tax or company number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
+    /// A tax number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
     /// Belgium's, Poland's and Slovakia's VAT numbers and some of Czechia's and Romania's are a country's code and ten
     /// digits, the shape of Amazon's tracking numbers, and a business prints its own in the signature of every email it
     /// sends (the scraper's `TAX_LABEL`).
     private static let taxLabelPattern: String = {
         let words = "vat|btw|tva|ust|mwst|uid|nip|di[cč]|i[cč]\\s*dph|cui|cif|nif|iva|moms|mva|alv|[aá]fa|pvm|pvn|ddv|oib|kmkr|tax|tin"
-        let qualifiers = "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
-        return "(?<![\\p{L}0-9])(?:\(words))(?:[\\s.\\-/]*(?:\(qualifiers))(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+        return "(?<![\\p{L}0-9])(?:\(words))(?:[\\s.\\-/]*(?:\(taxQualifiers))(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+    }()
+    private static let taxQualifiers =
+        "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
+
+    /// A company register's label, which an email's legal footer prints beside the VAT line: "Handelsregister:", "Company
+    /// number:", "KvK-nummer", "Org.nr", and a register that names its court or city before the number, "RCS Paris B". A
+    /// Swedish company number written with its country's code is the shape of Amazon's numbers too (`REGISTER_LABEL`).
+    private static let registerLabelPattern: String = {
+        let words = [
+            "handelsregister(?:nummer)?", "registernummer", "hr[ab]", "companies\\s+house",
+            "company(?:\\s+reg(?:istration|istered|\\.)?)?\\s*(?:number|no|nr|n[°º])", "registered(?:\\s+company)?\\s*(?:number|no|nr)",
+            "siren", "siret", "kvk", "kamer\\s+van\\s+koophandel", "organisationsnummer", "organisasjonsnummer", "org\\.?\\s*(?:nr|no)",
+            "krs", "regon", "rea", "cvr", "y-tunnus",
+        ].joined(separator: "|")
+        let placed = "rcs|registre\\s+du\\s+commerce(?:\\s+et\\s+des\\s+soci[eé]t[eé]s)?|registergericht|registro\\s+mercantil"
+        return "(?<![\\p{L}0-9])(?:\(words)|(?:\(placed))(?:[\\s,:]+\\p{L}[\\p{L}'’-]*){0,3})"
+            + "(?:[\\s.\\-/]*(?:\(taxQualifiers))(?!\\p{L}))*[\\s.,]*[:#]?\\s*$"
     }()
 
     /// A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
@@ -3188,12 +3235,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         replacing(trackingLabelOfOrderPattern, in: line, with: "$1", caseInsensitive: true)
     }
 
-    /// Whether the number starting at UTF-16 offset `index` of a text follows a tax or company number's label on its line.
+    /// Whether the number starting at UTF-16 offset `index` of a text follows a tax number's or a company register's label on its line.
     private static func followsTaxLabel(_ text: String, at index: Int) -> Bool {
         let text = text as NSString
         let newline = text.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: index))
         let start = max(newline.location == NSNotFound ? 0 : newline.location + 1, index - 48)
-        return matches(text.substring(with: NSRange(location: start, length: index - start)), pattern: taxLabelPattern, caseInsensitive: true)
+        let before = text.substring(with: NSRange(location: start, length: index - start))
+        return matches(before, pattern: taxLabelPattern, caseInsensitive: true) || matches(before, pattern: registerLabelPattern, caseInsensitive: true)
     }
 
     /// A phone's label: "Tel.:", "Telefon", "Fon", "Fax", "Mobil", or an address footer's one letter, "T:", "F." or "M:",
@@ -4040,8 +4088,35 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             + "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)"
             + "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
         let chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)"
+            + "|(?<!取)(?:快递|快遞|包裹)(?:号码|號碼|号|號)"
             + "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
-        return "(?:track(?:ing)?(?:\\s*\(suffix)|\(trackingCode)|(?!\\p{L}))"
+        // Words that name the parcel's number only beside a word for it: "Número de expedición", where "Fecha de
+        // expedición" dates it, "Consignment No.", "Shipping number", "Sendungs-Nr.", "Pakketnummer".
+        let numberLabel = [
+            "consignment\\s+\(suffix)", "shipping\\s+(?:numbers?(?:\\s?\\(s\\))?(?!\\p{L})|no\\.)",
+            "(?:sendungs|paket(?:schein)?|(?:sendungs)?verfolgungs|zendings?|pakket|verzend)[\\s-]?(?:nummer|nr\\.?)(?!\\p{L})",
+            "(?:(?:\(numberWords))\\s*(?:della\\s+|di\\s+)?)?lettera\\s+di\\s+vettura(?!\\p{L})(?:\\s*(?:\(numberWords)))?",
+            "(?:\(numberWords))\\s*(?:de\\s+)?expedici[oó]n(?!\\p{L})",
+            "(?:\(numberWords)|c[oó]digo)\\s*(?:de\\s+)?seguimento(?!\\p{L})",
+            "(?:\(numberWords))\\s*(?:listu\\s+przewozowego|[śs]ledzenia)(?!\\p{L})",
+            "номер\\p{L}{0,2}\\s+(?:для\\s+)?(?:відстеження|відправлення|посилки)(?!\\p{L})",
+        ].joined(separator: "|")
+        // "Track & Trace", "Track-en-trace".
+        let trackAndTrace = "track[\\s-]*(?:&(?:amp;)?|\\+|and|en|und)[\\s-]*trace"
+        // Labels a phone number, a shop's own number or a short code follows as well as a parcel's: the service line
+        // under "Sendungsverfolgung:", a goods note's "Номер накладной". `followsWideLabel` says which numbers they
+        // introduce. "Barcode" and "Localizador" are none of them: a product's, a ticket's and a booking's are digits alike.
+        let wideLabel = [
+            "(?:tracking\\s+(?:information|details|link)|sendungsverfolgung|ldv|[śs]ledzenie|\(trackAndTrace))(?=\\s*[:：])",
+            "(?:sendungs-?(?:id|code)|identcode)(?!\\p{L})",
+            "(?:\(numberWords))\\s*(?:di\\s+tracciabilit[àa]|nadania)(?!\\p{L})",
+            "номер\\p{L}{0,2}\\s+(?:накладно[йї]|ттн)(?!\\p{L})",
+        ].joined(separator: "|")
+        return "(?:(?<!\\p{L})(?<wide>\(wideLabel))|(?<!\\p{L})(?:\(numberLabel))"
+            + "|(?<!\\p{L})\(trackAndTrace)(?:\(trackingCode)|[\\s-]*(?:\(suffix)|(?:nummer|nr\\.?)(?!\\p{L})))"
+            // "Tracking-Nr.", but no "tracking-id": a mailing tool's own id stands after it.
+            + "|track(?:ing)?(?:\\s*\(suffix)|[\\s-]*(?:nummer|nr\\.?)(?!\\p{L})|\(trackingCode)"
+            + "|\\s+ref(?:erences?|\\.)?(?!\\p{L})(?:\\s+\(suffix))?|(?!\\p{L}))"
             + "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|\(suffix))|(?!\\p{L}))"
             + "|(?<!service\\s{1,3})(?:(?:\(numberWords))\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:\(parcelWords))(?!\\p{L})"
             + "(?:\\s*(?:\(numberWords)))?"

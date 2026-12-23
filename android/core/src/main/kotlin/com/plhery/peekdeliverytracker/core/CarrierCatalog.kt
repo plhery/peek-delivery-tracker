@@ -734,7 +734,8 @@ class CarrierCatalog private constructor(
     }
 
     fun parse(raw: String): TrackingInputMatch {
-        val input = raw.trimmingWhitespacesAndNewlines()
+        val trimmed = raw.trimmingWhitespacesAndNewlines()
+        val input = CatalogExpressions.replacing(copiedPattern, trimmed, "", caseInsensitive = true) ?: trimmed
         if (input.isEmpty()) return emptyMatch
         return memos.parsedInputs.getOrPut(input) { parseTrimmed(input) }
     }
@@ -1335,7 +1336,7 @@ class CarrierCatalog private constructor(
         val none = LabelledNumber("", emptyList())
         var from = 0
         while (true) {
-            val match = namedMatch(raw, labelledNumberPattern, from, listOf("carrier", "bracketed", "number"), caseInsensitive = true) ?: return null
+            val match = namedMatch(raw, labelledNumberPattern, from, listOf("wide", "carrier", "bracketed", "number"), caseInsensitive = true) ?: return null
             from = maxOf(match.end, match.start + 1)
             val number = match["number"] ?: return null
             // Words the catalog names no carrier by are the message's ("Suivi de votre colis :", "Suivi Commande :"): the
@@ -1356,6 +1357,12 @@ class CarrierCatalog private constructor(
                 if (!digits) break
             }
             val start = match.end - number.length
+            // A number sign after a wide label is an order's: "Tracking information #1234567899".
+            val wide = match["wide"]
+            if (wide != null && ('#' in raw.substring(match.start, start) || !followsWideLabel(wide, raw.substring(start)))) {
+                from = match.start + 1
+                continue
+            }
             if (matches(raw.substring(start + groups.joinToString(" ").length), alternativeNumberPattern, caseInsensitive = true)) {
                 return none
             }
@@ -1385,6 +1392,18 @@ class CarrierCatalog private constructor(
             val before = if (name != null) namedCarriers(name) else carriersNamedLast(raw.substring(lineStart, match.start))
             return LabelledNumber(candidate, before.ifEmpty { carriersNamedAfter(raw.substring(start + groups.joinToString(" ").length)) })
         }
+    }
+
+    /**
+     * Whether the text from a wide label's number on (`labelledNumberPattern`) starts with one a parcel can have, as the
+     * shared engine tells it (`followsWideLabel`): ten digits or more in one run that no letter, further group or
+     * decimal continues, in some carrier's shape and no phone number, and after "Identcode" one with DHL's check digit.
+     */
+    private fun followsWideLabel(label: String, after: String): Boolean {
+        val digits = capture(after, "^([0-9]{10,40})(?![\\p{L}0-9]|[.,/-][0-9]|[ \\t]+[0-9])") ?: return false
+        if (matches(digits, phoneDigitsPattern)) return false
+        return if (label.equals("identcode", ignoreCase = true)) isValidDhlIdentcode(digits)
+        else detect(digits, inText = true).confidence != CarrierMatch.Confidence.None
     }
 
     /** A short entry's number, the words typed after it and the carriers those name. */
@@ -1439,10 +1458,13 @@ class CarrierCatalog private constructor(
                     ?: makeMatch(labelled.number, TrackingInputMatch.Source.Text)
             }
         }
-        // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
+        // A tracking word pasted onto a number a carrier confidently claims, before or after it, its space lost: "SuiviJRT…MM".
         if (!claimed) {
             capture(input, gluedTrackingWordPattern, caseInsensitive = true)?.let { glued ->
                 if (valid(glued) && detect(glued).confidence == CarrierMatch.Confidence.High) return makeMatch(glued, TrackingInputMatch.Source.Text)
+            }
+            capture(input, trailingTrackingWordPattern, caseInsensitive = true)?.let { number ->
+                if (valid(number) && detect(number).confidence == CarrierMatch.Confidence.High) return makeMatch(number, TrackingInputMatch.Source.Text)
             }
         }
         // A carrier's name vouches for the number before it, whatever the words' length.
@@ -2074,6 +2096,13 @@ class CarrierCatalog private constructor(
         /** A tracking word an entry glues to its number, and the rest of the entry: "SuiviJRT…MM", "tracking:RR…FR". */
         private const val gluedTrackingWordPattern = "^(?:$trackedWords)[.:#_-]*(?=\\p{L})([\\s\\S]*)"
 
+        /** The number before the same word, as a shop's "Tracking" link beside it copies: "YWE…Tracking". */
+        private const val trailingTrackingWordPattern = "^([\\s\\S]+?)[.:#_-]*(?:$trackedWords)$"
+
+        /** What a page's copy button says once pressed, selected with the number beside it: "01234567890128Copied!". */
+        private const val copiedPattern =
+            "(?<=[0-9][A-Z]{0,3})\\s*(?:copied|copié|kopiert|copiado|copiato|gekopieerd|skopiowano)!?$"
+
         /** A word among the groups of an entry. The letters a number prints apart are fewer, "RR 123 456 789 FR",
          * and GLS's lettered Track IDs stand alone. */
         private fun holdsWord(entry: String): Boolean =
@@ -2626,15 +2655,34 @@ class CarrierCatalog private constructor(
         }
 
         /**
-         * A tax or company number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
+         * A tax number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
          * Belgium's, Poland's and Slovakia's VAT numbers and some of Czechia's and Romania's are a country's code and
          * ten digits, the shape of Amazon's tracking numbers, and a business prints its own in the signature of every
          * email it sends (the scraper's `TAX_LABEL`).
          */
         private val taxLabelPattern: String = run {
             val words = "vat|btw|tva|ust|mwst|uid|nip|di[cč]|i[cč]\\s*dph|cui|cif|nif|iva|moms|mva|alv|[aá]fa|pvm|pvn|ddv|oib|kmkr|tax|tin"
-            val qualifiers = "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
-            "(?<![\\p{L}0-9])(?:$words)(?:[\\s.\\-/]*(?:$qualifiers)(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+            "(?<![\\p{L}0-9])(?:$words)(?:[\\s.\\-/]*(?:$TAX_QUALIFIERS)(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+        }
+        private const val TAX_QUALIFIERS =
+            "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
+
+        /**
+         * A company register's label, which an email's legal footer prints beside the VAT line: "Handelsregister:",
+         * "Company number:", "KvK-nummer", "Org.nr", and a register that names its court or city before the number, "RCS
+         * Paris B". A Swedish company number written with its country's code is the shape of Amazon's numbers too
+         * (`REGISTER_LABEL`).
+         */
+        private val registerLabelPattern: String = run {
+            val words = listOf(
+                "handelsregister(?:nummer)?", "registernummer", "hr[ab]", "companies\\s+house",
+                "company(?:\\s+reg(?:istration|istered|\\.)?)?\\s*(?:number|no|nr|n[°º])", "registered(?:\\s+company)?\\s*(?:number|no|nr)",
+                "siren", "siret", "kvk", "kamer\\s+van\\s+koophandel", "organisationsnummer", "organisasjonsnummer", "org\\.?\\s*(?:nr|no)",
+                "krs", "regon", "rea", "cvr", "y-tunnus",
+            ).joinToString("|")
+            val placed = "rcs|registre\\s+du\\s+commerce(?:\\s+et\\s+des\\s+soci[eé]t[eé]s)?|registergericht|registro\\s+mercantil"
+            "(?<![\\p{L}0-9])(?:$words|(?:$placed)(?:[\\s,:]+\\p{L}[\\p{L}'’-]*){0,3})" +
+                "(?:[\\s.\\-/]*(?:$TAX_QUALIFIERS)(?!\\p{L}))*[\\s.,]*[:#]?\\s*$"
         }
 
         /** An order's words, and those for a number, in the door's languages and a few more. */
@@ -2679,10 +2727,11 @@ class CarrierCatalog private constructor(
         private fun withoutLabelsOrder(line: String): String =
             CatalogExpressions.keepingFirstGroup(trackingLabelOfOrderPattern, line, caseInsensitive = true) ?: line
 
-        /** Whether the number starting at `index` of a text follows a tax or company number's label on its line. */
+        /** Whether the number starting at `index` of a text follows a tax number's or a company register's label on its line. */
         private fun followsTaxLabel(text: String, index: Int): Boolean {
             val lineStart = text.lastIndexOf('\n', index - 1) + 1
-            return matches(text.substring(maxOf(lineStart, index - 48), index), taxLabelPattern, caseInsensitive = true)
+            val before = text.substring(maxOf(lineStart, index - 48), index)
+            return matches(before, taxLabelPattern, caseInsensitive = true) || matches(before, registerLabelPattern, caseInsensitive = true)
         }
 
         /**
@@ -2897,8 +2946,35 @@ class CarrierCatalog private constructor(
                 "|номер[а-яё]{0,2}\\s+(?:для\\s+)?(?:отслеживания|отправления|посылки|почтового\\s+отправления)" +
                 "|почтов(?:ый|ого|ым)\\s+идентификатор[а-яё]{0,2}|шпи)(?!\\p{L})"
             val chinese = "(?:(?:运|運|快递|快遞|物流|包裹)(?:单|單)(?:号|號|编号|編號)|(?:运|運)(?:单|單)" +
+                "|(?<!取)(?:快递|快遞|包裹)(?:号码|號碼|号|號)" +
                 "|(?:追踪|追蹤|跟踪|跟蹤)(?:单号|單號|号码|號碼|编号|編號|号|號|码|碼))(?:\\s*(?:是|为|為))?"
-            "(?:track(?:ing)?(?:\\s*$suffix|$trackingCode|(?!\\p{L}))" +
+            // Words that name the parcel's number only beside a word for it: "Número de expedición", where "Fecha de
+            // expedición" dates it, "Consignment No.", "Shipping number", "Sendungs-Nr.", "Pakketnummer".
+            val numberLabel = listOf(
+                "consignment\\s+$suffix", "shipping\\s+(?:numbers?(?:\\s?\\(s\\))?(?!\\p{L})|no\\.)",
+                "(?:sendungs|paket(?:schein)?|(?:sendungs)?verfolgungs|zendings?|pakket|verzend)[\\s-]?(?:nummer|nr\\.?)(?!\\p{L})",
+                "(?:(?:$numberWords)\\s*(?:della\\s+|di\\s+)?)?lettera\\s+di\\s+vettura(?!\\p{L})(?:\\s*(?:$numberWords))?",
+                "(?:$numberWords)\\s*(?:de\\s+)?expedici[oó]n(?!\\p{L})",
+                "(?:$numberWords|c[oó]digo)\\s*(?:de\\s+)?seguimento(?!\\p{L})",
+                "(?:$numberWords)\\s*(?:listu\\s+przewozowego|[śs]ledzenia)(?!\\p{L})",
+                "номер\\p{L}{0,2}\\s+(?:для\\s+)?(?:відстеження|відправлення|посилки)(?!\\p{L})",
+            ).joinToString("|")
+            // "Track & Trace", "Track-en-trace".
+            val trackAndTrace = "track[\\s-]*(?:&(?:amp;)?|\\+|and|en|und)[\\s-]*trace"
+            // Labels a phone number, a shop's own number or a short code follows as well as a parcel's: the service line
+            // under "Sendungsverfolgung:", a goods note's "Номер накладной". `followsWideLabel` says which numbers they
+            // introduce. "Barcode" and "Localizador" are none of them: a product's, a ticket's and a booking's are digits alike.
+            val wideLabel = listOf(
+                "(?:tracking\\s+(?:information|details|link)|sendungsverfolgung|ldv|[śs]ledzenie|$trackAndTrace)(?=\\s*[:：])",
+                "(?:sendungs-?(?:id|code)|identcode)(?!\\p{L})",
+                "(?:$numberWords)\\s*(?:di\\s+tracciabilit[àa]|nadania)(?!\\p{L})",
+                "номер\\p{L}{0,2}\\s+(?:накладно[йї]|ттн)(?!\\p{L})",
+            ).joinToString("|")
+            "(?:(?<!\\p{L})(?<wide>$wideLabel)|(?<!\\p{L})(?:$numberLabel)" +
+                "|(?<!\\p{L})$trackAndTrace(?:$trackingCode|[\\s-]*(?:$suffix|(?:nummer|nr\\.?)(?!\\p{L})))" +
+                // "Tracking-Nr.", but no "tracking-id": a mailing tool's own id stands after it.
+                "|track(?:ing)?(?:\\s*$suffix|[\\s-]*(?:nummer|nr\\.?)(?!\\p{L})|$trackingCode" +
+                "|\\s+ref(?:erences?|\\.)?(?!\\p{L})(?:\\s+$suffix)?|(?!\\p{L}))" +
                 "|(?:parcel|package|shipment|waybill|awb)(?:\\s+(?:tracking(?!\\p{L})|$suffix)|(?!\\p{L}))" +
                 "|(?<!service\\s{1,3})(?:(?:$numberWords)\\s*(?:(?:de|du|di|del|do|da)\\s+|d')?)?(?:$parcelWords)(?!\\p{L})" +
                 "(?:\\s*(?:$numberWords))?" +
@@ -2920,6 +2996,9 @@ class CarrierCatalog private constructor(
          * catalog knows: "(order)" makes it another number's label. */
         private const val bracketedLabelPattern =
             "^(?:awb|(?:air\\s?)?way\\s?bill|consignment|docket|tracking)(?:\\s(?:no|number|id|code))?$"
+
+        /** A phone number written whole: at home, from abroad ("0049…"), or toll-free in North America and Russia. */
+        private const val phoneDigitsPattern = "^(?:0[0-9]{8,12}|00[1-9][0-9]{8,12}|1?8(?:00|33|44|55|66|77|88)[0-9]{7}|8800[0-9]{7})$"
 
         /** A page's name: words in small letters joined by hyphens, then a short number. No carrier writes its number so. */
         private const val pageNamePattern = "^[a-z]+(?:-[a-z]+)*-[0-9]{1,3}$"

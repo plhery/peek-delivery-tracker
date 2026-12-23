@@ -50,6 +50,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.Localizer
@@ -1134,6 +1135,27 @@ class ParcelLinkSheetTest {
         check(exists(JOURNAL_TOGGLE))
         assertFalse(exists(JOURNAL_PREDICTED))
         assertFalse(shows(text("timeline.predicted.note")))
+    }
+
+    @Test
+    fun aLinkWaitingAtItsPickupPointSaysUntilWhenCountedOnce() {
+        CollectByShown.reset()
+        show(
+            FakeParcelLinks().apply {
+                read = { _, _ ->
+                    val response = LinkFixtures.viewer()
+                    val parcel = response.parcel
+                    val ready = parcel.trackingEvents.first().copy(
+                        stage = TrackingStage.ReadyForPickup, description = "Ready for pickup", occurredAt = "2026-10-29T08:00:00Z",
+                    )
+                    response.copy(parcel = parcel.copy(pickupDeadline = "2026-11-04", trackingEvents = listOf(ready)))
+                }
+            },
+        )
+        open()
+        assertTrue(shows("ollect by Wed 4 Nov"))
+        assertEquals(1, links.actions.count { it == "parcel-collect-by-shown" })
+        CollectByShown.reset()
     }
 
     // As src/peek/ParcelPage.test.tsx: a carrier that wrote the whole timeline ahead, nothing confirmed past the label.

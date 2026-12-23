@@ -1414,17 +1414,22 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
     }
 }
 
+/** Counts a card or a parcel's page naming the last day to collect it, which a copy no longer updated doesn't. */
+@Composable
+internal fun CollectByCounted(state: DeliveriesState, parcel: Parcel) =
+    CollectByCounted(parcel, named = !state.source.isFrozen(parcel), state.source::action)
+
 /**
- * Counts a card or a parcel's page naming the last day to collect it ([Localizer.parcelCollectBy]), which a copy no
- * longer updated doesn't: once a day for each parcel ([CollectByShown]), as the web counts its cards and pages.
+ * Counts a parcel's last day to collect it ([Localizer.parcelCollectBy]) where it is [named]: once a day for each parcel
+ * ([CollectByShown]), as the web counts its cards and pages.
  */
 @Composable
-internal fun CollectByCounted(state: DeliveriesState, parcel: Parcel) {
+internal fun CollectByCounted(parcel: Parcel, named: Boolean, action: (String) -> Unit) {
     val localizer = LocalLocalizer.current
     val now = LocalNow.current
-    val shown = !state.source.isFrozen(parcel) && localizer.parcelCollectBy(parcel, now()) != null
+    val shown = named && localizer.parcelCollectBy(parcel, now()) != null
     LaunchedEffect(parcel.id, shown) {
-        if (shown && CollectByShown.take(parcel.id, now())) state.source.action(CollectByShown.action)
+        if (shown && CollectByShown.take(parcel.id, now())) action(CollectByShown.action)
     }
 }
 

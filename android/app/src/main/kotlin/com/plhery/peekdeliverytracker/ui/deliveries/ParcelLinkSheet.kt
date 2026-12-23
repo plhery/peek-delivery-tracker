@@ -1024,6 +1024,7 @@ private fun SharedParcelCard(
     val checksStopped = if (gift) null else localizer.checksStoppedText(parcel)
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
+    CollectByCounted(parcel, named = true, source::action)
     ReturningCounted(parcel, source::action)
     // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
     val showPeekAi by source.showPeekAi.collectAsState()

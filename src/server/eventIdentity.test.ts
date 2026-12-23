@@ -754,14 +754,23 @@ describe('a scan dated by its day alone, whose place in the day moves', () => {
     expect(heldPastFirstStored([scan], [midnight], new Map([['brt:day', 'brt:midnight']])).size).toBe(0);
   });
 
-  it('needs the same source, day, stage, wording, place and code', () => {
+  it('takes over a row a release read in another stage, after the rows in the stage of a scan', () => {
+    // DHL dates a refusal by its day: stored as the return, now read as the start of the way back.
+    const returned = { ...row, provider_event_id: 'brt:returned', stage: 'returned' };
+    const back = { ...scan, stage: 'exception' };
+    expect(pairs(sameDayScans([back], [returned]))).toEqual([['brt:day', 'brt:returned']]);
+    expect(pairs(sameDayScans([back], [returned, { ...row, stage: 'exception', created_at: '2026-12-15T09:00:00Z' }]))).toEqual([['brt:day', 'brt:stored']]);
+    // The scan in the row's stage keeps it, though the other comes first.
+    expect(pairs(sameDayScans([{ ...back, provider_event_id: 'brt:other' }, scan], [row]))).toEqual([['brt:day', 'brt:stored']]);
+  });
+
+  it('needs the same source, day, wording, place and code', () => {
     for (const other of [
       { ...row, provider_event_id: 'gls-it:stored' },
       { ...row, provider_event_id: 'app:stored' },
       at('stored', '2026-12-14', '2026-12-13T23:00:00+00:00'),
       // An evening in UTC may be the next day on the carrier's clock.
       at('stored', '2026-12-15T23:30:00Z', '2026-12-15T23:30:00+00:00'),
-      { ...row, stage: 'in_transit' },
       { ...row, description: 'CONSEGNA RINVIATA' },
       { ...row, location: 'OTHER DEPOT' },
       { ...row, raw_data: { local_time: '2026-12-15', observed_without_provider_timestamp: true } },

@@ -602,7 +602,8 @@ export function clockedThatDay(scan: JsonObject, row: JsonObject): boolean {
 
 /**
  * Maps the computed identity of each new scan dated by its day alone to the stored row of that day the same source
- * told in the same words, stage and place, with codes that agree when both carry one. Such a scan stands after the
+ * told in the same words and place, with codes that agree when both carry one: a row in its stage first, else one a release
+ * read in another stage, which the scan then restages. Such a scan stands after the
  * scans of its day (`afterSameDayScans`), so its instant moves from check to check and matches no row by it: BRT's page
  * gives a delivery round by its day, and the row it first took over is the DPD group's, stored under another identity.
  * Never an observation, a scan whose own identity is stored nor a row an event of the batch carries; of several rows,
@@ -618,13 +619,13 @@ export function sameDayScans(
   const claimed = new Set(events.map(identity));
   const rows = stored.filter((row) => !claimed.has(identity(row)) && !observedOnly(row))
     .sort((left, right) => String(left.created_at ?? '').localeCompare(String(right.created_at ?? '')) || instantOf(left) - instantOf(right));
-  for (const scan of events) {
+  for (const inItsStage of [true, false]) for (const scan of events) {
     const id = identity(scan);
     const day = dayOf(scan);
-    if (day === null || ['', 'app'].includes(sourceOf(id)) || storedIds.has(id) || observedOnly(scan) || wordingOf(scan) === '') continue;
+    if (day === null || matched.has(id) || ['', 'app'].includes(sourceOf(id)) || storedIds.has(id) || observedOnly(scan) || wordingOf(scan) === '') continue;
     const taken = new Set(matched.values());
     const row = rows.find((candidate) => !taken.has(identity(candidate)) && sameSource(scan, candidate) && calendarDay(candidate) === day
-      && stageOf(candidate) === stageOf(scan) && wordingOf(candidate) === wordingOf(scan) && placeOf(candidate) === placeOf(scan)
+      && (!inItsStage || stageOf(candidate) === stageOf(scan)) && wordingOf(candidate) === wordingOf(scan) && placeOf(candidate) === placeOf(scan)
       && codesAgree(scan, candidate));
     if (!row) continue;
     matched.set(id, identity(row));

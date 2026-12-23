@@ -65,7 +65,7 @@ El contrato de transporte lo firma el remitente con DPD, por lo que ante daños,
 
 Canales publicados en las páginas suizas de DPD en noviembre de 2026 para todo el país:
 
-- **Teléfono:** `058 311 13 13` (desde fuera de Suiza: `+41 58 311 13 13`), de lunes a viernes de `08:00` a `18:00`, máximo `CHF 0.08`/min desde Suiza. El 24 y el 31 de diciembre de 2026: de `08:00` a `12:00`.
+- **Teléfono:** `058 311 13 13` (desde fuera de Suiza: `+41 58 311 13 13`), de lunes a viernes de `08:00` a `18:00`, máximo `CHF 0,08`/min desde Suiza. El 24 y el 31 de diciembre de 2026: de `08:00` a `12:00`.
 - **Formulario en línea:** botón «Contact DPD» en la [página de soporte de DPD Suiza](https://www.dpd.com/ch/en/support-centre/your-request/).
 - **Correo electrónico:** no existe buzón de atención para destinatarios (el aviso legal *Impressum* indica usar únicamente el formulario de contacto).
 

@@ -65,7 +65,7 @@ Umowę przewozu zawiera z DPD nadawca, dlatego w razie uszkodzenia, zaginięcia 
 
 Dane kontaktowe ze szwajcarskich stron DPD (stan na listopad 2026 r., dla całego kraju):
 
-- **Telefon:** `058 311 13 13` (z zagranicy: `+41 58 311 13 13`), od poniedziałku do piątku w godz. `08:00–18:00`, maksymalnie `CHF 0.08`/min w Szwajcarii. W dniach 24 i 31 grudnia 2026 r.: `08:00–12:00`.
+- **Telefon:** `058 311 13 13` (z zagranicy: `+41 58 311 13 13`), od poniedziałku do piątku w godz. `08:00–18:00`, maksymalnie `0,08 CHF`/min w Szwajcarii. W dniach 24 i 31 grudnia 2026 r.: `08:00–12:00`.
 - **Formularz online:** przycisk „Contact DPD” na [stronie wsparcia DPD Szwajcaria](https://www.dpd.com/ch/en/support-centre/your-request/).
 - **Adres e-mail:** brak skrzynki e-mail dla odbiorców paczek (nota prawna *Impressum* odsyła wyłącznie do formularza kontaktowego).
 

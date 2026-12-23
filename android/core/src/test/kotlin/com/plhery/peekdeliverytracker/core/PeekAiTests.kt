@@ -275,7 +275,7 @@ class PeekAiTests {
         assertEquals(english.peekAiReason(missed, "DPD", now), english.peekAiReason(missed.copy(parcelsAbout = PeekAiParcelsAbout.Dozens), "DPD", now))
         val russian = Localizer(AppLanguage.Ru)
         val thousands = russian.peekAiReason(sooner.copy(parcelsAbout = PeekAiParcelsAbout.Thousands), "DPD", now)
-        assertTrue(thousands, thousands.startsWith("Peek AI учится на тысячах посылок,"))
+        assertTrue(thousands, thousands.startsWith("Peek AI обучен на тысячах посылок,"))
         val hundreds = russian.peekAiReason(notToday.copy(parcelsAbout = PeekAiParcelsAbout.Hundreds), "DPD", now)
         assertTrue(hundreds, hundreds.contains("Из сотен посылок,"))
     }
@@ -306,19 +306,19 @@ class PeekAiTests {
             english.peekAiWhy(behind, "DPD", now),
         )
         assertEquals(
-            "Quickpac gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.",
+            "Quickpac gave this date before scanning the parcel. Parcels Peek has followed that were given a date this early on often arrived after it.",
             english.peekAiReason(label, "Quickpac", now),
         )
         assertEquals(
-            "Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that had a date this early, many arrived after it.",
+            "Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that were given a date this early on, many arrived after it.",
             english.peekAiReason(label.copy(parcelsAbout = PeekAiParcelsAbout.Hundreds), "Quickpac", now),
         )
         assertEquals(
-            "The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.",
+            "The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed that had scans like this one’s so close to their date, many arrived after it.",
             english.peekAiReason(behind, "DPD", now),
         )
         assertEquals(
-            "The carrier’s date is the next delivery day. Parcels Peek has followed with scans like this one’s that close to their date often arrived after it.",
+            "The carrier’s date is the next delivery day. Parcels Peek has followed that had scans like this one’s so close to their date often arrived after it.",
             english.peekAiReason(behind.copy(parcelsAbout = null), "DPD", now),
         )
         // Never "right": a doubt claims only how often such parcels came later.

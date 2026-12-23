@@ -411,7 +411,7 @@ describe('ParcelPage stages and troubles', () => {
 
   it('says Peek could not read a carrier that gave no answer yet, rather than that the carrier has not scanned the parcel', async () => {
     await shown(view([scan('pending', 60, 'Tracking added')], { syncStatus: 'waiting', carrierUnanswered: true }));
-    expect(within(card()).getByText('Peek couldn’t read DHL’s tracking yet.')).toBeVisible();
+    expect(within(card()).getByText('Peek hasn’t been able to read DHL’s tracking yet.')).toBeVisible();
     expect(screen.queryByText(/hasn’t scanned the parcel yet/)).toBeNull();
   });
 

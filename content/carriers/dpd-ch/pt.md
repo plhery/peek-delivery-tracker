@@ -65,7 +65,7 @@ O contrato é entre o remetente e a DPD: em caso de dano, perda ou falta de cont
 
 Canais verificados nas páginas suíças da DPD em novembro de 2026, para todo o país:
 
-- **Telefone:** `058 311 13 13` (do estrangeiro: `+41 58 311 13 13`), de segunda a sexta-feira das 8h00 às 18h00, até `CHF 0.08`/min na Suíça. A 24 e 31 de dezembro de 2026: 8h00–12h00.
+- **Telefone:** `058 311 13 13` (do estrangeiro: `+41 58 311 13 13`), de segunda a sexta-feira das 8h00 às 18h00, até `CHF 0,08`/min na Suíça. A 24 e 31 de dezembro de 2026: 8h00–12h00.
 - **Formulário:** botão de contacto na [página de apoio da DPD Suíça](https://www.dpd.com/ch/fr/centre-de-support/votre-demande/).
 - **Email:** inexistente para destinatários (o *Impressum* remete apenas para o formulário).
 

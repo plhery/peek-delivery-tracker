@@ -151,7 +151,7 @@ describe('Peek AI’s words', () => {
     // Without a word for how many, the Why names none.
     expect(peekAiReason(SOONER, 'DPD', words())).toBe('Most parcels Peek has followed with scans like this one’s came before the date their carrier gave.');
     const russian = inLanguage('ru', ru, 'ru-RU');
-    expect(peekAiReason({ ...SOONER, parcels_about: 'thousands' }, 'DPD', russian)).toMatch(/^Peek AI учится на тысячах посылок,/);
+    expect(peekAiReason({ ...SOONER, parcels_about: 'thousands' }, 'DPD', russian)).toMatch(/^Peek AI обучен на тысячах посылок,/);
     expect(peekAiReason({ ...NOT_TODAY, parcels_about: 'hundreds' }, 'DPD', russian)).toContain('Из сотен посылок,');
   });
 
@@ -172,13 +172,13 @@ describe('Peek AI’s words', () => {
     expect(peekAiCarrierWord(BEHIND, 'DPD', 'tomorrow', words())).toBe('DPD says tomorrow');
     expect(peekAiWhy(LABEL, 'Quickpac', words())).toBe('Quickpac hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.');
     expect(peekAiWhy(BEHIND, 'DPD', words())).toBe('DPD says Wed 25 Nov. Parcels with scans like this one’s arrived after the carrier’s date 5 times in 10.');
-    expect(peekAiReason(LABEL, 'Quickpac', words())).toBe('Quickpac gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.');
+    expect(peekAiReason(LABEL, 'Quickpac', words())).toBe('Quickpac gave this date before scanning the parcel. Parcels Peek has followed that were given a date this early on often arrived after it.');
     expect(peekAiReason({ ...LABEL, parcels_about: 'hundreds' }, 'Quickpac', words()))
-      .toBe('Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that had a date this early, many arrived after it.');
+      .toBe('Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that were given a date this early on, many arrived after it.');
     expect(peekAiReason(BEHIND, 'DPD', words()))
-      .toBe('The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.');
+      .toBe('The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed that had scans like this one’s so close to their date, many arrived after it.');
     expect(peekAiReason({ ...BEHIND, parcels_about: undefined }, 'DPD', words()))
-      .toBe('The carrier’s date is the next delivery day. Parcels Peek has followed with scans like this one’s that close to their date often arrived after it.');
+      .toBe('The carrier’s date is the next delivery day. Parcels Peek has followed that had scans like this one’s so close to their date often arrived after it.');
     // Never "right": a doubt claims only how often such parcels came later.
     expect(peekAiRecord(LABEL, words())).toBe('Parcels like this one arrived after the carrier’s date 6 times in 10.');
     expect(peekAiRecord(BEHIND, words())).toBe('Parcels like this one arrived after the carrier’s date 5 times in 10.');

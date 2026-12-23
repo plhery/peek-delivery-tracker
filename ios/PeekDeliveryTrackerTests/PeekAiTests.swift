@@ -267,7 +267,7 @@ final class PeekAiTests: XCTestCase {
 
         english.language = .ru
         let thousands = english.peekAiReason(with(sooner) { $0.parcelsAbout = .thousands }, carrier: "DPD", now: now)
-        XCTAssertTrue(thousands.hasPrefix("Peek AI учится на тысячах посылок,"), thousands)
+        XCTAssertTrue(thousands.hasPrefix("Peek AI обучен на тысячах посылок,"), thousands)
         let hundreds = english.peekAiReason(with(notToday) { $0.parcelsAbout = .hundreds }, carrier: "DPD", now: now)
         XCTAssertTrue(hundreds.contains("Из сотен посылок,"), hundreds)
     }
@@ -348,12 +348,12 @@ final class PeekAiTests: XCTestCase {
         XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: "tomorrow"), "UPS says tomorrow")
         XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: nil), "UPS says Wed 25 Nov")
         XCTAssertEqual(english.peekAiReason(label, carrier: "UPS", now: now),
-                       "UPS gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.")
+                       "UPS gave this date before scanning the parcel. Parcels Peek has followed that were given a date this early on often arrived after it.")
         XCTAssertEqual(english.peekAiReason(with(label) { $0.parcelsAbout = .dozens }, carrier: "UPS", now: now),
-                       "UPS gave this date before scanning the parcel. Of dozens of parcels Peek has followed that had a date this early, many arrived after it.")
+                       "UPS gave this date before scanning the parcel. Of dozens of parcels Peek has followed that were given a date this early on, many arrived after it.")
         XCTAssertEqual(english.peekAiReason(behind, carrier: "DPD", now: now), english.text("peekAi.reason.behind"))
         XCTAssertEqual(english.peekAiReason(with(behind) { $0.parcelsAbout = .thousands }, carrier: "DPD", now: now),
-                       "The carrier’s date is the next delivery day. Of thousands of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.")
+                       "The carrier’s date is the next delivery day. Of thousands of parcels Peek has followed that had scans like this one’s so close to their date, many arrived after it.")
         XCTAssertEqual(english.peekAiRecord(label), "Parcels like this one arrived after the carrier’s date 6 times in 10.")
         XCTAssertEqual(english.peekAiRecord(behind), "Parcels like this one arrived after the carrier’s date 5 times in 10.")
         XCTAssertNil(english.peekAiStrip(label, now: now))

@@ -3,7 +3,7 @@ title: Blue Dart tracking: waybill numbers and statuses explained
 description: Track a Blue Dart India parcel by 11-digit waybill: what Shipment Further Connected and Cnee Refused Id/Otp mean, ICC Worldwide hand-offs and Peek setup.
 slug: blue-dart-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Blue Dart is an Indian courier whose shipments are tracked by an 11-digit waybill number (the last digit is a check digit) from your sender's shipping email or order page. Paste the waybill in the box above (or enter it on bluedart.com) to check India-time scans such as `Shipment Further Connected` or `Shipment Out For Delivery`. Peek couldn't check Blue Dart's website directly for this page, so every detail below comes from what Peek's tracking code reads from Blue Dart's public tracker.
@@ -88,7 +88,7 @@ Paste the waybill in [Peek](/). Several carriers use 11 digits, so Peek doesn't 
 
 If no carrier knows the number yet, add it all the same, or pick Blue Dart yourself: Peek follows more than 5,500 carriers. Peek lists Blue Dart only when the check digit adds up. If yours doesn't and you're sure of the number, search the carrier list for Blue Dart: Peek asks it all the same. A bluedart.com tracking link with the waybill in it (`trackNo=`) works too: Peek takes the number from it and names Blue Dart at once ("Detected carrier").
 
-Filed under Blue Dart, a shipment shows "Waiting for Blue Dart" until its first scan, or "Check the tracking number" if Blue Dart still doesn't know the number after two days; added without a carrier, "No tracking history yet". Peek reads Blue Dart's public tracker by the waybill alone, with no account: the status Blue Dart gives the shipment, then each scan in Blue Dart's words with its place, read on India time. It leaves out the recipient's details and shows no expected delivery date. The link on the parcel's page, "Open the Blue Dart website", opens the waybill on Blue Dart's tracker.
+Filed under Blue Dart, a shipment shows "Waiting for Blue Dart" until its first scan, or "Check the tracking number" if Blue Dart still doesn't know the number after two days; added without a carrier, "No tracking history yet". Peek reads Blue Dart's public tracker by the waybill alone, with no account: the status Blue Dart gives the shipment, then each scan in Blue Dart's words with its place, read on India time. It shows the expected delivery date when Blue Dart gives one. The link on the parcel's page, "Open the Blue Dart website", opens the waybill on Blue Dart's tracker.
 
 While you have the shipment open, or on its delivery day with notifications on, and Blue Dart's own tracker answers, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day Blue Dart scans the shipment out for delivery; otherwise hourly. After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When only tracking services answer, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the shipment is out for delivery while you have it open or notifications are on. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only".
 

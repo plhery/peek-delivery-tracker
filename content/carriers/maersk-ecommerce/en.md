@@ -17,6 +17,7 @@ Maersk eCommerce issues 19-character parcel numbers beginning with `1M`, followe
 | `1MAB4829C7360514928` | 19-character Maersk eCommerce parcel code (`1M` + 7-char client code + 10 digits). |
 | `1MKX7391E4829173605` | Alternative 19-character `1M` parcel number used on North American or European routes. |
 | `1MSPXABC482917360514829173` | 26-character Maersk eCommerce SpeedX parcel number (`1MSPX` + 3 letters + 18 digits). |
+| `TYPABC748291736` | Number of a B2C Europe parcel: `TYP`, three letters, a letter or digit and 8 digits. Peek and Maersk's other tracker, trackyourparcel.eu, also need the delivery postcode; the shop's own trackyourparcel.eu link opens the parcel without it. |
 
 Check your retailer's dispatch email or order-tracking link (`maersk.com/tracking/parcel/...`) for the `1M` number. Maersk's tracker can name the last-mile carrier and the number that carrier gave the parcel. See [tracking number formats](guide:tracking-number-formats).
 
@@ -65,7 +66,7 @@ Maersk's support page offers a live chat and case management, mostly for its bus
 
 [Peek](/) asks Maersk eCommerce alone when you enter a 19-character `1M` parcel number (`1MAB4829C7360514928` or `1MKX7391E4829173605`, invented): while checking, Peek shows "Checking tracking services…", and once Maersk's tracker confirms it, "Maersk eCommerce has this parcel." While Maersk doesn't list it yet, Peek shows "Probably Maersk eCommerce" and "Waiting for Maersk eCommerce’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Maersk eCommerce still doesn’t list it after a week. Check the number with the sender, or choose another carrier." A 26-character `1MSPX` number (`1MSPXABC482917360514829173`, invented) or a tracking link from maersk.com that carries the parcel number names Maersk eCommerce straight away ("Detected carrier").
 
-If you ever need to select Maersk eCommerce manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `B2C Europe`, `InterPost`, `Maersk Parcel`, `Maersk E-Delivery` or `TrackYourParcel` finds it too). Peek can track only a 19-character `1M` parcel number or a 26-character `1MSPX` SpeedX number at Maersk eCommerce; for any other number it says "Maersk eCommerce doesn’t issue numbers like this one".
+If you ever need to select Maersk eCommerce manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `B2C Europe`, `InterPost`, `Maersk Parcel`, `Maersk E-Delivery` or `TrackYourParcel` finds it too). At Maersk eCommerce Peek can track a 19-character `1M` parcel number, a 26-character `1MSPX` SpeedX number, a `TYP` number with the delivery postcode, or a shop's trackyourparcel.eu link; for any other number it says "Maersk eCommerce doesn’t issue numbers like this one".
 
 Filed under Maersk eCommerce before its first scan, a parcel shows "Waiting for Maersk eCommerce"; if Maersk still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Maersk eCommerce yet."
 
@@ -101,5 +102,5 @@ Maersk consolidates and transports the parcel between hubs and then hands final 
 - [Maersk: E-Commerce Parcel Delivery Services](https://www.maersk.com/supply-chain-logistics/e-commerce-logistics) – 80M+ annual parcels, 75+ integrated carriers, North America & Europe domestic/international/returns networks
 - [Maersk: Official Website](https://www.maersk.com/) – global logistics portal and parcel tracking entry
 - [Maersk: Support & FAQs](https://www.maersk.com/support) – official Maersk support portal
-- [Universal Parcel Scraper: maersk-ecommerce](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/maersk-ecommerce) – 19-character `1M` and 26-character `1MSPX` formats, `maersk.com` parcel tracking links, 70000–77200 status codes, ETA and country, and Amazon/OnTrac/DPD-AT hand-over rules
+- [Universal Parcel Scraper: maersk-ecommerce](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/maersk-ecommerce) – 19-character `1M`, 26-character `1MSPX` and `TYP` formats, `maersk.com` and trackyourparcel.eu tracking links, 70000–77200 status codes, ETA and country, and Amazon/OnTrac/DPD-AT hand-over rules
 :::

@@ -3,7 +3,7 @@ title: Rastreamento CDEK (СДЭК): números de pedido e status
 description: Rastreie uma encomenda CDEK (СДЭК): formato do número de pedido, significado dos status em russo, entrega por entregador ou ponto de retirada e como usar o Peek.
 slug: rastreamento-cdek
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 A CDEK (СДЭК, também grafada SDEK) é uma transportadora expressa. O catálogo do Peek a lista na Rússia, no Cazaquistão, em Belarus e na Sérvia. Ela entrega na sua porta por entregador ou em pontos de retirada e armários inteligentes onde você busca o pacote. A loja ou o remetente informa o código: cole-o no campo acima. O próprio rastreador da CDEK fica em my.cdek.ru. A CDEK escreve suas etapas em russo, e a tabela abaixo explica cada uma em português.
@@ -55,7 +55,7 @@ As etapas mostram de qual maneira a encomenda chegará até você.
 
 **Em ponto de retirada ou armário.** Depois de `Отправлен в пункт выдачи`, aguarde `Поступил. Заберите заказ` e então vá buscar.
 
-A página do pedido em my.cdek.ru mostra o ponto de retirada, endereço, contatos, horário de funcionamento e último dia para retirada. O Peek omite esses dados, então consulte lá. O Peek não conseguiu ler o site principal cdek.ru, por isso esta página não informa prazos de entrega, tempos de guarda nem regras de tentativas. Veja [encomendas não retiradas](guide:uncollected-parcel), [entregas não realizadas](guide:missed-delivery) e [armários de encomendas](guide:parcel-lockers).
+A página do pedido em my.cdek.ru mostra o ponto de retirada, endereço, contatos, horário de funcionamento e último dia para retirada. O Peek também mostra o endereço e o último dia; telefone e horário, consulte lá. O Peek não conseguiu ler o site principal cdek.ru, por isso esta página não informa prazos de entrega, tempos de guarda nem regras de tentativas. Veja [encomendas não retiradas](guide:uncollected-parcel), [entregas não realizadas](guide:missed-delivery) e [armários de encomendas](guide:parcel-lockers).
 
 **Do exterior.** `Принят СДЭК на территории РФ` significa que a CDEK assumiu na Rússia uma encomenda vinda do exterior. Esta página não traz regras nem taxas alfandegárias porque o Peek não pôde verificá-las numa página oficial. Veja [encomendas retidas na alfândega](guide:customs).
 
@@ -89,7 +89,7 @@ O [Peek](/) não pode ter certeza de que um código é da CDEK só pelo formato.
 
 Em uma encomenda já adicionada, use "Trocar transportadora". Uma encomenda adicionada sem transportadora, antes de alguém reconhecê-la, exibe "Ainda sem histórico de rastreamento". Se você a classificou como CDEK, ela exibe "Aguardando CDEK" até a CDEK reconhecer o código. Se após dois dias a CDEK ainda não o reconhecer, o Peek pede para você conferir o código, escolher outra transportadora ou excluir a encomenda.
 
-**O que o Peek mostra.** O Peek lê o rastreamento próprio da CDEK apenas com o código: sem conta e sem confirmação por telefone. Você vê o status, cada etapa nas palavras da CDEK e a cidade em que ocorreu, no horário exato. A resposta anônima da CDEK oculta o código de retirada destinado a destinatários logados, e o Peek omite o endereço do remetente, os detalhes do ponto de retirada, o prazo de armazenagem e pagamentos, além de não receber peso nem data prevista de entrega da CDEK. A resposta da CDEK traz as iniciais e o endereço do destinatário: o Peek mostra as iniciais em "Destinatário" na página privada da sua encomenda, nunca em link compartilhado, e usa a cidade do endereço para a distância restante no seu mapa. A página traz o link "Abrir o site de CDEK" para a página do pedido.
+**O que o Peek mostra.** O Peek lê o rastreamento próprio da CDEK apenas com o código: sem conta e sem confirmação por telefone. Você vê o status, cada etapa nas palavras da CDEK e a cidade em que ocorreu, no horário exato. A resposta anônima da CDEK oculta o código de retirada destinado a destinatários logados. O Peek mostra o endereço do ponto de retirada e o último dia de armazenagem enquanto a encomenda espera lá, e o dia de entrega previsto pela CDEK enquanto ela está a caminho; omite o endereço do remetente, o telefone e o horário do ponto, pagamentos e o peso. A resposta da CDEK traz as iniciais e o endereço do destinatário: o Peek mostra as iniciais em "Destinatário" na página privada da sua encomenda, nunca em link compartilhado, e usa a cidade do endereço para a distância restante no seu mapa. A página traz o link "Abrir o site de CDEK" para a página do pedido.
 
 **Outro número para o mesmo pedido.** Se você rastrear um código que a CDEK vinculou a um pedido, como um número postal do exterior, a CDEK responde com o próprio número de pedido dela. O Peek o exibe por último, como "CDEK rastreia com o código".
 

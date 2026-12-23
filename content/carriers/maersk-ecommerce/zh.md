@@ -16,6 +16,7 @@ Maersk eCommerce 签发 19 位字母数字组合包裹号，以 `1M` 开头，�
 | --- | --- |
 | `1MAB4829C7360514928` | 19 位 Maersk eCommerce 包裹单号（`1M` + 7 位客户代码 + 10 位数字）。 |
 | `1MKX7391E4829173605` | 用于北美或欧洲线路的另一组 19 位 `1M` 单号示例。 |
+| `TYPABC748291736` | B2C Europe 包裹单号：`TYP`、三个字母、一位字母或数字，再加 8 位数字。Peek 和马士基的另一个查询网站 trackyourparcel.eu 还需要收件地址邮编；商家发来的 trackyourparcel.eu 链接无需邮编即可打开包裹。 |
 
 请在零售商的发货邮件或订单追踪链接（`maersk.com/tracking/parcel/...`）中查找 `1M` 单号。马士基追踪页可能会同时给出末端派送承运商名称及其分配的本地单号。另见[运单号格式说明](guide:tracking-number-formats)（英文）。
 

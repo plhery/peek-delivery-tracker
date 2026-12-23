@@ -89,7 +89,7 @@ Peek 会将 Andreani 的记录归入 Peek 的状态阶段。Peek 尚未单独映
 
 **其他任意单号。** 手动指定 Andreani：点“更换”，在“所有快递公司”中找到或直接搜索 Andreani。以 36000、31000 或 30000 开头的单号也会出现在“符合这个单号”下。已添加的包裹请用“更换快递公司”。Peek 向 Andreani 查询时接受 6 至 30 位且至少含一位数字的字母数字组合；不符合该条件时，单号下方会提示 Andreani “不使用这种格式的单号”。
 
-**Peek 显示哪些内容。** Peek 读取 Andreani 自有查询系统，与 Andreani 查询页发起的请求一致。每条记录会显示 Andreani 的西班牙语原文、对应阶段（见上表）、网点与时间。Andreani 的时间均为阿根廷时间（全国统一时区且无夏令时），Peek 会换算成你设备的时区显示。Andreani 查询页还会显示寄件人姓名、司机姓名、备注、地图位置、进度条和送达预估，Peek 会略去这些内容，因此不显示预计送达日期。
+**Peek 显示哪些内容。** Peek 读取 Andreani 自有查询系统，与 Andreani 查询页发起的请求一致。每条记录会显示 Andreani 的西班牙语原文、对应阶段（见上表）、网点与时间。Andreani 的时间均为阿根廷时间（全国统一时区且无夏令时），Peek 会换算成你设备的时区显示。Andreani 查询页还会显示寄件人姓名、司机姓名、备注、地图位置和进度条，Peek 会略去这些内容。Andreani 承诺最晚送达日时，Peek 会显示该日期；包裹在网点待取时，会显示网点和最晚取件日。
 
 **Andreani 无响应时。** Peek 会改问物流查询服务，并按服务方的原文展示记录。Peek 未收录 Andreani 向其他快递交接的规则，因此会一直按 Andreani 跟进到底。
 
@@ -118,7 +118,7 @@ Peek 会将 Andreani 的记录归入 Peek 的状态阶段。Peek 尚未单独映
 把单号粘贴到 Peek 即可。Peek 会为 Andreani 的每条记录标上中文阶段，同时上方表格也解释了这些句子。
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – 名称与国家、15 位形态、其他参考号、andreani.com 链接、查询请求、西班牙语记录与分组及其阶段、隐藏电话与证件号、阿根廷时区、其网站展示与 Peek 省略内容、无预计送达日
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – 名称与国家、15 位形态、其他参考号、andreani.com 链接、查询请求、西班牙语记录与分组及其阶段、隐藏电话与证件号、阿根廷时区、其网站展示与 Peek 省略内容、承诺送达日、网点和最晚取件日
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 其他 15 位单号承运商、Peek 询问顺序、物流查询服务、Andreani 无交接规则
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – 针对未履约企业的投诉、Ventanilla Federal Única、免费在线办理、所需资料与邮件投诉编号
 :::

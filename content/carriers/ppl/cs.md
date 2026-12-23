@@ -3,7 +3,7 @@ title: PPL sledování zásilky: číslo, stavy a výdejní místa
 description: Jak sledovat zásilku PPL: kde najdete 11místné číslo zásilky, co znamenají stavy, jak dlouho čeká balík v PPL shopu a boxu, reklamace a kontakty.
 slug: ppl-sledovani-zasilky
 published: 2026-10-25
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 PPL (PPL CZ) je český přepravce balíků, od roku 2006 součást skupiny DHL Group. Doručuje na adresu, do PPL shopů a PPL boxů a do boxů jiných sítí, třeba Alza boxů. Zásilku sledujete na stránce [Vyhledat zásilku](https://www.ppl.cz/) na ppl.cz, v aplikaci mojePPL, nebo tak, že 11místné číslo zásilky vložíte do pole nahoře. Číslo vám pošle e-mailem e-shop nebo přímo PPL.
@@ -92,7 +92,7 @@ Na ppl.cz PPL nabízí:
 
 PPL můžete vybrat i sami přes „Change“ (u už přidané zásilky „Change carrier“), třeba u čísla, které začíná 0 nebo 1: takové číslo Peek u PPL sám neověřuje. U čísla, které nemá přesně 11 číslic, Peek napíše, že PPL „doesn’t issue numbers like this one“. Vložit můžete i odkaz ze sledování na ppl.cz se `shipmentId=`.
 
-Kromě stavů Peek ukáže očekávaný den doručení, dokud ho PPL uvádí, hmotnost, čas doručení a název PPL shopu nebo boxu, kde zásilka čeká. Místa jednotlivých kroků PPL neuvádí. Časové okno doručení, odesílatele, referenční číslo, adresu výdejního místa, údaje o dobírce ani doklad o doručení Peek neukazuje. Když PPL zásilku předá partnerovi v zahraničí a odkáže na jeho sledování, Peek ukáže partnera i číslo zásilky u něj.
+Kromě stavů Peek ukáže očekávaný den doručení, dokud ho PPL uvádí, hmotnost, čas doručení a název a adresu PPL shopu nebo boxu, kde zásilka čeká. Místa jednotlivých kroků PPL neuvádí. Časové okno doručení, odesílatele, referenční číslo, údaje o dobírce ani doklad o doručení Peek neukazuje. Když PPL zásilku předá partnerovi v zahraničí a odkáže na jeho sledování, Peek ukáže partnera i číslo zásilky u něj.
 
 Dokud máte zásilku v Peeku otevřenou, nebo v den doručení se zapnutými upozorněními, kontroluje ji Peek nejvýš každých 10 minut; v den, kdy ji PPL naskenuje na rozvoz, každé 2 minuty od 6:00 českého času, dokud odpovídá samotné sledování PPL. Jinak ji kontroluje jednou za hodinu. Po 12 hodinách ve stavu „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez novinek, ji kontroluje jednou za hodinu a po sedmi dnech ve stavu „Label created“ každých 6 hodin. Když sledování PPL neodpovídá a Peek zásilku sleduje jen přes sledovací služby, kontroluje ji jednou za hodinu, po klidném dni každé 3 hodiny a v den rozvozu nejvýš každých 15 minut. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 

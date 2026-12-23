@@ -89,7 +89,7 @@ Po samych 15 cyfrach [Peek](/) nie rozpoznaje jednoznacznie Andreani. Wklej nume
 
 **Każdy inny numer.** Wybierz Andreani ręcznie: kliknij „Zmień”, a następnie znajdź Andreani w sekcji „Wszyscy przewoźnicy” lub przez wyszukiwarkę. Dla numerów zaczynających się od `36000`, `31000` lub `30000` pojawia się również w „Pasują do numeru”. Na dodanej już paczce użyj „Zmień przewoźnika”. Dla Andreani Peek przyjmuje od 6 do 30 liter i cyfr z co najmniej jedną cyfrą; dla innych ciągów informuje, że Andreani „nie wydaje takich numerów”.
 
-**Co pokazuje Peek.** Peek odczytuje bezpośrednio śledzenie Andreani — to samo zapytanie co strona Andreani. Dla każdego zdarzenia pokazuje hiszpański opis Andreani, etap (tabela wyżej), oddział i godzinę. Czasy Andreani podawane są w czasie Argentyny, który ma jedną strefę czasową bez czasu letniego; Peek przelicza je na strefę twojego urządzenia. Strona Andreani pokazuje też nazwę nadawcy, imię kierowcy, uwagi, pozycję na mapie, pasek postępu i szacowany termin doręczenia: Peek pomija te pola i dlatego nie wyświetla przewidywanej daty dostawy.
+**Co pokazuje Peek.** Peek odczytuje bezpośrednio śledzenie Andreani — to samo zapytanie co strona Andreani. Dla każdego zdarzenia pokazuje hiszpański opis Andreani, etap (tabela wyżej), oddział i godzinę. Czasy Andreani podawane są w czasie Argentyny, który ma jedną strefę czasową bez czasu letniego; Peek przelicza je na strefę twojego urządzenia. Strona Andreani pokazuje też nazwę nadawcy, imię kierowcy, uwagi, pozycję na mapie i pasek postępu: Peek pomija te pola. Pokazuje najpóźniejszy dzień doręczenia obiecany przez Andreani, jeśli jest podany, a dla paczki czekającej w oddziale ten oddział i ostatni dzień odbioru.
 
 **Gdy Andreani nie odpowiada.** Peek pyta wtedy usługi śledzenia i pokazuje ich wpisy w ich własnym brzmieniu. Peek nie zna przekazań z Andreani do innego przewoźnika, więc śledzi paczkę w Andreani do końca.
 
@@ -118,7 +118,7 @@ Sklep mógł jeszcze nie przekazać paczki albo Andreani nie dodał nowego kroku
 Wklej numer w Peek. Peek przypisuje każdy opis Andreani do polskiego etapu, a tabela powyżej tłumaczy komunikaty.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nazwy i kraje, 15-cyfrowy format, inne referencje, linki andreani.com, zapytanie do śledzenia, hiszpańskie opisy i nagłówki wraz z etapami, usuwanie numerów telefonów i dokumentów, czas Argentyny, co pokazuje śledzenie i co pomija Peek, brak daty dostawy
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nazwy i kraje, 15-cyfrowy format, inne referencje, linki andreani.com, zapytanie do śledzenia, hiszpańskie opisy i nagłówki wraz z etapami, usuwanie numerów telefonów i dokumentów, czas Argentyny, co pokazuje śledzenie i co pomija Peek, obiecany dzień doręczenia, oddział i ostatni dzień odbioru
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 15-cyfrowe formaty innych przewoźników, których przewoźników pyta Peek, usługi śledzenia, brak przekazania dla Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – skargi na firmę niedotrzymującą warunków, Ventanilla Federal Única, bezpłatnie i online, wymagane dane, numer skargi e-mailem
 :::

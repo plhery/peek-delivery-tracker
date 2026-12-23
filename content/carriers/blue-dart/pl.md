@@ -3,7 +3,7 @@ title: Blue Dart śledzenie: numery listów przewozowych i statusy
 description: Śledź przesyłkę Blue Dart: jak wygląda 11-cyfrowy numer waybill, co oznacza Shipment Further Connected oraz jak śledzi ją Peek.
 slug: sledzenie-blue-dart
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Blue Dart to indyjska firma kurierska: katalog Peek przypisuje ją do Indii i odczytuje skany według czasu indyjskiego. Przesyłka Blue Dart ma 11-cyfrowy numer listu przewozowego (*waybill*), który dostajesz od nadawcy. Przy zamówieniu online znajdziesz go na przykład w mailu o wysyłce ze sklepu albo na stronie zamówienia. Wklej go w pole powyżej albo wpisz na stronie śledzenia bluedart.com. Ponieważ Peek nie mógł sprawdzić strony internetowej Blue Dart na potrzeby tej strony, poniższe informacje pochodzą z tego, co kod Peek wie o śledzeniu Blue Dart.
@@ -88,7 +88,7 @@ Wklej numer waybill w [Peek](/). Ponieważ wielu przewoźników używa 11 cyfr, 
 
 Jeśli żaden przewoźnik nie zna jeszcze numeru, dodaj go mimo to lub wybierz Blue Dart ręcznie: Peek śledzi ponad 5500 przewoźników. Peek podpowiada Blue Dart tylko przy poprawnej cyfrze kontrolnej. Jeśli cyfra się nie zgadza, ale jesteś pewien numeru, wyszukaj Blue Dart na liście przewoźników — Peek i tak zapyta. Link śledzenia z bluedart.com zawierający numer (`trackNo=`) także działa: Peek wyciąga z niego numer i od razu wskazuje Blue Dart („Wykryty przewoźnik”).
 
-Przesyłka przypisana do Blue Dart pokazuje „Oczekiwanie na przewoźnika Blue Dart” do pierwszego skanu (lub „Sprawdź numer śledzenia”, jeśli po dwóch dniach Blue Dart nadal nie zna numeru), a dodana bez przewoźnika — „Brak historii śledzenia”. Peek czyta publiczne śledzenie Blue Dart po samym numerze waybill, bez logowania: status przesyłki i każdy skan w brzmieniu z Blue Dart wraz z miejscowością, odczytany w czasie indyjskim. Pomija dane odbiorcy i nie podaje planowanej daty doręczenia. Link „Otwórz stronę przewoźnika Blue Dart” na stronie paczki otwiera numer w śledzeniu Blue Dart.
+Przesyłka przypisana do Blue Dart pokazuje „Oczekiwanie na przewoźnika Blue Dart” do pierwszego skanu (lub „Sprawdź numer śledzenia”, jeśli po dwóch dniach Blue Dart nadal nie zna numeru), a dodana bez przewoźnika — „Brak historii śledzenia”. Peek czyta publiczne śledzenie Blue Dart po samym numerze waybill, bez logowania: status przesyłki i każdy skan w brzmieniu z Blue Dart wraz z miejscowością, odczytany w czasie indyjskim. Planowaną datę doręczenia pokazuje, gdy Blue Dart ją podaje. Link „Otwórz stronę przewoźnika Blue Dart” na stronie paczki otwiera numer w śledzeniu Blue Dart.
 
 Gdy masz paczkę otwartą na ekranie albo w dniu doręczenia z włączonymi powiadomieniami, Peek sprawdza nawet co 10 minut — a od 6:00 czasu lokalnego w dniu wyjścia do doręczenia w Blue Dart nawet co 2 minuty — dopóki odpowiada własne śledzenie Blue Dart. Poza tym oraz po dwóch dniach bez nowych informacji (po 12 godzinach, gdy przesyłka ma wciąż status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowych informacji na etapie „Zarejestrowana” — co 6 godzin. Gdy przesyłkę prowadzi usługa śledzenia, Peek sprawdza co godzinę, w dniu doręczenia nawet co 15 minut (dopóki masz ją otwartą lub włączone powiadomienia), a po dniu bez nowego skanu co 3 godziny. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 

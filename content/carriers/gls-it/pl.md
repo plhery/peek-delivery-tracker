@@ -83,7 +83,7 @@ Kanały GLS Italy:
 
 Godziny skanów GLS Italy nie zawierają strefy czasowej: Peek odczytuje je w czasie włoskim i pokazuje historię GLS Italy. Gdy najnowszy skan ma datę bez godziny, Peek uzupełnia godziny z uniwersalnych usług śledzenia znających paczkę. Wyświetlana jest też waga.
 
-Jedynym pokazywanym przewidywanym dniem doręczenia jest termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Peek nie wyświetla punktu odbioru ani nadawcy oraz pomija twoje imię; twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
+Jako przewidywany dzień doręczenia Peek pokazuje dzień zapowiedziany w skanie oddziału (następny dzień roboczy lub w ciągu dwóch dni roboczych) albo termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Gdy GLS zostawi paczkę w GLS Point, Peek pokazuje nazwę i adres punktu. Nie wyświetla nadawcy i pomija twoje imię; twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
 
 ## Pytania o śledzenie GLS we Włoszech
 

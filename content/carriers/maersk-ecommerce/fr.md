@@ -16,6 +16,7 @@ Maersk eCommerce attribue des numéros de colis alphanumériques de 19 caractèr
 | --- | --- |
 | `1MAB4829C7360514928` | Code colis Maersk eCommerce à 19 caractères (`1M` + code client de 7 caractères + 10 chiffres). |
 | `1MKX7391E4829173605` | Autre numéro de colis `1M` à 19 caractères utilisé sur les axes nord-américains ou européens. |
+| `TYPABC748291736` | Numéro d’un colis B2C Europe : `TYP`, trois lettres, une lettre ou un chiffre et 8 chiffres. Peek et l’autre site de suivi de Maersk, trackyourparcel.eu, demandent aussi le code postal de livraison ; le lien trackyourparcel.eu de la boutique ouvre le colis sans lui. |
 
 Vérifie l’e-mail d’expédition du vendeur ou le lien de suivi de commande (`maersk.com/tracking/parcel/...`) pour trouver le numéro `1M`. Le suivi Maersk peut indiquer le transporteur du dernier kilomètre et le numéro que ce transporteur a attribué au colis. Voir les [formats de numéros de suivi](guide:tracking-number-formats).
 

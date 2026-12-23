@@ -83,7 +83,7 @@ Kanäle von GLS Italy:
 
 Die Scan-Zeiten von GLS Italy enthalten keine Zeitzone: Peek liest sie in italienischer Zeit und zeigt GLS Italys eigenen Verlauf. Hat der neueste Scan ein Datum ohne Uhrzeit, ergänzt Peek Zeiten aus universellen Tracking-Diensten, die das Paket kennen. Auch das Gewicht wird angezeigt.
 
-Der einzige angezeigte voraussichtliche Liefertag ist der nach einer verpassten Zustellung gebuchte Termin: GLS schreibt ihn `Consegna prenotata il` samt Datum auf Italienisch, auch zwischen englischen Status. Abholstelle und Absender zeigt Peek nicht, und deinen Namen lässt es weg; deine Stadt, die GLS mit der Lieferadresse angibt, markiert das Ende der Route auf deiner eigenen Karte, und geteilte Links zeigen sie nie. Ein unter neuer Nummer weitergeleitetes oder zurückgesandtes Paket wird nicht verfolgt, und alte Sendungen erscheinen als nicht gefunden.
+Als voraussichtlichen Liefertag zeigt Peek den Tag, den ein Depot-Scan ankündigt (nächster Werktag oder innerhalb von zwei Werktagen), oder nach einer verpassten Zustellung den gebuchten Termin: GLS schreibt ihn `Consegna prenotata il` samt Datum auf Italienisch, auch zwischen englischen Status. Liegt das Paket in einem GLS Point, zeigt Peek dessen Namen und Adresse. Den Absender zeigt es nicht, und deinen Namen lässt es weg; deine Stadt, die GLS mit der Lieferadresse angibt, markiert das Ende der Route auf deiner eigenen Karte, und geteilte Links zeigen sie nie. Ein unter neuer Nummer weitergeleitetes oder zurückgesandtes Paket wird nicht verfolgt, und alte Sendungen erscheinen als nicht gefunden.
 
 ## Fragen zur GLS-Sendungsverfolgung in Italien
 

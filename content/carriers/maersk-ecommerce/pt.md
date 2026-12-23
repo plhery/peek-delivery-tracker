@@ -16,6 +16,7 @@ A Maersk eCommerce emite números alfanuméricos de 19 carateres começados por 
 | --- | --- |
 | `1MAB4829C7360514928` | Código de encomenda Maersk eCommerce de 19 carateres (`1M` + código cliente de 7 carateres + 10 dígitos). |
 | `1MKX7391E4829173605` | Outro número de encomenda `1M` de 19 carateres usado em rotas da América do Norte ou da Europa. |
+| `TYPABC748291736` | Número de uma encomenda B2C Europe: `TYP`, três letras, uma letra ou algarismo e 8 algarismos. O Peek e o outro site de rastreio da Maersk, trackyourparcel.eu, pedem também o código postal de entrega; a ligação trackyourparcel.eu enviada pela loja abre a encomenda sem ele. |
 
 Verifica o e-mail de expedição da loja ou a ligação de rastreio (`maersk.com/tracking/parcel/...`) para o número `1M`. O rastreio da Maersk pode indicar a transportadora de última milha e o código atribuído por ela. Consulta os [formatos de números de rastreio](guide:tracking-number-formats).
 

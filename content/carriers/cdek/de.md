@@ -3,7 +3,7 @@ title: CDEK Sendungsverfolgung (СДЭК): Nummern und Status
 description: Verfolge ein CDEK-Paket (СДЭК): wie die Bestellnummer aussieht, russische Status auf Deutsch erklärt, Kurier oder Abholpunkt und Tracking mit Peek.
 slug: cdek-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 CDEK (СДЭК, auch SDEK geschrieben) ist ein Kurierdienst, den Peeks Katalog für Russland, Kasachstan, Belarus und Serbien führt. Pakete gehen per Kurier an die Haustür oder an einen Abholpunkt bzw. eine Paketstation. Die Nummer erhältst du vom Shop oder Absender: Füge sie oben ein. CDEKs eigener Tracker liegt auf my.cdek.ru. CDEK schreibt alle Schritte auf Russisch — die Tabelle unten erklärt sie auf Deutsch.
@@ -55,7 +55,7 @@ Der Verlauf zeigt dir, wie dein Paket ankommt.
 
 **An Abholpunkt oder Paketstation.** Warte nach `Отправлен в пункт выдачи` auf `Поступил. Заберите заказ`, dann kannst du abholen.
 
-Auf der Bestellseite unter my.cdek.ru stehen Abholpunkt, Adresse, Kontaktdaten, Öffnungszeiten und letzter Abholtag. Peek zeigt diese Angaben nicht an — schau dort nach. Da CDEKs Hauptwebsite cdek.ru automatische Abrufe blockiert, nennt diese Seite keine Laufzeiten, Lagerfristen oder Regeln für Zustellversuche. Siehe [nicht abgeholte Pakete](guide:uncollected-parcel), [verpasste Zustellung](guide:missed-delivery) und [Paketstationen](guide:parcel-lockers).
+Auf der Bestellseite unter my.cdek.ru stehen Abholpunkt, Adresse, Kontaktdaten, Öffnungszeiten und letzter Abholtag. Adresse und letzten Abholtag zeigt auch Peek, Telefon und Öffnungszeiten findest du dort. Da CDEKs Hauptwebsite cdek.ru automatische Abrufe blockiert, nennt diese Seite keine Laufzeiten, Lagerfristen oder Regeln für Zustellversuche. Siehe [nicht abgeholte Pakete](guide:uncollected-parcel), [verpasste Zustellung](guide:missed-delivery) und [Paketstationen](guide:parcel-lockers).
 
 **Aus dem Ausland.** `Принят СДЭК на территории РФ` zeigt die Übernahme eines Auslandspakets in Russland. Mangels direktem Zugriff auf offizielle Seiten von cdek.ru enthält diese Seite keine Zollgebühren oder -regeln; siehe [Paket hängt beim Zoll](guide:customs).
 
@@ -89,7 +89,7 @@ Bei einer Online-Bestellung wende dich zuerst an den Händler.
 
 Bei einem bereits angelegten Paket nutze „Paketdienst ändern“. Ein Paket ohne Paketdienst zeigt „Noch kein Sendungsverlauf“; unter CDEK zeigt es „Warten auf CDEK“, bis CDEK die Nummer kennt, und bittet dich, wenn CDEK sie zwei Tage später noch immer nicht kennt, sie zu prüfen, einen anderen Paketdienst zu wählen oder das Paket zu löschen.
 
-**Was Peek zeigt.** Peek liest CDEKs öffentliches Tracking allein über die Nummer — ohne Konto und Telefonbestätigung. Du siehst Status, jeden Schritt im russischen Wortlaut, die Stadt und genaue Zeiten (UTC in deine Zeitzone umgerechnet, mit „Uhrzeiten in deiner Zeitzone:“ am Ende des Verlaufs). Anonyme Antworten enthalten keinen Abholcode für eingeloggte Empfänger, und Peek lässt Absenderadresse, Filialdaten (Adresse, Telefon, Öffnungszeiten, Koordinaten, Lagerfrist), Zahlungen, Gewicht, Maße und Lieferprognose weg. Über „Website von CDEK öffnen“ gelangst du zur Bestellseite auf my.cdek.ru.
+**Was Peek zeigt.** Peek liest CDEKs öffentliches Tracking allein über die Nummer — ohne Konto und Telefonbestätigung. Du siehst Status, jeden Schritt im russischen Wortlaut, die Stadt und genaue Zeiten (UTC in deine Zeitzone umgerechnet, mit „Uhrzeiten in deiner Zeitzone:“ am Ende des Verlaufs). Anonyme Antworten enthalten keinen Abholcode für eingeloggte Empfänger. Peek zeigt die Adresse der Abholstelle und den letzten Lagertag, solange das Paket dort wartet, und unterwegs den voraussichtlichen Liefertag von CDEK; Absenderadresse, Telefon und Öffnungszeiten der Abholstelle, Zahlungen, Gewicht und Maße lässt es weg. Über „Website von CDEK öffnen“ gelangst du zur Bestellseite auf my.cdek.ru.
 
 **Zweite Nummer für denselben Auftrag.** Verfolgst du eine mit dem Auftrag verknüpfte Nummer (etwa eine Auslandspostnummer), liefert CDEK seine eigene Bestellnummer zurück, die Peek unter „CDEK führt die Sendung unter“ anzeigt.
 

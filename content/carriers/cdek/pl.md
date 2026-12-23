@@ -3,7 +3,7 @@ title: Śledzenie CDEK (СДЭК): numery zamówień i statusy
 description: Śledź paczkę CDEK (СДЭК): format numeru zamówienia, rosyjskie statusy wyjaśnione po polsku, doręczenie kurierem lub odbiór w punkcie oraz Peek.
 slug: sledzenie-cdek
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 CDEK (СДЭК, zapisywany też jako SDEK) to firma kurierska ujęta w katalogu Peek dla Rosji, Kazachstanu, Białorusi i Serbii. Dostarcza paczki kurierem pod drzwi albo do punktu odbioru lub automatu paczkowego. Numer przekazuje sklep lub nadawca — wklej go w pole powyżej. Własna wyszukiwarka CDEK działa pod adresem my.cdek.ru. CDEK zapisuje etapy po rosyjsku, a poniższa tabela wyjaśnia je po polsku.
@@ -55,7 +55,7 @@ Kolejne wpisy pokazują, jak dotrze twoja przesyłka.
 
 **Do punktu odbioru lub automatu.** Po wpisie `Отправлен в пункт выдачи` poczekaj na `Поступил. Заберите заказ` i wtedy idź po odbiór.
 
-Strona zamówienia na my.cdek.ru pokazuje punkt odbioru, jego adres, kontakt, godziny otwarcia i ostatni dzień odbioru. Peek pomija te informacje, więc sprawdź je tam. Ponieważ główna strona cdek.ru blokuje automatyczne zapytania, ta strona nie podaje czasów dostawy, czasu przechowywania ani liczby prób. Zobacz [nieodebrane paczki](guide:uncollected-parcel), [nieudane doręczenie](guide:missed-delivery) i [automaty paczkowe](guide:parcel-lockers).
+Strona zamówienia na my.cdek.ru pokazuje punkt odbioru, jego adres, kontakt, godziny otwarcia i ostatni dzień odbioru. Adres i ostatni dzień pokazuje też Peek; telefon i godziny otwarcia sprawdź tam. Ponieważ główna strona cdek.ru blokuje automatyczne zapytania, ta strona nie podaje czasów dostawy, czasu przechowywania ani liczby prób. Zobacz [nieodebrane paczki](guide:uncollected-parcel), [nieudane doręczenie](guide:missed-delivery) i [automaty paczkowe](guide:parcel-lockers).
 
 **Z zagranicy.** `Принят СДЭК на территории РФ` oznacza przejęcie zagranicznej paczki przez CDEK w Rosji. Bez dostępu do oficjalnych stron cdek.ru nie podajemy tu zasad ani opłat celnych; zobacz [paczki zatrzymane na cle](guide:customs).
 
@@ -89,7 +89,7 @@ Przy zakupie ze sklepu zacznij od kontaktu ze sprzedawcą.
 
 W już dodanej paczce użyj „Zmień przewoźnika”. Paczka bez przewoźnika pokazuje „Brak historii śledzenia”, a przypisana do CDEK — „Oczekiwanie na przewoźnika CDEK”, dopóki CDEK nie zna numeru; jeśli po dwóch dniach nadal go nie zna, Peek prosi o sprawdzenie numeru, wybór innego przewoźnika lub usunięcie przesyłki.
 
-**Co pokazuje Peek.** Peek odczytuje publiczne śledzenie CDEK po samym numerze, bez konta i potwierdzenia telefonicznego: status, rosyjskie wpisy, miasto i dokładne godziny (UTC przeliczone na twoją strefę czasową, z podpisem „Godziny w twojej strefie czasowej:” pod historią). Anonimowa odpowiedź ukrywa kod odbioru dostępny po zalogowaniu, a Peek pomija adres nadawcy, dane punktu odbioru (adres, telefon, godziny, termin odbioru), płatności, wagę, wymiary i przewidywaną datę doręczenia. Link „Otwórz stronę przewoźnika CDEK” otwiera zamówienie na my.cdek.ru.
+**Co pokazuje Peek.** Peek odczytuje publiczne śledzenie CDEK po samym numerze, bez konta i potwierdzenia telefonicznego: status, rosyjskie wpisy, miasto i dokładne godziny (UTC przeliczone na twoją strefę czasową, z podpisem „Godziny w twojej strefie czasowej:” pod historią). Anonimowa odpowiedź ukrywa kod odbioru dostępny po zalogowaniu. Peek pokazuje adres punktu odbioru i ostatni dzień przechowywania, gdy paczka tam czeka, a w drodze przewidywany przez CDEK dzień doręczenia; pomija adres nadawcy, telefon i godziny punktu, płatności, wagę i wymiary. Link „Otwórz stronę przewoźnika CDEK” otwiera zamówienie na my.cdek.ru.
 
 **Drugi numer tego samego zamówienia.** Jeśli śledzisz numer powiązany w CDEK (np. zagraniczny kod pocztowy), CDEK zwraca własny numer zamówienia, pokazany jako „CDEK śledzi przesyłkę pod numerem”.
 

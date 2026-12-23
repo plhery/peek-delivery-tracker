@@ -3,7 +3,7 @@ title: Tracciamento CDEK (СДЭК): codici e stati in italiano
 description: Segui un pacco CDEK (СДЭК): come è fatto il numero d’ordine, stati russi spiegati in italiano, consegna con corriere o punto di ritiro e uso di Peek.
 slug: tracciamento-cdek
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 CDEK (СДЭК, scritto anche SDEK) è un corriere espresso presente nel catalogo di Peek per Russia, Kazakistan, Bielorussia e Serbia. Consegna i pacchi a domicilio tramite corriere oppure in punti di ritiro e locker. Il venditore o il mittente ti fornisce il numero: incollalo nel riquadro qui sopra. Il tracker di CDEK si trova su my.cdek.ru. CDEK scrive i passaggi in russo e la tabella seguente li spiega in italiano.
@@ -55,7 +55,7 @@ Le tappe ti dicono con quale modalità arriva il pacco.
 
 **Al punto di ritiro o locker.** Dopo `Отправлен в пункт выдачи`, attendi `Поступил. Заберите заказ` per andare a ritirarlo.
 
-La pagina d’ordine su my.cdek.ru riporta punto di ritiro, indirizzo, contatti, orari e scadenza di ritiro. Peek non mostra questi dettagli, quindi controllali lì. Poiché il sito principale cdek.ru blocca gli accessi automatici, questa pagina non indica tempi di consegna, giacenza o numero di tentativi. Vedi [pacchi non ritirati](guide:uncollected-parcel), [consegna mancata](guide:missed-delivery) e [armadietti per pacchi](guide:parcel-lockers).
+La pagina d’ordine su my.cdek.ru riporta punto di ritiro, indirizzo, contatti, orari e scadenza di ritiro. Anche Peek mostra indirizzo e ultimo giorno; telefono e orari li trovi lì. Poiché il sito principale cdek.ru blocca gli accessi automatici, questa pagina non indica tempi di consegna, giacenza o numero di tentativi. Vedi [pacchi non ritirati](guide:uncollected-parcel), [consegna mancata](guide:missed-delivery) e [armadietti per pacchi](guide:parcel-lockers).
 
 **Dall’estero.** `Принят СДЭК на территории РФ` indica che CDEK ha preso in carico un pacco estero in Russia. Senza accesso alle pagine ufficiali di cdek.ru, questa pagina non elenca tariffe o regole doganali; vedi [pacchi fermi in dogana](guide:customs).
 
@@ -89,7 +89,7 @@ Per un acquisto online rivolgiti prima al negozio.
 
 Su un pacco già salvato usa «Cambia corriere». Senza corriere mostra «Nessuna cronologia di tracciamento per ora»; sotto CDEK mostra «In attesa di CDEK» finché CDEK non conosce il codice e, se dopo due giorni CDEK non lo conosce ancora, ti chiede di controllarlo, scegliere un altro corriere o eliminare il pacco.
 
-**Cosa mostra Peek.** Peek legge il tracciamento pubblico di CDEK con il solo numero, senza account né verifica telefonica: stato, ogni passaggio in russo, città e orari esatti (in UTC convertiti nel tuo fuso orario, con «Orari nel tuo fuso orario:» in fondo alla cronologia). Le risposte anonime non espongono il codice di ritiro riservato agli utenti connessi, e Peek esclude indirizzo mittente, dettagli della sede di ritiro (indirizzo, telefono, orari, scadenza), pagamenti, peso, dimensioni e data di consegna prevista. «Apri il sito CDEK» apre la pagina dell’ordine su my.cdek.ru.
+**Cosa mostra Peek.** Peek legge il tracciamento pubblico di CDEK con il solo numero, senza account né verifica telefonica: stato, ogni passaggio in russo, città e orari esatti (in UTC convertiti nel tuo fuso orario, con «Orari nel tuo fuso orario:» in fondo alla cronologia). Le risposte anonime non espongono il codice di ritiro riservato agli utenti connessi. Peek mostra l’indirizzo della sede di ritiro e l’ultimo giorno di giacenza finché il pacco vi attende, e il giorno di consegna previsto da CDEK mentre è in viaggio; esclude indirizzo del mittente, telefono e orari della sede, pagamenti, peso e dimensioni. «Apri il sito CDEK» apre la pagina dell’ordine su my.cdek.ru.
 
 **Un altro numero per lo stesso ordine.** Se tracci un codice collegato da CDEK (come un numero postale estero), CDEK restituisce il proprio numero d’ordine, mostrato come «CDEK lo traccia con il numero».
 

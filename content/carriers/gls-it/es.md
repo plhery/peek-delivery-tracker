@@ -83,7 +83,7 @@ Canales de GLS Italy:
 
 Los horarios de GLS Italy llegan sin zona horaria: Peek los lee en hora italiana y muestra el historial de GLS Italy. Cuando el último escaneo tiene fecha pero no hora, Peek toma los horarios de los servicios de seguimiento universales que conozcan el envío. También se muestra el peso.
 
-El único día previsto que muestra es el que reservas tras una entrega fallida: GLS lo escribe `Consegna prenotata il` y la fecha, en italiano incluso entre estados ingleses. No muestra punto de recogida ni remitente, y descarta tu nombre; tu ciudad, que GLS da con la dirección de entrega, marca el final de la ruta en tu propio mapa, y los enlaces compartidos nunca la muestran. No sigue paquetes reenviados o devueltos con otro número, y los envíos antiguos aparecen como no encontrados.
+Como día previsto muestra el que anuncia un escaneo del depósito (el siguiente día laborable o en dos días laborables) o el que reservas tras una entrega fallida: GLS lo escribe `Consegna prenotata il` y la fecha, en italiano incluso entre estados ingleses. Cuando GLS deja el paquete en un GLS Point, muestra su nombre y dirección. No muestra el remitente y descarta tu nombre; tu ciudad, que GLS da con la dirección de entrega, marca el final de la ruta en tu propio mapa, y los enlaces compartidos nunca la muestran. No sigue paquetes reenviados o devueltos con otro número, y los envíos antiguos aparecen como no encontrados.
 
 ## Preguntas sobre el seguimiento de GLS en Italia
 

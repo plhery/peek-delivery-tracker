@@ -3,7 +3,7 @@ title: PPL（PPL CZ）物流查询：11 位单号、状态与 Parcelshop
 description: 查询捷克 PPL（PPL CZ）包裹：11 位运单号格式、英文物流状态中文含义、Parcelshop 网点与 Parcelbox 快递柜及联系。
 slug: ppl-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 PPL（PPL CZ）是隶属于 DHL 集团的捷克包裹承运商，在捷克全境提供送货上门、Parcelshop 自提网点和 Parcelbox 快递柜服务。你可以在 [PPL 网站查询页](https://www.ppl.cz/en)、mojePPL 应用中输入 11 位运单号查件，或粘贴到上方输入框后选择 PPL。单号来自商家的发货邮件、订单页，或 PPL 发出的邮件和短信。
@@ -78,7 +78,7 @@ PPL 不公布面向收件人的客服电话。其“关于我们”页面列出�
 
 [Peek](/) 无法仅凭 11 位数字识别出 PPL，因此对于 2 至 9 开头的 11 位数字会询问同形态承运商：PPL、GLS、[GLS Switzerland](carrier:gls-ch) 和 PostLogistics（在捷克优先问 PPL），再问 Coordinadora、Mainfreight 和 Paquetexpress，并认定查到单号的那一家。你也可以点“更换”（已添加包裹点“更换快递公司”）手动选 PPL，或粘贴带 `shipmentId=` 的 ppl.cz 查询链接，Peek 会识别为 PPL。带 PPL 单号的 dhl.com 链接不起作用。
 
-Peek 按原文显示 PPL 英文状态，时间按布拉格时间读取并换算为你设备的时区。页面显示 PPL 给出时的预计送达日、重量、签收时间，以及包裹待取时的 Parcelshop 或 Parcelbox 名称。PPL 扫描不带地点。派送时段、寄件人、客户参考号、自提点地址、货到付款详情及签收凭证均会被略去。当 PPL 返回中附带海外合作方查询链接及单号时，Peek 会将该合作方标为派送商。Peek 不接受 SmartPIN 码。
+Peek 按原文显示 PPL 英文状态，时间按布拉格时间读取并换算为你设备的时区。页面显示 PPL 给出时的预计送达日、重量、签收时间，以及包裹待取时的 Parcelshop 或 Parcelbox 名称和地址。PPL 扫描不带地点。派送时段、寄件人、客户参考号、货到付款详情及签收凭证均会被略去。当 PPL 返回中附带海外合作方查询链接及单号时，Peek 会将该合作方标为派送商。Peek 不接受 SmartPIN 码。
 
 当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次；在 PPL 扫描包裹进入派送的当天，只要 PPL 自己的查件系统正常响应，自捷克时间早上 6 点起每 2 分钟查询一次；其余时间每小时查询一次。在“已生成面单”或“已揽收”下满 12 小时或连续两天无新动态后，改为每小时一次；在“已生成面单”下满七天后改为每 6 小时一次。当 PPL 查询无响应、Peek 仅通过物流查询服务跟进时，每小时查询一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

@@ -3,7 +3,7 @@ title: Seguimiento CDEK (СДЭК): números y estados en español
 description: Sigue un paquete de CDEK (СДЭК): cómo es su número de pedido, significado en español de sus estados en ruso, entrega por mensajero o punto de recogida.
 slug: seguimiento-cdek
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 CDEK (СДЭК, escrito a veces SDEK) es una empresa de mensajería incluida en el catálogo de Peek para Rusia, Kazajistán, Bielorrusia y Serbia. Entrega paquetes a domicilio mediante mensajero, o en puntos de recogida y taquillas. El vendedor o remitente te facilita el número: pégalo en el recuadro de arriba. El rastreador propio de CDEK está en my.cdek.ru. CDEK escribe sus pasos en ruso y la tabla siguiente los traduce al español.
@@ -55,7 +55,7 @@ Los pasos indican cómo llega tu paquete.
 
 **En punto de recogida o taquilla.** Tras `Отправлен в пункт выдачи`, espera `Поступил. Заберите заказ` antes de ir a recogerlo.
 
-La página del pedido en my.cdek.ru muestra el punto de recogida, dirección, contacto, horarios y último día para recogerlo. Peek omite esos datos, así que míralos allí. Como la web principal cdek.ru bloquea consultas automáticas, esta página no publica plazos de entrega, custodia ni número de intentos. Ver [paquetes no recogidos](guide:uncollected-parcel), [entregas fallidas](guide:missed-delivery) y [taquillas de paquetería](guide:parcel-lockers).
+La página del pedido en my.cdek.ru muestra el punto de recogida, dirección, contacto, horarios y último día para recogerlo. Peek también muestra la dirección y el último día; el teléfono y los horarios, míralos allí. Como la web principal cdek.ru bloquea consultas automáticas, esta página no publica plazos de entrega, custodia ni número de intentos. Ver [paquetes no recogidos](guide:uncollected-parcel), [entregas fallidas](guide:missed-delivery) y [taquillas de paquetería](guide:parcel-lockers).
 
 **Desde el extranjero.** `Принят СДЭК на территории РФ` indica que CDEK asumió un envío del exterior en Rusia. Sin acceso a las páginas oficiales de cdek.ru, esta página no incluye normas ni tasas aduaneras; consulta [paquete retenido en aduanas](guide:customs).
 
@@ -89,7 +89,7 @@ En una compra online, contacta primero con la tienda.
 
 En un paquete ya guardado usa «Cambiar transportista». Sin transportista asignado muestra «Todavía no hay historial de seguimiento»; bajo CDEK muestra «Esperando a CDEK» hasta que CDEK conozca el número y, si CDEK sigue sin conocerlo dos días después, te pide que lo revises, elijas otro transportista o elimines el paquete.
 
-**Qué muestra Peek.** Peek lee el seguimiento público de CDEK solo con el número, sin cuenta ni confirmación telefónica: verás el estado, cada paso en ruso, la ciudad y las horas exactas (en UTC convertidas a tu zona horaria, con «Horas en tu zona horaria:» al final del historial). Las respuestas anónimas ocultan el código de recogida reservado a cuentas iniciadas, y Peek omite dirección del remitente, datos del punto de recogida (dirección, teléfono, horarios, plazo), pagos, peso, dimensiones y fecha estimada de entrega. El enlace «Abrir la web de CDEK» abre el pedido en my.cdek.ru.
+**Qué muestra Peek.** Peek lee el seguimiento público de CDEK solo con el número, sin cuenta ni confirmación telefónica: verás el estado, cada paso en ruso, la ciudad y las horas exactas (en UTC convertidas a tu zona horaria, con «Horas en tu zona horaria:» al final del historial). Las respuestas anónimas ocultan el código de recogida reservado a cuentas iniciadas. Peek muestra la dirección del punto de recogida y el último día de almacenamiento mientras el paquete espera allí, y el día de entrega que prevé CDEK mientras está en camino; omite la dirección del remitente, el teléfono y los horarios del punto, los pagos, el peso y las dimensiones. El enlace «Abrir la web de CDEK» abre el pedido en my.cdek.ru.
 
 **Otro número del mismo pedido.** Si sigues un código vinculado por CDEK (como un código postal extranjero), CDEK devuelve su propio número de pedido, mostrado como «CDEK lo sigue con el número».
 

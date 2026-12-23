@@ -3,7 +3,7 @@ title: Rastreio CDEK (СДЭК): números e estados em português
 description: Segue uma encomenda CDEK (СДЭК): formato do número de pedido, estados russos explicados em português, entrega por estafeta ou ponto de recolha.
 slug: rastreio-cdek
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 A CDEK (СДЭК, por vezes escrita SDEK) é uma transportadora listada no catálogo do Peek para Rússia, Cazaquistão, Bielorrússia e Sérvia. Entrega encomendas em casa por estafeta ou num ponto de recolha ou cacifo. O vendedor ou remetente fornece o número: cola-o na caixa acima. O seguimento da CDEK funciona em my.cdek.ru. A CDEK escreve os registos em russo e a tabela abaixo explica-os em português.
@@ -55,7 +55,7 @@ Os registos indicam a forma de entrega da encomenda.
 
 **Ponto de recolha ou cacifo.** Depois de `Отправлен в пункт выдачи`, aguarda `Поступил. Заберите заказ` antes de ir levantar.
 
-A página do pedido em my.cdek.ru mostra o ponto de recolha, morada, contactos, horários e último dia para levantamento. O Peek omite esses elementos, por isso consulta lá. Como o site principal cdek.ru bloqueia consultas automáticas, esta página não dá prazos de entrega, tempos de guarda nem regras de tentativas. Vê [encomendas não levantadas](guide:uncollected-parcel), [entregas falhadas](guide:missed-delivery) e [cacifos de encomendas](guide:parcel-lockers).
+A página do pedido em my.cdek.ru mostra o ponto de recolha, morada, contactos, horários e último dia para levantamento. O Peek também mostra a morada e o último dia; o telefone e o horário, consulta-os lá. Como o site principal cdek.ru bloqueia consultas automáticas, esta página não dá prazos de entrega, tempos de guarda nem regras de tentativas. Vê [encomendas não levantadas](guide:uncollected-parcel), [entregas falhadas](guide:missed-delivery) e [cacifos de encomendas](guide:parcel-lockers).
 
 **Do estrangeiro.** `Принят СДЭК на территории РФ` indica que a CDEK assumiu uma encomenda estrangeira na Rússia. Sem acesso às páginas oficiais de cdek.ru, esta página não indica regras ou taxas alfandegárias; vê [encomendas retidas na alfândega](guide:customs).
 
@@ -89,7 +89,7 @@ O [Peek](/) segue mais de 5500 transportadoras, mas não consegue confirmar a CD
 
 Numa encomenda já adicionada usa «Alterar transportadora». Sem transportadora mostra «Ainda sem histórico de seguimento»; sob CDEK mostra «À espera de CDEK» até a CDEK conhecer o número e, se ao fim de dois dias a CDEK ainda não o conhecer, pede-te que o verifiques, escolhas outra transportadora ou elimines a encomenda.
 
-**O que o Peek mostra.** O Peek lê o seguimento público da CDEK só com o número, sem conta nem confirmação por telefone: estado, cada passo em russo, cidade e horas exatas (em UTC convertidas para o teu fuso horário, com «Horas no teu fuso horário:» no fim do histórico). As respostas anónimas ocultam o código de levantamento reservado a contas autenticadas, e o Peek omite morada do remetente, dados do ponto de recolha (morada, telefone, horário, prazo), pagamentos, peso, dimensões e data prevista de entrega. «Abrir o site de CDEK» abre o pedido em my.cdek.ru.
+**O que o Peek mostra.** O Peek lê o seguimento público da CDEK só com o número, sem conta nem confirmação por telefone: estado, cada passo em russo, cidade e horas exatas (em UTC convertidas para o teu fuso horário, com «Horas no teu fuso horário:» no fim do histórico). As respostas anónimas ocultam o código de levantamento reservado a contas autenticadas. O Peek mostra a morada do ponto de recolha e o último dia de armazenamento enquanto a encomenda lá espera, e o dia de entrega previsto pela CDEK enquanto segue viagem; omite a morada do remetente, o telefone e o horário do ponto, pagamentos, peso e dimensões. «Abrir o site de CDEK» abre o pedido em my.cdek.ru.
 
 **Outro número para o mesmo pedido.** Se seguires um código associado pela CDEK (como um número postal estrangeiro), a CDEK devolve o seu próprio número de pedido, mostrado como «CDEK segue a encomenda com o número».
 

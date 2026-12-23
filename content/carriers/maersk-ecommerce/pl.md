@@ -16,6 +16,7 @@ Maersk eCommerce nadaje 19-znakowe alfanumeryczne numery paczek zaczynające si�
 | --- | --- |
 | `1MAB4829C7360514928` | 19-znakowy kod paczki Maersk eCommerce (`1M` + 7-znakowy kod klienta + 10 cyfr). |
 | `1MKX7391E4829173605` | Inny 19-znakowy numer `1M` używany na trasach w Ameryce Północnej lub Europie. |
+| `TYPABC748291736` | Numer paczki B2C Europe: `TYP`, trzy litery, litera lub cyfra i 8 cyfr. Peek i drugi tracker Maersk, trackyourparcel.eu, potrzebują też kodu pocztowego dostawy; link trackyourparcel.eu od sklepu otwiera paczkę bez niego. |
 
 Sprawdź e-mail wysyłkowy sprzedawcy lub link śledzenia zamówienia (`maersk.com/tracking/parcel/...`), aby odszukać numer `1M`. Tracker Maersk potrafi podać nazwę lokalnego przewoźnika ostatniej mili i jego własny numer przesyłki. Zobacz [formaty numerów przesyłek](guide:tracking-number-formats).
 

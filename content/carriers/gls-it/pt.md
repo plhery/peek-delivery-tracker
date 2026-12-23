@@ -83,7 +83,7 @@ O [Peek](/) pergunta à GLS Italy tanto pelos números nacionais de duas letras 
 
 As horas dos registos da GLS Italy não têm fuso horário: o Peek lê-as na hora italiana e mostra o histórico da GLS Italy. Quando o último registo tem data sem hora, o Peek obtém as horas junto de serviços de seguimento universais que conheçam a encomenda. Mostra-se também o peso.
 
-O único dia previsto mostrado é o da nova entrega que marcas após uma tentativa falhada: a GLS escreve-o como `Consegna prenotata il` e a data, em italiano mesmo entre estados em inglês. Não mostra ponto de levantamento nem remetente e descarta o teu nome; a tua cidade, que a GLS dá com a morada de entrega, marca o fim do percurso no teu próprio mapa, e as ligações partilhadas nunca a mostram. Não acompanha envios reencaminhados ou devolvidos sob novo número, e envios antigos surgem como não encontrados.
+Como dia previsto mostra o que um registo do depósito anuncia (o dia útil seguinte ou em dois dias úteis) ou o da nova entrega que marcas após uma tentativa falhada: a GLS escreve-o como `Consegna prenotata il` e a data, em italiano mesmo entre estados em inglês. Quando a GLS deixa a encomenda num GLS Point, mostra o nome e a morada do ponto. Não mostra o remetente e descarta o teu nome; a tua cidade, que a GLS dá com a morada de entrega, marca o fim do percurso no teu próprio mapa, e as ligações partilhadas nunca a mostram. Não acompanha envios reencaminhados ou devolvidos sob novo número, e envios antigos surgem como não encontrados.
 
 ## Perguntas sobre o seguimento da GLS em Itália
 

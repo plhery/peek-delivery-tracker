@@ -3,7 +3,7 @@ title: Seguimiento BRT: paquete desde Italia, estados y contacto
 description: Sigue tu paquete de BRT desde Italia: dónde está el BRTcode, qué significan sus estados en inglés, relación con SEUR y DPD en España y cómo reclamar.
 slug: brt-seguimiento
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 BRT es una empresa italiana de transporte urgente integrada en el grupo Geopost, igual que DPD, [SEUR](carrier:seur) y [Chronopost](carrier:chronopost). Puedes seguir un paquete desde el enlace del SMS o correo de BRT, en [brt.it](https://www.brt.it/en/) o pegando el número arriba. BRT envía ese código —el *BRTcode*— en cuanto recibe el envío y el remitente ha facilitado tus datos de contacto.
@@ -93,7 +93,7 @@ Los plazos de BRT son orientativos. Si no avanza, contacta con la delegación de
 
 Pega el número en [Peek](/). Con `EOB` y la mayoría de los 15 dígitos, Peek consulta solo a BRT (antes que a [FedEx](carrier:fedex) si también pasa su control); con 12 dígitos pregunta a BRT en la primera tanda junto a redes como [Sending](carrier:sending). Con 14 dígitos consulta a BRT al instante en Italia, y en España tras los cinco primeros candidatos ([SEUR](carrier:seur) y redes DPD). Si eligió otro, pulsa «Cambiar» y escoge BRT en «Encaja con este número» o «Todos los transportistas» (también por «Bartolini»). Funcionan enlaces `vas.brt.it` con `brtCode=`; no los de myBRT ni 19 dígitos.
 
-Peek lee BRT sin navegador, ubica cada lectura en el mapa y muestra el peso, omitiendo nombres, direcciones, referencia, bultos, volumen y punto de recogida. Con 14 cifras puede mostrar la fecha prevista de DPD o [Chronopost](carrier:chronopost) mientras siga vigente. Lee las horas en horario italiano y suma los escaneos previos cuando [Chronopost](carrier:chronopost) o DPD llevan el paquete a Italia.
+Peek lee BRT sin navegador, ubica cada lectura en el mapa y muestra el peso, omitiendo nombres, direcciones, referencia, bultos, volumen y punto de recogida. Muestra el día previsto que BRT da para algunos paquetes; si falta, con 14 cifras puede mostrar la fecha prevista de DPD o [Chronopost](carrier:chronopost) mientras siga vigente. Lee las horas en horario italiano y suma los escaneos previos cuando [Chronopost](carrier:chronopost) o DPD llevan el paquete a Italia.
 
 Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos; el día de reparto, hasta cada 2 minutos desde las 6:00 local (o 30 minutos antes de una franja de DPD o Chronopost) mientras BRT o DPD respondan directamente (cada 5 minutos si la consulta abre un navegador). Si no, cada hora, igual que tras dos días sin escaneos o 12 horas en «Etiqueta creada» o «Admitido por el transportista», y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando solo responden servicios de seguimiento, consulta cada hora, cada 3 horas tras un día sin escaneos y hasta cada 15 minutos el día de entrega mientras tienes el paquete abierto o las notificaciones activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Avisos: «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 

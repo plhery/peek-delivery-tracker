@@ -3,7 +3,7 @@ title: Seguimento Andreani: números e estados na Argentina
 description: Acompanha uma encomenda Andreani na Argentina: formato dos números de 15 dígitos, significado dos estados em espanhol e o que fazer se parar.
 slug: seguimento-andreani
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-23
 ---
 
 A Andreani é uma transportadora de encomendas na Argentina. O catálogo do Peek lista-a na Argentina e no Brasil, também como Correo Andreani e Grupo Logístico Andreani. Se compraste online, a loja pode enviar com a Andreani: o número de seguimento está no e-mail de envio da loja ou na página da encomenda. Cola o número, ou uma ligação de seguimento de andreani.com, na caixa acima. O seguimento próprio da Andreani fica em andreani.com; o Peek lê esse seguimento e esta página explica cada passo em português.
@@ -89,7 +89,7 @@ Um número de 15 dígitos não chega para o [Peek](/) saber só pela forma que �
 
 **Qualquer outro número.** Escolhe Andreani manualmente: toca em «Alterar» e procura Andreani em «Todas as transportadoras» ou na pesquisa. Num número começado por `36000`, `31000` ou `30000`, aparece também em «Corresponde a este número». Numa encomenda já adicionada, usa «Alterar transportadora». Para a Andreani, o Peek aceita de 6 a 30 letras e dígitos com pelo menos um dígito; fora disso, indica que a Andreani «não emite números como este».
 
-**O que o Peek mostra.** O Peek lê o seguimento da Andreani diretamente, a mesma consulta feita pela página oficial. Para cada linha mostra o texto espanhol da Andreani, a etapa (tabela acima), a sucursal e a hora. As horas da Andreani seguem o relógio da Argentina, que tem um único fuso horário e sem mudança de hora; o Peek mostra-as no fuso horário do teu dispositivo. O seguimento da Andreani mostra ainda nome do remetente, nome do motorista, observações, posição no mapa, barra de progresso e estimativa de entrega: o Peek deixa isso de fora e por isso não mostra data prevista de entrega.
+**O que o Peek mostra.** O Peek lê o seguimento da Andreani diretamente, a mesma consulta feita pela página oficial. Para cada linha mostra o texto espanhol da Andreani, a etapa (tabela acima), a sucursal e a hora. As horas da Andreani seguem o relógio da Argentina, que tem um único fuso horário e sem mudança de hora; o Peek mostra-as no fuso horário do teu dispositivo. O seguimento da Andreani mostra ainda nome do remetente, nome do motorista, observações, posição no mapa e barra de progresso: o Peek deixa isso de fora. Mostra o dia-limite de entrega prometido pela Andreani, quando existe, e, para uma encomenda guardada numa agência, a agência e o último dia de levantamento.
 
 **Quando a Andreani não responde.** O Peek consulta serviços de seguimento e apresenta os textos de cada serviço. O Peek não conhece entregas passadas da Andreani a outra transportadora, pelo que acompanha a encomenda na Andreani até ao fim.
 
@@ -118,7 +118,7 @@ A loja pode ainda não ter entregue a encomenda, ou a Andreani não tem novo reg
 Cola o número no Peek. As linhas da Andreani continuam em espanhol, mas o Peek coloca cada uma sob uma etapa em português, e a tabela acima explica cada frase.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomes e países, formato de 15 dígitos, outras referências, ligações andreani.com, consulta ao seguimento, linhas e cabeçalhos espanhóis e respetivas etapas, remoção de números de telefone e documentos, fuso horário da Argentina, o que o seguimento mostra e o que o Peek omite, sem data de entrega
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomes e países, formato de 15 dígitos, outras referências, ligações andreani.com, consulta ao seguimento, linhas e cabeçalhos espanhóis e respetivas etapas, remoção de números de telefone e documentos, fuso horário da Argentina, o que o seguimento mostra e o que o Peek omite, dia de entrega prometido, agência e último dia de levantamento
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formatos de 15 dígitos de outras transportadoras, que transportadoras o Peek consulta, serviços de seguimento, sem transferência para a Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – reclamações contra uma empresa que não cumpriu o prometido, Ventanilla Federal Única, gratuito e online, requisitos, número de reclamação por e-mail
 :::

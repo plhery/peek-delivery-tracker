@@ -3,7 +3,7 @@ title: 俄罗斯邮政（Russian Post / Почта России）物流查询
 description: 查询俄罗斯邮政（Почта России）包裹：RU 与 14 位单号格式、俄语物流状态中文解释及 Peek 跟踪方式。
 slug: russian-post-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 俄罗斯邮政（Russian Post，俄语 Почта России，拉丁转写 Pochta Rossii）是俄罗斯的国家邮政服务，负责承运从俄罗斯寄出以及寄往俄罗斯的包裹。寄件人或商家会提供运单号：将其粘贴到上方输入框即可查询。俄罗斯邮政网站为 pochta.ru，Peek 会替你读取其查询系统，具体方式见下文。
@@ -80,7 +80,7 @@ Peek 无法打开俄罗斯邮政主站 pochta.ru，而位于 info.pochta.ru 的�
 - **校验位有效的 80 开头 14 位数字。** Peek 会同时向俄罗斯邮政以及 DPD 等符合该格式的承运商查询是否收录该包裹。如果只有俄罗斯邮政查到，Peek 会提示“Russian Post 有这个包裹的记录。”并归入该承运商。否则点“更换”：俄罗斯邮政列在“符合这个单号”下，与 DPD 等其他匹配承运商并列，你所在国家的承运商排在前面，从中选择即可。已添加的包裹请用“更换快递公司”。
 - **RU 国际单号。** 以 C、E、L 或 R 开头且校验位正确时，Peek 立刻识别为俄罗斯邮政。其他字母开头但校验位正确的 RU 单号会显示为“Unknown postal carrier”：点“更换”（或稍后点“更换快递公司”）选择俄罗斯邮政，输入 Почта России 也能搜到，之后 Peek 就会标为俄罗斯邮政。无论哪种方式，Peek 都可以把包裹继续跟进到你所在国家的邮政（见下文）。
 
-Peek 读取俄罗斯邮政自有查询系统，该系统以英语回复 Peek。页面会按俄罗斯邮政原文（多为英文）显示每一步，例如 `Sorting`、`Arrived at the local distribution center` 或 `Forwarded to the postman`（“派送中”），并附时间、城镇和国家以及目的国。`Available for pickup at the Post Office` 显示为“待取件”，`Handed over for temporary storage` 显示为“需要留意”。出现同样标为“需要留意”的 `Returned to the sender` 后，包裹开始退回，最终退回送达会显示为“已退回寄件人”。俄罗斯邮政不提供预计送达日期。在查询系统查到单号前，Peek 显示“等待 Russian Post 更新”；未指定快递公司添加的 80 开头单号则显示“等待 Russian Post 的首次扫描”。当俄罗斯邮政查询系统未响应 Peek 时，Peek 改为询问物流查询服务——Ship24、ParcelsApp 和 17TRACK，先后顺序因单号而定（多数单号先问 Ship24），RU 单号最后再问万国邮政联盟（UPU）查询——并按最先查到包裹的服务原文展示历史记录，更新可能落后于 pochta.ru。未查到单号的服务会在一天后再试。
+Peek 读取俄罗斯邮政自有查询系统，该系统以英语回复 Peek。页面会按俄罗斯邮政原文（多为英文）显示每一步，例如 `Sorting`、`Arrived at the local distribution center` 或 `Forwarded to the postman`（“派送中”），并附时间、城镇和国家以及目的国。`Available for pickup at the Post Office` 显示为“待取件”，`Handed over for temporary storage` 显示为“需要留意”。出现同样标为“需要留意”的 `Returned to the sender` 后，包裹开始退回，最终退回送达会显示为“已退回寄件人”。俄罗斯邮政给出预计送达日期时，Peek 会显示；包裹在邮局待取期间，还会显示最晚取件日。在查询系统查到单号前，Peek 显示“等待 Russian Post 更新”；未指定快递公司添加的 80 开头单号则显示“等待 Russian Post 的首次扫描”。当俄罗斯邮政查询系统未响应 Peek 时，Peek 改为询问物流查询服务——Ship24、ParcelsApp 和 17TRACK，先后顺序因单号而定（多数单号先问 Ship24），RU 单号最后再问万国邮政联盟（UPU）查询——并按最先查到包裹的服务原文展示历史记录，更新可能落后于 pochta.ru。未查到单号的服务会在一天后再试。
 
 对于未选快递公司添加的 80 开头单号，或显示为“Unknown postal carrier”的 RU 单号，在包裹添加后的前 30 天里、询问物流查询服务之前，Peek 还会先问可能承运它的公司：80 单号先问俄罗斯邮政，再问 DPD 等。只要其中一家显示包裹在移动，Peek 就会转移过去。若未指定快递公司添加的 80 单号由物流查询服务唯一指名俄罗斯邮政并带有带日期的步骤，Peek 会自行将其归入俄罗斯邮政；而显示为“Unknown postal carrier”的 RU 单号，仅靠物流查询服务指名还不够，必须俄罗斯邮政查询系统自身查到包裹，或由你手动选择俄罗斯邮政。
 

@@ -89,7 +89,7 @@ A 15-digit number doesn't tell [Peek](/) by its shape alone that it's Andreani's
 
 **Any other number.** Pick Andreani yourself: tap "Change", then find Andreani under "All carriers" or with the search. For a number starting with 36000, 31000 or 30000, it is also under "Fits this number". On a parcel you've already added, use "Change carrier". Peek's Andreani lookup takes 6 to 30 letters and digits, with at least one digit. For anything else, the line under the number says Andreani "doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek reads Andreani's own tracker, the same lookup Andreani's tracking page makes. For each line it shows Andreani's Spanish words, its stage (table above), the branch, and the time. Andreani's times are on Argentina's clock, which has one time zone and no daylight saving time. Peek shows them in your device's time zone. Andreani's tracker also shows the sender's name, the driver's name, remarks, a map position, a progress bar and a delivery estimate. Peek leaves all of these out, so it shows no expected delivery date.
+**What Peek shows.** Peek reads Andreani's own tracker, the same lookup Andreani's tracking page makes. For each line it shows Andreani's Spanish words, its stage (table above), the branch, and the time. Andreani's times are on Argentina's clock, which has one time zone and no daylight saving time. Peek shows them in your device's time zone. Andreani's tracker also shows the sender's name, the driver's name, remarks, a map position and a progress bar. Peek leaves all of these out. It shows the latest delivery day Andreani promises, when it gives one, and, for a parcel held at a branch, the branch and the last day to collect.
 
 **When Andreani doesn't answer.** Peek asks tracking services instead and shows their copy in their own words. Peek knows no hand-over from Andreani to another carrier, so it follows the parcel with Andreani to the end.
 
@@ -118,7 +118,7 @@ The shop may not have handed the parcel over yet, or Andreani has no new step to
 Paste the number into Peek. Peek puts each of Andreani's lines under an English stage, and the table above explains them.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – names and countries, the 15-digit shape, other references, andreani.com links, the tracker's lookup, Spanish lines and headings and their stages, phone and identity numbers removed, Argentina's clock, what the tracker shows and Peek leaves out, no delivery date
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – names and countries, the 15-digit shape, other references, andreani.com links, the tracker's lookup, Spanish lines and headings and their stages, phone and identity numbers removed, Argentina's clock, what the tracker shows and Peek leaves out, the promised delivery day, the branch and the last day to collect
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – other carriers' 15-digit shapes, which carriers Peek asks, tracking services, no hand-off for Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – complaints about a company that didn't keep its promise, Ventanilla Federal Única, free and online, what you need, complaint number by email
 :::

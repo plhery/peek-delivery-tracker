@@ -3,7 +3,7 @@ title: Blue Dart 物流查询：11 位运单号与状态说明
 description: 查询印度 Blue Dart 快递：11 位运单号规则、Shipment Further Connected 等状态含义及 Peek 跟踪方法。
 slug: blue-dart-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 Blue Dart 是一家印度快递公司：Peek 目录将其归属印度，并按印度时间读取扫描记录。Blue Dart 货件使用 11 位数字运单号（waybill number），由寄件人提供；网购订单的运单号可能在商家的发货邮件或订单页里。把它粘贴到上方输入框，或前往 Blue Dart 网站 bluedart.com 查询。由于 Peek 无法查看 Blue Dart 网站，以下内容来自 Peek 代码对 Blue Dart 查询系统的记录。
@@ -88,7 +88,7 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 
 如果暂时没有承运商查到，也照样可以添加或手动指定 Blue Dart：Peek 跟踪 5,500 多家快递公司。Peek 仅在校验位正确时把 Blue Dart 列入匹配建议；若你的单号校验位未通过但确认无误，在承运商列表搜索 Blue Dart 即可，Peek 仍会向其查询。带 `trackNo=` 的 bluedart.com 查询链接同样可用：Peek 会提取单号并立刻识别为 Blue Dart（“识别出的快递公司”）。
 
-归入 Blue Dart 的货件在首次扫描前显示“等待 Blue Dart 更新”，两天后 Blue Dart 仍查不到则提示“请检查运单号”；未指定快递公司添加时显示“暂无物流记录”。Peek 仅凭运单号读取 Blue Dart 公开查询页，无需账号：展示 Blue Dart 给出的状态，以及按印度时间读取的每条 Blue Dart 原文扫描和地点，略去收件人详情且不显示预计送达日期。包裹页上的“打开 Blue Dart 官网”会在 Blue Dart 查询页打开该运单号。
+归入 Blue Dart 的货件在首次扫描前显示“等待 Blue Dart 更新”，两天后 Blue Dart 仍查不到则提示“请检查运单号”；未指定快递公司添加时显示“暂无物流记录”。Peek 仅凭运单号读取 Blue Dart 公开查询页，无需账号：展示 Blue Dart 给出的状态，以及按印度时间读取的每条 Blue Dart 原文扫描和地点；Blue Dart 给出预计送达日期时也会显示。包裹页上的“打开 Blue Dart 官网”会在 Blue Dart 查询页打开该运单号。
 
 在 Blue Dart 自己的查件系统正常响应期间，当你打开货件页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次，在 Blue Dart 扫描派送当天的当地时间早上 6 点起最多每 2 分钟查询一次；其余时间每小时查询一次。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后，改为每小时查询一次；在“已生成面单”状态下七天无新动态后，改为每 6 小时查询一次。当只有物流查询服务响应时，Peek 每小时查询一次，最新扫描满一天后每 3 小时查询一次，在派送当天你打开货件页或开启通知时最多每 15 分钟查询一次。如果该货件已关闭通知，且过去一小时内无人打开 Peek 或该货件的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。通知选项包括“每次扫描”、“重要环节”和“仅派送当天”。
 

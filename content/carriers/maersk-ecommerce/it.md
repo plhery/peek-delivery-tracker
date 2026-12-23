@@ -16,6 +16,7 @@ Maersk eCommerce emette numeri pacco alfanumerici di 19 caratteri che iniziano c
 | --- | --- |
 | `1MAB4829C7360514928` | Codice pacco Maersk eCommerce da 19 caratteri (`1M` + codice cliente di 7 caratteri + 10 cifre). |
 | `1MKX7391E4829173605` | Altro codice pacco `1M` da 19 caratteri usato sulle rotte nordamericane o europee. |
+| `TYPABC748291736` | Numero di un pacco B2C Europe: `TYP`, tre lettere, una lettera o cifra e 8 cifre. Peek e l’altro sito di tracciamento di Maersk, trackyourparcel.eu, chiedono anche il CAP di consegna; il link trackyourparcel.eu del negozio apre il pacco senza CAP. |
 
 Controlla l’e-mail di spedizione del venditore o il link di tracciamento (`maersk.com/tracking/parcel/...`) per il numero `1M`. Il tracciamento Maersk può indicare il corriere dell’ultimo miglio e il codice che quel corriere ha assegnato al pacco. Vedi i [formati dei codici di tracciamento](guide:tracking-number-formats).
 

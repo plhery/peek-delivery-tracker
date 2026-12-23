@@ -1710,6 +1710,16 @@ describe('withEventPlaces', () => {
     // Nor does a copy place a scan in a country the parcel is not going to, its carrier does not deliver in and no scan shows.
     expect(located({ ...row, carrier_data: { routing: { confirmed_carrier: 'correos-chile' } } as typeof row.carrier_data }))
       .toEqual({ posted: ['SANTIAGO', 'Santiago'], arrived: ['OFICINA INTERNACIONAL', null] });
+    // Nor does one that dates it hours later: it names where its source read the scan.
+    const later = scan('arrived-later', 'unknown', '2026-09-29T15:25:00+00:00', 'Curitiba', { universal_provider: 'ParcelsApp' });
+    const read = { ...row, tracking_events: [...row.tracking_events.slice(0, 2), later, ...['10', '11', '12'].flatMap((day) => [
+      scan(`c${day}`, 'correos-chile', `2026-09-${day}T10:00:00+00:00`, 'SANTIAGO'),
+      scan(`u${day}`, 'unknown', `2026-09-${day}T14:25:00+00:00`, 'Curitiba', { universal_provider: 'ParcelsApp' }),
+    ])] };
+    expect(located(read)).toEqual({
+      posted: ['SANTIAGO', 'Santiago'], arrived: ['OFICINA INTERNACIONAL', null],
+      ...Object.fromEntries(['10', '11', '12'].map((day) => [`c${day}`, ['SANTIAGO', 'Santiago']])),
+    });
   });
 
   it('keeps a provider row the new carrier\'s answer took over, with the earlier carrier\'s scan of it as its relay', () => {

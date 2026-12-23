@@ -381,6 +381,39 @@ describe('providerCopies', () => {
     const row = { carrier_data: { routing: { confirmed_carrier: 'pitney-bowes' } }, tracking_events: events };
     expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])], ['u2', new Set(['c2'])], ['u5', new Set(['c3'])]]));
   });
+
+  it('leaves out a provider\'s row that tells a scan up to a day later, a customs step up to three, one to one', () => {
+    const words = (description: string, extra: Record<string, unknown> = {}) => ({ description, ...extra });
+    const row = {
+      carrier_data: confirmed,
+      tracking_events: [
+        scan('c1', 'posti', '2026-12-05T05:57:00Z', words('Departed origin')),
+        scan('c2', 'posti', '2026-12-09T20:04:32Z', words('Cleared', { stage: 'customs' })),
+        scan('c3', 'posti', '2026-12-10T08:00:00Z', words('Sorted')),
+        scan('u1', 'unknown', '2026-12-05T07:37:02Z', { ...named, ...words('Departed origin') }),
+        scan('u2', 'unknown', '2026-12-12T12:36:34Z', { ...named, ...words('cleared', { stage: 'customs' }) }),
+        scan('c4', 'posti', '2026-12-11T09:00:00Z', words('Out with the driver', { stage: 'out_for_delivery' })),
+        // The next day's round, a second row for a scan the provider tells already, and one over a day later.
+        scan('u5', 'unknown', '2026-12-12T07:30:00Z', { ...named, ...words('Out with the driver', { stage: 'out_for_delivery' }) }),
+        scan('u3', 'unknown', '2026-12-05T17:20:00Z', { ...named, ...words('Departed origin') }),
+        scan('u4', 'unknown', '2026-12-11T08:01:00Z', { ...named, ...words('Sorted') }),
+        // No provider named.
+        scan('u6', 'unknown', '2026-12-10T10:30:00Z', words('Sorted')),
+      ],
+    };
+    expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])], ['u2', new Set(['c2'])]]));
+  });
+
+  it('leaves out the later rows whatever their place once the provider tells three of the scans so', () => {
+    // ParcelsApp dates SkyPostal's scans when its hub sends them on, and places them at that hub.
+    const told = (n: number) => [
+      scan(`c${n}`, 'posti', `2026-12-1${n}T06:00:00Z`, { description: `Step ${n}`, location: `TOWN ${n}` }),
+      scan(`u${n}`, 'unknown', `2026-12-1${n}T10:2${n}:00Z`, { ...named, description: `Step ${n}`, location: 'Hub (HUB), Bogota, CO' }),
+    ];
+    const row = (steps: number[]) => ({ carrier_data: confirmed, tracking_events: steps.flatMap(told) });
+    expect([...providerCopies(row([1, 2]))]).toEqual([]);
+    expect([...providerCopies(row([1, 2, 3]))]).toEqual(['u1', 'u2', 'u3']);
+  });
 });
 
 describe('directHistory', () => {

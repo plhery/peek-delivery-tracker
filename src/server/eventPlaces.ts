@@ -8,7 +8,7 @@ import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientActio
 import { scanTemplate, trackingLocationCountries, trackingPlace } from 'universal-parcel-scraper/app';
 import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
-import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans } from './providerCopies';
+import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
 import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
@@ -618,7 +618,8 @@ function noticeLeads(events: readonly JsonObject[], relays: ReadonlyMap<string, 
 /**
  * The left-out provider copies that can place each carrier scan they repeat, best first: a copy that says where it
  * was and repeats that scan alone, at the scan's minute before one a zone or a few minutes away, then the nearest.
- * Correos Chile names its own office ("OFICINA INTERNACIONAL") where 17TRACK and ParcelsApp name the town.
+ * Correos Chile names its own office ("OFICINA INTERNACIONAL") where 17TRACK and ParcelsApp name the town. A copy that
+ * dates the scan later places none: it names where its source read the scan.
  */
 function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
   const events = new Map((Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [])
@@ -629,7 +630,7 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
   for (const [copy, scans] of providerCopyScans(row)) {
     const lender = events.get(copy);
     const [scan] = scans;
-    if (scans.size === 1 && lender && placed(lender)) lenders.set(scan, [...lenders.get(scan) ?? [], lender]);
+    if (scans.size === 1 && lender && placed(lender) && !toldLater(lender, events.get(scan)!)) lenders.set(scan, [...lenders.get(scan) ?? [], lender]);
   }
   for (const [scan, list] of lenders) {
     const own = events.get(scan)!;

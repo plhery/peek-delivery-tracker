@@ -39,11 +39,15 @@
  * dated by their day alone, in a stage the carrier scanned that day with a time
  * of day, are copies when the carrier's scans of that stage that day are as
  * many or more (ParcelsApp gives Japan Post's posting and export steps their
- * day alone). A provider's step the carrier never shows, such as another leg's
- * scans, stays.
- * Push leaves the copies unannounced too (push.ts), and history reads tell
- * them with the same rules in SQL (`public.hidden_provider_copy`): change both
- * together.
+ * day alone). A provider can also date a scan when it reached its source, hours
+ * after the carrier did: its row in the scan's stage and words up to a day
+ * later (three days for a customs step, 12 hours for a delivery round, as the
+ * next day's is another one) is that scan's copy, one to one, when no other row
+ * of the provider tells the scan and neither place denies it, or whatever the
+ * places once the provider tells three of the parcel's scans so (ParcelsApp
+ * dates SkyPostal's scans at the hub that sent them on). A provider's step the
+ * carrier never shows, such as another leg's scans, stays.
+ * Push leaves the copies unannounced too (push.ts).
  *
  * A row a carrier's scan took over keeps its universal identity and loses the
  * provider's name, and rows stored before rows named their provider have none
@@ -68,6 +72,13 @@ const HOUR_MS = 60 * MINUTE_MS;
 const MAX_SHIFT_MS = 14 * HOUR_MS;
 /** How much later a carrier may move a scan on (`retimedScans` in eventIdentity.ts). */
 const MOVED_ON_MS = 3 * HOUR_MS;
+/** How much later than the carrier a provider may date a scan, by its stage (`toldLater`). */
+const TOLD_LATER_MS = 24 * HOUR_MS;
+const STAGE_TOLD_LATER_MS: Readonly<Record<string, number>> = {
+  customs: 72 * HOUR_MS, out_for_delivery: 12 * HOUR_MS, failed_attempt: 12 * HOUR_MS,
+};
+/** How many scans a provider tells later before its place no longer matters: it names where it read them, not theirs. */
+const TELLS_LATER = 3;
 const MAX_HELD = 500;
 
 function identity(event: JsonObject): string {
@@ -245,6 +256,14 @@ function copies(copy: JsonObject, scan: JsonObject): boolean {
       || (minutes % HOUR_MS === 0 && minutes <= MAX_SHIFT_MS));
 }
 
+/** Whether `copy` may tell `scan`, dated when the scan reached the provider's source: later, in its stage and words. */
+export function toldLater(copy: JsonObject, scan: JsonObject): boolean {
+  const behind = instant(copy) - instant(scan);
+  return !copies(copy, scan) && !Number.isFinite(wallClock(scan)) && dayAlone(scan) === null
+    && behind > 0 && behind <= (STAGE_TOLD_LATER_MS[String(scan.stage)] ?? TOLD_LATER_MS)
+    && copy.stage === scan.stage && wording(scan) !== '' && wording(copy) === wording(scan);
+}
+
 /** The minutes from `scan` to `row`, each read to the minute, in milliseconds. */
 function minutesApart(row: JsonObject, scan: JsonObject): number {
   return (Math.floor(instant(row) / MINUTE_MS) - Math.floor(instant(scan) / MINUTE_MS)) * MINUTE_MS;
@@ -345,6 +364,25 @@ export function providerCopyScans(row: JsonObject): Map<string, Set<string>> {
     const scanned = scannedOn.get(datedOn(event)) ?? [];
     if (copied.has(String(event.id)) || !scanned.length || peers.get(`${providerName(event)}#${datedOn(event)}`)! > scanned.length) continue;
     copied.set(String(event.id), ids(scanned));
+  }
+  // A provider's row that tells a scan later than the carrier dates it, one to one: the nearest scan before it that no
+  // other row of the provider tells.
+  const told = new Set([...copied].flatMap(([id, repeated]) => {
+    const provider = providerName(scans.find((event) => String(event.id) === id)!);
+    return [...repeated].map((scan) => `${provider}#${scan}`);
+  }));
+  const later = new Map<string, { event: JsonObject; scan: JsonObject }[]>();
+  for (const event of [...scans].sort((one, other) => instant(one) - instant(other))) {
+    if (!providerOnly(event) || !named(event) || copied.has(String(event.id))) continue;
+    const scan = own.filter((candidate) => toldLater(event, candidate) && !told.has(`${providerName(event)}#${String(candidate.id)}`))
+      .sort((one, other) => instant(other) - instant(one))[0];
+    if (!scan) continue;
+    told.add(`${providerName(event)}#${String(scan.id)}`);
+    later.set(providerName(event), [...later.get(providerName(event)) ?? [], { event, scan }]);
+  }
+  for (const { event, scan } of [...later.values()].flatMap((list) => list.length >= TELLS_LATER ? list
+    : list.filter((pair) => !place(pair.event) || !place(pair.scan) || atScanPlace(pair.event, pair.scan)))) {
+    copied.set(String(event.id), ids([scan]));
   }
   return copied;
 }

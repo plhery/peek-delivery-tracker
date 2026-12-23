@@ -7,6 +7,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.net.http.SslError
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
@@ -243,7 +245,9 @@ internal class WebViewShopPage(
  * with whether that page is an error's (an HTTP error, which still shows the shop's page, or a failed load), and that a
  * load failed: the main frame's, a certificate refused, or the renderer gone. Nothing reaches it once the page is torn
  * down ([ended]). The WebView tells the page that starts as it commits, at its address after any redirect, after the
- * error its answer was, if any, and that the main frame's page has loaded ([ShopWebEvents.finished]).
+ * error its answer was, if any, and that the main frame's page has loaded ([ShopWebEvents.finished]). The frame also
+ * hears that the main frame waits for a page it asked the site for ([ShopWebEvents.waiting]), and that none comes, as the
+ * site sent it off the site or a form was posted off it ([ShopWebEvents.refused]).
  */
 // It handles its renderer gone.
 @SuppressLint("MissingOnRenderProcessGone")
@@ -254,6 +258,9 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
     /** The page's renderer has gone. */
     var gone = false
         private set
+
+    /** Requests are heard of on a thread of the WebView's own. */
+    private val main = Handler(Looper.getMainLooper())
 
     /** The main frame's address whose load last ended in an error, until a page starts. */
     private var failedAt: String? = null
@@ -266,20 +273,26 @@ internal class ShopClient(private val keeps: (String) -> Boolean, private val ev
         val url = request.url.toString()
         if (keeps(url)) return false
         val web = request.url.scheme.equals("https", ignoreCase = true) || request.url.scheme.equals("http", ignoreCase = true)
-        if (!ended && web && request.hasGesture() && !request.isRedirect) events.elsewhere(url)
+        if (!ended && web) {
+            if (request.isRedirect) events.refused() else if (request.hasGesture()) events.elsewhere(url)
+        }
         return true
     }
 
     override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest): WebResourceResponse? {
-        if (request.isForMainFrame && !keeps(request.url.toString())) {
+        if (!request.isForMainFrame) return null
+        if (!keeps(request.url.toString())) {
+            main.post { if (!ended) events.refused() }
             return WebResourceResponse("text/plain", "utf-8", NO_CONTENT, "No Content", emptyMap(), ByteArrayInputStream(ByteArray(0)))
         }
+        main.post { if (!ended) events.waiting(true) }
         return null
     }
 
     override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
         errorPage = url != null && url == failedAt
         failedAt = null
+        if (!ended) events.waiting(false)
         at(url)
     }
 

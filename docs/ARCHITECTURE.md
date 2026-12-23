@@ -994,7 +994,9 @@ Key server modules:
     device instead, still at the phone's width.
     The sign-in page stays on the site's hosts over https (links off them that the reader
     follows open in the browser) and runs none of Peek's scripts until it reaches the rules'
-    orders page without an error (the shop's robot page) or a failed load. Some shops serve
+    orders page without an error (the shop's robot page) or a failed load. A page it asked
+    for that turns out to be off those hosts, or hasn't come after 30 seconds, is said not to
+    have loaded, with Try again from the orders. Some shops serve
     the orders page before the sign-in and only then send the reader to it (Temu, AliExpress),
     so the reader reads it every half second there, and the site connects once it understands
     the orders. A sign-in or check it answers keeps the frame waiting; an orders page it never

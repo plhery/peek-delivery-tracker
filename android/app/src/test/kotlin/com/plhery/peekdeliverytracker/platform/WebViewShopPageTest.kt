@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.platform
 
 import android.content.Context
 import android.net.Uri
+import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -42,7 +43,16 @@ class WebViewShopPageTest {
         override fun elsewhere(url: String) {
             heard += "elsewhere $url"
         }
+
+        override fun waiting(on: Boolean) {
+            waits += on
+        }
+
+        override fun refused() {
+            heard += "refused"
+        }
     }
+    private val waits = mutableListOf<Boolean>()
     private val keeps = { url: String -> url.startsWith("https://www.shop.example/") }
     private val profiles = object : ShopProfiles {
         val used = mutableListOf<String>()
@@ -106,13 +116,15 @@ class WebViewShopPageTest {
         // A frame of the page is the shop's business.
         assertFalse(client.shouldOverrideUrlLoading(web, link("https://captcha.example/frame", mainFrame = false)))
         assertTrue(heard.isEmpty())
-        // Off the site: the reader's link opens in the browser; a redirect, a script's navigation or another scheme goes nowhere.
+        // Off the site: the reader's link opens in the browser; a page the site sent off it is refused; a script's
+        // navigation or another scheme goes nowhere.
         assertTrue(client.shouldOverrideUrlLoading(web, link("https://help.example/", mainFrame = true, gesture = true)))
         assertTrue(client.shouldOverrideUrlLoading(web, link("https://ads.example/", mainFrame = true, gesture = true, redirect = true)))
         assertTrue(client.shouldOverrideUrlLoading(web, link("https://ads.example/", mainFrame = true)))
         assertTrue(client.shouldOverrideUrlLoading(web, link("intent://scan#Intent;end", mainFrame = true, gesture = true)))
         assertTrue(client.shouldOverrideUrlLoading(web, link("http://www.shop.example/signin", mainFrame = true, gesture = true)))
-        assertEquals(listOf("elsewhere https://help.example/", "elsewhere http://www.shop.example/signin"), heard)
+        assertTrue(client.shouldOverrideUrlLoading(web, link("intent://scan#Intent;end", mainFrame = true, redirect = true)))
+        assertEquals(listOf("elsewhere https://help.example/", "refused", "elsewhere http://www.shop.example/signin"), heard)
     }
 
     @Test
@@ -123,6 +135,25 @@ class WebViewShopPageTest {
         assertEquals(-1, refused?.data?.read())
         assertNull(client.shouldInterceptRequest(web, link("https://www.shop.example/signin", mainFrame = true, method = "POST")))
         assertNull(client.shouldInterceptRequest(web, link("https://images.example/logo.png", mainFrame = false)))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(listOf("refused"), heard)
+        assertEquals(listOf(true), waits)
+    }
+
+    /** The main frame waits for each page it asks the site for until that page starts, and for none once it is torn down. */
+    @Test
+    fun theFrameHearsThatThePageWaitsForAnother() {
+        val client = ShopClient(keeps, events)
+        client.shouldInterceptRequest(web, link("https://www.shop.example/signin", mainFrame = true, method = "POST"))
+        client.shouldInterceptRequest(web, link("https://www.shop.example/logo.png", mainFrame = false))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(listOf(true), waits)
+        client.onPageStarted(web, "https://www.shop.example/orders", null)
+        assertEquals(listOf(true, false), waits)
+        client.shouldInterceptRequest(web, link("https://www.shop.example/signin", mainFrame = true))
+        client.ended = true
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(listOf(true, false), waits)
     }
 
     @Test

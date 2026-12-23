@@ -317,10 +317,16 @@ protocol ShopWebEvents: AnyObject {
     func elsewhere(_ url: URL)
     /// The main frame's page at `url` has loaded: a read runs the shop reader on it.
     func finished(_ url: URL)
+    /// The main frame asked for a page, which hasn't come yet (`on`), or has it or gave it up.
+    func waiting(_ on: Bool)
+    /// The page the main frame asked for turned out to be off the shop's site, where it doesn't go: none comes.
+    func refused()
 }
 
 extension ShopWebEvents {
     func finished(_ url: URL) {}
+    func waiting(_ on: Bool) {}
+    func refused() {}
 }
 
 /// What a shop's page is made for: the sign-in frame (`ShopFrame`) or a read (`ShopRead`). Its page keeps the data
@@ -386,6 +392,9 @@ extension ShopImportRules {
 /// It reads the orders page alone, never the sign-in. An orders page it still doesn't understand after `patience`
 /// there, and that shows no sign-in, connects all the same: the read then says it couldn't, and reports how the page
 /// is built. Without a script, the orders' address connects.
+///
+/// A shop's button may spin until the next page comes. One that hasn't come after `patience`, or that is off the site,
+/// is said not to have loaded, like one that failed; one that comes later still shows.
 @MainActor
 final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
@@ -419,6 +428,10 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     private var checkCounted = false
     /// The orders page being read until the reader understands it, while the frame is at it.
     private var watch: Task<Void, Never>?
+    /// The page the main frame asked for, until it comes or `patience` has passed.
+    private var coming: Task<Void, Never>?
+    /// The page is said not to have loaded only because it took longer than `patience`.
+    private var late = false
     /// The frame has gone: nothing connects any more.
     private var gone = false
 
@@ -503,21 +516,47 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     func left() {
         gone = true
         stopWatching()
+        stopWaiting()
     }
 
     func loading(_ fraction: Double) { progress = fraction }
 
-    func loadFailed() { failed = true }
+    func loadFailed() {
+        stopWaiting()
+        failed = true
+    }
+
+    func waiting(_ on: Bool) {
+        if late { failed = false }
+        stopWaiting()
+        guard on, !signedIn, !gone else { return }
+        coming = Task { [weak self, patience = self.patience] in
+            try? await Task.sleep(for: patience)
+            guard !Task.isCancelled, let self else { return }
+            self.late = true
+            self.failed = true
+        }
+    }
+
+    func refused() { loadFailed() }
+
+    private func stopWaiting() {
+        coming?.cancel()
+        coming = nil
+        late = false
+    }
 
     func elsewhere(_ url: URL) { open(url) }
 
     func reload() {
+        stopWaiting()
         failed = false
         page?.reload()
     }
 
     /// The page made afresh at the start, after a failure.
     func again() {
+        stopWaiting()
         failed = false
         progress = 0
         url = start

@@ -692,6 +692,66 @@ class ShopImportSettingsTest {
         assertEquals(listOf("https://www.amazon.fr/your-orders/orders"), source.shopPages.made.last().loads)
     }
 
+    /**
+     * A page the shop's button waits for (eBay's spins) and that doesn't come within 30 seconds didn't load; it shows if
+     * it comes after all. A page all loaded that only fetches another ahead waits for none.
+     */
+    @Test
+    fun aPageThatDoesntComeDidntLoad() {
+        val page = signIn()
+        page.at("https://www.amazon.fr/ap/signin")
+        fun waiting(on: Boolean, progress: Int) {
+            compose.runOnUiThread {
+                page.events.progress(progress)
+                page.events.waiting(on)
+            }
+            settle()
+        }
+        waiting(true, progress = 100)
+        pass(35_000)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+
+        waiting(true, progress = 10)
+        pass(20_000)
+        waiting(false, progress = 40)
+        pass(35_000)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+
+        waiting(true, progress = 10)
+        pass(25_000)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+        pass(5_000)
+        assertTrue(shows(amazonText("shopImport.loadFailed")))
+        waiting(false, progress = 40)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals(1, source.shopPages.made.size)
+    }
+
+    /**
+     * A page the shop sent off its site, where the frame doesn't go, never comes: the frame says at once that it didn't
+     * load, and Try again starts at the orders, which connect where the shop had signed the reader in.
+     */
+    @Test
+    fun aPageOffTheSiteDidntLoadAndTryAgainStartsAtTheOrders() {
+        val page = signIn()
+        page.at("https://www.amazon.fr/ap/signin")
+        compose.runOnUiThread {
+            page.events.waiting(true)
+            page.events.refused()
+        }
+        settle()
+        assertTrue(shows(amazonText("shopImport.loadFailed")))
+        press(SHOP_SIGN_IN_AGAIN)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+        pass(35_000)
+        assertFalse(exists(SHOP_SIGN_IN_FAILED))
+        val next = source.shopPages.made.last()
+        assertEquals(listOf("https://www.amazon.fr/your-orders/orders"), next.loads)
+        next.at("https://www.amazon.fr/your-orders/orders")
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+    }
+
     /** A link off the site that the reader followed opens in their browser, and the frame stays. */
     @Test
     fun aLinkOffTheSiteOpensInTheBrowser() {

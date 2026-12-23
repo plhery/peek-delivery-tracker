@@ -177,7 +177,8 @@ extension View {
 /// and as a script changes it once loaded, with whether that page is an HTTP error's, how far it has loaded, that the
 /// page has loaded, and that a load failed: the main frame's, a certificate refused, or the web content process gone.
 /// While a page loads, the address the web view shows may be the one it is going to, which isn't the page yet: it is
-/// heard as the page commits.
+/// heard as the page commits. The owner also hears that the main frame waits for a page it asked the site for, and that
+/// none comes, as the site sent it off the site or a form was posted off it.
 @MainActor
 final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDelegate {
     let web: WKWebView
@@ -187,6 +188,8 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
     /// The main frame's answer was an HTTP error, for the navigation under way, then for the page it committed.
     private var answeredError = false
     private var pageIsError = false
+    /// The main frame asked for a page, whose answer hasn't come.
+    private var asking = false
     private var watching: [NSKeyValueObservation] = []
 
     /// `asPhone`: the page shows the shop an iPhone's (`ShopWebLook`), as on the Mac; a computer's where the owner's
@@ -255,6 +258,8 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
             if let url = action.request.url { frame?.elsewhere(url) }
             return .cancel
         case .block?, nil:
+            let web = ["http", "https"].contains(action.request.url?.scheme?.lowercased() ?? "")
+            if web && (asking || action.navigationType == .formSubmitted) { frame?.refused() }
             return .cancel
         }
     }
@@ -268,10 +273,13 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         answeredError = false
+        asking = true
+        frame?.waiting(true)
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         pageIsError = answeredError
+        stopAsking()
         if let url = webView.url { frame?.at(url, error: pageIsError) }
     }
 
@@ -291,15 +299,26 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        asking = false
         frame?.loadFailed()
     }
 
     /// A load the frame stopped itself (a navigation it cancelled, one the reader replaced) is no failure.
     private func failed(_ error: Error) {
         let error = error as NSError
-        if error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled { return }
-        if error.domain == WKError.errorDomain && error.code == Self.frameLoadInterruptedByPolicyChange { return }
+        if error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled {
+            if !web.isLoading { stopAsking() }
+            return
+        }
+        if error.domain == WKError.errorDomain && error.code == Self.frameLoadInterruptedByPolicyChange { return stopAsking() }
+        asking = false
         frame?.loadFailed()
+    }
+
+    private func stopAsking() {
+        guard asking else { return }
+        asking = false
+        frame?.waiting(false)
     }
 
     /// WebKit's error for a load its policy stopped (WebKitErrorFrameLoadInterruptedByPolicyChange).

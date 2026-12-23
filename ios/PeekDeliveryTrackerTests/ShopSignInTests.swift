@@ -471,6 +471,47 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(connected, 0)
     }
 
+    /// A page the shop's button waits for (eBay's spins) and that doesn't come in the frame's patience didn't load; it
+    /// shows if it comes after all.
+    func testAPageThatDoesntComeDidntLoad() async throws {
+        let frame = readingFrame(patience: .milliseconds(400))
+        frame.at(URL(string: "https://www.amazon.fr/ap/signin")!, error: false)
+        frame.waiting(true)
+        XCTAssertFalse(frame.failed)
+        frame.waiting(false)
+        try await Task.sleep(for: .milliseconds(900))
+        XCTAssertFalse(frame.failed)
+
+        frame.waiting(true)
+        try await waitUntil { frame.failed }
+        frame.waiting(false)
+        XCTAssertFalse(frame.failed)
+        XCTAssertEqual(frame.attempt, 0)
+
+        frame.waiting(true)
+        frame.left()
+        try await Task.sleep(for: .milliseconds(900))
+        XCTAssertFalse(frame.failed)
+    }
+
+    /// A page off the shop's site, where the frame doesn't go, never comes: the frame says at once that it didn't load.
+    /// In WebKit, a form its page posts off the site.
+    func testAPageOffTheSiteDidntLoad() async throws {
+        let frame = frame()
+        let page = WebKitShopPage(owner: frame)
+        frame.page = page
+        await startWebKit(on: page)
+        let signIn = URL(string: "https://www.amazon.fr/ap/signin")!
+        page.web.loadHTMLString("<!doctype html><form method=\"post\" action=\"https://off.example/\"></form>", baseURL: signIn)
+        try await waitUntil({ frame.url == signIn && !page.web.isLoading }, within: webKitTimeout)
+        XCTAssertFalse(frame.failed)
+        _ = await page.evaluate("document.forms[0].submit(); ''")
+        try await waitUntil({ frame.failed }, within: webKitTimeout)
+        XCTAssertEqual(opened, [])
+        XCTAssertEqual(connected, 0)
+        page.web.stopLoading()
+    }
+
     /// The web view shows the address it is going to before its page loads: the orders it starts at connect nothing
     /// until they load. Nothing answers `https://localhost` in the tests, or a fake shop's sign-in does.
     func testTheStartConnectsNothingBeforeItLoads() async throws {

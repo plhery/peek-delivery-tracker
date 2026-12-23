@@ -97,6 +97,12 @@ interface ShopWebEvents {
 
     /** The main frame's page at [url] has loaded: a read runs the shop reader on it. */
     fun finished(url: String) = Unit
+
+    /** The main frame asked for a page, which hasn't come yet ([on]), or has it. */
+    fun waiting(on: Boolean) = Unit
+
+    /** The page the main frame asked for turned out to be off the shop's site, where it doesn't go: none comes. */
+    fun refused() = Unit
 }
 
 /** A shop's page as the frame holds it: a WebView (platform/WebViewShopPages.kt), a fake one in tests. */
@@ -158,6 +164,9 @@ interface ShopWebPages {
  * read will. It reads the orders page alone, never the sign-in. An orders page it still doesn't understand after
  * [patience] there, and that shows no sign-in, connects all the same: the read then says it couldn't, and reports how
  * the page is built. Without a script, the orders' address connects.
+ *
+ * A shop's button may spin until the next page comes. One that hasn't come after [patience], or that is off the site,
+ * is said not to have loaded, like one that failed; one that comes later still shows.
  */
 @Stable
 internal class ShopFrame(
@@ -203,6 +212,12 @@ internal class ShopFrame(
 
     /** The orders page being read until the reader understands it, while the frame is at it. */
     private var watch: Job? = null
+
+    /** The page the main frame asked for, until it comes or [patience] has passed. */
+    private var coming: Job? = null
+
+    /** The page is said not to have loaded only because it took longer than [patience]. */
+    private var late = false
 
     /** The frame has gone: nothing connects any more. */
     private var gone = false
@@ -267,6 +282,7 @@ internal class ShopFrame(
     fun left() {
         gone = true
         stopWatching()
+        stopWaiting()
     }
 
     override fun progress(percent: Int) {
@@ -274,12 +290,35 @@ internal class ShopFrame(
     }
 
     override fun failed() {
+        stopWaiting()
         failed = true
+    }
+
+    override fun waiting(on: Boolean) {
+        if (late) failed = false
+        stopWaiting()
+        if (!on || signedIn || gone) return
+        coming = scope?.launch {
+            delay(patience)
+            // A page all loaded waits for none: it only had one fetched ahead.
+            if (progress == FULL) return@launch
+            late = true
+            failed = true
+        }
+    }
+
+    override fun refused() = failed()
+
+    private fun stopWaiting() {
+        coming?.cancel()
+        coming = null
+        late = false
     }
 
     override fun elsewhere(url: String) = open(url)
 
     fun reload() {
+        stopWaiting()
         failed = false
         page?.reload()
     }
@@ -290,6 +329,7 @@ internal class ShopFrame(
 
     /** The page made afresh at the start, after a failure. */
     fun again() {
+        stopWaiting()
         failed = false
         progress = 0
         url = start

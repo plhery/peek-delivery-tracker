@@ -176,7 +176,37 @@ class AddLinkTest {
         assertEquals(1, window.get().opened)
     }
 
-    /** `.onChange(of: draft) { fill(draft) }`: the link's text in place of what Add holds, even none, its name included. */
+    /** `showList()` before Add: the page, or Settings, the reader was on closes, so that the parcel added is then seen. */
+    @Test
+    fun aLinkOpensAddOverTheListWhateverStoodOverIt() {
+        val window = window()
+        val parcelId = AddLinkWindow.source.parcels.value.first().id
+        for ((from, link) in listOf(trackLink() to true, addLink() to false)) {
+            compose.runOnIdle { deliveries.show(parcelId) }
+            settle()
+            assertFalse(deliveries.listShown)
+            window.newIntent(from)
+            settle()
+            assertTrue("A parcel's page stays under Add, link to a number: $link", deliveries.listShown)
+            assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+            compose.onNodeWithTag(ADD_CLOSE).performClick()
+            settle()
+
+            compose.runOnIdle { deliveries.account() }
+            settle()
+            window.newIntent(from)
+            settle()
+            assertFalse("Settings stays under Add, link to a number: $link", deliveries.showingAccount)
+            assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+            compose.onNodeWithTag(ADD_CLOSE).performClick()
+            settle()
+        }
+    }
+
+    /**
+     * `.onChange(of: draft) { fill(draft) }`: the link's text in place of what Add holds, its name included; a link
+     * without any leaves Add as it is.
+     */
     @Test
     fun aLinkWhileAddIsUpFillsItInPlaceAsAnotherParcel() {
         val window = window()
@@ -193,11 +223,12 @@ class AddLinkTest {
         assertEquals("TEST 0001", fieldText(ADD_TRACKING))
         assertEquals("", fieldText(ADD_NAME))
 
+        compose.onNodeWithTag(ADD_NAME).performTextReplacement("Lamp")
         window.newIntent(addLink(tracking = ""))
         settle()
         assertEquals(opening, deliveries.addition?.id)
-        assertEquals("", fieldText(ADD_TRACKING))
-        assertEquals("", fieldText(ADD_NAME))
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals("Lamp", fieldText(ADD_NAME))
     }
 
     /**

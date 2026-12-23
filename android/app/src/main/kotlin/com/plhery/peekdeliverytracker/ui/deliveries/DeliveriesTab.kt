@@ -613,14 +613,10 @@ private fun Consuming(state: DeliveriesState, inbox: DeliveriesInbox?) {
             inbox.consume(added)
         }
     }
-    // `sharedDraft = SharedParcelDraft(trackingInput:); showingAdd = true`, uncounted but for a link to a number on the
-    // site, counted shown in Add. The shortcut on the app's icon leaves Add already up as it is, a number typed in it
-    // included.
+    // `consumeTrackLink()`.
     LaunchedEffect(inbox) {
         inbox.add.filterNotNull().collect { add ->
-            if (!add.shortcut || state.addition == null) {
-                state.addSharedDraft(SharedParcelDraft(trackingInput = add.trackingInput), trackLink = add.trackLink)
-            }
+            state.receiveAdd(add)
             inbox.consume(add)
         }
     }

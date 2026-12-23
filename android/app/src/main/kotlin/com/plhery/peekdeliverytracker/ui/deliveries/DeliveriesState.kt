@@ -1036,6 +1036,18 @@ internal class DeliveriesState(
     }
 
     /**
+     * `consumeTrackLink()`: a link to a number on the site, counted shown in Add, the app's own link to Add, uncounted,
+     * or the shortcut on the app's icon opens Add as what another app shared does ([receiveSharedDraft]). One that
+     * brings no number leaves Add already up as it is, a number typed in it included.
+     */
+    fun receiveAdd(add: AddLink) {
+        if (add.trackingInput.isEmpty() && addition != null) return
+        closeListCovers(keepAdd = true)
+        if (!listShown) navigator.pop(emptyList())
+        addSharedDraft(SharedParcelDraft(trackingInput = add.trackingInput), trackLink = add.trackLink)
+    }
+
+    /**
      * `trackSuggested(_:label:)`: the number a mistyped parcel's note suggests opens Add under that parcel's name, over
      * the list it reveals the new parcel on.
      */

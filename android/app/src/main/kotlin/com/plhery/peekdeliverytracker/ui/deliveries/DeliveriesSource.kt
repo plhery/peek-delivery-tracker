@@ -1683,7 +1683,7 @@ class LinkAdded(val parcelId: UUID?)
 /**
  * Add with the text of one `peekdeliverytracker://add` link, opened once ([DeliveriesInbox.add]); a new one for each,
  * even with the same text, as each link makes the iPhone a new `SharedParcelDraft`. The "Add a parcel" shortcut on the
- * app's icon ([shortcut]) brings no text: Add already up keeps what it holds. A link to a number on the site,
+ * app's icon ([shortcut]) brings no text. A link to a number on the site,
  * `/track#<number>`, opens Add as an add link does; one that names a number ([trackLink]) is counted shown there and
  * added once Add saves, and one that names none opens Add empty and counts nothing, as the iPhone's `TrackLinkAdd`.
  */

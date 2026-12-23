@@ -1819,7 +1819,7 @@ async function postApns(
  */
 export type NativeTransport = 'apns' | 'fcm' | 'unifiedpush' | 'inbox';
 
-/** A push service keeps a notification a day for a device it can't reach, or until its news is over (`row.expires_at`). */
+/** A push service, or the inbox, keeps a notification a day for a device it can't reach, or until its news is over (`row.expires_at`). */
 const KEPT_SECONDS = 86_400;
 function keptSeconds(row: JsonObject, now: number): number {
   const over = Date.parse(stringField(row, 'expires_at'));
@@ -2250,8 +2250,8 @@ export class UnifiedPushNotificationService extends AppPushNotificationService {
 
 /**
  * The Android app's notifications when it has no push service at all: each is stored as FCM's data for the
- * app to fetch (`/api/public/push/inbox`), replacing the one waiting for the same thing, and kept a day. A
- * device's notices go with its sign-out. Nothing tells the server a phone is gone, so none expires.
+ * app to fetch (`/api/public/push/inbox`), replacing the one waiting for the same thing, and kept a day or until its
+ * news is over. A device's notices go with its sign-out. Nothing tells the server a phone is gone, so none expires.
  */
 export class InboxPushNotificationService extends AppPushNotificationService {
   readonly transport = 'inbox';
@@ -2269,6 +2269,7 @@ export class InboxPushNotificationService extends AppPushNotificationService {
       collapseKey(row, collapseId),
       boundedAppData(fcmData(payload ?? this.eventPayload(row))),
       stringField(row, 'device_id') || null,
+      keptSeconds(row, this.now() * 1_000),
     );
   }
 

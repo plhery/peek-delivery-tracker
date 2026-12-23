@@ -8,6 +8,7 @@ import {
   fcmData,
   InboxPushNotificationService,
   ParcelLinkAlertService,
+  pickupReminderNotification,
   UnifiedPushError,
   UnifiedPushNotificationService,
   webPushTopic,
@@ -262,16 +263,25 @@ describe('the inbox', () => {
     const put = vi.spyOn(client, 'putPushInbox').mockResolvedValue();
     const payload = { aps: { alert: { title: 'Paket', body: 'Unterwegs' } }, kind: 'parcel_update', parcel_id: 'package-1' };
     await inbox().send({ token, device_id: 'device-1', package_id: 'package-1' }, payload);
-    expect(put).toHaveBeenCalledExactlyOnceWith(token, 'package-1', fcmData(payload), 'device-1');
+    expect(put).toHaveBeenCalledExactlyOnceWith(token, 'package-1', fcmData(payload), 'device-1', 86_400);
     put.mockClear();
     await inbox().send({ token, package_id: 'package-1' }, payload, 'link-k7Qm2xHd9RtW');
-    expect(put).toHaveBeenCalledExactlyOnceWith(token, 'link-k7Qm2xHd9RtW', fcmData(payload), null);
+    expect(put).toHaveBeenCalledExactlyOnceWith(token, 'link-k7Qm2xHd9RtW', fcmData(payload), null, 86_400);
+  });
+
+  it('keeps a notice until its news is over, where that is sooner than a day', async () => {
+    const put = vi.spyOn(client, 'putPushInbox').mockResolvedValue();
+    const { native } = pickupReminderNotification({ package_id: 'package-1', last_day: '2026-10-04', locale: 'en' });
+    for (const hours of [14, 30]) {
+      await inbox().send({ token, package_id: 'package-1', expires_at: new Date(now + hours * 3_600_000).toISOString() }, native);
+    }
+    expect(put.mock.calls.map((call) => call[4])).toEqual([14 * 3_600, 86_400]);
   });
 
   it('sends a just registered device\'s test notification to its own inbox', async () => {
     const put = vi.spyOn(client, 'putPushInbox').mockResolvedValue();
     await inbox().sendTest({ id: 'device-1', token, locale: 'it' });
-    expect(put).toHaveBeenCalledExactlyOnceWith(token, '', expect.objectContaining({ title: expect.any(String), body: expect.any(String) }), 'device-1');
+    expect(put).toHaveBeenCalledExactlyOnceWith(token, '', expect.objectContaining({ title: expect.any(String), body: expect.any(String) }), 'device-1', 86_400);
   });
 
   it('never retires a device: nothing tells the server a phone is gone', () => {
@@ -283,11 +293,11 @@ describe('the inbox', () => {
       .mockResolvedValueOnce(null)
       .mockResolvedValueOnce([{ title: 'a', body: 'b' }, { title: 'c', count: 3 }, 'not a message'])
       .mockResolvedValueOnce(7);
-    await client.putPushInbox(token, 'package-1', { title: 'a' }, null);
+    await client.putPushInbox(token, 'package-1', { title: 'a' }, null, 3_600);
     expect(await client.takePushInbox(token)).toEqual([{ title: 'a', body: 'b' }, { title: 'c' }]);
     expect(await client.forgetExpiredPushInbox()).toBe(7);
     expect(request.mock.calls.map(([path, options]) => [path, options?.body])).toEqual([
-      ['/rest/v1/rpc/put_push_inbox', { p_token: token, p_collapse_key: 'package-1', p_data: { title: 'a' }, p_device_id: null }],
+      ['/rest/v1/rpc/put_push_inbox', { p_token: token, p_collapse_key: 'package-1', p_data: { title: 'a' }, p_device_id: null, p_kept_seconds: 3_600 }],
       ['/rest/v1/rpc/take_push_inbox', { p_token: token }],
       ['/rest/v1/rpc/forget_expired_push_inbox', {}],
     ]);
@@ -342,7 +352,7 @@ describe('a parcel link\'s alert in the Android app without Google\'s services',
       { token, environment: 'production', endpoint, p256dh: phone.keys.p256dh, auth: phone.keys.auth },
       alerts.appPayload(appRow()), `link-${linkId}`,
     );
-    expect(stored).toHaveBeenCalledExactlyOnceWith(token, `link-${linkId}`, fcmData(alerts.appPayload(appRow())), null);
+    expect(stored).toHaveBeenCalledExactlyOnceWith(token, `link-${linkId}`, fcmData(alerts.appPayload(appRow())), null, 86_400);
     expect(counted.mock.calls).toEqual([['sent', 'android'], ['sent', 'android']]);
   });
 

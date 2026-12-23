@@ -190,7 +190,8 @@ Key server modules:
   app registers again at its next launch. Without a distributor, or with one whose endpoint is not
   HTTPS on a public host, the notices wait in its inbox, which the app empties
   about every quarter of an hour (`/api/public/push/inbox`): a later notice about the same
-  thing replaces the waiting one, and none is kept more than a day. A phone that switches
+  thing replaces the waiting one, and none is kept more than a day, nor the reminder of a last
+  day to collect once that day has begun. A phone that switches
   between the two keeps its registration and its link alerts.
 - `email/` tells an account by email that a parcel was delivered or is ready for pickup,
   when the account asked for it. The database hands each parcel out once per stage (`claim_delivery_emails`),

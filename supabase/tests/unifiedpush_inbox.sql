@@ -22,7 +22,7 @@ begin
       'public.add_parcel_link_app_alert(text,text,text,text,text,text,text,text,text,text,text)',
       'public.remove_parcel_link_app_alert(text,text)',
       'public.claim_friendship_push(boolean,boolean,integer,boolean,boolean,boolean)',
-      'public.put_push_inbox(text,text,jsonb,uuid)',
+      'public.put_push_inbox(text,text,jsonb,uuid,integer)',
       'public.take_push_inbox(text)',
       'public.forget_expired_push_inbox()'
     ] loop
@@ -292,6 +292,19 @@ begin
   if public.take_push_inbox(phone) <> '[]'::jsonb or exists (select 1 from public.push_inbox where token = phone) then
     raise exception 'The inbox handed its notices over twice';
   end if;
+
+  -- A notice whose news is over within the day is kept until then, and the next for the same thing a day again.
+  perform public.put_push_inbox(phone, 'parcel-a', '{"title":"Last day to collect is tomorrow"}', device, 3600);
+  perform public.put_push_inbox(phone, 'parcel-b', '{"title":"Other"}', device, 90000);
+  if (select array_agg(expires_at - now() order by collapse_key) from public.push_inbox where token = phone)
+      is distinct from array[interval '1 hour', interval '1 day'] then
+    raise exception 'The inbox keeps its notices for %', (select array_agg(expires_at - now()) from public.push_inbox where token = phone);
+  end if;
+  perform public.put_push_inbox(phone, 'parcel-a', '{"title":"Moving"}', device);
+  if (select expires_at - now() from public.push_inbox where token = phone and collapse_key = 'parcel-a') <> interval '1 day' then
+    raise exception 'A later notice for the same thing kept the earlier one''s end';
+  end if;
+  perform public.take_push_inbox(phone);
 
   begin
     perform public.put_push_inbox(phone, 'parcel-a', '{"title":"Bad","badge":1}', device);

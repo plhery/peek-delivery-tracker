@@ -3748,10 +3748,11 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
-  /** Puts a notice in a phone's inbox, in place of the one waiting with the same collapse key. */
-  async putPushInbox(token: string, collapseKey: string, data: Record<string, string>, deviceId: string | null): Promise<void> {
+  /** Puts a notice in a phone's inbox for `keptSeconds`, a day at most, in place of the one waiting with the same collapse key. */
+  async putPushInbox(token: string, collapseKey: string, data: Record<string, string>, deviceId: string | null, keptSeconds: number): Promise<void> {
     await this.request('/rest/v1/rpc/put_push_inbox', {
-      method: 'POST', body: { p_token: token, p_collapse_key: collapseKey, p_data: data, p_device_id: deviceId },
+      method: 'POST',
+      body: { p_token: token, p_collapse_key: collapseKey, p_data: data, p_device_id: deviceId, p_kept_seconds: keptSeconds },
     });
   }
 

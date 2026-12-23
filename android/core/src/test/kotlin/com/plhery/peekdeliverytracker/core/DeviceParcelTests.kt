@@ -266,7 +266,7 @@ class DeviceParcelTests {
         setAlert: suspend (String, String?, ParcelAppAlertRequest) -> DeviceAlertAnswer = this.setAlert,
         read: suspend (String, String?) -> PublicParcelResponse? = this.read,
         removeAlert: suspend (String, DeleteParcelAppAlertRequest) -> Unit = this.removeAlert,
-    ) = DeviceParcelClient(lookup, read, forget, update, detect, feedback, setAlert, removeAlert, changeCarrier = changeCarrier)
+    ) = DeviceParcelClient(lookup, read, forget, update, detect, feedback, setAlert, removeAlert, changeCarrier = changeCarrier, addPostcode = addPostcode)
 
     private fun device(
         client: DeviceParcelClient?,
@@ -1470,6 +1470,32 @@ class DeviceParcelTests {
         gate.complete(Unit)
         reading.await()
         assertEquals(listOf(moved to CarrierId.Ups), device.list().map { it.id to it.carrier })
+    }
+
+    /** The same with a postcode given for the carrier the parcel has: the read sent before would ask for it again. */
+    @Test
+    fun aReadOnItsWayAsAPostcodeIsGivenLeavesItGiven() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        val asking = PublicParcelResponse(
+            link = link("22222222222A").copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode)),
+            parcel = pkg(id),
+        )
+        storage.parcels = listOf(parcel("22222222222A", "Moon lamp", id).copy(parcel = Parcel(shared = asking.parcel, link = asking.link)))
+        val gate = CompletableDeferred<Unit>()
+        val client = client(Calls(), postcode = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id)) }).replacing(read = { _, _ ->
+            gate.await()
+            asking
+        })
+        val device = device(client, storage, backgroundScope)
+        val reading = async { device.refresh(all = true) }
+        runCurrent()
+        device.changeCarrier(id, CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, providerPostcode = "75002")
+        assertNull(device.list().single().carrierData?.routing?.providerInputNeeded)
+        gate.complete(Unit)
+        reading.await()
+        assertNull(device.list().single().carrierData?.routing?.providerInputNeeded)
     }
 
     @Test

@@ -1013,6 +1013,41 @@ class ParcelAdditionTests {
     }
 
     /**
+     * The postcode a pasted link of the carrier's own holds fills its field, an optional one too, ahead of the one a
+     * required field started from, until the reader types there.
+     */
+    @Test
+    fun aPastedLinksPostcodeFillsTheFieldUntilOneIsTyped() {
+        // Made-up numbers and postcodes.
+        val given = listOf(GivenPostcode(carrier = CarrierId.Dpd, postcode = "1011 CD"))
+        val id = CarrierId("packs")
+        val packs = addition("https://www.packs.nl/tracktrace?zendingnr=40283715&postcode=1234AB")
+        assertEquals(id, packs.inputCarrier)
+        assertEquals("1234AB", packs.linkedPostcode)
+        val (started, fills) = packs.preparePostcode(CarrierPostcodes(), emptyMap(), given)
+        assertEquals("1234AB", packs.withPostcode(started, fills).sentPostcode)
+        assertTrue(packs.withPostcode(started, fills).canSave)
+
+        // Typed over, even with the postcode the field had started from, it is the reader's own.
+        val (retyped, own) = packs.typingPostcode("1011 CD", started, fills)
+        assertEquals("1011 CD", packs.withPostcode(retyped, own).sentPostcode)
+        val (emptied, none) = packs.typingPostcode("", started, fills)
+        assertEquals("", packs.withPostcode(emptied, none).deliveryPostcode)
+
+        // An optional field starts from it as well, and offers none given before.
+        val trunkrs = addition("https://parcel.trunkrs.nl/400000001/5678EF")
+        assertTrue(trunkrs.postcodeRequirement!!.isOptional)
+        val shown = trunkrs.withPostcode(CarrierPostcodes())
+        assertEquals("5678EF", shown.sentPostcode)
+        assertNull(shown.offeredPostcode(given))
+
+        // Another carrier's field takes nothing from the link.
+        assertNull(packs.copy(carrierOverride = CarrierId("transmission")).linkedPostcode)
+        // Nor does a number with a postcode beside it.
+        assertNull(addition("Trunkrs 400000001 5678EF").linkedPostcode)
+    }
+
+    /**
      * A postcode given before brings the country it was given from to a field that reads it: a Belgian one fills Mondial
      * Relay's field as a Belgian one on a French phone, while the field holds it, and once the reader names a country,
      * only a postcode given from there fills the field.

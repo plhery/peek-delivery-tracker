@@ -90,6 +90,32 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    func testACarriersOwnLinkHoldsTheDeliveryPostcode() {
+        // Synthetic numbers and postcodes.
+        for (link, carrier, postcode) in [
+            ("https://parcel.trunkrs.nl/400000001/1234AB", CarrierID.trunkrs, "1234AB"),
+            ("https://parcel.trunkrs.nl/400000001/1234%20ab/", .trunkrs, "1234 AB"),
+            ("https://www.gls-info.nl/tracking?parcelNo=40718253649&zipCode=1234AB", .glsNl, "1234AB"),
+            ("https://www.gls-info.nl/tracking?trackid=40718253649&zipcode=1234+ab", .glsNl, "1234 AB"),
+            ("https://www.packs.nl/tracktrace?zendingnr=40283715&postcode=1234AB", .packs, "1234AB"),
+        ] {
+            let match = catalog.parse(link)
+            XCTAssertEqual(match.carrier, carrier, link)
+            XCTAssertEqual(match.postcode, postcode, link)
+        }
+        // Only where the carrier's link writes it, and only a postcode.
+        for text in [
+            "https://parcel.trunkrs.nl/400000001",
+            "https://parcel.trunkrs.nl/400000001/track",
+            "https://www.gls-info.nl/tracking?parcelNo=40718253649&ref=1234AB",
+            "https://www.gls-info.nl/tracking?parcelNo=40718253649 1234AB",
+            "https://example.com/tracking?parcelNo=40718253649&zipCode=1234AB",
+            "GLS 40718253649, 1234AB",
+        ] {
+            XCTAssertNil(catalog.parse(text).postcode, text)
+        }
+    }
+
     func testInPostUKNumbersOpenInPostUK() throws {
         func link(_ number: String) throws -> String {
             let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .inpost,

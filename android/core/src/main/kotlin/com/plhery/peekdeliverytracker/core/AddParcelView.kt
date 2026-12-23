@@ -848,16 +848,39 @@ data class ParcelAddition(
     /**
      * The postcode field holding what `postcodes` keeps for the carrier in play, or the one suggested, beside the
      * country chosen for it, or the one it was filled from while it holds that fill (`fills`), and nothing given for
-     * another.
+     * another. The postcode the pasted link holds ([linkedPostcode]) shows until the reader types or accepts one, ahead
+     * of one given before that a required field started from (`CarrierPostcodes.shown(_:linked:requirement:)`).
      */
     fun withPostcode(postcodes: CarrierPostcodes, fills: Map<CarrierId, PostcodeFill> = emptyMap()): ParcelAddition {
         val carrier = inputCarrier
-        val field = postcodes[carrier]
+        val own = postcodes[carrier]
+        val started = carrierPostcodeRequirement?.isOptional == false && fills[carrier]?.holds(own) == true
+        val field = linkedPostcode?.takeIf { carrier !in postcodes || started } ?: own
         return copy(
             deliveryPostcode = field,
             chosenPostcodeCountry = postcodes.country(carrier),
             filledPostcodeCountry = fills[carrier]?.takeIf { it.holds(field) }?.country,
         )
+    }
+
+    /**
+     * The delivery postcode a pasted link of the carrier's own holds, where the carrier's field takes it
+     * (`linkedPostcode` in src/lib/postcodeMemory.ts).
+     */
+    val linkedPostcode: String?
+        get() = parsed.postcode?.takeIf { parsed.carrier == inputCarrier && carrierPostcodeRequirement?.accepts(it) == true }
+
+    /**
+     * The reader's text in the postcode field (`CarrierPostcodes.type(_:for:shown:)`), kept for the carrier in play. Beside
+     * a link that holds a postcode it is the reader's own, even the one the field had started from.
+     */
+    fun typingPostcode(
+        text: String,
+        postcodes: CarrierPostcodes,
+        fills: Map<CarrierId, PostcodeFill>,
+    ): Pair<CarrierPostcodes, Map<CarrierId, PostcodeFill>> {
+        val carrier = inputCarrier
+        return postcodes.with(carrier, text) to if (linkedPostcode == null) fills else fills - carrier
     }
 
     /**

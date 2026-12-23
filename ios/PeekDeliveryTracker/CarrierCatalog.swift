@@ -279,9 +279,14 @@ struct CarrierDefinition: Codable, Sendable {
         /// Names the carrier only for a number its own rules offer; another number is detected on its own.
         var ownNumbersOnly: Bool? = nil
         let keepsCapabilityURL: Bool?
+        /// Query parameters that hold the delivery postcode beside the number, as the carrier's own page writes them.
+        var postcodeParams: [String]? = nil
+        /// Captures the delivery postcode from the path.
+        var postcodePath: String? = nil
 
         enum CodingKeys: String, CodingKey {
             case domains, params, query, path, pathPattern, fragment, detectFromNumber, ownNumbersOnly
+            case postcodeParams, postcodePath
             case keepsCapabilityURL = "keepsCapabilityUrl"
         }
     }
@@ -359,6 +364,15 @@ struct TrackingInputMatch: Equatable, Sendable {
     let source: Source
     /// An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`).
     var unrecognized = false
+    /// The delivery postcode the carrier's own link holds beside the number, in capitals: private, as the number is.
+    var postcode: String? = nil
+
+    /// The delivery postcode a pasted link of `carrier`'s own holds, where the carrier's field (`requirement`) takes it
+    /// (`linkedPostcode` in src/lib/postcodeMemory.ts).
+    func linkedPostcode(for carrier: CarrierID, requirement: CarrierRequirement?) -> String? {
+        guard let postcode, carrier == self.carrier, requirement?.accepts(postcode) == true else { return nil }
+        return postcode
+    }
 }
 
 /// A shop whose order numbers Add tells from tracking numbers, as the front door does (`shared/reading.json`).
@@ -1596,7 +1610,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 confidence: .high,
                 candidates: [carrier],
                 trackingURL: selected.rule.keepsCapabilityURL == true ? cleaned : nil,
-                source: .link
+                source: .link,
+                postcode: carrier == selected.carrier ? postcodeFromRule(components, rule: selected.rule) : nil
             )
         }
         let values = (components.queryItems ?? []).compactMap(\.value)
@@ -1696,6 +1711,22 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         let candidate = cleanLinkTrackingNumber(fromQuery ?? fromBareQuery ?? fromPath ?? fromFragment ?? "", carrier: carrier)
         return valid(candidate) ? candidate : nil
+    }
+
+    /// The delivery postcode a link holds where its rule says, in capitals (`postcodeFromRule`), a `+` in the query read as
+    /// the space it stands for; none for a value that is no postcode.
+    private func postcodeFromRule(_ url: URLComponents, rule: CarrierDefinition.LinkRule) -> String? {
+        let named = rule.postcodeParams.flatMap { names in
+            url.queryItems?.first { item in
+                names.contains { $0.caseInsensitiveCompare(item.name) == .orderedSame }
+                    && item.value?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+            }?.value?.replacingOccurrences(of: "+", with: " ")
+        }
+        guard let value = named ?? rule.postcodePath.flatMap({
+            Self.capture(url.percentEncodedPath, pattern: $0, caseInsensitive: true)?.removingPercentEncoding
+        }) else { return nil }
+        let postcode = value.uppercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return Self.matches(postcode, pattern: CarrierRequirement.anyPostcode) ? postcode : nil
     }
 
     /// The first number a link's value holds (`cleanLinkTrackingNumber`). A list joins its codes with commas, bars or

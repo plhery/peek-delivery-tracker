@@ -1922,7 +1922,9 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                             if (addition.address != null) {
                                 form.addressInput = addition.typingAddressPostcode(typed)
                             } else {
-                                form.postcodes = form.postcodes.with(carrier, typed)
+                                val (postcodes, fills) = addition.typingPostcode(typed, form.postcodes, form.postcodeFills)
+                                form.postcodes = postcodes
+                                form.postcodeFills = fills
                             }
                         },
                         kept = remember(requirement) { KeptTyping(requirement::typedValue) },

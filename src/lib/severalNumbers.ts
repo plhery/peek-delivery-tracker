@@ -3,7 +3,7 @@ import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
 import { carrierRequirements, isPickupCode, notTrackingNumber, requirementSatisfied } from './carriers';
 import { initialPostcodeCountry, postcodeFieldFor, sentPostcodeCountry } from './postcodeCountry';
-import { rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
+import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from './postcodeMemory';
 
 /** The most numbers Add offers at once, as many as an email adds. */
 const MOST_NUMBERS = 10;
@@ -32,8 +32,9 @@ export function severalNumbers(text: string, country: string | null): NumberInTe
 }
 
 /**
- * One of several numbers as Add sends it: with the carrier its format names, and the postcode given before where that
- * carrier needs one. Without what its carrier needs it goes under none, and the parcel's page asks, as for an email's.
+ * One of several numbers as Add sends it: with the carrier its format names, and the postcode its own link holds where
+ * that carrier takes one, or the one given before where it needs one. Without what its carrier needs it goes under
+ * none, and the parcel's page asks, as for an email's.
  */
 export function oneOfSeveral({ normalized, match }: NumberInText, postcodes: readonly GivenPostcode[], region: string | null):
 Pick<NewParcelInput, 'trackingNumber' | 'trackingUrl' | 'dpdPostcode' | 'dpdPostcodeCountry'> & { carrier: CarrierId; carrierFrom: CarrierFrom } {
@@ -42,7 +43,9 @@ Pick<NewParcelInput, 'trackingNumber' | 'trackingUrl' | 'dpdPostcode' | 'dpdPost
   const unnamed = { trackingNumber, carrier: 'unknown', carrierFrom: 'none' } as const;
   if (carrier === 'unknown' || match.confidence === 'low') return unnamed;
   const fields = carrierRequirements(carrier, normalized);
-  const { value, country } = rememberedPostcodeField(carrier, normalized, fields.find(({ field }) => field === 'dpdPostcode'), undefined, postcodes);
+  const postcodeField = fields.find(({ field }) => field === 'dpdPostcode');
+  const { value, country } = rememberedPostcodeField(carrier, normalized, postcodeField,
+    linkedPostcode(match, carrier, postcodeField), postcodes);
   const from = initialPostcodeCountry(carrier, normalized, [country, region]);
   const given = { dpdPostcode: value.trim().toUpperCase(), trackingUrl: match.trackingUrl ?? '', phoneDigits: '' };
   if (!fields.every((field) => requirementSatisfied(postcodeFieldFor(field, carrier, normalized, from), given[field.field]))) return unnamed;

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { CARRIERS, requirementSatisfied, type FormRequirement } from './carriers';
+import { CARRIERS, requirementSatisfied, type FormRequirement, type TrackingInputMatch } from './carriers';
 import {
   givenPostcodeCountry, homePostcodeCountry, mayReadPostcodeCountry, namedPostcodeGoesTo, postcodeCountries, postcodeFieldFor,
   printedPostcode, readsPostcodeCountry,
@@ -70,6 +70,19 @@ export function rememberedPostcode(
   });
   const found = accepted.find(({ to }) => to === null) ?? accepted.find(({ to }) => to === carrier) ?? accepted[0];
   return found && { postcode: found.postcode, country: found.country ?? null };
+}
+
+/**
+ * The delivery postcode a pasted link of the carrier's own holds, where the carrier's field takes it. The field starts
+ * from it, an optional one too, ahead of any given before: it is this parcel's.
+ */
+export function linkedPostcode(
+  match: Pick<TrackingInputMatch, 'carrier' | 'postcode'>,
+  carrier: CarrierId,
+  requirement: FormRequirement | undefined,
+): string | undefined {
+  return requirement && match.postcode && match.carrier === carrier && requirementSatisfied(requirement, match.postcode)
+    ? match.postcode : undefined;
 }
 
 /**

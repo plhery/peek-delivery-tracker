@@ -2083,6 +2083,48 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(filled[.mondialRelay], "75002")
     }
 
+    /// The postcode a pasted link of the carrier's own holds fills its field, an optional one too, ahead of the one a
+    /// required field started from, until the reader types there. The numbers and postcodes are made up.
+    func testAPastedLinksPostcodeFillsTheFieldUntilOneIsTyped() throws {
+        let catalog = CarrierCatalog.shared
+        func requirement(_ carrier: CarrierID, _ number: String) throws -> CarrierRequirement {
+            try XCTUnwrap(catalog.requirements(for: carrier, trackingNumber: number).first { $0.field == .dpdPostcode })
+        }
+        let packs = try requirement(.packs, "40283715")
+        XCTAssertFalse(packs.isOptional)
+        let link = catalog.parse("https://www.packs.nl/tracktrace?zendingnr=40283715&postcode=1234AB")
+        let linked = link.linkedPostcode(for: .packs, requirement: packs)
+        XCTAssertEqual(linked, "1234AB")
+
+        var postcodes = CarrierPostcodes()
+        func shown() -> String { postcodes.shown(.packs, linked: linked, requirement: packs) }
+        XCTAssertEqual(shown(), "1234AB")
+        postcodes.prepare(.packs, requirement: packs, among: [given(.dpd, "1011 CD")])
+        XCTAssertEqual(postcodes[.packs], "1011 CD")
+        XCTAssertEqual(shown(), "1234AB")
+        // The field writes back what it shows as it appears, which changes nothing.
+        postcodes.type(shown(), for: .packs, shown: shown())
+        XCTAssertEqual(postcodes[.packs], "1011 CD")
+
+        // Typed over, even with the postcode the field had started from, it is the reader's own.
+        var retyped = postcodes
+        retyped.type("1011 CD", for: .packs, shown: shown())
+        XCTAssertEqual(retyped.shown(.packs, linked: linked, requirement: packs), "1011 CD")
+        XCTAssertFalse(retyped.holdsFill(.packs))
+        postcodes.type("", for: .packs, shown: shown())
+        XCTAssertEqual(shown(), "")
+
+        // An optional field starts from it as well.
+        let trunkrs = try requirement(.trunkrs, "400000001")
+        XCTAssertTrue(trunkrs.isOptional)
+        let optional = catalog.parse("https://parcel.trunkrs.nl/400000001/5678EF").linkedPostcode(for: .trunkrs, requirement: trunkrs)
+        XCTAssertEqual(CarrierPostcodes().shown(.trunkrs, linked: optional, requirement: trunkrs), "5678EF")
+
+        // Another carrier's field takes nothing from the link, and nor does a number with a postcode beside it.
+        XCTAssertNil(link.linkedPostcode(for: .mondialRelay, requirement: try requirement(.mondialRelay, "40283715")))
+        XCTAssertNil(catalog.parse("Trunkrs 400000001 5678EF").linkedPostcode(for: .trunkrs, requirement: trunkrs))
+    }
+
     /// An 8-digit number nobody knew, whose check says Mondial Relay may have it, as Mondial Relay cannot be asked
     /// without the postcode: Add shows Mondial Relay's postcode field, optional, with the countries it takes beside it,
     /// and offers a postcode given before without filling it in. The number is synthetic.

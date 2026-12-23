@@ -16,7 +16,7 @@ export const RESTING_SURVEY: Survey = {
   reading: { match: { trackingNumber: '', carrier: 'unknown', confidence: 'none', candidates: [], preferred: [], source: 'none' }, numbers: [], order: null },
   several: [], match: null, normalized: '', nothing: false, order: null, typo: null, pickup: false, placeholder: false, onDevice: null, amazon: false,
   account: null, check: { status: 'idle' }, carrier: 'unknown', source: 'none', certain: false, suggested: null, suggestedBy: null, inputCarrier: 'unknown',
-  fields: [], postcodeCountry: null, postcodeCountries: [], missing: null, input: () => '', inputsKey: 'unknown', address: null, remembered: null, ask: null, askTyped: null, need: 'number',
+  fields: [], answered: false, postcodeCountry: null, postcodeCountries: [], missing: null, input: () => '', inputsKey: 'unknown', address: null, remembered: null, ask: null, askTyped: null, need: 'number',
 };
 
 /** "0:42", the way a countdown is read. */

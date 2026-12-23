@@ -97,6 +97,23 @@ describe('GLS carrier lookup', () => {
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'gls-de', dpdPostcode: '8000', carrierFrom: 'recognized' }));
   });
 
+  it('starts from the postcode a pasted link holds, and keeps the one typed over it', async () => {
+    // Made-up numbers and postcodes in the shape of GLS Netherlands' links.
+    const link = 'https://www.gls-info.nl/tracking?parcelNo=40718253649&zipCode=1234AB';
+    const onAdd = vi.fn().mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    render(<AddParcelSheet onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={link}
+      postcodes={[{ carrier: 'gls-nl', postcode: '1011 CD' }]} />, { wrapper: servingGuides });
+    const postcode = await screen.findByRole('textbox', { name: /^Delivery postcode/ });
+    expect(postcode).toHaveValue('1234AB');
+    expect(screen.queryByRole('button', { name: /1011 CD/ })).not.toBeInTheDocument();
+    await user.clear(postcode);
+    expect(postcode).toHaveValue('');
+    await user.type(postcode, '2000 EF');
+    await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
+    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: '40718253649', carrier: 'gls-nl', dpdPostcode: '2000 EF' }));
+  });
+
   it('keeps the manual selection when an earlier lookup finishes', async () => {
     let finish!: (value: { trackingNumber: string; carrier: 'gls-de' }) => void;
     vi.mocked(lookupCarrier).mockReturnValue(new Promise((resolve) => { finish = resolve; }));

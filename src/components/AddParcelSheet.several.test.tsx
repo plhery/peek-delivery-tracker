@@ -36,6 +36,12 @@ describe('the numbers of a pasted text', () => {
   it('names a carrier only where it needs nothing more, and gives it the postcode given before', () => {
     const number = (trackingNumber: string, carrier: 'ups' | 'gls-de' | 'unknown', confidence: 'high' | 'low' = 'high') =>
       ({ normalized: trackingNumber, match: { trackingNumber, source: 'text' as const, carrier, confidence, candidates: [], preferred: [] } });
+    // Each goes with the postcode its own link holds, ahead of one given before (made-up numbers and postcodes).
+    const links = severalNumbers('https://parcel.trunkrs.nl/400000001/1234AB\nhttps://parcel.trunkrs.nl/400000002/5678CD', 'NL');
+    expect(links.map((each) => oneOfSeveral(each, [{ carrier: 'trunkrs', postcode: '1011 EF' }], 'NL'))).toEqual([
+      { trackingNumber: '400000001', carrier: 'trunkrs', carrierFrom: 'format', dpdPostcode: '1234AB' },
+      { trackingNumber: '400000002', carrier: 'trunkrs', carrierFrom: 'format', dpdPostcode: '5678CD' },
+    ]);
     expect(oneOfSeveral(number(UPS, 'ups'), [], 'CH')).toEqual({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' });
     expect(oneOfSeveral(number(UPS, 'ups', 'low'), [], 'CH')).toEqual({ trackingNumber: UPS, carrier: 'unknown', carrierFrom: 'none' });
     expect(oneOfSeveral(number(PLAIN, 'unknown'), [], 'CH')).toEqual({ trackingNumber: PLAIN, carrier: 'unknown', carrierFrom: 'none' });

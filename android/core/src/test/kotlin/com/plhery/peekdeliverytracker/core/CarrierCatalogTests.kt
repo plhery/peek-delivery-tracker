@@ -171,6 +171,33 @@ class CarrierCatalogTests {
     }
 
     @Test
+    fun aCarriersOwnLinkHoldsTheDeliveryPostcode() {
+        // Synthetic numbers and postcodes.
+        for ((link, carrier, postcode) in listOf(
+            Triple("https://parcel.trunkrs.nl/400000001/1234AB", "trunkrs", "1234AB"),
+            Triple("https://parcel.trunkrs.nl/400000001/1234%20ab/", "trunkrs", "1234 AB"),
+            Triple("https://www.gls-info.nl/tracking?parcelNo=40718253649&zipCode=1234AB", "gls-nl", "1234AB"),
+            Triple("https://www.gls-info.nl/tracking?trackid=40718253649&zipcode=1234+ab", "gls-nl", "1234 AB"),
+            Triple("https://www.packs.nl/tracktrace?zendingnr=40283715&postcode=1234AB", "packs", "1234AB"),
+        )) {
+            val match = catalog.parse(link)
+            assertEquals(link, CarrierId(carrier), match.carrier)
+            assertEquals(link, postcode, match.postcode)
+        }
+        // Only where the carrier's link writes it, and only a postcode.
+        for (text in listOf(
+            "https://parcel.trunkrs.nl/400000001",
+            "https://parcel.trunkrs.nl/400000001/track",
+            "https://www.gls-info.nl/tracking?parcelNo=40718253649&ref=1234AB",
+            "https://www.gls-info.nl/tracking?parcelNo=40718253649 1234AB",
+            "https://example.com/tracking?parcelNo=40718253649&zipCode=1234AB",
+            "GLS 40718253649, 1234AB",
+        )) {
+            assertNull(text, catalog.parse(text).postcode)
+        }
+    }
+
+    @Test
     fun inPostUKNumbersOpenInPostUK() {
         fun link(number: String): String {
             val parcel = parcel(number, "Example", CarrierId.Inpost, "2026-09-10T12:00:00Z")

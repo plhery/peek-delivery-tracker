@@ -566,6 +566,33 @@ describe('a postcode this device gave before', () => {
     expect(glsField([{ carrier: 'dpd', postcode: '75001' }, { carrier: 'dpd', postcode: '8004' }]).input('dpdPostcode')).toBe('8004');
   });
 
+  it('gives way to the one the pasted link holds, until the visitor types one', () => {
+    // Made-up numbers and postcodes: Packs needs the postcode, Trunkrs shows the parcel only with it.
+    const PACKS = 'https://www.packs.nl/tracktrace?zendingnr=40283715&postcode=1234AB';
+    const postcodes = [{ carrier: 'packs', postcode: '1011 CD' }] as const;
+    // Nothing is left to ask, so a paste goes on.
+    const linked = run([pasted(PACKS)], [], initialLookup(), postcodes);
+    expect(survey(linked, [], postcodes)).toMatchObject({ carrier: 'packs', need: null, missing: null });
+    expect(survey(linked, [], postcodes).input('dpdPostcode')).toBe('1234AB');
+    expect(linked.job).toMatchObject({ input: { trackingNumber: '40283715', carrier: 'packs', dpdPostcode: '1234AB' } });
+    const optional = 'https://parcel.trunkrs.nl/400000001/1234AB';
+    expect(run([pasted(optional)]).job).toMatchObject({ input: { trackingNumber: '400000001', carrier: 'trunkrs', dpdPostcode: '1234AB' } });
+
+    // One typed over it is the visitor's own, seen before the lookup goes.
+    const own = run([typed(PACKS), { type: 'fill', carrier: 'packs', field: 'dpdPostcode', value: '2000 EF' }], [], initialLookup(), postcodes);
+    expect(survey(own, [], postcodes).input('dpdPostcode')).toBe('2000 EF');
+    const another = run([typed(PACKS.replace('40283715', '40283716').replace('1234AB', '5678GH'))], [], own, postcodes);
+    expect(survey(another, [], postcodes).input('dpdPostcode')).toBe('2000 EF');
+
+    // Never from the text around a link, from a link that holds none, or for another carrier.
+    for (const text of ['https://www.packs.nl/tracktrace?zendingnr=40283715 1234AB Exampletown', 'Packs 40283715, 1234AB']) {
+      expect(survey(run([typed(text), { type: 'choose', carrier: 'packs' }])).input('dpdPostcode')).toBe('');
+    }
+    expect(survey(run([typed(PACKS), { type: 'choose', carrier: 'transmission' }])).input('dpdPostcode')).toBe('');
+    // One the carrier's field does not take is left out.
+    expect(survey(run([typed(PACKS.replace('1234AB', 'ZZ11ZZ'))]))).toMatchObject({ missing: { field: 'dpdPostcode' } });
+  });
+
   it('brings the country it was given from, and names it with the postcode', () => {
     const MONDIAL = '40283715'; // Mondial Relay's eight digits need the postcode, from any country.
     const postcodes = [{ carrier: 'spring-gds', postcode: '1000', country: 'BE' }] as const;

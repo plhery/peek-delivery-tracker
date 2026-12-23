@@ -942,6 +942,7 @@ class CarrierCatalog private constructor(
                 candidates = listOf(carrier),
                 trackingUrl = if (selected.second.keepsCapabilityUrl == true) cleaned else null,
                 source = TrackingInputMatch.Source.Link,
+                postcode = if (carrier == selected.first) postcodeFromRule(components, selected.second) else null,
             )
         }
         val values = components.queryItems.orEmpty().mapNotNull { it.value }
@@ -1028,6 +1029,22 @@ class CarrierCatalog private constructor(
         val fromFragment = rule.fragment?.let { capture(printed.fragment ?: throw BrokenEscape(), it, caseInsensitive = true) }
         val candidate = cleanLinkTrackingNumber(fromQuery ?: fromBareQuery ?: fromPath ?: fromFragment ?: "", carrier)
         return candidate.takeIf { valid(it) }
+    }
+
+    /**
+     * The delivery postcode a link holds where its rule says, in capitals (`postcodeFromRule`), a `+` in the query read as
+     * the space it stands for; none for a value that is no postcode.
+     */
+    private fun postcodeFromRule(url: UrlComponents, rule: CarrierDefinition.LinkRule): String? {
+        val named = rule.postcodeParams?.let { names ->
+            url.queryItems?.firstOrNull { item ->
+                names.any { it.equalsFoldingCase(item.name) } && !item.value?.trimmingWhitespacesAndNewlines().isNullOrEmpty()
+            }?.value?.replace('+', ' ')
+        }
+        val value = named ?: rule.postcodePath?.let { capture(url.percentEncodedPath, it, caseInsensitive = true) }
+            ?.removingPercentEncoding() ?: return null
+        val postcode = value.uppercased().splitOnWhitespace().joinToString(" ")
+        return postcode.takeIf { matches(it, CarrierRequirement.anyPostcode) }
     }
 
     /**

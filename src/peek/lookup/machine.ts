@@ -21,7 +21,7 @@ import {
   type TrackingInputMatch,
 } from '../../lib/carriers';
 import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../../lib/postcodeCountry';
-import { rememberedPostcode, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
+import { linkedPostcode, rememberedPostcode, type GivenPostcode, type RememberedPostcode } from '../../lib/postcodeMemory';
 import type { CarrierFrom, CarrierId } from '../../types';
 import type { CarrierAnswer, ParcelLookupInput } from '../linkModel';
 import { checkDigitTrouble, readText, type CheckDigitTrouble, type NumberInText, type OrderShop, type Reading } from './reading';
@@ -181,6 +181,8 @@ export interface Survey {
   inputCarrier: CarrierId;
   /** The inputs to show for the carrier. */
   fields: FormRequirement[];
+  /** The pasted link holds all they ask for, so the lookup goes without a stop. */
+  answered: boolean;
   /** The country the postcode is from, and the ones it can be from. */
   postcodeCountry: string | null;
   postcodeCountries: readonly string[];
@@ -288,10 +290,12 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
       : suggested ? carrierRequirements(suggested, match.trackingNumber)
         : carrier !== 'unknown' ? carrierRequirements(carrier, match.trackingNumber) : [];
   const chosenCountry = state.countries[inputCarrier];
-  // A required postcode starts from one given before, with its country; an optional one is only offered.
+  // The postcode the pasted link holds fills the field until one is typed in it. Otherwise a required postcode starts
+  // from one given before, with its country; an optional one is only offered.
   const postcodeField = carrierFields.find((requirement) => requirement.field === 'dpdPostcode');
   const remembered = (match && postcodeField && rememberedPostcode(inputCarrier, match.trackingNumber, postcodeField, postcodes, chosenCountry)) || null;
-  const givenPostcode = address ? address.postcode : typed?.dpdPostcode;
+  const linked = match && !address ? linkedPostcode(match, inputCarrier, postcodeField) : undefined;
+  const givenPostcode = address ? address.postcode : typed?.dpdPostcode ?? linked;
   const filled = givenPostcode === undefined && !postcodeField?.optional ? remembered : null;
   const postcodeCountry = match
     ? chosenCountry ?? initialPostcodeCountry(inputCarrier, match.trackingNumber, [filled?.country, state.region]) : null;
@@ -303,6 +307,7 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
   const fields = requirements.filter((requirement) =>
     !(requirement.field === 'trackingUrl' && pastedUrl && requirementSatisfied(requirement, pastedUrl)));
   const missing = requirements.find((requirement) => !requirementSatisfied(requirement, input(requirement.field))) ?? null;
+  const answered = linked !== undefined && typed?.dpdPostcode === undefined && fields.every(({ field }) => field === 'dpdPostcode');
 
   // Amazon's tracker is no exception: a placeholder is asked about nowhere.
   const ask = match && !onDevice && !state.job && settledForAsking && !answer
@@ -318,7 +323,7 @@ export function survey(state: LookupState, device: readonly DeviceParcel[] = [],
     reading, several, match, normalized, nothing, order: order && (state.raised || calm.order) ? order : null, typo,
     pickup: code && (state.raised || settledNumber === normalized),
     placeholder: placeholder && (state.raised || settledNumber === normalized), onDevice, amazon, account,
-    check, carrier, source, certain, suggested, suggestedBy, inputCarrier, fields, missing, input, inputsKey,
+    check, carrier, source, certain, suggested, suggestedBy, inputCarrier, fields, answered, missing, input, inputsKey,
     address: address && address.details(input('dpdPostcode')), remembered, ask, askTyped, need, postcodeCountry,
     postcodeCountries: match && postcodeField ? postcodeCountries(inputCarrier, match.trackingNumber) : [],
   };
@@ -376,7 +381,7 @@ function advance(state: LookupState, device: readonly DeviceParcel[], postcodes:
   if (found.several.length && !track) return stop();
   if (found.need === 'wait') return state;
   if (found.need === 'code' || found.need === 'account' || found.need === 'carrier') return stop();
-  if (found.fields.length || found.missing) {
+  if ((found.fields.length && !found.answered) || found.missing) {
     const offered = offer(found.inputCarrier, found.normalized);
     if (!track) return stop({ offered });
     if (found.missing) {

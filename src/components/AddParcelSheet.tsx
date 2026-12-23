@@ -26,7 +26,7 @@ import {
 import { countryName } from 'universal-parcel-scraper/app';
 import { deviceCountry, deviceRegion, lettersPostcode, postcodeExample, timeZoneRegion } from '../lib/postcodeExample';
 import { initialPostcodeCountry, postcodeCountries, postcodeFieldFor, sentPostcodeCountry } from '../lib/postcodeCountry';
-import { rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
+import { linkedPostcode, rememberedPostcodeField, type GivenPostcode } from '../lib/postcodeMemory';
 import { canAskCarrier, carrierCheck, carrierChoiceSections, carrierChoiceTags, carrierNameList, shapeCarrier } from '../lib/carrierPicker';
 import {
   ParcelAlreadyExistsError,
@@ -383,9 +383,12 @@ export function AddParcelSheet({
     ? carrierRequirements(suggested, trackingNumber).filter(({ field }) => field === 'dpdPostcode')
       .map((requirement) => ({ ...requirement, optional: true }))
     : address ? address.given ? [] : address.requirements : carrierRequirements(inputCarrier, trackingNumber);
-  // A required postcode starts from one given before, with its country; an optional one is only offered.
+  const postcodeField = carrierFields.find(({ field }) => field === 'dpdPostcode');
+  // The postcode the pasted link holds fills the field until one is typed in it. Otherwise a required postcode starts
+  // from one given before, with its country; an optional one is only offered.
   const { value: postcodeValue, offered: offeredPostcode, country: rememberedCountry } = rememberedPostcodeField(inputCarrier,
-    trackingNumber, carrierFields.find(({ field }) => field === 'dpdPostcode'), address ? address.postcode : carrierPostcodes[inputsKey], postcodes, chosenCountry);
+    trackingNumber, postcodeField, address ? address.postcode
+      : carrierPostcodes[inputsKey] ?? linkedPostcode(parsedTracking, inputCarrier, postcodeField), postcodes, chosenCountry);
   // A postcode is from the country the reader names, the remembered one's, or the device's when the carrier takes it.
   const postcodeCountry = carrier
     ? chosenCountry ?? initialPostcodeCountry(inputCarrier, trackingNumber, [rememberedCountry, region]) : null;

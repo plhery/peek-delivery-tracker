@@ -1084,7 +1084,7 @@ struct AddParcelView: View {
                         }
                     }
                     // An optional postcode is offered, never filled in for the user.
-                    if let given = offeredPostcode {
+                    if deliveryPostcode.isEmpty, let given = offeredPostcode {
                         Button(localizer.text("add.usePostcode", ["postcode": given.postcode])) {
                             if address != nil { deliveryPostcode = given.postcode }
                             else { postcodes.use(given.postcode, for: inputCarrier, country: given.country) }
@@ -1093,7 +1093,7 @@ struct AddParcelView: View {
                     }
                     // Without an account every suggestion is this iPhone's own, so it can forget them: no other carrier's
                     // field keeps it either.
-                    if store.isGuest, postcodes.holdsFill(inputCarrier) {
+                    if store.isGuest, postcodes.holdsFill(inputCarrier), postcodes[inputCarrier] == deliveryPostcode {
                         Button(localizer.text("add.forgetPostcode")) {
                             if let postcode = postcodes.forget(inputCarrier) { store.forgetPostcode(postcode) }
                         }
@@ -1598,7 +1598,9 @@ struct AddParcelView: View {
     /// The country the postcode is from: the one chosen for this carrier while its field takes it, otherwise where
     /// the field starts.
     private var postcodeCountry: String? {
-        carrierPostcodeRequirement.flatMap { postcodes.country(inputCarrier, requirement: $0, catalog: catalog) }
+        carrierPostcodeRequirement.flatMap {
+            postcodes.country(inputCarrier, requirement: $0, shown: deliveryPostcode, catalog: catalog)
+        }
     }
 
     /// The postcode's country, offered beside the field when it takes more than one.
@@ -1663,15 +1665,20 @@ struct AddParcelView: View {
         return true
     }
 
-    /// The postcode in the field: the current carrier's own, or the suggested one's, the one sent with the parcel; beside a
-    /// house number, the one typed or the pasted link's.
+    /// The postcode in the field: the current carrier's own, or the suggested one's, the one sent with the parcel. It
+    /// starts from the one the pasted link holds. Beside a house number, the one typed or the pasted link's.
     private var deliveryPostcode: String {
-        get { address?.postcode ?? postcodes[inputCarrier] }
+        get {
+            if let address { return address.postcode }
+            let requirement = carrierPostcodeRequirement
+            return postcodes.shown(inputCarrier, linked: parsed.linkedPostcode(for: inputCarrier, requirement: requirement),
+                                   requirement: requirement)
+        }
         nonmutating set {
             if let address {
                 if newValue != address.postcode { addressInput[inputCarrier, addressLink].postcode = newValue }
             } else {
-                postcodes[inputCarrier] = newValue
+                postcodes.type(newValue, for: inputCarrier, shown: deliveryPostcode)
             }
         }
     }
@@ -1945,6 +1952,23 @@ struct CarrierPostcodes {
         set { if newValue != self[carrier] { values[carrier] = newValue } }
     }
 
+    /// What the carrier's field shows: the postcode the pasted link holds (`linked`) until the reader types or accepts one
+    /// in it, ahead of one given before that a required field started from; otherwise its own.
+    func shown(_ carrier: CarrierID, linked: String?, requirement: CarrierRequirement?) -> String {
+        guard let linked, values[carrier] == nil || (requirement?.isOptional == false && holdsFill(carrier)) else {
+            return self[carrier]
+        }
+        return linked
+    }
+
+    /// The reader's text in the carrier's field, which was `shown` before: writing that back changes nothing. Typed over
+    /// a link's postcode, it is the reader's own, even the one the field had started from.
+    mutating func type(_ value: String, for carrier: CarrierID, shown: String) {
+        guard value != shown else { return }
+        if shown != self[carrier] { fills[carrier] = nil }
+        values[carrier] = value
+    }
+
     /// The carrier's field as it is shown: a required postcode starts from the last one given that fits, with its
     /// country, unless the field already holds one from earlier in the sheet; an optional one is only offered.
     /// `requirement` is the field before a country shapes it.
@@ -2002,12 +2026,13 @@ struct CarrierPostcodes {
 
     /// The country beside the carrier's field: the one chosen for it while the field takes it, otherwise the one the
     /// postcode it was filled with was given from while it holds it, otherwise where the field starts (see
-    /// `CarrierCatalog.initialPostcodeCountry`).
-    func country(_ carrier: CarrierID, requirement: CarrierRequirement, parcel: Parcel? = nil,
+    /// `CarrierCatalog.initialPostcodeCountry`). `shown` is what the field shows where that is the pasted link's.
+    func country(_ carrier: CarrierID, requirement: CarrierRequirement, shown: String? = nil, parcel: Parcel? = nil,
                  region: String? = CarrierCatalog.deviceCountry(), catalog: CarrierCatalog = .shared) -> String? {
         let takes = catalog.postcodeCountries(for: carrier, requirement: requirement)
         if let chosen = countries[carrier], takes.contains(chosen) { return chosen }
-        if holdsFill(carrier), let filled = filledCountries[carrier], takes.contains(filled) { return filled }
+        if holdsFill(carrier), shown ?? self[carrier] == self[carrier],
+           let filled = filledCountries[carrier], takes.contains(filled) { return filled }
         return catalog.initialPostcodeCountry(for: carrier, requirement: requirement, parcel: parcel, region: region)
     }
 

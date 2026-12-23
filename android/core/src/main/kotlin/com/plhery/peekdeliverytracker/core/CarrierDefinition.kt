@@ -227,6 +227,10 @@ data class CarrierDefinition(
         /** Names the carrier only for a number its own rules offer; another number is detected on its own. */
         val ownNumbersOnly: Boolean? = null,
         val keepsCapabilityUrl: Boolean? = null,
+        /** Query parameters that hold the delivery postcode beside the number, as the carrier's own page writes them. */
+        val postcodeParams: List<String>? = null,
+        /** Captures the delivery postcode from the path. */
+        val postcodePath: String? = null,
     )
 
     @Serializable
@@ -271,6 +275,8 @@ data class TrackingInputMatch(
     val source: Source,
     /** An ID of letters alone that no carrier's rule claims, which Add takes as typed (`readTrackingInput`). */
     val unrecognized: Boolean = false,
+    /** The delivery postcode the carrier's own link holds beside the number, in capitals: private, as the number is. */
+    val postcode: String? = null,
 ) {
     enum class Source(val rawValue: String) {
         Number("number"), Link("link"), Text("text"), None("none");

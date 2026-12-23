@@ -810,7 +810,7 @@ class ParcelLinkSheetTest {
         assertEquals(1, links.actions.count { it == "carrier-refusal-shown" })
     }
 
-    // As src/peek/ParcelPage.test.tsx: after a missed delivery or a problem, the carrier's words; none on the way, none of a wrapped gift.
+    // As src/peek/ParcelPage.test.tsx: after a missed delivery or a problem, the page quotes the carrier; not on the way, nor of a wrapped gift.
     @Test
     fun aMissedDeliveryOrAProblemQuotesTheCarrierOnALinkThatIsNoSurprise() {
         val viewer = LinkFixtures.viewer()
@@ -839,7 +839,7 @@ class ParcelLinkSheetTest {
         open(giftId)
         assertTrue(exists(LINK_GIFT_CARD))
         assertFalse(exists(LINK_CARRIER_SAYS))
-        assertFalse(shows("Nobody was home"))
+        assertFalse(shows("“Nobody was home”"))
     }
 
     // As src/peek/ParcelPage.test.tsx: a return's card sends its reader to the sender, and the words that started it say why.

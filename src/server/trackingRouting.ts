@@ -186,6 +186,11 @@ export interface RoutingState extends JsonObject {
    */
   paced_turn?: true;
   /**
+   * When its own carrier's pacing first deferred a check of a parcel followed without an account, no source having
+   * answered since: an hour on, a check it defers asks the providers.
+   */
+  paced_since?: string;
+  /**
    * The check that started the parcel's streak of missed checks came over 3 h after its last answer: it is due again
    * at `next_check_at` (scheduled checks wait for `quiet_until` too), whatever its cadence, rather than show
    * "updated" over the missed check for hours. Once per streak: the next check clears it, and shows the stale chip
@@ -412,7 +417,7 @@ export function routingState(parcel: JsonObject): RoutingState {
     consecutive_failures: !changed && Number.isSafeInteger(state.consecutive_failures) && state.consecutive_failures! > 0
       ? Math.min(20, state.consecutive_failures!) : 0,
     ...(changed ? { direct_retry_at: undefined, next_check_at: undefined, browser_check: undefined, paced_turn: undefined,
-      early_recheck: undefined } : {}),
+      paced_since: undefined, early_recheck: undefined } : {}),
     // Migration compatibility: an ok fetch is a success; failed attempts are not.
     last_success_at: typeof state.last_success_at === 'string' ? state.last_success_at
       : parcel.sync_status === 'ok' && typeof parcel.last_synced_at === 'string' ? parcel.last_synced_at : undefined,
@@ -1561,6 +1566,7 @@ export class TrackingRouter {
       if (!withoutProgress) delete state.provider_input_needed;
       if (!withoutProgress) state.last_success_at = now().toISOString();
       delete state.unknown_since;
+      delete state.paced_since;
       // A thin answer cannot reset a universal-only parcel's missed-check
       // streak. Count this check once even if a later rate limit deferred it.
       state.consecutive_failures = withoutProgress && !directCarrier(declared)
@@ -1998,10 +2004,14 @@ export class TrackingRouter {
           if (probe) unsettledDirect.add(carrier);
           if (candidate && !ownInputs) return null;
           const free = now().getTime() + Math.max(60_000, routingFailure(error).retryAfterMs);
-          // Pauses can follow one another for hours (USPS's outage spells): an account's parcel nothing
-          // has answered for the freshness window asks the providers meanwhile, as after a carrier's
-          // own 429, and a check they leave unanswered comes back when the carrier's search frees up.
-          if (!recent() && accountParcel(parcel)) {
+          // Pauses can follow one another for hours (USPS's outage spells, Cainiao's slider): an account's parcel
+          // nothing has answered for the freshness window asks the providers meanwhile, as after a carrier's
+          // own 429, and a check they leave unanswered comes back when the carrier's search frees up. One followed
+          // without an account does once the pauses themselves have lasted that long: checked every 6 h unless
+          // someone looks at it, it would otherwise ask them at every first refusal.
+          const account = accountParcel(parcel);
+          if (!account) state.paced_since ??= now().toISOString();
+          if (!recent() && (account || now().getTime() - millis(state.paced_since) >= FRESHNESS_WINDOW_MS)) {
             pacedUntil = pacedUntil ? Math.min(pacedUntil, free) : free;
             // The carrier is asked again once its search frees up, not after the 6 h a provider's answer sets.
             state.direct_retry_at = iso(free);

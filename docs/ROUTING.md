@@ -588,9 +588,11 @@ deferral asked nobody, so the carrier's interval doesn't count from it: the parc
 (`routing.paced_turn`), and its later hours open at that minute (`routing.slot_minute`). The parcels
 a busy minute deferred don't all come back when one search frees up, nor meet again each hour.
 Pauses can follow one another for hours,
-as through USPS's outage spells: an
+as through USPS's outage spells and Cainiao's CAPTCHA page: an
 account's parcel that nothing has answered for an hour, as for a 429, asks the providers
-meanwhile, and a check they leave unanswered comes back when the carrier's search frees up. A
+meanwhile, and a check they leave unanswered comes back when the carrier's search frees up. A parcel
+followed without an account does so an hour after the first check these pauses deferred
+(`routing.paced_since`), so a short pause costs the providers no call for it. A
 provider's answer then leaves the carrier to be asked again once its search frees up too, not 6 h
 later as after another answer. Either way the carrier counts no failure and takes no health sample. A carrier asked as a
 candidate stays unanswered. A carrier's own 429 has no reason.
@@ -1931,7 +1933,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `provider_limited` | A provider had been sent its lookups for the hour (Shared provider protection), and the check asked the next one |
 | `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers and came back, or the next check does |
 | `paced_deferred` | Our own pacing refused the parcel's carrier (`self_paced`) and the check waits for its next search |
-| `paced_fallback` | Our own pacing refused the carrier of an account's parcel nothing has answered for an hour, and the check asks the providers meanwhile |
+| `paced_fallback` | Our own pacing refused the carrier of a parcel nothing has answered for an hour, or, without an account, whose checks it has deferred for an hour, and the check asks the providers meanwhile |
 | `carrier_rested` | A scheduled check left USPS resting after a spell of refusals, or Royal Mail after a 429 that names a wait: the parcel's own check waits for the rest's end, asking no provider (Rate limits, under When a source fails) |
 | `rate_limit_awaited` | A check left the carrier unasked for the parcel's own wait after that carrier's 429 (Rate limits, under When a source fails); once a check |
 | `carrier_retry_awaited` | The carrier that answers for the parcel failed in passing and the scheduled check waits for its retry, asking no provider |

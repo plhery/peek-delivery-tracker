@@ -148,7 +148,7 @@ it('brings a check our own pacing refused back at the turn it is given, its late
   expect(paced.routing).toMatchObject({ next_check_at: '2026-09-10T10:52:00.000Z', slot_minute: 52, paced_turn: true });
 });
 
-describe('an account parcel our own pacing refuses once nothing has answered for an hour', () => {
+describe('a parcel our own pacing refuses once nothing has answered for an hour', () => {
   const owned = (routing: JsonObject = {}): JsonObject => ({ ...parcel(routing), user_id: 'owner', one_off: false });
   const outage = () => new RateLimitedError('USPS', 5 * 60_000, 'Outage page on both routes; no read until the pause ends',
     { reason: 'self_paced' });
@@ -175,13 +175,25 @@ describe('an account parcel our own pacing refuses once nothing has answered for
     expect(unanswered.routing.failures).not.toHaveProperty('la-poste');
   });
 
-  it('leaves a parcel looked up without an account waiting for the carrier', async () => {
+  it('leaves a parcel looked up without an account waiting for the carrier until the pauses have lasted an hour', async () => {
     const run = setup();
     run.direct.mockRejectedValue(outage());
-    const paced = await missed(run.router(), { ...owned(), user_id: null, one_off: true }, true);
-    expect(paced).toMatchObject({ attempted: 0, routing: { next_check_at: '2026-09-10T11:05:00.000Z' } });
+    const looked = (routing: JsonObject = {}) => ({ ...owned(routing), user_id: null, one_off: true });
+    const paced = await missed(run.router(), looked(), true);
+    expect(paced).toMatchObject({ attempted: 0, routing: { next_check_at: '2026-09-10T11:05:00.000Z', paced_since: '2026-09-10T11:00:00.000Z' } });
+    run.advance(59 * 60_000);
+    const still = await missed(run.router(), looked(paced.routing), true);
+    expect(still.routing.paced_since).toBe('2026-09-10T11:00:00.000Z');
     expect(run.universal).not.toHaveBeenCalled();
     expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('paced_deferred', expect.objectContaining({ provider: 'la-poste' }));
+    run.advance(60_000);
+    run.universal.mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit' });
+    const answered = await run.router().fetch(looked(still.routing), true);
+    expect(run.universal).toHaveBeenCalled();
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('paced_fallback', expect.objectContaining({ provider: 'la-poste' }));
+    // An answer ends the wait: the next pause starts another.
+    expect(answered.result.routing).toMatchObject({ consecutive_failures: 0, last_success_at: '2026-09-10T12:00:00.000Z' });
+    expect(answered.result.routing).not.toHaveProperty('paced_since');
   });
 });
 

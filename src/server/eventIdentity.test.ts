@@ -507,8 +507,9 @@ describe('a scan whose source\'s feeds put different offsets on its wall clock',
     expect(sameInstantIdentities([step], [row, { ...row, provider_event_id: 'usps:twin' }], 'usps').size).toBe(0);
     expect(sameInstantIdentities([step, { ...step, provider_event_id: 'usps:twin' }], [row], 'usps').size).toBe(0);
     // A policy that matches no other wording takes none over.
-    const as = (source: string, scan: JsonObject) => ({ ...scan, provider_event_id: String(scan.provider_event_id).replace('usps', source) });
-    expect(sameInstantIdentities([as('dhl-express', step)], [as('dhl-express', row)], 'dhl-express').size).toBe(0);
+    const as = (source: string, scan: JsonObject, description: string) => ({ ...scan, description, provider_event_id: String(scan.provider_event_id).replace('usps', source) });
+    expect(sameInstantIdentities([as('dhl-express', step, 'Processed at EXAMPLE CITY')],
+      [as('dhl-express', row, 'Departed Facility in EXAMPLE CITY')], 'dhl-express').size).toBe(0);
   });
 
   it('leaves the same-instant match first', () => {

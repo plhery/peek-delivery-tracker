@@ -364,6 +364,16 @@ data class ParcelTrackingNumber(val carrier: CarrierId, val number: String, val 
 /** The carrier the followed one names as delivering, and the number it gave. */
 data class NamedDelivery(val carrier: CarrierId, val number: String?)
 
+/** The number the parcel is followed by, and the one it was added under when it was handed over since. */
+private val Parcel.followedNumbers: List<ParcelTrackingNumber>
+    get() {
+        val delivery = ParcelTrackingNumber(activeTrackingCarrier, carrierData?.activeTrackingNumber?.nonEmpty ?: trackingNumber, false)
+        val original = ParcelTrackingNumber(
+            carrierData?.originalCarrier ?: carrier, carrierData?.originalTrackingNumber?.nonEmpty ?: trackingNumber, false,
+        )
+        return if (delivery.number == original.number) listOf(delivery) else listOf(delivery, original)
+    }
+
 /**
  * Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the
  * followed carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the
@@ -373,11 +383,8 @@ data class NamedDelivery(val carrier: CarrierId, val number: String?)
  */
 val Parcel.trackingNumbers: List<ParcelTrackingNumber>
     get() {
-        val delivery = ParcelTrackingNumber(activeTrackingCarrier, carrierData?.activeTrackingNumber?.nonEmpty ?: trackingNumber, false)
-        val original = ParcelTrackingNumber(
-            carrierData?.originalCarrier ?: carrier, carrierData?.originalTrackingNumber?.nonEmpty ?: trackingNumber, false,
-        )
-        val numbers = if (delivery.number == original.number) mutableListOf(delivery) else mutableListOf(delivery, original)
+        val numbers = followedNumbers.toMutableList()
+        val delivery = numbers.first()
         val named = namedDelivery
         if (named?.number != null) numbers += ParcelTrackingNumber(named.carrier, named.number, false)
         fun listed(number: String) = numbers.any { CarrierCatalog.normalize(it.number) == CarrierCatalog.normalize(number) }
@@ -420,23 +427,33 @@ val Parcel.servedElsewhere: CarrierId?
     get() = carrierData?.routing?.servedElsewhere?.takeIf { it.picked == carrier }?.carrier
 
 /**
- * The carrier the followed one names as delivering, while the parcel is not followed there yet, and the
- * number it gave. Once it is followed, the parcel has been handed over and `trackingSource` says so.
+ * The carrier the followed one names as delivering, while the parcel is not followed there yet, and the number it
+ * gave: the carrier shown, or the one it was handed to, which can hand it on in turn (DHL eCommerce Spain gives CTT
+ * Express the last mile). Once it is followed there, `trackingSource` says so.
  */
 val Parcel.namedDelivery: NamedDelivery?
     get() {
         val data = carrierData ?: return null
         val carrier = data.deliveryCarrier ?: return null
-        if (data.originalCarrier != null || carrier == displayedCarrier ||
+        if (carrier == displayedCarrier || carrier == activeTrackingCarrier ||
             CarrierCatalog.shared.definitions[carrier] == null
         ) return null
         val number = data.deliveryTrackingNumber?.nonEmpty
-        return NamedDelivery(carrier, if (number == trackingNumber) null else number)
+        return NamedDelivery(carrier, number?.takeUnless { given -> followedNumbers.any { it.number == given } })
     }
 
-/** Who delivers when it isn't the carrier shown: the one the parcel was handed to, else the one its carrier names. */
+/**
+ * Who delivers when it isn't the carrier shown: the one the followed carrier names, else the one the parcel was
+ * handed to. One that only sends the parcel off ([sendsAbroad]) is nobody the reader waits for.
+ */
 val Parcel.deliveringCarrier: CarrierId?
-    get() = if (activeTrackingCarrier != displayedCarrier) activeTrackingCarrier else namedDelivery?.carrier
+    get() = listOfNotNull(namedDelivery?.carrier, activeTrackingCarrier).firstOrNull { it != displayedCarrier && !sendsAbroad(it) }
+
+/** A carrier at home in China alone, on a parcel that goes elsewhere: it sends the parcel off, and another delivers it. */
+private fun Parcel.sendsAbroad(carrier: CarrierId): Boolean {
+    val destination = carrierData?.destinationCountry?.nonEmpty
+    return destination != null && destination != "CN" && CarrierCatalog.shared.definitions[carrier]?.countries == listOf("CN")
+}
 
 /**
  * The words of the card's line on who delivers ([deliveringCarrier]): announced there and not received yet while the

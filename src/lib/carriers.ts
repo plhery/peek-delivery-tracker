@@ -385,22 +385,29 @@ export function carrierClaimingNumber(trackingNumber: string, carrierId: Carrier
     && carrierInfo(match.carrier).capabilities.selectable ? match.carrier : null;
 }
 
-/** What the followed carrier says about who delivers: a catalog carrier, and the number it gave the parcel. */
+/** What the followed carrier says about who delivers: a catalog carrier, and the number it gave the parcel; and where the parcel goes. */
 interface NamedDelivery {
+  destinationCountry?: string;
   deliveryCarrier?: CarrierId;
   deliveryTrackingNumber?: string;
   deliveryAnnounced?: boolean;
 }
 
 /**
- * The carrier the followed one names as delivering, while the parcel is not followed there yet. Once it is, the parcel
- * has been handed over and the scraper's helpers describe both carriers.
+ * The carrier the followed one names as delivering, while the parcel is not followed there yet: the carrier shown, or
+ * the one it was handed to, which can hand it on in turn (DHL eCommerce Spain gives CTT Express the last mile). Once it
+ * is followed there, the scraper's helpers describe both carriers.
  */
-function namedDelivery(parcel: Parameters<typeof displayedCarrierId>[0] & NamedDelivery) {
+function namedDelivery(parcel: Parameters<typeof scraperTrackingNumbers>[0] & NamedDelivery) {
   const carrier = parcel.deliveryCarrier;
-  if (!carrier || parcel.originalCarrier || carrier === displayedCarrierId(parcel) || carrierInfo(carrier).id !== carrier) return null;
+  if (!carrier || carrier === displayedCarrierId(parcel) || carrier === activeTrackingCarrierId(parcel) || carrierInfo(carrier).id !== carrier) return null;
   const number = parcel.deliveryTrackingNumber;
-  return { carrier, number: number && number !== parcel.trackingNumber ? number : undefined };
+  return { carrier, number: number && !scraperTrackingNumbers(parcel).some((held) => held.number === number) ? number : undefined };
+}
+
+/** A carrier at home in China alone, on a parcel that goes elsewhere: it sends the parcel off, and another delivers it. */
+function sendsAbroad(carrier: CarrierId, destination: string | undefined): boolean {
+  return !!destination && destination !== 'CN' && carrierInfo(carrier).countries.join() === 'CN';
 }
 
 /** A parcel's numbers that Add knows it by (`parcelNumbers`). */
@@ -430,10 +437,13 @@ export function parcelNumbers(parcels: readonly HeldNumbers[]): Map<string, stri
   return held;
 }
 
-/** Who delivers when it isn't the carrier shown: the one the parcel was handed to, else the one its carrier names. */
+/**
+ * Who delivers when it isn't the carrier shown: the one the followed carrier names, else the one the parcel was handed
+ * to. One that only sends the parcel off (`sendsAbroad`) is nobody the reader waits for.
+ */
 export function deliveringCarrierId(parcel: Parameters<typeof namedDelivery>[0]): CarrierId | null {
-  const active = activeTrackingCarrierId(parcel);
-  return active !== displayedCarrierId(parcel) ? active : namedDelivery(parcel)?.carrier ?? null;
+  return [namedDelivery(parcel)?.carrier, activeTrackingCarrierId(parcel)].find((carrier) => carrier
+    && carrier !== displayedCarrierId(parcel) && !sendsAbroad(carrier, parcel.destinationCountry)) ?? null;
 }
 
 /** The carrier its carrier names as delivering lists the parcel without a scan of its own: announced there only. */

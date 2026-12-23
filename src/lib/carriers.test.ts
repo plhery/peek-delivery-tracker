@@ -2213,9 +2213,36 @@ describe('deliveringCarrierId', () => {
   it('ignores a named carrier that is the one shown, unknown, or already handed over to', () => {
     expect(deliveringCarrierId({ ...followed, deliveryCarrier: 'chronopost' })).toBeNull();
     expect(deliveringCarrierId({ ...followed, deliveryCarrier: 'nobody' as never })).toBeNull();
-    const handed = { ...followed, originalCarrier: 'chronopost', trackingSource: 'dpd-de', deliveryCarrier: 'gls-de' } as const;
-    expect(deliveringCarrierId(handed)).toBe('dpd-de');
-    expect(parcelTrackingNumbers({ ...handed, deliveryTrackingNumber: '12345678901' })).toEqual(parcelTrackingNumbers(handed));
+    const handed = { ...followed, originalCarrier: 'chronopost', trackingSource: 'dpd-de', activeTrackingNumber: '01234567890123' } as const;
+    for (const deliveryCarrier of ['dpd-de', 'chronopost', 'nobody' as never] as const) {
+      expect(deliveringCarrierId({ ...handed, deliveryCarrier })).toBe('dpd-de');
+      expect(parcelTrackingNumbers({ ...handed, deliveryCarrier, deliveryTrackingNumber: '12345678901' })).toEqual(parcelTrackingNumbers(handed));
+    }
+  });
+  it('names a third carrier once the one the parcel was handed to hands it on, with its number and page after theirs', () => {
+    const handed = { ...followed, originalCarrier: 'chronopost', originalTrackingNumber: 'XY123456789FR', trackingSource: 'dpd-de',
+      activeTrackingNumber: '01234567890123', deliveryCarrier: 'gls-de' } as const;
+    expect(deliveringCarrierId(handed)).toBe('gls-de');
+    expect(deliveryLineKey(handed, 'in_transit')).toBe('parcel.deliveryCarrier');
+    // Its number is news only when neither carrier has it.
+    for (const deliveryTrackingNumber of [undefined, '01234567890123', 'XY123456789FR']) {
+      expect(parcelTrackingNumbers({ ...handed, deliveryTrackingNumber })).toHaveLength(2);
+      expect(parcelTrackingLinks({ ...handed, deliveryTrackingNumber })).toHaveLength(2);
+    }
+    const numbered = { ...handed, deliveryTrackingNumber: '12345678901' };
+    expect(parcelTrackingNumbers(numbered).map(({ carrier, number }) => [carrier, number]))
+      .toEqual([['dpd-de', '01234567890123'], ['chronopost', 'XY123456789FR'], ['gls-de', '12345678901']]);
+    expect(parcelTrackingLinks(numbered).map(({ carrier, role }) => [carrier.id, role]))
+      .toEqual([['dpd-de', 'active'], ['chronopost', 'history'], ['gls-de', 'waiting']]);
+  });
+  it('leaves out a carrier at home in China alone on a parcel that goes elsewhere', () => {
+    const handed = { carrier: 'yanwen', trackingNumber: 'LX123456785CN', originalCarrier: 'yanwen', trackingSource: 'china-post' } as const;
+    expect(deliveringCarrierId({ ...handed, destinationCountry: 'KR' })).toBeNull();
+    expect(deliveringCarrierId({ ...handed, destinationCountry: 'CN' })).toBe('china-post');
+    expect(deliveringCarrierId(handed)).toBe('china-post');
+    expect(deliveringCarrierId({ ...followed, deliveryCarrier: 'yanwen', destinationCountry: 'FR' })).toBeNull();
+    // The one that hands it to such a carrier still delivers, and a network delivers outside its home country.
+    expect(deliveringCarrierId({ ...handed, trackingSource: 'dhl', deliveryCarrier: 'yanwen', destinationCountry: 'IT' })).toBe('dhl');
   });
 });
 

@@ -457,13 +457,59 @@ class CarrierCatalogTests {
         named = named.copy(
             carrierData = CarrierData(
                 activeTrackingCarrier = CarrierId.DpdDe, activeTrackingNumber = "01234567890123",
-                deliveryCarrier = CarrierId.GlsDe, originalCarrier = CarrierId.Chronopost, originalTrackingNumber = "XY123456789FR",
+                deliveryCarrier = CarrierId.DpdDe, originalCarrier = CarrierId.Chronopost, originalTrackingNumber = "XY123456789FR",
             ),
         )
         assertEquals(CarrierId.DpdDe, named.deliveringCarrier)
         assertEquals(listOf("01234567890123", "XY123456789FR"), named.trackingNumbers.map { it.number })
         // Handed over, the line names who delivers even if a probe had found the carrier's record only.
         assertEquals("parcel.deliveryCarrier", named.copy(carrierData = named.carrierData?.copy(deliveryAnnounced = true)).deliveryLineKey)
+    }
+
+    @Test
+    fun aCarrierAParcelWasHandedToCanHandItOn() {
+        val handed = parcel(
+            "XY123456789FR", "Lamp", CarrierId.Chronopost, "2026-09-10T07:00:00Z",
+            carrierData = CarrierData(
+                activeTrackingCarrier = CarrierId.DpdDe, activeTrackingNumber = "01234567890123",
+                deliveryCarrier = CarrierId.GlsDe, originalCarrier = CarrierId.Chronopost, originalTrackingNumber = "XY123456789FR",
+            ),
+        )
+        assertEquals(CarrierId.GlsDe, handed.deliveringCarrier)
+        assertEquals("parcel.deliveryCarrier", handed.deliveryLineKey)
+        fun numbered(number: String) = handed.copy(carrierData = handed.carrierData?.copy(deliveryTrackingNumber = number))
+        // Its number is news only when neither carrier has it.
+        for (number in listOf("01234567890123", "XY123456789FR")) {
+            assertEquals(2, numbered(number).trackingNumbers.size)
+            assertEquals(2, catalog.trackingLinks(numbered(number), AppLanguage.En).size)
+        }
+        val own = numbered("12345678901")
+        assertEquals(
+            listOf(CarrierId.DpdDe to "01234567890123", CarrierId.Chronopost to "XY123456789FR", CarrierId.GlsDe to "12345678901"),
+            own.trackingNumbers.map { it.carrier to it.number },
+        )
+        assertEquals(
+            listOf(
+                CarrierId.DpdDe to ParcelTrackingLink.Role.Active, CarrierId.Chronopost to ParcelTrackingLink.Role.History,
+                CarrierId.GlsDe to ParcelTrackingLink.Role.Waiting,
+            ),
+            catalog.trackingLinks(own, AppLanguage.En).map { it.carrier to it.role },
+        )
+    }
+
+    @Test
+    fun aCarrierAtHomeInChinaAloneDeliversNothingElsewhere() {
+        fun handed(active: CarrierId, destination: String?, named: CarrierId? = null) = parcel(
+            "LX123456785CN", "Lamp", CarrierId.Yanwen, "2026-09-10T07:00:00Z",
+            carrierData = CarrierData(
+                activeTrackingCarrier = active, deliveryCarrier = named, originalCarrier = CarrierId.Yanwen, destinationCountry = destination,
+            ),
+        ).deliveringCarrier
+        assertNull(handed(CarrierId.ChinaPost, "KR"))
+        assertEquals(CarrierId.ChinaPost, handed(CarrierId.ChinaPost, "CN"))
+        assertEquals(CarrierId.ChinaPost, handed(CarrierId.ChinaPost, null))
+        // The one that hands it to such a carrier still delivers, and a network delivers outside its home country.
+        assertEquals(CarrierId.Dhl, handed(CarrierId.Dhl, "IT", named = CarrierId.ChinaPost))
     }
 
     @Test

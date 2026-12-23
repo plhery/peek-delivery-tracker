@@ -314,16 +314,22 @@ extension Parcel {
     var isReturned: Bool { currentStage == .returned }
     var isActive: Bool { !isArchived && !(currentStage?.isFinal ?? false) }
 
+    /// The number the parcel is followed by, and the one it was added under when it was handed over since.
+    private var followedNumbers: [ParcelNumber] {
+        let delivery = (carrier: activeTrackingCarrier, number: carrierData?.activeTrackingNumber?.nonEmpty ?? trackingNumber, tracksAs: false, merged: false)
+        let original = (carrier: carrierData?.originalCarrier ?? carrier, number: carrierData?.originalTrackingNumber?.nonEmpty ?? trackingNumber,
+                        tracksAs: false, merged: false)
+        return delivery.number == original.number ? [delivery] : [delivery, original]
+    }
+
     /// Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the
     /// followed carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the carrier's
     /// search resolved to a parcel, or a number typed with more or less than the carrier's own, shown so the reader can
     /// tell which parcel the carrier answered for. A number merged into the parcel as the same parcel comes after
     /// them, as `merged`.
     var trackingNumbers: [ParcelNumber] {
-        let delivery = (carrier: activeTrackingCarrier, number: carrierData?.activeTrackingNumber?.nonEmpty ?? trackingNumber, tracksAs: false, merged: false)
-        let original = (carrier: carrierData?.originalCarrier ?? carrier, number: carrierData?.originalTrackingNumber?.nonEmpty ?? trackingNumber,
-                        tracksAs: false, merged: false)
-        var numbers = delivery.number == original.number ? [delivery] : [delivery, original]
+        var numbers = followedNumbers
+        let delivery = numbers[0]
         if let named = namedDelivery, let number = named.number { numbers.append((carrier: named.carrier, number: number, tracksAs: false, merged: false)) }
         func listed(_ number: String) -> Bool { numbers.contains { CarrierCatalog.normalize($0.number) == CarrierCatalog.normalize(number) } }
         if let canonical = carrierData?.canonicalTrackingNumber?.nonEmpty, !listed(canonical) {
@@ -363,17 +369,25 @@ extension Parcel {
     }
 
     /// The carrier the followed one names as delivering, while the parcel is not followed there yet, and the number it
-    /// gave. Once it is followed, the parcel has been handed over and `trackingSource` says so.
+    /// gave: the carrier shown, or the one it was handed to, which can hand it on in turn (DHL eCommerce Spain gives CTT
+    /// Express the last mile). Once it is followed there, `trackingSource` says so.
     var namedDelivery: (carrier: CarrierID, number: String?)? {
-        guard let carrier = carrierData?.deliveryCarrier, carrierData?.originalCarrier == nil, carrier != displayedCarrier,
+        guard let carrier = carrierData?.deliveryCarrier, carrier != displayedCarrier, carrier != activeTrackingCarrier,
               CarrierCatalog.shared.definitions[carrier] != nil else { return nil }
         let number = carrierData?.deliveryTrackingNumber?.nonEmpty
-        return (carrier, number == trackingNumber ? nil : number)
+        return (carrier, followedNumbers.contains { $0.number == number } ? nil : number)
     }
 
-    /// Who delivers when it isn't the carrier shown: the one the parcel was handed to, else the one its carrier names.
+    /// Who delivers when it isn't the carrier shown: the one the followed carrier names, else the one the parcel was
+    /// handed to. One that only sends the parcel off (`sendsAbroad`) is nobody the reader waits for.
     var deliveringCarrier: CarrierID? {
-        activeTrackingCarrier != displayedCarrier ? activeTrackingCarrier : namedDelivery?.carrier
+        [namedDelivery?.carrier, activeTrackingCarrier].compactMap { $0 }.first { $0 != displayedCarrier && !sendsAbroad($0) }
+    }
+
+    /// A carrier at home in China alone, on a parcel that goes elsewhere: it sends the parcel off, and another delivers it.
+    private func sendsAbroad(_ carrier: CarrierID) -> Bool {
+        guard let destination = carrierData?.destinationCountry?.nonEmpty, destination != "CN" else { return false }
+        return CarrierCatalog.shared.definitions[carrier]?.countries == ["CN"]
     }
 
     /// The words of the card's line on who delivers (`deliveringCarrier`): announced there and not received yet while the

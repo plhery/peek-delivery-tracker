@@ -1471,6 +1471,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   scans a parcel Amazon gives it, the link to its page says "Not ready yet" (`delivery_unlisted`,
   from the probe's `unlisted` marker): the page shows nothing yet, or leads to the partner's home
   page. A partner that failed to answer, or withholds its scans, is not said to be unready.
+- Once handed over, the parcel's cards say its new carrier delivers it, or the third one that
+  carrier names in turn (DHL eCommerce Spain names CTT Express), with that one's number and page
+  after the others. A carrier whose only home country in the catalog is China is never said to
+  deliver a parcel that goes elsewhere (`deliveringCarrierId`).
 - The reverse holds too. A carrier that confirms the number and would hand the parcel to the
   carrier it is filed under, with the same number, is an earlier leg, such as a customs agent
   before the local courier. Its history is shown while the filed carrier has none, but it

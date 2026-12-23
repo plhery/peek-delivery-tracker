@@ -369,12 +369,51 @@ final class CarrierCatalogTests: XCTestCase {
 
         // Once handed over, the carrier followed there delivers.
         named.carrierData = CarrierData(activeTrackingCarrier: .dpdDe, activeTrackingNumber: "01234567890123",
-            deliveryCarrier: .glsDe, originalCarrier: .chronopost, originalTrackingNumber: "XY123456789FR")
+            deliveryCarrier: .dpdDe, originalCarrier: .chronopost, originalTrackingNumber: "XY123456789FR")
         XCTAssertEqual(named.deliveringCarrier, .dpdDe)
         XCTAssertEqual(named.trackingNumbers.map(\.number), ["01234567890123", "XY123456789FR"])
         // Handed over, the line names who delivers even if a probe had found the carrier's record only.
         named.carrierData?.deliveryAnnounced = true
         XCTAssertEqual(named.deliveryLineKey, "parcel.deliveryCarrier")
+    }
+
+    func testACarrierAParcelWasHandedToCanHandItOn() {
+        var handed = Parcel(
+            id: UUID(), trackingNumber: "XY123456789FR", label: "Lamp",
+            carrier: .chronopost, createdAt: "2026-09-10T07:00:00Z", syncStatus: .ok,
+            carrierData: CarrierData(activeTrackingCarrier: .dpdDe, activeTrackingNumber: "01234567890123", deliveryCarrier: .glsDe,
+                                     originalCarrier: .chronopost, originalTrackingNumber: "XY123456789FR"), notificationsMuted: false
+        )
+        XCTAssertEqual(handed.deliveringCarrier, .glsDe)
+        XCTAssertEqual(handed.deliveryLineKey, "parcel.deliveryCarrier")
+        // Its number is news only when neither carrier has it.
+        for number in ["01234567890123", "XY123456789FR"] {
+            handed.carrierData?.deliveryTrackingNumber = number
+            XCTAssertEqual(handed.trackingNumbers.count, 2)
+            XCTAssertEqual(catalog.trackingLinks(for: handed, language: .en).count, 2)
+        }
+        handed.carrierData?.deliveryTrackingNumber = "12345678901"
+        XCTAssertEqual(handed.trackingNumbers.map(\.carrier), [.dpdDe, .chronopost, .glsDe])
+        XCTAssertEqual(handed.trackingNumbers.map(\.number), ["01234567890123", "XY123456789FR", "12345678901"])
+        let links = catalog.trackingLinks(for: handed, language: .en)
+        XCTAssertEqual(links.map(\.carrier), [.dpdDe, .chronopost, .glsDe])
+        XCTAssertEqual(links.map(\.role), [.active, .history, .waiting])
+    }
+
+    func testACarrierAtHomeInChinaAloneDeliversNothingElsewhere() {
+        var handed = Parcel(
+            id: UUID(), trackingNumber: "LX123456785CN", label: "Lamp",
+            carrier: .yanwen, createdAt: "2026-09-10T07:00:00Z", syncStatus: .ok,
+            carrierData: CarrierData(activeTrackingCarrier: .chinaPost, originalCarrier: .yanwen, destinationCountry: "KR"), notificationsMuted: false
+        )
+        XCTAssertNil(handed.deliveringCarrier)
+        handed.carrierData?.destinationCountry = "CN"
+        XCTAssertEqual(handed.deliveringCarrier, .chinaPost)
+        handed.carrierData?.destinationCountry = nil
+        XCTAssertEqual(handed.deliveringCarrier, .chinaPost)
+        // The one that hands it to such a carrier still delivers, and a network delivers outside its home country.
+        handed.carrierData = CarrierData(activeTrackingCarrier: .dhl, deliveryCarrier: .chinaPost, originalCarrier: .yanwen, destinationCountry: "IT")
+        XCTAssertEqual(handed.deliveringCarrier, .dhl)
     }
 
     @MainActor

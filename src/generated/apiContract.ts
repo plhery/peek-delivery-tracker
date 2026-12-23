@@ -17563,7 +17563,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[1-9]\\d{9}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true,
+        "lastResort": true
+      }
+    ],
     "trackingSearchUrl": "https://bosta.co/en-eg/tracking-shipments",
     "helpUrl": "https://bosta.co/en-eg/faq"
   },

@@ -573,3 +573,17 @@ enum ShopTestSigning {
         try! ShopImportResponseReader.decode(body(shop(rules)), trust: trust).shops[0]
     }
 }
+
+extension XCTestCase {
+    /// How long a test may wait for a page in WebKit, once WebKit has started.
+    var webKitTimeout: Duration { .seconds(90) }
+
+    /// Starts WebKit on `page` before a test times anything on it: a busy CI runner can take over three minutes to
+    /// launch a web process, more than a test waits for a page and than CI gives a test.
+    @MainActor
+    func startWebKit(on page: any ShopWebPage) async {
+        executionTimeAllowance = 420
+        let started = await page.evaluate("'started'")
+        XCTAssertEqual(started, "started")
+    }
+}

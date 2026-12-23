@@ -2044,17 +2044,6 @@ final class ShopReadTests: XCTestCase {
 
     // MARK: - The shared reader in WebKit
 
-    /// How long a read of the fixtures in WebKit may wait for a page, once WebKit has started.
-    private static let webKitTimeout: Duration = .seconds(90)
-
-    /// Starts WebKit on `page` before a read is timed on it: a busy CI runner can take over three minutes to launch a
-    /// test run's first web process, more than a read waits for a page and than CI gives a test.
-    private func start(_ page: FixturePage) async {
-        executionTimeAllowance = 420
-        let started = await page.evaluate("'started'")
-        XCTAssertEqual(started, "started")
-    }
-
     /// The shared fixtures in a web view, each under the address it stands for on a made-up site (`shop.invalid`,
     /// which never resolves): no other page loads.
     private final class FixturePage: NSObject, ShopWebPage, WKNavigationDelegate {
@@ -2126,10 +2115,10 @@ final class ShopReadTests: XCTestCase {
         let site = try XCTUnwrap(rules.sites.first { $0.site == "amazon.fr" })
         let page = FixturePage()
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
-                            pageTimeout: Self.webKitTimeout)
+                            pageTimeout: webKitTimeout)
         page.owner = read
         read.page = page
-        await start(page)
+        await startWebKit(on: page)
 
         let readOutcome = await read.run(inPeek: [])
 
@@ -2159,10 +2148,10 @@ final class ShopReadTests: XCTestCase {
         let page = FixturePage()
         page.orders = "orders-returns"
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
-                            pageTimeout: Self.webKitTimeout)
+                            pageTimeout: webKitTimeout)
         page.owner = read
         read.page = page
-        await start(page)
+        await startWebKit(on: page)
         var lines: [String: ShopImport] = [:]
         var shipments: [UUID: Int] = [:]
         var parcels: [Parcel] = []
@@ -2197,10 +2186,10 @@ final class ShopReadTests: XCTestCase {
         window.insertSubview(page.web, at: 0)
         defer { page.web.removeFromSuperview() }
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
-                            pageTimeout: Self.webKitTimeout)
+                            pageTimeout: webKitTimeout)
         page.owner = read
         read.page = page
-        await start(page)
+        await startWebKit(on: page)
         let outcome = await read.run(inPeek: [])
         XCTAssertEqual(outcome, .read)
 

@@ -432,8 +432,9 @@ final class ShopSignInTests: XCTestCase {
         frame.page = page
         let start = try XCTUnwrap(frame.start)
         XCTAssertEqual(start.absoluteString, "https://www.temu.com/bgt_orders.html")
+        await startWebKit(on: page)
         page.web.loadHTMLString("<!doctype html><html><body><div id=\"main\"></div></body></html>", baseURL: start)
-        try await waitUntil { frame.url == start && !page.web.isLoading }
+        try await waitUntil({ frame.url == start && !page.web.isLoading }, within: webKitTimeout)
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertEqual(connected, 0)
 
@@ -441,7 +442,7 @@ final class ShopSignInTests: XCTestCase {
         let empty = try String(contentsOf: root.appendingPathComponent("shared/shop-import/fixtures/temu/orders-empty-mobile.html"),
                                encoding: .utf8)
         page.web.loadHTMLString(empty, baseURL: start)
-        try await waitUntil { connected == 1 }
+        try await waitUntil({ connected == 1 }, within: webKitTimeout)
         XCTAssertTrue(frame.signedIn)
         page.web.stopLoading()
     }
@@ -479,12 +480,10 @@ final class ShopSignInTests: XCTestCase {
                               open: { _ in }, connected: { [unowned self] in connected += 1 })
         let page = WebKitShopPage(owner: frame)
         frame.page = page
+        await startWebKit(on: page)
         page.load(try XCTUnwrap(frame.start))
         XCTAssertEqual(connected, 0)
-        for _ in 0..<100 where !frame.failed && frame.url?.path != "/ap/signin" {
-            try await Task.sleep(for: .milliseconds(100))
-        }
-        XCTAssertTrue(frame.failed || frame.url?.path == "/ap/signin")
+        try await waitUntil({ frame.failed || frame.url?.path == "/ap/signin" }, within: webKitTimeout)
         XCTAssertEqual(connected, 0)
         page.web.stopLoading()
     }
@@ -493,13 +492,10 @@ final class ShopSignInTests: XCTestCase {
     /// shop reader are written for, and an iPhone's size. On an iPhone, WebKit's own, which is that one.
     func testTheMacShowsShopsAnIPhonesWebView() async throws {
         func agent(_ page: WebKitShopPage) async throws -> String? {
+            await startWebKit(on: page)
             page.web.loadHTMLString("<html><body></body></html>", baseURL: nil)
-            // Up to 30 seconds: WebKit's first page takes more than 5 on a busy build Mac.
-            for _ in 0..<600 {
-                if !page.web.isLoading, let agent = await page.evaluate("navigator.userAgent") { return agent }
-                try await Task.sleep(for: .milliseconds(50))
-            }
-            return nil
+            try await waitUntil({ !page.web.isLoading }, within: webKitTimeout)
+            return await page.evaluate("navigator.userAgent")
         }
         let phone = WebKitShopPage(owner: frame(), asPhone: true)
         XCTAssertEqual(phone.web.customUserAgent, ShopWebLook.phoneUserAgent)

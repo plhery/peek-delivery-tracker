@@ -36,7 +36,7 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
   const packageId = parseUuid(id, 'package id');
   const body = await readJsonObject(context.request);
   const client = requireUserClient(context);
-  const reading = checkedShopReading(await client.getPackage(packageId), settings, body, 'account');
+  const reading = checkedShopReading(context.request, await client.getPackage(packageId), settings, body, 'account');
   if (reading.write && !await requireService(context).applyShopReading(user.id, packageId, reading.site, reading.write)) {
     reading.count('not_found');
     throw new HttpError(404, 'Package not found');

@@ -1040,6 +1040,9 @@ Key JSON events:
   lookups are used up), `unknown` (no such link, or a wrong key) or `failed` with the
   `reason`, the stage it stopped at, as for `public_lookup`. It has the `tracking_number`,
   the `previous_carrier` and the `carrier` once the link was read, and never the link;
+- `shop_reading_refused`: a malformed reading of a shop's page for one parcel (a 400): the `platform`
+  and `build` of the app that sent it, the `site`, `follow` and `who` of its counter, and as `reason` the
+  field and the rule it broke, never what the phone read;
 - `carrier_recognition`: the `tracking_number`, how many carriers the Add sheet's recognition asked and which
   (`asked_carriers`, ids in the order asked), whether it asked a `second_batch` because none
   of the first five knew the number, whether FedEx's read started with them (`fedex_head_start`), whether
@@ -1531,7 +1534,7 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `shop_import_settings_total` (platform, who) | Asks for the shops an account or a guest can import from (`GET /api/account/shop-import`, `GET /api/public/shop-import`), which the apps make as they show Import from shops. `who` on each shop counter: `account` or `guest` |
 | `shop_import_parcels_added_total` (shop, site, follow, platform, who) | Parcels added from a shop's site, by who follows them: `server` (Amazon's or Temu's share link), `phone` (Amazon's own delivery without a link, read by the phone) or `carrier` |
 | `shop_import_reads_total` (shop, site, outcome, platform, who) | How the phone's reads of a shop's site ended: `read`, `nothing`, `not_understood` (the rules didn't match the page), `signed_out`, `check`, `disconnected`, `failed` |
-| `shop_import_readings_total` (shop, site, follow, outcome, who) | Readings for one parcel (`POST /api/packages/{id}/shop-reading`, a guest's `POST /api/public/parcels/{linkId}/shop-reading`): `stored`, `carrier` (its carrier follows it), `paused` or `not_found` |
+| `shop_import_readings_total` (shop, site, follow, outcome, who) | Readings for one parcel (`POST /api/packages/{id}/shop-reading`, a guest's `POST /api/public/parcels/{linkId}/shop-reading`): `stored`, `carrier` (its carrier follows it), `paused`, `malformed` (a 400; the log line `shop_reading_refused` says why) or `not_found` |
 | `shop_import_returns_total` (shop, site, step, who) | Returns to a shop its orders page told of, for parcels added from it, each step once: `started`, `back` (the shop has it) or `called_off`. Their readings count in `shop_import_readings_total` too |
 | `shop_import_samples_total` (shop, site, why, platform, outcome) | Masked pages readers sent (`POST /api/account/shop-import/samples`), by why: `failed`, `not_understood` or `missing` (the reader saw something missing from the pick list); `stored`, or `full` past the day's 200 |
 | `parcel_order_total` (action, source) | An account's orders kept without a tracking number (`kept`), numbers given to them later (`numbered`), orders a guest kept on its device brought in on signing in (`moved`, sent with `from_device`) and keeps that the shop's number for the order (`shop_order`) answered with an order the account kept already (`matched`: an import and an assistant that both kept it), by where each came from: `web` or `app` with the app's session (an app as its user-agent names it), `api` a script or an integration with a Peek token, `assistant` a tool call, `email` a forwarded email, `shop_link` a shop's link that named no parcel yet, kept as an order until it does. A guest's own keeps and numbers stay on its device and count as the analytics events `order-add` and `order-number` in guest mode; the usage dashboard's "Orders without a number" panel shows both, account and guest |

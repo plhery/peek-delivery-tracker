@@ -240,6 +240,23 @@ describe('a reading', () => {
     expect(readShopReading({ ...base, expectedDelivery: null }, amazon, 'amazon.fr', now).expectedDelivery).toBeNull();
   });
 
+  it('takes the time of an Android phone\'s clock, to the microsecond or the nanosecond', () => {
+    // The body Android's serializer writes: java.time's Instant as text, and no key without a value.
+    const sent = (readAt: string) => JSON.parse(`{"site":"amazon.fr","rulesVersion":"${amazon.version}","readAt":"${readAt}",`
+      + '"status":{"code":"OUT_FOR_DELIVERY","stage":"out_for_delivery","text":"Arrive aujourd’hui"},"updates":['
+      + '{"at":"2026-12-12T08:15:00+01:00","text":"En cours de livraison","place":"EXEMPLEVILLE, FR","stage":"out_for_delivery"},'
+      + '{"at":"2026-12-11T06:03:00+01:00","text":"Colis en transit"}],"number":"CP12345678FR"}');
+    for (const readAt of ['2026-12-12T09:59:00Z', '2026-12-12T09:59:00.123Z', '2026-12-12T09:59:00.123456Z', '2026-12-12T09:59:00.123456789Z']) {
+      expect(readShopReading(sent(readAt), amazon, 'amazon.fr', now)).toMatchObject({
+        readAt: readAt.length > 20 ? '2026-12-12T09:59:00.123Z' : '2026-12-12T09:59:00.000Z', stage: 'out_for_delivery', number: 'CP12345678FR',
+        updates: [{ stage: 'in_transit', text: 'Colis en transit' }, { stage: 'out_for_delivery', place: 'EXEMPLEVILLE, FR' }],
+      });
+      expect(readShopReturn({ site: 'amazon.fr', rulesVersion: amazon.version, readAt, returned: { state: 'under_way', text: 'Retour lancé' } }, 'amazon.fr', now))
+        .toMatchObject({ state: 'under_way', text: 'Retour lancé' });
+    }
+    expect(status(() => readShopReading(sent('2026-12-12T09:59:00.1234567890Z'), amazon, 'amazon.fr', now))).toBe(400);
+  });
+
   it('takes the carrier\'s number the page shows, in capitals without spaces or dashes, and refuses anything else', () => {
     const base = { site: 'amazon.fr', rulesVersion: amazon.version };
     expect(readShopReading({ ...base, number: ' 6a 1234-5678 ' }, amazon, 'amazon.fr', now).number).toBe('6A12345678');

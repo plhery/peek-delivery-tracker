@@ -5,6 +5,7 @@ import { HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
 import { recordShopImportRead, recordShopImportReading, recordShopImportReturn, recordShopImportSettings } from '../metrics';
 import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
+import { logOperationalEvent } from '../observability';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopImportWho } from './access';
 import { keptShopUpdates, nextShopReturn, readShopReading, readShopReturn, shopEventRows } from './readings';
@@ -120,9 +121,9 @@ export interface CheckedShopReading {
  * paused, 400 for a malformed reading. A parcel only the phone follows takes the updates as its scans and summary; one
  * the server follows from a link keeps them beside its rows (`shop_updates`), and the carrier's number the page shows
  * (`shop_number`). Its return, which the orders page tells, is taken for any of them (`shop_return`). Each refusal is
- * counted, and each step of a return.
+ * counted, and each step of a return; a malformed reading is logged too, with the app and the rule it broke.
  */
-export function checkedShopReading(parcel: JsonObject | null, settings: ShopImportSettings, body: JsonObject, who: ShopImportWho): CheckedShopReading {
+export function checkedShopReading(request: Request, parcel: JsonObject | null, settings: ShopImportSettings, body: JsonObject, who: ShopImportWho): CheckedShopReading {
   const site = typeof parcel?.shop_site === 'string' ? parcel.shop_site : null;
   const rules = site ? siteShop(site) : null;
   if (!parcel || !site || !rules) {
@@ -130,7 +131,21 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     throw new HttpError(404, 'Package not found');
   }
   const follow = shopFollow(parcel);
-  const returned = readShopReturn(body, site);
+  const wellFormed = <Read>(read: () => Read): Read => {
+    try {
+      return read();
+    } catch (error) {
+      if (error instanceof HttpError) {
+        recordShopImportReading(rules.shop, site, follow, 'malformed', who);
+        const platform = appPlatform(request);
+        // The refusal names the field and its rule, never what the phone read.
+        logOperationalEvent('shop_reading_refused', { site, follow, who, platform: platform ?? 'web',
+          build: platform && appBuild(request, platform === 'apple' ? 'ios' : 'android'), reason: error.message }, 'warning');
+      }
+      throw error;
+    }
+  };
+  const returned = wellFormed(() => readShopReturn(body, site));
   if (follow === 'carrier' && !returned) {
     recordShopImportReading(rules.shop, site, follow, 'carrier', who);
     throw new HttpError(409, 'Its carrier tells this parcel\'s updates');
@@ -147,7 +162,7 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
         if (outcome === 'stored' && step) recordShopImportReturn(rules.shop, site, step.change, who);
       } };
   }
-  const reading = readShopReading(body, rules, site);
+  const reading = wellFormed(() => readShopReading(body, rules, site));
   // Only a parcel the server follows from a share link takes a number, checked at once where it is new to the parcel.
   const number = follow === 'server' ? reading.number : null;
   const listed = isRecord(parcel.carrier_data) ? parcel.carrier_data.delivery_tracking_number : null;

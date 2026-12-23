@@ -424,7 +424,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     shopImportReadingTotal: new Counter({
       name: 'shop_import_readings_total',
-      help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading, POST /api/public/parcels/:linkId/shop-reading), by shop, site, who follows the parcel, outcome (stored, paused, carrier: refused for a parcel its carrier follows, not_found) and who (account, guest).',
+      help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading, POST /api/public/parcels/:linkId/shop-reading), by shop, site, who follows the parcel, outcome (stored, paused, carrier: refused for a parcel its carrier follows, malformed, not_found) and who (account, guest).',
       labelNames: ['shop', 'site', 'follow', 'outcome', 'who'] as const,
       registers: [registry],
     }),
@@ -1103,7 +1103,7 @@ export function recordShopImportAdded(shop: string, site: string, follow: string
 }
 
 /** Import from shops: a reading the phone posted for one of its parcels, and what became of it. */
-export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'not_found',
+export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'malformed' | 'not_found',
   who: 'account' | 'guest'): void {
   count(runtime.shopImportReadingTotal, 'shop_import_readings_total', { shop, site, follow, outcome, who });
 }

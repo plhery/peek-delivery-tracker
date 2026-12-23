@@ -31,7 +31,7 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
   const parcel = found && found !== 'stopped' && found.link.owner === true && found.package.one_off === true ? found.package : null;
   let reading;
   try {
-    reading = checkedShopReading(parcel, settings, body, 'guest');
+    reading = checkedShopReading(context.request, parcel, settings, body, 'guest');
   } catch (error) {
     // One answer for every link that cannot take a reading, as for every link that cannot be shown.
     if (error instanceof HttpError && error.status === 404) return json(PARCEL_UNAVAILABLE, 404);

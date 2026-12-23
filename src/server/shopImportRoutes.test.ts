@@ -9,6 +9,7 @@ import contract from '../../contracts/openapi.json';
 import amazon from '../../shared/shop-import/amazon.json';
 import { SupabaseAuthenticator } from './auth';
 import * as metrics from './metrics';
+import * as observability from './observability';
 import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
 // Synthetic account ids, made-up numbers and words only.
@@ -337,6 +338,22 @@ describe('Import from shops', () => {
       vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
       expect((await post({ ...reading, site: 'amazon.de' })).status).toBe(400);
       expect(apply).not.toHaveBeenCalled();
+    });
+
+    it('is counted and logged when malformed, with the app and the rule it broke, and nothing the phone read', async () => {
+      stored({ tracking_number: LOGISTICS, carrier: 'amazon-logistics', shop_site: 'amazon.fr' });
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
+      const counted = vi.spyOn(metrics, 'recordShopImportReading');
+      const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+      const android = (body: unknown) => postReading(request(`/api/packages/${packageId}/shop-reading`, 'POST', body,
+        { 'user-agent': 'PeekDeliveryTracker/44 okhttp/5.5.1 Android/17' }), ofParcel);
+      expect((await android({ ...reading, updates: [{ ...update, at: 'yesterday' }] })).status).toBe(400);
+      expect(counted).toHaveBeenCalledExactlyOnceWith('amazon', 'amazon.fr', 'phone', 'malformed', 'account');
+      expect(logged.mock.calls.filter(([event]) => event === 'shop_reading_refused')).toEqual([['shop_reading_refused', { site: 'amazon.fr',
+        follow: 'phone', who: 'account', platform: 'android', build: '44', reason: 'Each update needs its date and time, with its offset' }, 'warning']]);
+      // As that phone's clock writes its time: taken.
+      expect((await android({ ...reading, readAt: '2026-12-12T09:59:58.123456Z' })).status).toBe(200);
+      expect(apply.mock.calls[0]![3].readAt).toBe('2026-12-12T09:59:58.123Z');
     });
   });
 });

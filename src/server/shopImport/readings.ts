@@ -32,7 +32,8 @@ const OLDEST_READING_MS = 24 * 60 * 60 * 1000;
 const LATEST_READING_MS = 5 * 60 * 1000;
 const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 'accepted', 'in_transit', 'out_for_delivery',
   'delivered', 'customs', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']);
-const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
+/** To the nanosecond: an Android phone's clock writes 3, 6 or 9 decimals. */
+const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const CODE = /^[A-Z0-9_]{1,64}$/;
 /** A carrier's number, as the handover to a delivery partner takes it. */

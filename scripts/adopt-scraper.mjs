@@ -414,6 +414,7 @@ export const INPUT_FIXTURES = [
   { carrier: 'idexpress', number: 'IDE123456789012', phone: '1234' },
   { carrier: 'j-and-t-eg', number: 'JEG000000000000', phone: '1234' },
   { carrier: 'jd-logistics', number: 'JDX000000000000', phone: '1234' },
+  { carrier: 'j-and-t-co', number: 'JTC000000000000', phone: '1234' },
 ];
 
 /**

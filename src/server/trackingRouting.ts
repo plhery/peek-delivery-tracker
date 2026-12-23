@@ -1492,7 +1492,7 @@ export class TrackingRouter {
       return failure;
     };
     // The origin this check asks while the filed carrier, which issues the number, knows nothing of it yet (Cainiao
-    // before J&T Mexico): its answer naming no other carrier for the last leg is the leg before the filed carrier.
+    // or 360Lion before J&T Mexico): its answer naming no other carrier for the last leg is the leg before the filed carrier.
     let originBeforeIssuer: string | undefined;
     // A carrier that hands the parcel to the filed one under this same number,
     // such as a customs agent before the local courier, is an earlier leg of
@@ -2240,19 +2240,23 @@ export class TrackingRouter {
     // not received. Its movement then serves as the leg before that carrier, which stays filed and is asked first on
     // every check, whatever Cainiao says of the destination. An answer it set aside (its label alone, an older
     // one) waits an hour, then 6 h, as the providers beside a partial answer that filled nothing do; its "not found"
-    // waits as its failure says.
+    // waits as its failure says. 360Lion is asked after it in the same way, for the J&T Colombia and J&T Mexico
+    // waybills its parcels carry.
     const issuerFailure = state.failures[declared];
     const issuerSilent = !partialDirect && primary === declared && universalNumber === number && !metadata.original_carrier
       && typeof metadata.tracking_provider !== 'string' && detected.confidence === 'high' && detected.carrier === declared
-      && Boolean(detected.origins?.includes('aliexpress')) && (issuerFailure?.kind === 'no_history'
+      && (issuerFailure?.kind === 'no_history'
         || issuerFailure?.kind === 'input_required' || (issuerFailure?.kind === 'not_found' && !issuerFailure.passing));
-    const originAside = state.set_aside?.aliexpress;
-    const originDue = !originAside || now().getTime() - millis(originAside.checked_at) >= (originAside.count > 1 ? 6 * HOUR : HOUR);
-    if (primary !== 'aliexpress' && ((partialDirect && (detected.candidates.includes('aliexpress') || detected.origins?.includes('aliexpress')))
-      || (issuerSilent && originDue))) {
-      if (issuerSilent) originBeforeIssuer = 'aliexpress';
-      const value = await tryDirect('aliexpress', true, undefined, true);
-      if (value) return persistResult(value, 'aliexpress');
+    for (const origin of ['aliexpress', '360lion'] as const) {
+      const named = Boolean(detected.origins?.includes(origin));
+      const aside = state.set_aside?.[origin];
+      const due = !aside || now().getTime() - millis(aside.checked_at) >= (aside.count > 1 ? 6 * HOUR : HOUR);
+      const beforeIssuer = issuerSilent && named && due;
+      const besidePartial = Boolean(partialDirect) && origin === 'aliexpress' && (named || detected.candidates.includes(origin));
+      if (primary === origin || !(beforeIssuer || besidePartial)) continue;
+      if (beforeIssuer) originBeforeIssuer = origin;
+      const value = await tryDirect(origin, true, undefined, true);
+      if (value) return persistResult(value, origin);
       originBeforeIssuer = undefined;
     }
     // A carrier chosen by hand that has its own adapter comes first from now on:

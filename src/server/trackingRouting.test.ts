@@ -3743,8 +3743,11 @@ describe('persistent tracking routing', () => {
         ], ...extra } });
       const cainiaoLabel = () => cainiao({ status: 'pending', current_stage: 'registered', last_update: '2026-09-09T10:00:00Z',
         events: [{ time: '2026-09-09T10:00:00Z', description: 'Order created', stage: 'registered' }] });
-      const answers = (issuer: () => RoutedResult, origin: () => RoutedResult) => async (_parcel: JsonObject, carrier: string) =>
-        carrier === 'aliexpress' ? origin() : issuer();
+      // 360Lion, JMX's other origin, does not know the number.
+      const answers = (issuer: () => RoutedResult, origin: () => RoutedResult) => async (_parcel: JsonObject, carrier: string) => {
+        if (carrier === '360lion') throw new NotFoundError(carrier);
+        return carrier === 'aliexpress' ? origin() : issuer();
+      };
       const nothing = (): RoutedResult => { throw new NoHistoryError('j-and-t-mx'); };
       const asked = (direct: ReturnType<typeof setup>['direct']) => direct.mock.calls.map(([, carrier]) => carrier);
 
@@ -3799,7 +3802,7 @@ describe('persistent tracking routing', () => {
         const { router, direct, universal } = setup();
         direct.mockImplementation(answers(nothing, origin));
         const result = await router.fetch(jtmx(), false);
-        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress', '360lion']);
         expect(result.result.tracking_provider).toBe('ParcelsApp');
         expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
         expect(universal).toHaveBeenCalledOnce();
@@ -3836,6 +3839,34 @@ describe('persistent tracking routing', () => {
         expect(asked(direct)).toEqual(['j-and-t-mx']);
         expect(result.sourceCarrierId).toBe('j-and-t-mx');
         expect(universal).not.toHaveBeenCalled();
+      });
+
+      it('asks 360Lion after Cainiao for a waybill detection names both origins of, and serves its leg with J&T Mexico still filed', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct, universal } = setup();
+        direct.mockImplementation(async (_parcel, carrier) => {
+          if (carrier === '360lion') return { ...cainiao(), sourceCarrierId: '360lion' };
+          if (carrier === 'aliexpress') throw new NotFoundError(carrier);
+          return nothing();
+        });
+        const result = await router.fetch(jtmx(), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress', '360lion']);
+        expect(result.sourceCarrierId).toBe('360lion');
+        expect(result).not.toHaveProperty('correction');
+        expect(routingOf(result)).toMatchObject({ configured_carrier: 'j-and-t-mx' });
+        expect(universal).not.toHaveBeenCalled();
+      });
+
+      it('leaves 360Lion out when Cainiao answers, or for a while after its answer was set aside', async () => {
+        fixedPlan('ParcelsApp');
+        const { router, direct } = setup();
+        direct.mockImplementation(answers(nothing, () => cainiao()));
+        await router.fetch(jtmx(), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
+        direct.mockReset().mockImplementation(async (_parcel, carrier) => { throw new NotFoundError(carrier); });
+        await router.fetch(jtmx({ carrier_data: { routing: state({ configured_carrier: 'j-and-t-mx',
+          set_aside: { '360lion': { reason: 'no_movement', checked_at: '2026-09-10T11:15:00Z', count: 1 } } }) } }), false);
+        expect(asked(direct)).toEqual(['j-and-t-mx', 'aliexpress']);
       });
 
       it('asks no Cainiao for a number detection names it no origin of', async () => {

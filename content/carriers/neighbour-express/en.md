@@ -3,7 +3,7 @@ title: Neighbour Express tracking: Canada delivery, returns & help
 description: Track a Neighbour Express parcel or NR return in Canada: N...D and NR references, status meanings, 48h delivery, 1-3 week refunds and 1-800-683-5708.
 slug: neighbour-express-tracking
 published: 2026-11-28
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Track a **Neighbour Express** last-mile delivery or e-commerce return in Canada by pasting your `neighbourexpress.com` tracking link — or your shipment or `NR` return reference — into the box above. Founded in 2021 and based in Richmond, British Columbia, Neighbour Express operates more than 100 Neighbour Express Point community pickup and drop-off stations across Canada (expanding to 15 major cities including Montreal, Calgary, Edmonton, Ottawa, Winnipeg and Victoria), handling e-commerce last-mile delivery and integrated parcel returns. You can check a shipment at [neighbourexpress.com/track](https://neighbourexpress.com/track) or follow it in Peek with automatic updates.
@@ -24,7 +24,7 @@ Peek drops spaces, dots and hyphens from every tracking number before checking i
 
 ## Neighbour Express tracking statuses explained
 
-Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and scans' time-zone offsets. Peek maps each code to a standard stage:
+Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and scans' time-zone offsets. Its services number some steps differently, so go by the words, as Peek does:
 
 | Neighbour Express shows | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Neighbour Express returns English status milestones with numeric status codes (`
 | `Shipment received by NB Store` (`2`) | Parcel scanned in at a Neighbour Express partner store or drop-off point. | "Received by carrier" |
 | `In Transit` (`3`), `Arrive warehouse` (`4`), `the shipment has arrived at NB hub warehouse and is waiting to be transferred to the local warehouse` (`360`), `The shipment is in transit` (`405`), `the shipment arrived at NB last-mile dispatch facility` (`515`) | Moving through Neighbour Express's transit network, sorting hub or local dispatch facility. | "In transit" |
 | `the shipment is out for delivery` (`520`) | With the courier for delivery today. | "Out for delivery" |
-| `Delivered` (`10`, `203` or `900`) | Delivered to the recipient address or completed at the return warehouse. | "Delivered" |
+| `Delivered` (`10`, `203` or `900`), `the shipment was delivered to the recipient` | Delivered to the recipient address or completed at the return warehouse. | "Delivered" |
 
 **Times and omitted details.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`; when a first notice has none, Peek reads it on its city's clock or, without a city, on Toronto's), so Peek shows each scan's time in your device's time zone, beside its Canadian city and province; the history ends with "Times are in your time zone: …". Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
 

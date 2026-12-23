@@ -5697,6 +5697,12 @@ describe('TrackingSyncService', () => {
     expect(summary).toMatchObject({ lookups_due: 1, lookup_overdue_s: Math.round((lookups[1][2] ?? 0) / 1_000) });
     // The run still checks it.
     expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['opened']);
+    // Still due at 10:16, as one of a large account's parcels a run has no place for yet: four minutes, not two hours.
+    now = new Date('2026-09-09T10:16:00Z');
+    await service.sync();
+    const later = recorded.mock.calls.filter(([kind]) => kind === 'lookup')[2][2];
+    expect(later).toBeGreaterThan(2 * 60_000);
+    expect(later).toBeLessThanOrEqual(4 * 60_000);
   });
 
   it('leaves a kind of lookup unknown, not empty, when the run cannot list it', async () => {

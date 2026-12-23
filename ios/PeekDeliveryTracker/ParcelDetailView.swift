@@ -1426,11 +1426,12 @@ struct ParcelDetailView: View {
         return parcel.carrier
     }
 
-    /// The carrier the reader says delivers the parcel files it, and is asked at once; one that needs a postcode, phone
-    /// digits or a link, or finds the number only with them, has its fields opened instead.
+    /// The carrier the reader says delivers the parcel files it, and is asked at once; one that needs a postcode, a house
+    /// number, phone digits or a link, or finds the number only with them, has its fields opened instead.
     private func askCarrier(_ carrier: CarrierID, spot: CarrierAskSpot, reason: CarrierQuestionKind, of parcel: Parcel) {
         CarrierPicks().note(parcel.trackingNumber, carrier, spot: spot, reason: reason)
         let needs = catalog.requirements(for: carrier, trackingNumber: parcel.trackingNumber).contains { !$0.isOptional }
+            || catalog.addressForm(for: carrier, trackingNumber: parcel.trackingNumber, link: nil) != nil
         if needs || parcel.carrierData?.routing?.inputSuggested?.carrier == carrier {
             carrierEditor = CarrierEditorRequest(initialCarrier: carrier)
             return
@@ -2000,6 +2001,9 @@ struct ChangeCarrierView: View {
         }
         .onChange(of: inHouseNumber) { _, inside in
             if !inside { leftHouseNumber = address?.houseNumber }
+        }
+        .onChange(of: houseNumberWrong) { _, wrong in
+            if wrong { AccessibilityNotification.Announcement.queued(localizer.text("error.houseNumber")).post() }
         }
     }
 

@@ -23,10 +23,12 @@ import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
@@ -1071,7 +1073,8 @@ class AddParcelTest {
         compose.onNode(hasText(text("error.houseNumber"))).assertDoesNotExist()
         node(ADD_POSTCODE).performClick()
         compose.waitForIdle()
-        compose.onNode(hasText(text("error.houseNumber"))).assertExists()
+        // Read out as it shows, as the web's alert is.
+        compose.onNode(hasText(text("error.houseNumber"))).assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
         node(ADD_HOUSE_NUMBER).performTextReplacement("12a")
         compose.waitForIdle()
 

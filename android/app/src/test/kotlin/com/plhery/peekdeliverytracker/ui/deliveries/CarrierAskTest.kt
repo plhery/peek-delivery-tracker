@@ -32,6 +32,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
@@ -275,6 +276,17 @@ class CarrierAskTest {
         assertTrue(exists(CHANGE_CARRIER_SHEET))
         assertEquals(CarrierId.GlsDe, deliveries.carrierEditor?.initialCarrier)
         assertTrue(exists(CHANGE_CARRIER_POSTCODE))
+    }
+
+    /** trans-o-flex shows a parcel only with its postcode and house number, which its link takes. The number is made up. */
+    @Test
+    fun aCarrierThatNeedsAHouseNumberHasItsFieldsOpenedInstead() {
+        val question = CarrierQuestion(CarrierQuestionKind.Several, listOf(CarrierQuestionChoicesItem(carriers = listOf(CarrierId.TransOFlex))))
+        show(asking(question).copy(trackingNumber = "9000000001"))
+        tap(CarrierAskSpot.First)
+        assertTrue(source.carrierChanges.isEmpty())
+        assertTrue(exists(CHANGE_CARRIER_SHEET))
+        assertEquals(CarrierId.TransOFlex, deliveries.carrierEditor?.initialCarrier)
     }
 
     @Test

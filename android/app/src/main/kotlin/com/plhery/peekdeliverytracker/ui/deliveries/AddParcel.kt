@@ -118,12 +118,14 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -2134,7 +2136,12 @@ private fun RequirementField(
             content = field,
         )
         if (help != null) {
-            Text(help, color = if (warning) colors.resolve(ExperimentalPalette.ochre) else colors.secondaryText, style = type.caption.sfLines())
+            Text(
+                help,
+                // Read out as it comes up: the focus has moved on by then.
+                if (warning) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier,
+                color = if (warning) colors.resolve(ExperimentalPalette.ochre) else colors.secondaryText, style = type.caption.sfLines(),
+            )
         }
     }
 }

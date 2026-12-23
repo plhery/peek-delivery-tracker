@@ -14,10 +14,12 @@ import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertHasClickAction
@@ -673,7 +675,13 @@ class ChangeCarrierTest {
         // Counted on the page and in the editor.
         assertEquals(2, source.actions.count { it == "house-number-shown" })
         node(CHANGE_CARRIER_SAVE).assertIsNotEnabled()
-        node(CHANGE_CARRIER_HOUSE_NUMBER).performTextInput("12a")
+        // One no address has is said once the field is left, and read out.
+        node(CHANGE_CARRIER_HOUSE_NUMBER).performTextInput("Musterweg")
+        node(CHANGE_CARRIER_POSTCODE).performClick()
+        settle()
+        compose.onNode(hasText("house number", substring = true, ignoreCase = true) and SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assertExists()
+        node(CHANGE_CARRIER_HOUSE_NUMBER).performTextReplacement("12a")
         compose.waitForIdle()
         node(CHANGE_CARRIER_SAVE).assertIsEnabled().performClick()
         settle()

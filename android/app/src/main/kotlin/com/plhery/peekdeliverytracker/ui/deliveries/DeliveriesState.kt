@@ -2318,12 +2318,14 @@ internal class DeliveriesState(
 
     /**
      * The carrier the reader says delivers the parcel files it, and is asked at once (`askCarrier(_:spot:reason:of:)`);
-     * one that needs a postcode, phone digits or a link, or finds the number only with them, has its fields opened
-     * instead. This phone notes it, to count whether that carrier turns out to have the parcel ([CarrierPicks]).
+     * one that needs a postcode, a house number, phone digits or a link, or finds the number only with them, has its
+     * fields opened instead. This phone notes it, to count whether that carrier turns out to have the parcel ([CarrierPicks]).
      */
     private fun askCarrier(pageId: UUID, parcel: Parcel, carrier: CarrierId, spot: CarrierAskSpot, reason: CarrierQuestionKind) {
         source.carrierPicks.note(parcel.trackingNumber, carrier, spot, reason)
-        val needs = CarrierCatalog.shared.requirements(carrier, parcel.trackingNumber).any { !it.isOptional }
+        val catalog = CarrierCatalog.shared
+        val needs = catalog.requirements(carrier, parcel.trackingNumber).any { !it.isOptional } ||
+            catalog.addressForm(carrier, parcel.trackingNumber, link = null) != null
         if (needs || parcel.carrierData?.routing?.inputSuggested?.carrier == carrier) {
             editCarrier(pageId, carrier)
             return

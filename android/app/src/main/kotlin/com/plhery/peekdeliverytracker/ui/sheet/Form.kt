@@ -59,10 +59,12 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
@@ -384,12 +386,15 @@ internal val LocalSheetInsets = staticCompositionLocalOf { SheetInsets.sheet(440
 
 /**
  * `Section(header)` in an inset grouped form: its header, then its rows on one rounded surface, a hairline between
- * each, inset 20 on both sides, then its [footer], footnote in the secondary grey. The surface is white (dark grey in
+ * each, inset 20 on both sides, then its [footer], footnote in the secondary grey, which TalkBack reads out as it comes up
+ * where [footerLive]. The surface is white (dark grey in
  * dark) on the sheet's opaque ground, and a veil on its glass, where the hairlines are a shade of the rows
  * ([LocalSheetAttachment]). Without a header, the section keeps the room one would take.
  */
 @Composable
-fun FormSection(header: String?, modifier: Modifier = Modifier, footer: String? = null, content: @Composable () -> Unit) {
+fun FormSection(
+    header: String?, modifier: Modifier = Modifier, footer: String? = null, footerLive: Boolean = false, content: @Composable () -> Unit,
+) {
     val colors = PeekTheme.colors
     val attachment = LocalSheetAttachment.current
     val side = LocalSheetInsets.current.formSide
@@ -428,7 +433,8 @@ fun FormSection(header: String?, modifier: Modifier = Modifier, footer: String? 
         if (footer != null) {
             Text(
                 footer,
-                Modifier.padding(horizontal = side).padding(top = FOOTER_TOP),
+                Modifier.padding(horizontal = side).padding(top = FOOTER_TOP)
+                    .then(if (footerLive) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
                 color = colors.secondaryText,
                 style = PeekTheme.type.footnote.sfLines(),
             )

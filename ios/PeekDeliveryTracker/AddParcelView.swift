@@ -2870,6 +2870,10 @@ private struct HouseNumberField: View {
         .onChange(of: focus.wrappedValue) { previous, _ in
             if previous == .houseNumber { left = houseNumber }
         }
+        // The focus has moved on as it shows.
+        .onChange(of: wrong) { _, wrong in
+            if wrong { AccessibilityNotification.Announcement.queued(localizer.text("error.houseNumber")).post() }
+        }
         .task { DeliveryAnalytics.shared.action("house-number-shown", spot: "add") }
     }
 }

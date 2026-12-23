@@ -322,6 +322,14 @@ Peek could not read or a not-found is no outage. Each server reads the list once
 for since; a parcel's own link serves the carrier's public page, never the link the parcel was given, with the postcode
 or key it carries, a viewer not shown the number gets no page, a wrapped gift nothing. The carrier's first answer ends it.
 
+A carrier whose site is up for its reader but refuses every check of Peek's (a bot check, a refusal or a limit) says so in
+the same places, "Can't check Speedy right now", with its page for the number, where the reader can follow the parcel:
+the parcel's page links it there alone, and not under the number too.
+`carrier_refusals` lists it three hours after the first refusal since it last answered, for two numbers or three checks,
+while nothing but refusals came back. `carrier_refusal` is served as `carrier_outage` is, which comes first, and only on a
+parcel checked since the refusals began that nobody else answered for; one whose number its carrier doesn't know keeps
+saying that. Nobody is notified, and the carrier's first answer ends it.
+
 The carrier that answers for a parcel failing in passing (transport, a bot check) leaves a
 scheduled check without a provider: the check comes back at the carrier's retry time, an hour
 at most, so a longer wait (a maintenance page's `Retry-After`) leaves the next check to the

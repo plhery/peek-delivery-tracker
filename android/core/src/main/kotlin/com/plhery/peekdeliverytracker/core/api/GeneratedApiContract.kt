@@ -11328,6 +11328,13 @@ data class CarrierOutage(
 )
 
 @Serializable
+data class CarrierRefusal(
+    val carrier: CarrierId,
+    val since: String,
+    @SerialName("tracking_url") val trackingUrl: String? = null,
+)
+
+@Serializable
 enum class PeekAiSays(val rawValue: String) {
     @SerialName("not_today") NotToday("not_today"),
     @SerialName("by_time") ByTime("by_time"),
@@ -11462,6 +11469,7 @@ data class Parcel(
     @SerialName("written_ahead_events") val writtenAheadEvents: List<PlannedTrackingEvent>? = null,
     @SerialName("checks_stopped_at") val checksStoppedAt: String? = null,
     @SerialName("carrier_outage") val carrierOutage: CarrierOutage? = null,
+    @SerialName("carrier_refusal") val carrierRefusal: CarrierRefusal? = null,
     @SerialName("destination_place") val destinationPlace: EventPlace? = null,
     @SerialName("usual_place") val usualPlace: EventPlace? = null,
     @SerialName("email_muted") val emailMuted: Boolean? = null,
@@ -12136,6 +12144,7 @@ data class PublicPackage(
     @SerialName("written_ahead_events") val writtenAheadEvents: List<PlannedTrackingEvent>? = null,
     @SerialName("checks_stopped_at") val checksStoppedAt: String? = null,
     @SerialName("carrier_outage") val carrierOutage: CarrierOutage? = null,
+    @SerialName("carrier_refusal") val carrierRefusal: CarrierRefusal? = null,
     @SerialName("destination_place") val destinationPlace: EventPlace? = null,
     @SerialName("news_at") val newsAt: String? = null,
     val shop: ParcelShop? = null,

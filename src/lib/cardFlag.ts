@@ -1,4 +1,4 @@
-import { carrierInfo } from './carriers';
+import { carrierTrouble, carrierTroubleWords } from './carrierTrouble';
 import { numberToCheck, type Translate } from './messages';
 import type { ParcelAttention } from './parcelPriority';
 import { attentionLabel, awaitedCarrier } from './parcelStatus';
@@ -8,8 +8,10 @@ import type { ParcelWithEvents } from '../types';
 /** The chip under a card's status: its words, whether they are calm, and its icon. */
 export interface CardFlag {
   text: string;
-  /** The carrier's site down: nothing the reader can do. */
+  /** The carrier's site down, or its refusing every check: nothing the reader can do. */
   calm: boolean;
+  /** Whether it says that the carrier refuses every check, which counts (`useRefusalShown`). */
+  refusal: boolean;
   icon: 'warning' | 'refresh' | 'clock';
 }
 
@@ -23,8 +25,8 @@ export function attentionNotice(parcel: ParcelWithEvents, reason: ParcelAttentio
 
 /**
  * The chip a parcel's card shows, on the account's list and on a visitor's: `notice` (attentionNotice) unless the status
- * line already says it all, as for customs, a pickup or a return in progress; else the carrier's site being down, which
- * tells why no update comes, unless the carrier waits on the reader; else a check that failed. A number to check, or a
+ * line already says it all, as for customs, a pickup or a return in progress; else the carrier's site being down or its
+ * refusing every check, which tells why no update comes, unless the carrier waits on the reader; else a check that failed. A number to check, or a
  * carrier not reached yet, says so in the status line instead.
  */
 export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t: Translate, locale?: string): CardFlag | null {
@@ -34,10 +36,10 @@ export function cardFlag(parcel: ParcelWithEvents, notice: string | undefined, t
   // but not while it takes the parcel back.
   const actionNeeded = !returning && (Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? ''));
   const carrierIssue = returning || (!actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? ''));
-  const outage = parcel.carrierOutage && !actionNeeded
-    ? t('attention.carrier_outage', { carrier: carrierInfo(parcel.carrierOutage.carrier, locale).name }) : null;
+  const trouble = actionNeeded ? undefined : carrierTrouble(parcel);
+  const outage = trouble ? carrierTroubleWords(trouble, t, locale).chip : null;
   const text = (notice && !carrierIssue && !outage ? notice : null) ?? outage
     ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
   if (!text) return null;
-  return { text, calm: text === outage, icon: notice && actionNeeded ? 'warning' : parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock' };
+  return { text, calm: text === outage, refusal: text === outage && trouble?.refused === true, icon: notice && actionNeeded ? 'warning' : parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock' };
 }

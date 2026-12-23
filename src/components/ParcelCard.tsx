@@ -10,7 +10,7 @@ import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useReturningShown } from '../lib/returningShown';
+import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
 import { shopReason, useShopShown } from '../lib/shopShown';
@@ -103,6 +103,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   // Next up draws its route across the card; every other card carries it small, at its end.
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const flagged = cardFlag(parcel, notice, t, locale);
+  useRefusalShown(parcel.id, flagged?.refusal === true);
   const flag = flagged?.text ?? null;
   const flagIcon = flagged?.icon === 'warning' ? <Glyph name="warning" /> : <Icon name={flagged?.icon ?? 'clock'} />;
   // Counted when the chip says how far the carrier's pre-written route goes, or that it posts a pre-written timeline, not

@@ -19,10 +19,11 @@ import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFail
 import { trackAction, trackScreen } from '../lib/analytics';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useCollectByShown } from '../lib/collectByShown';
-import { useReturningShown } from '../lib/returningShown';
+import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
+import { carrierTrouble, carrierTroubleWords, linksBesideTrouble } from '../lib/carrierTrouble';
 import { activeTrackingCarrierId, addressForm, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
@@ -300,14 +301,15 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // A number no carrier knows yet says so in its headline already.
   const flag = (carrierKnown && !placeholder ? parcelFlag(parcel, now) : null) ?? (failing ? 'sync_error' : null);
   const freshness = parcelFreshness({ parcel, checking, offline, trouble: !!failing, seenAt }, wording);
-  // The carrier's own page would tell a gift's recipient where it comes from.
-  const links = wrapped ? [] : carrierLinks(view, locale);
   const scan = currentEvent(parcel.events, parcel.returnHeld);
-  // The carrier's own site down, for every parcel it tracks: the page says so in place of a failed check, unless the
-  // carrier waits on the reader, and links the carrier's page for the number.
-  const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? parcel.carrierOutage : undefined;
+  // The carrier's own site down for every parcel it tracks, or its refusing every check: the page says so in place of a
+  // failed check, unless the carrier waits on the reader, and links the carrier's page for the number.
+  const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? carrierTrouble(parcel) : undefined;
+  // The carrier's own page would tell a gift's recipient where it comes from.
+  const links = wrapped ? [] : linksBesideTrouble(carrierLinks(view, locale), outage);
   const outageFlag = outage && (returnInProgress(parcel) || (!scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'))
-    ? t('attention.carrier_outage', { carrier: carrierInfo(outage.carrier, locale).name }) : null;
+    ? carrierTroubleWords(outage, t, locale).chip : null;
+  useRefusalShown(parcel.id, outage?.refused === true);
   // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
   // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the
   // history shows the pre-written steps open. With no such step and nothing confirmed past the order's registration,

@@ -393,7 +393,7 @@ struct ParcelDetailView: View {
             localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: $0, language: localizer.language).displayName])
         }
         // A made-up number has no page at its carrier, and neither has one a link hides.
-        let trackingLinks = sample == nil && !parcel.trackingNumber.isEmpty ? catalog.trackingLinks(for: parcel, language: localizer.language) : []
+        let trackingLinks = sample == nil && !parcel.trackingNumber.isEmpty ? parcel.linksBesideTrouble(catalog.trackingLinks(for: parcel, language: localizer.language)) : []
         let route = placed ? atlas.map { ParcelRoute(parcel: parcel, atlas: $0, language: localizer.language) } : nil
         let email = store.deliveryEmail
         // While the account's email is on, the bell opens the parcel's alerts instead of muting.
@@ -888,12 +888,14 @@ struct ParcelDetailView: View {
                                 .font(.footnote).foregroundStyle(branding.ink)
                         }
                     }
-                } else if let outage = parcel.shownCarrierOutage {
-                    // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so.
-                    let name = catalog.info(for: outage.carrier, language: localizer.language).displayName
-                    Text(localizer.text("parcel.carrierOutage", ["carrier": name]))
+                } else if let trouble = parcel.shownCarrierTrouble {
+                    // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so. One
+                    // that refuses Peek's checks answers the reader there.
+                    let name = catalog.info(for: trouble.carrier, language: localizer.language).displayName
+                    Text(trouble.note(name, localizer: localizer))
                         .font(.footnote).foregroundStyle(Brand.secondaryText)
-                    if let url = outage.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
+                        .countsRefusal(parcel, shown: trouble.refused)
+                    if let url = trouble.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
                         Link(destination: url) {
                             HStack(spacing: 6) {
                                 Text(localizer.text("parcel.carrierOutageLink", ["carrier": name]))
@@ -905,7 +907,7 @@ struct ParcelDetailView: View {
                         .buttonStyle(.plain)
                         .foregroundStyle(branding.ink)
                         .simultaneousGesture(TapGesture().onEnded {
-                            DeliveryAnalytics.shared.action("parcel-carrier-link")
+                            trouble.countLink()
                             feedback.visited(name)
                         })
                     }

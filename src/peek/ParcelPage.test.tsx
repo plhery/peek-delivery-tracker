@@ -752,6 +752,24 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/tracking is having problems/)).toBeNull();
   });
 
+  it('says that the carrier can’t be checked while it refuses every check, and counts it and the link to its page', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const refusal = { carrier: 'dhl' as const, since: ago(5), trackingUrl: 'https://www.dhl.com/en/track?tracking-id=1234567899' };
+    await shown(view(journey, { syncStatus: 'error', syncError: 'carrier:challenge', carrierRefusal: refusal }));
+    expect(within(card()).getByText('Can’t check DHL right now').closest('p')).toHaveClass('peekp-card__flag--calm');
+    expect(within(card()).queryByText('Couldn’t get the latest update')).toBeNull();
+    expect(screen.getByText('DHL isn’t answering Peek right now.')).toBeVisible();
+    const link = screen.getByRole('link', { name: 'Check on DHL’s site' });
+    expect(link).toHaveAttribute('href', refusal.trackingUrl);
+    expect(screen.queryByRole('link', { name: 'Open the DHL website' })).toBeNull();
+    link.click();
+    expect(counted.mock.calls.filter(([name]) => name === 'carrier-refusal-shown' || name === 'parcel-carrier-link'))
+      .toEqual([['carrier-refusal-shown'], ['parcel-carrier-link', undefined, undefined, 'refusal']]);
+    cleanup();
+    await shown(view([...journey, scan('delivered', 1)], { carrierRefusal: refusal }));
+    expect(screen.queryByText(/Can’t check|isn’t answering/)).toBeNull();
+  });
+
   it('asks for the right number instead of waiting for a carrier when the number is a placeholder', async () => {
     await shown(view([scan('pending', 60, 'Tracking added')], { carrier: 'unknown', syncStatus: 'error', syncError: 'carrier:placeholder_number' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Check the tracking number' })).toBeVisible();

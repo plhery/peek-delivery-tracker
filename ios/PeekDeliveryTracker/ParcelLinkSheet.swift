@@ -657,15 +657,17 @@ private struct SharedParcelCard: View {
                             Text(line).font(.caption).foregroundStyle(Brand.secondaryText)
                         }
                     }
-                    // The carrier's own site is down for every parcel; its page for the number, when the link shows it.
-                    if !gift, let outage = parcel.shownCarrierOutage {
-                        let name = catalog.info(for: outage.carrier, language: localizer.language).displayName
-                        Text(localizer.text("parcel.carrierOutage", ["carrier": name]))
+                    // The carrier's own site is down for every parcel, or refuses every check; its page for the number, when the
+                    // link shows it.
+                    if !gift, let trouble = parcel.shownCarrierTrouble {
+                        let name = catalog.info(for: trouble.carrier, language: localizer.language).displayName
+                        Text(trouble.note(name, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
-                        if let url = outage.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
+                            .countsRefusal(parcel, shown: trouble.refused)
+                        if let url = trouble.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
                             Link(localizer.text("parcel.carrierOutageLink", ["carrier": name]), destination: url)
                                 .font(.caption.weight(.medium)).foregroundStyle(identity.ink)
-                                .simultaneousGesture(TapGesture().onEnded { DeliveryAnalytics.shared.action("parcel-carrier-link") })
+                                .simultaneousGesture(TapGesture().onEnded { trouble.countLink() })
                         }
                     }
                 }
@@ -1025,7 +1027,7 @@ private struct SharedParcelNumber: View {
             }
         } else if !parcel.trackingNumber.isEmpty {
             let numbers = parcel.trackingNumbers
-            let pages = ParcelTrackingLink.byNumber(catalog.trackingLinks(for: parcel, language: localizer.language), numbers: numbers)
+            let pages = ParcelTrackingLink.byNumber(parcel.linksBesideTrouble(catalog.trackingLinks(for: parcel, language: localizer.language)), numbers: numbers)
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(numbers.enumerated()), id: \.element.number) { index, entry in
                     HStack(alignment: .center, spacing: 8) {

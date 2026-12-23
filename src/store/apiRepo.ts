@@ -9,6 +9,8 @@ import type {
   ApiAddPackageFileResponse,
   ApiCreatePackageResponse,
   ApiCreatePackageRequest,
+  ApiCarrierOutage,
+  ApiCarrierRefusal,
   ApiChangePackageCarrierRequest,
   ApiEmailNote,
   ApiChangePackageCarrierResponse,
@@ -274,10 +276,8 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     ...(row.planned_events?.length ? { plannedEvents: row.planned_events.map(toPlannedEvent) } : {}),
     ...(row.written_ahead_events?.length ? { writtenAheadEvents: row.written_ahead_events.map(toPlannedEvent) } : {}),
     ...(row.checks_stopped_at ? { checksStoppedAt: row.checks_stopped_at } : {}),
-    ...(row.carrier_outage ? { carrierOutage: {
-      carrier: row.carrier_outage.carrier, since: row.carrier_outage.since,
-      ...(row.carrier_outage.tracking_url ? { trackingUrl: row.carrier_outage.tracking_url } : {}),
-    } } : {}),
+    ...(row.carrier_outage ? { carrierOutage: toTrouble(row.carrier_outage) } : {}),
+    ...(row.carrier_refusal ? { carrierRefusal: toTrouble(row.carrier_refusal) } : {}),
   };
 }
 
@@ -307,6 +307,11 @@ export function toParcelFile(row: ApiPackageFile): ParcelFile {
     thumbnailUrl: row.thumbnail_url,
     expiresAt: row.expires_at,
   };
+}
+
+/** What keeps the parcel's carrier from telling anything, as the API serves it: its site down, or its refusing every check. */
+function toTrouble({ carrier, since, tracking_url }: ApiCarrierOutage | ApiCarrierRefusal): NonNullable<ParcelWithEvents['carrierOutage']> {
+  return { carrier, since, ...(tracking_url ? { trackingUrl: tracking_url } : {}) };
 }
 
 /** A step the carrier planned, which only the timeline shows. */

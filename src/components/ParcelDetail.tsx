@@ -9,13 +9,14 @@ import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
 import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useHouseNumberShown } from '../lib/houseNumberAsk';
-import { useReturningShown } from '../lib/returningShown';
+import { useRefusalShown, useReturningShown } from '../lib/returningShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
 import { carrierHasWebsite } from '../lib/carrierWebsite';
 import { Fragment, useEffect, useMemo, useState, useRef, type FormEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { carrierTrouble, carrierTroubleWords, linksBesideTrouble } from '../lib/carrierTrouble';
 import {
   activeTrackingCarrierId,
   displayedCarrierId,
@@ -204,8 +205,8 @@ export function ParcelDetail({
   const automaticTracking = tracksAutomatically(carrier.id) && !amazonHistoryExpired;
   // A parcel only the buyer's Amazon account tracks links the guide to finding the number its carrier tracks instead.
   const amazonGuide = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
-  // The carrier's site is down: the parcel waits for it, whatever its own last check said.
-  const outage = parcel.carrierOutage && !['delivered', 'returned'].includes(current?.stage ?? '') ? parcel.carrierOutage : undefined;
+  // The carrier's site is down, or it refuses every check: the parcel waits for it, whatever its own last check said.
+  const outage = ['delivered', 'returned'].includes(current?.stage ?? '') ? undefined : carrierTrouble(parcel);
   // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
   const waitingAt = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint) : null;
   // A return in progress names the day it started and quotes the words that started it, which say why.
@@ -306,6 +307,7 @@ export function ParcelDetail({
   const collectBy = parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
   useReturningShown(parcel.id, returning);
+  useRefusalShown(parcel.id, outage?.refused === true);
   const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
   const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
@@ -317,7 +319,7 @@ export function ParcelDetail({
   const estimatedDays = estimate ? estimateDays(parcel.expectedDeliveryFrom, estimate) : null;
   const arrivalTitle = completionDate ? dateTitle(parcelCompletionScan(parcel))
     : dateTitle(estimatedDays && { date: estimatedDays.first, until: estimatedDays.last });
-  const { numbers: trackingNumbers, loose: looseLinks } = trackingLinksByNumber(parcelTrackingNumbers(parcel), parcelTrackingLinks(parcel, locale));
+  const { numbers: trackingNumbers, loose: looseLinks } = trackingLinksByNumber(parcelTrackingNumbers(parcel), linksBesideTrouble(parcelTrackingLinks(parcel, locale), outage));
   // Each carrier names its own number once there are several; the one the carrier tracks the parcel by says so.
   // A number merged in as the same parcel is the other number.
   const severalNumbers = trackingNumbers.filter((entry) => !entry.tracksAs && !entry.merged).length > 1;
@@ -1037,10 +1039,10 @@ export function ParcelDetail({
         )}
         {outage ? (
           <div className="detail__outage" role="status">
-            <p>{t('parcel.carrierOutage', { carrier: carrierInfo(outage.carrier, locale).name })}</p>
+            <p>{carrierTroubleWords(outage, t, locale).note}</p>
             {outage.trackingUrl && (
               <a className="detail__outage-link" href={outage.trackingUrl} target="_blank" rel="noopener noreferrer"
-                onClick={() => trackAction('parcel-carrier-link')}>
+                onClick={() => outage.refused ? trackAction('parcel-carrier-link', undefined, undefined, 'refusal') : trackAction('parcel-carrier-link')}>
                 <span>{t('parcel.carrierOutageLink', { carrier: carrierInfo(outage.carrier, locale).name })}</span>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
               </a>

@@ -2350,19 +2350,52 @@ final class ParcelLogicTests: XCTestCase {
          "tracking_url":"https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr"}}
         """
         var parcel = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(row.utf8))
-        XCTAssertEqual(parcel.shownCarrierOutage, CarrierOutage(carrier: .colisPrive, since: "2026-11-19T12:20:41Z",
-            trackingURL: "https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr"))
+        XCTAssertEqual(parcel.shownCarrierTrouble, CarrierTrouble(carrier: .colisPrive,
+            trackingURL: "https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr", refused: false))
         parcel.trackingEvents = [event(id, .inTransit, "2026-11-18T08:00:00Z")]
-        XCTAssertNotNil(parcel.shownCarrierOutage)
+        XCTAssertNotNil(parcel.shownCarrierTrouble)
         for stage in [TrackingStage.delivered, .returned] {
             var ended = parcel
             ended.trackingEvents.append(event(id, stage, "2026-11-19T10:00:00Z"))
-            XCTAssertNil(ended.shownCarrierOutage)
+            XCTAssertNil(ended.shownCarrierTrouble)
         }
         // None served: none shown, the failed update stays.
         parcel.carrierOutage = nil
-        XCTAssertNil(parcel.shownCarrierOutage)
+        XCTAssertNil(parcel.shownCarrierTrouble)
         XCTAssertTrue(parcel.updateFailed)
+    }
+
+    // As src/components/CarrierOutage.test.tsx: a carrier that refuses every check, unless its site is down.
+    @MainActor func testACarrierThatRefusesEveryCheckIsNamedWhereItsOutageWouldBe() throws {
+        let id = UUID()
+        let row = """
+        {"id":"\(id.uuidString)","tracking_number":"00000000001","label":"","carrier":"speedy","created_at":"2026-11-17T12:00:00Z","notifications_muted":false,
+         "sync_status":"error","sync_error":"carrier:challenge","carrier_refusal":{"carrier":"speedy","since":"2026-11-19T12:20:41Z",
+         "tracking_url":"https://www.speedy.bg/en/track-shipment?shipmentNumber=00000000001"}}
+        """
+        var parcel = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(row.utf8))
+        let trouble = try XCTUnwrap(parcel.shownCarrierTrouble)
+        XCTAssertEqual(trouble, CarrierTrouble(carrier: .speedy,
+            trackingURL: "https://www.speedy.bg/en/track-shipment?shipmentNumber=00000000001", refused: true))
+        let localizer = Localizer()
+        localizer.language = .en
+        XCTAssertEqual(trouble.flag("Speedy", localizer: localizer), "Can’t check Speedy right now")
+        XCTAssertEqual(trouble.note("Speedy", localizer: localizer), "Speedy isn’t answering Peek right now.")
+        XCTAssertEqual(CarrierRefusalShown.action, "carrier-refusal-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(CarrierRefusalShown.action))
+        // Its page is linked there, and not under the number too.
+        let links = CarrierCatalog.shared.trackingLinks(for: parcel, language: .en)
+        XCTAssertEqual(links.map(\.carrier), [.speedy])
+        XCTAssertTrue(parcel.linksBesideTrouble(links).isEmpty)
+        parcel.carrierRefusal?.trackingURL = nil
+        XCTAssertEqual(parcel.linksBesideTrouble(links).count, 1)
+
+        parcel.carrierOutage = CarrierOutage(carrier: .speedy, since: "2026-11-19T12:20:41Z", trackingURL: "https://www.speedy.bg")
+        XCTAssertEqual(parcel.shownCarrierTrouble?.refused, false)
+        XCTAssertEqual(parcel.linksBesideTrouble(links).count, 1)
+        parcel.carrierOutage = nil
+        parcel.trackingEvents = [event(id, .delivered, "2026-11-19T10:00:00Z")]
+        XCTAssertNil(parcel.shownCarrierTrouble)
     }
 
     // As src/components/TrackingJournal.test.tsx: the steps planned and those written ahead are one list behind the line.

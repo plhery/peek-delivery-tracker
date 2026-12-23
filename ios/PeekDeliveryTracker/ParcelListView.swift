@@ -2435,6 +2435,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .countsRoundOver(parcel)
                 .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
                 .countsReturning(parcel)
+                .countsRefusal(parcel, shown: parcel.shownCarrierTrouble?.refused == true)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi))
                 .countsShopBadge(parcel, shop: shop)
@@ -2552,9 +2553,8 @@ private struct ExperimentalNextDeliveryPass: View {
                     .checkSweep(check?.sweeping == true)
                     .padding(.top, 4)
             }
-            if let outage = parcel.shownCarrierOutage {
-                ParcelFlag(text: localizer.text("attention.carrier_outage",
-                                                ["carrier": catalog.info(for: outage.carrier, language: localizer.language).displayName]),
+            if let trouble = parcel.shownCarrierTrouble {
+                ParcelFlag(text: trouble.flag(catalog.info(for: trouble.carrier, language: localizer.language).displayName, localizer: localizer),
                            symbol: "arrow.clockwise", calm: true)
                     .padding(.top, 8)
             } else if parcel.updateFailed {
@@ -2665,11 +2665,10 @@ private struct ExperimentalParcelPassCard: View {
         !parcel.returnInProgress
             && (parcel.currentEvent?.recipientAction != nil || parcel.currentStage == .failedAttempt || parcel.currentStage == .exception)
     }
-    /// The carrier's site down tells why no update comes, unless the carrier waits on the reader.
+    /// The carrier's site down, or its refusing every check, tells why no update comes, unless the carrier waits on the reader.
+    private var trouble: CarrierTrouble? { actionNeeded || frozen ? nil : parcel.shownCarrierTrouble }
     private var outage: String? {
-        guard !actionNeeded, !frozen, let outage = parcel.shownCarrierOutage else { return nil }
-        return localizer.text("attention.carrier_outage",
-                              ["carrier": catalog.info(for: outage.carrier, language: localizer.language).displayName])
+        trouble.map { $0.flag(catalog.info(for: $0.carrier, language: localizer.language).displayName, localizer: localizer) }
     }
     private var flag: String? {
         let carrierIssue = parcel.returnInProgress
@@ -2707,6 +2706,7 @@ private struct ExperimentalParcelPassCard: View {
                 .countsRoundOver(parcel)
                 .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
                 .countsReturning(parcel)
+                .countsRefusal(parcel, shown: trouble?.refused == true)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen))
                 // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
@@ -4524,6 +4524,13 @@ extension View {
         let returning = parcel.returnInProgress
         return onAppear { ReturningShown.count(parcel.id, returning) }
             .onChange(of: returning) { _, now in ReturningShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page saying that its carrier can't be checked (`Parcel.shownCarrierTrouble`): once a day
+    /// for each parcel (`CarrierRefusalShown`), as the web counts its cards and pages.
+    func countsRefusal(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { CarrierRefusalShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in CarrierRefusalShown.count(parcel.id, now) }
     }
 
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`

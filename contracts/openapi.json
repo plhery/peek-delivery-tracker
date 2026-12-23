@@ -168969,6 +168969,31 @@
           }
         }
       },
+      "CarrierRefusal": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "carrier",
+          "since"
+        ],
+        "description": "The carrier tracking the parcel now, which has refused every check of Peek's for three hours or more, on several parcels or checks. Its site works for a reader: the apps say on the card and the parcel page that Peek can't check it right now, promise no time, and link to tracking_url. It goes away by itself on the first answer from that carrier.",
+        "properties": {
+          "carrier": {
+            "description": "The carrier that refuses the checks.",
+            "$ref": "#/components/schemas/CarrierId"
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The first check refused after the carrier's last answer."
+          },
+          "tracking_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The carrier's own page for the parcel's number, where the reader can follow it. Absent when the carrier has none, and for a link's viewer who is not shown the number."
+          }
+        }
+      },
       "PeekAiSays": {
         "type": "string",
         "enum": [
@@ -169856,6 +169881,10 @@
           "carrier_outage": {
             "description": "Set while the carrier tracking the parcel has an outage on its own site and the parcel waits for it: not once it is delivered or returned, not when another source answered for it since, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierOutage"
+          },
+          "carrier_refusal": {
+            "description": "Set while the carrier tracking the parcel refuses every check of Peek's and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
+            "$ref": "#/components/schemas/CarrierRefusal"
           },
           "destination_place": {
             "description": "The town the parcel is addressed to, placed from the address the carrier gives, for the parcel's owner alone: the map's route reads \"To <town>, 340 km to go\" until the newest scan is within 15 km of it, as it does with destination_country's country. Only a town in the country the parcel is going to (or, when the carrier names none, the country of its newest placed scan), and only while the parcel is on its way: absent once it waits at a pickup point, is delivered or returned, when the carrier gives no town, and to a link's viewers.",
@@ -172305,6 +172334,10 @@
           "carrier_outage": {
             "description": "Set while the carrier tracking the parcel has an outage on its own site and the parcel waits for it: not once it is delivered or returned, not when another source answered for it since, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierOutage"
+          },
+          "carrier_refusal": {
+            "description": "Set while the carrier tracking the parcel refuses every check of Peek's and nobody else answers for the parcel: not once it is delivered or returned, not when a source answered for it since, not beside carrier_outage, and not on a wrapped gift.",
+            "$ref": "#/components/schemas/CarrierRefusal"
           },
           "destination_place": {
             "description": "The town the parcel is addressed to, placed from the address the carrier gives, for the parcel's owner alone: the map's route reads \"To <town>, 340 km to go\" until the newest scan is within 15 km of it, as it does with destination_country's country. Only a town in the country the parcel is going to (or, when the carrier names none, the country of its newest placed scan), and only while the parcel is on its way: absent once it waits at a pickup point, is delivered or returned, when the carrier gives no town, and to a link's viewers.",

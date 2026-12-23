@@ -726,11 +726,20 @@ extension Parcel {
         return now < until
     }
 
-    /// The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
-    /// views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
-    /// delivered or returned.
-    var shownCarrierOutage: CarrierOutage? {
-        currentStage == .delivered || currentStage == .returned ? nil : carrierOutage
+    /// The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`), or it refuses every check of
+    /// Peek's (`carrierRefusal`), each served while it lasts: the parcel's views say so calmly, in place of a failed update,
+    /// with the carrier's page for the number. None once the parcel is delivered or returned.
+    var shownCarrierTrouble: CarrierTrouble? {
+        guard currentStage != .delivered, currentStage != .returned else { return nil }
+        return carrierOutage.map { CarrierTrouble(carrier: $0.carrier, trackingURL: $0.trackingURL, refused: false) }
+            ?? carrierRefusal.map { CarrierTrouble(carrier: $0.carrier, trackingURL: $0.trackingURL, refused: true) }
+    }
+
+    /// The carriers' pages the parcel's page lists under its number, without the one its words for a carrier that refuses
+    /// every check link already (`shownCarrierTrouble`). One whose site is down keeps both.
+    func linksBesideTrouble(_ links: [ParcelTrackingLink]) -> [ParcelTrackingLink] {
+        guard let trouble = shownCarrierTrouble, trouble.refused, trouble.trackingURL != nil else { return links }
+        return links.filter { $0.role != .active || $0.carrier != trouble.carrier }
     }
 
     private static let expectedDayPattern = try? NSRegularExpression(pattern: "^(\\d{4}-\\d{2}-\\d{2})(?:$|[ T])")
@@ -953,6 +962,32 @@ final class ShownOnceADay {
 /// pre-written route reaches and that step's day, not a scan (`Parcel.writtenAheadStep`), in place of
 /// `WrittenAheadShown`: at most once a day for each parcel while the app runs, as the web counts it on a page load.
 @MainActor let WrittenAheadStepShown = ShownOnceADay("parcel-written-ahead-step-shown")
+
+/// Counts `carrier-refusal-shown` as a card or a parcel's page says its carrier can't be checked, which refuses every check
+/// (`Parcel.shownCarrierTrouble`): at most once a day for each parcel while the app runs, as the web counts it on a page
+/// load.
+@MainActor let CarrierRefusalShown = ShownOnceADay("carrier-refusal-shown")
+
+/// What keeps a parcel's carrier from telling Peek anything: its own site down, or (`refused`) its refusing every check.
+struct CarrierTrouble: Equatable, Sendable {
+    var carrier: CarrierID
+    /// The carrier's own page for the number.
+    var trackingURL: String?
+    var refused: Bool
+
+    /// The words of a card for it, with the carrier's name.
+    @MainActor func flag(_ name: String, localizer: Localizer) -> String {
+        localizer.text(refused ? "attention.carrier_refusal" : "attention.carrier_outage", ["carrier": name])
+    }
+
+    /// The words of a parcel's page for it, with the carrier's name.
+    @MainActor func note(_ name: String, localizer: Localizer) -> String {
+        localizer.text(refused ? "parcel.carrierRefusal" : "parcel.carrierOutage", ["carrier": name])
+    }
+
+    /// Counts its link to the carrier's page as followed.
+    @MainActor func countLink() { DeliveryAnalytics.shared.action("parcel-carrier-link", reason: refused ? "refusal" : nil) }
+}
 
 /// The line a parcel's card and page say of a carrier that writes its route ahead (`Parcel.writtenAheadLine`).
 enum WrittenAheadLine: Sendable {

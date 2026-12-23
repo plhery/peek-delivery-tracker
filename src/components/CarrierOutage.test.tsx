@@ -1,10 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { toParcel } from '../store/apiRepo';
 import type { ApiPackageRow } from '../generated/apiContract';
 import type { ParcelWithEvents, TrackingEvent } from '../types';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
+import { trackAction } from '../lib/analytics';
+
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
 
 const PAGE = 'https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr';
 const scan = (stage: TrackingEvent['stage'], day: number): TrackingEvent => ({
@@ -61,5 +64,50 @@ describe('a carrier whose site is down', () => {
     unmount();
     detail({ events: [scan('delivered', 19), scan('in_transit', 18)], syncStatus: 'ok', syncError: undefined });
     expect(screen.queryByText(/tracking is having problems/)).not.toBeInTheDocument();
+  });
+});
+
+describe('a carrier that refuses every check', () => {
+  const refusal = { carrierOutage: undefined, syncError: 'carrier:challenge', carrierRefusal: { carrier: 'speedy' as const, since: '2026-11-19T12:20:41Z', trackingUrl: PAGE } };
+
+  it('reads what the API serves, beside no outage', () => {
+    const row = { id: 'parcel', tracking_number: 'TESTCP00001', carrier: 'speedy', created_at: '2026-11-17T12:00:00Z',
+      sync_status: 'error', tracking_events: [], carrier_refusal: { carrier: 'speedy', since: '2026-11-19T12:20:41Z', tracking_url: PAGE } };
+    expect(toParcel(row as unknown as ApiPackageRow)).toMatchObject({ carrierRefusal: refusal.carrierRefusal });
+    expect(toParcel(row as unknown as ApiPackageRow)).not.toHaveProperty('carrierOutage');
+  });
+
+  it('says so calmly on the card, once a day in the counts, unless the carrier waits on the reader', () => {
+    vi.mocked(trackAction).mockClear();
+    const { rerender } = render(<ParcelCard parcel={{ ...parcel, ...refusal }} onOpen={vi.fn()} />);
+    expect(screen.getByText('Can’t check Speedy right now')).toHaveClass('parcel-card__notice--calm');
+    expect(screen.queryByText('Couldn’t get the latest update')).not.toBeInTheDocument();
+    rerender(<ParcelCard parcel={{ ...parcel, ...refusal, label: 'Boots' }} onOpen={vi.fn()} />);
+    expect(vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'carrier-refusal-shown')).toHaveLength(1);
+    rerender(<ParcelCard parcel={{ ...parcel, ...refusal, id: 'missed', events: [scan('failed_attempt', 19)] }} notice="Check the carrier’s next steps" onOpen={vi.fn()} />);
+    expect(screen.queryByText(/Can’t check/)).not.toBeInTheDocument();
+    expect(vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'carrier-refusal-shown')).toHaveLength(1);
+  });
+
+  it('says so on the parcel’s page with a link to the carrier’s own, which counts as this one', () => {
+    vi.mocked(trackAction).mockClear();
+    detail({ ...refusal, id: 'page' });
+    expect(screen.getByRole('status')).toHaveTextContent('Speedy isn’t answering Peek right now.');
+    fireEvent.click(screen.getByRole('link', { name: 'Check on Speedy’s site' }));
+    expect(vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'carrier-refusal-shown' || name === 'parcel-carrier-link'))
+      .toEqual([['carrier-refusal-shown'], ['parcel-carrier-link', undefined, undefined, 'refusal']]);
+  });
+
+  it('links the carrier’s page once, there and not under the number too', () => {
+    const website = { name: 'Open the Speedy website' };
+    const { unmount } = detail({ carrier: 'speedy', ...refusal });
+    expect(screen.queryByRole('link', website)).toBeNull();
+    unmount();
+    const without = detail({ carrier: 'speedy', ...refusal, carrierRefusal: { ...refusal.carrierRefusal, trackingUrl: undefined } });
+    expect(screen.getByRole('link', website)).toBeInTheDocument();
+    without.unmount();
+    detail({ carrier: 'speedy', carrierOutage: refusal.carrierRefusal });
+    expect(screen.getByRole('link', website)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Check on Speedy’s site' })).toBeInTheDocument();
   });
 });

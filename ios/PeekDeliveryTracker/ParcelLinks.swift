@@ -62,6 +62,7 @@ extension Parcel {
             writtenAheadEvents: package.writtenAheadEvents,
             checksStoppedAt: package.checksStoppedAt,
             carrierOutage: package.carrierOutage,
+            carrierRefusal: package.carrierRefusal,
             destinationPlace: package.destinationPlace,
             newsAt: package.newsAt
         )

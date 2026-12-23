@@ -61,7 +61,9 @@ export type CarrierAskSpot = 'first' | 'second' | 'third' | 'other';
 export type AddSeveralReason = 'all' | 'some' | 'one';
 /** A link to a number whose number stood in the address (`/track/<number>`), sent with the `track-link-*` events. */
 export type TrackLinkReason = 'address';
-export type AnalyticsReason = AddSeveralReason | TrackLinkReason | CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
+/** Sent with `parcel-carrier-link` where the parcel's page says that its carrier refuses every check. */
+export type CarrierLinkReason = 'refusal';
+export type AnalyticsReason = AddSeveralReason | CarrierLinkReason | TrackLinkReason | CarrierAskReason | AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
   | AppFunctionFailure | CheckReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;

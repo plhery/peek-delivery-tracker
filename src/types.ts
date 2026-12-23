@@ -162,6 +162,8 @@ export interface Parcel {
   writtenAheadBy?: CarrierId;
   /** The carrier tracking the parcel now, whose own site is down since `since`, and its page for the number. */
   carrierOutage?: { carrier: CarrierId; since: string; trackingUrl?: string };
+  /** The carrier tracking the parcel now, which has refused every check of Peek's since `since`, and its page for the number. */
+  carrierRefusal?: { carrier: CarrierId; since: string; trackingUrl?: string };
   originalParcelId?: string;
   originalCarrier?: CarrierId;
   /**

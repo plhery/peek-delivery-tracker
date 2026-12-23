@@ -11311,6 +11311,18 @@ struct CarrierOutage: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+struct CarrierRefusal: Codable, Equatable, Hashable, Sendable {
+    var carrier: CarrierID
+    var since: String
+    var trackingURL: String? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case carrier
+        case since
+        case trackingURL = "trackingUrl"
+    }
+}
+
 enum PeekAiSays: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case notToday = "not_today"
     case byTime = "by_time"
@@ -11428,6 +11440,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var writtenAheadEvents: [PlannedTrackingEvent]? = nil
     var checksStoppedAt: String? = nil
     var carrierOutage: CarrierOutage? = nil
+    var carrierRefusal: CarrierRefusal? = nil
     var destinationPlace: EventPlace? = nil
     var usualPlace: EventPlace? = nil
     var emailMuted: Bool? = nil
@@ -11476,6 +11489,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case writtenAheadEvents
         case checksStoppedAt
         case carrierOutage
+        case carrierRefusal
         case destinationPlace
         case usualPlace
         case emailMuted
@@ -12226,6 +12240,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var writtenAheadEvents: [PlannedTrackingEvent]? = nil
     var checksStoppedAt: String? = nil
     var carrierOutage: CarrierOutage? = nil
+    var carrierRefusal: CarrierRefusal? = nil
     var destinationPlace: EventPlace? = nil
     var newsAt: String? = nil
     var shop: ParcelShop? = nil
@@ -12262,6 +12277,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case writtenAheadEvents
         case checksStoppedAt
         case carrierOutage
+        case carrierRefusal
         case destinationPlace
         case newsAt
         case shop
@@ -13565,6 +13581,7 @@ extension Parcel {
         writtenAheadEvents = try values.decodeIfPresent([PlannedTrackingEvent].self, forKey: .writtenAheadEvents)
         checksStoppedAt = try values.decodeIfPresent(String.self, forKey: .checksStoppedAt)
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
+        carrierRefusal = try values.decodeIfPresent(CarrierRefusal.self, forKey: .carrierRefusal)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         usualPlace = try values.decodeIfPresent(EventPlace.self, forKey: .usualPlace)
         emailMuted = try values.decodeIfPresent(Bool.self, forKey: .emailMuted)
@@ -13660,6 +13677,7 @@ extension PublicPackage {
         writtenAheadEvents = try values.decodeIfPresent([PlannedTrackingEvent].self, forKey: .writtenAheadEvents)
         checksStoppedAt = try values.decodeIfPresent(String.self, forKey: .checksStoppedAt)
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
+        carrierRefusal = try values.decodeIfPresent(CarrierRefusal.self, forKey: .carrierRefusal)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
         shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)

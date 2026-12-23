@@ -6,7 +6,9 @@ import type { JsonObject } from './types';
 
 const SINCE = '2026-11-19T12:20:41.000Z';
 const NOW = Date.parse('2026-11-19T18:00:00Z');
-const client = (outages: Record<string, string>) => ({ carrierOutages: vi.fn(async () => new Map(Object.entries(outages))) });
+const client = (outages: Record<string, string>, refusals: Record<string, string> = {}) => ({
+  carrierOutages: vi.fn(async () => new Map(Object.entries(outages))), carrierRefusals: vi.fn(async () => new Map(Object.entries(refusals))),
+});
 
 function parcel(overrides: JsonObject = {}): JsonObject {
   return {
@@ -61,7 +63,7 @@ describe('carrier outages', () => {
   });
 
   it('serves parcels without it when the list cannot be read, and keeps a list read lately', async () => {
-    const failing = { carrierOutages: vi.fn(async () => { throw new Error('down'); }) };
+    const failing = { ...client({}), carrierOutages: vi.fn(async () => { throw new Error('down'); }) };
     await loadCarrierOutages(failing, NOW);
     expect(withEventPlaces(parcel())).not.toHaveProperty('carrier_outage');
     await loadCarrierOutages(client({ 'colis-prive': SINCE }), NOW + 1);
@@ -103,5 +105,59 @@ describe('carrier outages', () => {
     }
     // The account that holds the parcel keeps its own link.
     expect((withEventPlaces(given).carrier_outage as JsonObject).tracking_url).toBe(address);
+  });
+});
+
+describe('carriers that refuse every check', () => {
+  // Checked twice since Speedy began to refuse, after an answer the day before.
+  const refused = (overrides: JsonObject = {}, routing: JsonObject = {}) => parcel({
+    carrier: 'speedy', tracking_number: '00000000001', sync_error: 'carrier:challenge', last_synced_at: '2026-11-19T15:00:00Z',
+    carrier_data: { routing: { last_success_at: '2026-11-18T11:20:00Z', consecutive_failures: 2, ...routing } }, ...overrides,
+  });
+
+  it('tells a parcel nobody else could tell of, with the carrier\'s page for the number', async () => {
+    await loadCarrierOutages(client({}, { speedy: SINCE }), NOW);
+    expect(withEventPlaces(refused())).toMatchObject({ carrier_refusal: { carrier: 'speedy', since: SINCE, tracking_url: expect.stringContaining('00000000001') } });
+    expect(withEventPlaces(refused())).not.toHaveProperty('carrier_outage');
+    // Never one: no answer was ever stored.
+    expect(withEventPlaces(refused({}, { last_success_at: undefined })).carrier_refusal).toBeDefined();
+  });
+
+  it.each([
+    ['another carrier\'s parcel', { carrier: 'nacex', tracking_number: 'TESTNX00001' }, {}],
+    ['one someone answered for since', {}, { last_success_at: '2026-11-19T13:00:00Z', consecutive_failures: 0 }],
+    ['one not checked since', { last_synced_at: '2026-11-19T11:00:00Z' }, {}],
+    ['one never checked', { last_synced_at: null }, {}],
+    ['one whose last check found an answer', {}, { consecutive_failures: 0 }],
+    ['one whose number its carrier doesn\'t know', { sync_error: 'carrier:refused_number' }, {}],
+  ])('says nothing on %s', async (_, overrides, routing) => {
+    await loadCarrierOutages(client({}, { speedy: SINCE }), NOW);
+    expect(withEventPlaces(refused(overrides, routing))).not.toHaveProperty('carrier_refusal');
+  });
+
+  it('says nothing once the parcel is delivered, and leaves the word to an outage', async () => {
+    await loadCarrierOutages(client({}, { speedy: SINCE }), NOW);
+    const events = [{ id: 'end', stage: 'delivered', description: 'Delivered', location: null, occurred_at: '2026-11-19T10:00:00Z', created_at: '2026-11-19T10:05:00Z' }];
+    expect(withEventPlaces(refused({ tracking_events: events }))).not.toHaveProperty('carrier_refusal');
+    forgetCarrierOutages();
+    await loadCarrierOutages(client({ speedy: SINCE }, { speedy: SINCE }), NOW);
+    expect(withEventPlaces(refused()).carrier_outage).toBeDefined();
+    expect(withEventPlaces(refused())).not.toHaveProperty('carrier_refusal');
+  });
+
+  it('goes with the carrier\'s first answer', async () => {
+    await loadCarrierOutages(client({}, { speedy: SINCE }), NOW);
+    await loadCarrierOutages(client({}), NOW + 60_000);
+    await vi.waitFor(() => expect(withEventPlaces(refused())).not.toHaveProperty('carrier_refusal'));
+  });
+
+  it('leaves the carrier\'s page out for a viewer not shown the number, and says nothing on a wrapped gift', async () => {
+    await loadCarrierOutages(client({}, { speedy: SINCE }), NOW);
+    const shown = (link: JsonObject) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', created_at: '2026-11-18T08:00:00Z', forget_at: null, ...link }, package: refused(),
+    } as Parameters<typeof publicParcelResponse>[0], { available: true, vapidPublicKey: `B${'A'.repeat(86)}` }).package;
+    expect(shown({ owner: true }).carrier_refusal?.tracking_url).toContain('00000000001');
+    expect(shown({ owner: false }).carrier_refusal).toEqual({ carrier: 'speedy', since: SINCE });
+    expect(shown({ owner: false, gift: true, show_number: true })).not.toHaveProperty('carrier_refusal');
   });
 });

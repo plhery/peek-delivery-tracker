@@ -28,7 +28,7 @@ import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
 import { localizedParcelCompletionDate, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useCollectByShown } from '../../lib/collectByShown';
-import { useReturningShown } from '../../lib/returningShown';
+import { useRefusalShown, useReturningShown } from '../../lib/returningShown';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
@@ -198,11 +198,12 @@ function Swipeable({ recent, title, card, lead = false, onArchive, onDelete, chi
 
 /**
  * The chip a card shows under its status, as an account's card does: what a parcel needing attention needs, the
- * carrier's site being down, or a check that failed. None on a copy no longer updated or a card turning Delivered.
+ * carrier's site being down or its refusing every check, or a check that failed. None on a copy no longer updated or a card turning Delivered.
  */
 function CardFlag({ parcel, notice }: { parcel: ParcelWithEvents; notice?: string }) {
   const { t, locale } = useI18n();
   const flagged = cardFlag(parcel, notice, t, locale);
+  useRefusalShown(parcel.id, flagged?.refusal === true);
   if (!flagged) return null;
   return <span className={`parcel-card__notice${flagged.calm ? ' parcel-card__notice--calm' : ''}`}>
     {flagged.icon === 'warning' ? <Glyph name="warning" /> : <Icon name={flagged.icon} />}{flagged.text}

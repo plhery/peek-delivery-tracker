@@ -13,7 +13,7 @@ import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCo
 import { otherLanguages, scanLanguage } from './scanLanguage';
 import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { noticeScan, stageNotices } from './stageNotices';
-import { servedCarrierOutage } from './carrierOutages';
+import { servedCarrierOutage, servedCarrierRefusal } from './carrierOutages';
 import { COLLECT_BY, shownLastDay } from './collectBy';
 import { passedEstimateDay } from './passedEstimate';
 import { deliveryToday } from './trackingSync';
@@ -688,6 +688,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
   const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
   const outage = servedCarrierOutage(row, shown, { storedLink });
+  const refusal = outage ? null : servedCarrierRefusal(row, shown, { storedLink });
   const back = marked ? null : returnScan(served, shown);
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup
   // point no longer hold.
@@ -699,10 +700,11 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !passed && !round && !lastDay && !back && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !back && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
+    ...refusal ? { carrier_refusal: refusal } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {},
     ...lastDay ? { pickup_deadline: lastDay } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }

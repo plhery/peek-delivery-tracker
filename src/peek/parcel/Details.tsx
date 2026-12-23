@@ -12,6 +12,7 @@ import { useHouseNumberShown } from '../../lib/houseNumberAsk';
 import { importChargesLine } from '../../lib/importCharges';
 import { formatDimensions, formatWeight } from '../../lib/units';
 import { carrierHasWebsite } from '../../lib/carrierWebsite';
+import { carrierTroubleWords, type CarrierTrouble } from '../../lib/carrierTrouble';
 import {
   activeTrackingCarrierId,
   carrierInfo,
@@ -129,7 +130,7 @@ export interface Note {
   /** A card on paper for what the reader should know; a quiet one for what Peek is doing about it. */
   paper?: boolean;
   /** A page of the carrier's to go on to, opened in a new tab, and what a click counts as. */
-  link?: { label: string; href: string; action?: string };
+  link?: { label: string; href: string; action?: string; reason?: 'refusal' };
   /** Something the reader can do about it here, under the link. */
   action?: { label: string; run: () => void; busy?: boolean };
 }
@@ -178,7 +179,7 @@ export function NoteCard({ note }: { note: Note }) {
       {note.title && <strong>{note.title}</strong>}
       {note.body && (note.quoted ? <blockquote>{note.body}</blockquote> : <p>{note.body}</p>)}
       {note.link && <a className="peekp-note__link" href={note.link.href} target="_blank" rel="noopener noreferrer"
-        onClick={() => trackAction(note.link?.action ?? 'parcel-carrier-help')}><span>{note.link.label}</span><Icon name="arrow" /></a>}
+        onClick={() => trackAction(note.link?.action ?? 'parcel-carrier-help', undefined, undefined, note.link?.reason)}><span>{note.link.label}</span><Icon name="arrow" /></a>}
       {note.action && <button type="button" className="peekp-note__link peekp-note__action" disabled={note.action.busy}
         onClick={note.action.run}><span>{note.action.label}</span><Icon name="check" /></button>}
     </div>
@@ -198,8 +199,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseN
   /** Why the page's own read failed, when it did and the device is online. */
   trouble: ParcelLinkError | null;
   carrier: CarrierInfo;
-  /** The site of the carrier tracking the parcel is down, as the page shows it. */
-  outage?: ParcelWithEvents['carrierOutage'];
+  /** The site of the carrier tracking the parcel is down, or refuses every check, as the page shows it. */
+  outage?: CarrierTrouble;
   /** The parcel's own carrier needs the house number of the delivery address: its owner adds it at the front door. */
   onAddHouseNumber?: () => void;
   /** The reader's own parcel, not marked yet: the quiet note offers to mark it as delivered. */
@@ -227,10 +228,11 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseN
       ...active.id === 'amazon-logistics' && amazonGuide ? { link: { label: t('add.amazonGuide'), href: amazonGuide, action: 'guides-open' } } : {},
     });
   } else if (outage) {
-    // Down for every parcel, not this one's fault: the carrier's own page shows the reader so.
-    const name = carrierInfo(outage.carrier, locale).name;
-    notes.push({ id: 'outage', icon: <Icon name="refresh" />, body: t('parcel.carrierOutage', { carrier: name }),
-      ...outage.trackingUrl ? { link: { label: t('parcel.carrierOutageLink', { carrier: name }), href: outage.trackingUrl, action: 'parcel-carrier-link' } } : {} });
+    // Down for every parcel, not this one's fault: the carrier's own page shows the reader so. One that refuses Peek's
+    // checks answers the reader there.
+    notes.push({ id: 'outage', icon: <Icon name="refresh" />, body: carrierTroubleWords(outage, t, locale).note,
+      ...outage.trackingUrl ? { link: { label: t('parcel.carrierOutageLink', { carrier: carrierInfo(outage.carrier, locale).name }), href: outage.trackingUrl,
+        action: 'parcel-carrier-link', ...outage.refused ? { reason: 'refusal' as const } : {} } } : {} });
   } else if (onAddHouseNumber) {
     notes.push({ id: 'house-number', icon: <Glyph name="info" />, body: t('detail.houseNumberAsked', { carrier: carrierInfo(parcel.carrier, locale).name }),
       action: { label: t('detail.houseNumberAction'), run: onAddHouseNumber } });

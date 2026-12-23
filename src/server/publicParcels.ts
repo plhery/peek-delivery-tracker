@@ -12,6 +12,7 @@ import type {
   ApiPlannedTrackingEvent,
   ApiPublicPackage,
   ApiCarrierOutage,
+  ApiCarrierRefusal,
   ApiPeekAi,
   ApiPublicParcelResponse,
   ApiSyncStatus,
@@ -742,9 +743,12 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.written_ahead_by === 'string' ? { written_ahead_by: row.written_ahead_by as ApiCarrierId } : {}),
       ...(!wrapped && written.length ? { written_ahead_events: written } : {}),
       ...(!wrapped && typeof row.checks_stopped_at === 'string' ? { checks_stopped_at: row.checks_stopped_at } : {}),
-      // The carrier's own page names the number: a viewer not shown it reads only that the carrier's site is down.
+      // The carrier's own page names the number: a viewer not shown it reads only that the carrier's site is down or refuses Peek.
       ...(!wrapped && isRecord(row.carrier_outage) ? {
         carrier_outage: (numberShown ? row.carrier_outage : { carrier: row.carrier_outage.carrier, since: row.carrier_outage.since }) as unknown as ApiCarrierOutage,
+      } : {}),
+      ...(!wrapped && isRecord(row.carrier_refusal) ? {
+        carrier_refusal: (numberShown ? row.carrier_refusal : { carrier: row.carrier_refusal.carrier, since: row.carrier_refusal.since }) as unknown as ApiCarrierRefusal,
       } : {}),
       ...(owner && isRecord(row.destination_place) ? { destination_place: row.destination_place as unknown as ApiEventPlace } : {}),
       // The site a guest's app imported the parcel from, and when it last read it: the owner's alone.

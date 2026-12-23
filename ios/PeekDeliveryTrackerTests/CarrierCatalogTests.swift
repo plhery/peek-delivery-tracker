@@ -161,6 +161,12 @@ final class CarrierCatalogTests: XCTestCase {
                        "https://www.gofo.com/fr/tracking-results/?id=PK-1234567890123456789-0")
         XCTAssertEqual(try link(.ecoscooting, "ESP28001123400000000001"),
                        "https://ecoscooting.com/tracking/CNESP28001123400000000001")
+        for (number, waybill) in [("JDVA99999999901-1-1-", "JDVA99999999901"), ("JDV999999999901212", "JDV999999999901"),
+                                  ("JDV99999999990121", "JDV99999999990121")] {
+            XCTAssertEqual(try link(.jdLogistics, number), "https://www.jingdonglogistics.com/Tracking?waybillCodes=\(waybill)")
+        }
+        XCTAssertEqual(try link(.forzaDelivery, "FD999999811"), "https://rastreo.forzadelivery.com/FD99999981")
+        XCTAssertEqual(try link(.forzaDelivery, "FD999999812"), "https://rastreo.forzadelivery.com/FD999999812")
         XCTAssertEqual(try link(.ninjaVan, "NVSGABCD12345678"), "https://www.ninjavan.co/en-sg/tracking?id=NVSGABCD12345678")
         XCTAssertEqual(try link(.ninjaVan, "NJVTT12345678901"), "https://www.ninjaxpress.co/en-id/tracking?id=NJVTT12345678901")
         XCTAssertEqual(try link(.ninjaVan, "NVMYSTAMP123456789"), "https://www.ninjavan.co/en-my/tracking?id=NVMYSTAMP123456789")

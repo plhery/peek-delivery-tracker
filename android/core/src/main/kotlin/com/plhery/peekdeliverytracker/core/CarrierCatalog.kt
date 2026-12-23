@@ -2840,6 +2840,21 @@ class CarrierCatalog private constructor(
             ) {
                 linkNumber = "CN$normalized"
             }
+            // JD's page finds a waybill, not the number of one of its boxes, which adds the box's place and the count of
+            // boxes.
+            if (carrier == CarrierId.JdLogistics &&
+                foundationMatches(
+                    normalized,
+                    "^JD(?:[A-Z][0-9]{12}|[A-Z]{2}[0-9]{11})" +
+                        "(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}[0-9])$",
+                )
+            ) {
+                linkNumber = normalized.take(15)
+            }
+            // Forza's page finds a guía only without the 1 a piece carries after its eight digits.
+            if (carrier == CarrierId.ForzaDelivery && foundationMatches(normalized, "^FD[0-9]{8}1$")) {
+                linkNumber = normalized.dropLast(1)
+            }
             // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
             if (carrier == CarrierId.Inpost &&
                 foundationMatches(normalized, "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$")

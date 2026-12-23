@@ -247,6 +247,14 @@ class CarrierCatalogTests {
             "https://ecoscooting.com/tracking/CNESP28001123400000000001",
             link(CarrierId.Ecoscooting, "ESP28001123400000000001"),
         )
+        for ((number, waybill) in listOf(
+            "JDVA99999999901-1-1-" to "JDVA99999999901", "JDV999999999901212" to "JDV999999999901",
+            "JDV99999999990121" to "JDV99999999990121",
+        )) {
+            assertEquals("https://www.jingdonglogistics.com/Tracking?waybillCodes=$waybill", link(CarrierId.JdLogistics, number))
+        }
+        assertEquals("https://rastreo.forzadelivery.com/FD99999981", link(CarrierId.ForzaDelivery, "FD999999811"))
+        assertEquals("https://rastreo.forzadelivery.com/FD999999812", link(CarrierId.ForzaDelivery, "FD999999812"))
         assertEquals("https://www.ninjavan.co/en-sg/tracking?id=NVSGABCD12345678", link(CarrierId.NinjaVan, "NVSGABCD12345678"))
         assertEquals("https://www.ninjaxpress.co/en-id/tracking?id=NJVTT12345678901", link(CarrierId.NinjaVan, "NJVTT12345678901"))
         assertEquals("https://www.ninjavan.co/en-my/tracking?id=NVMYSTAMP123456789", link(CarrierId.NinjaVan, "NVMYSTAMP123456789"))

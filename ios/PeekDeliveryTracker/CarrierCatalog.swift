@@ -4105,6 +4105,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
            normalized.range(of: "^(?:ESP[0-9]{5}1234[0-9]{11}|PRT[0-9]{7}1234[0-9]{9})$", options: .regularExpression) != nil {
             linkNumber = "CN\(normalized)"
         }
+        // JD's page finds a waybill, not the number of one of its boxes, which adds the box's place and the count of boxes.
+        if carrier == .jdLogistics,
+           normalized.range(
+               of: "^JD(?:[A-Z][0-9]{12}|[A-Z]{2}[0-9]{11})(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}[0-9])$",
+               options: .regularExpression
+           ) != nil {
+            linkNumber = String(normalized.prefix(15))
+        }
+        // Forza's page finds a guía only without the 1 a piece carries after its eight digits.
+        if carrier == .forzaDelivery, normalized.range(of: "^FD[0-9]{8}1$", options: .regularExpression) != nil {
+            linkNumber = String(normalized.dropLast())
+        }
         // InPost's Polish page does not find Yodel's layouts; InPost UK's page does.
         if carrier == .inpost,
            normalized.range(of: "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$", options: .regularExpression) != nil {

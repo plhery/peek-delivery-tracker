@@ -133,6 +133,7 @@ describe('reading a forwarded shipping email', () => {
     ['German', 'WG: Versendet', 'Am Sa., 19. Dez. 2026 um 21:52 Uhr schrieb Example Shop <notice@example-shop.com>:'],
     ['Spanish', 'RV: Enviado', 'El sáb, 19 dic 2026 a las 21:52, Example Shop (<notice@example-shop.com>) escribió:'],
     ['Dutch', 'Doorst: Onderweg', 'Op za 19 dec. 2026 om 21:52 schreef Example Shop <notice@example-shop.com>:'],
+    ['English, with a note in brackets after its name', 'Fwd: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Example Shop (Do Not Reply) <notice@example-shop.com> wrote:'],
   ])('labels a message forwarded by hand in %s under a quote line, with no From line, with the shop that wrote it', async (_, subject, quote) => {
     const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `${quote}\n\n> Your parcel ${UPS} is on its way.`));
     expect(mail.sender).toBe('Example Shop');
@@ -295,6 +296,17 @@ describe('reading a forwarded shipping email', () => {
     for (const [written, sender] of [['orders@example-shop.com', 'example-shop.com'], ['Example Shop <orders@example-shop.com>', 'Example Shop']]) {
       expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
         `Nov 1, 2026 09:15:42 ${written} [via Relay] <k2q9r7x2@relay.example>:\n\nYour parcel ${UPS} is on its way.`))
+        .toEqual([sender, 'orders@example-shop.com']);
+    }
+    // And under a quote line.
+    for (const [written, sender] of [
+      ['orders@example-shop.com [via Relay]', 'example-shop.com'],
+      ['Example Shop <orders@example-shop.com> [via Relay]', 'Example Shop'],
+      ['Example Shop\n<orders@example-shop.com> [via\nRelay]', 'Example Shop'],
+      ['Example Shop - orders(a)example-shop.com', 'Example Shop'],
+    ]) {
+      expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
+        `On Sat, Dec 19, 2026 at 9:52 PM ${written} <k2q9r7x2@relay.example> wrote:\n\n> Your parcel ${UPS} is on its way.`))
         .toEqual([sender, 'orders@example-shop.com']);
     }
     // A name with a dash, or an address written another way, is the name as it is.

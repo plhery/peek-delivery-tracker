@@ -93,10 +93,11 @@ const FORWARDED_HEADER_LINES = 6;
 /**
  * The line a mail app quotes a forwarded message under when it forwards it as a reply quotes one, with no From line:
  * when, then who wrote it ("On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com> wrote:", "Le … à
- * 21:52, Example Shop <…> a écrit :", "Am … um 21:52 Uhr schrieb Example Shop <…>:"). The writer's words and address,
+ * 21:52, Example Shop <…> a écrit :", "Am … um 21:52 Uhr schrieb Example Shop <…>:"). The writer's words, which may
+ * hold brackets of their own ("Example Shop (UK)", "Example Shop <orders@example-shop.com> [via Relay]"), and address,
  * and the verb after them, when it comes there.
  */
-const QUOTED_SENDER = /^[\s>*]*(?:on|le|el|il|em|am|op)\s+([^<>()[\]@]{4,160}?)\s*[<([]{1,2}\s*(?:mailto:)?([^\s<>()[\]@]+@[^\s<>()[\]@]+)\s*[>)\]]{1,2}\s*(wrote|a\s+écrit|escribió|ha\s+scritto|escreveu)?\s*:\s*$/i;
+const QUOTED_SENDER = /^[\s>*]*(?:on|le|el|il|em|am|op)\s+(.{4,200}?)\s*[<([]{1,2}\s*(?:mailto:)?([^\s<>()[\]@]+@[^\s<>()[\]@]+)\s*[>)\]]{1,2}\s*(wrote|a\s+écrit|escribió|ha\s+scritto|escreveu)?\s*:\s*$/i;
 /** The verb that comes before the writer's name instead, in German and Dutch. */
 const QUOTED_SENDER_VERB = /\b(?:schrieb|schreef)\b/i;
 /** What comes before the writer's name on that line: its date's commas, its time with its zone, and that verb. */
@@ -325,8 +326,8 @@ function senderOfLine(line: string): { name: string; address: string } {
 }
 
 /**
- * The writer a forward's quote line names (`QUOTED_SENDER`), a line wrapped onto a second read as one: the words after
- * its date and time, and its address.
+ * The writer a forward's quote line names (`QUOTED_SENDER`), a line wrapped onto a second or a third read as one: the
+ * words after its date and time, and its address.
  */
 function quotedSender(line: string): { name: string; address: string } | null {
   const found = QUOTED_SENDER.exec(line.slice(0, MOST_LINE_LENGTH));
@@ -368,7 +369,8 @@ function senderOf(email: Email, text: string): { name: string; address: string }
     if (outer) return outer;
     const own = mailbox(email.from)?.address.trim().toLowerCase();
     for (const [index, line] of lines.entries()) {
-      const sender = quotedSender(line) ?? quotedSender(`${line} ${lines[index + 1] ?? ''}`);
+      const [next = '', last = ''] = lines.slice(index + 1, index + 3);
+      const sender = quotedSender(line) ?? quotedSender(`${line} ${next}`) ?? quotedSender(`${line} ${next} ${last}`);
       if (sender?.name && sender.address !== own) return sender;
     }
   }

@@ -76,7 +76,9 @@
  * DHL's and La Poste's copies of USPS's scans): hours early for a scan further
  * west, which the copy cannot tell. The US carrier's own row of that stage, at a
  * town, with the same wall clock on a US clock further west, is that scan,
- * whichever of the two carriers came first (`withCountryCopies`).
+ * whichever of the two carriers came first (`withCountryCopies`). A line that
+ * names no place at all and states New York's offset on every US scan is read
+ * the same way (Yanwen's and JS Express's copies of USPS's scans).
  */
 import { DateTime } from 'luxon';
 import { CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
@@ -354,16 +356,17 @@ export function relayCopies(row: JsonObject): Map<string, string> {
 
 /**
  * The pairs, with those of the scans none of them holds: a row another country's carrier places in the United States
- * alone, read on New York's clock, and the row of its stage a carrier delivering there gives at a town, with the same
- * wall clock (to the minute, and to the second when both keep seconds) under the offset of a US clock further west that
- * day. One row goes under one scan: a second copy of it, or a copy whose scan the US carrier does not give, stays a step.
+ * alone, or nowhere, read on New York's clock, and the row of its stage a carrier delivering there gives at a town,
+ * with the same wall clock (to the minute, and to the second when both keep seconds) under the offset of a US clock
+ * further west that day, the one in its words first. One row goes under one scan: a second copy of it, or a copy whose
+ * scan the US carrier does not give, stays a step.
  */
 function withCountryCopies(scans: readonly Scan[], pairs: Map<string, string>): Map<string, string> {
   const held = new Set([...pairs.keys(), ...pairs.values()]);
   const free = scans.filter((scan) => !held.has(scan.id) && scan.source !== UNIVERSAL_SOURCE && scan.offset !== null)
     .sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
   const onClock = (scan: Scan, zone: string) => DateTime.fromMillis(scan.at, { zone }).offset === scan.offset;
-  const copies = free.filter((copy) => copy.country === 'US' && !homes(copy.source).includes('US') && onClock(copy, US_DEFAULT_ZONE));
+  const copies = free.filter((copy) => (copy.country === 'US' || !copy.placed) && !homes(copy.source).includes('US') && onClock(copy, US_DEFAULT_ZONE));
   if (!copies.length) return pairs;
   const own = free.filter((scan) => homes(scan.source).includes('US') && scan.placed && !scan.country && (scan.land ?? 'US') === 'US'
     && US_WESTERN_ZONES.some((zone) => onClock(scan, zone)));
@@ -372,11 +375,15 @@ function withCountryCopies(scans: readonly Scan[], pairs: Map<string, string>): 
     const unit = copy % MINUTE_MS === 0 || scan % MINUTE_MS === 0 ? MINUTE_MS : SECOND_MS;
     return Math.floor(copy / unit) === Math.floor(scan / unit);
   };
-  for (const copy of copies) {
-    const scan = own.find((other) => !held.has(other.id) && other.at > copy.at && other.stage === copy.stage && sameWall(wall(copy), wall(other)));
-    if (!scan) continue;
-    pairs.set(copy.id, scan.id);
-    held.add(scan.id);
+  for (const inItsWords of [true, false]) {
+    for (const copy of copies) {
+      if (pairs.has(copy.id)) continue;
+      const scan = own.find((other) => !held.has(other.id) && other.at > copy.at && other.stage === copy.stage
+        && sameWall(wall(copy), wall(other)) && (!inItsWords || told(other.text) === told(copy.text)));
+      if (!scan) continue;
+      pairs.set(copy.id, scan.id);
+      held.add(scan.id);
+    }
   }
   return pairs;
 }

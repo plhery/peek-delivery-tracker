@@ -646,6 +646,22 @@ describe('relayCopies', () => {
       ], 'usps', 'dhl'))).toEqual(new Map([['export-copy', 'export']]));
     });
 
+    it('pairs a copy that names no place the same way, each with the scan in its words first', () => {
+      const told = (id: string, source: string, time: string, description: string, location?: string) =>
+        ({ ...at(id, source, 'in_transit', time, location), description });
+      expect(relayCopies(parcel([
+        told('departed-copy', 'js-express', '2026-12-10T04:21:00-05:00', 'Departed GOFO Regional Hub'),
+        told('loaded-copy', 'js-express', '2026-12-10T04:21:00-05:00', 'Loaded on Vehicle'),
+        told('a-loaded', 'gofo', '2026-12-10T04:21:00-08:00', 'Loaded on Vehicle', 'EXAMPLE, CA'),
+        told('b-departed', 'gofo', '2026-12-10T04:21:00-08:00', 'Departed GOFO Regional Hub', 'EXAMPLE, CA'),
+      ], 'js-express', 'gofo'))).toEqual(new Map([['departed-copy', 'b-departed'], ['loaded-copy', 'a-loaded']]));
+      // Other words of the scan's stage: Yanwen's of UPS's departure to USPS.
+      expect(relayCopies(parcel([
+        told('copy', 'yanwen', '2026-12-10T05:36:00-05:00', 'Departed UPS Facility'),
+        told('departed', 'usps', '2026-12-10T05:36:00-06:00', 'Departed Shipping Partner Facility', 'EXAMPLE, IL 12345'),
+      ], 'yanwen', 'usps'))).toEqual(new Map([['copy', 'departed']]));
+    });
+
     it('puts one copy under one scan and leaves the others steps of their own', () => {
       expect(relayCopies(parcel([
         at('copy-1', 'china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'),
@@ -667,7 +683,6 @@ describe('relayCopies', () => {
       ['another minute', ['china-post', 'in_transit', '2026-12-11T21:17:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
       ['another second of that minute', ['china-post', 'in_transit', '2026-12-11T21:16:10-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:11-08:00', 'OAKLAND']],
       ['a copy that names a town', ['royal-mail', 'delivered', '2026-12-02T14:26:00-05:00', 'Springfield, United States of America'], ['usps', 'delivered', '2026-12-02T14:26:00-06:00', 'SPRINGFIELD, IL 62701']],
-      ['a copy that names no place', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', undefined], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
       ['a copy on another clock than New York\'s', ['china-post', 'in_transit', '2026-12-11T21:16:00+08:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
       ['New York\'s winter clock in summer', ['china-post', 'in_transit', '2026-07-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-07-11T21:16:00-07:00', 'OAKLAND']],
       ['an offset no US clock has that day', ['china-post', 'in_transit', '2026-07-11T21:16:00-04:00', 'United States'], ['usps', 'in_transit', '2026-07-11T21:16:00-09:00', 'JUNEAU, AK 99801']],

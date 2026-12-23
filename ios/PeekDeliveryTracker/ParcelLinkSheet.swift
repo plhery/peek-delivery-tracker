@@ -172,9 +172,9 @@ struct ParcelLinkSheet: View {
                     // What the link carried all along comes out with the delivery.
                     GiftNote(note: links.route?.note, from: links.route?.from, inside: links.route?.name)
                 }
-                // On a return, the words that started it say why.
-                if !wrapped, let words = parcel.returnStart?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                    CarrierSaysNote(words: words, carrier: parcel.returnShop ?? checkedCarrier)
+                // After a missed delivery or a problem, or on a return, the carrier's words say why. A wrapped gift tells none.
+                if !wrapped, let words = parcel.carrierWords {
+                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? checkedCarrier : checkedCarrier)
                 }
                 // A gift cannot be kept before it is delivered: that would show its number.
                 keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped)
@@ -1058,8 +1058,7 @@ private struct SharedParcelNumber: View {
             Link(destination: link.url) {
                 HStack(spacing: 6) {
                     Text(localizer.text("detail.carrierWebsite", ["carrier": link.name]))
-                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
-                        .accessibilityHidden(true)
+                    OutwardArrow()
                     if let role {
                         Spacer(minLength: 4)
                         Text(role).font(.caption2).foregroundStyle(Brand.secondaryText)

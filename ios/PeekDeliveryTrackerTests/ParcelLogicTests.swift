@@ -8967,6 +8967,66 @@ extension ParcelLogicTests {
         XCTAssertNil(links.route, "The parcel opened under the shared one")
     }
 
+    /// A link's sheet quotes the carrier after a missed delivery or a problem, as the website's page does, and once customs
+    /// asks for something; a gift still wrapped, and a parcel simply on its way, quote nothing.
+    @MainActor func testALinksSheetQuotesTheCarrierThatWaitsOnTheReader() async throws {
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let suite = "link-quote-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        let fixtures = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: XCTUnwrap(
+            Bundle.main.url(forResource: "ContractFixtures", withExtension: "json")))) as? [String: Any])
+        let words = "Nobody was home"
+        for (stage, gift, quoted) in [("failed_attempt", false, true), ("exception", false, true), ("in_transit", false, false), ("failed_attempt", true, false)] {
+            var answer = try XCTUnwrap(fixtures["publicParcel"] as? [String: Any])
+            var link = try XCTUnwrap(answer["link"] as? [String: Any]), package = try XCTUnwrap(answer["package"] as? [String: Any])
+            var scan = try XCTUnwrap((package["tracking_events"] as? [[String: Any]])?.first)
+            scan["stage"] = stage
+            scan["description"] = words
+            package["tracking_events"] = [scan]
+            link["gift"] = gift
+            answer["link"] = link
+            answer["package"] = package
+            let response = try JSONDecoder.deliveryTracker.decode(PublicParcelResponse.self, from: JSONSerialization.data(withJSONObject: answer))
+            let links = ParcelLinkStore(defaults: defaults, read: { _, _ in response })
+            links.open(ParcelLinkRoute(id: "k7Qm2xHd9RtW"))
+            await links.load()
+            XCTAssertEqual(links.phase, .shown(response))
+            let host = UIHostingController(rootView: ParcelLinkSheet().environmentObject(links).environmentObject(session).environmentObject(store)
+                .environmentObject(localizer).environmentObject(FriendsActivityStore()))
+            let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true; window.rootViewController = nil }
+            let close = localizer.text("common.close")
+            for _ in 0..<100 where !accessibilityLabels(host.view).contains(where: { $0.contains(close) }) { try await Task.sleep(for: .milliseconds(20)) }
+            try await Task.sleep(for: .milliseconds(300))
+            let says = localizer.text("link.carrierSays", ["carrier": "DPD Switzerland"])
+            let labels = accessibilityLabels(host.view)
+            XCTAssertFalse(labels.isEmpty)
+            XCTAssertEqual(labels.contains { $0.contains(says) && $0.contains(words) }, quoted, "\(stage), gift \(gift): \(labels)")
+        }
+    }
+
+    /// The arrow after a link's words grows with them.
+    @MainActor func testTheArrowOutOfPeekGrowsWithItsWords() {
+        func height(_ size: DynamicTypeSize) -> CGFloat {
+            UIHostingController(rootView: OutwardArrow().environment(\.dynamicTypeSize, size)).sizeThatFits(in: CGSize(width: 200, height: 200)).height
+        }
+        XCTAssertLessThan(height(.large), 16)
+        XCTAssertGreaterThan(height(.accessibility5), height(.large) * 2)
+    }
+
     /// Settings, Add or a parcel's own sheet left open over the deliveries close as a friend's notification brings
     /// Friends forward, as Friends' own do for the deliveries.
     @MainActor func testWhatIsOpenOverTheDeliveriesClosesAsAnotherTabComesForward() async throws {

@@ -730,7 +730,7 @@ struct ParcelDetailView: View {
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if let waits = carrierWaits(parcel) {
+                    if let waits = parcel.carrierWaits {
                         ParcelFlag(text: localizer.text(waits.recipientAction.map { ParcelAttention($0).localizationKey }
                                                         ?? (waits.stage == .failedAttempt ? "attention.failed_attempt" : "attention.exception")),
                                    symbol: "exclamationmark.triangle")
@@ -795,7 +795,7 @@ struct ParcelDetailView: View {
                 if let waitingAt {
                     pickupPointCard(waitingAt, identity: branding)
                 }
-                if let words = carrierSays(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                if let words = parcel.carrierWords {
                     CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
@@ -874,7 +874,7 @@ struct ParcelDetailView: View {
                             Link(destination: guide) {
                                 HStack(spacing: 6) {
                                     Text(localizer.text("add.amazonGuide"))
-                                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+                                    OutwardArrow()
                                 }
                                 .font(.footnote)
                                 .frame(minHeight: 44, alignment: .leading)
@@ -899,7 +899,7 @@ struct ParcelDetailView: View {
                         Link(destination: url) {
                             HStack(spacing: 6) {
                                 Text(localizer.text("parcel.carrierOutageLink", ["carrier": name]))
-                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+                                OutwardArrow()
                             }
                             .font(.footnote)
                             .frame(minHeight: 44, alignment: .leading)
@@ -1032,20 +1032,6 @@ struct ParcelDetailView: View {
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(tint)
         .accessibilityElement(children: .contain)
-    }
-
-    /// After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
-    /// the page says so and quotes it.
-    private func carrierWaits(_ parcel: Parcel) -> TrackingEvent? {
-        guard !parcel.isArchived, !parcel.returnInProgress, let event = parcel.currentEvent,
-              event.recipientAction != nil || [.failedAttempt, .exception].contains(event.stage) else { return nil }
-        return event
-    }
-
-    /// The scan whose words the page quotes: the one the carrier waits on the reader for, or, on a return in progress, the
-    /// one that started it, which says why.
-    private func carrierSays(_ parcel: Parcel) -> TrackingEvent? {
-        parcel.returnInProgress ? (parcel.isArchived ? nil : parcel.returnStart) : carrierWaits(parcel)
     }
 
     /// Where the parcel waits for collection, with a way to get there.
@@ -1190,7 +1176,7 @@ struct ParcelDetailView: View {
             Link(destination: link.url) {
                 HStack(spacing: 6) {
                     Text(localizer.text("detail.carrierWebsite", ["carrier": link.name]))
-                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+                    OutwardArrow()
                     if let role {
                         Spacer(minLength: 4)
                         Text(role).font(.caption2).foregroundStyle(Brand.secondaryText)
@@ -3015,6 +3001,15 @@ struct SameParcelNotice: View {
     }
 }
 
+/// The small arrow after the words of a link that leaves Peek, growing with them.
+struct OutwardArrow: View {
+    @ScaledMetric(relativeTo: .footnote) private var size: CGFloat = 10
+
+    var body: some View {
+        Image(systemName: "arrow.up.right").font(.system(size: size, weight: .regular)).accessibilityHidden(true)
+    }
+}
+
 /// What the carrier says of the parcel, quoted under its name: what it waits on the reader for, or, on a return in
 /// progress, the scan that started it. The parcel's page and a link's sheet show it.
 struct CarrierSaysNote: View {
@@ -3125,8 +3120,7 @@ struct ParcelQuietNote: View {
         Link(destination: help.url) {
             HStack(spacing: 6) {
                 Text(label)
-                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
-                    .accessibilityHidden(true)
+                OutwardArrow()
             }
             .font(.footnote.weight(.semibold))
             .fixedSize(horizontal: false, vertical: true)

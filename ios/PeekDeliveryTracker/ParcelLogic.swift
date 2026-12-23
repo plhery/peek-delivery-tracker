@@ -454,6 +454,21 @@ extension Parcel {
         returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
     }
 
+    /// After a missed delivery or a problem, or while customs asks the reader for something, the carrier waits on the reader:
+    /// the parcel's page says so and quotes it.
+    var carrierWaits: TrackingEvent? {
+        guard !isArchived, !returnInProgress, let event = currentEvent,
+              event.recipientAction != nil || [.failedAttempt, .exception].contains(event.stage) else { return nil }
+        return event
+    }
+
+    /// The carrier's words that the parcel's page and a link's sheet quote: those of the scan it waits on the reader for, or,
+    /// on a return in progress, of the one that started it, which say why.
+    var carrierWords: String? {
+        (returnInProgress ? (isArchived ? nil : returnStart) : carrierWaits)?
+            .description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+    }
+
     /// The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts.
     var lookStage: TrackingStage? { returnInProgress ? .returned : currentStage }
 

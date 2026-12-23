@@ -240,8 +240,7 @@ struct ParcelFeedbackQuestionView: View {
             HStack(spacing: 4) {
                 Text(localizer.text(key, ["carrier": help.name]))
                     .underline(color: Brand.ink.opacity(0.45))
-                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
-                    .accessibilityHidden(true)
+                OutwardArrow()
             }
             .font(.caption.weight(.semibold))
             .frame(minHeight: 36)
@@ -276,8 +275,7 @@ struct ParcelFeedbackQuestionView: View {
                 Text(localizer.text("feedback.contact.line", ["carrier": help.name]))
                     .underline(color: Brand.secondaryText.opacity(0.35))
                     .fixedSize(horizontal: false, vertical: true)
-                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
-                    .accessibilityHidden(true)
+                OutwardArrow()
             }
             .font(.footnote)
             .padding(.vertical, 6)

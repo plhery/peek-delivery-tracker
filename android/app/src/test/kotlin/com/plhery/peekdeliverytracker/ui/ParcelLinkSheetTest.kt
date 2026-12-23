@@ -105,6 +105,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ADD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ALREADY
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ANNOUNCEMENT
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CARD
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CARRIER_SAYS
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECK
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECKS_STOPPED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CLOSE
@@ -789,6 +790,29 @@ class ParcelLinkSheetTest {
         assertTrue(shows(text("parcel.carrierOutage", mapOf("carrier" to name))))
         compose.onNodeWithTag(LINK_OUTAGE_PAGE).performScrollTo().performClick()
         assertEquals(listOf("parcel-carrier-link"), links.actions.filter { it == "parcel-carrier-link" })
+    }
+
+    // As src/peek/ParcelPage.test.tsx: a return's card sends its reader to the sender, and the words that started it say why.
+    @Test
+    fun aLinkOnItsWayBackSaysWhyAndWhoToAskAndOnceBackOnlyWhoToAsk() {
+        val viewer = LinkFixtures.viewer()
+        val start = viewer.parcel.trackingEvents.first().copy(stage = TrackingStage.Exception, description = "Refused by the recipient")
+        val returning = viewer.copy(parcel = viewer.parcel.copy(returnScan = start.id, trackingEvents = listOf(start)))
+        val returned = returning.copy(
+            link = returning.link.copy(id = giftId),
+            parcel = returning.parcel.copy(trackingEvents = listOf(start.copy(stage = TrackingStage.Returned))),
+        )
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) returned else returning } })
+        open()
+        val dpd = mapOf("carrier" to CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName)
+        assertTrue(shows(text("link.returning", dpd)))
+        assertTrue(exists(LINK_CARRIER_SAYS))
+        assertTrue(shows(text("link.carrierSays", dpd)))
+        assertTrue(shows("“Refused by the recipient”"))
+        open(giftId)
+        assertTrue(shows(text("link.returned", dpd)))
+        assertFalse(shows(text("link.returning", dpd)))
+        assertFalse(exists(LINK_CARRIER_SAYS))
     }
 
     @Test

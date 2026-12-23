@@ -2949,6 +2949,32 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(shared.returnInProgress)
     }
 
+    /// As src/peek/ParcelPage.test.tsx: a shared parcel's card sends its reader to the sender, on the way back and once back.
+    @MainActor
+    func testASharedParcelsCardSaysWhoToAskAboutAReturn() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        let start = event(id, .exception, "2026-12-01T10:00:00Z")
+        let moving = makeParcel(id: id, events: [start])
+        let returning = localizer.text("link.returning", ["carrier": "DHL"])
+        XCTAssertEqual(localizer.sharedReturnLines(moving, carrier: "DHL"), [])
+        var back = moving
+        back.returnScan = start.id
+        XCTAssertEqual(localizer.sharedReturnLines(back, carrier: "DHL"), [returning])
+        // Its shop alone says so: its reader is the one who sent it back.
+        var sent = back
+        (sent.shop, sent.fromShop) = (ParcelShop(site: "amazon.de", returned: .underWay), FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(localizer.sharedReturnLines(sent, carrier: "DHL"), [])
+        back.trackingEvents.append(event(id, .returned, "2026-12-03T10:00:00Z"))
+        XCTAssertEqual(localizer.sharedReturnLines(back, carrier: "DHL"), [localizer.text("link.returned", ["carrier": "DHL"])])
+        back.carrierData = CarrierData(returnHeld: true)
+        XCTAssertEqual(localizer.sharedReturnLines(back, carrier: "DHL"),
+                       [localizer.text("parcel.returnUnderWay", ["carrier": "DHL"]), returning])
+    }
+
     /// As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel.
     @MainActor
     func testAReturnInProgressCountsAsShown() throws {

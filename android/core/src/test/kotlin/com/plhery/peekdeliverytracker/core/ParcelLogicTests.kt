@@ -1481,6 +1481,29 @@ class ParcelLogicTests {
         assertTrue(shared.returnInProgress)
     }
 
+    /** As src/peek/ParcelPage.test.tsx: a shared parcel's card sends its reader to the sender, on the way back and once back. */
+    @Test
+    fun aSharedParcelsCardSaysWhoToAskAboutAReturn() {
+        val localizer = Localizer(AppLanguage.En)
+        val id = UUID.randomUUID()
+        val start = event(id, TrackingStage.Exception, "2026-12-01T10:00:00Z")
+        val moving = makeParcel(id, events = listOf(start))
+        val returning = localizer.text("link.returning", mapOf("carrier" to "DHL"))
+        assertEquals(emptyList<String>(), localizer.sharedReturnLines(moving, "DHL"))
+        assertEquals(listOf(returning), localizer.sharedReturnLines(moving.copy(returnScan = start.id), "DHL"))
+        val back = moving.copy(returnScan = start.id, trackingEvents = listOf(start, event(id, TrackingStage.Returned, "2026-12-03T10:00:00Z")))
+        assertEquals(listOf(localizer.text("link.returned", mapOf("carrier" to "DHL"))), localizer.sharedReturnLines(back, "DHL"))
+        assertEquals(
+            listOf(localizer.text("parcel.returnUnderWay", mapOf("carrier" to "DHL")), returning),
+            localizer.sharedReturnLines(back.copy(carrierData = CarrierData(returnHeld = true)), "DHL"),
+        )
+        // Its shop alone says so: its reader is the one who sent it back.
+        val sent = moving.copy(
+            returnScan = start.id, shop = ParcelShop(site = "amazon.de", returned = ShopReturn.UnderWay), fromShop = FromShop(ShopId.Amazon, "Amazon"),
+        )
+        assertEquals(emptyList<String>(), localizer.sharedReturnLines(sent, "DHL"))
+    }
+
     /** As src/lib/returningShown.ts: a card or a page saying a return is in progress counts once a day for each parcel. */
     @Test
     fun aReturnInProgressCountsOnceADay() {

@@ -794,7 +794,7 @@ struct ParcelDetailView: View {
                     pickupPointCard(waitingAt, identity: branding)
                 }
                 if let words = carrierSays(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                    carrierSaysNote(words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
+                    CarrierSaysNote(words: words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
                 // for its handover has not gone quiet on the way: the card says the sender still has it.
@@ -1042,25 +1042,6 @@ struct ParcelDetailView: View {
     /// one that started it, which says why.
     private func carrierSays(_ parcel: Parcel) -> TrackingEvent? {
         parcel.returnInProgress ? (parcel.isArchived ? nil : parcel.returnStart) : carrierWaits(parcel)
-    }
-
-    private func carrierSaysNote(_ words: String, carrier: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "info.circle")
-                .font(.system(size: 17))
-                .foregroundStyle(Brand.secondaryText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(localizer.text("link.carrierSays", ["carrier": carrier])).font(.footnote.weight(.semibold))
-                Text(verbatim: "“\(words)”").font(.footnote).foregroundStyle(Brand.secondaryText)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.vertical, 14)
-        .padding(.horizontal, 16)
-        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.3)))
-        .accessibilityElement(children: .combine)
     }
 
     /// Where the parcel waits for collection, with a way to get there.
@@ -3028,6 +3009,34 @@ struct SameParcelNotice: View {
         }
         .foregroundStyle(tint)
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// What the carrier says of the parcel, quoted under its name: what it waits on the reader for, or, on a return in
+/// progress, the scan that started it. The parcel's page and a link's sheet show it.
+struct CarrierSaysNote: View {
+    let words: String
+    let carrier: String
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "info.circle")
+                .font(.system(size: 17))
+                .foregroundStyle(Brand.secondaryText)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(localizer.text("link.carrierSays", ["carrier": carrier])).font(.footnote.weight(.semibold))
+                Text(verbatim: "“\(words)”").font(.footnote).foregroundStyle(Brand.secondaryText)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 14)
+        .padding(.horizontal, 16)
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.secondary.opacity(0.3)))
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -172,6 +172,10 @@ struct ParcelLinkSheet: View {
                     // What the link carried all along comes out with the delivery.
                     GiftNote(note: links.route?.note, from: links.route?.from, inside: links.route?.name)
                 }
+                // On a return, the words that started it say why.
+                if !wrapped, let words = parcel.returnStart?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                    CarrierSaysNote(words: words, carrier: parcel.returnShop ?? checkedCarrier)
+                }
                 // A gift cannot be kept before it is delivered: that would show its number.
                 keeping(response, keepable: response.link.canKeep && !wrapped, followable: !wrapped)
                 // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
@@ -645,12 +649,13 @@ private struct SharedParcelCard: View {
                         Text(catalog.estimatesNote(writer, localizer: localizer, askOnly: parcel.writtenAheadLine != nil))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                     }
-                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
-                    // progress sends the reader to the sender.
-                    if !gift, parcel.returnShop == nil, parcel.heldReturn || parcel.returnInProgress {
-                        Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
-                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
-                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. Any
+                    // return sends the reader to the sender.
+                    if !gift {
+                        let carrier = catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName
+                        ForEach(localizer.sharedReturnLines(parcel, carrier: carrier), id: \.self) { line in
+                            Text(line).font(.caption).foregroundStyle(Brand.secondaryText)
+                        }
                     }
                     // The carrier's own site is down for every parcel; its page for the number, when the link shows it.
                     if !gift, let outage = parcel.shownCarrierOutage {
@@ -730,6 +735,16 @@ extension Localizer {
     func sharedParcelDetail(_ parcel: Parcel, now: Date = Date()) -> String? {
         let day = parcelCompletionDate(parcel, now: now) ?? parcelReturningSince(parcel, now: now) ?? parcelExpectedDay(parcel, now: now) ?? parcelCollectBy(parcel, now: now)
         return capitalized([parcel.pickupPlace, day].compactMap { $0 }.joined(separator: " · ")).nonEmpty
+    }
+
+    /// What a shared parcel's card says of its return to the sender, as the web's page does: Peek keeps following one
+    /// `carrier` still scans on its way back, and the sender is who to ask. Nothing of one its shop alone says is being
+    /// returned (`Parcel.returnShop`): its reader sent it back.
+    func sharedReturnLines(_ parcel: Parcel, carrier: String) -> [String] {
+        guard parcel.returnShop == nil, parcel.displayedCarrier != .unknown,
+              parcel.returnInProgress || parcel.currentStage == .returned else { return [] }
+        let sender = text(parcel.heldReturn || parcel.returnInProgress ? "link.returning" : "link.returned", ["carrier": carrier])
+        return parcel.heldReturn ? [text("parcel.returnUnderWay", ["carrier": carrier]), sender] : [sender]
     }
 
     /// "Arrives today, 13:00–17:00" while a gift is on its way; "Delivered today at 14:12" once it is there.

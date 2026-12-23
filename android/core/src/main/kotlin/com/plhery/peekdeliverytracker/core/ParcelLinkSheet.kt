@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -17,6 +18,21 @@ fun Localizer.sharedParcelDetail(parcel: Parcel, now: Instant = AppClock.now()):
     val line = listOfNotNull(parcel.pickupPlace, day).joinToString(" · ")
     val first = line.characterPrefix(1)
     return (first.uppercase(language.locale) + line.substring(first.length)).nonEmpty
+}
+
+/**
+ * What a shared parcel's card says of its return to the sender, as the web's page does: Peek keeps following one [carrier]
+ * still scans on its way back, and the sender is who to ask. Nothing of one its shop alone says is being returned
+ * ([returnShop]): its reader sent it back.
+ */
+fun Localizer.sharedReturnLines(parcel: Parcel, carrier: String): List<String> {
+    if (parcel.returnShop != null || parcel.displayedCarrier == CarrierId.Unknown) return emptyList()
+    if (!parcel.returnInProgress && parcel.currentStage != TrackingStage.Returned) return emptyList()
+    val held = parcel.heldReturn
+    return listOfNotNull(
+        "parcel.returnUnderWay".takeIf { held },
+        if (held || parcel.returnInProgress) "link.returning" else "link.returned",
+    ).map { text(it, mapOf("carrier" to carrier)) }
 }
 
 /**

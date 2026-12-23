@@ -135,14 +135,16 @@ import com.plhery.peekdeliverytracker.core.gift
 import com.plhery.peekdeliverytracker.core.giftDetail
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
-import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.masked
+import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
+import com.plhery.peekdeliverytracker.core.returnStart
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
+import com.plhery.peekdeliverytracker.core.sharedReturnLines
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -680,6 +682,10 @@ private fun LinkShared(
                     val words = response.link.giftWords
                     GiftNote(route?.note ?: words?.note, route?.from ?: words?.from, route?.name ?: words?.name)
                 }
+                // On a return, the words that started it say why.
+                if (!wrapped) {
+                    parcel.returnStart?.quotedWords?.let { CarrierSaysNote(it, parcel.returnShop ?: checkedCarrier, Modifier.testTag(LINK_CARRIER_SAYS)) }
+                }
                 // A gift cannot be kept before it is delivered: that would show its number.
                 Keeping(source, state, response, keeping, keepable = response.link.canKeep && !wrapped, followable = !wrapped)
                 // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
@@ -1203,16 +1209,12 @@ private fun SharedParcelCard(
                     parcel.writtenAheadBy?.takeIf { !gift && parcel.writtenDelivery }?.let { writer ->
                         EstimatesNote(writer, color = secondary, style = type.caption.sfLines(), textAlign = textAlign, askOnly = writtenAhead != null)
                     }
-                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
-                    // progress sends the reader to the sender.
-                    if (!gift && parcel.returnShop == null && (parcel.heldReturn || parcel.returnInProgress)) {
-                        Text(
-                            localizer.text(
-                                if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay",
-                                mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language)),
-                            ),
-                            color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
-                        )
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it. Any return
+                    // sends the reader to the sender.
+                    if (!gift) {
+                        for (line in localizer.sharedReturnLines(parcel, identities.displayName(parcel.displayedCarrier, language))) {
+                            Text(line, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
+                        }
                     }
                     // The carrier's own site is down for every parcel; its page for the number, when the link shows it.
                     val outage = parcel.shownCarrierOutage?.takeIf { !gift }
@@ -1738,6 +1740,7 @@ const val LINK_CHECK = "parcelLink.check"
 const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
+const val LINK_CARRIER_SAYS = "parcelLink.carrierSays"
 const val LINK_ADD = "parcelLink.add"
 const val LINK_FOLLOW = "parcelLink.follow"
 const val LINK_SIGN_IN = "parcelLink.signIn"

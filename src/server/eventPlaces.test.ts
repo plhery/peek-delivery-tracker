@@ -644,6 +644,20 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('shows the problem the filed carrier tells to the minute over the tracked carrier\'s scan of that minute', () => {
+    const scan = (id: string, source: string, stage: string, occurredAt: string, location: string | null) => ({
+      ...event(id, location, occurredAt), stage, provider_event_id: `${source}:${id}`,
+    });
+    // Filed under DPD France, tracked at DPD Germany, no handoff recorded.
+    const served = (withEventPlaces({
+      id: 'parcel', carrier: 'dpd-fr', carrier_data: { active_tracking_carrier: 'dpd-de' }, tracking_events: [
+        scan('depot', 'dpd-de', 'in_transit', '2026-10-13T10:54:59+00:00', null),
+        scan('appointment', 'dpd-fr', 'exception', '2026-10-13T10:54:00+00:00', 'Lyon'),
+      ],
+    }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(served.map(({ id, relay_of }) => [id, relay_of])).toEqual([['depot', 'appointment'], ['appointment', undefined]]);
+  });
+
   it('serves two providers\' rows of one scan, with no carrier\'s scan beside them, as one step', () => {
     const copy = (id: string, provider: string, stage: string, occurredAt: string, location: string | null, description: string) => ({
       ...event(id, location, occurredAt), stage, description, provider_event_id: `unknown:${id}`, universal_provider: provider,

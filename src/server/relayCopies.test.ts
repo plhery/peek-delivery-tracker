@@ -591,6 +591,35 @@ describe('relayCopies', () => {
     ]))).toEqual(new Set(['sorted']));
   });
 
+  it('pairs the rows of one minute when no handoff is recorded, one carrier keeping minutes and the other seconds', () => {
+    // Filed under DPD France and tracked at DPD Germany: both tell the same scans.
+    const at = (id: string, source: string, stage: string, time: string, location?: string) => ({ ...scan(id, source, stage, `2026-10-${time}Z`), location });
+    const shared = (tracking_events: object[]) => ({ carrier: 'dpd-fr', carrier_data: { active_tracking_carrier: 'dpd-de' }, tracking_events });
+    const row = shared([
+      at('hub', 'dpd-de', 'in_transit', '12T13:37:52'),
+      at('hub-copy', 'dpd-fr', 'in_transit', '12T13:37:00', 'EXAMPLE DEPOT'),
+      at('depot', 'dpd-de', 'in_transit', '13T10:54:59'),
+      at('depot-problem', 'dpd-fr', 'exception', '13T10:54:00', 'EXAMPLE DEPOT'),
+      // The next minute, two rows with seconds, and a delivery that only one of the two tells.
+      at('round', 'dpd-de', 'out_for_delivery', '14T06:41:02'),
+      at('round-before', 'dpd-fr', 'out_for_delivery', '14T06:40:00'),
+      at('loaded', 'dpd-de', 'in_transit', '14T07:10:12'),
+      at('loaded-other', 'dpd-fr', 'in_transit', '14T07:10:40'),
+      at('tried', 'dpd-de', 'failed_attempt', '14T11:20:31'),
+      at('signed', 'dpd-fr', 'delivered', '14T11:20:00'),
+    ]);
+    expect(relayCopies(row)).toEqual(new Map([['hub-copy', 'hub'], ['depot-problem', 'depot']]));
+    // Of a minute's two rows, the one in the scan's stage is its copy; a scan at the copy's own second comes first.
+    expect(relayCopies(shared([
+      at('sorted', 'dpd-de', 'in_transit', '12T13:37:52'),
+      at('accepted-copy', 'dpd-fr', 'accepted', '12T13:37:00'),
+      at('sorted-copy', 'dpd-fr', 'in_transit', '12T13:37:00'),
+      at('left', 'dpd-de', 'in_transit', '12T18:05:00'),
+      at('left-later', 'dpd-de', 'in_transit', '12T18:05:09'),
+      at('left-copy', 'dpd-fr', 'in_transit', '12T18:05:00'),
+    ]))).toEqual(new Map([['sorted-copy', 'sorted'], ['left-copy', 'left']]));
+  });
+
   it('puts the rows of two other carriers that tell one scan both under it, and announces the one stored first', () => {
     const at = (id: string, source: string, stage: string, occurred: string, stored: string) => ({ ...scan(id, source, stage, occurred, stored) });
     // Spring GDS tracks the parcel; Royal Mail, which delivers it, and AliExpress, which sold it, tell its scans too.

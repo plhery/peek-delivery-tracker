@@ -66,7 +66,10 @@
  * second as a row of the carrier tracking the parcel now, in the same stage or,
  * off a minute's first second, in any (JS Express tells Royal Mail's acceptance
  * as in transit), from places that do not conflict once their words are read
- * ("UTRECHT NL" and "Utrecht, UT, NL"), goes under that row. So does a third carrier's row in a
+ * ("UTRECHT NL" and "Utrecht, UT, NL"), goes under that row. So does the row of
+ * the carrier the parcel is filed under when one of the two keeps minutes and the
+ * other seconds within that minute, in any stage but a delivery only one of them
+ * tells (DPD France tells DPD Germany's scans, a problem among them). So does a third carrier's row in a
  * handed-over parcel that no relay pair holds (Australia Post's rows of a
  * Parcelforce parcel EMS carries on), even under a scan that has the earlier
  * carrier's copy under it already.
@@ -276,7 +279,10 @@ export function relayCopies(row: JsonObject): Map<string, string> {
       offset: statedOffset(event.time),
     }))
     .filter((scan) => Number.isFinite(scan.at) && scan.source !== '' && scan.source !== 'app');
-  if (!earlier) return withCountryCopies(rows, otherCarrierCopies(rows, currentCarrier(row)));
+  if (!earlier) {
+    const current = currentCarrier(row);
+    return withCountryCopies(rows, withMinuteCopies(rows, otherCarrierCopies(rows, current), String(row.carrier ?? ''), current));
+  }
   const same = sameRows(rows, earlier);
   const scans = rows.filter((scan) => !same.has(scan.id));
   const candidates = scans.filter((copy) => copy.source === earlier).flatMap((copy) => scans
@@ -420,6 +426,33 @@ function otherCarrierCopies(
       if (!scan) continue;
       pairs.set(copy.id, scan.id);
       held.set(scan.id, new Set([...held.get(scan.id) ?? [], copy.source]));
+    }
+  }
+  return pairs;
+}
+
+/**
+ * The pairs, with those of a parcel filed under one carrier and tracked at another, no handoff recorded: a row of the
+ * first that no pair holds goes under the second's nearest scan of its minute that holds none, when one of the two keeps
+ * minutes and the other seconds (`sameMinuteScan`), in its stage first, then in any but a delivery that only one tells.
+ */
+function withMinuteCopies(
+  scans: readonly Pick<Scan, 'id' | 'stage' | 'source' | 'at' | 'words'>[], pairs: Map<string, string>, filed: string, current: string,
+): Map<string, string> {
+  if (filed === current) return pairs;
+  const held = new Set(pairs.values());
+  const copies = scans.filter((scan) => scan.source === filed && !pairs.has(scan.id))
+    .sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  for (const sameStage of [true, false]) {
+    for (const copy of copies) {
+      if (pairs.has(copy.id)) continue;
+      const scan = scans.filter((other) => other.source === current && !held.has(other.id)
+        && (sameStage ? other.stage === copy.stage : copy.stage !== 'delivered' && other.stage !== 'delivered')
+        && sameMinuteScan(copy.at, copy.words, other.at, other.words))
+        .sort((a, b) => Math.abs(a.at - copy.at) - Math.abs(b.at - copy.at) || a.id.localeCompare(b.id))[0];
+      if (!scan) continue;
+      pairs.set(copy.id, scan.id);
+      held.add(scan.id);
     }
   }
   return pairs;

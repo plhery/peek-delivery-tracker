@@ -90,7 +90,7 @@ Por esta ordem:
 :::steps
 - Vê o seguimento | Abre o link do e-mail da transportadora ou a encomenda em «Minha conta». Se encomendaste vários produtos, cada um pode chegar num dia diferente.
 - Procura e pergunta | Se não estavas, a transportadora tenta outra vez e avisa-te por SMS. Depois, a encomenda espera na franquia até 10 dias. Pergunta em casa e aos vizinhos.
-- Fala com a Darty | Usa o formulário de contacto ou liga para o 210 042 210, todos os dias das 10h às 20h (das 10h às 21h de 21 de novembro a 23 de dezembro). Indica o número da encomenda.
+- Fala com a Darty | Usa o formulário de contacto ou liga para o 210 042 210, todos os dias das 10h às 20h. Indica o número da encomenda.
 - Livro de Reclamações | Se o problema não se resolver, a Darty tem no fundo de cada página o link para o Livro de Reclamações eletrónico, onde podes registar uma reclamação.
 - Reembolso ou artigo novo | Segundo a lei, o risco de perda só passa para ti quando a encomenda chega às tuas mãos ou às de alguém que indicaste e que não seja a transportadora. Se não aparecer, pede o reembolso ou um novo envio.
 :::
@@ -121,7 +121,7 @@ O Peek mostra o que a transportadora publica. As reclamações, os reembolsos e 
 - [Darty: Perguntas Frequentes](https://darty.pt/pages/faqs) – compras na MediaMarkt continuam válidas, reparações, cartões oferta, Cartão de Crédito MediaMarkt, nova password, conta com o mesmo e-mail
 - [Darty: Gerir as Minhas Encomendas](https://darty.pt/pages/minhas-encomendas) – e-mail da transportadora, link em tempo real, Minha conta, SMS, produto errado, até 10 dias úteis, nova previsão
 - [Darty: Enviar para uma morada ou recolher na loja](https://darty.pt/pages/enviar-morada-recolher-loja) – 24 horas a 5 dias úteis, 22h, vários produtos, 30 dias na loja, PIN, documentos, terceiros, 30 minutos antes, 48 horas, guia de entrega, 72 horas, serviços extra, horários, equipamento antigo
-- [Darty: Entrega numa Morada](https://darty.pt/pages/entrega-numa-morada) – 49 €, 1 a 3 dias úteis, Portugal continental, volumosos, portes por artigo, horário de Natal do 210 042 210 (lida a 9 de novembro de 2026)
+- [Darty: Entrega numa Morada](https://darty.pt/pages/entrega-numa-morada) – 49 €, 1 a 3 dias úteis, Portugal continental, volumosos, portes por artigo (lida a 9 de novembro de 2026)
 - [Darty: Recolha em Loja](https://darty.pt/pages/recolha-em-loja) – e-mail, documento, grátis
 - [Darty: Condições gerais de utilização e venda](https://darty.pt/pages/termos-e-condicoes) – 2 a 5 dias úteis, 7 dias úteis na loja, segunda tentativa, SMS, franquia 10 dias, 30 dias para devolver
 - [Darty: Devoluções e Incidências de Produtos](https://darty.pt/pages/devolucoes-incidencias) – 30 dias, formulário ou telefone, loja, 24 horas, 30 kg, guia da transportadora, custo do transporte, transferência bancária, 7 e 14 dias

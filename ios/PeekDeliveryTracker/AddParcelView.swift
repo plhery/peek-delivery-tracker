@@ -1719,7 +1719,8 @@ struct AddParcelView: View {
             errorMessage = nil
             duplicateParcelID = nil
             trackingInput = draft.trackingInput
-            label = draft.label
+            // An order given its number keeps its name.
+            if orderForNumber == nil || !draft.label.isEmpty { label = draft.label }
             trackingURL = ""
             carrierOverride = nil
             asTyped = nil

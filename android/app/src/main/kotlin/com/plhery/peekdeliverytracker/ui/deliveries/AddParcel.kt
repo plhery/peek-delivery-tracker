@@ -878,12 +878,12 @@ private class AddActions(
     /**
      * `fill(_:)`: what another app shared, in the field on the snappy spring, at once under Reduce Motion, with its name,
      * no error, and the number settled. It is another parcel: nothing typed or chosen for the one before, its name, link,
-     * postcode, house number, phone digits or carrier, goes with it.
+     * postcode, house number, phone digits or carrier, goes with it. An order given its number keeps its name.
      */
     fun fill(label: String, text: String) {
         motion.duration = if (reduceMotion) null else FILL_MOTION
         clearErrors()
-        form.label = label
+        if (request.order == null || label.isNotEmpty()) form.label = label
         form.pick = null
         form.asTyped = null
         form.pickedCountry = null

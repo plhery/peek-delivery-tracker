@@ -286,6 +286,18 @@ class SharedDraftTest {
         assertEquals("Running shoes", fieldText(ADD_NAME))
     }
 
+    /** Add up for an order's number: the text shared is that number, and the order keeps its name. */
+    @Test
+    fun aDraftSharedWhileAnOrderIsGivenItsNumberLeavesTheOrdersName() {
+        show()
+        compose.runOnIdle { deliveries.addNumber(ParcelOrderFixtures.shoes) }
+        settle()
+        share("1Z999AA10123456784")
+        comeBack()
+        assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
+        assertEquals(ParcelOrderFixtures.shoes.label, fieldText(ADD_NAME))
+    }
+
     @Test
     fun anExpiredDraftOrOneAlreadyTakenOpensNothing() {
         share("1Z999AA10123456784", age = 601)

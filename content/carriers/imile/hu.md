@@ -3,7 +3,7 @@ title: iMile csomagkövetés: számok, státuszok és kézbesítés
 description: Kövesd iMile csomagodat: hogyan néznek ki az iMile számok, mit jelentenek az angol szkennelések, ki kézbesít nálad és hogyan éred el az iMile-t.
 slug: imile-csomagkovetes
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Az iMile egy 2017-ben Dubaiban alapított e-kereskedelmi kézbesítő vállalat. Határokon át szállít csomagokat, többek között Kínából, vámkezeli őket, és egyes országokban saját futárokkal végzi az utolsó mérföldes kézbesítést. Kövesd a számot az iMile saját oldalán, az [imile.com/track](https://www.imile.com/en/track) címen, vagy a fenti mezőben. A szám az üzlettől érkezik, a rendelésed szállítási adatai között.
@@ -86,10 +86,10 @@ Az iMile követési oldalán található egy kézbesítési igazolás nézet, am
 
 ## iMile telefonszám és ügyfélszolgálat
 
-A 2026. október 22-én olvasott adatok szerint az iMile ezeket a csatornákat sorolja fel:
+A 2026. december 23-án olvasott adatok szerint az iMile ezeket a csatornákat sorolja fel:
 
 - **iMile Chat**: az imile.com jobb alsó sarkában lévő chat gomb egy virtuális asszisztenst nyit meg, amely angolul, arabul, spanyolul, olaszul, portugálul, magyarul vagy németül válaszol.
-- **Ausztrália**: forródrót +61 272 557 988, e-mail customerservice-aus@imile.me, és +61 423796724 kizárólag WhatsApp-üzenetekhez.
+- **Magyarország**: telefon +36 1 533 3845, e-mail customerservice-hun@imile.me. **Ausztrália**: forródrót +61 272 557 988, e-mail customerservice-aus@imile.me, és +61 423796724 kizárólag WhatsApp-üzenetekhez.
 - **Egyesült Királyság**: nincs telefonszám vagy e-mail. A brit jogi tájékoztató csak a céget és a székhelyét nevezi meg.
 - **USA, Kanada, Írország**: nincs közzétett elérhetőség.
 - **Customer Support űrlap**: az imile.com oldalon, „a query or need assistance regarding your shipment” esetére, bár cégnevet és napi rendelésszámot is kér.
@@ -127,7 +127,7 @@ Igen. Az iMile 2017-ben Dubaiban alapított kézbesítő vállalat, saját köve
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – követési oldal, „ORDER STATUS”, üres eredmény, kézbesítési igazolás nézet
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – követés, forródrót átütemezéshez, címváltoztatás, Online Bot, kézbesítési igazolás, nem működő link
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – saját utolsó mérföldes csapat, útvonalak Kínából
-- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – felsorolt országok, német és olasz cégek, ausztrál forródrót, e-mail és WhatsApp, nincs brit elérhetőség
+- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – felsorolt országok, magyar telefonszám és e-mail, német és olasz cégek, ausztrál forródrót, e-mail és WhatsApp, nincs brit elérhetőség
 - [iMile: Legal Notice (Australia)](https://www.imile.com/AU-en/LegalNotice) – iMile Delivery & Logistic Pty Ltd, telefon, e-mail
 - [iMile: Legal Notice (United Kingdom)](https://www.imile.com/GB-en/LegalNotice) – iMile Logistics Co., Ltd., csak bejegyzett cím
 - [iMile: Customer Support](https://www.imile.com/en/CustomerService/CustomerSupport) – kapcsolatfelvételi űrlap és mezői

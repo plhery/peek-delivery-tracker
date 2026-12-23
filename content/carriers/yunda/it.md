@@ -3,14 +3,14 @@ title: Tracciamento Yunda Express: codici, stati e 95546
 description: Traccia un pacco Yunda Express (韵达快递) in Cina: codici da 13 e 15 cifre, stati cinesi, gestione resi e supporto clienti 95546 a Shanghai.
 slug: tracciamento-yunda
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, in cinese *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) è una delle principali reti nazionali di spedizioni espresse in Cina, con sede nel distretto di Qingpu a Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda offre spedizioni espresse, tra cui e-commerce ed espresso internazionale, oltre a magazzinaggio, trasporto merci (*韵达快运*), catena del freddo e servizi di supply chain. Puoi verificare una lettera di vettura nazionale su [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) oppure incollare il codice Yunda da 13 o 15 cifre nel riquadro qui sopra.
 
 ## Codici di tracciamento Yunda Express (13 e 15 cifre)
 
-Le lettere di vettura nazionali cinesi di Yunda Express sono sequenze puramente numeriche di **13 o 15 cifre**:
+Le lettere di vettura nazionali cinesi di Yunda Express sono sequenze puramente numeriche di **13 o 15 cifre** che non iniziano con `76` o `77` (Yunda considera internazionali quei numeri e rimanda al suo sito internazionale):
 
 | Formato (inventato) | Che cos’è |
 | --- | --- |

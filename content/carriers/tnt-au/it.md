@@ -3,7 +3,7 @@ title: Tracciamento TNT Australia: codici, stati e assistenza
 description: Traccia spedizioni nazionali TNT Australia: codici da 3 lettere + 9 cifre, stati di deposito, riconsegna lunedì–venerdì e supporto 13 11 50.
 slug: tracciamento-tnt-australia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 TNT Australia (*TNT Express Australia*, in integrazione con FedEx Express) trasporta pacchi, documenti e pallet in tutta l’Australia attraverso i propri depositi ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Le spedizioni internazionali hanno un tracciamento separato (vedi [TNT](carrier:tnt)); quelle nazionali australiane dispongono di una ricerca dedicata su [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ La pagina di dettaglio nazionale di TNT Australia mostra quattro colonne — `St
 
 L’[Help Center di TNT Australia](https://www.tnt.com/express/en_au/site/support.html) indica cosa fare se perdi una consegna o devi riprogrammarla:
 
-- **Se il corriere ha lasciato un avviso:** utilizza il servizio TNT Re-delivery Service per prenotare una nuova data di consegna.
+- **Se il corriere ha lasciato un avviso:** inserisci il suo numero sul sito [Sorry We Missed You](https://www.tnt.com.au/swmy/) di TNT per prenotare una nuova consegna o il ritiro al deposito. Se l’avviso dice che il pacco è in un negozio (FedEx / TNT Local Exchange), hai [7 giorni dal tentativo di consegna](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) per ritirarlo con l’avviso e un documento con foto; poi torna al mittente.
 - **Se non c’è alcun avviso (o la consegna non è ancora stata tentata):** contatta TNT Australia comunicando codice di spedizione, indirizzo completo e data desiderata per la riconsegna.
 - **Riconsegne solo dal lunedì al venerdì:** TNT Australia specifica che gli ordini possono essere riconsegnati unicamente dal lunedì al venerdì.
 - **`New delivery address required`:** il pacco rimane nel deposito indicato nella colonna `Depot` finché non fornisci un altro indirizzo o non lo ritiri; contatta TNT Australia. Vedi anche le guide su [consegna mancata](guide:missed-delivery) e [tracciamento fermo](guide:tracking-not-updating).

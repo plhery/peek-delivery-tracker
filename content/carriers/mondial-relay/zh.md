@@ -3,7 +3,7 @@ title: Mondial Relay 物流查询：单号、法语状态与取件点
 description: 查询 Mondial Relay 包裹：8 位单号与收件邮编查找、法语物流状态中文说明、Point Relais 与自提柜保管期限以及客服联系方式。
 slug: mondial-relay-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay 是隶属于 InPost 集团的法国包裹快递公司，负责将包裹派送至 Point Relais（作为取件点的本地合作商户）、自提柜以及收件人住址。你可以在 [Mondial Relay 比利时查询页面](https://www.mondialrelay.be/fr-be/suivi-de-colis/)输入 8 位发货编号和收件邮编查询，或直接将单号粘贴到上方输入框中。包裹发出后你会通过邮件或短信收到单号，寄件人同样掌握该单号。
@@ -45,7 +45,7 @@ Mondial Relay 官方查询页面仅提供法语（比利时站提供法语或荷
 
 **取件方式。** 在比利时，前往 Point Relais 取件需出示有效身份证件，或提供 Mondial Relay 通过邮件或短信发送的 PIN 码；在自提柜取件则需输入邮件、短信或应用中的 6 位取件码。他人也可代领：凭你的取件码，或在 Point Relais 同时出示代领人本人和你的有效身份证件原件。
 
-**保管期限。** 在比利时为 5 个自然日（含周日和法定节假日），不可延期：周三送达的包裹保管至周一，逾期退回寄件人。荷兰的 Point Relais 同样保管 5 天。InPost 页面说明西班牙和葡萄牙的境内包裹保管 5 天，不过葡萄牙有一处页面也写了 8 天。法国的具体保管期限请查看 Mondial Relay 法国网站。
+**保管期限。** 在法国和比利时为 5 个自然日（含周日和法定节假日），不可延期：周三送达的包裹保管至周一，逾期退回寄件人。荷兰的 Point Relais 同样保管 5 天。InPost 页面说明西班牙和葡萄牙的境内包裹保管 5 天，不过葡萄牙有一处页面也写了 8 天。
 
 **更改取件点。** 在比利时，包裹交由 Mondial Relay 揽收后无法更改取件点。如果原取件点歇业或满仓无法接收，你会收到邮件或短信让你等待或另选网点；若未回复，Mondial Relay 可能会为你指定附近的替代网点。
 
@@ -55,7 +55,7 @@ Mondial Relay 官方查询页面仅提供法语（比利时站提供法语或荷
 
 在比利时，Mondial Relay 仅向寄件人（商家或个人卖家）理赔，因此包裹丢失和破损均需通过寄件人处理。
 
-- **物流停滞：** 超过比利时与荷兰通常的 3 至 6 个工作日仍未到达 Point Relais？在比利时可发送邮件至 customerservice@mondialrelay.be 或拨打 +32 2 340 06 10（提供单号）。另见[物流为什么停止更新](guide:tracking-not-updating)（英文）。
+- **物流停滞：** 超过比利时与荷兰通常的 3 至 6 个工作日仍未到达 Point Relais？在法国，包裹在同一地点停滞 5 天后可填写联系表单；在比利时可发送邮件至 customerservice@mondialrelay.be 或拨打 +32 2 340 06 10（提供单号）。另见[物流为什么停止更新](guide:tracking-not-updating)（英文）。
 - **丢失：** 请联系寄件人；Mondial Relay 会在收到报失后 10 天内联系寄件人，并按所投保额度赔付。如果是通过 Vinted 或其他合作平台寄出的包裹，待调查确认丢失后，由对应平台按平台规则赔付。
 - **破损：** 请在 Point Relais 当场拒收，因为一旦签收取走，Mondial Relay 不再受理破损索赔。
 
@@ -63,7 +63,7 @@ Mondial Relay 官方查询页面仅提供法语（比利时站提供法语或荷
 
 各国客服联系渠道如下：
 
-- **法国：** 请查看 Mondial Relay 法国网站的联系页面。
+- **法国：** 拨打 [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/)（按市话标准计费），周一至周五 8:00–19:00、周六 8:00–18:00，或填写[联系表单](https://www.mondialrelay.fr/contact-clients-particuliers/)。
 - **比利时：** 拨打 +32 2 340 06 10（按市话标准计费），周一至周五 8:00–19:00、周六 8:00–18:00，或发邮件至 customerservice@mondialrelay.be。
 - **西班牙和葡萄牙：** 现已并入 InPost，西班牙免费电话 900 900 137，葡萄牙电话 211 245 624。
 
@@ -85,7 +85,7 @@ Peek 会在地图上标出每条扫描对应的物流站点，同时在官方提
 
 ### Mondial Relay 派送需要多久？
 
-在比利时，Mondial Relay 的目标是从寄件人投递到送达 Point Relais 平均用时 3 个工作日，当地 Point Relais 周二至周六接收包裹派送。
+在法国本土，Mondial Relay 的目标是寄件后平均 3 至 5 个工作日送达，当地 Point Relais 周一至周六接收包裹；在比利时平均为 3 个工作日，当地 Point Relais 周二至周六接收包裹。
 
 ### Mondial Relay 和 InPost 是同一家公司吗？
 
@@ -122,8 +122,8 @@ Peek 会在地图上标出每条扫描对应的物流站点，同时在官方提
 - [InPost: Mondial Relay Nederland maakt plaats voor InPost](https://inpost.nl/) – 荷兰市场向 InPost 品牌过渡
 - [InPost: Quiénes somos](https://www.inpost.es/quienes-somos) – 西班牙业务整合
 - [InPost: Quem somos](https://www.inpost.pt/quem-somos) – 葡萄牙业务整合
-- [InPost: Empresa de Paquetería Europea](https://www.mondialrelay.es/) – 西班牙网站跳转
-- [InPost: Empresa de Encomendas](https://www.mondialrelay.pt/) – 葡萄牙网站跳转
+- [InPost: Empresa de Paquetería Europea](https://www.inpost.es/) – 西班牙网站跳转
+- [InPost: Empresa de Encomendas](https://www.inpost.pt/) – 葡萄牙网站跳转
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – 西班牙热线与 5 天保管期
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – 葡萄牙热线与 5 天保管期
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – 5 天或 8 天保管期说明

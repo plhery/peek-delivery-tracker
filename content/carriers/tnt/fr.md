@@ -3,7 +3,7 @@ title: TNT suivi colis : bon de transport, statuts et livraison
 description: Suivre un colis TNT : le bon de transport à 16 ou 9 chiffres, le sens des statuts, l'avis de passage, le retrait, la douane, les réclamations et le contact.
 slug: tnt-suivi-colis
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 En France, les services TNT sont proposés par FedEx Express FR. Ton colis porte un numéro de bon de transport : 16 chiffres pour un envoi en France, 9 pour un envoi international (8 ou 9 selon la FAQ de TNT). Suis-le sur le [Suivi colis de tnt.fr](https://www.tnt.fr/public/suivi_colis/recherche/index.do), sur tnt.com, ou colle-le dans le champ ci-dessus.
@@ -83,14 +83,14 @@ Pour une question sur le montant des droits et taxes d'un envoi international, T
 
 **Qui réclame, et quand.** Les conditions de TNT pour l'Europe, qui couvrent les envois partis d'Europe, laissent 21 jours pour faire une réclamation : après la livraison pour un dommage ou un retard, après la date de livraison prévue pour une perte. Un envoi parti d'ailleurs relève des conditions de la société TNT qui l'a pris en charge. Pour un envoi national, c'est le titulaire du compte TNT qui a commandé le transport, en général l'expéditeur, qui envoie la déclaration de litige marchandise à fr-litiges-tnt@fedex.com : préviens la boutique. Pour un envoi international, l'expéditeur ou le destinataire peut la faire, en passant par le Service Clients international. Faute d'accord amiable, un consommateur peut saisir gratuitement le médiateur AME CONSO dans l'année qui suit sa réclamation écrite. Voir [colis endommagé](guide:damaged-parcel) et [colis perdu](guide:lost-parcel).
 
-**Arnaques.** TNT signale de faux services clients sur des numéros surtaxés en 0 899 (les siens passent par tnt.fr et des numéros en 0825), de faux sites qui font payer par Western Union, et des e-mails en anglais sur une « anomalie de livraison » avec un reçu à télécharger : ne clique pas sur le lien. La douane, elle, ne te réclame jamais de droits et taxes par SMS ou par e-mail. Voir [arnaque colis par SMS](guide:delivery-scam-texts).
+**Arnaques.** TNT signale de faux services clients sur des numéros surtaxés en 0 899 (les siens passent par tnt.fr et des numéros en 0806), de faux sites qui font payer par Western Union, et des e-mails en anglais sur une « anomalie de livraison » avec un reçu à télécharger : ne clique pas sur le lien. La douane, elle, ne te réclame jamais de droits et taxes par SMS ou par e-mail. Voir [arnaque colis par SMS](guide:delivery-scam-texts).
 
 ## Contacter TNT : téléphone, formulaire et horaires
 
-Pages de contact de TNT, lues le 27 octobre 2026 :
+Pages de contact de TNT, lues le 23 décembre 2026 :
 
-- **Envoi en France métropolitaine** : 0825 033 033, du lundi au vendredi de 8 h à 18 h, 0,20 €/min + prix de l'appel.
-- **Envoi international, DROM-COM compris** : 0825 071 071, mêmes horaires, même coût.
+- **Envoi en France métropolitaine** : 0806 23 33 33, du lundi au vendredi de 8 h à 18 h, service gratuit + prix de l'appel.
+- **Envoi international, DROM-COM compris** : 0806 23 71 71, mêmes horaires, même coût.
 - **Par écrit** : le formulaire de contact de tnt.fr, objet « Question sur un envoi » ou « Réclamation » (colis non reçu, retard de livraison).
 
 ## Suivre un colis TNT avec Peek

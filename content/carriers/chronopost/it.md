@@ -3,7 +3,7 @@ title: Chronopost tracking: pacco dalla Francia, stati e ritiro
 description: Segui un pacco Chronopost dalla Francia in Italia: com'è fatto il numero, cosa significano gli stati in francese, punti Pickup, problemi e contatti.
 slug: chronopost-tracking
 published: 2026-11-14
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost è il corriere espresso francese del gruppo La Poste e fa parte di Geopost, la divisione pacchi a cui appartengono anche DPD e [BRT](carrier:brt). Questa guida è pensata per chi aspetta in Italia o nella Svizzera italiana una spedizione partita dalla Francia con Chronopost, per esempio da un negozio online, con una parte dedicata ai punti di ritiro in Francia. Segui il pacco su chronopost.fr o incolla il codice qui sopra. Anche laposte.fr risponde ai numeri Chronopost, ma può omettere scansioni e riferimenti presenti su Chronopost.
@@ -77,7 +77,7 @@ Poi il pacco torna automaticamente al mittente ([pacco non ritirato](guide:uncol
 Oltre alla pagina contatti su chronopost.fr, La Poste Groupe, Geopost e Pickup indicano (al 14 novembre 2026):
 
 - **Léonard**, chatbot di Chronopost con passaggio a un operatore per i casi complessi.
-- **Telefono:** `09 69 39 13 91` (numero francese, utile se mancano i codici di ritiro).
+- **Telefono:** `09 69 39 13 91` (numero francese a tariffa normale, utile se mancano i codici di ritiro), dal lunedì al venerdì dalle 8:00 alle 19:00, esclusi i festivi, e il sabato dalle 8:00 alle 12:00.
 - **Shop2Shop** (es. acquisti su leboncoin): chronoshop2shop.fr.
 
 Se un reclamo scritto, datato e firmato inviato a Chronopost resta senza risposta per almeno due mesi, o la risposta non ti soddisfa, puoi rivolgerti al *Médiateur du Groupe La Poste* entro un anno dal reclamo.

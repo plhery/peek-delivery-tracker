@@ -3,7 +3,7 @@ title: Sledovanie 17FEIA: čísla FEI…YQ, stavy a doručenie
 description: Sledujte balík 17FEIA (一起飞) z Číny: 17-znakový formát FEI…YQ, stavy "Awaiting carrie scan" a colnice, odovzdanie DPD/DHL/FedEx a podpora.
 slug: 17feia-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sledujte balík 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) z Číny vložením jeho 17-znakového čísla `FEI…YQ` (`FEI`, dve písmená ako `SZ`, desať číslic a `YQ`) do poľa vyššie alebo na www.17feia.com. 17FEIA odosiela balíky zo svojich skladov v Šen-čene alebo Šanghaji, vybavuje dovozné colné konanie a odovzdáva doručenie miestnemu partnerovi — keď jej záznam uvedie DPD Germany, DHL alebo FedEx s číslom partnera, Peek odovzdanie sleduje automaticky.
@@ -55,7 +55,7 @@ Záznam 17FEIA dáva väčšine riadkov krátky čínsky štítok a riadok textu
 
 ## Kto doručuje balíky 17FEIA
 
-Po dovoznom colnom konaní odovzdá 17FEIA balík dopravcovi, ktorý ho doručí k vám. Peek nemohol skontrolovať web 17FEIA, takže táto stránka neobsahuje zoznam jej partnerov ani doručovacích oblastí.
+Po dovoznom colnom konaní odovzdá 17FEIA balík dopravcovi, ktorý ho doručí k vám. Na webe [17feia.com](https://www.17feia.com/) inzeruje 17FEIA doručenie už od 7 dní v Európe, 6 dní v Spojenom kráľovstve a 12 dní v USA.
 
 **Čo ukazuje kód Peeku.** Peek pozná tri názvy, ktoré 17FEIA dáva svojim partnerom: DPD-DE pre [DPD Germany](carrier:dpd-de), DE-DHL pre [DHL](carrier:dhl) v Nemecku a FEDEX-GROUND pre [FedEx](carrier:fedex). Zo záznamu 17FEIA číta päť destinácií: Nemecko, Francúzsko, Holandsko, Poľsko a Spojené štáty. Jedna história v kóde Peeku ukazuje, ako DHL v Nemecku preberá balík smerujúci do Francúzska, aby ho odovzdalo spoločnosti, ktorá tam doručuje.
 
@@ -79,7 +79,7 @@ Po dovoznom colnom konaní odovzdá 17FEIA balík dopravcovi, ktorý ho doručí
 
 ## Kontakt a zákaznícka podpora 17FEIA
 
-Web 17FEIA odpovedal Peeku kontrolou proti botom, takže táto stránka neuvádza žiadne kontaktné údaje pre 17FEIA. Ohľadom objednávky sa obráťte na predajcu alebo preposielaciu službu, ktorá zásielku objednala: oni sú zákazníkmi 17FEIA. Ohľadom doručenia sa obráťte na doručujúceho dopravcu.
+Na webe [17feia.com](https://www.17feia.com/) uvádza 17FEIA (k 23. decembru 2026) telefón `400-880-9976`, čínske servisné číslo, e-mail `info@17feia.com` a adresu kancelárie v Šanghaji: `上海市闵行区中春路7001号明谷科技园G栋7层`. Ohľadom objednávky sa obráťte na predajcu alebo preposielaciu službu, ktorá zásielku objednala: oni sú zákazníkmi 17FEIA. Ohľadom doručenia sa obráťte na doručujúceho dopravcu.
 
 ## Sledujte balík 17FEIA s Peekom
 
@@ -113,7 +113,7 @@ Miestny dopravca, ktorému 17FEIA odovzdá balík po dovoznom preclení. Kód Pe
 
 ### Koho kontaktovať, ak môj balík 17FEIA uviazol alebo chýba?
 
-Kontaktujte predajcu alebo preposielaciu službu, ktorá zásielku objednala: oni sú zákazníkom 17FEIA (web 17FEIA odpovedal Peeku kontrolou proti botom, takže táto stránka neuvádza telefón ani e-mail 17FEIA). Len čo balík naskenoval miestny dopravca, obráťte sa ohľadom doručenia na neho.
+Kontaktujte predajcu alebo preposielaciu službu, ktorá zásielku objednala: oni sú zákazníkom 17FEIA (na svojom webe uvádza telefón `400-880-9976` a e-mail `info@17feia.com`). Len čo balík naskenoval miestny dopravca, obráťte sa ohľadom doručenia na neho.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – clo €3 za položku do €150 od 1. júla 2026, únijný manipulačný poplatok €2 od 1. novembra 2026

@@ -3,7 +3,7 @@ title: Проследяване на PostNL: номера, статуси и п�
 description: Проследяване на PostNL извън Нидерландия: какво означават номерата NL и 3S, статусите в postnl.post, кой доставя и кого да попитате при забавяне.
 slug: postnl-prosledyavane-na-pratka
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL е нидерландската поща. Тя изпраща колети и писма от нидерландски магазини в чужбина, а чрез Spring GDS — своето международно подразделение — превозва пратки за онлайн търговци по цял свят. И двата вида пратки се проследяват на международния сайт на PostNL, [postnl.post](https://postnl.post/), или в полето по-горе. Във Вашата страна пратката се доставя от местен превозвач, най-често националната поща. Номерът е в имейла за изпращане от магазина или на страницата на поръчката Ви.
@@ -109,8 +109,8 @@ postnl.post не приема този баркод. Обикновено тов
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 номера, лента за напредъка, формулировки на сканиранията, отговори „not found“ и „incorrect“, дестинация, свържете се с онлайн магазина си
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – баркодове 3S от 13 или 15 знака, буквен клиентски код, диапазон S10 за NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-знаков 3S и дестинации, баркод на партньор, Parcel Non-EU C и CW, LA/LW, RI/RF, UL, допълнително споразумение за САЩ за митническо освобождаване и предплатени мита
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – баркодове 3S от 13 или 15 знака, буквен клиентски код, диапазон S10 за NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-знаков 3S и дестинации, баркод на партньор, Parcel Non-EU C и CW, LA/LW, RI/RF, UL, допълнително споразумение за САЩ за митническо освобождаване и предплатени мита
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – част от групата PostNL, трансгранична електронна търговия
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – местна пощенска служба, местен партньор, формат на номера, първо сканиране, паузи при транзит и митница, доставена, но неполучена, претенции, връщания, повторни доставки, без контакт с потребители
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – въпросите за проследяване се насочват към онлайн магазина

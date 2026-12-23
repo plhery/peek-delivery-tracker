@@ -3,7 +3,7 @@ title: Correos 西班牙邮政查询：单号、状态、Citypaq 与清关
 description: 查询西班牙 Correos 邮政包裹：单号格式、西语与英语物流状态含义、派送未成功、Citypaq 自提柜、海关清关与客服联系方式。
 slug: correos-spain-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos 是西班牙国家邮政。你可以在其英文[快递查询页](https://www.correos.es/es/en/tools/tracker/items)输入单号查询，或直接把单号粘贴到上方查询框。单号会通过邮件、短信或纸质到达通知单发给你。本页介绍的是西班牙 Correos（不是智利或墨西哥邮政）；[Correos Express](carrier:correos-express) 是 Correos 旗下的快递子公司，使用各自独立的运单号。
@@ -66,7 +66,7 @@ Correos 的赔付款支付给寄件人，只有寄件人签署书面授权申请
 
 Correos 的官方联系渠道如下（英语用户同样适用）：
 
-- **电话：** 915 197 197 或 900 400 004，周一至周五（节假日除外）8:00 至 20:00，周六 9:00 至 13:00。
+- **电话：** 915 197 197 或 900 400 004，周一至周五（节假日除外）8:00 至 20:00，周六 9:00 至 13:00；Correos 客户可 24 小时拨打。
 - **在线表单：** 访问[咨询与投诉表单](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details)。
 - **社交媒体：** Facebook、Instagram 与 X（@CorreosAtiende），周一至周五 9:00 至 20:00。
 - **线下网点：** 任意一家 Correos 邮局。

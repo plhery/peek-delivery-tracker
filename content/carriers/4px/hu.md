@@ -3,7 +3,7 @@ title: 4PX csomagkövetés: számok, státuszok és kapcsolat
 description: Kövesse 4PX csomagját Kínából: hogyan néz ki a 4PX-szám, mit jelentenek a státuszok, ki kézbesít az utolsó szakaszon és kihez forduljon elakadáskor.
 slug: 4px-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A 4PX (递四方速递, 4PX Express Co., Ltd.) egy sencseni székhelyű kínai, határokon átnyúló logisztikai vállalat, amely webáruházak csomagjait szállítja külföldre, majd az utolsó szakasz kézbesítésére átadja őket az Ön országában működő fuvarozónak. A számot követheti a 4PX saját oldalán, a [track.4px.com](https://track.4px.com/) címen, vagy a fenti mezőben. A számot attól a webáruháztól vagy piactértől kapja meg, ahol vásárolt, a rendelés szállítási adatai között.
@@ -94,7 +94,7 @@ Az eladó létrehozta a küldeményt és elküldte az adatait, de a 4PX még nem
 
 ### Mennyi ideig tart a 4PX szállítás?
 
-A 4PX nem tesz közzé kézbesítési időket címzettek számára, ezért a webáruház vagy piactér által a rendelésnél mutatott becslés a mérvadó. Ha 15 napig semmi nem történik, a 4PX elakadtként kezeli a csomagot.
+A 4PX nem tesz közzé kézbesítési időket címzettek számára, ezért a webáruház vagy piactér által a rendelésnél mutatott becslés a mérvadó. Az eladóknak kis csomagokra szolgáltatástól függően 3–10, 7–10 vagy 15–28 munkanapot ad meg. Ha 15 napig semmi nem történik, a 4PX elakadtként kezeli a csomagot.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – számszabályok, összefoglaló címkék, fordítás, Terminal Service Provider doboz

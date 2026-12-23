@@ -3,7 +3,7 @@ title: GOFO Italy Sendungsverfolgung: GFIT-Nummern und Status
 description: GOFO-Paket in Italien verfolgen: Aufbau der GFIT- und CIIT-Nummern, Bedeutung der italienischen Status, AGCOM-Beschwerdeweg und Tracking in Peek.
 slug: gofo-italy-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy ist das italienische Netz von GOFO, einem Paketdienst mit Netzen in mehreren Ländern, und stellt Sendungen innerhalb Italiens zu. In der Paketdienstliste von Peek erscheint es auch als CIRRO Parcel Italy. Die Sendungsnummern beginnen mit `GFIT` oder `CIIT`: Verfolge ein Paket auf der italienischen Tracking-Seite von GOFO unter gofo.com oder füge die Nummer oben ein. Noch keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -68,7 +68,7 @@ Die AGCOM kann Erstattungen oder vorgesehene Entschädigungen anordnen, jedoch k
 
 ## GOFO Italy Kundenservice
 
-Die Hilfeseite von GOFO Italy liegt auf der italienischen Website gofo.com; Peek verlinkt sie als „Hol dir Hilfe bei GOFO Italy“, wenn das Paket schon bei GOFO ist und vor der Zustelltour vier Tage kein neuer Scan erscheint. Die Gesellschaft dahinter, GOFO Italia s.r.l., hat ihren eingetragenen Sitz in der Via Juan Manuel Fangio 11, 20045 Lainate (MI). Halte deine `GFIT`- oder `CIIT`-Nummer sowie deine Bestellnummer bereit. Die AGCOM erinnert zudem daran, dass jeder Postbetreiber den Nutzern kostenlose Kommunikationskanäle bereitstellen muss.
+Die Hilfeseite von GOFO Italy liegt auf der italienischen Website gofo.com; Peek verlinkt sie als „Hol dir Hilfe bei GOFO Italy“, wenn das Paket schon bei GOFO ist und vor der Zustelltour vier Tage kein neuer Scan erscheint. Die Gesellschaft dahinter, GOFO Italia s.r.l., hat ihren eingetragenen Sitz in der Via Juan Manuel Fangio 11, 20045 Lainate (MI). Die [Kontaktseite](https://www.gofo.com/it/contact-us) nennt die Telefonnummer `+39 02 9994 9488`, montags bis freitags von 9:00 bis 18:00 Uhr, und die E-Mail-Adresse `cs@it.gofo.com`. Halte deine `GFIT`- oder `CIIT`-Nummer sowie deine Bestellnummer bereit. Die AGCOM erinnert zudem daran, dass jeder Postbetreiber den Nutzern kostenlose Kommunikationskanäle bereitstellen muss.
 
 ## Ein GOFO-Italy-Paket mit Peek verfolgen
 

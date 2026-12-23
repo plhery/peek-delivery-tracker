@@ -4,10 +4,10 @@ description: Paket geht zurück an Absender (DHL, Hermes, DPD, GLS, Post): Grün
 slug: paket-zurueck-an-absender
 picture: Ein Lieferwagen mit einem Paket mit rundem Rücksendestempel fährt einen gebogenen Pfeil entlang zurück zu einem Laden, und Pip schaut ihm nach.
 published: 2026-10-14
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-„Zurück an Absender“ bedeutet, dass der Paketdienst dein Paket nicht zustellen konnte — meist wegen Adressfehler, verweigerter Annahme, abgelaufener Lagerfrist (bei DHL 7 Werktage in der Filiale und 7 Kalendertage in der Packstation, bei Hermes 7 Werktage, bei GLS mindestens 7 Werktage, im Amazon Locker 3 Kalendertage) oder unbezahltem Zoll. Läuft die Rücksendung bei DHL einmal, lässt sie sich nicht mehr stoppen. Schreib dem Shop sofort schriftlich, ob er neu schicken oder erstatten soll: Annahmeverweigerung oder Nichtabholen gilt in Deutschland und Österreich nicht als Widerruf.
+„Zurück an Absender“ bedeutet, dass der Paketdienst dein Paket nicht zustellen konnte — meist wegen Adressfehler, verweigerter Annahme, abgelaufener Lagerfrist (bei DHL 7 Werktage in der Filiale und 7 Kalendertage in der Packstation, bei Hermes 7 Werktage, bei GLS 8 Arbeitstage im Paketshop, im Amazon Locker 3 Kalendertage) oder unbezahltem Zoll. Läuft die Rücksendung bei DHL einmal, lässt sie sich nicht mehr stoppen. Schreib dem Shop sofort schriftlich, ob er neu schicken oder erstatten soll: Annahmeverweigerung oder Nichtabholen gilt in Deutschland und Österreich nicht als Widerruf.
 
 Du hast selbst etwas an einen Shop zurückgeschickt? Das ist ein anderer Weg: [Retoure und Erstattung verfolgen](guide:returns-tracking).
 
@@ -118,7 +118,7 @@ In Deutschland wartet ein Paket so lange, bevor es zurückgeht:
 | DHL (Deutsche Post) | Postfiliale: 7 Werktage, ab dem Werktag nach dem Zustellversuch; Packstation: 7 Kalendertage, 9, wenn das Paket zu Hause nicht zugestellt werden konnte |
 | Hermes | Drei Zustellversuche an aufeinanderfolgenden Werktagen; PaketShop oder Packstation: 7 Werktage ab Ankunft, ohne Verlängerung; Adresse nicht auffindbar: 7 Werktage im Verteilzentrum |
 | DPD | Paketshop: 7 Tage; Paketstation: 3 Tage |
-| [GLS](carrier:gls-de) | Höchstens zwei Zustellversuche; ParcelShop, Depot oder ParcelStation: mindestens 7 Werktage |
+| [GLS](carrier:gls-de) | Höchstens zwei Zustellversuche; [Paketshop oder Depot: 8 Arbeitstage](https://www.gls-pakete.de/privat-versenden/pakete-empfangen/paket-umleiten); [Paketstation: 3 Werktage](https://www.gls-pakete.de/gls-paketstationen) |
 | Amazon Locker | 3 Kalendertage, dann schickt Amazon das Paket automatisch zurück und erstattet dir den Betrag |
 
 **Der Rückweg.** Keiner der Paketdienste, deren Seiten wir gelesen haben, nennt eine Laufzeit für Rücksendungen. Vinted schreibt: „Es kann bis zu 25 Werktage dauern, bis die zurückgeschickte Sendung beim Verkäufer ankommt.“

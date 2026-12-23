@@ -3,7 +3,7 @@ title: TNT seguimiento: número de envío, estados y entrega
 description: Seguimiento de TNT en España: dónde está el número de envío de 9 cifras, qué significan los estados, entregas fallidas, aduanas, reclamaciones y teléfono.
 slug: tnt-seguimiento
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TNT transporta paquetes, documentos y carga por todo el mundo, con su propia red por carretera en toda Europa. Hoy forma parte de FedEx, pero sus envíos se siguen en tnt.com. Cada envío tiene un número de 9 cifras, que TNT llama número de envío o de albarán. Búscalo en el [Track & Trace de tnt.com](https://www.tnt.com/express/es_es/site/herramientas-envio/seguimiento.html), que también acepta la referencia del remitente, o pega el número en la casilla de arriba.
@@ -49,7 +49,7 @@ En tnt.com ves además cuándo espera TNT que llegue y, una vez entregado, quié
 
 TNT entrega en la dirección del destinatario, a ti o a quien parezca autorizado para recibirlo en tu nombre, y pide una firma, que sirve de comprobante de entrega. Sus preguntas frecuentes y su página del albarán dicen que no entrega en apartados de correos; sus condiciones de transporte, en cambio, los admiten en algunos destinos internacionales si el remitente da tu teléfono. Esas condiciones son las de los envíos con origen en Europa: uno que viene de fuera se rige por las de la filial de TNT que lo aceptó.
 
-**No estabas.** El conductor deja una tarjeta, que la web de TNT llama «No hemos coincidido», «No hemos podido entregarle su paquete» o tarjeta «Ausente». Con ella, el Servicio de reentrega te deja programar otra entrega u organizar la recogida en el almacén de TNT. Las páginas españolas de TNT no dicen cuánto tiempo lo guardan ni nombran tiendas o puntos de recogida.
+**No estabas.** El conductor deja una tarjeta, que la web de TNT llama «No hemos coincidido», «No hemos podido entregarle su paquete» o tarjeta «Ausente». El Servicio de reentrega en línea ha cerrado: para pedir otra entrega o recoger el paquete en una estación de TNT o en un punto de recogida, usa [el formulario de TNT en fedex.com](https://www.fedex.com/es-es/tnt/contact-us.html), en «Seguimiento de un envío» y luego «Gestionar un envío». Las páginas españolas de TNT no dicen cuánto tiempo lo guardan.
 
 **¿Sin tarjeta, o aún no han pasado?** Ponte en contacto con TNT con el número de envío, la dirección de entrega y la fecha que prefieras. Las nuevas entregas solo se hacen de lunes a viernes.
 
@@ -106,7 +106,7 @@ TNT reutiliza sus números de ocho o nueve cifras cada tres o cuatro semanas. El
 
 ### ¿Puedo recoger mi paquete de TNT en el almacén?
 
-Sí, tras un intento de entrega: con la tarjeta del conductor, el Servicio de reentrega te deja organizar la recogida en su almacén.
+Sí, tras un intento de entrega: pídelo en el formulario de contacto de TNT en fedex.com, en «Seguimiento de un envío» y luego «Gestionar un envío». El servicio de atención al cliente revisa la solicitud.
 
 ### ¿TNT entrega los sábados?
 

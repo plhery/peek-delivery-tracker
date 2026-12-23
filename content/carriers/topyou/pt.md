@@ -3,7 +3,7 @@ title: TopYou rastreio: número TYZR…YQ, estados e entrega
 description: Segue uma encomenda TopYou (通邮) vinda da China: como é o número TYZR…YQ, o que significam as leituras em inglês, quem entrega em Portugal e a alfândega.
 slug: topyou-rastreio
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A TopYou (通邮, Tongyou, também 通邮集团 ou SZTY56) é a 深圳市通邮物流科技（集团）股份有限公司, um transitário internacional sediado em Shenzhen, na China, que transporta compras online nas suas próprias linhas internacionais e postais. Se uma loja chinesa expediu a tua encomenda pela TopYou, o número começa por TYZ e acaba em YQ: cola-o na caixa acima. O seguimento da TopYou acompanha o pacote desde o armazém na China até ao voo e à alfândega, passando depois a entrega a uma transportadora local.
@@ -89,7 +89,7 @@ As tentativas de entrega, avisos e prazos de levantamento dependem da distribuid
 
 ## Contactos da TopYou: a quem ligar
 
-Em 16 de novembro de 2026, o site oficial da TopYou, [szty56.com](https://www.szty56.com/), indica a sede em Shenzhen, o telefone +86 755 8181 9898 (`0755-81819898` na China), o e-mail `2543370662@qq.com` e o horário de dias úteis das 9:00 às 18:00, destinados aos comerciantes que expedem com ela e sem apoio dedicado a destinatários no estrangeiro. Para qualquer questão sobre a compra fala com a loja (ou com o marketplace, se ela não responder); se a encomenda já estiver com os CTT, vê os contactos na página dos [CTT](carrier:ctt).
+Em 23 de dezembro de 2026, o site oficial da TopYou, [szty56.com](https://www.szty56.com/), indica a sede em Shenzhen, o telefone +86 755 8181 9898 (`0755-81819898` na China), a linha de informações +86 180 2584 4454, o e-mail `2543370662@qq.com` e o horário de dias úteis das 9:00 às 18:00, destinados aos comerciantes que expedem com ela e sem apoio dedicado a destinatários no estrangeiro. Para qualquer questão sobre a compra fala com a loja (ou com o marketplace, se ela não responder); se a encomenda já estiver com os CTT, vê os contactos na página dos [CTT](carrier:ctt).
 
 ## Seguir uma encomenda da TopYou com o Peek
 

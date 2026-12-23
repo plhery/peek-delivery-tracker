@@ -3,10 +3,10 @@ title: Poșta Română 罗马尼亚邮政追踪：单号格式、状态与关税
 description: 追踪罗马尼亚邮政（Poșta Română）包裹：RO 单号格式、罗马尼亚语状态含义、国际来件与海关税费、投诉理赔及客服电话。
 slug: posta-romana-tracking
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
-罗马尼亚邮政（Poșta Română，全称 Compania Națională Poșta Română / CNPR）是罗马尼亚的普遍邮政服务运营商，派送网络覆盖全国每一个城镇与乡村。你可在其 [Track & Trace 页面](https://www.posta-romana.ro/en/track-trace.html)查询邮件，或将单号粘贴到上方输入框中。各国邮政仅提供本国境内的物流记录，因此 Poșta Română 追踪器只涵盖罗马尼亚境内段：海外网购包裹会先显示在发件国邮政的追踪系统中，抵达罗马尼亚后才出现在 Poșta Română 页面上。找不到单号？请参阅[如何找到你的追踪单号](guide:find-tracking-number)（英文）。
+罗马尼亚邮政（Poșta Română，全称 Compania Națională Poșta Română / CNPR）是罗马尼亚的普遍邮政服务运营商，派送网络覆盖全国每一个城镇与乡村。你可在其 [Track & Trace 页面](https://www.posta-romana.ro/track-trace.html)查询邮件，或将单号粘贴到上方输入框中。各国邮政仅提供本国境内的物流记录，因此 Poșta Română 追踪器只涵盖罗马尼亚境内段：海外网购包裹会先显示在发件国邮政的追踪系统中，抵达罗马尼亚后才出现在 Poșta Română 页面上。找不到单号？请参阅[如何找到你的追踪单号](guide:find-tracking-number)（英文）。
 
 ## Poșta Română 追踪单号长什么样
 
@@ -106,7 +106,7 @@ Peek 直接读取 Poșta Română 自己的追踪数据，保留罗马尼亚语�
 可拨打 `021 9393`（罗马尼亚时间周一至周五 8:00–20:00）或发送邮件至 `suportclienti@ro.post`。Poșta Română 不通过电话受理正式投诉。
 
 :::sources
-- [Poșta Română: Track & Trace](https://www.posta-romana.ro/en/track-trace.html) – 13 位单号、仅罗马尼亚境内追踪、目的地邮政查询指引、投诉表单、联系方式及防诈骗提示
+- [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – 13 位单号、仅罗马尼亚境内追踪、目的地邮政查询指引、投诉表单和联系方式
 - [Poșta Română](https://www.posta-romana.ro/) – 防诈骗提示
 - [Poșta Română: Ajutor（存档副本）](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – 可追踪服务、各国邮政分段追踪、任意邮局索赔、报关要求、21% 增值税、呈报费与代理费、互换局、无数据退运、缴费方式及自行申报
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – 自 2026 年 7 月 1 日起每项商品 3 欧元关税及礼品 EORI 要求

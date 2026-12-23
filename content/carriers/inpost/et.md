@@ -3,7 +3,7 @@ title: InPost paki jälgimine: numbrid, staatused ja pakiautomaat
 description: Jälgi InPost pakki Ühendkuningriigis, Poolas, Itaalias või Portugalis: JD/JJD/8YDR ja 24-kohalised numbrid, Yodel by InPost, 3–5 päeva hoiuaeg ja tugi.
 slug: inpost-paki-jalgimine
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Jälgi InPosti (või Yodel by InPosti) pakki Ühendkuningriigis, Poolas, Itaalias või Portugalis, kleepides jälgimisnumbri (`JD`/`JJD` + 16 numbrit, `8YDR` + 9 numbrit, 24 numbrit või 8 numbrit) ülalolevasse kasti või kohalikule InPosti lehele nagu [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Küsi jälgimisnumber poelt või müüjalt — pakiautomaadi kättesaamiskood (9 numbrit Ühendkuningriigis, 6-kohaline PIN Portugalis) avab kapi alles siis, kui pakk kohale jõuab (sul on kättesaamiseks 3 päeva Ühendkuningriigis ja umbes 3 Itaalias).
@@ -76,7 +76,7 @@ Seisuga 9. november 2026:
 
 - **Ühendkuningriik:** 0330 335 0950 sinu võrgu kohaliku tariifiga, esmaspäevast reedeni 7–22, nädalavahetustel 8–20, või „Leave a message“ [InPosti abilehel](https://inpost.co.uk/yodel-help).
 - **Poola:** kontaktivorm, tehisintellekti vestlusassistent rakenduses InPost Mobile, +48 722 444 000 või +48 746 600 000, või kiri aadressile InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Itaalia:** +39 0238582894, esmaspäevast laupäevani 8.00–20.00, või servizioclienti@inpost24.it.
+- **Itaalia:** +39 0238582894, esmaspäevast laupäevani 8.00–20.00, või [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugal:** 211 245 624, tööpäevadel 9.00–18.00.
 
 ## InPost paki jälgimine Peekiga
@@ -109,7 +109,7 @@ InPost UK teatab saatjatele, et tarne võtab kuni 3 tööpäeva automaati või p
 
 ### Kuidas võtta ühendust InPosti klienditeenindusega?
 
-Ühendkuningriik: `0330 335 0950` (E–R 7–22, nädalavahetustel 8–20) või „Leave a message“ lehel [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poola: `+48 722 444 000` / `+48 746 600 000` või InPost Mobile'i tehisintellekti vestlus. Itaalia: `+39 0238582894` (E–L 8.00–20.00) või `servizioclienti@inpost24.it`. Portugal: `211 245 624` (tööpäevadel 9.00–18.00). Ühendkuningriigis tegeleb InPosti sõnul tagasimaksetega müüja või turuplats.
+Ühendkuningriik: `0330 335 0950` (E–R 7–22, nädalavahetustel 8–20) või „Leave a message“ lehel [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poola: `+48 722 444 000` / `+48 746 600 000` või InPost Mobile'i tehisintellekti vestlus. Itaalia: `+39 0238582894` (E–L 8.00–20.00) või [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugal: `211 245 624` (tööpäevadel 9.00–18.00). Ühendkuningriigis tegeleb InPosti sõnul tagasimaksetega müüja või turuplats.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 tundi, rahvusvahelised pakid, koodid, Tracking → Receiving, Remote Opening, tarneajad (loetud 9. novembril 2026)
@@ -124,7 +124,7 @@ InPost UK teatab saatjatele, et tarne võtab kuni 3 tööpäeva automaati või p
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania Allegro Lokalnie's
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – number, PIN, koodid, Apri a distanza, ümbersuunamislink, telefon, probleemid (loetud 9. novembril 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – umbes 3 päeva, tasuta tagastus (loetud 9. novembril 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – harvad pikendused
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – harvad pikendused
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 märki
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, isikutunnistus, 5 või 8 päeva
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – saatja, 5 päeva, punkt rikkis, punkti muutmine, nõuded, telefon ja tööajad (loetud 9. novembril 2026)

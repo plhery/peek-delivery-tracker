@@ -3,7 +3,7 @@ title: GLS tracking in Germany: statuses, ParcelShops and contact
 description: Track a GLS parcel in Germany or across Europe: 11- or 12-digit parcel number plus postcode, English statuses, 9,780 ParcelShops, delivery times and contact.
 slug: gls-tracking-germany
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track a GLS parcel in Germany or sent internationally across Europe by entering its 11- or 12-digit parcel number and the recipient's postcode on [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) or in the box above. GLS Germany delivers Monday to Friday across a network of 9,780 ParcelShops and 2,520 parcel lockers (GLS figures as of March 2026), and its group says a parcel usually arrives in under 24 hours within one country and in 24 to 96 hours across Europe; your parcel number is in the shop's shipping email.
@@ -49,9 +49,9 @@ In between, scans say when the parcel reaches or leaves a GLS parcel centre or d
 
 **Changing it.** Where GLS offers delivery options, you can pick another day or address, a ParcelShop or collection at the depot; GLS's consumer information from January 2018 says they're free for recipients. For a parcel from abroad sent with GLS's FlexDeliveryService, GLS keeps you posted, gives the expected day or time window where it can and offers changes; if you picked a ParcelShop at a foreign shop's checkout (ShopDeliveryService), the parcel goes straight there, with no attempt at your address. A drop-off permit lets the driver leave parcels at a place you named, and GLS tells you by card or email when it has.
 
-**ParcelShops** keep a parcel left after a missed delivery at least seven working days, say GLS's terms for business senders. Uncollected parcels go back to the sender.
+**ParcelShops** keep a parcel [eight working days](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt) from the day after it arrives, Saturday and Sunday not counted. Uncollected parcels go back to the sender.
 
-**Parcelstations** are GLS's lockers, and you need your own device to use one. You can object to GLS leaving a parcel in one, once or for good: the missed-delivery notice says how.
+**Parcelstations** keep a parcel only [three working days](https://www.gls-pakete.de/gls-paketstationen) from the day it is left there. They are GLS's lockers, and you need your own device to use one. You can object to GLS leaving a parcel in one, once or for good: the missed-delivery notice says how.
 
 ## GLS parcel not delivered, late or damaged
 
@@ -71,7 +71,7 @@ GLS's contract is with the sender, so refunds go through the shop.
 
 ## GLS Germany customer service and contact
 
-For a parcel from a shop, the shop is your first contact. GLS Germany's own contact options are on gls-pakete.de, its German site. As read on gls-group.com on 15 December 2026, GLS's group asks you to send questions about a parcel's status to your country's customer service, and says the hotline number is on that country's GLS site; the [group's contact form](https://gls-group.com/GROUP/en/contact-form/) also takes recipients' requests. If you sent a parcel yourself through GLS-Pakete.de or the app, its terms (August 2023) give versand-service@gls-germany.com and +49 6677 646907040.
+For a parcel from a shop, the shop is your first contact. To reach GLS Germany itself, use the [recipients' contact form](https://www.gls-pakete.de/kontakt) on gls-pakete.de, its German site. As read on gls-group.com on 15 December 2026, GLS's group asks you to send questions about a parcel's status to your country's customer service, and says the hotline number is on that country's GLS site; the [group's contact form](https://gls-group.com/GROUP/en/contact-form/) also takes recipients' requests. If you sent a parcel yourself through GLS-Pakete.de or the app, its terms (August 2023) give versand-service@gls-germany.com and +49 6677 646907040.
 
 > GLS's group warns of fake emails, SMS and websites in its name. Its main website is gls-group.com, and only that site and the sites it links to, such as gls-pakete.de, are genuine. GLS never asks recipients by email to pay for goods by card, transfer or online payment. For a parcel from outside the EU, though, GLS or an authorised agent may ask you by email, SMS or letter to pay duties and taxes. Cash-on-delivery parcels sent with the GLS Cash Service are handed over only against cash paid to the driver, and GLS advises against paying for a cash-on-delivery parcel you didn't expect, for yourself or for a neighbour. Send suspicious emails as an attachment to security@gls-group.com.
 
@@ -107,7 +107,7 @@ GLS's group states parcels within one country usually arrive in under 24 hours, 
 
 ### How long does GLS keep a parcel at a ParcelShop?
 
-After a missed delivery, the ParcelShop, depot or Parcelstation keeps it at least seven working days, say GLS's terms for business senders. Then it goes back to the sender.
+The ParcelShop or depot keeps it eight working days from the day after it arrives, Saturday and Sunday not counted, and a Parcelstation only three working days. Then it goes back to the sender.
 
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – GLS's group tracking page, Track-ID on the notification card

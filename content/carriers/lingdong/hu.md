@@ -3,7 +3,7 @@ title: Lingdong International csomagkövetés: SZLD számok, állapotok
 description: Kövesse Lingdong International (领东国际) SZLD csomagját Sencsenből: számformátum, állapotok jelentése, miért áll le a követés vám után és elérhetőségek.
 slug: lingdong-csomagkovetes
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) sencseni szállítmányozó, amely határokon átnyúló e-kereskedelmi csomagokat szállít Kínából. Fuvarlevelei `SZLD` előtaggal és tíz számjeggyel kezdődnek: illessze be számát a fenti mezőbe, vagy írja be a lingdong56.com 快件查询 (csomagkeresés) mezőjébe. A Lingdong saját követése rendszerint véget ér, amint a csomag átesik az importvámkezelésen és átadják egy helyi kézbesítő cégnek — ha ott megállnak a frissítések, kérje el az eladótól a helyi futárszolgálat nevét és követési számát (vagy keressen 渠道转单号 átadási számot a Lingdong követőoldalán).
@@ -73,7 +73,7 @@ A Lingdong nem tesz közzé kézbesítési időket, sem szabályokat a kézbesí
 
 A lingdong56.com oldalon megadottak szerint, kizárólag kínaiul:
 
-- **Telefon**: két kínai mobilszám a webhely fejlécében és a kapcsolat oldalon (联系我们). Nyitvatartási idő és nyelvek nincsenek megadva.
+- **Telefon**: két kínai mobilszám a webhely fejlécében és a kapcsolat oldalon (联系我们): `173 3900 3327` és `18905025944` (külföldről a +86 előhívóval). Nyitvatartási idő és nyelvek nincsenek megadva.
 - **QQ**: a webhely chatgombjai árajánlatokhoz, nagy mennyiségű megrendelésekhez, valamint problémás csomagokhoz, kárigényekhez és panaszokhoz mind a QQ kínai üzenetküldő alkalmazásban nyitnak csevegést.
 - **Cím**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, Bao'an kerület, Sencsen.
 

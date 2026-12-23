@@ -3,7 +3,7 @@ title: GOFO Italy követés: GFIT számok, állapotok és panaszok
 description: Kövesse GOFO Italy (CIRRO Parcel Italy) csomagját: GFIT és CIIT számok, olasz állapotfordítások, sikertelen kézbesítések, EU 30 napos szabály és AGCOM.
 slug: gofo-italy-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A GOFO Italy (CIRRO Parcel Italy néven is szerepel, üzemeltetője a GOFO Italia s.r.l.) a GOFO belföldi kézbesítési hálózata Olaszország-szerte. Kövesse `GFIT` vagy `CIIT` csomagját a GOFO Express olasz nyomkövetőjén a gofo.com oldalon, vagy illessze be a követési számot a fenti mezőbe. Ha még nincs száma, nézze meg, [hogyan találhatja meg a követési számot](guide:find-tracking-number).
@@ -68,7 +68,7 @@ Az AGCOM a szabályokban meghatározott visszatérítést vagy kártalanítást 
 
 ## GOFO Italy ügyfélszolgálat
 
-A GOFO Italy súgóoldala az olasz gofo.com oldalon található, és a Peek „Get help from GOFO Italy” néven hivatkozik rá, ha négy nap telik el új beolvasás nélkül azután, hogy a csomag már a GOFO-nál van, még a kézbesítés megkezdése előtt. A mögötte álló cég, a GOFO Italia s.r.l. székhelye: Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tartsa kéznél a `GFIT` vagy `CIIT` számot és a rendelési számát.
+A GOFO Italy súgóoldala az olasz gofo.com oldalon található, és a Peek „Get help from GOFO Italy” néven hivatkozik rá, ha négy nap telik el új beolvasás nélkül azután, hogy a csomag már a GOFO-nál van, még a kézbesítés megkezdése előtt. A mögötte álló cég, a GOFO Italia s.r.l. székhelye: Via Juan Manuel Fangio 11, 20045 Lainate (MI). A [kapcsolati oldal](https://www.gofo.com/it/contact-us) a `+39 02 9994 9488` telefonszámot (hétfőtől péntekig 9:00–18:00) és a `cs@it.gofo.com` e-mail-címet adja meg. Tartsa kéznél a `GFIT` vagy `CIIT` számot és a rendelési számát.
 
 ## GOFO Italy csomag követése a Peekkel
 

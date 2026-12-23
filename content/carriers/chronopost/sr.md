@@ -3,7 +3,7 @@ title: Chronopost praćenje: brojevi, statusi i Pickup mesta
 description: Pratite Chronopost pošiljku iz Francuske: 13- i 15-znakovni DPD brojevi, prevodi francuskih statusa, čuvanje 8 dana u Pickupu i 09 69 39 13 91.
 slug: chronopost-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost je ekspresni paketni prevoznik francuske grupe La Poste Groupe (deo Geoposta uz DPD). Nalepite svoj 13-znakovni (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 cifara ili 14/15-znakovni broj pošiljke u polje iznad (ili na chronopost.fr) da biste pratili pošiljku — ispod ćete pronaći srpske prevode francuskih statusa Chronoposta, rokove čuvanja na Pickup mestima i u paketomatima (8 i 5 dana) i podatke za podršku.
@@ -66,7 +66,7 @@ Na Pickup mestu ili paketomatu potreban Vam je Pickup Pass (QR kod) ili kodovi p
 Sopstvena stranica za kontakt Chronoposta nalazi se na chronopost.fr. La Poste Groupe i Pickup takođe navode:
 
 - **Léonard**, četbot Chronoposta, za pitanja o dostavi; složeni slučajevi prelaze kod operatera.
-- **Telefon** 09 69 39 13 91.
+- **Telefon** 09 69 39 13 91 (uobičajena cena poziva), od ponedeljka do petka od 8 do 19 časova, osim praznika, i subotom od 8 do 12 časova.
 - Shop2Shop paketi: chronoshop2shop.fr.
 
 Ako Chronopost pisanu, datiranu i potpisanu žalbu ostavi bez odgovora najmanje dva meseca ili osporavate njegov odgovor, obratite se telu Médiateur du Groupe La Poste u roku od godinu dana od žalbe.

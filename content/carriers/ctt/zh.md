@@ -3,7 +3,7 @@ title: 葡萄牙邮政 CTT 快递查询：单号、状态、自提与关税
 description: 查询葡萄牙邮政 CTT 与 CTT Expresso 包裹：运单号格式、葡语和英语状态中文说明、自提点与 Locky 快递柜期限、关税费用及客服电话。
 slug: ctt-putaoya-youzheng-chaxun
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 葡萄牙邮政 CTT（CTT – Correios de Portugal）是葡萄牙国家邮政运营商，旗下设有速递部门 CTT Expresso。你可以在 [ctt.pt 的 “Seguir objeto” 页面](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt)（提供英文切换）、CTT 手机应用中查件，或直接将单号粘贴到上方输入框。运单号会通过 CTT 发送的短信或邮件、纸质投递通知单或寄件人发给你。
@@ -64,7 +64,7 @@ CTT 会通过短信、邮件或纸质通知单告知领取地点与截止时间�
 
 **以 `D` 开头的 Expresso 速递单号**（如 Para Amanhã、Em Dois Dias）可在 Seguir objeto 页面或 CTT 应用中更改派送地址、自提点、日期、重新派送或派送时段。改派需付费（更改日期费用为 5.01 欧元另加增值税），一旦包裹已存放在自提点则无法再改。
 
-**CTT Express** 在工作日 9:00 至 19:00 最多尝试派送两次；其 Collectt Express 自提点保管 10 天，快递柜保管 5 天。
+**CTT Express** 在工作日 9:00 至 19:00 最多尝试派送两次；其 Collectt Express 自提点和快递柜均保管 5 天。
 
 ## 包裹停滞、海关清关与退回处理
 

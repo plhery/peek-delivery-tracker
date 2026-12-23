@@ -3,7 +3,7 @@ title: DHL Express suivi : numéro de bordereau et statuts
 description: Suivre un colis DHL Express : où trouver le numéro de bordereau à 10 chiffres, le sens des statuts, la douane, les livraisons manquées et le contact.
 slug: dhl-express-suivi
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Colle un numéro de bordereau DHL Express, ou un lien de suivi MyDHL+, dans le champ ci-dessus pour suivre ton colis. DHL propose aussi son propre suivi, sur son site (MyDHL+) et dans l'application DHL Express.
@@ -55,7 +55,7 @@ Après une tentative manquée, le suivi affiche `Delivery attempted but no respo
 
 Un colis venu de l'extérieur de l'UE, ou de l'étranger pour la Suisse, peut être soumis à des frais d'importation. Tant qu'il est en douane, le suivi affiche `Customs clearance status updated…`, `Processed for clearance at` ou `Clearance event`, puis `Payment is received and recorded for shipment related fees` une fois les frais payés et `Clearance processing complete at` quand la douane le libère.
 
-- **France et Belgique** : comme partout dans l'UE depuis le 1er juillet 2026, une commande de 150 € ou moins venue de l'extérieur de l'UE est soumise à un droit de douane forfaitaire de 3 € par type de produit, en plus de la TVA ; c'est le vendeur ou le transporteur qui le perçoit. En France métropolitaine, la douane précise que ces taxes peuvent t'être demandées à la réception du colis par le transporteur, qui peut y ajouter ses propres frais de dédouanement, sans lien avec ce que perçoit la douane.
+- **France et Belgique** : comme partout dans l'UE depuis le 1er juillet 2026, une commande de 150 € ou moins venue de l'extérieur de l'UE est soumise à un droit de douane forfaitaire de 3 € par type de produit, en plus de la TVA ; c'est le vendeur ou le transporteur qui le perçoit. Depuis le 1er novembre 2026, des frais de traitement européens de 2 € par type de produit s'y ajoutent, quelle que soit la valeur du colis. En France métropolitaine, la douane précise que ces taxes peuvent t'être demandées à la réception du colis par le transporteur, qui peut y ajouter ses propres frais de dédouanement, sans lien avec ce que perçoit la douane.
 - **Suisse** : selon l'OFDF, c'est le transporteur qui dédouane les envois de courrier rapide, et lui seul peut t'aider à rechercher ton envoi.
 
 Plus d'infos dans [colis bloqué en douane](guide:customs).

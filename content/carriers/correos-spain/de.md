@@ -3,7 +3,7 @@ title: Correos Sendungsverfolgung: Pakete aus Spanien verfolgen
 description: Correos Sendungsverfolgung (Spanien): Sendungsnummer prüfen, Statusmeldungen auf Deutsch, Zustellung mit DHL, Zoll, Fristen, Kontakt und Tracking mit Peek.
 slug: correos-spanien-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos (`Sociedad Estatal Correos y Telégrafos, S.A., S.M.E`) ist die staatliche Post Spaniens – nicht die Post in Chile oder Mexiko und auch nicht dasselbe Unternehmen wie [Correos Express](carrier:correos-express), der Expressdienst der Grupo Correos mit eigenen Nummern. Diese Seite richtet sich vor allem an alle, die in Deutschland auf ein Paket aus Spanien warten; weiter unten steht, was gilt, wenn du selbst in Spanien wohnst oder überwinterst. Du verfolgst deine Sendung im englischen [Sendungsverfolger von Correos](https://www.correos.es/es/en/tools/tracker/items) (oder auf Spanisch im [Localizador de envíos](https://www.correos.es/es/es/herramientas/localizador/envios)) oder direkt oben im Eingabefeld. Den Code schickt Correos per E-Mail oder SMS oder druckt ihn auf die Benachrichtigungskarte; Onlineshops nennen ihn in der Versandbestätigung.
@@ -69,7 +69,7 @@ In einem `Citypaq`-Paketautomaten (in Supermärkten, Tankstellen und Einkaufszen
 
 Laut den Hilfeseiten von Correos:
 
-- **Telefon (Spanien):** `915 197 197` oder `900 400 004`, Montag bis Freitag (außer an Feiertagen) von 8:00 bis 20:00 Uhr, Samstag von 9:00 bis 13:00 Uhr.
+- **Telefon (Spanien):** `915 197 197` oder `900 400 004`, Montag bis Freitag (außer an Feiertagen) von 8:00 bis 20:00 Uhr, Samstag von 9:00 bis 13:00 Uhr; für Kunden von Correos rund um die Uhr.
 - **Online:** das englische [Anfrage- und Beschwerdeformular](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Soziale Netzwerke:** Facebook, Instagram und X (`@CorreosAtiende`), Montag bis Freitag von 9:00 bis 20:00 Uhr, sowie persönlich in jeder Correos-Filiale.
 

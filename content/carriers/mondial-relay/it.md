@@ -3,7 +3,7 @@ title: Tracciamento Mondial Relay: stati, Vinted, InPost e ritiro
 description: Tracciamento Mondial Relay in Italia (Gruppo InPost): codice a 8 cifre e CAP, traduzione stati francesi, tempi Vinted (7–25 giorni), ritiro e +39 0238582894.
 slug: tracciamento-mondial-relay
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay è il corriere francese del **Gruppo InPost** (punti *Points Relais*, *Locker* e consegna a domicilio) che incontri spesso in Italia sugli ordini [Vinted](guide:vinted-orders) provenienti da Francia, Belgio o Paesi Bassi. Per seguire il pacco inserisci il numero di spedizione a 8 cifre con il codice postale di destinazione su `mondialrelay.fr` (o `.be`/`.nl`) oppure incollalo qui sopra — sotto trovi la traduzione degli stati francesi, i tempi Vinted e i contatti InPost Italia.
@@ -60,8 +60,8 @@ Prima di recarti al punto di ritiro, aspetta sempre `Disponible…` o l'avviso d
 ## Contatti Mondial Relay e InPost Italia
 
 - **Italia (Locker InPost Italia S.r.l.):** sede legale in `Viale Cassala 30, 20143 Milano`; assistenza telefonica al **`+39 0238582894`** (raggiungibile da rete fissa e mobile secondo il proprio piano tariffario), attiva dal lunedì al sabato dalle **8:00 alle 20:00 CEST**.
-- **Francia e Benelux (Mondial Relay SASU):** sede in `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` (RCS Lille Métropole `385 218 631`), parte del gruppo InPost S.A. (circa 95.000 Locker e punti di ritiro in 9 mercati europei e 1,4 miliardi di pacchi spediti nel 2025); moduli di assistenza e reclamo su `mondialrelay.fr` (nei Paesi Bassi è in corso il passaggio graduale al marchio InPost su `inpost.nl`, mentre i servizi proseguono su `mondialrelay.nl`).
-- **Spagna e Portogallo (InPost):** Spagna al `900 900 137` (gratuito in Spagna) o `+34 938 16 62 34` (da qualsiasi Paese, lun–ven 8:30–20:00, sab 9:00–13:00); Portogallo al `211 245 624` (lun–ven 9:00–18:00).
+- **Francia e Benelux (Mondial Relay SASU):** sede in `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` (RCS Lille Métropole `385 218 631`), parte del gruppo InPost S.A. (circa 95.000 Locker e punti di ritiro in 9 mercati europei e 1,4 miliardi di pacchi spediti nel 2025); in Francia assistenza al [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (tariffa locale, lun–ven 8:00–19:00, sab 8:00–18:00) o con il [modulo di contatto](https://www.mondialrelay.fr/contact-clients-particuliers/) (nei Paesi Bassi è in corso il passaggio graduale al marchio InPost su `inpost.nl`, mentre i servizi proseguono su `mondialrelay.nl`).
+- **Spagna e Portogallo (InPost):** Spagna al `900 900 137` (gratuito in Spagna) o `+34 938 16 62 34` (da qualsiasi Paese, lun–ven 8:30–20:30, sab 9:00–13:00); Portogallo al `211 245 624` (lun–ven 9:00–18:00).
 
 > Hai ricevuto un SMS o un'e-mail che chiede un piccolo pagamento extra per sbloccare un pacco Mondial Relay? Non cliccare su nessun link: come ricorda il portale governativo francese *Cybermalveillance.gouv.fr*, Mondial Relay non chiede mai di pagare costi aggiuntivi via SMS o e-mail. Segnala i messaggi sospetti a nome di Mondial Relay a **`phishing@inpost-group.com`**, e per i tentativi di truffa legati a Vinted usa il pulsante «Contattaci» nel Centro assistenza Vinted. Altri consigli in [come riconoscere gli SMS truffa sui pacchi](guide:delivery-scam-texts).
 
@@ -93,7 +93,7 @@ Appartengono allo stesso gruppo: InPost S.A. ha acquisito Mondial Relay nel 2021
 
 ### Come contattare Mondial Relay / InPost Italia e segnalare SMS truffa?
 
-In Italia chiama Locker InPost Italia al **`+39 0238582894`** (lun–sab 8:00–20:00 CEST); in Francia/Benelux usa i moduli su `mondialrelay.fr`. Mondial Relay non chiede mai costi extra via SMS o e-mail: segnala eventuali phishing a **`phishing@inpost-group.com`**.
+In Italia chiama Locker InPost Italia al **`+39 0238582894`** (lun–sab 8:00–20:00 CEST); in Francia il 09 69 32 23 32, in Belgio il +32 2 340 06 10. Mondial Relay non chiede mai costi extra via SMS o e-mail: segnala eventuali phishing a **`phishing@inpost-group.com`**.
 
 :::sources
 - [InPost Group: Regulamin Konta InPost (dal 01.10.2026)](https://terms.inpost-group.com/pl/regulamin) – dati societari di Mondial Relay SASU e di Locker InPost Italia S.r.l. (Viale Cassala 30, Milano, +39 0238582894, lun–sab 8:00–20:00), reclami entro 6 mesi, AGCOM e archiviazione app dopo 7 giorni

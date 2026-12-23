@@ -3,7 +3,7 @@ title: Śledzenie 17FEIA: numery FEI…YQ, statusy i doręczenie
 description: Śledź przesyłkę 17FEIA (一起飞) z Chin: jak wygląda numer FEI…YQ, co oznaczają kolejne wpisy, kto ją doręcza, cło i co pokazuje Peek.
 slug: sledzenie-17feia
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 17FEIA (一起飞, znana także jako Shanghai Hongshan International Logistics, 上海宏杉国际物流) to chińska firma logistyczna. Przyjmuje przesyłki w swoim magazynie w Shenzhen lub Szanghaju, wysyła je z Chin, a po odprawie celnej w kraju docelowym przekazuje przewoźnikowi doręczającemu. Jej numery zaczynają się od `FEI` i kończą na `YQ`. Wklej swój numer w pole powyżej albo sprawdź go w śledzeniu 17FEIA na www.17feia.com. Numer podaje nadawca przesyłki: sprzedawca lub agent wysyłkowy z Chin.
@@ -56,7 +56,7 @@ Rekord 17FEIA przypisuje większości wpisów krótką etykietę po chińsku i w
 
 ## Kto doręcza przesyłki 17FEIA
 
-Po odprawie przywozowej 17FEIA przekazuje paczkę przewoźnikowi, który dostarcza ją do ciebie. Peek nie mógł sprawdzić strony 17FEIA, więc nie podaje listy wszystkich partnerów ani obsługiwanych obszarów.
+Po odprawie przywozowej 17FEIA przekazuje paczkę przewoźnikowi, który dostarcza ją do ciebie. Na [17feia.com](https://www.17feia.com/) firma reklamuje doręczenie już od 7 dni w Europie, 6 dni w Wielkiej Brytanii i 12 dni w USA.
 
 **Co wynika z kodu Peek.** Peek rozpoznaje trzy nazwy, którymi 17FEIA oznacza partnerów: `DPD-DE` dla [DPD Germany](carrier:dpd-de), `DE-DHL` dla [DHL](carrier:dhl) w Niemczech oraz `FEDEX-GROUND` dla [FedEx](carrier:fedex). Odczytuje pięć krajów przeznaczenia w rekordzie 17FEIA: Niemcy, Francję, Holandię, Polskę i Stany Zjednoczone. Jedna z historii w kodzie pokazuje DHL w Niemczech przyjmujący przesyłkę do Francji w celu przekazania jej firmie doręczającej na miejscu.
 
@@ -80,7 +80,7 @@ Po odprawie przywozowej 17FEIA przekazuje paczkę przewoźnikowi, który dostarc
 
 ## Obsługa klienta i kontakt z 17FEIA
 
-Strona 17FEIA odpowiedziała Peek kontrolą przeciw botom, więc nie ma tu numeru telefonu ani adresu e-mail do 17FEIA. W sprawie zamówienia zapytaj sprzedawcę lub agenta, który nadał paczkę – to oni są klientami 17FEIA. W sprawie doręczenia skontaktuj się z lokalnym przewoźnikiem.
+Na [17feia.com](https://www.17feia.com/) 17FEIA podaje (stan na 23 grudnia 2026 r.) telefon `400-880-9976`, czyli chiński numer infolinii, e-mail `info@17feia.com` i adres biura w Szanghaju: `上海市闵行区中春路7001号明谷科技园G栋7层`. W sprawie zamówienia zapytaj sprzedawcę lub agenta, który nadał paczkę – to oni są klientami 17FEIA. W sprawie doręczenia skontaktuj się z lokalnym przewoźnikiem.
 
 ## Śledzenie przesyłki 17FEIA w Peek
 

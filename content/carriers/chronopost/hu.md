@@ -3,7 +3,7 @@ title: Chronopost csomagkövetés: számok, állapotok és átvétel
 description: Chronopost francia csomag követése: 13 és 15 karakteres DPD-számok, francia állapotok fordítása, 8 napos Pickup-megőrzés és a 09 69 39 13 91.
 slug: chronopost-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Chronopost a francia La Poste Groupe expressz csomagküldő szolgálata (a DPD mellett a Geopost része). Illessze be a 13 karakteres (`XY…FR`, `…JB`/`JF`/`TS`), az `XN` + 12 számjegyű vagy a 14/15 karakteres csomagszámát a fenti mezőbe (vagy a chronopost.fr oldalra) küldeménye követéséhez — alább megtalálja a Chronopost francia állapotainak magyar fordítását, a Pickup-átvételi pontok és automaták megőrzési határidejét (8 és 5 nap), valamint az ügyfélszolgálati elérhetőségeket.
@@ -66,7 +66,7 @@ A Pickup-átvételi ponton vagy automatánál a Pickup Pass (QR-kód) vagy az e-
 A Chronopost saját kapcsolatfelvételi oldala a chronopost.fr címen érhető el. A La Poste Groupe és a Pickup ezen felül megnevezi:
 
 - **Léonard**, a Chronopost chatbotja kézbesítési kérdésekhez; az összetett eseteket ügyintéző veszi át.
-- **Telefon**: 09 69 39 13 91.
+- **Telefon**: 09 69 39 13 91 (normál díjas hívás), hétfőtől péntekig 8–19 óra között, ünnepnapok kivételével, és szombaton 8–12 óra között.
 - Shop2Shop csomagok: chronoshop2shop.fr.
 
 Ha a Chronopost egy írásbeli, dátumozott és aláírt panaszt legalább két hónapig megválaszolatlanul hagy, vagy Ön vitatja a választ, a panasztól számított egy éven belül a Médiateur du Groupe La Poste testülethez fordulhat.

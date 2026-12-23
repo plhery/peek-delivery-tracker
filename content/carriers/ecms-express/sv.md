@@ -3,7 +3,7 @@ title: ECMS Express spårning: nummer, skanningar och leverans
 description: Spåra ett paket från ECMS Express (易客满): hur 16-teckensnumren ser ut, vad varje skanning betyder, vem som levererar och hur du når ECMS.
 slug: ecms-express-spara-paket
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, även ECMS Global) är ett internationellt expressföretag som fraktar paket åt nätbutiker. Om en butik skickade din beställning med ECMS har numret 16 tecken och börjar med EC, ES, AP eller AX: klistra in det i rutan ovan. ECMS fraktar paketet utomlands och genom tullen, och sedan levererar en lokal transportör det.
@@ -69,7 +69,7 @@ För sista sträckan säger ECMS att företaget samarbetar "med pålitliga lokal
 
 **Fast på `Virtual Manifest has been received`.** ECMS har uppgifterna, men inte paketet. Fråga butiken när den lämnade över paketet.
 
-**Fast i tullen.** Efter `Shipment started customs clearance process.` väntar paketet på tullen i ditt land. ECMS vanliga frågor anger att mottagaren vid DDU- eller DAP-försändelser kan behöva betala tull och skatt före leverans; vid DDP-försändelser betalar avsändaren dem vanligtvis i förväg. Om du ombeds betala, se [paket som fastnat i tullen](guide:customs).
+**Fast i tullen.** Efter `Shipment started customs clearance process.` väntar paketet på tullen i ditt land. ECMS vanliga frågor anger att mottagaren vid DDU- eller DAP-försändelser kan behöva betala tull och skatt före leverans; vid DDP-försändelser betalar avsändaren dem vanligtvis i förväg. ECMS brittiska supportsida tillägger att ECMS inte levererar förrän tull och skatt är betalda och börjar skicka tillbaka paketet om betalningen inte har kommit in inom 30 dagar. Om du ombeds betala, se [paket som fastnat i tullen](guide:customs).
 
 **Inget efter `Shipment is tendering to third party carrier for final delivery.`** Den lokala transportören har paketet, eller får det snart, och dess egen spårning kan ligga före ECMS. Hitta dess namn och nummer i ECMS ruta "Last Mile Delivery" och, om inte Peek redan följer paketet där, lägg till det numret i Peek också. Mer i [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ För sista sträckan säger ECMS att företaget samarbetar "med pålitliga lokal
 
 ECMS kontaktsida (Contact Us) listar dessa nummer för engelsktalande länder, utan någon tidszon för öppettiderna. Kanada och Irland har ingen egen post.
 
-- **USA**: +1 626 956 5388, måndag till fredag, 09:00 till 18:00.
-- **Storbritannien**: 01753 528888, måndag till fredag, 08:30 till 17:00.
-- **Australien**: +61 2 8317 6262, måndag till fredag 11:00 till 20:00, lördag 11:00 till 15:00.
+- **USA**: +1 626 956 5388, customerserviceus@ecmsglobal.com, måndag till fredag, 09:00 till 18:00.
+- **Storbritannien**: 01753 528888, cs.uk@ecmsglobal.com, måndag till fredag, 08:30 till 17:00.
+- **Australien**: +61 2 8317 6262, cs.au@ecmsglobal.com, måndag till fredag 11:00 till 20:00, lördag 11:00 till 15:00.
 - **Meddelandeformulär**: "Shipment Support" som ärendetyp, med ett fält för spårningsnumret. Varje region har även en e-postadress.
 
 ## Spåra ett ECMS Express-paket med Peek
@@ -132,6 +132,6 @@ Säljaren först: ECMS vanliga frågor hänvisar mottagare till butiken för åt
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – bildkontroll, sammanfattningsord, skanningar, rutan "Last Mile Delivery", meddelande om ej hittat, länk
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – fraktsedel, tullar och skatter, returer, avbokning, förlorade paket, reklamation från avsändaren inom 30 dagar
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionala telefonnummer och öppettider, meddelandeformulär
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – det brittiska numret i sin lokala form
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – ingen leverans förrän tull och skatt är betalda, retur efter 30 dagar utan betalning
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – namn, nummerformat, länkar, bildkontroll och nytt försök, skanningstexter på engelska och kinesiska samt deras statusar, tider, platser, den lokala transportören och dess nummer, vad Peek utelämnar, spårningstjänster
 :::

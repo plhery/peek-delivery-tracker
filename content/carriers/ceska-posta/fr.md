@@ -3,7 +3,7 @@ title: Suivi Česká pošta (Poste tchèque) : numéros et statuts
 description: Suis un colis Česká pošta ou Balíkovna : format du numéro, statuts anglais traduits en français, livraison manquée, délais de retrait et contacts.
 slug: suivi-ceska-posta
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Česká pošta (la Poste tchèque) est l’opérateur postal national de Tchéquie, et Balíkovna est sa marque dédiée aux colis. Tu peux suivre un envoi sur la page [Track & Trace](https://www.postaonline.cz/en/trackandtrace) de Česká pošta en anglais, dans l’application Pošta Online ou en collant le numéro dans le champ ci-dessus. Le numéro figure sur l’étiquette, dans le SMS ou l’e-mail de Česká pošta, ou sur l’avis déposé dans ta boîte aux lettres.
@@ -49,7 +49,7 @@ Les mentions `SMS alert for the addressee - consignment delivery date.` (et son 
 - transférer l’envoi vers un autre bureau de poste ;
 - le faire réexpédier vers une autre adresse tchèque, moyennant frais.
 
-**Balíkovna.** Ses points de retrait regroupent des guichets postaux, des commerces partenaires et des casiers en libre-service comme AlzaBox, OX Point et Penguin Box. Un colis est conservé 7 jours calendaires en bureau de poste ou commerce partenaire, et 2 jours ouvrés dans un casier automatique. Le délai Balíkovna ne peut pas être prolongé ; un SMS ou e-mail te prévient avant l’échéance, et tout colis non retiré repart à l’expéditeur. Si un casier refuse de s’ouvrir, appelle le numéro affiché dessus ou l’assistance Balíkovna au 218 218 218.
+**Balíkovna.** Ses points de retrait regroupent des guichets postaux, des commerces partenaires et des casiers en libre-service comme AlzaBox, Z-BOX, OX Point et Penguin Box. Un colis est conservé 7 jours calendaires en bureau de poste ou commerce partenaire, et dans un casier automatique jusqu’à 7 h le deuxième jour ouvré après sa mise à disposition. Le délai Balíkovna ne peut pas être prolongé ; un SMS ou e-mail te prévient avant l’échéance, et tout colis non retiré repart à l’expéditeur. Si un casier refuse de s’ouvrir, appelle le numéro affiché dessus ou l’assistance Balíkovna au 218 218 218.
 
 **Livraison à domicile.** Balíkovna t’envoie un SMS le jour même et le chauffeur appelle avant de passer ; en cas d’absence, le colis part au point de retrait le plus proche. La plupart des colis nationaux enregistrés se retirent dans n’importe quel bureau de poste avec le code alphanumérique à six caractères et ton nom (ou le numéro d’envoi), sans pièce d’identité — une autre personne peut donc le récupérer pour toi.
 
@@ -105,7 +105,7 @@ Balíkovna indique que la plupart des colis sont prêts à être retirés le jou
 - [Česká pošta : Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, horaires
 - [Česká pošta : Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – aucune demande de paiement ou de données par lien
 - [Česká pošta : Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – alertes contre les faux SMS et e-mails
-- [Česká pošta : Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – avis, 15 et 30 jours
+- [Česká pošta : Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – avis, 15 et 30 jours
 - [Balíkovna : Homepage](https://www.balikovna.cz/en/) – réseau, livraison le lendemain, casiers, 218 218 218
 - [Balíkovna : FAQ](https://www.balikovna.cz/en/faq) – 7 jours calendaires, 2 jours ouvrés en casier, livraison manquée, 218 218 218
 - [Balíkovna : Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – garde, échec de livraison, retour

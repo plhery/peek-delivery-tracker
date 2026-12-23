@@ -3,7 +3,7 @@ title: DHL Express śledzenie przesyłki: numer, statusy i kontakt
 description: DHL Express śledzenie przesyłki: gdzie jest 10-cyfrowy numer listu przewozowego, co znaczą statusy, cło, nieudane doręczenie, reklamacja i infolinia w Polsce.
 slug: dhl-express-sledzenie-przesylki
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Wklej w pole powyżej numer listu przewozowego DHL Express albo link do śledzenia z MyDHL+ lub z dhlexpress.pl, a Peek będzie śledzić paczkę. DHL ma też własne śledzenie na swojej stronie i w aplikacji DHL Express. Według dhlexpress.pl odbiorcy indywidualni dostają też od DHL Express e-mail lub SMS z planowanym czasem doręczenia.
@@ -55,7 +55,7 @@ W Polsce termin, adres albo sposób doręczenia zmienisz według dhlexpress.pl n
 
 Za paczkę spoza UE mogą należeć się opłaty przywozowe. Dopóki trwa odprawa, śledzenie pokazuje `Customs clearance status updated…`, `Processed for clearance at` albo `Clearance event`, po zapłacie `Payment is received and recorded for shipment related fees`, a gdy urząd celny zwolni paczkę, `Clearance processing complete at`.
 
-Według Krajowej Administracji Skarbowej od 1 lipca 2026 r. zakupy internetowe spoza UE nie korzystają już ze zwolnienia z cła dla przesyłek do 150 EUR. Zamiast niego obowiązuje ryczałtowe cło 3 EUR za każdą pozycję towarową w zgłoszeniu celnym. Tego cła nie płaci konsument, tylko sprzedawca, platforma internetowa lub ich przedstawiciel, ale sprzedawca może je doliczyć do ceny lub kosztów dostawy. Unijny portal Your Europe dodaje, że cło dochodzi do VAT i opłat za dostawę, a pobiera je sprzedawca albo przewoźnik.
+Według Krajowej Administracji Skarbowej od 1 lipca 2026 r. zakupy internetowe spoza UE nie korzystają już ze zwolnienia z cła dla przesyłek do 150 EUR. Zamiast niego obowiązuje ryczałtowe cło 3 EUR za każdą pozycję towarową w zgłoszeniu celnym. Tego cła nie płaci konsument, tylko sprzedawca, platforma internetowa lub ich przedstawiciel, ale sprzedawca może je doliczyć do ceny lub kosztów dostawy. Unijny portal Your Europe dodaje, że cło dochodzi do VAT i opłat za dostawę, a pobiera je sprzedawca albo przewoźnik. Od 1 listopada 2026 r. UE pobiera też [opłatę manipulacyjną 2 EUR](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) za rodzaj produktu, bez względu na wartość paczki.
 
 DHL Express w Polsce pisze na dhlexpress.pl, że opłaty w imporcie to najczęściej cło i VAT, liczone od wartości celnej, czyli wartości towaru razem z kosztami dostarczenia. Jeśli do odprawy brakuje informacji, DHL Express się z tobą skontaktuje: może poprosić o upoważnienie albo o opis zawartości po polsku (tłumaczenie faktury). Przy przesyłkach do osób prywatnych, co do zasady o wartości do 150 EUR, może działać na podstawie upoważnienia dorozumianego. Należności celne zapłacisz online przez On-Demand Delivery. Więcej w poradniku [paczka zatrzymana przez urząd celny](guide:customs).
 

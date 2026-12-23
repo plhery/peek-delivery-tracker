@@ -3,7 +3,7 @@ title: SpeedX praćenje: statusi, propuštene dostave i kontakt
 description: Pratite SpeedX paket u SAD: kako izgleda SPX broj za praćenje, šta znače SpeedX statusi, pokušaji dostave, fotografije i kako doći do podrške.
 slug: speedx-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, Njujork) je dostavna kompanija poslednje milje koja donosi onlajn porudžbine na vrata u Sjedinjenim Državama. Pratite paket na [tracking.speedx.io](https://tracking.speedx.io/) ili nalepite njegov broj u polje iznad. Broj dolazi iz prodavnice u kojoj ste naručili: SpeedX pravi nalepnicu za prodavnicu, pa ga prodavnica ima pre nego što SpeedX dobije paket.
@@ -81,8 +81,8 @@ Kad je najnoviji događaj problem (`Parcel Void`, `Parcel Disposal`, nepronađen
 Kanali SpeedX-a za primaoce u SAD, kako su navedeni na njegovoj [stranici za podršku](https://speedx.io/customer-service-and-support/):
 
 - **Čet:** Miles, četbot SpeedX-a, od 8 do 20 časova ET svaki dan. Otvorite praćenje, unesite svoj broj i čet se pojavljuje u donjem uglu ekrana.
-- **Telefon:** 1-949-667-6769, od 9 do 21 čas EST od ponedeljka do petka i od 11 do 20 časova EST vikendom. Ista stranica takođe kaže da SpeedX nema telefonski broj i upućuje na Milesa, pa očekujte preusmeravanje na čet.
-- **Imejl:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, od 9 do 21 čas EST od ponedeljka do petka i od 11 do 20 časova EST vikendom. Ista stranica takođe kaže da SpeedX nema telefonski broj i upućuje na Milesa, pa očekujte preusmeravanje na čet.
+- **Imejl:** speedxsupport@speedx.io.
 
 ## Praćenje SpeedX paketa pomoću Peeka
 

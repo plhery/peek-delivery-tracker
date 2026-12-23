@@ -3,7 +3,7 @@ title: 纬狮物流（360Lion）单号查询：WSH 与 AR 格式、轨迹与客�
 description: 查询纬狮物流（360Lion）中国发往拉美和美国的跨境包裹：WSH 与 AR 单号规则、WSO/WSD 轨迹含义、末端派送交接、清关停滞及客服指南。
 slug: 360lion-wuliu-chaxun
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 360Lion（*360Lion Express*，中文名*纬狮物流* / *纬狮物联网*）是一家创立于 2015 年、总部位于深圳的中国跨境电商物流服务商，在上海、广州、东莞、义乌和香港设有分支机构与操作中心。公司主营从中国发往拉丁美洲及美国（覆盖墨西哥、智利、秘鲁、巴西、哥伦比亚、厄瓜多尔、阿根廷、乌拉圭、玻利维亚、巴拉圭、萨尔瓦多、哥斯达黎加、危地马拉、委内瑞拉、巴拿马和美国）的空运专线小包、FBA/FBM 头程货运及海外仓业务，服务于 Mercado Libre、Amazon、AliExpress、Shopee、SHEIN、Temu、TikTok Shop、Walmart 和 Falabella 等平台的卖家。你可以在 [360Lion 网站查询入口](https://toms.360lion.com/track) 或 [360lion.com/en/](https://www.360lion.com/en/) 一次查询最多 50 个单号，也可以直接把运单号粘贴到上方查询框中。
@@ -58,8 +58,7 @@ updated: 2026-11-29
 
 以下联系方式公布于 [360Lion 联系我们页面](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) 和 [360lion.com/en/](https://www.360lion.com/en/)：
 
-- **查件业务邮箱：** `customerservice@360lion.com`。
-- **综合与商务邮箱：** `info@360lion.com`。
+- **邮箱：** `info@360lion.com`。
 - **深圳总部电话：** `+86 755 2360 1325`（上海 `+86 21 6142 1360`，广州 `+86 20 8653 4133`）。
 - **总部地址：** 中国广东省深圳市龙岗区坂田街道雅宝路 1 号星河 WORLD A 栋 7 层。
 
@@ -93,12 +92,12 @@ Peek 直接读取 360Lion 的追踪接口，展示标准中文阶段（“已生
 
 ### 包裹丢失或异常时如何联系 360Lion？
 
-请先联系网店卖家或电商平台，以保障退款与买家保护权益。如需直接向承运商查件，可发邮件至 `customerservice@360lion.com` 或致电深圳总部 `+86 755 2360 1325`。
+请先联系网店卖家或电商平台，以保障退款与买家保护权益。如需直接向承运商查件，可发邮件至 `info@360lion.com` 或致电深圳总部 `+86 755 2360 1325`。
 
 :::sources
 - [360Lion Express 英文网站](https://www.360lion.com/en/) – 2015 年成立、深圳/上海/广州/义乌/东莞/香港网点、50 单批量查询、合作平台与总部地址
 - [纬狮物流中文网站](https://www.360lion.com/) – 覆盖 15 个拉美国家及美国的专线小包、包机运力与海外仓布局
-- [360Lion 联系我们](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`、`info@360lion.com`、深圳/广州/上海电话及办公地址（Peek 帮助链接指向此页）
+- [360Lion 联系我们](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`、深圳/广州/上海电话及办公地址（Peek 帮助链接指向此页）
 - [360Lion 关于我们](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – 公司简介
 - [360Lion 专线小包服务](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – 跨境 B2C 小包业务介绍
 - [360Lion 常见问题与条款](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – 商业卖家承运规则、禁运品与 30 天卖家索赔流程

@@ -3,7 +3,7 @@ title: Australia Post tracking: numbers, statuses and lockers
 description: Track an Australia Post parcel: where the tracking number is, what each status means, Post Office and Parcel Locker pickup, late parcels and contacts.
 slug: australia-post-tracking
 published: 2026-10-15
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Australia Post is Australia's national postal service. Track a parcel on [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), in the AusPost app or by pasting the number in the box above, no account needed. The number comes from the sender: the shop's order confirmation, an email from Australia Post or your Post Office receipt.
@@ -66,7 +66,7 @@ Posties usually deliver between 7 a.m. and 5 p.m., Monday to Friday; a parcel th
 
 If no one is home and there's no safe place, the parcel goes to a nearby Post Office, or may go to a Parcel Locker if your mobile number is on it (you get an access code). MyPost users get an email, app or SMS notice; others may still get a "Sorry We Missed You" card.
 
-A Post Office holds the parcel for 10 business days, then returns it. There's no redelivery from a Post Office; moving it to another one costs $7.55, and if you want to know why it went to that Post Office, you can report a delivery issue and Australia Post will look into it. Bring one photo ID, or two non-photo IDs with one showing your address. Someone else can collect with an authorisation from the app, a form or the card, plus their own ID.
+A Post Office holds the parcel for 10 business days, then returns it. There's no redelivery from a Post Office; moving it to another one costs $7.55, and if you're not sure why it went to that Post Office, you can report a delivery issue instead and ask Australia Post to waive the fee. Bring one photo ID, or two non-photo IDs with one showing your address. Someone else can collect with an authorisation from the app, a form or the card, plus their own ID.
 
 Parcel Lockers are free and, at most locations, open 24/7. Collect within 2 business days (48 hours, not counting weekends and public holidays) with the access code or the app's QR code; after that the parcel moves to a nearby Post Office for 10 business days, with a reminder email 24 hours before.
 

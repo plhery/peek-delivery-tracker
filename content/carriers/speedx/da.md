@@ -3,7 +3,7 @@ title: SpeedX-sporing: statusser, mislykkede leveringer, kontakt
 description: Spor en SpeedX-pakke i USA: hvordan et SPX-sporingsnummer ser ud, hvad SpeedX' statusser betyder, leveringsforsøg, fotos og kontakt til kundeservice.
 slug: speedx-sporing
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) er et last-mile-leveringsfirma, der bringer onlineordrer til døren i USA. Spor en pakke på [tracking.speedx.io](https://tracking.speedx.io/) eller indsæt dens nummer i feltet ovenfor. Nummeret kommer fra butikken, du bestilte hos: SpeedX opretter etiketten for butikken, så butikken har det, før SpeedX har pakken.
@@ -81,8 +81,8 @@ Når den seneste hændelse er et problem (`Parcel Void`, `Parcel Disposal`, en p
 SpeedX' kanaler for modtagere i USA, som anført på dets [supportside](https://speedx.io/customer-service-and-support/):
 
 - **Chat:** Miles, SpeedX' chatbot, kl. 8 til 20 ET hver dag. Åbn sporing, indtast dit nummer, og chatten vises i nederste hjørne af skærmen.
-- **Telefon:** 1-949-667-6769, kl. 9 til 21 EST mandag til fredag og kl. 11 til 20 EST i weekenden. Samme side siger også, at SpeedX ikke har noget telefonnummer og peger på Miles, så forvent at blive sendt til chatten.
-- **E-mail:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, kl. 9 til 21 EST mandag til fredag og kl. 11 til 20 EST i weekenden. Samme side siger også, at SpeedX ikke har noget telefonnummer og peger på Miles, så forvent at blive sendt til chatten.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## Spor SpeedX-pakker med Peek
 

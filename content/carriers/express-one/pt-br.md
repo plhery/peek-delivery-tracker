@@ -3,7 +3,7 @@ title: Rastreamento Express One: status, pontos de coleta e ajuda
 description: Rastreie encomendas da Express One na Hungria: onde encontrar o código, significado dos status, pontos e armários Exopoint, entregas não realizadas e contatos.
 slug: express-one-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Express One Hungary é uma transportadora húngara pertencente à [Austrian Post](carrier:austrian-post), que entrega pedidos de lojas virtuais com cerca de 700 entregadores e mais de 2.300 pontos de retirada e armários de encomendas. Rastreie uma encomenda pelo ID do pacote em [tracking.expressone.hu](https://tracking.expressone.hu/) ou cole o código na caixa acima. O número chega no e-mail que a Express One envia assim que o volume é registrado e chega à transportadora.
@@ -112,7 +112,7 @@ Não. Elas também pertencem à Austrian Post, mas são empresas separadas; esta
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – horários de funcionamento e prazos de 3, 2 e 7 dias
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 horas no armário
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – conteúdo das notificações, ausência para exportação e limite de 250.000 Ft em dinheiro no Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – subsidiária
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – empresas Express One em outros países
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – subsidiária
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – empresas Express One em outros países
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê da Express One
 :::

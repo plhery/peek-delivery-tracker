@@ -3,7 +3,7 @@ title: Huaya Express sledovanie: čísla HYYT a kde sa zastavujú
 description: Sledujte balík Huaya Express (华亚运通) z Kuang-čou: formát HYYT…GZ, význam skenov, prečo sa aktualizácie zastavia pri odovzdaní a kontakty.
 slug: huaya-express-sledovanie-zasielok
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) je špeditér z Kuang-čou, ktorý posiela internetové objednávky do zahraničia z Číny. Huaya nezverejňuje žiadny formát čísel; nákladné listy, ktoré Peek pozná, sú `HYYT`, dvanásť číslic a `GZ`: vložte svoj do poľa vyššie alebo kliknite na odkaz 物流跟踪 (sledovanie logistiky) v hornej ponuke hyytgz.com. Sledovanie Huaya sa končí riadkom `It has been handed over to the service provider.` alebo po niekoľkých skenoch miestneho dopravcu (v USA niekedy až po `Delivered`) a nikdy tohto dopravcu ani jeho číslo nemenuje, okrem linky cez DHL v Nemecku a linky do Mexika, kde kopíruje skeny DHL a J&T Express, a švédskej linky, ktorá menuje Early Bird.
@@ -63,7 +63,7 @@ Záznam sledovania Huaya neuvádza žiadnu doručovaciu spoločnosť ani druhé 
 
 Čo uvádza hyytgz.com, všetko v čínštine:
 
-- **Telefón**: 18039073131, ktorý stránka nazýva firemnou servisnou linkou (公司服务热线). Je to čínske mobilné číslo: pri volaní spoza pevninskej Číny pridajte +86. Hodiny ani jazyky nie sú uvedené.
+- **Telefón**: 18039073131, ktorý stránka nazýva firemnou servisnou linkou (公司服务热线), 19927659392 a na kontaktnej stránke 15659593733 (aj WeChat). Sú to čínske mobilné čísla: pri volaní spoza pevninskej Číny pridajte +86. Hodiny ani jazyky nie sú uvedené.
 - **E-mail**: 2065332407@qq.com, adresa QQ Mail označená ako firemný e-mail (公司邮箱).
 - **Formulár**: stránka 投诉建议 (sťažnosti a návrhy) pýta vaše meno, mobilné číslo, e-mailovú adresu a správu.
 - **Poloha**: obvod Paj-jün v Kuang-čou (广州市白云区), ako uvádza päta stránok.
@@ -96,7 +96,7 @@ Huaya nezverejňuje formát čísel; nákladné listy, ktoré Peek pozná, majú
 
 ### Koho kontaktovať pre stratený alebo meškajúci balík Huaya Express?
 
-Kontaktujte obchod alebo trhovisko, kde ste nakúpili: reklamačné podmienky Huaya sú napísané pre odosielateľov a hyytgz.com uvádza len čínsku mobilnú linku (`18039073131`), adresu QQ Mail (`2065332407@qq.com`) a formulár sťažností, všetko v čínštine, bez jedinej stránky napísanej pre príjemcov.
+Kontaktujte obchod alebo trhovisko, kde ste nakúpili: reklamačné podmienky Huaya sú napísané pre odosielateľov a hyytgz.com uvádza len čínske mobilné čísla (`18039073131`, `19927659392`, `15659593733`), adresu QQ Mail (`2065332407@qq.com`) a formulár sťažností, všetko v čínštine, bez jedinej stránky napísanej pre príjemcov.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (domovská stránka)](http://hyytgz.com/) – názov a logo spoločnosti, obchody, pre ktoré pracuje, hlavné služby, odkazy 物流跟踪 (sledovanie v čínštine a angličtine, 17TRACK), linka, firemný e-mail, adresa Paj-jün

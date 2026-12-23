@@ -3,7 +3,7 @@ title: Sledování Lingdong International: čísla SZLD a stavy
 description: Sledujte zásilku Lingdong International (领东国际) SZLD ze Šen-čenu: formát čísla, význam stavů, proč se sledování po clu zastaví a koho kontaktovat.
 slug: lingdong-sledovani-zasilek
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) je spedice ze Šen-čenu, která přepravuje přeshraniční e-commerce zásilky z Číny. Její přepravní listy začínají na `SZLD` následované deseti číslicemi: vložte své číslo do pole výše nebo ho zadejte do políčka 快件查询 (vyhledání zásilky) na lingdong56.com. Vlastní sledování Lingdongu obvykle končí, jakmile zásilka projde dovozním celním řízením a je předána místnímu doručovateli — pokud se aktualizace zastaví tam, požádejte prodejce o název místního dopravce a jeho sledovací číslo (nebo na stránce sledování Lingdongu hledejte předávací číslo 渠道转单号).
@@ -73,7 +73,7 @@ Lingdong nezveřejňuje dodací lhůty ani pravidla pro pokusy o doručení, ozn
 
 Podle údajů na lingdong56.com, pouze čínsky:
 
-- **Telefon**: dvě čínská mobilní čísla v záhlaví webu a na stránce kontaktů (联系我们). Provozní doba ani jazyky nejsou uvedeny.
+- **Telefon**: dvě čínská mobilní čísla v záhlaví webu a na stránce kontaktů (联系我们): `173 3900 3327` a `18905025944` (ze zahraničí s +86). Provozní doba ani jazyky nejsou uvedeny.
 - **QQ**: všechna tlačítka chatu na webu — pro cenové nabídky, velkoobjemové zásilky i problémové zásilky, reklamace a stížnosti — otevírají chat v čínské aplikaci QQ.
 - **Adresa**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, obvod Bao'an, Šen-čen.
 

@@ -3,7 +3,7 @@ title: Śledzenie SkyPostal: kody SKAMZUS i SP, statusy i pomoc
 description: Śledź paczkę SkyPostal z USA do Ameryki Łacińskiej: kody SKAMZUS i SP...BR, hub w Miami, cło (CEN, HTI, DEL) oraz wsparcie odbiorców.
 slug: sledzenie-skypostal
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **SkyPostal** to amerykańska sieć przesyłek krajowych i transgranicznych do Ameryki Łacińskiej z siedzibą w Miami, założona przez Alberta P. i A.J. Hernandeza ([skypostal.com](https://www.skypostal.com/)). Działając z głównego amerykańskiego hubu eksportowego w Miami na Florydzie, SkyPostal dostarcza paczki e-commerce dla dużych sklepów i platform — w tym Amazon, Temu i eBay — do Brazylii, Meksyku, Kolumbii, Peru, Ekwadoru, Chile i Kostaryki, przeprowadzając odprawę eksportową i importową oraz przekazując końcowe doręczenie pod drzwi lokalnym partnerom w Ameryce Łacińskiej. Przesyłkę sprawdzisz na [tracking.skypostal.com](https://tracking.skypostal.com/) albo wklejając numer lub link SkyPostal w pole powyżej.
@@ -43,7 +43,7 @@ Zwróć uwagę, że `DTP` (*Delivered from airline to operator*) oznacza wyłąc
 Przesyłki transgraniczne z USA do Ameryki Łacińskiej przez SkyPostal wymagają ścisłej zgodności danych celnych i podatkowych:
 
 - **Numer podatkowy kupującego (`TIC` / `HTI`):** skany SkyPostal odnotowują zebranie identyfikatora podatkowego (`TAX ID COLLECTED`) oraz wstrzymanie paczki z jego powodu (`HOLD FOR PROBLEMATIC TAX ID`). Jeśli pojawia się `HTI`, zapytaj sprzedawcę lub wyślij zgłoszenie na [stronie wsparcia SkyPostal](https://www.skypostal.com/support/) z pełnym numerem przesyłki. Zobacz poradnik o [paczkach w urzędzie celnym](guide:customs).
-- **Lokalne doręczenie ostatniej mili:** po pojawieniu się `CCH` (*Customs cleared*) i `TTC` (*Tendered to local carrier*) dostawę realizuje lokalny przewoźnik, a tracker SkyPostal pokazuje jego skany z miejscowością partnera.
+- **Lokalne doręczenie ostatniej mili:** po pojawieniu się `CCH` (*Customs cleared*) i `TTC` (*Tendered to local carrier*) dostawę realizuje lokalny przewoźnik, a tracker SkyPostal pokazuje jego skany z miejscowością partnera. Według strony SkyPostal dla sprzedawców każdą paczkę próbuje się doręczyć co najmniej dwa razy, a w niektórych krajach trzy.
 
 ## Paczka SkyPostal opóźniona, wstrzymana lub zaginiona
 
@@ -52,10 +52,10 @@ Przesyłki transgraniczne z USA do Ameryki Łacińskiej przez SkyPostal wymagaj�
 
 ## Obsługa klienta SkyPostal i formularze wsparcia
 
-Na stronie [SkyPostal Tracking & Support](https://www.skypostal.com/support/) SkyPostal obsługuje zapytania odbiorców przez dwa formularze online zamiast bezpośrednich adresów e-mail; odpowiedź krajowego zespołu deklarowana jest **w ciągu 24 godzin** (można pisać po angielsku, hiszpańsku lub portugalsku):
+Na stronie [SkyPostal Tracking & Support](https://www.skypostal.com/support/) SkyPostal obsługuje zapytania odbiorców przez formularze online dla poszczególnych krajów zamiast bezpośrednich adresów e-mail; krajowy zespół odpowiada najszybciej, jak to możliwe, a w szczycie sezonu nieco później (można pisać po angielsku, hiszpańsku lub portugalsku):
 
-- **Formularz pomocy w doręczeniu (*Request Help With a Delivery*):** dla paczek opóźnionych, niedoręczonych, uszkodzonych lub zwróconych (wymaga numeru śledzenia, imienia i nazwiska, adresu e-mail i kraju docelowego: Brazylia, Kolumbia, Peru, Ekwador, Meksyk, Kostaryka lub Inny).
-- **Formularz pytań ogólnych (*Questions or Something Else*):** dla zmiany adresu doręczenia, cła i podatków, zwrotów lub innych pytań.
+- **Formularz dla twojego kraju:** wybierz, skąd piszesz (Peru, Brazylia, Meksyk, Ekwador, Kolumbia lub inny kraj, *Other country*). Wymaga imienia i nazwiska, adresu e-mail, tematu i opisu sprawy; podaj też numer śledzenia.
+- **W jakich sprawach:** paczki opóźnione, zaginione, uszkodzone lub zwrócone, zmiana adresu doręczenia, cło i podatki, zwroty lub inne pytania.
 - **Siedziba w USA:** Miami, Floryda ([skypostal.com/about/](https://www.skypostal.com/about/)).
 
 > Uważaj na fałszywe wiadomości WhatsApp lub SMS żądające pilnej zapłaty podatku na nieznanej stronie w celu zwolnienia paczki do Ameryki Łacińskiej. Prawdziwe opłaty celne sprawdzaj wyłącznie na stronie swojego zamówienia albo w oficjalnym portalu celnym lub pocztowym. Zobacz poradnik o [fałszywych SMS-ach o paczkach](guide:delivery-scam-texts).
@@ -88,12 +88,12 @@ Urząd celny kraju docelowego wykrył brakujący lub niezgodny identyfikator pod
 
 ### Jak skontaktować się z obsługą klienta SkyPostal?
 
-Skorzystaj z formularza pomocy w doręczeniu lub pytań ogólnych na [skypostal.com/support/](https://www.skypostal.com/support/), podając numer śledzenia i kraj docelowy (po angielsku, hiszpańsku lub portugalsku); SkyPostal deklaruje odpowiedź zespołu krajowego w ciągu 24 godzin.
+Wybierz swój kraj na [skypostal.com/support/](https://www.skypostal.com/support/) (Peru, Brazylia, Meksyk, Ekwador, Kolumbia lub inny kraj), aby otworzyć formularz, i napisz po angielsku, hiszpańsku lub portugalsku, podając numer śledzenia; SkyPostal informuje, że krajowy zespół odpowiada najszybciej, jak to możliwe.
 
 :::sources
 - [SkyPostal: Official Website](https://www.skypostal.com/) – przesyłki krajowe USA i transgraniczne do Ameryki Łacińskiej, siedziba Miami FL
 - [SkyPostal: About](https://www.skypostal.com/about/) – historia firmy, siedziba w Miami i prywatna sieć doręczeń w Ameryce Łacińskiej
-- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – formularze wsparcia online według kraju (Brazylia, Kolumbia, Peru, Ekwador, Meksyk, Kostaryka, Inny), informacja o Amazon/Temu/eBay, obsługa po hiszpańsku/portugalsku i odpowiedź w 24 godziny
+- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – formularze wsparcia online według kraju (Peru, Brazylia, Meksyk, Ekwador, Kolumbia, inny kraj), informacja o Amazon/Temu/eBay i obsługa po hiszpańsku/portugalsku
 - [SkyPostal: Tracking Portal](https://tracking.skypostal.com/) – publiczny tracker pojedynczych przesyłek
 - [Universal Parcel Scraper: skypostal](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/skypostal) – reguły rozpoznawania `SKAMZUS` i `SP...BR`, reguły linków `tracking.skypostal.com`, mapa 3-literowych kodów (`DRC`–`DEL`, `DTP`, `HTI`) i strefy czasowe skanów
 :::

@@ -3,7 +3,7 @@ title: Śledzenie paczek CTT Portugal: numery, statusy i odbiór
 description: Śledź przesyłkę CTT Portugal z Polski lub w Portugalii: numery PT, znaczenie portugalskich statusów, terminy odbioru, odprawa celna i kontakt z CTT.
 slug: sledzenie-ctt-portugal
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) to narodowy operator pocztowy Portugalii, do którego należy też portugalskie ramię kurierskie CTT Expresso. Przesyłkę sprawdzisz w wyszukiwarce „Seguir objeto” na [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (dostępnej po portugalsku i angielsku), w aplikacji mobilnej App CTT albo wklejając numer w polu powyżej. Kod śledzenia dostajesz od nadawcy, w SMS-ie lub e-mailu od CTT bądź na papierowym awizie w skrzynce.
@@ -63,7 +63,7 @@ Odbiór *Encomenda Postal* można przedłużyć maksymalnie do 30 dni, a *Encome
 
 **Automaty Locky:** przyjmują paczki CTT Expresso oraz Nacex (bez listów, *Encomenda Postal* i przesyłek pobraniowych) i przechowują je przez **5 dni**. Kod PIN przychodzi SMS-em lub e-mailem; od momentu, gdy śledzenie pokaże dotarcie do lokalizacji, udostępnienie skrytki może zająć do 48 godzin, a wysyłka samego PIN-u — kolejne 24 godziny.
 
-**Zmiana doręczenia Expresso:** płatne zmiany w „Seguir objeto” lub aplikacji App CTT działają wyłącznie dla numerów zaczynających się od litery `D` (*Para Amanhã* i *Em Dois Dias*), dopóki paczka nie czeka już w punkcie odbioru (np. nowa data do 5 dni roboczych później kosztuje 5,01 € netto; decyzja zapada w ciągu 2 dni roboczych). W sieci [CTT Express](carrier:ctt-express) kurier podejmuje do dwóch prób od poniedziałku do piątku w godz. 9:00–19:00, punkt Collectt Express przechowuje paczkę 10 dni, a automat Locky — 5 dni.
+**Zmiana doręczenia Expresso:** płatne zmiany w „Seguir objeto” lub aplikacji App CTT działają wyłącznie dla numerów zaczynających się od litery `D` (*Para Amanhã* i *Em Dois Dias*), dopóki paczka nie czeka już w punkcie odbioru (np. nowa data do 5 dni roboczych później kosztuje 5,01 € netto; decyzja zapada w ciągu 2 dni roboczych). W sieci [CTT Express](carrier:ctt-express) kurier podejmuje do dwóch prób od poniedziałku do piątku w godz. 9:00–19:00, punkt Collectt Express i automat Locky przechowują paczkę 5 dni.
 
 ## Paczka stoi w miejscu, jest w urzędzie celnym albo wraca
 
@@ -134,7 +134,7 @@ CTT nie wymienia linii w języku polskim ani angielskim: numer `+351 21 047 16 1
 - [CTT: Alertas de phishing](https://www.ctt.pt/transversais/alertas-de-phishing) – ostrzeżenia o fałszywych SMS-ach, e-mailach i domenach
 - [CTT Express: Envíos a Portugal](https://www.cttexpress.com/envios/portugal) – dwie próby doręczenia
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – godziny doręczeń poniedziałek–piątek 9:00–19:00
-- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 10 dni w punkcie Collectt i 5 dni w automacie Locky
+- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 5 dni w punkcie Collectt i w automacie Locky
 - [CTT Express: Cómo contactar](https://www.cttexpress.com/preguntas-frecuentes/como-contactar-con-ctt) – kontakt w Hiszpanii
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – rozpoznawanie numerów, strefy czasowe i przekazania pocztowe w Peek
 :::

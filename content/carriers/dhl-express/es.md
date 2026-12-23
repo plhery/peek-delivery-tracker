@@ -3,7 +3,7 @@ title: DHL Express seguimiento: número de albarán y estados
 description: Seguimiento de DHL Express: dónde está el albarán de 10 cifras, qué significan sus estados, aduanas, entregas fallidas y qué hacer si el paquete se pierde.
 slug: dhl-express-seguimiento
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Pega un número de albarán de DHL Express, o un enlace de seguimiento de MyDHL+, en la casilla de arriba para seguir el paquete. El seguimiento propio de DHL está en su web (MyDHL+) y en la app de DHL Express.
@@ -53,7 +53,7 @@ Tras un intento fallido, el seguimiento dice `Delivery attempted but no response
 
 Un paquete que llega de fuera de la UE puede tener gastos de importación. Mientras está en la aduana, el seguimiento muestra `Customs clearance status updated…`, `Processed for clearance at` o `Clearance event`; `Payment is received and recorded for shipment related fees` cuando se han pagado los gastos, y `Clearance processing complete at` cuando la aduana lo libera.
 
-Según la Agencia Tributaria, desde el 1 de julio de 2026 las compras por internet de hasta 150 euros enviadas desde fuera de la UE pagan, además del IVA, un arancel fijo de 3 euros por cada categoría de artículos. Si las condiciones de compra de la tienda dicen que el precio incluye el arancel, el transportista no te cobrará nada por él. Si no, puede pedirte el arancel y el IVA, y quizá unos gastos de gestión, antes de entregarte el paquete. Más en [paquete retenido en aduanas](guide:customs).
+Según la Agencia Tributaria, desde el 1 de julio de 2026 las compras por internet de hasta 150 euros enviadas desde fuera de la UE pagan, además del IVA, un arancel fijo de 3 euros por cada categoría de artículos. Desde el 1 de noviembre de 2026 se suma una tasa de tramitación de 2 euros por categoría, que se paga junto con el arancel. Si las condiciones de compra de la tienda dicen que el precio incluye el arancel, el transportista no te cobrará nada por él. Si no, puede pedirte el arancel y el IVA, y quizá unos gastos de gestión, antes de entregarte el paquete. Más en [paquete retenido en aduanas](guide:customs).
 
 ## Envío de DHL Express retrasado, retenido o perdido
 

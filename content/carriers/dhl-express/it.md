@@ -3,7 +3,7 @@ title: DHL Express tracking: lettera di vettura, stati e dogana
 description: Tracking DHL Express: dove trovi la lettera di vettura di 10 cifre, cosa vogliono dire gli stati, dazi, consegna mancata e cosa fare se il pacco si perde.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Incolla una lettera di vettura DHL Express, o un link di tracking di MyDHL+, nel box qui sopra per seguire il pacco. Il tracking ufficiale di DHL è sul suo sito (MyDHL+) e nell'app di DHL Express.
@@ -53,7 +53,7 @@ Dopo un tentativo mancato il tracking mostra `Delivery attempted but no response
 
 Un pacco che arriva da fuori UE, o dall'estero se abiti in Svizzera, può richiedere dazi o tasse. Finché è in dogana, il tracking mostra `Customs clearance status updated…`, `Processed for clearance at` o `Clearance event`, poi `Payment is received and recorded for shipment related fees` quando le spese sono pagate e `Clearance processing complete at` quando la dogana lo rilascia.
 
-- **Italia**: secondo Your Europe, in tutta l'UE agli ordini fino a 150 euro comprati online da paesi extra UE si applica un dazio di 3 euro per articolo, in aggiunta all'IVA e alle spese di consegna. A riscuoterlo è il venditore o il vettore.
+- **Italia**: secondo Your Europe, in tutta l'UE agli ordini fino a 150 euro comprati online da paesi extra UE si applica un dazio di 3 euro per articolo, in aggiunta all'IVA e alle spese di consegna. A riscuoterlo è il venditore o il vettore. Dal 1° novembre 2026 si aggiunge la [tassa di gestione dell'Unione di 2 euro](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) per tipo di articolo, qualunque sia il valore del pacco.
 - **Svizzera (Ticino)**: secondo l'UDSC, nel traffico postale e di corriere l'imposizione la fa il trasportatore, e solo lui può aiutarti a cercare un invio.
 
 Altro in [pacco fermo in dogana](guide:customs).

@@ -4,7 +4,7 @@ description: Nieodebrana paczka z paczkomatu, punktu lub poczty: terminy (Poczta
 slug: paczka-nie-odebrana
 picture: Automat paczkowy z jedną otwartą skrytką, w której czeka Pip, i kalendarz z zakreślonymi dwoma ostatnimi dniami.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Nieodebrana paczka z automatu, punktu odbioru lub poczty wraca do nadawcy po upływie terminu z SMS-a, e-maila albo awizo. Czas na odbiór zależy od przewoźnika: najdłużej czeka przesyłka polecona w Poczcie Polskiej (14 dni od dnia po pierwszym awizo), a najkrócej paczka w automacie — w Allegro One Box 2 dni kalendarzowe, w DPD Pickup i DHL BOX 24/7 2 dni robocze, a w Pocztex AUTOMAT 72 godziny. Pamiętaj, że samo nieodebranie paczki nie zastępuje odstąpienia od umowy: złóż sklepowi oświadczenie, aby otrzymać zwrot pieniędzy.
@@ -120,7 +120,7 @@ Przy automacie taki status zwykle znaczy, że paczkę ktoś wyjął. Co wtedy zr
 :::sources
 - [Universal Parcel Scraper: InPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/inpost) – statusy InPost, które czyta Peek (po polsku, gdy korzystasz z Peek po polsku): gotowa do odbioru, przypomnienie, automat tymczasowy, powrót do nadawcy
 - [Universal Parcel Scraper: DPD Polska](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dpd-pl) – statusy DPD Polska, które czyta Peek (po polsku, a gdy Peek nie zna jeszcze któregoś polskiego statusu, całą historię po angielsku): przyjęcie do punktu Pickup, zwrot przesyłki
-- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo, paczki ponad 2 kg i z należnościami celnymi, powtórne awizo, 14 dni, przechowywanie, pełnomocnictwo
+- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, paczki ponad 2 kg i z należnościami celnymi, powtórne awizo, 14 dni, przechowywanie, pełnomocnictwo
 - [Poczta Polska: Zlecenie przechowywania](https://eformularze.poczta-polska.pl/zlecenie-przechowywania/) – do 14 dni po terminie, wyłączenia, ważne od dnia następnego po przyjęciu
 - [Poczta Polska: Regulamin świadczenia usługi Pocztex w obrocie krajowym dla klienta biznesowego](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-biznesowego-obowiazuje-od-24.08.2026-r.pdf) – kurier 7 dni, PUNKT 7 i 3 dni, AUTOMAT 72 godziny, przypomnienia, zwrot na koszt nadawcy
 - [Poczta Polska: Cennik opłat dodatkowych](https://cennik.poczta-polska.pl/plik,1/cennik_oplat_dodatkowych_01112025.pdf) – poz. 7: zlecenie przez internet bez opłat, w placówce 6,00 zł, paczka pocztowa 2,00 zł za dzień, bez Pocztex

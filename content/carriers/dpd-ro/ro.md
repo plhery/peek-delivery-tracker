@@ -3,7 +3,7 @@ title: Urmărire colet DPD România: AWB, statusuri și Smart Control
 description: Urmărire colet DPD România (AWB): formatul de 11 cifre, explicația statusurilor, Smart Control, termene de ridicare la locker și oficiu, taxe și contact.
 slug: urmarire-colet-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD România (*Dynamic Parcel Distribution S.A.*) este compania de curierat a grupului Geopost în România, activă local din 2008, cu sediul central în Mogoșoaia, județul Ilfov. Fiecare colet primește propriul număr de AWB (scrisoare de transport): îl poți verifica pe pagina de urmărire `tracking.dpd.ro`, prin linkul Smart Control primit în SMS-ul de livrare de la DPD sau lipind AWB-ul în caseta de mai sus.
@@ -63,7 +63,7 @@ Pentru rambursare sau reexpediere, contactează în primul rând magazinul: aces
 - **Livrat, dar nu l-ai primit:** Pe `tracking.dpd.ro` apare numele persoanei care a preluat coletul — verifică mai întâi cu ea, apoi contactează DPD și magazinul. Vezi [colet marcat livrat, dar neprimit](guide:delivered-not-received).
 - **Retur către expeditor:** Statusul `Retur catre expeditor` indică faptul că pachetul se întoarce la magazin. Solicită magazinului reexpedierea sau rambursarea. Vezi [colet returnat expeditorului](guide:returned-to-sender).
 - **Reclamații și despăgubiri:** Conform [mecanismului de soluționare a reclamațiilor DPD](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/), atât expeditorul cât și destinatarul pot depune o reclamație în termen de **6 luni** de la expediere (prin formularul DPD, pe e-mail la `reclamatii@dpd.ro`, într-un punct DPD cu personal sau prin poștă recomandată). DPD soluționează reclamația în cel mult **3 luni** și achită despăgubirea în **15 zile** de la aprobare. Pentru un colet pierdut sau deteriorat fără valoare declarată și fără ramburs, despăgubirea este de 5 ori tariful serviciului. În termen de **1 an** de la expediere te poți adresa și ANCOM sau instanței. Vezi [colet pierdut](guide:lost-parcel).
-- **Taxe vamale și comenzi din afara UE:** Conform [reformei vamale a Comisiei Europene](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), comenzile online din afara UE cu valoare până la 150 EUR sunt supuse taxei vamale UE de 3 EUR pe categorie de produs (din 1 iulie 2026) și taxei UE de procesare de 2 EUR pe categorie de produs, indiferent de valoare (din 1 noiembrie 2026); paginile DPD România nu precizează încă modul de încasare al acestor taxe, așa că verifică la magazin dacă sunt incluse în preț. În plus, [comunicatul DPD România din 22 decembrie 2025](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) explică taxa națională fixă de **25 RON** pe colet non-UE declarat sub 150 EUR (introdusă la 1 ianuarie 2026), achitată de vânzător, expeditor sau marketplace și colectată de DPD de la aceștia. Vezi și [colete blocate la vamă](guide:customs).
+- **Taxe vamale și comenzi din afara UE:** Conform [reformei vamale a Comisiei Europene](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), comenzile online din afara UE cu valoare până la 150 EUR sunt supuse taxei vamale UE de 3 EUR pe categorie de produs (din 1 iulie 2026) și taxei UE de procesare de 2 EUR pe categorie de produs, indiferent de valoare (din 1 noiembrie 2026); conform termenilor DPD România, taxele de import, TVA-ul și alte taxe aplicabile sunt facturate destinatarului, așa că verifică la magazin dacă sunt incluse în preț. Taxa națională de **25 RON** pe colet nu se mai aplică de la 1 noiembrie 2026, conform [OUG 43/2026](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf). Vezi și [colete blocate la vamă](guide:customs).
 
 ## Contact și relații clienți DPD România
 
@@ -110,12 +110,12 @@ Pentru colete naționale sună la `031 824 90 90`, iar pentru colete internațio
 - [DPD România: Pagina principală](https://www.dpd.com/ro/ro/) – opțiuni Smart Control și servicii de livrare
 - [DPD România: Smart Control](https://www.dpd.com/ro/ro/smart-control/) – SMS de notificare, redirecționare gratuită și livrare fără contact
 - [DPD România: DPD Out of Home](https://www.dpd.com/ro/ro/dpd-ooh/) – termene de ridicare și metode de plată la oficiu, locker și Parcel Shop
-- [DPD România: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – reguli AWB, PIN, încercări de livrare, păstrare, refuz, retur și ANCOM
+- [DPD România: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – reguli AWB, PIN, încercări de livrare, păstrare, refuz, retur, taxe de import și ANCOM
 - [DPD România: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – avertismente privind SMS-urile și e-mailurile false
 - [DPD România: Contact](https://www.dpd.com/ro/en/support/contact-dpd/) – numere de telefon, adrese de e-mail, program și sediu
 - [DPD România: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – termen de livrare 1–2 zile lucrătoare și plata cu cardul
 - [DPD România: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – termene de reclamație și despăgubire
-- [DPD România: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – taxa națională de 25 RON pentru colete din afara UE sub 150 EUR
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – eliminarea taxei naționale de 25 RON pe colet
 - [Comisia Europeană: Reforma vamală a UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxa vamală de 3 EUR (sub 150 EUR) și taxa de procesare de 2 EUR
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ce citește Peek din DPD România, formulările de status și predarea către ACS Courier
 :::

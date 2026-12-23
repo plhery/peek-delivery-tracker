@@ -3,7 +3,7 @@ title: Rastreio GOFO France: códigos GFFR, estados e apoio
 description: Segue a tua encomenda GOFO em França: formato dos códigos GFFR e CIFR, significado dos estados em francês e a quem recorrer se atrasar ou se perder.
 slug: gofo-france-rastreio
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A GOFO France é a rede francesa da GOFO, uma transportadora de encomendas com operações em vários países, e faz entregas em território francês. Na lista de transportadoras do Peek também a encontras sob o nome CIRRO Parcel France. Os seus códigos de seguimento começam por `GFFR` ou `CIFR`: podes acompanhar o envio na página francesa de seguimento da GOFO, em gofo.com, ou colar o código na caixa acima. Ainda não tens código? Vê [como localizar uma encomenda sem número de seguimento](guide:find-tracking-number).
@@ -47,7 +47,7 @@ O seguimento da GOFO agrupa ainda os envios em categorias gerais. `Alerte` (aler
 
 **Sem atualizações.** O Peek continua a consultar a GOFO. Se passarem quatro dias sem novas leituras antes de a encomenda sair para distribuição, a página da encomenda no Peek assinala-o («É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.») e aponta para a página de ajuda da GOFO France através de «Pede ajuda a GOFO France». Ao fim de três semanas sem leituras, passa a dizer: «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.» Se só aparecer `Votre colis est en cours de préparation par l'expéditeur` ou `Expédition en transit vers GOFO`, a encomenda não recebe nenhuma das duas notas: a partir do dia seguinte, o Peek mostra «O remetente ainda não a entregou a GOFO France.» Lê também [o seguimento da encomenda não atualiza](guide:tracking-not-updating).
 
-**Tentativa de entrega falhada.** Após `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, o Peek mostra «Tentativa de entrega»; se a GOFO indicar outro motivo depois de `motif :`, o estado passa a «Precisa de atenção». Os passos seguintes dependem da GOFO; vê o que confirmar em [tentativa de entrega falhada](guide:missed-delivery).
+**Tentativa de entrega falhada.** Após `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, o Peek mostra «Tentativa de entrega»; se a GOFO indicar outro motivo depois de `motif :`, o estado passa a «Precisa de atenção». A GOFO faz até três tentativas de entrega; se falharem, guarda a encomenda no armazém durante 14 dias: contacta-a nesse prazo para combinares nova entrega, senão a encomenda volta ao remetente. Vê o que confirmar em [tentativa de entrega falhada](guide:missed-delivery).
 
 **Com atraso.** Segundo as regras de defesa do consumidor da UE, o vendedor tem 30 dias para efetuar a entrega da encomenda, salvo se tiverem acordado outro prazo. Se não cumprir, contacta o vendedor e concede-lhe um prazo suplementar razoável; se ainda assim não entregar, tens direito a rescindir o contrato e receber o reembolso.
 
@@ -59,7 +59,7 @@ O seguimento da GOFO agrupa ainda os envios em categorias gerais. `Alerte` (aler
 
 ## Apoio ao cliente da GOFO France
 
-A página de ajuda da GOFO France encontra-se no seu site francês, gofo.com, e o Peek encaminha-te para lá com «Pede ajuda a GOFO France» se a encomenda, já nas mãos da GOFO, estiver quatro dias sem novas leituras antes de sair para distribuição. Se o teu pedido chegar atrasado, se perder ou vier danificado, começa por falar com a loja que o enviou, pois é ela quem responde pela entrega perante ti. Tem à mão o teu número `GFFR` ou `CIFR` e o número da encomenda.
+A página de ajuda da GOFO France encontra-se no seu site francês, gofo.com, e o Peek encaminha-te para lá com «Pede ajuda a GOFO France» se a encomenda, já nas mãos da GOFO, estiver quatro dias sem novas leituras antes de sair para distribuição. Se o teu pedido chegar atrasado, se perder ou vier danificado, começa por falar com a loja que o enviou, pois é ela quem responde pela entrega perante ti. Para questões sobre a entrega em si, a [GOFO France](https://www.gofo.com/fr/contact-us/) atende pelo +33 9 70 70 90 65 (de segunda a sexta, das 9:00 às 18:00, exceto feriados) e por cs@fr.gofo.com. Tem à mão o teu número `GFFR` ou `CIFR` e o número da encomenda.
 
 ## Seguir uma encomenda da GOFO France com o Peek
 

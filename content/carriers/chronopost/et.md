@@ -3,7 +3,7 @@ title: Chronopost jälgimine: numbrid, staatused ja Pickup-punktid
 description: Jälgi Chronopost pakki Prantsusmaalt: 13- ja 15-märgilised DPD numbrid, prantsuskeelsed staatused eesti keeles, 8 päeva Pickupis ja 09 69 39 13 91.
 slug: chronopost-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost on Prantsuse kontserni La Poste Groupe ekspresspakivedaja (kuulub DPD kõrval Geoposti). Kleebi oma 13-märgiline (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 numbrit või 14/15-märgiline pakinumber ülalolevasse lahtrisse (või lehele chronopost.fr) oma saadetise jälgimiseks — alt leiad eestikeelsed tõlked Chronoposti prantsuskeelsetele staatustele, Pickup-punktide ja pakiautomaatide hoiutähtajad (8 ja 5 päeva) ning klienditoe andmed.
@@ -66,7 +66,7 @@ Pickup-punktis või pakiautomaadis vajad Pickup Passi (QR-koodi) või e-kirja v�
 Chronoposti enda kontaktileht asub aadressil chronopost.fr. La Poste Groupe ja Pickup nimetavad lisaks:
 
 - **Léonard**, Chronoposti vestlusrobot tarneküsimuste jaoks; keerukamad juhtumid suunatakse inimesele.
-- **Telefon** 09 69 39 13 91.
+- **Telefon** 09 69 39 13 91 (tavaline kõnehind), esmaspäevast reedeni kell 8–19, v.a pühad, ja laupäeval kell 8–12 Prantsusmaa aja järgi.
 - Shop2Shop pakid: chronoshop2shop.fr.
 
 Kui Chronopost jätab kirjaliku, kuupäevastatud ja allkirjastatud kaebuse vähemalt kaheks kuuks vastuseta või sa vaidlustad selle vastuse, pöördu aasta jooksul pärast kaebust Médiateur du Groupe La Poste poole.

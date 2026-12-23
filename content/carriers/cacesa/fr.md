@@ -3,7 +3,7 @@ title: Suivi CACESA : douane, statuts et transporteur final
 description: Suis un colis CACESA vers l’Espagne ou le Portugal : quel numéro utiliser, que veulent dire les statuts, droits de douane, livraison et contact CACESA.
 slug: suivi-cacesa
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) est un représentant en douane basé à Madrid qui dédouane des colis d’achats en ligne expédiés de Chine vers l’Espagne et le Portugal. L’entreprise réceptionne les envois dans plusieurs aéroports, effectue les formalités douanières puis remet les colis au transporteur chargé de la livraison finale. CACESA n’effectue aucune livraison elle-même. Tu peux suivre un colis sur la [page de suivi de CACESA](https://www.cacesa.com/en/tracking) avec le numéro d’envoi communiqué par la boutique, ou coller ce numéro dans le champ ci-dessus.
@@ -80,7 +80,7 @@ Les règles applicables sont détaillées dans [colis bloqué à la douane](guid
 
 CACESA ne dispose ni de site en portugais ni de bureau au Portugal ; les mêmes coordonnées s’appliquent pour l’Espagne et le Portugal :
 
-- **E-mail :** atc@cacesa.com pour les colis retenus, justificatifs, paiements et abandons (back-office : postalcustomers@cacesa.com).
+- **E-mail :** atc@cacesa.com pour les colis retenus, justificatifs, paiements et abandons (service client du siège : info@cacesa.com).
 - **Téléphone :** +34 91 746 1860 (siège social, Calle Golf 23, 28042 Madrid) ou +34 91 333 54 50 (bureau de fret aérien de Madrid-Barajas et hub de Madrid). CACESA n’indique ni horaires ni ligne dédiée aux destinataires.
 - **Réclamations** sur le service de CACESA : via le [formulaire de réclamation](https://www.cacesa.com/en/legal-complaints), avec la référence d’envoi et le motif.
 - **Où est le colis et quand arrive-t-il :** auprès du vendeur ou du transporteur final.

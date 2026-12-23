@@ -1,9 +1,9 @@
 ---
 title: GLS 匈牙利（GLS Hungary）物流查询：单号、快递柜与客服
-description: 查询 GLS 匈牙利（GLS Hungary）包裹：10/11 位单号、FlexDeliveryService、5 天保管期、40 公斤限重及客服。
+description: 查询 GLS 匈牙利（GLS Hungary）包裹：10/11 位单号、FlexDeliveryService、5 个工作日保管期、40 公斤限重及客服。
 slug: gls-hungary-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 GLS 匈牙利（GLS Hungary，*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*，总部位于布达佩斯附近的 Alsónémedi）是泛欧 GLS 包裹网络的匈牙利分支。GLS 匈牙利在匈牙利全境提供标准次工作日上门派送，同时运营近 1,000 家 GLS Parcel Shop 自提点、GLS 智能快递柜及欧洲跨境线路，既服务网店也面向个人寄件人（通过 *eCsomag* 及 Parcel Shop）。你可以在 [GLS Hungary 英文查询页](https://gls-group.com/HU/en/parcel-tracking/)或[匈牙利语查询页](https://gls-group.com/HU/hu/csomagkovetes/)查看完整扫描记录与改派选项，或直接将包裹号粘贴到上方输入框。
@@ -39,7 +39,7 @@ GLS 匈牙利（GLS Hungary，*GLS General Logistics Systems Hungary Csomag-Logi
 - **运输时效：** 匈牙利境内包裹通常于**次工作日**（`< 24 小时`）送达，周一至周五工作时间派送；**布达佩斯支持周六派送**，并可选 *Guaranteed24Service*。发往欧洲周边国家需 **24–48 小时**，发往较远欧洲国家需 **48–120 小时**（通常 72–120 小时）。
 - **重量与尺寸上限：** 国内与出口件均限重 **40 公斤**；最大尺寸为 **长 200 厘米 × 宽 80 厘米 × 高 60 厘米**，且长度加周长（`2 × 高 + 2 × 宽 + 1 × 最长边`）不超过 **300 厘米**。
 - **派送未成功与邻居代收：** 首次上门无人时，GLS 会先询问邻居是否可代收签字；否则留下通知卡并将包裹带回分拨站。GLS 会安排**第二次派送**，在退回寄件人前的 **5 个工作日保管期**内还可申请**第三次派送**。
-- **FlexDeliveryService、自提点与快递柜：** 若寄件人启用 *FlexDeliveryService*（将你的邮箱提供给 GLS），你可以改选派送日期、新地址、分拨站自提（保管 **5 个工作日**）、近 1,000 家 **GLS Parcel Shop**（保管 **5 个工作日**）或 **GLS Parcel Locker 快递柜**（保管 **5 天**；含开柜码的通知通过邮件与 Viber 发送，未用 Viber 则发邮件与短信）。
+- **FlexDeliveryService、自提点与快递柜：** 若寄件人启用 *FlexDeliveryService*（将你的邮箱提供给 GLS），你可以改选派送日期、新地址、分拨站自提（保管 **5 个工作日**）、近 1,000 家 **GLS Parcel Shop**（保管 **5 个工作日**）或 **GLS Parcel Locker 快递柜**（[GLS 快递柜页面](https://gls-group.com/HU/en/gls-points/parcel-lockers/)写 **7 个自然日**，常见问题和条款写 **5 个工作日**；含开柜码的通知通过邮件与 Viber 发送，未用 Viber 则发邮件与短信）。
 - **货到付款（COD）：** 当寄件人在 *CashService* 之外同时开通 *BankCardService* 时，货到付款包裹可刷银行卡支付（支持的 Parcel Shop 同样适用）。
 - **欧盟境外进口包裹：** 根据[欧盟海关改革规定](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)，除非商家在结账时已代缴，否则欧盟境外网购订单对货值不超过 €150 的包裹征收 €3 关税，且每项商品加收 €2 欧盟处理费；详见[海关滞留包裹指南](guide:customs)（英文）。
 
@@ -78,7 +78,7 @@ Peek 对 GLS Hungary 包裹最多每小时检查一次（含手动刷新），�
 
 ### GLS Hungary 在 Parcel Shop 或快递柜替我保管包裹多久？
 
-GLS Hungary 在 Parcel Shop 自提点或分拨站保管 **5 个工作日**，在 GLS 智能快递柜保管 **5 天**，逾期退回寄件人。
+GLS Hungary 在 Parcel Shop 自提点或分拨站保管 **5 个工作日**。GLS 智能快递柜的保管期，快递柜页面写 **7 个自然日**，常见问题和条款写 **5 个工作日**，请在 5 个工作日内取件。逾期未取的包裹退回寄件人。
 
 ### GLS Hungary 最多尝试派送几次？
 
@@ -93,7 +93,7 @@ GLS Hungary 单件限重 **40 公斤**，最大尺寸为 **200 厘米（长）×
 收件人可拨打 **`+36 29 886-700`**（寄件人热线 `+36 29 88 66 70`）、发邮件至 `info@gls-hungary.com`，或填写 [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/) 在线联系表单。
 
 :::sources
-- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – 国内 `< 24h` 送达、欧盟 24–48 小时 / 48–120 小时送达、近 1,000 家 Parcel Shop、Parcel Shop 保管 5 个工作日 / 快递柜保管 5 天、防诈骗警示
+- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – 国内 `< 24h` 送达、欧盟 24–48 小时 / 48–120 小时送达、近 1,000 家 Parcel Shop、Parcel Shop 保管 5 个工作日、防诈骗警示
 - [GLS Hungary: Parcel Tracking (English)](https://gls-group.com/HU/en/parcel-tracking/) – 公开查件页面
 - [GLS Hungary: Csomagkövetés (Hungarian)](https://gls-group.com/HU/hu/csomagkovetes/) – 匈牙利语查件页面
 - [GLS Hungary: FAQ (English)](https://gls-group.com/HU/en/faq/) – 40 公斤 / `200×80×60 cm` / `300 cm` 限制、布达佩斯周六派送、邻居代收、第二次/第三次派送、FlexDeliveryService、快递柜的 Viber/短信通知、BankCardService 货到付款、破损拒收、`+36 29 886-700` 与 `+36 29 88 66 70`

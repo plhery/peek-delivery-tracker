@@ -3,7 +3,7 @@ title: DSV Sendungsverfolgung: Nummern, Status & DB Schenker
 description: DSV- oder ehemalige DB-Schenker-Sendung verfolgen (Straße, Luft, See): Nummernformate, Statusbedeutung, Zustellung, Reklamation und Kontakt.
 slug: dsv-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV ist ein dänischer Transport- und Logistikkonzern für Straßen-, Luft- und Seefracht, der 2025 Schenker (DB Schenker) von der Deutschen Bahn übernommen hat. Auf dsv.com hat das Feld „Track your shipment“ zwei Eingaben: „Track DSV shipment“ öffnet DSVs Tracker myDSV, „Track Schenker shipment“ den früheren DB-Schenker-Tracker. Ein Konto ist nicht nötig. Die Nummer erhältst du vom Auftraggeber des Transports, meist vom Absender oder Shop – füge sie oben ein.
@@ -123,8 +123,8 @@ DSV hat die Ware am Ende seines Auftrags übergeben und die Sendung ist abgeschl
 Auf den Hilfeseiten gibt es keine Nummer für das Tracking. Nutze das Kontaktformular oder finde deinen lokalen DSV-Standort auf dsv.com. Die Nummer im Impressum von DSV A/S (+45 43 20 30 40 in Dänemark) ist keine Tracking-Hotline.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – Tracking ohne Konto, zwei Tracking-Felder, Zusammenlegung von dbschenker.com mit dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – öffentliche und private Ansicht, Scan-Protokoll, Benachrichtigungen, Abliefernachweis
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – Tracking ohne Konto, zwei Tracking-Felder, Zusammenlegung von dbschenker.com mit dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – Updates von der Abholung bis zur Zustellung, Abliefernachweis
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – DSV- und Schenker-Tracker, eClaims, Schenker-Systeme bis zur Migration
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – Kontaktformular, zwei myDSV-Versionen während des Übergangs
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – über 90 Länder, Standortsuche

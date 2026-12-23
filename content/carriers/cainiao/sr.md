@@ -3,7 +3,7 @@ title: Praćenje Cainiao pošiljke: brojevi, statusi i kontakt
 description: Pratite Cainiao pošiljku sa AliExpressa: koji su brojevi Cainiaovi, šta znači svaki status, gde čeka nepreuzeta pošiljka i kome se javiti kada stane.
 slug: cainiao-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao je logistička grupa Alibabe: šalje pošiljke u inostranstvo za prodavce na platformama kao što je AliExpress, a njen sajt za praćenje [global.cainiao.com](https://global.cainiao.com/) prati samo pošiljke Cainiaa i AliExpressa. Ukucajte broj tamo ili u polje iznad. Na AliExpressu se broj nalazi pod My Orders: pronađite porudžbinu i kliknite Tracking.
@@ -69,7 +69,7 @@ U Španiji, gde Cainiao ima sopstvenu mrežu i navodi kontakte [Ecoscootinga](ca
 Prema podacima od 9. oktobra 2026., engleska stranica za kontakt Cainiaa ne navodi nijedan broj telefona. Navodi:
 
 - **Imejl**: cainiaoglobalcs@service.cainiao.com, kao „Customer Service”, bez navođenja kome je namenjena.
-- **Porudžbine sa AliExpressa**: link ka korisničkoj podršci AliExpressa, čiji Help Center nudi „Online Service” označen kao 24/7.
+- **Porudžbine sa AliExpressa**: link ka korisničkoj podršci AliExpressa, čiji Help Center nudi „Online Service”.
 
 Brojevi na kineskom sajtu služe Kini i trgovcima. Počnite od prodavca ili AliExpressa, zatim od kurira navedenog u praćenju.
 

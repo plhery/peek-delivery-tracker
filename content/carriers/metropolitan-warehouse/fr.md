@@ -1,9 +1,9 @@
 ---
 title: Suivi Metropolitan Warehouse (MWD) : meubles et aide
-description: Suivez une commande Metropolitan Warehouse & Delivery (MWD) : numéro à 12 chiffres, statuts, rendez-vous de livraison, délais d’avarie de 72 h et contacts.
+description: Suivez une commande Metropolitan Warehouse & Delivery (MWD) : numéro à 12 chiffres, statuts, rendez-vous de livraison, réclamation sous 30 jours et contacts.
 slug: suivi-metropolitan-warehouse
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Metropolitan Warehouse & Delivery (MWD) est un transporteur familial spécialisé dans la livraison de meubles et la logistique 3PL, fondé en 1989 à Perth Amboy dans le New Jersey. À travers un réseau de 47 hubs et plateformes de cross-docking, il livre à domicile pour des boutiques en ligne, enseignes d’ameublement et designers dans les 48 États américains contigus. Pour suivre une commande, saisissez votre numéro à 12 chiffres sur la [page de suivi MWD](https://www.gomwd.com/track-a-shipment) ou collez-le dans le champ ci-dessus.
@@ -57,11 +57,11 @@ La page de MWD affiche parfois le hub sous la forme `Metro-<Warehouse>-Hub` en l
 
 Si le montage ou la reprise des cartons ne figurent pas dans le niveau affiché, voyez directement avec le commerçant qui vous a vendu la prestation.
 
-**En cas d’absence.** Les pages grand public de MWD ne détaillent pas comment reprogrammer un rendez-vous manqué ; prévenez MWD ou le magasin avant le jour prévu. Les [conditions de transport](https://sso.gomwd.com/Account/TermsandConditions) précisent qu’si le destinataire refuse la livraison, ou si elle échoue du fait de l’expéditeur ou du destinataire, la responsabilité de MWD devient celle d’un entrepositaire : après une tentative d’avis par téléphone ou voie électronique, des frais de stockage peuvent débuter dès le jour ouvré suivant, un second et dernier avis est envoyé faute d’instructions sous 48 heures, et MWD se réserve le droit de mettre la marchandise en vente publique après 10 jours supplémentaires sans réponse. Plus de conseils dans [livraison manquée](guide:missed-delivery).
+**En cas d’absence.** Les pages grand public de MWD ne détaillent pas comment reprogrammer un rendez-vous manqué ; prévenez MWD ou le magasin avant le jour prévu. Les [conditions de transport](https://www.gomwd.com/terms-of-use) précisent que si le destinataire refuse la livraison, ou si elle échoue du fait de l’expéditeur ou du destinataire, la responsabilité de MWD devient celle d’un entrepositaire : après une tentative d’avis par téléphone ou voie électronique, des frais de stockage peuvent débuter dès le jour ouvré suivant, un second et dernier avis est envoyé faute d’instructions sous 48 heures, et MWD se réserve le droit de mettre la marchandise en vente publique après 10 jours supplémentaires sans réponse. Plus de conseils dans [livraison manquée](guide:missed-delivery).
 
 ## Commande MWD endommagée, en retard ou manquante
 
-**Meuble endommagé.** Inspectez chaque pièce avant le départ des livreurs. Les [conditions de transport](https://sso.gomwd.com/Account/TermsandConditions) (connaissement sur le portail client) imposent une réclamation écrite dans les **72 heures** suivant la livraison pour perte ou dommage, et autorisent MWD à réparer ou remplacer l’article. Sauf contrat écrit différent ou option *Enhanced Valuation* déclarée par l’expéditeur, la responsabilité maximale par défaut est limitée à 500 USD par envoi, et les dommages cachés sur un colis préemballé par l’expéditeur sont exclus si l’emballage ne montre aucun choc visible. Comme la boutique est le client de MWD, prévenez-la immédiatement. Voir aussi [colis endommagé](guide:damaged-parcel).
+**Meuble endommagé.** Inspectez chaque pièce avant le départ des livreurs. Les [conditions de transport](https://www.gomwd.com/terms-of-use) (page « Terms of Use ») imposent une réclamation écrite dans les **30 jours** suivant la livraison pour perte ou dommage, et autorisent MWD à réparer ou remplacer l’article. Sauf contrat écrit différent, la responsabilité de MWD est limitée à 1 USD par livre (environ 0,45 kg) et à 1 000 USD par envoi, à moins que l’expéditeur ait déclaré par écrit une valeur supérieure et assuré la marchandise contre supplément, et les dommages cachés sur un colis préemballé par l’expéditeur sont exclus si l’emballage ne montre aucun choc visible. Comme la boutique est le client de MWD, prévenez-la immédiatement. Voir aussi [colis endommagé](guide:damaged-parcel).
 
 **Retard.** Tant que l’historique reste sur `Pickup scheduled for`, MWD n’a pas encore pris en charge la marchandise. Selon le [guide de la FTC sur la règle des ventes à distance](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule), une commande n’est considérée comme expédiée qu’une fois remise au transporteur : si un vendeur en ligne, par téléphone ou par correspondance ne peut pas expédier dans le délai annoncé — ou sous **30 jours** si aucun délai n’était indiqué — il doit solliciter votre accord sur le retard et préciser que vous pouvez annuler contre un remboursement intégral rapide. Si le suivi se fige plusieurs jours après l’enlèvement, consultez [suivi qui ne se met pas à jour](guide:tracking-not-updating).
 
@@ -73,7 +73,7 @@ D’après la [page de contact MWD](https://www.gomwd.com/contact-us) :
 
 - **Téléphone (Support Line) :** (800) 300-7417 — équipe joignable du lundi au vendredi (horaires précis non publiés).
 - **E-mail général :** `comments@gomwd.com`.
-- **Bureaux :** siège historique à Perth Amboy, New Jersey (mentionné sur les pages [About Us](https://www.gomwd.com/about-metropolitan) et [Services](https://www.gomwd.com/services)), et adresse *Corporate Office* affichée sur la page Contact : 310 Ramco Street, Suite 150, West Sacramento, CA 95691.
+- **Siège :** 960 High Street, Perth Amboy, NJ 08861.
 
 Le parcours *Info About My Order* de la page de contact vise les clients professionnels (les marques et boutiques expéditrices) : passez par votre vendeur si une intervention de l’équipe *Customer Success* est nécessaire.
 
@@ -109,7 +109,7 @@ Les pages de MWD décrivent la réservation initiale en libre-service, mais pas 
 
 ### Quel est le délai pour signaler un dommage à MWD ?
 
-Les conditions de transport sur le portail client fixent un délai de 72 heures après la livraison pour toute réclamation écrite en cas de perte ou d’avarie. Comme la boutique est la cliente de MWD, prévenez-la immédiatement elle aussi.
+Les conditions de transport de MWD fixent un délai de 30 jours après la livraison pour toute réclamation écrite en cas de perte ou d’avarie. Comme la boutique est la cliente de MWD, prévenez-la immédiatement elle aussi.
 
 :::sources
 - [Metropolitan Warehouse & Delivery : Accueil](https://www.gomwd.com/) – depuis 1989, ligne d’assistance
@@ -118,8 +118,8 @@ Les conditions de transport sur le portail client fixent un délai de 72 heures 
 - [MWD : Track Your Order](https://main.gomwd.com/client/wixtrackorder) – champ unique à 12 chiffres, message d’erreur de longueur, reCAPTCHA / captcha texte
 - [MWD : White Glove Delivery](https://www.gomwd.com/services/white-glove-delivery) – niveaux de service, prise de rendez-vous en libre-service, rappels et suivi en direct
 - [MWD : Services](https://www.gomwd.com/services) – Doorstep Delivery, 47 hubs et plateformes de cross-docking, 5 hubs 3PL complets, suivi en marque blanche
-- [MWD : Contact Us](https://www.gomwd.com/contact-us) – téléphone (800) 300-7417 lundi–vendredi, comments@gomwd.com, Corporate Office West Sacramento, parcours clients
-- [MWD : Terms & Conditions](https://sso.gomwd.com/Account/TermsandConditions) – réclamations 72 h (dommages) et 30 jours (non-livraison), plafond 500 USD, frais de stockage en cas d’échec
+- [MWD : Contact Us](https://www.gomwd.com/contact-us) – téléphone (800) 300-7417 lundi–vendredi, comments@gomwd.com, siège à Perth Amboy, parcours clients
+- [MWD : Terms of Use](https://www.gomwd.com/terms-of-use) – réclamations sous 30 jours (dommages et non-livraison), plafonds de 1 USD par livre et 1 000 USD par envoi, frais de stockage en cas d’échec
 - [FTC : Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) – expédition effective, règle des 30 jours, accord sur les retards et annulation remboursée
 - [Universal Parcel Scraper : Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – format 12 chiffres, message de numéro inconnu, statuts et champs lus par Peek
 :::

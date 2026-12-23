@@ -3,7 +3,7 @@ title: Rastreio CACESA: alfândega, status e quem entrega
 description: Rastreie encomendas via CACESA para Espanha ou Portugal: qual código usar, o que significam os status, pagamento de impostos, entrega final e contato.
 slug: cacesa-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 A CACESA (Compañía Auxiliar al Cargo Express) é uma despachante aduaneira em Madri para encomendas de compras on-line enviadas da China para a Espanha e Portugal: ela recebe os pacotes em vários aeroportos, faz o desembaraço alfandegário e os repassa à empresa que faz a entrega final. A CACESA não realiza entregas. Rastreie sua encomenda na página de rastreamento da CACESA usando o número de remessa (*shipment number*) fornecido pela loja, ou cole esse código na caixa acima.
@@ -68,7 +68,7 @@ A CACESA não cuida de devoluções feitas por compradores pessoas físicas. Com
 
 **Carta da Agência Tributária.** Em casos de "Decomiso - Depósito temporal" ou "Validación de datos", digitalize a carta e envie para atc@cacesa.com. A CACESA informará se o pacote ainda pode ser recuperado.
 
-O valor devido segue as regras detalhadas em [encomenda retida na alfândega](guide:customs). As perguntas frequentes da CACESA registram uma cobrança alfandegária de € 3 por tipo de produto em pedidos de até € 150 desde 1º de julho de 2026, paga uma única vez por itens que compartilhem o mesmo código HS de 6 dígitos; se o marketplace já cobrou IVA e tarifas no pagamento, nada mais é cobrado na entrega.
+O valor devido segue as regras detalhadas em [encomenda retida na alfândega](guide:customs). As perguntas frequentes da CACESA registram uma cobrança alfandegária de € 3 por tipo de produto em pedidos de até € 150 desde 1º de julho de 2026, paga uma única vez por itens que compartilhem o mesmo código HS de 6 dígitos; se o marketplace já cobrou IVA e tarifas no pagamento, nada mais é cobrado na entrega. Desde 1º de novembro de 2026, a UE cobra também uma [taxa de manuseio](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) de € 2 por tipo de produto, qualquer que seja o valor; as páginas da CACESA não a mencionam.
 
 **Atraso, perda ou dano.** Para qualquer assunto além do pagamento de tributos, a CACESA direciona você ao vendedor, que firmou as condições de entrega. A encomenda foi liberada mas nunca chegou? Se ela não foi retida e a CACESA nunca entrou em contato, fale com o vendedor. Veja orientações em [rastreio sem atualização](guide:tracking-not-updating).
 

@@ -3,7 +3,7 @@ title: Chronopost śledzenie paczki: z Francji do Polski i statusy
 description: Śledzenie paczki Chronopost z Francji do Polski: jak wygląda numer przesyłki, co oznaczają francuskie statusy, doręczenie przez DPD Polska i kontakt.
 slug: chronopost-sledzenie-paczki
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost to francuski kurier ekspresowy należący do grupy La Poste i będący częścią Geopost – tej samej sieci paczkowej, do której należy w Polsce [DPD Polska](carrier:dpd-pl). Paczkę nadesłaną z francuskiego sklepu, z Vinted czy z leboncoin sprawdzisz na stronie chronopost.fr albo tutaj: wklej numer przesyłki w pole powyżej.
@@ -74,7 +74,7 @@ Po tym terminie paczka automatycznie wraca do nadawcy; zobacz [nieodebrana paczk
 Dane kontaktowe podawane przez La Poste Groupe, Geopost i sieć Pickup (stan na 16 listopada 2026 r.):
 
 - **Wirtualny asystent Léonard** na stronie chronopost.fr – odpowiada na pytania o doręczenie, a złożone sprawy przekazuje konsultantowi.
-- **Telefon we Francji:** `09 69 39 13 91` – francuski numer infolinii Chronopost wskazywany m.in. przez Pickup, gdy nie dotarły kody odbioru.
+- **Telefon we Francji:** `09 69 39 13 91` – francuski numer infolinii Chronopost (zwykła opłata za połączenie), czynny od poniedziałku do piątku w godz. 8:00–19:00 z wyjątkiem świąt i w soboty w godz. 8:00–12:00, wskazywany m.in. przez Pickup, gdy nie dotarły kody odbioru.
 - **Przesyłki Shop2Shop:** serwis `chronoshop2shop.fr`.
 
 Jeżeli złożyłeś do Chronopost pisemną, opatrzoną datą i podpisaną reklamację i przez dwa miesiące nie dostałeś odpowiedzi albo odpowiedź cię nie satysfakcjonuje, w ciągu roku od złożenia reklamacji możesz bezpłatnie zwrócić się do rzecznika grupy pocztowej – *Médiateur du Groupe La Poste*.

@@ -3,7 +3,7 @@ title: CNE Express csomagkövetés: 3A5V számok, státuszok, kontakt
 description: Kövesd a Kínából érkező CNE Express (递一物流) csomagot: 3A5V… formátum, Arrived at destination és vám státuszok, helyi partnerek, szállítási idő és kapcsolat.
 slug: cne-express-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Kövesd nyomon a Kínából érkező CNE Express (递一物流, CNE EXPRESS CO LTD, alapítva Sanghajban 2003-ban) csomagodat a `3A5V` + 9 számjegyű kód fenti mezőbe illesztésével vagy a [CNE angol nyelvű követőjén](https://www.cne.com/en/track). A CNE határokon átnyúló rendeléseket szállít az eBay, a Walmart, a TikTok, a Temu és a SHEIN eladói megbízásából, a végső kézbesítést pedig helyi partnereknek adja át, mint a USPS, a Royal Mail, a DHL, a La Poste, az Evri, a GLS vagy a DPD — ellenőrizd a `Last mile number` mezőt a `Shipment Information` alatt a CNE oldalán, vagy bízd a Peekre a felismert átadások automatikus követését.
@@ -93,7 +93,7 @@ A CNE ügyfelei a szállítást megrendelő eladók: késő, elveszett, sérült
 A CNE [kapcsolat oldalán](https://www.cne.com/en/about/contact):
 
 - **Forródrót**: 400-021-5600, kínai ügyfélszolgálati szám, amelyet a CNE National Service Hotline néven nevez meg.
-- **Sanghaji központi iroda**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Sanghaji központi iroda**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Nyitvatartás**: 08:30 és 18:00 között, hétfőtől vasárnapig. A CNE nem ad meg időzónát; szortírozóközpontjai éjjel-nappal működnek.
 - **Online űrlap**: az ugyanazon az oldalon lévő tanácsadási űrlap. Válaszd a `Complaint` típust, és add meg a telefonszámodat, e-mail-címedet, nevedet, nyomkövetési számodat és üzenetedet.
 
@@ -129,7 +129,7 @@ A CNE szolgáltatási oldalai irányadóként 3–8 munkanapot adnak meg a CNE P
 
 ### Hogyan léphetek kapcsolatba a CNE Express-szel elakadt vagy eltűnt csomag miatt?
 
-Először az eladót kérdezd, mivel a szerződés a CNE-vel az övé. A CNE közvetlen eléréséhez hívd a kínai forródrótot (`400-021-5600`) vagy a sanghaji irodát (`021-5109 6677`, 08:30–18:00, hétfőtől vasárnapig, időzóna megadása nélkül), vagy küldd el a tanácsadási űrlapot a [cne.com/en/about/contact](https://www.cne.com/en/about/contact) oldalon a `Complaint` típus alatt.
+Először az eladót kérdezd, mivel a szerződés a CNE-vel az övé. A CNE közvetlen eléréséhez hívd a kínai forródrótot (`400-021-5600`) vagy a sanghaji irodát (`+86 21-5109 6677`, 08:30–18:00, hétfőtől vasárnapig, időzóna megadása nélkül), vagy küldd el a tanácsadási űrlapot a [cne.com/en/about/contact](https://www.cne.com/en/about/contact) oldalon a `Complaint` típus alatt.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – követő, státuszcímkék, sorok, Shipment Information, View POD

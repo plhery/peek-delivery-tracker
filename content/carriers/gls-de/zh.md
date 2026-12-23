@@ -3,10 +3,10 @@ title: GLS 德国物流查询：状态、ParcelShop 与客服
 description: 查询德国 GLS 包裹：运单号与 Track-ID 查找、为何需要收件邮编、英文状态中文说明、ParcelShop 自提点与客服联系。
 slug: gls-tracking-germany
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-GLS 德国（GLS Germany）在工作日派送，据其集团公布数据，在德国拥有 9,000 个 ParcelShop 合作取件点和 200 座 Parcelstation 自提柜。你可以在 [GLS 物流查询页面](https://gls-group.com/EU/en/parcel-tracking)输入包裹单号与收件人邮编查件，或直接把单号粘贴到上方输入框中。单号位于商家邮件中，GLS 的投递通知卡上则印有 Track-ID。
+GLS 德国（GLS Germany）在工作日派送，据其集团公布数据，在德国拥有 9,780 个 ParcelShop 合作取件点和 2,520 座 Parcelstation 自提柜。你可以在 [GLS 物流查询页面](https://gls-group.com/EU/en/parcel-tracking)输入包裹单号与收件人邮编查件，或直接把单号粘贴到上方输入框中。单号位于商家邮件中，GLS 的投递通知卡上则印有 Track-ID。
 
 ## GLS 运单号与 Track-ID：在哪里查找
 
@@ -49,9 +49,9 @@ GLS 的英文状态文案按包裹流转顺序列出如下：
 
 **更改派送。** 若 GLS 开放改派选项，你可以另选派送日或地址、转寄 ParcelShop 或选择网点自提；据 GLS 2018 年 1 月发布的消费者说明，这些选项对收件人免费。对于使用 GLS FlexDeliveryService 寄来的跨境包裹，GLS 会发送进度提醒、尽可能给出预计日期或时段并允许改派；如果你在境外商家结账时选择了 ParcelShop（ShopDeliveryService），包裹将直接送往门店而不再尝试送货上门。你也可以签发免签放置授权，让司机将包裹放在指定位置，放妥后 GLS 会发卡或邮件通知。
 
-**ParcelShop 合作点**根据 GLS 面向商业寄件人的条款，对未妥投后转存的包裹至少保管 7 个工作日，逾期退回寄件人。
+**ParcelShop 合作点**从包裹送达次日起保管 [8 个工作日](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt)（周六、周日不计），逾期退回寄件人。
 
-**Parcelstation** 是 GLS 的自提柜，开柜需使用你自己的设备。你可以在未妥投通知中按指引设置单次或永久拒绝投递至自提柜。
+**Parcelstation** 是 GLS 的自提柜，包裹只保管 [3 个工作日](https://www.gls-pakete.de/gls-paketstationen)，开柜需使用你自己的设备。你可以在未妥投通知中按指引设置单次或永久拒绝投递至自提柜。
 
 ## GLS 包裹未送达、延误或破损
 
@@ -71,7 +71,7 @@ GLS 的英文状态文案按包裹流转顺序列出如下：
 
 ## GLS 德国客服与联系方式
 
-如果是网购包裹，商家是你的第一联系人。GLS 德国本地联系渠道位于德国网站 gls-pakete.de。GLS 集团建议将包裹状态咨询发往所在国客服，热线电话可在各国 GLS 网站查到；[集团在线联系表单](https://gls-group.com/GROUP/en/contact-form/)同样受理收件人咨询。如果是你自己通过 GLS-Pakete.de 或应用寄出的包裹，其 2023 年 8 月条款列出的联系方式为 versand-service@gls-germany.com 与 +49 6677 646907040。
+如果是网购包裹，商家是你的第一联系人。联系 GLS 德国可使用其德国网站 gls-pakete.de 上的[收件人联系表单](https://www.gls-pakete.de/kontakt)。GLS 集团建议将包裹状态咨询发往所在国客服，热线电话可在各国 GLS 网站查到；[集团在线联系表单](https://gls-group.com/GROUP/en/contact-form/)同样受理收件人咨询。如果是你自己通过 GLS-Pakete.de 或应用寄出的包裹，其 2023 年 8 月条款列出的联系方式为 versand-service@gls-germany.com 与 +49 6677 646907040。
 
 > GLS 集团提醒警惕冒用其名义的虚假邮件、短信和网站。GLS 集团主站为 gls-group.com，仅该站及其链接的站点（如 gls-pakete.de）为官方站点。GLS 绝不会通过邮件要求收件人用银行卡、转账或在线支付货款；不过对于来自欧盟以外的包裹，GLS 或其授权代理可能会通过邮件、短信或信函要求缴纳关税与税费。使用 GLS Cash Service 的货到付款包裹仅在交付时向司机付现，GLS 建议不要为自己或邻居支付意料之外的到付款项。可疑邮件请以附件形式举报至 security@gls-group.com。
 
@@ -99,7 +99,7 @@ GLS 在 gls-pakete.de 公布了预计送达时间但不作保证。其集团说�
 
 ### GLS 保管包裹多久？
 
-派送未成功后，ParcelShop、网点或 Parcelstation 至少保管 7 个工作日，逾期将退回寄件人。
+ParcelShop 或网点从包裹送达次日起保管 8 个工作日（周六、周日不计），Parcelstation 只保管 3 个工作日，逾期将退回寄件人。
 
 ### GLS 正规吗？
 

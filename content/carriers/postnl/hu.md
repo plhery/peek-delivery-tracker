@@ -3,7 +3,7 @@ title: PostNL csomagkövetés: számok, állapotok és kézbesítés
 description: PostNL csomagkövetés Hollandián kívül: mit jelentenek az NL és 3S számok, mit ír a postnl.post, ki kézbesít az Ön országában és kit keressen.
 slug: postnl-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 A PostNL a holland posta. Holland webáruházak csomagjait és leveleit küldi külföldre, nemzetközi ágán, a Spring GDS-en keresztül pedig a világ minden tájáról származó online eladók csomagjait szállítja. Mindkettő követhető a PostNL nemzetközi oldalán, a [postnl.post](https://postnl.post/) címen, vagy a fenti mezőben. Az Ön országában egy helyi fuvarozó, gyakran a nemzeti posta kézbesíti a csomagot. A szám a bolt szállítási e-mailjében vagy a rendelési oldalán található.
@@ -109,8 +109,8 @@ A postnl.post nem fogadja el azt a vonalkódot. Általában 13 karakteres 3S von
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 szám, folyamatjelző sáv, beolvasások szövege, „not found” és „incorrect” válaszok, célország, keresse a webáruházát
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13 vagy 15 karakteres 3S vonalkódok, betűs ügyfélkód, S10 NL tartomány
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13 karakteres 3S és célországok, partner vonalkódja, Parcel Non-EU C és CW, LA/LW, RI/RF, UL, USA-kiegészítés vámkezelésre és előre fizetett vámokra
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13 vagy 15 karakteres 3S vonalkódok, betűs ügyfélkód, S10 NL tartomány
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13 karakteres 3S és célországok, partner vonalkódja, Parcel Non-EU C és CW, LA/LW, RI/RF, UL, USA-kiegészítés vámkezelésre és előre fizetett vámokra
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – a PostNL csoport része, határokon átnyúló e-kereskedelem
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – helyi postaszolgálat, helyi partner, számformátum, első beolvasás, szállítási és vámszünetek, kézbesítve de nem érkezett meg, kárigények, visszaküldések, újrakézbesítések, nincs lakossági kapcsolatfelvétel
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – a követési kérdések a webáruházhoz tartoznak

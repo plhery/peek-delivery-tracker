@@ -3,7 +3,7 @@ title: Śledzenie Aras Kargo: numery i statusy po polsku
 description: Śledź paczkę Aras Kargo: jak wygląda 13-cyfrowy numer, co znaczą tureckie statusy jak TESLİMAT ŞUBESİNDE po polsku i jak śledzi ją Peek.
 slug: sledzenie-aras-kargo
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aras Kargo (zapisywane też jako Aras Cargo) to firma kurierska w Turcji. Jej system śledzenia, w postaci odczytywanej przez Peek, zapisuje każdy etap po turecku. Numer przesyłki otrzymujesz od sklepu lub nadawcy — wklej go w pole powyżej. Własna wyszukiwarka Aras Kargo działa pod adresem kargotakip.araskargo.com.tr. Tabele poniżej tłumaczą tureckie statusy na język polski.
@@ -71,7 +71,7 @@ Przesyłka trafia z oddziału nadawczego Aras (`ÇIKIŞ ŞUBESİNDE`), przez cen
 
 **Poza obszarem doręczeń.** `ALICI ADRESİ DAĞITIM ALANI DIŞINDA` znaczy, że oddział nie obsługuje Twojego adresu: zapytaj sklep, co dalej.
 
-**Czego ta strona nie podaje.** Peek nie mógł odczytać stron informacyjnych Aras Kargo, więc nie podaje tu czasów doręczenia, liczby prób, czasu przechowywania ani zasad odbioru. System Aras w odczycie Peek nie wskazuje punktu odbioru, wagi ani nazwy usługi. W razie nieobecności zobacz [nieudana próba doręczenia](guide:missed-delivery) i [nieodebrana paczka](guide:uncollected-parcel).
+**Czas doręczenia i nieudana próba.** Według [warunków przewozu Aras](https://www.araskargo.com.tr/en/legal/contract-of-carriage) paczka dociera do stolic prowincji w 1 dzień roboczy przy odległości do 600 km i w 2 dni robocze przy większej. Jeśli nikt nie może jej odebrać, Aras wysyła SMS, a paczkę odbierasz w oddziale, który przechowuje ją najwyżej 3 dni. Paczka, której nie da się doręczyć, wraca do nadawcy. System Aras w odczycie Peek nie wskazuje punktu odbioru, wagi ani nazwy usługi. W razie nieobecności zobacz [nieudana próba doręczenia](guide:missed-delivery) i [nieodebrana paczka](guide:uncollected-parcel).
 
 ## Śledzenie Aras Kargo stoi w miejscu, paczka zaginęła lub wraca
 
@@ -87,7 +87,7 @@ Przesyłka trafia z oddziału nadawczego Aras (`ÇIKIŞ ŞUBESİNDE`), przez cen
 
 ## Obsługa klienta i kontakt Aras Kargo
 
-Peek nie zdołał odczytać strony internetowej Aras Kargo, więc ta strona nie podaje numeru telefonu ani adresu e-mail — Peek podaje wyłącznie dane kontaktowe odczytane wprost z oficjalnych stron przewoźnika.
+Infolinia Aras Kargo działa pod numerem 444 25 52 od poniedziałku do soboty w godz. 8:30–18:00 czasu tureckiego; numer centrali to +90 216 538 55 00. Oba są na [stronie kontaktowej](https://www.araskargo.com.tr/en/contact), także po angielsku, a napisać można przez [formularz](https://www.araskargo.com.tr/en/support/write-to-us).
 
 Przy zamówieniu ze sklepu zapytaj najpierw sklep, który zamówił przewóz. W Peek lokalizacja każdego ruchu podaje oddział lub centrum przeładunkowe, a lokalizacja doręczenia wskazuje oddział doręczający — podaj tę nazwę w zgłoszeniu.
 
@@ -127,7 +127,7 @@ W kodzie Peek to 13 cyfr. Numery od 60 lub 65, jak `6048291736542`, Peek kojarzy
 
 ### Jak skontaktować się z Aras Kargo?
 
-Najpierw napisz do sklepu, który zamówił przesyłkę. Ponieważ Peek nie mógł odczytać strony Aras Kargo, nie ma tu numeru telefonu ani adresu e-mail.
+Najpierw napisz do sklepu, który zamówił przesyłkę. Infolinia Aras Kargo działa pod numerem 444 25 52 od poniedziałku do soboty w godz. 8:30–18:00 czasu tureckiego.
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – nazwy, 13-cyfrowy format i prefiksy 60 oraz 65, strona śledzenia i link, sekcje oraz tureckie komunikaty z etapami, komunikat o braku wyniku, planowany dzień doręczenia, czas turecki, pola odczytywane i pomijane przez Peek

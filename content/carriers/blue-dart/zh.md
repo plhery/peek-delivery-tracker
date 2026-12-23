@@ -3,10 +3,10 @@ title: Blue Dart 物流查询：11 位运单号与状态说明
 description: 查询印度 Blue Dart 快递：11 位运单号规则、Shipment Further Connected 等状态含义及 Peek 跟踪方法。
 slug: blue-dart-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Blue Dart 是一家印度快递公司：Peek 目录将其归属印度，并按印度时间读取扫描记录。Blue Dart 货件使用 11 位数字运单号（waybill number），由寄件人提供；网购订单的运单号可能在商家的发货邮件或订单页里。把它粘贴到上方输入框，或前往 Blue Dart 网站 bluedart.com 查询。由于 Peek 无法查看 Blue Dart 网站，以下内容来自 Peek 代码对 Blue Dart 查询系统的记录。
+Blue Dart 是一家印度快递公司：Peek 目录将其归属印度，并按印度时间读取扫描记录。Blue Dart 货件使用 11 位数字运单号（waybill number），由寄件人提供；网购订单的运单号可能在商家的发货邮件或订单页里。把它粘贴到上方输入框，或前往 Blue Dart 网站 bluedart.com 查询。以下内容来自 Peek 代码对 Blue Dart 查询系统的记录，以及 Blue Dart 官网的说明。
 
 ## Blue Dart 运单号长什么样
 
@@ -16,7 +16,7 @@ Peek 为 Blue Dart 收录了一种形态：11 位数字，末位是由前十位�
 | --- | --- |
 | `48291736544` | 校验位正确的 11 位数字：Blue Dart 运单号的形态。GLS 网络、PostLogistics、日本邮政、Mainfreight 等也使用 11 位数字，仅凭形态不能确定是 Blue Dart。 |
 | `48291736545` | 同形态但校验位错误。Peek 不会推荐 Blue Dart：请检查是否输错。 |
-| `4829173654` | 10 位数字：不是 Blue Dart 运单号。如果为其手动选择 Blue Dart，Peek 会提示 Blue Dart “不使用这种格式的单号”。12 位数字或含字母的编号也同样如此。 |
+| `4829173654` | 10 位数字。Blue Dart 官网称运单号为 [8 至 11 位](https://www.bluedart.com/how-to-track)，但 Peek 只接受 11 位的：这个单号请到 bluedart.com 查询。如果为其手动选择 Blue Dart，Peek 会提示 Blue Dart “不使用这种格式的单号”。12 位数字或含字母的编号也同样如此。 |
 
 Aramex 的 11 位运单号和[日本邮政](carrier:japan-post)挂号件采用相同的校验规则，因此即便通过校验也可能属于它们：请核对商家消息中的快递公司名称。粘贴到 Peek 时空格和连字符不影响识别。Blue Dart 查询页也可以按其他参考号查询，但 Peek 需要运单号。找不到单号？查看[如何查找运单号](guide:find-tracking-number)（英文）。
 
@@ -43,7 +43,7 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 
 ## Blue Dart 在印度的派送：证件与 OTP 验证码
 
-由于 Peek 无法核实 Blue Dart 的派送规则（如派送尝试次数，或派送未成功的货件保管多久），本页不列这些规则。
+Blue Dart 的[运输条款](https://www.bluedart.com/conditions)没有说明会尝试派送几次。需要改派或退回的货件，自发货之日起在目的地最多保管 10 天，之后 Blue Dart 有权销毁。只有寄件人可以索赔，且须在 Blue Dart 收件后 30 天内以书面提出，所以请尽快告诉商家。
 
 **身份证件或 OTP 验证码。** `Cnee Refused Id/Otp Not Shared-Incorrect` 表明 Blue Dart 派送可能需要核验身份证件或一次性验证码（OTP）。如果收到了派送验证码，请在派送当天提前准备好。若出现此记录但你并未拒收，请联系商家重新安排派送。参见[派送未成功](guide:missed-delivery)（英文）和[未领取的包裹](guide:uncollected-parcel)（英文）。
 
@@ -55,7 +55,7 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 
 **通过 ICC Worldwide 寄送。** ICC Worldwide 的查询系统可能在 Blue Dart 单号旁注明 Blue Dart。只有当该单号为 11 位数字时，Peek 才会继续向 Blue Dart 查询，并在 Blue Dart 出现不早于 ICC Worldwide 最新记录的扫描后转为在 Blue Dart 处跟进（同时保留 ICC Worldwide 历史记录）。其他位数单号则停留在 ICC Worldwide。添加时输入 ICC Worldwide 单号，然后点“更换”搜索 ICC Worldwide（Peek 不会根据单号推荐它）。
 
-**清关。** Peek 代码仅覆盖印度境内的 Blue Dart，且无法查看其网站上关于国际货件的说明。包裹卡在海关请看[包裹卡在海关怎么办](guide:customs)（英文）。
+**清关。** Peek 代码仅覆盖印度境内的 Blue Dart。国际货件方面，Blue Dart 销售的是 [DHL Express 服务](https://www.bluedart.com/international-services)，适用 DHL 的条款。包裹卡在海关请看[包裹卡在海关怎么办](guide:customs)（英文）。
 
 ## Blue Dart 物流停更、延误或退回
 
@@ -75,7 +75,7 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 
 ## Blue Dart 客服与联系方式
 
-由于 Peek 无法查看 Blue Dart 网站，本页不列 Blue Dart 电话或邮箱：Peek 只提供从承运商自有页面核实过的联系方式。
+Blue Dart 的 [Call Us](https://www.bluedart.com/call-us) 页面列出电话 `02240611234` 和 `08046611234`（从国外拨打 `+912240611234` 和 `+918046611234`），[客服页面](https://www.bluedart.com/centralized-customer-service)列出邮箱 `customerservice@bluedart.com`。投诉请用 [Write To Us](https://www.bluedart.com/write-to-us) 表单。
 
 网购订单请先联系向 Blue Dart 下单的商家。Peek 无法替你联系 Blue Dart 或商家。
 
@@ -112,9 +112,14 @@ Peek 暂未收录的文案会按 Blue Dart 原文显示并归为“运输中”�
 
 ### Blue Dart 包裹丢失联系谁？
 
-联系向 Blue Dart 下单的商家或寄件人。由于 Peek 无法检查 Blue Dart 网站，本页未列出 Blue Dart 联系方式。
+联系向 Blue Dart 下单的商家或寄件人。也可以致电 Blue Dart：`02240611234`，或发邮件到 `customerservice@bluedart.com`。
 
 :::sources
 - [Universal Parcel Scraper: Blue Dart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/blue-dart) – 印度归属、11 位运单号与校验位、查询系统与无信息回复、状态文案及阶段、印度时间、略去字段、查询链接
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 其他 11 位数字承运商、Aramex 与日本邮政共用校验位、印度内外查询顺序、ICC Worldwide 对 Blue Dart 的 11 位单号交接、Blue Dart 无下游交接
+- [Blue Dart: Call Us](https://www.bluedart.com/call-us) – 电话号码
+- [Blue Dart: Customer Service](https://www.bluedart.com/centralized-customer-service) – 邮箱
+- [Blue Dart: How to track](https://www.bluedart.com/how-to-track) – 8 至 11 位运单号
+- [Blue Dart: Conditions of carriage](https://www.bluedart.com/conditions) – 未派送货件的保管与索赔
+- [Blue Dart: International services](https://www.bluedart.com/international-services) – DHL Express 国际服务
 :::

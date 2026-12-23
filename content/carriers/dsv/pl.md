@@ -3,7 +3,7 @@ title: Śledzenie DSV: numery przesyłek, statusy i DB Schenker
 description: Śledź przesyłkę DSV lub dawną DB Schenker (drogową, lotniczą, morską): jaki numer wpisać, znaczenie statusów, dostawa, reklamacje i kontakt.
 slug: sledzenie-dsv
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV to duńska grupa transportowo-logistyczna realizująca przewozy drogowe, lotnicze i morskie, która w 2025 roku przejęła Schenker (DB Schenker) od Deutsche Bahn. Na dsv.com pole „Track your shipment” ma dwie opcje: „Track DSV shipment” otwiera system DSV (myDSV), a „Track Schenker shipment” dawny system DB Schenker. Konto nie jest wymagane. Numer pochodzi od zlecającego transport – zwykle nadawcy lub sklepu – wklej go w pole powyżej.
@@ -123,8 +123,8 @@ DSV przekazało towar na końcu swojej usługi i przesyłka jest zakończona; Pe
 Strony pomocy nie podają numeru do śledzenia. Skorzystaj z formularza kontaktowego lub znajdź lokalne biuro DSV na dsv.com. Numer z noty prawnej DSV A/S (+45 43 20 30 40 w Danii) nie służy do śledzenia przesyłek.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – śledzenie bez konta, dwa pola, połączenie dbschenker.com z dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – widok publiczny i prywatny, rejestr skanów, powiadomienia, potwierdzenie doręczenia
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – śledzenie bez konta, dwa pola, połączenie dbschenker.com z dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – powiadomienia od odbioru do doręczenia, potwierdzenie doręczenia
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – systemy DSV i Schenker, eClaims, systemy Schenker do migracji
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – formularz kontaktowy, dwie wersje myDSV w okresie przejściowym
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – ponad 90 krajów, wyszukiwarka biur

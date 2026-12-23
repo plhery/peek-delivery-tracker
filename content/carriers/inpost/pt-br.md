@@ -3,7 +3,7 @@ title: Rastreamento InPost: códigos, status e retirada em armário
 description: Rastreie uma encomenda da InPost no Reino Unido, Polônia, Itália ou Portugal: formato do código, significado dos status, prazo nos armários e telefones.
 slug: rastreamento-inpost
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 A InPost é uma rede de armários de encomendas que começou na Polônia e entrega em armários, lojas parceiras e endereços residenciais no Reino Unido, Polônia, Itália, Portugal e outros países. Rastreie uma encomenda no site da InPost do seu país, como [inpost.co.uk/tracking](https://inpost.co.uk/tracking), ou cole o código na caixa acima. O número vem da loja ou do vendedor; o código de retirada do armário é outro.
@@ -76,7 +76,7 @@ Estes são os canais oficiais de contato da InPost:
 
 - **Reino Unido:** 0330 335 0950 com tarifa local da sua operadora, de segunda a sexta das 7h às 22h e fins de semana das 8h às 20h, ou "Leave a message" na [página de ajuda da InPost](https://inpost.co.uk/yodel-help).
 - **Polônia:** formulário de contato, assistente de chat com IA no app InPost Mobile, +48 722 444 000 ou +48 746 600 000, ou carta para InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Itália:** +39 0238582894, de segunda a sábado das 8h às 20h, ou servizioclienti@inpost24.it.
+- **Itália:** +39 0238582894, de segunda a sábado das 8h às 20h, ou [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugal:** 211 245 624, em dias úteis das 9h às 18h.
 
 ## Como rastrear uma encomenda da InPost com o Peek
@@ -120,7 +120,7 @@ A página de rastreamento da InPost Reino Unido informa aos remetentes: até 3 d
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania na Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – código, PIN, códigos de retirada, Apri a distanza, link de redirecionamento, telefone e problemas
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – cerca de 3 dias e devolução gratuita
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – prorrogações raras
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – prorrogações raras
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 caracteres
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, documento de identidade e 5 ou 8 dias
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – remetente, 5 dias, ponto fora de serviço, alteração de ponto, reclamações, telefone e horários

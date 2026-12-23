@@ -3,7 +3,7 @@ title: NACEX tracking: nummer, statussen en klantenservice
 description: Volg een NACEX-pakket in Spanje, Portugal of Andorra: formaat met vestiging en pakbon, Spaanse statussen, NACEX.shop-punten, bezorgtijden en 900 100 000.
 slug: nacex-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Volg een NACEX-pakket in Spanje, Portugal, Andorra en Nederland door het zendingsnummer (4-cijferig franchisekantoor, een schuine streep en 8-cijferige pakbon) in te voeren op [nacex.es](https://www.nacex.es/) of in het vak hierboven. NACEX, opgericht in 1995 en onderdeel van de Logista-groep, beheert meer dan 4.000 NACEX.shop-punten en pakketkluizen en kan niet zoeken op bestelnummer of postcode; bel voor klantenservice in Spanje 900 100 000 of mail atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ De regels `Solución de entrega…` zijn afspraken, geen eindpunten: het pakket 
 
 **NACEX.shop-punten:** meer dan 4.000 winkels en pakketkluizen in Spanje en Portugal, waarvan vele in het weekend open zijn. Een pakket dat daarnaartoe wordt gestuurd ligt de volgende werkdag klaar voor afhalen, vanaf 09:00 of vóór 12:00 afhankelijk van het punt, en NACEX laat weten wanneer het er is. De [NACEX Finder](https://www.nacex.es/irCerca.do) toont punten en kantoren. NACEX publiceert geen bewaartermijn voor punten of pakketkluizen.
 
-**Bij een NACEX-kantoor:** een pakket blijft tot 15 dagen liggen en gaat daarna terug naar de afzender. Laat het kantoor weten dat je langskomt en haal het van maandag tot en met vrijdag op; de openingstijden verschillen per kantoor. Iemand die het namens jou ophaalt heeft jouw ondertekende machtiging en een fotokopie van je identiteitsbewijs nodig.
+**Bij een NACEX-kantoor:** een pakket blijft tot 15 dagen liggen en gaat daarna terug naar de afzender. Laat het kantoor weten dat je langskomt en haal het van maandag tot en met vrijdag op; de openingstijden verschillen per kantoor. Iemand die het namens jou ophaalt heeft jouw ondertekende machtiging en een fotokopie van je identiteitsbewijs nodig, of de beveiligingspincode die NACEX je per sms of e-mail stuurt.
 
 Zaterdagbezorging, van 09:00 tot 13:00, is een betaalde extra service voor plaatsen met een NACEX-franchisekantoor en tot 15 km daaromheen; op de Canarische Eilanden geldt dit alleen voor documenten. Zondagen zijn geen werkdagen. Je kunt een pakket aan de deur weigeren door dit tegen de koerier te zeggen.
 
@@ -78,13 +78,11 @@ Zegt de tracking `Entregado` maar heb je niets? Zie [bezorgd maar niet ontvangen
 
 De sites van NACEX vermelden deze kanalen, zonder openingstijden voor telefoon, e-mail of chat:
 
-- **Spanje:** 900 100 000, gratis (+34 op de Engelse pagina's, die niet vermelden of het vanuit het buitenland werkt), atencion.cliente@nacex.com en de livechat op de [contactpagina](https://www.nacex.es/irContactenosContacto.do).
+- **Spanje:** +34 919 34 10 05 of 900 100 000, gratis (+34 op de Engelse pagina's, die niet vermelden of het vanuit het buitenland werkt), atencion.cliente@nacex.com en de livechat op de [contactpagina](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** geen eigen telefoonnummer of e-mailadres; gebruik de Spaanse kanalen en het tabblad Andorra in de Finder.
 - **Portugal:** 800 200 077, gratis, atencao.cliente@nacex.com en de chat op [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Je lokale kantoor:** in de NACEX Finder hierboven.
 - **Claims:** de [claimpagina van NACEX](https://www.nacex.es/irReclamaciones.do).
-
-De contactpagina's van NACEX vermelden geen WhatsApp-nummer.
 
 ## NACEX-pakketten volgen met Peek
 
@@ -108,7 +106,7 @@ Met NACEX 19:00 H vindt bezorging plaats vóór 19:00 op de volgende werkdag op 
 
 ### Hoe lang bewaart een NACEX-kantoor een pakket?
 
-Tot 15 dagen bij een NACEX-franchisekantoor voordat het teruggaat naar de afzender; laat het kantoor weten dat je komt en haal het van maandag tot en met vrijdag op (iemand anders heeft jouw ondertekende machtiging en een kopie van je identiteitsbewijs nodig).
+Tot 15 dagen bij een NACEX-franchisekantoor voordat het teruggaat naar de afzender; laat het kantoor weten dat je komt en haal het van maandag tot en met vrijdag op (iemand anders heeft jouw ondertekende machtiging en een kopie van je identiteitsbewijs nodig, of je pincode).
 
 ### Kan ik het bezorgadres van een NACEX-pakket wijzigen?
 

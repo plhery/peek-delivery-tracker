@@ -3,7 +3,7 @@ title: Śledzenie TNT Australia: numery, statusy i pomoc
 description: Śledź krajowe przesyłki TNT Australia: format 3 litery + 9 cyfr, statusy z oddziałów, ponowne doręczenie pn–pt oraz infolinia 13 11 50.
 slug: sledzenie-tnt-australia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 TNT Australia (*TNT Express Australia*, w trakcie integracji z FedEx Express) przewozi paczki, dokumenty i palety na terenie całej Australii przez sieć swoich oddziałów ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Przesyłki międzynarodowe mają osobny tracker (zobacz [TNT](carrier:tnt)), natomiast krajowe przesyłki australijskie obsługuje dedykowana wyszukiwarka pod adresem [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ Krajowa strona szczegółów przesyłki TNT Australia pokazuje cztery kolumny �
 
 [Centrum pomocy TNT Australia](https://www.tnt.com/express/en_au/site/support.html) wyjaśnia, co zrobić przy nieudanym doręczeniu lub zmianie terminu:
 
-- **Jeśli kurier zostawił awizo:** skorzystaj z usługi TNT Re-delivery Service, aby wybrać nowy dzień doręczenia.
+- **Jeśli kurier zostawił awizo:** wpisz jego numer na stronie [Sorry We Missed You](https://www.tnt.com.au/swmy/) TNT, aby zamówić ponowne doręczenie albo odbiór w oddziale. Jeśli według awiza paczka trafiła do sklepu (FedEx / TNT Local Exchange), masz [7 dni od próby doręczenia](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html), aby ją odebrać z awizem i dokumentem ze zdjęciem; potem wraca do nadawcy.
 - **Jeśli nie ma awiza (lub nie było jeszcze próby doręczenia):** skontaktuj się z TNT Australia, podając numer przesyłki, pełny adres dostawy i wybrany termin ponownego doręczenia.
 - **Ponowne doręczenia tylko od poniedziałku do piątku:** TNT Australia informuje, że ponowne dostawy realizowane są wyłącznie między poniedziałkiem a piątkiem.
 - **`New delivery address required`:** przesyłka czeka w oddziale z kolumny `Depot`, dopóki nie podasz innego adresu lub nie odbierzesz jej osobiście; skontaktuj się z TNT Australia. Zobacz także poradniki o [nieudanym doręczeniu](guide:missed-delivery) i [braku aktualizacji śledzenia](guide:tracking-not-updating).

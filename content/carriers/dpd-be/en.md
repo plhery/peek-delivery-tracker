@@ -3,7 +3,7 @@ title: DPD Belgium tracking: statuses, delivery and contact
 description: Track a DPD parcel in Belgium: the 14-digit number, what DPD's statuses mean, delivery days, Pickup parcelshops, missing parcels and who to call.
 slug: dpd-belgium-tracking
 published: 2026-11-03
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium is DPD (Belgium) N.V., the DPD company that delivers parcels in Belgium. Track a parcel with the 14-digit parcel number: on DPD's Track & Trace at dpd.com/be, in the myDPD app, or in the box above.
@@ -85,7 +85,6 @@ The sender is DPD's client and can open a case with DPD, so DPD sends you to the
 Peek can't contact DPD or the shop for you. DPD Belgium's English pages list:
 
 - **Phone:** 070/222 222 (€0.30 per minute), Monday to Friday from 8 am to 6 pm Belgian time.
-- **Chatbot:** DPD also points receivers to its chatbot.
 - **Case form:** if you contacted the sender and the problem isn't solved, DPD's contact page has a form to log a case with its customer service.
 
 DPD's site is in English, French and Dutch. DPD doesn't say which languages its phone staff speak.
@@ -134,7 +133,7 @@ At a home address, the driver may leave it with a neighbour. If no neighbour is 
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – Saturday home delivery, parcelshops
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – safe place, neighbours, customer service
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – sender first, phone, case form
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., phone hours, chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., phone hours, web form
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – lost or damaged parcels, phone hours
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – terms of use of DPD (Belgium) NV's website
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026

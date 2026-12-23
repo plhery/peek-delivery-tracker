@@ -1,12 +1,12 @@
 ---
 title: XLCourier Sendungsverfolgung: XLC-Codes & UK-Sperrgut
-description: XLCourier-Sperrgutpaket (XL Courier UK) verfolgen: XLC- & ZX-Nummern, Statuscodes 100–1600, 30–70 kg Laufzeit, POD-Unterschrift & Hilfe.
+description: XLCourier-Sperrgutpaket (XL Courier UK) verfolgen: XLC- & ZX-Nummern, Statuscodes 100–1600, 30–90 kg Laufzeit, POD-Unterschrift & Hilfe.
 slug: xlcourier-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-XLCourier (*XL Courier Limited* mit Sitz in Birmingham) ist ein britischer Kurierdienst für schwere, sperrige und übergroße B2B- und E-Commerce-Sendungen – insbesondere Pakete von 30 bis 70 kg wie Möbel, Haushaltsgeräte, E-Bikes, Hochleistungsakkus, Fitnessgeräte sowie empfindliche oder industrielle Güter. Mit eigener Flotte im Nordosten, Osten und Süden Englands sowie landesweiter UK-Distribution nennt XLCourier eine durchschnittliche Laufzeit von 1 bis 3 Werktagen samt Live-GPS-Tracking und elektronischem Zustellnachweis (POD). Prüfe eine Sendung auf [Track Your Order von XLCourier](https://www.xlcourier.com/trackOrder) oder füge deine Sendungsnummer oben ein.
+XLCourier (*XL Courier Limited* mit Sitz in Birmingham) ist ein britischer Kurierdienst für schwere, sperrige und übergroße B2B- und E-Commerce-Sendungen – insbesondere Pakete von 30 bis 90 kg wie Möbel, Haushaltsgeräte, E-Bikes, Hochleistungsakkus, Fitnessgeräte sowie empfindliche oder industrielle Güter. Mit eigener Flotte im Nordosten, Osten und Süden Englands sowie landesweiter UK-Distribution nennt XLCourier eine durchschnittliche Laufzeit von 1 bis 3 Werktagen samt Live-GPS-Tracking und elektronischem Zustellnachweis (POD). Prüfe eine Sendung auf [Track Your Order von XLCourier](https://www.xlcourier.com/trackOrder) oder füge deine Sendungsnummer oben ein.
 
 ## XLCourier-Sendungsnummern: XLC- und ZX-Formate
 
@@ -40,7 +40,7 @@ XLCourier verwendet denselben Titel `Scheduled` für Code `200` (Abholung beim A
 
 Laut [xlcourier.com](https://www.xlcourier.com/) und [About Us von XLCourier](https://www.xlcourier.com/aboutUs):
 
-- **Schwere und Spezialgüter:** ausgelegt auf 30–70 kg und Übergröße, darunter Sofas, Schränke, Großgeräte, E-Bikes, Scooter, tragbare Powerstations / große Batterien, Fitnessgeräte, Glas-/TV-Displays und Industriegüter – gehandhabt mit Gabelstaplern und gepolsterten Gurten.
+- **Schwere und Spezialgüter:** ausgelegt auf 30–90 kg und Übergröße, darunter Sofas, Schränke, Großgeräte, E-Bikes, Scooter, tragbare Powerstations / große Batterien, Fitnessgeräte, Glas-/TV-Displays und Industriegüter – gehandhabt mit Gabelstaplern und gepolsterten Gurten.
 - **Laufzeit und Benachrichtigungen:** XLCourier nennt im Schnitt **1 bis 3 Werktage**, britischen Kundenservice über Live-Chat, WhatsApp, SMS und E-Mail sowie Live-GPS-Ansicht des Fahrers am Zustelltag.
 - **Elektronischer Zustellnachweis (POD):** Fahrer erfassen bei Übergabe eine digitale Empfängerunterschrift sowie POD-Fotos aus mehreren Blickwinkeln.
 
@@ -80,7 +80,7 @@ Als Benachrichtigungsstufe kannst du „Jeden Scan“, „Wichtige Schritte“ o
 
 ### Was ist XLCourier im Vereinigten Königreich?
 
-XLCourier (*XL Courier Limited* in Birmingham) ist ein britischer Spezialkurier für schwere und sperrige Sendungen (typisch 30–70 kg) wie Möbel, Haushaltsgeräte, E-Bikes, Hochleistungsbatterien und Fitnessgeräte.
+XLCourier (*XL Courier Limited* in Birmingham) ist ein britischer Spezialkurier für schwere und sperrige Sendungen (typisch 30–90 kg) wie Möbel, Haushaltsgeräte, E-Bikes, Hochleistungsbatterien und Fitnessgeräte.
 
 ### Wie sieht eine XLCourier-Sendungsnummer aus?
 
@@ -95,7 +95,7 @@ Auf [xlcourier.com](https://www.xlcourier.com/) nennt XLCourier eine durchschnit
 Schreib an `customerservice@xlcourier.com` oder ruf `07476 947927` mit deiner `XLC`-Nummer an. Außerdem nennt XLCourier auf [xlcourier.com](https://www.xlcourier.com/) Live-Chat, WhatsApp und SMS.
 
 :::sources
-- [XLCourier: Home](https://www.xlcourier.com/) – britischer Schwer-/Sperrgutkurier (30–70 kg), 1–3 Werktage Durchschnittslaufzeit, Live-GPS, POD-Unterschrift und UK-Abdeckung
+- [XLCourier: Home](https://www.xlcourier.com/) – britischer Schwer-/Sperrgutkurier (30–90 kg), 1–3 Werktage Durchschnittslaufzeit, Live-GPS, POD-Unterschrift und UK-Abdeckung
 - [XLCourier: About Us](https://www.xlcourier.com/aboutUs) – TMS-/WMS-Ablauf, Spezialhandling, elektronischer POD und Unternehmensprofil
 - [XLCourier: Track Your Order](https://www.xlcourier.com/trackOrder) – öffentliches Tracking-Portal
 - [XLCourier: Contact Us](https://www.xlcourier.com/contactUs) – `customerservice@xlcourier.com`, `07476 947927`, DE-Kontakte und Hauptsitz Birmingham (`Unit 40, Holly Park Industrial Estate, B24 9PB`) (Hilfe-URL in Peek)

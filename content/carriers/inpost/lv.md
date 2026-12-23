@@ -3,7 +3,7 @@ title: InPost izsekošana: numuri, statusi un pakomāti
 description: Izseko InPost paku AK, Polijā, Itālijā vai Portugālē: JD/JJD/8YDR un 24 ciparu numuri, Yodel by InPost, 3–5 dienu glabāšanas termiņi un atbalsta tālruņi.
 slug: inpost-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Izseko InPost (vai Yodel by InPost) sūtījumu Apvienotajā Karalistē, Polijā, Itālijā vai Portugālē, ielīmējot izsekošanas numuru (`JD`/`JJD` + 16 cipari, `8YDR` + 9 cipari, 24 cipari vai 8 cipari) augšējā lodziņā vai savā vietējā InPost vietnē, piemēram, [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Izsekošanas numuru saņem no veikala vai pārdevēja — tavs pakomāta izņemšanas kods (9 cipari AK, 6 ciparu PIN Portugālē) atver skapīti tikai tad, kad paka ir pienākusi (izņemšanai tev ir 3 dienas AK un aptuveni 3 Itālijā).
@@ -76,7 +76,7 @@ Kā norādīts 2026. gada 9. novembrī:
 
 - **AK:** 0330 335 0950 pēc tava tīkla vietējā tarifa, pirmdienās–piektdienās 7:00–22:00, brīvdienās 8:00–20:00, vai „Leave a message“ [InPost palīdzības lapā](https://inpost.co.uk/yodel-help).
 - **Polija:** kontaktu veidlapa, MI čata asistents lietotnē InPost Mobile, +48 722 444 000 vai +48 746 600 000, vai vēstule uz InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Itālija:** +39 0238582894, pirmdienās–sestdienās 8:00–20:00, vai servizioclienti@inpost24.it.
+- **Itālija:** +39 0238582894, pirmdienās–sestdienās 8:00–20:00, vai [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugāle:** 211 245 624, darba dienās 9:00–18:00.
 
 ## InPost sūtījuma izsekošana ar Peek
@@ -109,7 +109,7 @@ InPost UK sūtītājiem norāda, ka piegāde aizņem līdz 3 darba dienām uz pa
 
 ### Kā sazināties ar InPost klientu servisu?
 
-AK: `0330 335 0950` (P–Pk 7:00–22:00, brīvdienās 8:00–20:00) vai „Leave a message“ vietnē [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polija: `+48 722 444 000` / `+48 746 600 000` vai MI čats InPost Mobile. Itālija: `+39 0238582894` (P–S 8:00–20:00) vai `servizioclienti@inpost24.it`. Portugāle: `211 245 624` (darba dienās 9:00–18:00). AK, pēc InPost teiktā, naudas atmaksas kārto tirgotājs vai tirdzniecības platforma.
+AK: `0330 335 0950` (P–Pk 7:00–22:00, brīvdienās 8:00–20:00) vai „Leave a message“ vietnē [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polija: `+48 722 444 000` / `+48 746 600 000` vai MI čats InPost Mobile. Itālija: `+39 0238582894` (P–S 8:00–20:00) vai [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugāle: `211 245 624` (darba dienās 9:00–18:00). AK, pēc InPost teiktā, naudas atmaksas kārto tirgotājs vai tirdzniecības platforma.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 stundas, starptautiskas pakas, kodi, Tracking → Receiving, Remote Opening, piegādes laiki (lasīts 2026. gada 9. novembrī)
@@ -124,7 +124,7 @@ AK: `0330 335 0950` (P–Pk 7:00–22:00, brīvdienās 8:00–20:00) vai „Leav
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania vietnē Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – numurs, PIN, kodi, Apri a distanza, pārvirzīšanas saite, tālrunis, problēmas (lasīts 2026. gada 9. novembrī)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – apmēram 3 dienas, bezmaksas atgriešana (lasīts 2026. gada 9. novembrī)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – reti pagarinājumi
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – reti pagarinājumi
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 rakstzīmes
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, personu apliecinošs dokuments, 5 vai 8 dienas
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – sūtītājs, 5 dienas, punkts nedarbojas, punkta maiņa, pretenzijas, tālrunis un darba laiks (lasīts 2026. gada 9. novembrī)

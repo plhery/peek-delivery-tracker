@@ -3,7 +3,7 @@ title: InPost tracking: codice, stati e ritiro al locker
 description: Tracking InPost Italia: codice spedizione di 24 cifre (non il PIN), stati locker e InPost Point, giacenza di circa 3 giorni, consegna a casa e +39 0238582894.
 slug: inpost-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 InPost (Locker InPost Italia) consegna acquisti online in oltre 9.500 Locker e InPost Point (negozi, bar ed edicole) e a domicilio dal lunedì al venerdì. Per seguire il pacco inserisci il codice di spedizione di 24 cifre nella [pagina di tracking di inpost.it](https://inpost.it/trova-il-tuo-pacco) o nel box qui sopra — lo trovi nelle e-mail di conferma ordine e di ritiro (il PIN o QR code che apre il locker è diverso e non serve per il tracking).
@@ -70,13 +70,12 @@ Per InPost Italia, chi contattare dipende dal problema.
 
 **Reclamo.** Il [modulo di reclamo](https://inpost.it/reclamo/utente-privato) ha una voce apposita per chi ha ricevuto un acquisto online: «Hai comprato una spedizione con noi su un e-commerce e hai avuto un problema?». Le pagine di InPost Italia consultate non indicano un termine per il reclamo: meglio non aspettare.
 
-## InPost contatti: telefono, e-mail e reclami
+## InPost contatti: telefono, moduli e reclami
 
-Come risultavano sulla [pagina Contatti e assistenza](https://inpost.it/contatti-e-assistenza) di inpost.it il 10 ottobre 2026:
+Come risultavano sulla [pagina Contatti e assistenza](https://inpost.it/contatti-e-assistenza) di inpost.it il 23 dicembre 2026:
 
 - **Telefono:** +39 0238582894, che la pagina chiama «Numero gratuito», dal lunedì al sabato, dalle 8:00 alle 20:00.
-- **E-mail:** servizioclienti@inpost24.it, l'indirizzo che citano anche le pagine di aiuto e il tracking.
-- **Moduli:** un «Form di contatto» e il modulo «Reclamo», sulla stessa pagina.
+- **Moduli:** «Richiedi Assistenza» e «Reclamo», sulla stessa pagina.
 
 Tieni pronto il codice di spedizione.
 
@@ -98,7 +97,7 @@ Assicurati di aver inserito il codice di spedizione di 24 cifre ricevuto per e-m
 
 ### Quanto resta in giacenza un pacco InPost al locker o InPost Point — e si può prolungare?
 
-Di solito circa 3 giorni (la scadenza esatta è nell'e-mail di InPost, ma i tempi dipendono dal negozio). Prolungare la giacenza non è possibile «salvo rare eccezioni»: scrivi a servizioclienti@inpost24.it con il codice di spedizione oppure fai ritirare il pacco a un'altra persona.
+Di solito circa 3 giorni (la scadenza esatta è nell'e-mail di InPost, ma i tempi dipendono dal negozio). Prolungare la giacenza non è possibile «salvo rare eccezioni»: chiama InPost con il codice di spedizione a portata di mano oppure fai ritirare il pacco a un'altra persona.
 
 ### Chi può ritirare un pacco InPost al posto mio?
 
@@ -110,14 +109,14 @@ Per la consegna a casa, InPost Italia indica dal lunedì al venerdì (9:00–20:
 
 ### Qual è il numero di telefono del servizio clienti InPost Italia?
 
-Il numero indicato come gratuito è +39 0238582894 (lunedì–sabato, 8:00–20:00), utile anche per segnalare smarrimenti, ritardi o locker guasti; in alternativa scrivi a servizioclienti@inpost24.it o usa il [modulo di reclamo](https://inpost.it/reclamo/utente-privato).
+Il numero indicato come gratuito è +39 0238582894 (lunedì–sabato, 8:00–20:00), utile anche per segnalare smarrimenti, ritardi o locker guasti; in alternativa usa il [modulo di reclamo](https://inpost.it/reclamo/utente-privato).
 
 :::sources
 - [InPost Italia: Traccia il tuo pacco con il tracking InPost](https://inpost.it/trova-il-tuo-pacco) – forme accettate, fino a 5 codici, titoli degli stati
 - [InPost Italia: Contatti e assistenza clienti InPost](https://inpost.it/contatti-e-assistenza) – codice di 24 caratteri, PIN, tempi di ritiro, codici condivisi, consegna a casa, reindirizzamento dalle e-mail, smarrimento, danni, locker guasto, punti, telefono, e-mail
 - [InPost Italia: Ritiro pacchi Locker e Point InPost](https://inpost.it/come-ritirare-un-pacco-dal-locker-o-presso-un-inpost-point) – notifica, PIN e QR code, ritiro al locker e all'InPost Point
 - [InPost Italia: Giacenza, come funziona con InPost](https://inpost.it/news-giacenza-come-funziona-con-inpost) – circa 3 giorni, reso automatico senza costi
-- [InPost Italia: Pacco InPost, tempi di ritiro e cosa succede se scade](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – tempi del negozio, nessuna proroga, documento
+- [InPost Italia: Pacco InPost, tempi di ritiro e cosa succede se scade](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – tempi del negozio, nessuna proroga, documento
 - [InPost Italia: What happens if a delivery is attempted but I'm not at home?](https://inpost.it/en/help-what-happens-if-delivery-attempted-im-not-home) – due tentativi, locker più vicino, orari
 - [InPost Italia: What happens if the package is not picked up in time after two failed home delivery attempts?](https://inpost.it/en/help-what-happens-if-package-not-picked-time-locker-or-inpost-point-after-two-failed-home-delivery) – ritorno al mittente
 - [InPost Italia: Presenta un reclamo](https://inpost.it/reclamo/utente-privato) – modulo di reclamo

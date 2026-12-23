@@ -3,10 +3,10 @@ title: Tracciamento DPD Germania: numero, stati e consegna
 description: Segui un pacco DPD Germania verso l’Italia, la Svizzera o in Germania: numero a 14 cifre, significato degli stati inglesi, Predict, punti di ritiro e contatti.
 slug: tracciamento-dpd-germania
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-DPD in Germania è gestita da DPD Deutschland GmbH (Aschaffenburg), società del gruppo Geopost con 10.000 Paketshop in territorio tedesco. Se attendi un ordine spedito dalla Germania verso l’Italia, la Svizzera italiana o un indirizzo in Germania, puoi tracciarlo con il numero a 14 cifre sul sito DPD o nel campo qui sopra.
+DPD in Germania è gestita da DPD Deutschland GmbH (Aschaffenburg), società del gruppo Geopost con [oltre 12.000 punti di ritiro](https://www.dpd.com/de/de/) in territorio tedesco. Se attendi un ordine spedito dalla Germania verso l’Italia, la Svizzera italiana o un indirizzo in Germania, puoi tracciarlo con il numero a 14 cifre sul sito DPD o nel campo qui sopra.
 
 Finché viaggia in Germania è seguito da DPD Deutschland.
 

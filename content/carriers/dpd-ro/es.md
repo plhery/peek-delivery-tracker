@@ -3,7 +3,7 @@ title: Seguimiento DPD Romania: estados, Smart Control y contacto
 description: Sigue un paquete de DPD Romania: guía AWB de 11 dígitos, estados en inglés y rumano, Smart Control, taquillas, oficinas y contacto.
 slug: seguimiento-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) es la empresa de mensajería del grupo Geopost en Rumanía, activa desde 2008, con sede central en Mogoșoaia, Ilfov. Cada paquete lleva su propio número de guía (*waybill* o AWB): síguelo en tracking.dpd.ro (con versión en inglés), desde el enlace Smart Control del SMS de entrega de DPD o en el recuadro superior.
@@ -71,7 +71,7 @@ Para un reembolso o reenvío, acude a la tienda: es quien tiene el contrato con 
 
 **Reclamaciones.** Tanto el remitente como el destinatario pueden reclamar en 6 meses desde el envío con el formulario de DPD: por correo a reclamatii@dpd.ro, en línea, en un punto DPD atendido o por correo certificado. DPD resuelve en 3 meses y paga en 15 días tras la resolución. Por pérdida o daño sin valor declarado ni contra reembolso, paga 5 veces el precio del servicio. En el plazo de 1 año desde el envío puedes acudir además a ANCOM (regulador rumano de comunicaciones) o a los tribunales. Ver [paquetes perdidos](guide:lost-parcel).
 
-**Aduanas.** Las compras online de fuera de la UE pagan un arancel europeo de 3 € por tipo de producto en paquetes hasta 150 € desde el 1 de julio de 2026 y una tasa de gestión de la Unión de 2 € por tipo de producto, sin importar el valor, desde el 1 de noviembre de 2026. Las páginas de DPD Romania no explican cómo los repercute: pregunta a la tienda si iban incluidos. Su aviso del 22 de diciembre de 2025 detalla además la tasa fija rumana de 25 RON por paquete no comunitario declarado por debajo de 150 €, vigente desde el 1 de enero de 2026: la abona el vendedor, remitente o marketplace, y DPD se la cobra a ellos. Ver [paquetes retenidos en aduanas](guide:customs).
+**Aduanas.** Las compras online de fuera de la UE pagan un arancel europeo de 3 € por tipo de producto en paquetes hasta 150 € desde el 1 de julio de 2026 y una tasa de gestión de la Unión de 2 € por tipo de producto, sin importar el valor, desde el 1 de noviembre de 2026. Según las condiciones de DPD Romania, los aranceles, el IVA y demás impuestos de importación se facturan al destinatario: pregunta a la tienda si iban incluidos en el precio. La tasa rumana de 25 RON por paquete dejó de aplicarse el 1 de noviembre de 2026. Ver [paquetes retenidos en aduanas](guide:customs).
 
 ## Contacto y atención al cliente de DPD Romania
 
@@ -126,11 +126,11 @@ Sí. El rastreador de DPD tiene versión en inglés y Peek muestra los textos in
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 a 2 días laborables, pago con tarjeta
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – pago contra reembolso
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – app, panel de destinatario
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, intentos, retención, rechazo, plazos de entrega y devolución, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, intentos, retención, rechazo, plazos de entrega y devolución, impuestos de importación, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – reclamaciones, indemnización
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – desde 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – empresa, sede social
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – tasa rumana de paquetería
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – fin de la tasa rumana de 25 RON por paquete
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – SMS y correos falsos
 - [Comisión Europea: reforma aduanera de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – arancel de 3 € por tipo de producto hasta 150 € desde el 1 de julio de 2026, tasa de 2 € desde el 1 de noviembre de 2026
 - [Comisión Europea: guía sobre el arancel de 3 € y la tasa de gestión de la Unión (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por tipo de producto cualquiera que sea el valor

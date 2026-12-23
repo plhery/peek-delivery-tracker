@@ -3,7 +3,7 @@ title: DHL Express tracking: carta de porte, estados e alfândega
 description: DHL Express tracking em Portugal: onde está a carta de porte de 10 algarismos, o que querem dizer os estados, alfândega, entregas falhadas e encomendas perdidas.
 slug: dhl-express-tracking
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Cola uma carta de porte da DHL Express, ou um link de seguimento do MyDHL+, na caixa acima para seguir a encomenda. O seguimento da própria DHL está no seu site (MyDHL+) e na aplicação da DHL Express.
@@ -53,7 +53,7 @@ Depois de uma tentativa falhada, o seguimento mostra `Delivery attempted but no 
 
 Uma encomenda que chega de fora da UE pode ter encargos de importação. Enquanto está na alfândega, o seguimento mostra `Customs clearance status updated…`, `Processed for clearance at` ou `Clearance event`, depois `Payment is received and recorded for shipment related fees` quando os encargos estão pagos, e `Clearance processing complete at` quando a alfândega a liberta.
 
-Segundo a Autoridade Tributária e Aduaneira, desde 1 de julho de 2026 as compras online importadas numa remessa até 150 € pagam, além do IVA, 3 € de direitos aduaneiros por adição, ou seja, por tipo de produto: uma remessa de 100 € com uma camisa e um chapéu paga 6 €. Segundo o portal Your Europe da UE, cobrar este direito cabe ao vendedor ou à transportadora, e pode já vir incluído no que pagas online. Mais em [encomenda retida na alfândega](guide:customs).
+Segundo a Autoridade Tributária e Aduaneira, desde 1 de julho de 2026 as compras online importadas numa remessa até 150 € pagam, além do IVA, 3 € de direitos aduaneiros por adição, ou seja, por tipo de produto: uma remessa de 100 € com uma camisa e um chapéu paga 6 €. Desde 1 de novembro de 2026 junta-se a [taxa de tratamento da União de 2 €](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) por tipo de produto, qualquer que seja o valor da encomenda. Segundo o portal Your Europe da UE, cobrar este direito cabe ao vendedor ou à transportadora, e pode já vir incluído no que pagas online. Mais em [encomenda retida na alfândega](guide:customs).
 
 ## Encomenda DHL Express parada, retida ou perdida
 

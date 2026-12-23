@@ -3,7 +3,7 @@ title: Correos sekimas: Ispanijos paštas, numeriai ir būsenos
 description: Sekite Correos siuntą Ispanijoje: kaip atrodo sekimo numeris, ką reiškia ispaniškos būsenos, praleisti pristatymai, Citypaq, muitinė ir kontaktai.
 slug: correos-spain-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos yra nacionalinis Ispanijos paštas. Sekite siuntą jo angliškoje [pristatymo sekimo sistemoje](https://www.correos.es/es/en/tools/tracker/items) arba įklijuokite numerį viršuje esančiame laukelyje. Numeris atsiunčiamas el. paštu, SMS žinute arba nurodomas popieriniame pranešime. Šis puslapis skirtas Correos Ispanijoje, o ne Čilėje ar Meksikoje; [Correos Express](carrier:correos-express) yra dukterinė Correos įmonė, turinti savus numerius.
@@ -64,9 +64,9 @@ Prekėms iš už ES ribų, taip pat iš Kanarų salų, Seutos ir Meliljos taikom
 
 ## Correos klientų aptarnavimo numeris
 
-Correos kanalai, kaip nurodyta 2026 m. spalio 13 d., yra tokie patys ir kalbantiems angliškai:
+Correos kanalai, kaip nurodyta 2026 m. gruodžio 23 d., yra tokie patys ir kalbantiems angliškai:
 
-- **Telefonas:** 915 197 197 arba 900 400 004, pirmadieniais–penktadieniais (išskyrus švenčių dienas) 8:00–20:00, šeštadieniais 9:00–13:00.
+- **Telefonas:** 915 197 197 arba 900 400 004, pirmadieniais–penktadieniais (išskyrus švenčių dienas) 8:00–20:00, šeštadieniais 9:00–13:00; Correos klientams – visą parą.
 - **Internete:** [užklausų ir skundų forma](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Socialiniai tinklai:** Facebook, Instagram ir X (@CorreosAtiende), pirmadieniais–penktadieniais 9:00–20:00.
 - **Asmeniškai:** bet kuriame Correos pašto skyriuje.

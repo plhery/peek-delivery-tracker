@@ -3,7 +3,7 @@ title: TopYou sekimas: TYZR numeriai, skenavimai ir pristatymas
 description: Sekite TopYou (通邮 / SZTY56) siuntą iš Kinijos: TYZR…YQ numeriai, skenavimų reikšmės, pristatantys vežėjai (USPS, GOFO, iMile, DPD) ir kontaktai Šendžene.
 slug: topyou-siuntos-sekimas
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 arba SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, kuri nurodo esanti įkurta Šendžene 2016 m.) yra tarpvalstybinis ekspeditorius, valdantis tarptautines linijas iš Kinijos. Įklijuokite savo 17 simbolių `TYZR…YQ` važtaraštį į aukščiau esantį laukelį (arba didžiosiomis raidėmis svetainėje `track.szty56.com`), kad sektumėte jį iš Šendženo per eksportą, skrydį, muitinę ir perdavimą paskutinei myliai, pavyzdžiui, USPS JAV, GOFO Prancūzijoje ir Italijoje, iMile Vokietijoje arba DPD Austrijoje.
@@ -99,7 +99,7 @@ Kai praeina dvi dienos be naujo skenavimo, TopYou savo vardu įrašo `Parcel in 
 
 ## TopYou kontaktinis numeris ir klientų aptarnavimas
 
-2026 m. lapkričio 16 d. duomenimis TopYou svetainė [szty56.com](https://www.szty56.com/) nurodo telefono numerį Šendžene +86 755 8181 9898 (0755-81819898 Kinijoje) ir darbo valandas nuo 9:00 iki 18:00 darbo dienomis be laiko juostos. Ji nenurodo jokios tarnybos gavėjams: jos klientai yra parduotuvės, kurios su ja siunčia. Pardavėjas užsakė siuntą pas TopYou ir yra tas, kurio reikia klausti dėl jūsų užsakymo, o prekyvietės — jei pardavėjas neatsako.
+2026 m. gruodžio 23 d. duomenimis TopYou svetainė [szty56.com](https://www.szty56.com/) nurodo telefono numerį Šendžene +86 755 8181 9898 (0755-81819898 Kinijoje), informacijos liniją +86 180 2584 4454, el. paštą `2543370662@qq.com` ir darbo valandas nuo 9:00 iki 18:00 darbo dienomis be laiko juostos. Ji nenurodo jokios tarnybos gavėjams: jos klientai yra parduotuvės, kurios su ja siunčia. Pardavėjas užsakė siuntą pas TopYou ir yra tas, kurio reikia klausti dėl jūsų užsakymo, o prekyvietės — jei pardavėjas neatsako.
 
 ## TopYou siuntos sekimas su Peek
 

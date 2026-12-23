@@ -4,7 +4,7 @@ description: Paczka zaginęła? Kiedy uznaje się ją za zaginioną, kto odpowia
 slug: zaginiona-paczka
 picture: Regał w sortowni z paczkami i jednym pustym, przerywanym miejscem, lupa nad nim i Pip obok latarki, która je oświetla.
 published: 2026-10-14
-updated: 2026-10-27
+updated: 2026-12-24
 ---
 
 Jeśli paczka zaginęła, a zakup był w sklepie, reklamację składasz u sprzedawcy, a nie u kuriera. Gdy minie termin przewoźnika ([Poczta Polska](carrier:poczta-polska) przyjmuje reklamację zaginionej paczki pocztowej po 14 dniach od nadania, nie licząc dni ustawowo wolnych od pracy, a [DPD](carrier:dpd-pl) uznaje paczkę za utraconą 30 dni po terminie doręczenia), poproś sprzedawcę o ponowną wysyłkę albo zwrot pieniędzy. To on zamówił kuriera i to jemu przewoźnik wypłaci odszkodowanie, a w Polsce paczka podróżuje na ryzyko sklepu, dopóki jej nie dostaniesz. Reklamacja u przewoźnika to głównie sprawa nadawcy.
@@ -118,7 +118,7 @@ Gdy nie pomoże ani sprzedawca, ani platforma, zostaje obciążenie zwrotne (cha
 - [UKE: Rejestr operatorów pocztowych, InPost Sp. z o.o.](https://bip.uke.gov.pl/rop/rejestr-operatorow-pocztowych/?p=2&page=1&rejestr=B-00562) – InPost w rejestrze operatorów pocztowych
 - [Poczta Polska: eReklamacje, paczka pocztowa](https://ereklamacje.poczta-polska.pl/sub/reklamacje-krajowe/paczka-pocztowa) – reklamacja po 14 dniach bez dni ustawowo wolnych od pracy, 30 dni, 12 miesięcy, kto składa reklamację, odpowiedź w 30 dni
 - [Poczta Polska: eReklamacje, paczka pocztowa zagraniczna](https://ereklamacje.poczta-polska.pl/sub/reklamacje-zagraniczne/paczka-pocztowa) – nadawca, pisemne zrzeczenie się praw
-- [Poczta Polska: Regulamin świadczenia usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – § 38 utrata po 30 dniach, § 39 odszkodowania i wypłata w 30 dni, § 41 kto składa reklamację, 6 miesięcy za granicą
+- [Poczta Polska: Regulamin świadczenia usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – § 38 utrata po 30 dniach, § 39 odszkodowania i wypłata w 30 dni, § 41 kto składa reklamację, 6 miesięcy za granicą
 - [Poczta Polska: Regulamin usługi Pocztex dla klienta detalicznego](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – § 32 utrata po 30 dniach, zadeklarowana wartość, zwrot opłat, OWU, § 36 terminy i kto składa, § 37 odpowiedź w 30 dni
 - [DPD Polska: Regulamin Świadczenia Usług w Obrocie Krajowym](https://www.dpd.com/wp-content/uploads/sites/260/2025/01/RUK_01.01.2024PL.pdf) – § 15 zwykła i zadeklarowana wartość, § 20 utrata po 30 dniach, § 21 kto składa, 12 miesięcy, dokumenty, 14 dni
 - [Allegro: Allegro Ochrona Kupujących, regulamin (załącznik nr 9)](https://policies.allegro.com/doc/ccca669b9c6b6723bfdb781db6a9773d0e0c61281a448151bfaa75843e1d55c8) – najpierw sprzedający, 7 i 730 dni, do 20 000 zł, do ceny towaru, koszt przesyłki, nieotrzymany towar i wyłączenia, decyzja w 30 dni roboczych od kompletnego wniosku, zwrot w 7 dni, dowód wpłaty

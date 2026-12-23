@@ -3,7 +3,7 @@ title: PostNL sekimas: numeriai, būsenos ir pristatymas užsienyje
 description: PostNL sekimas už Nyderlandų ribų: ką reiškia NL ir 3S numeriai, ką rodo postnl.post būsenos, kas pristato Jūsų šalyje ir ko klausti sustojus.
 slug: postnl-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL yra Nyderlandų paštas. Jis siunčia Nyderlandų parduotuvių siuntinius ir laiškus į užsienį, o per savo tarptautinį padalinį Spring GDS gabena siuntas interneto pardavėjams visame pasaulyje. Abiejų tipų siuntas galima sekti tarptautinėje PostNL svetainėje [postnl.post](https://postnl.post/) arba viršuje esančiame laukelyje. Jūsų šalyje siuntą pristato vietinis vežėjas, dažniausiai nacionalinis paštas. Numerį rasite parduotuvės išsiuntimo el. laiške arba savo užsakymo puslapyje.
@@ -109,8 +109,8 @@ Paprastai nacionalinis paštas. Spring GDS, tarptautinis PostNL padalinys, nurod
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numerių, eigos juosta, skenavimų formuluotės, atsakymai „not found“ ir „incorrect“, paskirties šalis, kreipkitės į savo internetinę parduotuvę
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13 arba 15 simbolių 3S brūkšniniai kodai, raidžių kliento kodas, S10 NL intervalas
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13 simbolių 3S ir paskirties šalys, partnerio brūkšninis kodas, Parcel Non-EU C ir CW, LA/LW, RI/RF, UL, JAV priedas muitinės procedūroms ir iš anksto sumokėtiems muitams
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13 arba 15 simbolių 3S brūkšniniai kodai, raidžių kliento kodas, S10 NL intervalas
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13 simbolių 3S ir paskirties šalys, partnerio brūkšninis kodas, Parcel Non-EU C ir CW, LA/LW, RI/RF, UL, JAV priedas muitinės procedūroms ir iš anksto sumokėtiems muitams
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – PostNL grupės dalis, tarpvalstybinė el. prekyba
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – vietinė pašto tarnyba, vietinis partneris, numerio formatas, pirmasis skenavimas, pauzės tranzite ir muitinėje, pristatyta, bet negauta, pretenzijos, grąžinimai, pakartotiniai pristatymai, nėra bendravimo su vartotojais
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – klausimai dėl sekimo nukreipiami į internetinę parduotuvę

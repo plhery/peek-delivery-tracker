@@ -3,7 +3,7 @@ title: NACEX izsekošana: numurs, statusi un kontakti
 description: Izsekojiet NACEX sūtījumu Spānijā, Portugālē vai Andorā: biroja/pavadzīmes formāts, spāņu statusi, NACEX.shop punkti, termiņi un 900 100 000.
 slug: nacex-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Izsekojiet NACEX sūtījumu Spānijā, Portugālē, Andorā un Nīderlandē, ievadot tā sūtījuma numuru (4 ciparu franšīzes birojs, slīpsvītra un 8 ciparu pavadzīme) vietnē [nacex.es](https://www.nacex.es/) vai augstāk esošajā laukā. 1995. gadā dibinātais un Logista grupā ietilpstošais NACEX pārvalda vairāk nekā 4 000 NACEX.shop punktu un pakomātu un nevar meklēt pēc pasūtījuma numura vai pasta indeksa; klientu atbalstam Spānijā zvaniet 900 100 000 vai rakstiet uz atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Rindas `Solución de entrega…` ir vienošanās, nevis noslēgumi: sūtījums t
 
 **NACEX.shop punkti:** vairāk nekā 4 000 veikalu un pakomātu Spānijā un Portugālē, daudzi atvērti arī nedēļas nogalēs. Uz šādu punktu nosūtīts sūtījums ir gatavs izņemšanai nākamajā darba dienā no plkst. 09:00 vai līdz plkst. 12:00 atkarībā no punkta, un NACEX Jums paziņo, kad tas ir klāt. [NACEX Finder](https://www.nacex.es/irCerca.do) uzrāda punktus un birojus. NACEX nepublicē glabāšanas termiņu punktiem vai pakomātiem.
 
-**NACEX birojā:** sūtījums tiek glabāts līdz 15 dienām, pēc tam dodas atpakaļ pie sūtītāja. Paziņojiet birojam, ka nāksiet, un izņemiet to no pirmdienas līdz piektdienai; darba laiks katrā birojā atšķiras. Ja sūtījumu Jūsu vietā izņem kāds cits, vajadzīga Jūsu parakstīta pilnvara un Jūsu personu apliecinoša dokumenta fotokopija.
+**NACEX birojā:** sūtījums tiek glabāts līdz 15 dienām, pēc tam dodas atpakaļ pie sūtītāja. Paziņojiet birojam, ka nāksiet, un izņemiet to no pirmdienas līdz piektdienai; darba laiks katrā birojā atšķiras. Ja sūtījumu Jūsu vietā izņem kāds cits, vajadzīga Jūsu parakstīta pilnvara un Jūsu personu apliecinoša dokumenta fotokopija, vai drošības PIN, ko NACEX Jums nosūta īsziņā vai e-pastā.
 
 Sestdienas piegāde no plkst. 09:00 līdz 13:00 ir papildu maksas pakalpojums pilsētām ar NACEX franšīzes biroju un līdz 15 km ap to; Kanāriju salās tas attiecas tikai uz dokumentiem. Svētdienas nav darba dienas. Sūtījumu varat noraidīt pie durvīm, pasakot to kurjeram.
 
@@ -78,13 +78,11 @@ Izsekošana rāda `Entregado`, bet neko neesat saņēmis? Skatiet [piegādāts, 
 
 NACEX vietnes norāda šādus kontaktus bez darba laika tālrunim, e-pastam vai tērzēšanai:
 
-- **Spānija:** 900 100 000, bez maksas (+34 angļu valodas lapās, kurās nav teikts, vai darbojas no ārzemēm), atencion.cliente@nacex.com un tiešsaistes tērzēšana [kontaktu lapā](https://www.nacex.es/irContactenosContacto.do).
+- **Spānija:** +34 919 34 10 05 vai 900 100 000, bez maksas (+34 angļu valodas lapās, kurās nav teikts, vai darbojas no ārzemēm), atencion.cliente@nacex.com un tiešsaistes tērzēšana [kontaktu lapā](https://www.nacex.es/irContactenosContacto.do).
 - **Andora:** sava tālruņa vai e-pasta nav; izmantojiet Spānijas kanālus un Finder cilni Andorai.
 - **Portugāle:** 800 200 077, bez maksas, atencao.cliente@nacex.com un tērzēšana vietnē [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Jūsu vietējais birojs:** augstāk esošajā NACEX Finder.
 - **Pretenzijas:** NACEX [pretenziju lapa](https://www.nacex.es/irReclamaciones.do).
-
-NACEX kontaktu lapās nav norādīts WhatsApp numurs.
 
 ## NACEX sūtījumu izsekošana ar Peek
 
@@ -108,7 +106,7 @@ Ar NACEX 19:00 H piegāde notiek līdz plkst. 19:00 nākamajā darba dienā kont
 
 ### Cik ilgi NACEX birojs glabā sūtījumu?
 
-Līdz 15 dienām NACEX franšīzes birojā pirms atgriešanas sūtītājam; paziņojiet birojam un izņemiet no pirmdienas līdz piektdienai (kādam citam vajadzīga Jūsu parakstīta pilnvara un personu apliecinoša dokumenta fotokopija).
+Līdz 15 dienām NACEX franšīzes birojā pirms atgriešanas sūtītājam; paziņojiet birojam un izņemiet no pirmdienas līdz piektdienai (kādam citam vajadzīga Jūsu parakstīta pilnvara un personu apliecinoša dokumenta fotokopija, vai Jūsu PIN).
 
 ### Vai varu mainīt NACEX sūtījuma piegādes adresi?
 

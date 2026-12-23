@@ -3,7 +3,7 @@ title: Seguimiento GOFO Italy: códigos GFIT, estados y reclamos
 description: Sigue un paquete de GOFO en Italia: cómo son los números GFIT y CIIT, qué significan sus estados en italiano, reclamación ante AGCOM y Peek.
 slug: seguimiento-gofo-italy
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy es la red italiana de GOFO, un transportista de paquetería presente en varios países, que entrega paquetes dentro de Italia. La lista de transportistas de Peek también lo recoge como CIRRO Parcel Italy. Sus códigos de seguimiento empiezan por `GFIT` o `CIIT`: consulta tu envío en la página italiana de seguimiento de GOFO, en gofo.com, o pega el código en la casilla de arriba. ¿Aún no tienes el código? Mira [cómo encontrar tu número de seguimiento](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM puede ordenar reembolsos o indemnizaciones reglamentarias, pero no daños 
 
 ## Atención al cliente de GOFO Italy
 
-La página de ayuda de GOFO Italy está en su web italiana, gofo.com, y Peek la enlaza como «Pide ayuda a GOFO Italy» cuando el paquete, ya en manos de GOFO, pasa cuatro días sin nuevos escaneos antes de salir a reparto. La sociedad detrás del servicio, GOFO Italia s.r.l., tiene su domicilio social en Via Juan Manuel Fangio 11, 20045 Lainate (MI). Ten a mano tu código `GFIT` o `CIIT` y el número de pedido. AGCOM recuerda además que todo operador postal debe ofrecer canales de comunicación gratuitos a los usuarios.
+La página de ayuda de GOFO Italy está en su web italiana, gofo.com, y Peek la enlaza como «Pide ayuda a GOFO Italy» cuando el paquete, ya en manos de GOFO, pasa cuatro días sin nuevos escaneos antes de salir a reparto. La sociedad detrás del servicio, GOFO Italia s.r.l., tiene su domicilio social en Via Juan Manuel Fangio 11, 20045 Lainate (MI). Su [página de contacto](https://www.gofo.com/it/contact-us) indica el teléfono `+39 02 9994 9488`, de lunes a viernes de 9:00 a 18:00, y el correo `cs@it.gofo.com`. Ten a mano tu código `GFIT` o `CIIT` y el número de pedido. AGCOM recuerda además que todo operador postal debe ofrecer canales de comunicación gratuitos a los usuarios.
 
 ## Seguir un paquete de GOFO Italy con Peek
 

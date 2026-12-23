@@ -49,7 +49,7 @@ Manche grenzüberschreitenden Versender nutzen `Shipping information received. Y
 
 ## Zustellung, Zustell-PIN, Fotos und verpasste Pakete
 
-UniUni nennt Händlern Laufzeiten vom nächsten Tag bis zu 7 Tagen und deckt 80 % Kanadas sowie 65 % der USA ab. Ein voraussichtliches Lieferdatum erscheint erst, sobald UniUni das Paket physisch im Haus hat – teils ergänzt um ein Zustellzeitfenster.
+UniUni nennt Händlern Laufzeiten vom nächsten Tag bis zu 7 Tagen und erreicht 100 % der belieferbaren Gebiete Kanadas sowie 75 % der USA. Ein voraussichtliches Lieferdatum erscheint erst, sobald UniUni das Paket physisch im Haus hat – teils ergänzt um ein Zustellzeitfenster.
 
 - **Fehlversuch und Lagerung (`storage`)**: Nach einem ersten Fehlversuch unternimmt UniUni in den meisten Fällen innerhalb von **48 Stunden** automatisch einen zweiten Versuch. Scheitert auch dieser, geht das Paket ins Lager (`storage`) und wird dort **30 Tage** aufbewahrt: Beantrage über den Chatbot unter Angabe von Adresse, Kontaktdaten und Türhinweisen eine erneute Zustellung.
 - **Keine Postfächer, kaum Selbstabholung**: UniUni liefert ausschließlich an Hausadressen – weder an Postfilialen oder Postfächer (USPS PO Box / Postfach) noch an Militärbasen. Eine Selbstabholung gibt es nur in wenigen kanadischen Städten (etwa Montreal, Toronto und North York). Wohnungstür- oder Klingelcodes reichst du vor der Auslieferung über den Chatbot nach.
@@ -101,7 +101,7 @@ Meist liegt das Paket noch beim Verkäufer: UniUni blendet ein Lieferdatum erst 
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – bis zu 25 Nummern, voraussichtliches Lieferdatum, Zustellversuche und Zustellfotos
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – Chatbot, Zweitversuch binnen 48 Stunden, 30 Tage Lagerung, Postfächer, Abholstädte und Schäden
 - [UniUni: Home](https://www.uniuni.com/) – Abdeckung in Kanada und den USA, Telefonnummern und Sprechzeiten
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – 1 bis 7 Tage Laufzeit, 80 % Kanada / 65 % USA und drei Zustellfotos
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – 1 bis 7 Tage Laufzeit, 100 % der belieferbaren Gebiete in Kanada / 75 % USA und drei Zustellfotos
 - [UniUni: FAQ (Französisch)](https://www.uniuni.com/fr/faqs-fr/) – Shein/Temu/TikTok, Fehlleitung über Canada Post oder USPS und Militärbasen
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – UR-Sendungsnummern, URB-Batch-IDs und UNI-Bestellnummern
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – Zustell-PIN in Kanada per E-Mail/SMS ohne unbeaufsichtigte Ablage

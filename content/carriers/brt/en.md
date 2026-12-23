@@ -3,7 +3,7 @@ title: BRT tracking: numbers, statuses and missed deliveries
 description: Track a BRT parcel in or from Italy: where to find the BRTcode or shipment number, what BRT's English statuses mean, missed deliveries, lockers and contacts.
 slug: brt-tracking
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 BRT is an Italian express courier, part of the Geopost group like DPD. Track a parcel with the link in BRT's SMS or email, with "Where is my shipment?" on [brt.it](https://www.brt.it/en/) or by pasting the number in the box above. BRT sends that number, the BRTcode, when it takes charge of the parcel, if the sender gave it your contact details.
@@ -68,7 +68,7 @@ With the link in BRT's message, or in the myBRT app or on mybrt.it with your BRT
 
 ## BRT parcel late, lost or damaged
 
-BRT calls its delivery times indicative. If tracking stops moving, ask the shop, which holds the contract with BRT, or the branch named in the tracking, or choose "The shipment is late" on BRT's [Support](https://services.brt.it/en/support) page; see [tracking that isn't updating](guide:tracking-not-updating).
+BRT calls its delivery times indicative. If tracking stops moving, ask the shop, which holds the contract with BRT, or the branch named in the tracking, or choose "The delivery is delayed" on BRT's [Support](https://services.brt.it/en/support) page; see [tracking that isn't updating](guide:tracking-not-updating).
 
 For loss or damage, if you paid the transport costs, use BRT's damage form with photos; if not, tell the sender. At the door, note visible damage on the waybill specifically (BRT says general remarks count for nothing), and report hidden damage in writing within 8 calendar days of receipt for parcels within Italy.
 

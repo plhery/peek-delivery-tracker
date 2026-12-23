@@ -3,7 +3,7 @@ title: Seguimento CNE Express: números 3A5V, estados e entrega
 description: Segue uma encomenda CNE Express (递一物流) da China continental: códigos 3A5V, significado dos estados, entrega local, alfândega na UE e uso do Peek.
 slug: seguimento-cne-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 A CNE Express (`递一物流`, `CNE EXPRESS CO LTD` / `递一国际物流有限公司`) é uma empresa de logística transfronteiriça fundada em 2003 em Xangai, na China continental, com rotas para mais de 100 países e regiões. Expede por avião, a partir da China continental, encomendas de vendedores na Amazon, eBay, Walmart, Wish, DHgate, TikTok, Temu, Shopify e SHEIN, entregando-as a um parceiro local no país de chegada. Consulta o teu número no [localizador em inglês da CNE](https://www.cne.com/en/track) ou cola-o na caixa acima; no catálogo do Peek também encontras a transportadora pesquisando `CNE` ou `递一物流`.
@@ -84,7 +84,7 @@ Os clientes da CNE são os vendedores: em caso de atraso, perda, dano ou devolu�
 Na página [Contact us da CNE](https://www.cne.com/en/about/contact):
 
 - **Linha nacional**: `400-021-5600` (*National Service Hotline*, linha de serviço na China continental).
-- **Sede de Xangai**: `021-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (China continental).
+- **Sede de Xangai**: `+86 21-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (China continental).
 - **Horário**: `08:30-18:00 Mon-Sun` sem fuso indicado (os centros de triagem de Jiaxing e Dongguan na China continental funcionam `7 x 24 Hours`).
 - **Formulário online**: *Consulting form* na mesma página escolhendo `Complaint`, com telefone, e-mail, nome, número de seguimento e mensagem (a CNE não publica e-mail de apoio ao cliente).
 
@@ -118,7 +118,7 @@ A CNE indica aos vendedores prazos de referência variáveis consoante a rota: `
 
 ### Como posso contactar a CNE Express?
 
-Pelo número `400-021-5600` (linha da China continental), pelo `021-5109 6677` em Xangai ou através do *Consulting form* em `cne.com/en/about/contact` selecionando `Complaint`. Sobre a tua encomenda, fala primeiro com o vendedor.
+Pelo número `400-021-5600` (linha da China continental), pelo `+86 21-5109 6677` em Xangai ou através do *Consulting form* em `cne.com/en/about/contact` selecionando `Complaint`. Sobre a tua encomenda, fala primeiro com o vendedor.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – localizador em inglês, estados, Shipment Information e View POD

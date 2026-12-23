@@ -3,7 +3,7 @@ title: OMGO Express 单号查询：17位OMGO单号、状态含义与联系
 description: 查询 OMGO Express 中国跨境包裹：17 位 OMGO 单号格式自动识别、常见英文节点含义、海外清关尾程衔接、查不到原因与客服邮箱。
 slug: omgo-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 把以 `OMGO` 开头的 17 位运单号粘贴到上方查询框，即可直接跟踪 **OMGO Express（OMGO）** 从中国发出的跨境包裹。OMGO Express（`omgoexpress.cn`）提供中国跨境电商包裹运输与全球物流查询服务，并与多家跨境和目的国承运商合作（包括云途物流、顺友、燕文、三态、CNE、递四方、中国邮政、联邦快递、万邦速运、华翰物流、USPS 和菜鸟）。你可以在 [omgoexpress.cn/track-package/](https://omgoexpress.cn/track-package/) 查件，也可以交给 Peek 自动更新状态。
@@ -43,7 +43,7 @@ OMGO Express 返回英文轨迹描述，覆盖打单预报、国内揽收、出�
 
 根据 OMGO Express [中文首页](https://omgoexpress.cn/zh/)、[服务条款](https://omgoexpress.cn/terms-of-service/) 与 [隐私政策](https://omgoexpress.cn/privacy-policy/)：
 
-- **合作承运网络：** OMGO Express 连接中国跨境干线与全球物流伙伴，其网站首页同时提供 [云途物流](carrier:yunexpress)、[顺友](carrier:sunyou)、[燕文](carrier:yanwen)、[三态（SFC）](carrier:sfc)、[CNE](carrier:cne)、[递四方（4PX）](carrier:4px)、[中国邮政](carrier:china-post)、[联邦快递（FedEx）](carrier:fedex)、[万邦速运](carrier:wanbexpress)、[华翰物流](carrier:huahan)、[USPS](carrier:usps) 与 [菜鸟](carrier:cainiao) 的查件入口。
+- **合作承运网络：** OMGO Express 连接中国跨境干线与全球物流伙伴，其网站首页列出的合作伙伴有 [云途物流](carrier:yunexpress)、[顺友](carrier:sunyou)、[燕文](carrier:yanwen)、[三态（SFC）](carrier:sfc)、[CNE](carrier:cne)、[递四方（4PX）](carrier:4px)、[中国邮政](carrier:china-post)、[联邦快递（FedEx）](carrier:fedex)、[万邦速运](carrier:wanbexpress)、[华翰物流](carrier:huahan)、[USPS](carrier:usps) 与 [菜鸟](carrier:cainiao)。
 - **时效与清关：** 服务条款说明页面所示运输时效仅供参考，实际到达时间受海关查验、天气、公共假期、承运商延误及寄件信息错误或不完整影响。清关与跨境直邮说明见 [包裹海关扣留与清关指南](guide:customs) 与 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
 
 ## OMGO Express 查不到、停滞或异常怎么办

@@ -3,7 +3,7 @@ title: Ukrposhta tracking: Ukraine Post numbers and statuses
 description: Track a Ukrposhta (Ukraine Post) parcel in English: 13-digit and UA number formats, status meanings, customs and branch pickup, UK/international hand-offs.
 slug: ukrposhta-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ukrposhta (Укрпошта) is Ukraine's national post. Track a parcel in English by pasting the number in the box above, on track.ukrposhta.ua, or in the Ukrposhta app: 13 digits within Ukraine, or two letters, nine digits and two letters to or from abroad (`UA` when posted in Ukraine). For parcels moving to or from abroad, Peek can also follow the hand-off with the partner post under the same international number.
@@ -59,7 +59,7 @@ If nothing moves for days, see [tracking that isn't updating](guide:tracking-not
 
 ## Ukrposhta customer service
 
-As read on track.ukrposhta.ua on 15 December 2026, Ukrposhta gives the email ukrposhta@ukrposhta.ua and the address 22 Khreshchatyk Street, Kyiv, 01001, Ukraine, and links its contact centre and an online claim for a domestic or international item that hasn't been delivered or can't be found. For a parcel that has stopped moving, Peek links Ukrposhta's contact centre page as "Get help from Ukrposhta". For a parcel to or from abroad that's lost or late, make an inquiry as described above: under the UPU's rules, Ukrposhta must accept it from you as well as from the sender.
+As read on track.ukrposhta.ua on 15 December 2026, Ukrposhta gives the email ukrposhta@ukrposhta.ua and the address 22 Khreshchatyk Street, Kyiv, 01001, Ukraine, and links its contact centre and an online claim for a domestic or international item that hasn't been delivered or can't be found. For a parcel that has stopped moving, Peek links Ukrposhta's contact centre page as "Get help from Ukrposhta". For a parcel to or from abroad that's lost or late, make an inquiry as described above: under the UPU's rules, Ukrposhta must accept it from you as well as from the sender. Ukrposhta's own [list of requests](https://www.ukrposhta.ua/content/doc/contact-center/Perelik_zaiav_zvernen_kliientiv_ta_varianty_ikh_podannia_20012026.pdf) (in Ukrainian) says it's free, online, by email or by letter.
 
 ## Tracking Ukrposhta with Peek
 

@@ -1,9 +1,9 @@
 ---
 title: Metropolitan Warehouse (MWD) Sendungsverfolgung
-description: Metropolitan Warehouse & Delivery (MWD) Möbellieferung verfolgen: 12-stellige Nummer, Statusmeldungen, Liefertermin, 72-Stunden-Schadensfrist und Kontakt.
+description: Metropolitan Warehouse & Delivery (MWD) Möbellieferung verfolgen: 12-stellige Nummer, Statusmeldungen, Liefertermin, 30-Tage-Schadensfrist und Kontakt.
 slug: metropolitan-warehouse-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Metropolitan Warehouse & Delivery (MWD) ist ein 1989 in Perth Amboy, New Jersey, gegründeter Familienbetrieb für Möbellieferungen und 3PL-Logistik. Über 47 Hubs und Cross-Docking-Standorte liefert MWD für Online-Shops, Möbelhändler und Interior-Designer in die 48 zusammenhängenden US-Bundesstaaten. Gib die 12-stellige Sendungsnummer auf der [MWD-Trackingseite](https://www.gomwd.com/track-a-shipment) ein oder füge sie oben in das Feld ein.
@@ -57,11 +57,11 @@ Auf der MWD-Seite steht manchmal der Platzhalter `Metro-<Warehouse>-Hub` ohne Na
 
 Fehlt Montage oder Verpackungsentsorgung in deinem Level, kläre das mit dem Shop, der die Lieferung verkauft hat.
 
-**Nicht zu Hause.** Die Infoseiten für Empfänger erklären nicht, wie ein verpasster Termin umgebucht wird — kontaktiere MWD oder den Händler also rechtzeitig vorher. Laut den [Beförderungsbedingungen](https://sso.gomwd.com/Account/TermsandConditions) geht die Haftung bei Annahmeverweigerung oder einer Zustellung, die am Versender oder Empfänger scheitert, auf die eines Lagerhalters über: Nach versuchter Benachrichtigung können ab dem nächsten Werktag Lagergebühren anfallen; bleiben Weisungen 48 Stunden aus, folgt eine zweite und letzte Mitteilung, und nach weiteren 10 Tagen darf MWD die Sendung öffentlich verkaufen. Siehe auch [verpasste Zustellung](guide:missed-delivery).
+**Nicht zu Hause.** Die Infoseiten für Empfänger erklären nicht, wie ein verpasster Termin umgebucht wird — kontaktiere MWD oder den Händler also rechtzeitig vorher. Laut den [Beförderungsbedingungen](https://www.gomwd.com/terms-of-use) geht die Haftung bei Annahmeverweigerung oder einer Zustellung, die am Versender oder Empfänger scheitert, auf die eines Lagerhalters über: Nach versuchter Benachrichtigung können ab dem nächsten Werktag Lagergebühren anfallen; bleiben Weisungen 48 Stunden aus, folgt eine zweite und letzte Mitteilung, und nach weiteren 10 Tagen darf MWD die Sendung öffentlich verkaufen. Siehe auch [verpasste Zustellung](guide:missed-delivery).
 
 ## Beschädigte, verspätete oder fehlende MWD-Lieferung
 
-**Beschädigt.** Prüfe jedes Teil, bevor das Team geht. Die [Beförderungsbedingungen](https://sso.gomwd.com/Account/TermsandConditions) im Kundenportal setzen eine Frist von **72 Stunden** nach Zustellung für schriftliche Verlust- oder Schadensmeldungen und erlauben MWD Reparatur oder Ersatz. Ohne anderslautenden Vertrag oder gebuchte *Enhanced Valuation* ist die Haftung standardmäßig auf 500 USD pro Sendung begrenzt; verdeckte Schäden an vorverpackter Ware sind ausgeschlossen, sofern die Verpackung keine sichtbaren Beschädigungen aufweist. Da der Shop MWD-Kunde ist, melde Schäden sofort auch dort. Mehr unter [beschädigtes Paket](guide:damaged-parcel).
+**Beschädigt.** Prüfe jedes Teil, bevor das Team geht. Die [Beförderungsbedingungen](https://www.gomwd.com/terms-of-use) auf der Seite „Terms of Use“ setzen eine Frist von **30 Tagen** nach Zustellung für schriftliche Verlust- oder Schadensmeldungen und erlauben MWD Reparatur oder Ersatz. Ohne anderslautenden schriftlichen Vertrag haftet MWD höchstens mit 1 USD pro Pfund (ca. 0,45 kg) und 1.000 USD pro Sendung, es sei denn, der Versender hat schriftlich einen höheren Wert angegeben und die Ware gegen Aufpreis versichert; verdeckte Schäden an vorverpackter Ware sind ausgeschlossen, sofern die Verpackung keine sichtbaren Beschädigungen aufweist. Da der Shop MWD-Kunde ist, melde Schäden sofort auch dort. Mehr unter [beschädigtes Paket](guide:damaged-parcel).
 
 **Verspätet.** Solange der Verlauf bei `Pickup scheduled for` steht, wurde die Ware noch nicht abgeholt. Nach dem [FTC-Leitfaden zur Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) gilt eine Bestellung erst mit Übergabe an den Spediteur als versandt: Kann ein Händler nicht innerhalb der zugesagten Frist — oder ohne Angabe binnen **30 Tagen** — versenden, muss er deine Zustimmung zur Verzögerung einholen und dir eine kostenlose Stornierung mit rascher voller Rückerstattung anbieten. Bleibt der Verlauf Tage nach der Abholung stehen, hilft [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
@@ -73,7 +73,7 @@ Laut der [MWD-Kontaktseite](https://www.gomwd.com/contact-us):
 
 - **Support-Telefon:** (800) 300-7417 — Montag bis Freitag erreichbar (ohne veröffentlichte Uhrzeiten).
 - **Allgemeine E-Mail:** `comments@gomwd.com`.
-- **Standorte:** Hauptsitz in Perth Amboy, New Jersey (laut [About Us](https://www.gomwd.com/about-metropolitan) und [Services](https://www.gomwd.com/services)), sowie das auf der Kontaktseite genannte Corporate Office: 310 Ramco Street, Suite 150, West Sacramento, CA 95691.
+- **Hauptsitz:** 960 High Street, Perth Amboy, NJ 08861.
 
 Die Option „Info About My Order“ auf der Kontaktseite richtet sich an bestehende Geschäftskunden (Händler); wende dich für Reklamationen an das Customer-Success-Team am besten über deinen Shop.
 
@@ -109,7 +109,7 @@ Die MWD-Seiten beschreiben die erstmalige Self-Service-Terminbuchung, aber keine
 
 ### Wie lange habe ich Zeit, Schäden an MWD zu melden?
 
-Die Beförderungsbedingungen im Kundenportal setzen eine Frist von 72 Stunden nach Zustellung für schriftliche Verlust- oder Schadensmeldungen. Informiere zugleich sofort den verkaufenden Shop.
+Die Beförderungsbedingungen von MWD setzen eine Frist von 30 Tagen nach Zustellung für schriftliche Verlust- oder Schadensmeldungen. Informiere zugleich sofort den verkaufenden Shop.
 
 :::sources
 - [Metropolitan Warehouse & Delivery: Startseite](https://www.gomwd.com/) – seit 1989, Support-Telefon
@@ -118,8 +118,8 @@ Die Beförderungsbedingungen im Kundenportal setzen eine Frist von 72 Stunden na
 - [MWD: Track Your Order](https://main.gomwd.com/client/wixtrackorder) – 12-stelliges Eingabefeld, Fehlermeldung, reCAPTCHA / Text-Captcha
 - [MWD: White Glove Delivery](https://www.gomwd.com/services/white-glove-delivery) – Servicelevel, Self-Service-Terminbuchung, Erinnerungen und Live-Tracking
 - [MWD: Services](https://www.gomwd.com/services) – Doorstep Delivery, 47 Hubs und Cross-Docks, 5 volle 3PL-Hubs, gebrandete Trackingseiten
-- [MWD: Contact Us](https://www.gomwd.com/contact-us) – Telefon (800) 300-7417 Mo–Fr, comments@gomwd.com, Corporate Office West Sacramento, Geschäftskunden-Kontakt
-- [MWD: Terms & Conditions](https://sso.gomwd.com/Account/TermsandConditions) – 72-Stunden-Schadensfrist, 30-Tage-Frist bei Nichtzustellung, 500-USD-Haftungsgrenze, Lagerkosten bei Nichtannahme
+- [MWD: Contact Us](https://www.gomwd.com/contact-us) – Telefon (800) 300-7417 Mo–Fr, comments@gomwd.com, Hauptsitz in Perth Amboy, Geschäftskunden-Kontakt
+- [MWD: Terms of Use](https://www.gomwd.com/terms-of-use) – 30 Tage für Schadens- und Nichtzustellungsmeldungen, Haftungsgrenzen 1 USD pro Pfund und 1.000 USD pro Sendung, Lagerkosten bei Nichtannahme
 - [FTC: Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) – Versanddefinition, 30-Tage-Regel, Zustimmung zu Verzögerungen und Rückerstattung
 - [Universal Parcel Scraper: Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – 12-Ziffern-Regel, unbekannte Nummern, Statusliste und von Peek gelesene Felder
 :::

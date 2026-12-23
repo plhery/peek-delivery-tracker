@@ -3,7 +3,7 @@ title: Correos seuranta: Espanjan posti, numerot ja tilat
 description: Seuraa Correos-pakettia Espanjassa: miltä seurantanumero näyttää, mitä espanjankieliset tilat tarkoittavat, Citypaq, tulli ja yhteystiedot.
 slug: correos-spain-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos on Espanjan kansallinen posti. Seuraa pakettia sen englanninkielisessä [lähetysseurannassa](https://www.correos.es/es/en/tools/tracker/items) tai liitä numero yllä olevaan kenttään. Numero saapuu sähköpostilla, tekstiviestillä tai paperisessa saapumisilmoituksessa. Tämä sivu koskee Espanjan Correosia, ei Chilen tai Meksikon postia; [Correos Express](carrier:correos-express) on Correosin tytäryhtiö, jolla on omat numeronsa.
@@ -64,9 +64,9 @@ EU:n ulkopuolelta sekä Kanariansaarilta, Ceutasta ja Melillasta tulevat tavarat
 
 ## Correosin asiakaspalvelunumero
 
-Correosin yhteyskanavat, luettuna 13. lokakuuta 2026, ovat samat englanninkielisille:
+Correosin yhteyskanavat, luettuna 23. joulukuuta 2026, ovat samat englanninkielisille:
 
-- **Puhelin:** 915 197 197 tai 900 400 004, maanantaista perjantaihin (paitsi pyhäpäivinä) 08:00–20:00, lauantaina 09:00–13:00.
+- **Puhelin:** 915 197 197 tai 900 400 004, maanantaista perjantaihin (paitsi pyhäpäivinä) 08:00–20:00, lauantaina 09:00–13:00; Correosin asiakkaille ympäri vuorokauden.
 - **Verkossa:** [kysely- ja valituslomake](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sosiaalinen media:** Facebook, Instagram ja X (@CorreosAtiende), maanantaista perjantaihin 09:00–20:00.
 - **Paikan päällä:** mikä tahansa Correosin postitoimisto.

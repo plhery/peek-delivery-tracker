@@ -3,7 +3,7 @@ title: 4PX pakket volgen: nummers, statussen en contact
 description: Volg een 4PX-pakket uit China: hoe een 4PX-nummer eruitziet, wat elke status betekent, wie de laatste mijl bezorgt en wie je vraagt bij vertraging.
 slug: 4px-pakket-volgen
 published: 2026-12-02
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) is een grensoverschrijdend logistiek bedrijf uit Shenzhen, China, dat pakketten voor webverkopers naar het buitenland verstuurt en ze voor de laatste mijl overdraagt aan een vervoerder in jouw land. Volg het nummer op de eigen site van 4PX, [track.4px.com](https://track.4px.com/), of in het vak hierboven. Het nummer komt van de webshop of marktplaats waar je hebt gekocht, in de verzendgegevens van je bestelling.
@@ -94,7 +94,7 @@ De verkoper heeft de zending aangemaakt en de gegevens doorgestuurd, maar 4PX he
 
 ### Hoe lang duurt verzending met 4PX?
 
-4PX publiceert geen bezorgtijden voor ontvangers, dus de schatting om van uit te gaan is die van de winkel of marktplaats bij je bestelling. Als er 15 dagen niets beweegt, beschouwt 4PX het pakket als stilgevallen.
+4PX publiceert geen bezorgtijden voor ontvangers, dus de schatting om van uit te gaan is die van de winkel of marktplaats bij je bestelling. Aan verkopers noemt 4PX voor kleine pakketten 3 tot 10, 7 tot 10 of 15 tot 28 werkdagen, afhankelijk van de dienst. Als er 15 dagen niets beweegt, beschouwt 4PX het pakket als stilgevallen.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – nummerregels, overzichtslabels, vertaling, vak Terminal Service Provider

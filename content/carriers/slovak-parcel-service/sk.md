@@ -3,7 +3,7 @@ title: Sledovanie zásielky SPS: číslo, stavy a Balíkovo
 description: Ako sledovať zásielku Slovak Parcel Service (SPS): kde nájdete číslo, čo znamenajú stavy, Balíkovo box, dobierka, reklamácie, clo a kontakty.
 slug: sps-sledovanie-zasielky
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) je slovenská kuriérska spoločnosť, ktorú od roku 2002 vlastní [Rakúska pošta](carrier:austrian-post) (v angličtine). Balíky z e-shopov doručuje až k vašim dverám alebo do siete Balíkovo, teda na odberné miesta v obchodoch a do samoobslužných Balíkovo boxov. Zásielku môžete sledovať na sps-sro.sk v časti [Moja zásielka](https://www.sps-sro.sk/moja-zasielka/), v portáli mySPS na mysps.sk alebo tak, že jej číslo vložíte do poľa vyššie. Číslo zásielky vám dá odosielateľ, zvyčajne v potvrdzovacom e-maile alebo v SMS.
@@ -100,7 +100,7 @@ Podľa Finančnej správy sa od 1. júla 2026 na zásielky s hodnotou do 150 EUR
 Kontakty podľa sps-sro.sk:
 
 - **mySPS** na mysps.sk: podľa SPS najrýchlejšia cesta, dostupná nonstop.
-- **Zákaznícka linka** v pracovné dni od 8:00 do 16:30: 02/16877 (strediská Bratislava, Banská Bystrica, Trenčín, Trnava a Žilina), 055/16877 (stredisko Košice, aj Bardejov, Humenné, Michalovce či Trebišov) a 037/16877 (stredisko Nitra, aj Komárno a Levice). V medzinárodnom tvare +421 2 168 77.
+- **Zákaznícka linka** v pracovné dni od 8:00 do 16:30: 02/16877, rovnaké číslo pre všetky strediská vrátane Košíc a Nitry. V medzinárodnom tvare +421 2 168 77.
 - **E-mail ani chat** pre príjemcov SPS neuvádza.
 
 > SPS upozorňuje, že sa opäť šíria podvodné SMS a e-maily o doručovaní zásielok. Buďte opatrní najmä vtedy, keď od vás správa cez neznámy odkaz pýta údaje z platobnej karty alebo iné osobné údaje. Ak ste si nič neobjednali, správu ignorujte alebo vymažte.
@@ -121,7 +121,7 @@ Upozornenia si vyberiete sami: „Every scan“ (každý sken), „Important ste
 
 ### Aké je telefónne číslo SPS?
 
-Zákaznícka linka je 02/16877, pre stredisko Košice 055/16877 a pre stredisko Nitra 037/16877, v pracovné dni od 8:00 do 16:30. SPS však odporúča písať cez mySPS.
+Zákaznícka linka je 02/16877 pre všetky strediská, v pracovné dni od 8:00 do 16:30. SPS však odporúča písať cez mySPS.
 
 ### Ako dlho čaká balík v Balíkovo boxe?
 

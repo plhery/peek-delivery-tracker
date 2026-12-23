@@ -3,7 +3,7 @@ title: TNT śledzenie przesyłki: numer, statusy i doręczenie
 description: Śledzenie przesyłki TNT w Polsce: gdzie jest 9-cyfrowy numer, co znaczą statusy, awizo i ponowne doręczenie, cło, reklamacje i infolinia TNT.
 slug: tnt-sledzenie-przesylki
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TNT przewozi paczki, dokumenty i palety za granicę, a w Polsce także przesyłki krajowe. Dziś należy do FedEx, ale przesyłki TNT nadal śledzisz na tnt.com. Potrzebny ci 9-cyfrowy numer przesyłki, nazywany też numerem listu przewozowego. Wpisz go na stronie [„Śledź przesyłkę” na tnt.com](https://www.tnt.com/express/pl_pl/site/shipping-tools/tracking.html) albo wklej w pole powyżej. Na tnt.com przesyłkę znajdziesz też po numerze referencyjnym.
@@ -49,7 +49,7 @@ Część zasad poniżej pochodzi z „Warunków Przewozu TNT w Europie”. Obejm
 
 Według warunków TNT może wydać przesyłkę tobie albo osobie, co do której można przypuszczać, że odbierze ją w twoim imieniu. Odbiór kwitujesz podpisem, który służy jako dowód doręczenia. FAQ TNT mówi, że TNT nie doręcza do skrytek pocztowych i potrzebuje pełnego adresu, z ulicą i numerem budynku. Warunki dopuszczają jednak skrytki w wybranych lokalizacjach międzynarodowych, jeśli nadawca poda TNT twój numer telefonu.
 
-**Awizo.** Jeśli kurier cię nie zastanie, może zostawić kartkę z informacją „Nie zastaliśmy Cię podczas próby doręczenia przesyłki”. FAQ TNT radzi skorzystać wtedy z Usługi Ponownego doręczenia: przełożyć doręczenie albo umówić odbiór paczki z oddziału TNT. Słownik A-Z TNT podaje do tego numer Działu Obsługi Klienta: 801 31 00 00. Nie masz kartki albo kurier jeszcze nie próbował doręczenia? Skontaktuj się z TNT i podaj numer przesyłki, adres doręczenia i datę, kiedy chcesz ją dostać. Ponownie TNT doręcza tylko od poniedziałku do piątku. Więcej w poradniku [awizo: jak odebrać paczkę po nieudanej próbie doręczenia](guide:missed-delivery).
+**Awizo.** Jeśli kurier cię nie zastanie, może zostawić kartkę z informacją „Nie zastaliśmy Cię podczas próby doręczenia przesyłki”. Internetowa Usługa Ponownego doręczenia już nie działa: o nowy termin albo odbiór paczki z placówki TNT poproś w [formularzu TNT na fedex.com](https://www.fedex.com/pl-pl/tnt/contact-us.html), w części „Monitorowanie przesyłki”, a potem „Zarządzaj przesyłką”. Słownik A-Z TNT podaje do tego numer Działu Obsługi Klienta: 801 31 00 00. Nie masz kartki albo kurier jeszcze nie próbował doręczenia? Skontaktuj się z TNT i podaj numer przesyłki, adres doręczenia i datę, kiedy chcesz ją dostać. Ponownie TNT doręcza tylko od poniedziałku do piątku. Więcej w poradniku [awizo: jak odebrać paczkę po nieudanej próbie doręczenia](guide:missed-delivery).
 
 **Gdy doręczenie się nie uda.** Jeśli pierwsza próba doręczenia za podpisem na adres prywatny się nie powiedzie, TNT może spróbować ponownie, wstrzymać przesyłkę do dalszych instrukcji twoich lub nadawcy albo dostarczyć ją w wybrane przez siebie miejsce. Gdy przesyłka okaże się niedoręczalna, TNT może próbować ustalić z nadawcą zwrot. Jeśli nie zdoła go powiadomić w ciągu pięciu dni roboczych albo nadawca nie da dalszych instrukcji, może przesyłkę zwrócić, oddać do magazynu albo zutylizować zgodnie z miejscowym prawem.
 
@@ -61,7 +61,7 @@ Przesyłki z Europy spoza UE, na przykład z Wielkiej Brytanii czy Szwajcarii, p
 
 **Oświadczenie importera.** Dla osób prywatnych TNT ma formularz „Oświadczenie importera” (w „Pomocnych materiałach”: „Upoważnienie do odpraw celnych (PL)”). Podajesz w nim wartość towaru według dowodu zapłaty, opisujesz każdą pozycję z faktury i zobowiązujesz się zapłacić należności celno-podatkowe. Liczą się do nich też koszty transportu: jeśli nie ma ich na fakturze, TNT przyjmie wartość z systemu FedEx.
 
-**Ile wyniesie cło.** Według podatki.gov.pl Komisja Europejska zdecydowała o zniesieniu zwolnienia z cła dla przesyłek do 150 euro. Od 1 lipca 2026 r. do 1 lipca 2028 r. za towary kupione na odległość, na przykład w sklepie internetowym, w przesyłce wartej łącznie najwyżej 150 euro cło wynosi 3 euro za pozycję, czyli za każdy rodzaj towaru. Według wytycznych Komisji Europejskiej z 8 czerwca 2026 r. obowiązuje ono bez względu na sposób rozliczenia VAT: z IOSS, w procedurze szczególnej czy na zwykłych zasadach. Strona podatki.gov.pl, opublikowana 15 grudnia 2025 r., wymienia jeszcze tylko przesyłki pocztowe i IOSS. Jeśli sprzedawca nie pobrał VAT w systemie IOSS, przy odprawie płacisz też podatki importowe. Bez cła pozostają prezenty do 45 euro, wysłane okazjonalnie przez osobę prywatną spoza UE innej osobie prywatnej, na jej własny użytek i nieodpłatnie, w limitach dla tytoniu, alkoholu i perfum. Przykłady wyliczeń znajdziesz w poradniku [paczka zatrzymana przez urząd celny](guide:customs).
+**Ile wyniesie cło.** Według podatki.gov.pl Komisja Europejska zdecydowała o zniesieniu zwolnienia z cła dla przesyłek do 150 euro. Od 1 lipca 2026 r. do 1 lipca 2028 r. za towary kupione na odległość, na przykład w sklepie internetowym, w przesyłce wartej łącznie najwyżej 150 euro cło wynosi 3 euro za pozycję, czyli za każdy rodzaj towaru. Od 1 listopada 2026 r. UE pobiera też [opłatę manipulacyjną 2 euro](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) za rodzaj produktu, bez względu na wartość paczki. Według wytycznych Komisji Europejskiej z 8 czerwca 2026 r. obowiązuje ono bez względu na sposób rozliczenia VAT: z IOSS, w procedurze szczególnej czy na zwykłych zasadach. Strona podatki.gov.pl, opublikowana 15 grudnia 2025 r., wymienia jeszcze tylko przesyłki pocztowe i IOSS. Jeśli sprzedawca nie pobrał VAT w systemie IOSS, przy odprawie płacisz też podatki importowe. Bez cła pozostają prezenty do 45 euro, wysłane okazjonalnie przez osobę prywatną spoza UE innej osobie prywatnej, na jej własny użytek i nieodpłatnie, w limitach dla tytoniu, alkoholu i perfum. Przykłady wyliczeń znajdziesz w poradniku [paczka zatrzymana przez urząd celny](guide:customs).
 
 ## Przesyłka TNT nie pojawia się, spóźnia się, zaginęła lub jest uszkodzona
 
@@ -107,7 +107,7 @@ TNT doręcza ponad dwa miliony przesyłek miesięcznie, więc swoje ośmio- i dz
 
 ### Czy mogę odebrać paczkę TNT z oddziału?
 
-Tak, po nieudanej próbie doręczenia. Jeśli kurier zostawił kartkę „Nie zastaliśmy Cię podczas próby doręczenia przesyłki”, skorzystaj z Usługi Ponownego doręczenia: zadzwoń pod 801 31 00 00 i umów odbiór z oddziału TNT.
+Tak, po nieudanej próbie doręczenia. Jeśli kurier zostawił kartkę „Nie zastaliśmy Cię podczas próby doręczenia przesyłki”, zadzwoń pod 801 31 00 00 albo poproś o odbiór w formularzu TNT na fedex.com („Monitorowanie przesyłki”, a potem „Zarządzaj przesyłką”).
 
 ### Czy TNT doręcza w sobotę?
 

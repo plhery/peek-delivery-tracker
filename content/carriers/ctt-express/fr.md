@@ -3,7 +3,7 @@ title: Suivi CTT Express : statuts en français, relais et contact
 description: Suivez un colis CTT Express en Espagne ou au Portugal : numéro à 22 ou 25 chiffres, statuts espagnols traduits, points Collectt, absence et contact.
 slug: suivi-ctt-express
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 CTT Express est la filiale espagnole de colis express du groupe portugais CTT (anciennement Tourline Express, rebaptisée en 2019), qui livre dans toute l'Espagne — péninsule, Baléares, Canaries, Ceuta et Melilla — ainsi qu'au Portugal. Vous pouvez suivre votre envoi dans le [localizador](https://www.cttexpress.com/localizador-de-envios/) sur `cttexpress.com` ou coller votre numéro dans le champ ci-dessus. Le code provient de la boutique ou de l'expéditeur, et CTT Express vous l'envoie par SMS ou par e-mail. Ne le confondez pas avec [CTT](carrier:ctt), la poste nationale du Portugal : un code comportant des lettres et se terminant par `PT` relève du réseau postal portugais.
@@ -57,7 +57,7 @@ Le transporteur inclut **deux tentatives de livraison**, la seconde ayant lieu l
 
 Vous pouvez aussi modifier la livraison vous-même depuis le localizador en saisissant le numéro d'envoi complet, le code postal de destination initial et le numéro de téléphone ou l'adresse e-mail enregistrés par le vendeur. Vous pouvez y demander une nouvelle adresse, une autre date, un créneau matin ou après-midi, la remise à un voisin ou un point Collectt. Ces changements ne sont possibles **qu'avant le passage à `En reparto`** et peuvent ajouter 24 heures au délai. Le changement d'adresse dans la même zone de distribution et le transfert vers un point Collectt sont **gratuits** (le retrait en point Collectt est réservé aux envois d'un seul colis jusqu'à 20 kg, dont la somme des trois dimensions ne dépasse pas 160 cm avec 60 cm maximum par côté, sans contre-remboursement, vérification d'identité ni retour simultané).
 
-**Points Collectt Express et consignes Locky :** CTT Express recense plus de **20 000** points partenaires et consignes automatiques Locky en Espagne et au Portugal. Un point Collectt conserve le colis **10 jours** (jusqu'à 10 jours ouvrables selon la FAQ horaires) et une consigne Locky **5 jours** ; le retrait est gratuit sur présentation du code PIN envoyé par e-mail et/ou SMS. Passé ce délai, le pli suit les instructions prévues au contrat de l'expéditeur. Si le casier Locky ne s'ouvre pas, appelez le numéro affiché sur l'automate ou dans l'e-mail de suivi.
+**Points Collectt Express et consignes Locky :** CTT Express recense plus de **20 000** points partenaires et consignes automatiques Locky en Espagne et au Portugal. Point Collectt ou consigne Locky, le colis est conservé **5 jours** (jusqu'à 5 jours ouvrables en point Collectt selon la FAQ horaires) ; le retrait est gratuit sur présentation du code PIN envoyé par e-mail et/ou SMS. Passé ce délai, le pli suit les instructions prévues au contrat de l'expéditeur. Si le casier Locky ne s'ouvre pas, appelez le numéro affiché sur l'automate ou dans l'e-mail de suivi.
 
 **Au Portugal**, les règles d'aide de [CTT](carrier:ctt) s'appliquent : le réseau Collectt y regroupe les *Lojas CTT*, *Pontos CTT*, agents *Payshop* et consignes *Cacifos Locky*. En cas d'absence, le colis peut être déposé dans l'un de ces points, représenté ou retourné selon les consignes du vendeur. CTT accorde **10 jours ouvrables** pour retirer un colis Expresso venant d'Espagne et **5 jours** dans une consigne Locky.
 
@@ -124,7 +124,7 @@ Non. Le localizador ne comporte qu'un seul champ réservé au numéro d'expédit
 - [CTT Express : Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horaires 9 h–19 h, samedis à Noël et appel du livreur
 - [CTT Express : Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – règles et gratuité des changements avant `En reparto`
 - [CTT Express : Servicios incluidos y adicionales](https://www.cttexpress.com/servicios/incluidos-y-adicionales) – tentatives incluses, limites Collectt (20 kg, 160 cm) et couverture optionnelle jusqu'à 2 000 €
-- [CTT Express : Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – plus de 20 000 points Collectt (10 jours) et consignes Locky (5 jours)
+- [CTT Express : Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – plus de 20 000 points Collectt et consignes Locky, garde de 5 jours
 - [CTT Express : Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – code PIN et transfert gratuit en point Collectt
 - [CTT Express : Qué significa « aceptado por la última milla »](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – explication des jalons d'acheminement
 - [CTT Express : Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – transit des commandes internationales

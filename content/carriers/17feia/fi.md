@@ -3,7 +3,7 @@ title: 17FEIA paketin seuranta: FEI…YQ-numerot, tilat ja jakelu
 description: Seuraa 17FEIA-pakettia (一起飞) Kiinasta: 17-merkkinen FEI…YQ-muoto, "Awaiting carrie scan" ja tullitilat, luovutus DPD/DHL/FedExille ja tuki.
 slug: 17feia-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Seuraa 17FEIA:n (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) pakettia Kiinasta liittämällä sen 17-merkkinen `FEI…YQ`-numero (`FEI`, kaksi kirjainta kuten `SZ`, kymmenen numeroa ja `YQ`) yllä olevaan kenttään tai sivulle www.17feia.com. 17FEIA lähettää paketit Shenzhenin tai Shanghain varastoistaan, tullaa ne tuontitullissa ja luovuttaa jakelun paikalliselle kumppanille — kun sen tiedot nimeävät DPD Germanyn, DHL:n tai FedExin kumppaninumeron kera, Peek seuraa luovutusta automaattisesti.
@@ -55,7 +55,7 @@ Peekissä pienillä kirjaimilla, välilyönneillä ja yhdysmerkeillä ei ole mer
 
 ## Kuka toimittaa 17FEIA:n paketit
 
-Tuontitullauksen jälkeen 17FEIA luovuttaa paketin kuljetusyhtiölle, joka vie sen perille sinulle. Peek ei päässyt tarkistamaan 17FEIA:n verkkosivustoa, joten tällä sivulla ei ole luetteloa sen kumppaneista tai jakelualueista.
+Tuontitullauksen jälkeen 17FEIA luovuttaa paketin kuljetusyhtiölle, joka vie sen perille sinulle. Sivustolla [17feia.com](https://www.17feia.com/) 17FEIA mainostaa toimitusta nopeimmillaan 7 päivässä Eurooppaan, 6 päivässä Britanniaan ja 12 päivässä Yhdysvaltoihin.
 
 **Mitä Peekin koodi näyttää.** Peek tuntee kolme nimeä, joita 17FEIA käyttää kumppaneistaan: DPD-DE on [DPD Germany](carrier:dpd-de), DE-DHL on [DHL](carrier:dhl) Saksassa ja FEDEX-GROUND on [FedEx](carrier:fedex). Se lukee 17FEIA:n tiedoista viisi kohdemaata: Saksa, Ranska, Alankomaat, Puola ja Yhdysvallat. Yksi Peekin koodin historioista näyttää DHL:n Saksassa ottavan vastaan Ranskaan matkalla olevan paketin luovuttaakseen sen siellä jakelua hoitavalle yhtiölle.
 
@@ -79,7 +79,7 @@ Tuontitullauksen jälkeen 17FEIA luovuttaa paketin kuljetusyhtiölle, joka vie s
 
 ## 17FEIA:n yhteystiedot ja asiakaspalvelu
 
-17FEIA:n verkkosivusto vastasi Peekille bottitarkistuksella, joten tämä sivu ei listaa 17FEIA:n yhteystietoja. Tilauksestasi kysy myyjältä tai huolintapalvelulta, joka tilasi lähetyksen: he ovat 17FEIA:n asiakkaita. Jakelusta kysy jakelusta vastaavalta kuljetusyhtiöltä.
+Sivustolla [17feia.com](https://www.17feia.com/) 17FEIA ilmoittaa (23.12.2026) puhelinnumeron `400-880-9976`, joka on kiinalainen palvelunumero, sähköpostin `info@17feia.com` ja Shanghain toimiston osoitteen: `上海市闵行区中春路7001号明谷科技园G栋7层`. Tilauksestasi kysy myyjältä tai huolintapalvelulta, joka tilasi lähetyksen: he ovat 17FEIA:n asiakkaita. Jakelusta kysy jakelusta vastaavalta kuljetusyhtiöltä.
 
 ## Seuraa 17FEIA-pakettia Peekillä
 
@@ -113,7 +113,7 @@ Paikallinen kuljetusyhtiö, jolle 17FEIA luovuttaa paketin tuontitullauksen jäl
 
 ### Kehen otan yhteyttä, jos 17FEIA-pakettini on jumissa tai kadonnut?
 
-Ota yhteyttä myyjään tai huolintapalveluun, joka tilasi lähetyksen: he ovat 17FEIA:n asiakas (17FEIA:n verkkosivusto vastasi Peekille bottitarkistuksella, joten tämä sivu ei listaa 17FEIA:n puhelinnumeroa tai sähköpostia). Kun paikallinen kuljetusyhtiö on skannannut paketin, ota jakelusta yhteyttä siihen.
+Ota yhteyttä myyjään tai huolintapalveluun, joka tilasi lähetyksen: he ovat 17FEIA:n asiakas (sen sivustolla ovat puhelinnumero `400-880-9976` ja sähköposti `info@17feia.com`). Kun paikallinen kuljetusyhtiö on skannannut paketin, ota jakelusta yhteyttä siihen.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 tulli tavaraerältä enintään €150 asti 1. heinäkuuta 2026 alkaen, €2 unionin käsittelymaksu 1. marraskuuta 2026 alkaen

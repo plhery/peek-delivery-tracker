@@ -3,7 +3,7 @@ title: Dachser 西班牙与葡萄牙物流查询：完整链接、状态与预�
 description: 查询西班牙和葡萄牙的 Dachser 货运与大件配送：为什么完整追踪链接很重要、各状态的含义、预约派送的规则以及该联系谁。
 slug: dachser-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Dachser 是一家德国物流集团，其在西班牙和葡萄牙的子公司主要在企业之间承运货物与托盘，同时也为预订了 targo on-site 服务的商家向个人家庭派送大件订单。要追踪发往西班牙或葡萄牙的货物，请打开你收到的配送邮件或消息中的追踪链接，它会指向 Dachser 的 Customer Iberia 页面；将完整链接直接粘贴到上方输入框中同样可以追踪。
@@ -73,8 +73,8 @@ dachser.es 和 dachser.pt 上的 “Track & Trace” 按钮会打开集团另一
 
 **破损。** Dachser 条款要求在交接货物时以书面形式注明短少或破损，因此请在司机离开前检查货物并在交货单据上写明任何损坏。以下时限适用于西班牙和葡萄牙的 Dachser 合同条款：
 
-- **隐蔽破损：** 国内运输须在签收后 7 个自然日内提出；国际运输须在 7 天内（不含周日和节假日）提出。
-- **延误：** 国内运输须自签收次日起 21 天内提交书面异议。
+- **隐蔽破损：** 国内运输：西班牙须在签收后 7 个自然日内提出，葡萄牙须在 8 天内（不含周日和节假日）提出；国际运输须在 7 天内（不含周日和节假日）提出。
+- **延误：** 须提交书面异议。国内运输：西班牙为自签收次日起 21 天内，葡萄牙为签收后尽快；国际运输为货物可供提取之日起 21 天内。
 
 请保留原包装以备 Dachser 查验，并在当天通知商家。
 
@@ -87,7 +87,7 @@ Dachser 未设专门的收件人客服热线。其西班牙和葡萄牙页面公
 - **西班牙：** DACHSER Spain, S.A.（Zubieta, Guipúzcoa），电话 +34 916 60 65 78，邮箱 dachser-spain.iberia@dachser.com。未注明办公时间或通话费用。
 - **葡萄牙：** DACHSER Portugal（Vila do Conde），电话 +351 221 210 500（葡萄牙国内座机费率），邮箱同上。未注明办公时间。
 - **联系表单与网点：** dachser.es 和 dachser.pt 均设有联系表单，dachser.es 还提供网点查询。
-- **葡萄牙投诉簿：** dachser.pt 链接了葡萄牙官方投诉簿（Livro de Reclamações）。
+- **葡萄牙消费争议：** dachser.pt 说明，消费者可向 www.consumidor.pt 所列的争议解决机构（RAL）求助。
 - **德国总部：** DACHSER SE（Kempten），电话 +49 831 5916 0，邮箱 info@dachser.com。
 
 ## 使用 Peek 追踪 Dachser 配送
@@ -113,22 +113,22 @@ Peek 仅读取 Customer Iberia 页面，因此覆盖西班牙和葡萄牙的 Dac
 有时可以。如果 Customer Iberia 页面显示 “Arrange date.” 按钮，可直接在线选择日期和时间段；如果没有，请接听 Dachser 来电或联系商家协调。
 
 :::sources
-- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/downloads/Spain/Spain_Terms_Conditions.zip) – 电话预约、周日与周六规则、参考时效、派送未成功的费用、附加费与索赔期限
-- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/downloads/Portugal/Portugal_Terms_Conditions.zip) – 参考时效、派送未成功的费用、附加费与索赔期限
-- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/mediaroom/DACHSER-amplia-su-cartera-de-servicios-para-entregas-B2C-24216) – targo on-site、路边派送、plus 与 fix
-- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/mediaroom/DACHSER-disponibiliza-servico-entargo-em-Portugal-e-Espanha-16917) – 预约派送、上午与下午
-- [DACHSER Spain: eLogistics](https://www.dachser.es/es/elogistics-116) – 向客户分享追踪链接
-- [DACHSER Spain: Información legal](https://www.dachser.es/es/informacion-legal-273) – 公司信息、Zubieta、电话、邮箱、DACHSER SE
-- [DACHSER Portugal: Aviso legal](https://www.dachser.pt/pt/aviso-legal-273) – 公司信息、Vila do Conde、电话、邮箱
-- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto-275) – 联系表单
-- [DACHSER Portugal: Contacto](https://www.dachser.pt/pt/contacto-275) – 联系表单
+- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/es/aviso-legal/terminos-y-condiciones-generales) – 电话预约、周日与周六规则、参考时效、派送未成功的费用、附加费与索赔期限
+- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/pt/informacao-legal/termos-e-condicoes) – 参考时效、派送未成功的费用、附加费与索赔期限
+- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/news-and-media/newsroom/dachser-amplia-su-cartera-de-servicios-para-entregas-b2c) – targo on-site、路边派送、plus 与 fix
+- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/news-media/newsroom/dachser-disponibiliza-servico-entargo-em-portugal-e-espanha) – 预约派送、上午与下午
+- [DACHSER Spain: eLogistics](https://www.dachser.es/es/servicios/soluciones-digitales-para-la-logistica/dachser-elogistics) – 向客户分享追踪链接
+- [DACHSER Spain: Información legal](https://www.dachser.es/es/aviso-legal/informacion-legal) – 公司信息、Zubieta、电话、邮箱、DACHSER SE
+- [DACHSER Portugal: Aviso legal](https://www.dachser.pt/pt/informacao-legal/aviso-legal) – 公司信息、Vila do Conde、电话、邮箱
+- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto) – 联系表单
+- [DACHSER Portugal: Contacto](https://www.dachser.pt/pt/contacto) – 联系表单
 - [DACHSER Spain: Home](https://www.dachser.es/es/) – Track & Trace 打开 shipmentpointer
-- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace 与 Livro de Reclamações
+- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace
 - [Dachser Customer Iberia: public shipment page](https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle) – 完整链接打开的公开页面
 - [Dachser Customer Iberia: English page texts](https://customeriberia.dachser.com/customerarea/assets/i18n/common/en.json) – 查询参数、历史表与预约日期按钮
 - [Dachser Customer Iberia: Spanish page texts](https://customeriberia.dachser.com/customerarea/assets/i18n/common/es.json) – N.º Único 与 Historial de Incidencias
 - [Dachser: shipmentpointer help (English)](https://elogistics.dachser.com/help/en/shp.html) – 英文状态说明
 - [Dachser: shipmentpointer, ayuda](https://elogistics.dachser.com/help/es/shp.html) – 状态示例与追踪链接
-- [Dachser: Company](https://www.dachser.com/en/company-10) – 肯普滕、1930 年、家族企业
+- [Dachser: Company history](https://www.dachser.com/en/about-us/corporate-dachser/company-history) – 肯普滕、1930 年、家族企业
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取与展示的数据
 :::

@@ -3,7 +3,7 @@ title: PostNL sporing: numre, statusser og levering i udlandet
 description: PostNL sporing uden for Holland: hvad NL- og 3S-numre betyder, hvad statusserne på postnl.post siger, hvem der leverer i dit land og hvem du spørger.
 slug: postnl-sporing
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL er det hollandske postvæsen. Det sender pakker og breve fra hollandske butikker til udlandet, og gennem Spring GDS, dets internationale afdeling, transporterer det pakker for netforhandlere over hele verden. Begge spores på PostNL's internationale side, [postnl.post](https://postnl.post/), eller i feltet ovenfor. I dit land leverer en lokal transportør, ofte det nationale postvæsen, pakken. Nummeret står i butikkens forsendelsesmail eller på din ordreside.
@@ -109,8 +109,8 @@ Som regel det nationale postvæsen. Spring GDS, PostNL's internationale afdeling
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numre, statuslinje, scanningsformuleringer, svarene "not found" og "incorrect", destination, kontakt din webshop
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 3S-stregkoder på 13 eller 15 tegn, bogstavkundekode, S10-område NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-tegns 3S og destinationer, partnerstregkode, Parcel Non-EU C og CW, LA/LW, RI/RF, UL, USA-tillæg for toldbehandling og forudbetalt told
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 3S-stregkoder på 13 eller 15 tegn, bogstavkundekode, S10-område NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-tegns 3S og destinationer, partnerstregkode, Parcel Non-EU C og CW, LA/LW, RI/RF, UL, USA-tillæg for toldbehandling og forudbetalt told
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – del af PostNL-gruppen, grænseoverskridende e-handel
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokal posttjeneste, lokal partner, nummerformat, første scanning, transit- og toldpauser, leveret ikke modtaget, krav, returneringer, genleveringer, ingen forbrugerkontakt
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – sporingsspørgsmål går til webshoppen

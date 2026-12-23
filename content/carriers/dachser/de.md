@@ -3,7 +3,7 @@ title: Dachser Sendungsverfolgung Spanien & Portugal: Link, Status
 description: Dachser-Lieferung in Spanien oder Portugal verfolgen: warum der vollständige Link zählt, Statusmeldungen, Terminvereinbarung und Kontakt.
 slug: dachser-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 Dachser ist ein deutscher Logistikkonzern, dessen spanische und portugiesische Gesellschaften Fracht und Paletten meist zwischen Unternehmen transportieren und sperrige Bestellungen auch an Privathaushalte liefern, wenn ein Shop den Service targo on-site bucht. Um eine Lieferung in Spanien oder Portugal zu verfolgen, öffne den Tracking-Link aus der E-Mail oder Nachricht zur Lieferung: Er führt zur Seite Customer Iberia von Dachser. Vollständig oben ins Feld eingefügt, funktioniert er genauso.
@@ -73,8 +73,8 @@ Dein Vertragspartner ist der Shop, und der Shop oder Absender hat den Frachtvert
 
 **Schäden.** Dachsers Bedingungen verlangen, dass Verlust oder Beschädigung bei Übergabe schriftlich und genau festgehalten werden: Kontrolliere die Ware also, bevor der Fahrer abfährt, und vermerke Schäden auf den Lieferpapieren. Diese Fristen gelten im Vertrag zwischen Dachser und seinem Kunden sowohl in Spanien als auch in Portugal:
 
-- **Verdeckte Schäden:** innerhalb von 7 Kalendertagen nach Zustellung im Inland; im internationalen Verkehr 7 Tage ohne Sonn- und Feiertage.
-- **Verspätung:** schriftlicher Vorbehalt innerhalb von 21 Tagen ab dem Tag nach der Zustellung (Inland).
+- **Verdeckte Schäden:** bei Inlandstransporten in Spanien innerhalb von 7 Kalendertagen nach der Zustellung, in Portugal innerhalb von 8 Tagen ohne Sonn- und Feiertage; im internationalen Verkehr 7 Tage ohne Sonn- und Feiertage.
+- **Verspätung:** schriftlicher Vorbehalt; bei Inlandstransporten in Spanien innerhalb von 21 Tagen ab dem Tag nach der Zustellung, in Portugal so bald wie möglich nach der Zustellung; im internationalen Verkehr innerhalb von 21 Tagen, nachdem die Ware bereitgestellt wurde.
 
 Bewahre die Ware in der Originalverpackung für eine Prüfung durch Dachser auf und melde es dem Shop noch am selben Tag.
 
@@ -87,7 +87,7 @@ Dachser veröffentlicht keine eigene Empfänger-Hotline. Auf den offiziellen spa
 - **Spanien:** DACHSER Spain, S.A., Zubieta (Guipúzcoa): +34 916 60 65 78, dachser-spain.iberia@dachser.com. Öffnungszeiten oder Gesprächskosten sind nicht angegeben.
 - **Portugal:** DACHSER Portugal, Vila do Conde: +351 221 210 500 (Anruf ins nationale Festnetz), dieselbe E-Mail-Adresse. Keine Öffnungszeiten genannt.
 - **Formulare und Niederlassungen:** dachser.es und dachser.pt bieten jeweils ein Kontaktformular, dachser.es zusätzlich eine Standortsuche.
-- **Beschwerden in Portugal:** dachser.pt verlinkt auf das offizielle Beschwerdebuch (*Livro de Reclamações*).
+- **Streitfälle in Portugal:** Laut dachser.pt können sich Verbraucher an eine der Schlichtungsstellen (RAL) wenden, die das Verbraucherportal www.consumidor.pt auflistet.
 - **Deutschland:** DACHSER SE, Kempten: +49 831 5916 0, info@dachser.com.
 
 ## Eine Dachser-Lieferung mit Peek verfolgen
@@ -113,22 +113,22 @@ Ja, wenn der Shop das bucht: targo on-site liefert an Privatkunden nach Terminve
 Manchmal. Zeigt die Customer-Iberia-Seite die Schaltfläche zum Festlegen des Lieferdatums („Arrange date.“ / „Concertar Fecha“), wähle dort Tag und Zeitfenster; sonst nimm den Anruf von Dachser entgegen oder frage den Shop.
 
 :::sources
-- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/downloads/Spain/Spain_Terms_Conditions.zip) – telefonische Terminabsprache, Sonn- und Samstage, Richtlaufzeiten, Kosten bei fehlgeschlagener Zustellung, Zusatzleistungen, Reklamationen
-- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/downloads/Portugal/Portugal_Terms_Conditions.zip) – Richtlaufzeiten, Kosten bei fehlgeschlagener Zustellung, Zusatzleistungen, Reklamationen
-- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/mediaroom/DACHSER-amplia-su-cartera-de-servicios-para-entregas-B2C-24216) – targo on-site, Bordsteinkante, plus, fix
-- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/mediaroom/DACHSER-disponibiliza-servico-entargo-em-Portugal-e-Espanha-16917) – Terminlieferung vormittags und nachmittags
-- [DACHSER Spain: eLogistics](https://www.dachser.es/es/elogistics-116) – Tracking-Link für Kunden
-- [DACHSER Spain: Información legal](https://www.dachser.es/es/informacion-legal-273) – Gesellschaft, Zubieta, Telefon, E-Mail, DACHSER SE
-- [DACHSER Portugal: Aviso legal](https://www.dachser.pt/pt/aviso-legal-273) – Gesellschaft, Vila do Conde, Telefon, E-Mail
-- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto-275) – Kontaktformular
-- [DACHSER Portugal: Contacto](https://www.dachser.pt/pt/contacto-275) – Kontaktformular
+- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/es/aviso-legal/terminos-y-condiciones-generales) – telefonische Terminabsprache, Sonn- und Samstage, Richtlaufzeiten, Kosten bei fehlgeschlagener Zustellung, Zusatzleistungen, Reklamationen
+- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/pt/informacao-legal/termos-e-condicoes) – Richtlaufzeiten, Kosten bei fehlgeschlagener Zustellung, Zusatzleistungen, Reklamationen
+- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/news-and-media/newsroom/dachser-amplia-su-cartera-de-servicios-para-entregas-b2c) – targo on-site, Bordsteinkante, plus, fix
+- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/news-media/newsroom/dachser-disponibiliza-servico-entargo-em-portugal-e-espanha) – Terminlieferung vormittags und nachmittags
+- [DACHSER Spain: eLogistics](https://www.dachser.es/es/servicios/soluciones-digitales-para-la-logistica/dachser-elogistics) – Tracking-Link für Kunden
+- [DACHSER Spain: Información legal](https://www.dachser.es/es/aviso-legal/informacion-legal) – Gesellschaft, Zubieta, Telefon, E-Mail, DACHSER SE
+- [DACHSER Portugal: Aviso legal](https://www.dachser.pt/pt/informacao-legal/aviso-legal) – Gesellschaft, Vila do Conde, Telefon, E-Mail
+- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto) – Kontaktformular
+- [DACHSER Portugal: Contacto](https://www.dachser.pt/pt/contacto) – Kontaktformular
 - [DACHSER Spain: Home](https://www.dachser.es/es/) – Track & Trace öffnet shipmentpointer
-- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace, Livro de Reclamações
+- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace
 - [Dachser Customer Iberia: öffentliche Sendungsseite](https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle) – Seite, die der Link öffnet
 - [Dachser Customer Iberia: englische Seitentexte](https://customeriberia.dachser.com/customerarea/assets/i18n/common/en.json) – Suchschlüssel, Verlaufstabelle, Arrange delivery date
 - [Dachser Customer Iberia: spanische Seitentexte](https://customeriberia.dachser.com/customerarea/assets/i18n/common/es.json) – N.º Único, Historial de Incidencias
 - [Dachser: shipmentpointer-Hilfe (Deutsch)](https://elogistics.dachser.com/help/de/shp.html) – deutsche Statustexte und Beispiele
-- [Dachser: Company](https://www.dachser.com/en/company-10) – Kempten, 1930, Familienunternehmen
+- [Dachser: Company history](https://www.dachser.com/en/about-us/corporate-dachser/company-history) – Kempten, 1930, Familienunternehmen
 - [Universal Parcel Scraper: Dachser](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dachser) – erforderlicher Tracking-Link, gelesene und verworfene Felder, Madrider Zeit, Hilfelink
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – was Peek liest und anzeigt
 :::

@@ -3,7 +3,7 @@ title: 中通国际（ZTO International）查询：771 单号与状态
 description: 查询中通国际（ZTO Global）发往东南亚或进口中国包裹：771 开头 14 位单号、中英文状态含义、清关身份证与各国客服电话。
 slug: zto-international-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 中通国际（ZTO International，英文自称 ZTO Global Logistics）是中国快递企业中通快递旗下的国际业务板块，同时经营双向跨境运输：既从中国发往东南亚（在当地运营自有派送公司），也从海外仓发运进口至中国。你可以在 [中通国际移动端查询页](https://m.ztoglobal.com/?path=Search&lang=en)或上方输入框查询，同一单号通常会全程跟踪至送达。
@@ -56,9 +56,9 @@ updated: 2026-12-23
 
 ## 中通国际东南亚派送与关税
 
-中通表示其在新加坡、柬埔寨、越南和泰国拥有自有派送公司，并在老挝和缅甸提供本地派送：柬埔寨全境可货到付款，泰国可货到付款并提供中泰双语客服，老挝全境派送，缅甸主要城市由自有车队门到门派送。由于中通东南亚专题页与出口专线页对同一国家给出的时效并不一致，请以商家预估为准。中通线路说明要求提供完整收件地址和真实电话号码，不接受邮政信箱（P.O. box）。若错过派送，参阅[错过快递派送](guide:missed-delivery)（英文）。
+中通官网亚洲页列出两个自营派送网络，均覆盖所在国全境：柬埔寨中通有近 400 家网点，老挝中通有 230 多家。据中通介绍，柬埔寨金边市内最快 3 小时送达，其他城市最快次日送达。该页未提及泰国、越南、新加坡或缅甸。若错过派送，参阅[错过快递派送](guide:missed-delivery)（英文）。
 
-**关税起征点。** 中通寄件须知提到，申报价值超过以下限额时当地海关会向收件人征收关税：泰国 30 美元、马来西亚 100 美元、新加坡 300 美元；如收件人拒缴，费用将转由寄件人承担。更多见[包裹卡在海关怎么办](guide:customs)（英文）。
+**关税。** 如海关要求缴纳关税或核实身份而你拒绝配合，根据中通国际用户协议，由此产生的损失由你自行承担。更多见[包裹卡在海关怎么办](guide:customs)（英文）。
 
 ## 进口发往中国：清关与身份证上传
 
@@ -68,7 +68,7 @@ updated: 2026-12-23
 
 **查无扫描。** 中通说明包裹须在仓库扫描入库后才可查询，未知单号在其查询页上完全不显示任何信息：请与寄件人核对单号。另见[物流长期不更新](guide:tracking-not-updating)（英文）和[从中国寄出的包裹查询](guide:tracking-from-china)（英文）。
 
-**丢失或破损。** 中通理赔条款面向寄件人：专线渠道须在发货后 40 天内提出，按申报价值赔付，上限 30 美元。请直接联系商家，另见[包裹丢失](guide:lost-parcel)（英文）。
+**丢失或破损。** 中通国际用户协议未规定固定赔偿金额，具体由中通与使用其服务的客户协商确定。如轨迹显示已签收而你并未收到包裹，自签收日起 3 个工作日后，中通不再接受索赔。请尽快联系商家，另见[包裹丢失](guide:lost-parcel)（英文）。
 
 **显示已签收但未收到。** 中国境内包裹的中通中文轨迹会写明网点及代签人（例如家人或驿站）。根据中国内地《快递市场管理办法》，未经收件人同意不得擅自将快件投递至智能快件箱或快递服务站；如向企业投诉后未在规定时限内得到满意处理，可向邮政管理部门申诉。另见[显示已签收但未收到](guide:delivered-not-received)（英文）。
 
@@ -77,11 +77,8 @@ updated: 2026-12-23
 中通国际公布的联系方式：
 
 - **中国内地：** 95311（语音提示后按指引转接国际件查询），商务热线 021-59804505，服务时间为周一至周日北京时间 8:30 至 17:30。
-- **越南：** 95311（转国际渠道）或 ztoglobal@zto.com。
-- **柬埔寨：** 服务热线 85566666088。
-- **泰国：** 服务热线 02-182-2181。
-- **老挝：** 服务热线 02029770039。
-- **缅甸：** 服务热线 95-09989999668。
+- **柬埔寨：** [柬埔寨中通](https://kh.zto.com/kh/contents/82/615.html) 066666088 或 0236715000，服务时间为柬埔寨时间 8:30 至 17:30。
+- **老挝：** [老挝中通](https://laos.zto.com/la/contents/119/781.html) 020-52452001 或 020-76596666。
 - **韩国（发往中国包裹）：** 服务热线 010-5729-1681。
 
 www.ztoglobal.com 页脚还提供“Online Customer Service”在线客服入口。
@@ -98,11 +95,11 @@ Peek 读取中通国际自己的查询页：每条记录的地点取自中通中
 
 ### 中通国际（ZTO International）正规吗？
 
-正规。它成立于 2014 年，是中通快递（2016 年在纽约上市、2020 年在香港上市）的国际业务板块，并在东南亚多国运营自有派送公司。
+正规。它成立于 2014 年，是中通快递（2016 年在纽约上市、2020 年在香港上市）的国际业务板块，并在柬埔寨和老挝设有自营派送网络。
 
 ### 中通国际一般需要几天送到？
 
-中通自己的页面说法并不一致：东南亚页与出口页对同一国家给出的时效不同，且追踪系统不提供预计送达日期。请以发货商家给出的预计时效为准。
+中通出口页按产品列出时效，均以工作日计。电商小包：英国和法国 6 至 9 天，德国 7 至 10 天，美国 6 至 15 天，加拿大 10 至 15 天，澳大利亚 4 至 7 天。集运包裹：广州仓发往越南 5 至 9 天、泰国 8 至 11 天、柬埔寨和老挝 9 至 11 天；深圳仓发往新加坡 5 至 8 天。追踪系统不提供预计送达日期，请以发货商家给出的预计时效为准。
 
 ### “Departure from inward office of exchange” 是什么意思？
 
@@ -110,16 +107,16 @@ Peek 读取中通国际自己的查询页：每条记录的地点取自中通中
 
 ### 中通国际的客服电话是多少？
 
-中国内地请拨打 95311，听语音提示后转接国际件查询；东南亚及韩国专线号码均列于上方联系方式部分。
+中国内地请拨打 95311，听语音提示后转接国际件查询；柬埔寨、老挝及韩国的号码均列于上方联系方式部分。
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express 的国际业务窗口、2014 年成立
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – ZTO Express 的国际业务窗口、纽约与香港上市
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – 各国本地派送与服务热线；95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – 自有派送公司、与东南亚页面不一致的时效、自仓库起可追踪
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: 联系我们](https://kh.zto.com/kh/contents/82/615.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – 柬埔寨与老挝派送网络及电话、韩国服务热线；95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – 各产品发往各国的时效（工作日）
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 与 1210、个人物品与身份证、免税额度、EMS 渠道
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – 中国内地、香港及海外仓库
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – 线路说明：关税、地址、邮政信箱、理赔
+- [ZTO Global Logistics: 中通国际用户注册服务协议](https://www.ztoglobal.com/#/zh/cn/policy-detail/service) – 2026 年 9 月 29 日版本：海关配合、索赔、赔偿
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – 清关身份证上传
 - [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311、商务热线、服务时间
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – 手机版查询页

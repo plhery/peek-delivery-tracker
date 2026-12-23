@@ -3,7 +3,7 @@ title: Urmărire InPost: numere, statusuri și ridicare la locker
 description: Urmărește un colet InPost în Regatul Unit, Polonia, Italia sau Portugalia: numere JD/JJD/8YDR și 24 cifre, Yodel by InPost, 3–5 zile la locker și contact.
 slug: inpost-urmarire-colet
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Urmărește un colet InPost (sau Yodel by InPost) în Regatul Unit, Polonia, Italia sau Portugalia lipind numărul de urmărire (`JD`/`JJD` + 16 cifre, `8YDR` + 9 cifre, 24 de cifre sau 8 cifre) în caseta de mai sus ori pe site-ul tău local InPost, precum [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Obține numărul de urmărire de la magazin sau vânzător — codul de ridicare pentru locker (9 cifre în Regatul Unit, PIN de 6 cifre în Portugalia) deschide lockerul abia după ce sosește coletul (ai 3 zile pentru ridicare în Regatul Unit și circa 3 în Italia).
@@ -76,7 +76,7 @@ Conform datelor din 9 noiembrie 2026:
 
 - **Regatul Unit:** 0330 335 0950 la tariful local al rețelei tale, luni–vineri 7:00–22:00, weekend 8:00–20:00, sau „Leave a message” pe [pagina de ajutor InPost](https://inpost.co.uk/yodel-help).
 - **Polonia:** formular de contact, asistent de chat AI în aplicația InPost Mobile, +48 722 444 000 sau +48 746 600 000, ori scrisoare către InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italia:** +39 0238582894, luni–sâmbătă 8:00–20:00, sau servizioclienti@inpost24.it.
+- **Italia:** +39 0238582894, luni–sâmbătă 8:00–20:00, sau [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugalia:** 211 245 624, în zilele lucrătoare 9:00–18:00.
 
 ## Urmărirea unui colet InPost cu Peek
@@ -109,7 +109,7 @@ InPost UK comunică expeditorilor că livrarea durează până la 3 zile lucrăt
 
 ### Cum contactez serviciul clienți InPost?
 
-Regatul Unit: `0330 335 0950` (luni–vineri 7:00–22:00, weekend 8:00–20:00) sau „Leave a message” pe [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polonia: `+48 722 444 000` / `+48 746 600 000` sau chatul AI din InPost Mobile. Italia: `+39 0238582894` (luni–sâmbătă 8:00–20:00) sau `servizioclienti@inpost24.it`. Portugalia: `211 245 624` (zile lucrătoare 9:00–18:00). În Regatul Unit, InPost spune că rambursările sunt gestionate de comerciant sau platformă.
+Regatul Unit: `0330 335 0950` (luni–vineri 7:00–22:00, weekend 8:00–20:00) sau „Leave a message” pe [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polonia: `+48 722 444 000` / `+48 746 600 000` sau chatul AI din InPost Mobile. Italia: `+39 0238582894` (luni–sâmbătă 8:00–20:00) sau [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugalia: `211 245 624` (zile lucrătoare 9:00–18:00). În Regatul Unit, InPost spune că rambursările sunt gestionate de comerciant sau platformă.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 de ore, colete internaționale, coduri, Tracking → Receiving, Remote Opening, timpi de livrare (citit 9 noiembrie 2026)
@@ -124,7 +124,7 @@ Regatul Unit: `0330 335 0950` (luni–vineri 7:00–22:00, weekend 8:00–20:00)
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania pe Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – număr, PIN, coduri, Apri a distanza, link redirecționare, telefon, probleme (citit 9 noiembrie 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – circa 3 zile, retur gratuit (citit 9 noiembrie 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – prelungiri rare
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – prelungiri rare
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 caractere
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, act de identitate, 5 sau 8 zile
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – expeditor, 5 zile, punct nefuncțional, schimbare punct, reclamații, telefon și program (citit 9 noiembrie 2026)

@@ -3,7 +3,7 @@ title: Correos izsekošana: Spānijas pasts, numuri un statusi
 description: Izsekojiet Correos paku Spānijā: kā izskatās izsekošanas numurs, ko nozīmē spāņu statusi, neizdevusies piegāde, Citypaq, muita un kontakti.
 slug: correos-spain-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos ir Spānijas nacionālais pasts. Izsekojiet paku tā angļu valodas [piegādes izsekošanas vietnē](https://www.correos.es/es/en/tools/tracker/items) vai ielīmējiet numuru augstāk esošajā lodziņā. Numurs pienāk e-pastā, SMS vai uz papīra paziņojuma. Šī lapa attiecas uz Correos Spānijā, nevis Čīlē vai Meksikā; [Correos Express](carrier:correos-express) ir Correos meitasuzņēmums ar saviem numuriem.
@@ -64,9 +64,9 @@ Precēm no valstīm ārpus ES, kā arī no Kanāriju salām, Seutas un Meliļas 
 
 ## Correos klientu apkalpošanas numurs
 
-Correos kanāli, pēc 2026. gada 13. oktobra datiem, ir tādi paši arī angļu valodā runājošajiem:
+Correos kanāli, pēc 2026. gada 23. decembra datiem, ir tādi paši arī angļu valodā runājošajiem:
 
-- **Tālrunis:** 915 197 197 vai 900 400 004, no pirmdienas līdz piektdienai (izņemot svētku dienas) 8:00–20:00, sestdienās 9:00–13:00.
+- **Tālrunis:** 915 197 197 vai 900 400 004, no pirmdienas līdz piektdienai (izņemot svētku dienas) 8:00–20:00, sestdienās 9:00–13:00; Correos klientiem – visu diennakti.
 - **Tiešsaistē:** [jautājumu un sūdzību veidlapa](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sociālie tīkli:** Facebook, Instagram un X (@CorreosAtiende), no pirmdienas līdz piektdienai 9:00–20:00.
 - **Klātienē:** jebkura Correos pasta nodaļa.

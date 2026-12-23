@@ -3,7 +3,7 @@ title: 4PX seguimiento: estados, quién entrega y contacto
 description: Sigue tu paquete de 4PX desde China: cómo es el número, qué significa cada estado, quién lo reparte en España y a quién preguntar si no avanza.
 slug: 4px-seguimiento
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) es una empresa de logística de Shenzhen, en China, que envía al extranjero los paquetes de vendedores online y, en tu país, se los pasa a una empresa de reparto local para el último tramo. Puedes seguir el número en la web de 4PX, [track.4px.com](https://track.4px.com/), que tiene versión en español, o pegarlo en la casilla de arriba. El número te lo da la tienda o el marketplace donde compraste, en los datos de envío de tu pedido.
@@ -93,7 +93,7 @@ Las horas de los escaneos se leen en la zona horaria que da 4PX o, si no la llev
 
 ### ¿Cuánto tarda 4PX en llegar a España?
 
-4PX no publica plazos de entrega para destinatarios, así que la referencia es la estimación que te muestra la tienda o el marketplace para tu pedido. Si no se mueve nada en 15 días, 4PX considera el paquete estancado.
+4PX no publica plazos de entrega para destinatarios, así que la referencia es la estimación que te muestra la tienda o el marketplace para tu pedido. A los vendedores les indica, para paquetes pequeños, de 3 a 10, de 7 a 10 o de 15 a 28 días laborables según el servicio. Si no se mueve nada en 15 días, 4PX considera el paquete estancado.
 
 ### ¿Qué empresa reparte los paquetes de 4PX en España?
 

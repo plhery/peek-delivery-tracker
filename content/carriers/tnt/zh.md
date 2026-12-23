@@ -3,7 +3,7 @@ title: TNT 快递查询：9 位运单号、物流状态与客服电话
 description: 在 tnt.com 查询 TNT Express 国际快件：9 位运单号查找位置、英文状态对照、派送未成功与改派、清关理赔与各国客服电话。
 slug: tnt-kuaidi-chaxun
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TNT 为全球个人和企业承运包裹、文件和货运，并在欧洲拥有自有公路网络。tnt.com 现将 FedEx Express 与 TNT 标注为“融合运营（coming together）”，其美国和加拿大页面说明 TNT 在当地已以 FedEx 名义运营。TNT 国际快件使用 9 位数字单号（亦称运单号或货件编号）。你可以在 [tnt.com 的 Track & Trace 页面](https://www.tnt.com/express/en_gb/site/shipping-tools/tracking.html)输入该单号或寄件人参考号查询。意大利境内的包裹则属于 [TNT 意大利](carrier:tnt-it)。
@@ -49,7 +49,7 @@ Track & Trace 还会显示 TNT 的预计送达日期，以及签收后的签收�
 
 TNT 会将包裹送至收件地址，交给你本人或看似有权代收的人员。其常见问题说明无法投递至邮政信箱（PO box），必须提供完整街道地址；不过条款在寄件人提供收件人电话的前提下，允许部分国际目的地使用邮政信箱。上述条款适用于从欧洲寄出的 TNT 快件；欧洲以外寄出的快件适用当地收件 TNT 公司的条款。
 
-**派送未成功。** 司机会留下 “We Missed You” 通知卡。TNT 常见问题说明，可凭卡片通过 Re-delivery Service 预约重派或改至网点自提。没收到卡片或尚未尝试派送？请携带运单号、收件地址与期望日期联系 TNT。重派仅在周一至周五进行。
+**派送未成功。** 司机会留下 “We Missed You” 通知卡。TNT 的在线 Re-delivery Service 已关闭：如需重派或到 TNT 网点自提，请使用 [fedex.com 上的 TNT 联系表单](https://www.fedex.com/en-gb/tnt/contact-us.html)，依次选择 “Tracking a shipment” 和 “Manage a shipment”。没收到卡片或尚未尝试派送？请携带运单号、收件地址与期望日期联系 TNT。重派仅在周一至周五进行。
 
 **TNT 条款规定的处理方式。** 住宅地址如需签收而首次派送失败，TNT 可再次尝试、暂存等待你或寄件人指示，或投递至其选定的地点。商业地址在三次尝试失败（或首次尝试后满五个工作日）后即视为无法投递；TNT 会联系寄件人安排退回，若五个工作日内联系不上，可能会退件、仓储或处置。
 
@@ -101,7 +101,7 @@ TNT 每隔三到四周便会循环复用 8 位和 9 位单号。请按发运日�
 
 ### 我可以去 TNT 网点自提包裹吗？
 
-可以，在派送未成功后即可：TNT 常见问题说明，可使用 “We Missed You” 卡片通过 Re-delivery Service 预约重派或前往网点自提。
+可以，在派送未成功后即可：请在 fedex.com 上的 TNT 联系表单中提出，依次选择 “Tracking a shipment” 和 “Manage a shipment”，由 TNT 客服审核处理。
 
 ### TNT 周六派送吗？
 

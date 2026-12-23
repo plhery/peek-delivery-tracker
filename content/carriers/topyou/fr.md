@@ -3,7 +3,7 @@ title: TopYou suivi colis : numéro TYZR, statuts et livraison
 description: Suivi colis TopYou (通邮, TYZR…YQ) depuis la Chine : statuts en anglais traduits, qui livre (GOFO ou ta poste nationale) en France, Belgique ou Suisse et contact.
 slug: topyou-suivi-colis
 published: 2026-10-30
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pour le suivi d'un colis TopYou (通邮 / Tongyou / SZTY56, transitaire basé à Shenzhen fondé en 2016), colle ton numéro de 17 caractères commençant par `TYZR` (ou `TYZ…`) et finissant par `YQ` dans le champ ci-dessus — ou en majuscules sur [track.szty56.com](https://track.szty56.com/). TopYou assure l'acheminement depuis la Chine jusqu'à la douane, puis remet le colis à un transporteur de ton pays : en France, par exemple GOFO France ; sur une ligne livrée par une poste, ta poste nationale (La Poste, bpost ou La Poste suisse).
@@ -92,7 +92,7 @@ Le détail du retrait est dans [avis de passage : que faire](guide:missed-delive
 
 ## TopYou contact : qui joindre
 
-Au 16 novembre 2026, le site de TopYou, [szty56.com](https://www.szty56.com/), donne un numéro de téléphone à Shenzhen, le +86 755 8181 9898, et des horaires les jours ouvrés, de 9 h à 18 h, sans fuseau horaire, mais aucun service pour les destinataires. Pour ta commande, adresse-toi à la boutique, puis à la plateforme si elle ne répond pas. Si la poste de ton pays a déjà le colis :
+Au 23 décembre 2026, le site de TopYou, [szty56.com](https://www.szty56.com/), donne un numéro de téléphone à Shenzhen, le +86 755 8181 9898, une ligne d'information, le +86 180 2584 4454, l'e-mail `2543370662@qq.com` et des horaires les jours ouvrés, de 9 h à 18 h, sans fuseau horaire, mais aucun service pour les destinataires. Pour ta commande, adresse-toi à la boutique, puis à la plateforme si elle ne répond pas. Si la poste de ton pays a déjà le colis :
 
 - **bpost :** 02 278 51 27, le chat de Track & Trace, un Bureau de Poste, Point Poste ou Point Colis, ou une lettre sans timbre à bpost, Boîte 5000, 1000 Bruxelles.
 - **La Poste suisse :** +41 848 888 888 (CHF 0.08 la minute depuis le réseau fixe suisse), du lundi au vendredi de 7 h 30 à 18 h et le samedi de 8 h à 12 h, ou le chat en ligne.

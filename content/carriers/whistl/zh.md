@@ -3,7 +3,7 @@ title: Whistl 英国包裹追踪：末端派送快递公司、状态与客服
 description: 追踪英国 Whistl（Parcelhub）包裹：参考号来源、英文状态含义、皇家邮政/Evri/DPD 等末端快递公司交接规则及客服联系。
 slug: whistl-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Whistl（原名 TNT Post UK）是一家英国物流公司，替线上商家发运包裹并将其交由 [Royal Mail](carrier:royal-mail)、Evri 或 DPD 等承运商执行末端派送。你可使用商家发货通知邮件中的参考编号或追踪链接，在 Whistl 的 Parcelhub 追踪页面查询进度，或直接将追踪链接粘贴到上方输入框中。包裹移交后，实际执行派送的承运商自有单号和追踪页面通常能提供更详尽的信息。
@@ -56,18 +56,12 @@ Whistl 追踪页面仅提供英文，并将各承运商的扫描统一转换为�
 
 实际执行上门派送的是末端承运商而非 Whistl，因此派送与改派均适用末端承运商规则。派送未成功时，该承运商会留下通知卡或发送电子通知，说明由哪家派送及下次尝试时间。
 
-Whistl 的 Parcelhub 承运商指南（2025 年 8 月版）按承运商列出如下：
+Whistl 指南将包裹分为两类：
 
-| 承运商 | 派送尝试与后续处理 |
+| 包裹类型 | 由谁派送，不在家时怎么办 |
 | --- | --- |
-| Royal Mail | 尝试 1 次并留下“something for you”通知卡；前往投递局或邮局领取，逾期 18 天退回。自 2023 年 5 月起，无法投入信箱或需签收而你不在家时，会尝试放安全处或交邻居代收。 |
-| Evri | 最多尝试 3 次；可在 Evri 应用设置偏好；邮件或短信告知 2 小时派送窗口。 |
-| DPD | 留卡并通过短信/邮件供选择邻居、安全位置、改期或自提点；1 小时派送窗口。 |
-| Yodel | 最多尝试 3 次；离岛/偏远地址可能仅尝试 1 次，之后需前往邮局自提。 |
-| [Amazon Shipping](carrier:amazon-shipping) | 连续 3 天最多尝试 3 次。 |
-| DHL Parcel UK | 最多尝试 2 次。 |
-| [Parcelforce](carrier:parcelforce) | 尝试 1 次，支持安全放置与改寄选项。 |
-| UPS | 尝试 1 次，随后发送电子通知告知二次派送方式。 |
+| 全程追踪（*fully tracked*） | 由英国承运商派送，包括 [DPD UK](carrier:dpd-uk)、[Evri](carrier:evri)、[Royal Mail](carrier:royal-mail)、[Amazon Shipping](carrier:amazon-shipping) 和 Yodel（Peek 归入 [InPost](carrier:inpost) 追踪）。通知还会注明日期、派送员电话和已尝试次数；指定派送日的服务会在之后的工作日再次派送。 |
+| 部分追踪（*part-tracked*），英国境内 | 由 Royal Mail 派送：如果你不在家，包裹会在当地投递局保留最多 18 天，逾期退回发件人。 |
 
 发往海外的部分追踪包裹会移交国际合作方，适用当地邮政规则。Whistl 本身没有自有自提点：`Delivered col. point` 指的是末端承运商的自提门店或快递柜。拒收包裹会直接退回发件人，无法重新派送。
 
@@ -79,9 +73,9 @@ Whistl 联系页面指引公众“联系向你售出商品的零售商”。运�
 
 Whistl 指南还列明：
 
-- 无法投递的英国境内包裹会在进入 Whistl 网络后的 **5 个工作日**内退回发件人。
+- 无法投递的英国境内包裹会在回到 Whistl 网络后的 **5 个工作日**内退回发件人（约定每周统一退件的除外）。
 - 部分追踪服务不对延误提供赔偿，且包裹移交末端承运商后若未送达，Whistl 无法介入处理。
-- 发件人的索赔时限因末端承运商而异（例如 Evri 为发出后 28 天内；Royal Mail 需至少等待 10 个自然日且须在 80 天内提交）。请尽早联系商家。
+- 发件人须在末端承运商规定的期限内，通过 Whistl 的索赔门户提交索赔。请尽早联系商家。
 
 如追踪长期停滞，请先参阅[为何物流停止更新](guide:tracking-not-updating)（英文）。
 
@@ -91,7 +85,7 @@ Whistl 联系页面公布的信息如下：
 
 - **包裹具体问题：** 请联系购买商品的商家。
 - **在线追踪：** 通过联系页面上的“Whistl Tracking Portal”按钮查询。
-- **一般咨询电话：** `01628 702 965`（英国时间 8:30–17:30）。
+- **一般咨询电话：** `01628 702 965`（境外拨打 `+44 1628 702 965`，英国时间 8:30–17:30）。
 - **客户服务邮箱：** `packagescustomerservices@whistl.co.uk`（Whistl 注明该邮箱无法协助公众处理包裹追踪查询）。
 - **总部地址：** Network House, Third Avenue, Marlow, Buckinghamshire, SL7 1EY。
 
@@ -128,7 +122,7 @@ Whistl 联系页面公布的信息如下：
 - [Whistl: 首页](https://www.whistl.co.uk/) – Whistl UK Ltd、商业服务及 Parcelhub 隶属 Whistl 集团说明
 - [Whistl: Domestic Fully Tracked Customer Guide (October 2025)](https://www.whistl.co.uk/1817/6062/1711/Whistl_Domestic_Fully_Tracked_Customer_Guide_-_V2.2_October_2025.pdf) – UPI 与托运单号、标准化事件、承运商短信与邮件、错过派送通知、拒收、丢失、5 个工作日退件及发件人查单理赔
 - [Whistl: Part Tracked Services Customer Guide v1.7](https://www.whistl.co.uk/download_file/force/3171/250) – 交接 Royal Mail 与海外伙伴、18 天保管、延误无赔偿、追踪链接与品牌邮件
-- [Parcelhub: Domestic Carrier Guide (August 2025)](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Carrier_Guide_Domestic_-_V1.1_Aug_2025.pdf) – 合作承运商清单、各承运商派送尝试与选项、发件人索赔期限
+- [Whistl Parcels: Carrier Integrations](https://www.whistlparcels.co.uk/integrations/carriers) – 所用英国承运商
 - [Parcelhub: Part Tracked Services Customer Guide V1.0](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Part_Tracked_Customer_Guide_-_V1_September_2024.pdf) – 追踪门户、按 UPI 或托运单号检索及交接后无法协助说明
 - [Parcelhub: Tracking](https://web.parcelhub.net/Tracking) – 查询表单字段、结果布局与仅英文显示
 - [Whistl Despatch: Tracking](https://despatch.whistl.co.uk/tracking) – Whistl 品牌下的同一追踪门户

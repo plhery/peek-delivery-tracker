@@ -3,7 +3,7 @@ title: Urmărire Lingdong International: numere SZLD și statusuri
 description: Urmărește un colet Lingdong International (领东国际) SZLD din Shenzhen: formatul numărului, statusuri, oprirea după vamă și date de contact.
 slug: lingdong-urmarire-colet
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) este o casă de expediții din Shenzhen care transportă colete transfrontaliere din comerțul electronic din China. AWB-urile sale încep cu `SZLD` urmat de zece cifre: lipește numărul tău în caseta de mai sus sau introdu-l în câmpul 快件查询 (căutare colet) de pe lingdong56.com. Urmărirea proprie a Lingdong se încheie de obicei odată ce coletul trece de vama de import și este predat unui curier local — dacă actualizările se opresc acolo, cere vânzătorului numele transportatorului local și numărul său de urmărire (sau caută un număr de transfer 渠道转单号 pe pagina de urmărire Lingdong).
@@ -73,7 +73,7 @@ Lingdong nu publică termene de livrare și nici reguli privind încercările de
 
 Așa cum apare pe lingdong56.com, doar în chineză:
 
-- **Telefon**: două numere de mobil din China, în antetul site-ului și pe pagina de contact (联系我们). Nu sunt menționate programul sau limbile.
+- **Telefon**: două numere de mobil din China, în antetul site-ului și pe pagina de contact (联系我们): `173 3900 3327` și `18905025944` (din străinătate, cu +86). Nu sunt menționate programul sau limbile.
 - **QQ**: butoanele de chat de pe site pentru oferte de preț, volume mari și colete cu probleme, despăgubiri și reclamații deschid toate o conversație pe QQ, o aplicație chineză de mesagerie.
 - **Adresă**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, în districtul Bao'an, Shenzhen.
 

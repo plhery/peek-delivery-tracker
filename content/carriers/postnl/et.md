@@ -3,7 +3,7 @@ title: PostNL jälgimine: numbrid, staatused ja tarne välismaale
 description: PostNL jälgimine väljaspool Hollandit: mida tähendavad NL- ja 3S-numbrid, mida ütlevad postnl.post staatused, kes toob kohale ja kellelt küsida.
 slug: postnl-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL on Hollandi post. See saadab Hollandi poodide pakke ja kirju välismaale ning oma rahvusvahelise haru Spring GDS kaudu veab pakke veebimüüjatele üle kogu maailma. Mõlemat saab jälgida PostNL rahvusvahelisel lehel [postnl.post](https://postnl.post/) või ülalolevas lahtris. Sinu riigis toimetab paki kohale kohalik vedaja, sageli riiklik post. Numbri leiad poe saatmiskirjast või oma tellimuse lehelt.
@@ -109,8 +109,8 @@ Tavaliselt riiklik post. Spring GDS, PostNL rahvusvaheline haru, ütleb, et sinu
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numbrit, edenemisriba, skaneeringute sõnastus, vastused „not found“ ja „incorrect“, sihtriik, võta ühendust oma veebipoega
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13- või 15-märgilised 3S-triipkoodid, tähtedest kliendikood, S10 vahemik NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-märgiline 3S ja sihtkohad, partneri triipkood, Parcel Non-EU C ja CW, LA/LW, RI/RF, UL, USA lisakokkulepe tollivormistuse ja ettemakstud tollimaksude jaoks
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13- või 15-märgilised 3S-triipkoodid, tähtedest kliendikood, S10 vahemik NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-märgiline 3S ja sihtkohad, partneri triipkood, Parcel Non-EU C ja CW, LA/LW, RI/RF, UL, USA lisakokkulepe tollivormistuse ja ettemakstud tollimaksude jaoks
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – PostNL kontserni osa, piiriülene e-kaubandus
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – kohalik postiteenistus, kohalik partner, numbri vorming, esimene skaneering, pausid transiidis ja tollis, kohale toimetatud, aga kätte saamata, nõuded, tagastused, kordustarned, tarbijatega suhtlus puudub
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – jälgimisküsimused suunatakse veebipoele

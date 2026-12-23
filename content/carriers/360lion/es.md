@@ -1,9 +1,9 @@
 ---
 title: Seguimiento 360Lion: códigos WSH y AR, estados y ayuda
-description: Seguimiento 360Lion Express (纬狮物流) desde China a Latinoamérica y EE. UU.: códigos WSH…YQ y AR, escaneos WSO/WSD, entrega local y correo customerservice@360lion.com.
+description: Seguimiento 360Lion Express (纬狮物流) desde China a Latinoamérica y EE. UU.: códigos WSH…YQ y AR, escaneos WSO/WSD, entrega local y correo info@360lion.com.
 slug: seguimiento-360lion
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Para rastrear un paquete de 360Lion (*360Lion Express*, *纬狮物流*, fundado en Shenzhen en 2015), pega tu código `WSH…YQ` (por ejemplo `WSH` + país de 2 letras + 10 dígitos + `YQ`) o `AR` + 10 dígitos (Argentina) en el cuadro superior o en [360lion.com/en/](https://www.360lion.com/en/) (hasta 50 guías a la vez). 360Lion opera líneas dedicadas de paquetería pequeña desde China a 15 países de Latinoamérica y a EE. UU. para vendedores en Mercado Libre, Amazon, AliExpress, Shopee, SHEIN y Temu, y traspasa la entrega final a un socio local (`handover to lastmile`); su correo de consultas de paquetes es `customerservice@360lion.com`.
@@ -58,8 +58,7 @@ Como 360Lion contrata con la tienda online o marketplace y no con el comprador, 
 
 Contactos publicados en la [página de contacto de 360Lion](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) y en [360lion.com/en/](https://www.360lion.com/en/):
 
-- **Correo de consulta de paquetes (*查件业务*):** `customerservice@360lion.com`.
-- **Correo general / comercial:** `info@360lion.com`.
+- **Correo:** `info@360lion.com`.
 - **Teléfono sede Shenzhen:** `+86 755 2360 1325` (Shanghái `+86 21 6142 1360`, Cantón `+86 20 8653 4133`).
 - **Dirección de la sede:** 7/F, Block A, Star River World, No. 1 Yabao Road, Bantian Street, Longgang District, Shenzhen, Guangdong, China.
 
@@ -93,16 +92,16 @@ Puedes elegir los avisos «Cada escaneo», «Pasos importantes» o «Solo la ent
 
 ### ¿Quién reparte localmente los paquetes de 360Lion?
 
-Un servicio postal o mensajería local del país de destino, cuyos eventos suelen aparecer dentro del mismo código en 360Lion; Peek no muestra un segundo número local. Si necesitas el dato del repartidor local tras un intento fallido, pídeselo al vendedor o a `customerservice@360lion.com`.
+Un servicio postal o mensajería local del país de destino, cuyos eventos suelen aparecer dentro del mismo código en 360Lion; Peek no muestra un segundo número local. Si necesitas el dato del repartidor local tras un intento fallido, pídeselo al vendedor o a `info@360lion.com`.
 
 ### ¿Cómo contactar con 360Lion por un paquete atrasado o perdido?
 
-Reclama primero al vendedor o marketplace para mantener la protección al comprador (las reclamaciones ante 360Lion las presenta el vendedor en 30 días). Para consultas de paquetes escribe a `customerservice@360lion.com` o llama a Shenzhen (`+86 755 2360 1325`).
+Reclama primero al vendedor o marketplace para mantener la protección al comprador (las reclamaciones ante 360Lion las presenta el vendedor en 30 días). Para consultas de paquetes escribe a `info@360lion.com` o llama a Shenzhen (`+86 755 2360 1325`).
 
 :::sources
 - [360Lion Express: English Home](https://www.360lion.com/en/) – fundada en 2015, oficinas en Shenzhen/Shanghái/Cantón/Yiwu/Dongguan/Hong Kong, rastreador de 50 números, socios marketplace y dirección de la sede
 - [360Lion: Chinese Home](https://www.360lion.com/) – rutas dedicadas de paquetería pequeña a 15 países latinoamericanos y EE. UU., vuelos chárter y almacenes en destino
-- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`, `info@360lion.com`, teléfonos y direcciones en Shenzhen/Cantón/Shanghái (URL de ayuda enlazada por Peek)
+- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`, teléfonos y direcciones en Shenzhen/Cantón/Shanghái (URL de ayuda enlazada por Peek)
 - [360Lion: About Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – descripción de la empresa
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – servicio B2C transfronterizo de paquetería pequeña
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – condiciones para vendedores, artículos prohibidos y reclamación de vendedores en 30 días

@@ -3,7 +3,7 @@ title: Intelcom / Dragonfly 快递查询：单号、状态与客服
 description: 查询加拿大 Intelcom 与 Dragonfly 快递包裹：单号格式、趣味状态含义、派送时间与安全放件、自提点、诈骗防范及客服电话。
 slug: intelcom-dragonfly-kuaidi-chaxun
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Intelcom 是一家总部位于蒙特利尔的末端派送快递公司，在加拿大各地为 Amazon、Walmart 和 Canadian Tire 等商家派送网购订单。在魁北克省以外地区，它现在以 Dragonfly（Dragonfly Shipping）品牌运营，因此同一个包裹可能会显示其中任一名称。你可以用网店发货邮件或订单页面上的单号，在 dragonflyshipping.ca 或 intelcom.ca 查询，也可以直接把单号粘贴到上方查询框中。
@@ -73,7 +73,7 @@ Intelcom 和 Dragonfly 网站公布的渠道：
 - **Dragonfly（魁北克省以外）：** 免费电话 1-833-622-1570。
 - **Intelcom（魁北克省）：** (514) 807-6086，免费电话 1-833-640-2301。
 - **服务时间**（两者相同）：周一至周五上午 8:00 至晚上 11:00，周末上午 9:00 至晚上 8:00（东部时间）。
-- **表单：** 位于 [Dragonfly 支持页面](https://dragonflyshipping.ca/en/support/)，72 小时内回复，页面也有在线聊天按钮。
+- **表单：** 位于 [Dragonfly 支持页面](https://dragonflyshipping.ca/en/support/)，页面也有在线聊天按钮。
 
 客服看到的信息与你在网页上看到的完全一致，请提前准备好单号，并且不要指望获得比页面更详细的轨迹。
 

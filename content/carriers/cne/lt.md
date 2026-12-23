@@ -3,7 +3,7 @@ title: CNE Express sekimas: 3A5V numeriai, būsenos ir kontaktai
 description: Sekite CNE Express (递一物流) siuntą iš Kinijos: 3A5V… formatas, Arrived at destination ir muitinės būsenos, vietiniai partneriai, terminai ir kontaktai.
 slug: cne-express-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sekite CNE Express (递一物流, CNE EXPRESS CO LTD, įkurta Šanchajuje 2003 m.) siuntą iš Kinijos įklijuodami jos `3A5V` + 9 skaitmenų numerį į laukelį viršuje arba [CNE sekimo puslapyje anglų kalba](https://www.cne.com/en/track). CNE gabena tarptautinius užsakymus eBay, Walmart, TikTok, Temu ir SHEIN pardavėjų užsakymu, o galutinį pristatymą perduoda vietiniams partneriams, tokiems kaip USPS, Royal Mail, DHL, La Poste, Evri, GLS ar DPD — patikrinkite `Last mile number` skiltyje `Shipment Information` CNE sekimo puslapyje arba leiskite Peek automatiškai sekti atpažintus perdavimus.
@@ -93,7 +93,7 @@ CNE klientai yra siuntimą užsakę pardavėjai: jei siunta vėluoja, dingo, buv
 CNE [kontaktų puslapyje](https://www.cne.com/en/about/contact):
 
 - **Karštoji linija**: 400-021-5600, Kinijos aptarnavimo numeris, kurį CNE vadina National Service Hotline.
-- **Pagrindinis biuras Šanchajuje**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Pagrindinis biuras Šanchajuje**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Darbo laikas**: nuo 08:30 iki 18:00, nuo pirmadienio iki sekmadienio. CNE nenurodo laiko juostos; jos rūšiavimo centrai veikia visą parą.
 - **Internetinė forma**: konsultacijų forma tame pačiame puslapyje. Pasirinkite tipą `Complaint` ir įveskite telefoną, el. paštą, vardą, sekimo numerį bei žinutę.
 
@@ -129,7 +129,7 @@ CNE paslaugų puslapiuose nurodyti orientaciniai terminai: 3–8 darbo dienos CN
 
 ### Kaip susisiekti su CNE Express dėl užstrigusios ar dingusios siuntos?
 
-Pirmiausia klauskite pardavėjo, nes sutartį su CNE turi jis. Norėdami susisiekti tiesiogiai su CNE, skambinkite į Kinijos karštąją liniją `400-021-5600` arba Šanchajaus biurą `021-5109 6677` (08:30–18:00, pirmadienį–sekmadienį, laiko juosta nenurodyta) arba užpildykite konsultacijų formą adresu [cne.com/en/about/contact](https://www.cne.com/en/about/contact) pasirinkę `Complaint`.
+Pirmiausia klauskite pardavėjo, nes sutartį su CNE turi jis. Norėdami susisiekti tiesiogiai su CNE, skambinkite į Kinijos karštąją liniją `400-021-5600` arba Šanchajaus biurą `+86 21-5109 6677` (08:30–18:00, pirmadienį–sekmadienį, laiko juosta nenurodyta) arba užpildykite konsultacijų formą adresu [cne.com/en/about/contact](https://www.cne.com/en/about/contact) pasirinkę `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – sekimas, būsenų žymos, eilutės, Shipment Information, View POD

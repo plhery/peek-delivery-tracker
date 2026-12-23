@@ -3,7 +3,7 @@ title: SpeedX pakket volgen: statussen, gemiste bezorging, contact
 description: Volg een SpeedX-pakket in de VS: hoe een SPX-trackingnummer eruitziet, wat SpeedX-statussen betekenen, bezorgpogingen, foto's en contact met support.
 slug: speedx-pakket-volgen
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) is een last-mile bezorgbedrijf dat online bestellingen in de Verenigde Staten aan de deur brengt. Volg een pakket op [tracking.speedx.io](https://tracking.speedx.io/) of plak het nummer in het vak hierboven. Het nummer komt van de winkel waar je hebt besteld: SpeedX maakt het label voor de winkel aan, dus de winkel heeft het nummer al voordat SpeedX het pakket heeft.
@@ -81,8 +81,8 @@ Wanneer de laatste gebeurtenis een probleem is (`Parcel Void`, `Parcel Disposal`
 De kanalen van SpeedX voor ontvangers in de VS, zoals vermeld op zijn [ondersteuningspagina](https://speedx.io/customer-service-and-support/):
 
 - **Chat:** Miles, de chatbot van SpeedX, elke dag van 8.00 tot 20.00 uur ET. Open tracking, vul je nummer in en de chat verschijnt onderin de hoek van het scherm.
-- **Telefoon:** 1-949-667-6769, maandag tot en met vrijdag van 9.00 tot 21.00 uur EST en in het weekend van 11.00 tot 20.00 uur EST. Dezelfde pagina zegt ook dat SpeedX geen telefoonnummer heeft en verwijst naar Miles, dus reken erop dat je naar de chat wordt gestuurd.
-- **E-mail:** speedxops@speedx.io.
+- **Telefoon:** 1-948-218-8088, maandag tot en met vrijdag van 9.00 tot 21.00 uur EST en in het weekend van 11.00 tot 20.00 uur EST. Dezelfde pagina zegt ook dat SpeedX geen telefoonnummer heeft en verwijst naar Miles, dus reken erop dat je naar de chat wordt gestuurd.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## SpeedX-pakketten volgen met Peek
 

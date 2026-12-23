@@ -3,7 +3,7 @@ title: Cainiao suivi : numéros, statuts et qui contacter
 description: Suivre un colis Cainiao venu d'AliExpress : à quoi ressemble le numéro, ce que veut dire chaque statut, où il t'attend en France et qui contacter s'il bloque.
 slug: cainiao-suivi
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao est le groupe logistique d'Alibaba : il achemine à l'étranger les colis de vendeurs de plateformes comme AliExpress et, en France, il a aussi son propre réseau de livraison. Pour suivre ton colis, saisis son numéro sur [global.cainiao.com](https://global.cainiao.com/), le site de suivi de Cainiao, qui ne suit que les colis Cainiao et AliExpress, ou colle-le dans le champ ci-dessus. Sur AliExpress, le numéro se trouve dans le suivi de ta commande : l'aide d'AliExpress indique « My Orders », puis la commande, puis « Tracking ».
@@ -71,7 +71,7 @@ Relevé le 9 octobre 2026, aucune page de Cainiao ne propose de canal réservé 
 
 - **Cainiao France :** +33 9 70 01 80 12 et livraison@service.cainiao.com, « Lundi–Vendredi, 09:00–18:00 (UTC+2) », sur la page « Contactez-nous » de fr.cainiao.com. Ce site s'adresse aux vendeurs, ne dit pas que les destinataires peuvent s'en servir et ne donne pas le coût de l'appel.
 - **E-mail :** cainiaoglobalcs@service.cainiao.com, sous « Customer Service » sur la page de contact anglaise de cainiao.com, sans dire qui il sert et sans téléphone.
-- **Commandes AliExpress :** la même page renvoie au service client d'AliExpress, dont l'aide propose un « Online Service » marqué « 24/7 ».
+- **Commandes AliExpress :** la même page renvoie au service client d'AliExpress, dont l'aide propose un « Online Service ».
 
 Rien pour la Belgique et la Suisse : fr.cainiao.com ne couvre que la « France métropolitaine ». Commence donc par le vendeur ou AliExpress, puis par le transporteur nommé dans le suivi.
 

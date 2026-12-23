@@ -4,10 +4,10 @@ description: Paquete no recogido en Correos (15 días), InPost (5 días), GLS, C
 slug: paquete-no-recogido
 picture: Un locker de paquetes con una puerta abierta y Pip esperando dentro, y un calendario con los dos últimos días rodeados.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
-Si no recoges un paquete a tiempo en una oficina, punto de recogida o locker, vuelve al remitente. El plazo depende del transportista —15 días en oficina de Correos (5 en Citypaq), 5 días naturales en InPost (envíos nacionales), 7 días naturales en Correos Express (desde que llega al Punto Correos) y en GLS (desde el primer intento), 10 en Punto Collectt de CTT Express (5 en Locky) y 3 en Amazon Locker—, aunque siempre manda la fecha de tu aviso, SMS o email. Si cambias de idea tras comprar en una tienda en España, debes comunicar el desistimiento para recibir el reembolso.
+Si no recoges un paquete a tiempo en una oficina, punto de recogida o locker, vuelve al remitente. El plazo depende del transportista —15 días en oficina de Correos (5 en Citypaq), 5 días naturales en InPost (envíos nacionales), 7 días naturales en Correos Express (desde que llega al Punto Correos) y en GLS (desde el primer intento), 5 en los Puntos Collectt y las taquillas Locky de CTT Express y 3 en Amazon Locker—, aunque siempre manda la fecha de tu aviso, SMS o email. Si cambias de idea tras comprar en una tienda en España, debes comunicar el desistimiento para recibir el reembolso.
 
 ¿No te ha llegado el código o la taquilla estaba llena? Lo tienes en [paquete en una taquilla](guide:parcel-lockers).
 
@@ -41,7 +41,7 @@ Los lockers dan poco tiempo; las oficinas, mucho más.
 | InPost | Punto Pack: 5 días naturales en envíos nacionales | Locker: 5 días naturales en envíos nacionales |
 | GLS | Agencia: vuelve 7 días naturales después del primer intento | – |
 | Correos Express | Punto Correos: 7 días naturales desde que llega el pedido | – |
-| CTT Express | Punto Collectt: 10 días | Locky: 5 días |
+| CTT Express | Punto Collectt: 5 días | Locky: 5 días |
 | Amazon | – | Amazon Locker: 3 días |
 
 En el aviso en papel, Correos indica el tiempo de permanencia según el producto, así que manda lo que ponga ahí. Si pediste la entrega en una oficina, Correos te manda recordatorios cuando quedan 10 y 5 días. CTT Express también te manda recordatorios por email o SMS desde que el paquete está disponible, y para recogerlo te basta el PIN que te llega por la misma vía. Correos Express te manda el PIN por SMS o email cuando el pedido llega al Punto Correos; si no lo encuentras, en su seguimiento web pulsas «Visualizar PIN» y, tras identificarte, lo ves en pantalla.
@@ -118,9 +118,9 @@ El seguimiento suele dar el paquete por entregado en cuanto está en el locker. 
 - [Correos: Correos Modify](https://www.correos.es/es/es/actualidad/2024/descubre-correos-modify-para-que-tus-envios-siempre-se-adapten-a) – otra dirección de la provincia, oficina o Citypaq, enlace por SMS o email y en la app
 - [InPost: Atención al cliente, contacto y ayuda](https://www.inpost.es/contacta-con-nosotros) – 5 días naturales en Locker y Punto Pack, devolución al remitente, autorización, PIN (leído el 14 de noviembre de 2026)
 - [InPost España: Sobre nosotros](https://www.inpost.es/quienes-somos) – 2021: «Adquisición de Mondial Relay. Nuevo nombre, misma misión.»
-- [InPost España: mondialrelay.es](https://www.mondialrelay.es/) – mondialrelay.es lleva ahora a inpost.es
+- [InPost España: mondialrelay.es](https://www.inpost.es/) – mondialrelay.es lleva ahora a inpost.es
 - [GLS: Preguntas frecuentes para recibir paquetes](https://gls-group.com/ES/es/faq/recibir-paquetes/) – 7 días naturales tras el primer intento, «Depositado en Parcel Shop», EconomyParcel con un solo intento y Parcel Shop más cercano, «Recoger en GLS Point», más de 10 500 GLS Points, documento oficial en el Parcel Shop, cambio de dirección autorizado por la tienda (leído el 14 de noviembre de 2026)
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 10 días en Punto Collectt, 5 en Locky, recordatorios por email o SMS, retirado y gestionado según las condiciones del envío, PIN
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 5 días en Punto Collectt y en Locky, recordatorios por email o SMS, retirado y gestionado según las condiciones del envío, PIN
 - [CTT Express: Preguntas frecuentes sobre Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – otro punto tras una incidencia, cambio gratuito a un Punto Collectt, 20 kg, 160 cm, 60 cm, un bulto, sin servicios adicionales como contrarreembolso o retorno
 - [Correos Express: Recogida en Punto Correos](https://www.correosexpress.es/es/atencion-al-cliente/seguimiento-envio/recogida-en-punto-correos) – PIN por SMS o email, «Visualizar PIN», 7 días naturales desde la llegada, devolución automática al remitente (leído el 14 de noviembre de 2026)
 - [Universal Parcel Scraper: estados de Correos](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/correos-spain/statuses.json) – A disposición del destinatario, Finalizado plazo retirada

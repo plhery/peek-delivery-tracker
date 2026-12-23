@@ -3,7 +3,7 @@ title: Praćenje NACEX: broj, statusi i kontakt
 description: Pratite NACEX paket u Španjolskoj, Portugalu ili Andori: format ureda/dostavnice, španjolski statusi, NACEX.shop točke, rokovi i 900 100 000.
 slug: nacex-pracenje-posiljke
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pratite NACEX pošiljku diljem Španjolske, Portugala, Andore i Nizozemske unosom njezina broja pošiljke (četveroznamenkasti franšizni ured, kosa crta i osmeroznamenkasta dostavnica) na [nacex.es](https://www.nacex.es/) ili u polje iznad. Osnovan 1995. godine i dio grupe Logista, NACEX upravlja s više od 4.000 NACEX.shop točaka i paketomata te ne može pretraživati po broju narudžbe ili poštanskom broju; za korisničku podršku u Španjolskoj nazovite 900 100 000 ili pišite na atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Redci `Solución de entrega…` označavaju dogovor, a ne završetak: paket se p
 
 **NACEX.shop točke:** više od 4.000 trgovina i paketomata u Španjolskoj i Portugalu, od kojih mnogi rade i vikendom. Paket poslan na takvu točku spreman je za preuzimanje sljedećeg radnog dana, od 09:00 ili do 12:00 ovisno o lokaciji, a NACEX vam javlja kad stigne. [NACEX Finder](https://www.nacex.es/irCerca.do) navodi točke i urede. NACEX ne objavljuje rok čuvanja za točke ni paketomate.
 
-**U uredu NACEX:** paket čeka do 15 dana, a zatim se vraća pošiljatelju. Javite uredu da dolazite, pa ga preuzmite od ponedjeljka do petka; radno vrijeme ovisi o uredu. Ako ga netko preuzima umjesto vas, treba vaše potpisano ovlaštenje i presliku vašeg osobnog dokumenta.
+**U uredu NACEX:** paket čeka do 15 dana, a zatim se vraća pošiljatelju. Javite uredu da dolazite, pa ga preuzmite od ponedjeljka do petka; radno vrijeme ovisi o uredu. Ako ga netko preuzima umjesto vas, treba vaše potpisano ovlaštenje i presliku vašeg osobnog dokumenta, ili sigurnosni PIN koji vam NACEX šalje SMS-om ili e-poštom.
 
 Subotnja dostava, od 09:00 do 13:00, dodatno je plaćena usluga za mjesta s franšiznim uredom NACEX i do 15 km oko njega; na Kanarskim otocima vrijedi samo za dokumente. Nedjelje nisu radni dani. Paket možete odbiti na vratima tako što to kažete dostavljaču.
 
@@ -78,13 +78,11 @@ Praćenje pokazuje `Entregado`, ali niste ništa primili? Pogledajte [dostavljen
 
 Stranice NACEX-a navode ove podatke, bez radnog vremena za telefon, e-poštu ili chat:
 
-- **Španjolska:** 900 100 000, besplatno (+34 na engleskim stranicama, koje ne navode radi li iz inozemstva), atencion.cliente@nacex.com i chat uživo na [stranici za kontakt](https://www.nacex.es/irContactenosContacto.do).
+- **Španjolska:** +34 919 34 10 05 ili 900 100 000, besplatno (+34 na engleskim stranicama, koje ne navode radi li iz inozemstva), atencion.cliente@nacex.com i chat uživo na [stranici za kontakt](https://www.nacex.es/irContactenosContacto.do).
 - **Andora:** nema vlastiti telefon ni e-poštu; koristite španjolske kanale i karticu Andore u Finderu.
 - **Portugal:** 800 200 077, besplatno, atencao.cliente@nacex.com i chat na [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Vaš lokalni ured:** u NACEX Finderu iznad.
 - **Reklamacije:** NACEX-ova [stranica za reklamacije](https://www.nacex.es/irReclamaciones.do).
-
-Stranice za kontakt NACEX-a ne navode WhatsApp broj.
 
 ## Praćenje NACEX paketa uz Peek
 
@@ -108,7 +106,7 @@ Uz NACEX 19:00 H dostava je prije 19:00 sljedećeg radnog dana diljem kontinenta
 
 ### Koliko dugo ured NACEX čuva paket?
 
-Do 15 dana u franšiznom uredu NACEX prije povrata pošiljatelju; obavijestite ured i preuzmite od ponedjeljka do petka (netko drugi treba vaše potpisano ovlaštenje i presliku osobnog dokumenta).
+Do 15 dana u franšiznom uredu NACEX prije povrata pošiljatelju; obavijestite ured i preuzmite od ponedjeljka do petka (netko drugi treba vaše potpisano ovlaštenje i presliku osobnog dokumenta, ili vaš PIN).
 
 ### Mogu li promijeniti adresu dostave NACEX paketa?
 

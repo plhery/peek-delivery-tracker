@@ -3,7 +3,7 @@ title: Suivi Lingdong International : numéro SZLD et statuts
 description: Suivi colis Lingdong International (领东国际) : numéro SZLD, sens des statuts chinois-anglais, qui livre à l'arrivée, frais de douane et contact.
 slug: suivi-lingdong
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, 深圳市领东国际货运代理有限公司) est un transitaire de Shenzhen qui expédie à l'étranger les commandes de boutiques en ligne chinoises. Ses numéros propres commencent par `SZLD` suivi de dix chiffres : colle le tien dans le champ ci-dessus ou dans la case 快件查询 sur lingdong56.com pour suivre ton colis.
@@ -77,7 +77,7 @@ Lingdong n'indique pas quelle société assure le dernier kilomètre sur chaque 
 
 Sur lingdong56.com, rédigé uniquement en chinois :
 
-- **Téléphone :** deux numéros de portable chinois affichés dans l'en-tête du site et sur la page de contact (联系我们), sans horaires ni langues annoncés.
+- **Téléphone :** deux numéros de portable chinois affichés dans l'en-tête du site et sur la page de contact (联系我们) : `173 3900 3327` et `18905025944` (avec +86 depuis l'étranger), sans horaires ni langues annoncés.
 - **QQ :** les boutons de discussion du site (devis, grands comptes, colis en anomalie, indemnisations et réclamations) ouvrent tous une conversation sur QQ, une messagerie chinoise.
 - **Adresse :** 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, dans le district de Bao'an, à Shenzhen.
 

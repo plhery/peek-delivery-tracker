@@ -3,7 +3,7 @@ title: Sledenje NACEX: številka, statusi in stik
 description: Sledite paketu NACEX v Španiji, na Portugalskem ali v Andori: oblika poslovalnice/dobavnice, španski statusi, točke NACEX.shop, roki in 900 100 000.
 slug: nacex-sledenje-posiljki
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sledite paketu NACEX po Španiji, Portugalskem, Andori in Nizozemskem tako, da vnesete njegovo številko pošiljke (4-mestna franšizna poslovalnica, poševnica in 8-mestna dobavnica) na [nacex.es](https://www.nacex.es/) ali v zgornje polje. NACEX, ustanovljen leta 1995 in del skupine Logista, upravlja več kot 4.000 točk NACEX.shop in paketomatov ter ne more iskati po številki naročila ali poštni številki; za podporo strankam v Španiji pokličite 900 100 000 ali pišite na atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Vrstice `Solución de entrega…` so dogovori, ne zaključki: paket se znova pre
 
 **Točke NACEX.shop:** več kot 4.000 trgovin in paketomatov v Španiji in na Portugalskem, veliko jih je odprtih tudi ob koncih tedna. Paket, poslan na takšno točko, je pripravljen za prevzem naslednji delovni dan, od 09:00 ali do 12:00 glede na točko, NACEX pa vas obvesti, ko prispe. [NACEX Finder](https://www.nacex.es/irCerca.do) navaja točke in poslovalnice. NACEX ne objavlja roka hrambe za točke ali paketomate.
 
-**V poslovalnici NACEX:** paket čaka do 15 dni, nato se vrne pošiljatelju. Poslovalnici sporočite, da prihajate, in ga prevzemite od ponedeljka do petka; delovni čas se razlikuje po poslovalnicah. Če ga prevzame nekdo drug namesto vas, potrebuje vaše podpisano pooblastilo in fotokopijo vašega osebnega dokumenta.
+**V poslovalnici NACEX:** paket čaka do 15 dni, nato se vrne pošiljatelju. Poslovalnici sporočite, da prihajate, in ga prevzemite od ponedeljka do petka; delovni čas se razlikuje po poslovalnicah. Če ga prevzame nekdo drug namesto vas, potrebuje vaše podpisano pooblastilo in fotokopijo vašega osebnega dokumenta, ali varnostni PIN, ki vam ga NACEX pošlje po SMS-u ali e-pošti.
 
 Sobotna dostava, od 09:00 do 13:00, je plačljiva dodatna storitev za kraje s franšizno poslovalnico NACEX in do 15 km okoli nje; Kanarski otoki dobijo samo dokumente. Nedelje niso delovni dnevi. Paket lahko zavrnete na vratih, tako da to poveste kurirju.
 
@@ -78,13 +78,11 @@ Sledenje kaže `Entregado`, vendar nimate ničesar? Glejte [dostavljeno, a nepre
 
 Spletne strani NACEX navajajo naslednje podatke, brez delovnega časa za telefon, e-pošto ali klepet:
 
-- **Španija:** 900 100 000, brezplačno (+34 na angleških straneh, ki ne navajajo, ali deluje iz tujine), atencion.cliente@nacex.com in klepet v živo na [strani za stik](https://www.nacex.es/irContactenosContacto.do).
+- **Španija:** +34 919 34 10 05 ali 900 100 000, brezplačno (+34 na angleških straneh, ki ne navajajo, ali deluje iz tujine), atencion.cliente@nacex.com in klepet v živo na [strani za stik](https://www.nacex.es/irContactenosContacto.do).
 - **Andora:** brez lastnega telefona ali e-pošte; uporabite španske kanale in zavihek Andora v Finderju.
 - **Portugalska:** 800 200 077, brezplačno, atencao.cliente@nacex.com in klepet na [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Vaša lokalna poslovalnica:** v zgornjem NACEX Finderju.
 - **Reklamacije:** [stran za reklamacije](https://www.nacex.es/irReclamaciones.do) NACEX.
-
-Strani za stik NACEX ne navajajo številke WhatsApp.
 
 ## Sledenje paketom NACEX s Peek
 
@@ -108,7 +106,7 @@ S storitvijo NACEX 19:00 H je dostava pred 19:00 naslednji delovni dan po celins
 
 ### Kako dolgo poslovalnica NACEX hrani paket?
 
-Do 15 dni v franšizni poslovalnici NACEX, preden se vrne pošiljatelju; obvestite poslovalnico in ga prevzemite od ponedeljka do petka (nekdo drug potrebuje vaše podpisano pooblastilo in fotokopijo osebnega dokumenta).
+Do 15 dni v franšizni poslovalnici NACEX, preden se vrne pošiljatelju; obvestite poslovalnico in ga prevzemite od ponedeljka do petka (nekdo drug potrebuje vaše podpisano pooblastilo in fotokopijo osebnega dokumenta, ali vaš PIN).
 
 ### Ali lahko spremenim naslov dostave paketa NACEX?
 

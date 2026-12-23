@@ -3,7 +3,7 @@ title: 4PX jälgimine: numbrid, staatused ja kontakt
 description: Jälgi 4PX pakki Hiinast: milline 4PX number välja näeb, mida iga staatus tähendab, kes tarnib viimase miili ja kellelt küsida, kui jälgimine seisab.
 slug: 4px-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) on Shenzhenis Hiinas asuv piiriülene logistikaettevõte, mis saadab veebimüüjate pakke välismaale ja annab need viimase miili tarneks üle sinu riigi vedajale. Jälgi numbrit 4PX enda saidil [track.4px.com](https://track.4px.com/) või ülaltoodud kastis. Number tuleb poest või platvormilt, kust sa ostsid, sinu tellimuse tarneandmete alt.
@@ -94,7 +94,7 @@ Müüja on loonud saadetise ja saatnud selle andmed, kuid 4PX ei ole pakki veel 
 
 ### Kui kaua 4PX tarne aega võtab?
 
-4PX ei avalda saajatele tarneaegu, seega lähtu hinnangust, mida pood või platvorm sinu tellimusele näitab. Kui 15 päeva jooksul midagi ei liigu, käsitleb 4PX pakki seiskununa.
+4PX ei avalda saajatele tarneaegu, seega lähtu hinnangust, mida pood või platvorm sinu tellimusele näitab. Müüjatele lubab 4PX väikepakkidele olenevalt teenusest 3–10, 7–10 või 15–28 tööpäeva. Kui 15 päeva jooksul midagi ei liigu, käsitleb 4PX pakki seiskununa.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – numbrireeglid, koondsildid, tõlge, kast Terminal Service Provider

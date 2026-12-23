@@ -3,7 +3,7 @@ title: Tracciamento Colissimo e La Poste: stati, consegna e FAQ
 description: Traccia un pacco Colissimo o La Poste dalla Francia: formati del codice, significato degli stati francesi, consegna in Italia e Svizzera, reclami e contatti.
 slug: tracciamento-colissimo-la-poste
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo è il servizio pacchi di La Poste, l'operatore postale nazionale francese. Se in Italia o nella Svizzera italiana aspetti un ordine o una raccomandata spedita dalla Francia, incolla il numero di tracciamento – oppure un link di `laposte.fr` – nel riquadro qui sopra. Il tracciamento diretto di La Poste si consulta su `laposte.fr`, e il codice ti viene fornito dal mittente o nell'e-mail di spedizione del negozio.
@@ -60,8 +60,8 @@ Quando la spedizione lascia la Francia, il tracciamento di La Poste può indicar
 Secondo l'Arcep e l'annuario ufficiale francese *Service-Public.fr*, puoi contattare La Poste così:
 
 - **Dall'Italia e dalla Svizzera:** `+33 810 821 821` (servizio clienti internazionale, in francese o inglese), dal lunedì al venerdì dalle 8:30 alle 19:00 (ora francese), 0,06 € al minuto più il costo della chiamata.
-- **Dalla Francia:** `3631`, dal lunedì al venerdì 8:30–19:00 e il sabato 8:30–13:00 (servizio gratuito più il costo di una chiamata verso rete fissa).
-- **Online e per posta:** modulo sul sito `laposte.fr` oppure posta ordinaria a `Service consommateurs, 99 999 LA POSTE`.
+- **Dalla Francia:** `3631`, dal lunedì al venerdì 8:30–19:00 e il sabato 8:30–13:00, esclusi i festivi (servizio gratuito più il costo di una chiamata verso rete fissa).
+- **Online e per posta:** [modulo di contatto e reclamo](https://aide.laposte.fr/kb/fr/page/nous-contacter/) (in francese) oppure posta ordinaria a `Service consommateurs, 99 999 LA POSTE`.
 
 > **Attenzione a SMS ed e-mail truffa:** Il portale governativo francese *Cybermalveillance.gouv.fr* ricorda che La Poste, per i propri ritiri in Francia, **non chiede mai via SMS o e-mail di pagare per ritirare un pacco** (puoi segnalare il phishing a nome di La Poste a `phishing@laposte.fr` e, in Francia, gli SMS sospetti al `33700`). Tieni però conto del recapito nel tuo Paese: per una spedizione proveniente da fuori UE in **Italia**, [Poste Italiane](carrier:poste-italiane) riscuote gli oneri doganali alla consegna (in contanti o tramite POS dove previsto) oppure online tramite il servizio ufficiale *Gestione delle spese di importazione* su `poste.it`, mentre in **Svizzera** gli oneri d'importazione sono gestiti dal vettore che consegna come [La Posta Svizzera](carrier:swiss-post). Non seguire link sospetti: controlla sempre direttamente su `laposte.fr`, sul sito ufficiale del corriere locale o su Peek. Leggi anche [come riconoscere gli SMS truffa sui pacchi](guide:delivery-scam-texts).
 

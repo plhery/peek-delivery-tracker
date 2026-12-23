@@ -3,7 +3,7 @@ title: Śledzenie Swiss Post Cargo: statusy, dostawa i kontakt
 description: Śledź przesyłkę Swiss Post Cargo: jaki numer działa, co znaczą Data entry POST i Loaded for Delivery, dostawa towaru paletowego oraz kontakt.
 slug: sledzenie-swiss-post-cargo
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo to marka transportu towarowego Swiss Post: palety i inne ładunki przewożone ciężarówkami, od pojedynczych sztuk po całopojazdowe ładunki, a nie zwykłe paczki pocztowe. Przesyłkę możesz śledzić na jej stronie Track & Trace (tt.swisspost-cargo.com) za pomocą kodu kreskowego lub numeru referencyjnego od nadawcy, albo wklejając go w pole powyżej. Jeśli masz zwykły numer paczki Swiss Post, należy on na [stronę Swiss Post](carrier:swiss-post).
@@ -61,7 +61,7 @@ Klientem Swiss Post Cargo jest sklep (usługi zamawiają firmy), więc opóźnie
 
 ## Kontakt Swiss Post Cargo
 
-Swiss Post Cargo obsługuje zlecenie sklepu, więc zacznij od sklepu. Broszura towarowa Swiss Post podaje kontakt dla klientów biznesowych bez numeru telefonu: Customer Service Transport CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo obsługuje zlecenie sklepu, więc zacznij od sklepu. Swiss Post Cargo nie ma centralnej infolinii. Na [stronie kontaktowej](https://www.swisspost-cargo.com/ch-en/help-and-contact) podaje adres Kundenmanagement.cargo@post.ch dla przesyłek towarowych (tylko klienci biznesowi), a dla mebli i sprzętu AGD z usługi montażu numer +41 58 386 74 74, od poniedziałku do piątku 09:00–12:00 i 14:00–17:00, oraz adres aufstellservice@post.ch.
 
 Dla zwykłych listów i paczek Swiss Post (nie Cargo) infolinia Swiss Post działa pod numerem +41 848 888 888 (0,08 CHF za minutę ze szwajcarskiego numeru stacjonarnego), od poniedziałku do piątku 07:30–18:00 oraz w soboty 08:00–12:00 (czasu szwajcarskiego).
 
@@ -85,7 +85,7 @@ Tak, PostLogistics działa teraz pod marką Swiss Post Cargo. Jej dawny serwis t
 
 ### Czy Swiss Post Cargo ma adres e-mail?
 
-Broszura towarowa Swiss Post podaje adres sales.ls4@post.ch dla klientów biznesowych. Jako odbiorca napisz najpierw do sklepu, który zamówił transport.
+Tak. Na stronie kontaktowej Swiss Post Cargo podaje Kundenmanagement.cargo@post.ch dla klientów biznesowych i aufstellservice@post.ch dla usługi montażu. Jako odbiorca napisz najpierw do sklepu, który zamówił transport.
 
 ### Dlaczego Swiss Post Cargo wysyła mi SMS?
 
@@ -96,7 +96,7 @@ Często dlatego, że nadawca zamówił powiadomienie o dostawie — broszura wym
 Nie na mapie na żywo. System podaje każdy skan wraz z miejscowością, a broszura towarowa mówi o regularnych aktualizacjach położenia przesyłki.
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – od pojedynczych sztuk po całopojazdowe ładunki, zamówienia firm, następny dzień roboczy, rejony górskie, parter, rozładunek, podpis, dodatki nadawcy w tym druga dostawa, regularne aktualizacje, kontakt w Dintikon i e-mail
+- [Swiss Post Cargo: Small consignments (Truck) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw8Q9OxakkVviRbjm6zMQbEtTv/spc-factsheet-stueckgut-en) – od pojedynczych sztuk po całopojazdowe ładunki, zamówienia firm, następny dzień roboczy, rejony górskie, parter, rozładunek, podpis, dodatki nadawcy w tym druga dostawa, regularne aktualizacje
 - [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo to logistyka towarowa Swiss Post dla firm w Szwajcarii i za granicą
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
 - [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – infolinia listów i paczek, cena, godziny

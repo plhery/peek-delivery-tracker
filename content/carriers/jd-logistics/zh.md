@@ -3,7 +3,7 @@ title: 京东物流（JD Logistics）国际查询：单号、状态与客服
 description: 查询京东物流（JD Logistics/JoyLogistics）国内外与海外仓包裹：JD与VG单号格式、状态含义、美国GOFO衔接与各地客服。
 slug: jingdong-wuliu-jd-logistics-chaxun
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 京东物流（JD Logistics，港交所股票代码 `2618`）是京东集团旗下的综合供应链物流企业，2007 年起自建全国物流网络、2017 年成立京东物流集团、2021 年 5 月在香港联交所上市。在海外市场，京东物流以 JoyLogistics 和 JoyExpress 品牌开展业务，既从美国、英国、澳大利亚等地的海外仓发货，也为跨境卖家承运中国直邮国际小包。国际件可在 [京东物流国际追踪页](https://www.jingdonglogistics.com/Tracking) 查询，中国国内件可在 `jdl.com/orderSearch` 查询，也可以直接把单号粘贴到上方查询框。单号由发货网店提供。
@@ -55,7 +55,7 @@ Peek 识别的京东物流常见单号及易混格式如下（数字均为虚构
 根据 [京东物流国际联系页面](https://www.jingdonglogistics.com/contact) 与 [JDL 联系我们](https://www.jdl.com/en/contactUs)（节假日休息，未注明时区，加拿大与爱尔兰未单列）：
 
 - **美国**：`org.cs.us1@jd.com`，周一至周五 `08:00–17:00`。
-- **英国及欧洲（德、荷、法）**：`org.cs.eu1@jd.com`，周一至周五 `09:00–18:00`。
+- **英国及欧洲（德、荷、法）**：`org.cs.eu1@jd.com`，周一至周五 `09:00–18:00`（法国至 `17:00`）。
 - **澳大利亚**：电话 `+61 2 87239755`、邮箱 `org.cs.intl1@jd.com`，周一至周五 `09:00–18:00`。
 - **中国大陆**：全国热线 `950616`（京东国际快递英文页写作 `0086 950616`），其网站另设「Online Consultation」在线客服。
 

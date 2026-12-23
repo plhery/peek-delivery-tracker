@@ -3,7 +3,7 @@ title: Rastreamento Cainiao (AliExpress): códigos, status e ajuda
 description: Rastreie encomendas Cainiao do AliExpress no Brasil: códigos LP, CNG e CNBR, significado dos status, prazos, alfândega e suporte.
 slug: rastreamento-cainiao
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A Cainiao é o braço de logística do grupo Alibaba: ela envia pacotes internacionais para vendedores de plataformas como o AliExpress, e seu site de rastreamento, [global.cainiao.com](https://global.cainiao.com/), acompanha exclusivamente encomendas da Cainiao e do AliExpress. Digite o código lá ou na caixa acima. No AliExpress, o número fica em Meus Pedidos: abra o pedido e clique em Rastrear.
@@ -69,7 +69,7 @@ Na terminologia da Cainiao, `Undelivered` abrange destinatário ausente, endere�
 A página de contato em inglês da Cainiao não divulga telefone de suporte ao consumidor; ela informa:
 
 - **E-mail:** `cainiaoglobalcs@service.cainiao.com` (listado como "Customer Service", sem especificar público atendido).
-- **Pedidos AliExpress:** link para o atendimento do AliExpress, cuja Central de Ajuda oferece "Online Service" 24/7.
+- **Pedidos AliExpress:** link para o atendimento do AliExpress, cuja Central de Ajuda oferece um "Online Service".
 
 Os telefones publicados no site chinês atendem a China e lojistas. Na Espanha, a Ecoscooting lista `+34 912 15 93 69`, a linha gratuita `+34 800 00 03 69` e `customersupport@ecoscooting.com` (segunda a sexta das `9:00` às `18:00`, fins de semana das `9:00` às `13:00`); em Portugal, `+351 300 609 006`. Para pedidos enviados ao Brasil, o caminho mais rápido é o vendedor ou o suporte do AliExpress e, na etapa final, a transportadora local exibida no rastreamento.
 

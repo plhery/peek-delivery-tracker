@@ -3,7 +3,7 @@ title: Huaya Express tracking: HYYT-nummers en waar ze stoppen
 description: Volg een Huaya Express-pakket (华亚运通) uit Guangzhou: HYYT…GZ-formaat, scanbetekenissen, waarom updates stoppen bij lokale overdracht en contact.
 slug: huaya-express-pakket-volgen
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) is een expediteur uit Guangzhou die online bestellingen vanuit China naar het buitenland verzendt. Huaya publiceert geen nummerformaat; de vrachtbrieven die Peek kent bestaan uit `HYYT`, twaalf cijfers en `GZ`: plak het jouwe in het vak hierboven of volg de link 物流跟踪 (logistieke tracking) in het bovenste menu van hyytgz.com. De tracking van Huaya stopt bij `It has been handed over to the service provider.` of na enkele scans van de lokale vervoerder (in de VS soms tot `Delivered`), en noemt die vervoerder of zijn nummer nooit, behalve op een lijn via DHL in Duitsland en een lijn naar Mexico, waar het de scans van DHL en J&T Express overneemt, en op een Zweedse lijn die Early Bird noemt.
@@ -63,7 +63,7 @@ Het trackingoverzicht van Huaya noemt geen bezorgbedrijf en geen tweede nummer, 
 
 Wat hyytgz.com vermeldt, allemaal in het Chinees:
 
-- **Telefoon**: 18039073131, dat de site de servicehotline van het bedrijf noemt (公司服务热线). Het is een Chinees mobiel nummer: voeg +86 toe als je van buiten het Chinese vasteland belt. Er worden geen openingstijden of talen genoemd.
+- **Telefoon**: 18039073131, dat de site de servicehotline van het bedrijf noemt (公司服务热线), 19927659392 en, op de contactpagina, 15659593733 (ook op WeChat). Het zijn Chinese mobiele nummers: voeg +86 toe als je van buiten het Chinese vasteland belt. Er worden geen openingstijden of talen genoemd.
 - **E-mail**: 2065332407@qq.com, een QQ Mail-adres aangeduid als bedrijfsmail (公司邮箱).
 - **Formulier**: de pagina 投诉建议 (klachten en suggesties) vraagt om je naam, mobiele nummer, e-mailadres en bericht.
 - **Locatie**: het district Baiyun in Guangzhou (广州市白云区), zoals onderaan de pagina's vermeld.
@@ -96,7 +96,7 @@ Het traject van Huaya eindigt zodra een lokale vervoerder in jouw land het pakke
 
 ### Met wie neem ik contact op bij een vermist of vertraagd Huaya Express-pakket?
 
-Neem contact op met de winkel of marktplaats waar je hebt gekocht: de claimvoorwaarden van Huaya zijn geschreven voor verzenders, en hyytgz.com vermeldt alleen een Chinese mobiele hotline (`18039073131`), een QQ Mail-adres (`2065332407@qq.com`) en een klachtenformulier, allemaal in het Chinees, zonder enige pagina voor ontvangers.
+Neem contact op met de winkel of marktplaats waar je hebt gekocht: de claimvoorwaarden van Huaya zijn geschreven voor verzenders, en hyytgz.com vermeldt alleen Chinese mobiele nummers (`18039073131`, `19927659392`, `15659593733`), een QQ Mail-adres (`2065332407@qq.com`) en een klachtenformulier, allemaal in het Chinees, zonder enige pagina voor ontvangers.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – bedrijfsnaam en logo, bediende winkels, hoofddiensten, de 物流跟踪-links (tracker in het Chinees en Engels, 17TRACK), hotline, bedrijfsmail, Baiyun-adres

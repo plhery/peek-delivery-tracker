@@ -3,7 +3,7 @@ title: Suivi Poczta Polska : numéros, statuts et points relais
 description: Suivre un colis Poczta Polska ou Pocztex : formats de numéro, traduction des statuts, avis de passage, lockers, douane et contacts.
 slug: suivi-poczta-polska
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Poczta Polska est l'opérateur postal public de Pologne, et Pocztex est son service de messagerie. Tu peux suivre un colis ou une lettre recommandée sur la page eMonitoring de Poczta Polska, qui propose une version anglaise, ou coller le numéro dans le champ ci-dessus. Le numéro figure sur la preuve de dépôt de l'expéditeur : la boutique qui a envoyé le colis le possède, et les SMS et avis de Poczta Polska le reprennent.
@@ -121,8 +121,8 @@ Pas en tant que destinataire. Les conditions de Poczta Polska réservent les cha
 - [Poczta Polska : eMonitoring (anglais)](https://emonitoring.poczta-polska.pl/?lang=en) – exemples, message d'erreur, caractère informatif, kontakt@
 - [Poczta Polska : eMonitoring](https://emonitoring.poczta-polska.pl/) – version polonaise, libellés de statut
 - [Pocztex : Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – suivi Pocztex
-- [Poczta Polska : Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – livraison, avis, points, lockers, délais, réclamations, garantie
-- [Poczta Polska : Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo, garde, perte, réclamations internationales
+- [Poczta Polska : Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – livraison, avis, points, lockers, délais, réclamations, garantie
+- [Poczta Polska : Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, garde, perte, réclamations internationales
 - [Poczta Polska : Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – liste des événements et caractère évolutif
 - [Poczta Polska : Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – commerces partenaires, lockers, pas de redirection, Contact Center
 - [Pocztex : FAQ](https://www.pocztex.pl/en/faq-en/) – notifications, points de retrait, procès-verbal de dommage

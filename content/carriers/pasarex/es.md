@@ -3,10 +3,10 @@ title: Rastreo PasarEX — códigos AMZPSR, aduana, PQR y teléfonos
 description: Rastreo PasarEX (Pasar Express) en Colombia, Chile, Panamá y Barbados: guía AMZPSR de Amazon, estados de aduana, reclamos PQR y teléfonos de soporte.
 slug: rastreo-pasarex
 published: 2026-11-23
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
-PasarEX (marca comercial de *PASAR EXPRESS SAS*, empresa colombiana fundada en 1993) gestiona transporte expreso, carga aérea, despacho aduanero y última milla para comercio electrónico en **Colombia**, **Chile**, **Panamá** y **Barbados**, con centro logístico en Miami y rutas desde China. Para rastrear tu envío — incluida una guía `AMZPSR` de Amazon o un enlace `tracking.pasarex.com/?awb=...` — pégalo en la casilla de arriba y elige PasarEX.
+PasarEX (marca comercial de *PASAR EXPRESS SAS*, empresa colombiana fundada en 1993) gestiona transporte expreso, carga aérea, despacho aduanero y última milla para comercio electrónico en **Colombia**, **Chile**, **Panamá** y **Barbados**, con centro logístico en Miami y rutas desde China. Para rastrear tu envío — incluida una guía `AMZPSR` de Amazon o un enlace `tracking.pasarex.com/?awb=...` — pégalo en la casilla de arriba.
 
 Como agente aduanero, PasarEX refleja todo el trayecto desde el manifiesto electrónico hasta la llegada de la carga consolidada, la aduana, las bodegas y el reparto local.
 
@@ -45,7 +45,7 @@ Como PasarEX gestiona la nacionalización y luego la última milla, conviene ten
 
 ## Seguir envíos de PasarEX con Peek
 
-Pega tu número o un enlace de `tracking.pasarex.com/?awb=...` en Peek, que sigue a más de 5.500 transportistas. Un enlace va a PasarEX directamente. Por un número suelto, Peek nunca pregunta a PasarEX: puede preguntar a otros transportistas con la misma forma, luego consulta servicios de seguimiento («Comprobando servicios de seguimiento…») y archiva el paquete con PasarEX solo si un servicio de seguimiento lo atribuye a PasarEX, y a ningún otro transportista, con pasos fechados. Así que pulsa «Cambiar» y elige PasarEX (en «Encaja con este número» para un número `AMZPSR`), o usa «Cambiar transportista» en un paquete ya añadido.
+Pega tu número o un enlace de `tracking.pasarex.com/?awb=...` en Peek, que sigue a más de 5.500 transportistas. Un número `AMZPSR` o un enlace van a PasarEX directamente. Con cualquier otro número suelto, Peek no pregunta a PasarEX por sí solo: puede preguntar a otros transportistas con la misma forma, luego consulta servicios de seguimiento («Comprobando servicios de seguimiento…») y archiva el paquete con PasarEX solo si un servicio de seguimiento lo atribuye a PasarEX, y a ningún otro transportista, con pasos fechados. Así que pulsa «Cambiar» y elige PasarEX, o usa «Cambiar transportista» en un paquete ya añadido.
 
 El rastreador de PasarEX pide marcar una casilla reCAPTCHA en cada consulta, así que Peek lo lee mediante el [adaptador de PasarEX en universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pasarex) con un asistente de navegador. Lee la descripción, la ciudad y la hora de cada movimiento y ordena el historial del más reciente al más antiguo en lugar de por los encabezados de PasarEX. PasarEX da horas locales sin desfase: Peek fecha cada una en la zona de su ciudad (hora de Nueva York para Miami, de Bogotá para Bogotá, Medellín y Cali, y la de Santiago, Panamá o Barbados para esos lugares), un movimiento sin ciudad en la de su vecino, y si no en hora de Bogotá, y muestra cada movimiento en el reloj de tu dispositivo. El portal de PasarEX no muestra fecha estimada de entrega, peso ni comprobante firmado.
 
@@ -71,7 +71,7 @@ PasarEX publica teléfonos y correos para cada país:
 
 ### ¿Qué es un código de seguimiento que empieza por `AMZPSR`?
 
-`AMZPSR` seguido de 9 dígitos (15 caracteres en total, como `AMZPSR482917360`, inventado) es un número de Amazon que el rastreador de PasarEX consulta. Ningún otro transportista en Peek tiene esta forma, pero Peek no pregunta a PasarEX por sí solo: elígelo en «Encaja con este número».
+`AMZPSR` seguido de 9 dígitos (15 caracteres en total, como `AMZPSR482917360`, inventado) es un número de Amazon que el rastreador de PasarEX consulta. Ningún otro transportista en Peek tiene esta forma, así que Peek lo reconoce al momento como PasarEX.
 
 ### ¿Qué significa `Orden de pedido recibida - paquete no arribado` en PasarEX?
 

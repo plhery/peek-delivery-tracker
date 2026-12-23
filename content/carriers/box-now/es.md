@@ -3,10 +3,10 @@ title: Seguimiento BOX NOW: taquillas, códigos PIN y estados
 description: Sigue un paquete de BOX NOW en Grecia, Chipre, Bulgaria, Croacia o Eslovenia: ID de 10 dígitos, estados, código PIN, plazos de recogida y contactos.
 slug: seguimiento-box-now
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-BOX NOW es un servicio de paquetería que entrega únicamente en sus propias taquillas automáticas, abiertas las 24 horas todos los días, en Grecia, Chipre, Bulgaria y Croacia. En Eslovenia también opera taquillas, pero la tienda puede enviar además el paquete a tu dirección con entrega bajo firma. Sigue tu paquete con su ID de 10 dígitos en la página «Track your parcel» del sitio de BOX NOW de tu país, en la app de BOX NOW o en la casilla de arriba. El número llega en el correo electrónico y en el SMS o mensaje de Viber que recibes cuando la tienda reserva el envío.
+BOX NOW es un servicio de paquetería que entrega en sus propias taquillas automáticas, abiertas las 24 horas todos los días, en Grecia, Chipre, Bulgaria, Croacia y Eslovenia. En Croacia y Eslovenia, la tienda también puede enviar el paquete a tu dirección, con entrega bajo firma. Sigue tu paquete con su ID de 10 dígitos en la página «Track your parcel» del sitio de BOX NOW de tu país, en la app de BOX NOW o en la casilla de arriba. El número llega en el correo electrónico y en el SMS o mensaje de Viber que recibes cuando la tienda reserva el envío.
 
 ## Dónde encontrar tu número de seguimiento de BOX NOW
 
@@ -78,13 +78,13 @@ Fíate de la hora «Last pick up time» en la página de seguimiento. Un paquete
 
 Datos publicados en los sitios oficiales de BOX NOW (hora de Europa Oriental en Grecia, Chipre y Bulgaria; hora de Europa Central en Croacia y Eslovenia):
 
-- **Grecia:** +30 211 1005 333, de lunes a viernes de 08:00 a 20:00 y sábados de 10:00 a 18:00, según su carta al consumidor (su página de contacto no lista teléfono). Incidencias de paquetes: dema@boxnow.gr (nombre, teléfono, *voucher ID*); consultas generales: care@boxnow.gr; o formulario de contacto.
+- **Grecia:** +30 211 1005 304 en su página de contacto, +30 211 1005 333 en su carta al consumidor, que da el horario: de lunes a viernes de 08:00 a 20:00 y sábados de 10:00 a 18:00. Incidencias de paquetes: dema@boxnow.gr (nombre, teléfono, *voucher ID*); consultas generales: care@boxnow.gr; o formulario de contacto.
 - **Chipre:** centro de llamadas +357 240 42000, de lunes a viernes de 8:00 a 20:00 y sábados de 10:00 a 18:00. Incidencias de paquetes: dema@boxnow.cy, o formulario de contacto.
 - **Bulgaria:** centro de llamadas 0700 70 774 (+359 700 70 774), de lunes a viernes de 08:00 a 21:00, sábados de 09:00 a 20:00 y domingos de 09:00 a 17:00. Correo: support@boxnow.bg, o «Problem with parcel delivery» en el formulario.
 - **Croacia:** centro de llamadas +385 1 7000 900, de lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 14:00. Correo: podrska@boxnow.hr, o formulario de contacto.
 - **Eslovenia:** centro de llamadas +386 1 330 6111, de lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 14:00. Correo: podpora@boxnow.si, o formulario de contacto.
 
-Ninguna de las webs especifica el coste de la llamada.
+Según el acuerdo de usuario de Chipre, la llamada a su número es gratuita; las demás webs no especifican el coste.
 
 ## Seguir un paquete de BOX NOW con Peek
 
@@ -112,13 +112,13 @@ No: el PIN llega por mensaje de texto y la página de seguimiento funciona sin a
 - [BOX NOW Greece: FAQ](https://www.boxnow.gr/en/faq) – ID de 10 dígitos, PIN, plazo de guarda, días y tiempos de entrega, «Change Locker», taquilla llena, contra reembolso, devoluciones, dema@
 - [BOX NOW Greece: Where can I find my tracking number?](https://www.boxnow.gr/en/my-tracking-number) – correo y SMS o Viber
 - [BOX NOW Greece: Track your parcel](https://www.boxnow.gr/en/track) – estados, última hora de recogida, botones ampliar y reenviar
-- [BOX NOW Greece: Contact us](https://www.boxnow.gr/en/get-in-touch) – voucher ID, dema@, care@, reporting@
+- [BOX NOW Greece: Contact us](https://www.boxnow.gr/en/get-in-touch) – teléfono, voucher ID, dema@, care@, reporting@
 - [BOX NOW: Χάρτης Υποχρεώσεων προς τον Καταναλωτή](https://www.boxnow.gr/consumer-services-map) – teléfono y horario en Grecia
 - [BOX NOW Greece: Επικοινωνία](https://www.boxnow.gr/get-in-touch) – retrasos, paquete erróneo, daños con fotos
 - [BOX NOW Greece: Όροι Χρήσης Υπηρεσιών Ταχυμεταφοράς](https://www.boxnow.gr/terms-of-use-for-shipping-services) – devolución tras vencer plazo, indemnización al remitente, 6 meses, 15 días laborables
 - [BOX NOW Cyprus: FAQ](https://boxnow.cy/en/faq) – plazo de guarda, plazos de entrega, «Change Locker», taquilla llena, taquilla que no abre
 - [BOX NOW Cyprus: Let's get in touch](https://boxnow.cy/en/get-in-touch) – centro de llamadas y horario, dema@boxnow.cy
-- [BOX NOW Cyprus: Individual Agreement](https://boxnow.cy/en/individual-agreement) – reclamaciones en 2 meses
+- [BOX NOW Cyprus: Individual Agreement](https://boxnow.cy/en/individual-agreement) – reclamaciones en 2 meses, llamadas gratuitas
 - [BOX NOW Cyprus: Track your parcel](https://boxnow.cy/en/track) – estados chipriotas
 - [BOX NOW Bulgaria: FAQ](https://boxnow.bg/en/faq) – solo taquillas, 48 más 48 horas, plazo de entrega, cambio de taquilla en la app, formulario de devoluciones
 - [BOX NOW Bulgaria: Contact us](https://boxnow.bg/en/get-in-touch) – centro de llamadas y horario, support@
@@ -127,7 +127,7 @@ No: el PIN llega por mensaje de texto y la página de seguimiento funciona sin a
 - [BOX NOW Bulgaria: Track your parcel](https://boxnow.bg/en/track) – estados del sitio búlgaro
 - [BOX NOW Croatia: FAQ](https://boxnow.hr/en/faq) – 96 horas, 5 días laborables, notificaciones en la app, devoluciones
 - [BOX NOW Croatia: Contact](https://boxnow.hr/en/get-in-touch) – centro de llamadas y horario
-- [BOX NOW Croatia: Uvjeti korištenja usluga dostave](https://boxnow.hr/terms-of-use-for-shipping-services) – 3 o 5 días laborables, redirección en la app, daños en 4 horas, plazos de reclamación
+- [BOX NOW Croatia: Uvjeti korištenja usluga dostave](https://boxnow.hr/terms-of-use-for-shipping-services) – 3 o 5 días laborables, entrega a domicilio bajo firma, redirección en la app, daños en 4 horas, plazos de reclamación
 - [BOX NOW Croatia: Track your parcel](https://boxnow.hr/en/track) – estados croatas, «Being delivered»
 - [BOX NOW Croatia: Česta pitanja](https://boxnow.hr/faq) – 5 días, formulario de devoluciones BOX NOW (croata)
 - [BOX NOW Croatia: Naslovna](https://boxnow.hr/) – 48 horas tras procesar la tienda el pedido (croata)

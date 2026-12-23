@@ -3,7 +3,7 @@ title: Rastreamento Poczta Polska: códigos, status e retirada
 description: Rastreie encomendas Poczta Polska ou Pocztex: formatos do código, significado de cada status, avisos, pontos de retirada, armários, alfândega e contato.
 slug: rastreamento-poczta-polska
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A Poczta Polska é a empresa estatal de correios da Polônia, e a Pocztex é o seu serviço de entregas expressas. Rastreie uma encomenda ou carta registrada na página eMonitoring da Poczta Polska, que possui versão em inglês, ou cole o código na caixa acima. O número consta no comprovante de postagem do remetente — portanto a loja que enviou possui o código — e também aparece nos SMS e avisos enviados pela própria Poczta Polska.
@@ -121,8 +121,8 @@ Não como destinatário. Os termos da Poczta Polska deixam alterações de ender
 - [Poczta Polska: eMonitoring (English)](https://emonitoring.poczta-polska.pl/?lang=en) – exemplos, mensagem de erro, caráter informativo e e-mail kontakt@
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – versão em polonês e textos de status
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – rastreamento Pocztex
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – entrega, avisos, pontos, armários, prazos, reclamações e garantia
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo, guarda, extravio e reclamações internacionais
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – entrega, avisos, pontos, armários, prazos, reclamações e garantia
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, guarda, extravio e reclamações internacionais
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – lista de eventos e ressalva sobre mudanças
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – comércios parceiros, armários, impossibilidade de redirecionamento e Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – notificações, pontos de retirada e termo de avaria

@@ -3,7 +3,7 @@ title: Quick Rabbit 物流查询：PKG 单号、状态与 Citibox
 description: 查询西班牙 Quick Rabbit 包裹：PKG 单号格式、西班牙语物流状态中文解释、Citibox 快递柜、修改派送信息与理赔。
 slug: quick-rabbit-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 Quick Rabbit 是一家总部位于马德里、面向网店与零售商的西班牙配送公司，在西班牙各地提供送货上门、自提点和 Citibox 快递柜服务。你可以在 [Quick Rabbit 查件页](https://web.quickrabbit.es/es/tracking) 输入 `PKG` 编码查件，或直接粘贴到上方输入框。Quick Rabbit 说明该编码位于你的确认邮件或发货回执中。
@@ -69,9 +69,10 @@ Quick Rabbit 表示其服务覆盖西班牙全部 50 个省，其网站服务页
 
 ## Quick Rabbit 联系方式
 
-- **邮箱：** customer@quickrabbit.es（主要渠道）。紧急异常请在邮件主题注明“URGENT”。
-- **工作时间：** 马德里时间周一至周五 8:00–20:00、周六 9:00–14:00、周日休息（其常见问题注明这是销售团队工作时间）。
-- **地址：** Avenida de Aragón, 404, 28022 Madrid。
+- **邮箱：** info@quickrabbit.es（主要渠道）。紧急异常请在邮件主题注明“URGENT”。
+- **电话：** +34 686 343 261。
+- **工作时间：** 马德里时间周一至周五 9:00–18:00，周六和周日休息（其常见问题注明这是销售团队工作时间）。
+- **地址：** Avenida de Aragón, 404, acceso 19, módulo 1-2, nave 1, 28022 Madrid。
 
 联系页面上的表单仅供企业客户询价使用。
 
@@ -103,12 +104,12 @@ Peek 可以按“每次扫描”、“重要环节”或“仅派送当天”通
 
 ### 怎么联系 Quick Rabbit？
 
-发送邮件至 customer@quickrabbit.es，紧急情况请在主题写上“URGENT”。具体包裹问题请按联系页要求在查询页面发起理赔。
+发送邮件至 info@quickrabbit.es，紧急情况请在主题写上“URGENT”；也可在马德里时间周一至周五 9:00–18:00 致电 +34 686 343 261。具体包裹问题请按联系页要求在查询页面发起理赔。
 
 :::sources
 - [Quick Rabbit: Seguimiento de Paquetes](https://web.quickrabbit.es/es/tracking) – 追踪码与查找位置、未找到提示、参考号、状态、更新派送信息、理赔、紧急支持
 - [Quick Rabbit: Package Tracking](https://web.quickrabbit.es/en/tracking) – 英文查询页
-- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – 通过查询页理赔、邮箱、紧急异常、工作时间（常见问题注明为销售团队）、地址
+- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – 通过查询页理赔、邮箱、电话、紧急异常、工作时间（常见问题注明为销售团队）、地址
 - [Quick Rabbit: Contact](https://web.quickrabbit.es/en/contact) – 英文联系页
 - [Quick Rabbit: E-commerce & retail logistics in Spain](https://web.quickrabbit.es/en) – 覆盖 50 省、在查询页提交理赔
 - [Quick Rabbit: About Us](https://web.quickrabbit.es/en/about) – 5 年以上经验、合作伙伴

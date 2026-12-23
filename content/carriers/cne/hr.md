@@ -3,7 +3,7 @@ title: CNE Express praćenje pošiljke: 3A5V broj, statusi i pomoć
 description: Pratite CNE Express (递一物流) paket iz Kine: 3A5V format broja, značenje statusa Arrived at destination i carine, lokalni dostavljači, rokovi i kontakt.
 slug: cne-express-pracenje-posiljke
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Pratite paket CNE Expressa (递一物流, CNE EXPRESS CO LTD, osnovan 2003. u Šangaju) iz Kine tako da zalijepite broj formata `3A5V` + 9 znamenki u polje iznad ili na [englesku stranicu za praćenje CNE-a](https://www.cne.com/en/track). CNE prevozi međunarodne narudžbe za prodavače na eBayu, Walmartu, TikToku, Temuu i SHEIN-u te završnu dostavu predaje lokalnim partnerima poput USPS-a, Royal Maila, DHL-a, La Postea, Evrija, GLS-a ili DPD-a — provjerite `Last mile number` pod `Shipment Information` na CNE-ovoj stranici ili prepustite Peeku da automatski nastavi praćenje prepoznatih predaja.
@@ -93,7 +93,7 @@ Klijenti CNE-a su prodavači koji su ugovorili prijevoz: ako paket kasni, izgubi
 Na CNE-ovoj [stranici za kontakt](https://www.cne.com/en/about/contact):
 
 - **Dežurna linija:** 400-021-5600 (kineski servisni broj, National Service Hotline).
-- **Sjedište u Šangaju:** 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Sjedište u Šangaju:** +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Radno vrijeme:** 08:30 do 18:00, od ponedjeljka do nedjelje. CNE ne navodi vremensku zonu; sortirni centri rade neprekidno.
 - **Online obrazac:** obrazac za upite na istoj stranici. Odaberite `Complaint` kao vrstu te unesite telefon, e-poštu, ime, broj za praćenje i poruku.
 
@@ -129,7 +129,7 @@ CNE-ove stranice usluga navode referentne rokove od 3 do 8 radnih dana za CNE Pr
 
 ### Kako kontaktirati CNE Express zbog zaglavljenog ili izgubljenog paketa?
 
-Prvo pitajte prodavača jer prodavač ima ugovor s CNE-om. Za izravni kontakt nazovite kinesku liniju `400-021-5600` ili ured u Šangaju `021-5109 6677` (08:30 do 18:00, od ponedjeljka do nedjelje, bez navedene vremenske zone) ili pošaljite obrazac na [cne.com/en/about/contact](https://www.cne.com/en/about/contact) pod `Complaint`.
+Prvo pitajte prodavača jer prodavač ima ugovor s CNE-om. Za izravni kontakt nazovite kinesku liniju `400-021-5600` ili ured u Šangaju `+86 21-5109 6677` (08:30 do 18:00, od ponedjeljka do nedjelje, bez navedene vremenske zone) ili pošaljite obrazac na [cne.com/en/about/contact](https://www.cne.com/en/about/contact) pod `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – tracker, status labels, lines, Shipment Information, View POD

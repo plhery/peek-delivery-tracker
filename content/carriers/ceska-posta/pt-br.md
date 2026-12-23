@@ -3,7 +3,7 @@ title: Rastreamento Česká pošta (Correios da Tchéquia) e status
 description: Rastreie encomendas da Česká pošta ou Balíkovna: onde achar o código, significado dos status em inglês, entregas não realizadas, prazos de retirada e contatos.
 slug: ceska-posta-czech-post-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Česká pošta (Correios da Tchéquia / Czech Post) é o operador postal nacional da República Tcheca, e a Balíkovna é sua marca de encomendas. Rastreie no [Track & Trace em inglês](https://www.postaonline.cz/en/trackandtrace), no aplicativo Pošta Online ou colando o código na caixa acima. O código está na etiqueta de envio, no SMS ou e-mail da Česká pošta ou no aviso deixado na caixa de correio.
@@ -49,7 +49,7 @@ O Track & Trace funciona em tcheco e inglês. Veja os textos em inglês; nomes d
 - transferir para outra agência postal;
 - reencaminhar para outro endereço na Tchéquia, mediante taxa.
 
-**Balíkovna.** Seus pontos incluem balcões de agências, lojas parceiras e lockers como AlzaBox, OX Point e Penguin Box. O volume aguarda **7 dias corridos** em agência ou loja, e nos lockers até as **7h do segundo dia útil** após a chegada. O prazo Balíkovna não pode ser prorrogado; você recebe lembrete por e-mail ou SMS antes do vencimento, e encomendas não retiradas voltam ao remetente. Se um locker não abrir, ligue para o número nele afixado ou para a Balíkovna em `218 218 218`.
+**Balíkovna.** Seus pontos incluem balcões de agências, lojas parceiras e lockers como AlzaBox, Z-BOX, OX Point e Penguin Box. O volume aguarda **7 dias corridos** em agência ou loja, e nos lockers até as **7h do segundo dia útil** após a chegada. O prazo Balíkovna não pode ser prorrogado; você recebe lembrete por e-mail ou SMS antes do vencimento, e encomendas não retiradas voltam ao remetente. Se um locker não abrir, ligue para o número nele afixado ou para a Balíkovna em `218 218 218`.
 
 **Entrega em domicílio.** A Balíkovna envia SMS no dia e o motorista liga antes; se você não estiver, vai para o ponto de retirada mais próximo. A maioria das encomendas domésticas pode ser retirada em qualquer agência com o código de seis caracteres e seu nome ou número, sem documento.
 
@@ -103,7 +103,7 @@ A Balíkovna informa que a maioria das encomendas fica disponível para retirada
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, horários
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – nunca pede nada por links
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – alertas sobre SMS e e-mails falsos
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – avisos, 15 e 30 dias
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – avisos, 15 e 30 dias
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – rede, entrega no dia seguinte, lockers
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 dias, lockers, entrega não realizada, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – guarda, entrega não realizada, devolução

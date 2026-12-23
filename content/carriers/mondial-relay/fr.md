@@ -3,7 +3,7 @@ title: Mondial Relay suivi : statuts, Point Relais et contact
 description: Suivi colis Mondial Relay (France et Belgique) : numéro à 8 chiffres et code postal, sens des statuts, retrait en Point Relais ou Locker (5 jours) et contact.
 slug: mondial-relay-suivi
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay (groupe InPost) livre en France et en Belgique en Point Relais chez des commerçants de proximité, en Locker et à domicile. Pour suivre ton colis, colle dans le champ ci-dessus ton numéro d'expédition à 8 chiffres, puis le code postal de livraison, ou le code-barres à 26 chiffres ; sur le site de Mondial Relay, saisis le numéro et le code postal du destinataire.
@@ -44,34 +44,34 @@ Sur une livraison en relais, attends `Disponible dans votre Point Relais` avant 
 
 ## Point Relais et Locker Mondial Relay : retrait et délai de garde
 
-Les règles ci-dessous sont celles du site belge de Mondial Relay : pour un colis livré en France, vérifie-les sur son site français.
+Les règles ci-dessous sont celles des sites français et belge de Mondial Relay.
 
 **Retirer le colis.** Mondial Relay te prévient par e-mail ou SMS quand ton colis est disponible. En Point Relais, montre une pièce d'identité (carte d'identité, passeport, permis de conduire) ou donne ton code PIN, reçu par e-mail ou SMS. En Locker, appuie sur « Retirer un colis » à l'écran, puis tape le code de retrait à 6 chiffres reçu par e-mail, par SMS et dans l'appli Mondial Relay.
 
 **Par quelqu'un d'autre.** Au Point Relais, la personne apporte sa pièce d'identité originale, pas une photocopie, et la tienne ; pas besoin de procuration. Tu peux aussi lui donner ton code PIN. En Locker, le code suffit.
 
-**Combien de temps il attend.** En Belgique, 5 jours calendaires, dimanches et jours fériés compris : un colis arrivé un mercredi t'attend jusqu'au lundi suivant inclus. Pas de prolongation possible ; ensuite, le colis repart automatiquement chez l'expéditeur. Pour la France, le tableau du site belge indique aussi 5 jours, en Point Relais comme en Locker.
+**Combien de temps il attend.** En France comme en Belgique, 5 jours calendaires, dimanches et jours fériés compris, en Point Relais comme en Locker : un colis arrivé un mercredi t'attend jusqu'au lundi suivant inclus. Pas de prolongation possible ; ensuite, le colis repart automatiquement chez l'expéditeur.
 
 **Point Relais fermé ou indisponible.** Une fois le colis pris en charge, impossible de changer de Point Relais. Si ton relais ne peut pas recevoir le colis (fermé, en congés ou saturé), Mondial Relay te demande par e-mail ou SMS si tu préfères attendre sa réouverture ou en choisir un autre ; sans réponse, il peut en choisir un proche.
 
 ## Colis Mondial Relay bloqué, perdu ou abîmé : que faire
 
-Les consignes ci-dessous sont celles du site belge de Mondial Relay : en cas de perte ou de dommage, il te renvoie vers l'expéditeur (boutique, vendeur ou particulier).
+Les consignes ci-dessous sont celles des sites français et belge de Mondial Relay : en cas de perte ou de dommage, ils te renvoient vers l'expéditeur (boutique, vendeur ou particulier).
 
-- **Suivi qui ne bouge pas :** lis [pourquoi un suivi ne bouge plus](guide:tracking-not-updating). En Belgique, au-delà de 3 à 6 jours ouvrés, écris à customerservice@mondialrelay.be avec ton numéro de colis.
-- **Pas au Point Relais :** vérifie le suivi, puis contacte l'expéditeur si besoin.
+- **Suivi qui ne bouge pas :** lis [pourquoi un suivi ne bouge plus](guide:tracking-not-updating). En France, si le colis est bloqué au même endroit depuis 5 jours, remplis le [formulaire de contact](https://www.mondialrelay.fr/contact-clients-particuliers/). En Belgique, au-delà de 3 à 6 jours ouvrés, écris à customerservice@mondialrelay.be avec ton numéro de colis.
+- **Pas au Point Relais :** vérifie l'adresse dans le suivi. En France, demande au commerçant de chercher le colis à ton nom, puis remplis le formulaire de contact ; en Belgique, contacte l'expéditeur si besoin.
 - **Perdu :** Mondial Relay contacte l'expéditeur dans les 10 jours suivant la déclaration de perte pour l'indemniser : vois avec lui. Pour un colis Vinted ou d'un autre site partenaire déclaré perdu après enquête, adresse-toi au service clients du site, qui indemnise selon ses propres règles. Mondial Relay rembourse les colis « en avarie » comme les colis perdus.
 - **Abîmé :** si l'emballage est déchiré ou défoncé, refuse le colis au Point Relais : il repart chez l'expéditeur, que tu contactes ensuite. Mondial Relay ne prend plus de réclamation après la remise du colis.
 
 ## Mondial Relay contact : téléphone et e-mail
 
-Relevé le 10 octobre 2026 :
+Relevé le 23 décembre 2026 :
 
-- **France :** consulte la page de contact du site français de Mondial Relay.
+- **France :** [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (prix d'un appel local), du lundi au vendredi de 8 h à 19 h et le samedi de 8 h à 18 h, ou le [formulaire de contact](https://www.mondialrelay.fr/contact-clients-particuliers/).
 - **Belgique :** +32 2 340 06 10 (appel non surtaxé), du lundi au vendredi de 8 h à 19 h et le samedi de 8 h à 18 h, ou customerservice@mondialrelay.be.
 - **Espagne et Portugal :** c'est désormais InPost, sur inpost.es et inpost.pt.
 
-> Mondial Relay ne te demandera jamais de payer des frais additionnels. Son site belge ajoute qu'il ne te demandera pas non plus d'appeler un numéro surtaxé, de faire un virement ou de télécharger un fichier. En France, transfère un SMS suspect au 33700 ; en Belgique, signale-le à suspect@safeonweb.be.
+> Mondial Relay ne te demandera jamais de payer des frais additionnels. Son site belge ajoute qu'il ne te demandera pas non plus d'appeler un numéro surtaxé, de faire un virement ou de télécharger un fichier. En France, transfère un SMS suspect au 33700 et un e-mail suspect à phishing@inpost-group.com ; en Belgique, signale-le à suspect@safeonweb.be.
 
 ## Suivre un colis Mondial Relay avec Peek
 
@@ -85,23 +85,23 @@ Peek affiche le site logistique de chaque scan sur une carte et, quand le site l
 
 ### Combien de temps met un colis Mondial Relay à arriver ?
 
-En Belgique, en moyenne 3 jours ouvrés après la prise en charge pour une livraison en Point Relais, selon l'aide de Mondial Relay ; sa page de suivi parle de 3 à 5 jours.
+En France métropolitaine, 3 à 5 jours ouvrés en moyenne après la prise en charge, selon l'aide de Mondial Relay ; en Belgique, 3 jours ouvrés en moyenne pour une livraison en Point Relais. Pour un envoi international, compte 3 à 6 jours ouvrés.
 
 ### Mondial Relay livre-t-il le samedi en Point Relais ?
 
-Oui : en Belgique, les livreurs passent dans les Points Relais du mardi au samedi, mais ni le dimanche, ni le lundi, ni les jours fériés.
+Oui : les livreurs passent dans les Points Relais du lundi au samedi en France, et du mardi au samedi en Belgique, mais jamais le dimanche ni les jours fériés.
 
 ### Peut-on suivre un colis Mondial Relay sans code postal ?
 
-Pas sur le site belge de Mondial Relay, qui demande le numéro et le code postal de destination. Sur Peek, seul le numéro à 8 chiffres en a besoin : les formes à 10, 12 ou 14 chiffres et le code-barres de 26 chiffres se suivent sans.
+Pas sur les sites français et belge de Mondial Relay, qui demandent le numéro et le code postal de destination. Sur Peek, seul le numéro à 8 chiffres en a besoin : les formes à 10, 12 ou 14 chiffres et le code-barres de 26 chiffres se suivent sans.
 
 ### Combien de jours reste un colis Mondial Relay en Point Relais ou Locker ?
 
-En Belgique, 5 jours calendaires, dimanches et jours fériés compris. Pour la France, le tableau du site belge indique aussi 5 jours, en Point Relais comme en Locker : vérifie les règles sur le site français de Mondial Relay. Selon le site belge, le délai ne peut pas être prolongé ; passé ce délai, le colis repart automatiquement vers l'expéditeur (point d'envoi ou vendeur).
+En France comme en Belgique, 5 jours calendaires, dimanches et jours fériés compris, en Point Relais comme en Locker. Le délai ne peut pas être prolongé : ensuite, le colis repart automatiquement vers l'expéditeur (point d'envoi ou vendeur).
 
 ### Quel est le numéro de téléphone de Mondial Relay et est-il surtaxé ?
 
-En Belgique, le service client répond au +32 2 340 06 10 (appel non surtaxé, prix d'un appel local, lundi–vendredi 8 h–19 h et samedi 8 h–18 h) ou par e-mail à customerservice@mondialrelay.be. En France, passe par la page de contact du site français de Mondial Relay.
+En France, le 09 69 32 23 32 ; en Belgique, le +32 2 340 06 10. Aucun n'est surtaxé : prix d'un appel local, lundi–vendredi 8 h–19 h et samedi 8 h–18 h. En Belgique, tu peux aussi écrire à customerservice@mondialrelay.be.
 
 :::sources
 - [Mondial Relay Belgique : Mentions légales](https://www.mondialrelay.be/fr-be/mentions-legales/) – Mondial Relay S.A.S.U., RCS Lille Métropole, Villeneuve-d'Ascq

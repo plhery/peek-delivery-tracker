@@ -3,7 +3,7 @@ title: 4PX traccia pacco: numero, stati e chi consegna
 description: Traccia un pacco 4PX dalla Cina: com'è fatto il numero, cosa vogliono dire gli stati in inglese, chi consegna in Italia e a chi chiedere se si ferma.
 slug: 4px-traccia-pacco
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) è un'azienda di logistica di Shenzhen, in Cina, che spedisce all'estero i pacchi dei venditori online e li affida a un corriere del tuo Paese per l'ultimo tratto. Puoi tracciare il numero sul sito di 4PX, [track.4px.com](https://track.4px.com/), oppure nel box qui sopra. Il numero te lo dà il negozio o il marketplace dove hai comprato, nei dettagli di spedizione dell'ordine.
@@ -94,7 +94,7 @@ No: track.4px.com è il sito di tracciamento di 4PX, un'azienda reale che con Ca
 
 ### Quali sono i tempi di consegna di 4PX?
 
-4PX non pubblica tempi di consegna per chi riceve, quindi conta la stima che il negozio o il marketplace mostra per il tuo ordine. Se non si muove nulla per 15 giorni, 4PX considera il tracking fermo.
+4PX non pubblica tempi di consegna per chi riceve, quindi conta la stima che il negozio o il marketplace mostra per il tuo ordine. Ai venditori 4PX indica, per i piccoli pacchi, da 3 a 10, da 7 a 10 o da 15 a 28 giorni lavorativi a seconda del servizio. Se non si muove nulla per 15 giorni, 4PX considera il tracking fermo.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – regole sul numero, etichette riassuntive, lingue e traduzione, riquadro Terminal Service Provider

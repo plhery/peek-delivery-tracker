@@ -3,7 +3,7 @@ title: CNE Express pakket volgen: 3A5V-nummers, statussen, hulp
 description: Volg een CNE Express-pakket (递一物流) uit China: 3A5V…-formaat, statussen Arrived at destination en douane, lokale partners, levertijd en contact.
 slug: cne-express-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Volg een CNE Express-pakket (递一物流, CNE EXPRESS CO LTD, opgericht in Shanghai in 2003) uit China door het nummer van `3A5V` + 9 cijfers in het vak hierboven te plakken of op de [Engelstalige tracker van CNE](https://www.cne.com/en/track). CNE verzendt grensoverschrijdende bestellingen voor verkopers op eBay, Walmart, TikTok, Temu en SHEIN en draagt de eindbezorging over aan lokale partners zoals USPS, Royal Mail, DHL, La Poste, Evri, GLS of DPD — kijk op de tracker van CNE bij `Last mile number` onder `Shipment Information`, of laat Peek herkende overdrachten automatisch volgen.
@@ -93,7 +93,7 @@ De klanten van CNE zijn de verkopers die de zending boeken: neem bij een vertraa
 Op de [contactpagina van CNE](https://www.cne.com/en/about/contact):
 
 - **Hotline**: 400-021-5600, een Chinees servicenummer dat CNE zijn National Service Hotline noemt.
-- **Hoofdkantoor Shanghai**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Hoofdkantoor Shanghai**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Openingstijden**: 08:30 tot 18:00, maandag tot en met zondag. CNE vermeldt geen tijdzone; de sorteercentra werken dag en nacht.
 - **Online formulier**: het adviesformulier op dezelfde pagina. Kies `Complaint` als type en vul je telefoonnummer, e-mailadres, naam, trackingnummer en bericht in.
 
@@ -129,7 +129,7 @@ De dienstenpagina's van CNE geven richttijden van 3 tot 8 werkdagen voor CNE Pri
 
 ### Hoe neem ik contact op met CNE Express over een vastgelopen of vermist pakket?
 
-Vraag eerst de verkoper, want die heeft het contract met CNE. Om CNE rechtstreeks te bereiken bel je de Chinese hotline `400-021-5600` of het kantoor in Shanghai `021-5109 6677` (08:30 tot 18:00, maandag tot en met zondag, geen tijdzone vermeld), of vul je het adviesformulier op [cne.com/en/about/contact](https://www.cne.com/en/about/contact) in onder `Complaint`.
+Vraag eerst de verkoper, want die heeft het contract met CNE. Om CNE rechtstreeks te bereiken bel je de Chinese hotline `400-021-5600` of het kantoor in Shanghai `+86 21-5109 6677` (08:30 tot 18:00, maandag tot en met zondag, geen tijdzone vermeld), of vul je het adviesformulier op [cne.com/en/about/contact](https://www.cne.com/en/about/contact) in onder `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – tracker, statuslabels, regels, Shipment Information, View POD

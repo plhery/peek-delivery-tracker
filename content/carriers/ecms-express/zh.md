@@ -3,7 +3,7 @@ title: 易客满（ECMS Express）物流查询：16位单号与状态
 description: 查询易客满国际物流（ECMS Express）跨境包裹：EC/ES/AP/AX16位单号格式、中英文与清关状态含义、尾程衔接及各地客服电话。
 slug: yikeman-ecms-express-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 易客满（ECMS Express，亦称 ECMS Global，中文全称天津易客满国际物流有限公司）是一家创立于 2013 年的国际电商快递公司，在中国大陆、中国香港、新加坡、美国、英国、欧洲、韩国和日本设有自有分支机构，专门为跨境网店承运国际包裹。如果商家通过易客满发货，单号固定为 16 位字符，以 `EC`、`ES`、`AP` 或 `AX` 开头——直接粘贴到上方查询框即可追踪。易客满负责干线运输与清关，包裹放行后交由当地尾程快递派送。
@@ -63,7 +63,7 @@ Peek 目录中没有其他承运商使用这些 16 位规则；粘贴时无需�
 
 - **提示「We could not find a shipment for this tracking number.」。** 可能是单号抄错或商家尚未向易客满传单。若满两天易客满与第三方服务均查无记录，Peek 会提示核对 16 位单号。
 - **停在 `Virtual Manifest has been received`。** 易客满只收到电子预报还没拿到包裹，请问商家何时交付。
-- **停在海关清关（`Shipment started customs clearance process.`）。** 易客满常见问题说明：DDU/DAP 渠道可能需要收件人在派送前缴纳税费，DDP 渠道则通常由寄件人预付；收到缴税通知请参阅 [包裹海关扣留与清关指南](guide:customs)（英文）。
+- **停在海关清关（`Shipment started customs clearance process.`）。** 易客满常见问题说明：DDU/DAP 渠道可能需要收件人在派送前缴纳税费，DDP 渠道则通常由寄件人预付；易客满英国支持页补充：税费付清前不会派送，超过 30 天未收到付款便开始退件；收到缴税通知请参阅 [包裹海关扣留与清关指南](guide:customs)（英文）。
 - **停在 `Shipment is tendering to third party carrier for final delivery.` 后没更新。** 请在易客满追踪页的「Last Mile Delivery」框查找尾程单号直接查询当地快递。另见 [物流为什么停止更新](guide:tracking-not-updating)（英文）。
 - **显示已签收但没收到、丢件、破损、错发或退件。** 易客满 FAQ 明确要求买家找零售商或卖家办理补发或退款，且仅寄件人可在易客满收件后 30 天内书面提出理赔；同时易客满无法替买家取消订单或修改内容。退件原因常见违禁品、地址不全、清关受阻、未缴税费或收件人未配合清关（注意单条 `Return to origin` 未必真退件，观察几天是否有尾程扫描跟进，无进展再找卖家）。参见 [显示已签收但未收到](guide:delivered-not-received)（英文）、[包裹丢失怎么办](guide:lost-parcel)（英文） 和 [包裹退回寄件人](guide:returned-to-sender)（英文）。
 
@@ -71,9 +71,9 @@ Peek 目录中没有其他承运商使用这些 16 位规则；粘贴时无需�
 
 易客满官方联系页面（`ecmsglobal.com`）公布的英语国家地区电话与支持渠道（加拿大与爱尔兰未单列号码，工作时间未注明时区）：
 
-- **美国**：`+1 626 956 5388`，周一至周五 `09:00–18:00`。
-- **英国**：`01753 528888`，周一至周五 `08:30–17:00`。
-- **澳大利亚**：`+61 2 8317 6262`，周一至周五 `11:00–20:00`，周六 `11:00–15:00`。
+- **美国**：`+1 626 956 5388`，`customerserviceus@ecmsglobal.com`，周一至周五 `09:00–18:00`。
+- **英国**：`01753 528888`，`cs.uk@ecmsglobal.com`，周一至周五 `08:30–17:00`。
+- **澳大利亚**：`+61 2 8317 6262`，`cs.au@ecmsglobal.com`，周一至周五 `11:00–20:00`，周六 `11:00–15:00`。
 - **在线留言与区域邮箱**：其网站提供「Shipment Support」留言表单（可填运单号），各区域也配有专属客服邮箱。
 
 ## 用 Peek 跟踪易客满（ECMS Express）包裹
@@ -118,6 +118,6 @@ Peek 目录中没有其他承运商使用这些 16 位规则；粘贴时无需�
 - [ECMS Express：Track Your Shipment（英文）](https://www.ecmsglobal.com/en-us/tracking.html) – 安全验证、汇总状态、「Last Mile Delivery」信息框、查无记录提示
 - [ECMS Express：FAQ（英文）](https://www.ecmsglobal.com/en-us/faq.html) – 税费（DDU/DAP、DDP）、退件原因、取消订单、仅寄件人 30 天内索赔
 - [ECMS Express：Contact Us（英文）](https://www.ecmsglobal.com/en-us/contact-us.html) – 美、英、澳电话与工作时间、留言表单
-- [ECMS Express：Support (UK)（英文）](https://www.ecmsglobal.com/en-uk/support.html) – 英国本地格式电话
+- [ECMS Express：Support (UK)（英文）](https://www.ecmsglobal.com/en-uk/support.html) – 付清税费后才派送、30 天未付款即退件
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 16 位 EC/ES/AP/AX 单号规则、算术验证码识别与链接参数、中英文状态与清关/尾程映射、时区修正及自动接力尾程快递机制
 :::

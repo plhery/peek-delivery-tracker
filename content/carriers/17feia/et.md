@@ -3,7 +3,7 @@ title: 17FEIA paki jälgimine: FEI…YQ numbrid, staatused ja tarne
 description: Jälgi Hiinast tulevat 17FEIA (一起飞) pakki: 17-märgiline FEI…YQ kood, "Awaiting carrie scan" ja tollistaatused, DPD/DHL/FedEx üleandmine ja tugi.
 slug: 17feia-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Jälgi Hiinast tulevat 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) pakki, kleepides selle 17-märgilise `FEI…YQ` numbri (`FEI`, kaks tähte nagu `SZ`, kümme numbrit ja `YQ`) ülalolevasse kasti või lehele www.17feia.com. 17FEIA saadab pakid välja oma Shenzheni või Shanghai ladudest, läbib imporditolli ja annab kohaletoimetamise üle kohalikule partnerile — kui selle kirje nimetab DPD Germany, DHL-i või FedExi koos partneri numbriga, jälgib Peek üleandmist automaatselt.
@@ -55,7 +55,7 @@ Peekis ei loe väiketähed, tühikud ega sidekriipsud.
 
 ## Kes tarnib 17FEIA pakke
 
-Pärast imporditolli annab 17FEIA paki üle vedajale, kes viib selle sinuni. Peek ei saanud 17FEIA veebisaiti kontrollida, seega ei ole sellel lehel nimekirja tema partneritest ega tarnepiirkondadest.
+Pärast imporditolli annab 17FEIA paki üle vedajale, kes viib selle sinuni. Lehel [17feia.com](https://www.17feia.com/) reklaamib 17FEIA kohaletoimetamist alates 7 päevast Euroopas, 6 päevast Ühendkuningriigis ja 12 päevast USA-s.
 
 **Mida Peeki kood näitab.** Peek tunneb kolme nime, mida 17FEIA oma partneritele annab: DPD-DE tähistab [DPD Germany](carrier:dpd-de), DE-DHL tähistab [DHL](carrier:dhl)-i Saksamaal ja FEDEX-GROUND tähistab [FedEx](carrier:fedex)it. Ta loeb 17FEIA kirjest viis sihtriiki: Saksamaa, Prantsusmaa, Holland, Poola ja Ameerika Ühendriigid. Üks ajalugu Peeki koodis näitab, kuidas DHL Saksamaal võtab vastu Prantsusmaale suunduva paki, et anda see üle seal tarnivale ettevõttele.
 
@@ -79,7 +79,7 @@ Pärast imporditolli annab 17FEIA paki üle vedajale, kes viib selle sinuni. Pee
 
 ## 17FEIA kontakt ja klienditugi
 
-17FEIA veebisait vastas Peekile botikontrolliga, seega ei loetle see leht 17FEIA kontaktandmeid. Oma tellimuse kohta küsi müüjalt või edasisaatjalt, kes saadetise tellis: nemad on 17FEIA kliendid. Kohaletoimetamise kohta küsi kohaletoimetavalt vedajalt.
+Lehel [17feia.com](https://www.17feia.com/) annab 17FEIA (23. detsembri 2026 seisuga) telefoni `400-880-9976`, mis on Hiina teenindusnumber, e-posti `info@17feia.com` ja Shanghai kontori aadressi: `上海市闵行区中春路7001号明谷科技园G栋7层`. Oma tellimuse kohta küsi müüjalt või edasisaatjalt, kes saadetise tellis: nemad on 17FEIA kliendid. Kohaletoimetamise kohta küsi kohaletoimetavalt vedajalt.
 
 ## Jälgi 17FEIA pakki Peekiga
 
@@ -113,7 +113,7 @@ Kohalik vedaja, kellele 17FEIA annab paki üle pärast impordivormistust. Peeki 
 
 ### Kellega võtta ühendust, kui minu 17FEIA pakk on kinni või kadunud?
 
-Võta ühendust müüja või edasisaatjaga, kes saadetise tellis: nemad on 17FEIA klient (17FEIA veebisait vastas Peekile botikontrolliga, seega ei loetle see leht 17FEIA telefoni ega e-posti). Kui kohalik vedaja on paki skanninud, võta kohaletoimetamise asjus ühendust selle vedajaga.
+Võta ühendust müüja või edasisaatjaga, kes saadetise tellis: nemad on 17FEIA klient (selle veebisaidil on telefon `400-880-9976` ja e-post `info@17feia.com`). Kui kohalik vedaja on paki skanninud, võta kohaletoimetamise asjus ühendust selle vedajaga.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 tollimaks kaubaartikli kohta kuni €150 alates 1. juulist 2026, €2 liidu käitlustasu alates 1. novembrist 2026

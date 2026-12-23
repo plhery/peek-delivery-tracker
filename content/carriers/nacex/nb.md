@@ -3,7 +3,7 @@ title: NACEX-sporing: nummer, spanske statuser og kontakt
 description: Spor en NACEX-pakke i Spania, Portugal eller Andorra: kontor/følgeseddel-format, spanske statuser, NACEX.shop-steder, leveringstider og 900 100 000.
 slug: nacex-sporing
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Spor en NACEX-pakke i Spania, Portugal, Andorra og Nederland ved å skrive inn sendingsnummeret (4-sifret franchisekontor, skråstrek og 8-sifret følgeseddel) på [nacex.es](https://www.nacex.es/) eller i feltet over. NACEX ble grunnlagt i 1995, er en del av Logista-gruppen, driver over 4 000 NACEX.shop-steder og pakkeskap og kan ikke søke på ordrenummer eller postnummer; for kundeservice i Spania, ring 900 100 000 eller send e-post til atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Linjene `Solución de entrega…` er avtaler, ikke avslutninger: pakken beveger 
 
 **NACEX.shop-steder:** mer enn 4 000 butikker og pakkeskap i Spania og Portugal, mange åpne i helgene. En pakke sendt dit er klar for henting neste virkedag, fra 09:00 eller innen 12:00 avhengig av stedet, og NACEX gir beskjed når den er fremme. [NACEX Finder](https://www.nacex.es/irCerca.do) viser steder og kontorer. NACEX publiserer ingen oppbevaringstid for steder eller pakkeskap.
 
-**På et NACEX-kontor:** en pakke venter i opptil 15 dager og går deretter tilbake til avsenderen. Gi kontoret beskjed om at du kommer, og hent den mandag til fredag; åpningstidene varierer fra kontor til kontor. En annen person som henter for deg trenger din signerte fullmakt og en fotokopi av legitimasjonen din.
+**På et NACEX-kontor:** en pakke venter i opptil 15 dager og går deretter tilbake til avsenderen. Gi kontoret beskjed om at du kommer, og hent den mandag til fredag; åpningstidene varierer fra kontor til kontor. En annen person som henter for deg trenger din signerte fullmakt og en fotokopi av legitimasjonen din, eller sikkerhets-PIN-en NACEX sender deg på SMS eller e-post.
 
 Lørdagslevering, 09:00 til 13:00, er en betalt tilleggstjeneste for byer med et NACEX-franchisekontor og opptil 15 km rundt det; Kanariøyene får bare dokumenter. Søndager er ikke virkedager. Du kan avvise en pakke ved døren ved å si fra til budet.
 
@@ -78,13 +78,11 @@ Viser sporingen `Entregado` men du ikke har mottatt noe? Se [levert, men ikke mo
 
 NACEX sine sider oppgir dette, uten åpningstider for telefon, e-post eller chat:
 
-- **Spania:** 900 100 000, gratis (+34 på de engelske sidene, som ikke sier om det fungerer fra utlandet), atencion.cliente@nacex.com og livechatten på [kontaktsiden](https://www.nacex.es/irContactenosContacto.do).
+- **Spania:** +34 919 34 10 05 eller 900 100 000, gratis (+34 på de engelske sidene, som ikke sier om det fungerer fra utlandet), atencion.cliente@nacex.com og livechatten på [kontaktsiden](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** ingen egen telefon eller e-post; bruk de spanske kanalene og fanen Andorra i Finder.
 - **Portugal:** 800 200 077, gratis, atencao.cliente@nacex.com og chatten på [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Ditt lokale kontor:** i NACEX Finder ovenfor.
 - **Reklamasjoner:** NACEX sin [reklamasjonsside](https://www.nacex.es/irReclamaciones.do).
-
-NACEX sine kontaktsider oppgir intet WhatsApp-nummer.
 
 ## Spore NACEX-pakker med Peek
 
@@ -108,7 +106,7 @@ Med NACEX 19:00 H skjer levering før 19:00 neste virkedag på det spanske fastl
 
 ### Hvor lenge oppbevarer et NACEX-kontor en pakke?
 
-Opptil 15 dager på et NACEX-franchisekontor før den går tilbake til avsenderen; gi kontoret beskjed og hent mandag til fredag (noen andre trenger din signerte fullmakt og en fotokopi av legitimasjonen din).
+Opptil 15 dager på et NACEX-franchisekontor før den går tilbake til avsenderen; gi kontoret beskjed og hent mandag til fredag (noen andre trenger din signerte fullmakt og en fotokopi av legitimasjonen din, eller PIN-en din).
 
 ### Kan jeg endre leveringsadressen på en NACEX-pakke?
 

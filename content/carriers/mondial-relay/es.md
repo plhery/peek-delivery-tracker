@@ -3,7 +3,7 @@ title: Mondial Relay seguimiento: estados, Punto Pack e InPost
 description: Seguimiento de Mondial Relay en España (ahora InPost): dónde ver el número, estados en francés, recogida en Punto Pack o Locker en 5 días y teléfono gratuito.
 slug: mondial-relay-seguimiento
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay es la empresa francesa de paquetería del grupo InPost especializada en puntos de recogida, taquillas y entregas a domicilio; en España, InPost compró Mondial Relay en 2021 y mondialrelay.es redirige hoy a inpost.es. Para seguir tu envío, pega el número en la casilla de arriba o introdúcelo en [la página de seguimiento de InPost](https://www.inpost.es/seguimiento-del-envio).
@@ -70,10 +70,10 @@ Si el paquete se pierde o se daña, empieza por el remitente, tienda o particula
 
 ## Mondial Relay teléfono y atención al cliente en España
 
-Datos consultados el 10 de octubre de 2026:
+Datos consultados el 23 de diciembre de 2026:
 
-- **España (InPost):** teléfono gratuito 900 900 137 y +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:00 y los sábados de 9:00 a 13:00; asistente virtual 24/7 y formulario en [Atención al Cliente de InPost](https://www.inpost.es/contacta-con-nosotros).
-- **Francia (Mondial Relay):** mira la página de contacto de la web francesa de Mondial Relay.
+- **España (InPost):** teléfono gratuito 900 900 137 y +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:30 y los sábados de 9:00 a 13:00; asistente virtual 24/7 y formulario en [Atención al Cliente de InPost](https://www.inpost.es/contacta-con-nosotros).
+- **Francia (Mondial Relay):** [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (precio de llamada local), de lunes a viernes de 8:00 a 19:00 y los sábados de 8:00 a 18:00, o su [formulario](https://www.mondialrelay.fr/contact-clients-particuliers/).
 
 > InPost avisa de que nunca te pedirá llamar a un número de tarificación adicional (807, 906…), hacer una transferencia para liberar un paquete, pagar tasas o aduanas desde un enlace en un SMS ni dar contraseñas o datos bancarios. Si recibes un mensaje sospechoso, reenvíalo a fraude@inpost.es.
 
@@ -105,14 +105,14 @@ No en Punto Pack ni en Lockers en España: InPost indica que reparte de lunes a 
 
 ### ¿Cuál es el teléfono gratuito de Mondial Relay (InPost) en España?
 
-Puedes llamar gratis al 900 900 137 en España o al +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:00 y los sábados de 9:00 a 13:00.
+Puedes llamar gratis al 900 900 137 en España o al +34 938 16 62 34 desde cualquier país, de lunes a viernes de 8:30 a 20:30 y los sábados de 9:00 a 13:00.
 
 :::sources
 - [InPost: Seguimiento de Envíos](https://www.inpost.es/seguimiento-del-envio) – solo el número, 8 caracteres, pedidos en la app, el remitente
 - [InPost: Recoger un Paquete](https://www.inpost.es/recibe-con-nosotros/como-recoger) – PIN, QR, DNI o NIE, 5 días naturales, vuelta al remitente
 - [InPost: Atención al Cliente](https://www.inpost.es/contacta-con-nosotros) – teléfonos, plazos, reparto, reclamaciones, punto fuera de servicio, devoluciones
 - [InPost: Quiénes somos](https://www.inpost.es/quienes-somos) – compra de Mondial Relay, red, webs de Mondial Relay para Francia y Bélgica
-- [InPost: Empresa de Paquetería Europea](https://www.mondialrelay.es/) – mondialrelay.es lleva a inpost.es
+- [InPost: Empresa de Paquetería Europea](https://www.inpost.es/) – mondialrelay.es lleva a inpost.es
 - [InPost: Fraude online y pago seguro](https://www.inpost.es/envia-con-nosotros/como-enviar/pago-seguro/informacion-sobre-fraude) – lo que InPost nunca pide, fraude@inpost.es, seguimiento oficial en inpost.es
 - [Mondial Relay Belgique: Suivi de colis](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10 y 12 cifras, código postal de destino
 - [Mondial Relay Belgique: Suivre l'acheminement](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/comment-suivre-l-acheminement-de-mon-colis/) – numéro d'expédition de 8 cifras

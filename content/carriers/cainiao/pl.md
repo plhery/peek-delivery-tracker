@@ -3,7 +3,7 @@ title: Cainiao śledzenie przesyłki: numery, statusy i kontakt
 description: Paczka z AliExpress wysłana przez Cainiao: jakie numery są Cainiao, co znaczą angielskie statusy, co z doręczeniem w Polsce i gdzie pytać, gdy utknie.
 slug: cainiao-sledzenie
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao to grupa logistyczna Alibaby: wysyła za granicę paczki sprzedawców z platform takich jak AliExpress, a jej strona śledzenia, [global.cainiao.com](https://global.cainiao.com/), pokazuje tylko przesyłki Cainiao i AliExpress. Wpisz numer na global.cainiao.com albo wklej go w pole na samej górze tej strony. Na AliExpress numer jest przy zamówieniu: pomoc AliExpress, także w wersji polskiej, opisuje to po angielsku jako „My Orders”, potem zamówienie i „Tracking”.
@@ -72,7 +72,7 @@ Kurier cię nie zastał? `Undelivered` zbiera u Cainiao nieudane doręczenia: ni
 Stan na 9 października 2026: Cainiao nie podaje dla odbiorców w Polsce ani numeru telefonu, ani polskiego adresu e-mail, ani czatu. Jego angielska strona kontaktowa nie ma telefonu, tylko:
 
 - **E-mail:** cainiaoglobalcs@service.cainiao.com, jako „Customer Service”, bez informacji, kogo obsługuje.
-- **Zamówienia z AliExpress:** link do obsługi klienta AliExpress, której centrum pomocy ma „Online Service” czynny 24/7.
+- **Zamówienia z AliExpress:** link do obsługi klienta AliExpress, której centrum pomocy ma „Online Service”.
 - **Dane osobowe:** intl.compliance@service.cainiao.com dla osób z EOG i Wielkiej Brytanii, z dopiskiem „Cainiao International” w wiadomości.
 
 Numery z chińskiej strony Cainiao są dla klientów w Chinach oraz dla sprzedawców i partnerów. Zacznij więc od sprzedawcy albo AliExpress, a po przekazaniu paczki pytaj przewoźnika ze śledzenia, jego własnymi kanałami.
@@ -119,7 +119,7 @@ Przy zamówieniu z AliExpress zwrot załatwiasz w sporze na AliExpress i odsyła
 - [Cainiao: Contact Cainiao](https://www.cainiao.com/en/about-us-contact-us.html) – e-mail, link do AliExpress, brak telefonu, Hangzhou
 - [Cainiao: 联系我们](https://www.cainiao.com/about-us-contact-us.html) – numery dla Chin oraz dla sprzedawców i partnerów
 - [Cainiao: Privacy Policy](https://global.cainiao.com/helpDoc.htm?policy=legal&slug=oiwe2j) – e-mail w sprawie danych osobowych (EOG, Wielka Brytania)
-- [AliExpress: How to track my package?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063468&language=en) – My Orders, Tracking, global.cainiao.com, Online Service 24/7
+- [AliExpress: How to track my package?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063468&language=en) – My Orders, Tracking, global.cainiao.com, Online Service
 - [AliExpress: I haven't received my parcel but it shows Delivered](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060071162&language=en) – poczta lub przewoźnik w kraju docelowym, jego strona przez Cainiao
 - [AliExpress: When will the seller send out the order?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063471&language=en) – zwrot pieniędzy, gdy zamówienie nie wyjdzie na czas
 - [AliExpress: How do I return goods?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060582431&language=en) – 10 dni, 30 dni, 3–20 dni roboczych

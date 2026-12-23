@@ -3,7 +3,7 @@ title: PostNL pakket volgen: track & trace, statussen, bezorging
 description: PostNL pakket volgen met track & trace: hoe de barcode eruitziet, wat de statussen betekenen, wat er gebeurt als je niet thuis bent en wat je doet als er niets komt.
 slug: postnl-pakket-volgen
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 PostNL bezorgt post en pakketten in Nederland. Je volgt een pakket met PostNL's track & trace op postnl.nl of in de PostNL-app, of in het vak hierboven. Een webshop kan je ook een mail sturen met een directe track & trace-link, waarin je barcode en postcode al staan. Komt je pakket uit het buitenland of gaat het de grens over, dan kun je het ook volgen op [postnl.post](https://postnl.post/), PostNL's Engelstalige site voor internationale zendingen.
@@ -104,9 +104,9 @@ De webshop. Die is verantwoordelijk voor de verzending en zoekt het met PostNL u
 
 :::sources
 - [PostNL Developer: Use case API, Track and trace your parcels](https://developer.postnl.nl/integration-with-postnl/use-cases/track-and-trace/) – track & trace op postnl.nl of in de PostNL-app, directe link met barcode en postcode
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 3S-barcodes van 13 of 15 tekens, klantcode van 1 tot 4 letters, S10-codes met NL en controlecijfer
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU met 3S van 13 tekens, barcode van de partner in het buitenland, C- en CW-codes buiten de EU, LA, RI
-- [PostNL Developer: T&T Status codes](https://developer.postnl.nl/docs/#/http/reference-data/t-t-status-codes) – fases en statusteksten
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 3S-barcodes van 13 of 15 tekens, klantcode van 1 tot 4 letters, S10-codes met NL en controlecijfer
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU met 3S van 13 tekens, barcode van de partner in het buitenland, C- en CW-codes buiten de EU, LA, RI
+- [PostNL Developer: T&T Status codes](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/t-t-status-codes) – fases en statusteksten
 - [PostNL: International Tracking](https://postnl.post/) – 150 nummers, "incorrect" voor 3S van 13 tekens, bij vragen over bezorging buiten Nederland naar de webshop, in Nederland naar de klantenservice
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokale post bezorgt in het land van bestemming, geen contact met ontvangers
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – onderdeel van de PostNL-groep

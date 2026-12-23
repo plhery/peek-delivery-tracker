@@ -3,7 +3,7 @@ title: Отслеживание InPost: номера, статусы и выда
 description: Отслеживание посылок InPost в Великобритании, Польше, Италии и Португалии: номера JD/JJD/8YDR и 24 цифры, Yodel by InPost, сроки хранения и телефоны.
 slug: inpost-otslezhivanie
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Отследите посылку InPost (или Yodel by InPost) в Великобритании, Польше, Италии или Португалии, вставив трек-номер (`JD`/`JJD` + 16 цифр, `8YDR` + 9 цифр, 24 цифры или 8 цифр) в поле выше или на местном сайте InPost, например [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Трек-номер выдаёт магазин или продавец — код получения для постамата (9 цифр в Великобритании, 6-значный PIN в Португалии) открывает ячейку только после прибытия посылки (на получение даётся 3 дня в Великобритании и около 3 дней в Италии).
@@ -76,7 +76,7 @@ InPost UK указывает, что её номера обычно начина
 
 - **Великобритания:** 0330 335 0950 по местному тарифу вашей сети, с понедельника по пятницу 7:00–22:00, в выходные 8:00–20:00, либо «Leave a message» на [странице помощи InPost](https://inpost.co.uk/yodel-help).
 - **Польша:** форма обратной связи, ИИ-чат-ассистент в приложении InPost Mobile, +48 722 444 000 или +48 746 600 000, либо письмо на адрес InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Италия:** +39 0238582894, с понедельника по субботу 8:00–20:00, или servizioclienti@inpost24.it.
+- **Италия:** +39 0238582894, с понедельника по субботу 8:00–20:00, или [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Португалия:** 211 245 624, по будням 9:00–18:00.
 
 ## Отслеживание посылки InPost в Peek
@@ -109,7 +109,7 @@ InPost UK присылает 9-значный код получения на ema
 
 ### Как связаться со службой поддержки InPost?
 
-Великобритания: `0330 335 0950` (пн–пт 7:00–22:00, выходные 8:00–20:00) или «Leave a message» на [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Польша: `+48 722 444 000` / `+48 746 600 000` или ИИ-чат в InPost Mobile. Италия: `+39 0238582894` (пн–сб 8:00–20:00) или `servizioclienti@inpost24.it`. Португалия: `211 245 624` (по будням 9:00–18:00). В Великобритании возвраты денег, по словам InPost, оформляет магазин или маркетплейс.
+Великобритания: `0330 335 0950` (пн–пт 7:00–22:00, выходные 8:00–20:00) или «Leave a message» на [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Польша: `+48 722 444 000` / `+48 746 600 000` или ИИ-чат в InPost Mobile. Италия: `+39 0238582894` (пн–сб 8:00–20:00) или [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Португалия: `211 245 624` (по будням 9:00–18:00). В Великобритании возвраты денег, по словам InPost, оформляет магазин или маркетплейс.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 часа, международные посылки, коды, Tracking → Receiving, Remote Opening, сроки доставки (проверено 9 ноября 2026 года)
@@ -124,7 +124,7 @@ InPost UK присылает 9-значный код получения на ema
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania в Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – номер, PIN, коды, Apri a distanza, ссылка перенаправления, телефон, проблемы (проверено 9 ноября 2026 года)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – около 3 дней, бесплатный возврат (проверено 9 ноября 2026 года)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – редкие продления
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – редкие продления
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 символов
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, удостоверение личности, 5 или 8 дней
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – отправитель, 5 дней, неисправная точка, смена точки, претензии, телефон и часы работы (проверено 9 ноября 2026 года)

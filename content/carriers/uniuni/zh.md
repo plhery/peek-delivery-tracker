@@ -53,7 +53,7 @@ UniUni（Uni Express Inc.，总部位于加拿大不列颠哥伦比亚省列治�
 
 ## UniUni 派送时效、自提与派送未成功
 
-UniUni 向发件商家说明其时效为次日至 7 天，覆盖加拿大的 80% 和美国的 65%。只有在 UniUni 实际收到包裹后才会出现预计送达日期，查询页也可能显示派送时间段。
+UniUni 向发件商家说明其时效为次日至 7 天，覆盖加拿大 100% 的可服务地区和美国的 75%。只有在 UniUni 实际收到包裹后才会出现预计送达日期，查询页也可能显示派送时间段。
 
 **派送未成功。** 首次派送失败后，UniUni 表示多数情况下会在 48 小时内再次派送，除非需要修改派送信息，否则你无需任何操作。第二次派送失败后，包裹会退回 UniUni 仓库；一旦跟踪显示 `storage`，请通过 UniUni 聊天机器人预约重新派送，并附上收件地址、联系方式及派送说明。包裹会保留 30 天。若地址是 USPS 邮政信箱（PO box）或地址有误，派送也可能被拒，请更新派送资料。
 
@@ -116,7 +116,7 @@ UniUni 由自己的司机派送。部分包裹会转交给第三方快递完成�
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – 网站查询、一次 25 单、预计日期、无更新说明、派送尝试与签收照片
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – 聊天机器人、二次派送、重派资料、拒收原因、30 天仓库保管、不投邮政信箱、自提城市、改地址、破损、已签收未收到、司机反馈、退货与陌生包裹说明
 - [UniUni: Home](https://www.uniuni.com/) – 尾程派送、美加覆盖、客服电话与服务时间、签收照片
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – 次日至 7 天时效、加拿大 80% 与美国 65% 覆盖、三张签收照
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – 次日至 7 天时效、加拿大可服务地区 100% 与美国 75% 覆盖、三张签收照
 - [UniUni: FAQ (French)](https://www.uniuni.com/fr/faqs-fr/) – Shein 与 Temu、误分拣包裹转交 Canada Post/USPS、不投军事基地
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – UR 运单号、URB 批次号与订单号说明
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – 加拿大签收 PIN 码、邮件与短信发送、司机可重发及不可无人放置

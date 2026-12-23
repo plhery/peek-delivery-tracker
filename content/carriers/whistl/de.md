@@ -3,7 +3,7 @@ title: Whistl Sendungsverfolgung: wer liefert und was tun
 description: Whistl-Paket (Parcelhub) verfolgen: Herkunft der Referenz, Bedeutung der Status, welcher Paketdienst am Ende liefert und an wen du dich wendest.
 slug: whistl-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Whistl, früher TNT Post UK, ist ein britischer Versanddienstleister, der Pakete für Online-Shops abwickelt und für die letzte Meile an Paketdienste wie [Royal Mail](carrier:royal-mail), [Evri](carrier:evri) oder [DPD UK](carrier:dpd-uk) übergibt. Verfolge deine Sendung im Parcelhub-Tracker von Whistl mit der Referenz aus der Versandmail des Shops oder füge den Tracking-Link oben ein. Nach der Übergabe liefern Nummer und Tracking des ausliefernden Dienstes meist genauere Angaben.
@@ -57,18 +57,12 @@ Drei Einträge sorgen oft für Verwirrung:
 
 Zugestellt wird durch den ausliefernden Paketdienst, nicht durch Whistl — es gelten dessen Regeln. Nach einer verpassten Zustellung hinterlässt der Dienst eine Karte oder elektronische Nachricht mit dem nächsten Schritt.
 
-Das Parcelhub-Carrier-Handbuch von Whistl (August 2025) nennt je Dienst:
+Whistls Handbücher unterscheiden zwei Versandarten:
 
-| Paketdienst | Versuche und weiteres Vorgehen |
+| Versandart | Zustellung und Fehlversuch |
 | --- | --- |
-| Royal Mail | 1 Versuch und „Something for you“-Karte; Abholung im Zustellbüro oder Postamt, sonst Rücksendung nach 18 Tagen. Passt ein Paket nicht in den Briefkasten oder braucht eine Unterschrift und du bist nicht da, wird es seit Mai 2023 sicher oder beim Nachbarn hinterlegt. |
-| Evri | Bis zu drei Versuche; Einstellungen in der Evri-App; 2-Stunden-Fenster per E-Mail oder SMS. |
-| DPD | Karte plus SMS oder E-Mail für Nachbar, Ablageort, neuen Termin oder Paketshop; 1-Stunden-Fenster. |
-| Yodel | Bis zu drei Versuche; Inseladressen erhalten teils nur einen Versuch vor Abholung in der Postfiliale. |
-| [Amazon Shipping](carrier:amazon-shipping) | Bis zu drei Versuche an 3 aufeinanderfolgenden Tagen. |
-| DHL Parcel UK | Bis zu 2 Versuche. |
-| Parcelforce | 1 Versuch, mit Optionen für sicheren Ablageort und Umleitung. |
-| [UPS](carrier:ups) | 1 Versuch, dann digitale Nachricht mit Anweisungen zur Neuzustellung. |
+| Voll verfolgbar (*fully tracked*) | Britische Paketdienste wie [DPD UK](carrier:dpd-uk), [Evri](carrier:evri), [Royal Mail](carrier:royal-mail), [Amazon Shipping](carrier:amazon-shipping) und Yodel, das Peek als [InPost](carrier:inpost) verfolgt. Die Nachricht nennt auch Datum, Telefonnummer des Kuriers und Zahl der Versuche; bei Diensten mit festem Liefertag folgt der nächste an den Werktagen danach. |
+| Teilverfolgt (*part-tracked*) im Vereinigten Königreich | Royal Mail: Bist du nicht da, liegt die Sendung bis zu 18 Tage im örtlichen Zustellbüro und geht dann an den Absender zurück. |
 
 Teilverfolgte Auslandssendungen gehen an internationale Partner, sodass die Regeln der örtlichen Post gelten. Whistl betreibt keine eigenen Abholstellen: `Delivered col. point` meint Shop oder Paketstation des Zustellpartners. Ein verweigertes Paket geht an den Absender zurück und wird nicht erneut zugestellt.
 
@@ -80,9 +74,9 @@ Whistls Kontaktseite bittet Verbraucher, sich an den Händler zu wenden, bei dem
 
 Angaben aus den Whistl-Handbüchern:
 
-- Ein unzustellbares britisches Paket geht binnen 5 Werktagen nach Eingang im Whistl-Netz an den Absender zurück.
+- Ein unzustellbares britisches Paket geht binnen 5 Werktagen an den Absender zurück, sobald es wieder im Whistl-Netz ist (außer bei vereinbarten wöchentlichen Rücksendungen).
 - Bei teilverfolgten Sendungen gibt es keine Entschädigung bei Verspätung, und nach der Übergabe kann Whistl bei Nichtzustellung nicht helfen.
-- Reklamationsfristen des Absenders richten sich nach dem Zustellpartner: z. B. binnen 28 Tagen ab Versand bei Evri, oder bei Royal Mail mindestens 10 Kalendertage Wartezeit vor einer Reklamation und Antrag binnen 80 Tagen. Melde dich früh beim Shop.
+- Der Absender muss die Reklamation über Whistls Reklamationsportal einreichen, innerhalb der Frist des Zustellpartners. Melde dich früh beim Shop.
 
 Wenn das Tracking stillsteht, beginne bei [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating).
 
@@ -92,7 +86,7 @@ Angaben auf der Kontaktseite von Whistl:
 
 - **Fragen zu deinem Paket:** der Online-Shop, bei dem du bestellt hast.
 - **Tracking:** die Schaltfläche „Whistl Tracking Portal“ auf der Kontaktseite.
-- **Allgemeine Anfragen:** `01628 702 965`, zwischen 08:30 und 17:30 Uhr britischer Zeit.
+- **Allgemeine Anfragen:** `01628 702 965` (aus dem Ausland `+44 1628 702 965`), zwischen 08:30 und 17:30 Uhr britischer Zeit.
 - **Customer-Services-E-Mail:** `packagescustomerservices@whistl.co.uk`, die Privatpersonen laut Whistl nicht bei einzelnen Sendungsanfragen helfen kann.
 - **Hauptsitz:** Network House, Third Avenue, Marlow, Buckinghamshire, SL7 1EY.
 
@@ -104,7 +98,7 @@ Frag den Shop und nach der Übergabe den im Tracker genannten Paketdienst oder d
 
 Peek liest Whistls Parcelhub-Tracker aus. Die Uhrzeiten enthalten keine Zeitzone: Peek liest sie nach der Ortszeit des Scan-Orts, wenn Whistl einen nennt, sonst nach britischer Zeit, und zeigt sie in deiner Zeitzone („Uhrzeiten in deiner Zeitzone:“ gefolgt von ihrem Namen). Peek zeigt Status, die kanonische Whistl-Nummer bei Abweichung sowie den ausliefernden Paketdienst samt dessen Nummer. Erwarteter Liefertag, Gewicht oder Abholstelle stehen nicht zur Verfügung.
 
-Nennt Whistl Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK (DHL eCommerce UK), Amazon Shipping, [InPost](carrier:inpost) (auch Yodel, das Peek als InPost verfolgt), UPS, [FedEx](carrier:fedex) oder Evri, kann Peek dem Paket dorthin folgen. Ein Paket, das nur als DPD genannt wird, wird nicht automatisch weiterverfolgt: Füge die eigene Nummer des Paketdienstes hinzu. Eine Sammelreferenz für mehrere Pakete wird nicht getrackt — füge jede einzelne Paketnummer ein.
+Nennt Whistl Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK (DHL eCommerce UK), Amazon Shipping, [InPost](carrier:inpost) (auch Yodel, das Peek als InPost verfolgt), [UPS](carrier:ups), [FedEx](carrier:fedex) oder Evri, kann Peek dem Paket dorthin folgen. Ein Paket, das nur als DPD genannt wird, wird nicht automatisch weiterverfolgt: Füge die eigene Nummer des Paketdienstes hinzu. Eine Sammelreferenz für mehrere Pakete wird nicht getrackt — füge jede einzelne Paketnummer ein.
 
 Solange das Paket in Peek geöffnet ist — oder am Liefertag bei aktiven Benachrichtigungen — fragt Peek Whistl direkt bis zu alle 10 Minuten ab, und bis zu alle 2 Minuten (bzw. alle 5 Minuten, wenn Peek den Whistl-Tracker im Browser öffnen muss) ab 6:00 Uhr in der Ortszeit des letzten Scans (britische Zeit im Vereinigten Königreich) am Tag, an dem Whistl „In Zustellung“ meldet, solange der Tracker antwortet; sonst sowie nach zwei ruhigen Tagen (12 Stunden, solange „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ gilt) stündlich; nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Nach vier Tagen ohne Scan auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Whistl“ zur Kontaktseite. Peek kann Whistl oder den Shop nicht für dich kontaktieren.
 
@@ -131,7 +125,7 @@ Der Tracker meldet „Unable to find shipment“, wenn er die Referenz nicht ken
 - [Whistl: home page](https://www.whistl.co.uk/) – Whistl UK Ltd, Geschäftskundenservices, Parcelhub Teil der Whistl Group
 - [Whistl: Domestic Fully Tracked Customer Guide (October 2025)](https://www.whistl.co.uk/1817/6062/1711/Whistl_Domestic_Fully_Tracked_Customer_Guide_-_V2.2_October_2025.pdf) – UPI und Consignment, normalisierte Ereignisse, SMS/E-Mails der Partner, Benachrichtigungskarte, Verweigerung, Verlust, 5 Werktage, Absender-Reklamationen
 - [Whistl: Part Tracked Services Customer Guide v1.7](https://www.whistl.co.uk/download_file/force/3171/250) – Übergabe an Royal Mail und Partner, 18 Tage, keine Entschädigung bei Verspätung, Tracking-Links, Marken-E-Mails
-- [Parcelhub: Domestic Carrier Guide (August 2025)](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Carrier_Guide_Domestic_-_V1.1_Aug_2025.pdf) – eingesetzte Dienste, Zustellversuche und Optionen, Reklamationsfristen
+- [Whistl Parcels: Carrier Integrations](https://www.whistlparcels.co.uk/integrations/carriers) – eingesetzte britische Paketdienste
 - [Parcelhub: Part Tracked Services Customer Guide V1.0](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Part_Tracked_Customer_Guide_-_V1_September_2024.pdf) – Tracking-Portale, Suche per UPI oder Consignment, keine Hilfe nach Übergabe
 - [Parcelhub: Tracking](https://web.parcelhub.net/Tracking) – Formularfelder, Ergebnisaufbau, nur Englisch
 - [Whistl Despatch: Tracking](https://despatch.whistl.co.uk/tracking) – derselbe Tracker unter Whistls Namen

@@ -3,7 +3,7 @@ title: 4PX Sendungsverfolgung: Nummer, Status und Kontakt
 description: 4PX-Paket aus China verfolgen: wie die Sendungsnummer aussieht, was die Status bedeuten, welcher Paketdienst zustellt und wen du fragst, wenn nichts passiert.
 slug: 4px-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) ist ein Logistikunternehmen aus Shenzhen in China, das Pakete von Onlinehändlern ins Ausland bringt und sie dort einem Paketdienst für die letzte Strecke übergibt. Verfolgen kannst du die Nummer auf 4PX' eigener Seite [track.4px.com](https://track.4px.com/), die es auch auf Deutsch gibt, oder oben im Feld. Die Nummer bekommst du vom Shop oder Marktplatz, bei dem du bestellt hast, in den Versanddetails deiner Bestellung.
@@ -94,7 +94,7 @@ Der Händler hat die Sendung angelegt und ihre Daten übermittelt, aber 4PX hat 
 
 ### Wie lange braucht ein 4PX-Paket nach Deutschland oder Österreich?
 
-Lieferzeiten für Empfänger veröffentlicht 4PX nicht, schau also auf die Schätzung, die der Shop oder Marktplatz für deine Bestellung nennt. Kommt 15 Tage lang kein Scan, ordnet 4PX das Paket unter `Stagnation` ein.
+Lieferzeiten für Empfänger veröffentlicht 4PX nicht, schau also auf die Schätzung, die der Shop oder Marktplatz für deine Bestellung nennt. Verkäufern gibt 4PX für Kleinpakete je nach Service 3 bis 10, 7 bis 10 oder 15 bis 28 Werktage an. Kommt 15 Tage lang kein Scan, ordnet 4PX das Paket unter `Stagnation` ein.
 
 :::sources
 - [4PX: Globale Plattform zur Sendungsverfolgung](https://track.4px.com/) – Nummernregeln, Reiter auf Deutsch, Übersetzung der Scans, Kasten „Terminaldienstleister“

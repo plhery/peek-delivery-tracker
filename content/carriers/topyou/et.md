@@ -3,7 +3,7 @@ title: TopYou jälgimine: TYZR numbrid, skännid ja kohaletoimetaja
 description: Jälgi TopYou (通邮 / SZTY56) pakki Hiinast: TYZR…YQ numbrid, skännide tähendus, kohaletoimetajad (USPS, GOFO, iMile, DPD) ja kontaktandmed Shenzhenis.
 slug: topyou-paki-jalgimine
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 või SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, mis ütleb end olevat asutatud Shenzhenis 2016. aastal) on piiriülene ekspedeerija, kes haldab Hiinast rahvusvahelisi liine. Kleebi oma 17-märgiline `TYZR…YQ` saateleht ülaltoodud kasti (või suurtähtedega lehel `track.szty56.com`), et jälgida seda Shenzhenist läbi ekspordi, lennu, tolli ja viimase miili üleandmise — näiteks USPS USA-s, GOFO Prantsusmaal ja Itaalias, iMile Saksamaal või DPD Austrias.
@@ -99,7 +99,7 @@ Kui kaks päeva möödub ilma uue skännita, kirjutab TopYou ise `Parcel in tran
 
 ## TopYou kontaktnumber ja klienditeenindus
 
-Seisuga 16. november 2026 annab TopYou veebisait [szty56.com](https://www.szty56.com/) telefoninumbri Shenzhenis, +86 755 8181 9898 (Hiinas 0755-81819898), ning tööajad kell 9.00–18.00 tööpäevadel ilma ajavööndita. See ei nimeta ühtegi teenindust saajatele: tema kliendid on poed, kes temaga saadavad. Müüja tellis paki TopYou kaudu ja tema on see, kellelt oma tellimuse kohta küsida, ning turuplats, kui müüja ei vasta.
+Seisuga 23. detsember 2026 annab TopYou veebisait [szty56.com](https://www.szty56.com/) telefoninumbri Shenzhenis, +86 755 8181 9898 (Hiinas 0755-81819898), infoliini +86 180 2584 4454, e-posti `2543370662@qq.com` ning tööajad kell 9.00–18.00 tööpäevadel ilma ajavööndita. See ei nimeta ühtegi teenindust saajatele: tema kliendid on poed, kes temaga saadavad. Müüja tellis paki TopYou kaudu ja tema on see, kellelt oma tellimuse kohta küsida, ning turuplats, kui müüja ei vasta.
 
 ## TopYou paki jälgimine Peekiga
 

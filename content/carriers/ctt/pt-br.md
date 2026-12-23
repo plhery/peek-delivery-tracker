@@ -3,7 +3,7 @@ title: Rastreamento CTT Portugal: códigos, status e alfândega
 description: Rastreie encomendas dos CTT de Portugal: formatos de código, status do Seguir objeto, prazos de retirada e Locky, taxas alfandegárias e atendimento.
 slug: rastreamento-ctt-portugal
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Os CTT (CTT – Correios de Portugal) são o serviço postal nacional de Portugal, com um braço expresso chamado CTT Expresso. Você pode rastrear um volume pelo "Seguir objeto" em [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (que tem versão em inglês), pelo app dos CTT ou colando o código na caixa acima. O número chega por SMS ou e-mail dos CTT, em aviso impresso ou enviado pelo remetente.
@@ -64,7 +64,7 @@ Encomendas postais podem ter a guarda prorrogada por até 30 dias. Leve o aviso 
 
 **Códigos Expresso iniciados por `D`** (Para Amanhã, Em Dois Dias) permitem alterações no Seguir objeto ou no app dos CTT: endereço, ponto de retirada, data, nova tentativa ou faixa horária. Você paga (uma nova data custa €5,01 mais IVA), e nada pode ser alterado depois que o objeto já aguarda num ponto.
 
-**CTT Express** faz até duas tentativas, das 9h às 19h em dias úteis. Seus pontos Collectt Express guardam por 10 dias e seus lockers por 5 dias.
+**CTT Express** faz até duas tentativas, das 9h às 19h em dias úteis. Seus pontos Collectt Express e seus lockers guardam o pacote por 5 dias.
 
 ## Encomenda parada, na alfândega ou devolvida nos CTT
 

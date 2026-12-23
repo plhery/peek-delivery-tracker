@@ -3,7 +3,7 @@ title: Jadlog 物流查询：14 位单号、Pickup、Predict 与状态
 description: 查询巴西 Jadlog 包裹：14 位运单号、葡语与 Geopost 状态含义、Jadlog Pickup 网点、Predict 短信时段与客服说明。
 slug: jadlog-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 Jadlog 是巴西最大的快递包裹与电商物流运营商之一，也是欧洲 Geopost 集团的巴西子公司（与 DPD、Chronopost、SEUR、BRT 和 Speedy 同属该集团）。它在巴西各地运营 500 多家加盟网点，覆盖约 5,000 个市镇，拥有 7,000 多辆运输车和 4,000 多个 Jadlog Pickup 合作门店。你可以在 [Jadlog 首页](https://www.jadlog.com.br/jadlog/home) 的 `RASTREIE SUA ENCOMENDA` 查询框中查件，或直接将 14 位单号粘贴到上方输入框。
@@ -42,7 +42,7 @@ Jadlog 在 [jadlog.com.br/jadlog/servicos](https://www.jadlog.com.br/jadlog/serv
 - **[Jadlog Pickup](https://www.jadlog.com.br/jadlog/pickup)：** 全巴西超过 4,000 家合作门店（覆盖 90% 以上人口），可用于包裹自提、寄件与电商逆向退货（*Reversa*），并通过短信和邮件通知进度。
 - **[Jadlog Internacional](https://www.jadlog.com.br/jadlog/internacional)：** 依托 Geopost 国际网络，从巴西出口寄送至 154 个国家和地区（300 个目的地）。
 
-**Jadlog 未公开说明的规则。** Jadlog 网站没有为所有网店公布统一的派送尝试次数上限、保证送达时效或 Pickup 网点固定保管天数。请查看 Pickup 包裹发来的短信或邮件通知，或查看网店订单页上的具体取件截止日期与重派规则。
+**派送次数与取件期限。** Jadlog 的[帮助页面](https://www.jadlog.com.br/jadlog/atendimento)说明会派送三次，日期和时段各不相同。第三次仍未成功，包裹会先退回当地网点，再退给寄件人，请在此之前联系网店。如果想到网点自取，请先问网店是否可以。网站没有公布保证送达时效，也没有说明 Pickup 网点保管几天：取件截止日期请看 Pickup 包裹的短信或邮件通知，或网店订单页。
 
 ## Jadlog 包裹停更、延误或未收到
 
@@ -58,7 +58,7 @@ Jadlog 在 [jadlog.com.br/jadlog/servicos](https://www.jadlog.com.br/jadlog/serv
 
 ## 联系 Jadlog 与消费者维权渠道
 
-Jadlog 的 [Atendimento 页面](https://www.jadlog.com.br/jadlog/atendimento) 没有公布面向收件人的客服电话或通用客服邮箱。实际可行的途径包括：
+Jadlog 的 [Atendimento 页面](https://www.jadlog.com.br/jadlog/atendimento) 没有公布面向收件人的电话或邮箱，但有联系表单 *Fale conosco*，需填写包裹单号、CPF、邮箱和电话。Jadlog 建议在物流超过五天没有更新时使用。实际可行的途径包括：
 
 - **先联系网店：** 网店持有托运合同（`CT-e` / 发票），才能发起派送调查、修改地址或批准退款。
 - **查找当地加盟网点：** 如需了解当地站点信息，可在 [Jadlog Unidades e Franquias](https://www.jadlog.com.br/jadlog/unidades) 查询负责服务的分部。
@@ -105,7 +105,7 @@ Jadlog 与 DPD、Chronopost、SEUR、BRT、Speedy 同属欧洲 Geopost 集团，
 - [Jadlog: Predict](https://www.jadlog.com.br/jadlog/jadlogPredict) – 含 1 小时派送时段的自动短信提醒
 - [Jadlog: Internacional](https://www.jadlog.com.br/jadlog/internacional) – 经 Geopost 出口至 154 个国家 / 300 个目的地
 - [Jadlog: Unidades e Franquias](https://www.jadlog.com.br/jadlog/unidades) – 巴西加盟网点与分部查询
-- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – 公开客服页面范围
+- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – 联系表单（*Fale conosco*）、三次派送与收件人常见问题
 - [Jadlog: LGPD](https://www.jadlog.com.br/jadlog/lgpd) – 数据主体隐私门户
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – 公共消费者调解平台（10 天回复、银级/金级 gov.br 账号）
 - [Universal Parcel Scraper: jadlog](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/jadlog) – 14 位单号识别与巴西优先（`DPD Brazil` 别名）、`captcha?cte=` 链接规则、Geopost 访客接口、状态映射与刷新频率

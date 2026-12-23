@@ -3,7 +3,7 @@ title: Urmărire 4PX: numere, statusuri și contact
 description: Urmărește un colet 4PX din China: cum arată numărul 4PX, ce înseamnă fiecare status, cine livrează ultimul kilometru și pe cine întrebi la blocaj.
 slug: 4px-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) este o companie de logistică transfrontalieră cu sediul în Shenzhen, China, care expediază colete în străinătate pentru comercianții online și le predă unui transportator din țara ta pentru ultimul kilometru. Urmărește numărul pe site-ul propriu al 4PX, [track.4px.com](https://track.4px.com/), sau în caseta de mai sus. Numărul vine de la magazinul sau platforma de unde ai cumpărat, în detaliile de livrare ale comenzii tale.
@@ -94,7 +94,7 @@ Vânzătorul a creat expedierea și a transmis datele acesteia, dar 4PX nu a pri
 
 ### Cât durează livrarea prin 4PX?
 
-4PX nu publică timpi de livrare pentru destinatari, așa că estimarea după care să te ghidezi este cea afișată de magazin sau platformă pentru comanda ta. Dacă nimic nu se mișcă timp de 15 zile, 4PX tratează coletul ca blocat.
+4PX nu publică timpi de livrare pentru destinatari, așa că estimarea după care să te ghidezi este cea afișată de magazin sau platformă pentru comanda ta. Vânzătorilor, 4PX le indică pentru colete mici 3–10, 7–10 sau 15–28 de zile lucrătoare, în funcție de serviciu. Dacă nimic nu se mișcă timp de 15 zile, 4PX tratează coletul ca blocat.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – reguli pentru numere, etichete rezumat, traducere, caseta Terminal Service Provider

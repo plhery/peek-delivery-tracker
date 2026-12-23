@@ -3,7 +3,7 @@ title: Rastreamento Ciblex: códigos, status em francês e contato
 description: Rastreie encomendas da Ciblex Express na França ou Bélgica: qual código usar, tradução dos status em francês, entregas, pontos C Dispo, prazos e contatos.
 slug: ciblex-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Ciblex (ou Ciblex Express) é uma transportadora expressa francesa fundada em 1977 que faz entregas entre empresas na França, na Bélgica e no exterior, muitas vezes logo cedo pela manhã. Rastreie gratuitamente com o código de barras da etiqueta na [página de rastreamento da Ciblex](https://ciblex.eu/en/fast-tracking-of-your-parcels/) ou cole o código na caixa acima. O código vem do remetente: se você não o tiver, peça à loja ou fornecedor que despachou o volume.
@@ -109,7 +109,7 @@ Sim. A Ciblex tem filial em Zaventem e depósitos na Bélgica — incluindo Scha
 - [Ciblex: Legal notice](https://ciblex.eu/en/legal-notice/) – os mesmos termos em inglês
 - [Ciblex: Entreprise](https://ciblex.eu/entreprise/) – transportadora expressa B2B desde 1977
 - [Ciblex: C Dispo – Point relais](https://ciblex.eu/offres-de-livraison-express/cdispo-point-relais/) – 300 pontos, documento de identidade, SMS, lembrete após 3 dias
-- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/services/e-commerce-the-express-service-for-private-individuals/) – entregas a pessoas físicas pela Relais Colis
+- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/offres-de-livraison-express/e-commerce-the-express-service-for-private-individuals/) – entregas a pessoas físicas pela Relais Colis
 - [Ciblex: Agences](https://ciblex.eu/agences/) – filiais, depósitos, horários, 166 países
 - [Ciblex: Contact](https://ciblex.eu/en/contact/) – formulário comercial
 - [Ciblex: SP9 – Livraison en SAS avant 9h](https://ciblex.eu/offres-de-livraison-express/sp9-livraison-sas-avant-9h/) – entrega em local seguro

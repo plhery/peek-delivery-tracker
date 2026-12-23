@@ -3,7 +3,7 @@ title: Suivi DPD Romania : statuts, Smart Control et contact
 description: Suivre un colis DPD Romania : numéro AWB à 11 chiffres, statuts roumains et anglais, Smart Control, casiers, bureaux et contact.
 slug: suivi-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) est la filiale du groupe Geopost en Roumanie, active depuis 2008, avec son siège à Mogoșoaia (Ilfov). Chaque colis dispose de son propre numéro de bordereau (*waybill* ou AWB) : suis-le sur tracking.dpd.ro (qui propose une version anglaise), via le lien Smart Control du SMS de livraison de DPD ou dans le champ ci-dessus.
@@ -71,7 +71,7 @@ Pour un remboursement ou un nouvel envoi, adresse-toi au magasin : c'est lui qui
 
 **Réclamations.** L'expéditeur comme le destinataire peuvent déposer une réclamation sous 6 mois après l'envoi via le formulaire DPD : par e-mail à reclamatii@dpd.ro, en ligne, dans un point DPD avec personnel ou par courrier recommandé. DPD statue sous 3 mois et indemnise sous 15 jours après décision. Pour un colis perdu ou abîmé sans valeur déclarée ni contre-remboursement, DPD indemnise à hauteur de 5 fois le prix du service. Dans un délai d'un an après l'envoi, tu peux aussi saisir l'ANCOM (régulateur roumain des communications) ou la justice. Voir [colis perdu](guide:lost-parcel).
 
-**Douane.** Les achats en ligne provenant de hors UE sont soumis à un droit de douane européen de 3 € par type de produit sur les colis jusqu'à 150 € depuis le 1er juillet 2026 et à des frais de dossier de l'Union de 2 € par type de produit, quelle que soit la valeur, depuis le 1er novembre 2026. Les pages de DPD Romania ne précisent pas comment elle les répercute : vérifie auprès du magasin s'ils étaient inclus. Son avis du 22 décembre 2025 explique également la taxe fixe roumaine de 25 RON par colis hors UE déclaré sous 150 €, entrée en vigueur le 1er janvier 2026 : c'est le vendeur, l'expéditeur ou la place de marché qui la paie, et DPD la collecte auprès d'eux. Voir [colis bloqué en douane](guide:customs).
+**Douane.** Les achats en ligne provenant de hors UE sont soumis à un droit de douane européen de 3 € par type de produit sur les colis jusqu'à 150 € depuis le 1er juillet 2026 et à des frais de dossier de l'Union de 2 € par type de produit, quelle que soit la valeur, depuis le 1er novembre 2026. Selon les conditions de DPD Romania, les droits de douane, la TVA et les autres taxes à l'importation sont facturés au destinataire : vérifie auprès du magasin s'ils étaient inclus dans le prix. La taxe roumaine de 25 RON par colis ne s'applique plus depuis le 1er novembre 2026. Voir [colis bloqué en douane](guide:customs).
 
 ## Contacter DPD Romania
 
@@ -126,11 +126,11 @@ Oui. Le suivi de DPD dispose d'une version anglaise et Peek affiche les libellé
 - [DPD Romania : National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 à 2 jours ouvrés, paiement par carte
 - [DPD Romania : Payment](https://www.dpd.com/ro/en/payment/) – paiement à la livraison
 - [DPD Romania : Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – application, tableau de bord destinataire
-- [DPD Romania : Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentatives, conservation, refus, délais de livraison et retour, ANCOM
+- [DPD Romania : Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentatives, conservation, refus, délais de livraison et retour, taxes à l'importation, ANCOM
 - [DPD Romania : Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – réclamations, indemnisation
 - [DPD Romania : About the company](https://www.dpd.com/ro/en/about-company/) – actif depuis 2008, Geopost
 - [DPD Romania : Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – société, siège social
-- [DPD Romania : 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – taxe roumaine sur les colis
+- [ANAF : OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – fin de la taxe roumaine de 25 RON par colis
 - [DPD Romania : Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – faux SMS et e-mails
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de 3 € par type de produit jusqu'à 150 € depuis le 1er juillet 2026, frais de dossier de 2 € depuis le 1er novembre 2026
 - [Commission européenne : guide sur le droit de 3 € et les frais de dossier de l'Union (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € par type de produit quelle que soit la valeur

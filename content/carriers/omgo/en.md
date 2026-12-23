@@ -3,7 +3,7 @@ title: OMGO Express tracking: OMGO numbers, statuses and help
 description: Track an OMGO Express cross-border shipment from China: OMGO 17-character number format, English status meanings, customs handover and support@omgoexpress.com.
 slug: omgo-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 Track an **OMGO Express** (`OMGO`) cross-border shipment from China by pasting its 17-character `OMGO` tracking number into the box above. OMGO Express (`omgoexpress.cn`) operates an international parcel tracking and cross-border shipping network from China working with global logistics and last-mile partners (including YunExpress, SunYou, Yanwen, SFC, CNE, 4PX, China Post, FedEx, Wanb Express, HuaHan Logistics, USPS and Cainiao). You can check a shipment on [omgoexpress.cn/track-package/](https://omgoexpress.cn/track-package/) or track it in Peek with direct automatic updates.
@@ -43,7 +43,7 @@ Other final-mile delivery or delivery-attempt wordings returned by destination p
 
 According to OMGO Express's [homepage](https://omgoexpress.cn/), [Terms of Service](https://omgoexpress.cn/terms-of-service/) and [Privacy Policy](https://omgoexpress.cn/privacy-policy/):
 
-- **Multi-partner cross-border network:** OMGO Express connects cross-border shipments from China with international logistics and postal partners — its homepage lists tracking links for [YunExpress](carrier:yunexpress), [SunYou](carrier:sunyou), [Yanwen](carrier:yanwen), [SFC](carrier:sfc), [CNE](carrier:cne), [4PX](carrier:4px), [China Post](carrier:china-post), [FedEx](carrier:fedex), [Wanb Express](carrier:wanbexpress), [HuaHan Logistics](carrier:huahan), [USPS](carrier:usps) and [Cainiao](carrier:cainiao).
+- **Multi-partner cross-border network:** OMGO Express connects cross-border shipments from China with international logistics and postal partners — its homepage names [YunExpress](carrier:yunexpress), [SunYou](carrier:sunyou), [Yanwen](carrier:yanwen), [SFC](carrier:sfc), [CNE](carrier:cne), [4PX](carrier:4px), [China Post](carrier:china-post), [FedEx](carrier:fedex), [Wanb Express](carrier:wanbexpress), [HuaHan Logistics](carrier:huahan), [USPS](carrier:usps) and [Cainiao](carrier:cainiao).
 - **Reference estimates & external factors:** OMGO's Terms of Service note that transit estimates are for reference only and actual delivery times vary with customs inspections, weather, public holidays, carrier delays and incorrect or incomplete shipping information. See [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
 
 ## OMGO Express parcel not found, stuck or missing
@@ -94,7 +94,7 @@ OMGO Express has no shipment record under that code yet, or one of the 13 digits
 Email `support@omgoexpress.com` (listed in OMGO Express's Terms of Service and Privacy Policy) or check your parcel at [omgoexpress.cn/track-package/](https://omgoexpress.cn/track-package/). For online retail purchases, contact the merchant first.
 
 :::sources
-- [OMGO Express: Home & Tracker (EN / ZH)](https://omgoexpress.cn/) – OMGO Express cross-border tracking portal, batch multi-number tracking, partner links (YunExpress, SunYou, Yanwen, SFC, CNE, 4PX, China Post, FedEx, Wanb Express, HuaHan Logistics, USPS, Cainiao)
+- [OMGO Express: Home & Tracker (EN / ZH)](https://omgoexpress.cn/) – OMGO Express cross-border tracking portal, batch multi-number tracking, partner names (YunExpress, SunYou, Yanwen, SFC, CNE, 4PX, China Post, FedEx, Wanb Express, HuaHan Logistics, USPS, Cainiao)
 - [OMGO Express: Terms of Service & Privacy Policy](https://omgoexpress.cn/terms-of-service/) – shipment visibility service, reference-only transit estimates, external delay factors, `support@omgoexpress.com`
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^OMGO\d{13}$` high-confidence detection rule, direct AJAX tracking adapter on `omgoexpress.cn`, English status map (`Tendered for Delivery` and `Completed Unloading at Delivery Location` kept in `in_transit`), destination country & shipping method extraction, newest-first preservation
 :::

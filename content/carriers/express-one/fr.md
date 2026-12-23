@@ -3,7 +3,7 @@ title: Suivi Express One : statuts, points relais et contacts
 description: Suis un colis Express One en Hongrie : d'où vient le numéro, signification des statuts, points relais, consignes, livraison manquée et contacts.
 slug: suivi-express-one
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary est un transporteur hongrois détenu par [Austrian Post](carrier:austrian-post), qui livre pour les boutiques en ligne avec environ 700 livreurs et plus de 2 300 points relais et consignes. Suis un colis grâce à son identifiant de colis sur [tracking.expressone.hu](https://tracking.expressone.hu/) ou colle-le dans le champ ci-dessus. Le numéro figure dans l'e-mail qu'Express One envoie une fois le colis enregistré et parvenu dans son réseau.
@@ -114,7 +114,7 @@ Non. Elles appartiennent aussi à Austrian Post, mais ce sont des sociétés dis
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – horaires d'ouverture, 3, 2 et 7 jours
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 heures en consigne
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – contenu des notifications, aucune pour l'export, 250 000 Ft en espèces en Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – filiale
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – sociétés Express One dans d'autres pays
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – filiale
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – sociétés Express One dans d'autres pays
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – données lues par Peek
 :::

@@ -3,7 +3,7 @@ title: Suivi colis Chronopost : numéro, statuts, délais et relais
 description: Suivi colis Chronopost : où saisir ton numéro à 13 ou 15 caractères, sens des statuts, délais Chrono 13 et Shop2Shop, relais Pickup (8 j) et service client.
 slug: chronopost-suivi
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pour le suivi d'un colis Chronopost (express du groupe La Poste), colle son numéro ci-dessus ou sur chronopost.fr (chronoshop2shop.fr pour Shop2Shop). Ce numéro, donné par la boutique, compte souvent 13 caractères (`XY000000005FR`) ou 15 au format DPD.
@@ -70,10 +70,10 @@ En France, quand la boutique a choisi le transporteur, elle seule répond de la 
 
 ## Chronopost contact : service client, téléphone et humain
 
-La page contact de Chronopost est sur chronopost.fr. La Poste Groupe et Pickup citent aussi :
+D'après [sa page contact](https://www.chronopost.fr/fr/particulier/nous-contacter), tu peux joindre Chronopost par :
 
 - **Léonard**, le chatbot de Chronopost, pour une question de livraison ; les cas complexes passent à un conseiller.
-- **Téléphone :** 09 69 39 13 91.
+- **Téléphone :** 09 69 39 13 91 (appel non surtaxé), du lundi au vendredi de 8 h à 19 h, hors jours fériés, et le samedi de 8 h à 12 h.
 - **Colis Shop2Shop :** chronoshop2shop.fr.
 
 Si Chronopost laisse sans réponse pendant au moins deux mois une réclamation écrite, datée et signée, ou si sa réponse ne te convient pas, tu peux saisir le Médiateur du Groupe La Poste, dans l'année qui suit ta réclamation.

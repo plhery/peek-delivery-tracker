@@ -3,7 +3,7 @@ title: TopYou pakket volgen: TYZR-nummers, scans en bezorgers
 description: Volg een TopYou-pakket (通邮 / SZTY56) uit China: TYZR…YQ-nummers, betekenis van scans, bezorgers (USPS, GOFO, iMile, DPD) en contact in Shenzhen.
 slug: topyou-pakket-volgen
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 of SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, dat volgens eigen opgave in 2016 in Shenzhen is opgericht) is een grensoverschrijdende expediteur met internationale lijnen vanuit China. Plak je 17 tekens lange `TYZR…YQ`-vrachtbriefnummer in het vak hierboven (of in hoofdletters op `track.szty56.com`) om je pakket te volgen vanuit Shenzhen via uitvoer, vlucht, douane en overdracht aan de bezorger, zoals USPS in de VS, GOFO in Frankrijk en Italië, iMile in Duitsland of DPD in Oostenrijk.
@@ -99,7 +99,7 @@ Als er twee dagen geen nieuwe scan komt, schrijft TopYou zelf `Parcel in transit
 
 ## TopYou telefoonnummer en klantenservice
 
-Per 16 november 2026 vermeldt de website van TopYou, [szty56.com](https://www.szty56.com/), een telefoonnummer in Shenzhen, +86 755 8181 9898 (0755-81819898 binnen China), en openingstijden van 9:00 tot 18:00 op werkdagen, zonder tijdzone. Een klantenservice voor ontvangers wordt niet genoemd: de klanten van TopYou zijn de winkels die ermee verzenden. De verkoper heeft het pakket bij TopYou geboekt en is je aanspreekpunt voor je bestelling, en het platform als de verkoper niet reageert.
+Per 23 december 2026 vermeldt de website van TopYou, [szty56.com](https://www.szty56.com/), een telefoonnummer in Shenzhen, +86 755 8181 9898 (0755-81819898 binnen China), een informatielijn, +86 180 2584 4454, het e-mailadres `2543370662@qq.com` en openingstijden van 9:00 tot 18:00 op werkdagen, zonder tijdzone. Een klantenservice voor ontvangers wordt niet genoemd: de klanten van TopYou zijn de winkels die ermee verzenden. De verkoper heeft het pakket bij TopYou geboekt en is je aanspreekpunt voor je bestelling, en het platform als de verkoper niet reageert.
 
 ## Een TopYou-pakket volgen met Peek
 

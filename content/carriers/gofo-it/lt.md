@@ -3,7 +3,7 @@ title: GOFO Italy sekimas: GFIT numeriai, statusai ir skundai
 description: Sekite GOFO Italy (CIRRO Parcel Italy) siuntą: GFIT ir CIIT numeriai, itališkų statusų vertimai, praleisti pristatymai, ES 30 dienų taisyklė ir AGCOM.
 slug: gofo-italy-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy (taip pat nurodomas kaip CIRRO Parcel Italy, valdomas GOFO Italia s.r.l.) yra vidinis GOFO pristatymo tinklas visoje Italijoje. Sekite `GFIT` arba `CIIT` siuntą itališkame GOFO Express sekimo puslapyje adresu gofo.com arba įklijuokite sekimo numerį į laukelį viršuje. Jei dar neturite numerio, skaitykite, [kaip rasti sekimo numerį](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM gali nurodyti grąžinti pinigus arba sumokėti taisyklėse numatytą komp
 
 ## GOFO Italy klientų aptarnavimas
 
-GOFO Italy pagalbos puslapis yra itališkoje svetainėje gofo.com, o Peek į jį nukreipia tekstu „Get help from GOFO Italy“, kai praeina keturios dienos be naujo skenavimo jau po to, kai GOFO gavo siuntą, ir dar prieš jai išvykstant pristatyti. Už paslaugos stovinčios bendrovės GOFO Italia s.r.l. registruota buveinė yra Via Juan Manuel Fangio 11, 20045 Lainate (MI). Turėkite po ranka savo `GFIT` arba `CIIT` numerį ir užsakymo numerį.
+GOFO Italy pagalbos puslapis yra itališkoje svetainėje gofo.com, o Peek į jį nukreipia tekstu „Get help from GOFO Italy“, kai praeina keturios dienos be naujo skenavimo jau po to, kai GOFO gavo siuntą, ir dar prieš jai išvykstant pristatyti. Už paslaugos stovinčios bendrovės GOFO Italia s.r.l. registruota buveinė yra Via Juan Manuel Fangio 11, 20045 Lainate (MI). [Kontaktų puslapyje](https://www.gofo.com/it/contact-us) nurodytas telefonas `+39 02 9994 9488`, pirmadieniais–penktadieniais 9:00–18:00, ir el. paštas `cs@it.gofo.com`. Turėkite po ranka savo `GFIT` arba `CIIT` numerį ir užsakymo numerį.
 
 ## GOFO Italy siuntos sekimas su Peek
 

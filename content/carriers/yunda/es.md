@@ -3,14 +3,14 @@ title: Seguimiento Yunda Express: códigos, estados y 95546
 description: Sigue un paquete Yunda Express (韵达快递) en China: códigos de 13 y 15 dígitos, estados chinos, devoluciones al remitente y atención 95546 en Shanghái.
 slug: seguimiento-yunda
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, en chino *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) es una de las mayores redes nacionales de paquetería urgente de China, con sede en el distrito de Qingpu en Shanghái ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda ofrece mensajería exprés, incluido comercio electrónico y envíos internacionales urgentes, junto con almacenaje, carga (*韵达快运*), cadena de frío y servicios de cadena de suministro. Puedes consultar una guía nacional en [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) o pegar tu código Yunda de 13 o 15 dígitos en el cuadro de arriba.
 
 ## Números de seguimiento de Yunda Express (13 y 15 dígitos)
 
-Las guías nacionales de Yunda Express en China son secuencias numéricas puras de **13 o 15 dígitos**:
+Las guías nacionales de Yunda Express en China son secuencias numéricas puras de **13 o 15 dígitos** que no empiezan por `76` ni `77` (Yunda considera internacionales esos números y remite a su web internacional):
 
 | Formato (inventado) | Qué es |
 | --- | --- |

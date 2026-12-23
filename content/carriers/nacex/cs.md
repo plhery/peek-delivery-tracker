@@ -3,7 +3,7 @@ title: Sledování NACEX: číslo, španělské stavy a kontakt
 description: Sledujte balík NACEX ve Španělsku, Portugalsku nebo Andoře: formát pobočka/dodací list, španělské stavy, body NACEX.shop, dodací lhůty a 900 100 000.
 slug: nacex-sledovani-zasilek
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sledujte balík NACEX ve Španělsku, Portugalsku, Andoře a Nizozemsku zadáním jeho čísla zásilky (4místný kód franšízové pobočky, lomítko a 8místné číslo dodacího listu) na [nacex.es](https://www.nacex.es/) nebo do pole výše. Společnost NACEX, založená v roce 1995 a patřící do skupiny Logista, provozuje přes 4 000 bodů NACEX.shop a boxů a neumí vyhledávat podle čísla objednávky ani PSČ; zákaznická podpora ve Španělsku je na čísle 900 100 000 nebo na atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ NACEX nezveřejňuje seznam svých stavů. Toto jsou španělské formulace, kte
 
 **Body NACEX.shop:** více než 4 000 obchodů a boxů ve Španělsku a Portugalsku, mnohé otevřené o víkendech. Balík poslaný tam je připraven k vyzvednutí následující pracovní den od 09:00 nebo do 12:00 podle konkrétního bodu a NACEX vám dá vědět, až tam bude. [NACEX Finder](https://www.nacex.es/irCerca.do) zobrazuje body a pobočky. NACEX nezveřejňuje úložní dobu pro body ani boxy.
 
-**Na pobočce NACEX:** balík čeká až 15 dní, poté se vrací odesílateli. Dejte pobočce vědět, že přijdete, a vyzvedněte jej od pondělí do pátku; otevírací doba se liší podle pobočky. Někdo jiný, kdo balík vyzvedává za vás, potřebuje vaši podepsanou plnou moc a fotokopii vašeho dokladu totožnosti.
+**Na pobočce NACEX:** balík čeká až 15 dní, poté se vrací odesílateli. Dejte pobočce vědět, že přijdete, a vyzvedněte jej od pondělí do pátku; otevírací doba se liší podle pobočky. Někdo jiný, kdo balík vyzvedává za vás, potřebuje vaši podepsanou plnou moc a fotokopii vašeho dokladu totožnosti, nebo bezpečnostní PIN, který vám NACEX posílá SMS zprávou nebo e-mailem.
 
 Sobotní doručení od 09:00 do 13:00 je placená doplňková služba pro města s franšízovou pobočkou NACEX a až 15 km kolem ní; na Kanárské ostrovy se doručují pouze dokumenty. Neděle nejsou pracovní dny. Balík můžete u dveří odmítnout tím, že to řeknete kurýrovi.
 
@@ -78,13 +78,11 @@ Sledování ukazuje `Entregado`, ale nic nemáte? Viz [doručeno, ale neobdržen
 
 Stránky NACEX uvádějí tyto kanály bez otevírací doby pro telefon, e-mail či chat:
 
-- **Španělsko:** 900 100 000, zdarma (+34 na anglických stránkách, které neuvádějí, zda číslo funguje ze zahraničí), atencion.cliente@nacex.com a živý chat na [stránce kontaktů](https://www.nacex.es/irContactenosContacto.do).
+- **Španělsko:** +34 919 34 10 05 nebo 900 100 000, zdarma (+34 na anglických stránkách, které neuvádějí, zda číslo funguje ze zahraničí), atencion.cliente@nacex.com a živý chat na [stránce kontaktů](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** bez vlastního telefonu či e-mailu; použijte španělské kanály a kartu Andorra ve vyhledávači Finder.
 - **Portugalsko:** 800 200 077, zdarma, atencao.cliente@nacex.com a chat na [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Vaše místní pobočka:** v NACEX Finder výše.
 - **Reklamace:** [stránka reklamací](https://www.nacex.es/irReclamaciones.do) NACEX.
-
-Kontaktní stránky NACEX neuvádějí žádné číslo WhatsApp.
 
 ## Sledování balíků NACEX v Peek
 
@@ -108,7 +106,7 @@ Se službou NACEX 19:00 H probíhá doručení před 19:00 následujícího prac
 
 ### Jak dlouho drží pobočka NACEX balík?
 
-Až 15 dní na franšízové pobočce NACEX, než se vrátí odesílateli; dejte pobočce vědět a vyzvedněte jej od pondělí do pátku (někdo jiný potřebuje vaši podepsanou plnou moc a fotokopii dokladu totožnosti).
+Až 15 dní na franšízové pobočce NACEX, než se vrátí odesílateli; dejte pobočce vědět a vyzvedněte jej od pondělí do pátku (někdo jiný potřebuje vaši podepsanou plnou moc a fotokopii dokladu totožnosti, nebo váš PIN).
 
 ### Mohu změnit doručovací adresu balíku NACEX?
 

@@ -3,7 +3,7 @@ title: Suivi Aras Kargo : numéros et statuts en français
 description: Suis un colis Aras Kargo : format du numéro à 13 chiffres, statuts turcs comme TESLİMAT ŞUBESİNDE expliqués en français et suivi dans Peek.
 slug: suivi-aras-kargo
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aras Kargo (parfois écrit Aras Cargo) est un transporteur de colis en Turquie. Son outil de suivi, tel que Peek le lit, affiche chaque étape en turc. Le vendeur ou l’expéditeur te fournit le numéro de suivi : colle-le dans le champ ci-dessus. Le suivi officiel d’Aras Kargo se trouve sur kargotakip.araskargo.com.tr. Les tableaux ci-dessous traduisent ses statuts turcs en français.
@@ -71,7 +71,7 @@ Le colis part de l’agence Aras qui l’a pris en charge (`ÇIKIŞ ŞUBESİNDE`
 
 **Hors zone de livraison.** `ALICI ADRESİ DAĞITIM ALANI DIŞINDA` signifie que l’agence ne dessert pas ton adresse : demande au vendeur la suite prévue.
 
-**Ce que cette page ne peut pas préciser.** Peek n’a pas pu lire les pages d’aide du site d’Aras Kargo ; cette page n’indique donc ni délais de livraison, ni nombre de passages, ni durée de garde, ni règles de retrait. Le suivi d’Aras tel que Peek le lit ne mentionne aucun point relais, poids ou nom de service. En cas d’absence, consulte [livraison manquée](guide:missed-delivery) et [colis non récupéré](guide:uncollected-parcel).
+**Délais et livraison manquée.** Selon les [conditions de transport d’Aras](https://www.araskargo.com.tr/en/legal/contract-of-carriage), un colis arrive dans les chefs-lieux de province en 1 jour ouvré jusqu’à 600 km et en 2 jours ouvrés au-delà. Si personne ne peut le recevoir, Aras envoie un SMS et tu le retires à l’agence, qui le garde 3 jours au maximum. Un colis impossible à livrer repart chez l’expéditeur. Le suivi d’Aras tel que Peek le lit ne mentionne aucun point relais, poids ou nom de service. En cas d’absence, consulte [livraison manquée](guide:missed-delivery) et [colis non récupéré](guide:uncollected-parcel).
 
 ## Suivi Aras Kargo bloqué, colis perdu ou retourné
 
@@ -87,7 +87,7 @@ Le colis part de l’agence Aras qui l’a pris en charge (`ÇIKIŞ ŞUBESİNDE`
 
 ## Service client et contact Aras Kargo
 
-Peek n’a pas pu lire les pages du site d’Aras Kargo ; cette page ne liste donc aucun numéro de téléphone ni adresse e-mail, car Peek n’indique que des coordonnées lues directement sur les pages officielles du transporteur.
+Le centre d’appels d’Aras Kargo répond au 444 25 52, du lundi au samedi de 8 h 30 à 18 h, heure turque ; le numéro du siège est le +90 216 538 55 00. Les deux figurent sur sa [page de contact](https://www.araskargo.com.tr/en/contact), aussi en anglais, et tu peux écrire avec son [formulaire](https://www.araskargo.com.tr/en/support/write-to-us).
 
 Pour une commande en ligne, adresse-toi d’abord à la boutique qui a réservé le transport. Dans Peek, le lieu de chaque mouvement indique l’agence ou le centre de transfert, et le lieu de livraison indique l’agence qui a livré : mentionne ce nom dans ta demande.
 
@@ -127,7 +127,7 @@ Cela signifie « en route » : le colis circule entre les centres de transfert d
 
 ### Comment contacter Aras Kargo ?
 
-Demande d’abord au vendeur qui a réservé la livraison. Comme Peek n’a pas pu lire le site d’Aras Kargo, cette page n’indique ni numéro de téléphone ni adresse e-mail.
+Demande d’abord au vendeur qui a réservé la livraison. Le centre d’appels d’Aras Kargo répond au 444 25 52, du lundi au samedi de 8 h 30 à 18 h, heure turque.
 
 :::sources
 - [Universal Parcel Scraper : Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – noms, format à 13 chiffres et préfixes 60 et 65, suivi et lien, sections et libellés turcs avec leurs étapes, message introuvable, date de livraison prévue, heure de Turquie, champs lus et ignorés par Peek

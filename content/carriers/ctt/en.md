@@ -3,7 +3,7 @@ title: CTT tracking: numbers, statuses and pickup in Portugal
 description: Track a CTT Portugal parcel (Seguir objeto): PT tracking numbers, status meanings, Locky & Loja CTT pickup deadlines, EU customs fees and CTT contact number.
 slug: ctt-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) is Portugal's national postal service, alongside its express division CTT Expresso (separate from Spanish-run [CTT Express](carrier:ctt-express)). Track a postal or express parcel on [ctt.pt's Seguir objeto](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (available in English), in the CTT app, or by pasting the number in the box above. The tracking code arrives by CTT SMS or email, on a paper notice, or from the sender.
@@ -64,7 +64,7 @@ Postal parcels can be extended up to 30 days. Bring the notice and an ID (Cartã
 
 **Express codes starting `D`** (Para Amanhã, Em Dois Dias) can be changed on Seguir objeto or in the CTT app: address, pickup point, date, new attempt or time window. You pay (a new date costs €5.01 plus VAT), and nothing can be changed once the parcel waits at a point.
 
-**CTT Express** makes up to two attempts, 9:00 to 19:00 on weekdays. Its Collectt Express points keep parcels 10 days, its lockers 5.
+**CTT Express** makes up to two attempts, 9:00 to 19:00 on weekdays. Its Collectt Express points and lockers keep parcels for 5 days.
 
 ## CTT parcel stuck, in customs or returned
 

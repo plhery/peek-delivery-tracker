@@ -3,7 +3,7 @@ title: Urmărire Huaya Express: numere HYYT și unde se opresc
 description: Urmărește un colet Huaya Express (华亚运通) din Guangzhou: formatul HYYT…GZ, ce înseamnă scanările, de ce se opresc actualizările la predare și contact.
 slug: huaya-express-urmarire-colet
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) este un expeditor de mărfuri din Guangzhou care trimite comenzi online din China în străinătate. Huaya nu publică un format de numere; AWB-urile cunoscute de Peek sunt `HYYT`, douăsprezece cifre și `GZ`: lipește numărul tău în caseta de mai sus sau urmează linkul 物流跟踪 (urmărire logistică) din meniul de sus al hyytgz.com. Urmărirea Huaya se încheie la `It has been handed over to the service provider.` sau după câteva scanări ale curierului local (în SUA, uneori până la `Delivered`), și nu numește niciodată acel curier sau numărul lui, cu excepția unei linii prin DHL în Germania și a unei linii spre Mexic, unde copiază scanările DHL și J&T Express, și a unei linii suedeze care numește Early Bird.
@@ -63,7 +63,7 @@ Istoricul de urmărire Huaya nu numește nicio companie de livrare și niciun al
 
 Ce afișează hyytgz.com, totul în chineză:
 
-- **Telefon**: 18039073131, pe care site-ul îl numește linia de asistență a companiei (公司服务热线). Este un număr mobil chinez: adaugă +86 când suni din afara Chinei continentale. Nu sunt indicate ore de program sau limbi.
+- **Telefon**: 18039073131, pe care site-ul îl numește linia de asistență a companiei (公司服务热线), 19927659392 și, pe pagina de contact, 15659593733 (și pe WeChat). Sunt numere de mobil chinezești: adaugă +86 când suni din afara Chinei continentale. Nu sunt indicate ore de program sau limbi.
 - **E-mail**: 2065332407@qq.com, o adresă QQ Mail etichetată drept e-mailul companiei (公司邮箱).
 - **Formular**: pagina 投诉建议 (reclamații și sugestii) cere numele tău, numărul de mobil, adresa de e-mail și mesajul.
 - **Locație**: districtul Baiyun din Guangzhou (广州市白云区), așa cum apare în subsolul paginilor sale.
@@ -96,7 +96,7 @@ Etapa Huaya se încheie imediat ce un curier local din țara ta ridică coletul 
 
 ### Pe cine contactez pentru un colet Huaya Express pierdut sau întârziat?
 
-Contactează magazinul sau platforma de pe care ai cumpărat: condițiile de reclamație ale Huaya sunt scrise pentru expeditori, iar hyytgz.com listează doar o linie mobilă din China (`18039073131`), o adresă QQ Mail (`2065332407@qq.com`) și un formular de reclamații, toate în chineză, fără nicio pagină scrisă pentru destinatari.
+Contactează magazinul sau platforma de pe care ai cumpărat: condițiile de reclamație ale Huaya sunt scrise pentru expeditori, iar hyytgz.com listează doar numere de mobil din China (`18039073131`, `19927659392`, `15659593733`), o adresă QQ Mail (`2065332407@qq.com`) și un formular de reclamații, toate în chineză, fără nicio pagină scrisă pentru destinatari.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (pagina principală)](http://hyytgz.com/) – numele și logo-ul companiei, magazinele deservite, serviciile principale, linkurile 物流跟踪 (urmărire în chineză și engleză, 17TRACK), linie telefonică, e-mailul companiei, adresa din Baiyun

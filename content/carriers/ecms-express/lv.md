@@ -3,7 +3,7 @@ title: ECMS Express izsekošana: numuri, skenējumi un piegāde
 description: Izseko ECMS Express (易客满) sūtījumu: kā izskatās 16 rakstzīmju numuri, ko nozīmē skenējumi, kas piegādā un kā sazināties ar ECMS.
 slug: ecms-express-sutijuma-sekosana
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, arī ECMS Global) ir starptautisks eksprespārvadājumu uzņēmums, kas pārvadā sūtījumus internetveikalu uzdevumā. Ja veikals nosūtīja tavu pasūtījumu ar ECMS, tavam numuram ir 16 rakstzīmes un tas sākas ar EC, ES, AP vai AX: ielīmē to lodziņā augstāk. ECMS pārved sūtījumu pāri robežai un cauri muitai, bet pēc tam to piegādā vietējais pārvadātājs.
@@ -69,7 +69,7 @@ Pēdējam posmam ECMS norāda, ka sadarbojas „ar uzticamiem vietējiem pārvad
 
 **Iestrēdzis pie `Virtual Manifest has been received`.** ECMS ir dati, bet vēl nav sūtījuma. Pajautā veikalam, kad tas nodeva sūtījumu.
 
-**Iestrēdzis muitā.** Pēc `Shipment started customs clearance process.` sūtījums gaida tavas valsts muitu. ECMS BUJ norāda, ka DDU vai DAP sūtījumiem saņēmējam pirms piegādes var nākties samaksāt muitas nodokļus un nodevas; DDP sūtījumiem tos parasti iepriekš samaksā nosūtītājs. Ja tev lūdz maksāt, skati [muitā aizturētie sūtījumi](guide:customs).
+**Iestrēdzis muitā.** Pēc `Shipment started customs clearance process.` sūtījums gaida tavas valsts muitu. ECMS BUJ norāda, ka DDU vai DAP sūtījumiem saņēmējam pirms piegādes var nākties samaksāt muitas nodokļus un nodevas; DDP sūtījumiem tos parasti iepriekš samaksā nosūtītājs. ECMS britu atbalsta lapa piebilst, ka ECMS sūtījumu nepiegādā, kamēr muitas nodokļi un nodevas nav samaksātas, un sāk to atgriezt, ja maksājums nav saņemts 30 dienu laikā. Ja tev lūdz maksāt, skati [muitā aizturētie sūtījumi](guide:customs).
 
 **Nekas pēc `Shipment is tendering to third party carrier for final delivery.`** Vietējam pārvadātājam sūtījums jau ir vai drīz būs, un tā paša izsekošana var būt priekšā ECMS. Atrodi tā nosaukumu un numuru ECMS lodziņā „Last Mile Delivery“ un, ja Peek tur sūtījumu vēl neizseko, pievieno lietotnē Peek arī šo numuru. Vairāk rakstā [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Pēdējam posmam ECMS norāda, ka sadarbojas „ar uzticamiem vietējiem pārvad
 
 ECMS lapā Contact Us norādīti šie numuri angliski runājošām valstīm bez laika joslas darba laikam. Kanādai un Īrijai sava ieraksta nav.
 
-- **Savienotās Valstis**: +1 626 956 5388, no pirmdienas līdz piektdienai, 09:00 līdz 18:00.
-- **Apvienotā Karaliste**: 01753 528888, no pirmdienas līdz piektdienai, 08:30 līdz 17:00.
-- **Austrālija**: +61 2 8317 6262, no pirmdienas līdz piektdienai 11:00 līdz 20:00, sestdienās 11:00 līdz 15:00.
+- **Savienotās Valstis**: +1 626 956 5388, customerserviceus@ecmsglobal.com, no pirmdienas līdz piektdienai, 09:00 līdz 18:00.
+- **Apvienotā Karaliste**: 01753 528888, cs.uk@ecmsglobal.com, no pirmdienas līdz piektdienai, 08:30 līdz 17:00.
+- **Austrālija**: +61 2 8317 6262, cs.au@ecmsglobal.com, no pirmdienas līdz piektdienai 11:00 līdz 20:00, sestdienās 11:00 līdz 15:00.
 - **Ziņojuma veidlapa**: „Shipment Support“ kā pieprasījuma veids ar lauku izsekošanas numuram. Katram reģionam ir arī e-pasta adrese.
 
 ## ECMS Express sūtījuma izsekošana lietotnē Peek
@@ -132,6 +132,6 @@ Vispirms ar pārdevēju: ECMS BUJ nosūta saņēmējus pie veikala pēc atmaksas
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – attēla pārbaude, kopsavilkuma vārdi, skenējumi, lodziņš „Last Mile Delivery“, neatrasta sūtījuma ziņojums, saite
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – pavadzīme, muitas nodokļi un nodevas, atgriešana, atcelšana, pazuduši sūtījumi, nosūtītāja prasības 30 dienu laikā
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – reģionālie tālruņa numuri un darba laiks, ziņojuma veidlapa
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – Apvienotās Karalistes numurs vietējā formā
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – piegāde tikai pēc nodokļu un nodevu samaksas, atgriešana pēc 30 dienām bez maksājuma
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nosaukumi, numuru formas, saites, attēla pārbaude un atkārtots mēģinājums, skenējumu teksti angļu un ķīniešu valodā un to posmi, laiki, vietas, vietējais pārvadātājs un tā numurs, ko Peek izlaiž, izsekošanas servisi
 :::

@@ -4,7 +4,7 @@ description: Quanto tempo tens para levantar uma encomenda nos CTT (5–15 dias)
 slug: quanto-tempo-tenho-para-levantar-encomenda
 picture: Um cacifo de encomendas com uma porta aberta e o Pip à espera lá dentro, e um calendário com os dois últimos dias assinalados.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 O prazo para levantar uma encomenda em Portugal depende do serviço e do local: nos [CTT](carrier:ctt) tens 10 dias úteis numa Loja ou Ponto CTT para Encomenda Postal (15 se vier do estrangeiro), 6 dias úteis em Correio Registado, 5 dias úteis em Encomenda Expresso nacional e 5 dias num cacifo Locky; na [InPost](carrier:inpost) são 5 dias seguidos nos envios nacionais, na GLS 10 dias úteis num GLS Point e na DPD 7 ou 10 dias úteis num Ponto Pickup (72 horas num locker). Vale sempre a data-limite do aviso, SMS ou e-mail — passada essa data, a encomenda volta ao remetente.
@@ -119,7 +119,7 @@ O seguimento pode dar a encomenda como entregue logo que ela entra no cacifo. V�
 - [GLS Portugal: Perguntas frequentes, receber encomendas](https://gls-group.com/PT/pt/faq/faq-receber-encomendas/) – GLS Point, 10 dias úteis, devolução ao expedidor
 - [DPD Portugal: Perguntas frequentes sobre pontos Pickup](https://www.dpd.com/pt/pt/ajuda/faq/pickup/) – 7 e 10 dias úteis, locker 72 horas, SMS 2 dias antes, devolução à origem
 - [InPost Portugal: Quem somos](https://www.inpost.pt/quem-somos) – 2021: «Aquisição da Mondial Relay. Novo nome, mesma missão.»
-- [InPost Portugal: mondialrelay.pt](https://www.mondialrelay.pt/) – mondialrelay.pt leva agora a inpost.pt
+- [InPost Portugal: mondialrelay.pt](https://www.inpost.pt/) – mondialrelay.pt leva agora a inpost.pt
 - [Vinted: A minha encomenda está a ser devolvida ao remetente](https://www.vinted.pt/help/1447) – não levantada a tempo, reembolso automático, 14 e 25 dias úteis
 - [PGDL: Decreto-Lei n.º 24/2014](https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=2062&tabela=leis) – artigos 10.º a 13.º, livre resolução, reembolso, custos de devolução, devolução em dobro
 :::

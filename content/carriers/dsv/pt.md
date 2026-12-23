@@ -3,7 +3,7 @@ title: Seguimento DSV: números, estados e DB Schenker
 description: Segue um envio DSV ou ex-DB Schenker (rodoviário, aéreo ou marítimo): que número usar, significado dos estados, entrega, reclamações e contacto.
 slug: seguimento-dsv
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DSV é um grupo dinamarquês de transporte e logística que movimenta carga por estrada, ar e mar, tendo comprado a Schenker (DB Schenker) à Deutsche Bahn em 2025. Em dsv.com, a caixa «Track your shipment» tem dois campos: «Track DSV shipment» abre o seguimento da DSV, o myDSV, e «Track Schenker shipment» o antigo da DB Schenker. Não precisas de conta. O número vem de quem reservou o transporte, normalmente o remetente ou a loja: cola-o na caixa acima.
@@ -123,8 +123,8 @@ A DSV entregou a carga no fim do seu serviço e o envio fica concluído; o Peek 
 As páginas de ajuda não indicam nenhum para seguimento. Usa o formulário de contacto ou encontra o escritório local em dsv.com. O número no aviso legal da DSV A/S (+45 43 20 30 40 na Dinamarca) não é uma linha de seguimento.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – seguimento sem conta, dois campos, integração de dbschenker.com em dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – vista pública e privada, registo de leituras, notificações, prova de entrega
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – seguimento sem conta, dois campos, integração de dbschenker.com em dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – notificações da recolha à entrega, prova de entrega
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – seguimentos DSV e Schenker, eClaims, sistemas Schenker até à migração
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – formulário de contacto, duas versões do myDSV na transição
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – mais de 90 países, localizador de escritórios

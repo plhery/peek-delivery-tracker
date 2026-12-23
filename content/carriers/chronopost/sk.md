@@ -3,7 +3,7 @@ title: Chronopost sledovanie: čísla, stavy a odberné miesta
 description: Sledujte zásielku Chronopost z Francúzska: 13- a 15-znakové čísla DPD, preklady francúzskych stavov, 8-dňové uloženie v Pickup a 09 69 39 13 91.
 slug: chronopost-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost je expresný balíkový dopravca francúzskej skupiny La Poste Groupe (súčasť Geopost popri DPD). Vložte svoje 13-znakové (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 číslic alebo 14/15-znakové číslo zásielky do poľa vyššie (alebo na chronopost.fr) a sledujte svoj balík — nižšie nájdete slovenské preklady francúzskych stavov Chronopostu, lehoty uloženia na odberných miestach a v boxoch Pickup (8 a 5 dní) aj kontaktné údaje.
@@ -66,7 +66,7 @@ Na odbernom mieste alebo pri boxe Pickup potrebujete Pickup Pass (QR kód) alebo
 Vlastná kontaktná stránka Chronopostu je na chronopost.fr. La Poste Groupe a Pickup ďalej uvádzajú:
 
 - **Léonard**, chatbot Chronopostu, na otázky k doručeniu; zložitejšie prípady preberá operátor.
-- **Telefón** 09 69 39 13 91.
+- **Telefón** 09 69 39 13 91 (bežná sadzba), v pondelok až piatok 8:00 – 19:00 okrem sviatkov a v sobotu 8:00 – 12:00.
 - Balíky Shop2Shop: chronoshop2shop.fr.
 
 Ak Chronopost nechá písomnú, datovanú a podpísanú sťažnosť bez odpovede aspoň dva mesiace, alebo s jeho odpoveďou nesúhlasíte, obráťte sa do jedného roka od sťažnosti na Médiateur du Groupe La Poste.

@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) tracking: numbers and statuses
 description: Czech Post (Česká pošta) and Balíkovna tracking on postaonline.cz: tracking number formats, English statuses, pickup deadlines (15 or 7 days) and contacts.
 slug: ceska-posta-czech-post-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 For Czech Post tracking (Česká pošta, the Czech national post, and its parcel brand Balíkovna), enter your tracking number on Czech Post's English [Track & Trace](https://www.postaonline.cz/en/trackandtrace) on postaonline.cz, in the Pošta Online app, or in the box above. The number is on the shipping label, in Czech Post's SMS or email, or on the notice in your mailbox.
@@ -49,7 +49,7 @@ Track & Trace comes in Czech and English. These are its English wordings; place 
 - move it to another post office;
 - have it forwarded to another Czech address, for a fee.
 
-**Balíkovna.** Its pickup points are post office counters, partner shops and self-service boxes such as AlzaBox, OX Point and Penguin Box. A parcel waits 7 calendar days at a post office or shop, and in a box until 7:00 on the second working day after it's ready. Balíkovna's pickup time can't be extended; you get an email or SMS before it ends, and an uncollected parcel goes back to the sender. If a box won't open, call the number on it or Balíkovna on 218 218 218.
+**Balíkovna.** Its pickup points are post office counters, partner shops and self-service boxes such as AlzaBox, Z-BOX, OX Point and Penguin Box. A parcel waits 7 calendar days at a post office or shop, and in a box until 7:00 on the second working day after it's ready. Balíkovna's pickup time can't be extended; you get an email or SMS before it ends, and an uncollected parcel goes back to the sender. If a box won't open, call the number on it or Balíkovna on 218 218 218.
 
 **Home delivery.** Balíkovna texts you on the day and the driver calls first; if you're out, the parcel goes to the nearest pickup point. Most domestic parcels can be picked up at any post office with the six-character code and your name or the number, without ID.
 
@@ -107,7 +107,7 @@ Balíkovna says most parcels are ready for pickup the next working day after sen
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, hours
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – never asks via links
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – fake SMS and email warnings
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – notices, 15 and 30 days
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – notices, 15 and 30 days
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – network, next-day delivery, boxes
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 days, boxes, missed delivery, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – storage, failed delivery, return

@@ -3,7 +3,7 @@ title: Відстеження PostNL: номери, статуси й доста
 description: Відстеження PostNL за межами Нідерландів: що означають номери NL і 3S, що показують статуси postnl.post, хто доставляє у вашій країні й куди звертатися.
 slug: postnl-vidstezhennia
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL — це пошта Нідерландів. Вона надсилає посилки та листи з нідерландських магазинів за кордон, а через Spring GDS, свій міжнародний підрозділ, перевозить посилки для інтернет-продавців по всьому світу. Обидва види відправлень відстежуються на міжнародному сайті PostNL, [postnl.post](https://postnl.post/), або в полі вище. У вашій країні посилку доставляє місцевий перевізник, часто національна пошта. Номер є в листі про відправлення від магазину або на сторінці вашого замовлення.
@@ -109,8 +109,8 @@ postnl.post не приймає цей штрихкод. Зазвичай це 1
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 номерів, шкала прогресу, формулювання відміток, відповіді «not found» та «incorrect», країна призначення, звертайтеся до інтернет-магазину
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – штрихкоди 3S на 13 або 15 символів, літерний код клієнта, діапазон S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-символьний 3S та напрямки, штрихкод партнера, Parcel Non-EU C та CW, LA/LW, RI/RF, UL, додаток США для митного оформлення та передоплачених мит
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – штрихкоди 3S на 13 або 15 символів, літерний код клієнта, діапазон S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-символьний 3S та напрямки, штрихкод партнера, Parcel Non-EU C та CW, LA/LW, RI/RF, UL, додаток США для митного оформлення та передоплачених мит
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – частина групи PostNL, транскордонна електронна комерція
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – місцева поштова служба, місцевий партнер, формат номера, перша відмітка, паузи в дорозі та на митниці, доставлено але не отримано, претензії, повернення, повторні доставки, без контактів зі споживачами
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – запитання щодо відстеження спрямовуються до інтернет-магазину

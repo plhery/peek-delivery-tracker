@@ -3,7 +3,7 @@ title: ECMS Express seuranta: numerot, skannaukset ja jakelu
 description: Seuraa ECMS Express (易客满) -pakettia: miltä 16-merkkiset numerot näyttävät, mitä skannaukset tarkoittavat, kuka toimittaa ja kuinka tavoitat ECMS:n.
 slug: ecms-express-paketin-seuranta
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, myös ECMS Global) on kansainvälinen pikakuljetusyhtiö, joka kuljettaa paketteja verkkokauppojen puolesta. Jos kauppa lähetti tilauksesi ECMS:llä, seurantanumerossasi on 16 merkkiä ja se alkaa kirjaimilla EC, ES, AP tai AX: liitä se yllä olevaan kenttään. ECMS kuljettaa paketin ulkomaille ja tullin läpi, minkä jälkeen paikallinen kuljetusyhtiö toimittaa sen perille.
@@ -69,7 +69,7 @@ Viimeistä osuutta varten ECMS kertoo tekevänsä yhteistyötä "luotettavien pa
 
 **Jumissa tilassa `Virtual Manifest has been received`.** ECMS:llä on tiedot, muttei pakettia. Kysy kaupalta, milloin se luovutti paketin.
 
-**Jumissa tullissa.** Rivin `Shipment started customs clearance process.` jälkeen paketti odottaa maasi tullia. ECMS:n UKK kertoo, että DDU- tai DAP-lähetyksissä vastaanottajan voi täytyä maksaa tullit ja verot ennen toimitusta; DDP-lähetyksissä lähettäjä maksaa ne yleensä etukäteen. Jos sinua pyydetään maksamaan, katso [tullissa olevat paketit](guide:customs).
+**Jumissa tullissa.** Rivin `Shipment started customs clearance process.` jälkeen paketti odottaa maasi tullia. ECMS:n UKK kertoo, että DDU- tai DAP-lähetyksissä vastaanottajan voi täytyä maksaa tullit ja verot ennen toimitusta; DDP-lähetyksissä lähettäjä maksaa ne yleensä etukäteen. ECMS:n Britannian tukisivu lisää, ettei ECMS toimita pakettia ennen kuin tullit ja verot on maksettu, ja että se alkaa palauttaa pakettia, jos maksua ei saada 30 päivän kuluessa. Jos sinua pyydetään maksamaan, katso [tullissa olevat paketit](guide:customs).
 
 **Ei mitään rivin `Shipment is tendering to third party carrier for final delivery.` jälkeen.** Paikallisella kuljetusyhtiöllä on paketti tai se saa sen pian, ja sen oma seuranta voi olla ECMS:ää edellä. Etsi sen nimi ja numero ECMS:n "Last Mile Delivery" -ruudusta ja, ellei Peek jo seuraa pakettia siellä, lisää myös tuo numero Peekiin. Lisää oppaassa [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Viimeistä osuutta varten ECMS kertoo tekevänsä yhteistyötä "luotettavien pa
 
 ECMS:n Contact Us -sivulla luetellaan nämä numerot englanninkielisille maille ilman aikavyöhykettä aukioloajoille. Kanadalla ja Irlannilla ei ole omaa merkintää.
 
-- **Yhdysvallat**: +1 626 956 5388, maanantaista perjantaihin klo 09:00–18:00.
-- **Iso-Britannia**: 01753 528888, maanantaista perjantaihin klo 08:30–17:00.
-- **Australia**: +61 2 8317 6262, maanantaista perjantaihin klo 11:00–20:00, lauantaisin klo 11:00–15:00.
+- **Yhdysvallat**: +1 626 956 5388, customerserviceus@ecmsglobal.com, maanantaista perjantaihin klo 09:00–18:00.
+- **Iso-Britannia**: 01753 528888, cs.uk@ecmsglobal.com, maanantaista perjantaihin klo 08:30–17:00.
+- **Australia**: +61 2 8317 6262, cs.au@ecmsglobal.com, maanantaista perjantaihin klo 11:00–20:00, lauantaisin klo 11:00–15:00.
 - **Viestilomake**: tiedustelun tyypiksi "Shipment Support", mukana kenttä seurantanumerolle. Kullakin alueella on myös sähköpostiosoite.
 
 ## ECMS Express -paketin seuranta Peekissä
@@ -132,6 +132,6 @@ Ensin myyjään: ECMS:n UKK ohjaa vastaanottajat kaupan puoleen hyvityksiä ja k
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – kuvatarkistus, yhteenvetosanat, skannaukset, "Last Mile Delivery" -ruutu, ei löytynyt -ilmoitus, linkki
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – rahtikirja, tullit ja verot, palautukset, peruuttaminen, kadonneet paketit, lähettäjän korvausvaatimukset 30 päivän kuluessa
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – alueelliset puhelinnumerot ja aukioloajat, viestilomake
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – Ison-Britannian numero paikallisessa muodossaan
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – toimitus vasta kun tullit ja verot on maksettu, palautus 30 päivän jälkeen ilman maksua
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nimet, numeromuodot, linkit, kuvatarkistus ja uusintayritys, skannaustekstit englanniksi ja kiinaksi sekä niiden vaiheet, kellonajat, paikat, paikallinen kuljetusyhtiö ja sen numero, mitä Peek jättää pois, seurantapalvelut
 :::

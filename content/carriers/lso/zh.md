@@ -3,7 +3,7 @@ title: LSO 快递查询：空运单号、状态与派送协助
 description: 查询美国 LSO（Lone Star Overnight）快递包裹：ZY0 开头空运单号格式、物流状态含义、派送时效、理赔期限与客服电话。
 slug: lso-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 LSO（Lone Star Overnight 简称）是一家总部位于美国得克萨斯州的区域包裹快递公司，派送范围覆盖得克萨斯州和俄克拉荷马州全境，以及路易斯安那州、阿肯色州、堪萨斯州和密苏里州的主要都会区。要追踪包裹，请在 [LSO 查询页](https://www.lso.com/tracking)输入单号，或直接粘贴到上方输入框。LSO 将此单号称为空运单号（airbill number），由委托 LSO 发货的商家或寄件人提供。
@@ -60,13 +60,11 @@ LSO 网站仅提供英文版。查询页上方是一条包含五个阶段的进�
 
 **由谁发起理赔。** 只有 LSO 账号持有人可以提交理赔。如果你是收件人，LSO 要求你联系供货方；网购订单请直接联系商家。如物流显示已签收却未收到货，请阅读[显示已签收但未收到](guide:delivered-not-received)（英文）。
 
-## LSO 客服电话与联系方式
+## LSO 客服与联系方式
 
 根据 lso.com 公布的信息：
 
-- **客服电话：** (888) 688-6909（列于 lso.com 各页页脚，未公布接听时间）。
-- **电子邮箱：** customerservice@lso.com。
-- **收件人表单：** 前往[联系页面](https://www.lso.com/contact-us)选择收件人表单，LSO 表示会在 24 小时内回复。
+- **收件人表单：** 前往[联系页面](https://www.lso.com/contact-us)选择收件人表单。
 
 联系前请准备好空运单号。LSO 节假日页面上的另一号码 866.215.8009 仅用于物料申领和上门取件预约。
 
@@ -92,9 +90,9 @@ Peek 可按“每次扫描”、“重要环节”或“仅派送当天”发送
 
 LSO Ground、Early Overnight 和 Economy Next Day 均不提供周六派送，其服务页面已明确说明。其他服务请向 LSO 确认。
 
-### LSO 的客服电话是多少？
+### 如何联系 LSO 客服？
 
-lso.com 公布的客服电话为 (888) 688-6909。你也可以发邮件至 customerservice@lso.com，或在联系页面填写收件人表单。
+在 [LSO 联系页面](https://www.lso.com/contact-us)填写收件人表单。该页面没有公布供收件人拨打的电话。
 
 ### LSO 派送需要签收吗？
 
@@ -103,7 +101,7 @@ lso.com 公布的客服电话为 (888) 688-6909。你也可以发邮件至 custo
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – LSO 简介、覆盖范围、合作快递公司、服务
 - [LSO: Online Package Tracking](https://www.lso.com/tracking) – 查询页、最多 10 个单号、电话与邮箱
-- [LSO: Contact Us](https://www.lso.com/contact-us) – 收件人表单、24 小时内回复、电话、邮箱
+- [LSO: Contact Us](https://www.lso.com/contact-us) – 发件人与收件人表单入口
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – 每张面单一个唯一单号
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 天与 15 天、保留包装以备查验、仅限账号持有人、收件人须联系供货方
 - [LSO: Express Shipping](https://www.lso.com/express-services) – 次日达送达时间、上午 8:30 送达不收签名、Early 与 Economy 不提供周六派送、周一至周五揽收

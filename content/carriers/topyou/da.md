@@ -3,7 +3,7 @@ title: TopYou sporing: TYZR-numre, statusser og levering
 description: Spor en TopYou-pakke (通邮 / SZTY56) fra Kina: TYZR…YQ-numre, betydning af statusser, lokale transportører (USPS, GOFO, iMile, DPD) og kontakt i Shenzhen.
 slug: topyou-spor-pakke
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 eller SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, der oplyser at være grundlagt i Shenzhen i 2016) er en grænseoverskridende speditør med internationale linjer fra Kina. Indsæt dit 17-tegns `TYZR…YQ`-fragtbrevsnummer i feltet ovenfor (eller med store bogstaver på track.szty56.com) for at følge pakken fra Shenzhen gennem eksport, flyvning, told og overlevering til den lokale transportør — fx USPS i USA, GOFO i Frankrig og Italien, iMile i Tyskland eller DPD i Østrig.
@@ -99,7 +99,7 @@ Når der går to dage uden en ny scanning, skriver TopYou selv `Parcel in transi
 
 ## TopYou kontaktnummer og kundeservice
 
-Pr. 16. november 2026 oplyser TopYous hjemmeside, [szty56.com](https://www.szty56.com/), et telefonnummer i Shenzhen, +86 755 8181 9898 (0755-81819898 i Kina), og åbningstiden 9:00 til 18:00 på hverdage uden angivet tidszone. Den nævner ingen kundeservice for modtagere: kunderne er de butikker, der sender med TopYou. Sælgeren bookede forsendelsen og er den rette at kontakte om din ordre — og markedspladsen, hvis sælgeren ikke svarer.
+Pr. 23. december 2026 oplyser TopYous hjemmeside, [szty56.com](https://www.szty56.com/), et telefonnummer i Shenzhen, +86 755 8181 9898 (0755-81819898 i Kina), en hotline, +86 180 2584 4454, e-mailen `2543370662@qq.com` og åbningstiden 9:00 til 18:00 på hverdage uden angivet tidszone. Den nævner ingen kundeservice for modtagere: kunderne er de butikker, der sender med TopYou. Sælgeren bookede forsendelsen og er den rette at kontakte om din ordre — og markedspladsen, hvis sælgeren ikke svarer.
 
 ## Spor en TopYou-pakke med Peek
 

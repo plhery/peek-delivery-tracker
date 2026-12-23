@@ -3,7 +3,7 @@ title: Suivi 17FEIA : numéros FEI…YQ, statuts et livraison
 description: Suivre un colis 17FEIA (一起飞) depuis la Chine : format FEI…YQ, signification des statuts, transporteur final, douane et affichage dans Peek.
 slug: suivi-17feia
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 17FEIA (一起飞, également appelé Shanghai Hongshan International Logistics, 上海宏杉国际物流) est une société logistique chinoise. Elle réceptionne les colis dans son entrepôt de Shenzhen ou de Shanghai, les achemine hors de Chine puis, après le dédouanement à l'importation, les remet à un transporteur chargé de la livraison. Ses numéros commencent par `FEI` et se terminent par `YQ`. Colle le tien dans le champ ci-dessus ou utilise le suivi propre à 17FEIA sur www.17feia.com. Le numéro est fourni par l'expéditeur : la boutique ou le commissionnaire qui a expédié tes articles depuis la Chine.
@@ -56,7 +56,7 @@ Le dossier 17FEIA associe à la plupart des lignes un libellé court en chinois 
 
 ## Qui livre les colis 17FEIA
 
-Après le dédouanement à l'importation, 17FEIA confie le colis à un transporteur qui assure l'acheminement jusqu'à toi. Peek n'ayant pas pu consulter le site web de 17FEIA, cette page ne dresse pas de liste exhaustive de ses partenaires ni de ses zones desservies.
+Après le dédouanement à l'importation, 17FEIA confie le colis à un transporteur qui assure l'acheminement jusqu'à toi. Sur [17feia.com](https://www.17feia.com/), 17FEIA annonce une livraison à partir de 7 jours en Europe, de 6 jours au Royaume-Uni et de 12 jours aux États-Unis.
 
 **Ce que montre le code de Peek.** Peek reconnaît trois noms que 17FEIA utilise pour ses partenaires : `DPD-DE` pour [DPD Germany](carrier:dpd-de), `DE-DHL` pour [DHL](carrier:dhl) en Allemagne et `FEDEX-GROUND` pour [FedEx](carrier:fedex). Il reconnaît cinq destinations dans le dossier 17FEIA : Allemagne, France, Pays-Bas, Pologne et États-Unis. Un historique dans le code de Peek montre DHL en Allemagne prenant en charge un colis destiné à la France pour le confier au transporteur qui y livre.
 
@@ -80,7 +80,7 @@ Après le dédouanement à l'importation, 17FEIA confie le colis à un transport
 
 ## Service client et contact 17FEIA
 
-Le site web de 17FEIA ayant répondu à Peek par un contrôle anti-robot, cette page ne fournit aucune coordonnée de contact pour 17FEIA. Pour toute question sur ta commande, contacte le vendeur ou le commissionnaire qui a réservé l'expédition : ce sont eux les clients de 17FEIA. Pour la livraison finale, adresse-toi au transporteur local.
+Sur [17feia.com](https://www.17feia.com/), 17FEIA donne, au 23 décembre 2026, le téléphone `400-880-9976`, un numéro de service chinois, l'e-mail `info@17feia.com` et l'adresse de ses bureaux à Shanghai, `上海市闵行区中春路7001号明谷科技园G栋7层`. Pour toute question sur ta commande, contacte le vendeur ou le commissionnaire qui a réservé l'expédition : ce sont eux les clients de 17FEIA. Pour la livraison finale, adresse-toi au transporteur local.
 
 ## Suivre un colis 17FEIA avec Peek
 

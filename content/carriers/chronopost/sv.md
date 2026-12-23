@@ -3,7 +3,7 @@ title: Chronopost spårning: nummer, statusar och Pickup-ombud
 description: Spåra ett Chronopost-paket från Frankrike: 13- och 15-teckens DPD-nummer, franska statusar översatta, 8 dagars Pickup-förvaring och 09 69 39 13 91.
 slug: chronopost-spara-paket
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost är expresspaketföretaget inom franska La Poste Groupe (en del av Geopost tillsammans med DPD). Klistra in ditt 13-teckens (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 siffror eller 14/15-teckens paketnummer i rutan ovan (eller på chronopost.fr) för att spåra din försändelse — nedan hittar du svenska översättningar av Chronoposts franska statusar, tidsgränser för Pickup-ombud och paketboxar (8 och 5 dagar) samt kontaktuppgifter.
@@ -66,7 +66,7 @@ Hos ett Pickup-ombud eller en paketbox behöver du ditt Pickup Pass (QR-kod) ell
 Chronoposts egen kontaktsida finns på chronopost.fr. La Poste Groupe och Pickup anger också:
 
 - **Léonard**, Chronoposts chattbot, för leveransfrågor; komplicerade ärenden går vidare till en handläggare.
-- **Telefon** 09 69 39 13 91.
+- **Telefon** 09 69 39 13 91 (normal samtalstaxa), måndag till fredag kl. 8–19 utom helgdagar och lördag kl. 8–12.
 - Shop2Shop-paket: chronoshop2shop.fr.
 
 Om Chronopost lämnar ett skriftligt, daterat och undertecknat klagomål obesvarat i minst två månader, eller om du bestrider svaret, vänd dig till Médiateur du Groupe La Poste inom ett år från klagomålet.

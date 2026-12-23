@@ -3,7 +3,7 @@ title: Śledzenie przesyłek NACEX: numer, statusy i kontakt
 description: Śledź paczkę NACEX z Hiszpanii lub Portugalii: format numeru 4829/10573649, znaczenie hiszpańskich statusów po polsku, punkty NACEX.shop i kontakt.
 slug: nacex-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 NACEX to firma kurierska ekspresowa należąca do grupy Logista, która posiada własną sieć franczyzową w Hiszpanii, Portugalii, Andorze oraz krajach Beneluksu, a drogą lądową i lotniczą wysyła przesyłki także do pozostałych krajów Europy. W Polsce spotkasz się z NACEX najczęściej po zakupach w hiszpańskim lub portugalskim sklepie internetowym albo podczas odbioru zamówienia na Półwyspie Iberyjskim. Aby sprawdzić status paczki, wpisz jej numer (cztery cyfry, ukośnik, osiem cyfr) na [stronie głównej NACEX](https://www.nacex.es/irHome.do) lub wklej go w polu powyżej – NACEX nie wyszukuje przesyłek po samym numerze zamówienia ze sklepu ani po kodzie pocztowym.
@@ -61,7 +61,7 @@ Zwróć uwagę na statusy `Solución de entrega concertada` oraz `Solución de e
 
 **Sieć NACEX.shop i automaty paczkowe:** w Hiszpanii i Portugalii działa ponad 4000 partnerskich punktów handlowych i automatów (*Smart Lockers*), z których wiele jest otwartych także w soboty i niedziele. Przesyłka jednopaczkowa nadana do punktu NACEX.shop jest gotowa do odbioru następnego dnia roboczego od godziny 09:00 – lub najpóźniej od 12:00, jeśli dany punkt otwiera się później – po wysłaniu powiadomienia. Mapę placówek znajdziesz w [wyszukiwarce punktów NACEX](https://www.nacex.es/irCerca.do) (zakładki dla Hiszpanii i Andory). NACEX nie publikuje maksymalnego czasu przechowywania paczek w sklepach NACEX.shop ani w automatach.
 
-**Odbiór w oddziale franczyzowym NACEX:** przesyłka skierowana do odbioru własnego w agencji NACEX czeka tam maksymalnie **15 dni**, po czym wraca do nadawcy na koszt związany ze zwrotem. Przed wizytą uprzedź oddział; odbiór odbywa się od poniedziałku do piątku (zależnie od placówki w godzinach 08:00–20:00 bez przerwy albo 08:00–14:00 i 16:00–20:00). Inna osoba może odebrać paczkę w twoim imieniu, okazując **podpisane przez ciebie upoważnienie** oraz **kserokopię twojego dokumentu tożsamości**.
+**Odbiór w oddziale franczyzowym NACEX:** przesyłka skierowana do odbioru własnego w agencji NACEX czeka tam maksymalnie **15 dni**, po czym wraca do nadawcy na koszt związany ze zwrotem. Przed wizytą uprzedź oddział; odbiór odbywa się od poniedziałku do piątku (zależnie od placówki w godzinach 08:00–20:00 bez przerwy albo 08:00–14:00 i 16:00–20:00). Inna osoba może odebrać paczkę w twoim imieniu, okazując **podpisane przez ciebie upoważnienie** oraz **kserokopię twojego dokumentu tożsamości**, albo kod PIN bezpieczeństwa, który NACEX wysyła ci SMS-em lub e-mailem.
 
 **Soboty, święta i odmowa przyjęcia:** soboty, niedziele i dni świąteczne nie są w NACEX dniami roboczymi. Doręczenie w sobotę (09:00–13:00) to dodatkowo płatna opcja dostępna w miejscowościach z agencją NACEX i w promieniu do 15 km wokół niej (na Wyspy Kanaryjskie oraz kierunki wymagające odprawy celnej – wyłącznie dla dokumentów). Paczki będącej już w transporcie nie da się anulować, ale możesz odmówić jej przyjęcia przy kurierze lub wcześniej powiadomić swój oddział NACEX.
 
@@ -81,9 +81,9 @@ Przy zakupach konsumenckich w UE serwis *Your Europe* przypomina, że sprzedawca
 
 ## Kontakt z obsługą klienta NACEX
 
-Dane ze stron hiszpańskich NACEX (bez opublikowanych godzin pracy infolinii, e-maila czy czatu i bez numeru WhatsApp):
+Dane ze stron hiszpańskich NACEX (bez opublikowanych godzin pracy infolinii, e-maila czy czatu):
 
-- **Telefon (Hiszpania i Andora):** `900 100 000` (w Hiszpanii bezpłatny z sieci stacjonarnych i komórkowych według FAQ NACEX oraz CNMC; NACEX nie podaje, czy działa z zagranicy).
+- **Telefon (Hiszpania i Andora):** `+34 919 34 10 05` lub `900 100 000` (ten drugi w Hiszpanii bezpłatny z sieci stacjonarnych i komórkowych według FAQ NACEX oraz CNMC; NACEX nie podaje, czy działa z zagranicy).
 - **E-mail:** `atencion.cliente@nacex.com` (oraz `shop@nacex.com` na stronie kontaktowej).
 - **Czat online:** na [stronie kontaktowej NACEX](https://www.nacex.es/irContactenosContacto.do) (*„Chatee ahora con nuestros agentes”*).
 - **Oddziały lokalne:** adresy i godziny w [wyszukiwarce punktów NACEX](https://www.nacex.es/irCerca.do).

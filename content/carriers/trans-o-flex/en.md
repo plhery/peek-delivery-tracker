@@ -3,7 +3,7 @@ title: trans-o-flex tracking: status, insight app and contact
 description: Track a trans-o-flex shipment in Germany and Austria: barcode links, delivery hours (Mon–Sat), insight app, drop-off rules and hotline +49 6201 988 222.
 slug: trans-o-flex-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track a trans-o-flex parcel or pallet across Germany and Austria by pasting your trans-o-flex barcode number or tracking link into the box above. Part of the international [GEODIS](carrier:geodis) Group, trans-o-flex Express GmbH & Co. KGaA (headquartered in Weinheim, Germany) specialises in B2B combined parcel and pallet express (`Kombifracht`) for pharmaceuticals, healthcare, cosmetics and consumer electronics, including EU GDP-compliant active temperature control (`15–25 °C` and `2–8 °C`), and delivers across 38 European countries via [EURODIS](carrier:eurodis). You can check a shipment on [trans-o-flex.com/sendungsverfolgung/tracking](https://www.trans-o-flex.com/sendungsverfolgung/tracking), via the **trans-o-flex insight** recipient app (with postcode and house number), or in Peek.
@@ -56,12 +56,12 @@ Because trans-o-flex concludes transport contracts exclusively with **business s
 
 ## trans-o-flex contact number and customer service
 
-As read on 28 November 2026, trans-o-flex's [Contact](https://www.trans-o-flex.com/en/contact/), [FAQ](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) and [Imprint](https://www.trans-o-flex.com/en/imprint/) pages list:
+trans-o-flex's German pages for [recipients](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/sie-erwarten-eine-sendung/) and [senders](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/vertriebsberatung/), its [FAQ](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) and its [Imprint](https://www.trans-o-flex.com/en/imprint/) list:
 
-- **Germany consignee customer service:** `+49 6201 988 222` (Monday–Friday 07:00–19:00; Saturday 08:00–13:00).
-- **Germany sales / dispatch:** `+49 6201 988 444` (Monday–Friday 08:30–16:30); head office switchboard `+49 6201 988 0`; email `innovation@tof.de`.
-- **Austria customer service:** `+43 2245 205 0` (Monday–Thursday 07:00–17:30; Friday 07:00–17:00), email `CS.Austria@thermomed.tof.at`.
-- **Online contact form & FAQ:** [trans-o-flex.com/en/contact/](https://www.trans-o-flex.com/en/contact/) (48-hour working-day response guarantee on complaints) and [trans-o-flex.com/en/contact-persons/questions-and-answers/](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/).
+- **Germany consignee customer service:** `+49 6201 988 222` (Monday–Friday 07:00–17:00).
+- **Germany sales / dispatch:** `+49 6201 988 444` (Monday–Friday 08:00–16:30); head office switchboard `+49 6201 988 0`; email `innovation@tof.de`.
+- **Austria customer service:** `+43 2245 205 0` (Monday–Friday 07:30–17:00), email `CS.Austria@thermomed.tof.at`.
+- **Online contact form & FAQ:** [trans-o-flex.com/en/contact-persons/](https://www.trans-o-flex.com/en/contact-persons/) (48-hour working-day response guarantee on complaints) and [trans-o-flex.com/en/contact-persons/questions-and-answers/](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/).
 - **Headquarters:** trans-o-flex Express GmbH & Co. KGaA, Hertzstraße 10, 69469 Weinheim, Germany (Austria: trans-o-flex ThermoMed Austria GmbH, Julius Raab Straße 26, Halle E, 2203 Großebersdorf).
 
 ## Track a trans-o-flex shipment with Peek
@@ -99,12 +99,12 @@ Delivery to a neighbour or Packstation is **not possible**. A driver may only le
 
 ### How do I contact trans-o-flex about my delivery?
 
-Call consignee customer service in Germany on `+49 6201 988 222` (Mon–Fri 07:00–19:00, Sat 08:00–13:00), in Austria on `+43 2245 205 0` (Mon–Thu 07:00–17:30, Fri 07:00–17:00), or use the form at [trans-o-flex.com/en/contact/](https://www.trans-o-flex.com/en/contact/). For address changes, returns or damage/loss claims, contact the sender.
+Call consignee customer service in Germany on `+49 6201 988 222` (Mon–Fri 07:00–17:00), in Austria on `+43 2245 205 0` (Mon–Fri 07:30–17:00), or use the form at [trans-o-flex.com/en/contact-persons/](https://www.trans-o-flex.com/en/contact-persons/). For address changes, returns or damage/loss claims, contact the sender.
 
 :::sources
 - [trans-o-flex: Home & About Us (EN / DE)](https://www.trans-o-flex.com/en/about-us/) – GEODIS Group subsidiary, B2B combined parcel/pallet express, GDP temperature control (`15–25 °C` & `2–8 °C`), ~2,000 staff, 80 locations, ~3,500 vehicles, 97% next-business-day delivery in Germany, EURODIS (38 countries)
 - [trans-o-flex: Questions and Answers (EN / DE)](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – delivery hours (Mon–Fri 8am–5pm, Sat 7am–2pm), non-binding ETA, no pre-call, branch pickup (excl. 2–8 °C), drop-off authorisation via insight app, sender-only address changes/claims/3rd ThermoMed attempt
 - [trans-o-flex: trans-o-flex insight (DE)](https://www.trans-o-flex.com/e-services/empfaenger-app-trans-o-flex-insight/) – guest tracking (number + postcode + house number), postal `insightTAN` (5 days), 14-day history, temperature curves, Ident-Service QR, delivery attempts (1 Express DE / 2 ThermoMed DE & AT), no neighbour/Packstation, sender-only returns
-- [trans-o-flex: Contact & Imprint (EN / DE)](https://www.trans-o-flex.com/en/contact/) – consignee phone `+49 6201 988 222`, sales `+49 6201 988 444`, Austria `+43 2245 205 0` (`CS.Austria@thermomed.tof.at`), 48-hour working-day complaint response, B2B § 14 BGB notice, Weinheim & Großebersdorf addresses
+- [trans-o-flex: Are you awaiting a consignment? & Imprint (DE / EN)](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/sie-erwarten-eine-sendung/) – consignee phone `+49 6201 988 222`, sales `+49 6201 988 444`, Austria `+43 2245 205 0` (`CS.Austria@thermomed.tof.at`), 48-hour working-day complaint response, B2B § 14 BGB notice, Weinheim & Großebersdorf addresses
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the shapes of trans-o-flex numbers and links, the tracker's five steps, what Peek reads with the postcode and house number
 :::

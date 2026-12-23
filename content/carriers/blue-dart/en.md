@@ -3,10 +3,10 @@ title: Blue Dart tracking: waybill numbers and statuses explained
 description: Track a Blue Dart India parcel by 11-digit waybill: what Shipment Further Connected and Cnee Refused Id/Otp mean, ICC Worldwide hand-offs and Peek setup.
 slug: blue-dart-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Blue Dart is an Indian courier whose shipments are tracked by an 11-digit waybill number (the last digit is a check digit) from your sender's shipping email or order page. Paste the waybill in the box above (or enter it on bluedart.com) to check India-time scans such as `Shipment Further Connected` or `Shipment Out For Delivery`. Peek couldn't check Blue Dart's website directly for this page, so every detail below comes from what Peek's tracking code reads from Blue Dart's public tracker.
+Blue Dart is an Indian courier whose shipments are tracked by an 11-digit waybill number (the last digit is a check digit) from your sender's shipping email or order page. Paste the waybill in the box above (or enter it on bluedart.com) to check India-time scans such as `Shipment Further Connected` or `Shipment Out For Delivery`. What follows comes from what Peek's tracking code reads from Blue Dart's public tracker, and from Blue Dart's own pages.
 
 ## Blue Dart waybill number: what it looks like
 
@@ -16,7 +16,7 @@ Peek knows one shape for Blue Dart: 11 digits, the last of them a check digit wo
 | --- | --- |
 | `00000000011` | 11 digits with a check digit that adds up: the shape of a Blue Dart waybill. The GLS networks, PostLogistics, Japan Post, Mainfreight and others use 11 digits too, so the shape alone doesn't say Blue Dart. |
 | `00000000012` | The same shape with a wrong check digit. Peek doesn't suggest Blue Dart for it: check for a typo. |
-| `0000000001` | 10 digits: not a Blue Dart waybill. If you pick Blue Dart for it, Peek says Blue Dart "doesn’t issue numbers like this one". The same goes for 12 digits, or a number with letters. |
+| `0000000001` | 10 digits. Blue Dart speaks of waybills of [8 to 11 digits](https://www.bluedart.com/how-to-track), but Peek only takes 11: look this one up on bluedart.com. If you pick Blue Dart for it, Peek says Blue Dart "doesn’t issue numbers like this one". The same goes for 12 digits, or a number with letters. |
 
 Aramex's 11-digit waybills and [Japan Post](carrier:japan-post)'s registered mail carry the same check digit, so even a number that passes can be theirs: check which carrier the shop's message names. Spaces and dashes don't matter when you paste a number into Peek. Blue Dart's tracker can also search by other references, but Peek needs the waybill. Can't find it? See [how to find your tracking number](guide:find-tracking-number).
 
@@ -43,7 +43,7 @@ A line Peek doesn't know yet shows as Blue Dart writes it and counts as "In tran
 
 ## Blue Dart delivery in India: ID and OTP
 
-Peek couldn't check Blue Dart's delivery rules, such as how many attempts it makes or how long it keeps a shipment it couldn't deliver, so this page gives none.
+Blue Dart's [conditions of carriage](https://www.bluedart.com/conditions) don't say how many times it tries to deliver. A shipment that has to be redirected or returned is held at its destination for at most 10 days from the day it was shipped, then Blue Dart may destroy it. Only the sender can claim, in writing, within 30 days of Blue Dart accepting the shipment, so tell the shop quickly.
 
 **ID or OTP.** `Cnee Refused Id/Otp Not Shared-Incorrect` shows that a Blue Dart delivery can depend on an ID or a one-time code (OTP). If you were sent a code for the shipment, keep it to hand on delivery day. If this line appears and you refused nothing, ask the shop to arrange another delivery. See [missed a delivery](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
 
@@ -55,7 +55,7 @@ A message about a failed delivery asks you to pay or share a code through a link
 
 **Sent with ICC Worldwide.** ICC Worldwide's tracker can name Blue Dart beside a Blue Dart number. Peek follows the shipment on to Blue Dart only when that number has 11 digits: it asks Blue Dart with it, and once Blue Dart shows a scan at least as recent as ICC Worldwide's newest, follows the shipment there, keeping ICC Worldwide's history. With any other number, Peek stays with ICC Worldwide. Add the shipment by ICC Worldwide's own number, then press "Change" and search for ICC Worldwide: Peek doesn't suggest it from the number.
 
-**Customs.** Peek's code knows Blue Dart in India only, and Peek couldn't check Blue Dart's website for its shipments abroad. For a parcel held at customs, see [parcels held at customs](guide:customs).
+**Customs.** Peek's code knows Blue Dart in India only. For shipments abroad, Blue Dart sells [DHL Express services](https://www.bluedart.com/international-services), carried on DHL's terms. For a parcel held at customs, see [parcels held at customs](guide:customs).
 
 ## Blue Dart tracking not updating, delayed or returned
 
@@ -75,7 +75,7 @@ For a refund or a new shipment, the shop is your contact: it booked Blue Dart.
 
 ## Blue Dart customer care and contact
 
-Peek couldn't check Blue Dart's website, so this page lists no phone number or email for Blue Dart: Peek gives only contacts read on a carrier's own pages.
+Blue Dart's [Call Us](https://www.bluedart.com/call-us) page gives `02240611234` and `08046611234` (from abroad, `+912240611234` and `+918046611234`), and its [customer service page](https://www.bluedart.com/centralized-customer-service) the email address `customerservice@bluedart.com`. For a complaint, use the [Write To Us](https://www.bluedart.com/write-to-us) form.
 
 For an online order, ask the shop first: it booked Blue Dart. Peek can't contact Blue Dart or the shop for you.
 
@@ -100,7 +100,7 @@ Enter your 11-digit waybill on bluedart.com or paste it into Peek. From India, P
 
 ### What does a Blue Dart 11-digit waybill number look like?
 
-It is always 11 digits with a check digit at the end; 10-digit, 12-digit or alphanumeric codes aren't Blue Dart waybills in Peek. Aramex and Japan Post also use 11-digit numbers with the same check digit, so check which carrier the shop named.
+In Peek, it is 11 digits with a check digit at the end. Blue Dart speaks of 8 to 11 digits: look a shorter waybill up on bluedart.com. Aramex and Japan Post also use 11-digit numbers with the same check digit, so check which carrier the shop named.
 
 ### What does "Shipment Further Connected" mean on Blue Dart?
 
@@ -112,9 +112,14 @@ It is a failed delivery attempt ("Delivery attempted" in Peek), recorded when th
 
 ### Why is Blue Dart stuck on "Pickup Employee Is Out To P/U Shipment" or missing?
 
-That line means a courier is on the way to collect the parcel and Blue Dart doesn't have it yet. For pickup delays, lost shipments or returns (`Shipment Returned Back To Shipper`), contact the shop or sender who booked Blue Dart — Peek couldn't verify Blue Dart's own phone or email pages.
+That line means a courier is on the way to collect the parcel and Blue Dart doesn't have it yet. For pickup delays, lost shipments or returns (`Shipment Returned Back To Shipper`), contact the shop or sender who booked Blue Dart. You can also call Blue Dart on `02240611234` or write to `customerservice@bluedart.com`.
 
 :::sources
 - [Universal Parcel Scraper: Blue Dart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/blue-dart) – India, the 11-digit waybill and its check digit, the tracker and its no-information answer, wordings and their stages, India time, what is left out, tracking links
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – other carriers' 11-digit numbers, Aramex's and Japan Post's check digit, carriers asked in India and abroad, ICC Worldwide's link to Blue Dart and the 11-digit rule, no hand-over from Blue Dart
+- [Blue Dart: Call Us](https://www.bluedart.com/call-us) – phone numbers
+- [Blue Dart: Customer Service](https://www.bluedart.com/centralized-customer-service) – email address
+- [Blue Dart: How to track](https://www.bluedart.com/how-to-track) – waybills of 8 to 11 digits
+- [Blue Dart: Conditions of carriage](https://www.bluedart.com/conditions) – storage of undelivered shipments, claims
+- [Blue Dart: International services](https://www.bluedart.com/international-services) – DHL Express services abroad
 :::

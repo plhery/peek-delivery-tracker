@@ -3,7 +3,7 @@ title: Tracking DPD Belgium: stati, consegna e contatti
 description: Traccia un pacco DPD in Belgio: numero a 14 cifre, stati DPD, giorni di consegna, Pickup Parcelshop, dogana e numero telefonico.
 slug: tracking-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium è DPD (Belgium) N.V., la società DPD che consegna i pacchi in Belgio. Traccia una spedizione con il numero pacco a 14 cifre su Track & Trace di dpd.com/be, nell'app myDPD oppure nel box qui sopra.
@@ -85,7 +85,6 @@ Il cliente di DPD è il mittente, che può aprire una pratica con DPD: per quest
 Peek non può contattare DPD o il negozio al posto tuo. Sulle pagine di DPD Belgium:
 
 - **Telefono:** 070/222 222 (0,30 € al minuto), dal lunedì al venerdì dalle 8:00 alle 18:00 (ora belga).
-- **Chatbot:** DPD indirizza i destinatari anche al proprio chatbot.
 - **Modulo di segnalazione:** se hai già sentito il mittente e il problema resta aperto, la pagina contatti DPD mette a disposizione un modulo per aprire un caso con il servizio clienti.
 
 Il sito DPD è in inglese, francese e olandese. DPD non indica quali lingue parlano gli operatori telefonici.
@@ -134,7 +133,7 @@ A un indirizzo privato l'autista può consegnare a un vicino. Se nessun vicino �
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – consegne del sabato a domicilio e in parcelshop
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – luogo sicuro, vicini, servizio clienti
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – prima il mittente, telefono, modulo
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., orari telefonici, chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., orari telefonici, modulo web
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – pacchi smarriti o danneggiati, orari telefonici
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – note legali del sito DPD (Belgium) NV
 - [Commissione europea: riforma doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 € per tipo di prodotto fino a 150 € dal 1° luglio 2026, tariffa di 2 € dal 1° novembre 2026

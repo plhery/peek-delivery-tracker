@@ -3,7 +3,7 @@ title: Rastreamento Forza Delivery: número de guía e status
 description: Rastreie uma encomenda Forza Delivery Express na Guatemala, El Salvador ou Honduras: formato da guía FD, significado dos status em espanhol e telefones.
 slug: rastreamento-forza-delivery
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Forza Delivery Express é uma transportadora de encomendas que atua na Guatemala, em El Salvador e em Honduras. Fundada na Guatemala em 2020, faz parte do Grupo Forza Logistics. Ela faz envios para lojas online e vendedores, entrega na sua porta ou em uma agência Express Center e pode cobrar o valor do pedido na entrega. Rastreie sua encomenda no [rastreador da Forza](https://rastreo.forzadelivery.com/) com o número de guía informado pela loja, ou cole o código no campo acima.
@@ -48,7 +48,7 @@ Quando a Forza adiciona uma descrição, o Peek mostra o status, dois-pontos e a
 
 **Entrega sem sucesso.** A Forza pode avisar sobre uma entrega próxima ou frustrada e oferecer opções, salvo se a loja tiver bloqueado algumas: outro dia, entrega sem assinatura, outro endereço ou retirada em um ponto Forza. Para agendar uma entrega, veja o botão Programar Entrega abaixo. Se a Forza não encontrar você, ou se você recusar o pacote, os termos determinam o retorno à loja. Veja [tentativa de entrega sem sucesso](guide:missed-delivery).
 
-**Retirada em Express Center.** No serviço agência a agência da Forza, chamado Servicio Económico, o pacote vai para um Express Center e você retira lá. Os Express Centers recebem pacotes, fazem entregas e aceitam devoluções. Encontre uma unidade na página de agências de [Guatemala](https://www.forzadelivery.com/gt/agencias-express-center/), [El Salvador](https://www.forzadelivery.com/sv/agencias-express-center/) ou [Honduras](https://www.forzadelivery.com/hn/agencias-express-center-hn/), com o horário de cada agência. As páginas da Forza não informam por quanto tempo a agência guarda o pacote: pergunte à agência. Veja [encomendas não retiradas](guide:uncollected-parcel).
+**Retirada em Express Center.** No serviço agência a agência da Forza, chamado Servicio Económico, o pacote vai para um Express Center e você retira lá. Os Express Centers recebem pacotes, entregam a quem vai retirar e aceitam devoluções. Encontre uma unidade na página de agências de [Guatemala](https://www.forzadelivery.com/gt/agencias-express-center/), [El Salvador](https://www.forzadelivery.com/sv/agencias-express-center/) ou [Honduras](https://www.forzadelivery.com/hn/agencias-express-center-hn/), com o horário de cada agência. As páginas da Forza não informam por quanto tempo a agência guarda o pacote: pergunte à agência. Veja [encomendas não retiradas](guide:uncollected-parcel).
 
 **Pagamento na entrega.** No serviço COD da Forza, você paga o valor do pedido à Forza ao receber o pacote, na sua porta ou em um Express Center, e a Forza repassa o dinheiro à loja. Na Guatemala, a Forza recebe até Q5.000 nessa modalidade. A loja também pode deixar o frete para pagamento na chegada do pacote, o que a Forza chama de collect. A Forza pode reter o pacote até que o valor devido seja pago.
 

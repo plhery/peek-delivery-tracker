@@ -3,7 +3,7 @@ title: Rastreamento Slovak Parcel Service (SPS): status e Balíkovo
 description: Rastreie encomendas SPS na Eslováquia: códigos 703, status em eslovaco, armários Balíkovo, entregas não realizadas, pedidos de indenização e telefone da SPS.
 slug: slovak-parcel-service-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A Slovak Parcel Service (SPS) é uma transportadora eslovaca pertencente à [Austrian Post](carrier:austrian-post) desde 2002, que entrega encomendas de lojas em toda a Eslováquia na sua porta, em um armário Balíkovo ou em lojas parceiras. Seu número de rastreamento está no e-mail de envio da loja ou no SMS/e-mail da SPS: digite-o em sps-sro.sk ou cole na caixa acima.
@@ -73,7 +73,7 @@ A partir daí, o site redireciona para o mySPS (mysps.sk), que exibe uma barra d
 
 Segundo sps-sro.sk:
 
-- **Telefone:** código de área local seguido de `16877`; a lista de centrais traz `02/16877` para Bratislava, Banská Bystrica, Trenčín, Trnava e Žilina, `055/16877` para Košice e `037/16877` para Nitra. Do exterior: `+421 2 168 77`.
+- **Telefone:** `02/16877`, o número que a lista de centrais da SPS traz para todas, inclusive Košice e Nitra. Do exterior: `+421 2 168 77`.
 - **Horário:** dias úteis, das 8:00 às 16:30 (horário da Eslováquia).
 - **mySPS:** a SPS recomenda mysps.sk para atendimento mais rápido, com rastreamento 24 horas e abertura de solicitações.
 - **E-mail ou chat:** nenhum divulgado para destinatários.
@@ -96,7 +96,7 @@ O Peek pode notificar sobre "Cada movimentação", "Etapas importantes" ou "Só 
 
 ### Qual é o telefone da Slovak Parcel Service?
 
-Disque seu código de área local seguido de `16877` (como `02/16877` em Bratislava) ou `+421 2 168 77` do exterior. Atendimento em dias úteis das 8:00 às 16:30 (horário da Eslováquia).
+Disque `02/16877` ou `+421 2 168 77` do exterior. Atendimento em dias úteis das 8:00 às 16:30 (horário da Eslováquia).
 
 ### Por quanto tempo a SPS guarda uma encomenda em um armário Balíkovo?
 

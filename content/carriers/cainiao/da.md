@@ -3,7 +3,7 @@ title: Cainiao sporing: numre, statusser og kundeservice
 description: Spor en Cainiao-pakke fra AliExpress: hvilke numre der er Cainiaos, hvad hver status betyder, hvor en uafhentet pakke venter, og hvem du spørger.
 slug: cainiao-spor-pakke
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao er Alibabas logistikkoncern: den sender pakker til udlandet for sælgere på platforme som AliExpress, og dens sporingsside, [global.cainiao.com](https://global.cainiao.com/), følger kun Cainiao- og AliExpress-pakker. Skriv nummeret der eller i feltet ovenfor. På AliExpress finder du nummeret under My Orders: find ordren og klik på Tracking.
@@ -69,7 +69,7 @@ I Spanien, hvor Cainiao har sit eget netværk og opgiver [Ecoscooting](carrier:e
 Den 9. oktober 2026 angav Cainiaos engelske kontaktside intet telefonnummer. Den giver:
 
 - **E-mail**: cainiaoglobalcs@service.cainiao.com, som "Customer Service", uden at sige hvem den betjener.
-- **AliExpress-ordrer**: et link til AliExpress kundeservice, hvis Help Center tilbyder en "Online Service" mærket 24/7.
+- **AliExpress-ordrer**: et link til AliExpress kundeservice, hvis Help Center tilbyder en "Online Service".
 
 Numrene på dens kinesiske side betjener Kina og erhvervskunder. Start med sælgeren eller AliExpress, og derefter den transportør, der står i sporingen.
 

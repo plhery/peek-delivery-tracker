@@ -3,7 +3,7 @@ title: Lingdong International sporing: SZLD-numre og statuser
 description: Spor en Lingdong International (领东国际) SZLD-pakke fra Shenzhen: nummerformat, statusbetydninger, hvorfor oppdateringer stopper etter toll og kontakt.
 slug: lingdong-sporing
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) er en speditør i Shenzhen som frakter grensekryssende netthandelspakker fra Kina. Fraktbrevene starter med `SZLD` etterfulgt av ti sifre: lim inn nummeret ditt i feltet ovenfor, eller skriv det inn i boksen 快件查询 (pakkesøk) på lingdong56.com. Lingdongs egen sporing stopper vanligvis når pakken har gått gjennom importtollen og blitt overlevert til en lokal leveringspartner — stopper oppdateringene der, be selgeren om navnet på den lokale transportøren og sporingsnummeret (eller se etter et overføringsnummer 渠道转单号 på Lingdongs sporingsside).
@@ -73,7 +73,7 @@ Lingdong publiserer ingen leveringstider og ingen regler for leveringsforsøk, h
 
 Som oppført på lingdong56.com, kun på kinesisk:
 
-- **Telefon**: to kinesiske mobilnumre i sidens topptekst og på kontaktsiden (联系我们). Ingen åpningstider eller språk er oppgitt.
+- **Telefon**: to kinesiske mobilnumre i sidens topptekst og på kontaktsiden (联系我们): `173 3900 3327` og `18905025944` (fra utlandet med +86). Ingen åpningstider eller språk er oppgitt.
 - **QQ**: nettstedets chatknapper for pristilbud, større oppdrag samt problempakker, krav og klager åpner alle en chat i QQ, en kinesisk meldingsapp.
 - **Adresse**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, i distriktet Bao'an, Shenzhen.
 

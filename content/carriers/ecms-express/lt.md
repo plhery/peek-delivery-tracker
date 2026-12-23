@@ -3,7 +3,7 @@ title: ECMS Express sekimas: numeriai, skenavimai ir pristatymas
 description: Sekite ECMS Express (易客满) siuntą: kaip atrodo 16 simbolių numeriai, ką reiškia nuskaitymai, kas pristato ir kaip susisiekti su ECMS.
 slug: ecms-express-siuntos-sekimas
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, taip pat ECMS Global) yra tarptautinė skubiųjų siuntų įmonė, gabenanti siuntas internetinių parduotuvių užsakymu. Jei parduotuvė išsiuntė jūsų užsakymą per ECMS, numerį sudaro 16 simbolių ir jis prasideda EC, ES, AP arba AX: įklijuokite jį į laukelį viršuje. ECMS perveža siuntą per sieną ir muitinę, o tada ją pristato vietinis vežėjas.
@@ -69,7 +69,7 @@ Paskutinei atkarpai ECMS teigia bendradarbiaujanti „su patikimais vietiniais v
 
 **Užstrigo ties `Virtual Manifest has been received`.** ECMS turi duomenis, bet ne pačią siuntą. Paklauskite parduotuvės, kada ji perdavė siuntą.
 
-**Užstrigo muitinėje.** Po `Shipment started customs clearance process.` siunta laukia jūsų šalies muitinės. ECMS DUK nurodo, kad DDU arba DAP siuntoms gavėjui gali tekti sumokėti muitus ir mokesčius prieš pristatymą; DDP siuntoms juos paprastai iš anksto sumoka siuntėjas. Jei prašoma susimokėti, žr. [muitinėje sulaikytos siuntos](guide:customs).
+**Užstrigo muitinėje.** Po `Shipment started customs clearance process.` siunta laukia jūsų šalies muitinės. ECMS DUK nurodo, kad DDU arba DAP siuntoms gavėjui gali tekti sumokėti muitus ir mokesčius prieš pristatymą; DDP siuntoms juos paprastai iš anksto sumoka siuntėjas. Britų ECMS pagalbos puslapyje priduriama, kad ECMS siuntos nepristato, kol nesumokėti muitai ir mokesčiai, o negavusi mokėjimo per 30 dienų pradeda ją grąžinti. Jei prašoma susimokėti, žr. [muitinėje sulaikytos siuntos](guide:customs).
 
 **Nieko po `Shipment is tendering to third party carrier for final delivery.`** Vietinis vežėjas jau turi siuntą arba greitai ją gaus, o jo paties sekimas gali lenkti ECMS. Raskite jo pavadinimą ir numerį ECMS langelyje „Last Mile Delivery“ ir, jei Peek dar neseka siuntos ten, pridėkite tą numerį ir į Peek. Daugiau straipsnyje [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Paskutinei atkarpai ECMS teigia bendradarbiaujanti „su patikimais vietiniais v
 
 ECMS puslapyje Contact Us pateikti šie numeriai angliškai kalbančioms šalims, o darbo valandos nurodytos be laiko juostos. Kanada ir Airija savo įrašo neturi.
 
-- **Jungtinės Valstijos**: +1 626 956 5388, pirmadieniais–penktadieniais, 09:00–18:00.
-- **Jungtinė Karalystė**: 01753 528888, pirmadieniais–penktadieniais, 08:30–17:00.
-- **Australija**: +61 2 8317 6262, pirmadieniais–penktadieniais 11:00–20:00, šeštadieniais 11:00–15:00.
+- **Jungtinės Valstijos**: +1 626 956 5388, customerserviceus@ecmsglobal.com, pirmadieniais–penktadieniais, 09:00–18:00.
+- **Jungtinė Karalystė**: 01753 528888, cs.uk@ecmsglobal.com, pirmadieniais–penktadieniais, 08:30–17:00.
+- **Australija**: +61 2 8317 6262, cs.au@ecmsglobal.com, pirmadieniais–penktadieniais 11:00–20:00, šeštadieniais 11:00–15:00.
 - **Žinutės forma**: užklausos tipas „Shipment Support“ su laukeliu sekimo numeriui. Kiekvienas regionas taip pat turi el. pašto adresą.
 
 ## ECMS Express siuntos sekimas naudojant Peek
@@ -132,6 +132,6 @@ Pirmiausia su pardavėju: ECMS DUK nukreipia gavėjus į parduotuvę dėl pinig�
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – paveikslėlio patikra, suvestinės žymos, nuskaitymai, langelis „Last Mile Delivery“, nerastos siuntos pranešimas, nuoroda
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – važtaraštis, muitai ir mokesčiai, grąžinimai, atšaukimas, dingusios siuntos, siuntėjo pretenzijos per 30 dienų
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regioniniai telefono numeriai ir darbo laikas, žinutės forma
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – JK numeris vietiniu formatu
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – pristatoma tik sumokėjus muitus ir mokesčius, grąžinama po 30 dienų be mokėjimo
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – pavadinimai, numerių pavidalai, nuorodos, paveikslėlio patikra ir pakartotinis bandymas, nuskaitymų tekstai anglų ir kinų kalbomis bei jų etapai, laikai, vietos, vietinis vežėjas ir jo numeris, ką Peek praleidžia, sekimo tarnybos
 :::

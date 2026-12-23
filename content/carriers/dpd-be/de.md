@@ -3,7 +3,7 @@ title: DPD Belgium Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Paket in Belgien verfolgen: 14-stellige Nummer, Bedeutung der Status, Liefertage, Pickup Parcelshops, Zoll und Kontakt.
 slug: dpd-belgium-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium ist die DPD (Belgium) N.V., die belgische DPD-Gesellschaft für Paketzustellungen in Belgien. Verfolge ein Paket mit der 14-stelligen Paketnummer: über Track & Trace auf dpd.com/be, in der myDPD-App oder im Feld oben.
@@ -85,7 +85,6 @@ Der Absender ist Kunde von DPD und kann einen Fall eröffnen; daher verweist DPD
 Peek kann DPD oder den Shop nicht für dich kontaktieren. Laut den Seiten von DPD Belgium:
 
 - **Telefon:** 070/222 222 (0,30 € pro Minute), Montag bis Freitag von 8:00 bis 18:00 Uhr (belgische Zeit).
-- **Chatbot:** DPD verweist Empfänger zudem auf seinen Chatbot.
 - **Fall-Formular:** Hast du den Absender kontaktiert und das Problem besteht weiter, findest du auf DPDs Kontaktseite ein Formular für den Kundenservice.
 
 Die Website gibt es auf Englisch, Französisch und Niederländisch. Welche Sprachen am Telefon gesprochen werden, nennt DPD nicht.
@@ -134,7 +133,7 @@ An einer Privatadresse kann der Fahrer es bei einem Nachbarn abgeben. Ist kein N
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – Samstagszustellung nach Hause, Parcelshops
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – Abstellort, Nachbarn, Kundenservice
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – zuerst Absender, Telefon, Fall-Formular
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., Telefonzeiten, Chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., Telefonzeiten, Webformular
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – verlorene oder beschädigte Pakete, Telefonzeiten
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – Nutzungsbedingungen der Website von DPD (Belgium) NV
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll je Produktart bis 150 € seit 1. Juli 2026, 2 € Unions-Bearbeitungsgebühr seit 1. November 2026

@@ -4,7 +4,7 @@ description: Como saber qual é a transportadora pelo número de seguimento: for
 slug: como-saber-qual-e-a-transportadora
 picture: Três etiquetas de seguimento divididas em partes coloridas, uma lupa sobre o código de país CH e o Pip, curioso.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 As letras e o comprimento de um número de seguimento revelam muitas vezes qual é a transportadora: `1Z` + 16 caracteres é UPS, 13 caracteres no formato postal S10 levam duas letras, nove algarismos e o país no fim (`PT` nos CTT, `CN` na China Post), e 22 ou 25 algarismos apontam para os CTT ou a CTT Express. Já os números só com 8, 10, 12 ou 14 algarismos (como InPost, DHL Express, DPD ou SEUR) são partilhados entre várias empresas — escreve o teu código abaixo para ver a que transportadoras corresponde.
@@ -165,7 +165,7 @@ Um número que não dá resultados nem sempre está mal escrito. Os CTT dão dua
 - [bpost: Puis-je suivre mon colis en ligne ?](https://www.bpost.be/fr/faq/puis-je-suivre-mon-colis-en-ligne) – os códigos começados por U não se podem seguir
 - [Mondial Relay Belgium: Suivi de colis](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10 ou 12 algarismos
 - [Universal Parcel Scraper: Mondial Relay](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/mondial-relay) – o número de expedição de 8 algarismos, o código da loja e o número de ordem do volume, o código de barras de 26 algarismos, o seguimento no inpost.pt
-- [InPost: Empresa de Encomendas InPost](https://www.mondialrelay.pt/) – o mondialrelay.pt leva ao inpost.pt
+- [InPost: Empresa de Encomendas InPost](https://www.inpost.pt/) – o mondialrelay.pt leva ao inpost.pt
 - [Universal Parcel Scraper: Paack](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/paack/README.md) – número de pedido ou código de barras da etiqueta, código postal, números sem forma fixa, exceto `PK`, `5340` e números de encomenda da SHEIN
 - [MRW: ¿Cómo localizar su número de envío?](https://www.mrw.es/includes/numero_de_envio.html) – a etiqueta de exemplo, 12 algarismos e a forma com barra
 - [4PX: Global Order Tracking](https://track.4px.com/) – 5 a 50 letras e algarismos

@@ -3,7 +3,7 @@ title: Urmărire Correos: poșta Spaniei, numere și statusuri
 description: Urmărește un colet Correos în Spania: formatul numărului, ce înseamnă statusurile spaniole, livrări ratate, Citypaq, vamă și contact.
 slug: correos-spain-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos este poșta națională a Spaniei. Urmărește un colet pe [pagina sa de urmărire în engleză](https://www.correos.es/es/en/tools/tracker/items) sau lipește numărul în caseta de mai sus. Numărul vine prin e-mail, SMS sau pe avizul tipărit. Această pagină acoperă Correos din Spania, nu pe cel din Chile sau Mexic; [Correos Express](carrier:correos-express) este o filială a Correos cu propriile sale numere.
@@ -64,9 +64,9 @@ Bunurile din afara UE, precum și din Insulele Canare, Ceuta și Melilla, trec p
 
 ## Numărul serviciului clienți Correos
 
-Canalele Correos, verificate la 13 octombrie 2026, sunt aceleași și pentru vorbitorii de engleză:
+Canalele Correos, verificate la 23 decembrie 2026, sunt aceleași și pentru vorbitorii de engleză:
 
-- **Telefon:** 915 197 197 sau 900 400 004, de luni până vineri (cu excepția sărbătorilor) 08:00–20:00, sâmbătă 09:00–13:00.
+- **Telefon:** 915 197 197 sau 900 400 004, de luni până vineri (cu excepția sărbătorilor) 08:00–20:00, sâmbătă 09:00–13:00; pentru clienții Correos, non-stop.
 - **Online:** [formularul de întrebări și reclamații](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Rețele sociale:** Facebook, Instagram și X (@CorreosAtiende), de luni până vineri 09:00–20:00.
 - **Personal:** orice oficiu poștal Correos.

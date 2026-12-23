@@ -3,7 +3,7 @@ title: Mondial Relay tracking: statuses in English and pickup
 description: Track a Mondial Relay parcel in English: 8-digit shipment number and postcode, French status meanings, 5-day Point Relais and locker pickup, and contacts.
 slug: mondial-relay-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay (part of the InPost group) delivers parcels to Points Relais, lockers and homes in France, Belgium, the Netherlands and Luxembourg, while Spain and Portugal operate as InPost. Track a parcel on [Mondial Relay's Belgian tracking page](https://www.mondialrelay.be/fr-be/suivi-de-colis/) with your 8-digit shipment number and delivery postcode, or paste the number in the box above; below are English translations of its French statuses, 5-day pickup deadlines and customer service contacts.
@@ -45,7 +45,7 @@ On a relay delivery, wait for `Disponible…` before you go. `Échec de livraiso
 
 **Picking it up.** In Belgium, show ID or give the PIN code from Mondial Relay's email or SMS at a Point Relais; at a locker, type the 6-digit code from the email, SMS or app. Someone else can pick it up with your code, or at a Point Relais with their original ID and yours.
 
-**How long it waits.** In Belgium, 5 calendar days, Sundays and holidays included, with no extension: a parcel arriving on Wednesday waits until Monday, then goes back to the sender. A Dutch Point Relais also keeps it 5 days. InPost's pages say 5 for domestic parcels in Spain and Portugal, though one Portuguese page says 8. For France, see Mondial Relay's French site.
+**How long it waits.** In France and Belgium, 5 calendar days, Sundays and holidays included, with no extension: a parcel arriving on Wednesday waits until Monday, then goes back to the sender. A Dutch Point Relais also keeps it 5 days. InPost's pages say 5 for domestic parcels in Spain and Portugal, though one Portuguese page says 8.
 
 **Changing the relay.** In Belgium, not possible once Mondial Relay has the parcel. If your relay is closed or can't take it, you're emailed or texted to wait or pick another; with no reply, Mondial Relay may choose one nearby.
 
@@ -55,13 +55,13 @@ On a relay delivery, wait for `Disponible…` before you go. `Échec de livraiso
 
 In Belgium, Mondial Relay compensates the sender, shop or private seller, so loss and damage go through them.
 
-- **Stuck:** not at the Point Relais after the usual 3 to 6 working days? In Belgium, email customerservice@mondialrelay.be or call +32 2 340 06 10 with its number. See [why tracking stops updating](guide:tracking-not-updating).
+- **Stuck:** not at the Point Relais after the usual 3 to 6 working days? In France, fill in the contact form once it has been at the same point for 5 days. In Belgium, email customerservice@mondialrelay.be or call +32 2 340 06 10 with its number. See [why tracking stops updating](guide:tracking-not-updating).
 - **Lost:** contact the sender; Mondial Relay contacts them within 10 days of the loss report, and pays according to the insurance taken out. For a parcel sent through Vinted or another partner site, that site compensates under its own rules once the investigation declares it lost.
 - **Damaged:** refuse it at the Point Relais, as Mondial Relay rejects claims made after you've taken it.
 
 ## Mondial Relay customer service and contact number
 
-For France, see the contact page on Mondial Relay's French site. As read on mondialrelay.be, inpost.es and inpost.pt on 17 December 2026:
+In France, call [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) at local-call rates, Monday to Friday 8:00–19:00 and Saturday 8:00–18:00, or use the [contact form](https://www.mondialrelay.fr/contact-clients-particuliers/). As read on mondialrelay.be, inpost.es and inpost.pt on 23 December 2026:
 
 - **Belgium:** +32 2 340 06 10 (written `+00 32 23 40 06 10` on mondialrelay.be) at local-call rates, Monday to Friday 8:00–19:00 and Saturday 8:00–18:00, a web form on mondialrelay.be, or customerservice@mondialrelay.be.
 - **Spain (now InPost):** 900 900 137 (free, from Spain only) or +34 938 16 62 34 (from any country), Monday to Friday 8:30–20:30 and Saturday 9:00–13:00, plus a 24/7 virtual assistant.
@@ -91,11 +91,11 @@ A logistics site name means it is travelling; wait for `Disponible dans votre Po
 
 ### How long does Mondial Relay take to deliver?
 
-Mondial Relay aims for an average of 3 working days from drop-off to a Point Relais in Belgium, where relays receive parcels Tuesday to Saturday.
+Mondial Relay aims for an average of 3 to 5 working days from drop-off in mainland France, where relays receive parcels Monday to Saturday, and 3 in Belgium, where they receive them Tuesday to Saturday.
 
 ### How long does a Mondial Relay Point Relais or locker keep a parcel?
 
-In Belgium and the Netherlands, 5 calendar days, Sundays and holidays included. Belgium allows no extension: the parcel then goes back to the sender. At a locker, enter the 6-digit pickup code sent by email, SMS or app.
+In France, Belgium and the Netherlands, 5 calendar days, Sundays and holidays included. There is no extension: the parcel then goes back to the sender. At a locker, enter the 6-digit pickup code sent by email, SMS or app.
 
 ### Is Mondial Relay the same as InPost?
 
@@ -103,7 +103,7 @@ It's part of the InPost group. In Spain and Portugal, InPost took over Mondial R
 
 ### Is Mondial Relay legit, and how do I contact customer service?
 
-Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgium, call +32 2 340 06 10 (Monday to Friday 8:00–19:00, Saturday 8:00–18:00) or email customerservice@mondialrelay.be; in Spain, contact InPost on 900 900 137 (from Spain) or +34 938 16 62 34 (from any country); in Portugal, call 211 245 624. Report fake payment messages to abuse@mondialrelay.fr.
+Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In France, call 09 69 32 23 32; in Belgium, call +32 2 340 06 10 (both Monday to Friday 8:00–19:00, Saturday 8:00–18:00) or email customerservice@mondialrelay.be; in Spain, contact InPost on 900 900 137 (from Spain) or +34 938 16 62 34 (from any country); in Portugal, call 211 245 624. Report fake payment messages to abuse@mondialrelay.fr.
 
 :::sources
 - [Mondial Relay Belgique: Suivi](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10, 12 digits, destination postcode, email or SMS, ask the sender
@@ -132,8 +132,8 @@ Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgi
 - [InPost: Mondial Relay Nederland maakt plaats voor InPost](https://inpost.nl/) – move to the InPost brand in the Netherlands
 - [InPost: Quiénes somos](https://www.inpost.es/quienes-somos) – takeover in Spain
 - [InPost: Quem somos](https://www.inpost.pt/quem-somos) – takeover in Portugal
-- [InPost: Empresa de Paquetería Europea](https://www.mondialrelay.es/) – redirect
-- [InPost: Empresa de Encomendas](https://www.mondialrelay.pt/) – redirect
+- [InPost: Empresa de Paquetería Europea](https://www.inpost.es/) – where mondialrelay.es leads
+- [InPost: Empresa de Encomendas](https://www.inpost.pt/) – where mondialrelay.pt leads
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – Spanish lines, hours, 24/7 assistant, 5 days
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – Portuguese line, hours, 24/7 assistant, contact form, 5 days
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – 5 or 8 days

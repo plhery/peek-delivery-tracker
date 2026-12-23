@@ -3,7 +3,7 @@ title: Swiss Post Cargo tracking: statuses, delivery and contact
 description: Track a Swiss Post Cargo freight shipment (formerly PostLogistics): barcode or reference lookup, status meanings, delivery to the kerb or ramp and contacts.
 slug: swiss-post-cargo-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo (formerly PostLogistics, trading under this brand since 1 March 2025) is Swiss Post's freight network for pallets and heavy goods carried by truck across Switzerland, Liechtenstein and abroad. Track the barcode or the reference the sender gave you on `tt.swisspost-cargo.com` or paste it in the box above (ordinary Swiss Post parcels belong on [Swiss Post's page](carrier:swiss-post)). Below: what `Data entry POST` and `Loaded for Delivery` mean, kerbside delivery rules and who to contact.
@@ -61,7 +61,7 @@ The shop is Swiss Post Cargo's customer: businesses order its services, so a del
 
 ## Swiss Post Cargo contact number
 
-Swiss Post Cargo works for the shop, so start there: the shop booked the transport. Swiss Post's freight brochure, dated April 2022, gives one contact, for business customers and without a phone number: Customer Service Transport CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo works for the shop, so start there: the shop booked the transport. Swiss Post Cargo has no central hotline. Its [contact page](https://www.swisspost-cargo.com/ch-en/help-and-contact) lists Kundenmanagement.cargo@post.ch for freight (business customers only) and, for furniture and appliances from its installation service, +41 58 386 74 74, Monday to Friday 09:00 to 12:00 and 14:00 to 17:00, and aufstellservice@post.ch.
 
 For Swiss Post letters and parcels (not Cargo), Swiss Post's line is +41 848 888 888 (CHF 0.08 a minute from a Swiss landline), Monday to Friday 07:30 to 18:00 and Saturday 08:00 to 12:00, Swiss time.
 
@@ -93,10 +93,10 @@ Swiss Post's freight brochure states next-working-day delivery by 17:00 across a
 
 ### How do I contact Swiss Post Cargo about a delivery, SMS or damage?
 
-Start with the shop that booked the transport — especially for damage (report immediately with photos), rescheduling or verifying an SMS notice. Swiss Post's freight brochure lists business contact sales.ls4@post.ch (Dintikon); Swiss Post's parcel/letter helpline is +41 848 888 888.
+Start with the shop that booked the transport — especially for damage (report immediately with photos), rescheduling or verifying an SMS notice. Swiss Post Cargo's contact page lists Kundenmanagement.cargo@post.ch for business customers and +41 58 386 74 74 for its installation service; Swiss Post's parcel/letter helpline is +41 848 888 888.
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – single items to whole truckloads, orders through Swiss Post Cargo Web by business customers, next working day, mountain areas, ground floor, unloading, signature, sender extras including a second delivery, regular location updates, Dintikon contact and email
+- [Swiss Post Cargo: Small consignments (Truck) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw8Q9OxakkVviRbjm6zMQbEtTv/spc-factsheet-stueckgut-en) – single items to whole truckloads, orders through Swiss Post Cargo Web by business customers, next working day, mountain areas, ground floor, unloading, signature, sender extras including a second delivery, regular location updates
 - [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo is Swiss Post's goods logistics, solutions for companies in Switzerland and abroad
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
 - [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – letters and parcels line, price, hours

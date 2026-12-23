@@ -3,7 +3,7 @@ title: Tracciamento GOFO France: codici GFFR, stati e assistenza
 description: Segui il tuo pacco GOFO in Francia: formato dei codici GFFR e CIFR, significato degli stati in francese e a chi rivolgerti in caso di ritardo o smarrimento.
 slug: gofo-france-tracciamento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO France è la rete francese di GOFO, un corriere attivo con reti proprie in diversi Paesi, e consegna pacchi all’interno della Francia. Nell’elenco dei corrieri di Peek la trovi anche come CIRRO Parcel France. I suoi codici di tracciamento iniziano con `GFFR` o `CIFR`: puoi seguire la spedizione sulla pagina francese di GOFO su gofo.com oppure incollare il codice nel riquadro qui sopra. Non hai ancora il codice? Leggi [come trovare un pacco senza numero di tracciamento](guide:find-tracking-number).
@@ -47,7 +47,7 @@ Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` i
 
 **Il tracciamento non avanza.** Peek continua a interrogare GOFO. Se passano quattro giorni senza nuove scansioni prima che il pacco esca in consegna, la scheda del pacco su Peek lo segnala («Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.») e rimanda alla pagina di assistenza con «Chiedi aiuto a GOFO France». Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Se c’è solo `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, il pacco non riceve nessuno dei due messaggi: dal giorno dopo Peek scrive «Il mittente non l’ha ancora affidato a GOFO France.» Leggi anche [il tracciamento non si aggiorna](guide:tracking-not-updating).
 
-**Tentativo di consegna fallito.** Dopo `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek mostra «Tentativo di consegna»; se dopo `motif :` GOFO indica una causale diversa, lo stato diventa «Da controllare». I passaggi successivi dipendono da GOFO; vedi cosa controllare in [consegna mancata](guide:missed-delivery).
+**Tentativo di consegna fallito.** Dopo `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek mostra «Tentativo di consegna»; se dopo `motif :` GOFO indica una causale diversa, lo stato diventa «Da controllare». GOFO fa fino a tre tentativi di consegna; se falliscono, tiene il pacco in magazzino per 14 giorni: contattala entro questo termine per concordare una nuova consegna, altrimenti il pacco torna al mittente. Vedi cosa controllare in [consegna mancata](guide:missed-delivery).
 
 **In ritardo.** Secondo le norme UE a tutela dei consumatori, il venditore deve consegnare l’ordine entro 30 giorni, salvo diverso accordo. Se non rispetta il termine, contattalo concedendo un ulteriore termine ragionevole; se non consegna nemmeno entro quella scadenza, hai diritto a risolvere il contratto e ottenere il rimborso.
 
@@ -59,7 +59,7 @@ Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` i
 
 ## Assistenza clienti GOFO France
 
-La pagina di supporto di GOFO France si trova sul suo sito francese gofo.com, a cui Peek rimanda tramite «Chiedi aiuto a GOFO France» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima della messa in consegna. Se il tuo ordine è in ritardo, smarrito o danneggiato, rivolgiti prima al negozio da cui hai acquistato, che è responsabile della consegna nei tuoi confronti. Tieni a portata di mano il codice `GFFR` o `CIFR` e il numero d’ordine.
+La pagina di supporto di GOFO France si trova sul suo sito francese gofo.com, a cui Peek rimanda tramite «Chiedi aiuto a GOFO France» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima della messa in consegna. Se il tuo ordine è in ritardo, smarrito o danneggiato, rivolgiti prima al negozio da cui hai acquistato, che è responsabile della consegna nei tuoi confronti. Per domande sulla consegna in sé, [GOFO France](https://www.gofo.com/fr/contact-us/) risponde al +33 9 70 70 90 65 (dal lunedì al venerdì, dalle 9:00 alle 18:00, esclusi i festivi) e all’indirizzo cs@fr.gofo.com. Tieni a portata di mano il codice `GFFR` o `CIFR` e il numero d’ordine.
 
 ## Seguire un pacco GOFO France con Peek
 

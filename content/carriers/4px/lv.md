@@ -3,7 +3,7 @@ title: 4PX izsekošana: numuri, statusi un kontakti
 description: Izsekojiet 4PX paku no Ķīnas: kā izskatās 4PX numurs, ko nozīmē katrs statuss, kurš piegādā pēdējo posmu un kam jautāt, ja izsekošana apstājas.
 slug: 4px-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) ir pārrobežu loģistikas uzņēmums Šeņdžeņā, Ķīnā, kas sūta tiešsaistes pārdevēju pakas uz ārzemēm un nodod tās Jūsu valsts pārvadātājam pēdējās jūdzes piegādei. Numuru izsekojiet paša 4PX vietnē [track.4px.com](https://track.4px.com/) vai augstāk esošajā laukā. Numuru sniedz veikals vai tirdzniecības platforma, kurā iepirkāties, Jūsu pasūtījuma piegādes informācijā.
@@ -94,7 +94,7 @@ Pārdevējs ir izveidojis sūtījumu un nosūtījis tā datus, bet 4PX paku vēl
 
 ### Cik ilgi notiek sūtīšana ar 4PX?
 
-4PX nepublicē piegādes laikus saņēmējiem, tāpēc vadieties pēc aplēses, ko Jūsu pasūtījumam rāda veikals vai platforma. Ja 15 dienas nekas nekustas, 4PX uzskata paku par apstājušos.
+4PX nepublicē piegādes laikus saņēmējiem, tāpēc vadieties pēc aplēses, ko Jūsu pasūtījumam rāda veikals vai platforma. Pārdevējiem 4PX mazām pakām norāda 3–10, 7–10 vai 15–28 darba dienas atkarībā no pakalpojuma. Ja 15 dienas nekas nekustas, 4PX uzskata paku par apstājušos.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – numuru noteikumi, kopsavilkuma kategorijas, tulkojums, lodziņš Terminal Service Provider

@@ -3,7 +3,7 @@ title: La Poste / Colissimo : suivi de colis, numéro et statuts
 description: Suivi Colissimo et La Poste : format du numéro d'envoi, signification des statuts, avis de passage et retrait (15 jours), douane et 3631.
 slug: suivi-la-poste-colissimo
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo est le service de colis de La Poste. Pour suivre ton colis, colle son numéro d'envoi (13 à 15 caractères) ou un lien `laposte.fr` dans le champ ci-dessus, ou consulte `laposte.fr`. Ce numéro vient de l'expéditeur, en général dans l'e-mail d'expédition de la boutique.
@@ -62,9 +62,9 @@ Si le facteur n'a pas pu te remettre ton colis, La Poste te prévient par un avi
 
 Les canaux de La Poste, tels que les indiquent l'Arcep et l'annuaire de Service-Public.fr :
 
-- **En France :** le 3631, du lundi au vendredi de 8 h 30 à 19 h et le samedi de 8 h 30 à 13 h. Le service est gratuit ; tu paies le prix d'un appel vers un fixe.
+- **En France :** le 3631, du lundi au vendredi de 8 h 30 à 19 h et le samedi de 8 h 30 à 13 h, hors jours fériés. Le service est gratuit ; tu paies le prix d'un appel vers un fixe.
 - **Depuis la Belgique, la Suisse ou ailleurs :** le +33 810 821 821, service clients international, en français ou en anglais, du lundi au vendredi de 8 h 30 à 19 h (heure de Paris) ; il coûte 0,06 € la minute plus le prix de l'appel.
-- **En ligne :** sur le site de La Poste, laposte.fr.
+- **En ligne :** sur la [page de contact et de réclamation](https://aide.laposte.fr/kb/fr/page/nous-contacter/) de La Poste, 24 h/24.
 - **Par courrier :** Service consommateurs, 99 999 La Poste. Ou dans un point de contact postal.
 
 > Cybermalveillance.gouv.fr cite La Poste : elle « ne vous demandera jamais de payer pour retirer un colis par SMS ou par mail ». Au moindre doute, ne clique pas sur le lien : vérifie le vrai suivi sur laposte.fr ou dans Peek. Signale un hameçonnage au nom de La Poste ou de Colissimo à phishing@laposte.fr, et un SMS douteux au 33700 (gratuit). Plus d'infos dans [arnaque colis par SMS](guide:delivery-scam-texts).
@@ -81,7 +81,7 @@ Un service Chronopost est suivi chez Chronopost, un partenaire nommé par La Pos
 
 ### Combien de temps met un Colissimo pour arriver ?
 
-Selon La Poste Groupe, 41 % des Colissimo ont été livrés en J+1, le lendemain du dépôt, en 2025, et La Poste accélère le tri et la livraison pour en faire la norme. Elle ne donne pas de chiffre pour les autres. Peek affiche la livraison prévue quand La Poste en donne une.
+Selon La Poste Groupe, 41 % des Colissimo ont été livrés en J+1, le lendemain du dépôt, en 2025, et La Poste accélère le tri et la livraison pour en faire la norme. [L'aide de La Poste](https://aide.laposte.fr/kb/guide/fr/quels-sont-les-delais-de-distribution-des-colis-GA11zdbYnO) annonce 48 h, soit 2 jours ouvrables, en France métropolitaine, 5 à 22 jours vers l'outre-mer et 3 à 15 jours vers l'étranger, hors douane. Peek affiche la livraison prévue quand La Poste en donne une.
 
 ### Colissimo livre-t-il le samedi ?
 

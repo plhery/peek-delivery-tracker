@@ -3,7 +3,7 @@ title: Urmărire Chronopost: numere, statusuri și puncte Pickup
 description: Urmărește un colet Chronopost Franța: numere de 13 și 15 caractere DPD, traduceri ale statusurilor franceze, păstrare 8 zile în Pickup și 09 69 39 13 91.
 slug: chronopost-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost este curierul expres al grupului francez La Poste Groupe (parte din Geopost alături de DPD). Lipește numărul tău de 13 caractere (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 cifre sau numărul de colet de 14/15 caractere în caseta de mai sus (sau pe chronopost.fr) pentru a-ți urmări expedierea — mai jos găsești explicații pentru statusurile în franceză ale Chronopost, termenele de păstrare în punctele și lockerele Pickup (8 și 5 zile) și datele de contact.
@@ -66,7 +66,7 @@ La un punct relais sau locker Pickup ai nevoie de Pickup Pass (cod QR) sau de co
 Pagina de contact a Chronopost este pe chronopost.fr. La Poste Groupe și Pickup mai menționează:
 
 - **Léonard**, chatbotul Chronopost, pentru întrebări privind livrarea; cazurile complexe sunt preluate de un operator uman.
-- **Telefon** 09 69 39 13 91.
+- **Telefon** 09 69 39 13 91 (tarif normal), de luni până vineri între 8:00 și 19:00, cu excepția sărbătorilor, și sâmbăta între 8:00 și 12:00, ora Franței.
 - Colete Shop2Shop: chronoshop2shop.fr.
 
 Dacă Chronopost lasă o reclamație scrisă, datată și semnată fără răspuns timp de cel puțin două luni, sau dacă îi contești răspunsul, te poți adresa Médiateur du Groupe La Poste în termen de un an de la reclamație.

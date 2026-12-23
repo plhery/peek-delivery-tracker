@@ -3,7 +3,7 @@ title: Rastreamento La Poste / Colissimo: códigos e status
 description: Rastreie encomendas Colissimo ou La Poste: formatos do código de rastreamento, significado dos status em francês, entregas não realizadas, retirada e contato.
 slug: rastreamento-la-poste-colissimo
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Colissimo é o serviço de encomendas da La Poste, os correios nacionais da França. Cole um código de rastreamento da Colissimo ou da La Poste, ou um link de rastreamento do laposte.fr, na caixa acima para acompanhar o pacote. O rastreamento oficial da La Poste fica em laposte.fr. O código vem do remetente, geralmente no e-mail de envio da loja.
@@ -58,8 +58,8 @@ Depois de uma entrega sem sucesso, o rastreamento pode informar o próximo passo
 Os canais da La Poste listados pela ARCEP e pelo diretório oficial de serviços públicos da França são:
 
 - **Do exterior:** +33 810 821 821, atendimento internacional ao cliente, em francês ou inglês, de segunda a sexta, das 8h30 às 19h (horário da França); custa € 0,06 por minuto mais o valor da ligação.
-- **Da França:** 3631, de segunda a sexta das 8h30 às 19h e sábado das 8h30 às 13h. O serviço é gratuito; paga-se apenas o custo de ligação para telefone fixo.
-- **Online:** pelo site da La Poste, laposte.fr.
+- **Da França:** 3631, de segunda a sexta das 8h30 às 19h e sábado das 8h30 às 13h, exceto feriados. O serviço é gratuito; paga-se apenas o custo de ligação para telefone fixo.
+- **Online:** pela [página de contato e reclamações da La Poste](https://aide.laposte.fr/kb/fr/page/nous-contacter/), em francês.
 - **Por correio:** Service consommateurs, 99 999 La Poste. Você também pode perguntar em uma agência postal.
 
 > O Cybermalveillance.gouv.fr, serviço oficial do governo francês contra crimes cibernéticos, cita a La Poste: ela "nunca pedirá que você pague para retirar um pacote por SMS ou e-mail". Na dúvida, não clique no link: confira o rastreamento real em laposte.fr ou no Peek. Denuncie tentativas de phishing em nome da La Poste ou da Colissimo para phishing@laposte.fr e, na França, encaminhe SMS fraudulentos gratuitamente para 33700. Veja mais em [golpes de entrega por SMS](guide:delivery-scam-texts).
@@ -80,7 +80,7 @@ Serviços da Chronopost continuam sendo acompanhados pela Chronopost, parceiros 
 
 ### Quanto tempo a Colissimo leva para entregar?
 
-O La Poste Groupe informa que 41% das encomendas Colissimo foram entregues no dia seguinte à postagem em 2025, enquanto o grupo acelera a triagem e a entrega para tornar o dia seguinte o padrão. Não há dados divulgados para o restante. O Peek mostra a previsão de entrega sempre que a La Poste informa uma.
+O La Poste Groupe informa que 41% das encomendas Colissimo foram entregues no dia seguinte à postagem em 2025, enquanto o grupo acelera a triagem e a entrega para tornar o dia seguinte o padrão. [A ajuda da La Poste](https://aide.laposte.fr/kb/guide/fr/quels-sont-les-delais-de-distribution-des-colis-GA11zdbYnO) informa 48 horas, ou 2 dias úteis, na França metropolitana, de 5 a 22 dias para os territórios ultramarinos e de 3 a 15 dias para o exterior, sem contar a alfândega. O Peek mostra a previsão de entrega sempre que a La Poste informa uma.
 
 ### A La Poste entrega aos sábados?
 

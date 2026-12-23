@@ -3,10 +3,10 @@ title: Tracking Poșta Română: codici RO, stati e dogana
 description: Traccia una spedizione Poșta Română: formato RO, stati in rumeno spiegati, pacchi dall'estero, dazi e tasse doganali, reclami e contatti.
 slug: tracking-posta-romana
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
-Poșta Română (Compania Națională Poșta Română, CNPR) fornisce il servizio postale universale in Romania e consegna in ogni città e villaggio del paese. Traccia una spedizione sulla sua pagina [Track & Trace](https://www.posta-romana.ro/en/track-trace.html) o incolla il codice nel riquadro in alto. Ogni operatore postale fornisce informazioni solo per la propria parte di viaggio, quindi il tracker di Poșta Română copre solo la Romania: un pacco da un negozio estero compare prima sul sito delle poste mittenti e su quello di Poșta Română appena entra in Romania. Non trovi il codice? Vedi [come trovare il codice di tracciamento](guide:find-tracking-number).
+Poșta Română (Compania Națională Poșta Română, CNPR) fornisce il servizio postale universale in Romania e consegna in ogni città e villaggio del paese. Traccia una spedizione sulla sua pagina [Track & Trace](https://www.posta-romana.ro/track-trace.html) o incolla il codice nel riquadro in alto. Ogni operatore postale fornisce informazioni solo per la propria parte di viaggio, quindi il tracker di Poșta Română copre solo la Romania: un pacco da un negozio estero compare prima sul sito delle poste mittenti e su quello di Poșta Română appena entra in Romania. Non trovi il codice? Vedi [come trovare il codice di tracciamento](guide:find-tracking-number).
 
 ## Codice di tracciamento Poșta Română: come si presenta
 
@@ -106,7 +106,7 @@ Per gli acquisti online, sì. Gli ordini fino a 150 € prevedono un dazio di 3 
 021 9393, dal lunedì al venerdì dalle 8:00 alle 20:00 ora rumena, oppure email a suportclienti@ro.post. Poșta Română non accetta reclami per telefono.
 
 :::sources
-- [Poșta Română: Track & Trace](https://www.posta-romana.ro/en/track-trace.html) – codice a 13 caratteri, tracking solo in Romania, tracker delle poste di destinazione, moduli reclamo, contatti, avviso truffe
+- [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – codice a 13 caratteri, tracking solo in Romania, tracker delle poste di destinazione, moduli reclamo, contatti
 - [Poșta Română](https://www.posta-romana.ro/) – avviso contro le truffe
 - [Poșta Română: Ajutor (copia archiviata)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – servizi tracciabili, competenza di ogni operatore, indennizzo in qualsiasi ufficio postale, dichiarazioni doganali, IVA al 21%, diritti di presentazione e di intermediazione, ufficio di scambio, resi senza dati, pagamento, dichiarazione autonoma
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – dazio di 3 € per articolo dal 1° luglio 2026, EORI per regali

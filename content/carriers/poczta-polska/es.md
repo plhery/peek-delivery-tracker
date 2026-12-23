@@ -3,7 +3,7 @@ title: Seguimiento Poczta Polska: números, estados y recogidas
 description: Sigue un paquete de Poczta Polska o Pocztex: formatos de número, significado de los estados, avisos, puntos, taquillas, aduanas y contacto.
 slug: seguimiento-poczta-polska
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Poczta Polska es el operador postal estatal de Polonia, y Pocztex es su servicio de mensajería. Puedes seguir un paquete o carta certificada en la página eMonitoring de Poczta Polska, que cuenta con versión en inglés, o pegar el número en la casilla de arriba. El número aparece en el justificante de admisión del remitente —por lo que la tienda lo tiene— y se repite en los SMS y avisos de Poczta Polska.
@@ -121,8 +121,8 @@ No como destinatario. Las condiciones de Poczta Polska reservan los cambios de d
 - [Poczta Polska: eMonitoring (inglés)](https://emonitoring.poczta-polska.pl/?lang=en) – ejemplos, mensaje de error, carácter informativo, kontakt@
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – versión polaca, textos de estados
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – seguimiento Pocztex
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – entrega, avisos, puntos, taquillas, plazos, reclamaciones, garantía
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo, custodia, pérdida, reclamaciones internacionales
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – entrega, avisos, puntos, taquillas, plazos, reclamaciones, garantía
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, custodia, pérdida, reclamaciones internacionales
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – nombres de eventos y posibles cambios
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – tiendas asociadas, taquillas, sin redirección, Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – avisos, puntos de recogida, acta de daños

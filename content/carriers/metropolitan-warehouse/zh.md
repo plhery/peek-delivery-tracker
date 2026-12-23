@@ -3,7 +3,7 @@ title: Metropolitan Warehouse（MWD）家具物流查询与状态说明
 description: 查询 Metropolitan Warehouse & Delivery（MWD）家具配送订单：12 位单号、各条物流状态含义、预约派送、破损理赔时限及客服电话。
 slug: metropolitan-warehouse-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Metropolitan Warehouse & Delivery（MWD）是一家家族经营的家具运输公司，1989 年创立于新泽西州珀斯安博伊（Perth Amboy）。它在美国本土 48 个州为网店、家具零售商和设计师提供家具入户配送服务。你可以用 12 位运单号在 [MWD 查件页面](https://www.gomwd.com/track-a-shipment)查询订单，也可以把单号粘贴到上方查询框中。
@@ -61,7 +61,7 @@ MWD 网页把枢纽写成 `Metro-<Warehouse>-Hub`（其中仓库名留空）；P
 
 ## MWD 配送破损、延误或丢失
 
-**破损。** 请在配送团队离开前逐件检查。MWD 客户门户上的运输条款（提单条款）规定，丢失或破损须在送达后 72 小时内以书面形式提出索赔，并允许 MWD 选择维修或更换物品。除非另有书面合同约定，且除非托运人书面申报更高价值并支付了 MWD 的 Enhanced Valuation 费用，否则 MWD 每票货物的赔偿上限为 500 美元。对于托运人自行打包的货物，除非外包装存在不当搬运痕迹，否则 MWD 不对隐蔽破损承担责任。商家才是 MWD 的客户，请立即通知商家。详见[包裹破损怎么办](guide:damaged-parcel)（英文）。
+**破损。** 请在配送团队离开前逐件检查。MWD 网站 Terms of Use 页面的运输条款规定，丢失或破损须在送达后 30 天内以书面形式提出索赔，并允许 MWD 选择维修或更换物品。除非另有书面合同约定，或托运人书面申报更高价值并加付保险费用，否则 MWD 的赔偿上限为每磅（约 0.45 公斤）1 美元、每票货物 1000 美元。对于托运人自行打包的货物，除非外包装存在不当搬运痕迹，否则 MWD 不对隐蔽破损承担责任。商家才是 MWD 的客户，请立即通知商家。详见[包裹破损怎么办](guide:damaged-parcel)（英文）。
 
 **延误。** 只要记录停留在 `Pickup scheduled for`，说明 MWD 还没提货。美国联邦贸易委员会（FTC）以货物交付承运商作为已发货的标准。根据《邮购、网购或电话订购商品规则》（Mail, Internet, or Telephone Order Merchandise Rule），如果网购、电话或邮购卖家无法在承诺期限内发货（未说明期限的则为 30 天内），必须征求你对延期的同意，且通知中须写明你可以选择取消订单并立即获得全额退款。提货后多日没有新动态？请参见[为什么物流停止更新](guide:tracking-not-updating)（英文）。
 
@@ -73,7 +73,7 @@ MWD 网页把枢纽写成 `Metro-<Warehouse>-Hub`（其中仓库名留空）；P
 
 - **支持热线：** (800) 300-7417。MWD 表示团队在周一至周五提供服务，但未注明具体时段。
 - **电子邮箱：** comments@gomwd.com，用于一般咨询。
-- **公司办公室：** 310 Ramco Street, Suite 150, West Sacramento, CA 95691。MWD 总部位于其发源地新泽西州珀斯安博伊（Perth Amboy）。
+- **公司总部：** 960 High Street, Perth Amboy, NJ 08861。
 
 联系页面上的“Info About My Order”通道面向客户，即使用 MWD 发货的商家：向你出售商品的商家可以与 MWD 的客户成功团队协同解决问题。
 
@@ -109,7 +109,7 @@ MWD 网页介绍了通过自助预约系统选定时间段，但未说明如何�
 
 ### 向 MWD 报告破损的期限有多久？
 
-MWD 客户门户上的运输条款规定，丢失或破损的书面索赔须在送达后 72 小时内提交。商家是 MWD 的客户，请务必同时第一时间通知商家。
+MWD 的运输条款规定，丢失或破损的书面索赔须在送达后 30 天内提交。商家是 MWD 的客户，请务必同时第一时间通知商家。
 
 :::sources
 - [Metropolitan Warehouse & Delivery: Home](https://www.gomwd.com/) – 创立于 1989 年、服务对象、支持热线、地址
@@ -118,8 +118,8 @@ MWD 客户门户上的运输条款规定，丢失或破损的书面索赔须在�
 - [MWD: Track Your Order](https://main.gomwd.com/client/wixtrackorder) – 查件工具：单一 12 位数字输入框、报错提示、验证码
 - [MWD: White Glove Delivery](https://www.gomwd.com/services/white-glove-delivery) – 服务级别、自助预约、提醒、实时追踪链接
 - [MWD: Services](https://www.gomwd.com/services) – Doorstep Delivery、配送当天实时追踪链接、品牌定制查件页
-- [MWD: Contact Us](https://www.gomwd.com/contact-us) – 支持热线、周一至周五、邮箱、公司办公室、商家订单通道
-- [MWD: Terms & Conditions](https://sso.gomwd.com/Account/TermsandConditions) – 运输条款：72 小时丢失或破损索赔、维修或更换、500 美元限额与 Enhanced Valuation、隐蔽破损、30 天未送达索赔、六个月诉讼期限、配送失败后的仓储与拍卖
+- [MWD: Contact Us](https://www.gomwd.com/contact-us) – 支持热线、周一至周五、邮箱、珀斯安博伊总部、商家订单通道
+- [MWD: Terms of Use](https://www.gomwd.com/terms-of-use) – 运输条款：30 天丢失或破损索赔、维修或更换、每磅 1 美元与每票 1000 美元限额、隐蔽破损、30 天未送达索赔、六个月诉讼期限、配送失败后的仓储与拍卖
 - [FTC: Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) – 发货界定、30 天期限、延期同意、取消并退款
 - [Universal Parcel Scraper: Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – 单号格式、未知单号提示、订单页字段、状态与阶段、Peek 保留的内容
 :::

@@ -3,7 +3,7 @@ title: Seguimento ZTO International: números 771, estados e ajuda
 description: Acompanha uma encomenda ZTO International (ZTO Global) para o Sudeste Asiático ou China: código 771, significado dos estados, entrega, alfândega e contactos.
 slug: seguimento-zto-international
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A ZTO International (中通国际), que em inglês se apresenta como ZTO Global Logistics, é o braço internacional da transportadora expresso chinesa ZTO Express. Transporta encomendas nos dois sentidos: da China para o Sudeste Asiático, onde gere empresas de entrega próprias, e dos seus armazéns no estrangeiro para a China. Podes acompanhar uma encomenda no [rastreador móvel da ZTO](https://m.ztoglobal.com/?path=Search&lang=en) ou na caixa acima. Normalmente o mesmo número segue a encomenda até à porta.
@@ -56,9 +56,9 @@ Algumas encomendas na China mostram `Delivered` duas vezes. Na primeira vez, a l
 
 ## Entrega ZTO International no Sudeste Asiático
 
-A ZTO indica ter empresas de entrega próprias em Singapura, Camboja, Vietname e Tailândia, além de entrega local no Laos e em Mianmar: em todo o Camboja com pagamento contra entrega, na Tailândia com pagamento contra entrega e apoio em chinês e tailandês, em todo o Laos, e porta a porta com veículos próprios nas principais cidades de Mianmar. As páginas do Sudeste Asiático e de exportação da ZTO dão prazos diferentes para os mesmos países, por isso guia-te pela estimativa da loja. As notas de rota da ZTO pedem morada completa e telefone real, não apartado postal. Perdeste o estafeta? Vê [entregas falhadas](guide:missed-delivery).
+A página da Ásia da ZTO indica duas redes de entrega próprias, cada uma a cobrir todo o país: a ZTO Cambodia, com quase 400 balcões, e a ZTO Laos, com mais de 230. No Camboja, segundo a ZTO, uma encomenda demora no mínimo 3 horas dentro de Phnom Penh e chega às outras cidades, na melhor das hipóteses, no dia seguinte. A página não indica nada sobre a Tailândia, o Vietname, Singapura ou Mianmar. Perdeste o estafeta? Vê [entregas falhadas](guide:missed-delivery).
 
-**Direitos aduaneiros.** As notas da ZTO para remetentes referem que a alfândega local cobra direitos ao destinatário acima de um valor declarado de 30 USD na Tailândia, 100 USD na Malásia e 300 USD em Singapura. Se recusares pagar, o custo recai sobre o remetente. Mais em [encomendas retidas na alfândega](guide:customs).
+**Direitos aduaneiros.** Se a alfândega pedir o pagamento de direitos ou uma prova de identidade e recusares, a ZTO não se responsabiliza pelas consequências, segundo o seu acordo de utilizador. Mais em [encomendas retidas na alfândega](guide:customs).
 
 ## Encomendas para a China: alfândega e identificação
 
@@ -68,7 +68,7 @@ Pedidos de comércio eletrónico transfronteiriço (códigos aduaneiros 9610 e 1
 
 **Sem registos.** A ZTO diz que as encomendas são rastreáveis depois de aceites no armazém e o rastreador não mostra nada para um número desconhecido: confirma o número com o remetente. Vê [seguimento sem atualizações](guide:tracking-not-updating) e [seguir uma encomenda vinda da China](guide:tracking-from-china).
 
-**Perdida ou danificada.** As regras de reclamação da ZTO aplicam-se ao remetente: nas rotas exclusivas, pedido até 40 dias após o envio, pago até ao valor declarado com limite de 30 USD. Fala com a loja; vê [encomendas perdidas](guide:lost-parcel).
+**Perdida ou danificada.** O acordo de utilizador da ZTO não fixa nenhum valor: a ZTO acerta a indemnização com o cliente que usou o serviço. Se o seguimento indicar que alguém assinou a entrega e não recebeste nada, a ZTO deixa de aceitar reclamações passados 3 dias úteis dessa data. Avisa a loja de imediato; vê [encomendas perdidas](guide:lost-parcel).
 
 **Entregue, mas não está cá.** Na China, a linha chinesa da ZTO nomeia a estação e quem assinou, como um familiar ou uma estação de encomendas. As Medidas de Administração do Mercado Expresso da China continental proíbem deixar uma encomenda num cacifo inteligente ou estação de encomendas sem o teu consentimento e permitem recorrer às autoridades postais se uma reclamação não for resolvida a tempo ou satisfatoriamente. Vê [entregue mas não recebida](guide:delivered-not-received).
 
@@ -77,11 +77,8 @@ Pedidos de comércio eletrónico transfronteiriço (códigos aduaneiros 9610 e 1
 Contactos publicados pela ZTO International:
 
 - **China continental:** 95311 (após a mensagem de voz, pede consultas internacionais). Linha empresarial: 021-59804505. Segunda a domingo, das 8:30 às 17:30 (hora de Pequim).
-- **Vietname:** 95311, canal internacional, ou ztoglobal@zto.com.
-- **Camboja:** linha de serviço 85566666088.
-- **Tailândia:** linha de serviço 02-182-2181.
-- **Laos:** linha de serviço 02029770039.
-- **Mianmar:** linha de serviço 95-09989999668.
+- **Camboja:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 ou 0236715000, das 8:30 às 17:30 (hora do Camboja).
+- **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 ou 020-76596666.
 - **Coreia do Sul (encomendas para a China):** linha de serviço 010-5729-1681.
 
 O rodapé de `www.ztoglobal.com` disponibiliza também «Online Customer Service».
@@ -102,7 +99,7 @@ Sim. Foi criada em 2014 como braço internacional da ZTO Express — cotada em N
 
 ### Quanto tempo demora a ZTO International a entregar?
 
-As próprias páginas da ZTO não coincidem: a página do Sudeste Asiático e a de exportação dão prazos diferentes para os mesmos países e o rastreador não mostra data prevista. Guia-te pela estimativa da loja.
+A página de exportação da ZTO indica prazos em dias úteis para cada serviço. Para pequenas encomendas de lojas online: 7 a 18 para Portugal, 6 a 9 para França e Reino Unido. Para compras agrupadas no armazém de Cantão (Guangzhou): 5 a 9 para o Vietname, 8 a 11 para a Tailândia e 9 a 11 para o Camboja e o Laos. O rastreador não mostra data prevista, por isso guia-te pela estimativa da loja.
 
 ### O que significa «Departure from inward office of exchange»?
 
@@ -110,16 +107,16 @@ A encomenda saiu de uma estação ou centro ZTO. Não é um passo aduaneiro: a Z
 
 ### Qual é o número de telefone da ZTO International?
 
-Na China continental, 95311 (pede consultas internacionais após a mensagem de voz, todos os dias das 8:30 às 17:30, hora de Pequim). As linhas dos restantes países estão listadas acima.
+Na China continental, 95311 (pede consultas internacionais após a mensagem de voz, todos os dias das 8:30 às 17:30, hora de Pequim). As linhas do Camboja, do Laos e da Coreia do Sul estão listadas acima.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – braço internacional da ZTO Express, criado em 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – braço internacional da ZTO Express, cotações em Nova Iorque e Hong Kong
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – entrega local e linhas de apoio por país; 95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – empresas de entrega próprias, prazos diferentes da página do Sudeste Asiático, seguimento a partir do armazém
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – redes e telefones no Camboja e no Laos, linha para a Coreia do Sul; 95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – prazos em dias úteis por serviço e país
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 e 1210, artigos pessoais e identificação, isenção fiscal, via EMS
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – armazéns na China, Hong Kong e no estrangeiro
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – notas de rota: direitos aduaneiros, moradas, apartados, reclamações
+- [ZTO Global Logistics: 中通国际用户注册服务协议 (user agreement)](https://www.ztoglobal.com/#/zh/cn/policy-detail/service) – versão de 29 de setembro de 2026, em chinês: alfândega, reclamações, indemnização
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – carregamento de documento de identificação para a alfândega
 - [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, linha empresarial, horários
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – rastreador móvel

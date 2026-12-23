@@ -3,7 +3,7 @@ title: Rastreamento Swiss Post Cargo: status, entrega e contato
 description: Rastreie uma carga Swiss Post Cargo (antiga PostLogistics): códigos SSCC e PL, significado de Data entry POST e Loaded for Delivery, entrega e contato.
 slug: swiss-post-cargo-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Swiss Post Cargo é a marca de cargas dos Correios Suíços (Swiss Post): paletes e outras mercadorias transportadas por caminhão, de volumes avulsos a cargas fechadas, e não encomendas comuns. Rastreie uma remessa na página Track & Trace (tt.swisspost-cargo.com) com o código de barras ou a referência enviada pelo remetente, ou cole-o na caixa acima. Se você tiver um código de encomenda comum da Swiss Post, consulte a [página da Swiss Post](carrier:swiss-post).
@@ -61,7 +61,7 @@ Quem contrata a Swiss Post Cargo é a loja (serviço empresarial); por isso atra
 
 ## Contato da Swiss Post Cargo
 
-Como a Swiss Post Cargo presta serviço para a loja, comece falando com ela. O folheto de cargas da Swiss Post (de abril de 2022) indica um único contato, voltado a empresas e sem telefone: Customer Service Transport CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Como a Swiss Post Cargo presta serviço para a loja, comece falando com ela. A Swiss Post Cargo não tem uma central telefônica única. A [página de contato](https://www.swisspost-cargo.com/ch-en/help-and-contact) dela indica Kundenmanagement.cargo@post.ch para cargas (somente empresas) e, para móveis e eletrodomésticos do serviço de instalação, o +41 58 386 74 74, de segunda a sexta das 9h às 12h e das 14h às 17h, e aufstellservice@post.ch.
 
 Para cartas e encomendas comuns da Swiss Post (não Cargo), o telefone é +41 848 888 888 (CHF 0,08 por minuto de telefone fixo suíço), de segunda a sexta das 7h30 às 18h e sábado das 8h às 12h (horário suíço).
 
@@ -85,7 +85,7 @@ Sim, a PostLogistics passou a operar como Swiss Post Cargo. Seu antigo rastreado
 
 ### Existe um e-mail da Swiss Post Cargo?
 
-O folheto de cargas da Swiss Post (abril de 2022) traz sales.ls4@post.ch para clientes corporativos. Como destinatário, escreva primeiro à loja que contratou o transporte.
+A página de contato da Swiss Post Cargo indica Kundenmanagement.cargo@post.ch para clientes corporativos e aufstellservice@post.ch para o serviço de instalação. Como destinatário, escreva primeiro à loja que contratou o transporte.
 
 ### Por que recebi um SMS da Swiss Post Cargo?
 
@@ -96,7 +96,7 @@ Geralmente porque o remetente contratou o aviso de entrega (o folheto lista avis
 Não em tempo real. O rastreador mostra a cidade de cada leitura registrada, e o folheto de cargas menciona atualizações regulares sobre o andamento da remessa.
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – de volumes avulsos a cargas fechadas, pedidos de clientes empresariais pelo Swiss Post Cargo Web, dia útil seguinte, áreas montanhosas, térreo, descarga, assinatura, extras do remetente incluindo uma segunda entrega, atualizações regulares de localização, contato e e-mail de Dintikon
+- [Swiss Post Cargo: Small consignments (Truck) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw8Q9OxakkVviRbjm6zMQbEtTv/spc-factsheet-stueckgut-en) – de volumes avulsos a cargas fechadas, pedidos de clientes empresariais pelo Swiss Post Cargo Web, dia útil seguinte, áreas montanhosas, térreo, descarga, assinatura, extras do remetente incluindo uma segunda entrega, atualizações regulares de localização
 - [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – a Swiss Post Cargo é a logística de mercadorias da Swiss Post, soluções para empresas na Suíça e no exterior
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
 - [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – linha telefônica de cartas e encomendas, preço, horários

@@ -3,7 +3,7 @@ title: InPost praćenje: brojevi, statusi i preuzimanje u paketomatu
 description: Prati InPost paket u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu: JD/JJD/8YDR i 24 znamenke, Yodel by InPost, 3–5 dana u paketomatu i telefoni.
 slug: inpost-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Prati paket InPost (ili Yodel by InPost) u Ujedinjenom Kraljevstvu, Poljskoj, Italiji ili Portugalu tako da zalijepiš svoj broj za praćenje (`JD`/`JJD` + 16 znamenki, `8YDR` + 9 znamenki, 24 znamenke ili 8 znamenki) u polje iznad ili na lokalnoj InPost stranici kao što je [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Broj za praćenje dobivaš od trgovine ili prodavatelja — tvoj kod za otvaranje paketomata (9 znamenki u Ujedinjenom Kraljevstvu, 6-znamenkasti PIN u Portugalu) otvara paketomat tek kada paket stigne (imaš 3 dana za preuzimanje u Ujedinjenom Kraljevstvu i oko 3 u Italiji).
@@ -76,7 +76,7 @@ Prema podacima od 9. studenoga 2026.:
 
 - **Ujedinjeno Kraljevstvo:** 0330 335 0950 po lokalnoj tarifi tvoje mreže, ponedjeljak–petak 7:00–22:00, vikendom 8:00–20:00, ili „Leave a message“ na [stranici pomoći InPosta](https://inpost.co.uk/yodel-help).
 - **Poljska:** kontaktni obrazac, AI chat asistent u aplikaciji InPost Mobile, +48 722 444 000 ili +48 746 600 000, ili pismo na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italija:** +39 0238582894, ponedjeljak–subota 8:00–20:00, ili servizioclienti@inpost24.it.
+- **Italija:** +39 0238582894, ponedjeljak–subota 8:00–20:00, ili [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugal:** 211 245 624, radnim danom 9:00–18:00.
 
 ## Praćenje InPost paketa uz Peek
@@ -109,7 +109,7 @@ InPost UK navodi pošiljateljima da dostava traje do 3 radna dana u paketomat il
 
 ### Kako kontaktirati korisničku službu InPosta?
 
-Ujedinjeno Kraljevstvo: `0330 335 0950` (pon–pet 7:00–22:00, vikendom 8:00–20:00) ili „Leave a message“ na [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poljska: `+48 722 444 000` / `+48 746 600 000` ili AI chat u InPost Mobile. Italija: `+39 0238582894` (pon–sub 8:00–20:00) ili `servizioclienti@inpost24.it`. Portugal: `211 245 624` (radnim danom 9:00–18:00). U Ujedinjenom Kraljevstvu InPost kaže da povrate novca obrađuje trgovac ili platforma.
+Ujedinjeno Kraljevstvo: `0330 335 0950` (pon–pet 7:00–22:00, vikendom 8:00–20:00) ili „Leave a message“ na [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poljska: `+48 722 444 000` / `+48 746 600 000` ili AI chat u InPost Mobile. Italija: `+39 0238582894` (pon–sub 8:00–20:00) ili [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugal: `211 245 624` (radnim danom 9:00–18:00). U Ujedinjenom Kraljevstvu InPost kaže da povrate novca obrađuje trgovac ili platforma.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 sata, međunarodni paketi, kodovi, Tracking → Receiving, Remote Opening, rokovi dostave (pročitano 9. studenoga 2026.)
@@ -124,7 +124,7 @@ Ujedinjeno Kraljevstvo: `0330 335 0950` (pon–pet 7:00–22:00, vikendom 8:00�
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania na Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – broj, PIN, kodovi, Apri a distanza, poveznica preusmjeravanja, telefon, problemi (pročitano 9. studenoga 2026.)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – oko 3 dana, besplatan povrat (pročitano 9. studenoga 2026.)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – rijetka produljenja
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – rijetka produljenja
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 znakova
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, osobni dokument, 5 ili 8 dana
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – pošiljatelj, 5 dana, mjesto izvan funkcije, promjena mjesta, zahtjevi, telefon i radno vrijeme (pročitano 9. studenoga 2026.)

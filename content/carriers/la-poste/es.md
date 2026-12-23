@@ -3,7 +3,7 @@ title: Colissimo y La Poste seguimiento: número, estados y entrega
 description: Sigue un Colissimo o un envío de La Poste desde Francia: cómo es el número, qué significan los estados en francés, la entrega en España y a quién reclamar.
 slug: colissimo-la-poste-seguimiento
 published: 2026-10-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo es el servicio de paquetes de La Poste, el correo francés. Esta página es para quien espera en España un paquete que llega de Francia, de una tienda o de la familia. Para seguirlo, pega el número, o un enlace de seguimiento de laposte.fr, en la casilla de arriba; el seguimiento de La Poste está en laposte.fr. El número te lo da el remitente.
@@ -60,8 +60,8 @@ Entre Francia y la Península o Baleares no hay aduana: la Agencia Tributaria re
 Canales de La Poste según la Arcep y el directorio oficial francés de Service-Public.fr, y de Correos según su web:
 
 - **La Poste desde España:** +33 810 821 821, su servicio de atención internacional, en francés o inglés, de lunes a viernes de 8:30 a 19:00, hora de Francia (la misma que en la Península; en Canarias, una hora menos); cuesta 0,06 € por minuto más el precio de la llamada.
-- **La Poste desde Francia:** 3631, de lunes a viernes de 8:30 a 19:00 y sábados de 8:30 a 13:00. El servicio es gratuito; pagas lo que cuesta una llamada a un fijo.
-- **La Poste por escrito:** en su web, laposte.fr, o por correo postal a Service consommateurs, 99 999 La Poste.
+- **La Poste desde Francia:** 3631, de lunes a viernes de 8:30 a 19:00 y sábados de 8:30 a 13:00, salvo festivos. El servicio es gratuito; pagas lo que cuesta una llamada a un fijo.
+- **La Poste por escrito:** en su [página de contacto y reclamaciones](https://aide.laposte.fr/kb/fr/page/nous-contacter/), en francés, o por correo postal a Service consommateurs, 99 999 La Poste.
 - **Correos:** 915 197 197 o 900 400 004, de lunes a viernes no festivos de 8 a 20 h y sábados de 9 a 13 h.
 - **SEUR:** sus canales están en nuestra página de [SEUR](carrier:seur).
 

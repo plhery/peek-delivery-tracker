@@ -3,7 +3,7 @@ title: Rastreamento TNT: número da remessa, status e contato
 description: Rastreie remessas TNT Express em tnt.com: onde achar o código de 9 dígitos, significado dos status em inglês, ausências, alfândega, reclamações e telefones.
 slug: rastreamento-tnt
 published: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A TNT entrega encomendas, documentos e cargas para pessoas físicas e empresas no mundo inteiro, com rede rodoviária própria pela Europa. O site tnt.com apresenta hoje FedEx Express e TNT como "unindo forças", e suas páginas dos Estados Unidos e do Canadá informam que a TNT já opera como FedEx nesses países. Uma remessa TNT tem um código de 9 dígitos, também chamado de número de envio ou conhecimento (*waybill*). Rastreie no [Track & Trace em tnt.com](https://www.tnt.com/express/en_gb/site/shipping-tools/tracking.html), por esse número ou pela referência do remetente. Já uma encomenda enviada dentro da Itália pertence à [TNT Itália](carrier:tnt-it).
@@ -49,7 +49,7 @@ O Track & Trace também informa a previsão de chegada e, após a entrega, quem 
 
 A TNT entrega no endereço do destinatário, para você ou para alguém que pareça autorizado a receber em seu nome. O FAQ informa que não entrega em caixas postais e exige endereço completo de rua; já as condições de transporte permitem caixas postais em certos destinos internacionais quando o remetente fornece seu telefone. Essas condições valem para remessas enviadas da Europa; envios de fora da Europa seguem os termos da empresa TNT que recebeu o pacote.
 
-**Entrega não realizada.** O motorista deixa um cartão "We Missed You". O FAQ orienta usá-lo no Re-delivery Service para agendar nova entrega ou retirada no depósito. Sem cartão ou antes da tentativa? Contate a TNT informando número da remessa, endereço de entrega e a data desejada. Reentregas ocorrem apenas de segunda a sexta.
+**Entrega não realizada.** O motorista deixa um cartão "We Missed You". O Re-delivery Service on-line foi encerrado: para pedir nova entrega ou retirada em um depósito da TNT, use [o formulário da TNT em fedex.com](https://www.fedex.com/en-gb/tnt/contact-us.html), em "Tracking a shipment" e depois "Manage a shipment". Sem cartão ou antes da tentativa? Contate a TNT informando número da remessa, endereço de entrega e a data desejada. Reentregas ocorrem apenas de segunda a sexta.
 
 **O que permitem as condições da TNT.** Quando uma entrega residencial com assinatura falha na primeira tentativa, a TNT pode tentar de novo, reter o pacote até receber instruções suas ou do remetente, ou entregar em um local de sua escolha. Em endereço comercial, se continuar sem entrega após três tentativas ou cinco dias úteis da primeira, passa a ser considerado não entregável; a TNT tenta acionar o remetente para devolução e, sem resposta em cinco dias úteis, pode devolver, armazenar ou descartar o volume.
 
@@ -101,7 +101,7 @@ A TNT reutiliza seus códigos de 8 e 9 dígitos a cada três ou quatro semanas. 
 
 ### Posso retirar minha encomenda TNT no depósito?
 
-Sim, após uma entrega não realizada: o FAQ da TNT orienta usar o cartão "We Missed You" no Re-delivery Service para agendar nova entrega ou retirada no depósito.
+Sim, após uma entrega não realizada: peça a retirada no formulário de contato da TNT em fedex.com, em "Tracking a shipment" e depois "Manage a shipment". O atendimento da TNT analisa o pedido.
 
 ### A TNT entrega aos sábados?
 

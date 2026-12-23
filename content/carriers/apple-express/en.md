@@ -3,7 +3,7 @@ title: Apple Express tracking: APPL numbers, statuses and contacts
 description: Track an Apple Express parcel in Canada or the US by APPL number, 13-digit reference or order number: status meanings, SprintStar links and contacts.
 slug: apple-express-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track an **Apple Express** courier or e-commerce delivery across Canada and the United States by pasting your `APPL` tracking number, 13-digit reference, 8- or 9-digit order number, or an Apple Express / SprintStar tracking link in the box above. Established in 1985, with offices in Mississauga, Ontario and Miami, Florida, Apple Express provides same-day, next-day, ground, air and last-mile delivery for retail, IT and healthcare shippers across more than 360 North American warehouses. You can also check status directly on [track.appleexpress.com](https://track.appleexpress.com/), or let [Peek](/) monitor every scan automatically.
@@ -52,7 +52,7 @@ According to Apple Express's official [About Us](https://www.appleexpress.com/ab
 - **Local and same-day delivery:** Offers four local tiers — **`Non-Stop`** (pickup within 30 minutes and delivered non-stop), **`90 Minute`** and **`120 Minute`** (pickup and delivery within 90 or 120 minutes of the order, within 35 kilometres) and **`Same Day`** (pickup and delivery within regular business hours).
 - **Next Day, Ground and Air (`Next Flight Out`):** **`Next Day`** delivers by the end of the next business day across most points in North America; **`Ground Delivery`** covers routine North American shipments in **1 to 5 days**; **`Next Flight Out`** puts urgent freight on the first available commercial flight with pickup in 30 to 60 minutes, customs clearance and document preparation.
 - **Reverse logistics:** Collects returns across Canada and the US during normal and after-hours windows, including on-site `SmartCourier` de-installation and asset-tag capture for business accounts.
-- **Cross-border customs into Canada:** For international parcels entering Canada, the Canada Border Services Agency (CBSA) notes that imported items generally owe 5% GST (or 13% HST in participating provinces) plus any applicable duty unless exempt — exemptions cover goods worth CAN$20 or less and gifts from family or friends abroad worth CAN$60 or less. See [parcels held at customs](guide:customs).
+- **Cross-border customs into Canada:** For international parcels entering Canada, you generally pay 5% GST and, in some provinces, provincial sales tax, or [13% to 15% HST](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html) in Ontario and the Atlantic provinces, plus any duty. The Canada Border Services Agency (CBSA) exempts goods worth CAN$20 or less and gifts from family or friends abroad worth CAN$60 or less. By courier from the United States or Mexico, goods are free of duty and tax [up to CAN$40 and free of duty up to CAN$150](https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html). Certain US goods have been subject to counter tariffs since 8 September 2026. See [parcels held at customs](guide:customs).
 
 ## Missed deliveries, buzz-code exceptions and lost parcels
 
@@ -110,6 +110,6 @@ In Canada, call `905-602-9499` or toll-free `1-888-641-2142` (Mississauga, ON of
 - [Apple Express: Same Day](https://www.appleexpress.com/transportation/same-day/) – Non-Stop (30 min pickup), 90/120 Minute (within 35 km), Same Day, Next Flight Out (30–60 min pickup, customs clearance), TSA IAC & Transport Canada Air Cargo Security Program
 - [Apple Express: Next Day and Ground](https://www.appleexpress.com/transportation/next-day-and-ground/) – Next Day across most of North America, Ground Delivery 1–5 days
 - [Apple Express: Reverse Logistics](https://www.appleexpress.com/transportation/reverse-logistics/) – over 360 warehouses across Canada and the US, SmartCourier returns
-- [CBSA: Importing by mail or courier](https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html) – Canada 5% GST / 13% HST, CAN$20 goods and CAN$60 gift exemptions
+- [CBSA: Importing by mail or courier](https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html) – 5% GST, CAN$20 goods and CAN$60 gift exemptions, counter tariffs on certain US goods
 - [Universal Parcel Scraper: Apple Express](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/apple-express) – `^APPL\d{13}$`, `^102\d{10}$`, 8–9 digit order & `CACAINIAO` references, `track.appleexpress.com`/`goapple`/`sprintstar.ca` link rules, direct API adapter, status wordings, notice rows, ET/PT clocks and expected delivery
 :::

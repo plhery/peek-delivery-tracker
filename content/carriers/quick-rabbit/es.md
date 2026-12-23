@@ -3,7 +3,7 @@ title: Quick Rabbit seguimiento: código PKG, estados y Citibox
 description: Seguimiento Quick Rabbit en España: código PKG, significado de estados, entrega en Citibox, cómo cambiar la dirección y contacto de atención al cliente.
 slug: quick-rabbit-seguimiento
 published: 2026-11-01
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Quick Rabbit es un operador logístico español con sede en Madrid que reparte pedidos de tiendas online en las 50 provincias de España, a domicilio, en puntos de recogida y en casilleros Citibox. Para rastrear tu envío, pega el código `PKG` (o la referencia del remitente) en la casilla de arriba o en el [seguimiento de Quick Rabbit](https://web.quickrabbit.es/es/tracking); según Quick Rabbit, el código está «en tu email de confirmación o recibo de envío».
@@ -69,9 +69,10 @@ Para cualquier incidencia con un paquete, la página de contacto de Quick Rabbit
 
 ## Quick Rabbit: contacto y atención al cliente
 
-- **Email:** customer@quickrabbit.es, su canal principal. Para una incidencia urgente, pon «URGENTE» en el asunto.
-- **Horario:** de lunes a viernes de 8:00 a 20:00 y sábados de 9:00 a 14:00; domingos, cerrado. Según sus preguntas frecuentes, es el horario del equipo comercial.
-- **Dirección:** Avenida de Aragón, 404, 28022 Madrid.
+- **Email:** info@quickrabbit.es, su canal principal. Para una incidencia urgente, pon «URGENTE» en el asunto.
+- **Teléfono:** +34 686 343 261.
+- **Horario:** de lunes a viernes de 9:00 a 18:00; sábados y domingos, cerrado. Según sus preguntas frecuentes, es el horario del equipo comercial.
+- **Dirección:** Avenida de Aragón, 404, acceso 19, módulo 1-2, nave 1, 28022 Madrid.
 
 El formulario de la página de contacto es para empresas que piden presupuesto.
 
@@ -103,12 +104,12 @@ Pulsa `Actualizar datos de entrega` en la página de seguimiento y escribe tu em
 
 ### ¿Cuál es el correo y el horario de atención al cliente de Quick Rabbit?
 
-Escribe a customer@quickrabbit.es, con «URGENTE» en el asunto si es una incidencia urgente; el horario indicado en sus preguntas frecuentes (para su equipo comercial) es de lunes a viernes de 8:00 a 20:00 y sábados de 9:00 a 14:00. Para problemas con un paquete, su página de contacto remite a la reclamación desde la página de seguimiento.
+Escribe a info@quickrabbit.es, con «URGENTE» en el asunto si es una incidencia urgente, o llama al +34 686 343 261, de lunes a viernes de 9:00 a 18:00 (horario del equipo comercial, según sus preguntas frecuentes). Para problemas con un paquete, su página de contacto remite a la reclamación desde la página de seguimiento.
 
 :::sources
 - [Quick Rabbit: Seguimiento de Paquetes](https://web.quickrabbit.es/es/tracking) – código de seguimiento y dónde encontrarlo, paquete no encontrado, referencia, estados y sus descripciones, actualizar datos de entrega, reclamaciones, soporte urgente
 - [Quick Rabbit: Package Tracking (en inglés)](https://web.quickrabbit.es/en/tracking) – el seguimiento en inglés
-- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – reclamaciones desde el seguimiento, email, incidencias urgentes, horario (el del equipo comercial, según sus preguntas frecuentes), dirección
+- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – reclamaciones desde el seguimiento, email, teléfono, incidencias urgentes, horario (el del equipo comercial, según sus preguntas frecuentes), dirección
 - [Quick Rabbit: Contact (en inglés)](https://web.quickrabbit.es/en/contact) – la misma página en inglés
 - [Quick Rabbit: E-commerce & retail logistics in Spain (en inglés)](https://web.quickrabbit.es/en) – 50 provincias, reclamaciones desde la página de seguimiento
 - [Quick Rabbit: About Us (en inglés)](https://web.quickrabbit.es/en/about) – más de 5 años, socios

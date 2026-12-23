@@ -3,10 +3,10 @@ title: Tracciamento GLS Germania: Track-ID, stati e contatti
 description: Traccia un pacco GLS Germania (GLS Germany): numero di spedizione o Track-ID, CAP richiesto, stati in inglese, ParcelShop, dogana, reclami e contatti.
 slug: tracciamento-gls-germania
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-GLS Germany (*General Logistics Systems Germany GmbH & Co. OHG*) consegna dal lunedì al venerdì e conta in Germania, secondo i dati del gruppo, 9.000 ParcelShop e 200 locker Parcelstation. Che tu aspetti un pacco a un indirizzo tedesco o un ordine spedito dalla Germania verso l'Italia o la Svizzera, puoi seguirlo sulla [pagina europea di tracciamento GLS](https://gls-group.com/EU/en/parcel-tracking) con il numero di collo e il codice postale di consegna, oppure incollare il numero nel riquadro qui sopra. Il codice si trova nell'e-mail di spedizione del negozio, mentre l'avviso di passaggio lasciato da GLS in Germania riporta un Track-ID.
+GLS Germany (*General Logistics Systems Germany GmbH & Co. OHG*) consegna dal lunedì al venerdì e conta in Germania, secondo i dati del gruppo, 9.780 ParcelShop e 2.520 locker Parcelstation. Che tu aspetti un pacco a un indirizzo tedesco o un ordine spedito dalla Germania verso l'Italia o la Svizzera, puoi seguirlo sulla [pagina europea di tracciamento GLS](https://gls-group.com/EU/en/parcel-tracking) con il numero di collo e il codice postale di consegna, oppure incollare il numero nel riquadro qui sopra. Il codice si trova nell'e-mail di spedizione del negozio, mentre l'avviso di passaggio lasciato da GLS in Germania riporta un Track-ID.
 
 ## Numero di pacco GLS e Track-ID: dove trovarli
 
@@ -49,7 +49,7 @@ Tra queste tappe compaiono le scansioni di ingresso o uscita nei centri di smist
 
 **Modificare la consegna.** Quando GLS propone le opzioni di riconsegna in Germania, puoi scegliere un altro giorno, un altro indirizzo, un ParcelShop o il ritiro in deposito; l'informativa per i consumatori di GLS Germany (gennaio 2018) precisa che queste opzioni sono gratuite per il destinatario. Per i pacchi spediti dall'estero con *FlexDeliveryService*, GLS avvisa per e-mail, comunica data o fascia stimata quando disponibile e consente di modificare la consegna; se al momento dell'acquisto su un sito estero hai scelto direttamente un punto di ritiro (*ShopDeliveryService*), il collo va subito al ParcelShop senza passaggio a domicilio. Un'autorizzazione di deposito in Germania consente inoltre di lasciare il pacco nel punto concordato, con conferma su cartolina o per e-mail.
 
-**ParcelShop e Parcelstation in Germania.** Secondo le condizioni generali per clienti aziendali di GLS Germany, un pacco lasciato in ParcelShop, deposito o Parcelstation dopo un'assenza resta in giacenza almeno sette giorni lavorativi prima del reso al mittente. I locker automatici *Parcelstation* in Germania si aprono con il tuo dispositivo mobile, e puoi opporti al deposito in locker — per una singola spedizione o in modo permanente — seguendo le istruzioni riportate sull'avviso di passaggio.
+**ParcelShop e Parcelstation in Germania.** In un ParcelShop o in un deposito il pacco resta in giacenza [otto giorni lavorativi](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt) dal giorno dopo la consegna, sabato e domenica esclusi, ma in una Parcelstation solo [tre giorni lavorativi](https://www.gls-pakete.de/gls-paketstationen); poi torna al mittente. I locker automatici *Parcelstation* in Germania si aprono con il tuo dispositivo mobile, e puoi opporti al deposito in locker — per una singola spedizione o in modo permanente — seguendo le istruzioni riportate sull'avviso di passaggio.
 
 ## Pacco GLS in ritardo, in dogana o danneggiato
 
@@ -69,7 +69,7 @@ Il contratto di trasporto lega GLS al mittente: per ottenere un rimborso o una n
 
 ## Assistenza clienti GLS Germania e contatti
 
-Per un ordine online il primo interlocutore resta il negozio. I recapiti nazionali di GLS Germany sono pubblicati sul sito tedesco `gls-pakete.de`. Per domande sullo stato di una spedizione, il gruppo GLS invita a rivolgersi al servizio clienti GLS del proprio paese (il cui numero figura sul sito GLS nazionale, ad esempio presso [GLS Italy](carrier:gls-it) o [GLS Svizzera](carrier:gls-ch)); anche il [modulo di contatto del gruppo GLS](https://gls-group.com/GROUP/en/contact-form/) accetta richieste dei destinatari. Se hai spedito tu stesso un pacco tramite GLS-Pakete.de o l'app tedesca, le condizioni dell'agosto 2023 indicano `versand-service@gls-germany.com` e il numero `+49 6677 646907040`.
+Per un ordine online il primo interlocutore resta il negozio. Per scrivere a GLS Germany usa il [modulo per i destinatari](https://www.gls-pakete.de/kontakt) sul sito tedesco `gls-pakete.de`. Per domande sullo stato di una spedizione, il gruppo GLS invita a rivolgersi al servizio clienti GLS del proprio paese (il cui numero figura sul sito GLS nazionale, ad esempio presso [GLS Italy](carrier:gls-it) o [GLS Svizzera](carrier:gls-ch)); anche il [modulo di contatto del gruppo GLS](https://gls-group.com/GROUP/en/contact-form/) accetta richieste dei destinatari. Se hai spedito tu stesso un pacco tramite GLS-Pakete.de o l'app tedesca, le condizioni dell'agosto 2023 indicano `versand-service@gls-germany.com` e il numero `+49 6677 646907040`.
 
 > **Avvisi di sicurezza e pagamenti GLS.** Il gruppo GLS mette in guardia da e-mail, SMS e siti falsi a suo nome. Il sito principale è `gls-group.com`, e solo quel dominio e i siti nazionali collegati da esso — come `gls-pakete.de` — sono autentici. GLS non chiede mai per e-mail ai destinatari di pagare la merce con carta, bonifico o pagamento online. Per un pacco proveniente da fuori UE, invece, GLS o un agente autorizzato può chiedere per e-mail, SMS o lettera il pagamento di dazi e imposte. Le spedizioni in contrassegno (*GLS Cash Service*) vengono consegnate solo dietro pagamento in contanti all'autista, e GLS sconsiglia di pagare un contrassegno inatteso, per te o per un vicino. Inoltra le e-mail sospette come allegato a `security@gls-group.com`.
 
@@ -97,7 +97,7 @@ GLS indica tempi stimati non garantiti (salvo *Guaranteed24Service* entro il gio
 
 ### Per quanto tempo GLS tiene un pacco al ParcelShop?
 
-In Germania, dopo una mancata consegna a domicilio, il ParcelShop, il deposito o la Parcelstation conserva il pacco almeno sette giorni lavorativi prima di restituirlo al mittente.
+In Germania il ParcelShop o il deposito conserva il pacco otto giorni lavorativi dal giorno dopo la consegna, sabato e domenica esclusi; la Parcelstation solo tre giorni lavorativi. Poi il pacco torna al mittente.
 
 ### GLS Germany è affidabile?
 
@@ -106,7 +106,7 @@ Sì: GLS Germany è *General Logistics Systems Germany GmbH & Co. OHG*, con sede
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – pagina europea di tracciamento del gruppo GLS, CAP e Track-ID sull'avviso
 - [GLS Italy: ricerca spedizioni](https://gls-group.com/IT/it/servizi-online/ricerca-spedizioni/) – pagina italiana di tracciamento del gruppo GLS
-- [GLS: About us](https://gls-group.com/GROUP/en/about-us/) – 9.000 ParcelShop e 200 locker in Germania
+- [GLS: About us](https://gls-group.com/GROUP/en/about-us/) – 9.780 ParcelShop e 2.520 locker in Germania
 - [GLS: Parcel, Logistics & Express](https://gls-group.com/GROUP/en/our-business/parcels/) – tempi nazionali (< 24 h) ed europei (24–96 h), dazi, imposte e spese di sdoganamento prima della consegna
 - [GLS: B2C Services](https://gls-group.com/GROUP/en/our-business/cross-border-services/b2c/) – FlexDeliveryService e ShopDeliveryService per spedizioni internazionali
 - [GLS: Contact](https://gls-group.com/GROUP/en/contact-form/) – modulo di contatto del gruppo e rimando all'assistenza nazionale

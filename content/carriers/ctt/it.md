@@ -3,7 +3,7 @@ title: Tracking CTT Portugal: codici, stati, ritiro e dogana
 description: Traccia un pacco CTT Portugal dall'Italia, dalla Svizzera o in Portogallo: codici PT, significato degli stati, tempi di giacenza, dogana e contatti.
 slug: ctt-portugal-tracking
 published: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) è il servizio postale nazionale portoghese, affiancato in Portogallo dal ramo espresso CTT Expresso. Puoi seguire una spedizione con «Seguir objeto» su [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (disponibile in portoghese e in inglese), nell'app mobile App CTT oppure incollando il codice nel riquadro qui sopra. Il numero arriva dal mittente, via SMS o e-mail da CTT o su un avviso cartaceo lasciato nella cassetta delle lettere.
@@ -63,7 +63,7 @@ La giacenza di un'*Encomenda Postal* si può prorogare fino a 30 giorni, quella 
 
 **Locker Locky:** riservati ai pacchi CTT Expresso e Nacex (esclusi posta, *Encomenda Postal* e contrassegno), conservano il pacco per **5 giorni**. Il PIN arriva via SMS o e-mail; dopo che il tracking segnala l'arrivo al punto, possono volerci fino a 48 ore perché il pacco diventi ritirabile e fino a 24 ore per ricevere il PIN.
 
-**Modificare una consegna Expresso:** solo i codici che iniziano per `D` (*Para Amanhã* ed *Em Dois Dias*) consentono modifiche a pagamento su «Seguir objeto» o nell'App CTT (ad esempio nuova data entro 5 giorni lavorativi a 5,01 € più IVA; esito entro 2 giorni lavorativi), purché il pacco non sia già fermo in un punto di ritiro. Con [CTT Express](carrier:ctt-express) sono previsti fino a due tentativi dal lunedì al venerdì dalle 9:00 alle 19:00, 10 giorni di giacenza nei punti Collectt Express e 5 nei locker Locky.
+**Modificare una consegna Expresso:** solo i codici che iniziano per `D` (*Para Amanhã* ed *Em Dois Dias*) consentono modifiche a pagamento su «Seguir objeto» o nell'App CTT (ad esempio nuova data entro 5 giorni lavorativi a 5,01 € più IVA; esito entro 2 giorni lavorativi), purché il pacco non sia già fermo in un punto di ritiro. Con [CTT Express](carrier:ctt-express) sono previsti fino a due tentativi dal lunedì al venerdì dalle 9:00 alle 19:00, 5 giorni di giacenza nei punti Collectt Express e nei locker Locky.
 
 ## Pacco fermo, in dogana o rispedito al mittente
 
@@ -138,7 +138,7 @@ CTT non indica linee telefoniche in italiano né in inglese: il `+351 21 047 16 
 - [CTT: Alertas de phishing](https://www.ctt.pt/transversais/alertas-de-phishing) – avvisi su SMS, e-mail e siti falsi
 - [CTT Express: Envíos a Portugal](https://www.cttexpress.com/envios/portugal) – due tentativi di consegna
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – consegne lunedì–venerdì 9:00–19:00
-- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 10 giorni nei punti Collectt, 5 giorni nei locker Locky
+- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 5 giorni nei punti Collectt e nei locker Locky
 - [CTT Express: Cómo contactar](https://www.cttexpress.com/preguntas-frecuentes/como-contactar-con-ctt) – contatti in Spagna
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – riconoscimento codici, fusi orari e passaggi postali in Peek
 :::

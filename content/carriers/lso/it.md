@@ -3,7 +3,7 @@ title: Tracciamento LSO: numeri airbill, stati e consegne
 description: Traccia un pacco LSO (Lone Star Overnight): com’è fatto il numero airbill, cosa significa ogni stato, tempi di consegna, reclami e contatti LSO.
 slug: tracciamento-lso
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 LSO, abbreviazione di Lone Star Overnight, è un corriere regionale con sede in Texas che consegna in tutto il Texas e l’Oklahoma e nelle principali aree metropolitane di Louisiana, Arkansas, Kansas e Missouri. Per tracciare un pacco inserisci il numero sulla [pagina di tracciamento LSO](https://www.lso.com/tracking) oppure incollalo nella casella qui sopra. LSO chiama questo codice «airbill number» e lo fornisce il negozio o il mittente che ha prenotato la spedizione.
@@ -60,13 +60,11 @@ La riga di stato in testo libero può dire più dei cinque passaggi. LSO non pub
 
 **Chi presenta il reclamo.** Solo il titolare di un account LSO può aprire un reclamo. Se aspetti un pacco, LSO invita a contattare il venditore: per un acquisto online rivolgiti quindi al negozio. Se il tracciamento dice consegnato ma non hai nulla, leggi [consegnato ma non ricevuto](guide:delivered-not-received).
 
-## Numero assistenza clienti e contatti LSO
+## Assistenza clienti e contatti LSO
 
 Recapiti indicati su lso.com:
 
-- **Telefono:** (888) 688-6909, nel piè di pagina di ogni pagina. LSO non pubblica orari di apertura.
-- **E-mail:** customerservice@lso.com.
-- **Modulo destinatari:** sulla [pagina contatti](https://www.lso.com/contact-us) scegli il modulo per destinatari. LSO dichiara una risposta entro 24 ore.
+- **Modulo destinatari:** sulla [pagina contatti](https://www.lso.com/contact-us) scegli il modulo per destinatari.
 
 Tieni a portata di mano il numero airbill. La pagina festività di LSO riporta un altro numero, 866.215.8009, riservato però a forniture e ritiri.
 
@@ -90,9 +88,9 @@ LSO stessa nella sua area: Texas, Oklahoma e principali aree metropolitane di Lo
 
 Non con LSO Ground, Early Overnight o Economy Next Day: le pagine di servizio di LSO indicano che per questi servizi la consegna di sabato non è disponibile. Per altri servizi chiedi a LSO.
 
-### Qual è il numero dell’assistenza clienti LSO?
+### Come contatto l’assistenza clienti LSO?
 
-(888) 688-6909, come indicato su lso.com. Puoi anche scrivere a customerservice@lso.com o usare il modulo destinatari nella pagina contatti.
+Con il modulo destinatari sulla [pagina contatti di LSO](https://www.lso.com/contact-us). La pagina non indica un numero di telefono per i destinatari.
 
 ### LSO richiede una firma?
 
@@ -101,7 +99,7 @@ Non per le consegne Early Overnight delle 8:30: per quel servizio LSO non richie
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – chi è LSO, copertura, corrieri partner, servizi
 - [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, fino a 10 numeri, telefono ed e-mail
-- [LSO: Contact Us](https://www.lso.com/contact-us) – modulo destinatari, risposta entro 24 ore, telefono, e-mail
+- [LSO: Contact Us](https://www.lso.com/contact-us) – moduli per mittenti e destinatari
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – un numero di tracciamento univoco per etichetta
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – termini di 30 e 15 giorni, imballaggio conservato per ispezione, solo titolari di account, destinatari al venditore
 - [LSO: Express Shipping](https://www.lso.com/express-services) – orari del giorno successivo, nessuna firma alle 8:30, nessuna consegna di sabato per Early o Economy, ritiri lunedì-venerdì

@@ -3,7 +3,7 @@ title: ECMS Express sledování: čísla, skeny a kdo doručuje
 description: Sledujte zásilku ECMS Express (易客满): jak vypadají 16znaková čísla, co znamenají skeny, kdo balík doručuje a jak se obrátit na ECMS.
 slug: ecms-express-sledovani-zasilek
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, také ECMS Global) je mezinárodní expresní společnost, která přepravuje zásilky pro internetové obchody. Pokud obchod odeslal vaši objednávku přes ECMS, má číslo 16 znaků a začíná písmeny EC, ES, AP nebo AX: vložte ho do pole výše. ECMS přepraví balík přes hranice a celnicí, poté ho doručí místní dopravce.
@@ -69,7 +69,7 @@ Pro poslední úsek ECMS uvádí, že spolupracuje „se spolehlivými místním
 
 **Zaseknuto na `Virtual Manifest has been received`.** ECMS má údaje, ale ne samotný balík. Zeptejte se obchodu, kdy zásilku předal.
 
-**Zaseknuto na celnici.** Po `Shipment started customs clearance process.` zásilka čeká na celnici ve vaší zemi. Časté dotazy ECMS uvádějí, že u zásilek DDU nebo DAP může příjemce muset před doručením zaplatit clo a daně; u zásilek DDP je obvykle hradí odesílatel předem. Pokud jste vyzváni k platbě, viz [zásilky zadržené na celnici](guide:customs).
+**Zaseknuto na celnici.** Po `Shipment started customs clearance process.` zásilka čeká na celnici ve vaší zemi. Časté dotazy ECMS uvádějí, že u zásilek DDU nebo DAP může příjemce muset před doručením zaplatit clo a daně; u zásilek DDP je obvykle hradí odesílatel předem. Britská stránka podpory ECMS dodává, že ECMS zásilku nedoručí, dokud nejsou clo a daně zaplaceny, a pokud platba nepřijde do 30 dnů, začne ji vracet. Pokud jste vyzváni k platbě, viz [zásilky zadržené na celnici](guide:customs).
 
 **Nic po `Shipment is tendering to third party carrier for final delivery.`** Místní dopravce balík už má nebo ho brzy převezme a jeho vlastní sledování může být před ECMS napřed. Najděte jeho název a číslo v poli „Last Mile Delivery“ na webu ECMS a pokud tam Peek zásilku ještě nesleduje, přidejte do Peeku i toto číslo. Více v článku [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Pro poslední úsek ECMS uvádí, že spolupracuje „se spolehlivými místním
 
 Stránka Contact Us společnosti ECMS uvádí tato čísla pro anglicky mluvící země, bez časového pásma u provozní doby. Kanada a Irsko vlastní položku nemají.
 
-- **Spojené státy**: +1 626 956 5388, pondělí až pátek, 09:00 až 18:00.
-- **Spojené království**: 01753 528888, pondělí až pátek, 08:30 až 17:00.
-- **Austrálie**: +61 2 8317 6262, pondělí až pátek 11:00 až 20:00, sobota 11:00 až 15:00.
+- **Spojené státy**: +1 626 956 5388, customerserviceus@ecmsglobal.com, pondělí až pátek, 09:00 až 18:00.
+- **Spojené království**: 01753 528888, cs.uk@ecmsglobal.com, pondělí až pátek, 08:30 až 17:00.
+- **Austrálie**: +61 2 8317 6262, cs.au@ecmsglobal.com, pondělí až pátek 11:00 až 20:00, sobota 11:00 až 15:00.
 - **Kontaktní formulář**: typ dotazu „Shipment Support“ s polem pro sledovací číslo. Každý region má také e-mailovou adresu.
 
 ## Sledování zásilky ECMS Express v aplikaci Peek
@@ -132,6 +132,6 @@ Nejprve prodejce: časté dotazy ECMS odkazují příjemce na obchod kvůli vrá
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – obrázkové ověření, souhrnné stavy, skeny, pole „Last Mile Delivery“, hlášení o nenalezení, odkaz
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – přepravní list, cla a daně, vratky, zrušení, ztracené zásilky, reklamace odesílatele do 30 dnů
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionální telefonní čísla a provozní doba, kontaktní formulář
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – britské číslo v místním tvaru
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – doručení až po zaplacení cla a daní, vrácení po 30 dnech bez platby
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – názvy, tvary čísel, odkazy, obrázkové ověření a opakování, znění skenů v angličtině a čínštině a jejich fáze, časy, místa, místní dopravce a jeho číslo, co Peek vynechává, sledovací služby
 :::

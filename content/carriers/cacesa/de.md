@@ -3,7 +3,7 @@ title: CACESA Sendungsverfolgung: Zoll, Status und Zustellung
 description: Verfolge ein CACESA-Paket nach Spanien oder Portugal: welche Nummer gilt, was die Status bedeuten, Zollzahlung, wer zustellt und Kontakt zu CACESA.
 slug: cacesa-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) ist ein Zollagent mit Sitz in Madrid für Online-Bestellungen aus China nach Spanien und Portugal: Das Unternehmen nimmt die Sendungen an mehreren Flughäfen entgegen, erledigt die Zollabfertigung und übergibt sie an den Zustelldienst. CACESA liefert selbst keine Pakete aus. Verfolge eine Sendung auf der [Tracking-Seite von CACESA](https://www.cacesa.com/en/tracking) mit der Sendungsnummer aus dem Shop oder füge die Nummer oben in das Feld ein.
@@ -80,7 +80,7 @@ Die allgemeinen Regeln findest du unter [Paket hängt beim Zoll](guide:customs).
 
 CACESA hat weder eine portugiesische Website noch ein Büro in Portugal; für Spanien und Portugal gelten dieselben Kontakte:
 
-- **E-Mail:** atc@cacesa.com für festgehaltene Pakete, Dokumente, Zahlungen und Warenaufgabe (Back-Office: postalcustomers@cacesa.com).
+- **E-Mail:** atc@cacesa.com für festgehaltene Pakete, Dokumente, Zahlungen und Warenaufgabe (Kundenservice in der Zentrale: info@cacesa.com).
 - **Telefon:** +34 91 746 1860 (Zentrale, Calle Golf 23, 28042 Madrid) oder +34 91 333 54 50 (Luftfrachtbüro Madrid-Barajas und Hub Madrid). CACESA nennt weder Geschäftszeiten noch eine eigene Empfänger-Hotline.
 - **Beschwerden** über den eigenen Dienst von CACESA: über das [Beschwerdeformular](https://www.cacesa.com/en/legal-complaints) mit Sendungsreferenz und Grund.
 - **Standort und Liefertermin:** beim Verkäufer oder beim Zustelldienst.

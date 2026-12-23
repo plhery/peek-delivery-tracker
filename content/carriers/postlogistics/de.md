@@ -3,10 +3,10 @@ title: PostLogistics (Swiss Post Cargo) Sendungsverfolgung & Hilfe
 description: PostLogistics / Swiss Post Cargo Sendung verfolgen: 8-3 Sendungsnummern, Statuscodes, Swiss-Express Innight & Tag, Aufstellservice und Kontakte in der Schweiz.
 slug: postlogistics-sendungsverfolgung
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
-Verfolge eine Sendung von **PostLogistics** – heute **Swiss Post Cargo** (`Swiss Post Cargo CH AG`, Teil der [Schweizerischen Post](carrier:swiss-post)) – in der Schweiz, in Liechtenstein und Europa, indem du die 11-stellige Sendungsnummer (`XXXXXXXX-XXX` oder ohne Bindestrich) oder deinen `tracking.postlogistics.ch`-Link oben einfügst. Mit Sitz in Dintikon übernimmt Swiss Post Cargo Stückguttransporte für Geschäftskunden, die Nacht- und Tageskuriere **Swiss-Express «Innight»** und **«Tag»** sowie den **Aufstellservice** für Möbel, Haushaltsgeräte und Elektronik bis an den Verwendungsort. Du kannst direkt im Portal [apv.swisspost-cargo.com/public/trackandtrace/](https://apv.swisspost-cargo.com/public/trackandtrace/) nachsehen oder die Sendung automatisch mit Peek verfolgen.
+Verfolge eine Sendung von **PostLogistics** – heute **Swiss Post Cargo** (`Swiss Post Cargo CH AG`, Teil der [Schweizerischen Post](carrier:swiss-post)) – in der Schweiz, in Liechtenstein und Europa, indem du die 11-stellige Sendungsnummer (`XXXXXXXX-XXX` oder ohne Bindestrich) oder deinen `tracking.postlogistics.ch`-Link oben einfügst. Mit Sitz in Dintikon übernimmt Swiss Post Cargo Stückguttransporte für Geschäftskunden, die Nacht- und Tageskuriere **Swiss-Express «Innight»** und **«Tag»** sowie den **Aufstellservice** für Möbel, Haushaltsgeräte und Elektronik bis an den Verwendungsort. Du kannst direkt im Portal [tt.swisspost-cargo.com/public/trackandtrace](https://tt.swisspost-cargo.com/public/trackandtrace) nachsehen oder die Sendung automatisch mit Peek verfolgen.
 
 ## PostLogistics / Swiss Post Cargo Sendungsnummer: So sieht sie aus
 
@@ -63,7 +63,7 @@ Swiss Post Cargo verfügt über **keine zentrale Hotline**. Laut [Hilfe und Kont
 - **Retouren-Management:** `returnservices@post.ch` (09:00–12:00 / 14:00–17:00 Uhr).
 - **Internationale Spedition:** Pratteln `+41 (0) 61 467 15 03` (`sales.pratteln@swisspost-cargo.com`); Intermodal Chiasso `+41 (0) 91 683 67 87` (`info.chiasso@swisspost-cargo.com`), jeweils 08:00–12:00 / 13:00–17:00 Uhr.
 - **Privatkunden (Briefe & Pakete, Schweizerische Post):** `+41 848 888 888` (Mo.–Fr. 07:30–18:00 Uhr, Sa. 08:00–12:00 Uhr).
-- **Tracking & Anschrift:** [apv.swisspost-cargo.com/public/trackandtrace/](https://apv.swisspost-cargo.com/public/trackandtrace/) und [swisspost-cargo.com/ch-de/hilfe-und-kontakt](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt) (Swiss Post Cargo CH AG, Lagerstrasse 12, CH-5606 Dintikon).
+- **Tracking & Anschrift:** [tt.swisspost-cargo.com/public/trackandtrace](https://tt.swisspost-cargo.com/public/trackandtrace) und [swisspost-cargo.com/ch-de/hilfe-und-kontakt](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt) (Swiss Post Cargo CH AG, Lagerstrasse 12, CH-5606 Dintikon).
 
 ## PostLogistics Sendung mit Peek verfolgen
 
@@ -80,7 +80,7 @@ Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ ode
 
 ### Ist PostLogistics dasselbe wie Swiss Post Cargo?
 
-Ja – **PostLogistics** tritt heute unter dem Namen **Swiss Post Cargo** (`Swiss Post Cargo CH AG`, Teil der Schweizerischen Post) auf. Die Sendungsverfolgung ist von `postlogistics.ch` auf [apv.swisspost-cargo.com/public/trackandtrace/](https://apv.swisspost-cargo.com/public/trackandtrace/) umgezogen.
+Ja – **PostLogistics** tritt heute unter dem Namen **Swiss Post Cargo** (`Swiss Post Cargo CH AG`, Teil der Schweizerischen Post) auf. Die Sendungsverfolgung ist von `postlogistics.ch` auf [tt.swisspost-cargo.com/public/trackandtrace](https://tt.swisspost-cargo.com/public/trackandtrace) umgezogen.
 
 ### Welche Sendungen lassen sich bei PostLogistics / Swiss Post Cargo verfolgen?
 
@@ -99,7 +99,7 @@ Ja – der **Aufstellservice** liefert **Montag bis Samstag** in der gesamten Sc
 Es gibt keine zentrale Telefonnummer; alle Fachbereiche stehen unter [swisspost-cargo.com/ch-de/hilfe-und-kontakt](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt) – etwa Aufstellservice `+41 (0) 58 386 74 74` (`aufstellservice@post.ch`), Zollabfertigung `+41 (0) 58 341 31 41`, oder die Privatkunden-Hotline der Schweizerischen Post unter `+41 848 888 888`.
 
 :::sources
-- [Swiss Post Cargo: Startseite & Sendungsverfolgung (DE / EN)](https://www.swisspost-cargo.com/ch-de) – Swiss Post Cargo Holding AG / Swiss Post Cargo CH AG (Lagerstrasse 12, CH-5606 Dintikon), `apv.swisspost-cargo.com/public/trackandtrace/`
+- [Swiss Post Cargo: Startseite & Sendungsverfolgung (DE / EN)](https://www.swisspost-cargo.com/ch-de) – Swiss Post Cargo Holding AG / Swiss Post Cargo CH AG (Lagerstrasse 12, CH-5606 Dintikon), `tt.swisspost-cargo.com/public/trackandtrace`
 - [Swiss Post Cargo: Häufige Fragen (DE / EN)](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt/faq) – Sendungsverfolgung für Aufstellservice, Stückgut & Express, keine zentrale Hotline, echte `CHPostCargo`-SMS, Terminänderung, Vorgehen bei als zugestellt gemeldeten Sendungen für Geschäfts- und Privatkunden, Privatpakete bei Schweizerischer Post
 - [Swiss Post Cargo: Stückgut, Swiss-Express «Innight»/«Tag» & Aufstellservice](https://www.swisspost-cargo.com/ch-de/transport/stueckgut) – ehemals PostLogistics, Innight bis 7 Uhr Di.–Sa. (250/400 kg, ~8.000 Schlüssel), Tag bis 17/12 Uhr (62,5 kg, 1.000-Punkte-Regel), Aufstellservice Mo.–Sa. mit 30-Min.-Avis
 - [Swiss Post Cargo: Hilfe und Kontakt (DE / EN)](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt) – direkte Nummern, Zeiten und E-Mails für Aufstellservice, Innight, Tag, Zoll, Retouren, Stückgut, Spedition Pratteln/Chiasso und Post-Privatkunden `+41 848 888 888`

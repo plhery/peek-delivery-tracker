@@ -3,7 +3,7 @@ title: CACESA tracking: customs, statuses and who delivers
 description: Track a CACESA parcel clearing customs for Spain or Portugal: tracking statuses, green, orange and red channels, Tax payment, atc@cacesa.com and who delivers.
 slug: cacesa-tracking
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Track a CACESA parcel on cacesa.com or in the box above using the shipment number from the shop or Chinese shipping company (such as a `CNES`, `CNESP` or `CNPRT` number). CACESA (Compañía Auxiliar al Cargo Express, based in Madrid and owned by Portugal's CTT since 2025) clears online orders from China through customs for Spain and Portugal and then hands them to the seller's transport company — it never delivers to your door itself. For held parcels or documents, contact atc@cacesa.com.
@@ -68,7 +68,7 @@ CACESA doesn't handle returns from private buyers. Arrange a return with the sho
 
 **A letter from the Tax Agency.** For "Decomiso - Depósito temporal" or "Validación de datos", scan it and email it to atc@cacesa.com. CACESA tells you whether the parcel can still be recovered.
 
-What you owe depends on the rules covered in [parcel held at customs](guide:customs). CACESA's FAQ notes a €3 customs charge per kind of product on orders up to €150 since 1 July 2026, items sharing the same 6-digit HS code paying it once; if the marketplace charged VAT and duties at checkout, nothing more is due on delivery. The €3 duty applies until 1 July 2028.
+What you owe depends on the rules covered in [parcel held at customs](guide:customs). CACESA's FAQ notes a €3 customs charge per kind of product on orders up to €150 since 1 July 2026, items sharing the same 6-digit HS code paying it once; if the marketplace charged VAT and duties at checkout, nothing more is due on delivery. The €3 duty applies until 1 July 2028. Since 1 November 2026 the EU also charges a [€2 handling fee](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) per kind of product, whatever the order's value; CACESA's pages don't mention it.
 
 **Late, lost or damaged.** For anything other than customs payments, CACESA sends you to the seller, who agreed the delivery terms. The parcel was cleared but never arrived? If it was never held and CACESA never contacted you, ask the seller. Tips for a quiet tracker are in [tracking not updating](guide:tracking-not-updating).
 

@@ -3,7 +3,7 @@ title: TopYou izsekošana: TYZR numuri, skenējumi un piegādātāji
 description: Izsekojiet TopYou (通邮 / SZTY56) paku no Ķīnas: TYZR…YQ numuri, skenējumu nozīme, piegādes pārvadātāji (USPS, GOFO, iMile, DPD) un kontakti Šeņdžeņā.
 slug: topyou-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 vai SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, kas norāda, ka dibināta Šeņdžeņā 2016. gadā) ir pārrobežu ekspeditors, kas uztur starptautiskas līnijas no Ķīnas. Ielīmējiet savu 17 rakstzīmju `TYZR…YQ` pavadzīmi lodziņā augstāk (vai ar lielajiem burtiem vietnē `track.szty56.com`), lai sekotu tai no Šeņdžeņas caur eksportu, lidojumu, muitu un nodošanu pēdējai jūdzei, piemēram, USPS ASV, GOFO Francijā un Itālijā, iMile Vācijā vai DPD Austrijā.
@@ -99,7 +99,7 @@ Kad paiet divas dienas bez jauna skenējuma, TopYou savā vārdā ieraksta `Parc
 
 ## TopYou kontakttālrunis un klientu apkalpošana
 
-Pēc 2026. gada 16. novembra datiem TopYou vietne [szty56.com](https://www.szty56.com/) norāda tālruņa numuru Šeņdžeņā, +86 755 8181 9898 (0755-81819898 Ķīnā), un darba laiku no 9:00 līdz 18:00 darba dienās bez laika joslas. Tā nenosauc nevienu dienestu saņēmējiem: tās klienti ir veikali, kas ar to sūta. Pārdevējs pieteica paku pie TopYou un ir tas, kam jautāt par pasūtījumu, bet tirdzniecības vietnei — ja pārdevējs neatbild.
+Pēc 2026. gada 23. decembra datiem TopYou vietne [szty56.com](https://www.szty56.com/) norāda tālruņa numuru Šeņdžeņā, +86 755 8181 9898 (0755-81819898 Ķīnā), uzziņu tālruni +86 180 2584 4454, e-pastu `2543370662@qq.com` un darba laiku no 9:00 līdz 18:00 darba dienās bez laika joslas. Tā nenosauc nevienu dienestu saņēmējiem: tās klienti ir veikali, kas ar to sūta. Pārdevējs pieteica paku pie TopYou un ir tas, kam jautāt par pasūtījumu, bet tirdzniecības vietnei — ja pārdevējs neatbild.
 
 ## TopYou pakas izsekošana ar Peek
 

@@ -3,7 +3,7 @@ title: Śledzenie Intelcom / Dragonfly: numery, statusy, kontakt
 description: Śledź paczkę Intelcom lub Dragonfly w Kanadzie: format numeru, znaczenie statusów, nieudane doręczenia, oszustwa i kontakt.
 slug: sledzenie-intelcom-dragonfly
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Intelcom to kanadyjski kurier ostatniej mili z siedzibą w Montrealu, doręczający zakupy internetowe w całej Kanadzie m.in. dla sklepów Amazon, Walmart i Canadian Tire. Poza Quebekiem działa pod nazwą Dragonfly (Dragonfly Shipping), więc na jednej przesyłce mogą pojawiać się obie nazwy. Paczkę sprawdzisz na [dragonflyshipping.ca](https://dragonflyshipping.ca/en/track-your-package/) za pomocą numeru z e-maila wysyłkowego albo strony zamówienia, lub wklejając go w pole powyżej.
@@ -72,7 +72,7 @@ Kanały kontaktu podane na stronie wsparcia Dragonfly:
 
 - **Bezpłatna infolinia:** 1-833-622-1570.
 - **Godziny pracy:** poniedziałek–piątek 8:00–23:00, sobota i niedziela 9:00–20:00 (czasu wschodniego ET).
-- **Formularz i czat:** na [stronie wsparcia Dragonfly](https://dragonflyshipping.ca/en/support/) (także [po francusku](https://dragonflyshipping.ca/fr/support/)), z odpowiedzią zazwyczaj w ciągu 72 godzin oraz przyciskiem czatu.
+- **Formularz i czat:** na [stronie wsparcia Dragonfly](https://dragonflyshipping.ca/en/support/) (także [po francusku](https://dragonflyshipping.ca/fr/support/)); jest tam też przycisk czatu.
 
 Konsultanci widzą te same dane co strona śledzenia, więc miej gotowy numer przesyłki i nie spodziewaj się bardziej szczegółowych informacji.
 
@@ -111,7 +111,7 @@ Tak, to jedno przedsiębiorstwo. Od maja 2024 roku Intelcom działa poza Quebeki
 :::sources
 - [Dragonfly: Frequently asked questions](https://dragonflyshipping.ca/en/faq/) – marka, zasady numerów, godziny, bezpieczne miejsce, przesunięte doręczenie, zwroty, oszustwa, numer 87225
 - [Dragonfly: Foire aux questions](https://dragonflyshipping.ca/fr/faq/) – francuska wersja FAQ i statusów
-- [Dragonfly: Support](https://dragonflyshipping.ca/en/support/) – telefon 1-833-622-1570, godziny, formularz (72 godz.), dowód doręczenia, status sieci
+- [Dragonfly: Support](https://dragonflyshipping.ca/en/support/) – telefon 1-833-622-1570, godziny, formularz, dowód doręczenia, status sieci
 - [Dragonfly: Soutien](https://dragonflyshipping.ca/fr/support/) – francuska strona wsparcia
 - [Dragonfly: Track your package](https://dragonflyshipping.ca/en/track-your-package/) – formularz śledzenia
 - [Dragonfly: Convenient Counter Delivery](https://dragonflyshipping.ca/en/convenient-counter-delivery/) – kod kreskowy, 5 dni na odbiór

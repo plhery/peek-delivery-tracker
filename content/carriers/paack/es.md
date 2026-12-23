@@ -3,7 +3,7 @@ title: Paack seguimiento: estados, entrega fallida y teléfono
 description: Seguimiento de pedido Paack en España: cómo rastrear con número de pedido y código postal, qué significa pedido reprogramado, PaackGo Point y pedidos SHEIN.
 slug: paack-seguimiento
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Para hacer el seguimiento de un pedido de Paack en España, introduce el número de pedido (o el código de barras de la etiqueta, incluidos envíos de SHEIN o números `PK`) junto con el código postal de entrega en la página de Paack, o pega el número en la casilla de arriba y elige Paack. Paack comprueba número y código postal a la vez: si uno falla, responde «Pedido no encontrado». Peek sigue sin código postal los números `PK` de Evri International.
@@ -60,7 +60,7 @@ Compraste en la tienda, no en Paack, así que los reembolsos, las devoluciones y
 
 ## Paack: teléfono y atención al cliente
 
-**Teléfonos en España:** 810 101 954 y 900 813 377. Paack no indica el coste de la llamada.
+**Teléfonos en España:** 930 485 498 y 900 813 377. Paack no indica el coste de la llamada.
 
 ## Seguir un paquete de Paack con Peek
 

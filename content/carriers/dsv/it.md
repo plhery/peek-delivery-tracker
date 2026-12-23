@@ -3,7 +3,7 @@ title: Tracking DSV: numeri di spedizione, stati e DB Schenker
 description: Traccia una spedizione DSV o ex DB Schenker (strada, aereo o mare): quale numero usare, significato degli stati, consegna, reclami e contatti.
 slug: tracking-dsv
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV è un gruppo danese di trasporti e logistica che movimenta merci su strada, via aerea e via mare, e nel 2025 ha acquisito Schenker (DB Schenker) da Deutsche Bahn. Su dsv.com il riquadro «Track your shipment» offre due campi: «Track DSV shipment» apre il tracciamento DSV, myDSV, e «Track Schenker shipment» l'ex portale DB Schenker. Non occorre un account. Il numero viene fornito da chi ha prenotato il trasporto, di solito il mittente o il negozio: incollalo nel box qui sopra.
@@ -123,8 +123,8 @@ DSV ha consegnato la merce al termine del proprio incarico e la spedizione è co
 Le pagine di supporto non ne riportano alcuno per il tracking. Usa il modulo di contatto o cerca la filiale DSV locale su dsv.com. Il numero nelle note legali di DSV A/S (+45 43 20 30 40 in Danimarca) non è una linea di tracciamento.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – tracking senza account, due campi, fusione di dbschenker.com in dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – vista pubblica e privata, registro scansioni, notifiche, prova di consegna
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – tracking senza account, due campi, fusione di dbschenker.com in dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – notifiche dal ritiro alla consegna, prova di consegna
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – portali DSV e Schenker, eClaims, sistemi Schenker fino alla migrazione
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – modulo di contatto, due versioni myDSV nella transizione
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – oltre 90 Paesi, ricerca filiali

@@ -3,7 +3,7 @@ title: GOFO Italy tracking: GFIT numbers, statuses and complaints
 description: Track a GOFO Italy (CIRRO Parcel Italy) parcel: GFIT and CIIT numbers, Italian status translations, missed deliveries, EU 30-day rule and AGCOM complaints.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy (also listed as CIRRO Parcel Italy, operated by GOFO Italia s.r.l.) is GOFO's domestic delivery network across Italy. Track a `GFIT` or `CIIT` parcel on GOFO Express's Italian tracker on gofo.com, or paste the tracking number in the box above. If you don't have a number yet, see [how to find a tracking number](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM can order refunds or compensation set by the rules, not damages; for those
 
 ## GOFO Italy customer service
 
-As read on agcom.it on 15 December 2026, GOFO Italia s.r.l. has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). GOFO Italy's contact page is on its Italian site, gofo.com, and Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan at "Received by carrier" or "In transit". Keep your `GFIT` or `CIIT` number and your order number at hand.
+As read on agcom.it on 15 December 2026, GOFO Italia s.r.l. has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). [GOFO Italy's contact page](https://www.gofo.com/it/contact-us) gives the phone number `+39 02 9994 9488`, Monday to Friday 9:00 to 18:00, and the email address `cs@it.gofo.com`. Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan at "Received by carrier" or "In transit". Keep your `GFIT` or `CIIT` number and your order number at hand.
 
 ## Tracking a GOFO Italy parcel with Peek
 

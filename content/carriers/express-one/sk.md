@@ -3,7 +3,7 @@ title: Sledovanie Express One: stavy, výdajné miesta a kontakty
 description: Sledujte zásielku Express One Maďarsko: ID balíka, významy stavov EXOHU, 2-hodinové okná, výdajné miesta Exopoint, zmeškané doručenia a +36 1 8 777 400.
 slug: express-one-sledovanie-zasielky
 published: 2026-11-29
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary (dcérska spoločnosť [Austrian Post](carrier:austrian-post)) doručuje internetové objednávky po celom Maďarsku prostredníctvom približne 700 kuriérov a viac ako 2 300 výdajných miest a boxov Exopoint. Sledujte svoju zásielku podľa ID balíka na stránke [tracking.expressone.hu](https://tracking.expressone.hu/) alebo ho vložte do poľa vyššie. Express One vám pošle ID balíka e-mailom, len čo odosielateľ zásielku zaregistruje a odovzdá.
@@ -120,7 +120,7 @@ Nie — hoci tieto spoločnosti tiež patria do Austrian Post, fungujú samostat
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – otváracie hodiny, 3, 2 a 7 dní
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 hodín v boxe
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – obsah oznámenia, žiadne pre export, 250 000 Ft v hotovosti v Exopointe
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – dcérska spoločnosť
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – spoločnosti Express One v iných krajinách
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – dcérska spoločnosť
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – spoločnosti Express One v iných krajinách
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – čo číta Peek
 :::

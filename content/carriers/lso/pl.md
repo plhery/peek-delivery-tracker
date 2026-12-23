@@ -3,7 +3,7 @@ title: Śledzenie LSO: numery airbill, statusy i doręczenia
 description: Śledź przesyłkę LSO (Lone Star Overnight): jak wygląda numer airbill, co oznaczają statusy, czasy doręczeń, reklamacje i kontakt z LSO.
 slug: sledzenie-lso
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 LSO, skrót od Lone Star Overnight, to regionalny przewoźnik paczkowy z siedzibą w Teksasie, obsługujący cały Teksas i Oklahomę oraz główne obszary metropolitalne Luizjany, Arkansas, Kansas i Missouri. Aby sprawdzić paczkę, wpisz numer na [stronie śledzenia LSO](https://www.lso.com/tracking) albo wklej go w pole powyżej. LSO nazywa ten kod „airbill number”, a posiada go sklep lub nadawca, który zamówił przesyłkę.
@@ -60,13 +60,11 @@ Wiersz statusu w tekście otwartym może mówić więcej niż pięć kroków. LS
 
 **Kto składa reklamację.** Reklamację może złożyć wyłącznie posiadacz konta LSO. Jeśli oczekujesz na paczkę, LSO zaleca kontakt ze sprzedawcą — przy zakupie online zwróć się więc do sklepu. Jeśli status mówi o doręczeniu, a paczki nie ma, przeczytaj [doręczona, ale nieotrzymana](guide:delivered-not-received).
 
-## Obsługa klienta i numer kontaktowy LSO
+## Obsługa klienta i kontakt z LSO
 
 Dane podane na lso.com:
 
-- **Telefon:** (888) 688-6909, w stopce każdej strony. LSO nie podaje godzin otwarcia infolinii.
-- **E-mail:** customerservice@lso.com.
-- **Formularz dla odbiorców:** na [stronie kontaktowej](https://www.lso.com/contact-us) wybierz formularz dla odbiorcy. LSO deklaruje odpowiedź w ciągu 24 godzin.
+- **Formularz dla odbiorców:** na [stronie kontaktowej](https://www.lso.com/contact-us) wybierz formularz dla odbiorcy.
 
 Przygotuj numer airbill. Strona ze świętami LSO podaje jeszcze numer 866.215.8009, ale dotyczy on materiałów wysyłkowych i odbiorów.
 
@@ -90,9 +88,9 @@ Sama firma LSO na swoim obszarze: w Teksasie, Oklahomie i głównych obszarach m
 
 Nie w usługach LSO Ground, Early Overnight i Economy Next Day: strony usług LSO podają, że doręczenie sobotnie nie jest dla nich dostępne. W sprawie innych usług zapytaj LSO.
 
-### Jaki jest numer obsługi klienta LSO?
+### Jak skontaktować się z obsługą klienta LSO?
 
-(888) 688-6909, zgodnie z informacją na lso.com. Możesz też napisać na adres customerservice@lso.com lub użyć formularza dla odbiorców na stronie kontaktowej.
+Przez formularz dla odbiorców na [stronie kontaktowej LSO](https://www.lso.com/contact-us). Numeru telefonu dla odbiorców ta strona nie podaje.
 
 ### Czy LSO wymaga podpisu?
 
@@ -101,7 +99,7 @@ Nie przy doręczeniach Early Overnight do 8:30: LSO nie pobiera tam podpisu. W L
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – kim jest LSO, zasięg, przewoźnicy partnerscy, usługi
 - [LSO: Online Package Tracking](https://www.lso.com/tracking) – śledzenie, do 10 numerów, telefon i e-mail
-- [LSO: Contact Us](https://www.lso.com/contact-us) – formularz dla odbiorców, odpowiedź w 24 godziny, telefon, e-mail
+- [LSO: Contact Us](https://www.lso.com/contact-us) – formularze dla nadawców i odbiorców
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – jeden unikalny numer śledzenia na etykietę
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – terminy 30 i 15 dni, zachowanie opakowania do inspekcji, tylko posiadacze konta, odbiorcy odsyłani do sprzedawcy
 - [LSO: Express Shipping](https://www.lso.com/express-services) – godziny doręczeń następnego dnia, brak podpisu do 8:30, brak sobót dla Early i Economy, odbiory od poniedziałku do piątku

@@ -3,7 +3,7 @@ title: trans-o-flex Sendungsverfolgung: App, Zustellung & Kontakt
 description: trans-o-flex Sendungsverfolgung in Deutschland und Österreich: Link & Barcode, Lieferzeiten, insight App, Abstellgenehmigung, Hotline +49 6201 988 222.
 slug: trans-o-flex-sendungsverfolgung
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Verfolge dein Paket oder deine Palette von **trans-o-flex** in Deutschland und Österreich, indem du deine Barcode-Sendungsnummer oder den Tracking-Link oben einfügst. Die trans-o-flex Express GmbH & Co. KGaA mit Zentrale in Weinheim gehört zur internationalen [GEODIS](carrier:geodis)-Gruppe und ist auf B2B-Kombifracht (Pakete und Paletten zusammen) für Pharma, Healthcare, Kosmetik und Elektronik spezialisiert – inklusive aktiv temperierter Transporte nach EU-GDP-Richtlinie (`15–25 °C` und `2–8 °C`) sowie europäischem Versand in 38 Länder über [EURODIS](carrier:eurodis). Du kannst Sendungen auf [trans-o-flex.com/sendungsverfolgung/tracking](https://www.trans-o-flex.com/sendungsverfolgung/tracking), in der kostenlosen Empfänger-App **trans-o-flex insight** (mit Postleitzahl und Hausnummer) oder in Peek verfolgen.
@@ -56,11 +56,11 @@ Da trans-o-flex Verträge ausschließlich mit **Unternehmern (§ 14 BGB)** und n
 
 ## trans-o-flex Kontakt: Hotline, E-Mail und Formular
 
-So stand es am 28. November 2026 auf den Seiten [Ansprechpartner kontaktieren](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/), [Contact](https://www.trans-o-flex.com/en/contact/), [Fragen und Antworten](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/) und [Impressum](https://www.trans-o-flex.com/impressum/) von trans-o-flex:
+So steht es bei trans-o-flex auf den Seiten für [Empfänger](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/sie-erwarten-eine-sendung/) und [Versender](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/vertriebsberatung/), in den [Fragen und Antworten](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/) und im [Impressum](https://www.trans-o-flex.com/impressum/):
 
-- **Kundenservice für Empfänger (Deutschland):** `+49 6201 988 222` (Montag bis Freitag 7:00–19:00 Uhr, Samstag 8:00–13:00 Uhr).
-- **Vertrieb / Versandauftrag (Deutschland):** `+49 6201 988 444` (Montag bis Freitag 8:30–16:30 Uhr); Zentrale `+49 6201 988 0`; E-Mail `innovation@tof.de`.
-- **Kundenservice Österreich:** `+43 2245 205 0` (Montag bis Donnerstag 7:00–17:30 Uhr, Freitag 7:00–17:00 Uhr), E-Mail `CS.Austria@thermomed.tof.at`.
+- **Kundenservice für Empfänger (Deutschland):** `+49 6201 988 222` (Montag bis Freitag 7:00–17:00 Uhr).
+- **Vertrieb / Versandauftrag (Deutschland):** `+49 6201 988 444` (Montag bis Freitag 8:00–16:30 Uhr); Zentrale `+49 6201 988 0`; E-Mail `innovation@tof.de`.
+- **Kundenservice Österreich:** `+43 2245 205 0` (Montag bis Freitag 7:30–17:00 Uhr), E-Mail `CS.Austria@thermomed.tof.at`.
 - **Kontaktformular & FAQ:** [trans-o-flex.com/ansprechpartner-kontaktieren/](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/) (Antwortgarantie innerhalb von 48 Stunden werktags bei Beschwerden) und [trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/).
 - **Zentrale:** trans-o-flex Express GmbH & Co. KGaA, Hertzstraße 10, 69469 Weinheim, Deutschland (Österreich: trans-o-flex ThermoMed Austria GmbH, Julius Raab Straße 26, Halle E, 2203 Großebersdorf).
 
@@ -99,7 +99,7 @@ Nachbar und Packstation sind **nicht möglich**. Abgestellt werden darf eine Sen
 
 ### Wie erreiche ich den trans-o-flex Kundenservice?
 
-Für Empfänger in Deutschland unter `+49 6201 988 222` (Mo.–Fr. 7:00–19:00 Uhr, Sa. 8:00–13:00 Uhr), in Österreich unter `+43 2245 205 0` (Mo.–Do. 7:00–17:30 Uhr, Fr. 7:00–17:00 Uhr) oder über das Kontaktformular auf [trans-o-flex.com/ansprechpartner-kontaktieren/](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/). Für Adressänderungen, Retouren sowie Schadens- oder Verlustmeldungen wende dich an den Versender.
+Für Empfänger in Deutschland unter `+49 6201 988 222` (Mo.–Fr. 7:00–17:00 Uhr), in Österreich unter `+43 2245 205 0` (Mo.–Fr. 7:30–17:00 Uhr) oder über das Kontaktformular auf [trans-o-flex.com/ansprechpartner-kontaktieren/](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/). Für Adressänderungen, Retouren sowie Schadens- oder Verlustmeldungen wende dich an den Versender.
 
 :::sources
 - [trans-o-flex: Startseite & Über uns (DE / EN)](https://www.trans-o-flex.com/ueber-uns/) – GEODIS-Tochter, B2B-Kombifracht (Pakete & Paletten), aktive Temperaturführung nach EU-GDP (`15–25 °C` & `2–8 °C`), ~2.000 Mitarbeitende, 80 Standorte, ~3.500 Fahrzeuge, 97 % Zustellung am nächsten Werktag in DE, EURODIS (38 Länder)

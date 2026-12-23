@@ -1,9 +1,9 @@
 ---
 title: Tracciamento GLS Hungary: numeri, locker e contatti
-description: Traccia un pacco GLS Hungary: codici a 10 e 11 cifre, FlexDeliveryService, giacenza 5 giorni in Parcel Shop e Locker, limite 40 kg e +36 29 886-700.
+description: Traccia un pacco GLS Hungary: codici a 10 e 11 cifre, FlexDeliveryService, giacenza 5 giorni lavorativi in Parcel Shop, limite 40 kg e +36 29 886-700.
 slug: tracciamento-gls-hungary
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, con sede ad Alsónémedi vicino a Budapest) è la filiale ungherese della rete europea di spedizioni GLS. Con consegna standard il giorno lavorativo successivo in tutta l’Ungheria, quasi 1.000 GLS Parcel Shop, GLS Parcel Locker e collegamenti transfrontalieri europei, GLS Hungary serve sia negozi online sia privati (tramite *eCsomag* e Parcel Shop). Puoi controllare cronologia completa e opzioni di reindirizzamento sul [tracker inglese di GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) o sul [tracker ungherese](https://gls-group.com/HU/hu/csomagkovetes/), oppure incollare il codice nel campo qui sopra.
@@ -39,7 +39,7 @@ Secondo la [home page di GLS Hungary](https://gls-group.com/HU/en/home/) e le [F
 - **Tempi di transito:** i pacchi nazionali in Ungheria arrivano in genere il **giorno lavorativo successivo** (`< 24 ore`), dal lunedì al venerdì in orario lavorativo, con **consegna il sabato a Budapest** e servizio opzionale *Guaranteed24Service*. Le spedizioni europee richiedono **24–48 ore** verso i paesi limitrofi e **48–120 ore** (di solito 72–120 ore) verso paesi europei più distanti.
 - **Limiti di peso e dimensioni:** fino a **40 kg** (nazionale ed export); dimensioni massime **200 cm lunghezza × 80 cm larghezza × 60 cm altezza**, con lunghezza più circonferenza fino a **300 cm** (`2 × altezza + 2 × larghezza + 1 × lato più lungo`).
 - **Mancata consegna e consegna ai vicini:** se non c’è nessuno al primo tentativo, GLS verifica prima se un vicino può ritirare e firmare; altrimenti il corriere lascia un avviso e riporta il pacco in deposito. Viene organizzato un **secondo tentativo**, e si può richiedere un **terzo tentativo** entro il **periodo di giacenza di 5 giorni lavorativi** prima del rientro al mittente.
-- **FlexDeliveryService, Parcel Shop e Locker:** se il mittente attiva *FlexDeliveryService* (fornendo a GLS la tua e-mail), puoi scegliere un altro giorno, un altro indirizzo, ritiro in deposito (**5 giorni lavorativi**), quasi 1.000 **GLS Parcel Shop** (**5 giorni lavorativi** di giacenza) o un **GLS Parcel Locker** (**5 giorni** di giacenza; l’avviso con codice di apertura arriva via e-mail e Viber, oppure via e-mail e SMS se non usi Viber).
+- **FlexDeliveryService, Parcel Shop e Locker:** se il mittente attiva *FlexDeliveryService* (fornendo a GLS la tua e-mail), puoi scegliere un altro giorno, un altro indirizzo, ritiro in deposito (**5 giorni lavorativi**), quasi 1.000 **GLS Parcel Shop** (**5 giorni lavorativi** di giacenza) o un **GLS Parcel Locker** (**7 giorni di calendario** secondo la [pagina locker di GLS](https://gls-group.com/HU/en/gls-points/parcel-lockers/), **5 giorni lavorativi** secondo FAQ e condizioni; l’avviso con codice di apertura arriva via e-mail e Viber, oppure via e-mail e SMS se non usi Viber).
 - **Contrassegno (COD):** i pacchi in contrassegno possono essere pagati con carta bancaria quando il mittente ha attivato *BankCardService* insieme a *CashService* (e nei Parcel Shop abilitati).
 - **Importazioni extra-UE:** gli ordini da fuori UE prevedono il dazio di 3 € fino a 150 € e la commissione UE di 2 € per articolo secondo la [Riforma Doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), salvo pagamento al checkout; consulta [pacchi fermi in dogana](guide:customs).
 
@@ -54,7 +54,7 @@ Le [FAQ di GLS Hungary](https://gls-group.com/HU/en/faq/) consigliano di control
 
 Recapiti ufficiali pubblicati su [GLS Hungary Contatti](https://gls-group.com/HU/hu/kapcsolat/), [Corporate Information](https://gls-group.com/HU/en/corporate-information/), [Condizioni Generali](https://gls-group.com/HU/hu/altalanos-uzleti-feltetelek/) e [FAQ](https://gls-group.com/HU/en/faq/):
 
-- **Hotline destinatari:** `+36 29 886-700` (tariffa fissa).
+- **Hotline destinatari:** `+36 29 886-700` (tariffa di rete fissa).
 - **Hotline mittenti:** `+36 29 88 66 70`.
 - **E-mail:** `info@gls-hungary.com`.
 - **Modulo di contatto online:** [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
@@ -78,7 +78,7 @@ Puoi scegliere le notifiche «Ogni scansione», «Passaggi importanti» o «Solo
 
 ### Per quanto tempo GLS Hungary tiene un pacco in un Parcel Shop o Parcel Locker?
 
-GLS Hungary custodisce i pacchi per **5 giorni lavorativi** in un GLS Parcel Shop o deposito e per **5 giorni** in un GLS Parcel Locker prima di rispedirli al mittente.
+GLS Hungary custodisce i pacchi per **5 giorni lavorativi** in un GLS Parcel Shop o deposito. Per un GLS Parcel Locker la pagina locker di GLS indica **7 giorni di calendario**, ma FAQ e condizioni **5 giorni lavorativi**: non aspettare di più. Un pacco non ritirato torna al mittente.
 
 ### Quanti tentativi di consegna fa GLS Hungary?
 
@@ -93,7 +93,7 @@ GLS Hungary accetta pacchi fino a **40 kg**, con dimensioni massime di **200 cm 
 I destinatari possono chiamare **`+36 29 886-700`** (mittenti: `+36 29 88 66 70`), scrivere a `info@gls-hungary.com` o usare il modulo di contatto su [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary: Home (inglese)](https://gls-group.com/HU/en/home/) – consegna nazionale `< 24 h`, 24–48 h / 48–120 h UE, quasi 1.000 Parcel Shop, 5 giorni lavorativi Parcel Shop / 5 giorni Locker e avvisi antifrode
+- [GLS Hungary: Home (inglese)](https://gls-group.com/HU/en/home/) – consegna nazionale `< 24 h`, 24–48 h / 48–120 h UE, quasi 1.000 Parcel Shop, 5 giorni lavorativi Parcel Shop e avvisi antifrode
 - [GLS Hungary: Parcel Tracking (inglese)](https://gls-group.com/HU/en/parcel-tracking/) – portale pubblico di tracciamento
 - [GLS Hungary: Csomagkövetés (ungherese)](https://gls-group.com/HU/hu/csomagkovetes/) – portale ungherese di tracciamento
 - [GLS Hungary: FAQ (inglese)](https://gls-group.com/HU/en/faq/) – limiti 40 kg / `200×80×60 cm` / `300 cm`, sabato a Budapest, consegna ai vicini, 2°/3° tentativo, FlexDeliveryService, avvisi Locker Viber/SMS, contrassegno BankCardService, rifiuto per danni, `+36 29 886-700` e `+36 29 88 66 70`

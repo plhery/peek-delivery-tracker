@@ -3,7 +3,7 @@ title: Śledzenie Colissimo i La Poste: statusy, doręczenie i cło
 description: Śledź paczkę Colissimo lub La Poste z Francji: formaty numerów, znaczenie francuskich statusów po polsku, doręczenie w Polsce, reklamacje i kontakt.
 slug: sledzenie-colissimo-la-poste
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo to usługa paczkowa La Poste, narodowego operatora pocztowego Francji. Jeśli czekasz w Polsce na paczkę lub przesyłkę poleconą nadaną we Francji, wklej numer śledzenia – albo link z `laposte.fr` – w pole powyżej. Własna wyszukiwarka La Poste działa na `laposte.fr`, a numer dostajesz od nadawcy, najczęściej w wiadomości e-mail ze sklepu potwierdzającej wysyłkę.
@@ -60,8 +60,8 @@ Gdy paczka opuszcza Francję, śledzenie La Poste może podać zagranicznego par
 Według Arcep oraz francuskiego rządowego katalogu *Service-Public.fr* z obsługą klienta La Poste skontaktujesz się następująco:
 
 - **Z Polski i zza granicy:** `+33 810 821 821` (międzynarodowe biuro obsługi klienta, po francusku lub angielsku), od poniedziałku do piątku w godz. 8:30–19:00 czasu francuskiego; 0,06 € za minutę plus koszt połączenia.
-- **Z terenu Francji:** `3631`, od poniedziałku do piątku 8:30–19:00 oraz w soboty 8:30–13:00 (usługa bezpłatna, koszt połączenia jak na numer stacjonarny).
-- **Online i listownie:** przez formularz na `laposte.fr` albo pocztą na adres `Service consommateurs, 99 999 LA POSTE`.
+- **Z terenu Francji:** `3631`, od poniedziałku do piątku 8:30–19:00 oraz w soboty 8:30–13:00, z wyjątkiem świąt (usługa bezpłatna, koszt połączenia jak na numer stacjonarny).
+- **Online i listownie:** przez [formularz kontaktowy i reklamacyjny La Poste](https://aide.laposte.fr/kb/fr/page/nous-contacter/) (po francusku) albo pocztą na adres `Service consommateurs, 99 999 LA POSTE`.
 
 > **Uwaga na fałszywe SMS-y i e-maile o dopłacie:** Francuski rządowy serwis *Cybermalveillance.gouv.fr* przypomina, że **La Poste we Francji nigdy nie prosi SMS-em ani e-mailem o opłatę za odbiór paczki** (próby phishingu podszywające się pod La Poste można zgłaszać na `phishing@laposte.fr`, a we Francji SMS-y pod numer `33700`). Pamiętaj jednak o zasadach w Polsce przy przesyłkach spoza UE: jak podaje [Poczta Polska](carrier:poczta-polska), należności celno-podatkowe od paczek spoza Unii są pobierane przy doręczeniu przesyłki lub przed jej odbiorem, natomiast SMS-y z linkami do rzekomych dopłat podszywające się pod Pocztex są oszustwem. Zawsze sprawdzaj status bezpośrednio na `laposte.fr`, na oficjalnej stronie polskiego przewoźnika albo w Peek. Więcej w poradniku [fałszywe SMS-y o paczkach](guide:delivery-scam-texts).
 

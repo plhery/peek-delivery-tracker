@@ -3,7 +3,7 @@ title: Colissimo e La Poste rastreio: estados e entrega em Portugal
 description: Rastreio Colissimo e La Poste em Portugal: formato do número, tradução dos estados franceses, pontos de levantamento, entrega pelos CTT ou DPD e contactos.
 slug: colissimo-la-poste-rastreio
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Colissimo é o serviço de encomendas da La Poste, o correio nacional francês, com entrega ao domicílio ou em ponto de levantamento (*point de retrait*). Se estás em Portugal à espera de uma encomenda vinda de França, cola o número Colissimo ou um link do `laposte.fr` na caixa acima, ou consulta diretamente no `laposte.fr`. O código vem no email de envio da loja ou de quem expediu o pacote.
@@ -55,8 +55,8 @@ Quando a encomenda sai de França, o rastreio da La Poste pode nomear a empresa 
 Os canais da La Poste, segundo a Arcep e o diretório oficial francês Service-Public.fr:
 
 - **A partir de Portugal:** +33 810 821 821, o serviço de clientes internacional, em francês ou inglês, de segunda a sexta das 8h30 às 19h, hora de França; custa 0,06 € por minuto mais o preço da chamada.
-- **Em França:** 3631, de segunda a sexta das 8h30 às 19h e ao sábado das 8h30 às 13h. O serviço é gratuito; pagas o preço de uma chamada para um fixo.
-- **Por escrito:** no site da La Poste, laposte.fr, ou por correio para Service consommateurs, 99 999 La Poste.
+- **Em França:** 3631, de segunda a sexta das 8h30 às 19h e ao sábado das 8h30 às 13h, exceto feriados. O serviço é gratuito; pagas o preço de uma chamada para um fixo.
+- **Por escrito:** na [página de contacto e reclamações](https://aide.laposte.fr/kb/fr/page/nous-contacter/) da La Poste, em francês, ou por correio para Service consommateurs, 99 999 La Poste.
 
 Se a encomenda estiver com a DPD Portugal ou com os CTT, os contactos deles estão nas nossas páginas da [DPD Portugal](carrier:dpd-pt) e dos [CTT](carrier:ctt).
 

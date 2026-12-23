@@ -3,7 +3,7 @@ title: Rastreamento ECMS Express: códigos, status e quem entrega
 description: Rastreie um pacote da ECMS Express (易客满): formato dos códigos de 16 caracteres, significado dos status, quem entrega e contatos.
 slug: rastreamento-ecms-express
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A ECMS Express (易客满, também ECMS Global) é uma empresa internacional de entregas expressas que despacha encomendas para lojas online. Se uma loja enviou seu pedido pela ECMS, o código tem 16 caracteres e começa com `EC`, `ES`, `AP` ou `AX`: cole-o na caixa acima. A ECMS transporta o pacote até o país de destino e cuida do desembaraço aduaneiro, entregando-o depois a uma transportadora local para a etapa final.
@@ -69,7 +69,7 @@ Para o trecho final, a ECMS diz trabalhar com transportadoras locais confiáveis
 
 **Parado em `Virtual Manifest has been received`.** A ECMS tem apenas os dados, não o pacote. Pergunte à loja quando ela entregou o pacote à ECMS.
 
-**Parado na alfândega.** Após `Shipment started customs clearance process.`, o pacote aguarda a alfândega do seu país. O FAQ da ECMS explica que em envios DDU ou DAP o destinatário pode precisar pagar impostos e tarifas antes da entrega; em envios DDP, o remetente costuma pagar antecipadamente. Se pedirem pagamento, veja [encomendas paradas na alfândega](guide:customs).
+**Parado na alfândega.** Após `Shipment started customs clearance process.`, o pacote aguarda a alfândega do seu país. O FAQ da ECMS explica que em envios DDU ou DAP o destinatário pode precisar pagar impostos e tarifas antes da entrega; em envios DDP, o remetente costuma pagar antecipadamente. A página de suporte da ECMS no Reino Unido acrescenta que a ECMS só entrega depois que os impostos e tarifas são pagos e começa a devolver o pacote se o pagamento não chegar em 30 dias. Se pedirem pagamento, veja [encomendas paradas na alfândega](guide:customs).
 
 **Nada após `Shipment is tendering to third party carrier for final delivery.`.** A transportadora local já recebeu o pacote ou vai recebê-lo em breve, e o rastreamento dela pode estar mais adiantado. Procure o nome e o número no quadro "Last Mile Delivery" da ECMS e, se o Peek ainda não estiver acompanhando por lá, adicione esse código ao Peek também. Mais em [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Para o trecho final, a ECMS diz trabalhar com transportadoras locais confiáveis
 
 A página Contact Us da ECMS lista estes telefones para países de língua inglesa, sem especificar o fuso horário (Canadá e Irlanda não têm entrada própria):
 
-- **Estados Unidos:** +1 626 956 5388, de segunda a sexta-feira, das 9h às 18h.
-- **Reino Unido:** 01753 528888, de segunda a sexta-feira, das 8h30 às 17h.
-- **Austrália:** +61 2 8317 6262, de segunda a sexta-feira das 11h às 20h, sábado das 11h às 15h.
+- **Estados Unidos:** +1 626 956 5388, customerserviceus@ecmsglobal.com, de segunda a sexta-feira, das 9h às 18h.
+- **Reino Unido:** 01753 528888, cs.uk@ecmsglobal.com, de segunda a sexta-feira, das 8h30 às 17h.
+- **Austrália:** +61 2 8317 6262, cs.au@ecmsglobal.com, de segunda a sexta-feira das 11h às 20h, sábado das 11h às 15h.
 - **Formulário de mensagem:** escolha "Shipment Support" como assunto e informe o código de rastreamento. Cada região também tem seu próprio e-mail.
 
 ## Como rastrear um pacote da ECMS Express no Peek
@@ -132,6 +132,6 @@ Primeiro o vendedor: o FAQ da ECMS encaminha destinatários ao varejista para re
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – verificação por imagem, resumos, leituras, quadro "Last Mile Delivery", mensagem de não encontrado e link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – conhecimento, impostos e taxas, devoluções, cancelamento, extravio e prazo de 30 dias para reclamação pelo expedidor
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – telefones regionais, horários e formulário
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – telefone do Reino Unido em formato local
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – entrega só após o pagamento de impostos e tarifas, devolução após 30 dias sem pagamento
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nomes, formatos de código, links, verificação por imagem e nova tentativa, textos dos eventos em inglês e chinês e suas fases, horários, locais, a transportadora local e o número dela, o que o Peek omite, serviços de rastreamento
 :::

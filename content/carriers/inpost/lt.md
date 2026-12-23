@@ -3,7 +3,7 @@ title: InPost sekimas: numeriai, statusai ir paštomatai
 description: Sek InPost siuntą JK, Lenkijoje, Italijoje ar Portugalijoje: JD/JJD/8YDR ir 24 skaitmenų numeriai, Yodel by InPost, 3–5 dienų terminai ir pagalbos telefonai.
 slug: inpost-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Sek InPost (arba Yodel by InPost) siuntą Jungtinėje Karalystėje, Lenkijoje, Italijoje ar Portugalijoje įklijuodamas savo sekimo numerį (`JD`/`JJD` + 16 skaitmenų, `8YDR` + 9 skaitmenys, 24 skaitmenys arba 8 skaitmenys) aukščiau esančiame laukelyje arba vietinėje InPost svetainėje, pavyzdžiui, [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Sekimo numerį gauk iš parduotuvės ar pardavėjo — paštomato atsiėmimo kodas (9 skaitmenys JK, 6 skaitmenų PIN Portugalijoje) atidaro dureles tik siuntai atvykus (JK atsiėmimui turi 3 dienas, o Italijoje — apie 3).
@@ -76,7 +76,7 @@ Kaip nurodyta 2026 m. lapkričio 9 d.:
 
 - **JK:** 0330 335 0950 tavo tinklo vietiniu tarifu, pirmadieniais–penktadieniais 7:00–22:00, savaitgaliais 8:00–20:00, arba „Leave a message“ [InPost pagalbos puslapyje](https://inpost.co.uk/yodel-help).
 - **Lenkija:** kontaktinė forma, DI pokalbių asistentas programėlėje InPost Mobile, +48 722 444 000 arba +48 746 600 000, arba laiškas adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italija:** +39 0238582894, pirmadieniais–šeštadieniais 8:00–20:00, arba servizioclienti@inpost24.it.
+- **Italija:** +39 0238582894, pirmadieniais–šeštadieniais 8:00–20:00, arba [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugalija:** 211 245 624, darbo dienomis 9:00–18:00.
 
 ## InPost siuntos sekimas su Peek
@@ -109,7 +109,7 @@ InPost UK siuntėjams nurodo, kad pristatymas trunka iki 3 darbo dienų į pašt
 
 ### Kaip susisiekti su InPost klientų aptarnavimu?
 
-JK: `0330 335 0950` (I–V 7:00–22:00, savaitgaliais 8:00–20:00) arba „Leave a message“ puslapyje [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Lenkija: `+48 722 444 000` / `+48 746 600 000` arba DI pokalbis InPost Mobile. Italija: `+39 0238582894` (I–VI 8:00–20:00) arba `servizioclienti@inpost24.it`. Portugalija: `211 245 624` (darbo dienomis 9:00–18:00). JK, pasak InPost, pinigų grąžinimus tvarko pardavėjas arba prekyvietė.
+JK: `0330 335 0950` (I–V 7:00–22:00, savaitgaliais 8:00–20:00) arba „Leave a message“ puslapyje [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Lenkija: `+48 722 444 000` / `+48 746 600 000` arba DI pokalbis InPost Mobile. Italija: `+39 0238582894` (I–VI 8:00–20:00) arba [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugalija: `211 245 624` (darbo dienomis 9:00–18:00). JK, pasak InPost, pinigų grąžinimus tvarko pardavėjas arba prekyvietė.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 valandos, tarptautinės siuntos, kodai, Tracking → Receiving, Remote Opening, pristatymo laikai (skaityta 2026 m. lapkričio 9 d.)
@@ -124,7 +124,7 @@ JK: `0330 335 0950` (I–V 7:00–22:00, savaitgaliais 8:00–20:00) arba „Lea
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – numeris, PIN, kodai, Apri a distanza, nukreipimo nuoroda, telefonas, problemos (skaityta 2026 m. lapkričio 9 d.)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – apie 3 dienas, nemokamas grąžinimas (skaityta 2026 m. lapkričio 9 d.)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – reti pratęsimai
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – reti pratęsimai
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 simboliai
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, asmens dokumentas, 5 arba 8 dienos
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – siuntėjas, 5 dienos, neveikiantis punktas, punkto keitimas, pretenzijos, telefonas ir darbo laikas (skaityta 2026 m. lapkričio 9 d.)

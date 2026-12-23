@@ -3,7 +3,7 @@ title: Seguimiento Intelcom / Dragonfly: números y contacto
 description: Sigue un paquete de Intelcom o Dragonfly en Canadá: formato del número, significado de cada estado, entregas fallidas, fraudes y teléfono.
 slug: seguimiento-intelcom-dragonfly
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Intelcom es una empresa de mensajería de última milla con sede en Montreal que reparte pedidos online en todo Canadá para tiendas como Amazon, Walmart y Canadian Tire. Fuera de Quebec opera bajo la marca Dragonfly (Dragonfly Shipping), por lo que en un mismo paquete puede figurar cualquiera de los dos nombres. Puedes rastrearlo en [dragonflyshipping.ca](https://dragonflyshipping.ca/en/track-your-package/) con el número del correo de envío o de la página del pedido, o pegarlo en el recuadro superior.
@@ -72,7 +72,7 @@ Canales publicados en la página de soporte de Dragonfly:
 
 - **Teléfono gratuito:** 1-833-622-1570.
 - **Horario:** lunes a viernes de 8:00 a 23:00, sábados y domingos de 9:00 a 20:00 (hora del Este).
-- **Formulario y chat:** en la [página de soporte de Dragonfly](https://dragonflyshipping.ca/en/support/) (también [en francés](https://dragonflyshipping.ca/fr/support/)), con respuesta habitual en 72 horas y botón de chat.
+- **Formulario y chat:** en la [página de soporte de Dragonfly](https://dragonflyshipping.ca/en/support/) (también [en francés](https://dragonflyshipping.ca/fr/support/)), que también tiene un botón de chat.
 
 Los agentes ven exactamente la misma información de seguimiento que tú, así que ten el número preparado y no esperes datos adicionales a los de la web.
 
@@ -111,7 +111,7 @@ Sí, es una sola empresa. Desde mayo de 2024 utiliza el nombre Dragonfly fuera d
 :::sources
 - [Dragonfly: Frequently asked questions](https://dragonflyshipping.ca/en/faq/) – marca, formato de números, horarios, lugar seguro, entrega pospuesta, devoluciones, fraudes, código corto 87225
 - [Dragonfly: Foire aux questions](https://dragonflyshipping.ca/fr/faq/) – preguntas frecuentes y textos en francés
-- [Dragonfly: Support](https://dragonflyshipping.ca/en/support/) – teléfono 1-833-622-1570, horario, formulario (72 h), prueba de entrega, estado de red
+- [Dragonfly: Support](https://dragonflyshipping.ca/en/support/) – teléfono 1-833-622-1570, horario, formulario, prueba de entrega, estado de red
 - [Dragonfly: Soutien](https://dragonflyshipping.ca/fr/support/) – página de soporte en francés
 - [Dragonfly: Track your package](https://dragonflyshipping.ca/en/track-your-package/) – campo de seguimiento
 - [Dragonfly: Convenient Counter Delivery](https://dragonflyshipping.ca/en/convenient-counter-delivery/) – código de barras, plazo de 5 días

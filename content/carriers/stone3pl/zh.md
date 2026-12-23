@@ -3,7 +3,7 @@ title: Stone3PL 国际物流单号查询：S 运单格式、状态与客服
 description: 查询深圳 Stone3PL 跨境包裹：S 加 18 位单号规则、英文扫描状态、目的国末端交接单号、欧盟 3 欧元关税与 2 欧元处理费及客服。
 slug: stone3pl-kuajing-chaxun
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Stone3PL 是一家总部位于中国深圳的国际物流公司，隶属于 Stone Group，联合多家全球物流合作伙伴为电商卖家和企业将货物从中国发往世界各地。如果网店通过 Stone3PL 发货，你可以在 [Stone3PL 英文查件页面](https://stone3pl.com/?route=services/track) 查询，也可以直接把运单号粘贴到上方查询框中。运单号由卖家随订单发货信息提供。
@@ -82,7 +82,6 @@ Stone3PL 面向商业发件卖家提供服务，其网站未设个人收件人�
 以下为 [Stone3PL 联系我们页面](https://stone3pl.com/index.php?route=services/contact_us) 公布的深圳总部（“STONE3PL Marketing Dpt”）联络信息：
 
 - **电子邮箱：** `support@stone3pl.com`（隐私政策中亦公布此邮箱）。
-- **联系电话：** `86-0755-81466633`（中国深圳座机；其网站未注明办公时间及支持语种）。
 - **公司地址：** Ground Floor, Building C5, Xin'an Industry Co., No.2 Industrial Zone, Gushu 2nd Rd., Baoan, Shenzhen, Guangdong Province, China。
 
 有关订单退款或配送问题请优先联系发货卖家，因为运输合同由卖家与 Stone3PL 签订。
@@ -119,13 +118,13 @@ Stone3PL 网站未公布参考运输时效，请以网店卖家提供的预计�
 
 ### 如何联系 Stone3PL？
 
-可发邮件至 `support@stone3pl.com` 或致电中国深圳热线 `86-0755-81466633`。订单售后请先联系下单卖家。
+可发邮件至 `support@stone3pl.com`；其联系页面没有公布电话。订单售后请先联系下单卖家。
 
 :::sources
 - [Stone3PL 网站首页](https://stone3pl.com/) – 中国至全球电商物流、DDP 清关与完税交货、退件重发服务及北美/亚太/欧非中东海外仓
 - [Stone3PL 物流追踪页](https://stone3pl.com/?route=services/track) – 英文查询页、单次最多 40 单及支持追踪的合作承运商
 - [关于 Stone3PL](https://stone3pl.com/index.php?route=services/about_us) – Stone Group、深圳总部、10 余年经验与 8,000+ 签约客户
-- [联系 Stone3PL](https://stone3pl.com/index.php?route=services/contact_us) – 深圳总部地址、邮箱与电话
+- [联系 Stone3PL](https://stone3pl.com/index.php?route=services/contact_us) – 深圳总部地址与邮箱
 - [Stone3PL 隐私政策](https://stone3pl.com/index.php?route=services/privacy) – 客服邮箱 `support@stone3pl.com`
 - [European Commission: 欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以内每类商品 3 欧元关税、自 2026 年 11 月 1 日起每类商品 2 欧元欧盟处理费
 - [European Commission: 3 欧元关税与欧盟处理费指南（PDF）](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 欧元费用按商品类别且不限货值计收、商品类别定义

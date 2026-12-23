@@ -3,7 +3,7 @@ title: PostNL sledování: čísla, stavy a doručení do zahraničí
 description: Sledování PostNL mimo Nizozemsko: co znamenají čísla NL a 3S, co říkají stavy na postnl.post, kdo doručuje ve Vaší zemi a koho se ptát.
 slug: postnl-sledovani-zasilek
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL je nizozemská pošta. Posílá balíky a dopisy z nizozemských obchodů do zahraničí a prostřednictvím své mezinárodní divize Spring GDS přepravuje zásilky pro internetové prodejce po celém světě. Obojí lze sledovat na mezinárodním webu PostNL, [postnl.post](https://postnl.post/), nebo v poli výše. Ve Vaší zemi zásilku doručuje místní dopravce, často národní pošta. Číslo najdete v e-mailu o odeslání z obchodu nebo na stránce Vaší objednávky.
@@ -109,8 +109,8 @@ Obvykle národní pošta. Spring GDS, mezinárodní divize PostNL, uvádí, že 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 čísel, ukazatel průběhu, formulace skenů, odpovědi „not found“ a „incorrect“, cílová země, kontaktujte svůj e-shop
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13- nebo 15znakové čárové kódy 3S, písmenný kód zákazníka, rozsah S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13znakové 3S a destinace, čárový kód partnera, Parcel Non-EU C a CW, LA/LW, RI/RF, UL, americký dodatek pro celní odbavení a předplacená cla
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13- nebo 15znakové čárové kódy 3S, písmenný kód zákazníka, rozsah S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13znakové 3S a destinace, čárový kód partnera, Parcel Non-EU C a CW, LA/LW, RI/RF, UL, americký dodatek pro celní odbavení a předplacená cla
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – součást skupiny PostNL, přeshraniční e-commerce
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – místní poštovní služba, místní partner, formát čísla, první sken, pauzy v přepravě a na celnici, doručeno ale neobdrženo, reklamace, vratky, opakovaná doručení, žádný kontakt se spotřebiteli
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – dotazy ke sledování patří e-shopu

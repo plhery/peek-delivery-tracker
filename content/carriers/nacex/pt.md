@@ -3,7 +3,7 @@ title: NACEX rastreio: código, estados e contacto em Portugal
 description: Rastreio NACEX em Portugal: o código 0000/00000000, os estados em espanhol explicados, os pontos NACEX.shop, as entregas falhadas e o 800 200 077.
 slug: nacex-rastreio
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A NACEX é uma transportadora expresso do Grupo Logista que entrega em Portugal, Espanha, Andorra e nos Países Baixos. Para rastrear a encomenda, escreve o número (quatro algarismos, uma barra e oito algarismos) na caixa «Seguimento de envio» do [site da NACEX](https://www.nacex.pt/) ou cola-o na caixa acima. O número junta o código da agência NACEX de onde a encomenda partiu e o número da expedição: o seguimento não pesquisa pelo número da encomenda nem pelo código postal.
@@ -58,7 +58,7 @@ As linhas `Solución de entrega…` são acordos, não finais: a encomenda volta
 
 **Pontos NACEX.shop e cacifos:** a rede NACEX.shop junta lojas e cacifos, mais de 4.000 em Portugal e Espanha, e muitos abrem ao fim de semana. Uma encomenda enviada para um ponto fica disponível no dia seguinte, a partir das 9:00 ou no máximo às 12:00, conforme o ponto, e a NACEX avisa-te quando chega. O [Localizador de Pontos NACEX](https://www.nacex.pt/irCerca.do) mostra agências e pontos no separador Portugal. A NACEX não publica quanto tempo a encomenda espera num ponto ou cacifo.
 
-**Na agência:** a encomenda fica no máximo 15 dias e, se ninguém a levantar, volta ao remetente. Avisa a agência e vai buscá-la de segunda a sexta, num horário que depende de cada agência. Se for outra pessoa, leva uma autorização assinada por ti e uma fotocópia do teu BI/CC.
+**Na agência:** a encomenda fica no máximo 15 dias e, se ninguém a levantar, volta ao remetente. Avisa a agência e vai buscá-la de segunda a sexta, num horário que depende de cada agência. Se for outra pessoa, leva uma autorização assinada por ti e uma fotocópia do teu BI/CC, ou o PIN de segurança que a NACEX te envia por SMS ou e-mail.
 
 **Recusar, mudar a morada ou pagar à cobrança:** podes recusar a encomenda no momento da entrega, dizendo-o ao estafeta. A morada só muda com autorização do cliente que paga o envio, normalmente a loja: é grátis dentro da zona da mesma agência e, fora dela, tem custos que esse cliente tem de aceitar. Nas encomendas à cobrança em Portugal, a NACEX aceita numerário até 1.000 € e, acima disso e até 3.000 €, só cheque ou multibanco.
 
@@ -80,7 +80,7 @@ O seguimento diz `Entregado` mas não tens nada? Vê [encomenda dada como entreg
 
 Tal como o site português da NACEX os indica, sem horário publicado para o telefone, o e-mail ou o chat:
 
-- **Telefone:** 800 200 077, «Chamada Gratuita». Se o site abrir em espanhol, mostra o 900 100 000, o número de Espanha: escolhe PT no topo da página.
+- **Telefone:** 800 200 077, «Chamada Gratuita». Se o site abrir em espanhol, mostra o +34 919 34 10 05 e o 900 100 000, os números de Espanha: escolhe PT no topo da página.
 - **E-mail:** atencao.cliente@nacex.com, com «atencao» (o de Espanha é atencion.cliente@nacex.com).
 - **Chat:** «Fale agora com os nossos agentes», na [página de contacto](https://www.nacex.pt/irContactenosContacto.do).
 - **A tua agência:** no separador Portugal do Localizador de Pontos NACEX; o horário depende de cada agência.

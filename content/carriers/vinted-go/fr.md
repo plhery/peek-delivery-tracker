@@ -3,7 +3,7 @@ title: Vinted Go suivi : statuts, consigne, point relais et contact
 description: Suivi colis Vinted Go : où trouver le numéro, statuts (« en chemin vers la consigne »), retrait en consigne (7 jours), pays desservis et support Vinted.
 slug: vinted-go-suivi
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Vinted Go est le service de livraison de Vinted : il achemine les colis en consigne Vinted Go (locker), point relais ou chez un voisin relais en France, Belgique, Pays-Bas, Espagne, Portugal et Finlande (mais pas au Luxembourg). Pour le suivi d'un colis Vinted Go, ouvre la conversation sur Vinted puis « Suivre le colis », saisis le numéro sur la [page de suivi de Vinted Go](https://vintedgo.com/fr/tracking), ou colle-le ci-dessus ; en consigne comme en point relais, le colis t'attend 7 jours calendaires.
@@ -52,7 +52,7 @@ La page de suivi prévoit aussi d'autres libellés, comme `En cours de livraison
 
 ## Consigne Vinted Go et point relais : retirer ou déposer un colis
 
-**Où il arrive.** Vinted Go livre dans des consignes (les lockers), des points relais et chez des voisins relais. Sa page d'accueil cite la France, la Belgique, les Pays-Bas, l'Espagne, le Portugal et la Finlande, et plus de 30 000 relais dans plus de 4 000 villes. Sur Vinted, il relie la France aux Pays-Bas, à la Belgique, à l'Italie, à l'Espagne, au Portugal et à l'Allemagne. Pas de Vinted Go au Luxembourg : Vinted y propose [Mondial Relay](carrier:mondial-relay), DPD, [Shop2Shop by Chronopost](carrier:chronopost) et [DHL Express](carrier:dhl-express). Vinted ne propose ce mode d'envoi que si une consigne Vinted Go se trouve près de l'acheteur et du vendeur. Si le point choisi est fermé ou plein, Vinted Go peut déposer le colis dans un autre point proche et te dit où le trouver quand il est prêt.
+**Où il arrive.** Vinted Go livre dans des consignes (les lockers), des points relais et chez des voisins relais. Sa page d'accueil cite la France, la Belgique, les Pays-Bas, l'Espagne, le Portugal et la Finlande, et plus de 18 000 relais dans plus de 4 000 villes. Sur Vinted, il relie la France aux Pays-Bas, à la Belgique, à l'Italie, à l'Espagne, au Portugal et à l'Allemagne. Pas de Vinted Go au Luxembourg : Vinted y propose [Mondial Relay](carrier:mondial-relay), DPD, [Shop2Shop by Chronopost](carrier:chronopost) et [DHL Express](carrier:dhl-express). Vinted ne propose ce mode d'envoi que si une consigne Vinted Go se trouve près de l'acheteur et du vendeur. Si le point choisi est fermé ou plein, Vinted Go peut déposer le colis dans un autre point proche et te dit où le trouver quand il est prêt.
 
 **Quand il est là.** Vinted Go t'envoie un e-mail quand le colis est prêt ; Vinted met la commande à jour et tu peux aussi recevoir un SMS. Ses conditions générales prévoient un rappel 3 jours après l'arrivée du colis au point.
 

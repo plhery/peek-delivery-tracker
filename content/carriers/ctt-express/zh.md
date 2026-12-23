@@ -3,7 +3,7 @@ title: CTT Express 西班牙物流查询：单号、状态与客服
 description: 查询西班牙与葡萄牙 CTT Express 包裹：22 位单号格式、西语状态中文说明、Collectt 自提点、派送未成功与客服联系方式。
 slug: ctt-express-tracking
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 CTT Express 是葡萄牙 CTT 集团旗下的西班牙包裹快递公司（前身为 Tourline Express），服务覆盖西班牙和葡萄牙全境。你可以在 cttexpress.com 的 [localizador](https://www.cttexpress.com/localizador-de-envios/) 输入单号查询，或直接把单号粘贴到上方输入框中。单号由寄件人（通常是商家）提供，CTT Express 也会通过短信或邮件发送给你。CTT Express 并非葡萄牙邮政 CTT：带有字母且以 `PT` 结尾的单号属于 CTT。
@@ -57,7 +57,7 @@ CTT Express 提供两次派送尝试，第二次在下一个工作日进行。�
 
 你也可以凭完整发货代码、收件邮编以及寄件人登记的手机号或邮箱，在 localizador 自行更改派送方式，包括修改地址、另选日期、改投 Collectt 自提点、选择上午或下午或交给邻居。修改仅在进入 `En reparto` 前有效，并可能顺延 24 小时。同一派送区域内改地址或改投 Collectt 自提点均免费。
 
-**Collectt Express 自提点：** CTT Express 在西班牙和葡萄牙合计拥有超过 20,000 个自提点和 Locky 自提柜。门店保管 10 天，自提柜保管 5 天；凭邮件和/或短信收到的 PIN 码免费取件，逾期按该票运单条件处理。如遇自提柜无法打开，请拨打柜机上或物流邮件中的电话。
+**Collectt Express 自提点：** CTT Express 在西班牙和葡萄牙合计拥有超过 20,000 个自提点和 Locky 自提柜。门店和自提柜均保管 5 天；凭邮件和/或短信收到的 PIN 码免费取件，逾期按该票运单条件处理。如遇自提柜无法打开，请拨打柜机上或物流邮件中的电话。
 
 **在葡萄牙：** 适用 CTT 帮助页面规则——当地 Collectt 网点包括 Lojas CTT 邮局、Pontos CTT、Payshop 合作商户和 Locky 自提柜。若错过派送，视寄件人指示，包裹可能转存自提点、再次尝试派送或退回。来自西班牙的 Expresso 包裹在网点保管 10 个工作日，Locky 自提柜保管 5 天。
 
@@ -118,7 +118,7 @@ CTT Express 与 CTT 网站列出的客服渠道如下（均无英语服务）：
 - [CTT Express: Preguntas frecuentes de incidencias](https://www.cttexpress.com/preguntas-frecuentes/incidencias) – 两次派送尝试、延误与理赔
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – 派送时段、周六规则与司机来电
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – 单号位置与改地址规则
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – Collectt 自提点、10 天与 5 天保管期及 PIN 码
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – Collectt 自提点和自提柜、5 天保管期及 PIN 码
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN 码与免费改投自提点
 - [CTT Express: Qué significa "aceptado por la última milla"](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – 末端状态含义
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – 跨境运输时效说明

@@ -3,7 +3,7 @@ title: Royal Mail rastreio: estados, IVA e entrega em Portugal
 description: Rastreio Royal Mail para Portugal: código GB de 13 caracteres, estados em inglês, entrega pelos CTT, IVA e taxas aduaneiras (3 € + 2 €) e prazos para reclamar.
 slug: royal-mail-rastreio
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Royal Mail é o serviço postal do Reino Unido; quando uma encomenda chega a Portugal, a entrega e o desalfandegamento ficam a cargo dos [CTT](carrier:ctt) com o mesmo código terminado em `GB`. Acompanha o envio no Track your item da Royal Mail, no Seguir objeto dos CTT ou colando o número na caixa acima. Abaixo explicamos o que significam os estados em inglês, quanto pagas de IVA, direitos e taxa dos CTT na alfândega e como reclamar se a encomenda parar.
@@ -62,9 +62,9 @@ Os CTT avisam-te por SMS ou email, se o remetente deu esses dados, ou então por
 
 ## Se vives no Reino Unido: aviso e nova entrega
 
-Se não abrires a porta, a Royal Mail deixa a encomenda no sítio seguro que escolheste (o safe place) ou num vizinho. Se não puder, deixa um cartão vermelho com a morada e o horário do sítio onde a levantas: um Customer Service Point, que fica normalmente no centro de distribuição. O rastreio pode mostrar `Due for Redelivery the Next Working Day` (volta no dia útil seguinte) e, depois de entregas falhadas, `Available for Redelivery or Collection`. Também podes pedir nova entrega à porta no site da Royal Mail.
+Se não abrires a porta, a Royal Mail pode deixar uma encomenda que não exija assinatura no sítio seguro que escolheste na app (o Safeplace) ou num vizinho. Se não puder, deixa um cartão vermelho e volta automaticamente no dia útil seguinte: o rastreio mostra `Due for Redelivery the Next Working Day`. Se falhar outra vez, a encomenda fica 18 dias de calendário num Customer Service Point, normalmente no centro de distribuição, com o estado `Available for Redelivery or Collection`: levanta-a ou pede nova entrega, gratuita, no site da Royal Mail.
 
-Se houver IVA, direitos ou outras taxas a pagar, a Royal Mail manda-te uma conta com o valor exato e guarda a encomenda cerca de 3 semanas; se não pagares, volta ao remetente.
+Se houver IVA ou direitos a pagar, a Royal Mail manda-te um cartão «Fee to pay» com o valor mais 8 £ de taxa de serviço e guarda a encomenda 21 dias a contar da data do cartão (19 se pagares online); se não pagares, volta ao remetente.
 
 ## Encomenda Royal Mail parada, perdida ou devolvida
 
@@ -80,7 +80,7 @@ Se houver IVA, direitos ou outras taxas a pagar, a Royal Mail manda-te uma conta
 
 ## Royal Mail contactos: telefone e apoio ao cliente
 
-Segundo as páginas dos CTT e do Citizens Advice:
+Segundo as páginas dos CTT e da Royal Mail:
 
 - **CTT:** 21 047 16 16 (+351 21 047 16 16 do estrangeiro), nos dias úteis das 8h30 às 19h30.
 - **Royal Mail:** 03457 740 740, um número do Reino Unido, de segunda a sexta das 8h às 18h30, ao sábado das 8h às 15h e ao domingo das 9h às 14h. De Portugal, é mais simples pedir ao remetente que a contacte.
@@ -116,11 +116,11 @@ Segundo a tabela dos CTT, uma encomenda postal internacional (`CA`, `CB`, `CC`�
 Para entregas em Portugal, liga aos CTT através do 21 047 16 16 (dias úteis, 8h30–19h30); no Reino Unido, a Royal Mail atende no 03457 740 740. Numa compra online perdida, contacta primeiro a loja: para indemnização na Royal Mail para a Europa é preciso esperar 20 dias úteis após a data prevista e apresentar comprovativo de envio até 6 meses depois.
 
 :::sources
-- [Citizens Advice: Telling delivery companies about your delivery or collection needs](https://www.citizensadvice.org.uk/consumer/post-and-parcels/telling-delivery-companies-about-your-delivery-or-collection-needs/) – sítio seguro ou vizinho, cartão vermelho, Customer Service Point, nova entrega no site
-- [Citizens Advice: Claiming compensation from Royal Mail](https://www.citizensadvice.org.uk/consumer/post-and-parcels/claiming-compensation-from-royal-mail/) – comprovativo de envio, 20 dias úteis depois da data prevista para a Europa, 6 meses
-- [Citizens Advice: Damaged, lost or delayed post or parcel](https://www.citizensadvice.org.uk/consumer/post-and-parcels/damaged-lost-delayed-post-or-parcel/) – falar primeiro com a loja
-- [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – telefone e horário da Royal Mail
-- [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – conta da Royal Mail, cerca de 3 semanas, devolução
+- [Royal Mail: What happens if Royal Mail can't deliver](https://help.royalmail.com/personal/s/article/What-happens-if-Royal-Mail-can-t-deliver), [How to change your delivery options](https://help.royalmail.com/personal/s/article/Change-delivery-options) – cartão vermelho, segunda tentativa automática, 18 dias no Customer Service Point, sítio seguro na app
+- [Royal Mail: Claims Centre - process and options](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options) – falar primeiro com a loja, comprovativo de envio, 20 dias úteis depois da data prevista para a Europa, 6 meses
+- [Royal Mail: Marked as delivered but not received](https://help.royalmail.com/personal/s/article/Marked-as-delivered-but-not-received) – verificar em casa e nos vizinhos, falar com o remetente
+- [Royal Mail: Contact us](https://help.royalmail.com/s/contactsupport/complaintsclaims) – telefone e horário da Royal Mail
+- [Royal Mail: Pay customs fees](https://help.royalmail.com/personal/s/article/Pay-customs-fees) – cartão «Fee to pay», 8 £ de taxa de serviço, 21 dias (19 online), devolução
 - [UPU: S10 standard, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – um só número por objeto
 - [Comissão Europeia: Guidance and legal text on temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – fim da isenção até 150 €
 - [Comissão Europeia: Guidance on the temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – origem preferencial, taxa de 2 € não reembolsável

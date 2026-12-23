@@ -3,7 +3,7 @@ title: ECMS Express tracking: nummers, scans en bezorging
 description: Volg een ECMS Express-pakket (易客满): hoe de 16-tekennummers eruitzien, wat elke scan betekent, wie bezorgt en hoe je ECMS bereikt.
 slug: ecms-express-pakket-volgen
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, ook ECMS Global) is een internationaal koeriersbedrijf dat pakketten verzendt voor webwinkels. Als een winkel je bestelling met ECMS heeft verstuurd, heeft je nummer 16 tekens en begint het met EC, ES, AP of AX: plak het in het vak hierboven. ECMS vervoert het pakket naar het buitenland en door de douane, waarna een lokale vervoerder het bezorgt.
@@ -69,7 +69,7 @@ Voor het laatste stuk zegt ECMS samen te werken "met betrouwbare lokale vervoerd
 
 **Blijft hangen op `Virtual Manifest has been received`.** ECMS heeft de gegevens, maar nog niet het pakket. Vraag de winkel wanneer het pakket is afgegeven.
 
-**Blijft hangen bij de douane.** Na `Shipment started customs clearance process.` wacht het pakket op de douane in jouw land. De FAQ van ECMS zegt dat bij DDU- of DAP-zendingen de ontvanger mogelijk invoerrechten en belastingen moet betalen vóór bezorging; bij DDP-zendingen betaalt de afzender die meestal vooraf. Wordt er om betaling gevraagd, zie [pakketten vast bij de douane](guide:customs).
+**Blijft hangen bij de douane.** Na `Shipment started customs clearance process.` wacht het pakket op de douane in jouw land. De FAQ van ECMS zegt dat bij DDU- of DAP-zendingen de ontvanger mogelijk invoerrechten en belastingen moet betalen vóór bezorging; bij DDP-zendingen betaalt de afzender die meestal vooraf. De Britse supportpagina van ECMS voegt toe dat ECMS pas bezorgt als invoerrechten en belastingen zijn betaald, en het pakket gaat terugsturen als de betaling niet binnen 30 dagen binnen is. Wordt er om betaling gevraagd, zie [pakketten vast bij de douane](guide:customs).
 
 **Niets na `Shipment is tendering to third party carrier for final delivery.`** De lokale vervoerder heeft het pakket of krijgt het binnenkort, en zijn eigen tracking loopt mogelijk voor op die van ECMS. Zoek de naam en het nummer op in het vak "Last Mile Delivery" van ECMS en voeg, tenzij Peek het pakket daar al volgt, ook dat nummer toe aan Peek. Meer in [waarom tracking stopt met updaten](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Voor het laatste stuk zegt ECMS samen te werken "met betrouwbare lokale vervoerd
 
 Op de pagina Contact Us vermeldt ECMS deze nummers voor Engelstalige landen, zonder tijdzone bij de openingstijden. Canada en Ierland hebben geen eigen vermelding.
 
-- **Verenigde Staten**: +1 626 956 5388, maandag tot en met vrijdag, 09:00 tot 18:00.
-- **Verenigd Koninkrijk**: 01753 528888, maandag tot en met vrijdag, 08:30 tot 17:00.
-- **Australië**: +61 2 8317 6262, maandag tot en met vrijdag 11:00 tot 20:00, zaterdag 11:00 tot 15:00.
+- **Verenigde Staten**: +1 626 956 5388, customerserviceus@ecmsglobal.com, maandag tot en met vrijdag, 09:00 tot 18:00.
+- **Verenigd Koninkrijk**: 01753 528888, cs.uk@ecmsglobal.com, maandag tot en met vrijdag, 08:30 tot 17:00.
+- **Australië**: +61 2 8317 6262, cs.au@ecmsglobal.com, maandag tot en met vrijdag 11:00 tot 20:00, zaterdag 11:00 tot 15:00.
 - **Berichtenformulier**: "Shipment Support" als aanvraagtype, met een veld voor het trackingnummer. Elke regio heeft ook een e-mailadres.
 
 ## Een ECMS Express-pakket volgen met Peek
@@ -132,6 +132,6 @@ Eerst met de verkoper: de FAQ van ECMS verwijst ontvangers naar de winkel voor t
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – afbeeldingscontrole, samenvattende termen, scans, vak "Last Mile Delivery", melding niet gevonden, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – vrachtbrief, invoerrechten en belastingen, retouren, annuleren, verloren pakketten, claims door de verzender binnen 30 dagen
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionale telefoonnummers en openingstijden, berichtenformulier
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – het Britse nummer in lokale notatie
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – bezorging pas na betaling van invoerrechten en belastingen, retour na 30 dagen zonder betaling
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – namen, nummerindelingen, links, afbeeldingscontrole en herpoging, scanformuleringen in het Engels en Chinees en hun fasen, tijden, plaatsen, de lokale vervoerder en zijn nummer, wat Peek weglaat, trackingdiensten
 :::

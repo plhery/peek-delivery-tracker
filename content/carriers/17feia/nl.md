@@ -3,7 +3,7 @@ title: 17FEIA pakket volgen: FEI…YQ-nummers, statussen en bezorging
 description: Volg een 17FEIA-pakket (一起飞) uit China: 17-tekens FEI…YQ-nummer, "Awaiting carrie scan" en douanestatussen, overdracht aan DPD/DHL/FedEx en hulp.
 slug: 17feia-pakket-volgen
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Volg een pakket van 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) uit China door het 17-tekens `FEI…YQ`-nummer (`FEI`, twee letters zoals `SZ`, tien cijfers en `YQ`) in het vak hierboven of op www.17feia.com te plakken. 17FEIA verzendt pakketten vanuit zijn magazijnen in Shenzhen of Shanghai, klaart ze in bij de invoerdouane en draagt de bezorging over aan een lokale partner — wanneer de gegevens DPD Germany, DHL of FedEx met een partnernummer noemen, volgt Peek de overdracht automatisch.
@@ -55,7 +55,7 @@ Het overzicht van 17FEIA geeft bij de meeste regels een kort label in het Chinee
 
 ## Wie bezorgt 17FEIA-pakketten
 
-Na de invoerdouane draagt 17FEIA het pakket over aan een vervoerder die het verder naar jou brengt. Peek kon de website van 17FEIA niet controleren, dus deze pagina bevat geen lijst van zijn partners of bezorggebieden.
+Na de invoerdouane draagt 17FEIA het pakket over aan een vervoerder die het verder naar jou brengt. Op [17feia.com](https://www.17feia.com/) adverteert 17FEIA met bezorging vanaf 7 dagen in Europa, 6 dagen in het Verenigd Koninkrijk en 12 dagen in de VS.
 
 **Wat de code van Peek laat zien.** Peek kent drie namen die 17FEIA aan zijn partners geeft: DPD-DE voor [DPD Germany](carrier:dpd-de), DE-DHL voor [DHL](carrier:dhl) in Duitsland en FEDEX-GROUND voor [FedEx](carrier:fedex). Hij leest vijf bestemmingen uit de gegevens van 17FEIA: Duitsland, Frankrijk, Nederland, Polen en de Verenigde Staten. Eén geschiedenis in de code van Peek laat zien hoe DHL in Duitsland een pakket bestemd voor Frankrijk aanneemt om het over te dragen aan het bedrijf dat daar bezorgt.
 
@@ -79,7 +79,7 @@ Na de invoerdouane draagt 17FEIA het pakket over aan een vervoerder die het verd
 
 ## Contact en klantenservice van 17FEIA
 
-De website van 17FEIA gaf Peek een botcontrole terug, dus deze pagina bevat geen contactgegevens voor 17FEIA. Vraag voor je bestelling de verkoper of doorstuurservice die de zending heeft geboekt: zij zijn de klanten van 17FEIA. Vraag voor de bezorging de bezorgende vervoerder.
+Op [17feia.com](https://www.17feia.com/) staan (op 23 december 2026) telefoonnummer `400-880-9976`, een Chinees servicenummer, e-mailadres `info@17feia.com` en het kantooradres in Shanghai: `上海市闵行区中春路7001号明谷科技园G栋7层`. Vraag voor je bestelling de verkoper of doorstuurservice die de zending heeft geboekt: zij zijn de klanten van 17FEIA. Vraag voor de bezorging de bezorgende vervoerder.
 
 ## Volg een 17FEIA-pakket met Peek
 
@@ -113,7 +113,7 @@ De lokale vervoerder aan wie 17FEIA het pakket na inklaring overdraagt. De code 
 
 ### Met wie neem ik contact op als mijn 17FEIA-pakket vastzit of kwijt is?
 
-Neem contact op met de verkoper of doorstuurservice die de zending heeft geboekt: zij zijn de klant van 17FEIA (de website van 17FEIA gaf Peek een botcontrole terug, dus deze pagina noemt geen telefoonnummer of e-mailadres van 17FEIA). Zodra een lokale vervoerder het pakket heeft gescand, neem je over de bezorging contact op met die vervoerder.
+Neem contact op met de verkoper of doorstuurservice die de zending heeft geboekt: zij zijn de klant van 17FEIA (op de website staan telefoonnummer `400-880-9976` en e-mailadres `info@17feia.com`). Zodra een lokale vervoerder het pakket heeft gescand, neem je over de bezorging contact op met die vervoerder.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 invoerrecht per artikelsoort tot €150 sinds 1 juli 2026, €2 EU-afhandelingsvergoeding sinds 1 november 2026

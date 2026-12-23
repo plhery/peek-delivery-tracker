@@ -3,7 +3,7 @@ title: CTT Express (Expresso) rastreio: estados e contactos
 description: Rastreio CTT Express em Portugal: o número de 22 ou 25 algarismos, os estados em espanhol explicados, pontos Collectt, entregas falhadas e contactos.
 slug: ctt-expresso-rastreio
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A CTT Express é a empresa de encomendas expresso do grupo CTT em Espanha (a antiga Tourline Express) e entrega em Espanha e em Portugal. Em Portugal, o site da CTT Express manda seguir a encomenda no «Seguir objeto» do [ctt.pt](https://appserver2.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx); o seguimento próprio, só em espanhol, está no [localizador do cttexpress.com](https://www.cttexpress.com/localizador-de-envios/). Também podes colar o número na caixa acima. O número aparece no SMS ou no email de confirmação do envio.
@@ -64,7 +64,7 @@ Depois de uma tentativa falhada recebes um aviso com uma ligação para escolher
 
 **Em Portugal**, aplicam-se as regras dos CTT. A rede Collectt é feita de Lojas CTT, Pontos CTT, agentes Payshop e cacifos Locky; os CTT avisam por SMS ou email quando a encomenda chega, e o Locky envia um código por SMS ou email. Se não estiveres em casa, consoante o envio e as instruções do remetente, a encomenda vai para uma Loja ou Ponto CTT, um Locky ou um agente Payshop, tem nova tentativa, volta ao remetente ou fica à espera de instruções dele. O aviso chega por SMS ou email, ou em papel se não houver telemóvel português nem email.
 
-**Prazos para levantar:** a CTT Express diz que um ponto Collectt guarda a encomenda 10 dias e um cacifo 5, com levantamento grátis com o PIN. Os CTT dão 10 dias úteis para uma «Encomenda Expresso Espanha», 5 para uma Expresso nacional e 5 dias no Locky, a contar do dia útil seguinte ao aviso. Se o remetente permitir alterações, o prazo de uma encomenda Expresso pode ser prolongado até 5 dias úteis.
+**Prazos para levantar:** a CTT Express diz que os pontos Collectt e os cacifos guardam a encomenda 5 dias, com levantamento grátis com o PIN. Os CTT dão 10 dias úteis para uma «Encomenda Expresso Espanha», 5 para uma Expresso nacional e 5 dias no Locky, a contar do dia útil seguinte ao aviso. Se o remetente permitir alterações, o prazo de uma encomenda Expresso pode ser prolongado até 5 dias úteis.
 
 ## Encomenda CTT Expresso não entregue, atrasada ou danificada
 
@@ -129,7 +129,7 @@ São do mesmo grupo, mas não são iguais. A CTT Express é a filial espanhola d
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horário, sábados, chamadas do estafeta
 - [CTT Express: Envíos a Portugal](https://www.cttexpress.com/envios/portugal) – tentativas em Portugal
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – onde está o número, regras de alteração
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – pontos Collectt, 10 e 5 dias, PIN
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – pontos Collectt e cacifos, 5 dias, PIN
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN, mudança grátis para um ponto
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – encomendas de marketplaces internacionais
 - [CTT Express: Cómo contactar con CTT Express](https://www.cttexpress.com/preguntas-frecuentes/como-contactar-con-ctt) – telefones, horário, email, números 807

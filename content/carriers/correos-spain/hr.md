@@ -3,7 +3,7 @@ title: Correos praćenje: španjolska pošta, brojevi i statusi
 description: Pratite Correos pošiljku u Španjolskoj: format broja, značenje španjolskih statusa, propuštene dostave, Citypaq, carina i kontakti.
 slug: correos-spain-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos je nacionalna pošta Španjolske. Pratite paket na njegovu engleskom [sustavu za praćenje dostave](https://www.correos.es/es/en/tools/tracker/items) ili zalijepite broj u polje iznad. Broj stiže e-poštom, SMS-om ili na papirnatoj obavijesti. Ova stranica odnosi se na Correos u Španjolskoj, ne u Čileu ili Meksiku; [Correos Express](carrier:correos-express) je društvo kći Correosa s vlastitim brojevima.
@@ -64,9 +64,9 @@ Roba izvan EU-a te s Kanarskih otoka, Ceute i Melille prolazi uvozne formalnosti
 
 ## Broj korisničke službe Correosa
 
-Kanali Correosa, pročitani 13. listopada 2026., isti su i za govornike engleskog jezika:
+Kanali Correosa, pročitani 23. prosinca 2026., isti su i za govornike engleskog jezika:
 
-- **Telefon:** 915 197 197 ili 900 400 004, od ponedjeljka do petka (osim praznika) 8:00–20:00, subotom 9:00–13:00.
+- **Telefon:** 915 197 197 ili 900 400 004, od ponedjeljka do petka (osim praznika) 8:00–20:00, subotom 9:00–13:00; za klijente Correosa 24 sata dnevno.
 - **Online:** [obrazac za upite i pritužbe](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Društvene mreže:** Facebook, Instagram i X (@CorreosAtiende), od ponedjeljka do petka 9:00–20:00.
 - **Osobno:** bilo koji poštanski ured Correosa.

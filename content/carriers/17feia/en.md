@@ -3,7 +3,7 @@ title: 17FEIA tracking: FEI…YQ numbers, statuses and delivery
 description: Track a 17FEIA (一起飞) parcel from China: FEI…YQ 17-character number format, "Awaiting carrie scan" and customs statuses, DPD/DHL/FedEx handover and support.
 slug: 17feia-tracking
 published: 2026-11-03
-updated: 2026-12-13
+updated: 2026-12-24
 ---
 
 Track a 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) parcel from China by pasting its 17-character `FEI…YQ` number (`FEI`, two letters such as `SZ`, ten digits and `YQ`) in the box above or on www.17feia.com. 17FEIA dispatches parcels from its Shenzhen or Shanghai warehouses, clears import customs and hands delivery to a local partner — when its record names DPD Germany, DHL or FedEx with a partner number, Peek follows the handover automatically.
@@ -55,7 +55,7 @@ In Peek, small letters, spaces and dashes don't matter.
 
 ## Who delivers 17FEIA parcels
 
-After import customs, 17FEIA hands the parcel to a carrier that takes it on to you. On [17feia.com](https://www.17feia.com/), 17FEIA describes air, road (truck) and ocean freight serving the EU, the UK and the Americas across 100+ dedicated lines and 400+ last-mile partners. Its homepage cites 20–22 days for core products and delivery in as little as 14 days to the UK, 15 days to Europe (7 days for bulky e-commerce goods) and 20 days to the US.
+After import customs, 17FEIA hands the parcel to a carrier that takes it on to you. On [17feia.com](https://www.17feia.com/), 17FEIA describes air, road (truck) and ocean freight serving the EU, the UK and the Americas across 100+ dedicated lines and 400+ last-mile partners. Its homepage cites 5–7 days for core products and delivery in as little as 6 days to the UK, 7 days to Europe and 12 days to the US.
 
 **What Peek's code shows.** Peek knows three names 17FEIA gives its partners: DPD-DE for [DPD Germany](carrier:dpd-de), DE-DHL for [DHL](carrier:dhl) in Germany and FEDEX-GROUND for [FedEx](carrier:fedex). It reads five destinations on 17FEIA's record: Germany, France, the Netherlands, Poland and the United States. One history in Peek's code shows DHL in Germany taking a parcel bound for France, to hand it to the company that delivers there.
 
@@ -79,7 +79,7 @@ After import customs, 17FEIA hands the parcel to a carrier that takes it on to y
 
 ## 17FEIA contact and customer service
 
-As read on 13 December 2026, [17feia.com](https://www.17feia.com/) lists these contact details for Shanghai Hongshan International Logistics Co., Ltd. (`上海宏杉国际物流有限公司`):
+As read on 23 December 2026, [17feia.com](https://www.17feia.com/) lists these contact details for Shanghai Hongshan International Logistics Co., Ltd. (`上海宏杉国际物流有限公司`):
 
 - **Enquiry phone (`咨询电话`):** `400-880-9976`, a Chinese service number.
 - **Email (`电子邮箱`):** `info@17feia.com`.
@@ -122,7 +122,7 @@ The local carrier 17FEIA hands the parcel to after import clearance. Peek's code
 Contact the seller or forwarder that booked the shipment first: they are 17FEIA's customers. For delivery, contact the local carrier once it has scanned the parcel. `17feia.com` lists enquiry phone `400-880-9976`, email `info@17feia.com` and its Shanghai office address.
 
 :::sources
-- [17FEIA: 首页 (home)](https://www.17feia.com/) – Shanghai Hongshan International Logistics Co., Ltd. (founded 2005), EU/UK/Americas air, road and sea freight, 100+ dedicated lines, 400+ last-mile partners, reference transit times, enquiry phone `400-880-9976`, email `info@17feia.com` and Shanghai office address (read 13 December 2026)
+- [17FEIA: 首页 (home)](https://www.17feia.com/) – Shanghai Hongshan International Logistics Co., Ltd. (founded 2005), EU/UK/Americas air, road and sea freight, 100+ dedicated lines, 400+ last-mile partners, reference transit times, enquiry phone `400-880-9976`, email `info@17feia.com` and Shanghai office address (read 23 December 2026)
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per item whatever the value, what an item is
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names, number shape and Shenzhen departures, tracker and link, labels, dropped estimate labels, domestic returns (`国内退回`), lines and stages (including customs inspections), progress bar, warehouses, clocks, partners, destinations, what Peek reads, the hand-over

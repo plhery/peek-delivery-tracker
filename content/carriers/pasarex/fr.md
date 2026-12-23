@@ -3,7 +3,7 @@ title: Suivi PasarEX : codes Amazon AMZPSR, douane et aide
 description: Suis tes importations PasarEX (Pasar Express) en Colombie, Chili, Panama et Barbade : codes AMZPSR, statuts douane, règles PQR et téléphones.
 slug: suivi-pasarex
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 PasarEX (marque commerciale de *PASAR EXPRESS SAS*, société colombienne fondée en 1993) propose des services de messagerie express, fret aérien et livraison du dernier kilomètre pour les plateformes e-commerce. Ses sites couvrent la **Colombie**, le **Chili**, le **Panama** et la **Barbade**, et son offre comprend un centre logistique à Miami ainsi que des expéditions multimodales depuis la Chine.
@@ -45,7 +45,7 @@ Parce que PasarEX dédouane directement les importations transfrontalières avan
 
 ## Suivre PasarEX avec Peek
 
-Colle ton numéro ou un lien `tracking.pasarex.com/?awb=...` dans Peek, qui suit plus de 5 500 transporteurs. Un lien va directement vers PasarEX. Pour un numéro nu, Peek n’interroge jamais PasarEX d’office : il peut interroger d’autres transporteurs au même format, puis interroge les services de suivi (« Vérification des services de suivi… »), et ne classe le colis sous PasarEX que si un service de suivi le nomme, sans autre transporteur, avec des étapes datées. Appuie donc sur « Changer » pour choisir PasarEX (sous « Correspond à ce numéro » pour un code `AMZPSR`), ou utilise « Changer de transporteur » sur un colis déjà ajouté.
+Colle ton numéro ou un lien `tracking.pasarex.com/?awb=...` dans Peek, qui suit plus de 5 500 transporteurs. Un numéro `AMZPSR` ou un lien va directement vers PasarEX. Pour tout autre numéro nu, Peek n’interroge pas PasarEX d’office : il peut interroger d’autres transporteurs au même format, puis interroge les services de suivi (« Vérification des services de suivi… »), et ne classe le colis sous PasarEX que si un service de suivi le nomme, sans autre transporteur, avec des étapes datées. Appuie donc sur « Changer » pour choisir PasarEX, ou utilise « Changer de transporteur » sur un colis déjà ajouté.
 
 Le suivi PasarEX demandant de cocher un reCAPTCHA à chaque consultation, Peek le lit via l’[adaptateur PasarEX open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pasarex) avec un navigateur auxiliaire. Peek récupère le libellé, la ville et l’heure de chaque scan et les classe du plus récent au plus ancien plutôt que selon les rubriques PasarEX. PasarEX donne des heures locales sans décalage UTC : Peek date chaque scan sur le fuseau horaire de sa ville (heure de New York pour Miami, heure de Bogotá pour Bogotá, Medellín et Cali, et heure de Santiago, Panama ou la Barbade pour ces lieux), un scan sans ville sur le fuseau du scan voisin ou sinon sur l’heure de Bogotá, et affiche chaque scan à l’heure de ton appareil. Le suivi PasarEX ne publie ni date de livraison estimée, ni poids, ni preuve de livraison.
 
@@ -71,7 +71,7 @@ PasarEX publie des lignes téléphoniques et adresses e-mail pour chaque pays :
 
 ### Qu’est-ce qu’un numéro de suivi `AMZPSR` ?
 
-`AMZPSR` suivi de 9 chiffres (15 caractères au total, comme `AMZPSR482917360`) est un numéro Amazon consulté par le suivi PasarEX. Aucun autre transporteur dans Peek ne possède ce format, mais Peek n’interroge pas PasarEX automatiquement : sélectionne PasarEX sous « Correspond à ce numéro ».
+`AMZPSR` suivi de 9 chiffres (15 caractères au total, comme `AMZPSR482917360`) est un numéro Amazon consulté par le suivi PasarEX. Aucun autre transporteur dans Peek ne possède ce format : Peek le reconnaît donc aussitôt comme PasarEX.
 
 ### Pourquoi mon colis PasarEX indique-t-il `Orden de pedido recibida - paquete no arribado` ?
 

@@ -3,7 +3,7 @@ title: Rastreio Aras Kargo: números e estados em português
 description: Rastreia uma encomenda Aras Kargo: formato do número de 13 dígitos, estados turcos como TESLİMAT ŞUBESİNDE explicados em português e no Peek.
 slug: rastreio-aras-kargo
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Aras Kargo (também escrita Aras Cargo) é uma transportadora de encomendas na Turquia. O seu rastreio, tal como o Peek o lê, apresenta cada etapa em turco. A loja ou o remetente dá-te o número de seguimento: cola-o na caixa acima. O rastreio oficial da Aras Kargo fica em kargotakip.araskargo.com.tr. As tabelas abaixo explicam os estados em turco em português.
@@ -71,7 +71,7 @@ A encomenda segue da delegação da Aras que a recebe (`ÇIKIŞ ŞUBESİNDE`), p
 
 **Fora da área de entrega.** `ALICI ADRESİ DAĞITIM ALANI DIŞINDA` significa que a delegação não entrega na tua morada: pergunta à loja o que acontece a seguir.
 
-**O que esta página não pode dizer.** O Peek não conseguiu ler as páginas do site da Aras Kargo, pelo que esta página não indica prazos de entrega, número de tentativas, períodos de guarda nem regras de levantamento. O rastreio da Aras, tal como o Peek o lê, não indica ponto de recolha, peso nem nome de serviço. Para uma entrega falhada, consulta [entrega falhada](guide:missed-delivery) e [encomenda não levantada](guide:uncollected-parcel).
+**Prazos e entrega falhada.** Segundo as [condições de transporte da Aras](https://www.araskargo.com.tr/en/legal/contract-of-carriage), uma encomenda chega às capitais de província em 1 dia útil até 600 km e em 2 dias úteis a partir daí. Se ninguém a puder receber, a Aras envia um SMS e levantas a encomenda na delegação, que a guarda 3 dias, no máximo. Uma encomenda que não pode ser entregue volta ao remetente. O rastreio da Aras, tal como o Peek o lê, não indica ponto de recolha, peso nem nome de serviço. Para uma entrega falhada, consulta [entrega falhada](guide:missed-delivery) e [encomenda não levantada](guide:uncollected-parcel).
 
 ## Rastreio Aras Kargo parado, perdido ou devolvido
 
@@ -87,7 +87,7 @@ A encomenda segue da delegação da Aras que a recebe (`ÇIKIŞ ŞUBESİNDE`), p
 
 ## Apoio ao cliente e contacto Aras Kargo
 
-O Peek não conseguiu ler o site da Aras Kargo, por isso esta página não indica telefone nem email: o Peek só lista contactos lidos diretamente nas páginas oficiais da transportadora.
+O centro de atendimento da Aras Kargo responde no 444 25 52, de segunda a sábado, das 8h30 às 18h00, hora da Turquia; o número da sede é o +90 216 538 55 00. Ambos estão na [página de contactos](https://www.araskargo.com.tr/en/contact), também em inglês, e podes escrever pelo [formulário](https://www.araskargo.com.tr/en/support/write-to-us).
 
 Numa compra online, fala primeiro com a loja que reservou o envio. No Peek, o local de cada movimento indica a delegação ou o centro de transferência, e o local de entrega identifica a delegação que entregou: fornece esse nome ao pedir ajuda.
 
@@ -127,7 +127,7 @@ Tem 13 dígitos no código do Peek. Os que começam por 60 ou 65, como `60482917
 
 ### Como contactar a Aras Kargo?
 
-Pergunta primeiro à loja que contratou a entrega. Como o Peek não conseguiu ler o site da Aras Kargo, esta página não indica telefone nem email.
+Pergunta primeiro à loja que contratou a entrega. O centro de atendimento da Aras Kargo responde no 444 25 52, de segunda a sábado, das 8h30 às 18h00, hora da Turquia.
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – nomes, formato de 13 dígitos e prefixos 60 e 65, rastreio e ligação, secções e textos turcos com respetivas etapas, aviso sem resultados, dia previsto de entrega, hora da Turquia, campos lidos e ignorados pelo Peek

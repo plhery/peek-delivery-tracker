@@ -3,7 +3,7 @@ title: InPost pakket volgen: nummers, statussen en pakketkluis
 description: Volg een InPost-pakket in het VK, Polen, Italië of Portugal: JD/JJD/8YDR- en 24-cijferige nummers, Yodel by InPost, 3–5 dagen afhaaltijd en telefoonnummers.
 slug: inpost-pakket-volgen
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Volg een InPost-pakket (of Yodel by InPost) in het Verenigd Koninkrijk, Polen, Italië of Portugal door je trackingnummer (`JD`/`JJD` + 16 cijfers, `8YDR` + 9 cijfers, 24 cijfers of 8 cijfers) in het vak hierboven te plakken of op je lokale InPost-site zoals [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Vraag het trackingnummer aan de winkel of verkoper — je afhaalcode voor de kluis (9 cijfers in het VK, 6-cijferige pincode in Portugal) opent de kluis pas zodra het pakket is aangekomen (je hebt 3 dagen om af te halen in het VK en ongeveer 3 in Italië).
@@ -76,7 +76,7 @@ Zoals vermeld op 9 november 2026:
 
 - **VK:** 0330 335 0950 tegen het lokale tarief van je netwerk, maandag tot en met vrijdag 7:00 tot 22:00 uur, in het weekend 8:00 tot 20:00 uur, of "Leave a message" op [de helppagina van InPost](https://inpost.co.uk/yodel-help).
 - **Polen:** een contactformulier, een AI-chatassistent in de InPost Mobile-app, +48 722 444 000 of +48 746 600 000, of een brief aan InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italië:** +39 0238582894, maandag tot en met zaterdag 8:00–20:00, of servizioclienti@inpost24.it.
+- **Italië:** +39 0238582894, maandag tot en met zaterdag 8:00–20:00, of [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugal:** 211 245 624, op werkdagen 9:00–18:00.
 
 ## Een InPost-pakket volgen met Peek
@@ -109,7 +109,7 @@ InPost UK meldt aan afzenders dat bezorging tot 3 werkdagen duurt naar een kluis
 
 ### Hoe neem ik contact op met de klantenservice van InPost?
 
-VK: `0330 335 0950` (ma–vr 7:00–22:00, weekend 8:00–20:00) of "Leave a message" op [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polen: `+48 722 444 000` / `+48 746 600 000` of AI-chat in InPost Mobile. Italië: `+39 0238582894` (ma–za 8:00–20:00) of `servizioclienti@inpost24.it`. Portugal: `211 245 624` (werkdagen 9:00–18:00). In het VK zegt InPost dat terugbetalingen worden afgehandeld door de winkelier of marktplaats.
+VK: `0330 335 0950` (ma–vr 7:00–22:00, weekend 8:00–20:00) of "Leave a message" op [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polen: `+48 722 444 000` / `+48 746 600 000` of AI-chat in InPost Mobile. Italië: `+39 0238582894` (ma–za 8:00–20:00) of [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugal: `211 245 624` (werkdagen 9:00–18:00). In het VK zegt InPost dat terugbetalingen worden afgehandeld door de winkelier of marktplaats.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 uur, internationale pakketten, codes, Tracking → Receiving, Remote Opening, bezorgtijden (gelezen 9 november 2026)
@@ -124,7 +124,7 @@ VK: `0330 335 0950` (ma–vr 7:00–22:00, weekend 8:00–20:00) of "Leave a mes
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania op Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – nummer, pincode, codes, Apri a distanza, omleidingslink, telefoon, problemen (gelezen 9 november 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – ongeveer 3 dagen, gratis retour (gelezen 9 november 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – zeldzame verlengingen
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – zeldzame verlengingen
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 tekens
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – pincode, identiteitsbewijs, 5 of 8 dagen
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – afzender, 5 dagen, punt buiten dienst, punt wijzigen, claims, telefoon en uren (gelezen 9 november 2026)

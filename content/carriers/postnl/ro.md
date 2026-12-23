@@ -3,7 +3,7 @@ title: Urmărire PostNL: numere, statusuri și livrare externă
 description: Urmărire PostNL în afara Țărilor de Jos: ce înseamnă numerele NL și 3S, ce spun statusurile postnl.post, cine livrează în țara ta și pe cine întrebi.
 slug: postnl-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL este poșta olandeză. Trimite colete și scrisori de la magazine olandeze în străinătate, iar prin Spring GDS, divizia sa internațională, transportă colete pentru vânzători online din întreaga lume. Ambele se urmăresc pe site-ul internațional al PostNL, [postnl.post](https://postnl.post/), sau în caseta de mai sus. În țara ta, coletul este livrat de un transportator local, adesea poșta națională. Numărul se află în e-mailul de expediere al magazinului sau pe pagina comenzii tale.
@@ -109,8 +109,8 @@ De obicei poșta națională. Spring GDS, divizia internațională a PostNL, spu
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 de numere, bară de progres, formulări ale scanărilor, răspunsuri „not found” și „incorrect”, destinație, contactează magazinul tău online
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – coduri de bare 3S de 13 sau 15 caractere, cod de client din litere, interval S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 3S de 13 caractere și destinații, cod de bare al partenerului, Parcel Non-EU C și CW, LA/LW, RI/RF, UL, act adițional SUA pentru vămuire și taxe preplătite
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – coduri de bare 3S de 13 sau 15 caractere, cod de client din litere, interval S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 3S de 13 caractere și destinații, cod de bare al partenerului, Parcel Non-EU C și CW, LA/LW, RI/RF, UL, act adițional SUA pentru vămuire și taxe preplătite
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – parte din grupul PostNL, comerț electronic transfrontalier
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – serviciu poștal local, partener local, format de număr, prima scanare, pauze de tranzit și vamă, livrat dar neprimit, reclamații, retururi, relivrări, fără contact direct cu consumatorii
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – întrebările despre urmărire merg la magazinul online

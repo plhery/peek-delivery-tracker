@@ -3,7 +3,7 @@ title: Spåra InPost: nummer, statusar och paketbox
 description: Spåra ett InPost-paket i Storbritannien, Polen, Italien eller Portugal: JD/JJD/8YDR- och 24-siffriga nummer, Yodel by InPost, 3–5 dagars hämttid och support.
 slug: inpost-spara-paket
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Spåra ett paket med InPost (eller Yodel by InPost) i Storbritannien, Polen, Italien eller Portugal genom att klistra in ditt spårningsnummer (`JD`/`JJD` + 16 siffror, `8YDR` + 9 siffror, 24 siffror eller 8 siffror) i rutan ovan eller på din lokala InPost-sida som [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Få spårningsnumret från butiken eller säljaren — din hämtningskod till boxen (9 siffror i Storbritannien, 6-siffrig PIN i Portugal) öppnar bara boxen när paketet kommit fram (du har 3 dagar på dig att hämta i Storbritannien och cirka 3 i Italien).
@@ -76,7 +76,7 @@ Enligt uppgifter den 9 november 2026:
 
 - **Storbritannien:** 0330 335 0950 till ditt näts lokaltaxa, måndag till fredag 7–22, helger 8–20, eller "Leave a message" på [InPosts hjälpsida](https://inpost.co.uk/yodel-help).
 - **Polen:** ett kontaktformulär, en AI-chattassistent i appen InPost Mobile, +48 722 444 000 eller +48 746 600 000, eller brev till InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italien:** +39 0238582894, måndag till lördag 8.00–20.00, eller servizioclienti@inpost24.it.
+- **Italien:** +39 0238582894, måndag till lördag 8.00–20.00, eller [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugal:** 211 245 624, vardagar 9.00–18.00.
 
 ## Spåra ett InPost-paket med Peek
@@ -109,7 +109,7 @@ InPost UK uppger för avsändare att leveransen tar upp till 3 arbetsdagar till 
 
 ### Hur kontaktar jag InPosts kundservice?
 
-Storbritannien: `0330 335 0950` (mån–fre 7–22, helger 8–20) eller "Leave a message" på [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polen: `+48 722 444 000` / `+48 746 600 000` eller AI-chatt i InPost Mobile. Italien: `+39 0238582894` (mån–lör 8.00–20.00) eller `servizioclienti@inpost24.it`. Portugal: `211 245 624` (vardagar 9.00–18.00). I Storbritannien säger InPost att återbetalningar hanteras av återförsäljaren eller marknadsplatsen.
+Storbritannien: `0330 335 0950` (mån–fre 7–22, helger 8–20) eller "Leave a message" på [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polen: `+48 722 444 000` / `+48 746 600 000` eller AI-chatt i InPost Mobile. Italien: `+39 0238582894` (mån–lör 8.00–20.00) eller [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugal: `211 245 624` (vardagar 9.00–18.00). I Storbritannien säger InPost att återbetalningar hanteras av återförsäljaren eller marknadsplatsen.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 timmar, internationella paket, koder, Tracking → Receiving, Remote Opening, leveranstider (läst 9 november 2026)
@@ -124,7 +124,7 @@ Storbritannien: `0330 335 0950` (mån–fre 7–22, helger 8–20) eller "Leave 
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania på Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – nummer, PIN, koder, Apri a distanza, omdirigeringslänk, telefon, problem (läst 9 november 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – cirka 3 dagar, gratis retur (läst 9 november 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – sällsynta förlängningar
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – sällsynta förlängningar
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 tecken
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, id, 5 eller 8 dagar
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – avsändare, 5 dagar, utlämningsställe ur funktion, byte av ställe, reklamationer, telefon och tider (läst 9 november 2026)

@@ -3,7 +3,7 @@ title: DSV 物流查询：运单号、状态与 DB Schenker
 description: 查询 DSV 陆运、空运、海运及原 DB Schenker 货运：如何选单号、myDSV 与 Schenker 状态含义、派送、清关、理赔与联系方式。
 slug: dsv-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV 是一家丹麦运输与物流集团，提供陆运、空运和海运服务，并于 2025 年从德国铁路（Deutsche Bahn）收购了 Schenker（DB Schenker）。在 dsv.com 的“Track your shipment”查询框里有两个入口：“Track DSV shipment”会打开 DSV 自己的查询系统 myDSV，“Track Schenker shipment”则打开原 DB Schenker 的查询系统，均无需账号。单号由订舱或下单运输的一方提供，通常是寄件人或商家；把它粘贴到上方输入框即可查询。
@@ -123,8 +123,8 @@ Peek 会显示当前状态、DSV 原文的每个环节及其城市和国家，�
 其帮助页面没有提供查件电话。请使用 dsv.com 上的联系表单或查找当地 DSV 办事处。DSV A/S 法律声明中的丹麦电话 +45 43 20 30 40 并非查件专线。
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – 无需账号查询、两个查询入口、dbschenker.com 并入 dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – 公开与私密视图、扫描记录、通知、签收凭证
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – 无需账号查询、两个查询入口、dbschenker.com 并入 dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – 从取件到送达的状态通知、签收凭证
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – DSV 与 Schenker 查询系统、eClaims、整合前保留 Schenker 系统
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – 联系表单、过渡期两套 myDSV 版本
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – 覆盖 90 多个国家、办事处查询

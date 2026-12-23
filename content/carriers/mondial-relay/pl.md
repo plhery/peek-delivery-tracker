@@ -3,7 +3,7 @@ title: Śledzenie Mondial Relay: statusy, InPost, Vinted i odbiór
 description: Śledź paczkę Mondial Relay w Polsce: 8-cyfrowy numer nadania, znaczenie francuskich statusów po polsku, powiązanie z Grupą InPost, odbiór w punkcie i kontakt.
 slug: sledzenie-mondial-relay
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Mondial Relay to francuski przewoźnik paczkowy należący od 2021 roku do wywodzącej się z Polski **Grupy InPost**, specjalizujący się w dostawach do punktów odbioru (*Points Relais* w lokalnych sklepach), automatów paczkowych (*Lockers*) oraz pod adres domowy. Aby sprawdzić status przesyłki, wpisz 8-cyfrowy numer nadania wraz z kodem pocztowym odbiorcy na stronie `mondialrelay.fr` (lub `.be` / `.nl`) bądź w aplikacji Mondial Relay — albo wklej sam numer w polu powyżej.
@@ -60,8 +60,8 @@ Przy dostawie do punktu lub automatu poczekaj na status `Disponible…` (albo po
 ## Kontakt z Mondial Relay i InPost
 
 - **Polska (InPost sp. z o.o.):** siedziba przy `ul. Pana Tadeusza 4, 30-727 Kraków`; infolinia pod numerami **`746 600 000`** oraz **`722 444 000`**, czat w aplikacji InPost Mobile oraz formularz reklamacyjny online (w sprawach usług powszechnych i pocztowych w Polsce prawa reklamacyjne opisuje też Centrum Informacji Konsumenckiej UKE).
-- **Francja i Beneluks (Mondial Relay SASU):** siedziba przy `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` we Francji (rejestr handlowy Lille Métropole `385 218 631`), część luksemburskiej spółki InPost S.A. dysponującej ok. 95 000 automatów i punktów odbioru w 9 krajach Europy (1,4 mld przesyłek w 2025 r.). Kontakt z obsługą klienta i formularz zgłoszeń są dostępne na `mondialrelay.fr` (w Holandii Mondial Relay przechodzi stopniowo pod szyld InPost na `inpost.nl`, zachowując obsługę na `mondialrelay.nl`).
-- **Hiszpania i Portugalia (InPost):** Hiszpania pod numerem `900 900 137` (bezpłatny w Hiszpanii) lub `+34 938 16 62 34` (dostępny z każdego kraju, pon.–pt. 8:30–20:00, sob. 9:00–13:00); Portugalia pod numerem `211 245 624` (pon.–pt. 9:00–18:00).
+- **Francja i Beneluks (Mondial Relay SASU):** siedziba przy `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` we Francji (rejestr handlowy Lille Métropole `385 218 631`), część luksemburskiej spółki InPost S.A. dysponującej ok. 95 000 automatów i punktów odbioru w 9 krajach Europy (1,4 mld przesyłek w 2025 r.). Obsługa klienta we Francji: [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (stawka jak za połączenie lokalne, pon.–pt. 8:00–19:00, sob. 8:00–18:00) lub [formularz kontaktowy](https://www.mondialrelay.fr/contact-clients-particuliers/) (w Holandii Mondial Relay przechodzi stopniowo pod szyld InPost na `inpost.nl`, zachowując obsługę na `mondialrelay.nl`).
+- **Hiszpania i Portugalia (InPost):** Hiszpania pod numerem `900 900 137` (bezpłatny w Hiszpanii) lub `+34 938 16 62 34` (dostępny z każdego kraju, pon.–pt. 8:30–20:30, sob. 9:00–13:00); Portugalia pod numerem `211 245 624` (pon.–pt. 9:00–18:00).
 
 > Otrzymałeś SMS lub e-mail z prośbą o drobną dopłatę do paczki Mondial Relay? Nie otwieraj linku. Francuski rządowy serwis *Cybermalveillance.gouv.fr* przypomina, że Mondial Relay nigdy nie żąda dopłacania dodatkowych opłat przez SMS ani e-mail. Fałszywe wiadomości podszywające się pod Mondial Relay zgłosisz na adres **`phishing@inpost-group.com`**, a próby wyłudzeń na Vinted przez przycisk „Napisz do nas” w Centrum Pomocy Vinted. Więcej wskazówek w poradniku [fałszywe SMS-y o dopłacie do paczki](guide:delivery-scam-texts).
 

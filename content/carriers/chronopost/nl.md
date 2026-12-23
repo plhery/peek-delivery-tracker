@@ -3,7 +3,7 @@ title: Chronopost tracking: nummers, statussen en afhaalpunten
 description: Volg een Chronopost Frankrijk-pakket: 13- en 15-tekens DPD-nummers, vertaling van Franse statussen, 8 dagen Pickup-bewaring en 09 69 39 13 91.
 slug: chronopost-tracking
 published: 2026-11-28
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost is de expresvervoerder van het Franse La Poste Groupe (onderdeel van Geopost naast DPD). Plak je pakketnummer van 13 tekens (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 cijfers of 14/15 tekens in het vak hierboven (of op chronopost.fr) om je zending te volgen — hieronder vind je uitleg bij de Franse statussen van Chronopost, de bewaartermijnen bij Pickup-afhaalpunten en -pakketkluizen (8 en 5 dagen) en de contactgegevens.
@@ -66,7 +66,7 @@ Bij een Pickup-afhaalpunt of -kluis heb je de Pickup Pass (QR-code) of de codes 
 De eigen contactpagina van Chronopost staat op chronopost.fr. La Poste Groupe en Pickup noemen ook:
 
 - **Léonard**, de chatbot van Chronopost, voor bezorgvragen; ingewikkelde gevallen gaan naar een medewerker.
-- **Telefoon** 09 69 39 13 91.
+- **Telefoon** 09 69 39 13 91 (normaal tarief), maandag tot en met vrijdag van 8.00 tot 19.00 uur, behalve op feestdagen, en zaterdag van 8.00 tot 12.00 uur.
 - Shop2Shop-pakketten: chronoshop2shop.fr.
 
 Als Chronopost een schriftelijke, gedateerde en ondertekende klacht minstens twee maanden onbeantwoord laat, of als je het niet eens bent met het antwoord, kun je je binnen een jaar na de klacht wenden tot de Médiateur du Groupe La Poste.

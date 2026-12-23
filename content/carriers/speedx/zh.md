@@ -3,7 +3,7 @@ title: SpeedX 物流查询：单号格式、状态说明与客服联系
 description: 查询美国 SpeedX 包裹：SPX 单号格式与查找方式、英文物流状态中文说明、派送未成功与签收照片查看，以及客服聊天与联系方式。
 slug: speedx-tracking
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX（Speed Xpress Inc.，位于纽约州 New Hyde Park）是一家美国末端派送公司，负责将网购订单直接送货上门。你可以在 [tracking.speedx.io](https://tracking.speedx.io/) 查询包裹，或直接把单号粘贴到上方输入框中。单号来自你下单的商家：SpeedX 会先为商家生成面单，因此商家在 SpeedX 实际揽收包裹之前就已经拿到单号。
@@ -81,8 +81,8 @@ SpeedX 的官方查询页面仅提供英文。以下按常见顺序列出包裹�
 SpeedX 在其[客服支持页面](https://speedx.io/customer-service-and-support/)列出的美国收件人联系渠道如下：
 
 - **在线聊天：** 聊天机器人 Miles，每天美东时间 8:00 至 20:00 提供服务。打开查询页并输入单号后，屏幕下方角落会出现聊天入口。
-- **电话：** 1-949-667-6769，周一至周五美东标准时间 9:00 至 21:00，周末 11:00 至 20:00。同一页面上也同时写着 SpeedX 不设电话客服并引导使用 Miles，因此致电后大概率会被转到在线聊天。
-- **电子邮件：** speedxops@speedx.io。
+- **电话：** 1-948-218-8088，周一至周五美东标准时间 9:00 至 21:00，周末 11:00 至 20:00。同一页面上也同时写着 SpeedX 不设电话客服并引导使用 Miles，因此致电后大概率会被转到在线聊天。
+- **电子邮件：** speedxsupport@speedx.io。
 
 ## 使用 Peek 查询 SpeedX 包裹
 

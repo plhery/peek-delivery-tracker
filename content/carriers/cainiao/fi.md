@@ -3,7 +3,7 @@ title: Cainiao-seuranta: numerot, tilat ja asiakaspalvelu
 description: Seuraa AliExpressin Cainiao-pakettia: mitkä numerot kuuluvat Cainiaolle, mitä kukin tila tarkoittaa, missä noutamaton paketti odottaa ja keneen ottaa yhteyttä.
 slug: cainiao-paketin-seuranta
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao on Alibaban logistiikkakonserni: se kuljettaa paketteja ulkomaille AliExpressin kaltaisten alustojen myyjille, ja sen seurantasivusto [global.cainiao.com](https://global.cainiao.com/) seuraa vain Cainiaon ja AliExpressin paketteja. Kirjoita numero sinne tai yllä olevaan kenttään. AliExpressissä numero löytyy kohdasta My Orders: etsi tilaus ja klikkaa Tracking.
@@ -69,7 +69,7 @@ Espanjassa, missä Cainiaolla on oma verkosto ja se antaa [Ecoscooting](carrier:
 Tarkistettuna 9. lokakuuta 2026 Cainiaon englanninkielisellä yhteystietosivulla ei ole puhelinnumeroa. Se antaa:
 
 - **Sähköposti**: cainiaoglobalcs@service.cainiao.com nimellä "Customer Service", kertomatta ketä se palvelee.
-- **AliExpress-tilaukset**: linkki AliExpressin asiakaspalveluun, jonka Help Center tarjoaa 24/7-merkityn "Online Service" -palvelun.
+- **AliExpress-tilaukset**: linkki AliExpressin asiakaspalveluun, jonka Help Center tarjoaa "Online Service" -palvelun.
 
 Kiinankielisen sivuston numerot palvelevat Kiinaa ja kauppiaita. Aloita myyjästä tai AliExpressistä, sitten seurannassa näkyvästä kuljetusyhtiöstä.
 

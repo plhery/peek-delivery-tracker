@@ -3,7 +3,7 @@ title: Rastreamento DPD Belgium: status, entrega e contato
 description: Rastreie uma encomenda DPD na Bélgica: código de 14 dígitos, significado dos status da DPD, dias de entrega, pontos Pickup, extravios e telefone.
 slug: rastreamento-dpd-belgium
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 A DPD Belgium é a DPD (Belgium) N.V., a empresa da DPD que entrega encomendas na Bélgica. Rastreie uma encomenda com o número de 14 dígitos no Track & Trace da DPD em dpd.com/be, no aplicativo myDPD ou no campo acima.
@@ -85,7 +85,6 @@ O remetente é o cliente contratual da DPD e pode abrir chamado diretamente, ent
 O Peek não pode falar com a DPD nem com a loja por você. As páginas em inglês da DPD Belgium listam:
 
 - **Telefone:** 070/222 222 (€0,30 por minuto), de segunda a sexta, das 8h às 18h no horário da Bélgica.
-- **Chatbot:** a DPD também direciona destinatários ao seu chatbot.
 - **Formulário de chamado:** se você falou com o remetente e o problema não foi resolvido, a página de contato da DPD oferece um formulário para abrir um caso no atendimento.
 
 O site da DPD existe em inglês, francês e holandês. A DPD não informa quais idiomas a equipe telefônica fala.
@@ -134,7 +133,7 @@ Em endereço residencial, o motorista pode deixar com um vizinho. Se nenhum vizi
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – entrega domiciliar aos sábados, pontos Pickup
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – local seguro, vizinhos, atendimento ao cliente
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – falar primeiro com o remetente, telefone, formulário de chamado
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários do telefone, chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários do telefone, formulário web
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – encomendas extraviadas ou danificadas, horários do telefone
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – termos de uso do site da DPD (Belgium) NV
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto aduaneiro de €3 por tipo de produto até €150 desde 1º de julho de 2026, taxa de manuseio da União de €2 desde 1º de novembro de 2026

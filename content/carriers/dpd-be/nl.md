@@ -3,7 +3,7 @@ title: DPD België volgen — pakketnummer, Pickup en bezorging
 description: Volg je DPD Belgium pakket: 14-cijferig pakketnummer, bezorgdagen ma–za, myDPD live tracking, 5 dagen bij Pickup parcelshop, invoer en 070/222 222.
 slug: dpd-belgie-volgen
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 **DPD België** (*DPD (Belgium) N.V.*) is de Belgische pakketvervoerder binnen het DPD-netwerk voor binnenlandse en internationale pakketten in België ([dpd.com/be/nl/ontvangen](https://www.dpd.com/be/nl/ontvangen/)). Je volgt een zending met het **14-cijferige pakketnummer** via Track & Trace op `dpd.com/be`, in de myDPD-app of door het nummer hierboven in te plakken.
@@ -75,7 +75,7 @@ Zolang het pakket open is in Peek, of op de bezorgdag met meldingen aan, kijkt P
 Contactgegevens via [DPD België Contact](https://www.dpd.com/be/nl/contact/) (en [English Support](https://www.dpd.com/be/en/contact/)):
 
 - **Telefoon:** `070/222 222` (€ 0,30 per minuut), maandag tot en met vrijdag van **8:00 tot 18:00 uur**
-- **Chatbot & online contactformulier:** beschikbaar op [dpd.com/be/nl/contact](https://www.dpd.com/be/nl/contact/) (als contact met de afzender het probleem niet oplost)
+- **Online contactformulier:** beschikbaar op [dpd.com/be/nl/contact](https://www.dpd.com/be/nl/contact/) (als contact met de afzender het probleem niet oplost)
 - **Belangrijk:** Neem bij zoekgeraakte of beschadigde bestellingen eerst contact op met de webshop of verzender.
 
 ## Veelgestelde vragen

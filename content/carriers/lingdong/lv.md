@@ -3,7 +3,7 @@ title: Lingdong International izsekošana: SZLD numuri un statusi
 description: Sekojiet Lingdong International (领东国际) SZLD sūtījumam no Šeņdžeņas: numura formāts, statusu nozīme, apstāšanās pēc muitas un kontakti.
 slug: lingdong-sutijuma-sekosana
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) ir Šeņdžeņas ekspeditors, kas pārvadā pārrobežu e-komercijas sūtījumus no Ķīnas. Tā pavadzīmes sākas ar `SZLD`, kam seko desmit cipari: ielīmējiet savu numuru augstāk esošajā laukā vai ievadiet to vietnes lingdong56.com laukā 快件查询 (sūtījuma meklēšana). Paša Lingdong izsekošana parasti beidzas, tiklīdz sūtījums iziet importa muitu un tiek nodots vietējam piegādes pārvadātājam — ja atjauninājumi tur apstājas, pajautājiet pārdevējam vietējā pārvadātāja nosaukumu un tā izsekošanas numuru (vai meklējiet nodošanas numuru 渠道转单号 Lingdong izsekošanas lapā).
@@ -73,7 +73,7 @@ Lingdong nepublicē piegādes termiņus un noteikumus par piegādes mēģinājum
 
 Kā norādīts lingdong56.com, tikai ķīniešu valodā:
 
-- **Tālrunis**: divi Ķīnas mobilie numuri vietnes galvenē un kontaktu lapā (联系我们). Darba laiks un valodas nav norādītas.
+- **Tālrunis**: divi Ķīnas mobilie numuri vietnes galvenē un kontaktu lapā (联系我们): `173 3900 3327` un `18905025944` (no ārzemēm ar +86). Darba laiks un valodas nav norādītas.
 - **QQ**: vietnes tērzēšanas pogas cenu piedāvājumiem, lielapjoma darījumiem un problēmu sūtījumiem, prasībām un sūdzībām visas atver tērzēšanu QQ — Ķīnas ziņojumapmaiņas lietotnē.
 - **Adrese**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, Bao'an rajons, Šeņdžeņa.
 

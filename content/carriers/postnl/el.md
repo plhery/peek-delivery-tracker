@@ -3,7 +3,7 @@ title: Εντοπισμός PostNL: αριθμοί, καταστάσεις, δι
 description: Εντοπισμός PostNL εκτός Ολλανδίας: τι σημαίνουν οι αριθμοί NL και 3S, οι καταστάσεις του postnl.post, ποιος παραδίδει στη χώρα σας και πού απευθύνεστε.
 slug: postnl-entopismos-dematos
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 Η PostNL είναι τα ολλανδικά ταχυδρομεία. Στέλνει δέματα και επιστολές από ολλανδικά καταστήματα στο εξωτερικό, ενώ μέσω της Spring GDS, του διεθνούς της βραχίονα, μεταφέρει δέματα για ηλεκτρονικούς πωλητές σε όλο τον κόσμο. Και τα δύο εντοπίζονται στον διεθνή ιστότοπο της PostNL, [postnl.post](https://postnl.post/), ή στο πεδίο παραπάνω. Στη χώρα σας το δέμα παραδίδεται από έναν τοπικό μεταφορέα, συχνά τα εθνικά ταχυδρομεία. Ο αριθμός βρίσκεται στο email αποστολής του καταστήματος ή στη σελίδα της παραγγελίας σας.
@@ -109,8 +109,8 @@ updated: 2026-12-03
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 αριθμοί, γραμμή προόδου, διατυπώσεις σαρώσεων, απαντήσεις «not found» και «incorrect», προορισμός, επικοινωνήστε με το ηλεκτρονικό σας κατάστημα
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – γραμμωτοί κώδικες 3S 13 ή 15 χαρακτήρων, αλφαβητικός κωδικός πελάτη, εύρος S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 3S 13 χαρακτήρων και προορισμοί, γραμμωτός κώδικας συνεργάτη, Parcel Non-EU C και CW, LA/LW, RI/RF, UL, συμπληρωματική συμφωνία ΗΠΑ για εκτελωνισμό και προπληρωμένους δασμούς
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – γραμμωτοί κώδικες 3S 13 ή 15 χαρακτήρων, αλφαβητικός κωδικός πελάτη, εύρος S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 3S 13 χαρακτήρων και προορισμοί, γραμμωτός κώδικας συνεργάτη, Parcel Non-EU C και CW, LA/LW, RI/RF, UL, συμπληρωματική συμφωνία ΗΠΑ για εκτελωνισμό και προπληρωμένους δασμούς
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – μέλος του ομίλου PostNL, διασυνοριακό ηλεκτρονικό εμπόριο
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – τοπική ταχυδρομική υπηρεσία, τοπικός συνεργάτης, μορφή αριθμού, πρώτη σάρωση, παύσεις στη διαμετακόμιση και στο τελωνείο, παραδόθηκε αλλά δεν παραλήφθηκε, αποζημιώσεις, επιστροφές, επαναπαραδόσεις, καμία επικοινωνία με καταναλωτές
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – οι ερωτήσεις εντοπισμού πηγαίνουν στο ηλεκτρονικό κατάστημα

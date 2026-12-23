@@ -3,14 +3,14 @@ title: Suivi Yunda Express : bordereaux chinois, statuts et 95546
 description: Suis un colis Yunda Express (韵达快递) en Chine : numéros à 13 et 15 chiffres, étapes chinoises, retours à l’expéditeur et support 95546 à Shanghai.
 slug: suivi-yunda
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, en chinois *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) est l’un des plus grands réseaux nationaux de messagerie express de Chine, basé dans le district de Qingpu à Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda assure la livraison express nationale, y compris e-commerce et express international, ainsi que l’entreposage, le fret (*韵达快运*), la chaîne du froid et des services de chaîne logistique. Tu peux vérifier un bordereau national sur [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) ou coller ton numéro Yunda à 13 ou 15 chiffres dans le champ ci-dessus.
 
 ## Numéros de suivi Yunda Express (bordereaux à 13 et 15 chiffres)
 
-Les numéros de suivi nationaux Yunda Express en Chine sont composés uniquement de **13 ou 15 chiffres** :
+Les numéros de suivi nationaux Yunda Express en Chine sont composés uniquement de **13 ou 15 chiffres** et ne commencent pas par `76` ou `77` (Yunda considère ces numéros comme internationaux et renvoie vers son site international) :
 
 | Format (inventé) | Ce que c’est |
 | --- | --- |

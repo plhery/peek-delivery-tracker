@@ -3,7 +3,7 @@ title: Huaya Express csomagkövetés: HYYT-számok és hol állnak meg
 description: Kövess Huaya Express (华亚运通) csomagot Kantonból: HYYT…GZ formátum, a beolvasások jelentése, miért állnak le a frissítések az átadásnál és kihez fordulj.
 slug: huaya-express-csomagkovetes
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 A Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) egy kantoni (Guangzhou) szállítmányozó, amely online rendeléseket küld Kínából külföldre. A Huaya nem tesz közzé számformátumot; a Peek által ismert fuvarlevelek `HYYT`, tizenkét számjegy és `GZ` alakúak: illeszd be a sajátodat a fenti mezőbe, vagy kövesd a 物流跟踪 (logisztikai követés) linket a hyytgz.com felső menüjében. A Huaya követése az `It has been handed over to the service provider.` sornál vagy a helyi futár néhány beolvasása után ér véget (az USA-ban olykor egészen a `Delivered` állapotig), és soha nem nevezi meg ezt a futárt vagy a számát, kivéve egy németországi DHL-vonalat és egy Mexikóba tartó vonalat, ahol a DHL és a J&T Express beolvasásait másolja, valamint egy svéd vonalat, amely az Early Bird nevét említi.
@@ -63,7 +63,7 @@ A Huaya követési naplója nem nevez meg kézbesítő céget és második szám
 
 Amit a hyytgz.com felsorol, mind kínaiul:
 
-- **Telefon**: 18039073131, amelyet az oldal a vállalati ügyfélszolgálati forródrótnak nevez (公司服务热线). Ez egy kínai mobilszám: a kontinentális Kínán kívülről híva tedd elé a +86 előhívót. Nyitvatartási idő vagy nyelv nincs megadva.
+- **Telefon**: 18039073131, amelyet az oldal a vállalati ügyfélszolgálati forródrótnak nevez (公司服务热线), továbbá 19927659392, a kapcsolati oldalon pedig 15659593733 (WeChaten is). Ezek kínai mobilszámok: a kontinentális Kínán kívülről híva tedd elé a +86 előhívót. Nyitvatartási idő vagy nyelv nincs megadva.
 - **E-mail**: 2065332407@qq.com, céges e-mailként (公司邮箱) feltüntetett QQ Mail cím.
 - **Űrlap**: a 投诉建议 (panaszok és javaslatok) oldal a nevedet, mobilszámodat, e-mail-címedet és üzenetedet kéri.
 - **Helyszín**: Kanton Baiyun kerülete (广州市白云区), ahogy az oldalainak lábléce megadja.
@@ -96,7 +96,7 @@ A Huaya szakasza véget ér, amint az országod helyi futára felveszi a csomago
 
 ### Kihez forduljak eltűnt vagy késő Huaya Express csomag esetén?
 
-Fordulj ahhoz a bolthoz vagy piactérhez, ahol vásároltál: a Huaya reklamációs feltételei feladóknak szólnak, és a hyytgz.com csak egy kínai mobil forródrótot (`18039073131`), egy QQ Mail címet (`2065332407@qq.com`) és egy panaszűrlapot sorol fel, mind kínaiul, címzetteknek szóló oldal nélkül.
+Fordulj ahhoz a bolthoz vagy piactérhez, ahol vásároltál: a Huaya reklamációs feltételei feladóknak szólnak, és a hyytgz.com csak kínai mobilszámokat (`18039073131`, `19927659392`, `15659593733`), egy QQ Mail címet (`2065332407@qq.com`) és egy panaszűrlapot sorol fel, mind kínaiul, címzetteknek szóló oldal nélkül.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (főoldal)](http://hyytgz.com/) – cégnév és logó, kiszolgált boltok, fő szolgáltatások, a 物流跟踪 linkek (kínai és angol követő, 17TRACK), forródrót, céges e-mail, Baiyun cím

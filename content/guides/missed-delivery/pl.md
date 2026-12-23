@@ -4,7 +4,7 @@ description: Awizo w skrzynce lub SMS (Poczta Polska, Pocztex, DPD, InPost): ile
 slug: awizo-jak-odebrac-paczke
 picture: Drzwi wejściowe z awizo wsuniętym pod spód, furgonetka już daleko i zdyszany Pip, który przybiegł chwilę za późno.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Awizo (papierowe zawiadomienie w skrzynce albo SMS/e-mail eINFO:awizo) oznacza, że przewoźnik nie zastał cię przy próbie doręczenia i przekazał przesyłkę do odbioru. W Poczcie Polskiej masz 14 dni na odbiór w placówce (w Pocztex Kurier 7 dni) i wystarczy ci dokument tożsamości lub aplikacja mObywatel, a DPD może skierować paczkę do punktu DPD Pickup, skąd odbierzesz ją z PIN-em lub kodem 2D z wiadomości.
@@ -121,7 +121,7 @@ Formalna reklamacja usługi pocztowej ma swoje zasady:
 Kto odpowiada za paczkę, która do ciebie nie dotarła, opisuje poradnik [paczka doręczona, a jej nie ma](guide:delivered-not-received).
 
 :::sources
-- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – § 23–26 i § 30–35: tożsamość, awizo, SMS i e-mail, awizo bez próby doręczenia, 7 i 14 dni, przechowywanie, pełnomocnictwo pocztowe
+- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – § 23–26 i § 30–35: tożsamość, awizo, SMS i e-mail, awizo bez próby doręczenia, 7 i 14 dni, przechowywanie, pełnomocnictwo pocztowe
 - [Poczta Polska: Cennik opłat dodatkowych](https://cennik.poczta-polska.pl/plik,1/cennik_oplat_dodatkowych_01112025.pdf) – pełnomocnictwo pocztowe: 6,00 zł, 8,00 zł za miesiąc, 26,00 zł
 - [Poczta Polska: Regulamin usługi Pocztex w obrocie krajowym dla klienta biznesowego](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-biznesowego-obowiazuje-od-24.08.2026-r.pdf) – powiadomienie SMS lub e-mail zamiast papieru, przypomnienie, 7 dni w placówce, dyspozycja telefoniczna, kod odbioru, rąk własnych
 - [gov.pl: Otrzymuj wiadomości o nadejściu przesyłki (awizo) w formie SMS lub na adres e-mail](https://www.gov.pl/web/gov/otrzymuj-wiadomosci-o-nadejsciu-przesylki-awizo-w-formie-sms-lub-na-adres-e-mail) – eINFO:awizo, profil zaufany, bezpłatnie

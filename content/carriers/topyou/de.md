@@ -3,7 +3,7 @@ title: TopYou Sendungsverfolgung: TYZR-Nummer, Status, Zustellung
 description: TopYou (通邮 / SZTY56) Sendungsverfolgung aus China: TYZR…YQ-Nummer, englische Scans, Zusteller in DE/AT/CH (iMile, DHL, DPD, Post) und wen du kontaktierst.
 slug: topyou-sendungsverfolgung
 published: 2026-10-30
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 oder SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, nach eigenen Angaben 2016 in Shenzhen gegründet) ist ein chinesischer Spediteur mit internationalen Linien. Füg deine 17-stellige `TYZR…YQ`-Nummer oben ins Feld ein (oder in Großbuchstaben auf [track.szty56.com](https://track.szty56.com/)), um das Paket von China über Flug und Zoll bis zum Zusteller in Deutschland, Österreich oder der Schweiz (etwa iMile oder DHL in Deutschland, DPD in Österreich oder auf einer Post-Linie die Post) zu verfolgen.
@@ -96,7 +96,7 @@ Wie Abholung, Ausweis und Fristen genau laufen, steht unter [Zustellung verpasst
 
 ## TopYou Kontakt: wen du fragst
 
-Stand 16. November 2026 nennt TopYous Website, [szty56.com](https://www.szty56.com/), eine Telefonnummer in Shenzhen, +86 755 8181 9898, und Geschäftszeiten an Arbeitstagen von 9:00 bis 18:00 Uhr, ohne Zeitzone, aber keinen Service für Empfänger. Für deine Bestellung ist der Shop zuständig, der das Paket bei TopYou gebucht hat, und der Marktplatz, wenn der Shop nicht antwortet. Hat die Post in deinem Land das Paket, erreichst du sie so:
+Stand 23. Dezember 2026 nennt TopYous Website, [szty56.com](https://www.szty56.com/), eine Telefonnummer in Shenzhen, +86 755 8181 9898, eine Hotline, +86 180 2584 4454, die E-Mail-Adresse `2543370662@qq.com` und Geschäftszeiten an Arbeitstagen von 9:00 bis 18:00 Uhr, ohne Zeitzone, aber keinen Service für Empfänger. Für deine Bestellung ist der Shop zuständig, der das Paket bei TopYou gebucht hat, und der Marktplatz, wenn der Shop nicht antwortet. Hat die Post in deinem Land das Paket, erreichst du sie so:
 
 - **DHL (Deutschland):** 0228 4333112 für internationale Sendungen, Montag bis Freitag 8 bis 20 Uhr, Samstag 8 bis 18 Uhr, außer an bundeseinheitlichen Feiertagen. Halte die Sendungsnummer bereit, dazu deine Postnummer oder, ohne DHL-Konto, deine vollständige Adresse.
 - **Österreichische Post:** Privatkundenhotline +43 800 010 100, Montag bis Freitag 7 bis 19 Uhr, Samstag 8 bis 13 Uhr. Schriftlich geht es rund um die Uhr über das Kontaktformular auf post.at.

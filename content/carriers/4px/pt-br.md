@@ -3,7 +3,7 @@ title: Rastreamento 4PX: códigos, status, alfândega e contato
 description: Rastreie encomendas 4PX Express da China no Brasil: formato dos códigos 4PX e LP...CN, significado dos status em inglês, entrega local e suporte.
 slug: rastreamento-4px
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A 4PX (*递四方速递*, *4PX Express Co., Ltd.*) é uma empresa chinesa de logística internacional sediada em Shenzhen que despacha encomendas para lojas online e as entrega a uma transportadora local no país de destino para a última milha. Você pode acompanhar o envio no site da própria 4PX, em [track.4px.com](https://track.4px.com/), ou colando o código na caixa acima. O número é informado pela loja ou marketplace nos detalhes de envio do pedido.
@@ -94,7 +94,7 @@ Significa que o vendedor criou o envio e transmitiu os dados eletrônicos, mas a
 
 ### Quanto tempo a entrega da 4PX demora?
 
-A 4PX não divulga prazos oficiais ao destinatário; considere a estimativa informada pela loja ou marketplace no pedido. Sem movimentações por 15 dias, a própria 4PX classifica o pacote como parado (`Trajectory stalled`).
+A 4PX não divulga prazos oficiais ao destinatário; considere a estimativa informada pela loja ou marketplace no pedido. Aos vendedores, a 4PX informa, para pacotes pequenos, de 3 a 10, de 7 a 10 ou de 15 a 28 dias úteis, conforme o serviço. Sem movimentações por 15 dias, a própria 4PX classifica o pacote como parado (`Trajectory stalled`).
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – regras de código, rótulos de resumo, tradução, quadro Terminal Service Provider e seção de contato (`0755-23508000`, `track@4px.com`)

@@ -3,7 +3,7 @@ title: Urmărire colet SpeedX: statusuri, livrări ratate, contact
 description: Urmărește un colet SpeedX în SUA: cum arată un număr de urmărire SPX, ce înseamnă statusurile SpeedX, încercări de livrare, fotografii și contact suport.
 slug: speedx-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) este o companie de livrare pe ultimul kilometru care aduce comenzile online la ușă în Statele Unite. Urmărește un colet pe [tracking.speedx.io](https://tracking.speedx.io/) sau lipește numărul lui în caseta de mai sus. Numărul vine de la magazinul de la care ai comandat: SpeedX creează eticheta pentru magazin, așa că magazinul îl are înainte ca SpeedX să aibă coletul.
@@ -81,8 +81,8 @@ Când cel mai recent eveniment este o problemă (`Parcel Void`, `Parcel Disposal
 Canalele SpeedX pentru destinatarii din SUA, așa cum apar pe [pagina sa de suport](https://speedx.io/customer-service-and-support/):
 
 - **Chat:** Miles, chatbotul SpeedX, între 8:00 și 20:00 ET în fiecare zi. Deschide urmărirea, introdu numărul și chatul apare în colțul de jos al ecranului.
-- **Telefon:** 1-949-667-6769, între 9:00 și 21:00 EST de luni până vineri și între 11:00 și 20:00 EST în weekend. Aceeași pagină spune și că SpeedX nu are număr de telefon și trimite la Miles, așa că așteaptă-te să fii redirecționat spre chat.
-- **E-mail:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, între 9:00 și 21:00 EST de luni până vineri și între 11:00 și 20:00 EST în weekend. Aceeași pagină spune și că SpeedX nu are număr de telefon și trimite la Miles, așa că așteaptă-te să fii redirecționat spre chat.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## Urmărirea coletelor SpeedX cu Peek
 

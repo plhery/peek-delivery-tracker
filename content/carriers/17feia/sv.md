@@ -3,7 +3,7 @@ title: 17FEIA spårning: FEI…YQ-nummer, statusar och leverans
 description: Spåra ett 17FEIA-paket (一起飞) från Kina: 17-teckens FEI…YQ-format, "Awaiting carrie scan" och tullstatusar, överlämning till DPD/DHL/FedEx samt support.
 slug: 17feia-spara-paket
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Spåra ett paket från 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) från Kina genom att klistra in dess 17-teckens `FEI…YQ`-nummer (`FEI`, två bokstäver som `SZ`, tio siffror och `YQ`) i rutan ovan eller på www.17feia.com. 17FEIA skickar paket från sina lager i Shenzhen eller Shanghai, klarerar importtullen och lämnar över leveransen till en lokal partner — när dess uppgifter anger DPD Germany, DHL eller FedEx med ett partnernummer följer Peek överlämningen automatiskt.
@@ -55,7 +55,7 @@ I Peek spelar små bokstäver, mellanslag och bindestreck ingen roll.
 
 ## Vem levererar paket från 17FEIA
 
-Efter importtullen lämnar 17FEIA paketet till ett fraktbolag som tar det vidare till dig. Peek kunde inte kontrollera 17FEIA:s webbplats, så denna sida har ingen lista över dess partners eller leveransområden.
+Efter importtullen lämnar 17FEIA paketet till ett fraktbolag som tar det vidare till dig. På [17feia.com](https://www.17feia.com/) utlovar 17FEIA leverans på som snabbast 7 dagar i Europa, 6 dagar i Storbritannien och 12 dagar i USA.
 
 **Vad Peeks kod visar.** Peek känner till tre namn som 17FEIA ger sina partners: DPD-DE för [DPD Germany](carrier:dpd-de), DE-DHL för [DHL](carrier:dhl) i Tyskland och FEDEX-GROUND för [FedEx](carrier:fedex). Den läser fem destinationer i 17FEIA:s uppgifter: Tyskland, Frankrike, Nederländerna, Polen och USA. En historik i Peeks kod visar hur DHL i Tyskland tar emot ett paket på väg till Frankrike för att lämna över det till företaget som levererar där.
 
@@ -79,7 +79,7 @@ Efter importtullen lämnar 17FEIA paketet till ett fraktbolag som tar det vidare
 
 ## Kontakt och kundtjänst hos 17FEIA
 
-17FEIA:s webbplats svarade Peek med en botkontroll, så denna sida anger inga kontaktuppgifter för 17FEIA. För din beställning, fråga säljaren eller vidarebefordraren som beställde sändningen: de är 17FEIA:s kunder. För själva leveransen, fråga det levererande fraktbolaget.
+På [17feia.com](https://www.17feia.com/) anger 17FEIA (per den 23 december 2026) telefon `400-880-9976`, ett kinesiskt servicenummer, e-post `info@17feia.com` och kontorsadressen i Shanghai: `上海市闵行区中春路7001号明谷科技园G栋7层`. För din beställning, fråga säljaren eller vidarebefordraren som beställde sändningen: de är 17FEIA:s kunder. För själva leveransen, fråga det levererande fraktbolaget.
 
 ## Spåra ett 17FEIA-paket med Peek
 
@@ -113,7 +113,7 @@ Det lokala fraktbolag som 17FEIA lämnar över paketet till efter importklarerin
 
 ### Vem kontaktar jag om mitt 17FEIA-paket sitter fast eller saknas?
 
-Kontakta säljaren eller vidarebefordraren som beställde sändningen: de är 17FEIA:s kund (17FEIA:s webbplats svarade Peek med en botkontroll, så denna sida anger inget telefonnummer eller e-postadress för 17FEIA). När ett lokalt fraktbolag har skannat paketet kontaktar du det bolaget angående leveransen.
+Kontakta säljaren eller vidarebefordraren som beställde sändningen: de är 17FEIA:s kund (på webbplatsen anges telefon `400-880-9976` och e-post `info@17feia.com`). När ett lokalt fraktbolag har skannat paketet kontaktar du det bolaget angående leveransen.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tullavgift på 3 € per varupost upp till 150 € sedan 1 juli 2026, EU-hanteringsavgift på 2 € sedan 1 november 2026

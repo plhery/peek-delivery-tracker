@@ -3,7 +3,7 @@ title: Cainiao Sendungsverfolgung: Nummern, Status und Kontakt
 description: AliExpress-Paket mit Cainiao verfolgen: welche Nummern dazugehören, was die englischen Status bedeuten und wen du in Deutschland, Österreich und der Schweiz fragst.
 slug: cainiao-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao ist die Logistiksparte der Alibaba-Gruppe und verschickt Pakete über Grenzen hinweg, für Händler auf Plattformen wie AliExpress. Seine Tracking-Seite [global.cainiao.com](https://global.cainiao.com/) verfolgt nur Cainiao- und AliExpress-Pakete: Gib die Nummer dort ein oder füg sie oben ins Feld ein. Bei AliExpress steht sie in der Bestellung, laut AliExpress-Hilfe unter „My Orders“ und dann „Tracking“.
@@ -115,7 +115,7 @@ Keine, die Cainiao veröffentlicht: Stand 9. Oktober 2026 nennt keine Cainiao-Se
 - [Cainiao: Contact Cainiao](https://www.cainiao.com/en/about-us-contact-us.html) – E-Mail, AliExpress-Link, keine Telefonnummer
 - [Cainiao: 联系我们](https://www.cainiao.com/about-us-contact-us.html) – Nummern für China und für Händler
 - [Cainiao: Privacy Policy](https://global.cainiao.com/helpDoc.htm?policy=legal&slug=oiwe2j) – Datenschutz-E-Mail für EWR und Großbritannien
-- [AliExpress: How to track my package?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063468&language=en) – My Orders, Tracking, global.cainiao.com, Online Service 24/7
+- [AliExpress: How to track my package?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063468&language=en) – My Orders, Tracking, global.cainiao.com, Online Service
 - [AliExpress: I haven't received my parcel but it shows Delivered](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060071162&language=en) – Paketdienst vor Ort über Cainiaos Seite finden
 - [AliExpress: When will the seller send out the order?](https://service.aliexpress.com/page/knowledge?pageId=82&knowledge=1060063471&language=en) – Erstattung, wenn nicht rechtzeitig verschickt
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – was Peek liest und zeigt, `Shipment cancelled` bei geschlossenem Abholauftrag

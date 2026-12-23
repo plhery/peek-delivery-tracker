@@ -3,7 +3,7 @@ title: CTT Express Sendungsverfolgung: Status, Punkte & Kontakt
 description: CTT Express Paket in Spanien oder Portugal verfolgen: 22- und 25-stellige Nummern, spanische Statusmeldungen auf Deutsch, Collectt-Punkte und Kontakt.
 slug: ctt-express-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 CTT Express ist die spanische Express-Pakettochter der portugiesischen CTT-Gruppe (ehemals Tourline Express, 2019 umbenannt) und stellt in ganz Spanien — einschließlich der Balearen, Kanaren, Ceuta und Melilla — sowie in Portugal zu. Sie können Ihre Sendung im [Localizador](https://www.cttexpress.com/localizador-de-envios/) auf `cttexpress.com` abfragen oder die Nummer oben in das Suchfeld einfügen. Den Sendungscode erhalten Sie vom Händler sowie per SMS oder E-Mail von CTT Express. Verwechseln Sie das Unternehmen nicht mit [CTT](carrier:ctt), der portugiesischen Post: Eine Kennung mit Buchstaben und der Endung `PT` gehört zu [CTT](carrier:ctt).
@@ -57,7 +57,7 @@ Enthalten sind **zwei Zustellversuche**, der zweite am nächsten Werktag (ein dr
 
 Auch vorab lässt sich die Zustellung im Localizador anpassen — mit der vollständigen Sendungsnummer, der ursprünglichen Empfänger-Postleitzahl sowie der beim Kauf hinterlegten Telefonnummer oder E-Mail-Adresse. Zur Wahl stehen Adressänderung, Wunschtag, Vor- oder Nachmittagsfenster, Nachbar oder Collectt-Punkt. Änderungen greifen **nur vor dem Status `En reparto`** und können die Laufzeit um 24 Stunden verlängern. Eine neue Adresse im selben Zustellgebiet sowie die Umleitung an einen Collectt-Punkt sind **kostenlos** (Collectt ist auf Einzelsendungen bis 20 kg begrenzt, Gurtmaß Länge + Breite + Höhe maximal 160 cm und längste Seite höchstens 60 cm, ohne Nachnahme, Ausweisprüfung oder Rücktausch).
 
-**Collectt-Express-Punkte und Locky-Paketstationen:** CTT Express zählt über **20.000** Annahme- und Abholstellen sowie Locky-Schließfächer in Spanien und Portugal. Ein Collectt-Punkt bewahrt das Paket **10 Tage** lang auf (laut Zustellzeiten-FAQ bis zu 10 Werktage), ein Locky-Fach **5 Tage**; die Abholung erfolgt kostenlos per PIN aus der E-Mail bzw. SMS. Danach greifen die Versandbedingungen des Auftrags. Öffnet sich ein Locky-Fach nicht, hilft die Telefonnummer direkt am Automaten oder in der Tracking-E-Mail.
+**Collectt-Express-Punkte und Locky-Paketstationen:** CTT Express zählt über **20.000** Annahme- und Abholstellen sowie Locky-Schließfächer in Spanien und Portugal. Collectt-Punkte und Locky-Fächer bewahren das Paket **5 Tage** lang auf (Collectt-Punkte laut Zustellzeiten-FAQ bis zu 5 Werktage); die Abholung erfolgt kostenlos per PIN aus der E-Mail bzw. SMS. Danach greifen die Versandbedingungen des Auftrags. Öffnet sich ein Locky-Fach nicht, hilft die Telefonnummer direkt am Automaten oder in der Tracking-E-Mail.
 
 **In Portugal** gelten die Hilfeseiten von [CTT](carrier:ctt): Zum Collectt-Netz gehören dort *Lojas CTT*, *Pontos CTT*, *Payshop*-Stellen und *Cacifos Locky*. Nach einem Fehlversuch geht das Paket je nach Absendervorgabe an eine dieser Stellen, in einen neuen Versuch oder zurück. Für ein Expresso-Paket aus Spanien räumt CTT **10 Werktage** Abholfrist ein, für ein Locky-Fach **5 Tage**.
 
@@ -124,7 +124,7 @@ Nein. Der Localizador besitzt nur ein einziges Eingabefeld für die Sendungsnumm
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – Zustellfenster 9:00–19:00 Uhr, Samstage zu Weihnachten und Fahreranruf
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – kostenlose Änderungsmöglichkeiten vor `En reparto`
 - [CTT Express: Servicios incluidos y adicionales](https://www.cttexpress.com/servicios/incluidos-y-adicionales) – Zustellversuche, Collectt-Maßgrenzen (20 kg, 160 cm) und Zusatzschutz bis 2.000 €
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – über 20.000 Collectt-Punkte (10 Tage) und Locky-Schließfächer (5 Tage)
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – über 20.000 Collectt-Punkte und Locky-Schließfächer, 5 Tage Lagerfrist
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN-Abholung und kostenlose Umleitung
 - [CTT Express: Qué significa „aceptado por la última milla“](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – Bedeutung der Sortier- und Zustellstatus
 - [CTT Express: Pressemitteilung zu Sendungsfragen](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – Laufzeiten internationaler Sendungen

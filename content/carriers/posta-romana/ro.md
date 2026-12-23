@@ -3,10 +3,10 @@ title: Urmărire colet Poșta Română — coduri RO, vamă și contact
 description: Urmărește trimiteri Poșta Română: coduri de 13 caractere RO, statusuri Track & Trace, taxe vamale UE, tarif 18 lei, păstrare 5 zile și telefon 021 9393.
 slug: urmarire-colet-posta-romana
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
-**Poșta Română** (*Compania Națională Poșta Română*, CNPR) este furnizorul serviciului poștal universal din România și livrează în fiecare oraș și sat din țară ([posta-romana.ro](https://www.posta-romana.ro/)). Poți verifica o trimitere pe pagina oficială [Track & Trace Poșta Română](https://www.posta-romana.ro/track-trace.html) (disponibilă și în engleză la [Track & Trace EN](https://www.posta-romana.ro/en/track-trace.html)) sau lipind codul în câmpul de mai sus. Fiecare poștă națională publică date doar pentru segmentul propriu: coletele din străinătate apar mai întâi la poșta expeditorului și la Poșta Română abia după intrarea în România.
+**Poșta Română** (*Compania Națională Poșta Română*, CNPR) este furnizorul serviciului poștal universal din România și livrează în fiecare oraș și sat din țară ([posta-romana.ro](https://www.posta-romana.ro/)). Poți verifica o trimitere pe pagina oficială [Track & Trace Poșta Română](https://www.posta-romana.ro/track-trace.html) sau lipind codul în câmpul de mai sus. Fiecare poștă națională publică date doar pentru segmentul propriu: coletele din străinătate apar mai întâi la poșta expeditorului și la Poșta Română abia după intrarea în România.
 
 ## Formatul codului de urmărire Poșta Română
 
@@ -94,7 +94,7 @@ Pentru comenzile online din afara UE de până la € 150 se aplică TVA 21% (da
 Numărul de relații clienți este `021 9393` (luni–vineri, 08:00–20:00), iar adresa de e-mail `suportclienti@ro.post`. Reclamațiile nu se preiau telefonic, ci online prin [formularul de reclamații](https://www.posta-romana.ro/reclamatii-externe.html), la ghișeu sau prin poștă cu confirmare de primire.
 
 :::sources
-- [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – cod de 13 caractere, urmărire doar în România, trackerul poștei de destinație, formulare de reclamație, contact, avertisment privind frauda
+- [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – cod de 13 caractere, urmărire doar în România, trackerul poștei de destinație, formulare de reclamație, contact
 - [Poșta Română](https://www.posta-romana.ro/) – avertisment privind frauda
 - [Poșta Română: Ajutor (copie arhivată)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – servicii urmăribile, fiecare poștă pentru segmentul ei, despăgubire la orice oficiu, declarații vamale, TVA 21%, tariful de prezentare și cel de comisionariat, biroul de schimb, retur fără date, plată
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – taxa de € 3 pe articol de la 1 iulie 2026, EORI pentru cadouri

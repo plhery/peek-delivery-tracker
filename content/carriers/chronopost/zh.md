@@ -3,7 +3,7 @@ title: Chronopost 物流查询：单号格式、法语状态与取件点
 description: 查询法国 Chronopost 快递包裹：单号格式说明、法语物流状态中文对照、Pickup 自提点与自提柜保管期限，以及派送未成功和客服联系。
 slug: chronopost-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost 是法国邮政集团（La Poste Groupe）旗下的特快包裹快递服务。你可以在 Chronopost 官方查询页面查件，或直接将单号粘贴到上方输入框中。
@@ -66,7 +66,7 @@ Chronopost 官方物流状态全部使用法语。按包裹经过的先后顺序
 Chronopost 官方联系页面位于 chronopost.fr。La Poste 集团及 Pickup 还列出了以下渠道：
 
 - **Léonard**（Chronopost 的聊天机器人），用于解答派送问题；复杂情况会转接人工客服。
-- **电话：** 09 69 39 13 91。
+- **电话：** 09 69 39 13 91（普通话费），法国时间周一至周五 8:00–19:00（法定节假日除外），周六 8:00–12:00。
 - Shop2Shop 包裹请访问 chronoshop2shop.fr。
 
 如果你提交了书面、注明日期并签名的投诉，而 Chronopost 至少两个月未予答复，或你对其回复存有异议，可在投诉后一年内向法国邮政集团调解员（Médiateur du Groupe La Poste）申请调解。

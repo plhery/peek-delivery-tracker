@@ -3,7 +3,7 @@ title: Cainiao em Portugal: rastreio, estados e contactos
 description: A Cainiao é o grupo de logística da Alibaba. Vê os seus números e estados, como saber quem entrega em Portugal e os contactos da Cainiao e da Ecoscooting.
 slug: cainiao-rastreio
 published: 2026-10-11
-updated: 2026-11-12
+updated: 2026-12-24
 ---
 
 A Cainiao é o grupo de logística da Alibaba: envia para o estrangeiro as encomendas de vendedores de plataformas como o AliExpress, e o seu site de seguimento, [global.cainiao.com](https://global.cainiao.com/), só segue encomendas Cainiao e AliExpress. Escreve o número no site da Cainiao ou cola-o na caixa no topo desta página. No AliExpress, o número está na encomenda: a ajuda do AliExpress manda abrir «My Orders», encontrar a encomenda e carregar em «Tracking».
@@ -73,7 +73,7 @@ A 9 de outubro de 2026, a página de contacto da Cainiao, em inglês, não tinha
 - **E-mail:** cainiaoglobalcs@service.cainiao.com, como «Customer Service», sem dizer para quem.
 - **Encomendas AliExpress:** uma ligação ao serviço de clientes do AliExpress.
 
-Já a central de ajuda do próprio AliExpress tem um «Online Service» marcado 24/7.
+Já a central de ajuda do próprio AliExpress tem um «Online Service».
 
 Para Portugal, na mesma data, a Ecoscooting listava:
 

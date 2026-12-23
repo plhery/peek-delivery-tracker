@@ -3,10 +3,10 @@ title: Poșta Română Sendungsverfolgung: RO-Nummern und Zoll
 description: Poșta Română Sendung verfolgen: RO-Nummernformat, rumänische Status erklärt, Pakete aus dem Ausland, Zollgebühren, Reklamationen und Kontakt.
 slug: posta-romana-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
-Poșta Română (Compania Națională Poșta Română, CNPR) erbringt den Universaldienst für Post in Rumänien und liefert in jede Stadt und jedes Dorf des Landes. Verfolge eine Sendung auf ihrer [Track-&-Trace-Seite](https://www.posta-romana.ro/en/track-trace.html) oder füge die Nummer oben ein. Jede Post zeigt nur ihren eigenen Abschnitt des Weges, sodass das Tracking von Poșta Română ausschließlich Rumänien abdeckt: Ein Paket aus einem ausländischen Shop erscheint zunächst bei der Absenderpost und erst nach Ankunft in Rumänien bei Poșta Română. Du findest deine Nummer nicht? Siehe [Sendungsnummer finden](guide:find-tracking-number).
+Poșta Română (Compania Națională Poșta Română, CNPR) erbringt den Universaldienst für Post in Rumänien und liefert in jede Stadt und jedes Dorf des Landes. Verfolge eine Sendung auf ihrer [Track-&-Trace-Seite](https://www.posta-romana.ro/track-trace.html) oder füge die Nummer oben ein. Jede Post zeigt nur ihren eigenen Abschnitt des Weges, sodass das Tracking von Poșta Română ausschließlich Rumänien abdeckt: Ein Paket aus einem ausländischen Shop erscheint zunächst bei der Absenderpost und erst nach Ankunft in Rumänien bei Poșta Română. Du findest deine Nummer nicht? Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 ## Poșta Română Sendungsnummer: wie sie aussieht
 
@@ -106,7 +106,7 @@ Bei Online-Bestellungen ja. Für Bestellungen bis 150 € fallen 3 € EU-Zoll p
 021 9393, Montag bis Freitag 8:00 bis 20:00 Uhr rumänischer Zeit, oder per E-Mail an suportclienti@ro.post. Reklamationen nimmt Poșta Română nicht telefonisch an.
 
 :::sources
-- [Poșta Română: Track & Trace](https://www.posta-romana.ro/en/track-trace.html) – 13-Zeichen-Code, Tracking nur in Rumänien, Zielpost-Tracker, Reklamationsformulare, Kontakt, Betrugswarnung
+- [Poșta Română: Track & Trace](https://www.posta-romana.ro/track-trace.html) – 13-Zeichen-Code, Tracking nur in Rumänien, Zielpost-Tracker, Reklamationsformulare, Kontakt
 - [Poșta Română](https://www.posta-romana.ro/) – Warnung vor Betrug
 - [Poșta Română: Ajutor (archivierte Kopie)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – verfolgbare Dienste, Zuständigkeit der Postdienste, Entschädigung in jeder Postfiliale, Zollanmeldungen, 21 % MwSt., Gestellungs- und Abwicklungsgebühr, Auswechslungsamt, Rücksendungen ohne Daten, Zahlung, Selbstverzollung
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – 3 € Zoll je Artikel seit 1. Juli 2026, EORI für Geschenke

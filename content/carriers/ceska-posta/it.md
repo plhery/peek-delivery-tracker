@@ -3,7 +3,7 @@ title: Tracciamento Česká pošta (Poste Ceche) e Balíkovna
 description: Traccia un pacco Česká pošta o Balíkovna: formato del numero, stati spiegati in italiano, consegna mancata, tempi di ritiro, dogana e contatti.
 slug: tracciamento-ceska-posta
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 Česká pošta sono le poste nazionali della Repubblica Ceca, e Balíkovna è il loro marchio per i pacchi. Puoi tracciare una spedizione nella pagina in inglese [Track & Trace](https://www.postaonline.cz/en/trackandtrace) di Česká pošta, nell’app Pošta Online oppure incollando il numero nel riquadro in alto. Il codice è sull’etichetta di spedizione, nell’SMS o nell’email di Česká pošta, o sull’avviso in cassetta.
@@ -49,7 +49,7 @@ Track & Trace è disponibile in ceco e in inglese. Qui trovi le diciture inglesi
 - spostarlo a un altro ufficio postale;
 - farlo inoltrare a un altro indirizzo ceco a pagamento.
 
-**Balíkovna.** I punti di ritiro includono sportelli postali, negozi partner e locker self-service come AlzaBox, OX Point e Penguin Box. Il pacco attende 7 giorni di calendario in ufficio o negozio e 2 giorni lavorativi in un locker. Il termine Balíkovna non è prorogabile; ricevi un avviso SMS o email prima della scadenza e i pacchi non ritirati tornano al mittente. Se un armadietto non si apre, chiama il numero indicato o Balíkovna al 218 218 218.
+**Balíkovna.** I punti di ritiro includono sportelli postali, negozi partner e locker self-service come AlzaBox, Z-BOX, OX Point e Penguin Box. Il pacco attende 7 giorni di calendario in ufficio o negozio e in un locker fino alle 7:00 del secondo giorno lavorativo dopo che è pronto. Il termine Balíkovna non è prorogabile; ricevi un avviso SMS o email prima della scadenza e i pacchi non ritirati tornano al mittente. Se un armadietto non si apre, chiama il numero indicato o Balíkovna al 218 218 218.
 
 **Consegna a domicilio.** Balíkovna invia un SMS in giornata e l’autista chiama prima; se non ci sei, il pacco va al punto di ritiro più vicino. La maggior parte dei pacchi nazionali registrati si ritira in qualsiasi ufficio con il codice alfanumerico a sei caratteri e il tuo nome o numero di spedizione, senza documento d’identità — anche da parte di un’altra persona.
 
@@ -105,7 +105,7 @@ Balíkovna indica che la maggior parte dei pacchi è pronta per il ritiro il gio
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, orari
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – nessuna richiesta di pagamento o dati via link
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – avvisi su SMS ed email truffa
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – avvisi, 15 e 30 giorni
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – avvisi, 15 e 30 giorni
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – rete, consegna il giorno dopo, locker, 218 218 218
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 giorni di calendario, 2 giorni lavorativi in locker, consegna mancata, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – giacenza, mancata consegna, reso

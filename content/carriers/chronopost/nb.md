@@ -3,7 +3,7 @@ title: Chronopost sporing: numre, statuser og hentesteder
 description: Spor en Chronopost-pakke fra Frankrike: 13- og 15-tegns DPD-numre, franske statuser oversatt, 8 dagers Pickup-oppbevaring og 09 69 39 13 91.
 slug: chronopost-sporing
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost er ekspresspakketransportøren til franske La Poste Groupe (en del av Geopost sammen med DPD). Lim inn 13-tegns (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 sifre eller 14/15-tegns pakkenummer i feltet ovenfor (eller på chronopost.fr) for å spore sendingen din — nedenfor finner du norske oversettelser av Chronoposts franske statuser, oppbevaringsfrister hos Pickup-utleveringssteder og i pakkeboks (8 og 5 dager) samt kontaktinformasjon.
@@ -66,7 +66,7 @@ Hos et Pickup-utleveringssted eller en pakkeboks trenger du Pickup Pass (QR-kode
 Chronoposts egen kontaktside ligger på chronopost.fr. La Poste Groupe og Pickup nevner også:
 
 - **Léonard**, Chronoposts chatbot, for leveringsspørsmål; kompliserte saker går videre til en saksbehandler.
-- **Telefon** 09 69 39 13 91.
+- **Telefon** 09 69 39 13 91 (vanlig takst), mandag til fredag kl. 8–19 unntatt helligdager og lørdag kl. 8–12.
 - Shop2Shop-pakker: chronoshop2shop.fr.
 
 Hvis Chronopost lar en skriftlig, datert og signert klage stå ubesvart i minst to måneder, eller du bestrider svaret, kan du henvende deg til Médiateur du Groupe La Poste innen ett år etter klagen.

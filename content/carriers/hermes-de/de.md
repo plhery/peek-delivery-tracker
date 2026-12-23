@@ -3,7 +3,7 @@ title: Hermes Sendungsverfolgung: Status, PaketShop und Kontakt
 description: Hermes Sendungsverfolgung in Deutschland: Sendungsnummer (14–20 Zeichen), Status, 8–20 Uhr Zustellung, 7 Werktage PaketShop, 72 h Hermes Box und Kontaktformular.
 slug: hermes-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Verfolge dein Hermes-Paket direkt oben im Feld, in der [Sendungsverfolgung auf myhermes.de](https://www.myhermes.de/empfangen/sendungsverfolgung/) oder in der Hermes App: Die Sendungsnummer vom Absender hat 14 bis 20 Zeichen (etwa `H` plus 16 bis 19 Ziffern oder 14 Ziffern). Hermes Germany (Hamburg, Otto Group) stellt montags bis samstags zwischen 8 und 20 Uhr zu, lagert Inlandspakete 7 Werktage im PaketShop (72 Stunden in der Hermes Box) und ist für Empfänger nur über das Kontaktformular erreichbar — nicht per Hotline oder SMS.
@@ -101,7 +101,7 @@ Innerhalb Deutschlands dauert es laut Hermes bis zu 3 Werktage ab Versand (ohne 
 
 ### Wie lange liegt ein Hermes-Paket im PaketShop und kann jemand anderes es abholen?
 
-Im PaketShop liegt ein Inlandspaket 7 Werktage (in der Hermes Box 72 Stunden), ohne Verlängerung. Abholen mit unterschriebener [Vollmacht](https://www.myhermes.de/service/vollmacht/) und eigenem Ausweis ist möglich, sofern der Online-Shop Vollmachten zulässt; die Frist dafür gibt Hermes auf dem Vollmacht-Formular mit 7 Tagen nach Anlieferung an, auf einer Hilfeseite mit 10 Tagen.
+Im PaketShop liegt ein Inlandspaket 7 Werktage (in der Hermes Box 72 Stunden), ohne Verlängerung. Abholen mit unterschriebener [Vollmacht](https://www.myhermes.de/service/vollmacht/) und eigenem Ausweis ist möglich, sofern der Online-Shop Vollmachten zulässt; die Frist dafür gibt Hermes auf der Vollmacht-Seite mit 7 Werktagen nach Anlieferung an, auf einer Hilfeseite mit 10 Tagen.
 
 ### Wie erreiche ich den Hermes Kundenservice (Telefonnummer oder Kontaktformular)?
 
@@ -135,7 +135,7 @@ Pakete aus Deutschland nach Österreich verfolgst du auf myhermes.de (5–6 Tage
 - [Hermes: Aufbewahrung im PaketShop](https://www.myhermes.de/service/fragen/empfangen/aufbewahrung-im-paketshop.html) – 7 Werktage
 - [Hermes: Im PaketShop abholen](https://www.myhermes.de/service/fragen/empfangen/paket-im-paketshop-abholen.html) – Ausweise
 - [Hermes: Vollmacht (FAQ)](https://www.myhermes.de/service/fragen/empfangen/vollmacht.html) – 10 Tage
-- [Hermes: Vollmacht zur Paketabholung](https://www.myhermes.de/service/vollmacht/) – 7 Tage
+- [Hermes: Vollmacht zur Paketabholung](https://www.myhermes.de/service/vollmacht/) – 7 Werktage
 - [Hermes: PaketShop finden](https://www.myhermes.de/paketshop/) – 17.000 Shops
 - [Hermes: Hermes Box](https://www.myhermes.de/service/paketstation/) – Abhol-TAN
 - [Hermes: Nutzungsbedingungen Hermes Box](https://www.myhermes.de/agb/hermesbox/) – 72 Stunden, Risiko

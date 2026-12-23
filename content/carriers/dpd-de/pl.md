@@ -3,10 +3,10 @@ title: Śledzenie DPD Niemcy (DPD Germany): numer, statusy i pomoc
 description: Śledź paczkę DPD Niemcy do Polski lub na terenie Niemiec: 14-cyfrowy numer, znaczenie angielskich statusów, Predict, przekazanie do DPD Polska i kontakt.
 slug: sledzenie-dpd-niemcy
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-DPD w Niemczech to spółka DPD Deutschland GmbH (Aschaffenburg) z grupy Geopost, dysponująca siecią 10 000 punktów Paketshop w Niemczech. Gdy czekasz na zamówienie z niemieckiego sklepu z dostawą do Polski albo na adres w Niemczech, status sprawdzisz po 14-cyfrowym numerze na stronie DPD lub w polu powyżej.
+DPD w Niemczech to spółka DPD Deutschland GmbH (Aschaffenburg) z grupy Geopost, dysponująca siecią [ponad 12 000 punktów odbioru](https://www.dpd.com/de/de/) w Niemczech. Gdy czekasz na zamówienie z niemieckiego sklepu z dostawą do Polski albo na adres w Niemczech, status sprawdzisz po 14-cyfrowym numerze na stronie DPD lub w polu powyżej.
 
 Na terenie Niemiec paczkę obsługuje DPD Deutschland.
 

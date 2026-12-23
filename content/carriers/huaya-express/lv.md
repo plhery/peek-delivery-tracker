@@ -3,7 +3,7 @@ title: Huaya Express sūtījuma sekošana: HYYT numuri un statusi
 description: Izseko Huaya Express (华亚运通) sūtījumu no Guandžou: HYYT…GZ formāts, statusu nozīme, kāpēc sekošana apstājas pie nodošanas un kam jautāt.
 slug: huaya-express-sutijuma-sekosana
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, `华亚运通国际货运代理有限公司`, Huaya Yuntong International Freight Forwarding) ir Guandžou ekspeditors, kas no Ķīnas sūta tiešsaistes pasūtījumus uz ārzemēm. Huaya nepublicē numura formātu; Peek zināmās pavadzīmes ir `HYYT`, divpadsmit cipari un `GZ`: ielīmē savējo augstāk esošajā laukā vai seko saitei `物流跟踪` (loģistikas izsekošana) vietnes `hyytgz.com` augšējā izvēlnē. Huaya izsekošana beidzas pie `It has been handed over to the service provider.` vai pēc dažām vietējā pārvadātāja skenēšanām (ASV dažkārt līdz pat `Delivered`), un tā nekad nenosauc ne šo pārvadātāju, ne tā numuru, izņemot līniju caur DHL Vācijā un līniju uz Meksiku, kur tā kopē DHL un J&T Express skenēšanas, kā arī Zviedrijas līniju, kas min Early Bird.
@@ -63,7 +63,7 @@ Huaya izsekošanas ierakstā nav norādīts ne piegādājošais uzņēmums, ne o
 
 Ko norāda `hyytgz.com`, viss ķīniešu valodā:
 
-- **Tālrunis**: `18039073131`, ko vietne sauc par uzņēmuma apkalpošanas tālruni (`公司服务热线`). Tas ir Ķīnas mobilais numurs: zvanot ārpus kontinentālās Ķīnas, pievieno `+86`. Darba laiks un valodas nav norādītas.
+- **Tālrunis**: `18039073131`, ko vietne sauc par uzņēmuma apkalpošanas tālruni (`公司服务热线`), `19927659392` un kontaktu lapā `15659593733` (arī WeChat). Tie ir Ķīnas mobilie numuri: zvanot ārpus kontinentālās Ķīnas, pievieno `+86`. Darba laiks un valodas nav norādītas.
 - **E-pasts**: `2065332407@qq.com`, QQ Mail adrese, apzīmēta kā uzņēmuma e-pasts (`公司邮箱`).
 - **Forma**: lapa `投诉建议` (sūdzības un ieteikumi) prasa tavu vārdu, mobilā tālruņa numuru, e-pasta adresi un ziņojumu.
 - **Atrašanās vieta**: Guandžou Baijuņas rajons (`广州市白云区`), kā norādīts lapu kājenē.
@@ -96,7 +96,7 @@ Huaya posms beidzas, kad vietējais pārvadātājs tavā valstī paņem sūtīju
 
 ### Ar ko sazināties par pazudušu vai kavētu Huaya Express sūtījumu?
 
-Sazinies ar veikalu vai platformu, kurā pirki: Huaya pretenziju noteikumi ir rakstīti sūtītājiem, un `hyytgz.com` norāda tikai Ķīnas mobilo līniju (`18039073131`), QQ Mail adresi (`2065332407@qq.com`) un sūdzību formu, visu ķīniešu valodā, bez lapas saņēmējiem.
+Sazinies ar veikalu vai platformu, kurā pirki: Huaya pretenziju noteikumi ir rakstīti sūtītājiem, un `hyytgz.com` norāda tikai Ķīnas mobilos numurus (`18039073131`, `19927659392`, `15659593733`), QQ Mail adresi (`2065332407@qq.com`) un sūdzību formu, visu ķīniešu valodā, bez lapas saņēmējiem.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (sākumlapa)](http://hyytgz.com/) – uzņēmuma nosaukums un logotips, apkalpotie veikali, galvenie pakalpojumi, saites 物流跟踪 (izsekošana ķīniešu un angļu valodā, 17TRACK), tālruņa līnija, uzņēmuma e-pasts, Baijuņas adrese

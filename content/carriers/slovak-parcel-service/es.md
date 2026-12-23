@@ -3,7 +3,7 @@ title: Seguimiento Slovak Parcel Service (SPS): estados y ayuda
 description: Sigue un paquete de SPS en Eslovaquia: dónde ver el número, estados en eslovaco, taquillas Balíkovo, entregas fallidas y contacto.
 slug: seguimiento-slovak-parcel-service
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) es una mensajería eslovaca, propiedad de [Austrian Post](carrier:austrian-post) desde 2002, que entrega paquetes de tiendas en toda Eslovaquia, en tu puerta o en una taquilla o comercio colaborador Balíkovo. Tu número de seguimiento aparece en el correo de envío de la tienda o en el SMS o correo de SPS: introdúcelo en sps-sro.sk o pégalo en el recuadro de arriba.
@@ -73,7 +73,7 @@ Desde ahí la web te redirige a mySPS (mysps.sk), que muestra una barra de progr
 
 Según sps-sro.sk:
 
-- **Teléfono:** tu prefijo regional seguido de 16877, indica SPS; su lista de centros da 02/16877 para Bratislava, Banská Bystrica, Trenčín, Trnava y Žilina, 055/16877 para Košice y 037/16877 para Nitra. Desde el extranjero: +421 2 168 77.
+- **Teléfono:** 02/16877, el número que la lista de centros de SPS da para todos, también Košice y Nitra. Desde el extranjero: +421 2 168 77.
 - **Horario:** todos los días laborables, de 8:00 a 16:30 (hora eslovaca).
 - **mySPS:** SPS recomienda mysps.sk para la gestión más rápida: seguimiento las 24 horas y consultas de atención al cliente.
 - **Correo o chat:** ninguno indicado para destinatarios.
@@ -90,7 +90,7 @@ Las horas de los escaneos de SPS no llevan zona horaria: Peek las lee en hora es
 
 ### ¿Cuál es el teléfono de Slovak Parcel Service?
 
-Marca tu prefijo local seguido de 16877, como 02/16877 en Bratislava, o +421 2 168 77 desde el extranjero. Las líneas atienden en días laborables de 8:00 a 16:30 (hora eslovaca).
+Marca 02/16877 o +421 2 168 77 desde el extranjero. Las líneas atienden en días laborables de 8:00 a 16:30 (hora eslovaca).
 
 ### ¿Cuánto tiempo guarda SPS un paquete en una taquilla Balíkovo?
 

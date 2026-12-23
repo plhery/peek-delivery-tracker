@@ -3,7 +3,7 @@ title: Отслеживание CTT Express: статусы, пункты Collec
 description: Как отследить посылку CTT Express в Испании и Португалии: 22- и 25-значные номера и отличие от CTT, перевод статусов, пункты Collectt и контакты.
 slug: ctt-express-otslezhivanie
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Чтобы отследить посылку CTT Express в Испании или Португалии, введите 22- или 25-значный код отправления на странице [cttexpress.com/localizador-de-envios](https://www.cttexpress.com/localizador-de-envios/) или в поле выше. CTT Express (ранее Tourline Express) — испанская дочерняя компания экспресс-доставки португальской группы CTT, отдельная от национальной почты Португалии CTT, которая использует буквенные коды с окончанием `PT`; код отправления CTT Express присылает по SMS или электронной почте.
@@ -57,7 +57,7 @@ CTT Express делает две попытки доставки, вторую �
 
 Изменить доставку можно и самостоятельно на странице localizador, указав полный код отправления, почтовый индекс доставки и телефон или e-mail, переданные отправителем. Доступны другой адрес, другая дата, пункт Collectt, утро или вторая половина дня, а также передача соседу. Изменения принимаются только до статуса `En reparto` и могут добавить 24 часа. Другой адрес в той же зоне доставки и перевод в пункт Collectt бесплатны.
 
-**Пункты Collectt Express:** у CTT Express более 20 000 пунктов выдачи и постаматов Locky в Испании и Португалии. Пункт хранит посылку 10 дней, постамат — 5 дней; выдача бесплатная по PIN-коду из письма и/или SMS. Затем посылка обрабатывается по условиям тарифа. Если ячейка постамата не открывается, позвоните по номеру на постамате или из письма об отслеживании.
+**Пункты Collectt Express:** у CTT Express более 20 000 пунктов выдачи и постаматов Locky в Испании и Португалии. И пункт, и постамат хранят посылку 5 дней; выдача бесплатная по PIN-коду из письма и/или SMS. Затем посылка обрабатывается по условиям тарифа. Если ячейка постамата не открывается, позвоните по номеру на постамате или из письма об отслеживании.
 
 **В Португалии** действуют правила справочных страниц CTT: пункты Collectt там — это отделения Lojas CTT, Pontos CTT, агенты Payshop и постаматы Locky. При неудачной доставке посылка может попасть в один из них, пойти на повторную попытку или вернуться отправителю в зависимости от его инструкций. CTT даёт 10 рабочих дней на получение отправления Expresso из Испании и 5 дней для Locky.
 
@@ -117,7 +117,7 @@ CTT (Correios de Portugal) — национальная почта Португ�
 - [CTT Express: Preguntas frecuentes de incidencias](https://www.cttexpress.com/preguntas-frecuentes/incidencias) – две попытки, задержки, претензии
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – часы, субботы, звонки курьера
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – где найти номер, правила изменения
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – пункты Collectt, 10 и 5 дней, PIN
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – пункты Collectt и постаматы, 5 дней, PIN
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN, бесплатный перевод в пункт выдачи
 - [CTT Express: Qué significa "aceptado por la última milla"](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – значения статусов
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – транзит из-за границы

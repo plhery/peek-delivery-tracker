@@ -3,7 +3,7 @@ title: Rastreio 360Lion: códigos WSH e AR, estados e contactos
 description: Segue uma encomenda 360Lion Express da China para a América Latina ou EUA: formatos WSH e AR, códigos de registo, entrega local e contactos.
 slug: rastreio-360lion
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 A 360Lion (*360Lion Express*, em chinês *纬狮物流 / 纬狮物联网*) é uma operadora chinesa de logística transfronteiriça para comércio eletrónico fundada em 2015 e sediada em Shenzhen, com delegações e centros operacionais em Xangai, Cantão, Dongguan, Yiwu e Hong Kong. Especializa-se em linhas aéreas dedicadas para pequenas encomendas, carga FBA/FBM e armazéns no exterior a partir da China para a América Latina e os Estados Unidos (México, Chile, Peru, Brasil, Colômbia, Equador, Argentina, Uruguai, Bolívia, Paraguai, El Salvador, Costa Rica, Guatemala, Venezuela, Panamá e EUA) para vendedores em plataformas como Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart e Falabella. Podes consultar envios no [portal de rastreio da 360Lion](https://toms.360lion.com/track) ou em [360lion.com/en/](https://www.360lion.com/en/) (até 50 códigos em simultâneo), ou colar o número de rastreio na caixa acima.
@@ -58,8 +58,7 @@ Como a 360Lion contrata com a loja online ou marketplace e não com o comprador,
 
 Contactos publicados na [página de contactos da 360Lion](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) e em [360lion.com/en/](https://www.360lion.com/en/):
 
-- **E-mail para consulta de encomendas (*查件业务*):** `customerservice@360lion.com`.
-- **E-mail geral / comercial:** `info@360lion.com`.
+- **E-mail:** `info@360lion.com`.
 - **Telefone da sede em Shenzhen:** `+86 755 2360 1325` (Xangai `+86 21 6142 1360`, Cantão `+86 20 8653 4133`).
 - **Morada da sede:** 7/F, Block A, Star River World, No. 1 Yabao Road, Bantian Street, Longgang District, Shenzhen, Guangdong, China.
 
@@ -93,12 +92,12 @@ A 360Lion transporta as encomendas de avião da China até ao aeroporto do teu p
 
 ### Como posso contactar a 360Lion sobre uma encomenda desaparecida?
 
-Fala primeiro com o vendedor ou marketplace para proteção ao comprador e reembolsos. Podes também enviar e-mail ao serviço de consulta de encomendas da 360Lion em `customerservice@360lion.com` ou ligar para o escritório de Shenzhen através do `+86 755 2360 1325`.
+Fala primeiro com o vendedor ou marketplace para proteção ao comprador e reembolsos. Podes também enviar e-mail à 360Lion para `info@360lion.com` ou ligar para o escritório de Shenzhen através do `+86 755 2360 1325`.
 
 :::sources
 - [360Lion Express: English Home](https://www.360lion.com/en/) – fundada em 2015, filiais Shenzhen/Xangai/Cantão/Yiwu/Dongguan/Hong Kong, rastreio de 50 números, parceiros marketplace e morada da sede
 - [360Lion: Chinese Home](https://www.360lion.com/) – rotas dedicadas para pequenas encomendas em 15 países latino-americanos e EUA, capacidade aérea charter e armazéns no exterior
-- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`, `info@360lion.com`, telefones e escritórios Shenzhen/Cantão/Xangai (URL de ajuda ligado pelo Peek)
+- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`, telefones e escritórios Shenzhen/Cantão/Xangai (URL de ajuda ligado pelo Peek)
 - [360Lion: About Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – apresentação da empresa
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – serviço B2C de pequenas encomendas transfronteiriças
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – condições para vendedores, artigos proibidos e reclamação de vendedores em 30 dias

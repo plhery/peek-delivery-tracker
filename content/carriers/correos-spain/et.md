@@ -3,7 +3,7 @@ title: Correos jälgimine: Hispaania post, numbrid ja staatused
 description: Jälgi Correos pakki Hispaanias: milline on jälgimisnumber, mida tähendavad hispaaniakeelsed staatused, luhtunud tarne, Citypaq, toll ja kontakt.
 slug: correos-spain-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos on Hispaania riiklik post. Jälgi pakki selle ingliskeelsel [tarnejälgimise lehel](https://www.correos.es/es/en/tools/tracker/items) või kleebi number ülalolevasse lahtrisse. Number tuleb e-kirjaga, SMS-iga või paberteatisel. See leht käsitleb Correost Hispaanias, mitte Tšiilis ega Mehhikos; [Correos Express](carrier:correos-express) on Correose tütarettevõte oma numbritega.
@@ -64,9 +64,9 @@ Väljastpoolt ELi ning Kanaari saartelt, Ceutast ja Melillast saabuvad kaubad l�
 
 ## Correose klienditeeninduse number
 
-Correose kanalid, seisuga 13. oktoober 2026, on samad ka inglise keele kõnelejatele:
+Correose kanalid, seisuga 23. detsember 2026, on samad ka inglise keele kõnelejatele:
 
-- **Telefon:** 915 197 197 või 900 400 004, esmaspäevast reedeni (välja arvatud pühad) 8:00–20:00, laupäeval 9:00–13:00.
+- **Telefon:** 915 197 197 või 900 400 004, esmaspäevast reedeni (välja arvatud pühad) 8:00–20:00, laupäeval 9:00–13:00; Correose klientidele ööpäev läbi.
 - **Veebis:** [päringute ja kaebuste vorm](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sotsiaalmeedia:** Facebook, Instagram ja X (@CorreosAtiende), esmaspäevast reedeni 9:00–20:00.
 - **Kohapeal:** mis tahes Correose postkontor.

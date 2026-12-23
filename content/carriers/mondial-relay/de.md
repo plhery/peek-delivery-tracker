@@ -3,7 +3,7 @@ title: Mondial Relay Sendungsverfolgung: Status, Vinted & Abholung
 description: Mondial Relay Sendungsverfolgung für Deutschland, Österreich & die Schweiz: 8-stellige Nummer mit PLZ, französische Status übersetzt, Vinted-Versand & InPost.
 slug: mondial-relay-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Mondial Relay ist der französische Paketdienst der **InPost Group** für *Points Relais* (Paketshops), *Lockers* und Haustürzustellungen — im deutschsprachigen Raum begegnet er dir vor allem bei Bestellungen aus Frankreich, Belgien oder den Niederlanden, besonders auf Vinted. Gib deine 8-stellige Sendungsnummer zusammen mit der Postleitzahl der Lieferadresse oben im Suchfeld oder auf `mondialrelay.fr` ein (in Peek funktioniert der 26-stellige Etikett-Barcode auch ohne Postleitzahl).
@@ -59,8 +59,8 @@ Warte bei Shop- oder Locker-Lieferungen immer auf `Disponible…` (oder die Abho
 
 ## Kontakt zu Mondial Relay und InPost
 
-- **Mondial Relay (Frankreich & Benelux):** Mondial Relay SASU hat ihren Sitz in `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` (Frankreich, Handelsregister Lille Métropole `385 218 631`) und gehört wie InPost zur luxemburgischen InPost S.A. Den Kundendienst und das Beschwerdeformular erreichst du über `mondialrelay.fr` (in den Niederlanden wechselt Mondial Relay schrittweise zur Marke InPost unter `inpost.nl`, während der laufende Betrieb weiter über `mondialrelay.nl` läuft). Bei Vinted-Käufen läuft der gesamte Support direkt über die jeweilige Bestellung im Vinted-Hilfe-Center.
-- **Spanien und Portugal (heute InPost):** Spanien unter `900 900 137` (innerhalb Spaniens kostenlos) oder `+34 938 16 62 34` (aus jedem Land erreichbar, Mo–Fr 8:30–20:00 Uhr, Sa 9:00–13:00 Uhr); Portugal unter `211 245 624` (Mo–Fr 9:00–18:00 Uhr).
+- **Mondial Relay (Frankreich & Benelux):** Mondial Relay SASU hat ihren Sitz in `1 avenue de l'Horizon, 59650 Villeneuve d'Ascq` (Frankreich, Handelsregister Lille Métropole `385 218 631`) und gehört wie InPost zur luxemburgischen InPost S.A. Den Kundendienst in Frankreich erreichst du unter [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (Ortstarif, Mo–Fr 8:00–19:00 Uhr, Sa 8:00–18:00 Uhr) oder über das [Kontaktformular](https://www.mondialrelay.fr/contact-clients-particuliers/) (in den Niederlanden wechselt Mondial Relay schrittweise zur Marke InPost unter `inpost.nl`, während der laufende Betrieb weiter über `mondialrelay.nl` läuft). Bei Vinted-Käufen läuft der gesamte Support direkt über die jeweilige Bestellung im Vinted-Hilfe-Center.
+- **Spanien und Portugal (heute InPost):** Spanien unter `900 900 137` (innerhalb Spaniens kostenlos) oder `+34 938 16 62 34` (aus jedem Land erreichbar, Mo–Fr 8:30–20:30 Uhr, Sa 9:00–13:00 Uhr); Portugal unter `211 245 624` (Mo–Fr 9:00–18:00 Uhr).
 
 > Eine SMS oder E-Mail fordert plötzlich ein paar Euro Nachzahlung für dein Mondial-Relay-Paket? Klicke auf keinen Link. Wie das französische staatliche Portal *Cybermalveillance.gouv.fr* festhält, verlangt Mondial Relay niemals zusätzliche Gebühren per SMS oder E-Mail. Leite gefälschte Mondial-Relay-Mails an **`phishing@inpost-group.com`** weiter; Betrugsnachrichten rund um Vinted meldest du über „Kontaktiere uns“ im Vinted-Hilfe-Center. Mehr Tipps in [Paket-Phishing per SMS erkennen](guide:delivery-scam-texts).
 

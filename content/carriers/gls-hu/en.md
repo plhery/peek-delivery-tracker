@@ -1,9 +1,9 @@
 ---
 title: GLS Hungary tracking: parcel numbers, lockers and contacts
-description: Track a GLS Hungary parcel: 10- & 11-digit codes, FlexDeliveryService, 5-day Parcel Shop & Locker storage, 40 kg limits and recipient hotline +36 29 886-700.
+description: Track a GLS Hungary parcel: 10- & 11-digit codes, FlexDeliveryService, 5-working-day Parcel Shop storage, 40 kg limits and recipient hotline +36 29 886-700.
 slug: gls-hungary-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, based in Alsónémedi near Budapest) is the Hungarian arm of the pan-European GLS parcel network. Operating standard next-working-day delivery across Hungary alongside nearly 1,000 GLS Parcel Shops, GLS Parcel Lockers and European cross-border routes, GLS Hungary serves both online retailers and private senders (via *eCsomag* and Parcel Shops). You can check full scan history and redirection options on [GLS Hungary's English tracker](https://gls-group.com/HU/en/parcel-tracking/) or [Hungarian tracker](https://gls-group.com/HU/hu/csomagkovetes/), or paste your parcel number into the box above.
@@ -39,7 +39,7 @@ According to [GLS Hungary's Home](https://gls-group.com/HU/en/home/) and [GLS Hu
 - **Transit times:** domestic parcels within Hungary generally arrive on the **next working day** (`< 24 hours`), Monday to Friday during business hours, with **Saturday delivery in Budapest** and optional *Guaranteed24Service*. Cross-border European deliveries take **24–48 hours** to neighbouring countries and **48–120 hours** (typically 72–120 hours) to more distant European countries.
 - **Weight and size caps:** up to **40 kg** (national and export); maximum dimensions **200 cm length × 80 cm width × 60 cm height** with a maximum combined length and girth of **300 cm** (`2 × height + 2 × width + 1 × longest side`).
 - **Missed delivery and neighbour drop-off:** if nobody is home on the first attempt, GLS first checks whether a neighbour can accept and sign for the parcel; otherwise the courier leaves a notification card and returns the parcel to the depot. A **second attempt** is arranged, and a **third attempt** is available on request within the **5-working-day storage period** before return to sender.
-- **FlexDeliveryService, Parcel Shops and Lockers:** where the sender activates *FlexDeliveryService* (passing your email address to GLS), you can pick a new delivery day, alternate address, depot pickup (**5 working days**), nearly 1,000 **GLS Parcel Shops** (**5 working days** storage) or a **GLS Parcel Locker** (**5 days** storage; the notice with its access code comes by email and Viber, or by email and SMS if you do not use Viber).
+- **FlexDeliveryService, Parcel Shops and Lockers:** where the sender activates *FlexDeliveryService* (passing your email address to GLS), you can pick a new delivery day, alternate address, depot pickup (**5 working days**), nearly 1,000 **GLS Parcel Shops** (**5 working days** storage) or a **GLS Parcel Locker** (**7 calendar days** on [GLS's locker page](https://gls-group.com/HU/en/gls-points/parcel-lockers/), **5 working days** in its FAQ and terms; the notice with its access code comes by email and Viber, or by email and SMS if you do not use Viber).
 - **COD payment:** cash-on-delivery parcels can be paid by bank card where the sender enabled *BankCardService* alongside *CashService* (and at supported Parcel Shops).
 - **Non-EU imports:** orders shipped from outside the EU carry the €3 customs duty on consignments up to €150 and the €2 EU handling fee per item under the [EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) unless settled at checkout; see [parcels held at customs](guide:customs). The €3 duty applies until 1 July 2028.
 
@@ -78,7 +78,7 @@ You can pick alert presets for "Every scan", "Important steps" or "Delivery only
 
 ### How long does GLS Hungary hold a parcel in a Parcel Shop or Parcel Locker?
 
-GLS Hungary holds parcels for **5 working days** in a GLS Parcel Shop or depot and for **5 days** in a GLS Parcel Locker before returning them to the sender.
+GLS Hungary holds parcels for **5 working days** in a GLS Parcel Shop or depot. For a GLS Parcel Locker, GLS's locker page says **7 calendar days** but its FAQ and terms **5 working days**, so don't wait longer than that. A parcel not picked up goes back to the sender.
 
 ### How many delivery attempts does GLS Hungary make?
 
@@ -93,7 +93,7 @@ GLS Hungary accepts parcels up to **40 kg**, with maximum dimensions of **200 cm
 Recipients can call **`+36 29 886-700`** (senders: `+36 29 88 66 70`), email `info@gls-hungary.com` or use the contact form at [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – `< 24h` domestic delivery, 24–48h / 48–120h EU delivery, nearly 1,000 Parcel Shops, 5-working-day Parcel Shop / 5-day Locker storage and fraud alerts
+- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – `< 24h` domestic delivery, 24–48h / 48–120h EU delivery, nearly 1,000 Parcel Shops, 5-working-day Parcel Shop storage and fraud alerts
 - [GLS Hungary: Parcel Tracking (English)](https://gls-group.com/HU/en/parcel-tracking/) – public tracking portal
 - [GLS Hungary: Csomagkövetés (Hungarian)](https://gls-group.com/HU/hu/csomagkovetes/) – Hungarian tracking portal
 - [GLS Hungary: FAQ (English)](https://gls-group.com/HU/en/faq/) – 40 kg / `200×80×60 cm` / `300 cm` limits, Saturday Budapest delivery, neighbour delivery, 2nd/3rd attempts, FlexDeliveryService, Viber/SMS locker notices, BankCardService COD, damage refusal, `+36 29 886-700` and `+36 29 88 66 70`

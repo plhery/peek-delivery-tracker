@@ -3,7 +3,7 @@ title: PostNL tracking: numbers, statuses and delivery abroad
 description: PostNL tracking outside the Netherlands: what NL and 3S numbers mean, what postnl.post's statuses say, who delivers in your country and who to ask when it stalls.
 slug: postnl-tracking
 published: 2026-10-22
-updated: 2026-12-15
+updated: 2026-12-24
 ---
 
 PostNL is the Dutch post. It sends parcels and letters from Dutch shops abroad, and through Spring GDS, its international arm, it carries parcels for online sellers around the world. Both are tracked on PostNL's international site, [postnl.post](https://postnl.post/), or in the box above. In your country, a local carrier, often the national post, delivers the parcel. The number is in the shop's shipping email or on your order page.
@@ -112,8 +112,8 @@ Usually the national post. Spring GDS, PostNL's international arm, says a parcel
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numbers, progress bar, "Destination: unknown"
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 3S barcodes of 13 or 15 characters, letter customer code, S10 range NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-character 3S and destinations, partner barcode, Parcel Non-EU C and CW, LA/LW, RI/RF, UL, US addendum for customs clearance and prepaid duties
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 3S barcodes of 13 or 15 characters, letter customer code, S10 range NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-character 3S and destinations, partner barcode, Parcel Non-EU C and CW, LA/LW, RI/RF, UL, US addendum for customs clearance and prepaid duties
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – part of the PostNL group, cross-border e-commerce
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – local postal service, local partner, number format, first scan, transit and customs pauses, delivered not received, claims, returns, redeliveries, no consumer contact
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – tracking questions go to the webshop

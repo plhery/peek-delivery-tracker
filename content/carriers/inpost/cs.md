@@ -3,7 +3,7 @@ title: Sledování InPost: čísla, stavy a vyzvednutí v boxu
 description: Sleduj zásilku InPost ve Spojeném království, Polsku, Itálii nebo Portugalsku: čísla JD/JJD/8YDR a 24 číslic, Yodel by InPost, 3–5 dnů v boxu a podpora.
 slug: inpost-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Sleduj zásilku InPost (nebo Yodel by InPost) ve Spojeném království, Polsku, Itálii nebo Portugalsku vložením sledovacího čísla (`JD`/`JJD` + 16 číslic, `8YDR` + 9 číslic, 24 číslic nebo 8 číslic) do pole výše nebo na místním webu InPost, například [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Sledovací číslo získáš od obchodu nebo prodejce — tvůj kód pro vyzvednutí v boxu (9 číslic ve Spojeném království, 6místný PIN v Portugalsku) box otevře až po doručení zásilky (ve Spojeném království máš na vyzvednutí 3 dny a v Itálii zhruba 3).
@@ -76,7 +76,7 @@ Podle údajů z 9. listopadu 2026:
 
 - **Spojené království:** 0330 335 0950 za místní tarif tvé sítě, pondělí až pátek 7:00–22:00, víkendy 8:00–20:00, nebo „Leave a message“ na [stránce nápovědy InPost](https://inpost.co.uk/yodel-help).
 - **Polsko:** kontaktní formulář, AI chatovací asistent v aplikaci InPost Mobile, +48 722 444 000 nebo +48 746 600 000, případně dopis na adresu InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Itálie:** +39 0238582894, pondělí až sobota 8:00–20:00, nebo servizioclienti@inpost24.it.
+- **Itálie:** +39 0238582894, pondělí až sobota 8:00–20:00, nebo [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugalsko:** 211 245 624, v pracovní dny 9:00–18:00.
 
 ## Sledování zásilky InPost s Peek
@@ -109,7 +109,7 @@ InPost UK uvádí odesílatelům, že doručení trvá až 3 pracovní dny do bo
 
 ### Jak kontaktuji zákaznický servis InPost?
 
-Spojené království: `0330 335 0950` (po–pá 7:00–22:00, víkendy 8:00–20:00) nebo „Leave a message“ na [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polsko: `+48 722 444 000` / `+48 746 600 000` nebo AI chat v InPost Mobile. Itálie: `+39 0238582894` (po–so 8:00–20:00) nebo `servizioclienti@inpost24.it`. Portugalsko: `211 245 624` (pracovní dny 9:00–18:00). Ve Spojeném království InPost uvádí, že vrácení peněz řeší prodejce nebo tržiště.
+Spojené království: `0330 335 0950` (po–pá 7:00–22:00, víkendy 8:00–20:00) nebo „Leave a message“ na [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Polsko: `+48 722 444 000` / `+48 746 600 000` nebo AI chat v InPost Mobile. Itálie: `+39 0238582894` (po–so 8:00–20:00) nebo [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugalsko: `211 245 624` (pracovní dny 9:00–18:00). Ve Spojeném království InPost uvádí, že vrácení peněz řeší prodejce nebo tržiště.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 hodin, mezinárodní zásilky, kódy, Tracking → Receiving, Remote Opening, dodací lhůty (přečteno 9. listopadu 2026)
@@ -124,7 +124,7 @@ Spojené království: `0330 335 0950` (po–pá 7:00–22:00, víkendy 8:00–2
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania na Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – číslo, PIN, kódy, Apri a distanza, odkaz pro přesměrování, telefon, problémy (přečteno 9. listopadu 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – zhruba 3 dny, bezplatné vrácení (přečteno 9. listopadu 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – vzácná prodloužení
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – vzácná prodloužení
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 znaků
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, doklad, 5 nebo 8 dnů
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – odesílatel, 5 dnů, nefunkční místo, změna místa, reklamace, telefon a provozní doba (přečteno 9. listopadu 2026)

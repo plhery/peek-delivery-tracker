@@ -3,7 +3,7 @@ title: NACEX tracking: number, statuses in English and contact
 description: Track a NACEX parcel in Spain, Portugal or Andorra: agency/delivery-note format, Spanish statuses in English, NACEX.shop points, delivery times and 900 100 000.
 slug: nacex-tracking
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track a NACEX parcel across Spain, Portugal, Andorra and the Netherlands by entering its shipment number (4-digit franchise office, a slash, and 8-digit delivery note) on [nacex.es](https://www.nacex.es/) or in the box above. Founded in 1995 and part of the Logista group, NACEX operates over 4,000 NACEX.shop points and lockers and cannot search by order number or postcode; for Spain customer support, call 900 100 000 or email atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ The `Solución de entrega…` lines are arrangements, not endings: the parcel mo
 
 **NACEX.shop points:** more than 4,000 shops and lockers in Spain and Portugal, many open at weekends. A parcel sent to one is ready for pickup the next working day, from 09:00 or by 12:00 depending on the point, and NACEX tells you when it's there. The [NACEX Finder](https://www.nacex.es/irCerca.do) lists points and offices. NACEX publishes no hold time for points or lockers.
 
-**At a NACEX office:** a parcel waits up to 15 days, then goes back to the sender. Tell the office you're coming, then pick it up Monday to Friday; hours vary by office. Someone picking it up for you needs your signed authorisation and a photocopy of your ID.
+**At a NACEX office:** a parcel waits up to 15 days, then goes back to the sender. Tell the office you're coming, then pick it up Monday to Friday; hours vary by office. Someone picking it up for you needs your signed authorisation and a photocopy of your ID, or the security PIN NACEX sends you by SMS or email.
 
 Saturday delivery, 09:00 to 13:00, is an extra-cost service for towns with a NACEX franchise office and up to 15 km around it; the Canaries get documents only. Sundays aren't working days. You can refuse a parcel at the door by telling the courier.
 
@@ -110,7 +110,7 @@ With NACEX 19:00 H, delivery is before 19:00 on the next working day across main
 
 ### How long does a NACEX office hold a parcel?
 
-Up to 15 days at a NACEX franchise office before it returns to the sender; notify the office and collect Monday to Friday (someone else needs your signed authorisation and an ID photocopy).
+Up to 15 days at a NACEX franchise office before it returns to the sender; notify the office and collect Monday to Friday (someone else needs your signed authorisation and an ID photocopy, or your PIN).
 
 ### Can I change the delivery address of a NACEX parcel?
 

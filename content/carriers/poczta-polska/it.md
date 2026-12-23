@@ -3,7 +3,7 @@ title: Tracciamento Poczta Polska: numeri, stati e ritiri
 description: Traccia un pacco Poczta Polska o Pocztex: formati dei codici, significato degli stati, avvisi, punti di ritiro, dogana e contatti.
 slug: tracciamento-poczta-polska
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Poczta Polska è l'operatore postale statale della Polonia, e Pocztex è il suo servizio di corriere. Puoi tracciare un pacco o una raccomandata sulla pagina eMonitoring di Poczta Polska, disponibile anche in inglese, oppure incollare il codice nel campo qui sopra. Il codice è quello sulla ricevuta di spedizione del mittente, quindi il negozio ce l'ha, e gli SMS e avvisi di Poczta Polska lo ripetono.
@@ -121,8 +121,8 @@ Non come destinatario. Le condizioni di Poczta Polska riservano al mittente le m
 - [Poczta Polska: eMonitoring (inglese)](https://emonitoring.poczta-polska.pl/?lang=en) – esempi, messaggio d'errore, solo informativo, kontakt@
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – versione polacca, diciture degli stati
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – tracciamento Pocztex
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – consegna, avvisi, punti, locker, termini, reclami, garanzia
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo, giacenza, smarrimento, reclami internazionali
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – consegna, avvisi, punti, locker, termini, reclami, garanzia
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo, giacenza, smarrimento, reclami internazionali
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – nomi degli eventi e possibili variazioni
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – negozi convenzionati, locker, nessun reindirizzamento, Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – avvisi, punti di ritiro, verbale di danno

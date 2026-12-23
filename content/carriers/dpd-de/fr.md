@@ -3,10 +3,10 @@ title: Suivi DPD Allemagne (DPD Germany) : numéro, statuts et aide
 description: Suis un colis DPD Allemagne vers la France, la Belgique, la Suisse ou en Allemagne : numéro à 14 chiffres, statuts anglais, Predict, Relais Pickup et contact.
 slug: suivi-dpd-allemagne
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-DPD en Allemagne est DPD Deutschland GmbH (Aschaffenburg), membre du réseau Geopost avec 10 000 Paketshops outre-Rhin. Quand une boutique allemande expédie vers la France, la Belgique, la Suisse ou une adresse en Allemagne, tu suis l’envoi avec son numéro à 14 chiffres sur le site de DPD ou dans le champ ci-dessus.
+DPD en Allemagne est DPD Deutschland GmbH (Aschaffenburg), membre du réseau Geopost avec [plus de 12 000 points de retrait](https://www.dpd.com/de/de/) outre-Rhin. Quand une boutique allemande expédie vers la France, la Belgique, la Suisse ou une adresse en Allemagne, tu suis l’envoi avec son numéro à 14 chiffres sur le site de DPD ou dans le champ ci-dessus.
 
 Tant que le colis circule en Allemagne, DPD Deutschland assure le tri.
 

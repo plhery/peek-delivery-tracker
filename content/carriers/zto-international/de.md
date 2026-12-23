@@ -3,7 +3,7 @@ title: ZTO International Sendungsverfolgung: 771-Nummer & Status
 description: ZTO International (ZTO Global) Paket verfolgen nach Südostasien oder China: 771-Nummer, Status-Erklärung, Zustellung, Zoll und Kontaktnummern.
 slug: zto-international-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 ZTO International (中通国际), auf Englisch auch ZTO Global Logistics genannt, ist die internationale Sparte des chinesischen Expressdienstes ZTO Express. Das Unternehmen befördert Pakete in beide Richtungen: aus China nach Südostasien, wo es eigene Zustellgesellschaften betreibt, sowie aus Auslandslagern nach China. Du verfolgst ein Paket über [das mobile Tracking von ZTO](https://m.ztoglobal.com/?path=Search&lang=en) oder direkt im Feld oben. Meist bleibt dieselbe Sendungsnummer bis zur Haustür gültig.
@@ -56,9 +56,9 @@ Manche Pakete in China zeigen `Delivered` zweimal. Beim ersten Mal nennt ZTOs ch
 
 ## ZTO International Zustellung in Südostasien
 
-ZTO gibt an, eigene Zustellgesellschaften in Singapur, Kambodscha, Vietnam und Thailand zu betreiben und auch lokale Zustellung in Laos und Myanmar anzubieten: landesweit in Kambodscha mit Nachnahme, in Thailand mit Nachnahme und Kundenservice auf Chinesisch und Thailändisch, landesweit in Laos sowie Haustürzustellung mit eigenen Fahrzeugen in den größeren Städten Myanmars. Die Südostasien- und die Exportseite von ZTO nennen unterschiedliche Laufzeiten für dieselben Länder — richte dich nach der Angabe des Shops. ZTOs Routenhinweise verlangen eine vollständige Adresse und eine echte Telefonnummer, kein Postfach. Kurier verpasst? Siehe [verpasste Zustellung](guide:missed-delivery).
+ZTO nennt auf seiner Asienseite zwei eigene Zustellnetze, die jeweils das ganze Land abdecken: ZTO Cambodia mit fast 400 Filialen und ZTO Laos mit mehr als 230. In Kambodscha dauert die Zustellung innerhalb von Phnom Penh laut ZTO im besten Fall 3 Stunden, in andere Städte kommt das Paket frühestens am nächsten Tag. Zu Thailand, Vietnam, Singapur und Myanmar steht auf der Seite nichts. Kurier verpasst? Siehe [verpasste Zustellung](guide:missed-delivery).
 
-**Zollabgaben.** Laut ZTOs Absenderhinweisen erhebt der lokale Zoll Abgaben vom Empfänger ab einem deklarierten Wert über 30 USD in Thailand, 100 USD in Malaysia und 300 USD in Singapur. Verweigerst du die Zahlung, trägt der Absender die Kosten. Mehr dazu unter [Paket beim Zoll](guide:customs).
+**Zollabgaben.** Verlangt der Zoll Abgaben oder einen Identitätsnachweis und du lehnst ab, haftet ZTO laut seiner Nutzungsvereinbarung nicht für die Folgen. Mehr dazu unter [Paket beim Zoll](guide:customs).
 
 ## Pakete nach China: Zoll und Ausweis
 
@@ -68,7 +68,7 @@ Grenzüberschreitende E-Commerce-Bestellungen (Zollcodes 9610 und 1210) laufen b
 
 **Keine Scans.** Laut ZTO sind Pakete verfolgbar, sobald das Lager sie angenommen hat, und bei einer unbekannten Nummer zeigt der Tracker gar nichts an: Prüfe die Nummer beim Absender. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating) und [Paket aus China verfolgen](guide:tracking-from-china).
 
-**Verloren oder beschädigt.** ZTOs Reklamationsregeln gelten für den Absender: Auf exklusiven Routen muss ein Antrag binnen 40 Tagen ab Versand gestellt werden, erstattet bis zum deklarierten Wert, maximal 30 USD. Wende dich daher an den Shop; siehe [Paket verloren](guide:lost-parcel).
+**Verloren oder beschädigt.** ZTOs Nutzungsvereinbarung nennt keinen festen Betrag: Die Entschädigung handelt ZTO mit dem Kunden aus, der den Dienst genutzt hat. Steht im Tracking „zugestellt“, obwohl nichts angekommen ist, nimmt ZTO 3 Werktage nach diesem Datum keine Reklamation mehr an. Melde dich daher sofort beim Shop; siehe [Paket verloren](guide:lost-parcel).
 
 **Zugestellt, aber nicht da.** In China nennt ZTOs chinesische Zeile die Station und wer unterschrieben hat, etwa ein Familienmitglied oder eine Paketstation. Die Vorschriften für den Expressmarkt in Festlandchina untersagen die Ablage in einer Packstation oder Paketannahmestelle ohne deine Zustimmung und erlauben eine Beschwerde bei den Postbehörden, wenn eine Reklamation nicht zufriedenstellend oder rechtzeitig gelöst wird. Siehe [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
@@ -77,11 +77,8 @@ Grenzüberschreitende E-Commerce-Bestellungen (Zollcodes 9610 und 1210) laufen b
 Laut den Seiten von ZTO International:
 
 - **Festlandchina:** 95311 (nach der Ansage nach internationalen Anfragen fragen). Business-Hotline: 021-59804505. Montag bis Sonntag 08:30–17:30 Uhr Pekinger Zeit.
-- **Vietnam:** 95311, internationaler Kanal, oder ztoglobal@zto.com.
-- **Kambodscha:** Service-Hotline 85566666088.
-- **Thailand:** Service-Hotline 02-182-2181.
-- **Laos:** Service-Hotline 02029770039.
-- **Myanmar:** Service-Hotline 95-09989999668.
+- **Kambodscha:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 oder 0236715000, 08:30–17:30 Uhr Ortszeit.
+- **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 oder 020-76596666.
 - **Südkorea (Pakete nach China):** Service-Hotline 010-5729-1681.
 
 In der Fußzeile von `www.ztoglobal.com` steht außerdem „Online Customer Service“ bereit.
@@ -102,7 +99,7 @@ Ja. ZTO International wurde 2014 als internationale Sparte von ZTO Express gegr�
 
 ### Wie lange dauert die Lieferung mit ZTO International?
 
-Die Seiten von ZTO widersprechen sich: Die Südostasien- und die Exportseite nennen für dieselben Länder unterschiedliche Laufzeiten, und der Tracker nennt keinen Liefertermin. Richte dich nach der Schätzung des Shops.
+Die Exportseite von ZTO nennt für jeden Dienst Laufzeiten in Werktagen. Für kleine Pakete aus Onlineshops: 7 bis 10 nach Deutschland, 7 bis 18 nach Österreich, 12 bis 18 in die Schweiz. Für Bestellungen, die im Lager in Guangzhou zusammengepackt werden: 5 bis 9 nach Vietnam, 8 bis 11 nach Thailand, 9 bis 11 nach Kambodscha und Laos. Der Tracker nennt keinen Liefertermin. Richte dich deshalb nach der Schätzung des Shops.
 
 ### Was bedeutet „Departure from inward office of exchange“?
 
@@ -110,18 +107,18 @@ Dein Paket hat eine ZTO-Station oder ein Drehkreuz verlassen. Das ist kein Zolls
 
 ### Wie lautet die Telefonnummer von ZTO International?
 
-In Festlandchina 95311 (nach der Ansage nach internationalen Anfragen fragen; täglich 08:30–17:30 Uhr Pekinger Zeit). Die Nummern für weitere Länder stehen oben.
+In Festlandchina 95311 (nach der Ansage nach internationalen Anfragen fragen; täglich 08:30–17:30 Uhr Pekinger Zeit). Die Nummern für Kambodscha, Laos und Südkorea stehen oben.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – internationale Sparte von ZTO Express, gegründet 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – internationale Sparte von ZTO Express, Börsennotierungen in New York und Hongkong
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – lokale Zustellung und Service-Hotlines je Land; 95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – eigene Zustellgesellschaften, abweichende Laufzeiten gegenüber der Südostasien-Seite, Tracking ab Lager
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – Zustellnetze und Telefonnummern in Kambodscha und Laos, Hotline für Südkorea; 95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – Laufzeiten in Werktagen je Dienst und Land
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 und 1210, persönliche Sendungen und Ausweis, Steuerfreibetrag, EMS-Route
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – Lager in China, Hongkong und im Ausland
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – Routenhinweise: Zoll, Adressen, Postfächer, Reklamationen
+- [ZTO Global Logistics: 中通国际用户注册服务协议 (user agreement)](https://www.ztoglobal.com/#/zh/cn/policy-detail/service) – Fassung vom 29. September 2026, auf Chinesisch: Zoll, Reklamationen, Entschädigung
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – Ausweis-Upload für den Zoll
-- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, Geschäftsleitung, Öffnungszeiten
+- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, Business-Hotline, Servicezeiten
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – mobiles Tracking
 - [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – Packstationen und Paketstationen, Beschwerden
 - [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – Nummernformen, frühere Nummern, Scan-Wortlaute und Stufen, chinesische Zeit, von Peek gelesene Felder

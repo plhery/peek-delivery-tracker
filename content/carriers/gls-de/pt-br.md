@@ -3,10 +3,10 @@ title: Rastreamento GLS Alemanha: status, ParcelShops e contato
 description: Rastreie encomendas GLS na Alemanha: onde achar o número ou Track-ID, por que a GLS pede o código postal, status, ParcelShops e contato do suporte.
 slug: rastreamento-gls-alemanha
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-A GLS Alemanha (GLS Germany) entrega em dias úteis e, segundo dados do grupo, conta com 9.000 ParcelShops e 200 Parcelstations na Alemanha. Rastreie uma encomenda na [página de rastreamento da GLS](https://gls-group.com/EU/en/parcel-tracking) usando o número do pacote e o código postal do destinatário, ou cole o código na caixa acima. O número aparece no e-mail da loja, e o cartão de aviso da GLS traz um Track-ID.
+A GLS Alemanha (GLS Germany) entrega em dias úteis e, segundo dados do grupo, conta com 9.780 ParcelShops e 2.520 Parcelstations na Alemanha. Rastreie uma encomenda na [página de rastreamento da GLS](https://gls-group.com/EU/en/parcel-tracking) usando o número do pacote e o código postal do destinatário, ou cole o código na caixa acima. O número aparece no e-mail da loja, e o cartão de aviso da GLS traz um Track-ID.
 
 ## Número de rastreamento da GLS e Track-ID: onde encontrar
 
@@ -49,9 +49,9 @@ Entre essas etapas, aparecem leituras de chegada e saída em centros de triagem 
 
 **Como alterar.** Quando a GLS oferece opções de entrega, você pode escolher outro dia ou endereço, um ParcelShop ou retirada no depósito; segundo as informações ao consumidor da GLS (janeiro de 2018), essas opções são gratuitas para destinatários. Em envios do exterior com o FlexDeliveryService da GLS, ela mantém você informado, mostra previsão de dia ou faixa horária quando possível e oferece alterações; se você escolheu um ParcelShop no checkout de uma loja estrangeira (ShopDeliveryService), o pacote vai direto para lá sem tentativa na sua casa. Uma autorização de depósito permite que o motorista deixe pacotes em local escolhido por você, com aviso por cartão ou e-mail.
 
-**ParcelShops** guardam encomendas deixadas após entrega sem sucesso por pelo menos sete dias úteis, segundo os termos da GLS para remetentes comerciais. Encomendas não retiradas voltam ao remetente.
+**ParcelShops** guardam a encomenda por [oito dias úteis](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt) a partir do dia seguinte à chegada, sem contar sábado e domingo. Encomendas não retiradas voltam ao remetente.
 
-**Parcelstations** são os armários da GLS e exigem seu próprio dispositivo móvel para abertura. Você pode se opor ao uso de armário uma vez ou permanentemente, seguindo as instruções no aviso de ausência.
+**Parcelstations** são os armários da GLS: guardam a encomenda por apenas [três dias úteis](https://www.gls-pakete.de/gls-paketstationen) e exigem seu próprio dispositivo móvel para abertura. Você pode se opor ao uso de armário uma vez ou permanentemente, seguindo as instruções no aviso de ausência.
 
 ## Pacote da GLS não entregue, atrasado ou danificado
 
@@ -71,7 +71,7 @@ O contrato da GLS é com o remetente, portanto reembolsos passam pela loja.
 
 ## Atendimento ao cliente e contato da GLS Alemanha
 
-Para pedidos de lojas, a loja é seu primeiro ponto de contato. As opções de atendimento da GLS Alemanha ficam no site alemão gls-pakete.de. O grupo GLS pede que dúvidas sobre status sejam enviadas ao atendimento do seu país e informa que o telefone está no site nacional da GLS; o [formulário de contato do grupo](https://gls-group.com/GROUP/en/contact-form/) também recebe solicitações de destinatários. Para envios feitos por você via GLS-Pakete.de ou app, os termos (agosto de 2023) informam versand-service@gls-germany.com e +49 6677 646907040.
+Para pedidos de lojas, a loja é seu primeiro ponto de contato. Para falar com a GLS Alemanha, use o [formulário para destinatários](https://www.gls-pakete.de/kontakt) do site alemão gls-pakete.de. O grupo GLS pede que dúvidas sobre status sejam enviadas ao atendimento do seu país e informa que o telefone está no site nacional da GLS; o [formulário de contato do grupo](https://gls-group.com/GROUP/en/contact-form/) também recebe solicitações de destinatários. Para envios feitos por você via GLS-Pakete.de ou app, os termos (agosto de 2023) informam versand-service@gls-germany.com e +49 6677 646907040.
 
 > O grupo GLS alerta sobre e-mails, SMS e sites falsos em seu nome. O portal principal é gls-group.com, e somente ele e os domínios vinculados a partir dele, como gls-pakete.de, são legítimos. A GLS nunca pede por e-mail que destinatários paguem por mercadorias com cartão, transferência ou pagamento online. Porém, em encomendas de fora da UE, a GLS ou um agente autorizado pode cobrar impostos e taxas por e-mail, SMS ou carta. Encomendas contra reembolso (GLS Cash Service) só são entregues mediante pagamento em dinheiro ao motorista, e a GLS desaconselha pagar entregas contra reembolso inesperadas para você ou vizinhos. Encaminhe e-mails suspeitos como anexo para security@gls-group.com.
 
@@ -99,7 +99,7 @@ A GLS publica prazos estimados em gls-pakete.de sem garanti-los. O grupo afirma 
 
 ### Por quanto tempo a GLS guarda uma encomenda?
 
-Após uma entrega sem sucesso, o ParcelShop, depósito ou Parcelstation guarda o pacote por pelo menos sete dias úteis. Depois ele volta ao remetente.
+O ParcelShop ou depósito guarda o pacote por oito dias úteis a partir do dia seguinte à chegada, sem contar sábado e domingo; a Parcelstation, por apenas três dias úteis. Depois ele volta ao remetente.
 
 ### A GLS é confiável?
 

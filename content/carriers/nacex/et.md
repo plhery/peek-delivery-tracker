@@ -3,7 +3,7 @@ title: NACEX jälgimine: number, staatused ja kontakt
 description: Jälgi NACEX-i pakki Hispaanias, Portugalis või Andorras: esinduse/saatelehe formaat, hispaaniakeelsed staatused, NACEX.shop punktid, ajad ja 900 100 000.
 slug: nacex-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Jälgi NACEX-i pakki Hispaanias, Portugalis, Andorras ja Hollandis, sisestades selle saadetise numbri (4-kohaline frantsiisiesindus, kaldkriips ja 8-kohaline saateleht) lehel [nacex.es](https://www.nacex.es/) või ülalolevas kastis. 1995. aastal asutatud ja Logista gruppi kuuluv NACEX haldab üle 4000 NACEX.shop punkti ja pakiautomaadi ega saa otsida tellimuse numbri või sihtnumbri järgi; Hispaania klienditoe saamiseks helista numbril 900 100 000 või kirjuta aadressil atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Read `Solución de entrega…` on kokkulepped, mitte lõppseisud: pakk liigub ed
 
 **NACEX.shop punktid:** üle 4000 poe ja pakiautomaadi Hispaanias ja Portugalis, paljud avatud ka nädalavahetustel. Sellisesse punkti saadetud pakk on valmis kättesaamiseks järgmisel tööpäeval alates kell 09:00 või kella 12:00-ks sõltuvalt punktist, ning NACEX annab teada, kui see on kohal. [NACEX Finder](https://www.nacex.es/irCerca.do) loetleb punktid ja esindused. NACEX ei avalda punktide ega pakiautomaatide hoiuaega.
 
-**NACEX-i esinduses:** pakk ootab kuni 15 päeva, seejärel saadetakse saatjale tagasi. Anna esindusele teada, et tuled järele, ja tule esmaspäevast reedeni; lahtiolekuajad sõltuvad esindusest. Kui keegi teine tuleb sinu eest pakile järele, vajab ta sinu allkirjastatud volitust ja koopiat sinu isikutunnistusest.
+**NACEX-i esinduses:** pakk ootab kuni 15 päeva, seejärel saadetakse saatjale tagasi. Anna esindusele teada, et tuled järele, ja tule esmaspäevast reedeni; lahtiolekuajad sõltuvad esindusest. Kui keegi teine tuleb sinu eest pakile järele, vajab ta sinu allkirjastatud volitust ja koopiat sinu isikutunnistusest, või turva-PIN-i, mille NACEX saadab sulle SMS-i või e-postiga.
 
 Laupäevane tarne kella 09:00–13:00 on lisatasuline teenus linnades, kus on NACEX-i frantsiisiesindus, ja kuni 15 km raadiuses selle ümber; Kanaari saartele kehtib see ainult dokumentide puhul. Pühapäevad ei ole tööpäevad. Saad pakist uksel keelduda, öeldes seda kullerile.
 
@@ -78,13 +78,11 @@ Jälgimine näitab `Entregado`, aga sul pole midagi? Vaata [kohale toimetatud, k
 
 NACEX-i lehtedel on kirjas need andmed ilma telefoni, e-posti või vestluse lahtiolekuaegadeta:
 
-- **Hispaania:** 900 100 000, tasuta (+34 ingliskeelsetel lehtedel, mis ei ütle, kas see töötab välismaalt), atencion.cliente@nacex.com ja otsevestlus [kontaktilehel](https://www.nacex.es/irContactenosContacto.do).
+- **Hispaania:** +34 919 34 10 05 või 900 100 000, tasuta (+34 ingliskeelsetel lehtedel, mis ei ütle, kas see töötab välismaalt), atencion.cliente@nacex.com ja otsevestlus [kontaktilehel](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** oma telefoni ega e-posti pole; kasuta Hispaania kanaleid ja Finderi Andorra vahekaarti.
 - **Portugal:** 800 200 077, tasuta, atencao.cliente@nacex.com ja vestlus lehel [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Sinu kohalik esindus:** ülaltoodud NACEX Finderis.
 - **Pretensioonid:** NACEX-i [pretensioonide leht](https://www.nacex.es/irReclamaciones.do).
-
-NACEX-i kontaktilehtedel ei ole märgitud WhatsAppi numbrit.
 
 ## NACEX-i pakkide jälgimine Peekiga
 
@@ -108,7 +106,7 @@ Teenusega NACEX 19:00 H toimub kohaletoimetamine järgmise tööpäeva kella 19:
 
 ### Kui kaua hoiab NACEX-i esindus pakki?
 
-Kuni 15 päeva NACEX-i frantsiisiesinduses enne saatjale tagastamist; teata esindusele ja tule järele esmaspäevast reedeni (keegi teine vajab sinu allkirjastatud volitust ja isikutunnistuse koopiat).
+Kuni 15 päeva NACEX-i frantsiisiesinduses enne saatjale tagastamist; teata esindusele ja tule järele esmaspäevast reedeni (keegi teine vajab sinu allkirjastatud volitust ja isikutunnistuse koopiat, või sinu PIN-i).
 
 ### Kas saan muuta NACEX-i paki tarneaadressi?
 

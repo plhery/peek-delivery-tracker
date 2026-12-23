@@ -3,7 +3,7 @@ title: ECMS Express sledovanie: čísla, skeny a kto doručuje
 description: Sledujte zásielku ECMS Express (易客满): ako vyzerajú 16-znakové čísla, čo znamenajú skeny, kto balík doručuje a ako kontaktovať ECMS.
 slug: ecms-express-sledovanie-zasielok
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, aj ECMS Global) je medzinárodná expresná spoločnosť, ktorá prepravuje zásielky pre internetové obchody. Ak obchod odoslal vašu objednávku cez ECMS, vaše číslo má 16 znakov a začína sa na EC, ES, AP alebo AX: vložte ho do poľa vyššie. ECMS prepraví balík do zahraničia a cez colnicu, potom ho doručí miestny dopravca.
@@ -69,7 +69,7 @@ Pre posledný úsek ECMS uvádza, že spolupracuje „so spoľahlivými miestnym
 
 **Zaseknuté na `Virtual Manifest has been received`.** ECMS má údaje, ale nie samotný balík. Opýtajte sa obchodu, kedy balík odovzdal.
 
-**Zaseknuté na colnici.** Po `Shipment started customs clearance process.` zásielka čaká na colnicu vo vašej krajine. Časté otázky ECMS uvádzajú, že pri zásielkach DDU alebo DAP môže príjemca musieť zaplatiť clo a dane pred doručením; pri zásielkach DDP ich zvyčajne platí odosielateľ vopred. Ak vás vyzvú na platbu, pozrite [zásielky zadržané na colnici](guide:customs).
+**Zaseknuté na colnici.** Po `Shipment started customs clearance process.` zásielka čaká na colnicu vo vašej krajine. Časté otázky ECMS uvádzajú, že pri zásielkach DDU alebo DAP môže príjemca musieť zaplatiť clo a dane pred doručením; pri zásielkach DDP ich zvyčajne platí odosielateľ vopred. Britská stránka podpory ECMS dodáva, že ECMS zásielku nedoručí, kým nie sú clo a dane zaplatené, a ak platba nepríde do 30 dní, začne ju vracať. Ak vás vyzvú na platbu, pozrite [zásielky zadržané na colnici](guide:customs).
 
 **Nič po `Shipment is tendering to third party carrier for final delivery.`** Miestny dopravca balík už má alebo ho čoskoro dostane a jeho vlastné sledovanie môže byť pred ECMS popredu. Nájdite jeho názov a číslo v poli „Last Mile Delivery“ na webe ECMS a ak tam Peek zásielku ešte nesleduje, pridajte do Peeku aj toto číslo. Viac nájdete v článku [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Pre posledný úsek ECMS uvádza, že spolupracuje „so spoľahlivými miestnym
 
 Stránka Contact Us spoločnosti ECMS uvádza tieto čísla pre anglicky hovoriace krajiny, bez časového pásma pri prevádzkových hodinách. Kanada a Írsko vlastnú položku nemajú.
 
-- **Spojené štáty**: +1 626 956 5388, pondelok až piatok, 09:00 až 18:00.
-- **Spojené kráľovstvo**: 01753 528888, pondelok až piatok, 08:30 až 17:00.
-- **Austrália**: +61 2 8317 6262, pondelok až piatok 11:00 až 20:00, sobota 11:00 až 15:00.
+- **Spojené štáty**: +1 626 956 5388, customerserviceus@ecmsglobal.com, pondelok až piatok, 09:00 až 18:00.
+- **Spojené kráľovstvo**: 01753 528888, cs.uk@ecmsglobal.com, pondelok až piatok, 08:30 až 17:00.
+- **Austrália**: +61 2 8317 6262, cs.au@ecmsglobal.com, pondelok až piatok 11:00 až 20:00, sobota 11:00 až 15:00.
 - **Kontaktný formulár**: typ požiadavky „Shipment Support“ s poľom pre sledovacie číslo. Každý región má aj e-mailovú adresu.
 
 ## Sledovanie zásielky ECMS Express cez Peek
@@ -132,6 +132,6 @@ Najprv predajcu: časté otázky ECMS odkazujú príjemcov na obchod kvôli vrá
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – obrázkové overenie, súhrnné stavy, skeny, pole „Last Mile Delivery“, hlásenie o nenájdení, odkaz
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – prepravný list, clá a dane, vratky, zrušenie, stratené zásielky, reklamácie odosielateľa do 30 dní
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionálne telefónne čísla a prevádzkové hodiny, kontaktný formulár
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – britské číslo v miestnom tvare
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – doručenie až po zaplatení cla a daní, vrátenie po 30 dňoch bez platby
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – názvy, tvary čísel, odkazy, obrázkové overenie a opakovanie, znenia skenov v angličtine a čínštine a ich fázy, časy, miesta, miestny dopravca a jeho číslo, čo Peek vynecháva, sledovacie služby
 :::

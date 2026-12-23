@@ -1,12 +1,12 @@
 ---
 title: Urmărire GLS Germania: statusuri, ParcelShop și contact
-description: Urmărește un colet GLS în Germania sau Europa: număr de 11–12 cifre și cod poștal, statusuri în engleză, 9.000 de ParcelShop-uri, termene și contact.
+description: Urmărește un colet GLS în Germania sau Europa: număr de 11–12 cifre și cod poștal, statusuri în engleză, 9.780 de ParcelShop-uri, termene și contact.
 slug: gls-de-urmarire-colet
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Urmărește un colet GLS în Germania sau expediat internațional în Europa introducând numărul coletului de 11 sau 12 cifre și codul poștal al destinatarului pe [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) sau în caseta de mai sus. GLS Germania livrează de luni până vineri printr-o rețea de 9.000 de ParcelShop-uri și 200 de Parcelstation-uri, iar grupul său spune că un colet ajunge de obicei în sub 24 de ore în aceeași țară și în 24 până la 96 de ore în Europa; numărul coletului se află în e-mailul de expediere de la magazin.
+Urmărește un colet GLS în Germania sau expediat internațional în Europa introducând numărul coletului de 11 sau 12 cifre și codul poștal al destinatarului pe [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) sau în caseta de mai sus. GLS Germania livrează de luni până vineri printr-o rețea de 9.780 de ParcelShop-uri și 2.520 de Parcelstation-uri, iar grupul său spune că un colet ajunge de obicei în sub 24 de ore în aceeași țară și în 24 până la 96 de ore în Europa; numărul coletului se află în e-mailul de expediere de la magazin.
 
 ## Numărul de urmărire GLS și Track-ID: unde le găsești
 
@@ -49,9 +49,9 @@ Formulările GLS în engleză, în ordinea în care le primește un colet:
 
 **Modificarea livrării.** Acolo unde GLS oferă opțiuni de livrare, poți alege altă zi sau adresă, un ParcelShop ori ridicarea din depozit; informațiile GLS pentru consumatori din ianuarie 2018 precizează că sunt gratuite pentru destinatari. Pentru un colet din străinătate expediat prin FlexDeliveryService, GLS te ține la curent, oferă ziua sau intervalul estimat unde poate și permite modificări; dacă ai ales un ParcelShop la finalizarea comenzii într-un magazin străin (ShopDeliveryService), coletul merge direct acolo, fără încercare la adresa ta. O permisiune de depozitare (drop-off permit) îi permite șoferului să lase coletele într-un loc ales de tine, iar GLS te anunță prin aviz sau e-mail când a făcut-o.
 
-**ParcelShop-urile** păstrează un colet lăsat după o livrare nereușită cel puțin șapte zile lucrătoare, conform condițiilor GLS pentru expeditori comerciali. Coletele neridicate se întorc la expeditor.
+**ParcelShop-urile** păstrează coletul [opt zile lucrătoare](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt) începând cu ziua următoare livrării, fără sâmbătă și duminică. Coletele neridicate se întorc la expeditor.
 
-**Parcelstation-urile** sunt lockerele GLS și ai nevoie de propriul tău dispozitiv ca să folosești unul. Te poți opune ca GLS să lase un colet într-un locker, o singură dată sau definitiv: avizul de livrare nereușită explică cum.
+**Parcelstation-urile** sunt lockerele GLS: păstrează coletul doar [trei zile lucrătoare](https://www.gls-pakete.de/gls-paketstationen) și ai nevoie de propriul tău dispozitiv ca să folosești unul. Te poți opune ca GLS să lase un colet într-un locker, o singură dată sau definitiv: avizul de livrare nereușită explică cum.
 
 ## Colet GLS nelivrat, întârziat sau deteriorat
 
@@ -71,7 +71,7 @@ Contractul GLS este cu expeditorul, așa că rambursările se fac prin magazin.
 
 ## Relații cu clienții și contact GLS Germania
 
-Pentru un colet de la un magazin, magazinul este primul tău contact. Opțiunile proprii de contact ale GLS Germania sunt pe `gls-pakete.de`, site-ul său german. Grupul GLS îți cere să trimiți întrebările despre statusul unui colet către serviciul clienți din țara ta și precizează că numărul liniei telefonice este pe site-ul GLS al acelei țări; [formularul de contact al grupului](https://gls-group.com/GROUP/en/contact-form/) preia și solicitările destinatarilor. Dacă ai expediat chiar tu un colet prin `GLS-Pakete.de` sau aplicație, termenii săi (august 2023) dau `versand-service@gls-germany.com` și `+49 6677 646907040`.
+Pentru un colet de la un magazin, magazinul este primul tău contact. Pentru GLS Germania folosește [formularul pentru destinatari](https://www.gls-pakete.de/kontakt) de pe `gls-pakete.de`, site-ul său german. Grupul GLS îți cere să trimiți întrebările despre statusul unui colet către serviciul clienți din țara ta și precizează că numărul liniei telefonice este pe site-ul GLS al acelei țări; [formularul de contact al grupului](https://gls-group.com/GROUP/en/contact-form/) preia și solicitările destinatarilor. Dacă ai expediat chiar tu un colet prin `GLS-Pakete.de` sau aplicație, termenii săi (august 2023) dau `versand-service@gls-germany.com` și `+49 6677 646907040`.
 
 > Grupul GLS avertizează asupra e-mailurilor, SMS-urilor și site-urilor false în numele său. Site-ul său principal este `gls-group.com` și doar acel site și site-urile către care trimite, precum `gls-pakete.de`, sunt autentice. GLS nu cere niciodată destinatarilor prin e-mail să plătească mărfuri cu cardul, prin transfer sau plată online. Pentru un colet din afara UE însă, GLS sau un agent autorizat îți poate cere prin e-mail, SMS sau scrisoare plata taxelor vamale și a impozitelor. Coletele cu ramburs trimise prin GLS Cash Service sunt predate doar contra numerar plătit șoferului, iar GLS recomandă să nu plătești un colet cu ramburs pe care nu îl așteptai, nici pentru tine, nici pentru un vecin. Trimite e-mailurile suspecte ca atașament la `security@gls-group.com`.
 
@@ -103,7 +103,7 @@ Grupul GLS menționează că coletele în aceeași țară ajung de obicei în su
 
 ### Cât timp păstrează GLS un colet într-un ParcelShop?
 
-După o livrare nereușită, ParcelShop-ul, depozitul sau Parcelstation-ul îl păstrează cel puțin șapte zile lucrătoare, conform condițiilor GLS pentru expeditori comerciali. Apoi se întoarce la expeditor.
+ParcelShop-ul sau depozitul îl păstrează opt zile lucrătoare începând cu ziua următoare livrării, fără sâmbătă și duminică, iar Parcelstation-ul doar trei zile lucrătoare. Apoi se întoarce la expeditor.
 
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – pagina de urmărire a grupului GLS, Track-ID pe aviz

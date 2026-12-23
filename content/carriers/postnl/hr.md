@@ -3,7 +3,7 @@ title: PostNL praćenje: brojevi, statusi i dostava u inozemstvu
 description: PostNL praćenje izvan Nizozemske: što znače NL i 3S brojevi, što kažu statusi na postnl.post, tko dostavlja u vašoj zemlji i kome se obratiti.
 slug: postnl-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL je nizozemska pošta. Šalje pakete i pisma nizozemskih trgovina u inozemstvo, a putem Spring GDS-a, svog međunarodnog ogranka, prevozi pakete za internetske prodavače diljem svijeta. Oboje se prati na međunarodnoj stranici PostNL-a, [postnl.post](https://postnl.post/), ili u polju iznad. U vašoj zemlji paket dostavlja lokalni prijevoznik, često nacionalna pošta. Broj se nalazi u e-poruci trgovine o otpremi ili na stranici vaše narudžbe.
@@ -109,8 +109,8 @@ Obično nacionalna pošta. Spring GDS, međunarodni ogranak PostNL-a, navodi da 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 brojeva, traka napretka, tekstovi skeniranja, odgovori „not found“ i „incorrect“, odredište, kontaktirajte svoju web-trgovinu
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 3S barkodovi od 13 ili 15 znakova, slovna šifra korisnika, S10 raspon NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 3S od 13 znakova i odredišta, barkod partnera, Parcel Non-EU C i CW, LA/LW, RI/RF, UL, dodatak za SAD za carinjenje i unaprijed plaćene carine
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 3S barkodovi od 13 ili 15 znakova, slovna šifra korisnika, S10 raspon NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 3S od 13 znakova i odredišta, barkod partnera, Parcel Non-EU C i CW, LA/LW, RI/RF, UL, dodatak za SAD za carinjenje i unaprijed plaćene carine
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – dio grupe PostNL, prekogranična e-trgovina
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokalna poštanska služba, lokalni partner, format broja, prvo skeniranje, zastoji u provozu i na carini, dostavljeno, ali nije primljeno, reklamacije, povrati, ponovne dostave, bez kontakta s potrošačima
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – pitanja o praćenju idu web-trgovini

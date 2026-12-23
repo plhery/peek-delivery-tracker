@@ -3,7 +3,7 @@ title: Sledovanie 4PX: čísla, statusy a na koho sa obrátiť
 description: Sledujte balík 4PX z Číny: ako vyzerá číslo 4PX, čo znamená každý status, kto doručuje poslednú míľu a koho sa pýtať, keď sledovanie stojí.
 slug: 4px-sledovanie-zasielok
 published: 2026-12-02
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) je cezhraničná logistická spoločnosť so sídlom v Šen-čene v Číne, ktorá odosiela balíky do zahraničia pre internetových predajcov a odovzdáva ich dopravcovi vo vašej krajine na doručenie na poslednej míli. Číslo sledujte na vlastnej stránke 4PX, [track.4px.com](https://track.4px.com/), alebo v poli vyššie. Číslo pochádza z obchodu alebo trhoviska, kde ste nakúpili, v údajoch o doprave vašej objednávky.
@@ -94,7 +94,7 @@ Predajca vytvoril zásielku a odoslal jej údaje, ale 4PX balík ešte nedostala
 
 ### Ako dlho trvá doručenie so 4PX?
 
-4PX nezverejňuje dodacie lehoty pre príjemcov, takže smerodajný je odhad, ktorý pri objednávke uvádza obchod alebo trhovisko. Ak sa 15 dní nič nepohne, považuje 4PX zásielku za zaseknutú.
+4PX nezverejňuje dodacie lehoty pre príjemcov, takže smerodajný je odhad, ktorý pri objednávke uvádza obchod alebo trhovisko. Predajcom 4PX pri malých balíkoch uvádza 3–10, 7–10 alebo 15–28 pracovných dní podľa služby. Ak sa 15 dní nič nepohne, považuje 4PX zásielku za zaseknutú.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – pravidlá čísel, súhrnné štítky, preklad, pole Terminal Service Provider

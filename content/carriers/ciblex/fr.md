@@ -3,7 +3,7 @@ title: Suivi Ciblex : numéro, statuts du colis et contact
 description: Suivi Ciblex Express en France et en Belgique : quel code-barres saisir, ce que veulent dire les statuts, livraison, relais C Dispo, réclamations et contact.
 slug: suivi-ciblex
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ciblex, ou Ciblex Express, est un transporteur express français créé en 1977, spécialisé dans la livraison entre professionnels en France, en Belgique et à l'étranger, souvent tôt le matin. Pour suivre ton colis, saisis le code-barres de son étiquette sur [la page de suivi de Ciblex](https://ciblex.eu/suivi-colis-express/), gratuite, ou colle le numéro dans la case ci-dessus. Ce numéro vient de l'expéditeur : si tu ne l'as pas, demande-le au fournisseur ou à la boutique qui a envoyé le colis.
@@ -108,7 +108,7 @@ Ce sont deux transporteurs que Ciblex présente comme des sociétés sœurs, cha
 - [Ciblex : Mentions légales](https://ciblex.eu/mentions-legales/) – conditions au 1er janvier 2026, niveau de livraison, retours, réserves, réclamations, responsabilité, assurance ad valorem, douane, téléphone, e-mail
 - [Ciblex : Entreprise](https://ciblex.eu/entreprise/) – express entre professionnels depuis 1977
 - [Ciblex : C Dispo – Point relais](https://ciblex.eu/offres-de-livraison-express/cdispo-point-relais/) – 300 relais, pièce d'identité, SMS, alerte après trois jours
-- [Ciblex : E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/services/e-commerce-the-express-service-for-private-individuals/) – livraison des particuliers par Relais Colis, société sœur
+- [Ciblex : E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/offres-de-livraison-express/e-commerce-the-express-service-for-private-individuals/) – livraison des particuliers par Relais Colis, société sœur
 - [Ciblex : Agences](https://ciblex.eu/agences/) – agences, dépôts, horaires, Belgique
 - [Ciblex : Contact](https://ciblex.eu/ciblex-contact-commercial/) – formulaire commercial
 - [Ciblex : SP9 – Livraison en SAS avant 9h](https://ciblex.eu/offres-de-livraison-express/sp9-livraison-sas-avant-9h/) – livraison en lieu sécurisé

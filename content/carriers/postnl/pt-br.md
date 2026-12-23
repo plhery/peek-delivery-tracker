@@ -3,7 +3,7 @@ title: Rastreamento PostNL: códigos NL e 3S, status e entrega
 description: Rastreamento PostNL fora dos Países Baixos: códigos NL e 3S, status em postnl.post, quem entrega no seu país e quem procurar em caso de atraso.
 slug: rastreamento-postnl
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A PostNL é o serviço postal dos Países Baixos. Ela envia encomendas e cartas de lojas neerlandesas ao exterior e, por meio da Spring GDS, seu braço internacional, transporta encomendas para vendedores online do mundo inteiro. Ambas são rastreadas no site internacional da PostNL, [postnl.post](https://postnl.post/), ou na caixa acima. No seu país, uma transportadora local — muitas vezes os correios nacionais — faz a entrega. O código aparece no e-mail de envio da loja ou na página do pedido.
@@ -109,8 +109,8 @@ Geralmente os correios nacionais. A Spring GDS, braço internacional da PostNL, 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 códigos, barra de progresso, textos de leitura, respostas "not found" e "incorrect", destino e orientação para contatar a loja
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – códigos 3S de 13 ou 15 caracteres, código de cliente em letras e faixa S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 3S de 13 caracteres e destinos, código da parceira, Parcel Non-EU C e CW, LA/LW, RI/RF, UL e aditivo dos EUA para desembaraço e impostos pré-pagos
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – códigos 3S de 13 ou 15 caracteres, código de cliente em letras e faixa S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 3S de 13 caracteres e destinos, código da parceira, Parcel Non-EU C e CW, LA/LW, RI/RF, UL e aditivo dos EUA para desembaraço e impostos pré-pagos
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – integrante do grupo PostNL e comércio eletrônico internacional
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – serviço postal local, parceiro local, formato de código, primeira leitura, pausas em trânsito e alfândega, entrega não recebida, reclamações, devoluções, reentregas e ausência de atendimento direto ao consumidor
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – dúvidas de rastreamento encaminhadas à loja

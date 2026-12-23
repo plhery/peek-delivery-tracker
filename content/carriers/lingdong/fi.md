@@ -3,7 +3,7 @@ title: Lingdong International seuranta: SZLD-koodit ja tilat
 description: Seuraa Lingdong International (领东国际) SZLD-pakettia Shenzhenistä: koodimuoto, tilojen merkitykset, miksi seuranta pysähtyy tullin jälkeen ja yhteystiedot.
 slug: lingdong-paketin-seuranta
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) on shenzheniläinen huolitsija, joka kuljettaa rajat ylittäviä verkkokauppapaketteja Kiinasta. Sen rahtikirjat alkavat tunnuksella `SZLD` ja kymmenellä numerolla: liitä koodisi yllä olevaan kenttään tai syötä se osoitteen lingdong56.com 快件查询 (pakettihaku) -kenttään. Lingdongin oma seuranta päättyy yleensä siihen, kun paketti läpäisee tuontitullauksen ja luovutetaan paikalliselle jakeluyhtiölle — jos päivitykset pysähtyvät siihen, kysy myyjältä paikallisen kuljetusyhtiön nimi ja seurantakoodi (tai etsi Lingdongin seurannasta siirtonumero 渠道转单号).
@@ -73,7 +73,7 @@ Lingdong ei julkaise toimitusaikoja eikä sääntöjä toimitusyrityksistä, saa
 
 Kuten osoitteessa lingdong56.com ilmoitetaan, vain kiinaksi:
 
-- **Puhelin**: kaksi kiinalaista matkapuhelinnumeroa sivuston ylätunnisteessa ja yhteystietosivulla (联系我们). Aukioloaikoja tai kieliä ei mainita.
+- **Puhelin**: kaksi kiinalaista matkapuhelinnumeroa sivuston ylätunnisteessa ja yhteystietosivulla (联系我们): `173 3900 3327` ja `18905025944` (ulkomailta soitettaessa +86). Aukioloaikoja tai kieliä ei mainita.
 - **QQ**: sivuston chat-painikkeet tarjouksia, suurempia toimituksia sekä ongelmapaketteja, korvausvaatimuksia ja valituksia varten avaavat kaikki keskustelun kiinalaisessa QQ-viestisovelluksessa.
 - **Osoite**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, Bao'anin alue, Shenzhen.
 

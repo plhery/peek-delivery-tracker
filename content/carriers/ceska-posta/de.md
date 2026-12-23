@@ -3,7 +3,7 @@ title: Česká pošta (Tschechische Post): Sendungsverfolgung
 description: Česká pošta und Balíkovna Paket verfolgen: Sendungsnummer, Status auf Deutsch, verpasste Zustellung, Abholfristen, Zoll und Kontakt im Überblick.
 slug: ceska-posta-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Česká pošta (Tschechische Post) ist die nationale Post Tschechiens, und Balíkovna ist ihre Paketmarke. Du verfolgst ein Paket im englischen [Track & Trace](https://www.postaonline.cz/en/trackandtrace) von Česká pošta, in der App Pošta Online oder indem du die Nummer oben einfügst. Die Nummer steht auf dem Versandetikett, in der SMS oder E-Mail von Česká pošta oder auf der Benachrichtigung im Briefkasten.
@@ -49,7 +49,7 @@ Track & Trace gibt es auf Tschechisch und Englisch. Dies sind die englischen For
 - die Sendung an eine andere Postfiliale umleiten;
 - sie gegen Gebühr an eine andere tschechische Adresse nachsenden lassen.
 
-**Balíkovna.** Abholstellen sind Postschalter, Partnergeschäfte und Selbstbedienungsboxen wie AlzaBox, OX Point und Penguin Box. Ein Paket liegt 7 Kalendertage in einer Filiale oder einem Shop und 2 Werktage in einer Box. Die Abholfrist von Balíkovna lässt sich nicht verlängern; vor Ablauf kommt eine Erinnerung per SMS oder E-Mail, und nicht abgeholte Pakete gehen zurück. Öffnet sich ein Fach nicht, rufe die Nummer am Automaten oder Balíkovna unter 218 218 218 an.
+**Balíkovna.** Abholstellen sind Postschalter, Partnergeschäfte und Selbstbedienungsboxen wie AlzaBox, Z-BOX, OX Point und Penguin Box. Ein Paket liegt 7 Kalendertage in einer Filiale oder einem Shop und in einer Box bis 7:00 Uhr am zweiten Werktag nach der Bereitstellung. Die Abholfrist von Balíkovna lässt sich nicht verlängern; vor Ablauf kommt eine Erinnerung per SMS oder E-Mail, und nicht abgeholte Pakete gehen zurück. Öffnet sich ein Fach nicht, rufe die Nummer am Automaten oder Balíkovna unter 218 218 218 an.
 
 **Haustürzustellung.** Balíkovna schickt am Liefertag eine SMS und der Fahrer ruft vorab an; bist du nicht da, geht das Paket an den nächsten Abholpunkt. Die meisten inländischen Einschreibepakete lassen sich in jeder Postfiliale mit dem sechsstelligen alphanumerischen Code und deinem Namen oder der Sendungsnummer ohne Ausweis abholen — auch durch eine andere Person.
 
@@ -105,7 +105,7 @@ Laut Balíkovna liegen die meisten Pakete am nächsten Werktag nach der Einliefe
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, Öffnungszeiten
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – keine Zahlungs- oder Datenabfrage über Links
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – Warnungen vor falschen SMS und E-Mails
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – Benachrichtigungen, 15 und 30 Tage
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – Benachrichtigungen, 15 und 30 Tage
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – Netz, Zustellung am nächsten Tag, Boxen, 218 218 218
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 Kalendertage, 2 Werktage in Boxen, verpasste Zustellung, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – Lagerung, fehlgeschlagene Zustellung, Rücksendung

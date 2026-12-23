@@ -3,7 +3,7 @@ title: Suivi Slovak Parcel Service (SPS) : statuts et retrait
 description: Suis un colis SPS en Slovaquie : format du numéro, statuts slovaques, consignes Balíkovo, échec de livraison, réclamations et contact.
 slug: suivi-slovak-parcel-service
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) est un transporteur slovaque détenu par [Austrian Post](carrier:austrian-post) depuis 2002, qui livre les colis des boutiques partout en Slovaquie, à domicile ou en consigne ou point relais Balíkovo. Ton numéro de suivi figure dans l’e-mail d’expédition de la boutique ou dans le SMS ou l’e-mail de SPS : saisis-le sur sps-sro.sk ou colle-le dans le champ ci-dessus.
@@ -73,7 +73,7 @@ Depuis cette page, le site renvoie vers mySPS (mysps.sk), qui affiche une barre 
 
 Selon sps-sro.sk :
 
-- **Téléphone :** ton indicatif régional suivi de 16877, indique SPS ; sa liste des centres précise 02/16877 pour Bratislava, Banská Bystrica, Trenčín, Trnava et Žilina, 055/16877 pour Košice et 037/16877 pour Nitra. Depuis l’étranger : +421 2 168 77.
+- **Téléphone :** 02/16877, le numéro que la liste des centres de SPS donne pour tous, Košice et Nitra compris. Depuis l’étranger : +421 2 168 77.
 - **Horaires :** chaque jour ouvré, de 8 h à 16 h 30 (heure slovaque).
 - **mySPS :** SPS recommande mysps.sk pour le traitement le plus rapide : suivi 24 h/24 et demandes au service client.
 - **E-mail ou chat :** aucun canal affiché pour les destinataires.
@@ -90,7 +90,7 @@ Les heures des scans SPS n’indiquent pas de fuseau horaire : Peek les lit à l
 
 ### Quel est le numéro de téléphone de Slovak Parcel Service ?
 
-Compose ton indicatif régional suivi de 16877, par exemple 02/16877 à Bratislava, ou +421 2 168 77 depuis l’étranger. Les lignes répondent les jours ouvrés de 8 h à 16 h 30 (heure slovaque).
+Compose le 02/16877, ou +421 2 168 77 depuis l’étranger. Les lignes répondent les jours ouvrés de 8 h à 16 h 30 (heure slovaque).
 
 ### Combien de temps SPS garde-t-il un colis en consigne Balíkovo ?
 

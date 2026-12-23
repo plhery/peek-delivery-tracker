@@ -3,7 +3,7 @@ title: Urmărire 17FEIA: numere FEI…YQ, statusuri și livrare
 description: Urmărește un colet 17FEIA (一起飞) din China: format FEI…YQ de 17 caractere, "Awaiting carrie scan" și statusuri vamale, predare DPD/DHL/FedEx și suport.
 slug: 17feia-urmarire-colet
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Urmărește un colet 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) din China lipind numărul său `FEI…YQ` de 17 caractere (`FEI`, două litere precum `SZ`, zece cifre și `YQ`) în caseta de mai sus sau pe www.17feia.com. 17FEIA expediază coletele din depozitele sale din Shenzhen sau Shanghai, trece prin vama de import și predă livrarea unui partener local — când evidența sa numește DPD Germany, DHL sau FedEx cu un număr de partener, Peek urmărește predarea automat.
@@ -55,7 +55,7 @@ Evidența 17FEIA oferă pentru majoritatea liniilor o etichetă scurtă în chin
 
 ## Cine livrează coletele 17FEIA
 
-După vama de import, 17FEIA predă coletul unui curier care îl duce mai departe către tine. Peek nu a putut verifica site-ul 17FEIA, așa că această pagină nu are o listă a partenerilor sau a zonelor sale de livrare.
+După vama de import, 17FEIA predă coletul unui curier care îl duce mai departe către tine. Pe [17feia.com](https://www.17feia.com/), 17FEIA promovează livrarea în minimum 7 zile în Europa, 6 zile în Regatul Unit și 12 zile în SUA.
 
 **Ce arată codul Peek.** Peek cunoaște trei nume pe care 17FEIA le dă partenerilor săi: DPD-DE pentru [DPD Germany](carrier:dpd-de), DE-DHL pentru [DHL](carrier:dhl) în Germania și FEDEX-GROUND pentru [FedEx](carrier:fedex). Citește cinci destinații din evidența 17FEIA: Germania, Franța, Țările de Jos, Polonia și Statele Unite. Un istoric din codul Peek arată cum DHL din Germania preia un colet destinat Franței, pentru a-l preda companiei care livrează acolo.
 
@@ -79,7 +79,7 @@ După vama de import, 17FEIA predă coletul unui curier care îl duce mai depart
 
 ## Contact și relații clienți 17FEIA
 
-Site-ul 17FEIA i-a răspuns lui Peek cu o verificare anti-boți, așa că această pagină nu enumeră date de contact pentru 17FEIA. Pentru comanda ta, întreabă vânzătorul sau intermediarul care a comandat expedierea: ei sunt clienții 17FEIA. Pentru livrare, întreabă curierul care livrează.
+Pe [17feia.com](https://www.17feia.com/), 17FEIA indică (la 23 decembrie 2026) telefonul `400-880-9976`, un număr de asistență din China, e-mailul `info@17feia.com` și adresa biroului din Shanghai: `上海市闵行区中春路7001号明谷科技园G栋7层`. Pentru comanda ta, întreabă vânzătorul sau intermediarul care a comandat expedierea: ei sunt clienții 17FEIA. Pentru livrare, întreabă curierul care livrează.
 
 ## Urmărește un colet 17FEIA cu Peek
 
@@ -113,7 +113,7 @@ Curierul local căruia 17FEIA îi predă coletul după vămuirea de import. Codu
 
 ### Pe cine contactez dacă coletul meu 17FEIA este blocat sau lipsește?
 
-Contactează vânzătorul sau intermediarul care a comandat expedierea: ei sunt clientul 17FEIA (site-ul 17FEIA i-a răspuns lui Peek cu o verificare anti-boți, așa că această pagină nu listează telefon sau e-mail pentru 17FEIA). Odată ce un curier local a scanat coletul, contactează acel curier pentru livrare.
+Contactează vânzătorul sau intermediarul care a comandat expedierea: ei sunt clientul 17FEIA (pe site apar telefonul `400-880-9976` și e-mailul `info@17feia.com`). Odată ce un curier local a scanat coletul, contactează acel curier pentru livrare.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxă vamală de €3 pe articol până la €150 de la 1 iulie 2026, taxă de procesare a Uniunii de €2 de la 1 noiembrie 2026

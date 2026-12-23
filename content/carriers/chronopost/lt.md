@@ -3,7 +3,7 @@ title: Chronopost sekimas: numeriai, būsenos ir Pickup punktai
 description: Sekite Chronopost siuntą iš Prancūzijos: 13 ir 15 simbolių DPD numeriai, prancūziškų būsenų vertimai, 8 dienų Pickup saugojimas ir 09 69 39 13 91.
 slug: chronopost-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost yra Prancūzijos grupės La Poste Groupe skubių siuntų vežėjas (Geopost dalis kartu su DPD). Įklijuokite savo 13 simbolių (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 skaitmenų arba 14/15 simbolių siuntos numerį į viršuje esantį laukelį (arba svetainėje chronopost.fr), kad galėtumėte sekti siuntą — žemiau rasite lietuviškus prancūziškų Chronopost būsenų vertimus, Pickup atsiėmimo punktų ir paštomatų saugojimo terminus (8 ir 5 dienas) bei pagalbos kontaktus.
@@ -66,7 +66,7 @@ Pickup atsiėmimo punkte arba paštomate reikia Pickup Pass (QR kodo) arba el. p
 Pačios Chronopost kontaktų puslapis yra svetainėje chronopost.fr. La Poste Groupe ir Pickup taip pat nurodo:
 
 - **Léonard** – Chronopost pokalbių robotą klausimams apie pristatymą; sudėtingi atvejai perduodami darbuotojui.
-- **Telefoną** 09 69 39 13 91.
+- **Telefoną** 09 69 39 13 91 (įprastas skambučio tarifas), pirmadienį–penktadienį 8–19 val., išskyrus šventes, ir šeštadienį 8–12 val. Prancūzijos laiku.
 - Shop2Shop siuntoms: chronoshop2shop.fr.
 
 Jei Chronopost rašytinį, datuotą ir pasirašytą skundą palieka be atsakymo mažiausiai du mėnesius arba nesutinkate su jos atsakymu, per vienerius metus nuo skundo kreipkitės į Médiateur du Groupe La Poste.

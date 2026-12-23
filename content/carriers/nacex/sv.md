@@ -3,7 +3,7 @@ title: Spåra NACEX: nummer, spanska statusar och kontakt
 description: Spåra ett NACEX-paket i Spanien, Portugal eller Andorra: kontor/följesedelsformat, spanska statusar, NACEX.shop-ombud, leveranstider och 900 100 000.
 slug: nacex-spara-paket
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Spåra ett NACEX-paket i Spanien, Portugal, Andorra och Nederländerna genom att ange försändelsenumret (4-siffrigt franchisekontor, ett snedstreck och 8-siffrig följesedel) på [nacex.es](https://www.nacex.es/) eller i rutan ovan. NACEX grundades 1995, ingår i Logista-gruppen, driver över 4 000 NACEX.shop-ombud och paketboxar och kan inte söka på ordernummer eller postnummer; för kundtjänst i Spanien, ring 900 100 000 eller mejla atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Raderna `Solución de entrega…` är åtgärder, inte slutet: paketet rör sig 
 
 **NACEX.shop-ombud:** fler än 4 000 butiker och paketboxar i Spanien och Portugal, många öppna på helger. Ett paket som skickas dit är redo för upphämtning nästa arbetsdag, från 09:00 eller senast 12:00 beroende på ombudet, och NACEX meddelar när det är framme. [NACEX Finder](https://www.nacex.es/irCerca.do) listar ombud och kontor. NACEX publicerar ingen liggetid för ombud eller boxar.
 
-**På ett NACEX-kontor:** ett paket väntar i upp till 15 dagar och går sedan tillbaka till avsändaren. Meddela kontoret att du kommer och hämta det måndag till fredag; öppettiderna varierar mellan kontor. Någon annan som hämtar åt dig behöver din undertecknade fullmakt och en fotokopia av din legitimation.
+**På ett NACEX-kontor:** ett paket väntar i upp till 15 dagar och går sedan tillbaka till avsändaren. Meddela kontoret att du kommer och hämta det måndag till fredag; öppettiderna varierar mellan kontor. Någon annan som hämtar åt dig behöver din undertecknade fullmakt och en fotokopia av din legitimation, eller den säkerhets-PIN som NACEX skickar till dig via sms eller mejl.
 
 Lördagsleverans, 09:00 till 13:00, är en tilläggstjänst mot avgift för orter med ett NACEX-franchisekontor och upp till 15 km runt omkring; Kanarieöarna får endast dokument. Söndagar är inte arbetsdagar. Du kan vägra ett paket vid dörren genom att säga till kuriren.
 
@@ -78,13 +78,11 @@ Visar spårningen `Entregado` men du har inget fått? Se [levererat men inte mot
 
 NACEX webbplatser listar följande, utan öppettider för telefon, mejl eller chatt:
 
-- **Spanien:** 900 100 000, gratis (+34 på de engelska sidorna, som inte anger om det fungerar från utlandet), atencion.cliente@nacex.com och livechatten på [kontaktsidan](https://www.nacex.es/irContactenosContacto.do).
+- **Spanien:** +34 919 34 10 05 eller 900 100 000, gratis (+34 på de engelska sidorna, som inte anger om det fungerar från utlandet), atencion.cliente@nacex.com och livechatten på [kontaktsidan](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** inget eget telefonnummer eller egen mejladress; använd de spanska kanalerna och fliken Andorra i Finder.
 - **Portugal:** 800 200 077, gratis, atencao.cliente@nacex.com och chatten på [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Ditt lokala kontor:** i NACEX Finder ovan.
 - **Reklamationer:** NACEX [reklamationssida](https://www.nacex.es/irReclamaciones.do).
-
-NACEX kontaktsidor anger inget WhatsApp-nummer.
 
 ## Spåra NACEX-paket med Peek
 
@@ -108,7 +106,7 @@ Med NACEX 19:00 H sker leverans före 19:00 nästa arbetsdag på spanska fastlan
 
 ### Hur länge behåller ett NACEX-kontor ett paket?
 
-Upp till 15 dagar på ett NACEX-franchisekontor innan det går tillbaka till avsändaren; meddela kontoret och hämta måndag till fredag (någon annan behöver din undertecknade fullmakt och en fotokopia av din legitimation).
+Upp till 15 dagar på ett NACEX-franchisekontor innan det går tillbaka till avsändaren; meddela kontoret och hämta måndag till fredag (någon annan behöver din undertecknade fullmakt och en fotokopia av din legitimation, eller din PIN).
 
 ### Kan jag ändra leveransadress för ett NACEX-paket?
 

@@ -3,7 +3,7 @@ title: Aramex tracking: 11-digit numbers, pickup & help
 description: Track an Aramex international or domestic parcel across the Middle East and 70 countries: 11-digit waybill format, status meanings, 7-day pickup and support.
 slug: aramex-tracking
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Track an **Aramex** shipment by pasting its 11-digit tracking number or an `aramex.com` tracking link in the box above. Founded in 1982 and headquartered in the UAE, Aramex operates across 600+ cities in 70 countries — including core Middle East networks in the UAE, Saudi Arabia, Egypt and Jordan — across International Express (including Shop & Ship and MyUS parcel forwarding), Domestic Express, Freight Forwarding and Supply Chain Logistics. If your parcel is a domestic Australian or New Zealand courier delivery using the former Fastway network, see [Aramex Australia](carrier:aramex-au) or [Aramex New Zealand](carrier:aramex-nz) instead. You can track directly on [aramex.com/us/en/track/shipments](https://www.aramex.com/us/en/track/shipments) or keep updates together in Peek.
@@ -65,7 +65,7 @@ According to [About Aramex](https://www.aramex.com/us/en/about-aramex), [Aramex 
 Aramex routes customer enquiries by country through its online [Help Center](https://www.aramex.com/us/en/support/help-center):
 
 - **CareHub support cases:** Open [Aramex Help Center](https://www.aramex.com/us/en/support/help-center) and select **Care Hub** to submit a case, track case updates or report fraud/scams (`Report Fraud/Scam`).
-- **FAQs and office locator:** Browse answers on [Aramex FAQs](https://www.aramex.com/us/en/faqs) or locate your nearest local branch and outlet through [Find Nearest Office](https://www.aramex.com/us/en/contact-support/find-outlet).
+- **FAQs and office locator:** Browse answers on [Aramex FAQs](https://www.aramex.com/us/en/faqs) or locate your nearest local branch and outlet through [Find Aramex Office](https://www.aramex.com/us/en/find-aramex-office).
 - **Online orders:** For refunds, replacements or shipping claims on store purchases, contact the retailer alongside your CareHub enquiry.
 
 ## Tracking Aramex with Peek
@@ -96,7 +96,7 @@ Aramex's Fraud Prevention page states that Aramex never asks for personal or pay
 
 ### How do I contact Aramex customer support?
 
-Visit the [Aramex Help Center](https://www.aramex.com/us/en/support/help-center) and open **Care Hub** to submit and track a support case, or use [Find Nearest Office](https://www.aramex.com/us/en/contact-support/find-outlet) to locate your local Aramex branch.
+Visit the [Aramex Help Center](https://www.aramex.com/us/en/support/help-center) and open **Care Hub** to submit and track a support case, or use [Find Aramex Office](https://www.aramex.com/us/en/find-aramex-office) to locate your local Aramex branch.
 
 :::sources
 - [Aramex: Track Shipments](https://www.aramex.com/us/en/track/shipments) – official shipment tracker (space- or comma-separated multi-tracking, Advanced Tracking, Aramex app)

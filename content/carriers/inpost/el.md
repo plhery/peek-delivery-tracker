@@ -3,7 +3,7 @@ title: Παρακολούθηση InPost: αριθμοί, καταστάσεις
 description: Παρακολούθησε δέμα InPost σε Ηνωμένο Βασίλειο, Πολωνία, Ιταλία ή Πορτογαλία: JD/JJD/8YDR και 24 ψηφία, Yodel by InPost, 3–5 ημέρες στη θυρίδα και τηλέφωνα.
 slug: inpost-parakolouthisi
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Παρακολούθησε ένα δέμα InPost (ή Yodel by InPost) στο Ηνωμένο Βασίλειο, την Πολωνία, την Ιταλία ή την Πορτογαλία επικολλώντας τον αριθμό παρακολούθησής σου (`JD`/`JJD` + 16 ψηφία, `8YDR` + 9 ψηφία, 24 ψηφία ή 8 ψηφία) στο παραπάνω πεδίο ή στον τοπικό ιστότοπο InPost όπως [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Πάρε τον αριθμό παρακολούθησης από το κατάστημα ή τον πωλητή — ο κωδικός παραλαβής για τη θυρίδα (9 ψηφία στο Ηνωμένο Βασίλειο, 6ψήφιο PIN στην Πορτογαλία) ανοίγει τη θυρίδα μόνο μόλις φτάσει το δέμα (έχεις 3 ημέρες για παραλαβή στο Ηνωμένο Βασίλειο και περίπου 3 στην Ιταλία).
@@ -76,7 +76,7 @@ updated: 2026-11-27
 
 - **Ηνωμένο Βασίλειο:** 0330 335 0950 με τοπική χρέωση του δικτύου σου, Δευτέρα έως Παρασκευή 7 π.μ. έως 10 μ.μ., Σαββατοκύριακα 8 π.μ. έως 8 μ.μ., ή «Leave a message» στη [σελίδα βοήθειας της InPost](https://inpost.co.uk/yodel-help).
 - **Πολωνία:** φόρμα επικοινωνίας, βοηθός συνομιλίας AI στην εφαρμογή InPost Mobile, +48 722 444 000 ή +48 746 600 000, ή επιστολή προς InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Ιταλία:** +39 0238582894, Δευτέρα έως Σάββατο 8:00–20:00, ή servizioclienti@inpost24.it.
+- **Ιταλία:** +39 0238582894, Δευτέρα έως Σάββατο 8:00–20:00, ή [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Πορτογαλία:** 211 245 624, καθημερινές 9:00–18:00.
 
 ## Παρακολούθηση δέματος InPost με το Peek
@@ -109,7 +109,7 @@ updated: 2026-11-27
 
 ### Πώς επικοινωνώ με την εξυπηρέτηση πελατών της InPost;
 
-Ηνωμένο Βασίλειο: `0330 335 0950` (Δευ–Παρ 7 π.μ.–10 μ.μ., Σαββατοκύριακα 8 π.μ.–8 μ.μ.) ή «Leave a message» στο [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Πολωνία: `+48 722 444 000` / `+48 746 600 000` ή συνομιλία AI στο InPost Mobile. Ιταλία: `+39 0238582894` (Δευ–Σαβ 8:00–20:00) ή `servizioclienti@inpost24.it`. Πορτογαλία: `211 245 624` (καθημερινές 9:00–18:00). Στο Ηνωμένο Βασίλειο, η InPost αναφέρει ότι τις επιστροφές χρημάτων τις χειρίζεται ο έμπορος ή η πλατφόρμα.
+Ηνωμένο Βασίλειο: `0330 335 0950` (Δευ–Παρ 7 π.μ.–10 μ.μ., Σαββατοκύριακα 8 π.μ.–8 μ.μ.) ή «Leave a message» στο [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Πολωνία: `+48 722 444 000` / `+48 746 600 000` ή συνομιλία AI στο InPost Mobile. Ιταλία: `+39 0238582894` (Δευ–Σαβ 8:00–20:00) ή [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Πορτογαλία: `211 245 624` (καθημερινές 9:00–18:00). Στο Ηνωμένο Βασίλειο, η InPost αναφέρει ότι τις επιστροφές χρημάτων τις χειρίζεται ο έμπορος ή η πλατφόρμα.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 ώρες, διεθνή δέματα, κωδικοί, Tracking → Receiving, Remote Opening, χρόνοι παράδοσης (αναγνώστηκε 9 Νοεμβρίου 2026)
@@ -124,7 +124,7 @@ updated: 2026-11-27
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania στο Allegro Lokalnie
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – αριθμός, PIN, κωδικοί, Apri a distanza, σύνδεσμος ανακατεύθυνσης, τηλέφωνο, προβλήματα (αναγνώστηκε 9 Νοεμβρίου 2026)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – περίπου 3 ημέρες, δωρεάν επιστροφή (αναγνώστηκε 9 Νοεμβρίου 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – σπάνιες παρατάσεις
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – σπάνιες παρατάσεις
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 χαρακτήρες
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, ταυτότητα, 5 ή 8 ημέρες
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – αποστολέας, 5 ημέρες, σημείο εκτός λειτουργίας, αλλαγή σημείου, αξιώσεις, τηλέφωνο και ωράριο (αναγνώστηκε 9 Νοεμβρίου 2026)

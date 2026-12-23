@@ -3,7 +3,7 @@ title: Rastreamento Ukrposhta: códigos e status na Ucrânia
 description: Rastreie encomendas da Ukrposhta (Correios da Ucrânia): códigos de 13 dígitos e UA, significado dos status, retirada na agência e extravios internacionais.
 slug: ukrposhta-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Ukrposhta (*Укрпошта*) é o operador postal nacional da Ucrânia. Rastreie sua encomenda no rastreador track.ukrposhta.ua, no aplicativo Ukrposhta ou colando o código na caixa acima. O código é fornecido pelo remetente: 13 dígitos dentro da Ucrânia, ou duas letras, nove dígitos e duas letras para envios de ou para o exterior.
@@ -59,7 +59,7 @@ Se não houver movimento por vários dias, veja [por que o rastreamento para de 
 
 ## Atendimento da Ukrposhta
 
-Para problemas no aplicativo, a ficha da Ukrposhta no Google Play informa o e-mail `mobile-app@ukrposhta.ua`. Em casos de envio internacional extraviado ou atrasado, faça um pedido de busca conforme descrito acima: pelas regras da UPU, a Ukrposhta deve aceitá-lo tanto de você quanto do remetente.
+Você pode escrever para a Ukrposhta em `ukrposhta@ukrposhta.ua`; a [central de contato](https://www.ukrposhta.ua/en/kontakt-tsentr) dela tem a reclamação on-line para envios nacionais e internacionais. Em casos de envio internacional extraviado ou atrasado, faça um pedido de busca conforme descrito acima: pelas regras da UPU, a Ukrposhta deve aceitá-lo tanto de você quanto do remetente. Segundo a [lista de pedidos](https://www.ukrposhta.ua/content/doc/contact-center/Perelik_zaiav_zvernen_kliientiv_ta_varianty_ikh_podannia_20012026.pdf) da própria Ukrposhta (em ucraniano), é gratuito: on-line, por e-mail ou por carta.
 
 ## Acompanhe a Ukrposhta com o Peek
 
@@ -89,5 +89,5 @@ Cole o código fornecido pelo remetente. O Peek acompanha no correio de origem. 
 - [Universal Parcel Scraper: Ukrposhta](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ukrposhta) – formatos de código e dígitos verificadores, links de track.ukrposhta.ua, o serviço do app e o rastreador que o Peek lê, as linhas em inglês e seus status, linhas de devolução, horário de Kyiv e etapas no exterior, o que o Peek omite
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – transportadoras que o Peek consulta pelo código, correio nacional da Ucrânia, passagens para a Ukrposhta (para a Meest nos códigos C da DHL) e dela para Royal Mail ou Parcelforce, códigos da Nova Poshta e da Meest
 - [Universal Postal Union: Convention Manual](https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/06-manualsInThreeVolumes/actInThreeVolumesConventionManual202609En.pdf) – pedidos de busca em até seis meses, direito da Ucrânia de cobrar por eles, indenização ao remetente ou, por renúncia escrita, a você, dano constatado na entrega e seu termo
-- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – o app rastreia encomendas e localiza agências com código postal, endereço e horários; e-mail para problemas no app
+- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – o app rastreia encomendas e localiza agências com código postal, endereço e horários
 :::

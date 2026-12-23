@@ -3,7 +3,7 @@ title: TNT Australia tracking — domestic numbers, statuses & help
 description: Track TNT Australia domestic express consignments. Check 3-letter + 9-digit numbers, depot scan wordings, Monday–Friday redelivery, and 13 11 50 support.
 slug: tnt-australia-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 TNT Australia (*TNT Express Australia*, integrating with FedEx Express) carries packages, documents and pallets across Australia through its depots ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). International shipments have a separate tracker (see [TNT](carrier:tnt)); Australian domestic consignments have a dedicated lookup on [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ TNT Australia's domestic detail page lists four columns — `Status`, `Date`, `T
 
 [TNT Australia's Help Center](https://www.tnt.com/express/en_au/site/support.html) explains what to do if you miss a delivery or need to rearrange drop-off:
 
-- **If the driver left a card:** Use TNT's Re-delivery Service to book a fresh delivery date.
+- **If the driver left a card:** Enter its number on TNT's [Sorry We Missed You](https://www.tnt.com.au/swmy/) site to book a new delivery or a pickup at the depot. If the card says the parcel went to a shop (FedEx / TNT Local Exchange), you have [7 days from the delivery attempt](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) to collect it, with the card and photo ID; after that it goes back to the sender.
 - **If no card was left (or delivery hasn't been attempted yet):** Contact TNT Australia with your consignment number, full delivery address, and requested redelivery date.
 - **Monday to Friday redeliveries only:** TNT Australia notes that orders can only be redelivered between Monday and Friday.
 - **New delivery address required:** the parcel stays at the depot named in the `Depot` column until you give another address or collect it; contact TNT Australia. See the [missed delivery guide](guide:missed-delivery) and [when tracking stops updating](guide:tracking-not-updating) for more help.

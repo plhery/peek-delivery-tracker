@@ -3,10 +3,10 @@ title: DPD Sendungsverfolgung Deutschland: Status und Hilfe
 description: DPD Sendungsverfolgung in Deutschland: 14-stellige Paketnummer, Predict 2-Stunden-Zeitfenster, Paketshop (7 Tage), Umleiten, Hotline 06021 150415 und Status.
 slug: dpd-sendungsverfolgung-deutschland
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Verfolge dein DPD-Paket in Deutschland (DPD Deutschland GmbH, Aschaffenburg, 10.000 Paketshops im Geopost-Netz) mit der 14-stelligen Paketnummer oben im Feld oder mit deiner Postleitzahl auf dpd.de. Die Empfänger-Hotline ist `06021 150415` (`info@dpd.de`). Je nachdem, was du hast:
+Verfolge dein DPD-Paket in Deutschland (DPD Deutschland GmbH, Aschaffenburg, Teil von Geopost, mit [mehr als 12.000 Paketpunkten](https://www.dpd.com/de/de/)) mit der 14-stelligen Paketnummer oben im Feld oder mit deiner Postleitzahl auf dpd.de. Die Empfänger-Hotline ist `06021 150415` (`info@dpd.de`). Je nachdem, was du hast:
 
 - **Predict-Nachricht oder Versandmail:** Darin steht die Paketnummer, bei Predict auch das Zeitfenster von 2 Stunden am Zustelltag. Umleiten kannst du in der DPD App oder in der Sendungsverfolgung.
 - **Paketinfokarte im Briefkasten:** Die Nummer unter dem QR-Code ist die Paketnummer, der QR-Code zeigt, wo das Paket liegt.
@@ -83,7 +83,7 @@ Den Vertrag mit DPD hat der Versender. Laut DPD kümmert er sich um Erstattung, 
 So stand es am 10. Oktober 2026 auf den Seiten von DPD Deutschland:
 
 - **Hotline für Empfänger:** 06021 150415, aus dem Ausland +49 6021 150 415.
-- **Kontaktformular:** „Fragen zu einem Paket“ auf [DPDs Kontaktseite](https://www.dpd.com/de/de/support/kontakt/), etwa zu Paketstatus oder Reklamation (Verzögerung, Verlust, beschädigt). Halte die Paketnummer bereit, DPD antwortet per E-Mail.
+- **Kontaktformular:** „Empfänger Kontaktformular“ auf [DPDs Kontaktseite](https://www.dpd.com/de/de/support/kontakt/), etwa zu Paketstatus oder Reklamation (Verzögerung, Verlust, beschädigt). Halte die Paketnummer bereit, DPD antwortet per E-Mail.
 - **E-Mail:** info@dpd.de.
 - **App:** unten rechts auf „Mehr“, dann „Chat / Hilfe / Kontakt“.
 
@@ -119,7 +119,7 @@ Im DPD-Depot sind private Abholungen nicht möglich — leite das Paket in einen
 
 ### Wie erreiche ich den DPD Kundenservice in Deutschland?
 
-Telefonisch für Empfänger unter `06021 150415` (`+49 6021 150 415`), per E-Mail an `info@dpd.de`, über das Formular „Fragen zu einem Paket“ auf dpd.de oder den Chat in der DPD App. Bei Online-Bestellungen klärt der Versender Erstattung und Nachforschung.
+Telefonisch für Empfänger unter `06021 150415` (`+49 6021 150 415`), per E-Mail an `info@dpd.de`, über das „Empfänger Kontaktformular“ auf dpd.de oder den Chat in der DPD App. Bei Online-Bestellungen klärt der Versender Erstattung und Nachforschung.
 
 :::sources
 - [DPD: Wo finde ich meine Paketnummer?](https://www.dpd.com/de/de/faq/wo-finde-ich-meine-paketnummer/) – Nummer

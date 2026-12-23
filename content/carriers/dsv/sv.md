@@ -3,10 +3,10 @@ title: DSV-spårning: sändningsnummer, status och DB Schenker
 description: Spåra en DSV- eller tidigare DB Schenker-sändning i Sverige och Europa: nummerformat, statuskoder i myDSV, leverans, reklamation via eClaims och kontakt.
 slug: dsv-sparning
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-DSV är en dansk transport- och logistikkoncern som fraktar gods på väg, flyg och sjö, och 2025 köpte DSV Schenker (DB Schenker) av Deutsche Bahn. På [DSV Sveriges sida för myDSV](https://www.dsv.com/sv-se/digitala-losningar/boka-och-spara) och på [dsv.com](https://www.dsv.com/en/digital-solutions/book-and-track) finns två spårningsfält: ”Spåra sändningar bokade med DSV” öppnar DSV:s spårning i myDSV och ”Spåra sändningar bokade i Schenkers system” den tidigare DB Schenker-spårningen; på den engelska sidan heter de ”Track DSV shipment” och ”Track Schenker shipment”. Inget konto krävs. Du får numret av avsändaren eller butiken och kan klistra in det direkt i fältet ovan.
+DSV är en dansk transport- och logistikkoncern som fraktar gods på väg, flyg och sjö, och 2025 köpte DSV Schenker (DB Schenker) av Deutsche Bahn. På [DSV Sveriges sida för myDSV](https://www.dsv.com/sv-se/digitala-losningar/boka-och-spara) och på [dsv.com](https://www.dsv.com/en/digital-solutions/mydsv) finns två spårningsfält: ”Spåra sändningar bokade med DSV” öppnar DSV:s spårning i myDSV och ”Spåra sändningar bokade i Schenkers system” den tidigare DB Schenker-spårningen; på den engelska sidan heter de ”Track DSV shipment” och ”Track Schenker shipment”. Inget konto krävs. Du får numret av avsändaren eller butiken och kan klistra in det direkt i fältet ovan.
 
 ## DSV-spårningsnummer: format och var du hittar det
 
@@ -89,7 +89,6 @@ På DSV:s webbplats:
 - **Reklamationer:** via eClaims på [DSV:s reklamationssida](https://www.dsv.com/en/support/self-services/claims); i Sverige i myDSV, enligt [DSV Sveriges reklamationssida](https://www.dsv.com/sv-se/digitala-losningar/mydsv/reklamation-via-mydsv).
 - **Huvudkontor (DSV A/S):** Hedehusene, Danmark, `+45 43 20 30 40` (från DSV:s juridiska meddelande — inte en kundtjänstlinje för spårning).
 
-
 ## Spåra en DSV-sändning med Peek
 
 Klistra in ett 14-teckensnummer som `DEKLM482917365` i [Peek](/) så frågar Peek DSV direkt när du lägger till paketet och visar "DSV has this parcel." när DSV känner igen det. Har DSV ännu inga skanningar visas paketet som "Probably DSV" med "Waiting for DSV’s first scan" medan Peek fortsätter fråga; efter en vecka ber Peek dig kontrollera numret eller välja en annan transportör.
@@ -130,8 +129,8 @@ Ja, i Sverige, för brådskande ärenden: vardagar `0771-404 046` för vägtrans
 - [DSV Sverige: Kundsupport – Ta emot](https://www.dsv.com/sv-se/support/kundservice/kundservice-mottagare) – kontakta avsändaren först, ombud och paketboxar via f.d. Schenkers system, telefon vid brådskande ärenden
 - [DSV Sverige: Reklamation](https://www.dsv.com/sv-se/digitala-losningar/mydsv/reklamation-via-mydsv) – saknat gods efter 10 dagar, reklamation i myDSV, underlag, f.d. Schenkers rutin
 - [DSV Sverige: Hitta ditt lokala DSV-kontor](https://www.dsv.com/sv-se/support/hitta-dsv) – kontorssökning i Sverige och över 90 länder
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – spårning utan konto, de två fälten och sammanslagningen av dbschenker.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – publik och privat vy, aviseringar och leveransbevis
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – spårning utan konto, de två fälten och sammanslagningen av dbschenker.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – aviseringar från upphämtning till leverans och leveransbevis
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – DSV- och Schenker-spårning, eClaims
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – kontaktformulär och myDSV-versioner
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – över 90 länder och kontorsfinder

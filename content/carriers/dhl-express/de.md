@@ -3,7 +3,7 @@ title: DHL Express Sendungsverfolgung: Nummer, Status, Kontakt
 description: DHL Express Sendung verfolgen: wo die 10-stellige Frachtbriefnummer steht, was die englischen Status heißen, Zoll, verpasste Zustellung und Kontakt.
 slug: dhl-express-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Füg eine Frachtbriefnummer von DHL Express oder einen MyDHL+-Link oben ins Feld ein, um das Paket zu verfolgen. DHLs eigene Sendungsverfolgung findest du in Deutschland auf dhl.de und in der App von DHL Express.
@@ -57,7 +57,7 @@ Hat der Versender On Demand Delivery freigeschaltet, kannst du über den Link in
 
 Kommt ein Paket aus einem Nicht-EU-Staat, können Einfuhrabgaben fällig werden. Solange es beim Zoll ist, zeigt die Sendungsverfolgung `Customs clearance status updated…`, `Processed for clearance at` oder `Clearance event`, nach der Zahlung `Payment is received and recorded for shipment related fees` und nach der Freigabe `Clearance processing complete at`.
 
-In Deutschland übernimmt laut Zoll in den meisten Fällen der Post- oder Kurierdienst die Zollanmeldung und legt die Einfuhrabgaben aus. Du zahlst sie in der Regel bei der Zustellung, dazu meist eine Servicepauschale, deren Höhe in den AGB des Dienstes steht. Seit dem 1. Juli 2026 fällt für Sendungen aus Nicht-EU-Staaten bis 150 € ein pauschaler Zoll von 3 € je Warenkategorie an, dazu wie bisher die Einfuhrumsatzsteuer von 19 bzw. 7 %. Dieser Pauschalzoll gilt laut dem EU-Portal „Ihr Europa“ in der ganzen EU, also auch in Österreich.
+In Deutschland übernimmt laut Zoll in den meisten Fällen der Post- oder Kurierdienst die Zollanmeldung und legt die Einfuhrabgaben aus. Du zahlst sie in der Regel bei der Zustellung, dazu meist eine Servicepauschale, deren Höhe in den AGB des Dienstes steht. Seit dem 1. Juli 2026 fällt für Sendungen aus Nicht-EU-Staaten bis 150 € ein pauschaler Zoll von 3 € je Warenkategorie an, seit dem 1. November 2026 unabhängig vom Warenwert auch eine Abfertigungspauschale von 2 € je Warenkategorie, dazu wie bisher die Einfuhrumsatzsteuer von 19 bzw. 7 %. Dieser Pauschalzoll gilt laut dem EU-Portal „Ihr Europa“ in der ganzen EU, also auch in Österreich.
 
 DHL Express Deutschland schreibt auf dhl.de, dass es fällige Zölle auslegt und sie danach bei dir einfordert, ob du die Ware annimmst oder nicht. Du zahlst bar oder per QR-Code an der Haustür oder vorab online über On Demand Delivery, ohne Anmeldung. Ohne Zahlung, oder ohne schriftliche Zusage des Versenders, die Kosten zu übernehmen, stellt DHL die Sendung nicht zu. Mehr in [Paket beim Zoll](guide:customs).
 

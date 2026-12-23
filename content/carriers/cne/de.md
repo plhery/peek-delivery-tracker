@@ -3,7 +3,7 @@ title: CNE Express Sendungsverfolgung: 3A5V-Nummern & Status
 description: Verfolge ein CNE-Express-Paket (递一物流) aus Festlandchina: 3A5V-Nummern, englische Statusmeldungen, lokaler Zusteller, EU-Zoll und Tracking mit Peek.
 slug: cne-express-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 CNE Express (`递一物流`, `CNE EXPRESS CO LTD` / `递一国际物流有限公司`) ist ein 2003 in Shanghai (Festlandchina) gegründeter grenzüberschreitender Logistikdienstleister mit Linien in über 100 Länder und Regionen. Er verschickt Bestellungen von Händlern auf Amazon, eBay, Walmart, Wish, DHgate, TikTok, Temu, Shopify oder SHEIN aus Festlandchina per Flugzeug und übergibt sie im Zielland an lokale Partner. Prüfe deine Nummer im [englischen CNE-Tracker](https://www.cne.com/en/track) oder füge sie oben ein; in Peeks Katalog findest du den Dienst auch über `CNE` oder `递一物流`.
@@ -84,7 +84,7 @@ CNEs Auftraggeber sind die Händler: Kontaktiere bei Verspätung, Verlust, Schad
 Auf CNEs Seite [Contact us](https://www.cne.com/en/about/contact):
 
 - **Hotline**: `400-021-5600` (*National Service Hotline*, Servicenummer in Festlandchina).
-- **Hauptsitz Shanghai**: `021-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (Festlandchina).
+- **Hauptsitz Shanghai**: `+86 21-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (Festlandchina).
 - **Zeiten**: `08:30-18:00 Mon-Sun` ohne genannte Zeitzone (die Sortierzentren in Jiaxing und Dongguan in Festlandchina arbeiten `7 x 24 Hours`).
 - **Online-Formular**: *Consulting form* auf derselben Seite – als Typ `Complaint` wählen und Telefon, E-Mail, Name, Sendungsnummer sowie Nachricht eintragen (eine Support-E-Mail-Adresse nennt CNE nicht).
 
@@ -118,7 +118,7 @@ CNE nennt Händlern streckenabhängige Richtwerte: `3-8 business days` für *CNE
 
 ### Wie erreiche ich CNE Express?
 
-Telefonisch über `400-021-5600` (Servicenummer in Festlandchina) oder `021-5109 6677` in Shanghai sowie über das *Consulting form* auf `cne.com/en/about/contact` mit der Auswahl `Complaint`. Bei Fragen zur Bestellung wende dich zuerst an den Verkäufer.
+Telefonisch über `400-021-5600` (Servicenummer in Festlandchina) oder `+86 21-5109 6677` in Shanghai sowie über das *Consulting form* auf `cne.com/en/about/contact` mit der Auswahl `Complaint`. Bei Fragen zur Bestellung wende dich zuerst an den Verkäufer.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – englischer Tracker, Statusbezeichnungen, Shipment Information und View POD

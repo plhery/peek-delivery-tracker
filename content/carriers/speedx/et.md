@@ -3,7 +3,7 @@ title: SpeedX paki jälgimine: staatused, tarnekatsed ja kontakt
 description: Jälgi SpeedX-i pakki USAs: kuidas SPX jälgimisnumber välja näeb, mida SpeedX-i staatused tähendavad, tarnekatsed, fotod ja kuidas toega ühendust võtta.
 slug: speedx-paki-jalgimine
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) on viimase miili kullerfirma, mis toob veebitellimused ukseni Ameerika Ühendriikides. Jälgi pakki aadressil [tracking.speedx.io](https://tracking.speedx.io/) või kleebi selle number ülalolevasse lahtrisse. Number tuleb poest, kust tellisid: SpeedX teeb sildi poe jaoks, nii et poel on number käes enne, kui SpeedX saab paki.
@@ -81,8 +81,8 @@ Kui viimane sündmus on probleem (`Parcel Void`, `Parcel Disposal`, leidmata pak
 SpeedX-i kanalid saajatele USAs, nagu on loetletud tema [tugilehel](https://speedx.io/customer-service-and-support/):
 
 - **Vestlus:** Miles, SpeedX-i vestlusrobot, iga päev kell 8–20 ET. Ava jälgimine, sisesta oma number ja vestlus ilmub ekraani alumisse nurka.
-- **Telefon:** 1-949-667-6769, esmaspäevast reedeni kell 9–21 EST ja nädalavahetustel kell 11–20 EST. Sama leht ütleb ka, et SpeedX-il pole telefoninumbrit, ning suunab Milesi juurde, seega arvesta vestlusse suunamisega.
-- **E-post:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, esmaspäevast reedeni kell 9–21 EST ja nädalavahetustel kell 11–20 EST. Sama leht ütleb ka, et SpeedX-il pole telefoninumbrit, ning suunab Milesi juurde, seega arvesta vestlusse suunamisega.
+- **E-post:** speedxsupport@speedx.io.
 
 ## SpeedX-i pakkide jälgimine Peekiga
 

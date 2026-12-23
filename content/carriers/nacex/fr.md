@@ -3,7 +3,7 @@ title: NACEX suivi : numéro, statuts espagnols et contact
 description: Suivre un colis NACEX depuis l'Espagne ou le Portugal : format 4829/10573649, sens des statuts en espagnol, points NACEX.shop, douane et contacts.
 slug: nacex-suivi
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 NACEX est une messagerie express du groupe Logista implantée en Espagne, au Portugal, en Andorre et au Benelux, qui expédie aussi vers le reste de l'Europe. Tu la croises surtout après un achat sur un site espagnol ou portugais, ou lors d'un séjour dans la péninsule Ibérique. Saisis ton numéro (quatre chiffres, barre oblique, huit chiffres) sur la [page d'accueil NACEX](https://www.nacex.es/irHome.do) ou colle-le ci-dessus : un numéro de commande ou un code postal seul ne suffit pas.
@@ -61,7 +61,7 @@ Attention : `Solución de entrega concertada` et `Solución de entrega en punto`
 
 **NACEX.shop et consignes :** plus de 4 000 commerces et consignes (*Smart Lockers*) en Espagne et au Portugal, souvent ouverts le week-end. Un monocolis envoyé vers NACEX.shop est disponible dès le jour ouvrable suivant à 9 h 00 (ou 12 h 00 si le point ouvre plus tard) après notification ; cherche un point sur le [localisateur NACEX](https://www.nacex.es/irCerca.do). NACEX ne publie pas de durée maximale de garde en NACEX.shop ou consigne.
 
-**Retrait en agence NACEX :** garde maximale de **15 jours** en franchise avant retour payant à l'expéditeur. Préviens l'agence avant de venir du lundi au vendredi (8 h 00–20 h 00 ou 8 h 00–14 h 00 et 16 h 00–20 h 00 selon le site). Un tiers doit présenter une **autorisation signée** et la **photocopie de ta pièce d'identité**.
+**Retrait en agence NACEX :** garde maximale de **15 jours** en franchise avant retour payant à l'expéditeur. Préviens l'agence avant de venir du lundi au vendredi (8 h 00–20 h 00 ou 8 h 00–14 h 00 et 16 h 00–20 h 00 selon le site). Un tiers doit présenter une **autorisation signée** et la **photocopie de ta pièce d'identité**, ou le code PIN de sécurité que NACEX t'envoie par SMS ou e-mail.
 
 **Samedis, fériés et refus :** samedis, dimanches et fériés ne sont pas ouvrables. La livraison du samedi (9 h 00–13 h 00) est une option payante dans les villes avec franchise NACEX et à 15 km autour (documents seuls vers Canaries et zones douanières). Un envoi parti ne s'annule plus, mais peut être refusé à la remise ou auprès de l'agence.
 
@@ -84,9 +84,9 @@ Pour un achat en ligne dans l'UE, *Your Europe* rappelle que le vendeur reste re
 
 ## Contacter le service client NACEX
 
-Canaux publiés sur les pages espagnoles de NACEX (sans horaires affichés ni WhatsApp) :
+Canaux publiés sur les pages espagnoles de NACEX (sans horaires affichés) :
 
-- **Téléphone (Espagne et Andorre) :** `900 100 000` (gratuit en Espagne depuis fixe et mobile selon NACEX et la CNMC ; NACEX ne dit pas s'il fonctionne depuis l'étranger).
+- **Téléphone (Espagne et Andorre) :** `+34 919 34 10 05` ou `900 100 000` (ce dernier gratuit en Espagne depuis fixe et mobile selon NACEX et la CNMC ; NACEX ne dit pas s'il fonctionne depuis l'étranger).
 - **E-mail :** `atencion.cliente@nacex.com` (et `shop@nacex.com` sur la page contact).
 - **Chat en ligne :** sur la [page de contact NACEX](https://www.nacex.es/irContactenosContacto.do) (*« Chatee ahora con nuestros agentes »*).
 - **Agences et réclamations :** adresses sur le [localisateur NACEX](https://www.nacex.es/irCerca.do) ; procédure client sur la [page réclamations NACEX](https://www.nacex.es/irReclamaciones.do) (examen initial sous 48 h ouvrables, clôture visée sous 7 jours calendaires selon le cas).

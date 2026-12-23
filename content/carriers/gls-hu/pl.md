@@ -1,9 +1,9 @@
 ---
 title: Śledzenie GLS Hungary: numery, automaty i kontakt
-description: Śledź paczkę GLS Hungary: kody 10- i 11-cyfrowe, FlexDeliveryService, 5 dni odbioru w Parcel Shop i Locker, limit 40 kg oraz +36 29 886-700.
+description: Śledź paczkę GLS Hungary: kody 10- i 11-cyfrowe, FlexDeliveryService, 5 dni roboczych na odbiór w Parcel Shopie, limit 40 kg oraz +36 29 886-700.
 slug: sledzenie-gls-hungary
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.* z siedzibą w Alsónémedi pod Budapesztem) to węgierski oddział ogólnoeuropejskiej sieci paczkowej GLS. Zapewniając standardowe doręczenie następnego dnia roboczego na całych Węgrzech, blisko 1 000 punktów GLS Parcel Shop, automaty GLS Parcel Locker i połączenia europejskie, GLS Hungary obsługuje sklepy internetowe oraz nadawców indywidualnych (przez *eCsomag* i Parcel Shopy). Pełną historię skanów i opcje przekierowania sprawdzisz na [angielskiej stronie śledzenia GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) lub [węgierskiej stronie śledzenia](https://gls-group.com/HU/hu/csomagkovetes/), albo wklejając numer paczki powyżej.
@@ -39,7 +39,7 @@ Według [strony głównej GLS Hungary](https://gls-group.com/HU/en/home/) oraz [
 - **Czasy przewozu:** paczki krajowe na Węgrzech docierają zwykle **następnego dnia roboczego** (`< 24 godz.`), od poniedziałku do piątku w godzinach pracy, z **doręczeniem sobotnim w Budapeszcie** i opcjonalną usługą *Guaranteed24Service*. Doręczenia europejskie trwają **24–48 godzin** do krajów sąsiednich i **48–120 godzin** (zwykle 72–120 godzin) do dalszych krajów Europy.
 - **Limity wagi i wymiarów:** do **40 kg** (krajowe i eksport); maksymalne wymiary **200 cm długości × 80 cm szerokości × 60 cm wysokości** przy sumie długości i obwodu do **300 cm** (`2 × wysokość + 2 × szerokość + 1 × najdłuższy bok`).
 - **Nieudane doręczenie i sąsiad:** gdy przy pierwszej próbie nikogo nie ma, GLS najpierw sprawdza, czy sąsiad może odebrać paczkę za podpisem; w przeciwnym razie kurier zostawia awizo i odwozi paczkę do oddziału. Umawiana jest **druga próba**, a w trakcie **5 dni roboczych przechowywania** można zamówić **trzecią próbę** przed zwrotem do nadawcy.
-- **FlexDeliveryService, Parcel Shopy i automaty:** gdy nadawca uruchomi *FlexDeliveryService* (przekazując GLS twój e-mail), możesz wybrać inny dzień, inny adres, odbiór w oddziale (**5 dni roboczych**), blisko 1 000 punktów **GLS Parcel Shop** (**5 dni roboczych**) lub **GLS Parcel Locker** (**5 dni**; kod odbioru przychodzi e-mailem i na Viber, albo e-mailem i SMS-em bez Vibera).
+- **FlexDeliveryService, Parcel Shopy i automaty:** gdy nadawca uruchomi *FlexDeliveryService* (przekazując GLS twój e-mail), możesz wybrać inny dzień, inny adres, odbiór w oddziale (**5 dni roboczych**), blisko 1 000 punktów **GLS Parcel Shop** (**5 dni roboczych**) lub **GLS Parcel Locker** (**7 dni kalendarzowych** według [strony automatów GLS](https://gls-group.com/HU/en/gls-points/parcel-lockers/), **5 dni roboczych** według FAQ i regulaminu; kod odbioru przychodzi e-mailem i na Viber, albo e-mailem i SMS-em bez Vibera).
 - **Pobranie (COD):** za przesyłki pobraniowe można zapłacić kartą, jeśli nadawca włączył *BankCardService* razem z *CashService* (oraz w obsługujących to Parcel Shopach).
 - **Import spoza UE:** dla zamówień spoza UE obowiązuje cło 3 € do 150 € oraz unijna opłata 2 € za artykuł zgodnie z [Reformą Celną UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), jeśli nie pobrano ich przy zakupie; zobacz [przesyłki zatrzymane w urzędzie celnym](guide:customs).
 
@@ -78,7 +78,7 @@ Możesz wybrać powiadomienia: „Każdy skan”, „Ważne etapy” lub „Tylk
 
 ### Jak długo GLS Hungary przechowuje paczkę w Parcel Shopie lub automacie?
 
-GLS Hungary przechowuje paczki **5 dni roboczych** w GLS Parcel Shopie lub oddziale oraz **5 dni** w automacie GLS Parcel Locker, zanim odeśle je do nadawcy.
+GLS Hungary przechowuje paczki **5 dni roboczych** w GLS Parcel Shopie lub oddziale. Dla automatu GLS Parcel Locker strona automatów GLS podaje **7 dni kalendarzowych**, ale FAQ i regulamin **5 dni roboczych**, więc nie czekaj dłużej. Nieodebrana paczka wraca do nadawcy.
 
 ### Ile prób doręczenia podejmuje GLS Hungary?
 
@@ -93,7 +93,7 @@ GLS Hungary przyjmuje paczki do **40 kg** przy maksymalnych wymiarach **200 cm (
 Odbiorcy mogą dzwonić pod **`+36 29 886-700`** (nadawcy: `+36 29 88 66 70`), pisać na `info@gls-hungary.com` albo skorzystać z formularza na [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary: Home (angielski)](https://gls-group.com/HU/en/home/) – doręczenie krajowe `< 24 h`, UE 24–48 h / 48–120 h, blisko 1 000 Parcel Shopów, 5 dni roboczych w Parcel Shopie / 5 dni w automacie i ostrzeżenia przed oszustwami
+- [GLS Hungary: Home (angielski)](https://gls-group.com/HU/en/home/) – doręczenie krajowe `< 24 h`, UE 24–48 h / 48–120 h, blisko 1 000 Parcel Shopów, 5 dni roboczych w Parcel Shopie i ostrzeżenia przed oszustwami
 - [GLS Hungary: Parcel Tracking (angielski)](https://gls-group.com/HU/en/parcel-tracking/) – publiczny portal śledzenia
 - [GLS Hungary: Csomagkövetés (węgierski)](https://gls-group.com/HU/hu/csomagkovetes/) – węgierski portal śledzenia
 - [GLS Hungary: FAQ (angielski)](https://gls-group.com/HU/en/faq/) – limity 40 kg / `200×80×60 cm` / `300 cm`, sobota w Budapeszcie, sąsiad, 2./3. próba, FlexDeliveryService, powiadomienia Viber/SMS do automatów, płatność kartą BankCardService, odmowa uszkodzonej paczki, `+36 29 886-700` i `+36 29 88 66 70`

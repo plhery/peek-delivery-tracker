@@ -3,7 +3,7 @@ title: GOFO France seguimiento: número GFFR, estados y ayuda
 description: Sigue tu paquete de GOFO en Francia: cómo es un número GFFR o CIFR, qué significan los estados de GOFO en francés y a quién acudir si se retrasa o se pierde.
 slug: gofo-france-seguimiento
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO France es la red francesa de GOFO, una empresa de paquetería con redes en varios países, y reparte paquetes dentro de Francia. En la lista de transportistas de Peek también la encuentras como CIRRO Parcel France. Sus números de seguimiento empiezan por `GFFR` o `CIFR`: puedes rastrear el paquete en la página de seguimiento francesa de GOFO, en gofo.com, o pegar el número en la casilla de arriba. ¿Aún no tienes número? Mira [cómo localizar un paquete sin número de seguimiento](guide:find-tracking-number).
@@ -47,7 +47,7 @@ El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `
 
 **No se mueve.** Peek sigue consultando a GOFO. Si pasan cuatro días sin escaneos nuevos antes de que el paquete salga a reparto, su página en Peek lo indica y enlaza con la página de ayuda de GOFO France («Pide ayuda a GOFO France»). Si solo figura `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, la página dice en cambio, desde el día siguiente, «El remitente aún no lo ha entregado a GOFO France.» Mira también [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating).
 
-**Intento de entrega fallido.** Tras `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek muestra «Intento de entrega»; si GOFO da otro motivo después de `motif :` (motivo), el estado es «Requiere atención». Lo que pasa después lo decide GOFO; mira qué comprobar en [qué hacer tras un intento de entrega fallido](guide:missed-delivery).
+**Intento de entrega fallido.** Tras `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek muestra «Intento de entrega»; si GOFO da otro motivo después de `motif :` (motivo), el estado es «Requiere atención». GOFO hace hasta tres intentos de entrega; si fallan, guarda el paquete 14 días en su almacén: ponte en contacto con GOFO en ese plazo para acordar otra entrega o el paquete volverá al remitente. Mira qué comprobar en [qué hacer tras un intento de entrega fallido](guide:missed-delivery).
 
 **Con retraso.** Según las normas de consumo de la UE, la tienda tiene que entregarte el pedido en un plazo de 30 días, salvo que hayáis acordado otro. Si no lo hace, comunícaselo y dale un plazo adicional razonable; si tampoco lo cumple, puedes cancelar el pedido y recuperar tu dinero.
 
@@ -59,7 +59,7 @@ El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `
 
 ## Atención al cliente de GOFO France
 
-La página de ayuda de GOFO France está en su web francesa, gofo.com, y Peek te lleva a ella con «Pide ayuda a GOFO France» si el paquete, ya en manos de GOFO, pasa cuatro días sin escaneos nuevos antes de salir a reparto. Si tu pedido llega tarde, se pierde o llega dañado, empieza por la tienda que te lo envió: es ella quien responde de la entrega. Ten a mano tu número `GFFR` o `CIFR` y tu número de pedido.
+La página de ayuda de GOFO France está en su web francesa, gofo.com, y Peek te lleva a ella con «Pide ayuda a GOFO France» si el paquete, ya en manos de GOFO, pasa cuatro días sin escaneos nuevos antes de salir a reparto. Si tu pedido llega tarde, se pierde o llega dañado, empieza por la tienda que te lo envió: es ella quien responde de la entrega. Para dudas sobre la entrega en sí, [GOFO France](https://www.gofo.com/fr/contact-us/) atiende en el +33 9 70 70 90 65 (de lunes a viernes, de 9:00 a 18:00, salvo festivos) y en cs@fr.gofo.com. Ten a mano tu número `GFFR` o `CIFR` y tu número de pedido.
 
 ## Seguir un paquete de GOFO France con Peek
 

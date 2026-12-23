@@ -3,7 +3,7 @@ title: CTT rastreio: números, estados, levantamento e contactos
 description: Rastreio CTT: onde está o código de envio, o que quer dizer cada estado, prazos para levantar, taxas de alfândega, reclamações e contactos dos CTT.
 slug: ctt-rastreio
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Os CTT – Correios de Portugal são o correio nacional, com um serviço expresso, o CTT Expresso. Para seguir uma encomenda, escreve o código de envio no «Seguir objeto» do [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) ou na app CTT, ou cola-o na caixa no topo desta página. O código chega-te por SMS ou email dos CTT, num aviso em papel na caixa do correio, ou pelo remetente.
@@ -63,7 +63,7 @@ As encomendas postais podem ser prolongadas até 30 dias. Leva o aviso e um docu
 
 **Códigos Expresso que começam por `D`** (Para Amanhã, Em Dois Dias): podes mudar a morada, o ponto CTT, a data, pedir nova tentativa ou um horário no Seguir objeto ou na app CTT. Pagas tu (uma nova data custa 5,01 € mais IVA), e já não dá depois de a encomenda estar no ponto escolhido ou numa Loja ou Ponto CTT após uma entrega falhada.
 
-**CTT Express:** faz até duas tentativas, das 9h00 às 19h00, de segunda a sexta. Os pontos Collectt Express guardam a encomenda 10 dias e os cacifos 5, com levantamento grátis com o PIN do email ou SMS.
+**CTT Express:** faz até duas tentativas, das 9h00 às 19h00, de segunda a sexta. Os pontos Collectt Express e os cacifos guardam a encomenda 5 dias, com levantamento grátis com o PIN do email ou SMS.
 
 ## Encomenda CTT parada, na alfândega ou devolvida
 

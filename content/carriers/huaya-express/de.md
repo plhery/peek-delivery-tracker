@@ -3,7 +3,7 @@ title: Huaya Express Sendungsverfolgung: HYYT-Nummern & Status
 description: Huaya Express (华亚运通) versendet Online-Bestellungen aus Guangzhou. HYYT…GZ-Nummer prüfen, englische und chinesische Scans lesen und Endzusteller finden.
 slug: huaya-express-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Huaya Express (`华亚运通`) ist die Marke im Logo von `华亚运通国际货运代理有限公司` (*Huaya Yuntong International Freight Forwarding*), einem Weiterleiter (*Freight Forwarder*) in Guangzhou in Festlandchina, der Online-Bestellungen ins Ausland verschickt. Ein Frachtbrief von Huaya beginnt mit `HYYT` und endet auf `GZ`. Füge ihn oben ein oder folge dem Link `物流跟踪` (Logistikverfolgung) im oberen Menü von `hyytgz.com` zu Huayas eigenem Tracker. Huayas Verlauf endet, sobald das Paket an einen Zustelldienst in deinem Land übergeben wird oder nach einigen Scans dieses Dienstes (in den USA teils bis zur Zustellung), ohne den Zusteller zu nennen – außer auf einer Linie über [DHL](carrier:dhl) nach Deutschland, auf der Huaya die DHL-Scans mitkopiert, bei einem schwedischen Hinweis auf Early Bird sowie auf einer Linie nach Mexiko, auf der Huaya die Scans von J&T Express mitkopiert.
@@ -65,7 +65,7 @@ Abgesehen von den kopierten [DHL](carrier:dhl)-Scans auf einer Route nach Deutsc
 
 Auf `hyytgz.com` genannte Unternehmensdaten, ausschließlich auf Chinesisch:
 
-- **Telefon**: `18039073131`, bezeichnet als Firmen-Servicehotline (`公司服务热线`). Es handelt sich um eine Mobilnummer in Festlandchina (aus dem Ausland mit `+86`); Zeiten oder Sprachen nennt die Seite nicht.
+- **Telefon**: `18039073131`, bezeichnet als Firmen-Servicehotline (`公司服务热线`), `19927659392` und auf der Kontaktseite `15659593733` (auch WeChat). Es handelt sich um Mobilnummern in Festlandchina (aus dem Ausland mit `+86`); Zeiten oder Sprachen nennt die Seite nicht.
 - **E-Mail**: `2065332407@qq.com`, eine QQ-Mail-Adresse mit dem Label Firmen-E-Mail (`公司邮箱`).
 - **Formular**: Die Seite `投诉建议` (`message.php`, Beschwerden und Vorschläge) fragt Name, Mobilnummer, E-Mail-Adresse und Nachricht ab.
 - **Standort**: Bezirk Baiyun in Guangzhou (`广州市白云区`), Festlandchina.
@@ -101,7 +101,7 @@ Diese Schritte wurden im System mehr als 12 Stunden vor der angezeigten Scan-Uhr
 An den Online-Shop, bei dem du gekauft hast: Er ist Huayas Auftraggeber, und Huayas Reklamationsbedingungen gelten für Versender. Huaya selbst führt nur chinesischsprachige Kontaktdaten.
 
 :::sources
-- [Huaya Express: 华亚运通国际货运代理有限公司 (Startseite)](http://hyytgz.com/) – Firmenname und Logo, bediente Shop-Plattformen, Hauptleistungen, 物流跟踪-Links (eigener Tracker und 17TRACK), Hotline 18039073131, E-Mail 2065332407@qq.com und Adresse in Baiyun (Guangzhou)
+- [Huaya Express: 华亚运通国际货运代理有限公司 (Startseite)](http://hyytgz.com/) – Firmenname und Logo, bediente Shop-Plattformen, Hauptleistungen, 物流跟踪-Links (eigener Tracker und 17TRACK), Hotline 18039073131, Telefon 19927659392, E-Mail 2065332407@qq.com und Adresse in Baiyun (Guangzhou)
 - [Huaya Express: 欧洲双清包税小包 (Europa- und UK-Linien)](http://hyytgz.com/ywfw.php?id=21) – UK-Linien mit US-Text bis USPS sowie Reklamationsbedingungen für Versender
 - [Huaya Express: 澳大利亚专线小包 (Australien-Linie)](http://hyytgz.com/ywfw.php?id=27) – Australien-Linie mit Flug in die USA für USPS sowie Versenderbedingungen
 - [Huaya Express: 投诉建议 (Beschwerden und Vorschläge)](http://hyytgz.com/message.php) – Formularfelder (Name, Mobilnummer, E-Mail, Nachricht)

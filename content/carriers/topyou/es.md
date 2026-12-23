@@ -3,7 +3,7 @@ title: TopYou seguimiento: número TYZR, estados y entrega en España
 description: Seguimiento TopYou (通邮) desde China: número TYZR…YQ de 17 caracteres, escaneos en inglés, quién reparte en España, aduanas UE (3 € y 2 €) y reclamaciones.
 slug: topyou-seguimiento
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Para hacer el seguimiento de un paquete de TopYou (通邮, Tongyou, SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, Shenzhen), pega tu número de 17 caracteres (`TYZR`, una letra, diez cifras y `YQ`, o con otra letra en lugar de la `R`) en la casilla de arriba. TopYou cubre el trayecto desde China hasta el vuelo y la aduana de destino y luego entrega el paquete a un transportista local en España (su web puede mostrar ese segundo número, y si es un número postal internacional Peek comprueba Correos). En la web de TopYou escríbelo siempre en mayúsculas.
@@ -87,7 +87,7 @@ Si se trata de un número postal internacional válido (dos letras, nueve cifras
 
 ## TopYou: teléfono y atención al cliente
 
-A 16 de noviembre de 2026, la web de TopYou, [szty56.com](https://www.szty56.com/), da un teléfono en Shenzhen, el +86 755 8181 9898, y un horario de 9:00 a 18:00 en días hábiles, sin indicar la zona horaria, pero no ofrece atención a los destinatarios. Fue la tienda quien contrató el envío con TopYou: pregúntale a ella por tu pedido, y al marketplace si no responde. Si tu paquete ya lo tiene Correos, en la página de [Correos](carrier:correos-spain) encontrarás su teléfono y qué significan sus estados.
+A 23 de diciembre de 2026, la web de TopYou, [szty56.com](https://www.szty56.com/), da un teléfono en Shenzhen, el +86 755 8181 9898, una línea de consultas, el +86 180 2584 4454, el correo `2543370662@qq.com` y un horario de 9:00 a 18:00 en días hábiles, sin indicar la zona horaria, pero no ofrece atención a los destinatarios. Fue la tienda quien contrató el envío con TopYou: pregúntale a ella por tu pedido, y al marketplace si no responde. Si tu paquete ya lo tiene Correos, en la página de [Correos](carrier:correos-spain) encontrarás su teléfono y qué significan sus estados.
 
 ## Seguir un paquete de TopYou con Peek
 
@@ -119,7 +119,7 @@ Desde el 1 de julio de 2026, los envíos online de hasta 150 € desde fuera de 
 
 ### ¿A quién reclamo si mi paquete de TopYou no llega o está parado?
 
-Contacta con la tienda o el marketplace donde compraste: es quien contrató el envío con TopYou. La web de TopYou (`szty56.com`) solo publica un teléfono en Shenzhen (`+86 755 8181 9898`, 9:00–18:00 en días hábiles) sin atención al destinatario.
+Contacta con la tienda o el marketplace donde compraste: es quien contrató el envío con TopYou. La web de TopYou (`szty56.com`) publica un teléfono en Shenzhen (`+86 755 8181 9898`, 9:00–18:00 en días hábiles) sin atención al destinatario.
 
 :::sources
 - [TopYou: 通邮集团 (portada, en chino)](https://www.szty56.com/) – teléfono, horario

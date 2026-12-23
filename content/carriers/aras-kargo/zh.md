@@ -3,7 +3,7 @@ title: Aras Kargo 土耳其快递追踪：13 位单号与土耳其语状态含�
 description: 追踪土耳其 Aras Kargo 包裹：60 与 65 开头 13 位单号格式、TESLİMAT ŞUBESİNDE 等土耳其语状态中文详解及 Peek 追踪说明。
 slug: aras-kargo-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aras Kargo（亦写作 Aras Cargo）是土耳其本土快递公司。Peek 读取的 Aras 追踪页全部以土耳其语呈现。追踪单号由商家或发件人提供，你可将其粘贴到上方输入框中。Aras Kargo 自有追踪门户位于 kargotakip.araskargo.com.tr。下表为你逐条解释土耳其语状态的中文含义。
@@ -71,7 +71,7 @@ Aras 追踪页会显示包裹当前状态（`Son Durum`）、计划送达日期�
 
 **超出派送区域。** 若出现 `ALICI ADRESİ DAĞITIM ALANI DIŞINDA`，说明该网点不覆盖你的收货地址，请联系商家确认后续安排。
 
-**本页未涵盖的内容。** 由于 Peek 无法读取 Aras Kargo 主站页面，本页未列出派送时效、尝试次数、寄存天数或自提规则；Peek 读取到的 Aras 追踪记录也不包含自提点名称。包裹未能派送时，请参考[派送未成功](guide:missed-delivery)（英文）和[未领取包裹指南](guide:uncollected-parcel)（英文）。
+**派送时效与派送未成功。** 按 [Aras 的运输条款](https://www.araskargo.com.tr/en/legal/contract-of-carriage)（英文），600 公里以内的包裹 1 个工作日送达省会，超过 600 公里则为 2 个工作日。如无人收件，Aras 会发送短信，由你到网点自取，网点最多保管 3 天；无法派送的包裹会退回寄件人。Peek 读取到的 Aras 追踪记录不包含自提点名称。包裹未能派送时，请参考[派送未成功](guide:missed-delivery)（英文）和[未领取包裹指南](guide:uncollected-parcel)（英文）。
 
 ## Aras Kargo 无更新、丢失或退回怎么办
 
@@ -87,7 +87,7 @@ Aras 追踪页会显示包裹当前状态（`Son Durum`）、计划送达日期�
 
 ## Aras Kargo 客服与联系方式
 
-由于 Peek 无法读取 Aras Kargo 的网站，本页不列出客服电话或邮箱：Peek 只提供在快递公司自己页面上读到的联系方式。
+Aras Kargo 客服电话为 444 25 52，土耳其时间周一至周六 8:30–18:00 接听；总部电话为 +90 216 538 55 00。两个号码都在其[联系页面](https://www.araskargo.com.tr/en/contact)（英文）上，也可以通过[留言表单](https://www.araskargo.com.tr/en/support/write-to-us)（英文）联系。
 
 网购订单请优先联系商家。在 Peek 中，每条转运记录的地点都会写明对应网点或中转中心，送达记录的地点即为负责派送的网点，咨询时可提供该网点名称。
 
@@ -127,7 +127,7 @@ Aras 追踪页会显示包裹当前状态（`Son Durum`）、计划送达日期�
 
 ### 如何联系 Aras Kargo？
 
-请先联系为你预订运输的商家。由于 Peek 无法读取 Aras Kargo 的网站，本页未列出电话号码或电子邮箱。
+请先联系为你预订运输的商家。Aras Kargo 客服电话为 444 25 52，土耳其时间周一至周六 8:30–18:00 接听。
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – 名称、13 位及 60/65 开头单号规则、追踪门户与链接、各栏目与土耳其语状态阶段映射、未查到提示、计划送达日、土耳其时区及过滤字段

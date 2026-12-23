@@ -3,7 +3,7 @@ title: Suivi TNT Australia : numéros, statuts et aide en Australie
 description: Suis un envoi domestique TNT Australia : format 3 lettres + 9 chiffres, statuts de dépôt, relivraison lundi–vendredi et contact 13 11 50.
 slug: suivi-tnt-australia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 TNT Australia (*TNT Express Australia*, intégré à FedEx Express) achemine des colis, des documents et des palettes à travers l’Australie via ses dépôts ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Les envois internationaux disposent d’un suivi distinct (voir [TNT](carrier:tnt)) ; les envois domestiques australiens ont leur propre outil sur [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ La page de détail domestique de TNT Australia comporte quatre colonnes — `Sta
 
 Le [Centre d’aide TNT Australia](https://www.tnt.com/express/en_au/site/support.html) précise la marche à suivre en cas de livraison manquée ou de report :
 
-- **Si le chauffeur a laissé un avis de passage :** utilise le service de relivraison TNT (*Re-delivery Service*) pour réserver une nouvelle date.
+- **Si le chauffeur a laissé un avis de passage :** saisis son numéro sur le site [Sorry We Missed You](https://www.tnt.com.au/swmy/) de TNT pour réserver une nouvelle livraison ou un retrait au dépôt. Si l’avis indique que le colis est dans un commerce (FedEx / TNT Local Exchange), tu as [7 jours à compter de la tentative de livraison](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) pour le retirer avec l’avis et une pièce d’identité avec photo ; ensuite, il repart chez l’expéditeur.
 - **Si aucun avis n’a été laissé (ou si la livraison n’a pas encore été tentée) :** contacte TNT Australia avec ton numéro d’expédition, l’adresse complète de livraison et la date de relivraison souhaitée.
 - **Relivraisons du lundi au vendredi uniquement :** TNT Australia indique que les commandes ne peuvent être relivrées que du lundi au vendredi.
 - **`New delivery address required` :** le colis reste au dépôt indiqué dans la colonne `Depot` jusqu’à ce que tu fournisses une autre adresse ou que tu le retires ; contacte TNT Australia. Consulte aussi les guides sur la [livraison manquée](guide:missed-delivery) et le [suivi bloqué](guide:tracking-not-updating).

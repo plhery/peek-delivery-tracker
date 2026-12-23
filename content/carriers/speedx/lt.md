@@ -3,7 +3,7 @@ title: SpeedX siuntos sekimas: būsenos, bandymai ir kontaktai
 description: Sekite SpeedX siuntą JAV: kaip atrodo SPX sekimo numeris, ką reiškia SpeedX būsenos, pristatymo bandymai, nuotraukos ir kaip susisiekti su pagalba.
 slug: speedx-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, Niujorkas) yra paskutinės mylios pristatymo įmonė, pristatanti internetinius užsakymus prie durų Jungtinėse Valstijose. Sekite siuntą adresu [tracking.speedx.io](https://tracking.speedx.io/) arba įklijuokite jos numerį aukščiau esančiame laukelyje. Numerį suteikia parduotuvė, iš kurios užsakėte: SpeedX sukuria etiketę parduotuvei, todėl parduotuvė numerį turi anksčiau, nei SpeedX gauna siuntą.
@@ -81,8 +81,8 @@ Kai naujausias įvykis yra problema (`Parcel Void`, `Parcel Disposal`, nerasta s
 SpeedX kanalai gavėjams JAV, kaip nurodyta jos [pagalbos puslapyje](https://speedx.io/customer-service-and-support/):
 
 - **Pokalbis:** Miles, SpeedX pokalbių robotas, kasdien nuo 8 iki 20 val. ET. Atidarykite sekimą, įveskite savo numerį ir pokalbis pasirodys apatiniame ekrano kampe.
-- **Telefonas:** 1-949-667-6769, pirmadienį–penktadienį nuo 9 iki 21 val. EST ir savaitgaliais nuo 11 iki 20 val. EST. Tame pačiame puslapyje taip pat rašoma, kad SpeedX neturi telefono numerio ir nukreipiama į Miles, todėl tikėkitės nukreipimo į pokalbį.
-- **El. paštas:** speedxops@speedx.io.
+- **Telefonas:** 1-948-218-8088, pirmadienį–penktadienį nuo 9 iki 21 val. EST ir savaitgaliais nuo 11 iki 20 val. EST. Tame pačiame puslapyje taip pat rašoma, kad SpeedX neturi telefono numerio ir nukreipiama į Miles, todėl tikėkitės nukreipimo į pokalbį.
+- **El. paštas:** speedxsupport@speedx.io.
 
 ## SpeedX siuntų sekimas su Peek
 

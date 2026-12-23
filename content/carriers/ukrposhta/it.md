@@ -3,7 +3,7 @@ title: Tracciamento Ukrposhta: numeri, stati e ritiro in ufficio
 description: Segui un pacco Ukrposhta (Poste ucraine): codici a 13 cifre e UA, significato degli stati inglesi, ritiro in ufficio, spedizioni estere e Peek.
 slug: tracciamento-ukrposhta
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ukrposhta (Укрпошта) è il servizio postale nazionale dell’Ucraina. Puoi seguire un pacco su track.ukrposhta.ua, nell’app Ukrposhta oppure incollando il codice nel riquadro qui sopra. Il numero proviene dal mittente: 13 cifre dentro l’Ucraina, oppure due lettere, nove cifre e due lettere per spedizioni da o verso l’estero.
@@ -59,7 +59,7 @@ Se non cambia nulla per giorni, vedi [tracciamento che non si aggiorna](guide:tr
 
 ## Assistenza clienti Ukrposhta
 
-Per problemi con l’app, la scheda Google Play di Ukrposhta indica mobile-app@ukrposhta.ua. Per una spedizione internazionale smarrita o in ritardo, apri un reclamo come sopra: in base alle regole UPU, Ukrposhta deve accettarlo sia da te sia dal mittente.
+Puoi scrivere a Ukrposhta all’indirizzo ukrposhta@ukrposhta.ua; dal suo [centro contatti](https://www.ukrposhta.ua/en/kontakt-tsentr) si apre il reclamo online per spedizioni nazionali e internazionali. Per una spedizione internazionale smarrita o in ritardo, apri un reclamo come sopra: in base alle regole UPU, Ukrposhta deve accettarlo sia da te sia dal mittente. Secondo l’[elenco delle richieste](https://www.ukrposhta.ua/content/doc/contact-center/Perelik_zaiav_zvernen_kliientiv_ta_varianty_ikh_podannia_20012026.pdf) della stessa Ukrposhta (in ucraino) è gratuito: online, per e-mail o per lettera.
 
 ## Seguire Ukrposhta con Peek
 
@@ -89,5 +89,5 @@ Incolla il codice fornito dal mittente. Peek segue la spedizione presso le poste
 - [Universal Parcel Scraper: Ukrposhta](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ukrposhta) – formati e cifre di controllo, link track.ukrposhta.ua, servizio app e fallback browser, testi inglesi, resi, ora di Kyiv e righe estere, campi esclusi
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – corrieri interrogati per formato, passaggi a Ukrposhta (e a Meest per i `C` DHL) e verso Royal Mail o Parcelforce, formati Nova Poshta e Meest
 - [Unione Postale Universale: Convention Manual](https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/06-manualsInThreeVolumes/actInThreeVolumesConventionManual202609En.pdf) – reclami entro sei mesi, riserva dell’Ucraina su tariffe, indennizzo al mittente (o rinuncia scritta) e verbale danni alla consegna
-- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – tracciamento in app, mappa uffici con CAP, indirizzi e orari, e-mail di supporto dell’app
+- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – tracciamento in app, mappa uffici con CAP, indirizzi e orari
 :::

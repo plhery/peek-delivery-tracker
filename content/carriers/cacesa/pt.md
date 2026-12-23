@@ -3,7 +3,7 @@ title: CACESA rastreio: alfândega, estados e quem entrega
 description: Rastreio CACESA (Cacesa Postal) em Portugal: números CNPRT/CNES, estados da alfândega, pagar impostos, quem entrega (CTT/Ecoscooting) e contacto atc@cacesa.com.
 slug: cacesa-rastreio
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 A CACESA (*Compañía Auxiliar al Cargo Express*, também chamada Cacesa Postal) é um agente aduaneiro de Madrid (adquirido pelos CTT em 2025) que desalfandega encomendas de compras online da China para Espanha e Portugal. A CACESA não faz entregas: recebe as encomendas em vários aeroportos, trata da alfândega e passa-as à transportadora escolhida pelo vendedor. Segue o teu envio no cacesa.com com o número de envio da loja (`CNPRT`, `CNESP`, `CNES`, etc.) ou cola-o na caixa acima.
@@ -63,7 +63,7 @@ A CACESA não trata devoluções de particulares. Combina a devolução com a lo
 
 **Não a queres?** Envia o formulário de abandono de mercadoria da CACESA para atc@cacesa.com, e ela trata com a Agência Tributária do regresso da encomenda à origem.
 
-As páginas da CACESA descrevem tudo isto com a Agência Tributária espanhola e não explicam se algo muda nas encomendas para Portugal. O que podes ter de pagar está em [encomenda retida na alfândega](guide:customs). A FAQ da CACESA indica, desde 1 de julho de 2026, direitos aduaneiros de 3 € por tipo de produto (por código harmonizado, não por peça) nas encomendas até 150 €; se a plataforma cobrou o IVA e os direitos na compra, não há mais nada a pagar na entrega.
+As páginas da CACESA descrevem tudo isto com a Agência Tributária espanhola e não explicam se algo muda nas encomendas para Portugal. O que podes ter de pagar está em [encomenda retida na alfândega](guide:customs). A FAQ da CACESA indica, desde 1 de julho de 2026, direitos aduaneiros de 3 € por tipo de produto (por código harmonizado, não por peça) nas encomendas até 150 €; se a plataforma cobrou o IVA e os direitos na compra, não há mais nada a pagar na entrega. Desde 1 de novembro de 2026 soma-se a [taxa de tratamento da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), de 2 € por tipo de produto, qualquer que seja o valor; as páginas da CACESA não a mencionam.
 
 **Atrasada, perdida ou danificada.** Para tudo o que não seja pagar a alfândega, a CACESA manda-te ao vendedor, que combinou as condições de entrega. Foi libertada e nunca chegou? Se nunca ficou retida e a CACESA nunca te contactou, fala com o vendedor; se ficou retida, conta com os 3 a 4 dias mais a entrega. Se o seguimento parou, vê [porque é que o tracking não atualiza](guide:tracking-not-updating).
 
@@ -98,7 +98,7 @@ A CACESA não entrega encomendas: passa-as à empresa de transporte escolhida pe
 
 ### Como pagar a alfândega ou enviar documentos à CACESA?
 
-Se a CACESA te contactar por e-mail ou SMS, envia para atc@cacesa.com a fatura ou um comprovativo de compra, com uma foto do artigo, e o comprovativo de pagamento; para pagar, usa «Pagar impuestos» no cacesa.com (cartão, PayPal ou Bizum). As páginas da CACESA descrevem isto com a Agência Tributária espanhola e não explicam se algo muda nas encomendas para Portugal. A FAQ da CACESA indica, desde 1 de julho de 2026, direitos aduaneiros de 3 € por tipo de produto nas encomendas até 150 €, se não foram pagos na compra.
+Se a CACESA te contactar por e-mail ou SMS, envia para atc@cacesa.com a fatura ou um comprovativo de compra, com uma foto do artigo, e o comprovativo de pagamento; para pagar, usa «Pagar impuestos» no cacesa.com (cartão, PayPal ou Bizum). As páginas da CACESA descrevem isto com a Agência Tributária espanhola e não explicam se algo muda nas encomendas para Portugal. A FAQ da CACESA indica, desde 1 de julho de 2026, direitos aduaneiros de 3 € por tipo de produto nas encomendas até 150 €, se não foram pagos na compra; desde 1 de novembro de 2026, a UE cobra também uma taxa de tratamento de 2 € por tipo de produto.
 
 ### Quanto tempo demora uma encomenda CACESA depois de sair da alfândega?
 

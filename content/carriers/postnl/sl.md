@@ -3,7 +3,7 @@ title: PostNL sledenje: številke, statusi in dostava v tujini
 description: PostNL sledenje zunaj Nizozemske: kaj pomenijo številke NL in 3S, kaj sporočajo statusi na postnl.post, kdo dostavlja pri vas in koga vprašati.
 slug: postnl-sledenje-posiljki
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL je nizozemska pošta. Pošilja pakete in pisma nizozemskih trgovin v tujino, prek svoje mednarodne enote Spring GDS pa prevaža pakete za spletne prodajalce po vsem svetu. Oboje lahko spremljate na mednarodni strani PostNL, [postnl.post](https://postnl.post/), ali v polju zgoraj. V vaši državi paket dostavi lokalni prevoznik, pogosto nacionalna pošta. Številka je v potrditvenem e-poštnem sporočilu trgovine o odpremi ali na strani vašega naročila.
@@ -109,8 +109,8 @@ Običajno nacionalna pošta. Spring GDS, mednarodna enota PostNL, navaja, da se 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 številk, vrstica napredka, besedila skeniranj, odgovora »not found« in »incorrect«, cilj, obrnite se na spletno trgovino
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13- ali 15-znakovne črtne kode 3S, črkovna koda stranke, območje S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – 13-znakovni 3S Parcel EU in ciljne države, črtna koda partnerja, Parcel Non-EU C in CW, LA/LW, RI/RF, UL, dodatek za ZDA za carinjenje in vnaprej plačane dajatve
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13- ali 15-znakovne črtne kode 3S, črkovna koda stranke, območje S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – 13-znakovni 3S Parcel EU in ciljne države, črtna koda partnerja, Parcel Non-EU C in CW, LA/LW, RI/RF, UL, dodatek za ZDA za carinjenje in vnaprej plačane dajatve
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – del skupine PostNL, čezmejna spletna trgovina
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokalna poštna služba, lokalni partner, oblika številke, prvo skeniranje, zastoji v prevozu in na carini, dostavljeno, a neprejeto, reklamacije, vračila, ponovne dostave, brez stika s potrošniki
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – vprašanja glede sledenja gredo spletni trgovini

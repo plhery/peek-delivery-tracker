@@ -3,7 +3,7 @@ title: 17FEIA praćenje: FEI…YQ brojevi, statusi i dostava
 description: Pratite 17FEIA (一起飞) paket iz Kine: 17-znakovni FEI…YQ format, "Awaiting carrie scan" i carinski statusi, predaja DPD/DHL/FedExu i podrška.
 slug: 17feia-pracenje-posiljke
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Pratite paket kompanije 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) iz Kine tako što ćete nalepiti njegov 17-znakovni broj `FEI…YQ` (`FEI`, dva slova kao `SZ`, deset cifara i `YQ`) u polje iznad ili na www.17feia.com. 17FEIA otprema pakete iz svojih skladišta u Šendženu ili Šangaju, obavlja uvozno carinjenje i predaje dostavu lokalnom partneru — kada njen zapis navede DPD Germany, DHL ili FedEx sa brojem partnera, Peek automatski prati primopredaju.
@@ -55,7 +55,7 @@ Zapis 17FEIA većini redova daje kratku oznaku na kineskom i red teksta, najnovi
 
 ## Ko dostavlja pakete 17FEIA
 
-Posle uvozne carine 17FEIA predaje paket prevozniku koji ga vozi dalje do vas. Peek nije mogao da proveri sajt 17FEIA, pa ova stranica nema spisak njenih partnera ili područja dostave.
+Posle uvozne carine 17FEIA predaje paket prevozniku koji ga vozi dalje do vas. Na [17feia.com](https://www.17feia.com/) 17FEIA reklamira dostavu već od 7 dana u Evropi, 6 dana u Ujedinjenom Kraljevstvu i 12 dana u SAD.
 
 **Šta pokazuje kod Peeka.** Peek poznaje tri naziva koja 17FEIA daje partnerima: DPD-DE za [DPD Germany](carrier:dpd-de), DE-DHL za [DHL](carrier:dhl) u Nemačkoj i FEDEX-GROUND za [FedEx](carrier:fedex). Iz zapisa 17FEIA čita pet odredišta: Nemačku, Francusku, Holandiju, Poljsku i Sjedinjene Države. Jedna istorija u kodu Peeka pokazuje kako DHL u Nemačkoj prima paket namenjen Francuskoj da bi ga predao kompaniji koja tamo dostavlja.
 
@@ -79,7 +79,7 @@ Posle uvozne carine 17FEIA predaje paket prevozniku koji ga vozi dalje do vas. P
 
 ## Kontakt i korisnička podrška 17FEIA
 
-Sajt 17FEIA odgovorio je Peeku proverom protiv botova, pa ova stranica ne navodi kontakt podatke za 17FEIA. O svojoj porudžbini pitajte prodavca ili posrednika koji je naručio pošiljku: oni su klijenti 17FEIA. O dostavi pitajte dostavnog prevoznika.
+Na [17feia.com](https://www.17feia.com/) 17FEIA navodi (na dan 23. decembra 2026) telefon `400-880-9976`, kineski servisni broj, imejl `info@17feia.com` i adresu kancelarije u Šangaju: `上海市闵行区中春路7001号明谷科技园G栋7层`. O svojoj porudžbini pitajte prodavca ili posrednika koji je naručio pošiljku: oni su klijenti 17FEIA. O dostavi pitajte dostavnog prevoznika.
 
 ## Pratite paket 17FEIA pomoću Peeka
 
@@ -113,7 +113,7 @@ Lokalni prevoznik kome 17FEIA predaje paket posle uvoznog carinjenja. Kod Peeka 
 
 ### Koga da kontaktiram ako je moj paket 17FEIA zaglavljen ili nedostaje?
 
-Kontaktirajte prodavca ili posrednika koji je naručio pošiljku: oni su klijent 17FEIA (sajt 17FEIA odgovorio je Peeku proverom protiv botova, pa ova stranica ne navodi telefon ni imejl 17FEIA). Čim lokalni prevoznik skenira paket, o dostavi se obratite tom prevozniku.
+Kontaktirajte prodavca ili posrednika koji je naručio pošiljku: oni su klijent 17FEIA (na svom sajtu navodi telefon `400-880-9976` i imejl `info@17feia.com`). Čim lokalni prevoznik skenira paket, o dostavi se obratite tom prevozniku.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – carina €3 po stavci do €150 od 1. jula 2026., naknada Unije za obradu €2 od 1. novembra 2026.

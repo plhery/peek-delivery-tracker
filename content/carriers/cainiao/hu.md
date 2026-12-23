@@ -3,7 +3,7 @@ title: Cainiao csomagkövetés: számok, státuszok és elérhetőségek
 description: AliExpress és Cainiao csomag követése: milyen számok tartoznak a Cainiaóhoz, mit jelentenek a státuszok, hol vár a csomag és kihez fordulj elakadáskor.
 slug: cainiao-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 A Cainiao az Alibaba logisztikai csoportja: olyan felületek eladói számára szállít csomagokat külföldre, mint az AliExpress, és követőoldala, a [global.cainiao.com](https://global.cainiao.com/) kizárólag Cainiao- és AliExpress-csomagokat követ. Írd be a számot ott vagy a fenti mezőbe. Az AliExpressen a számot a Saját rendelések (My Orders) alatt találod: keresd meg a rendelést, és kattints a Tracking gombra.
@@ -69,7 +69,7 @@ Spanyolországban, ahol a Cainiao saját hálózatot működtet, és az [Ecoscoo
 A Cainiao angol nyelvű kapcsolatfelvételi oldala 2026. október 9-i állapot szerint nem közöl telefonszámot. Az alábbiakat adja meg:
 
 - **E-mail:** cainiaoglobalcs@service.cainiao.com, „Customer Service” megjelöléssel, anélkül hogy meghatározná, kiket szolgál ki.
-- **AliExpress-rendelések:** hivatkozás az AliExpress ügyfélszolgálatára, amelynek Help Center oldala 24/7 jelzéssel ellátott „Online Service” felületet kínál.
+- **AliExpress-rendelések:** hivatkozás az AliExpress ügyfélszolgálatára, amelynek Help Center oldala „Online Service” felületet kínál.
 
 A kínai nyelvű oldal telefonszámai Kínát és a kereskedőket szolgálják ki. Kezdd az eladóval vagy az AliExpressszel, majd a követésben szereplő fuvarozóval.
 

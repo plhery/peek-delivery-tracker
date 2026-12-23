@@ -3,7 +3,7 @@ title: Correos sledovanie: španielska pošta, čísla a stavy
 description: Sledujte zásielku Correos v Španielsku: ako vyzerá sledovacie číslo, čo znamenajú španielske stavy, nezastihnutie, Citypaq, colnica a kontakty.
 slug: correos-spain-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos je španielska národná pošta. Sledujte balík v jej anglickom [sledovaní zásielok](https://www.correos.es/es/en/tools/tracker/items) alebo vložte číslo do poľa vyššie. Číslo príde e-mailom, SMS alebo na papierovom oznámení. Táto stránka sa týka Correos v Španielsku, nie v Čile či Mexiku; [Correos Express](carrier:correos-express) je dcérska spoločnosť Correos s vlastnými číslami.
@@ -64,9 +64,9 @@ Tovar z krajín mimo EÚ a z Kanárskych ostrovov, Ceuty a Melilly prechádza do
 
 ## Telefón zákazníckeho servisu Correos
 
-Kanály Correos, ako boli zaznamenané 13. októbra 2026, sú rovnaké aj pre anglicky hovoriacich:
+Kanály Correos, ako boli zaznamenané 23. decembra 2026, sú rovnaké aj pre anglicky hovoriacich:
 
-- **Telefón:** 915 197 197 alebo 900 400 004, pondelok až piatok (okrem sviatkov) 8:00–20:00, sobota 9:00–13:00.
+- **Telefón:** 915 197 197 alebo 900 400 004, pondelok až piatok (okrem sviatkov) 8:00–20:00, sobota 9:00–13:00; pre zákazníkov Correos nepretržite.
 - **Online:** [formulár pre otázky a sťažnosti](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sociálne siete:** Facebook, Instagram a X (@CorreosAtiende), pondelok až piatok 9:00–20:00.
 - **Osobne:** akákoľvek pošta Correos.

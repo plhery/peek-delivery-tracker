@@ -3,7 +3,7 @@ title: PostNL spårning: nummer, statusar och leverans utomlands
 description: Spåra PostNL utanför Nederländerna: vad NL- och 3S-nummer betyder, vad statusarna på postnl.post säger, vem som levererar i ditt land och vem du kontaktar.
 slug: postnl-spara-paket
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 PostNL är den nederländska posten. Den skickar paket och brev från nederländska butiker utomlands, och via Spring GDS, sin internationella del, fraktar den paket åt nätbutiker över hela världen. Båda spåras på PostNL:s internationella webbplats, [postnl.post](https://postnl.post/), eller i rutan ovan. I ditt land levereras paketet av ett lokalt fraktbolag, ofta den nationella posten. Numret finns i butikens leveransmejl eller på din beställningssida.
@@ -109,8 +109,8 @@ Vanligtvis den nationella posten. Spring GDS, PostNL:s internationella gren, sä
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 nummer, förloppsindikator, skanningstexter, svaren "not found" och "incorrect", destination, kontakta din webshop
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 3S-streckkoder på 13 eller 15 tecken, kundkod med bokstäver, S10-serien NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 3S med 13 tecken och destinationer, partnerstreckkod, Parcel Non-EU C och CW, LA/LW, RI/RF, UL, USA-tillägg för tullklarering och förskottsbetalda tullar
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 3S-streckkoder på 13 eller 15 tecken, kundkod med bokstäver, S10-serien NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 3S med 13 tecken och destinationer, partnerstreckkod, Parcel Non-EU C och CW, LA/LW, RI/RF, UL, USA-tillägg för tullklarering och förskottsbetalda tullar
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – del av PostNL-koncernen, gränsöverskridande e-handel
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokal posttjänst, lokal partner, nummerformat, första skanning, transit- och tullpauser, levererat men inte mottaget, reklamationer, returer, omleveranser, ingen konsumentkontakt
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – spårningsfrågor går till webshopen

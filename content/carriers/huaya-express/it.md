@@ -3,7 +3,7 @@ title: Tracciamento Huaya Express: codici HYYT…GZ e stati
 description: Huaya Express (华亚运通) spedisce ordini online da Canton. Come leggere un codice HYYT…GZ, cosa indicano le scansioni e a chi chiedere il corriere locale.
 slug: tracciamento-huaya-express
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Huaya Express (`华亚运通`) è il marchio nel logo di `华亚运通国际货运代理有限公司` (*Huaya Yuntong International Freight Forwarding*), uno spedizioniere (*freight forwarder*) di Canton (Guangzhou), nella Cina continentale, che spedisce pacchi all'estero per negozi online. Una lettera di vettura Huaya inizia con `HYYT` e finisce con `GZ`. Incollala nel riquadro qui sopra oppure segui il link `物流跟踪` (tracciamento logistico) nel menu in alto di `hyytgz.com` verso il tracker di Huaya. La cronologia di Huaya termina quando affida il collo a un corriere nel tuo Paese, o dopo alcune scansioni di quel corriere (negli Stati Uniti talvolta fino alla consegna), senza mai indicarne il nome — tranne su una linea via [DHL](carrier:dhl) per la Germania, dove copia anche le scansioni DHL, in una riga svedese che cita Early Bird e su una linea per il Messico, dove copia le scansioni di J&T Express.
@@ -65,7 +65,7 @@ Escluse le scansioni [DHL](carrier:dhl) copiate sulla direttrice tedesca, la rig
 
 Recapiti aziendali elencati solo in cinese su `hyytgz.com`:
 
-- **Telefono**: `18039073131`, indicato come linea di servizio aziendale (`公司服务热线`). È un cellulare della Cina continentale (aggiungi `+86` dall'estero); non sono indicati orari né lingue.
+- **Telefono**: `18039073131`, indicato come linea di servizio aziendale (`公司服务热线`), `19927659392` e, nella pagina dei contatti, `15659593733` (anche su WeChat). Sono cellulari della Cina continentale (aggiungi `+86` dall'estero); non sono indicati orari né lingue.
 - **Email**: `2065332407@qq.com`, casella QQ Mail etichettata come email aziendale (`公司邮箱`).
 - **Modulo**: la pagina `投诉建议` (`message.php`, reclami e suggerimenti) richiede nome, cellulare, email e messaggio.
 - **Sede**: distretto di Baiyun, Canton (`广州市白云区`), Cina continentale.
@@ -101,7 +101,7 @@ Sono passaggi inseriti a sistema oltre 12 ore prima dell'orario che riportano (o
 Il negozio da cui hai comprato: è il cliente contrattuale di Huaya e le regole di reclamo sono riservate ai mittenti. Huaya pubblica recapiti soltanto in cinese.
 
 :::sources
-- [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – ragione sociale e logo, piattaforme servite, servizi principali, link 物流跟踪 (tracker proprio e 17TRACK), linea 18039073131, email 2065332407@qq.com e sede a Baiyun (Canton)
+- [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – ragione sociale e logo, piattaforme servite, servizi principali, link 物流跟踪 (tracker proprio e 17TRACK), linee 18039073131 e 19927659392, email 2065332407@qq.com e sede a Baiyun (Canton)
 - [Huaya Express: 欧洲双清包税小包 (linee Europa e Regno Unito)](http://hyytgz.com/ywfw.php?id=21) – linee Regno Unito con testo USA che termina con USPS e condizioni per i mittenti
 - [Huaya Express: 澳大利亚专线小包 (linea Australia)](http://hyytgz.com/ywfw.php?id=27) – linea Australia instradata negli USA per USPS e condizioni per i mittenti
 - [Huaya Express: 投诉建议 (reclami e suggerimenti)](http://hyytgz.com/message.php) – campi del modulo (nome, cellulare, email, messaggio)

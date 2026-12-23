@@ -3,7 +3,7 @@ title: Tracciamento Express One: stati, punti e contatti
 description: Traccia un pacco Express One in Ungheria: dove trovare il codice, significato degli stati, punti ritiro, locker, consegne mancate e contatti.
 slug: tracciamento-express-one
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary è un corriere ungherese di proprietà di [Austrian Post](carrier:austrian-post), che consegna per negozi online con circa 700 corrieri e oltre 2.300 punti di ritiro e armadietti. Traccia un pacco con il suo ID pacco su [tracking.expressone.hu](https://tracking.expressone.hu/) oppure incollalo qui sopra. Il codice arriva nell'e-mail inviata da Express One quando il pacco è registrato ed è entrato nella sua rete.
@@ -114,7 +114,7 @@ No. Appartengono anch'esse ad Austrian Post ma sono società distinte; questa pa
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – orari di apertura, 3, 2 e 7 giorni
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 ore in locker
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – contenuto notifiche, nessuna per export, 250.000 Ft in contanti all'Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – controllata
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – società Express One in altri paesi
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – controllata
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – società Express One in altri paesi
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – dati letti da Peek
 :::

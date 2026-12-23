@@ -3,7 +3,7 @@ title: CNE Express izsekošana: 3A5V numuri, statusi un kontakti
 description: Izsekojiet CNE Express (递一物流) paku no Ķīnas: 3A5V… formāts, Arrived at destination un muitas statusi, vietējie partneri, piegādes laiki un kontakti.
 slug: cne-express-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Izsekojiet CNE Express (递一物流, CNE EXPRESS CO LTD, dibināts Šanhajā 2003. gadā) paku no Ķīnas, ielīmējot tās `3A5V` + 9 ciparu numuru augstāk esošajā laukā vai [CNE izsekošanas lapā angļu valodā](https://www.cne.com/en/track). CNE piegādā pārrobežu pasūtījumus eBay, Walmart, TikTok, Temu un SHEIN pārdevēju uzdevumā un nodod galīgo piegādi vietējiem partneriem, piemēram, USPS, Royal Mail, DHL, La Poste, Evri, GLS vai DPD — pārbaudiet `Last mile number` sadaļā `Shipment Information` CNE izsekotājā vai ļaujiet Peek automātiski sekot atpazītajām nodošanām.
@@ -93,7 +93,7 @@ CNE klienti ir pārdevēji, kas pasūtījuši piegādi: ja paka kavējas, pazudu
 CNE [kontaktu lapā](https://www.cne.com/en/about/contact):
 
 - **Karstā līnija**: 400-021-5600, Ķīnas apkalpošanas numurs, ko CNE sauc par National Service Hotline.
-- **Galvenais birojs Šanhajā**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Galvenais birojs Šanhajā**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Darba laiks**: 08:30 līdz 18:00, no pirmdienas līdz svētdienai. CNE nenorāda laika joslu; tā šķirošanas centri strādā visu diennakti.
 - **Tiešsaistes veidlapa**: konsultāciju veidlapa tajā pašā lapā. Izvēlieties veidu `Complaint` un norādiet tālruni, e-pastu, vārdu, izsekošanas numuru un ziņojumu.
 
@@ -129,7 +129,7 @@ CNE pakalpojumu lapās norādīti orientējoši laiki: 3 līdz 8 darba dienas CN
 
 ### Kā sazināties ar CNE Express par iestrēgušu vai pazudušu paku?
 
-Vispirms jautājiet pārdevējam, jo līgums ar CNE ir viņam. Lai sazinātos tieši ar CNE, zvaniet uz Ķīnas karsto līniju `400-021-5600` vai Šanhajas biroju `021-5109 6677` (08:30 līdz 18:00, no pirmdienas līdz svētdienai, laika josla nav norādīta) vai aizpildiet konsultāciju veidlapu vietnē [cne.com/en/about/contact](https://www.cne.com/en/about/contact) ar veidu `Complaint`.
+Vispirms jautājiet pārdevējam, jo līgums ar CNE ir viņam. Lai sazinātos tieši ar CNE, zvaniet uz Ķīnas karsto līniju `400-021-5600` vai Šanhajas biroju `+86 21-5109 6677` (08:30 līdz 18:00, no pirmdienas līdz svētdienai, laika josla nav norādīta) vai aizpildiet konsultāciju veidlapu vietnē [cne.com/en/about/contact](https://www.cne.com/en/about/contact) ar veidu `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – izsekotājs, statusu etiķetes, rindiņas, Shipment Information, View POD

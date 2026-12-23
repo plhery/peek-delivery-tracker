@@ -3,7 +3,7 @@ title: CNE Express jälgimine: 3A5V numbrid, staatused ja kontakt
 description: Jälgi Hiinast saadetud CNE Expressi (递一物流) pakki: 3A5V… vorming, Arrived at destination ja toll, kohalikud partnerid, tarneajad ja kontakt.
 slug: cne-express-paki-jalgimine
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Jälgi Hiinast tulevat CNE Expressi (递一物流, CNE EXPRESS CO LTD, asutatud Shanghais 2003. aastal) pakki, kleepides selle `3A5V` + 9 numbri koodi ülalolevasse kasti või [CNE ingliskeelsesse jälgimisse](https://www.cne.com/en/track). CNE saadab piiriüleseid tellimusi eBay, Walmarti, TikToki, Temu ja SHEINi müüjate jaoks ning annab lõpptarne üle kohalikele partneritele nagu USPS, Royal Mail, DHL, La Poste, Evri, GLS või DPD — vaata CNE jälgimises `Shipment Information` alt `Last mile number` välja või lase Peekil tuvastatud üleandmisi automaatselt jälgida.
@@ -93,7 +93,7 @@ CNE kliendid on saatmise tellinud müüjad: hilinenud, kadunud, kahjustatud või
 CNE [kontaktilehel](https://www.cne.com/en/about/contact):
 
 - **Infoliin**: 400-021-5600, Hiina teenindusnumber, mida CNE nimetab National Service Hotline.
-- **Shanghai peakontor**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Shanghai peakontor**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Lahtiolekuajad**: 08:30 kuni 18:00, esmaspäevast pühapäevani. CNE ei nimeta ajavööndit; sorteerimiskeskused töötavad ööpäevaringselt.
 - **Veebivorm**: nõustamisvorm samal lehel. Vali tüübiks `Complaint` ning sisesta telefon, e-post, nimi, jälgimisnumber ja sõnum.
 
@@ -129,7 +129,7 @@ CNE teenuselehed annavad suunavateks aegadeks 3 kuni 8 tööpäeva CNE Priority 
 
 ### Kuidas võtta CNE Expressiga ühendust kinni jäänud või kadunud paki pärast?
 
-Küsi esmalt müüjalt, sest leping CNE-ga on tema nimel. CNE-ga otse ühenduse võtmiseks helista Hiina infoliinile `400-021-5600` või Shanghai kontorisse `021-5109 6677` (08:30 kuni 18:00, esmaspäevast pühapäevani, ajavööndit pole märgitud) või saada nõustamisvorm aadressil [cne.com/en/about/contact](https://www.cne.com/en/about/contact) tüübiga `Complaint`.
+Küsi esmalt müüjalt, sest leping CNE-ga on tema nimel. CNE-ga otse ühenduse võtmiseks helista Hiina infoliinile `400-021-5600` või Shanghai kontorisse `+86 21-5109 6677` (08:30 kuni 18:00, esmaspäevast pühapäevani, ajavööndit pole märgitud) või saada nõustamisvorm aadressil [cne.com/en/about/contact](https://www.cne.com/en/about/contact) tüübiga `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – jälgimine, staatuse sildid, read, Shipment Information, View POD

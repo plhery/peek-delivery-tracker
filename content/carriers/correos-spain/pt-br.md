@@ -3,7 +3,7 @@ title: Rastreamento Correos Espanha: códigos, status e Citypaq
 description: Rastreie uma encomenda da Correos na Espanha: formato dos códigos, significado dos status, entregas não realizadas, Citypaq, alfândega e contato.
 slug: rastreamento-correos-espanha
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Correos é o serviço postal nacional da Espanha. Rastreie uma encomenda no [rastreador de entregas](https://www.correos.es/es/en/tools/tracker/items) em inglês ou cole o código na caixa acima. O número chega por e-mail, SMS ou no aviso em papel. Esta página trata da Correos da Espanha, não do Chile nem do México; a [Correos Express](carrier:correos-express) é uma subsidiária da Correos, com códigos próprios.
@@ -66,7 +66,7 @@ Mercadorias vindas de fora da União Europeia, e também das Ilhas Canárias, de
 
 Os canais de atendimento da Correos são os mesmos para quem busca suporte em inglês:
 
-- **Telefone:** 915 197 197 ou 900 400 004, de segunda a sexta-feira (exceto feriados) das 8h às 20h, e aos sábados das 9h às 13h.
+- **Telefone:** 915 197 197 ou 900 400 004, de segunda a sexta-feira (exceto feriados) das 8h às 20h, e aos sábados das 9h às 13h; para clientes da Correos, 24 horas por dia.
 - **Online:** [formulário de dúvidas e reclamações](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Redes sociais:** Facebook, Instagram e X (@CorreosAtiende), de segunda a sexta-feira das 9h às 20h.
 - **Presencialmente:** em qualquer agência da Correos.

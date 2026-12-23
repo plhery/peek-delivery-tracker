@@ -3,10 +3,10 @@ title: Tracciamento Blue Dart: numeri waybill e stati spiegati
 description: Traccia una spedizione Blue Dart: formato del codice a 11 cifre, significato di Shipment Further Connected e come la segue Peek.
 slug: tracciamento-blue-dart
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Blue Dart è un corriere indiano: il catalogo di Peek lo elenca per l'India e legge le sue scansioni secondo l'ora indiana. Una spedizione Blue Dart usa un numero di lettera di vettura (*waybill*) di 11 cifre fornito dal mittente. Per un ordine online può comparire, per esempio, nell'e-mail di spedizione del negozio o nella pagina dell'ordine. Incollalo nel campo qui sopra oppure inseriscilo sul sito bluedart.com. Poiché Peek non ha potuto verificare il sito di Blue Dart per questa pagina, le informazioni qui sotto derivano da ciò che il codice di Peek sa del tracciamento di Blue Dart.
+Blue Dart è un corriere indiano: il catalogo di Peek lo elenca per l'India e legge le sue scansioni secondo l'ora indiana. Una spedizione Blue Dart usa un numero di lettera di vettura (*waybill*) di 11 cifre fornito dal mittente. Per un ordine online può comparire, per esempio, nell'e-mail di spedizione del negozio o nella pagina dell'ordine. Incollalo nel campo qui sopra oppure inseriscilo sul sito bluedart.com. Le informazioni qui sotto derivano da ciò che il codice di Peek sa del tracciamento di Blue Dart e dalle pagine di Blue Dart stessa.
 
 ## Codice waybill Blue Dart: come è fatto
 
@@ -16,7 +16,7 @@ Peek conosce un solo formato per Blue Dart: 11 cifre, di cui l'ultima è una cif
 | --- | --- |
 | `48291057360` | 11 cifre con cifra di controllo valida: la forma di una waybill Blue Dart. Anche le reti GLS, PostLogistics, Japan Post, Mainfreight e altri usano 11 cifre, quindi il formato da solo non basta per individuare Blue Dart. |
 | `48291057361` | Lo stesso formato con cifra di controllo errata. Peek non propone Blue Dart per questo codice: controlla eventuali errori di battitura. |
-| `4829105736` | 10 cifre: non è una waybill Blue Dart. Se scegli Blue Dart per questo numero, Peek avvisa che Blue Dart «non emette numeri come questo». Lo stesso vale per 12 cifre o codici con lettere. |
+| `4829105736` | 10 cifre. Blue Dart parla di waybill [da 8 a 11 cifre](https://www.bluedart.com/how-to-track), ma Peek accetta solo quelle di 11: cerca questo numero su bluedart.com. Se scegli Blue Dart per questo numero, Peek avvisa che Blue Dart «non emette numeri come questo». Lo stesso vale per 12 cifre o codici con lettere. |
 
 Le waybill da 11 cifre di Aramex e la posta raccomandata di Japan Post usano la stessa cifra di controllo, quindi anche un numero valido può appartenere a loro: controlla quale corriere nomina il negozio. Spazi e trattini non contano in Peek. Il sito di Blue Dart consente ricerche anche con altri riferimenti, ma Peek richiede la waybill. Non la trovi? Vedi [come trovare il codice di tracciamento](guide:find-tracking-number).
 
@@ -43,7 +43,7 @@ Una dicitura che Peek non conosce ancora viene mostrata così come la scrive Blu
 
 ## Consegna Blue Dart in India: documento e codice OTP
 
-Poiché Peek non ha potuto verificare le regole di consegna di Blue Dart — come il numero di tentativi o i giorni di giacenza — questa pagina non ne indica alcuna.
+Le [condizioni di trasporto](https://www.bluedart.com/conditions) di Blue Dart non dicono quante volte tenta la consegna. Una spedizione da reindirizzare o restituire resta in giacenza a destinazione al massimo 10 giorni dalla data di spedizione, poi Blue Dart può distruggerla. Può fare reclamo solo il mittente, per iscritto ed entro 30 giorni da quando Blue Dart ha accettato la spedizione: avvisa quindi subito il negozio.
 
 **Documento o OTP.** La dicitura `Cnee Refused Id/Otp Not Shared-Incorrect` mostra che una consegna Blue Dart può richiedere un documento o un codice monouso (*OTP*). Se hai ricevuto un codice per la spedizione, tienilo pronto il giorno della consegna. Se questa riga compare senza che tu abbia rifiutato nulla, chiedi al negozio di organizzare una nuova consegna. Vedi [consegne mancate](guide:missed-delivery) e [pacchi non ritirati](guide:uncollected-parcel).
 
@@ -55,7 +55,7 @@ Un messaggio su una consegna fallita ti chiede di pagare o inviare un codice tra
 
 **Spedita con ICC Worldwide.** Il tracciamento di ICC Worldwide può citare Blue Dart accanto a un numero Blue Dart. Peek segue la spedizione su Blue Dart solo quando quel numero ha 11 cifre: interroga Blue Dart e, appena compare una scansione recente almeno quanto l'ultima di ICC Worldwide, sposta lì il monitoraggio conservando la cronologia di ICC Worldwide. Con qualsiasi altro numero, Peek resta su ICC Worldwide. Aggiungi la spedizione con il codice di ICC Worldwide, poi premi «Cambia» e cerca ICC Worldwide: Peek non lo propone automaticamente dal numero.
 
-**Dogana.** Il codice di Peek conosce Blue Dart solo in India e non ha potuto controllare il sito di Blue Dart per le spedizioni estere. Per un pacco fermo in dogana vedi [pacchi fermi in dogana](guide:customs).
+**Dogana.** Il codice di Peek conosce Blue Dart solo in India. Per le spedizioni all'estero Blue Dart vende [servizi DHL Express](https://www.bluedart.com/international-services), soggetti alle condizioni di DHL. Per un pacco fermo in dogana vedi [pacchi fermi in dogana](guide:customs).
 
 ## Tracciamento Blue Dart fermo, in ritardo o restituito
 
@@ -75,7 +75,7 @@ Per un rimborso o una nuova spedizione rivolgiti al negozio: ha prenotato lui Bl
 
 ## Assistenza clienti e contatti Blue Dart
 
-Poiché Peek non ha potuto verificare il sito di Blue Dart, questa pagina non riporta numeri di telefono né indirizzi e-mail: indichiamo solo contatti letti sulle pagine del corriere. Per una spedizione ferma, Peek collega la pagina di aiuto di Blue Dart come «Chiedi aiuto a Blue Dart».
+La pagina [Call Us](https://www.bluedart.com/call-us) di Blue Dart riporta i numeri `02240611234` e `08046611234` (dall'estero `+912240611234` e `+918046611234`), e quella del [servizio clienti](https://www.bluedart.com/centralized-customer-service) l'indirizzo e-mail `customerservice@bluedart.com`. Per un reclamo usa il modulo [Write To Us](https://www.bluedart.com/write-to-us). Per una spedizione ferma, Peek collega la pagina di aiuto di Blue Dart come «Chiedi aiuto a Blue Dart».
 
 Per un ordine online chiedi prima al negozio che ha scelto Blue Dart. Peek non può contattare Blue Dart né il negozio al posto tuo.
 
@@ -112,9 +112,14 @@ Una consegna fallita per rifiuto del destinatario o per un documento d'identità
 
 ### Chi devo contattare per una spedizione Blue Dart mancante?
 
-Il negozio o il mittente che ha prenotato Blue Dart. Poiché Peek non ha potuto verificare il sito di Blue Dart, questa pagina non elenca contatti di Blue Dart.
+Il negozio o il mittente che ha prenotato Blue Dart. Puoi anche chiamare Blue Dart al `02240611234` o scrivere a `customerservice@bluedart.com`.
 
 :::sources
 - [Universal Parcel Scraper: Blue Dart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/blue-dart) – India, waybill di 11 cifre e cifra di controllo, tracciamento e risposta di assenza dati, diciture e fasi, ora indiana, dati omessi, link di tracciamento e pagina di aiuto
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – altri corrieri a 11 cifre, cifra di controllo di Aramex e Japan Post, corrieri interrogati in India e all'estero, collegamento ICC Worldwide–Blue Dart e regola delle 11 cifre, nessun passaggio da Blue Dart
+- [Blue Dart: Call Us](https://www.bluedart.com/call-us) – numeri di telefono
+- [Blue Dart: Customer Service](https://www.bluedart.com/centralized-customer-service) – indirizzo e-mail
+- [Blue Dart: How to track](https://www.bluedart.com/how-to-track) – waybill da 8 a 11 cifre
+- [Blue Dart: Conditions of carriage](https://www.bluedart.com/conditions) – giacenza delle spedizioni non consegnate, reclami
+- [Blue Dart: International services](https://www.bluedart.com/international-services) – servizi DHL Express all'estero
 :::

@@ -3,7 +3,7 @@ title: 4PX-seuranta: numerot, tilat ja yhteystiedot
 description: Seuraa 4PX-pakettia Kiinasta: miltä 4PX-numero näyttää, mitä kukin tila tarkoittaa, kuka hoitaa loppujakelun ja keneen ottaa yhteyttä viiveessä.
 slug: 4px-paketin-seuranta
 published: 2026-12-02
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) on Shenzhenissä Kiinassa toimiva rajat ylittävä logistiikkayhtiö, joka kuljettaa verkkokauppiaiden paketteja ulkomaille ja luovuttaa ne kohdemaan kuljetusyhtiölle loppujakelua varten. Seuraa numeroa 4PX:n omalla sivulla osoitteessa [track.4px.com](https://track.4px.com/) tai yllä olevassa kentässä. Numeron saat verkkokaupalta tai markkinapaikalta, josta ostit, tilauksesi toimitustiedoista.
@@ -94,7 +94,7 @@ Myyjä on luonut lähetyksen ja lähettänyt sen tiedot, mutta 4PX ei ole vielä
 
 ### Kuinka kauan 4PX-toimitus kestää?
 
-4PX ei julkaise toimitusaikoja vastaanottajille, joten luotettavin arvio on se, jonka kauppa tai markkinapaikka näyttää tilauksellesi. Jos mikään ei liiku 15 päivään, 4PX käsittelee pakettia pysähtyneenä.
+4PX ei julkaise toimitusaikoja vastaanottajille, joten luotettavin arvio on se, jonka kauppa tai markkinapaikka näyttää tilauksellesi. Myyjille 4PX ilmoittaa pikkupaketeille palvelun mukaan 3–10, 7–10 tai 15–28 arkipäivää. Jos mikään ei liiku 15 päivään, 4PX käsittelee pakettia pysähtyneenä.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – numerosäännöt, yhteenvetotilat, käännös, Terminal Service Provider -ruutu

@@ -3,7 +3,7 @@ title: TopYou sledování: čísla TYZR, skeny a kdo doručuje
 description: Sledujte balík TopYou (通邮 / SZTY56) z Číny: čísla TYZR…YQ, význam skenů, doručující dopravci (USPS, GOFO, iMile, DPD) a kontakt v Šen-čenu.
 slug: topyou-sledovani-zasilek
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 nebo SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, společnost, která uvádí založení v Šen-čenu v roce 2016) je přeshraniční speditér provozující mezinárodní linky z Číny. Vložte své 17znakové číslo nákladního listu `TYZR…YQ` do pole výše (nebo velkými písmeny na `track.szty56.com`) a sledujte ho ze Šen-čenu přes vývoz, let, celnici a předání na poslední míli, například USPS v USA, GOFO ve Francii a Itálii, iMile v Německu nebo DPD v Rakousku.
@@ -99,7 +99,7 @@ Když uplynou dva dny bez nového skenu, zapíše TopYou vlastní řádek `Parce
 
 ## Kontaktní číslo TopYou a zákaznický servis
 
-K 16. listopadu 2026 uvádí web TopYou, [szty56.com](https://www.szty56.com/), telefonní číslo v Šen-čenu, +86 755 8181 9898 (0755-81819898 v rámci Číny), a provozní dobu od 9:00 do 18:00 v pracovní dny bez časového pásma. Neuvádí žádnou službu pro příjemce: jeho zákazníky jsou obchody, které s ním posílají. Prodejce balík u TopYou objednal a je tím, na koho se s objednávkou obrátit; pokud prodejce neodpovídá, obraťte se na tržiště.
+K 23. prosinci 2026 uvádí web TopYou, [szty56.com](https://www.szty56.com/), telefonní číslo v Šen-čenu, +86 755 8181 9898 (0755-81819898 v rámci Číny), infolinku +86 180 2584 4454, e-mail `2543370662@qq.com` a provozní dobu od 9:00 do 18:00 v pracovní dny bez časového pásma. Neuvádí žádnou službu pro příjemce: jeho zákazníky jsou obchody, které s ním posílají. Prodejce balík u TopYou objednal a je tím, na koho se s objednávkou obrátit; pokud prodejce neodpovídá, obraťte se na tržiště.
 
 ## Sledování balíku TopYou v Peeku
 

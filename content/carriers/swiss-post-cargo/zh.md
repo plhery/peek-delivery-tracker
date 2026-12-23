@@ -3,7 +3,7 @@ title: Swiss Post Cargo 货运查询：单号、状态与派送规则
 description: 查询瑞士邮政货运 Swiss Post Cargo（原 PostLogistics）托盘与大件货件：20 位 SSCC 条码及 PL 参考号、状态含义与派送规则。
 slug: swiss-post-cargo-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo 是瑞士邮政（Swiss Post）旗下的货运品牌，专门通过卡车承运托盘及其他大件货物（从单件货到整车货运），并非普通小包裹服务。你可以凭寄件人提供的条码或参考号在 Track & Trace 页面（tt.swisspost-cargo.com）或上方输入框中查询。如果你拿的是瑞士邮政普通包裹单号，请改看 [Swiss Post（瑞士邮政）页面](carrier:swiss-post)。
@@ -61,7 +61,7 @@ Swiss Post Cargo 的签约客户是商家和企业，因此遇到延误、破损
 
 ## Swiss Post Cargo 客服联系方式
 
-Swiss Post Cargo 面向商家提供服务，因此请先联系为你安排运输的商家。瑞士邮政 2022 年 4 月版货运手册仅提供一个面向企业客户、不含电话的联系渠道：Customer Service Transport CH, Lagerstrasse 12, 5606 Dintikon，邮箱 sales.ls4@post.ch。
+Swiss Post Cargo 面向商家提供服务，因此请先联系为你安排运输的商家。Swiss Post Cargo 没有统一的客服热线。其[联系页面](https://www.swisspost-cargo.com/ch-en/help-and-contact)列出：货运业务请发邮件至 Kundenmanagement.cargo@post.ch（仅限企业客户）；由其安装服务配送的家具和家电，可致电 +41 58 386 74 74（瑞士时间周一至周五 09:00 至 12:00、14:00 至 17:00）或发邮件至 aufstellservice@post.ch。
 
 若咨询瑞士邮政普通信件与包裹（非 Cargo 货运），瑞士邮政热线为 +41 848 888 888（瑞士固话每分钟 0.08 瑞士法郎），服务时间为瑞士时间周一至周五 07:30 至 18:00、周六 08:00 至 12:00。
 
@@ -85,7 +85,7 @@ Peek 展示当前阶段、带各扫描城镇地图标记的完整轨迹以及送
 
 ### Swiss Post Cargo 有联系邮箱吗？
 
-瑞士邮政 2022 年 4 月版货运手册列出了面向企业客户的邮箱 sales.ls4@post.ch。作为收件人，请先写信联系下单发货的商家。
+Swiss Post Cargo 的联系页面列出了面向企业客户的邮箱 Kundenmanagement.cargo@post.ch，以及安装服务的邮箱 aufstellservice@post.ch。作为收件人，请先写信联系下单发货的商家。
 
 ### 为什么会收到 Swiss Post Cargo 发来的短信？
 
@@ -96,7 +96,7 @@ Peek 展示当前阶段、带各扫描城镇地图标记的完整轨迹以及送
 没有实时地图。追踪页会列出每次扫描所在的城镇，瑞士邮政货运手册也仅说明会定期更新货件所在位置。
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – 从单件货物到整车货运、企业客户通过 Swiss Post Cargo Web 下单、次一工作日、山区、一楼、卸货、签收、寄件人可加购的附加服务（含二次派送）、定期更新位置、Dintikon 联系方式与邮箱
+- [Swiss Post Cargo: Small consignments (Truck) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw8Q9OxakkVviRbjm6zMQbEtTv/spc-factsheet-stueckgut-en) – 从单件货物到整车货运、企业客户通过 Swiss Post Cargo Web 下单、次一工作日、山区、一楼、卸货、签收、寄件人可加购的附加服务（含二次派送）、定期更新位置
 - [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo 是 Swiss Post 的货物物流业务、面向瑞士及海外企业的解决方案
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG、Swiss Post 100% 持股
 - [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – 信件与包裹热线、资费、服务时间

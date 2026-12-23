@@ -3,7 +3,7 @@ title: Cainiao tracking: nummers, statussen en klantenservice
 description: Volg een Cainiao-pakket van AliExpress: welke nummers van Cainiao zijn, wat elke status betekent, waar een gemist pakket wacht en wie je vraagt.
 slug: cainiao-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 Cainiao is de logistieke groep van Alibaba: het verzendt pakketten naar het buitenland voor verkopers op platforms zoals AliExpress, en zijn trackingsite, [global.cainiao.com](https://global.cainiao.com/), volgt uitsluitend pakketten van Cainiao en AliExpress. Vul het nummer daar in of in het vak hierboven. Op AliExpress staat het nummer onder My Orders: zoek de bestelling op en klik op Tracking.
@@ -69,7 +69,7 @@ In Spanje, waar Cainiao een eigen netwerk heeft en de contactgegevens van [Ecosc
 Op de Engelstalige contactpagina van Cainiao stond op 9 oktober 2026 geen telefoonnummer vermeld. De pagina noemt:
 
 - **E-mail**: cainiaoglobalcs@service.cainiao.com, als "Customer Service", zonder te vermelden wie ermee wordt geholpen.
-- **AliExpress-bestellingen**: een link naar de klantenservice van AliExpress, waarvan het Help Center een "Online Service" met vermelding 24/7 biedt.
+- **AliExpress-bestellingen**: een link naar de klantenservice van AliExpress, waarvan het Help Center een "Online Service" biedt.
 
 De nummers op de Chinese site zijn voor China en verkopers. Begin bij de verkoper of AliExpress, en daarna bij de vervoerder uit de tracking.
 

@@ -3,7 +3,7 @@ title: CNE Express spåra paket: 3A5V-nummer, status och kontakt
 description: Spåra ett paket från CNE Express (递一物流) från Kina: 3A5V…-format, status Arrived at destination och tull, lokala partners, leveranstid och kontakt.
 slug: cne-express-spara-paket
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Spåra ett paket från CNE Express (递一物流, CNE EXPRESS CO LTD, grundat i Shanghai 2003) från Kina genom att klistra in numret med `3A5V` + 9 siffror i fältet ovan eller på [CNE:s engelska spårningssida](https://www.cne.com/en/track). CNE skickar gränsöverskridande beställningar åt säljare på eBay, Walmart, TikTok, Temu och SHEIN och lämnar över slutleveransen till lokala partners som USPS, Royal Mail, DHL, La Poste, Evri, GLS eller DPD — kontrollera `Last mile number` under `Shipment Information` hos CNE, eller låt Peek följa igenkända överlämningar automatiskt.
@@ -93,7 +93,7 @@ CNE:s kunder är säljarna som bokar frakten: kontakta säljaren eller marknadsp
 På [CNE:s kontaktsida](https://www.cne.com/en/about/contact):
 
 - **Servicetelefon**: 400-021-5600, ett kinesiskt servicenummer som CNE kallar National Service Hotline.
-- **Huvudkontor i Shanghai**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Huvudkontor i Shanghai**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Öppettider**: 08:30 till 18:00, måndag till söndag. CNE anger ingen tidszon; sorteringscentralerna arbetar dygnet runt.
 - **Webbformulär**: rådgivningsformuläret på samma sida. Välj `Complaint` som typ och ange telefon, e-post, namn, spårningsnummer och meddelande.
 
@@ -129,7 +129,7 @@ CNE:s tjänstesidor anger rikttider på 3 till 8 arbetsdagar för CNE Priority E
 
 ### Hur kontaktar jag CNE Express om ett paket fastnat eller saknas?
 
-Fråga säljaren först, eftersom säljaren har avtalet med CNE. För att nå CNE direkt, ring den kinesiska servicetelefonen `400-021-5600` eller Shanghaikontoret `021-5109 6677` (08:30 till 18:00, måndag till söndag, ingen tidszon angiven), eller skicka rådgivningsformuläret på [cne.com/en/about/contact](https://www.cne.com/en/about/contact) under `Complaint`.
+Fråga säljaren först, eftersom säljaren har avtalet med CNE. För att nå CNE direkt, ring den kinesiska servicetelefonen `400-021-5600` eller Shanghaikontoret `+86 21-5109 6677` (08:30 till 18:00, måndag till söndag, ingen tidszon angiven), eller skicka rådgivningsformuläret på [cne.com/en/about/contact](https://www.cne.com/en/about/contact) under `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – spårning, statusetiketter, rader, Shipment Information, View POD

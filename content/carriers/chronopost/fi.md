@@ -3,7 +3,7 @@ title: Chronopost seuranta: numerot, tilat ja noutopisteet
 description: Seuraa Chronopost-pakettia Ranskasta: 13- ja 15-merkkiset DPD-numerot, ranskankieliset tilat selitettynä, 8 päivän Pickup-säilytys ja 09 69 39 13 91.
 slug: chronopost-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost on ranskalaisen La Poste Groupen pikapakettikuljettaja (osa Geopostia DPD:n rinnalla). Liitä 13-merkkinen (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 numeroa tai 14/15-merkkinen pakettinumero yllä olevaan kenttään (tai osoitteessa chronopost.fr) seurataksesi lähetystäsi — alta löydät suomenkieliset käännökset Chronopostin ranskankielisille tiloille, Pickup-noutopisteiden ja pakettiautomaattien säilytysajat (8 ja 5 päivää) sekä tukitiedot.
@@ -66,7 +66,7 @@ Pickup-noutopisteessä tai pakettiautomaatissa tarvitset Pickup Passin (QR-koodi
 Chronopostin oma yhteystietosivu on osoitteessa chronopost.fr. La Poste Groupe ja Pickup mainitsevat lisäksi:
 
 - **Léonard**, Chronopostin chatbotti, toimituskysymyksiin; monimutkaiset tapaukset ohjataan asiakaspalvelijalle.
-- **Puhelin** 09 69 39 13 91.
+- **Puhelin** 09 69 39 13 91 (normaali puheluhinta), maanantaista perjantaihin klo 8–19 pyhäpäiviä lukuun ottamatta ja lauantaisin klo 8–12 Ranskan aikaa.
 - Shop2Shop-paketit: chronoshop2shop.fr.
 
 Jos Chronopost jättää kirjallisen, päivätyn ja allekirjoitetun reklamaation vastaamatta vähintään kahdeksi kuukaudeksi tai kiistät sen vastauksen, käänny Médiateur du Groupe La Posten puoleen vuoden kuluessa reklamaatiosta.

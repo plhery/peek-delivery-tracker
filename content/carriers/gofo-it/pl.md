@@ -3,7 +3,7 @@ title: Śledzenie GOFO Italy: numery GFIT, statusy i reklamacje
 description: Śledź przesyłkę GOFO we Włoszech: format numerów GFIT i CIIT, znaczenie włoskich statusów, procedura reklamacyjna AGCOM i śledzenie w Peek.
 slug: sledzenie-gofo-italy
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy to włoska sieć przewoźnika GOFO, obecnego w kilku krajach, doręczająca paczki na terenie Włoch. Lista przewoźników Peek zna ją również pod nazwą CIRRO Parcel Italy. Jej numery śledzenia zaczynają się od `GFIT` lub `CIIT`: sprawdź przesyłkę na włoskiej stronie śledzenia GOFO w serwisie gofo.com albo wklej numer w pole powyżej. Nie masz jeszcze numeru? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM może nakazać zwrot kosztów lub przewidziane przepisami odszkodowanie, a
 
 ## Obsługa klienta GOFO Italy
 
-Strona pomocy GOFO Italy znajduje się na jej włoskim serwisie gofo.com, a Peek linkuje do niej jako „Poproś przewoźnika GOFO Italy o pomoc”, gdy GOFO ma już paczkę, a przed wyjazdem do doręczenia miną cztery dni bez nowego skanu. Spółka GOFO Italia s.r.l. ma siedzibę pod adresem Via Juan Manuel Fangio 11, 20045 Lainate (MI). Przygotuj numer `GFIT` lub `CIIT` oraz numer zamówienia. AGCOM przypomina też, że każdy operator pocztowy musi zapewniać użytkownikom bezpłatne kanały komunikacji.
+Strona pomocy GOFO Italy znajduje się na jej włoskim serwisie gofo.com, a Peek linkuje do niej jako „Poproś przewoźnika GOFO Italy o pomoc”, gdy GOFO ma już paczkę, a przed wyjazdem do doręczenia miną cztery dni bez nowego skanu. Spółka GOFO Italia s.r.l. ma siedzibę pod adresem Via Juan Manuel Fangio 11, 20045 Lainate (MI). [Strona kontaktowa](https://www.gofo.com/it/contact-us) podaje telefon `+39 02 9994 9488`, od poniedziałku do piątku w godz. 9:00–18:00, i adres e-mail `cs@it.gofo.com`. Przygotuj numer `GFIT` lub `CIIT` oraz numer zamówienia. AGCOM przypomina też, że każdy operator pocztowy musi zapewniać użytkownikom bezpłatne kanały komunikacji.
 
 ## Śledzenie przesyłki GOFO Italy w Peek
 

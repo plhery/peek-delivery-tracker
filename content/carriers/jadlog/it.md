@@ -3,7 +3,7 @@ title: Tracciamento Jadlog: 14 cifre, Pickup, Predict e stati
 description: Traccia un pacco Jadlog in Brasile: codici a 14 cifre, stati in portoghese e Geopost, punti Jadlog Pickup, SMS Predict da 1 ora e assistenza.
 slug: tracciamento-jadlog
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Jadlog è uno dei maggiori operatori brasiliani di spedizioni espresse e logistica e-commerce ed è la controllata brasiliana del gruppo europeo Geopost (insieme a DPD, Chronopost, SEUR, BRT e Speedy). In Brasile opera con oltre 500 franchising che coprono circa 5.000 comuni, più di 7.000 veicoli e oltre 4.000 negozi partner Jadlog Pickup. Puoi controllare una spedizione nel riquadro `RASTREIE SUA ENCOMENDA` sulla [home page di Jadlog](https://www.jadlog.com.br/jadlog/home), oppure incollare il codice a 14 cifre nel campo qui sopra.
@@ -42,7 +42,7 @@ Jadlog descrive i propri servizi principali su [jadlog.com.br/jadlog/servicos](h
 - **[Jadlog Pickup](https://www.jadlog.com.br/jadlog/pickup):** oltre 4.000 negozi partner in Brasile (copertura oltre il 90% della popolazione) per ritiro, spedizione e resi e-commerce (*Reversa*), con avvisi via SMS ed e-mail.
 - **[Jadlog Internacional](https://www.jadlog.com.br/jadlog/internacional):** esportazioni dal Brasile verso 154 paesi (300 destinazioni) attraverso la rete internazionale Geopost.
 
-**Cosa Jadlog non pubblica in modo generale.** Il sito Jadlog non indica un numero unico di tentativi di consegna, tempi garantiti o giorni fissi di giacenza nei punti Pickup validi per ogni negozio. Controlla l’SMS o l’e-mail ricevuta per il tuo pacco Pickup — oppure la pagina ordine dello store — per le scadenze esatte di ritiro e riconsegna.
+**Tentativi di consegna e termini di ritiro.** Nella sua [pagina di assistenza](https://www.jadlog.com.br/jadlog/atendimento) Jadlog indica tre tentativi di consegna, in giorni e orari diversi. Dopo il terzo il pacco torna alla filiale locale e poi al mittente: contatta il negozio prima. Se preferisci ritirarlo in filiale, chiedi al negozio se è possibile. Il sito non indica tempi di consegna garantiti né quanti giorni i punti Pickup conservano il pacco: la scadenza per il ritiro è nell’SMS o nell’e-mail ricevuta per il tuo pacco Pickup oppure nella pagina ordine dello store.
 
 ## Pacco Jadlog bloccato, in ritardo o non ricevuto
 
@@ -58,7 +58,7 @@ Negli acquisti online il venditore è il cliente contrattuale di Jadlog e gestis
 
 ## Contattare Jadlog e tutele per i consumatori
 
-La pagina [Atendimento di Jadlog](https://www.jadlog.com.br/jadlog/atendimento) non pubblica un numero telefonico per destinatari né un indirizzo e-mail generico di assistenza. Le opzioni pratiche sono:
+La pagina [Atendimento di Jadlog](https://www.jadlog.com.br/jadlog/atendimento) non indica telefono né e-mail per i destinatari, ma ha un modulo di contatto, *Fale conosco*, che chiede numero del pacco, CPF, e-mail e telefono. Jadlog consiglia di usarlo quando il tracciamento è fermo da più di cinque giorni. Le opzioni pratiche sono:
 
 - **Contattare prima il negozio online:** lo store dispone del contratto di trasporto (`CT-e` / fattura) necessario per aprire reclami, cambiare indirizzo o autorizzare un rimborso.
 - **Ricerca franchising locale:** cerca la filiale della tua zona su [Jadlog Unidades e Franquias](https://www.jadlog.com.br/jadlog/unidades) se ti servono informazioni su un deposito locale.
@@ -105,7 +105,7 @@ Jadlog fa parte del gruppo europeo Geopost insieme a DPD, Chronopost, SEUR, BRT 
 - [Jadlog: Predict](https://www.jadlog.com.br/jadlog/jadlogPredict) – avvisi SMS automatici con fascia di consegna di 1 ora
 - [Jadlog: Internacional](https://www.jadlog.com.br/jadlog/internacional) – esportazione verso 154 paesi / 300 destinazioni tramite Geopost
 - [Jadlog: Unidades e Franquias](https://www.jadlog.com.br/jadlog/unidades) – ricerca franchising e filiali in Brasile
-- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – ambito della pagina pubblica di assistenza
+- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – modulo di contatto (*Fale conosco*), tre tentativi di consegna e risposte ai destinatari
 - [Jadlog: LGPD](https://www.jadlog.com.br/jadlog/lgpd) – portale per richieste sui dati personali
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – piattaforma pubblica di mediazione (risposta entro 10 giorni, account gov.br argento o oro)
 - [Universal Parcel Scraper: jadlog](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/jadlog) – rilevamento a 14 cifre e priorità Brasile (alias `DPD Brazil`), regola link `captcha?cte=`, API ospiti Geopost, mappatura stati e frequenza di controllo

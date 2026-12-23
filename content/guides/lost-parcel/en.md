@@ -4,10 +4,10 @@ description: How a lost parcel claim works: when a parcel counts as lost, who ow
 slug: lost-parcel-claim
 picture: A sorting-centre shelf of boxes with one empty dashed gap, a magnifying glass over it, and Pip beside a torch that lights the gap.
 published: 2026-10-14
-updated: 2026-10-27
+updated: 2026-12-24
 ---
 
-If you bought it from a shop, your lost parcel claim goes to the seller, not the carrier: ask it for a replacement or a refund once the carrier's waiting time has passed (7 days after mailing for a USPS search, 11 working days after posting for Royal Mail 1st Class). The seller booked the carrier, so the carrier's compensation goes to the seller. In the UK and the EU, the parcel stays the seller's responsibility until you have it.
+If you bought it from a shop, your lost parcel claim goes to the seller, not the carrier: ask it for a replacement or a refund once the carrier's waiting time has passed (7 days after mailing for a USPS search, 10 working days after the due date for Royal Mail 1st Class). The seller booked the carrier, so the carrier's compensation goes to the seller. In the UK and the EU, the parcel stays the seller's responsibility until you have it.
 
 ## How do I claim for a lost parcel and get my money back?
 
@@ -32,7 +32,7 @@ Carriers count from posting or the due date, not from the last scan. Most "lost"
 | Carrier | Search or claim from | Claim deadline | Who claims |
 | --- | --- | --- | --- |
 | [USPS](carrier:usps) | Search: 7 days after mailing. Insured claim: 15 days (7 for Priority Mail Express) | 60 days after mailing | Sender or recipient, with the mailing receipt |
-| [Royal Mail](carrier:royal-mail) | Working days after posting: 11 (1st Class), 14 (2nd Class). Special Delivery: 5 after the due date | 80 days after posting; 6 months abroad | Sender or recipient. Tracked 24 and 48: sender only |
+| [Royal Mail](carrier:royal-mail) | Working days after the due date: 10 (1st, 2nd Class), 7 (Tracked 24, 48), 5 (Special Delivery) | 80 days after posting (37 for Tracked); 6 months abroad | Usually the sender, sometimes the recipient |
 | [Evri](carrier:evri) | Over 7 days with Evri: tell the sender | 28 days after the order (45 abroad), recommended | The sender |
 | [DPD UK](carrier:dpd-uk) | The sender reports it within 14 days of despatch | 1 year | The sender |
 | Canada Post | After the expected delivery date | 90 days after shipping (6 months abroad) | Only the sender is paid |
@@ -110,7 +110,7 @@ On PayPal, open an Item Not Received dispute within 180 days of paying, and esca
 - [USPS: Missing Mail](https://www.usps.com/help/missing-mail.htm) – 7 days
 - [USPS: Claims](https://www.usps.com/help/claims.htm) – deadlines, evidence, timing
 - [USPS: Insurance](https://www.usps.com/ship/insurance-extra-services.htm) – cover
-- [Citizens Advice: Claiming compensation from Royal Mail](https://www.citizensadvice.org.uk/consumer/post-and-parcels/claiming-compensation-from-royal-mail/) – waiting times, 80 days, 6 months, who claims, £20, £75, £750, extra insurance, proof of posting and value, 30 days
+- [Royal Mail: Claims Centre](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options), [compensation for loss](https://www.royalmail.com/retail-compensation-policy-loss), [Tracked 24](https://www.royalmail.com/sending/uk/tracked-24), [Special Delivery](https://www.royalmail.com/sending/uk/special-delivery-guaranteed-1pm) – waiting times, 80 and 37 days, 6 months, who claims, £20, £75, £750, extra insurance, proof of posting and value, 30 days
 - [Evri: Parcel not received](https://www.evri.com/faqs/receiving-a-parcel/what-can-i-do-if-i-havent-received-my-parcel) – 7 days
 - [Evri: Terms](https://www.evri.com/terms-and-conditions) – £20, deadlines
 - [DPD UK: Standard Terms and Conditions of Carriage](https://www.dpd.co.uk/pdf/dpd-stcc.pdf) – 14 days, 1 year

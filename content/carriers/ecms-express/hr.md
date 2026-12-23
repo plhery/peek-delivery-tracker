@@ -3,7 +3,7 @@ title: ECMS Express praćenje: brojevi, skeniranja i tko dostavlja
 description: Pratite pošiljku ECMS Express (易客满): kako izgledaju 16-znakovni brojevi, značenje skeniranja, tko dostavlja i kako kontaktirati ECMS.
 slug: ecms-express-pracenje-posiljke
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, također ECMS Global) međunarodna je ekspresna tvrtka koja prevozi pakete za internetske trgovine. Ako je trgovina poslala vašu narudžbu putem ECMS-a, vaš broj ima 16 znakova i počinje s EC, ES, AP ili AX: zalijepite ga u polje iznad. ECMS prevozi paket u inozemstvo i kroz carinu, a zatim ga dostavlja lokalni dostavljač.
@@ -69,7 +69,7 @@ Za završni dio puta ECMS navodi da surađuje „s pouzdanim lokalnim dostavlja�
 
 **Zapelo na `Virtual Manifest has been received`.** ECMS ima podatke, ali ne i paket. Pitajte trgovinu kada je predala paket.
 
-**Zapelo na carini.** Nakon `Shipment started customs clearance process.` paket čeka carinu vaše zemlje. Česta pitanja ECMS-a navode da kod DDU ili DAP pošiljaka primatelj možda mora platiti carinu i poreze prije dostave; kod DDP pošiljaka obično ih unaprijed plaća pošiljatelj. Ako se od vas traži plaćanje, pogledajte [pakete zadržane na carini](guide:customs).
+**Zapelo na carini.** Nakon `Shipment started customs clearance process.` paket čeka carinu vaše zemlje. Česta pitanja ECMS-a navode da kod DDU ili DAP pošiljaka primatelj možda mora platiti carinu i poreze prije dostave; kod DDP pošiljaka obično ih unaprijed plaća pošiljatelj. Britanska stranica podrške ECMS-a dodaje da ECMS ne dostavlja paket dok carina i porezi nisu plaćeni, a ako uplata ne stigne u roku od 30 dana, počinje ga vraćati. Ako se od vas traži plaćanje, pogledajte [pakete zadržane na carini](guide:customs).
 
 **Ništa nakon `Shipment is tendering to third party carrier for final delivery.`** Lokalni dostavljač ima paket ili će ga uskoro preuzeti, a njegovo vlastito praćenje može biti ispred ECMS-a. Pronađite njegov naziv i broj u okviru „Last Mile Delivery“ na stranici ECMS-a i, ako Peek već ne prati paket ondje, dodajte i taj broj u Peek. Više u članku [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Za završni dio puta ECMS navodi da surađuje „s pouzdanim lokalnim dostavlja�
 
 Stranica Contact Us tvrtke ECMS navodi ove brojeve za zemlje engleskoga govornog područja, bez vremenske zone uz radno vrijeme. Kanada i Irska nemaju vlastiti unos.
 
-- **Sjedinjene Američke Države**: +1 626 956 5388, ponedjeljak do petak, 09:00 do 18:00.
-- **Ujedinjeno Kraljevstvo**: 01753 528888, ponedjeljak do petak, 08:30 do 17:00.
-- **Australija**: +61 2 8317 6262, ponedjeljak do petak 11:00 do 20:00, subota 11:00 do 15:00.
+- **Sjedinjene Američke Države**: +1 626 956 5388, customerserviceus@ecmsglobal.com, ponedjeljak do petak, 09:00 do 18:00.
+- **Ujedinjeno Kraljevstvo**: 01753 528888, cs.uk@ecmsglobal.com, ponedjeljak do petak, 08:30 do 17:00.
+- **Australija**: +61 2 8317 6262, cs.au@ecmsglobal.com, ponedjeljak do petak 11:00 do 20:00, subota 11:00 do 15:00.
 - **Obrazac za poruke**: „Shipment Support“ kao vrsta upita, s poljem za broj za praćenje. Svaka regija ima i adresu e-pošte.
 
 ## Praćenje paketa ECMS Express pomoću Peeka
@@ -132,6 +132,6 @@ Najprije prodavača: česta pitanja ECMS-a upućuju primatelje na trgovinu radi 
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – slikovna provjera, sažeti nazivi, skeniranja, okvir „Last Mile Delivery“, poruka da nije pronađeno, poveznica
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – tovarni list, carine i porezi, povrati, otkazivanje, izgubljeni paketi, reklamacije pošiljatelja u roku od 30 dana
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionalni telefonski brojevi i radno vrijeme, obrazac za poruke
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – broj za Ujedinjeno Kraljevstvo u lokalnom obliku
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – dostava tek nakon plaćanja carine i poreza, povrat nakon 30 dana bez uplate
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nazivi, oblici brojeva, poveznice, slikovna provjera i ponovni pokušaj, tekstovi skeniranja na engleskom i kineskom te njihove faze, satovi, mjesta, lokalni dostavljač i njegov broj, što Peek izostavlja, servisi za praćenje
 :::

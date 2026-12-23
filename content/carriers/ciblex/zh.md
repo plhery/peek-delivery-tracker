@@ -3,7 +3,7 @@ title: Ciblex Express 物流查询：运单号、法语状态与联系方式
 description: 查询法国与比利时 Ciblex Express 包裹：14/24 位条码格式、法语状态中文说明、C Dispo 自提点、理赔时限及联系方式。
 slug: ciblex-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ciblex（又称 Ciblex Express）是一家成立于 1977 年的法国快递公司，在法国、比利时及境外的企业之间派送包裹，常在清晨送达。你可以凭面单上的条码在 [Ciblex 查件页面](https://ciblex.eu/en/fast-tracking-of-your-parcels/)免费查询，或直接将单号粘贴到上方输入框。单号由寄件人提供；如果手上没有，请联系发货的网店或供应商。
@@ -109,7 +109,7 @@ Peek 不显示预计送达日期、自提点名称/地址或重量。
 - [Ciblex: Legal notice](https://ciblex.eu/en/legal-notice/) – 同一条款的英文版
 - [Ciblex: Entreprise](https://ciblex.eu/entreprise/) – 1977 年起的企业间快递公司
 - [Ciblex: C Dispo – Point relais](https://ciblex.eu/offres-de-livraison-express/cdispo-point-relais/) – 300 个自提点、身份证件、短信、3 天提醒
-- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/services/e-commerce-the-express-service-for-private-individuals/) – 个人客户的包裹经由 Relais Colis 派送
+- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/offres-de-livraison-express/e-commerce-the-express-service-for-private-individuals/) – 个人客户的包裹经由 Relais Colis 派送
 - [Ciblex: Agences](https://ciblex.eu/agences/) – 网点、分拨站、营业时间、166 个国家
 - [Ciblex: Contact](https://ciblex.eu/en/contact/) – 销售咨询表单
 - [Ciblex: SP9 – Livraison en SAS avant 9h](https://ciblex.eu/offres-de-livraison-express/sp9-livraison-sas-avant-9h/) – 投递到安全存放处

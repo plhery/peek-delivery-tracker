@@ -3,7 +3,7 @@ title: CACESA seguimiento: aduanas, estados y quién entrega
 description: Seguimiento de CACESA (Cacesa Postal) en España y Portugal: número de envío, estados de aduanas (canal verde/naranja/rojo), cómo pagar tasas y atc@cacesa.com.
 slug: cacesa-seguimiento
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, conocida también como Cacesa Postal) es el agente de aduanas de Madrid que despacha los pedidos online llegados de China a España y Portugal antes de pasarlos a la empresa de reparto local — CACESA no entrega paquetes a domicilio. Para seguir tu envío, pega en la casilla de arriba el número que te dio la tienda o introdúcelo en el localizador de cacesa.com.
@@ -68,7 +68,7 @@ CACESA no gestiona devoluciones de particulares. Organiza la devolución con la 
 
 **Una carta de la Agencia Tributaria.** Si es «Decomiso - Depósito temporal», escanea la primera página, con las referencias HB y AEAT, y mándala a atc@cacesa.com; CACESA te dice si el paquete se puede recuperar, quizá con un coste, o si ya se destruyó. Con «Validación de datos», escanéala y mándala a la misma dirección.
 
-Lo que pagas depende de las normas que explica [paquete retenido en aduanas](guide:customs). El FAQ de CACESA indica que desde el 1 de julio de 2026 los envíos de hasta 150 € pagan un arancel fijo de 3 € por tipo de producto (los artículos con el mismo código arancelario cuentan una vez); si la plataforma ya cobró el IVA y los aranceles al comprar, no hay nada más que pagar en la entrega.
+Lo que pagas depende de las normas que explica [paquete retenido en aduanas](guide:customs). El FAQ de CACESA indica que desde el 1 de julio de 2026 los envíos de hasta 150 € pagan un arancel fijo de 3 € por tipo de producto (los artículos con el mismo código arancelario cuentan una vez); si la plataforma ya cobró el IVA y los aranceles al comprar, no hay nada más que pagar en la entrega. Desde el 1 de noviembre de 2026 se suma la [tasa de tramitación de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), de 2 € por tipo de producto, sea cual sea el valor; las páginas de CACESA no la mencionan.
 
 **Retrasado, perdido o dañado.** Para todo lo que no sea pagar la aduana, CACESA te remite al vendedor, que pactó las condiciones de entrega. ¿Se liberó pero nunca llegó? Si nunca estuvo retenido y CACESA no te escribió, pregunta al vendedor. Si el seguimiento no avanza, mira [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating).
 

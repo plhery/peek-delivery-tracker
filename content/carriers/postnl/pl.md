@@ -3,7 +3,7 @@ title: PostNL śledzenie przesyłki: numer, statusy, doręczenie
 description: Śledzenie przesyłki PostNL: jak wygląda numer z 3S lub NL, co znaczą statusy na postnl.post, kto doręcza paczkę w Polsce i co zrobić, gdy utknie po drodze.
 slug: postnl-sledzenie-przesylki
 published: 2026-10-22
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 PostNL to holenderska poczta. Wysyła za granicę paczki z holenderskich sklepów, a przez Spring GDS, swój oddział międzynarodowy, przewozi też przesyłki sprzedawców internetowych z całego świata. Paczkę śledzisz na [postnl.post](https://postnl.post/), międzynarodowej stronie PostNL po angielsku, albo wklejając numer w polu powyżej. W Polsce doręcza ją zwykle Poczta Polska, a paczki Parcel EU z kodem 3S partner PostNL. Numer znajdziesz w e-mailu o wysyłce ze sklepu.
@@ -102,8 +102,8 @@ Przy numerze z NL zwykle tak. Spring GDS, międzynarodowy oddział PostNL, pisze
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numerów, pasek postępu, skany, komunikaty „not found” i „incorrect”, odesłanie do sklepu
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – kody 3S z 13 lub 15 znaków, kod klienta z liter, numery S10 z NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU z 13-znakowym kodem 3S, Polska wśród krajów, numer partnera za granicą, LA/LW, RI/RF, UL
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – kody 3S z 13 lub 15 znaków, kod klienta z liter, numery S10 z NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU z 13-znakowym kodem 3S, Polska wśród krajów, numer partnera za granicą, LA/LW, RI/RF, UL
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – część grupy PostNL
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – lokalny partner, lokalna poczta, pierwszy skan, doręczona a nieodebrana, szkody, zwroty, ponowne doręczenia, brak kontaktu z odbiorcami
 - [Poczta Polska: Śledź przesyłkę](https://www.poczta-polska.pl/sledzenie-przesylek/) – przesyłki rejestrowane, numer bez spacji, listy polecone bez drogi przesyłki

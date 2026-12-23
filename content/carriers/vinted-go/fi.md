@@ -3,7 +3,7 @@ title: Vinted Go -paketin seuranta: koodit, automaatit ja apu
 description: Seuraa Vinted Go -pakettia Suomessa ja Euroopassa: seurantakoodit, tilojen merkitykset, 7 päivän noutoaika, noutokoodi ja miten toimit ongelmatilanteissa.
 slug: vinted-go-seuranta
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Vinted Go on Vintedin oma toimituspalvelu, joka kuljettaa Vintedissä myytyjä paketteja pakettiautomaateista, pakettipisteistä ja naapuripisteistä toisiin noutopaikkoihin sekä tietyillä alueilla kotiovelle. Voit seurata pakettia suoraan Vintedin tilauskeskustelusta tai syöttämällä seurantakoodin [Vinted Gon seurantasivulle](https://vintedgo.com/en/tracking) tai yllä olevaan hakukenttään.
@@ -54,7 +54,7 @@ Huomaa kaksi yleistä väärinkäsitystä: `Shipped` tarkoittaa vasta myyjän j�
 
 **Saapumisilmoitus ja noutaminen.** Kun paketti on noudettavissa, saat noutokoodin sähköpostitse, tekstiviestillä tai Vinted-sovelluksen kautta. Automaatilla syötät tai skannaat noutokoodin lokeron avaamiseksi; pakettipisteessä tai naapuripisteessä esität noutokoodin tai henkilöllisyystodistuksen henkilökunnalle. Aukioloajat näkyvät Vinted Gon kartalla.
 
-**Säilytysaika on 7 päivää.** [Vinted Gon UKK-sivun](https://vintedgo.com/fi/faq?country=fi&region=europe) ja [käyttöehtojen](https://vintedgo.com/fi/terms-and-conditions?country=fi&region=europe) mukaan pakettia säilytetään noutopaikassa **7 kalenteripäivää**, eikä jo alkanutta palautusta voi pysäyttää. UKK:n mukaan määräaikaa ei voi pidentää, mutta käyttöehdot kuvaavat maksullisen noutoajan pidennyksen: noutoajan viimeisen vuorokauden aikana voit ostaa 24 tuntia lisää, tarvittaessa useamman kerran, automaatissa tai pakettikeskuksessa odottavalle paketille, jos Vinted Go näyttää sen olevan saatavilla. Vinted Go lähettää muistutuksen 3 päivän kuluttua saapumisesta. Noutamatta jäänyt paketti palautuu myyjän lähetyspisteeseen, jolloin [Vintedin ohjeen](https://www.vinted.fi/help/1601) mukaan tilaus peruuntuu automaattisesti ja saat hyvityksen.
+**Säilytysaika on 7 päivää.** [Vinted Gon UKK-sivun](https://vintedgo.com/fi/faq?country=fi&region=europe) ja [käyttöehtojen](https://vintedgo.com/en/terms-and-conditions?country=fr&region=europe) (englanniksi) mukaan pakettia säilytetään noutopaikassa **7 kalenteripäivää**, eikä jo alkanutta palautusta voi pysäyttää. UKK:n mukaan määräaikaa ei voi pidentää, mutta käyttöehdot kuvaavat maksullisen noutoajan pidennyksen: noutoajan viimeisen vuorokauden aikana voit ostaa 24 tuntia lisää, tarvittaessa useamman kerran, automaatissa tai pakettikeskuksessa odottavalle paketille, jos Vinted Go näyttää sen olevan saatavilla. Vinted Go lähettää muistutuksen 3 päivän kuluttua saapumisesta. Noutamatta jäänyt paketti palautuu myyjän lähetyspisteeseen, jolloin [Vintedin ohjeen](https://www.vinted.fi/help/1601) mukaan tilaus peruuntuu automaattisesti ja saat hyvityksen.
 
 **Arvioitu toimitusaika ja kotiinkuljetus.** Käyttöehtojen tavoitetoimitusaika jätöstä noutopaikkaan on 3–6 arkipäivää (ilman viikonloppuja ja pyhäpäiviä). Ranskassa osa pisteistä tarjoaa myös Uber-kuriirin kotiinkuljetuksen erillisestä linkistä; kotiinkuljetuksessa tehdään ehtojen mukaan yksi yritys varatulla aikaikkunalla tai kaksi yritystä ilman varausta.
 
@@ -112,7 +112,7 @@ Seurannan aktivoituminen voi kestää jopa 48 tuntia myyjän jätöstä. Tarkist
 :::sources
 - [Vinted Go Suomi: Etusivu](https://vintedgo.com/fi?country=fi&region=europe) – toiminta-alue (Suomi, Ranska, Belgia, Alankomaat, Espanja, Portugali), Unisend kassalla
 - [Vinted Go Suomi: Usein kysyttyä](https://vintedgo.com/fi/faq?country=fi&region=europe) – noutokoodi, 7 päivän säilytysaika, lähin vapaa piste, 25 arkipäivää, 2 päivän ilmoitusaika, seurannan tauot
-- [Vinted Go Suomi: Käyttöehdot](https://vintedgo.com/fi/terms-and-conditions?country=fi&region=europe) – Vinted Go UAB, pistetyypit, 3–6 arkipäivää, muistutus, maksullinen noutoajan pidennys, kotiinkuljetusyritykset, reklamaatiot Vintedin kautta
+- [Vinted Go: Terms and conditions](https://vintedgo.com/en/terms-and-conditions?country=fr&region=europe) – Vinted Go UAB, pistetyypit, 3–6 arkipäivää, muistutus, maksullinen noutoajan pidennys, kotiinkuljetusyritykset, reklamaatiot Vintedin kautta
 - [Vinted Go: Track your parcel](https://vintedgo.com/en/tracking) – seurantalomake ja tilojen nimet
 - [Vinted Go: Frequently Asked Questions](https://vintedgo.com/en/faq?country=fr&region=europe) – noutokoodi alkaa isolla kirjaimella, automaattien tukipainike
 - [Vinted: Envoi avec Vinted Go](https://www.vinted.fr/help/1110) – Uber-kotiinkuljetus Ranskassa

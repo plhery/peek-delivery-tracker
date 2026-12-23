@@ -3,7 +3,7 @@ title: DHL Express pakket volgen: 10-cijferige waybill en status
 description: Volg een DHL Express pakket: waar je het 10-cijferige waybill-nummer vindt, betekenis van DHL Express-scans, douanekosten, gemiste bezorging en hulp.
 slug: dhl-express-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Plak een DHL Express waybill-nummer of een MyDHL+-trackinglink in het zoekvak hierboven om je pakket te volgen. De eigen tracking van DHL staat op de website (MyDHL+) en in de mobiele app van DHL Express.
@@ -54,7 +54,7 @@ Na een mislukte poging toont de tracking `Delivery attempted but no response at 
 Voor een pakket van buiten het VK, of voor Ierland van buiten de EU, kunnen invoerkosten verschuldigd zijn. De tracking toont `Customs clearance status updated…`, `Processed for clearance at` of `Clearance event` tijdens de douanebehandeling, `Payment is received and recorded for shipment related fees` na betaling, en `Clearance processing complete at` zodra de douane het vrijgeeft.
 
 - **Verenigd Koninkrijk:** volgens GOV.UK neemt de koerier contact op met een rekening voor btw, invoerrechten of afhandelingskosten en bewaart het pakket normaal ongeveer 3 weken. Zonder betaling gaat het terug naar de afzender.
-- **Ierland:** sinds 1 juli 2026 geldt voor de meeste pakketten tot €150 van buiten de EU €3 invoerrecht per productsoort. Heeft de winkel dat niet bij het afrekenen geïnd, dan vraagt de koerier volgens Revenue om betaling vóór aflevering. De koerier kan eigen administratiekosten rekenen, dus controleer dat bedrag bij de koerier.
+- **Ierland:** sinds 1 juli 2026 geldt voor de meeste pakketten tot €150 van buiten de EU €3 invoerrecht per productsoort. Heeft de winkel dat niet bij het afrekenen geïnd, dan vraagt de koerier volgens Revenue om betaling vóór aflevering. De koerier kan eigen administratiekosten rekenen, dus controleer dat bedrag bij de koerier. Sinds 1 november 2026 rekent de EU ook een [afhandelingsvergoeding van €2](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) per productsoort, ongeacht de waarde van het pakket.
 
 Meer in [pakketten bij de douane](guide:customs) (Engels).
 

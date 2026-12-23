@@ -3,7 +3,7 @@ title: Lingdong International sledenje: SZLD številke in statusi
 description: Sledite paketu Lingdong International (领东国际) SZLD iz Šendžena: oblika številke, pomen statusov, zakaj se sledenje ustavi po carini in stiki.
 slug: lingdong-sledenje-posiljki
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) je špediter iz Šendžena, ki prevaža čezmejne spletne pakete iz Kitajske. Njegovi tovorni listi se začnejo z `SZLD`, ki mu sledi deset števk: prilepite svojo številko v polje zgoraj ali jo vnesite v polje 快件查询 (iskanje paketa) na lingdong56.com. Lastno sledenje Lingdonga se običajno konča, ko paket opravi uvozno carinjenje in je predan lokalnemu dostavljavcu — če se posodobitve tam ustavijo, prosite prodajalca za ime lokalnega prevoznika in njegovo številko za sledenje (ali poiščite številko prenosa 渠道转单号 na sledilni strani Lingdonga).
@@ -73,7 +73,7 @@ Lingdong ne objavlja dobavnih rokov niti pravil o poskusih dostave, obvestilih, 
 
 Kot je navedeno na lingdong56.com, samo v kitajščini:
 
-- **Telefon**: dve kitajski mobilni številki, v glavi spletnega mesta in na kontaktni strani (联系我们). Delovni čas in jeziki niso navedeni.
+- **Telefon**: dve kitajski mobilni številki, v glavi spletnega mesta in na kontaktni strani (联系我们): `173 3900 3327` in `18905025944` (iz tujine s +86). Delovni čas in jeziki niso navedeni.
 - **QQ**: gumbi za klepet na spletnem mestu za ponudbe, večje pošiljke ter težavne pakete, zahtevke in pritožbe vsi odprejo klepet v aplikaciji QQ, kitajski aplikaciji za sporočanje.
 - **Naslov**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, okrožje Bao'an, Šendžen.
 

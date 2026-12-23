@@ -3,7 +3,7 @@ title: NACEX követés: szám, spanyol állapotok és kapcsolat
 description: Kövesse NACEX csomagját Spanyolországban, Portugáliában vagy Andorrában: iroda/szállítólevél formátum, spanyol állapotok, NACEX.shop pontok és 900 100 000.
 slug: nacex-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Kövesse NACEX csomagját Spanyolországban, Portugáliában, Andorrában és Hollandiában a küldeményszám (4 számjegyű franchise-iroda, perjel és 8 számjegyű szállítólevél) megadásával a [nacex.es](https://www.nacex.es/) oldalon vagy a fenti mezőben. Az 1995-ben alapított, a Logista csoporthoz tartozó NACEX több mint 4 000 NACEX.shop pontot és csomagautomatát üzemeltet, és nem tud rendelési szám vagy irányítószám alapján keresni; a spanyolországi ügyfélszolgálathoz hívja a 900 100 000 számot vagy írjon az atencion.cliente@nacex.com címre.
@@ -58,7 +58,7 @@ A `Solución de entrega…` sorok egyeztetések, nem lezárások: a csomag újra
 
 **NACEX.shop pontok:** több mint 4 000 üzlet és csomagautomata Spanyolországban és Portugáliában, sok közülük hétvégén is nyitva tart. Az oda küldött csomag a következő munkanapon 09:00-tól vagy 12:00-ig átvehető a ponttól függően, és a NACEX értesíti, amikor megérkezett. A [NACEX Finder](https://www.nacex.es/irCerca.do) listázza a pontokat és irodákat. A NACEX nem tesz közzé őrzési időt a pontokra vagy automatákra.
 
-**NACEX irodában:** a csomag legfeljebb 15 napig várakozik, utána visszakerül a feladóhoz. Jelezze az irodának, hogy érkezik, majd vegye át hétfőtől péntekig; a nyitvatartás irodánként eltérő. Más személynek az Ön aláírt meghatalmazására és a személyazonosító okmánya fénymásolatára van szüksége.
+**NACEX irodában:** a csomag legfeljebb 15 napig várakozik, utána visszakerül a feladóhoz. Jelezze az irodának, hogy érkezik, majd vegye át hétfőtől péntekig; a nyitvatartás irodánként eltérő. Más személynek az Ön aláírt meghatalmazására és a személyazonosító okmánya fénymásolatára van szüksége, vagy a biztonsági PIN-kódra, amelyet a NACEX SMS-ben vagy e-mailben küld Önnek.
 
 A szombati kézbesítés 09:00 és 13:00 között feláras szolgáltatás a NACEX franchise-irodával rendelkező településeken és azok 15 km-es körzetében; a Kanári-szigetekre csak dokumentumok jutnak el. A vasárnapok nem munkanapok. A csomagot az ajtóban visszautasíthatja, ha ezt jelzi a futárnak.
 
@@ -78,13 +78,11 @@ A követés `Entregado` állapotot mutat, de semmit sem kapott? Lásd: [kézbes�
 
 A NACEX oldalai ezeket sorolják fel, nyitvatartási idő megadása nélkül a telefonhoz, e-mailhez és chathez:
 
-- **Spanyolország:** 900 100 000, ingyenes (+34 az angol oldalakon, amelyek nem közlik, hogy külföldről működik-e), atencion.cliente@nacex.com és élő chat a [kapcsolati oldalon](https://www.nacex.es/irContactenosContacto.do).
+- **Spanyolország:** +34 919 34 10 05 vagy 900 100 000, ingyenes (+34 az angol oldalakon, amelyek nem közlik, hogy külföldről működik-e), atencion.cliente@nacex.com és élő chat a [kapcsolati oldalon](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** nincs saját telefon vagy e-mail; használja a spanyol csatornákat és a Finder Andorra fülét.
 - **Portugália:** 800 200 077, ingyenes, atencao.cliente@nacex.com és chat a [nacex.pt](https://www.nacex.pt/irContactenosContacto.do) oldalon.
 - **A helyi irodája:** a fenti NACEX Finderben.
 - **Kárigények:** a NACEX [reklamációs oldala](https://www.nacex.es/irReclamaciones.do).
-
-A NACEX kapcsolati oldalain nem szerepel WhatsApp-szám.
 
 ## NACEX csomagok követése a Peekkel
 
@@ -108,7 +106,7 @@ A NACEX 19:00 H szolgáltatással a kézbesítés a következő munkanapon 19:00
 
 ### Meddig őriz egy NACEX iroda egy csomagot?
 
-Legfeljebb 15 napig egy NACEX franchise-irodában, mielőtt visszakerül a feladóhoz; jelezze az irodának és vegye át hétfőtől péntekig (más személynek az Ön aláírt meghatalmazására és személyazonosító okmánya fénymásolatára van szüksége).
+Legfeljebb 15 napig egy NACEX franchise-irodában, mielőtt visszakerül a feladóhoz; jelezze az irodának és vegye át hétfőtől péntekig (más személynek az Ön aláírt meghatalmazására és személyazonosító okmánya fénymásolatára van szüksége, vagy az Ön PIN-kódjára).
 
 ### Módosíthatom egy NACEX csomag kézbesítési címét?
 

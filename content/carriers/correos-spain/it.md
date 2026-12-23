@@ -3,7 +3,7 @@ title: Correos tracciamento: seguire un pacco dalla Spagna
 description: Tracciamento Correos (Spagna): formato del codice, significato degli stati, consegna in Italia con Poste Italiane, dogana, tempi, contatti e uso di Peek.
 slug: correos-spagna-tracciamento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos (`Sociedad Estatal Correos y Telégrafos, S.A., S.M.E`) è il servizio postale nazionale della Spagna – da non confondere con le poste del Cile o del Messico né con [Correos Express](carrier:correos-express), il corriere espresso del Grupo Correos che usa codici propri. Questa guida è pensata soprattutto per chi in Italia aspetta un pacco spedito dalla Spagna con Correos; più in basso trovi anche le regole per chi riceve in territorio spagnolo. Puoi seguire la spedizione sul [tracker inglese di Correos](https://www.correos.es/es/en/tools/tracker/items) (o in spagnolo sul [Localizador de envíos](https://www.correos.es/es/es/herramientas/localizador/envios)), oppure incollando il codice nel riquadro qui sopra. Correos invia il codice via e-mail o SMS e lo riporta sull’avviso di giacenza; i negozi online lo inseriscono nell’e-mail di conferma spedizione.
@@ -69,7 +69,7 @@ Negli armadietti `Citypaq` (supermercati, stazioni di servizio e centri commerci
 
 Secondo le pagine ufficiali di Correos:
 
-- **Telefono (numeri spagnoli):** `915 197 197` oppure `900 400 004`, dal lunedì al venerdì (esclusi i festivi) dalle 8:00 alle 20:00 e il sabato dalle 9:00 alle 13:00.
+- **Telefono (numeri spagnoli):** `915 197 197` oppure `900 400 004`, dal lunedì al venerdì (esclusi i festivi) dalle 8:00 alle 20:00 e il sabato dalle 9:00 alle 13:00; per i clienti di Correos, 24 ore su 24.
 - **Online:** il [modulo per richieste e reclami](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Social e sportelli:** Facebook, Instagram e X (`@CorreosAtiende`), dal lunedì al venerdì dalle 9:00 alle 20:00, oltre a qualsiasi ufficio postale Correos.
 

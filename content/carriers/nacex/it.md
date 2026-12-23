@@ -3,7 +3,7 @@ title: Tracciamento NACEX: numero, stati in spagnolo e contatti
 description: Traccia un pacco NACEX dalla Spagna o dal Portogallo: codice 4829/10573649, stati in spagnolo spiegati in italiano, punti NACEX.shop e assistenza.
 slug: nacex-tracciamento
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 NACEX è un corriere espresso del gruppo Logista con agenzie in Spagna, Portogallo, Andorra e Benelux e collegamenti stradali e aerei verso il resto d'Europa. Dall'Italia o dalla Svizzera italiana lo incontri soprattutto acquistando da negozi spagnoli o portoghesi, oppure ricevendo un pacco nella penisola iberica. Inserisci il codice (quattro cifre, barra obliqua, otto cifre) nella [pagina iniziale di NACEX](https://www.nacex.es/irHome.do) o nel riquadro qui sopra: non basta il solo numero d'ordine o il CAP.
@@ -61,7 +61,7 @@ Attenzione: `Solución de entrega concertada` e `Solución de entrega en punto` 
 
 **NACEX.shop e locker:** oltre 4.000 negozi convenzionati e *Smart Lockers* in Spagna e Portogallo, molti aperti anche nel fine settimana. Un monocollo diretto a un punto NACEX.shop è ritirabile dal giorno lavorativo successivo dalle 09:00 (o entro le 12:00 se il negozio apre più tardi) dopo l'avviso; trovi le sedi nel [localizzatore NACEX](https://www.nacex.es/irCerca.do). NACEX non pubblica la durata massima di giacenza nei punti NACEX.shop o nei locker.
 
-**Ritiro in agenzia NACEX:** in una filiale affiliata la giacenza massima è di **15 giorni**, poi il pacco torna al mittente con spese di rientro. Avvisa prima l'agenzia; il ritiro è dal lunedì al venerdì (08:00–20:00 continuato oppure 08:00–14:00 e 16:00–20:00 secondo la sede). Un delegato deve portare una **delega firmata** e la **fotocopia del tuo documento**.
+**Ritiro in agenzia NACEX:** in una filiale affiliata la giacenza massima è di **15 giorni**, poi il pacco torna al mittente con spese di rientro. Avvisa prima l'agenzia; il ritiro è dal lunedì al venerdì (08:00–20:00 continuato oppure 08:00–14:00 e 16:00–20:00 secondo la sede). Un delegato deve portare una **delega firmata** e la **fotocopia del tuo documento**, oppure il PIN di sicurezza che NACEX ti invia per SMS o e-mail.
 
 **Sabato, festivi e rifiuto:** sabato, domenica e festivi non sono lavorativi. La consegna al sabato (09:00–13:00) è un supplemento nei comuni con agenzia NACEX ed entro 15 km (solo documenti per Canarie e mete doganali). Un pacco già partito non si annulla, ma puoi rifiutarlo alla consegna o avvisando l'agenzia.
 
@@ -84,9 +84,9 @@ Negli acquisti online nell'UE, *Your Europe* ricorda che il venditore risponde d
 
 ## Contatti e assistenza clienti NACEX
 
-Sulle pagine spagnole NACEX indica questi recapiti (senza orari pubblicati né WhatsApp):
+Sulle pagine spagnole NACEX indica questi recapiti (senza orari pubblicati):
 
-- **Telefono (Spagna e Andorra):** `900 100 000` (gratuito in Spagna da fisso e mobile secondo FAQ NACEX e CNMC; NACEX non dice se funziona dall'estero).
+- **Telefono (Spagna e Andorra):** `+34 919 34 10 05` o `900 100 000` (quest'ultimo gratuito in Spagna da fisso e mobile secondo FAQ NACEX e CNMC; NACEX non dice se funziona dall'estero).
 - **E-mail:** `atencion.cliente@nacex.com` (e `shop@nacex.com` sulla pagina contatti).
 - **Chat online:** sulla [pagina di contatto NACEX](https://www.nacex.es/irContactenosContacto.do) (*«Chatee ahora con nuestros agentes»*).
 - **Agenzie e reclami:** sedi nel [localizzatore NACEX](https://www.nacex.es/irCerca.do); regole per i clienti nella [pagina reclami NACEX](https://www.nacex.es/irReclamaciones.do) (prima verifica entro 48 ore lavorative, chiusura prevista entro 7 giorni solari secondo il caso).

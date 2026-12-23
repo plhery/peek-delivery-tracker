@@ -3,7 +3,7 @@ title: Rastreamento CTT Express: status em espanhol e contato
 description: Rastreie encomendas CTT Express na Espanha ou em Portugal: código de 22 dígitos, status em espanhol explicados, pontos Collectt, entregas não realizadas e telefones.
 slug: rastreamento-ctt-express
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A CTT Express é a transportadora espanhola de encomendas do grupo português CTT, antiga Tourline Express, com entregas em toda a Espanha e em Portugal. Digite seu código no [localizador](https://www.cttexpress.com/localizador-de-envios/) em cttexpress.com ou cole o número na caixa acima. O código vem do remetente — geralmente a loja — e a CTT Express também o envia por SMS ou e-mail. A CTT Express não é o CTT (os correios de Portugal): códigos com letras terminados em `PT` pertencem ao CTT.
@@ -57,7 +57,7 @@ São feitas duas tentativas de entrega, a segunda no dia útil seguinte. Após u
 
 Você também pode alterar a entrega por conta própria no localizador usando o código completo, o código postal de entrega e o telefone ou e-mail cadastrado pelo remetente. As opções incluem outro endereço, outra data, ponto Collectt, turno da manhã ou tarde ou vizinho — válidas apenas antes de `En reparto`, podendo acrescentar 24 horas. Novo endereço na mesma zona de entrega e troca para ponto Collectt são gratuitos.
 
-**Pontos Collectt Express:** a CTT Express soma mais de 20.000 pontos e armários Locky na Espanha e em Portugal. Um ponto guarda o pacote por 10 dias e um armário por 5 dias; a retirada é gratuita com o PIN enviado por e-mail e/ou SMS. Depois disso, segue as condições do envio. Armário que não abre: ligue para o número afixado no armário ou informado no e-mail de rastreamento.
+**Pontos Collectt Express:** a CTT Express soma mais de 20.000 pontos e armários Locky na Espanha e em Portugal. Pontos e armários guardam o pacote por 5 dias; a retirada é gratuita com o PIN enviado por e-mail e/ou SMS. Depois disso, segue as condições do envio. Armário que não abre: ligue para o número afixado no armário ou informado no e-mail de rastreamento.
 
 **Em Portugal**, aplicam-se as páginas de ajuda do CTT: os pontos Collectt incluem Lojas CTT, Pontos CTT, agentes Payshop e armários Locky. Após tentativa falha, o envio pode ir a um ponto, passar por nova tentativa ou retornar, conforme instruções do remetente. O CTT dá 10 dias úteis para retirar encomendas Expresso vindas da Espanha e 5 dias nos armários Locky.
 
@@ -118,7 +118,7 @@ Não. O rastreador da CTT Express traz apenas um campo para o código do envio, 
 - [CTT Express: Preguntas frecuentes de incidencias](https://www.cttexpress.com/preguntas-frecuentes/incidencias) – duas tentativas, atrasos e reclamações
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horários, sábados e ligações do entregador
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – localização do código e regras de alteração
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – pontos Collectt, 10 e 5 dias e PIN
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – pontos Collectt e armários, 5 dias e PIN
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN e redirecionamento gratuito para ponto
 - [CTT Express: Qué significa "aceptado por la última milla"](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – significado dos status
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – trânsito internacional

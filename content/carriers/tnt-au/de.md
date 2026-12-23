@@ -3,7 +3,7 @@ title: TNT Australia Sendungsverfolgung: Nummern, Status & Hilfe
 description: Verfolge nationale TNT-Australia-Sendungen: 3 Buchstaben + 9 Ziffern, Depot-Statusmeldungen, Neuzustellung Mo–Fr und Support unter 13 11 50.
 slug: tnt-australia-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 TNT Australia (*TNT Express Australia*, in Integration mit FedEx Express) befördert Pakete, Dokumente und Paletten über seine Depots in ganz Australien ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Internationale Sendungen laufen über einen eigenen Tracker (siehe [TNT](carrier:tnt)); für australische Inlandssendungen gibt es eine eigene Abfrage unter [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ Die nationale Detailseite von TNT Australia zeigt vier Spalten — `Status`, `Da
 
 Das [TNT Australia Help Center](https://www.tnt.com/express/en_au/site/support.html) beschreibt die Schritte bei verpasster Zustellung oder Terminänderung:
 
-- **Wenn der Fahrer eine Karte hinterlassen hat:** Buche über den TNT Re-delivery Service einen neuen Zustelltermin.
+- **Wenn der Fahrer eine Karte hinterlassen hat:** Gib ihre Nummer auf TNTs Website [Sorry We Missed You](https://www.tnt.com.au/swmy/) ein, um eine neue Zustellung oder die Abholung im Depot zu buchen. Liegt das Paket laut Karte in einem Shop (FedEx / TNT Local Exchange), hast du [ab dem Zustellversuch 7 Tage](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) Zeit, es mit Karte und Lichtbildausweis abzuholen; danach geht es an den Absender zurück.
 - **Wenn keine Karte vorliegt (oder noch kein Zustellversuch erfolgt ist):** Kontaktiere TNT Australia mit deiner Sendungsnummer, der vollständigen Lieferadresse und dem gewünschten Zustelldatum.
 - **Neuzustellung nur Montag bis Freitag:** Laut TNT Australia sind erneute Zustellungen ausschließlich von Montag bis Freitag möglich.
 - **`New delivery address required`:** Das Paket verbleibt im Depot aus der Spalte `Depot`, bis du eine andere Adresse angibst oder es abholst; wende dich an TNT Australia. Mehr Hilfe bieten die Leitfäden zu [verpasster Zustellung](guide:missed-delivery) und [stehengebliebener Sendungsverfolgung](guide:tracking-not-updating).

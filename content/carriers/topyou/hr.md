@@ -3,7 +3,7 @@ title: TopYou praćenje pošiljki: TYZR brojevi, statusi i dostava
 description: Pratite TopYou (通邮 / SZTY56) paket iz Kine: TYZR…YQ brojevi, značenje skeniranja, lokalni dostavljači (USPS, GOFO, iMile, DPD) i kontakti u Shenzhenu.
 slug: topyou-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 ili SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, koja navodi da je osnovana u Shenzhenu 2016.) prekogranični je špediter koji vodi međunarodne linije iz Kine. Zalijepite svoj 17-znakovni tovarni broj `TYZR…YQ` u polje iznad (ili velikim slovima na `track.szty56.com`) kako biste ga pratili od Shenzhena kroz izvoz, let, carinu i predaju lokalnom dostavljaču, kao što su USPS u SAD-u, GOFO u Francuskoj i Italiji, iMile u Njemačkoj ili DPD u Austriji.
@@ -99,7 +99,7 @@ Kad prođu dva dana bez novog skeniranja, TopYou sam upiše `Parcel in transit` 
 
 ## TopYou kontaktni broj i korisnička služba
 
-Prema podacima od 16. studenoga 2026., web-stranica TopYoua, [szty56.com](https://www.szty56.com/), navodi telefonski broj u Shenzhenu, +86 755 8181 9898 (0755-81819898 unutar Kine), i radno vrijeme od 9:00 do 18:00 radnim danima, bez navedene vremenske zone. Ne navodi službu za primatelje: njezini su klijenti trgovine koje preko nje šalju. Prodavač je ugovorio pošiljku s TopYouom i njemu se trebate obratiti oko narudžbe, odnosno platformi ako prodavač ne odgovara.
+Prema podacima od 23. prosinca 2026., web-stranica TopYoua, [szty56.com](https://www.szty56.com/), navodi telefonski broj u Shenzhenu, +86 755 8181 9898 (0755-81819898 unutar Kine), telefonsku liniju za upite +86 180 2584 4454, e-poštu `2543370662@qq.com` i radno vrijeme od 9:00 do 18:00 radnim danima, bez navedene vremenske zone. Ne navodi službu za primatelje: njezini su klijenti trgovine koje preko nje šalju. Prodavač je ugovorio pošiljku s TopYouom i njemu se trebate obratiti oko narudžbe, odnosno platformi ako prodavač ne odgovara.
 
 ## Praćenje TopYou paketa putem Peeka
 

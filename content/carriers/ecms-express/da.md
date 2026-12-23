@@ -3,7 +3,7 @@ title: ECMS Express sporing: numre, scanninger og levering
 description: Spor en pakke med ECMS Express (易客满): hvordan 16-tegns numrene ser ud, hvad hver scanning betyder, hvem der leverer, og hvordan du kontakter ECMS.
 slug: ecms-express-sporing
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, også ECMS Global) er et internationalt ekspresfirma, der sender pakker for webshops. Hvis en butik har sendt din ordre med ECMS, har dit nummer 16 tegn og starter med EC, ES, AP eller AX: indsæt det i feltet ovenfor. ECMS transporterer pakken over grænsen og gennem tolden, hvorefter et lokalt fragtfirma leverer den.
@@ -69,7 +69,7 @@ Til det sidste stykke siger ECMS, at det samarbejder "med betroede lokale fragtf
 
 **Sidder fast på `Virtual Manifest has been received`.** ECMS har oplysningerne, men ikke pakken. Spørg butikken, hvornår den indleverede pakken.
 
-**Sidder fast i tolden.** Efter `Shipment started customs clearance process.` venter pakken på tolden i dit land. ECMS' FAQ oplyser, at modtageren ved DDU- eller DAP-forsendelser muligvis skal betale told og afgifter før levering; ved DDP-forsendelser betaler afsenderen dem normalt på forhånd. Hvis du bliver bedt om at betale, så se [pakker tilbageholdt i tolden](guide:customs).
+**Sidder fast i tolden.** Efter `Shipment started customs clearance process.` venter pakken på tolden i dit land. ECMS' FAQ oplyser, at modtageren ved DDU- eller DAP-forsendelser muligvis skal betale told og afgifter før levering; ved DDP-forsendelser betaler afsenderen dem normalt på forhånd. ECMS’ britiske supportside tilføjer, at ECMS ikke leverer, før told og afgifter er betalt, og begynder at returnere pakken, hvis betalingen ikke er modtaget inden 30 dage. Hvis du bliver bedt om at betale, så se [pakker tilbageholdt i tolden](guide:customs).
 
 **Intet efter `Shipment is tendering to third party carrier for final delivery.`** Det lokale fragtfirma har pakken eller får den snart, og dets egen sporing kan være foran ECMS'. Find dets navn og nummer i ECMS' boks "Last Mile Delivery", og tilføj også det nummer i Peek, medmindre Peek allerede følger pakken der. Mere i [hvorfor sporingen stopper med at opdatere](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Til det sidste stykke siger ECMS, at det samarbejder "med betroede lokale fragtf
 
 ECMS' side Contact Us viser disse numre for engelsktalende lande uden tidszone for åbningstiderne. Canada og Irland har ikke deres egen opføring.
 
-- **USA**: +1 626 956 5388, mandag til fredag, 09:00 til 18:00.
-- **Storbritannien**: 01753 528888, mandag til fredag, 08:30 til 17:00.
-- **Australien**: +61 2 8317 6262, mandag til fredag 11:00 til 20:00, lørdag 11:00 til 15:00.
+- **USA**: +1 626 956 5388, customerserviceus@ecmsglobal.com, mandag til fredag, 09:00 til 18:00.
+- **Storbritannien**: 01753 528888, cs.uk@ecmsglobal.com, mandag til fredag, 08:30 til 17:00.
+- **Australien**: +61 2 8317 6262, cs.au@ecmsglobal.com, mandag til fredag 11:00 til 20:00, lørdag 11:00 til 15:00.
 - **Beskedformular**: "Shipment Support" som henvendelsestype med et felt til sporingsnummeret. Hver region har også en e-mailadresse.
 
 ## Spor en ECMS Express-pakke med Peek
@@ -132,6 +132,6 @@ Sælgeren først: ECMS' FAQ henviser modtagere til butikken for tilbagebetaling 
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – billedkontrol, opsummerende ord, scanninger, boksen "Last Mile Delivery", ikke-fundet-besked, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – fragtbrev, told og afgifter, returneringer, annullering, bortkomne pakker, krav fra afsenderen inden for 30 dage
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionale telefonnumre og åbningstider, beskedformular
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – det britiske nummer i sin lokale form
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – ingen levering, før told og afgifter er betalt, returnering efter 30 dage uden betaling
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – navne, nummerformater, links, billedkontrol og nyt forsøg, scanningstekster på engelsk og kinesisk og deres stadier, tider, steder, det lokale fragtfirma og dets nummer, hvad Peek udelader, sporingstjenester
 :::

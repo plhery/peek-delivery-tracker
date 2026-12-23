@@ -3,7 +3,7 @@ title: TopYou urmărire colet: numere TYZR, statusuri și curieri
 description: Urmărește un colet TopYou (通邮 / SZTY56) din China: coduri TYZR…YQ, semnificația scanărilor, curierii locali (USPS, GOFO, iMile, DPD) și contact Shenzhen.
 slug: topyou-urmarire-colet
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 sau SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, care afirmă că a fost fondată la Shenzhen în 2016) este un expeditor transfrontalier ce operează rute internaționale din China. Lipește codul tău de 17 caractere `TYZR…YQ` în caseta de mai sus (sau cu majuscule pe track.szty56.com) pentru a-l urmări din Shenzhen prin export, zbor, vamă și predarea către curierul local — precum USPS în SUA, GOFO în Franța și Italia, iMile în Germania sau DPD în Austria.
@@ -99,7 +99,7 @@ Când trec două zile fără o scanare nouă, chiar TopYou scrie `Parcel in tran
 
 ## Contact și relații cu clienții TopYou
 
-La data de 16 noiembrie 2026, site-ul TopYou, [szty56.com](https://www.szty56.com/), indică un număr de telefon în Shenzhen, +86 755 8181 9898 (0755-81819898 în China), și programul 9:00–18:00 în zilele lucrătoare, fără fus orar menționat. Nu listează un serviciu pentru destinatari: clienții săi sunt magazinele care expediază prin el. Vânzătorul a rezervat coletul la TopYou și este cel pe care trebuie să îl întrebi despre comanda ta, iar platforma dacă vânzătorul nu răspunde.
+La data de 23 decembrie 2026, site-ul TopYou, [szty56.com](https://www.szty56.com/), indică un număr de telefon în Shenzhen, +86 755 8181 9898 (0755-81819898 în China), o linie de informații, +86 180 2584 4454, e-mailul `2543370662@qq.com` și programul 9:00–18:00 în zilele lucrătoare, fără fus orar menționat. Nu listează un serviciu pentru destinatari: clienții săi sunt magazinele care expediază prin el. Vânzătorul a rezervat coletul la TopYou și este cel pe care trebuie să îl întrebi despre comanda ta, iar platforma dacă vânzătorul nu răspunde.
 
 ## Urmărește un colet TopYou cu Peek
 

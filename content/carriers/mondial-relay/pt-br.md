@@ -3,7 +3,7 @@ title: Rastreamento Mondial Relay: status, retirada e contato
 description: Rastreie uma encomenda Mondial Relay: onde achar o código de 8 dígitos, significado dos status em francês, prazo no Point Relais e como entrar em contato.
 slug: rastreamento-mondial-relay
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Mondial Relay é uma transportadora francesa de encomendas pertencente ao grupo InPost, com entregas em Points Relais (comércios locais que funcionam como pontos de retirada), armários e endereços residenciais. Rastreie uma encomenda na [página belga de rastreamento da Mondial Relay](https://www.mondialrelay.be/fr-be/suivi-de-colis/) com o número de envio de 8 dígitos e o código postal de destino, ou cole o número na caixa acima. Você recebe o código por e-mail ou SMS assim que o pacote é postado, e o remetente também tem acesso a ele.
@@ -45,7 +45,7 @@ Em entregas em ponto parceiro, aguarde aparecer `Disponible…` antes de ir busc
 
 **Como retirar.** Na Bélgica, apresente documento de identidade ou informe o código PIN recebido por e-mail ou SMS da Mondial Relay no Point Relais; em um armário, digite o código de 6 dígitos enviado por e-mail, SMS ou aplicativo. Outra pessoa pode retirar usando seu código, ou em um Point Relais levando o documento original dela e o seu.
 
-**Prazo de guarda.** Na Bélgica, são 5 dias corridos, incluindo domingos e feriados, sem prorrogação: um pacote entregue na quarta-feira fica disponível até segunda-feira e depois volta ao remetente. Pontos Relais na Holanda também guardam por 5 dias. As páginas da InPost indicam 5 dias para envios nacionais na Espanha e em Portugal, embora uma página portuguesa também mencione 8 dias. Para a França, consulte o site francês da Mondial Relay.
+**Prazo de guarda.** Na França e na Bélgica, são 5 dias corridos, incluindo domingos e feriados, sem prorrogação: um pacote entregue na quarta-feira fica disponível até segunda-feira e depois volta ao remetente. Pontos Relais na Holanda também guardam por 5 dias. As páginas da InPost indicam 5 dias para envios nacionais na Espanha e em Portugal, embora uma página portuguesa também mencione 8 dias.
 
 **Alteração de ponto.** Na Bélgica, não é possível alterar o ponto depois que a Mondial Relay recebe o pacote. Se o ponto escolhido estiver fechado ou sem espaço, você recebe e-mail ou SMS para aguardar ou escolher outro; sem resposta, a Mondial Relay pode selecionar um ponto próximo.
 
@@ -55,7 +55,7 @@ Em entregas em ponto parceiro, aguarde aparecer `Disponible…` antes de ir busc
 
 Na Bélgica, a Mondial Relay indeniza o remetente (loja ou vendedor particular), portanto extravios e avarias precisam passar por ele.
 
-- **Parado:** não chegou ao Point Relais após o prazo habitual de 3 a 6 dias úteis? Na Bélgica, envie e-mail para customerservice@mondialrelay.be ou ligue para +32 2 340 06 10 com o código. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
+- **Parado:** não chegou ao Point Relais após o prazo habitual de 3 a 6 dias úteis? Na França, preencha o formulário de contato se o pacote estiver parado no mesmo ponto há 5 dias. Na Bélgica, envie e-mail para customerservice@mondialrelay.be ou ligue para +32 2 340 06 10 com o código. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 - **Extraviado:** fale com o remetente; a Mondial Relay entra em contato com ele em até 10 dias após o registro da ocorrência e indeniza conforme o seguro contratado. Para pacotes enviados via Vinted ou outro site parceiro, a plataforma indeniza segundo suas próprias regras assim que a investigação confirma o extravio.
 - **Danificado:** recuse o pacote no Point Relais, pois a Mondial Relay não aceita reclamações feitas depois da retirada.
 
@@ -63,7 +63,7 @@ Na Bélgica, a Mondial Relay indeniza o remetente (loja ou vendedor particular),
 
 Estes são os canais de contato da Mondial Relay:
 
-- **França:** consulte a página de contato no site francês da Mondial Relay.
+- **França:** [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) com tarifa de ligação local, de segunda a sexta das 8h às 19h e sábado das 8h às 18h, ou pelo [formulário de contato](https://www.mondialrelay.fr/contact-clients-particuliers/).
 - **Bélgica:** +32 2 340 06 10 com tarifa de ligação local, de segunda a sexta das 8h às 19h e sábado das 8h às 18h, ou customerservice@mondialrelay.be.
 - **Espanha e Portugal:** atualmente sob a marca InPost, pelos telefones 900 900 137 (Espanha, gratuito) e 211 245 624 (Portugal).
 
@@ -85,7 +85,7 @@ A linha mais recente do rastreamento informa: o nome de um centro logístico ind
 
 ### Quanto tempo a Mondial Relay leva para entregar?
 
-Na Bélgica, a Mondial Relay tem como meta uma média de 3 dias úteis desde a postagem até a chegada ao Point Relais, onde as entregas ocorrem de terça a sábado.
+Na França continental, a Mondial Relay tem como meta uma média de 3 a 5 dias úteis desde a postagem, com entregas nos Points Relais de segunda a sábado; na Bélgica, 3 dias úteis, com entregas de terça a sábado.
 
 ### A Mondial Relay é a mesma empresa que a InPost?
 
@@ -122,8 +122,8 @@ Sim: a Mondial Relay SASU é uma empresa francesa com sede em Villeneuve-d'Ascq.
 - [InPost: Mondial Relay Nederland maakt plaats voor InPost](https://inpost.nl/) – migração para a marca InPost nos Países Baixos
 - [InPost: Quiénes somos](https://www.inpost.es/quienes-somos) – integração na Espanha
 - [InPost: Quem somos](https://www.inpost.pt/quem-somos) – integração em Portugal
-- [InPost: Empresa de Paquetería Europea](https://www.mondialrelay.es/) – redirecionamento na Espanha
-- [InPost: Empresa de Encomendas](https://www.mondialrelay.pt/) – redirecionamento em Portugal
+- [InPost: Empresa de Paquetería Europea](https://www.inpost.es/) – redirecionamento na Espanha
+- [InPost: Empresa de Encomendas](https://www.inpost.pt/) – redirecionamento em Portugal
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – telefone na Espanha e prazo de 5 dias
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – telefone em Portugal e prazo de 5 dias
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – prazo de 5 ou 8 dias

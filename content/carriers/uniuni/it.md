@@ -49,7 +49,7 @@ Alcuni spedizionieri internazionali usano `Shipping information received. Your p
 
 ## Consegna, foto di prova, PIN e mancate consegne
 
-UniUni dichiara tempi di recapito dal giorno successivo fino a 7 giorni, coprendo l'80 % del Canada e il 65 % degli Stati Uniti. La data stimata compare solo dopo la presa in carico fisica da parte di UniUni, talvolta insieme a una fascia oraria.
+UniUni dichiara tempi di recapito dal giorno successivo fino a 7 giorni, coprendo il 100 % delle zone servite in Canada e il 75 % degli Stati Uniti. La data stimata compare solo dopo la presa in carico fisica da parte di UniUni, talvolta insieme a una fascia oraria.
 
 - **Tentativi falliti e giacenza (`storage`)**: dopo un primo tentativo a vuoto, nella maggior parte dei casi UniUni riprova entro **48 ore** senza bisogno di intervento. Dopo il secondo tentativo fallito il pacco rientra in deposito con stato `storage` e resta custodito per **30 giorni**: contatta il chatbot fornendo indirizzo, recapito telefonico e istruzioni per concordare una nuova uscita.
 - **Niente caselle postali e ritiro limitato**: UniUni consegna solo a indirizzi fisici, mai a uffici postali, caselle postali (*USPS PO Box* / *PO Box*) o basi militari; il ritiro è disponibile soltanto in poche città canadesi (come Montreal, Toronto e North York). Codici citofono o numero d'interno vanno inviati via chatbot prima che il pacco esca in consegna.
@@ -101,7 +101,7 @@ Di norma il venditore non ha ancora consegnato fisicamente il pacco a UniUni: la
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – ricerca fino a 25 codici, data stimata, tentativi e foto di conferma
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – chatbot, secondo tentativo entro 48 ore, 30 giorni in storage, caselle postali, città di ritiro e danni
 - [UniUni: Home](https://www.uniuni.com/) – copertura in Canada e USA, numeri telefonici e orari
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – consegna in 1–7 giorni, 80 % Canada / 65 % USA e tre foto alla consegna
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – consegna in 1–7 giorni, 100 % delle zone servite in Canada / 75 % USA e tre foto alla consegna
 - [UniUni: FAQ (francese)](https://www.uniuni.com/fr/faqs-fr/) – Shein/Temu/TikTok, smistamento errato verso Canada Post o USPS e basi militari
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – codici UR, lotti URB e ordini UNI
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – PIN di consegna in Canada via e-mail/SMS

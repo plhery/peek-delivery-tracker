@@ -3,7 +3,7 @@ title: SpeedX paketin seuranta: tilat, toimitusyritykset, tuki
 description: Seuraa SpeedX-pakettia USA:ssa: miltä SPX-seurantanumero näyttää, mitä SpeedX:n tilat tarkoittavat, toimitusyritykset, kuvat ja miten tavoitat tuen.
 slug: speedx-paketin-seuranta
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) on viimeisen mailin jakeluyhtiö, joka toimittaa verkkokauppatilauksia ovelle Yhdysvalloissa. Seuraa pakettia osoitteessa [tracking.speedx.io](https://tracking.speedx.io/) tai liitä sen numero yllä olevaan kenttään. Numero tulee kaupasta, josta tilasit: SpeedX luo osoitekortin kaupalle, joten kaupalla on numero ennen kuin paketti on SpeedX:llä.
@@ -81,8 +81,8 @@ Kun viimeisin tapahtuma on ongelma (`Parcel Void`, `Parcel Disposal`, kateissa o
 SpeedX:n kanavat vastaanottajille Yhdysvalloissa sen [tukisivun](https://speedx.io/customer-service-and-support/) mukaan:
 
 - **Chat:** Miles, SpeedX:n chatbotti, päivittäin klo 8–20 ET. Avaa seuranta, syötä numerosi, ja chat ilmestyy näytön alakulmaan.
-- **Puhelin:** 1-949-667-6769, maanantaista perjantaihin klo 9–21 EST ja viikonloppuisin klo 11–20 EST. Sama sivu sanoo myös, ettei SpeedX:llä ole puhelinnumeroa ja ohjaa Milesiin, joten varaudu ohjaukseen chattiin.
-- **Sähköposti:** speedxops@speedx.io.
+- **Puhelin:** 1-948-218-8088, maanantaista perjantaihin klo 9–21 EST ja viikonloppuisin klo 11–20 EST. Sama sivu sanoo myös, ettei SpeedX:llä ole puhelinnumeroa ja ohjaa Milesiin, joten varaudu ohjaukseen chattiin.
+- **Sähköposti:** speedxsupport@speedx.io.
 
 ## SpeedX-pakettien seuranta Peekillä
 

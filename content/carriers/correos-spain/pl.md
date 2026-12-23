@@ -3,7 +3,7 @@ title: Correos śledzenie przesyłek: paczki z Hiszpanii do Polski
 description: Śledzenie Correos (Hiszpania): jak wygląda numer, co oznaczają statusy, kto doręcza w Polsce, cło, terminy reklamacji, kontakt i śledzenie w Peek.
 slug: correos-hiszpania-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos (`Sociedad Estatal Correos y Telégrafos, S.A., S.M.E`) to państwowa poczta Hiszpanii – nie należy jej mylić z pocztami Chile czy Meksyku ani z [Correos Express](carrier:correos-express), kurierską spółką z grupy Grupo Correos używającą własnej numeracji. Ta strona jest przeznaczona przede wszystkim dla osób czekających w Polsce na przesyłkę nadaną w Hiszpanii przez Correos; niżej znajdziesz też zasady odbioru na miejscu w Hiszpanii. Paczkę sprawdzisz w angielskiej [wyszukiwarce Correos](https://www.correos.es/es/en/tools/tracker/items) (albo po hiszpańsku w [Localizador de envíos](https://www.correos.es/es/es/herramientas/localizador/envios)) lub wklejając numer w pole powyżej. Kod przychodzi e-mailem lub SMS-em albo widnieje na awizie, a sklepy internetowe podają go w wiadomości o wysyłce.
@@ -69,7 +69,7 @@ W automacie `Citypaq` (w supermarketach, na stacjach paliw i w centrach handlowy
 
 Według stron informacyjnych Correos:
 
-- **Telefon (numery hiszpańskie):** `915 197 197` lub `900 400 004`, od poniedziałku do piątku (poza dniami świątecznymi) w godz. 8:00–20:00 oraz w soboty 9:00–13:00.
+- **Telefon (numery hiszpańskie):** `915 197 197` lub `900 400 004`, od poniedziałku do piątku (poza dniami świątecznymi) w godz. 8:00–20:00 oraz w soboty 9:00–13:00; dla klientów Correos całą dobę.
 - **Formularz online:** [formularz zapytań i reklamacji](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Media społecznościowe i placówki:** Facebook, Instagram i X (`@CorreosAtiende`), od poniedziałku do piątku 9:00–20:00, a także osobiście w każdym urzędzie pocztowym Correos.
 

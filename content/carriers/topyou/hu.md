@@ -3,7 +3,7 @@ title: TopYou csomagkövetés: TYZR számok, státuszok és kézbesítés
 description: Kövesd a TopYou (通邮 / SZTY56) csomagodat Kínából: TYZR…YQ számok, státuszok jelentése, kézbesítő futárok (USPS, GOFO, iMile, DPD) és sencseni elérhetőség.
 slug: topyou-csomagkovetes
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 A TopYou (通邮, Tongyou, 通邮集团 vagy SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, amely saját közlése szerint 2016-ban alakult Sencsenben) Kínából nemzetközi vonalakat üzemeltető, határon átnyúló szállítmányozó. Illeszd be a 17 karakteres `TYZR…YQ` fuvarlevélszámodat a fenti mezőbe (vagy nagybetűkkel a `track.szty56.com` oldalon), hogy kövesd Sencsentől az exporton, repülésen, vámon és az utolsó mérföldes átadáson át — például az USPS-nél az USA-ban, a GOFO-nál Franciaországban és Olaszországban, az iMile-nál Németországban vagy a DPD-nél Ausztriában.
@@ -99,7 +99,7 @@ Ha két nap telik el új szkennelés nélkül, a TopYou maga írja ki a `Parcel 
 
 ## TopYou telefonszám és ügyfélszolgálat
 
-A 2026. november 16-i állapot szerint a TopYou weboldala, a [szty56.com](https://www.szty56.com/), egy sencseni telefonszámot ad meg, +86 755 8181 9898 (Kínán belül 0755-81819898), munkanapokon 9:00 és 18:00 közötti nyitvatartással, időzóna nélkül. Címzettek számára nem nevez meg ügyfélszolgálatot: ügyfelei a vele szállító üzletek. A csomagot az eladó foglalta a TopYou-nál, így a rendelésed ügyében tőle kérdezz, vagy a piactértől, ha az eladó nem válaszol.
+A 2026. december 23-i állapot szerint a TopYou weboldala, a [szty56.com](https://www.szty56.com/), egy sencseni telefonszámot ad meg, +86 755 8181 9898 (Kínán belül 0755-81819898), egy tájékoztató vonalat, +86 180 2584 4454, és az `2543370662@qq.com` e-mail-címet, munkanapokon 9:00 és 18:00 közötti nyitvatartással, időzóna nélkül. Címzettek számára nem nevez meg ügyfélszolgálatot: ügyfelei a vele szállító üzletek. A csomagot az eladó foglalta a TopYou-nál, így a rendelésed ügyében tőle kérdezz, vagy a piactértől, ha az eladó nem válaszol.
 
 ## TopYou csomag követése a Peekkel
 

@@ -3,7 +3,7 @@ title: Sledovanie CNE Express: čísla 3A5V, stavy a kontakt
 description: Sledujte zásielku CNE Express (递一物流) z Číny: formát 3A5V…, stavy Arrived at destination a colnica, miestni partneri, dodacia lehota a kontakt.
 slug: cne-express-sledovanie-zasielky
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sledujte zásielku CNE Express (递一物流, CNE EXPRESS CO LTD, spoločnosť založená v Šanghaji v roku 2003) z Číny vložením jej čísla v tvare `3A5V` + 9 číslic do poľa vyššie alebo do [anglického sledovania CNE](https://www.cne.com/en/track). CNE posiela cezhraničné objednávky pre predajcov na eBay, Walmart, TikTok, Temu a SHEIN a záverečné doručenie odovzdáva miestnym partnerom, ako sú USPS, Royal Mail, DHL, La Poste, Evri, GLS alebo DPD — pozrite si `Last mile number` v časti `Shipment Information` na webe CNE alebo nechajte Peek rozpoznané odovzdania sledovať automaticky.
@@ -93,7 +93,7 @@ Zákazníkmi CNE sú predajcovia, ktorí prepravu objednali: pri meškajúcej, s
 Na [kontaktnej stránke CNE](https://www.cne.com/en/about/contact):
 
 - **Infolinka**: 400-021-5600, čínske servisné číslo, ktoré CNE nazýva National Service Hotline.
-- **Hlavná kancelária v Šanghaji**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Hlavná kancelária v Šanghaji**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Prevádzkové hodiny**: 08:30 až 18:00, pondelok až nedeľa. CNE neuvádza časové pásmo; jej triediace centrá pracujú nepretržite.
 - **Online formulár**: konzultačný formulár na tej istej stránke. Ako typ zvoľte `Complaint` a uveďte telefón, e-mail, meno, sledovacie číslo a správu.
 
@@ -129,7 +129,7 @@ Stránky služieb CNE uvádzajú orientačné časy 3 až 8 pracovných dní pre
 
 ### Ako kontaktujem CNE Express pre zaseknutú alebo chýbajúcu zásielku?
 
-Opýtajte sa najskôr predajcu, pretože zmluvu s CNE má on. Ak chcete kontaktovať CNE priamo, zavolajte na čínsku infolinku `400-021-5600` alebo do šanghajskej kancelárie `021-5109 6677` (08:30 až 18:00, pondelok až nedeľa, bez uvedeného časového pásma), alebo odošlite konzultačný formulár na [cne.com/en/about/contact](https://www.cne.com/en/about/contact) v kategórii `Complaint`.
+Opýtajte sa najskôr predajcu, pretože zmluvu s CNE má on. Ak chcete kontaktovať CNE priamo, zavolajte na čínsku infolinku `400-021-5600` alebo do šanghajskej kancelárie `+86 21-5109 6677` (08:30 až 18:00, pondelok až nedeľa, bez uvedeného časového pásma), alebo odošlite konzultačný formulár na [cne.com/en/about/contact](https://www.cne.com/en/about/contact) v kategórii `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – sledovanie, štítky stavov, riadky, Shipment Information, View POD

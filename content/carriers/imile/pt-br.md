@@ -3,7 +3,7 @@ title: Rastreamento iMile: códigos, status, alfândega e contato
 description: Rastreie encomendas da iMile no Brasil: formatos de código IM e numéricos, significado dos status em inglês, Remessa Conforme e canais de atendimento.
 slug: rastreamento-imile
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A iMile é uma empresa de entregas para comércio eletrônico fundada em Dubai em 2017. Ela transporta encomendas internacionais, inclusive saídas da China, realiza o desembaraço aduaneiro e faz a entrega de última milha com equipe própria em diversos países. Você pode acompanhar seu pacote na página de rastreamento da iMile, em [imile.com/BR-pt/track](https://www.imile.com/BR-pt/track), ou colando o código na caixa acima. O número é informado pela loja nos detalhes de envio do pedido.
@@ -79,10 +79,10 @@ A iMile não diz como os tributos são pagos nas suas encomendas: a loja sabe se
 
 ## Atendimento e contato da iMile no Brasil
 
-As páginas brasileiras da iMile ([Suporte iMile](https://www.imile.com/BR-pt/CustomerService/CustomerSupport), [Escritórios iMile](https://www.imile.com/BR-pt/CustomerService/OfficeLocations) e [Aviso Legal](https://www.imile.com/BR-pt/LegalNotice)) não divulgam telefone nem e-mail para o Brasil, e a página de escritórios não lista nenhum. Os canais disponíveis no site são:
+Para entregas no Brasil, a página de [escritórios da iMile](https://www.imile.com/BR-pt/CustomerService/OfficeLocations) informa o WhatsApp +55 (11) 99599-9925 (só mensagens) e o e-mail atendimento@imile.me. O [Aviso Legal](https://www.imile.com/BR-pt/LegalNotice) traz o mesmo e-mail e outro WhatsApp, +55 (11) 91416-5645. No site você encontra também:
 
 - **iMile Chat:** o botão de chat no canto inferior direito de `imile.com` abre o assistente virtual, com atendimento em português, inglês, espanhol, italiano, alemão, húngaro e árabe.
-- **Formulário de suporte ao cliente:** disponível na página de suporte da iMile para dúvidas sobre envios (o formulário solicita também nome da empresa e volume diário de pedidos).
+- **Formulário de suporte ao cliente:** disponível na [página de suporte](https://www.imile.com/BR-pt/CustomerService/CustomerSupport) da iMile para dúvidas sobre envios (o formulário solicita também nome da empresa e volume diário de pedidos).
 
 Para o pedido em si, o contato mais rápido continua sendo a loja ou o marketplace onde você comprou: foi ela que contratou a iMile.
 
@@ -116,15 +116,15 @@ Sim. A iMile é uma transportadora de e-commerce fundada em Dubai em 2017, com o
 
 ### Como falar com o atendimento da iMile no Brasil?
 
-As páginas brasileiras da iMile não listam telefone ou e-mail local; o atendimento direto no site é feito pelo botão do iMile Chat (em português) ou pelo [formulário de suporte](https://www.imile.com/BR-pt/CustomerService/CustomerSupport). Para reembolso, atraso ou reenvio, fale primeiro com a loja onde comprou.
+Pelo WhatsApp +55 (11) 99599-9925 (só mensagens), pelo e-mail atendimento@imile.me, pelo iMile Chat (em português) ou pelo [formulário de suporte](https://www.imile.com/BR-pt/CustomerService/CustomerSupport). Para reembolso, atraso ou reenvio, fale primeiro com a loja onde comprou.
 
 :::sources
 - [iMile Brasil: Página inicial](https://www.imile.com/BR-pt) – entregas transfronteiriças, entrega expressa doméstica, logística reversa e soluções no Brasil
 - [iMile Brasil: Rastrear encomenda](https://www.imile.com/BR-pt/track) – página de rastreamento em português
 - [iMile Brasil: Perguntas frequentes](https://www.imile.com/BR-pt/CustomerService/FAQ) – entrega em todas as regiões do Brasil, endereço no mesmo CEP, comprovante de entrega, link de rastreio
 - [iMile Brasil: Suporte ao cliente](https://www.imile.com/BR-pt/CustomerService/CustomerSupport) – formulário de suporte e campos obrigatórios
-- [iMile Brasil: Escritórios](https://www.imile.com/BR-pt/CustomerService/OfficeLocations) – nenhum escritório nem contato listado
-- [iMile Brasil: Aviso Legal](https://www.imile.com/BR-pt/LegalNotice) – dados legais da página brasileira
+- [iMile Brasil: Escritórios](https://www.imile.com/BR-pt/CustomerService/OfficeLocations) – WhatsApp e e-mail do atendimento de entregas no Brasil
+- [iMile Brasil: Aviso Legal](https://www.imile.com/BR-pt/LegalNotice) – iMile Delivery Brazil Ltda, e-mail e WhatsApp
 - [iMile: Home](https://www.imile.com/en) – fundada em Dubai em 2017, entregas transfronteiriças e PUDOs
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – página em inglês, resultado vazio e comprovante de entrega
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – reagendamento pela central de atendimento

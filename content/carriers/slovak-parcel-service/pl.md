@@ -3,7 +3,7 @@ title: Śledzenie Slovak Parcel Service (SPS): statusy i pomoc
 description: Śledź paczkę SPS na Słowacji: format numeru, słowackie statusy, automaty Balíkovo, reklamacje i kontakt z obsługą.
 slug: sledzenie-slovak-parcel-service
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) to słowacki kurier, należący od 2002 r. do [Austrian Post](carrier:austrian-post), który doręcza paczki ze sklepów w całej Słowacji — pod drzwi albo do automatu lub punktu partnerskiego Balíkovo. Numer śledzenia znajdziesz w e-mailu wysyłkowym ze sklepu albo w SMS-ie lub e-mailu od SPS: wpisz go na sps-sro.sk lub wklej w pole powyżej.
@@ -73,7 +73,7 @@ Ze strony śledzenia zostaniesz przekierowany do mySPS (mysps.sk), gdzie pasek p
 
 Zgodnie ze stroną sps-sro.sk:
 
-- **Telefon:** lokalny numer kierunkowy i 16877, podaje SPS; lista oddziałów wymienia 02/16877 dla Bratysławy, Bańskiej Bystrzycy, Trenczyna, Trnawy i Żyliny, 055/16877 dla Koszyc oraz 037/16877 dla Nitry. Z zagranicy: +421 2 168 77.
+- **Telefon:** 02/16877, na liście oddziałów SPS numer wszystkich oddziałów, także w Koszycach i Nitrze. Z zagranicy: +421 2 168 77.
 - **Godziny pracy:** każdy dzień roboczy w godz. 8:00–16:30 (czasu słowackiego).
 - **mySPS:** SPS poleca mysps.sk jako najszybszą drogę — całodobowe śledzenie i zgłoszenia do obsługi klienta.
 - **E-mail lub czat:** brak podanych kanałów dla odbiorców.
@@ -90,7 +90,7 @@ Godziny skanów SPS nie mają strefy czasowej: Peek odczytuje je w czasie słowa
 
 ### Jaki jest numer telefonu do Slovak Parcel Service?
 
-Wybierz lokalny numer kierunkowy i 16877, na przykład 02/16877 w Bratysławie, albo +421 2 168 77 z zagranicy. Infolinia działa w dni robocze w godz. 8:00–16:30 (czasu słowackiego).
+Wybierz 02/16877 albo +421 2 168 77 z zagranicy. Infolinia działa w dni robocze w godz. 8:00–16:30 (czasu słowackiego).
 
 ### Jak długo SPS przechowuje paczkę w automacie Balíkovo?
 

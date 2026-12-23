@@ -3,7 +3,7 @@ title: Swiss Post Cargo suivi : statuts, livraison et contact
 description: Suivre un envoi Swiss Post Cargo (ex-PostLogistics) sur tt.swisspost-cargo.com : code à barres SSCC ou référence PL-, statuts, livraison et qui contacter.
 slug: swiss-post-cargo-suivi
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo (anciennement PostLogistics) est le transport de marchandises de la Poste suisse : palettes et autres marchandises livrées en camion, de l'unité isolée au chargement complet, pas les colis ordinaires. Tu suis ton envoi sur sa page Track & Trace (tt.swisspost-cargo.com) avec le code à barres SSCC ou la référence donnés par l'expéditeur, ou en le collant dans le champ ci-dessus. Si tu as un numéro de colis ordinaire de la Poste, il se suit sur [la page de la Poste suisse](carrier:swiss-post).
@@ -61,7 +61,7 @@ Le client de Swiss Post Cargo, c'est la boutique : ce sont les entreprises qui c
 
 ## Contacter Swiss Post Cargo : téléphone et e-mail
 
-Swiss Post Cargo travaille pour la boutique, alors commence par elle : c'est elle qui a commandé le transport. La brochure de la Poste sur le transport de marchandises, datée d'avril 2022, donne un seul contact, pour les clients entreprises et sans numéro de téléphone : Service clientèle transport CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo travaille pour la boutique, alors commence par elle : c'est elle qui a commandé le transport. Swiss Post Cargo n'a pas de ligne téléphonique centrale. Sa [page de contact](https://www.swisspost-cargo.com/ch-fr/aide-et-contact) donne Kundenmanagement.cargo@post.ch pour les marchandises (clients entreprises uniquement) et, pour les meubles et appareils de son service de montage, le +41 58 386 74 74, du lundi au vendredi de 9 h à 12 h et de 14 h à 17 h, et l'adresse aufstellservice@post.ch.
 
 Pour les lettres et colis de la Poste (pas Cargo), la ligne de la Poste est le +41 848 888 888 (CHF 0.08 la minute depuis un réseau fixe suisse), du lundi au vendredi de 7 h 30 à 18 h et le samedi de 8 h à 12 h (heure suisse), avec un chat sur post.ch.
 
@@ -89,14 +89,14 @@ Oui : PostLogistics a été l'une des premières sociétés du groupe à prendre
 
 ### Swiss Post Cargo a-t-il une adresse e-mail ?
 
-La brochure de la Poste sur le transport de marchandises, datée d'avril 2022, donne sales.ls4@post.ch, pour les clients entreprises. Comme destinataire, écris d'abord à la boutique : c'est elle qui a commandé le transport.
+La page de contact de Swiss Post Cargo donne Kundenmanagement.cargo@post.ch pour les clients entreprises et aufstellservice@post.ch pour son service de montage. Comme destinataire, écris d'abord à la boutique : c'est elle qui a commandé le transport.
 
 ### Pourquoi Swiss Post Cargo m'envoie-t-il un SMS ?
 
 Souvent parce que l'expéditeur a commandé un avis de livraison : la brochure de la Poste range l'avis par téléphone, e-mail ou SMS parmi les options. De faux SMS au nom de la Poste circulent aussi, alors vérifie ton envoi toi-même sur le suivi.
 
 :::sources
-- [La Poste : Transports, marchandises](https://www.post.ch/fr/-/media/post/gk/dokumente/stueckgut.pdf) – unités isolées ou chargements complets, ordres via Swiss Post Cargo Web par les entreprises, jour ouvrable suivant, régions de montagne, rez-de-chaussée, déchargement, signature, options dont la deuxième livraison, suivi en ligne, contact à Dintikon et e-mail
+- [Swiss Post Cargo : Marchandises (camions) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3GwCS8qYLUHQFQvS8vdVtcojdtK/spc-factsheet-stueckgut-fr) – unités isolées ou chargements complets, ordres via Swiss Post Cargo Web par les entreprises, jour ouvrable suivant, régions de montagne, rez-de-chaussée, déchargement, signature, options dont la deuxième livraison, suivi en ligne
 - [La Poste : Marché de la logistique](https://site.post.ch/fr/notre-profil/entreprise/strategie/activites-commercia/logistique) – Swiss Post Cargo est la logistique des marchandises de la Poste, solutions pour les entreprises, nationales et internationales
 - [La Poste : Sociétés du groupe](https://site.post.ch/fr/notre-profil/entreprise/governance/organisation/societes-du-groupe) – Swiss Post Cargo CH AG, détenue à 100 % par la Poste
 - [La Poste : Aide et contact](https://www.post.ch/fr/aide-et-contact) – ligne lettres et colis, prix, horaires, chat

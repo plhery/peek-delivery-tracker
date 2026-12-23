@@ -3,7 +3,7 @@ title: Cainiao jälgimine: numbrid, staatused ja kontaktid
 description: Jälgi AliExpressi Cainiao pakki: millised numbrid on Cainiao omad, mida iga staatus tähendab, kus ootab välja võtmata pakk ja kelle poole pöörduda.
 slug: cainiao-paki-jalgimine
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao on Alibaba logistikakontsern: see saadab välismaale selliste platvormide nagu AliExpress müüjate pakke ning selle jälgimissait [global.cainiao.com](https://global.cainiao.com/) jälgib ainult Cainiao ja AliExpressi pakke. Sisesta number sinna või ülalolevasse kasti. AliExpressis asub number jaotises My Orders: leia tellimus ja klõpsa Tracking.
@@ -69,7 +69,7 @@ Hispaanias, kus Cainiaol on oma võrgustik ja ta annab [Ecoscooting](carrier:eco
 Seisuga 9. oktoober 2026 ei sisalda Cainiao ingliskeelne kontaktileht ühtegi telefoninumbrit. See annab:
 
 - **E-post**: cainiaoglobalcs@service.cainiao.com nime all „Customer Service“, täpsustamata, keda see teenindab.
-- **AliExpressi tellimused**: link AliExpressi klienditoele, mille Help Center pakub „Online Service“ teenust märkega 24/7.
+- **AliExpressi tellimused**: link AliExpressi klienditoele, mille Help Center pakub „Online Service“ teenust.
 
 Hiinakeelse saidi numbrid teenindavad Hiinat ja kaupmehi. Alusta müüjast või AliExpressist, seejärel jälgimises näidatud vedajast.
 

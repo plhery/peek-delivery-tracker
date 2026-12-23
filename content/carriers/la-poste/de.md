@@ -3,7 +3,7 @@ title: Colissimo & La Poste Sendungsverfolgung: Status & Zoll
 description: Paket von La Poste oder Colissimo verfolgen: Nummernformate, französische Status auf Deutsch erklärt, Zustellung in D-A-CH, Zoll in der Schweiz und Kontakt.
 slug: colissimo-la-poste-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo ist der Paketdienst von La Poste, der staatlichen französischen Post. Wenn du in Deutschland, Österreich oder der Schweiz auf ein Paket oder ein Einschreiben aus Frankreich wartest, kannst du die Sendungsnummer – oder einen Tracking-Link von `laposte.fr` – direkt oben ins Suchfeld einfügen. Die eigene Sendungsverfolgung von La Poste läuft auf `laposte.fr`. Die Nummer bekommst du vom Absender, bei Online-Bestellungen meist in der Versandbestätigung des Shops.
@@ -65,8 +65,8 @@ Meldet sich bei dir vor Ort [DHL](carrier:dhl), [DPD](carrier:dpd-de), die [Öst
 Laut Arcep und dem amtlichen französischen Verwaltungsportal *Service-Public.fr* erreichst du den Verbraucherservice von La Poste so:
 
 - **Aus Deutschland, Österreich und der Schweiz:** `+33 810 821 821` (internationaler Kundenservice, auf Französisch oder Englisch), Montag bis Freitag von 8:30 bis 19:00 Uhr französischer Zeit; 0,06 € pro Minute zzgl. des Anrufpreises.
-- **Innerhalb Frankreichs:** `3631`, Montag bis Freitag von 8:30 bis 19:00 Uhr und Samstag von 8:30 bis 13:00 Uhr (Service kostenlos zzgl. Festnetzgesprächstarif).
-- **Online und per Post:** über das Kontaktformular auf `laposte.fr` oder schriftlich an `Service consommateurs, 99 999 LA POSTE`.
+- **Innerhalb Frankreichs:** `3631`, Montag bis Freitag von 8:30 bis 19:00 Uhr und Samstag von 8:30 bis 13:00 Uhr außer an Feiertagen (Service kostenlos zzgl. Festnetzgesprächstarif).
+- **Online und per Post:** über das [Kontakt- und Beschwerdeformular von La Poste](https://aide.laposte.fr/kb/fr/page/nous-contacter/) (auf Französisch) oder schriftlich an `Service consommateurs, 99 999 LA POSTE`.
 
 > **Vorsicht vor gefälschten Paket-Nachrichten:** Laut dem staatlichen französischen Portal *Cybermalveillance.gouv.fr* weist La Poste ausdrücklich darauf hin, dass sie innerhalb ihres Dienstes **niemals per SMS oder E-Mail eine Zahlung verlangt, um ein Paket abzuholen**; Phishing im Namen von La Poste oder Colissimo lässt sich an `phishing@laposte.fr` melden (in Frankreich außerdem per SMS an `33700`). Beachte aber den Unterschied im Zielland: Bei einer verzollungspflichtigen Sendung in die **Schweiz** (oder aus einem Nicht-EU-Staat nach Deutschland oder Österreich) informiert dich der zuständige lokale Zusteller wie die [Schweizerische Post](carrier:swiss-post) über seine eigenen offiziellen Kanäle über Einfuhrabgaben. Öffne keine unbekannten Kurzlinks, sondern prüfe die Sendung direkt auf `laposte.fr`, im Portal deiner Landespost oder in Peek. Mehr unter [gefälschte Paket-SMS erkennen](guide:delivery-scam-texts).
 

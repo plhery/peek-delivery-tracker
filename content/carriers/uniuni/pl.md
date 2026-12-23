@@ -49,7 +49,7 @@ Niektórzy nadawcy transgraniczni stosują wpis `Shipping information received. 
 
 ## Doręczenie, zdjęcia dowodowe, kod PIN i nieudane próby
 
-UniUni deklaruje doręczenia od następnego dnia do 7 dni i obejmuje zasięgiem 80 % Kanady oraz 65 % USA. Przewidywana data dostawy pojawia się dopiero po fizycznym przyjęciu paczki przez UniUni, czasem wraz z przedziałem godzinowym.
+UniUni deklaruje doręczenia od następnego dnia do 7 dni i obejmuje zasięgiem 100 % obsługiwanych obszarów Kanady oraz 75 % USA. Przewidywana data dostawy pojawia się dopiero po fizycznym przyjęciu paczki przez UniUni, czasem wraz z przedziałem godzinowym.
 
 - **Ponowna próba i magazyn (`storage`)**: po pierwszej nieudanej próbie UniUni w większości przypadków ponawia doręczenie automatycznie w ciągu **48 godzin**. Po drugiej nieudanej próbie paczka wraca do magazynu ze statusem `storage`, gdzie jest przechowywana przez **30 dni** – zgłoś się wtedy przez chatbota, podając pełny adres, telefon i wskazówki dla kierowcy.
 - **Brak skrytek pocztowych i ograniczony odbiór osobisty**: UniUni nie doręcza do urzędów pocztowych, skrytek pocztowych (*USPS PO Box* / *PO Box*) ani baz wojskowych. Odbiór własny jest możliwy jedynie w kilku miastach w Kanadzie (m.in. Montreal, Toronto i North York). Kody do bramy czy numer lokalu przesyłaj przez chatbota przed wydaniem paczki kierowcy.
@@ -101,7 +101,7 @@ Najczęściej sprzedawca nie przekazał jeszcze fizycznie paczki do UniUni – s
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – wyszukiwanie do 25 numerów, szacowana data, próby doręczenia i zdjęcia
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – chatbot, ponowna próba w 48 godzin, 30 dni w magazynie, skrytki PO Box, miasta odbioru i szkody
 - [UniUni: Home](https://www.uniuni.com/) – zasięg w Kanadzie i USA, numery telefonów i godziny infolinii
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – dostawa w 1–7 dni, pokrycie 80 % Kanady / 65 % USA i trzy zdjęcia przy doręczeniu
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – dostawa w 1–7 dni, pokrycie 100 % obsługiwanych obszarów Kanady / 75 % USA i trzy zdjęcia przy doręczeniu
 - [UniUni: FAQ (francuski)](https://www.uniuni.com/fr/faqs-fr/) – Shein/Temu/TikTok, błędnie skierowane paczki przez Canada Post lub USPS i bazy wojskowe
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – numery UR, partie URB i zamówienia UNI
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – kod PIN przy doręczeniu w Kanadzie

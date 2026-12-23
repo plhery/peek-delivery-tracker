@@ -4,7 +4,7 @@ description: Paket nicht abgeholt? Abholfristen bei DHL, Hermes, DPD und Post (3
 slug: paket-nicht-abgeholt
 picture: Eine Packstation mit einer offenen Tür, in deren Fach Pip wartet, und ein Kalender mit den letzten zwei Tagen eingekreist.
 published: 2026-10-14
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Holst du ein Paket nicht rechtzeitig aus Filiale, Paketshop oder Packstation ab, geht es nach der Abholfrist zurück an den Absender: bei DHL und Hermes meist nach 7 Werktagen, an Automaten wie DPD Paketstation, Hermes Box oder Amazon Locker nach 3 Tagen, bei der Österreichischen Post nach dem dritten Montag ab der Benachrichtigung, bei der Schweizerischen Post in der Regel nach 7 Tagen, bei Sendungen aus dem Ausland nach 15 (kostenlos verlängerbar). Es zählt das Datum auf deiner Benachrichtigung; danach fragst du den Shop nach Erstattung oder Neuversand.
@@ -35,7 +35,7 @@ Meist rund eine Woche, an manchen Automaten nur 3 Tage. Die Abholfristen der gro
 
 | Land | Filiale nach verpasster Zustellung | Paketshop | Packstation oder Automat |
 | --- | --- | --- | --- |
-| Deutschland | DHL Postfiliale: 7 Werktage (Montag bis Samstag, ohne Feiertage) | DHL Paketshop: 7 Werktage; Hermes PaketShop: 7 Werktage; DPD Paketshop: 7 Tage; GLS Paketshop nach verpasster Zustellung: mindestens 7 Werktage | DHL Packstation: 7 Kalendertage, 9 nach einer verpassten Zustellung; Hermes Box: 3 Kalendertage (72 Stunden); DPD Paketstation: 3 Tage; Amazon Locker: 3 Kalendertage |
+| Deutschland | DHL Postfiliale: 7 Werktage (Montag bis Samstag, ohne Feiertage) | DHL Paketshop: 7 Werktage; Hermes PaketShop: 7 Werktage; DPD Paketshop: 7 Tage; GLS Paketshop: 8 Arbeitstage | DHL Packstation: 7 Kalendertage, 9 nach einer verpassten Zustellung; Hermes Box: 3 Kalendertage (72 Stunden); DPD Paketstation: 3 Tage; GLS Paketstation: 3 Werktage; Amazon Locker: 3 Kalendertage |
 | Österreich | Post: ab dem Folgetag bis zum dritten darauffolgenden Montag (5 Werktage, wenn der Versandhändler das so festlegt); GLS-Depot: 4 Arbeitstage | – | – |
 | Schweiz | Post: in der Regel 7 Tage, 15 bei Sendungen aus dem Ausland, verlängerbar | – | My Post 24: 10 Tage |
 
@@ -126,7 +126,7 @@ Ein Paket in der Packstation oder im Paketshop kann für den Paketdienst schon a
 - [Hermes: Aufbewahrung im PaketShop](https://www.myhermes.de/service/fragen/empfangen/aufbewahrung-im-paketshop.html) – 7 Werktage im PaketShop ab Einlieferung, keine Verlängerung, zurück an den Absender
 - [Hermes: Lagerzeit Hermes Box](https://www.myhermes.de/service/fragen/hermesbox/lagerzeit-hermesbox.html) – 72 Stunden in der Hermes Box, danach zurück an den Absender (gelesen am 10. November 2026)
 - [DPD: Paket abholen](https://www.dpd.com/de/de/support/empfaenger/paket-abholen/) – 7 Tage im Paketshop, 3 an der Paketstation, Beispiel Montag bis Montag, Ausweis statt Paketinfokarte, Vollmacht, Abholcode oder QR-Code, Gründe für den Paketshop, anderer Paketshop ohne freie Kapazität, Betriebsferien und geänderte Öffnungszeiten an Weihnachten und zum Jahreswechsel (gelesen am 14. November 2026)
-- [GLS: AGB für Geschäftskunden, Stand Januar 2025 (auf Englisch)](https://gls-group.com/DE/media/downloads/AGB_GLS_Germany_2025-01_EN_2024-10-25_FINAL-WEB.pdf) – nach verpasster Zustellung mindestens 7 Werktage im PaketShop, Depot oder in der ParcelStation, nicht Abgeholtes zurück an den Absender (gelesen am 14. November 2026)
+- [GLS: Paket umleiten](https://www.gls-pakete.de/privat-versenden/pakete-empfangen/paket-umleiten) – 8 Arbeitstage im Paketshop oder Depot, nicht Abgeholtes zurück an den Absender; [Paketstationen](https://www.gls-pakete.de/gls-paketstationen) – drei Werktage (gelesen am 23. Dezember 2026)
 - [Österreichische Post: Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – bis zum dritten Montag, 5 Werktage bei Versandhändlern, Sendung abholbereit, Sendung zugestellt bei Rücksendungen, Poststation mit Benachrichtigungscode, Abholung ohne gelben Zettel mit Lichtbildausweis, Ersatzempfänger mit Benachrichtigung
 - [Universal Parcel Scraper: Status der Österreichischen Post](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/austrian-post/statuses.json) – Sendung wurde zugestellt
 - [GLS Österreich: Pakete empfangen](https://gls-group.com/AT/de/faq/pakete-empfangen/) – 4 Arbeitstage im Depot

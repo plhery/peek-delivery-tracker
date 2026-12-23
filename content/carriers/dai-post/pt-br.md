@@ -3,7 +3,7 @@ title: Rastreio DAI Post: códigos, status e entrega na Oceania
 description: Rastreie encomendas DAI Post (Parcel Right) na Austrália, Nova Zelândia ou Singapura: códigos, status, autorização de entrega, retirada e contato.
 slug: dai-post-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A DAI Post é uma empresa australiana de entregas para lojas virtuais, fundada em Melbourne em 2000. Ela transporta encomendas dos Estados Unidos, Reino Unido, Europa e Ásia até compradores na Austrália, Nova Zelândia e Singapura. Sua própria entrega de última milha chama-se Parcel Right. Rastreie sua encomenda na [página de rastreio da DAI Post](https://daipost.com/track) ou cole o código na caixa acima. O número consta na confirmação de pedido da loja; se não encontrar, pergunte à loja.
@@ -82,9 +82,10 @@ Os termos da DAI Post acrescentam que, caso você não esteja presente, o pacote
 
 Canais da DAI Post:
 
-- **Telefone:** Austrália +61 3 8586 1200, Nova Zelândia +64 800 451 718, Singapura +65 800 321 1587. Não há horário de atendimento publicado.
 - **E-mail:** consumercare@daipost.com.
 - **On-line:** [formulário de contato](https://daipost.com/contact), que solicita nome, telefone, e-mail, código de rastreio e motivo do contato.
+
+Nem a página de contato nem a de ajuda informam telefone ou horário: um aviso pede que você rastreie a encomenda on-line ou envie o formulário.
 
 ## Acompanhe sua encomenda DAI Post no Peek
 
@@ -115,9 +116,9 @@ Os termos da DAI Post afirmam que os prazos padrão são estimativas, não garan
 
 :::sources
 - [DAI Post: Home](https://daipost.com/) – Melbourne, 2000, encomendas dos EUA, Reino Unido, Europa e Ásia para Austrália, Nova Zelândia e Singapura, Parcel Right
-- [DAI Post: Help and support](https://daipost.com/help-and-support) – telefones, cobertura, prazos, sem atualizações recentes, notificações, autorização para deixar, retirada, devoluções, retida na alfândega, comprovante de entrega
+- [DAI Post: Help and support](https://daipost.com/help-and-support) – cobertura, prazos, sem atualizações recentes, notificações, autorização para deixar, retirada, devoluções, retida na alfândega, comprovante de entrega
 - [DAI Post: Delivery tracking](https://daipost.com/track) – rastreador, até 10 códigos
-- [DAI Post: Contact](https://daipost.com/contact) – formulário de contato e motivos, telefones, consumercare@daipost.com
+- [DAI Post: Contact](https://daipost.com/contact) – formulário de contato e motivos, consumercare@daipost.com
 - [DAI Post: Terms & conditions](https://daipost.com/terms) – local seguro ou Collection Point, prazos estimados, encargos
 - [Universal Parcel Scraper: DAI Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dai-post) – nomes, formatos de código, links, mensagens e etapas, fusos, previsão de entrega
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – detecção, cópias das leituras da DAI Post pela Asendia e ePost Global

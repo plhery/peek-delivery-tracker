@@ -3,7 +3,7 @@ title: CTT Express seguimiento: número, estados y teléfono
 description: Seguimiento CTT Express (antigua Tourline Express): qué significa «pendiente de entrada en red», número de 22 cifras, puntos Collectt y teléfono gratuito.
 slug: ctt-express-seguimiento
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 CTT Express es la filial española de paquetería urgente del grupo portugués CTT —la antigua Tourline Express— y reparte en toda España y Portugal. Para seguir tu paquete, escribe el número de 22 o 25 cifras en el [localizador de envíos](https://www.cttexpress.com/localizador-de-envios/) de cttexpress.com o pégalo en la casilla de arriba. Si el seguimiento marca «pendiente de entrada en red» (`Pendiente de recepción en CTT Express`), el remitente ha grabado el envío pero CTT Express aún no tiene el paquete; el teléfono gratuito de ayuda es el 900 841 352.
@@ -59,7 +59,7 @@ Bajo una incidencia, el motivo te dice qué pasó: `No pudimos contactar contigo
 
 **Cambiar la entrega.** También puedes cambiarla tú en el localizador, con el número de envío completo, el código postal de destino y el teléfono o el correo que dio el remitente. Puedes elegir otra dirección, otra fecha, un punto Collectt, mañana o tarde, o un vecino. Solo se puede mientras el envío no esté `En reparto`, y el cambio puede retrasar la entrega 24 horas. Cambiar a otra dirección de la misma zona de reparto no cuesta nada, y pasarlo a un punto Collectt es gratis. Si la incidencia no es una ausencia ni una dirección incompleta, contacta con CTT Express.
 
-**Puntos Collectt Express.** CTT Express tiene más de 20 000 puntos y taquillas Locky en España y Portugal. Un punto guarda el paquete 10 días (hasta 10 días laborables, según su página de horarios) y una taquilla, 5. Recogerlo es gratis con el PIN que te llega por correo o SMS, y CTT Express te manda recordatorios. Si nadie lo recoge a tiempo, se gestiona según las condiciones del envío. Si una taquilla no se abre, llama al número que aparece en ella o en el correo de seguimiento.
+**Puntos Collectt Express.** CTT Express tiene más de 20 000 puntos y taquillas Locky en España y Portugal. Tanto los puntos como las taquillas guardan el paquete 5 días (en un punto, hasta 5 días laborables, según su página de horarios). Recogerlo es gratis con el PIN que te llega por correo o SMS, y CTT Express te manda recordatorios. Si nadie lo recoge a tiempo, se gestiona según las condiciones del envío. Si una taquilla no se abre, llama al número que aparece en ella o en el correo de seguimiento.
 
 ## Paquete CTT Express retrasado, perdido o dañado: reclamación
 
@@ -127,10 +127,10 @@ El 900 841 352, según sus páginas de ayuda (su artículo sobre aduanas del 27 
 - [CTT: Serviço Postal Universal](https://www.ctt.pt/home/servico-postal-universal/condicoes-gerais-de-acesso-e-utilizacao-do-servico-universal) – CTT, Correios de Portugal, concesionaria del servicio postal universal en Portugal
 - [CTT Express: FAQs sobre los estados de envío](https://www.cttexpress.com/preguntas-frecuentes/estados-envio) – estados, «pendiente de entrada en red» y formulario tras 24 horas, entregado pero no recibido, daños en 7 días
 - [CTT Express: Preguntas frecuentes de incidencias](https://www.cttexpress.com/preguntas-frecuentes/incidencias) – dos intentos, retrasos, expedientes
-- [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horario, sábados en Navidad, llamadas del repartidor, hasta 10 días laborables en un punto Collectt (consultada el 14 de noviembre de 2026)
+- [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horario, sábados en Navidad, llamadas del repartidor, hasta 5 días laborables en un punto Collectt (consultada el 23 de diciembre de 2026)
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – dónde está el número, condiciones del cambio
 - [CTT Express: Servicios incluidos y adicionales](https://www.cttexpress.com/servicios/incluidos-y-adicionales) – opciones del destinatario, cobertura de hasta 2000 €
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – puntos Collectt, 10 y 5 días, PIN
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – puntos Collectt y taquillas, 5 días, PIN
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – PIN, cambio gratuito a un punto
 - [CTT Express: Qué significa «aceptado por la última milla»](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – significado de los estados
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – «en tránsito», compras en marketplaces internacionales

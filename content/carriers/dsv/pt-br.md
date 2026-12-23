@@ -3,7 +3,7 @@ title: Rastreamento DSV: códigos, status e DB Schenker
 description: Rastreie uma remessa DSV rodoviária, aérea, marítima ou da antiga DB Schenker: qual código usar, o que cada status indica, entrega, sinistros e contato.
 slug: rastreamento-dsv
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DSV é um grupo dinamarquês de transporte e logística que movimenta cargas por via rodoviária, aérea e marítima e, em 2025, adquiriu a Schenker (DB Schenker) da Deutsche Bahn. Em dsv.com, a caixa "Track your shipment" tem dois campos: "Track DSV shipment" abre o rastreador da DSV, o myDSV, e "Track Schenker shipment" abre o antigo rastreador da DB Schenker. Não é preciso ter conta. O código vem de quem contratou o transporte, geralmente o remetente ou a loja; cole-o no campo acima.
@@ -123,8 +123,8 @@ A DSV repassou a carga ao final do seu serviço e a remessa está concluída; o 
 As páginas de ajuda não informam telefone para rastreamento. Use o formulário de contato ou encontre seu escritório local da DSV em dsv.com. O número do aviso legal da DSV A/S, +45 43 20 30 40 na Dinamarca, não é uma linha de rastreamento.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – rastreamento sem conta, dois campos de busca, fusão de dbschenker.com em dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – visualização pública e privada, histórico de leituras, notificações, comprovante de entrega
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – rastreamento sem conta, dois campos de busca, fusão de dbschenker.com em dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – notificações da coleta à entrega, comprovante de entrega
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – rastreadores DSV e Schenker, eClaims, sistemas Schenker até a migração
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – formulário de contato, duas versões do myDSV durante a transição
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – mais de 90 países, localizador de escritórios

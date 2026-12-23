@@ -3,7 +3,7 @@ title: DPD Romania 快递查询：单号、状态、Smart Control 与联系方�
 description: 查询 DPD Romania（罗马尼亚 DPD）包裹：11 位运单号格式、英罗双语状态含义、Smart Control 改派、自提柜与网点保管期及客服电话。
 slug: dpd-romania-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania（Dynamic Parcel Distribution S.A.）是 Geopost 集团在罗马尼亚的快递公司，自 2008 年起在当地运营，总部位于伊尔福夫县的 Mogoșoaia。每个包裹都有独立的运单号：你可以在 DPD 的查询页 tracking.dpd.ro（提供英文界面）、DPD 派送短信中的 Smart Control 链接或上方输入框中查询。
@@ -71,7 +71,7 @@ DPD 查询页面提供罗马尼亚语和英语；罗马尼亚语扫描记录分�
 
 **投诉与理赔。** 寄件人与收件人均可在寄出后 6 个月内通过 DPD 表格提出投诉：发送邮件至 reclamatii@dpd.ro、在线提交、前往人工 DPD 网点或通过挂号信寄送。DPD 在 3 个月内结案，并在结案后 15 天内赔付。对于未声明保价且非货到付款的丢失或破损包裹，DPD 按运费的 5 倍赔偿。寄出后 1 年内，你也可向罗马尼亚通信监管机构 ANCOM 申诉或提起诉讼。另见[包裹丢失处理指南](guide:lost-parcel)（英文）。
 
-**海关与税费。** 自 2026 年 7 月 1 日起，从欧盟境外网购且货值不超过 150 欧元的包裹，按商品种类每类征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论货值多少，另按商品种类每类征收 2 欧元欧盟处理费。DPD Romania 的页面未说明如何向收件人转收这两项费用，请向商家确认售价是否已包含相关税费。此外，DPD 于 2025 年 12 月 22 日发布公告说明了罗马尼亚自 2026 年 1 月 1 日起对每件申报价值低于 150 欧元的非欧盟包裹征收的 25 罗马尼亚列伊（RON）固定费用：该费用由卖家、寄件人或交易平台承担，由 DPD 向其收取。详情见[包裹卡在海关怎么办](guide:customs)（英文）。
+**海关与税费。** 自 2026 年 7 月 1 日起，从欧盟境外网购且货值不超过 150 欧元的包裹，按商品种类每类征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论货值多少，另按商品种类每类征收 2 欧元欧盟处理费。根据 DPD Romania 的条款，进口关税、增值税及其他税费向收件人收取，请向商家确认售价是否已包含这些税费。罗马尼亚原先对每件包裹征收的 25 罗马尼亚列伊（RON）费用已于 2026 年 11 月 1 日取消。详情见[包裹卡在海关怎么办](guide:customs)（英文）。
 
 ## DPD Romania 客服与联系方式
 
@@ -126,11 +126,11 @@ DPD 网点保管 7 个自然日，Parcel Shop 保管 5 个自然日，自提柜�
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 至 2 个工作日、刷卡支付
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – 货到付款
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – 应用、收件人控制台
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB、PIN、派送尝试、保管、拒收、派送与退回时效、ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB、PIN、派送尝试、保管、拒收、派送与退回时效、进口税费、ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – complaints, compensation
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – since 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – 公司名称、总部
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – 罗马尼亚的包裹费用
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – 罗马尼亚取消 25 列伊包裹费
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – 虚假短信和邮件
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 €150 及以下每种商品 €3 关税、自 2026 年 11 月 1 日起 €2 欧盟处理费
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 无论货值高低，每种商品 €2

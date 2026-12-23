@@ -3,7 +3,7 @@ title: Česká pošta sledování zásilek: podací číslo a stavy
 description: Sledování a hledání zásilky České pošty a Balíkovny: podací číslo, stavy, úložní doba, vyzvednutí na kód a kontakt (+420 210 123 456 / Balíkovna 218 218 218).
 slug: ceska-posta-sledovani-zasilek
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Česká pošta je národní poštovní operátor a Balíkovna je její balíková služba s vlastními výdejními místy a boxy. Hledání a sledování zásilky najdeš ve [Sledování zásilek](https://www.postaonline.cz/trackandtrace) na postaonline.cz (až 20 čísel najednou), v aplikaci Pošta Online nebo po vložení podacího čísla do pole nahoře. Podací číslo je na podacím lístku, v SMS či e-mailu od pošty a na výzvě ve schránce; zákaznická linka České pošty je +420 210 123 456 (po–pá 8:00–18:00, info@cpost.cz) a linka Balíkovny 218 218 218.
@@ -60,7 +60,7 @@ Když Česká pošta číslo nezná, napíše česky „Zásilka tohoto podacíh
 
 SMS a e-maily o cestě balíku dostaneš zdarma, pokud pošta zná tvůj telefon nebo e-mail. Ty jí předává e-shop, takže je při objednávce vyplň.
 
-**Balíkovna.** Balíkovna uvádí, že balík je běžně už druhý den na výdejním místě, v boxu nebo na adrese. Vyzvedneš si ho v Balíkovně na poště, v Balíkovně u partnera (třeba v potravinách, papírnictví, trafice nebo drogerii), nebo v samoobslužném boxu: AlzaBox, OX Point, Penguin Box. Na poště a u partnera na tebe čeká 7 kalendářních dní, v boxu 2 pracovní dny. Prodloužit se to nedá; před koncem lhůty ti Balíkovna napíše e-mailem nebo SMS. Na poště stačí kód a jméno příjemce, případně doklad totožnosti; v boxu zadáš kód na displeji. Dobírku v boxu musíš zaplatit předem kartou online, jinak se schránka neotevře.
+**Balíkovna.** Balíkovna uvádí, že balík je běžně už druhý den na výdejním místě, v boxu nebo na adrese. Vyzvedneš si ho v Balíkovně na poště, v Balíkovně u partnera (třeba v potravinách, papírnictví, trafice nebo drogerii), nebo v samoobslužném boxu: AlzaBox, Z-BOX, OX Point, Penguin Box. Na poště a u partnera na tebe čeká 7 kalendářních dní, v boxu do 7:00 druhého pracovního dne po dni, kdy byl připravený ([podmínky Balíkovny](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf)). Prodloužit se to nedá; před koncem lhůty ti Balíkovna napíše e-mailem nebo SMS. Na poště stačí kód a jméno příjemce, případně doklad totožnosti; v boxu zadáš kód na displeji. Dobírku v boxu musíš zaplatit předem kartou online, jinak se schránka neotevře.
 
 Když je tvoje Balíkovna plná, převeze balík na náhradní výdejní místo a dá ti vědět SMS nebo e-mailem. Box nefunguje? Zavolej na číslo zákaznické podpory, které je na boxu; když balík nejde vyzvednout, volej linku Balíkovny 218 218 218. Balíkovna má i vlastní [sledování balíku](https://www.balikovna.cz/cs/sledovat-balik), kde si můžeš nechat kód poslat znovu.
 
@@ -104,7 +104,7 @@ Zadej podací číslo ve Sledování zásilek na postaonline.cz, v aplikaci Poš
 
 ### Jak dlouho čeká zásilka na poště?
 
-Obvykle 15 dní, pokud ji odesílatel nezkrátil na 10, a zdarma si ji můžeš prodloužit až na měsíc. V Balíkovně na poště nebo u partnera čeká balík 7 kalendářních dní, v boxu 2 pracovní dny, a to prodloužit nejde.
+Obvykle 15 dní, pokud ji odesílatel nezkrátil na 10, a zdarma si ji můžeš prodloužit až na měsíc. V Balíkovně na poště nebo u partnera čeká balík 7 kalendářních dní, v boxu do 7:00 druhého pracovního dne po dni, kdy byl připravený, a to prodloužit nejde.
 
 ### Proč Česká pošta píše, že zásilka není v evidenci?
 
@@ -132,7 +132,7 @@ Většinu vnitrostátních balíků ano: stačí šestimístný kód pro vyzvedn
 - [Česká pošta: Bezpečnostní upozornění](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – podvodné zprávy, spam@cpost.cz
 - [Česká pošta: Služba ParcelHistory](https://b2c.cpost.cz/) – česká hláška pro druh zásilek, u kterého stavy nezobrazuje
 - [Česká pošta: Hledání zásilky podle čárového kódu (ePOST)](https://www.postaonline.cz/podanionline/ePOST-dokumentace/1231hledani.html) – české názvy stavů
-- [Balíkovna: Časté dotazy](https://www.balikovna.cz/cs/faq) – 7 dní a 2 pracovní dny, bez prodloužení, boxy, 218 218 218, doručení na adresu
+- [Balíkovna: Časté dotazy](https://www.balikovna.cz/cs/faq) – úložní doba, bez prodloužení, boxy, 218 218 218, doručení na adresu
 - [Balíkovna: Úvodní stránka](https://www.balikovna.cz/cs/) – doručení druhý den, sítě boxů
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek čte
 :::

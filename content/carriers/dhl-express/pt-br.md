@@ -3,7 +3,7 @@ title: Rastreamento DHL Express: número de conhecimento e status
 description: Rastreie encomendas DHL Express: onde achar o código de 10 dígitos, significado dos status, taxas alfandegárias, entregas não realizadas e extravios.
 slug: rastreamento-dhl-express
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Cole um número de conhecimento aéreo (waybill) da DHL Express, ou um link de rastreamento do MyDHL+, na caixa acima para acompanhar a encomenda. O rastreamento oficial da DHL fica no site MyDHL+ e no aplicativo móvel da DHL Express.
@@ -54,7 +54,7 @@ Após uma tentativa sem sucesso, o rastreamento exibe `Delivery attempted but no
 Uma encomenda vinda de fora do Reino Unido, ou de fora da União Europeia para a Irlanda, pode pagar encargos de importação. O rastreamento mostra `Customs clearance status updated…`, `Processed for clearance at` ou `Clearance event` durante a análise aduaneira, `Payment is received and recorded for shipment related fees` após o pagamento e `Clearance processing complete at` quando a alfândega libera o pacote.
 
 - **Reino Unido:** segundo o GOV.UK, a transportadora envia uma cobrança de IVA, tarifas alfandegárias ou encargos de entrega e normalmente guarda o pacote por cerca de 3 semanas. Sem pagamento, ele volta ao remetente.
-- **Irlanda:** desde 1º de julho de 2026, a maioria das encomendas de até € 150 vindas de fora da UE paga € 3 de imposto alfandegário por categoria de produto. Se a loja não cobrou no checkout, a Revenue informa que a transportadora cobrará antes da entrega e pode somar sua própria taxa administrativa; confirme esse valor com ela.
+- **Irlanda:** desde 1º de julho de 2026, a maioria das encomendas de até € 150 vindas de fora da UE paga € 3 de imposto alfandegário por categoria de produto. Se a loja não cobrou no checkout, a Revenue informa que a transportadora cobrará antes da entrega e pode somar sua própria taxa administrativa; confirme esse valor com ela. Desde 1º de novembro de 2026, a UE também cobra uma [taxa de manuseio de € 2](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) por categoria de produto, qualquer que seja o valor da encomenda.
 
 Saiba mais em [encomendas paradas na alfândega](guide:customs).
 

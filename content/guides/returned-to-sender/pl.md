@@ -4,7 +4,7 @@ description: Paczka wraca do nadawcy: powody (DPD, InPost, Poczta Polska, Allegr
 slug: paczka-wraca-do-nadawcy
 picture: Furgonetka z paczką z okrągłą pieczątką zwrotu jedzie po zakrzywionej strzałce z powrotem do sklepu, a Pip patrzy, jak odjeżdża.
 published: 2026-10-14
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 „Zwrot do nadawcy” oznacza, że przewoźnik (np. DPD, InPost, Allegro One lub Poczta Polska) nie doręczył przesyłki i odsyła ją do nadawcy — zwykle przez błędny adres, odmowę przyjęcia, miniony termin odbioru (2 dni w One Boxie, 14 dni na Poczcie Polskiej) albo nieopłacone cło. Gdy paczka już wraca, raczej nie da się jej zatrzymać; wcześniej zwykle może to zrobić tylko nadawca. Napisz od razu do sklepu, czy chcesz ponownej wysyłki, czy zwrotu pieniędzy — samo nieodebranie nie jest odstąpieniem od umowy (sklep oddaje środki w ciągu 14 dni od oświadczenia, ale może poczekać, aż paczka do niego wróci).
@@ -125,7 +125,7 @@ Po zwrocie nieodebranej przesyłki poleconej Poczta Polska może ci podać nazw�
 :::sources
 - [Universal Parcel Scraper: InPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/inpost) – statusy InPost, które czyta Peek (po polsku albo po angielsku, w języku aplikacji): odmowa przyjęcia, powrót do nadawcy
 - [Universal Parcel Scraper: dane przewoźników](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – statusy DPD, Allegro One i Poczty Polskiej, które czyta Peek (po polsku albo po angielsku, w języku aplikacji): błędny adres, odmowa, koniec terminu odbioru, zwrot pod nowym numerem, doręczenie po zwrocie
-- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – § 7, § 20, § 24, § 26, § 27, § 36: nazwa nadawcy, płatny zwrot, śmierć adresata, 14 dni, żądania nadawcy, przesyłki niedoręczalne
+- [Poczta Polska: Regulamin świadczenia usług powszechnych, tekst jednolity](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – § 7, § 20, § 24, § 26, § 27, § 36: nazwa nadawcy, płatny zwrot, śmierć adresata, 14 dni, żądania nadawcy, przesyłki niedoręczalne
 - [Poczta Polska: Cennik opłat dodatkowych](https://cennik.poczta-polska.pl/plik,1/cennik_oplat_dodatkowych_01112025.pdf) – poz. 13–16: 3,00 zł, 9,00 zł, 38,00 zł, zwrot jak za przesyłkę
 - [Poczta Polska: Regulamin usługi Pocztex w obrocie krajowym dla klienta biznesowego](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-biznesowego-obowiazuje-od-24.08.2026-r.pdf) – § 22, § 23, § 24, § 29: odmowa, koszt nadawcy, domownik, żądania nadawcy
 - [Poczta Polska: Regulamin obsługi przesyłek zagranicznych w zakresie przedstawienia do kontroli i zgłoszenia do procedury celnej](https://www.poczta-polska.pl/wp-content/uploads/2025/09/Regulamin-obslugi-przesylek-zagranicznych-w-zakresie-przedstawienia-do-kontroli-i-zgloszenia-do-procedury-celnej.pdf) – odmowa zapłaty, 14 dni na pełnomocnictwo, zwrot

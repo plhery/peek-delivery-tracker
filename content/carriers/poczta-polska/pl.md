@@ -3,7 +3,7 @@ title: Poczta Polska śledzenie: numer, statusy, awizo i kontakt
 description: Poczta Polska i Pocztex – śledzenie eMonitoring: numer przesyłki PX i PL, znaczenie statusów, awizo (7 i 14 dni), odbiór w punkcie lub automacie i infolinia.
 slug: poczta-polska-sledzenie
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Poczta Polska to państwowy operator pocztowy, a **Pocztex** to jej usługa kurierska. Przesyłkę krajową lub zagraniczną sprawdzisz bez logowania w eMonitoringu (`poczta-polska.pl` i `pocztex.pl`) albo wklejając numer w pole powyżej (Poczta Polska używa m.in. numerów `PX…`, 19- lub 20-cyfrowych i `…PL`). Numer nadania znajdziesz na potwierdzeniu ze sklepu oraz w SMS-ach i e-mailach z powiadomieniami Poczty Polskiej.
@@ -123,8 +123,8 @@ Przesyłkę zagraniczną sprawdzisz tym samym numerem w eMonitoringu (gdy po sta
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – przykłady, komunikat o błędnym numerze, charakter informacyjny, kontakt@, nazwy statusów
 - [Poczta Polska: eMonitoring (English)](https://emonitoring.poczta-polska.pl/?lang=en) – angielskie nazwy statusów
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – śledzenie Pocztex
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – doręczenie, awizo, PUNKT i AUTOMAT, terminy, reklamacje, gwarancja, przekierowanie
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo 7 i 14 dni, przechowanie, zaginięcie, reklamacje zagraniczne
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – doręczenie, awizo, PUNKT i AUTOMAT, terminy, reklamacje, gwarancja, przekierowanie
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo 7 i 14 dni, przechowanie, zaginięcie, reklamacje zagraniczne
 - [Poczta Polska: Lista zdarzeń dla przesyłki](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – nazwy zdarzeń, które mogą się zmieniać, i stan każdego z nich (nieudana próba doręczenia w stanie „W doręczeniu”)
 - [Poczta Polska: FAQ odbioru w punkcie](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – sklepy partnerskie, automaty, brak przekierowania, „doręczono”, Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – powiadomienia, punkty, protokół szkody

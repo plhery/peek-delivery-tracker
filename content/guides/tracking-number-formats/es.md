@@ -4,7 +4,7 @@ description: ¿De qué empresa es tu número de seguimiento? Pégalo o reconóce
 slug: que-empresa-es-numero-de-seguimiento
 picture: Tres etiquetas con números de seguimiento divididos en colores, una lupa sobre el código de país CH y Pip, curioso.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Pega tu número de seguimiento en la casilla de abajo para saber qué empresa lleva tu paquete: Peek reconoce al transportista por su forma y con «Seguir tu paquete» ves su estado. Si aparece «Podría ser», varias empresas comparten ese formato y decide el correo de envío; si pegas un número de pedido de Amazon, Shein o Temu, Peek te indica dónde está el de seguimiento. A simple vista: `1Z` más 16 caracteres es UPS, cuatro cifras, una barra y ocho cifras es NACEX, y 13 caracteres con dos letras, nueve cifras y un código de país como `ES` o `PT` suelen ser un número postal (de Correos si acaba en `ES`). Los números que solo tienen 12, 14 o 22 cifras encajan con varias empresas.
@@ -167,7 +167,7 @@ Un número que no devuelve nada no siempre está mal escrito. Correos Express av
 - [NACEX: Seguimiento de envíos](https://www.nacex.es/irSeguimiento.do) – expedición en Agencia y Albarán, referencia alternativa de hasta 10 dígitos
 - [TIPSA: Localización de envíos](https://www.tip-sa.com/es/localizacion-envios) – 22 dígitos, código postal de destino, referencia e identificador
 - [InPost: Seguimiento del envío](https://www.inpost.es/seguimiento-del-envio) – número de expedición, ejemplo de 8 caracteres
-- [Mondial Relay España](https://www.mondialrelay.es/) – la dirección lleva a la web de InPost
+- [Mondial Relay España](https://www.inpost.es/) – la dirección lleva a la web de InPost
 - [Universal Parcel Scraper: Mondial Relay](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/mondial-relay) – número de envío de 8 cifras con el código postal del destinatario, código de marca y número de bulto en las de 10 y 12, código de barras de 26 cifras y sus dos dígitos de control
 - [Mondial Relay Bélgica: Suivi de colis](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10 o 12 cifras
 - [Universal Parcel Scraper: Paack](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/paack) – número de pedido o código de barras con el código postal de entrega, sin formato fijo; `PK` y 18 cifras en los paquetes de Evri International, `5340` y 14 cifras, números de paquete de SHEIN

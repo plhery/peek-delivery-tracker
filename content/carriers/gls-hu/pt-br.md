@@ -1,9 +1,9 @@
 ---
 title: Rastreamento GLS Hungria: códigos, lockers e contatos
-description: Rastreie encomendas da GLS Hungria: códigos de 10 e 11 dígitos, FlexDeliveryService, guarda de 5 dias em Parcel Shops e lockers, limite de 40 kg e contato.
+description: Rastreie encomendas da GLS Hungria: códigos de 10 e 11 dígitos, FlexDeliveryService, guarda de 5 dias úteis em Parcel Shops, limite de 40 kg e contato.
 slug: gls-hungary-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 A GLS Hungria (GLS Hungary, *GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, sediada em Alsónémedi perto de Budapeste) é a operação húngara da rede europeia de encomendas GLS. Oferecendo entrega padrão no próximo dia útil em toda a Hungria, junto a quase 1.000 GLS Parcel Shops, GLS Parcel Lockers e rotas europeias internacionais, atende tanto lojas virtuais quanto remetentes particulares (via *eCsomag* e Parcel Shops). Você pode consultar o histórico completo e opções de redirecionamento no [rastreador em inglês da GLS Hungria](https://gls-group.com/HU/en/parcel-tracking/) ou no [rastreador em húngaro](https://gls-group.com/HU/hu/csomagkovetes/), ou colar o código na caixa acima.
@@ -39,7 +39,7 @@ Segundo a [página inicial da GLS Hungria](https://gls-group.com/HU/en/home/) e 
 - **Prazos de transporte:** encomendas domésticas dentro da Hungria chegam em geral no **próximo dia útil** (`< 24 horas`), de segunda a sexta-feira em horário comercial, com **entrega aos sábados em Budapeste** e serviço opcional *Guaranteed24Service*. Envios europeus internacionais levam **24–48 horas** para países vizinhos e **48–120 horas** (em geral 72–120 horas) para países europeus mais distantes.
 - **Limites de peso e tamanho:** até **40 kg** (doméstico e exportação); dimensões máximas de **200 cm de comprimento × 80 cm de largura × 60 cm de altura**, com comprimento mais contorno máximo de **300 cm** (`2 × altura + 2 × largura + 1 × maior lado`).
 - **Entrega não realizada e entrega ao vizinho:** se não houver ninguém na primeira tentativa, a GLS verifica primeiro se um vizinho pode assinar e receber; caso contrário, o entregador deixa cartão de aviso e retorna ao depósito. Uma **segunda tentativa** é agendada, e uma **terceira tentativa** pode ser solicitada dentro do **prazo de guarda de 5 dias úteis** antes da devolução ao remetente.
-- **FlexDeliveryService, Parcel Shops e Lockers:** quando o remetente ativa o *FlexDeliveryService* (informando seu e-mail à GLS), você pode escolher outra data, endereço alternativo, retirada no depósito (**5 dias úteis**), quase 1.000 **GLS Parcel Shops** (**5 dias úteis** de guarda) ou um **GLS Parcel Locker** (**5 dias** de guarda; o aviso com o código de acesso vem por e-mail e Viber, ou por e-mail e SMS caso você não use Viber).
+- **FlexDeliveryService, Parcel Shops e Lockers:** quando o remetente ativa o *FlexDeliveryService* (informando seu e-mail à GLS), você pode escolher outra data, endereço alternativo, retirada no depósito (**5 dias úteis**), quase 1.000 **GLS Parcel Shops** (**5 dias úteis** de guarda) ou um **GLS Parcel Locker** (**7 dias corridos** segundo a [página de lockers da GLS](https://gls-group.com/HU/en/gls-points/parcel-lockers/), **5 dias úteis** segundo o FAQ e os termos; o aviso com o código de acesso vem por e-mail e Viber, ou por e-mail e SMS caso você não use Viber).
 - **Pagamento na entrega (COD):** encomendas contra reembolso podem ser pagas com cartão bancário quando o remetente ativou *BankCardService* junto a *CashService* (e em Parcel Shops habilitados).
 - **Importações de fora da UE:** pedidos vindos de fora da UE sujeitam-se ao imposto aduaneiro de €3 em remessas até €150 e à taxa de manuseio da UE de €2 por item segundo a [Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), salvo recolhimento no checkout; veja [encomendas retidas na alfândega](guide:customs).
 
@@ -78,7 +78,7 @@ Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou 
 
 ### Por quanto tempo a GLS Hungria guarda uma encomenda em um Parcel Shop ou Locker?
 
-A GLS Hungria guarda encomendas por **5 dias úteis** em um GLS Parcel Shop ou depósito e por **5 dias** em um GLS Parcel Locker antes de devolvê-las ao remetente.
+A GLS Hungria guarda encomendas por **5 dias úteis** em um GLS Parcel Shop ou depósito. Para um GLS Parcel Locker, a página de lockers da GLS informa **7 dias corridos**, mas o FAQ e os termos **5 dias úteis**, então não espere mais do que isso. A encomenda não retirada volta ao remetente.
 
 ### Quantas tentativas de entrega a GLS Hungria faz?
 
@@ -93,7 +93,7 @@ A GLS Hungria aceita pacotes de até **40 kg**, com dimensões máximas de **200
 Destinatários podem ligar para **`+36 29 886-700`** (remetentes: `+36 29 88 66 70`), enviar e-mail para `info@gls-hungary.com` ou usar o formulário em [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – entrega doméstica em `< 24h`, entrega na UE em 24–48h / 48–120h, quase 1.000 Parcel Shops, guarda de 5 dias úteis no Parcel Shop / 5 dias no Locker e alertas de fraude
+- [GLS Hungary: Home (English)](https://gls-group.com/HU/en/home/) – entrega doméstica em `< 24h`, entrega na UE em 24–48h / 48–120h, quase 1.000 Parcel Shops, guarda de 5 dias úteis no Parcel Shop e alertas de fraude
 - [GLS Hungary: Parcel Tracking (English)](https://gls-group.com/HU/en/parcel-tracking/) – portal público de rastreamento
 - [GLS Hungary: Csomagkövetés (Hungarian)](https://gls-group.com/HU/hu/csomagkovetes/) – portal de rastreamento em húngaro
 - [GLS Hungary: FAQ (English)](https://gls-group.com/HU/en/faq/) – limites de 40 kg / `200×80×60 cm` / `300 cm`, entrega aos sábados em Budapeste, entrega a vizinho, 2ª/3ª tentativas, FlexDeliveryService, avisos de locker por Viber/SMS, pagamento na entrega com BankCardService, recusa por dano, `+36 29 886-700` e `+36 29 88 66 70`

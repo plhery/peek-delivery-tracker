@@ -3,7 +3,7 @@ title: Sledovanie NACEX: číslo, španielske stavy a kontakt
 description: Sledujte balík NACEX v Španielsku, Portugalsku alebo Andorre: formát pobočka/dodací list, španielske stavy, body NACEX.shop, dodacie lehoty a 900 100 000.
 slug: nacex-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sledujte balík NACEX v Španielsku, Portugalsku, Andorre a Holandsku zadaním jeho čísla zásielky (4-miestny kód franšízovej pobočky, lomka a 8-miestne číslo dodacieho listu) na [nacex.es](https://www.nacex.es/) alebo do poľa vyššie. Spoločnosť NACEX, založená v roku 1995 a patriaca do skupiny Logista, prevádzkuje vyše 4 000 bodov NACEX.shop a boxov a nevie vyhľadávať podľa čísla objednávky ani PSČ; zákaznícka podpora v Španielsku je na čísle 900 100 000 alebo na atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Riadky `Solución de entrega…` sú dohody, nie konce: balík sa znova pohne. N
 
 **Body NACEX.shop:** viac ako 4 000 obchodov a boxov v Španielsku a Portugalsku, mnohé otvorené cez víkendy. Balík poslaný tam je pripravený na vyzdvihnutie nasledujúci pracovný deň od 09:00 alebo do 12:00 podľa konkrétneho bodu a NACEX vám dá vedieť, keď tam bude. [NACEX Finder](https://www.nacex.es/irCerca.do) zobrazuje body a pobočky. NACEX nezverejňuje úložnú lehotu pre body ani boxy.
 
-**Na pobočke NACEX:** balík čaká až 15 dní, potom sa vracia odosielateľovi. Dajte pobočke vedieť, že prídete, a vyzdvihnite ho od pondelka do piatka; otváracie hodiny sa líšia podľa pobočky. Niekto iný, kto balík vyzdvihuje za vás, potrebuje vaše podpísané splnomocnenie a fotokópiu vášho dokladu totožnosti.
+**Na pobočke NACEX:** balík čaká až 15 dní, potom sa vracia odosielateľovi. Dajte pobočke vedieť, že prídete, a vyzdvihnite ho od pondelka do piatka; otváracie hodiny sa líšia podľa pobočky. Niekto iný, kto balík vyzdvihuje za vás, potrebuje vaše podpísané splnomocnenie a fotokópiu vášho dokladu totožnosti, alebo bezpečnostný PIN, ktorý vám NACEX posiela SMS správou alebo e-mailom.
 
 Sobotné doručenie od 09:00 do 13:00 je platená doplnková služba pre mestá s franšízovou pobočkou NACEX a až 15 km okolo nej; na Kanárske ostrovy sa doručujú len dokumenty. Nedele nie sú pracovné dni. Balík môžete pri dverách odmietnuť tým, že to poviete kuriérovi.
 
@@ -78,13 +78,11 @@ Sledovanie ukazuje `Entregado`, ale nič nemáte? Pozrite [doručené, ale nedos
 
 Stránky NACEX uvádzajú tieto kanály bez otváracích hodín pre telefón, e-mail či chat:
 
-- **Španielsko:** 900 100 000, bezplatne (+34 na anglických stránkach, ktoré neuvádzajú, či číslo funguje zo zahraničia), atencion.cliente@nacex.com a živý chat na [stránke kontaktov](https://www.nacex.es/irContactenosContacto.do).
+- **Španielsko:** +34 919 34 10 05 alebo 900 100 000, bezplatne (+34 na anglických stránkach, ktoré neuvádzajú, či číslo funguje zo zahraničia), atencion.cliente@nacex.com a živý chat na [stránke kontaktov](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** bez vlastného telefónu či e-mailu; použite španielske kanály a kartu Andorra vo vyhľadávači Finder.
 - **Portugalsko:** 800 200 077, bezplatne, atencao.cliente@nacex.com a chat na [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Vaša miestna pobočka:** v NACEX Finder vyššie.
 - **Reklamácie:** [stránka reklamácií](https://www.nacex.es/irReclamaciones.do) NACEX.
-
-Kontaktné stránky NACEX neuvádzajú žiadne číslo WhatsApp.
 
 ## Sledovanie balíkov NACEX v Peek
 
@@ -108,7 +106,7 @@ So službou NACEX 19:00 H prebieha doručenie pred 19:00 nasledujúceho pracovn�
 
 ### Ako dlho drží pobočka NACEX balík?
 
-Až 15 dní na franšízovej pobočke NACEX, kým sa vráti odosielateľovi; dajte pobočke vedieť a vyzdvihnite ho od pondelka do piatka (niekto iný potrebuje vaše podpísané splnomocnenie a fotokópiu dokladu totožnosti).
+Až 15 dní na franšízovej pobočke NACEX, kým sa vráti odosielateľovi; dajte pobočke vedieť a vyzdvihnite ho od pondelka do piatka (niekto iný potrebuje vaše podpísané splnomocnenie a fotokópiu dokladu totožnosti, alebo váš PIN).
 
 ### Môžem zmeniť doručovaciu adresu balíka NACEX?
 

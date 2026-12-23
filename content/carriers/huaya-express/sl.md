@@ -3,7 +3,7 @@ title: Huaya Express sledenje: številke HYYT in kje se ustavijo
 description: Sledite paketu Huaya Express (华亚运通) iz Guangdžova: oblika HYYT…GZ, pomen skeniranj, zakaj se posodobitve ustavijo ob predaji in stiki.
 slug: huaya-express-sledenje-posiljki
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) je špediter iz Guangdžova, ki pošilja spletna naročila s Kitajske v tujino. Huaya ne objavlja oblike številk; tovorni listi, ki jih Peek pozna, so `HYYT`, dvanajst števk in `GZ`: prilepite svojega v zgornje polje ali sledite povezavi 物流跟踪 (sledenje logistike) v zgornjem meniju hyytgz.com. Sledenje Huaya se konča pri `It has been handed over to the service provider.` ali po nekaj skeniranjih lokalnega prevoznika (v ZDA včasih vse do `Delivered`) in nikoli ne imenuje tega prevoznika ali njegove številke, razen na liniji prek DHL v Nemčiji in na liniji v Mehiko, kjer kopira skeniranja DHL in J&T Express, ter na švedski liniji, ki imenuje Early Bird.
@@ -63,7 +63,7 @@ Zapis sledenja Huaya ne navaja dostavnega podjetja in druge številke, razen DHL
 
 Kar navaja hyytgz.com, vse v kitajščini:
 
-- **Telefon**: 18039073131, ki ga spletno mesto imenuje servisna linija podjetja (公司服务热线). Je kitajska mobilna številka: ob klicu izven celinske Kitajske dodajte +86. Delovni čas ali jeziki niso navedeni.
+- **Telefon**: 18039073131, ki ga spletno mesto imenuje servisna linija podjetja (公司服务热线), 19927659392 in na strani za stik 15659593733 (tudi WeChat). To so kitajske mobilne številke: ob klicu izven celinske Kitajske dodajte +86. Delovni čas ali jeziki niso navedeni.
 - **E-pošta**: 2065332407@qq.com, naslov QQ Mail, označen kot e-pošta podjetja (公司邮箱).
 - **Obrazec**: stran 投诉建议 (pritožbe in predlogi) zahteva vaše ime, mobilno številko, e-poštni naslov in sporočilo.
 - **Lokacija**: okrožje Baiyun v Guangdžovu (广州市白云区), kot navaja noga njenih strani.
@@ -96,7 +96,7 @@ Del poti Huaya se konča, ko lokalni prevoznik v vaši državi po uvozni carini 
 
 ### Na koga se obrnem glede izgubljenega ali zakasnelega paketa Huaya Express?
 
-Obrnite se na trgovino ali tržnico, kjer ste kupili: pogoji reklamacij Huaya so napisani za pošiljatelje, hyytgz.com pa navaja le kitajsko mobilno servisno linijo (`18039073131`), naslov QQ Mail (`2065332407@qq.com`) in obrazec za pritožbe, vse v kitajščini, brez ene same strani za prejemnike.
+Obrnite se na trgovino ali tržnico, kjer ste kupili: pogoji reklamacij Huaya so napisani za pošiljatelje, hyytgz.com pa navaja le kitajske mobilne številke (`18039073131`, `19927659392`, `15659593733`), naslov QQ Mail (`2065332407@qq.com`) in obrazec za pritožbe, vse v kitajščini, brez ene same strani za prejemnike.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (domača stran)](http://hyytgz.com/) – ime in logotip podjetja, trgovine, za katere dela, glavne storitve, povezave 物流跟踪 (sledilnik v kitajščini in angleščini, 17TRACK), servisna linija, e-pošta podjetja, naslov Baiyun

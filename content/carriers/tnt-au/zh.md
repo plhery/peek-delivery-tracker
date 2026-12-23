@@ -3,7 +3,7 @@ title: TNT 澳大利亚（TNT Australia）物流查询：国内单号、状态�
 description: 查询澳大利亚 TNT 国内快递运单：了解 3 字母加 9 数字单号、网点扫描含义、周一至周五再派送规则及 13 11 50 热线。
 slug: tnt-australia-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 TNT 澳大利亚（*TNT Express Australia*，正与 FedEx Express 整合）通过遍布全澳的分拨站承运包裹、文件和托盘（[tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)）。国际件使用单独的追踪系统（参见 [TNT](carrier:tnt)）；澳大利亚国内运单则在 [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx) 提供专用查询。
@@ -41,7 +41,7 @@ TNT Australia 国内运单详情页展示四列信息——`Status`、`Date`、`
 
 [TNT Australia 帮助中心](https://www.tnt.com/express/en_au/site/support.html) 说明了错过派送或需要改期时的处理方式：
 
-- **若司机留有通知单：** 通过 TNT 的 Re-delivery Service 在线预约新的派送日期。
+- **若司机留有通知单：** 在 TNT 的 [Sorry We Missed You](https://www.tnt.com.au/swmy/) 网站输入通知单上的单号，预约重新派送或到分拨站自提。如果通知单注明包裹已送到代收门店（FedEx / TNT Local Exchange），请在[派送尝试之日起 7 天内](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html)携带通知单和带照片的证件前往领取，逾期将退回寄件人。
 - **若未留通知单（或尚未首次派送）：** 携带运单号、完整收货地址与期望再派送日期联系 TNT Australia。
 - **仅限周一至周五再派送：** TNT Australia 说明改期再派送仅安排在周一至周五进行。
 - **`New delivery address required`：** 包裹将一直保存在 `Depot` 栏所列分拨站，直到你提供新地址或前往自提，请联系 TNT Australia。另见 [派送未成功指南](guide:missed-delivery)（英文） 和 [物流停止更新怎么办](guide:tracking-not-updating)（英文）。

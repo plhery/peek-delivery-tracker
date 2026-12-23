@@ -3,7 +3,7 @@ title: Chronopost izsekošana: numuri, statusi un Pickup punkti
 description: Izsekojiet Chronopost paku no Francijas: 13 un 15 rakstzīmju DPD numuri, franču statusu tulkojumi, 8 dienu Pickup glabāšana un 09 69 39 13 91.
 slug: chronopost-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost ir Francijas grupas La Poste Groupe eksprespaku pārvadātājs (Geopost daļa līdzās DPD). Ielīmējiet savu 13 rakstzīmju (`XY…FR`, `…JB`/`JF`/`TS`), `XN` + 12 ciparu vai 14/15 rakstzīmju pakas numuru augstāk esošajā lodziņā (vai vietnē chronopost.fr), lai izsekotu sūtījumu — zemāk atradīsiet latviešu tulkojumus Chronopost franču statusiem, glabāšanas termiņus Pickup punktos un pakomātos (8 un 5 dienas), kā arī atbalsta kontaktus.
@@ -66,7 +66,7 @@ Pickup punktā vai pakomātā vajadzīgs Pickup Pass (QR kods) vai e-pastā vai 
 Paša Chronopost kontaktlapa ir vietnē chronopost.fr. La Poste Groupe un Pickup min arī:
 
 - **Léonard**, Chronopost čatbotu, piegādes jautājumiem; sarežģīti gadījumi nonāk pie konsultanta.
-- **Tālruni** 09 69 39 13 91.
+- **Tālruni** 09 69 39 13 91 (parastais zvana tarifs), no pirmdienas līdz piektdienai plkst. 8.00–19.00, izņemot svētku dienas, un sestdienās plkst. 8.00–12.00 pēc Francijas laika.
 - Shop2Shop pakām: chronoshop2shop.fr.
 
 Ja Chronopost atstāj rakstisku, datētu un parakstītu sūdzību bez atbildes vismaz divus mēnešus vai Jūs apstrīdat tā atbildi, gada laikā no sūdzības vērsieties pie Médiateur du Groupe La Poste.

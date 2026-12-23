@@ -3,10 +3,10 @@ title: DPD 德国物流查询：14 位单号、状态与自提点
 description: 查询德国 DPD 包裹：14 位运单号查找、英文状态中文对照、Predict 两小时派送窗口、Pickup 自提点保管期限与客服电话。
 slug: dpd-tracking-germany
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-德国的 DPD 主体为 DPD Deutschland GmbH，是隶属 Geopost 网络的包裹快递公司，拥有 10,000 个 Pickup 合作包裹点。你可以在 DPD 官方查询页面输入 14 位包裹单号（加上邮编可看完整详情），或直接将单号粘贴到上方输入框中。单号可在商家的发货确认邮件及 DPD 的邮件或短信中找到。
+德国的 DPD 主体为 DPD Deutschland GmbH，是隶属 Geopost 网络的包裹快递公司，拥有[超过 12,000 个包裹取件点](https://www.dpd.com/de/de/)。你可以在 DPD 官方查询页面输入 14 位包裹单号（加上邮编可看完整详情），或直接将单号粘贴到上方输入框中。单号可在商家的发货确认邮件及 DPD 的邮件或短信中找到。
 
 ## DPD 运单号：在哪里查找
 

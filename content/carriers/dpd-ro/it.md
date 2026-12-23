@@ -3,7 +3,7 @@ title: Tracking DPD Romania: stati, Smart Control e contatti
 description: Traccia un pacco DPD Romania: numero AWB a 11 cifre, stati in inglese e romeno, Smart Control, locker, uffici e assistenza.
 slug: tracking-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) è il corriere del gruppo Geopost in Romania, attivo dal 2008 con sede a Mogoșoaia, Ilfov. Ogni pacco ha il proprio numero di lettera di vettura (*waybill* o AWB): traccialo su tracking.dpd.ro (disponibile anche in inglese), tramite il link Smart Control nell'SMS di consegna DPD oppure nel box qui sopra.
@@ -71,7 +71,7 @@ Per rimborso o nuovo invio chiedi al negozio, che detiene il contratto con DPD.
 
 **Reclami.** Sia mittente sia destinatario possono presentare reclamo entro 6 mesi dalla spedizione con il modulo DPD: via e-mail a reclamatii@dpd.ro, online, presso un punto DPD presidiato o con raccomandata. DPD decide entro 3 mesi e paga entro 15 giorni dalla decisione. Per smarrimento o danno senza valore dichiarato né contrassegno, DPD risarcisce 5 volte il costo del servizio. Entro 1 anno dalla spedizione puoi rivolgerti anche ad ANCOM (autorità romena per le comunicazioni) o al tribunale. Vedi [pacchi smarriti](guide:lost-parcel).
 
-**Dogana.** Gli acquisti online da fuori UE prevedono dal 1° luglio 2026 un dazio UE di 3 € per tipo di prodotto sui pacchi fino a 150 € e dal 1° novembre 2026 una tariffa di gestione dell'Unione di 2 € per tipo di prodotto di qualsiasi valore. Le pagine di DPD Romania non chiariscono come li applica: chiedi al negozio se erano inclusi. L'avviso del 22 dicembre 2025 spiega inoltre la tariffa fissa romena di 25 RON per ogni pacco extra-UE dichiarato sotto i 150 €, introdotta il 1° gennaio 2026: la pagano venditore, mittente o marketplace, e DPD la riscuote da loro. Vedi [pacchi fermi in dogana](guide:customs).
+**Dogana.** Gli acquisti online da fuori UE prevedono dal 1° luglio 2026 un dazio UE di 3 € per tipo di prodotto sui pacchi fino a 150 € e dal 1° novembre 2026 una tariffa di gestione dell'Unione di 2 € per tipo di prodotto di qualsiasi valore. Secondo le condizioni di DPD Romania, dazi, IVA e altre imposte di importazione vengono fatturati al destinatario: chiedi al negozio se erano inclusi nel prezzo. La tassa romena di 25 RON a pacco non si applica più dal 1° novembre 2026. Vedi [pacchi fermi in dogana](guide:customs).
 
 ## Contatti e assistenza clienti DPD Romania
 
@@ -126,11 +126,11 @@ Sì. Il portale DPD offre una versione inglese e Peek mostra le diciture inglesi
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1–2 giorni lavorativi, pagamento con carta
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – pagamento alla consegna
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – app, dashboard destinatario
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativi, giacenza, rifiuto, tempi di consegna e reso, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativi, giacenza, rifiuto, tempi di consegna e reso, imposte di importazione, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – reclami, indennizzo
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – dal 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – azienda, sede legale
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – tariffa romena sui pacchi
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – fine della tassa romena di 25 RON a pacco
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – SMS ed e-mail falsi
 - [Commissione europea: riforma doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 € per tipo di prodotto fino a 150 € dal 1° luglio 2026, tariffa di 2 € dal 1° novembre 2026
 - [Commissione europea: guida al dazio di 3 € e alla tariffa di gestione dell'Unione (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € per tipo di prodotto di qualunque valore

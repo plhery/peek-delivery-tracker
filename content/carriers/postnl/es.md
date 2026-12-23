@@ -3,7 +3,7 @@ title: PostNL seguimiento: números, estados y entrega en España
 description: Seguimiento de PostNL desde España: cómo son los números NL y 3S, qué dicen los estados de postnl.post, quién te entrega el paquete y a quién preguntar si se para.
 slug: postnl-seguimiento
 published: 2026-11-01
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 PostNL es el operador postal de los Países Bajos. Lleva al extranjero los paquetes y cartas de tiendas neerlandesas y, a través de Spring GDS, su filial internacional, los de vendedores online de todo el mundo. Puedes seguirlos en [postnl.post](https://postnl.post/), la web de seguimiento internacional de PostNL (en inglés), o en la casilla de arriba. En España te lo entrega un transportista local, a menudo el servicio postal. El número está en el correo de envío de la tienda o en la página de tu pedido.
@@ -104,8 +104,8 @@ A menudo sí. Spring GDS, la filial internacional de PostNL, dice que al entrar 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 números, barra de progreso, textos de los escaneos, respuestas «not found» e «incorrect», destino, remisión a la tienda
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – códigos 3S de 13 o 15 caracteres, código de cliente en letras, números S10 con NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU con 3S de 13 caracteres (en España, sin Canarias, Ceuta ni Melilla), código de barras del socio, C/CW para Canarias, LA/LW, RI/RF, UL
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – códigos 3S de 13 o 15 caracteres, código de cliente en letras, números S10 con NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU con 3S de 13 caracteres (en España, sin Canarias, Ceuta ni Melilla), código de barras del socio, C/CW para Canarias, LA/LW, RI/RF, UL
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – parte del grupo PostNL, comercio electrónico transfronterizo
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – servicio postal local (Correos entre los ejemplos), socio local, primer escaneo, pausas en tránsito y en aduana, entregado sin recibir, reclamaciones, devoluciones, nuevas entregas, sin contacto con los consumidores
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – las consultas de seguimiento, a la tienda

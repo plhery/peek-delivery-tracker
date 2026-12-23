@@ -3,7 +3,7 @@ title: NACEX-seuranta: numero, espanjan tilat ja yhteystiedot
 description: Seuraa NACEX-pakettia Espanjassa, Portugalissa tai Andorrassa: toimipiste/lähetysluettelomuoto, espanjan tilat, NACEX.shop-pisteet, toimitusajat ja 900 100 000.
 slug: nacex-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Seuraa NACEX-pakettia Espanjassa, Portugalissa, Andorrassa ja Alankomaissa syöttämällä sen lähetysnumero (4-numeroinen franchising-toimipiste, vinoviiva ja 8-numeroinen lähetysluettelo) osoitteessa [nacex.es](https://www.nacex.es/) tai yllä olevaan kenttään. Vuonna 1995 perustettu Logista-konserniin kuuluva NACEX operoi yli 4 000 NACEX.shop-pistettä ja -pakettiautomaattia eikä pysty hakemaan tilausnumerolla tai postinumerolla; Espanjan asiakaspalveluun saat yhteyden soittamalla 900 100 000 tai sähköpostitse osoitteeseen atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Rivit `Solución de entrega…` ovat järjestelyjä, eivät päätepisteitä: pa
 
 **NACEX.shop-pisteet:** yli 4 000 liikettä ja pakettiautomaattia Espanjassa ja Portugalissa, monet auki viikonloppuisin. Sinne lähetetty paketti on noudettavissa seuraavana arkipäivänä klo 09:00 alkaen tai klo 12:00 mennessä pisteestä riippuen, ja NACEX ilmoittaa sen saapumisesta. [NACEX Finder](https://www.nacex.es/irCerca.do) listaa pisteet ja toimipisteet. NACEX ei julkaise säilytysaikaa pisteille tai automaateille.
 
-**NACEX-toimipisteessä:** pakettia säilytetään enintään 15 päivää, minkä jälkeen se palaa lähettäjälle. Ilmoita toimipisteelle tulostasi ja nouda paketti maanantaista perjantaihin; aukioloajat vaihtelevat toimipisteittäin. Puolestasi noutava henkilö tarvitsee allekirjoittamasi valtakirjan ja valokopion henkilöllisyystodistuksestasi.
+**NACEX-toimipisteessä:** pakettia säilytetään enintään 15 päivää, minkä jälkeen se palaa lähettäjälle. Ilmoita toimipisteelle tulostasi ja nouda paketti maanantaista perjantaihin; aukioloajat vaihtelevat toimipisteittäin. Puolestasi noutava henkilö tarvitsee allekirjoittamasi valtakirjan ja valokopion henkilöllisyystodistuksestasi – tai turva-PIN-koodin, jonka NACEX lähettää sinulle tekstiviestillä tai sähköpostilla.
 
 Lauantaitoimitus klo 09:00–13:00 on maksullinen lisäpalvelu paikkakunnille, joilla on NACEXin franchising-toimipiste, sekä enintään 15 km säteelle siitä; Kanariansaarille toimitetaan vain asiakirjoja. Sunnuntait eivät ole arkipäiviä. Voit kieltäytyä paketista ovella ilmoittamalla asiasta kuriirille.
 
@@ -78,13 +78,11 @@ Näyttääkö seuranta `Entregado`, mutta et ole saanut mitään? Katso [merkitt
 
 NACEXin sivustot ilmoittavat seuraavat kanavat ilman aukioloaikoja puhelimelle, sähköpostille tai chatille:
 
-- **Espanja:** 900 100 000, maksuton (+34 englanninkielisillä sivuilla, joilla ei kerrota toimiiko numero ulkomailta), atencion.cliente@nacex.com ja live-chat [yhteystietosivulla](https://www.nacex.es/irContactenosContacto.do).
+- **Espanja:** +34 919 34 10 05 tai 900 100 000, maksuton (+34 englanninkielisillä sivuilla, joilla ei kerrota toimiiko numero ulkomailta), atencion.cliente@nacex.com ja live-chat [yhteystietosivulla](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** ei omaa puhelinnumeroa tai sähköpostia; käytä Espanjan kanavia ja Finderin Andorra-välilehteä.
 - **Portugali:** 800 200 077, maksuton, atencao.cliente@nacex.com ja chat osoitteessa [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Paikallinen toimipisteesi:** yllä olevasta NACEX Finderista.
 - **Reklamaatiot:** NACEXin [reklamaatiosivu](https://www.nacex.es/irReclamaciones.do).
-
-NACEXin yhteystietosivuilla ei ole WhatsApp-numeroa.
 
 ## NACEX-pakettien seuranta Peekillä
 
@@ -108,7 +106,7 @@ NACEX 19:00 H -palvelulla toimitus tapahtuu ennen klo 19:00 seuraavana arkipäiv
 
 ### Kuinka kauan NACEX-toimipiste säilyttää pakettia?
 
-Enintään 15 päivää NACEXin franchising-toimipisteessä ennen palautusta lähettäjälle; ilmoita toimipisteelle ja nouda maanantaista perjantaihin (toinen henkilö tarvitsee allekirjoittamasi valtakirjan ja valokopion henkilöllisyystodistuksestasi).
+Enintään 15 päivää NACEXin franchising-toimipisteessä ennen palautusta lähettäjälle; ilmoita toimipisteelle ja nouda maanantaista perjantaihin (toinen henkilö tarvitsee allekirjoittamasi valtakirjan ja valokopion henkilöllisyystodistuksestasi – tai PIN-koodisi).
 
 ### Voinko muuttaa NACEX-paketin toimitusosoitetta?
 

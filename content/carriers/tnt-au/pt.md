@@ -3,7 +3,7 @@ title: Rastreio TNT Australia: números, estados e apoio
 description: Segue envios domésticos TNT Australia: códigos de 3 letras + 9 dígitos, estados de depósito, nova entrega seg–sex e linha de apoio 13 11 50.
 slug: rastreio-tnt-australia
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A TNT Australia (*TNT Express Australia*, em integração com a FedEx Express) transporta encomendas, documentos e paletes por toda a Austrália através dos seus depósitos ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Os envios internacionais têm um rastreio separado (ver [TNT](carrier:tnt)); os envios domésticos australianos dispõem de uma consulta própria em [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ A página de detalhe doméstico da TNT Australia apresenta quatro colunas — `S
 
 O [Centro de Ajuda da TNT Australia](https://www.tnt.com/express/en_au/site/support.html) explica como proceder quando falhas uma entrega ou precisas de remarcar:
 
-- **Se o motorista deixou um aviso:** usa o TNT Re-delivery Service para marcar uma nova data de entrega.
+- **Se o motorista deixou um aviso:** introduz o número do aviso no site [Sorry We Missed You](https://www.tnt.com.au/swmy/) da TNT para marcares nova entrega ou a recolha no depósito. Se o aviso disser que a encomenda está numa loja (FedEx / TNT Local Exchange), tens [7 dias a contar da tentativa de entrega](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) para a levantar com o aviso e um documento com fotografia; depois, volta ao remetente.
 - **Se não foi deixado aviso (ou se ainda não houve tentativa de entrega):** contacta a TNT Australia com o número de expedição, a morada completa e a data desejada para a nova entrega.
 - **Novas entregas apenas de segunda a sexta-feira:** a TNT Australia refere que as encomendas só podem ser entregues novamente entre segunda e sexta-feira.
 - **`New delivery address required`:** a encomenda permanece no depósito indicado na coluna `Depot` até dares outra morada ou a levantares; contacta a TNT Australia. Consulta também os guias de [entrega falhada](guide:missed-delivery) e [quando o rastreio deixa de atualizar](guide:tracking-not-updating).

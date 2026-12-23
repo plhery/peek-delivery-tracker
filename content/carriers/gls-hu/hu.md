@@ -1,9 +1,9 @@
 ---
 title: GLS Hungary csomagkövetés: számok, automaták, segítség
-description: GLS Magyarország csomagkövetés: 10–11 jegyű csomagszámok, FlexDeliveryService, 5 napos automata és CsomagPont őrzés, 40 kg határ és +36 29 886-700 ügyfélszolgálat.
+description: GLS Magyarország csomagkövetés: 10–11 jegyű csomagszámok, FlexDeliveryService, 5 munkanapos CsomagPont-őrzés, 40 kg határ és +36 29 886-700 ügyfélszolgálat.
 slug: gls-magyarorszag-csomagkovetes
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 A GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, székhely: Alsónémedi) az európai GLS csomaglogisztikai hálózat magyarországi vállalata. Belföldön jellemzően másnapi (24 órán belüli) kiszállítást kínál, közel 1000 GLS CsomagPonttal, GLS Csomagautomatákkal és nemzetközi európai fuvarozással webáruházak, vállalatok és eseti feladók (*eCsomag*, CsomagPont) számára. A részletes csomagkövetést és átirányítási lehetőségeket a [GLS Hungary csomagkövetés oldalán](https://gls-group.com/HU/hu/csomagkovetes/) érheted el, vagy beillesztheted a csomagszámot a fenti mezőbe.
@@ -39,7 +39,7 @@ A [GLS Hungary főoldal](https://gls-group.com/HU/hu/home/), a [GYIK](https://gl
 - **Átfutási idők:** belföldön a felvételt követő **következő munkanapon** (24 órán belül) kézbesít a GLS hétfőtől péntekig munkaidőben (Budapesten szombati kézbesítés is elérhető, emellett feláras *Guaranteed24Service* választható). A szomszédos országokba **24–48 óra**, a távolabbi európai országokba **48–120 óra** (jellemzően 72–120 óra) a sztenderd szállítási idő.
 - **Súly- és mérethatárok:** legfeljebb **40 kg** (belföldön és exportnál egyaránt); maximális méret **200 cm hossz × 80 cm szélesség × 60 cm magasság**, és legfeljebb **300 cm körméret + hossz** (`2 × magasság + 2 × szélesség + 1 × leghosszabb oldal`).
 - **Sikertelen kézbesítés és szomszédnál történő átadás:** ha nem vagy otthon az első kézbesítéskor, a futár először megpróbálhatja aláírás ellenében egy szomszédnak átadni a csomagot; ha ez nem lehetséges, értesítőt hagy és visszaviszi a csomagot a depóba. Következik a **második kiszállítási kísérlet**, és a címzett kérésére az **5 munkanapos tárolási időn** belül **harmadik kísérlet** is kérhető, mielőtt a csomag visszakerül a feladóhoz.
-- **FlexDeliveryService, CsomagPont és Automata:** ha a feladó bekapcsolta a *FlexDeliveryService* szolgáltatást, online választhatsz új kézbesítési napot, más címet, depóbeli átvételt (**5 munkanap**), közel 1000 **GLS CsomagPont** egyikét (**5 munkanap** őrzés) vagy **GLS Csomagautomatát** (**5 nap** őrzés; a nyitókód e-mailben és Viberen, Viber hiányában pedig e-mailben és SMS-ben érkezik).
+- **FlexDeliveryService, CsomagPont és Automata:** ha a feladó bekapcsolta a *FlexDeliveryService* szolgáltatást, online választhatsz új kézbesítési napot, más címet, depóbeli átvételt (**5 munkanap**), közel 1000 **GLS CsomagPont** egyikét (**5 munkanap** őrzés) vagy **GLS Csomagautomatát** (a GLS [automataoldala](https://gls-group.com/HU/hu/gls-atadopontok/automata/) szerint **7 naptári nap**, a GYIK és az ÁÜF szerint **5 munkanap** őrzés; a nyitókód e-mailben és Viberen, Viber hiányában pedig e-mailben és SMS-ben érkezik).
 - **Utánvét kártyával:** a feladó által aktivált *BankCardService* és *CashService* esetén az utánvét bankkártyával is kifizethető (valamint a támogatott CsomagPontokon).
 - **EU-n kívüli rendelések:** az EU-n kívülről érkező csomagokra az [EU vámreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) alapján a 150 euróig érvényes 3 eurós vám és tételenként 2 eurós uniós kezelési díj vonatkozik, ha a webshop nem rendezte a vásárláskor; lásd [vámkezelés alatt álló csomagok](guide:customs).
 
@@ -78,7 +78,7 @@ Választhatsz értesítési beállítást: „Every scan”, „Important steps�
 
 ### Mennyi ideig tárolja a GLS Hungary a csomagot CsomagPonton vagy automatában?
 
-GLS CsomagPonton és depóban **5 munkanapig**, GLS Csomagautomatában pedig **5 napig** vehető át a csomag, mielőtt visszaküldik a feladónak.
+GLS CsomagPonton és depóban **5 munkanapig** vehető át a csomag. Csomagautomatában a GLS automataoldala szerint **7 naptári napig**, a GYIK és az ÁÜF szerint viszont **5 munkanapig**, ezért ennél tovább ne várj. Az át nem vett csomagot visszaküldik a feladónak.
 
 ### Hány kézbesítési kísérletet tesz a GLS Hungary?
 
@@ -93,7 +93,7 @@ A maximális súly **40 kg**, a maximális méret **200 cm (hossz) × 80 cm (sz�
 Címzetteknek **`+36 29 886-700`** (feladóknak `+36 29 88 66 70`), e-mail cím: `info@gls-hungary.com`, online űrlap: [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary: Főoldal](https://gls-group.com/HU/hu/home/) – belföldi 24 órás szállítás, nemzetközi idők, közel 1000 CsomagPont, 5 munkanapos CsomagPont / 5 napos automata őrzés és csalási figyelmeztetés
+- [GLS Hungary: Főoldal](https://gls-group.com/HU/hu/home/) – belföldi 24 órás szállítás, nemzetközi idők, közel 1000 CsomagPont, 5 munkanapos CsomagPont- és automataőrzés, csalási figyelmeztetés
 - [GLS Hungary: Csomagkövetés](https://gls-group.com/HU/hu/csomagkovetes/) – nyilvános csomagkövető oldal
 - [GLS Hungary: GYIK](https://gls-group.com/HU/hu/gyik/) – szállítási idők, 40 kg / `200×80×60 cm` / `300 cm` határok, FlexDeliveryService, szomszédos átvétel, 2–3 kísérlet, Viber/SMS értesítés és elérhetőségek
 - [GLS Hungary: FAQ (angol)](https://gls-group.com/HU/en/faq/) – angol nyelvű GYIK és `+36 29 886-700` / `+36 29 88 66 70` telefonszámok

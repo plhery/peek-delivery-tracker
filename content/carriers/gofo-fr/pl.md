@@ -3,7 +3,7 @@ title: Śledzenie GOFO France: numery GFFR, statusy i pomoc
 description: Śledź paczkę GOFO we Francji: jak wygląda numer GFFR lub CIFR, co oznaczają francuskie statusy GOFO i do kogo się zwrócić, gdy przesyłka się opóźnia lub ginie.
 slug: gofo-france-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO France to francuska sieć kurierska firmy GOFO, działającej w kilku krajach, która doręcza przesyłki na terenie Francji. Na liście przewoźników w Peek znajdziesz ją również pod nazwą CIRRO Parcel France. Jej numery śledzenia zaczynają się od `GFFR` lub `CIFR`: paczkę sprawdzisz na francuskiej stronie śledzenia GOFO w serwisie gofo.com albo wklejając numer w polu powyżej. Nie masz jeszcze numeru? Zobacz, [jak namierzyć przesyłkę bez numeru śledzenia](guide:find-tracking-number).
@@ -47,7 +47,7 @@ System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) ozn
 
 **Brak nowych skanów.** Peek nadal odpytuje GOFO. Jeśli przed wydaniem paczki do doręczenia miną cztery dni bez nowego skanu, karta przesyłki w Peek informuje o tym („Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”) i odsyła do strony pomocy GOFO France przyciskiem „Poproś przewoźnika GOFO France o pomoc”. Po trzech tygodniach bez skanu pojawia się zamiast tego: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.” Gdy widać tylko `Votre colis est en cours de préparation par l'expéditeur` albo `Expédition en transit vers GOFO`, przesyłka nie dostaje żadnego z tych dwóch komunikatów: od następnego dnia Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi GOFO France.” Zobacz też [dlaczego śledzenie przesyłki się nie aktualizuje](guide:tracking-not-updating).
 
-**Nieudana próba doręczenia.** Po wpisie `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek pokazuje „Próba doręczenia”; gdy po `motif :` widnieje inny powód, status zmienia się na „Wymaga uwagi”. O dalszych krokach decyduje GOFO; co warto sprawdzić, opisuje poradnik [nieudana próba doręczenia](guide:missed-delivery).
+**Nieudana próba doręczenia.** Po wpisie `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek pokazuje „Próba doręczenia”; gdy po `motif :` widnieje inny powód, status zmienia się na „Wymaga uwagi”. GOFO podejmuje do trzech prób doręczenia; jeśli się nie powiodą, przechowuje paczkę w magazynie przez 14 dni: skontaktuj się z firmą w tym czasie, aby umówić nowe doręczenie, inaczej paczka wróci do nadawcy. Co warto sprawdzić, opisuje poradnik [nieudana próba doręczenia](guide:missed-delivery).
 
 **Opóźniona dostawa.** Zgodnie z unijnymi przepisami konsumenckimi sprzedawca musi dostarczyć zamówienie w terminie 30 dni, chyba że wspólnie ustaliliście inny termin. Jeśli tego nie zrobi, skontaktuj się z nim i wyznacz dodatkowy rozsądny termin; po jego bezskutecznym upływie możesz odstąpić od umowy i odzyskać pieniądze.
 
@@ -59,7 +59,7 @@ System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) ozn
 
 ## Obsługa klienta GOFO France
 
-Strona pomocy GOFO France znajduje się we francuskim serwisie gofo.com; Peek kieruje do niej linkiem „Poproś przewoźnika GOFO France o pomoc”, gdy paczka, którą GOFO już ma, przed wydaniem do doręczenia przez cztery dni nie dostanie nowego skanu. Jeśli zamówienie dociera z opóźnieniem, zaginie lub przyjdzie uszkodzone, zacznij od kontaktu ze sklepem, który je wysłał – to on odpowiada przed tobą za dostawę. Przygotuj numer `GFFR` lub `CIFR` oraz numer zamówienia.
+Strona pomocy GOFO France znajduje się we francuskim serwisie gofo.com; Peek kieruje do niej linkiem „Poproś przewoźnika GOFO France o pomoc”, gdy paczka, którą GOFO już ma, przed wydaniem do doręczenia przez cztery dni nie dostanie nowego skanu. Jeśli zamówienie dociera z opóźnieniem, zaginie lub przyjdzie uszkodzone, zacznij od kontaktu ze sklepem, który je wysłał – to on odpowiada przed tobą za dostawę. W sprawie samego doręczenia [GOFO France](https://www.gofo.com/fr/contact-us/) odpowiada pod numerem +33 9 70 70 90 65 (od poniedziałku do piątku w godz. 9:00–18:00, z wyjątkiem świąt) i pod adresem cs@fr.gofo.com. Przygotuj numer `GFFR` lub `CIFR` oraz numer zamówienia.
 
 ## Śledzenie przesyłki GOFO France z Peek
 

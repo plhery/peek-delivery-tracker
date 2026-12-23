@@ -1,12 +1,12 @@
 ---
 title: GLS Sendungsverfolgung Deutschland: Status und Paketshop
-description: GLS Sendungsverfolgung Deutschland: Paketnummer oder Track-ID mit PLZ prüfen, Status-Bedeutungen, Paketshop-Lagerfrist (mind. 7 Werktage), Zoll und GLS-Kontakt.
+description: GLS Sendungsverfolgung Deutschland: Paketnummer oder Track-ID mit PLZ prüfen, Status-Bedeutungen, Paketshop-Lagerfrist (8 Arbeitstage), Zoll und GLS-Kontakt.
 slug: gls-sendungsverfolgung-deutschland
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-GLS Germany (*General Logistics Systems Germany*, Neuenstein) liefert montags bis freitags zu und hat laut GLS-Gruppe 9.000 Paketshops und 200 Paketstationen in Deutschland. Für die Sendungsverfolgung gibst du die Paketnummer (oder die Track-ID von der Benachrichtigungskarte) zusammen mit der Empfänger-PLZ auf [gls-group.com](https://gls-group.com/EU/en/parcel-tracking) oder direkt oben im Feld ein.
+GLS Germany (*General Logistics Systems Germany*, Neuenstein) liefert montags bis freitags zu und hat laut GLS-Gruppe 9.780 Paketshops und 2.520 Paketstationen in Deutschland. Für die Sendungsverfolgung gibst du die Paketnummer (oder die Track-ID von der Benachrichtigungskarte) zusammen mit der Empfänger-PLZ auf [gls-group.com](https://gls-group.com/EU/en/parcel-tracking) oder direkt oben im Feld ein.
 
 ## GLS Paketnummer und Track-ID: wo du sie findest
 
@@ -53,9 +53,9 @@ Dazwischen melden die Scans, wenn das Paket ein Paketzentrum oder Depot von GLS 
 
 **Abstellgenehmigung.** Damit darf GLS Pakete an einem Ort ablegen, den du vorher bestimmt hast. Wann und wo das Paket liegt, erfährst du per Karte oder E-Mail.
 
-**Paketshop.** Nach einem verpassten Zustellversuch hält der Shop das Paket laut den AGB für Geschäftskunden mindestens sieben Werktage. Holst du es nicht ab, geht es an den Versender zurück.
+**Paketshop.** Ab dem Tag nach der Zustellung liegt das Paket laut GLS [acht Arbeitstage im Shop](https://www.gls-pakete.de/privatkunden/faq?question=470276&category=0&title=wie-lange-wird-mein-paket-im-paketshop-aufbewahrt), Samstag und Sonntag nicht mitgezählt. Holst du es nicht ab, geht es an den Versender zurück.
 
-**Paketstation.** Die Paketstationen von GLS lassen sich nur mit deinem eigenen Gerät nutzen. Du kannst der Ablage dort widersprechen, einmal oder dauerhaft; wie, steht in der Benachrichtigung über den verpassten Zustellversuch.
+**Paketstation.** Hier bleibt das Paket ab dem Tag der Zustellung nur [drei Werktage](https://www.gls-pakete.de/gls-paketstationen). Die Paketstationen von GLS lassen sich nur mit deinem eigenen Gerät nutzen. Du kannst der Ablage dort widersprechen, einmal oder dauerhaft; wie, steht in der Benachrichtigung über den verpassten Zustellversuch.
 
 ## GLS Paket nicht angekommen, nicht zugestellt oder beschädigt
 
@@ -75,7 +75,7 @@ Den Vertrag mit GLS hat der Versender, bei einem Online-Kauf ist also der Shop d
 
 ## GLS Kontakt und Kundenservice
 
-- **Paket von einem Shop:** Dein erster Ansprechpartner ist der Shop. GLS Germany selbst erreichst du über gls-pakete.de, die deutsche Website von GLS. Fragen zum Stand eines Pakets schickst du laut GLS-Gruppe an den Kundenservice deines Landes, und die Telefonnummer steht auf der Website der Landesgesellschaft. Das [Kontaktformular der GLS-Gruppe](https://gls-group.com/GROUP/en/contact-form/) (auf Englisch) nimmt auch Anfragen von Empfängern an.
+- **Paket von einem Shop:** Dein erster Ansprechpartner ist der Shop. GLS Germany selbst erreichst du über das [Kontaktformular für Empfänger](https://www.gls-pakete.de/kontakt) auf gls-pakete.de. Fragen zum Stand eines Pakets schickst du laut GLS-Gruppe an den Kundenservice deines Landes, und die Telefonnummer steht auf der Website der Landesgesellschaft. Das [Kontaktformular der GLS-Gruppe](https://gls-group.com/GROUP/en/contact-form/) (auf Englisch) nimmt auch Anfragen von Empfängern an.
 - **Selbst verschickt über GLS-Pakete.de oder die App:** Die AGB dafür (Stand August 2023) nennen versand-service@gls-germany.com und +49 6677 646907040.
 - **Österreich:** GLS Austria ist eine eigene Landesgesellschaft, ihre Kontaktwege deckt diese Seite nicht ab.
 
@@ -105,11 +105,11 @@ Nein. GLS stellt montags bis freitags zu, laut AGB an Werktagen außer samstags.
 
 ### Wie lange bleibt ein GLS-Paket im Paketshop?
 
-Nach einem verpassten Zustellversuch mindestens sieben Werktage, im Paketshop wie in der Paketstation. Danach geht das Paket an den Versender zurück.
+Im Paketshop und im Depot acht Arbeitstage ab dem Folgetag, Samstag und Sonntag nicht mitgezählt, in der Paketstation nur drei Werktage. Danach geht das Paket an den Versender zurück.
 
 ### Wie erreiche ich den Kundenservice von GLS Germany?
 
-Bei einer Online-Bestellung wende dich zuerst an den Shop, da er der Vertragspartner von GLS ist. Fragen zum Paketstatus nimmt GLS über `gls-pakete.de` oder das [Kontaktformular der GLS-Gruppe](https://gls-group.com/GROUP/en/contact-form/) entgegen; für selbst über GLS-Pakete.de verschickte Pakete gelten `versand-service@gls-germany.com` und `+49 6677 646907040`.
+Bei einer Online-Bestellung wende dich zuerst an den Shop, da er der Vertragspartner von GLS ist. Fragen zum Paketstatus nimmt GLS über das [Formular auf gls-pakete.de](https://www.gls-pakete.de/kontakt) oder das [Kontaktformular der GLS-Gruppe](https://gls-group.com/GROUP/en/contact-form/) entgegen; für selbst über GLS-Pakete.de verschickte Pakete gelten `versand-service@gls-germany.com` und `+49 6677 646907040`.
 
 :::sources
 - [GLS: Parcel Tracking (auf Englisch)](https://gls-group.com/EU/en/parcel-tracking) – Sendungsverfolgung der GLS-Gruppe, Track-ID auf der Benachrichtigungskarte

@@ -3,7 +3,7 @@ title: La Poste / Colissimo 物流查询：单号格式与状态说明
 description: 查询法国邮政 La Poste 与 Colissimo 包裹：运单号格式、法语物流状态中文说明、派送未成功与取件点、欧盟关税以及客服联系方式。
 slug: la-poste-colissimo-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo 是法国国家邮政 La Poste 旗下的包裹服务。将 Colissimo 或 La Poste 的运单号，或 laposte.fr 的查询链接粘贴到上方输入框中即可追踪包裹。La Poste 官方查询页面位于 laposte.fr。运单号由寄件人提供，通常可在商家的发货确认邮件中找到。
@@ -58,8 +58,8 @@ Peek 会根据最新一条记录以你的语言显示对应的物流阶段。以
 ARCEP 与法国官方公共服务目录列出的 La Poste 联系渠道如下：
 
 - **从法国境外拨打：** +33 810 821 821（国际客户服务，使用法语或英语），周一至周五法国时间 8:30 至 19:00；每分钟 0.06 欧元，另加通话费。
-- **从法国境内拨打：** 3631，周一至周五 8:30 至 19:00，周六 8:30 至 13:00。服务本身免费，仅按普通固话通话计费。
-- **在线办理：** 通过 La Poste 网站 laposte.fr。
+- **从法国境内拨打：** 3631，周一至周五 8:30 至 19:00，周六 8:30 至 13:00，法定节假日除外。服务本身免费，仅按普通固话通话计费。
+- **在线办理：** 通过 [La Poste 的联系与投诉页面](https://aide.laposte.fr/kb/fr/page/nous-contacter/)（法语）。
 - **邮寄信件：** Service consommateurs, 99 999 La Poste；也可直接前往邮局咨询。
 
 > 法国政府网络犯罪援助平台 Cybermalveillance.gouv.fr 援引 La Poste 的声明称：La Poste “绝不会通过短信或电子邮件要求你付款以领取包裹”。如有疑问，请勿点击链接，直接前往 laposte.fr 或在 Peek 中核对真实物流。如收到冒充 La Poste 或 Colissimo 的钓鱼邮件，请举报至 phishing@laposte.fr；在法国境内收到诈骗短信可免费转发至 33700 举报。更多防范方法见[快递诈骗短信指南](guide:delivery-scam-texts)（英文）。
@@ -80,7 +80,7 @@ Colissimo 是法国邮政 La Poste 的包裹派送服务。它在 laposte.fr 上
 
 ### Colissimo 派送需要多久？
 
-La Poste 集团公布数据显示，2025 年有 41% 的 Colissimo 包裹在寄出次日送达，集团正加快分拣和派送速度以将次日达打造为标准时效。集团未公布其余包裹的具体统计数据。若 La Poste 提供了预计送达时间，Peek 会一并显示。
+La Poste 集团公布数据显示，2025 年有 41% 的 Colissimo 包裹在寄出次日送达，集团正加快分拣和派送速度以将次日达打造为标准时效。[La Poste 帮助页面](https://aide.laposte.fr/kb/guide/fr/quels-sont-les-delais-de-distribution-des-colis-GA11zdbYnO)给出的时效是：法国本土 48 小时（2 个工作日），法国海外领地 5 至 22 天，国际 3 至 15 天，均不含清关时间。若 La Poste 提供了预计送达时间，Peek 会一并显示。
 
 ### La Poste 周六派送吗？
 

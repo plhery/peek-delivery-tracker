@@ -3,7 +3,7 @@ title: Urmărire Cainiao: numere, statusuri și contact
 description: Urmărește un colet Cainiao de pe AliExpress: ce numere sunt ale Cainiao, ce înseamnă fiecare status, unde așteaptă un colet neridicat și pe cine întrebi.
 slug: cainiao-urmarire-colet
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao este grupul logistic al Alibaba: expediază colete în străinătate pentru vânzători de pe platforme precum AliExpress, iar site-ul său de urmărire, [global.cainiao.com](https://global.cainiao.com/), urmărește numai colete Cainiao și AliExpress. Introdu numărul acolo sau în caseta de mai sus. Pe AliExpress, numărul se află la My Orders: găsește comanda și apasă Tracking.
@@ -69,7 +69,7 @@ Statusul `Undelivered` al Cainiao acoperă lipsa de acasă, o adresă pe care ș
 La data de 9 octombrie 2026, pagina de contact în engleză a Cainiao nu afișează niciun număr de telefon. Oferă:
 
 - **E-mail**: cainiaoglobalcs@service.cainiao.com, ca „Customer Service”, fără a preciza cui se adresează.
-- **Comenzi AliExpress**: un link către relațiile cu clienții AliExpress, al cărui Help Center oferă un „Online Service” marcat 24/7.
+- **Comenzi AliExpress**: un link către relațiile cu clienții AliExpress, al cărui Help Center oferă un „Online Service”.
 
 Numerele de pe site-ul său chinez deservesc China și comercianții. Începe cu vânzătorul sau AliExpress, apoi cu curierul din urmărire.
 

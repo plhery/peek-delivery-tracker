@@ -3,7 +3,7 @@ title: Seguimento DPD Belgium: estados, entrega e contacto
 description: Segue uma encomenda da DPD na Bélgica: número de 14 dígitos, estados DPD, dias de entrega, lojas Pickup, alfândega e telefone.
 slug: seguimento-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 A DPD Belgium é a DPD (Belgium) N.V., a empresa da DPD que entrega encomendas na Bélgica. Segue uma encomenda com o número de 14 dígitos no Track & Trace em dpd.com/be, na app myDPD ou na caixa acima.
@@ -85,7 +85,6 @@ O remetente é cliente da DPD e pode abrir um processo junto da DPD, pelo que a 
 O Peek não pode contactar a DPD nem a loja por ti. Nas páginas da DPD Belgium:
 
 - **Telefone:** 070/222 222 (0,30 € por minuto), de segunda a sexta das 8:00 às 18:00 (hora belga).
-- **Chatbot:** a DPD encaminha também os destinatários para o seu chatbot.
 - **Formulário de processo:** se já contactaste o remetente e o problema continua, a página de contacto da DPD tem um formulário para abrir um processo junto do apoio ao cliente.
 
 O site da DPD está em inglês, francês e neerlandês. A DPD não indica que línguas são atendidas por telefone.
@@ -134,7 +133,7 @@ Numa morada particular, o motorista pode deixá-la com um vizinho. Se nenhum viz
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – entrega ao sábado em casa e em lojas Pickup
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – local seguro, vizinhos, apoio ao cliente
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – remetente primeiro, telefone, formulário
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários telefónicos, chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários telefónicos, formulário web
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – encomendas perdidas ou danificadas, horários telefónicos
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – termos de uso do site DPD (Belgium) NV
 - [Comissão Europeia: reforma aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direitos de 3 € por tipo de produto até 150 € desde 1 de julho de 2026, taxa de 2 € desde 1 de novembro de 2026

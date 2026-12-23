@@ -3,7 +3,7 @@ title: 4PX sekimas: numeriai, būsenos ir kontaktai
 description: Sekite 4PX siuntą iš Kinijos: kaip atrodo 4PX numeris, ką reiškia kiekviena būsena, kas pristato paskutinę mylią ir ko klausti, kai sekimas sustoja.
 slug: 4px-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) yra tarptautinė logistikos bendrovė, įsikūrusi Šendžene, Kinijoje, kuri siunčia internetinių pardavėjų siuntas į užsienį ir paskutinei myliai perduoda jas Jūsų šalies vežėjui. Numerį sekite pačios 4PX svetainėje [track.4px.com](https://track.4px.com/) arba laukelyje viršuje. Numerį pateikia parduotuvė arba prekyvietė, kurioje pirkote, Jūsų užsakymo pristatymo duomenyse.
@@ -94,7 +94,7 @@ Pardavėjas sukūrė siuntą ir išsiuntė jos duomenis, tačiau 4PX siuntos dar
 
 ### Kiek laiko trunka siuntimas su 4PX?
 
-4PX neskelbia pristatymo terminų gavėjams, todėl vadovaukitės prognoze, kurią Jūsų užsakymui rodo parduotuvė arba prekyvietė. Jei per 15 dienų niekas nejuda, 4PX traktuoja siuntą kaip sustojusią.
+4PX neskelbia pristatymo terminų gavėjams, todėl vadovaukitės prognoze, kurią Jūsų užsakymui rodo parduotuvė arba prekyvietė. Pardavėjams 4PX mažoms siuntoms nurodo 3–10, 7–10 arba 15–28 darbo dienas, priklausomai nuo paslaugos. Jei per 15 dienų niekas nejuda, 4PX traktuoja siuntą kaip sustojusią.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – numerių taisyklės, apibendrinančios žymės, vertimas, laukelis Terminal Service Provider

@@ -3,7 +3,7 @@ title: Seguimiento Stone3PL: números, estados y contacto
 description: Rastrea un paquete de Stone3PL desde China: formato de su número S, qué significa cada línea de seguimiento, quién entrega en tu país y cómo contactar.
 slug: seguimiento-stone3pl
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Stone3PL es una empresa logística con sede en Shenzhen (China) perteneciente al grupo Stone. Envía pedidos de tiendas online y otras empresas desde China a todo el mundo en colaboración con otros operadores logísticos. Si una tienda envió tu pedido con Stone3PL, consulta el número en [la página de seguimiento de Stone3PL](https://stone3pl.com/?route=services/track) (en inglés) o pégalo en la casilla de arriba. El vendedor te facilita ese número junto con los datos de envío de tu pedido.
@@ -82,7 +82,6 @@ Stone3PL trabaja para las empresas que envían con él y no ofrece páginas de a
 Según figura en [la página de contacto de Stone3PL](https://stone3pl.com/index.php?route=services/contact_us) para su sede de Shenzhen («STONE3PL Marketing Dpt»):
 
 - **Correo electrónico:** support@stone3pl.com. La política de privacidad de Stone3PL recoge la misma dirección.
-- **Teléfono:** 86-0755-81466633, un número en Shenzhen, China. Stone3PL no publica horarios de atención ni los idiomas disponibles.
 - **Dirección:** Ground Floor, Building C5, Xin'an Industry Co., No.2 Industrial Zone, Gushu 2nd Rd., Baoan, Shenzhen, Guangdong Province, China.
 
 Sobre tu pedido, pregunta primero al vendedor: fue quien contrató a Stone3PL, no tú.
@@ -119,13 +118,13 @@ Stone3PL no publica plazos de entrega. Guíate por la estimación del vendedor y
 
 ### ¿Cómo contacto con Stone3PL?
 
-Por correo electrónico en support@stone3pl.com o por teléfono en el 86-0755-81466633 (número de Shenzhen, China). Para tu pedido, pregunta primero al vendedor.
+Por correo electrónico en support@stone3pl.com. Su página de contacto no da ningún teléfono. Para tu pedido, pregunta primero al vendedor.
 
 :::sources
 - [Stone3PL: Home](https://stone3pl.com/) – logística e-commerce desde China al mundo para vendedores, despacho DDP y Delivered Duty Paid, servicio de devolución y reenvío, almacenes en NORAM, APAC y EMEA
 - [Stone3PL: Logistics tracking](https://stone3pl.com/?route=services/track) – rastreador en inglés, hasta 40 números uno por línea, letras, dígitos y guiones en mayúsculas, empresas que sigue
 - [Stone3PL: About us](https://stone3pl.com/index.php?route=services/about_us) – Stone Group, sede en Shenzhen, más de 10 años de experiencia, más de 8.000 clientes con contrato, socios logísticos globales
-- [Stone3PL: Contact us](https://stone3pl.com/index.php?route=services/contact_us) – sede en Shenzhen, correo, teléfono, dirección
+- [Stone3PL: Contact us](https://stone3pl.com/index.php?route=services/contact_us) – sede en Shenzhen, correo, dirección
 - [Stone3PL: Privacy Policy](https://stone3pl.com/index.php?route=services/privacy) – correo electrónico de soporte
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – arancel de 3 € por artículo hasta 150 € desde el 1 de julio de 2026, tasa de gestión de la Unión de 2 € desde el 1 de noviembre de 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por artículo cualquiera que sea el valor, qué constituye un artículo

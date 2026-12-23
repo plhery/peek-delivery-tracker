@@ -3,7 +3,7 @@ title: Urmărire CNE Express: cod 3A5V, statusuri și contact
 description: Urmărește un colet CNE Express (递一物流) din China: formatul 3A5V, statusuri Arrived at destination și vamă, parteneri locali, timp de tranzit și contact.
 slug: cne-express-urmarire-colet
 published: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 Urmărește un colet CNE Express (递一物流, CNE EXPRESS CO LTD, fondată în Shanghai în 2003) din China lipind numărul `3A5V` urmat de 9 cifre în caseta de mai sus sau pe [pagina de urmărire în engleză CNE](https://www.cne.com/en/track). CNE expediază comenzi transfrontaliere pentru vânzători de pe eBay, Walmart, TikTok, Temu și SHEIN și predă livrarea finală unor parteneri locali precum USPS, Royal Mail, DHL, La Poste, Evri, GLS sau DPD — verifică `Last mile number` sub `Shipment Information` la CNE sau lasă Peek să preia automat predările recunoscute.
@@ -93,7 +93,7 @@ Clienții CNE sunt vânzătorii care comandă transportul: pentru un colet înt�
 Pe pagina [Contact us a CNE](https://www.cne.com/en/about/contact):
 
 - **Linie telefonică:** 400-021-5600, număr chinez de servicii (National Service Hotline).
-- **Sediul principal Shanghai:** 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Sediul principal Shanghai:** +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Program:** 08:30 – 18:00, luni–duminică. CNE nu precizează fusul orar; centrele de sortare funcționează non-stop.
 - **Formular online:** formularul de consultanță de pe aceeași pagină. Alege `Complaint` ca tip și completează telefonul, e-mailul, numele, numărul de urmărire și mesajul.
 
@@ -129,7 +129,7 @@ Paginile de servicii CNE indică timpi de referință de 3–8 zile lucrătoare 
 
 ### Cum contactez CNE Express pentru un colet blocat sau pierdut?
 
-Întreabă mai întâi vânzătorul, deoarece el are contractul cu CNE. Pentru contact direct, sună la linia din China `400-021-5600` sau biroul din Shanghai `021-5109 6677` (08:30–18:00, luni–duminică, fără fus orar precizat) sau trimite formularul de pe [cne.com/en/about/contact](https://www.cne.com/en/about/contact) alegând `Complaint`.
+Întreabă mai întâi vânzătorul, deoarece el are contractul cu CNE. Pentru contact direct, sună la linia din China `400-021-5600` sau biroul din Shanghai `+86 21-5109 6677` (08:30–18:00, luni–duminică, fără fus orar precizat) sau trimite formularul de pe [cne.com/en/about/contact](https://www.cne.com/en/about/contact) alegând `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – tracker, status labels, lines, Shipment Information, View POD

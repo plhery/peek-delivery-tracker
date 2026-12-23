@@ -3,7 +3,7 @@ title: Śledzenie CACESA: cło, statusy i kto doręcza paczkę
 description: Śledź paczkę CACESA do Hiszpanii lub Portugalii: jaki numer wpisać, co oznaczają statusy, opłaty celne, kto doręcza przesyłkę i kontakt z CACESA.
 slug: sledzenie-cacesa
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) to madrycki agent celny obsługujący zakupy online z Chin do Hiszpanii i Portugalii: odbiera paczki na kilku lotniskach, przeprowadza odprawę celną i przekazuje je firmie odpowiedzialnej za końcowe doręczenie. Sama CACESA nie doręcza przesyłek. Paczkę możesz sprawdzić na [stronie śledzenia CACESA](https://www.cacesa.com/en/tracking), wpisując numer nadany przez sklep, albo wklejając go w pole powyżej.
@@ -80,7 +80,7 @@ Ogólne zasady opisuje poradnik [paczka zatrzymana na cle](guide:customs). Od 1 
 
 CACESA nie ma portugalskiej wersji serwisu ani biura w Portugalii; dla Hiszpanii i Portugalii obowiązują te same kanały kontaktu:
 
-- **E-mail:** atc@cacesa.com w sprawach zatrzymanych paczek, dokumentów, płatności i zrzeczenia się towaru (zaplecze obsługi: postalcustomers@cacesa.com).
+- **E-mail:** atc@cacesa.com w sprawach zatrzymanych paczek, dokumentów, płatności i zrzeczenia się towaru (obsługa klienta w centrali: info@cacesa.com).
 - **Telefon:** +34 91 746 1860 (centrala, Calle Golf 23, 28042 Madryt) lub +34 91 333 54 50 (biuro cargo lotniska Madrid-Barajas i hub w Madrycie). CACESA nie podaje godzin pracy ani osobnej infolinii dla odbiorców.
 - **Reklamacje** dotyczące usług CACESA: przez [formularz reklamacyjny](https://www.cacesa.com/en/legal-complaints), z numerem przesyłki i powodem zgłoszenia.
 - **Gdzie jest paczka i kiedy dotrze:** u sprzedawcy albo u przewoźnika końcowego.

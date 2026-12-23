@@ -3,7 +3,7 @@ title: Rastreamento Metropolitan Warehouse (MWD): entrega de móveis
 description: Rastreie um pedido Metropolitan Warehouse & Delivery (MWD): código de 12 dígitos, significado dos status, agendamentos, prazos de avaria e contatos.
 slug: rastreamento-metropolitan-warehouse
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Metropolitan Warehouse & Delivery (MWD) é uma transportadora familiar de móveis fundada em 1989 em Perth Amboy, Nova Jersey. Ela faz entregas residenciais de móveis para lojas online, varejistas de móveis e designers nos 48 estados contíguos dos EUA. Rastreie um pedido com o código de 12 dígitos na [página de rastreamento da MWD](https://www.gomwd.com/track-a-shipment) ou cole o código no campo acima.
@@ -61,7 +61,7 @@ Montagem ou retirada de embalagens que não constem no seu nível de serviço de
 
 ## Entrega da MWD danificada, atrasada ou extraviada
 
-**Danificada.** Confira cada peça antes de a equipe ir embora. Os termos de transporte da MWD, presentes no portal de clientes, estabelecem prazo de 72 horas após a entrega para reclamação por escrito de perda ou dano, permitindo que a MWD repare ou substitua o item. Sem contrato escrito em sentido contrário, a responsabilidade da MWD tem teto de US$ 500 por remessa, salvo se o remetente declarou valor maior por escrito e pagou pela opção Enhanced Valuation da MWD. A MWD não se responsabiliza por danos ocultos em item embalado pelo remetente, salvo se a embalagem apresentar sinais de mau manuseio. A cliente da MWD é a loja, então avise-a imediatamente. Veja mais em [encomendas danificadas](guide:damaged-parcel).
+**Danificada.** Confira cada peça antes de a equipe ir embora. Os termos de transporte da MWD, na página "Terms of Use", estabelecem prazo de 30 dias após a entrega para reclamação por escrito de perda ou dano, permitindo que a MWD repare ou substitua o item. Sem contrato escrito em sentido contrário, a responsabilidade da MWD tem teto de US$ 1 por libra (cerca de 0,45 kg) e US$ 1.000 por remessa, salvo se o remetente declarou valor maior por escrito e segurou a mercadoria pagando um adicional. A MWD não se responsabiliza por danos ocultos em item embalado pelo remetente, salvo se a embalagem apresentar sinais de mau manuseio. A cliente da MWD é a loja, então avise-a imediatamente. Veja mais em [encomendas danificadas](guide:damaged-parcel).
 
 **Atrasada.** Enquanto o histórico parar em `Pickup scheduled for`, a MWD ainda não coletou seu item. A FTC considera um pedido enviado apenas depois de entregue à transportadora. Pela Mail, Internet, or Telephone Order Merchandise Rule, um vendedor online, por telefone ou correio que não conseguir enviar no prazo prometido — ou em até 30 dias caso nenhum prazo tenha sido informado — deve pedir seu consentimento para o atraso, e o aviso deve informar que você pode cancelar e receber reembolso integral e rápido. Dias sem novidades depois da coleta? Veja [rastreamento que não atualiza](guide:tracking-not-updating).
 
@@ -73,7 +73,7 @@ Na [página de contato da MWD](https://www.gomwd.com/contact-us):
 
 - **Linha de suporte:** (800) 300-7417. A MWD diz que a equipe atende de segunda a sexta, sem informar horários.
 - **E-mail:** comments@gomwd.com, para dúvidas gerais.
-- **Escritório corporativo:** 310 Ramco Street, Suite 150, West Sacramento, CA 95691. A sede da MWD fica em Perth Amboy, Nova Jersey, onde a empresa começou.
+- **Sede:** 960 High Street, Perth Amboy, NJ 08861.
 
 A rota "Info About My Order" na página de contato destina-se a clientes corporativos, ou seja, às empresas que enviam com a MWD: a loja que vendeu o item pode resolver o problema junto à equipe de sucesso do cliente da MWD.
 
@@ -109,7 +109,7 @@ As páginas da MWD descrevem a marcação da janela pelo autoagendamento, mas n�
 
 ### Qual o prazo para relatar avarias à MWD?
 
-Os termos de transporte da MWD, no portal de clientes, estabelecem 72 horas após a entrega para reclamação por escrito de perda ou dano. Como a cliente da MWD é a loja, avise-a imediatamente também.
+Os termos de transporte da MWD estabelecem 30 dias após a entrega para reclamação por escrito de perda ou dano. Como a cliente da MWD é a loja, avise-a imediatamente também.
 
 :::sources
 - [Metropolitan Warehouse & Delivery: Home](https://www.gomwd.com/) – desde 1989, para quem entrega, linha de suporte, endereço
@@ -118,8 +118,8 @@ Os termos de transporte da MWD, no portal de clientes, estabelecem 72 horas apó
 - [MWD: Track Your Order](https://main.gomwd.com/client/wixtrackorder) – o rastreador: um campo de 12 dígitos, mensagem de erro, captcha
 - [MWD: White Glove Delivery](https://www.gomwd.com/services/white-glove-delivery) – níveis de serviço, autoagendamento, lembretes, link de rastreamento ao vivo
 - [MWD: Services](https://www.gomwd.com/services) – Doorstep Delivery, links de rastreamento ao vivo no dia da entrega, páginas de rastreamento com marca própria
-- [MWD: Contact Us](https://www.gomwd.com/contact-us) – linha de suporte, segunda a sexta, e-mail, escritório corporativo, rota de pedidos para clientes
-- [MWD: Terms & Conditions](https://sso.gomwd.com/Account/TermsandConditions) – termos de transporte: reclamações de perda ou dano em 72 horas, reparo ou substituição, limite de US$ 500 e Enhanced Valuation, dano oculto, reclamações de não entrega em 30 dias, seis meses para ação judicial, armazenagem e leilão público após entrega frustrada
+- [MWD: Contact Us](https://www.gomwd.com/contact-us) – linha de suporte, segunda a sexta, e-mail, sede em Perth Amboy, rota de pedidos para clientes
+- [MWD: Terms of Use](https://www.gomwd.com/terms-of-use) – termos de transporte: reclamações de perda ou dano em 30 dias, reparo ou substituição, limites de US$ 1 por libra e US$ 1.000 por remessa, dano oculto, reclamações de não entrega em 30 dias, seis meses para ação judicial, armazenagem e leilão público após entrega frustrada
 - [FTC: Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) – envio, 30 dias, consentimento para atraso, cancelamento com reembolso
 - [Universal Parcel Scraper: Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – formato do código, mensagem de código desconhecido, campos da página do pedido, status e etapas, o que o Peek mantém
 :::

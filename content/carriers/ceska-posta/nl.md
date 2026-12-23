@@ -3,7 +3,7 @@ title: Česká pošta (Czech Post) pakket volgen: nummers en status
 description: Volg een Česká pošta (Czech Post) of Balíkovna pakket op postaonline.cz: track & trace-nummers, Engelse statussen, afhaaltermijn en contact.
 slug: ceska-posta-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Om een pakket van Česká pošta (Czech Post, de Tsjechische nationale post, en haar pakketmerk Balíkovna) te volgen, vul je je trackingnummer in op de Engelse pagina [Track & Trace](https://www.postaonline.cz/en/trackandtrace) op postaonline.cz, in de Pošta Online-app of in het zoekvak hierboven. Je vindt het nummer op het verzendlabel, in de sms of e-mail van Česká pošta, of op het afhaalbericht in je brievenbus.
@@ -49,7 +49,7 @@ Track & Trace is beschikbaar in het Tsjechisch en het Engels. Hieronder staan de
 - de zending laten verplaatsen naar een ander postkantoor;
 - het pakket tegen betaling laten doorsturen naar een ander adres in Tsjechië.
 
-**Balíkovna.** De afhaalpunten van Balíkovna zijn balies van postkantoren, partnerwinkels en zelfbedieningskluizen zoals AlzaBox, OX Point en Penguin Box. Een pakket blijft 7 kalenderdagen liggen bij een postkantoor of winkel, en in een pakketkluis tot 7:00 uur op de tweede werkdag nadat het klaarligt. De afhaaltermijn van Balíkovna kan niet worden verlengd; vóór afloop krijg je een e-mail of sms, en een niet-afgehaald pakket gaat terug naar de afzender. Gaat een kluis niet open, bel dan het nummer op de kluis of Balíkovna via 218 218 218.
+**Balíkovna.** De afhaalpunten van Balíkovna zijn balies van postkantoren, partnerwinkels en zelfbedieningskluizen zoals AlzaBox, Z-BOX, OX Point en Penguin Box. Een pakket blijft 7 kalenderdagen liggen bij een postkantoor of winkel, en in een pakketkluis tot 7:00 uur op de tweede werkdag nadat het klaarligt. De afhaaltermijn van Balíkovna kan niet worden verlengd; vóór afloop krijg je een e-mail of sms, en een niet-afgehaald pakket gaat terug naar de afzender. Gaat een kluis niet open, bel dan het nummer op de kluis of Balíkovna via 218 218 218.
 
 **Thuisbezorging.** Balíkovna stuurt op de bezorgdag een sms en de chauffeur belt vooraf; als je niet thuis bent, gaat het pakket naar het dichtstbijzijnde afhaalpunt. De meeste binnenlandse pakketten kun je bij elk postkantoor afhalen met de zes-tekencode en je naam of het pakketnummer, zonder legitimatiebewijs.
 
@@ -111,7 +111,7 @@ Op een postkantoor blijft een zending standaard 15 dagen liggen (of 10 dagen als
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, openingstijden
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – vraagt nooit gegevens via links
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – waarschuwingen voor valse sms'jes en e-mails
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – berichten, 15 en 30 dagen
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – berichten, 15 en 30 dagen
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – netwerk, levering volgende dag, pakketkluizen
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 dagen, pakketkluizen, gemiste bezorging, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – opslag, mislukte bezorging, retour

@@ -3,10 +3,10 @@ title: BOX NOW 物流查询：快递柜、取件 PIN 码与状态
 description: 查询希腊、塞浦路斯、保加利亚、克罗地亚和斯洛文尼亚的 BOX NOW 包裹：10 位单号、状态含义、取件 PIN 码、保管时长与客服电话。
 slug: box-now-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-BOX NOW 是一家在希腊、塞浦路斯、保加利亚和克罗地亚专营全天候 24/7 自有快递柜投递的包裹服务商。在斯洛文尼亚，它同样运营快递柜，但商家也可以选择送货上门、凭签名交付。你可以在所在国家 BOX NOW 网站的“Track your parcel”页面、BOX NOW 应用或上方输入框中输入 10 位包裹 ID（parcel ID）查询包裹。单号来自商家下单时发给你的邮件、短信或 Viber 消息。
+BOX NOW 是一家在希腊、塞浦路斯、保加利亚、克罗地亚和斯洛文尼亚提供全天候 24/7 自有快递柜投递的包裹服务商。在克罗地亚和斯洛文尼亚，商家也可以选择送货上门、凭签名交付。你可以在所在国家 BOX NOW 网站的“Track your parcel”页面、BOX NOW 应用或上方输入框中输入 10 位包裹 ID（parcel ID）查询包裹。单号来自商家下单时发给你的邮件、短信或 Viber 消息。
 
 ## BOX NOW 运单号在哪里找
 
@@ -78,13 +78,13 @@ BOX NOW 未公布各位数字的含义。PIN 码只有在包裹投入快递柜�
 
 BOX NOW 各国网站公布的信息（希腊、塞浦路斯和保加利亚为东欧时间；克罗地亚和斯洛文尼亚为中欧时间）：
 
-- **希腊：** +30 211 1005 333，周一至周五 08:00–20:00、周六 10:00–18:00（摘自 BOX NOW 消费者章程；其联系页未列电话）。包裹问题发 dema@boxnow.gr（附姓名、手机号、voucher ID）；一般咨询发 care@boxnow.gr；或使用联系表单。
+- **希腊：** +30 211 1005 304（联系页所列）；BOX NOW 消费者章程所列为 +30 211 1005 333，客服时间为周一至周五 08:00–20:00、周六 10:00–18:00。包裹问题发 dema@boxnow.gr（附姓名、手机号、voucher ID）；一般咨询发 care@boxnow.gr；或使用联系表单。
 - **塞浦路斯：** 客服中心 +357 240 42000，周一至周五 8:00–20:00、周六 10:00–18:00。包裹问题发 dema@boxnow.cy，或使用联系表单。
 - **保加利亚：** 客服中心 0700 70 774（+359 700 70 774），周一至周五 08:00–21:00、周六 09:00–20:00、周日 09:00–17:00。邮箱 support@boxnow.bg，或使用联系表单的“Problem with parcel delivery”。
 - **克罗地亚：** 客服中心 +385 1 7000 900，周一至周五 8:00–20:00、周六 8:00–14:00。邮箱 podrska@boxnow.hr，或使用联系表单。
 - **斯洛文尼亚：** 客服中心 +386 1 330 6111，周一至周五 8:00–20:00、周六 8:00–14:00。邮箱 podpora@boxnow.si，或使用联系表单。
 
-各国网站均未说明通话资费。
+塞浦路斯用户协议称拨打当地号码免费；其他国家网站均未说明通话资费。
 
 ## 用 Peek 跟踪 BOX NOW 包裹
 
@@ -112,13 +112,13 @@ Peek 的文案可能与 BOX NOW 网站略有不同：待取件显示为 `Parcel 
 - [BOX NOW Greece: FAQ](https://www.boxnow.gr/en/faq) – 10 位单号、PIN、保管时长、派送日与时效、“Change Locker”、满箱处理、货到付款、退货、dema@
 - [BOX NOW Greece: Where can I find my tracking number?](https://www.boxnow.gr/en/my-tracking-number) – 邮件与短信或 Viber
 - [BOX NOW Greece: Track your parcel](https://www.boxnow.gr/en/track) – 状态标签、最晚取件时间、延长与重发按钮
-- [BOX NOW Greece: Contact us](https://www.boxnow.gr/en/get-in-touch) – voucher ID、dema@、care@、reporting@
+- [BOX NOW Greece: Contact us](https://www.boxnow.gr/en/get-in-touch) – 电话、voucher ID、dema@、care@、reporting@
 - [BOX NOW: Χάρτης Υποχρεώσεων προς τον Καταναλωτή](https://www.boxnow.gr/consumer-services-map) – 希腊客服电话与时间
 - [BOX NOW Greece: Επικοινωνία](https://www.boxnow.gr/get-in-touch) – 延误、错件、带照片报损
 - [BOX NOW Greece: Όροι Χρήσης Υπηρεσιών Ταχυμεταφοράς](https://www.boxnow.gr/terms-of-use-for-shipping-services) – 逾期退回、向寄件人赔偿、6 个月、15 个工作日
 - [BOX NOW Cyprus: FAQ](https://boxnow.cy/en/faq) – 保管时长、派送时效、“Change Locker”、满箱、柜门打不开
 - [BOX NOW Cyprus: Let's get in touch](https://boxnow.cy/en/get-in-touch) – 客服中心与时间、dema@boxnow.cy
-- [BOX NOW Cyprus: Individual Agreement](https://boxnow.cy/en/individual-agreement) – 2 个月索赔期
+- [BOX NOW Cyprus: Individual Agreement](https://boxnow.cy/en/individual-agreement) – 2 个月索赔期、免费通话
 - [BOX NOW Cyprus: Track your parcel](https://boxnow.cy/en/track) – 塞浦路斯状态标签
 - [BOX NOW Bulgaria: FAQ](https://boxnow.bg/en/faq) – 仅限快递柜、48+48 小时、派送时效、应用换柜、退货表单
 - [BOX NOW Bulgaria: Contact us](https://boxnow.bg/en/get-in-touch) – 客服中心与时间、support@
@@ -127,7 +127,7 @@ Peek 的文案可能与 BOX NOW 网站略有不同：待取件显示为 `Parcel 
 - [BOX NOW Bulgaria: Track your parcel](https://boxnow.bg/en/track) – 保加利亚站状态标签
 - [BOX NOW Croatia: FAQ](https://boxnow.hr/en/faq) – 96 小时、5 个工作日、应用通知、退货
 - [BOX NOW Croatia: Contact](https://boxnow.hr/en/get-in-touch) – 客服中心与时间
-- [BOX NOW Croatia: Uvjeti korištenja usluga dostave](https://boxnow.hr/terms-of-use-for-shipping-services) – 3 或 5 个工作日、应用改投、4 小时内报损、投诉时限
+- [BOX NOW Croatia: Uvjeti korištenja usluga dostave](https://boxnow.hr/terms-of-use-for-shipping-services) – 3 或 5 个工作日、送货上门凭签名、应用改投、4 小时内报损、投诉时限
 - [BOX NOW Croatia: Track your parcel](https://boxnow.hr/en/track) – 克罗地亚站状态标签、“Being delivered”
 - [BOX NOW Croatia: Česta pitanja](https://boxnow.hr/faq) – 5 天、BOX NOW 退货表单（克罗地亚语）
 - [BOX NOW Croatia: Naslovna](https://boxnow.hr/) – 网店处理订单后 48 小时（克罗地亚语）

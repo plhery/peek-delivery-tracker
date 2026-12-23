@@ -3,7 +3,7 @@ title: Rastreamento TopYou: códigos TYZR, status e entrega
 description: Rastreie encomendas TopYou (通邮) vindas da China: formato do código TYZR…YQ, significado dos status em inglês e quem assume a entrega no seu país.
 slug: rastreamento-topyou
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A TopYou (通邮, Tongyou, também chamada 通邮集团 ou SZTY56) é a 深圳市通邮物流科技（集团）股份有限公司, uma transportadora internacional sediada em Shenzhen, China, que opera linhas logísticas internacionais. Se uma loja online chinesa enviou seu pedido pela TopYou, ela fornece um código que começa com `TYZ` e termina com `YQ`: cole o código na caixa acima. O histórico da TopYou acompanha a encomenda desde o armazém na China, passando pelo voo e pela alfândega e, em pacotes para os Estados Unidos, até a entrega pelo USPS.
@@ -99,7 +99,7 @@ Quando passam dois dias sem um novo evento, a própria TopYou escreve `Parcel in
 
 ## Telefone e atendimento ao cliente da TopYou
 
-O site da TopYou, [szty56.com](https://www.szty56.com/), informa um telefone em Shenzhen, +86 755 8181 9898 (0755-81819898 dentro da China), com horário das 9h às 18h em dias úteis, sem especificar fuso horário. A empresa não informa canal voltado a destinatários, pois seus clientes são as lojas remetentes. Fale com o vendedor que contratou a TopYou — ou com o marketplace, se o vendedor não responder.
+O site da TopYou, [szty56.com](https://www.szty56.com/), informa um telefone em Shenzhen, +86 755 8181 9898 (0755-81819898 dentro da China), uma linha de informações, +86 180 2584 4454, e o e-mail `2543370662@qq.com`, com horário das 9h às 18h em dias úteis, sem especificar fuso horário. A empresa não informa canal voltado a destinatários, pois seus clientes são as lojas remetentes. Fale com o vendedor que contratou a TopYou — ou com o marketplace, se o vendedor não responder.
 
 ## Como rastrear uma encomenda da TopYou com o Peek
 

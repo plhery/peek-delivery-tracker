@@ -3,7 +3,7 @@ title: Rastreio Jadlog: código de 14 dígitos, Pickup e status
 description: Rastreie sua encomenda na Jadlog: código de 14 dígitos, significado de cada status, pontos Jadlog Pickup, aviso Predict de 1 hora, franquias e atendimento.
 slug: rastreio-jadlog
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 A Jadlog é uma das maiores transportadoras de cargas expressas fracionadas e e-commerce do Brasil, integrante do grupo europeu Geopost (o mesmo de DPD, Chronopost, SEUR, BRT e Speedy). A empresa atua em todo o país com mais de 500 franquias cobrindo cerca de 5.000 municípios, mais de 7.000 veículos e mais de 4.000 estabelecimentos parceiros Jadlog Pickup. Você pode acompanhar seu pacote na caixa `RASTREIE SUA ENCOMENDA` da [página inicial da Jadlog](https://www.jadlog.com.br/jadlog/home) ou colar o código de 14 dígitos no campo acima.
@@ -42,7 +42,7 @@ Na página de [produtos e serviços](https://www.jadlog.com.br/jadlog/servicos) 
 - **[Jadlog Pickup](https://www.jadlog.com.br/jadlog/pickup):** mais de 4.000 estabelecimentos comerciais parceiros (cobrindo mais de 90% da população brasileira) para retirada, postagem e logística reversa (*Reversa*), com avisos por SMS e e-mail para acompanhar o pacote.
 - **[Jadlog Internacional](https://www.jadlog.com.br/jadlog/internacional):** exportação a partir do Brasil para 154 países (300 destinos) pela rede Geopost.
 
-**O que a Jadlog não fixa publicamente.** O site da Jadlog não publica um único número padrão de tentativas de entrega, um prazo garantido único ou uma quantidade fixa de dias de guarda nos pontos Pickup para todas as lojas. Verifique o aviso por SMS ou e-mail do ponto Pickup — e a página do pedido na loja — para conferir o prazo de retirada e as regras de nova tentativa.
+**Tentativas de entrega e prazo de retirada.** Na [Central de Relacionamento](https://www.jadlog.com.br/jadlog/atendimento), a Jadlog informa que faz três tentativas de entrega, em datas e horários alternados. Depois da terceira, a encomenda volta para a unidade de destino e segue para devolução ao remetente: fale com a loja antes disso. Se preferir retirar na unidade, pergunte à loja se é possível. O site não informa um prazo de entrega garantido nem quantos dias os pontos Pickup guardam o pacote: confira o prazo de retirada no aviso por SMS ou e-mail do ponto Pickup ou na página do pedido na loja.
 
 ## Encomenda Jadlog parada, atrasada ou não recebida
 
@@ -58,7 +58,7 @@ Nas compras online, quem tem contrato de frete com a Jadlog é o vendedor: reemb
 
 ## Contato da Jadlog e caminhos para resolver problemas
 
-A página de [Atendimento da Jadlog](https://www.jadlog.com.br/jadlog/atendimento) não exibe telefone público de SAC nem e-mail geral de suporte ao destinatário. Na prática, os caminhos disponíveis são:
+A página de [Atendimento da Jadlog](https://www.jadlog.com.br/jadlog/atendimento) não mostra telefone nem e-mail para o destinatário, mas tem o formulário *Fale conosco*, que pede número da remessa, CPF, e-mail e telefone. A Jadlog orienta usá-lo quando a remessa está há mais de 5 dias sem atualização. Na prática, os caminhos disponíveis são:
 
 - **Fale primeiro com a loja online:** o remetente tem os dados do contrato e do CT-e exigidos para abrir reclamação, corrigir endereço ou estornar o pedido.
 - **Busca de unidades e franquias:** consulte a unidade responsável pela sua região em [Unidades e Franquias Jadlog](https://www.jadlog.com.br/jadlog/unidades).
@@ -105,7 +105,7 @@ A Jadlog faz parte do grupo europeu Geopost, o mesmo das marcas DPD, Chronopost,
 - [Jadlog: Predict](https://www.jadlog.com.br/jadlog/jadlogPredict) – aviso automático por SMS com janela de entrega de 1 hora
 - [Jadlog: Internacional](https://www.jadlog.com.br/jadlog/internacional) – envios para 154 países / 300 destinos pela rede Geopost
 - [Jadlog: Unidades e Franquias](https://www.jadlog.com.br/jadlog/unidades) – localizador de franquias e unidades no Brasil
-- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – página pública de atendimento
+- [Jadlog: Atendimento](https://www.jadlog.com.br/jadlog/atendimento) – formulário *Fale conosco*, três tentativas de entrega e respostas ao destinatário
 - [Jadlog: LGPD](https://www.jadlog.com.br/jadlog/lgpd) – portal de privacidade e direitos do titular
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – plataforma pública de reclamações (prazo de 10 dias, conta gov.br prata ou ouro)
 - [Universal Parcel Scraper: jadlog](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/jadlog) – detecção de 14 dígitos e prioridade no Brasil (alias `DPD Brazil`), links `captcha?cte=`, API Geopost, mapeamento de status e frequência de atualização

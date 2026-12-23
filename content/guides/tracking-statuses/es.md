@@ -4,7 +4,7 @@ description: Qué significa «Alta en la unidad de reparto» o «En entrega» en
 slug: estados-de-envio-significado
 picture: Una ruta con curvas y paradas ya completadas (etiqueta, almacén, avión), una furgoneta en la parada actual, una casa más adelante y Pip corriendo.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 En una entrega a domicilio de Correos, «Alta en la unidad de reparto» significa que tu paquete ha entrado en la unidad local que lo entregará «en cuanto sea posible», pero todavía no va en la furgoneta; solo «En reparto» indica que el repartidor ya está haciendo la ruta. Aquí puedes buscar qué significa cada estado en Correos (incluidas sus cuatro fases: Pre-admisión, En Camino, En entrega y Entregado), GLS, SEUR, MRW, NACEX y CTT Express. Casi ninguno requiere nada de ti: solo debes actuar ante un intento fallido, un aviso de recogida, un pago de aduanas o un «Entregado» que no has recibido.
@@ -102,7 +102,7 @@ Este sí te necesita: [no había nadie para recibir el paquete](guide:missed-del
 
 ## «A disposición del destinatario» o «listo para recoger»: ¿dónde está?
 
-En una oficina, una tienda o un locker, [hasta que acabe el plazo](guide:uncollected-parcel) de la tabla de arriba. Correos usa `A disposición del destinatario` tanto para la oficina como para la taquilla Citypaq; GLS, `Depositado en Parcel Shop`; NACEX, `Disponible en punto NACEX`; SEUR, `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.`, y CTT Express, `Disponible en Punto Collectt Express`, donde tienes 10 días para recogerlo. InPost te manda un email o un SMS cuando el paquete llega al Punto Pack o al Locker.
+En una oficina, una tienda o un locker, [hasta que acabe el plazo](guide:uncollected-parcel) de la tabla de arriba. Correos usa `A disposición del destinatario` tanto para la oficina como para la taquilla Citypaq; GLS, `Depositado en Parcel Shop`; NACEX, `Disponible en punto NACEX`; SEUR, `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.`, y CTT Express, `Disponible en Punto Collectt Express`, donde tienes 5 días para recogerlo. InPost te manda un email o un SMS cuando el paquete llega al Punto Pack o al Locker.
 
 Espera a ese estado o al aviso antes de ir: en Correos, el envío no está en la oficina hasta el día siguiente al SMS, o hasta el siguiente día laborable si te dejaron el aviso en papel. En un Punto Pack de InPost puedes enseñar el DNI, el pasaporte o el carnet de conducir.
 
@@ -147,7 +147,7 @@ Si ya [va de vuelta](guide:returned-to-sender), habla con la tienda: pídele que
 - [Universal Parcel Scraper: SEUR](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seur) – estados de SEUR que lee Peek: registrado, en tránsito, pendiente de llegar a destino, en reparto, entregado
 - [Universal Parcel Scraper: transportistas](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – fases de GLS, Correos, Correos Express y MRW
 - [MRW: Conoce el estado de tu envío](https://blog.mrw.es/conoce-el-estado-de-tu-envio/) – estados, aduana, ausente, Franquicia destino
-- [CTT Express: FAQs sobre los estados de envío](https://www.cttexpress.com/preguntas-frecuentes/estados-envio) – ausencia, nuevo intento, 10 días en Punto Collectt
+- [CTT Express: FAQs sobre los estados de envío](https://www.cttexpress.com/preguntas-frecuentes/estados-envio) – ausencia, nuevo intento, 5 días en Punto Collectt
 - [CTT Express: Estados de envío](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – pendiente de recepción, última milla
 - [InPost: Atención al cliente, contacto y ayuda](https://www.inpost.es/contacta-con-nosotros) – 3 días laborables, 5 días naturales, avisos, documentos, ausencia
 - [DHL: International shipment status](https://www.dhl.de/en/privatkunden/hilfe-kundenservice/themen/international/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html) – contenedores, aduana, seguimiento del transportista de destino

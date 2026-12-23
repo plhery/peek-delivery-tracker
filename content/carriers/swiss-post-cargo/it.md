@@ -3,7 +3,7 @@ title: Swiss Post Cargo tracking: stati, consegna e contatti
 description: Swiss Post Cargo tracking (ex PostLogistics): come seguire il codice a barre o riferimento, significato di Loaded for Delivery, consegna collettame e contatti.
 slug: swiss-post-cargo-tracking
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo (dal 1° marzo 2025 il marchio della logistica merci della Posta Svizzera, che comprende PostLogistics) trasporta pallet e collettame su camion per le aziende. Segui la spedizione su Track & Trace (`tt.swisspost-cargo.com`) con il codice a barre da 20 cifre (`00…`) o il riferimento del mittente, oppure incollalo nel box qui sopra. Per un normale pacco postale usa invece la [pagina della Posta Svizzera](carrier:swiss-post).
@@ -61,7 +61,7 @@ Il cliente di Swiss Post Cargo è il negozio: sono le aziende a ordinare i suoi 
 
 ## Swiss Post Cargo telefono e contatti
 
-Swiss Post Cargo lavora per il negozio, quindi parti da lì: è il negozio che ha prenotato il trasporto. L'opuscolo della Posta sul collettame, datato aprile 2022, dà un solo contatto, per i clienti aziendali e senza numero di telefono: Servizio clienti trasporto CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo lavora per il negozio, quindi parti da lì: è il negozio che ha prenotato il trasporto. Swiss Post Cargo non ha una hotline centrale. La sua [pagina dei contatti](https://www.swisspost-cargo.com/ch-it/aiuto-e-contatto) indica Kundenmanagement.cargo@post.ch per il collettame (solo clienti aziendali) e, per mobili ed elettrodomestici del suo servizio di montaggio, il +41 58 386 74 74, dal lunedì al venerdì 09.00–12.00 e 14.00–17.00, e aufstellservice@post.ch.
 
 Per lettere e pacchi della Posta (non Cargo) la linea della Posta Svizzera è il +41 848 888 888 (CHF 0.08 al minuto da rete fissa svizzera), dal lunedì al venerdì 07.30–18.00 e il sabato 08.00–12.00 (ora svizzera), con una chat su post.ch.
 
@@ -93,10 +93,10 @@ Può essere un preavviso di consegna ordinato dal mittente, ma circolano anche S
 
 ### Come contattare Swiss Post Cargo o la Posta Svizzera?
 
-Per spedizioni Cargo rivolgiti prima al negozio che ha prenotato il trasporto (l'opuscolo collettame indica solo il contatto aziendale di Dintikon, `sales.ls4@post.ch`). Per lettere e pacchi normali della Posta Svizzera chiama il +41 848 888 888 (lun–ven 07.30–18.00, sab 08.00–12.00) o usa la chat su post.ch.
+Per spedizioni Cargo rivolgiti prima al negozio che ha prenotato il trasporto (la sua pagina dei contatti indica `Kundenmanagement.cargo@post.ch` per i clienti aziendali e il +41 58 386 74 74 per il servizio di montaggio). Per lettere e pacchi normali della Posta Svizzera chiama il +41 848 888 888 (lun–ven 07.30–18.00, sab 08.00–12.00) o usa la chat su post.ch.
 
 :::sources
-- [Posta Svizzera: opuscolo Trasporti, collettame](https://www.post.ch/it/-/media/post/gk/dokumente/stueckgut.pdf) – dai pacchi singoli agli interi carichi, ordini tramite Swiss Post Cargo Web da parte delle aziende, giorno lavorativo successivo, zone di montagna, pianterreno, scarico, firma, servizi aggiuntivi compreso il secondo recapito, stato e luogo degli invii, contatto di Dintikon ed e-mail
+- [Swiss Post Cargo: Collettame (autocarri) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3GwDBbNX2cGjoYxJhNXzEZvV6qa/spc-factsheet-stueckgut-it) – dai pacchi singoli agli interi carichi, ordini tramite Swiss Post Cargo Web da parte delle aziende, giorno lavorativo successivo, zone di montagna, pianterreno, scarico, firma, servizi aggiuntivi compreso il secondo recapito, stato e luogo degli invii
 - [Posta Svizzera: Mercato logistico della Posta](https://site.post.ch/it/chi-siamo/azienda/strategia/attivita-aziendali/logistica) – Swiss Post Cargo è la logistica delle merci della Posta, soluzioni per le aziende, nazionali e internazionali
 - [Posta Svizzera: Società del gruppo](https://site.post.ch/it/chi-siamo/azienda/governance/organizzazione/societa-del-gruppo) – Swiss Post Cargo CH AG, partecipazione della Posta al 100%
 - [Posta Svizzera: Aiuto e contatto](https://www.post.ch/it/aiuto-e-contatto) – linea per lettere e pacchi, costo, orari, chat

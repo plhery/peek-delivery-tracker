@@ -3,7 +3,7 @@ title: Проследяване на Cainiao: номера, статуси и к
 description: Проследете пратка на Cainiao от AliExpress: кои номера са на Cainiao, какво значи всеки статус, къде чака невзета пратка и кого да питате при забавяне.
 slug: cainiao-prosledyavane
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao е логистичната група на Alibaba: тя изпраща пратки в чужбина за продавачи в платформи като AliExpress, а сайтът ѝ за проследяване [global.cainiao.com](https://global.cainiao.com/) следи само пратки на Cainiao и AliExpress. Въведете номера там или в полето по-горе. В AliExpress номерът е в My Orders: намерете поръчката и натиснете Tracking.
@@ -69,7 +69,7 @@ Cainiao казва, че доставя локално в девет държа�
 Към 9 октомври 2026 г. английската страница за контакти на Cainiao не посочва телефонен номер. Тя дава:
 
 - **Имейл**: cainiaoglobalcs@service.cainiao.com, като „Customer Service“, без да уточнява кого обслужва.
-- **Поръчки от AliExpress**: връзка към обслужването на клиенти на AliExpress, чийто Help Center предлага „Online Service“ с обозначение 24/7.
+- **Поръчки от AliExpress**: връзка към обслужването на клиенти на AliExpress, чийто Help Center предлага „Online Service“.
 
 Номерата на китайския сайт обслужват Китай и търговци. Започнете с продавача или AliExpress, после с куриера от проследяването.
 

@@ -3,7 +3,7 @@ title: SpeedX sledování zásilky: stavy, pokusy o doručení, kontakt
 description: Sledujte balík SpeedX v USA: jak vypadá sledovací číslo SPX, co znamenají stavy SpeedX, pokusy o doručení, fotografie a jak kontaktovat zákaznickou podporu.
 slug: speedx-sledovani-zasilky
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) je doručovací společnost poslední míle, která přiváží online objednávky až ke dveřím ve Spojených státech. Sledujte balík na [tracking.speedx.io](https://tracking.speedx.io/) nebo vložte jeho číslo do pole výše. Číslo pochází z obchodu, ve kterém jste objednali: SpeedX vytvoří štítek pro obchod, takže ho obchod má dříve, než SpeedX dostane samotný balík.
@@ -81,8 +81,8 @@ Když je poslední událostí problém (`Parcel Void`, `Parcel Disposal`, nenale
 Kanály SpeedX pro příjemce v USA, jak jsou uvedeny na jeho [stránce podpory](https://speedx.io/customer-service-and-support/):
 
 - **Chat:** Miles, chatbot SpeedX, každý den od 8:00 do 20:00 ET. Otevřete sledování, zadejte své číslo a chat se objeví v dolním rohu obrazovky.
-- **Telefon:** 1-949-667-6769, pondělí až pátek od 9:00 do 21:00 EST a o víkendech od 11:00 do 20:00 EST. Tatáž stránka také uvádí, že SpeedX nemá telefonní číslo a odkazuje na Miles, takže počítejte s přesměrováním na chat.
-- **E-mail:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, pondělí až pátek od 9:00 do 21:00 EST a o víkendech od 11:00 do 20:00 EST. Tatáž stránka také uvádí, že SpeedX nemá telefonní číslo a odkazuje na Miles, takže počítejte s přesměrováním na chat.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## Sledování balíků SpeedX s Peekem
 

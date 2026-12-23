@@ -3,7 +3,7 @@ title: Śledzenie CNE Express: numery 3A5V, statusy i doręczenie
 description: Śledź paczkę CNE Express (递一物流) z Chin kontynentalnych: kody 3A5V, znaczenie angielskich statusów, doręczyciel w Polsce, cło w UE i śledzenie w Peek.
 slug: sledzenie-cne-express
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 CNE Express (`递一物流`, `CNE EXPRESS CO LTD` / `递一国际物流有限公司`) to firma logistyki transgranicznej założona w 2003 roku w Szanghaju w Chinach kontynentalnych, obsługująca ponad 100 krajów i regionów. Wysyła drogą lotniczą z Chin kontynentalnych zamówienia od sprzedawców na Amazon, eBay, Walmart, Wish, DHgate, TikTok, Temu, Shopify czy SHEIN i przekazuje je partnerowi w kraju docelowym. Sprawdź numer w [angielskiej wyszukiwarce CNE](https://www.cne.com/en/track) albo wklej go w polu powyżej; w katalogu Peek znajdziesz przewoźnika także pod hasłami `CNE` i `递一物流`.
@@ -84,7 +84,7 @@ Klientami CNE są sprzedawcy zlecający wysyłkę: w sprawie opóźnienia, zagin
 Na stronie [Contact us przewoźnika CNE](https://www.cne.com/en/about/contact):
 
 - **Ogólnokrajowa infolinia**: `400-021-5600` (*National Service Hotline*, numer serwisowy w Chinach kontynentalnych).
-- **Centrala w Szanghaju**: `021-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (Chiny kontynentalne).
+- **Centrala w Szanghaju**: `+86 21-5109 6677`, `15/F, Block G, Lane 1777, Hualong Road, QingPu District, Shanghai` (Chiny kontynentalne).
 - **Godziny pracy**: `08:30-18:00 Mon-Sun` bez podanej strefy czasowej (sortownie w Jiaxing i Dongguan w Chinach kontynentalnych pracują `7 x 24 Hours`).
 - **Formularz online**: *Consulting form* na tej samej stronie — wybierz typ `Complaint` i podaj telefon, e-mail, imię, numer śledzenia oraz wiadomość (CNE nie podaje adresu e-mail obsługi klienta).
 
@@ -118,7 +118,7 @@ CNE podaje sprzedawcom orientacyjne czasy zależne od trasy: `3-8 business days`
 
 ### Jak skontaktować się z CNE Express?
 
-Zadzwoń pod `400-021-5600` (infolinia w Chinach kontynentalnych) lub `021-5109 6677` w Szanghaju albo wypełnij *Consulting form* na `cne.com/en/about/contact`, wybierając `Complaint`. W sprawie samego zamówienia skontaktuj się najpierw ze sprzedawcą.
+Zadzwoń pod `400-021-5600` (infolinia w Chinach kontynentalnych) lub `+86 21-5109 6677` w Szanghaju albo wypełnij *Consulting form* na `cne.com/en/about/contact`, wybierając `Complaint`. W sprawie samego zamówienia skontaktuj się najpierw ze sprzedawcą.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – angielska wyszukiwarka, etykiety statusów, Shipment Information i View POD

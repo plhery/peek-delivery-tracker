@@ -3,7 +3,7 @@ title: CTT Portugal Sendungsverfolgung: Status, Abholung und Zoll
 description: CTT-Paket aus oder in Portugal verfolgen: PT-Sendungsnummern, portugiesische Statusmeldungen auf Deutsch, Abholfristen, Zollgebühren und Kontakt.
 slug: ctt-portugal-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) ist die nationale Post Portugals mit ihrem portugiesischen Expresszweig CTT Expresso. Sendungen lassen sich über „Seguir objeto“ auf [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (auf Portugiesisch und Englisch verfügbar), in der App CTT oder direkt über das Eingabefeld oben verfolgen. Die Sendungsnummer erhältst du vom Absender, per SMS oder E-Mail von CTT oder auf einer Benachrichtigungskarte im Briefkasten.
@@ -63,7 +63,7 @@ Bei einer *Encomenda Postal* lässt sich die Frist auf bis zu 30 Tage verlänger
 
 **Locky-Paketstationen:** Sie nehmen CTT-Expresso- und Nacex-Pakete auf (keine Briefe, *Encomenda Postal* oder Nachnahme) und lagern sie **5 Tage**. Den PIN-Code schickt CTT per SMS oder E-Mail; nachdem das Tracking die Ankunft am Standort meldet, kann es bis zu 48 Stunden dauern, bis das Fach abholbereit ist, und bis zu weitere 24 Stunden bis zum Eintreffen des PINs.
 
-**Expresso-Zustellung ändern:** Nur Codes mit Anfangsbuchstabe `D` (*Para Amanhã* und *Em Dois Dias*) lassen sich über „Seguir objeto“ oder die App CTT kostenpflichtig ändern (z. B. neues Lieferdatum bis maximal 5 Werktage später für 5,01 € zzgl. MwSt.; Prüfung binnen 2 Werktagen) – und nur solange das Paket noch nicht an einer Abholstelle bereitliegt. Bei [CTT Express](carrier:ctt-express) gibt es montags bis freitags von 9:00 bis 19:00 Uhr bis zu zwei Zustellversuche, 10 Tage Lagerfrist im Collectt-Express-Punkt und 5 Tage im Locky-Fach.
+**Expresso-Zustellung ändern:** Nur Codes mit Anfangsbuchstabe `D` (*Para Amanhã* und *Em Dois Dias*) lassen sich über „Seguir objeto“ oder die App CTT kostenpflichtig ändern (z. B. neues Lieferdatum bis maximal 5 Werktage später für 5,01 € zzgl. MwSt.; Prüfung binnen 2 Werktagen) – und nur solange das Paket noch nicht an einer Abholstelle bereitliegt. Bei [CTT Express](carrier:ctt-express) gibt es montags bis freitags von 9:00 bis 19:00 Uhr bis zu zwei Zustellversuche, 5 Tage Lagerfrist im Collectt-Express-Punkt und im Locky-Fach.
 
 ## Paket hängt fest, liegt beim Zoll oder geht zurück
 
@@ -138,7 +138,7 @@ CTT führt weder eine deutsch- noch eine englischsprachige Telefonlinie auf. Unt
 - [CTT: Alertas de phishing](https://www.ctt.pt/transversais/alertas-de-phishing) – Warnungen vor Phishing-Nachrichten und Fake-Domains
 - [CTT Express: Envíos a Portugal](https://www.cttexpress.com/envios/portugal) – zwei Zustellversuche
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – Lieferzeiten Montag–Freitag 9:00–19:00 Uhr
-- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 10 Tage im Collectt-Punkt, 5 Tage im Locky-Fach
+- [CTT Express: Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – 5 Tage im Collectt-Punkt und im Locky-Fach
 - [CTT Express: Cómo contactar](https://www.cttexpress.com/preguntas-frecuentes/como-contactar-con-ctt) – Kontakt in Spanien
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Erkennungsregeln, Zeitzonen und Post-Übergaben in Peek
 :::

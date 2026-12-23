@@ -3,7 +3,7 @@ title: Spåra paket med TopYou: TYZR-nummer, statusar och leverans
 description: Spåra ditt TopYou-paket (通邮) från Kina: så ser TYZR-numret ut, det här betyder de engelska skanningarna och så går det till när paketet når Sverige.
 slug: topyou-spara-paket
 published: 2026-11-03
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, även 通邮集团 eller SZTY56) är 深圳市通邮物流科技（集团）股份有限公司, en speditör i Shenzhen i Kina som kör internationella fraktlinjer och skickar beställningar från kinesiska webbutiker till kunder utomlands. Skickar butiken din beställning med TopYou får du ett spårningsnummer som börjar med TYZ och slutar på YQ: klistra in det i fältet ovanför. TopYous spårning följer paketet från lagret i Kina, genom flyget och tullen, och kan sedan fortsätta med skanningar från bolaget som delar ut det.
@@ -85,7 +85,7 @@ Efter flyget och tullen lämnar TopYou över paketet till ett bolag som delar ut
 
 ## TopYous kundtjänst och kontaktuppgifter
 
-TopYous webbplats, [szty56.com](https://www.szty56.com/), anger ett telefonnummer i Shenzhen, +86 755 8181 9898, och öppettider vardagar 9.00–18.00 utan tidszon (kontrollerat 16 november 2026), men ingen service för mottagare. Frågor om din beställning ställer du till säljaren, som bokade frakten hos TopYou, och till marknadsplatsen om säljaren inte svarar.
+TopYous webbplats, [szty56.com](https://www.szty56.com/), anger ett telefonnummer i Shenzhen, +86 755 8181 9898, en informationslinje, +86 180 2584 4454, e-postadressen `2543370662@qq.com` och öppettider vardagar 9.00–18.00 utan tidszon (kontrollerat 23 december 2026), men ingen service för mottagare. Frågor om din beställning ställer du till säljaren, som bokade frakten hos TopYou, och till marknadsplatsen om säljaren inte svarar.
 
 ## Spåra TopYou-paket med Peek
 

@@ -3,7 +3,7 @@ title: Śledzenie Express One: statusy, punkty i kontakt
 description: Śledź paczkę Express One na Węgrzech: skąd wziąć numer, znaczenie statusów, punkty odbioru, automaty, nieudane doręczenia i kontakt.
 slug: sledzenie-express-one
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary to węgierska firma kurierska należąca do [Austrian Post](carrier:austrian-post), doręczająca przesyłki ze sklepów internetowych z udziałem około 700 kurierów i ponad 2300 punktów odbioru oraz automatów paczkowych. Śledź paczkę po identyfikatorze przesyłki na [tracking.expressone.hu](https://tracking.expressone.hu/) albo wklej go powyżej. Numer przychodzi w e-mailu od Express One po zarejestrowaniu i fizycznym przyjęciu paczki.
@@ -114,7 +114,7 @@ Nie. Również należą do Austrian Post, ale są osobnymi spółkami; ta strona
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – godziny otwarcia, 3, 2 i 7 dni
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 godziny w automacie
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – treść powiadomień, brak przy eksporcie, 250 000 Ft gotówką w Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – spółka zależna
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – spółki Express One w innych krajach
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – spółka zależna
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – spółki Express One w innych krajach
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – dane odczytywane przez Peek
 :::

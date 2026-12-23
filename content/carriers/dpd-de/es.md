@@ -3,10 +3,10 @@ title: Seguimiento DPD Alemania: número, estados y ayuda
 description: Sigue un paquete de DPD Alemania hacia España o dentro de Alemania: número de 14 cifras, estados en inglés, Predict, enlace con SEUR, aduanas y contacto.
 slug: seguimiento-dpd-alemania
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-DPD en Alemania es DPD Deutschland GmbH (Aschaffenburg), empresa del grupo Geopost con 10.000 Paketshops en territorio alemán. Si compras en una tienda alemana con envío a España o dentro de Alemania, puedes seguir el paquete con el número de 14 cifras en la web de DPD o en la casilla de arriba.
+DPD en Alemania es DPD Deutschland GmbH (Aschaffenburg), empresa del grupo Geopost con [más de 12.000 puntos de recogida](https://www.dpd.com/de/de/) en territorio alemán. Si compras en una tienda alemana con envío a España o dentro de Alemania, puedes seguir el paquete con el número de 14 cifras en la web de DPD o en la casilla de arriba.
 
 Mientras viaja por Alemania lo gestiona DPD Deutschland.
 

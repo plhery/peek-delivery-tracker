@@ -3,7 +3,7 @@ title: Sledování GOFO Italy: čísla GFIT, stavy a reklamace
 description: Sledujte balík GOFO Italy (CIRRO Parcel Italy): čísla GFIT a CIIT, překlady italských stavů, zmeškaná doručení, 30denní pravidlo EU a stížnosti u AGCOM.
 slug: gofo-italy-sledovani-zasilek
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy (uváděno také jako CIRRO Parcel Italy, provozováno společností GOFO Italia s.r.l.) je vnitrostátní doručovací síť GOFO po celé Itálii. Sledujte balík `GFIT` nebo `CIIT` v italském sledování GOFO Express na gofo.com, nebo vložte sledovací číslo do pole výše. Pokud číslo ještě nemáte, podívejte se, [jak najít sledovací číslo](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM může nařídit vrácení peněz nebo náhrady stanovené pravidly, nikol
 
 ## Zákaznický servis GOFO Italy
 
-Stránka nápovědy GOFO Italy je na jejím italském webu gofo.com a Peek na ni odkazuje jako „Get help from GOFO Italy“, když uplynou čtyři dny bez nového skenu poté, co GOFO balík obdržela, a předtím, než je na rozvozu. Společnost za ní stojící, GOFO Italia s.r.l., má sídlo na adrese Via Juan Manuel Fangio 11, 20045 Lainate (MI). Mějte po ruce číslo `GFIT` nebo `CIIT` a číslo objednávky.
+Stránka nápovědy GOFO Italy je na jejím italském webu gofo.com a Peek na ni odkazuje jako „Get help from GOFO Italy“, když uplynou čtyři dny bez nového skenu poté, co GOFO balík obdržela, a předtím, než je na rozvozu. Společnost za ní stojící, GOFO Italia s.r.l., má sídlo na adrese Via Juan Manuel Fangio 11, 20045 Lainate (MI). [Kontaktní stránka](https://www.gofo.com/it/contact-us) uvádí telefon `+39 02 9994 9488`, od pondělí do pátku od 9:00 do 18:00, a e-mail `cs@it.gofo.com`. Mějte po ruce číslo `GFIT` nebo `CIIT` a číslo objednávky.
 
 ## Sledování balíku GOFO Italy v Peek
 

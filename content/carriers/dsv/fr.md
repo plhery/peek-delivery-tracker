@@ -3,7 +3,7 @@ title: Suivi DSV : numéros, statuts et DB Schenker
 description: Suivre un envoi DSV ou ex-DB Schenker (route, air, mer) : quel numéro utiliser, signification des statuts, livraison, réclamations et contact.
 slug: suivi-dsv
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV est un groupe danois de transport et de logistique qui achemine du fret par route, air et mer, et qui a racheté Schenker (DB Schenker) à la Deutsche Bahn en 2025. Sur dsv.com, le bloc « Track your shipment » comporte deux champs : « Track DSV shipment » ouvre le suivi de DSV, myDSV, et « Track Schenker shipment » celui de l'ancien DB Schenker. Aucun compte n'est nécessaire. Le numéro vient de celui qui a réservé le transport, en général l'expéditeur ou le magasin : colle-le dans le champ ci-dessus.
@@ -123,8 +123,8 @@ DSV a remis la marchandise à la fin de sa prestation et l'envoi est terminé : 
 Ses pages d'aide n'en donnent aucun pour le suivi. Utilise le formulaire de contact ou trouve ton bureau DSV local sur dsv.com. Le numéro des mentions légales de DSV A/S, +45 43 20 30 40 au Danemark, n'est pas une ligne de suivi.
 
 :::sources
-- [DSV : Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – suivi sans compte, deux champs de suivi, fusion de dbschenker.com dans dsv.com
-- [DSV : myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – vues publique et privée, journal des scans, alertes, preuve de livraison
+- [DSV : myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – suivi sans compte, deux champs de suivi, fusion de dbschenker.com dans dsv.com
+- [DSV : myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – alertes de l'enlèvement à la livraison, preuve de livraison
 - [DSV : Self-services](https://www.dsv.com/en/support/self-services) – suivis DSV et Schenker, eClaims, systèmes Schenker jusqu'à la migration
 - [DSV : Frequently asked questions](https://www.dsv.com/en/support/faq) – formulaire de contact, deux versions myDSV pendant la transition
 - [DSV : Help and contact](https://www.dsv.com/en/support/help-and-contact) – plus de 90 pays, recherche de bureau

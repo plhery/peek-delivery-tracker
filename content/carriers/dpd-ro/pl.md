@@ -3,7 +3,7 @@ title: Śledzenie DPD Romania: statusy, Smart Control i kontakt
 description: Śledź paczkę DPD Romania: 11-cyfrowy numer AWB, statusy po angielsku i rumuńsku, Smart Control, automaty, oddziały i kontakt.
 slug: sledzenie-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) to firma kurierska grupy Geopost w Rumunii, działająca od 2008 roku z centralą w Mogoșoaia (Ilfov). Każda paczka otrzymuje własny numer listu przewozowego (*waybill* lub AWB): sprawdź go na tracking.dpd.ro (dostępnym też po angielsku), przez link Smart Control w SMS-ie od DPD albo w polu powyżej.
@@ -71,7 +71,7 @@ O zwrot pieniędzy lub ponowną wysyłkę poproś sklep – to on ma umowę z DP
 
 **Reklamacje.** Zarówno nadawca, jak i odbiorca mogą złożyć reklamację w ciągu 6 miesięcy od nadania na formularzu DPD: e-mailem na reclamatii@dpd.ro, online, w punkcie DPD z obsługą lub listem poleconym. DPD rozpatruje ją w ciągu 3 miesięcy i wypłaca odszkodowanie w ciągu 15 dni od decyzji. Za zaginioną lub uszkodzoną przesyłkę bez zadeklarowanej wartości i pobrania DPD płaci pięciokrotność ceny usługi. W ciągu roku od nadania możesz także zwrócić się do ANCOM (rumuńskiego regulatora łączności) lub sądu. Zobacz [zaginione paczki](guide:lost-parcel).
 
-**Cło.** Zakupy online spoza UE podlegają od 1 lipca 2026 r. unijnemu cłu 3 € za rodzaj produktu w paczkach do 150 €, a od 1 listopada 2026 r. unijnej opłacie manipulacyjnej 2 € za rodzaj produktu niezależnie od wartości. Strony DPD Romania nie opisują, jak są rozliczane z odbiorcą – zapytaj sklep, czy były wliczone w cenę. Komunikat z 22 grudnia 2025 r. wyjaśnia też rumuńską stałą opłatę 25 RON od paczki spoza UE o deklarowanej wartości poniżej 150 €, obowiązującą od 1 stycznia 2026 r.: opłaca ją sprzedawca, nadawca lub platforma handlowa, a DPD pobiera ją od nich. Zobacz [paczki zatrzymane na cle](guide:customs).
+**Cło.** Zakupy online spoza UE podlegają od 1 lipca 2026 r. unijnemu cłu 3 € za rodzaj produktu w paczkach do 150 €, a od 1 listopada 2026 r. unijnej opłacie manipulacyjnej 2 € za rodzaj produktu niezależnie od wartości. Według regulaminu DPD Romania cło, VAT i inne podatki importowe płaci odbiorca – zapytaj sklep, czy były wliczone w cenę. Rumuńska opłata 25 RON od paczki nie obowiązuje od 1 listopada 2026 r. Zobacz [paczki zatrzymane na cle](guide:customs).
 
 ## Kontakt i obsługa klienta DPD Romania
 
@@ -126,11 +126,11 @@ Tak. Strona śledzenia DPD ma wersję angielską, a Peek wyświetla angielskie k
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1–2 dni robocze, płatność kartą
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – płatność przy odbiorze
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – aplikacja, panel odbiorcy
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, próby, przechowywanie, odmowa, terminy doręczeń i zwrotów, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, próby, przechowywanie, odmowa, terminy doręczeń i zwrotów, podatki importowe, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – reklamacje, odszkodowanie
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – od 2008 r., Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – firma, siedziba główna
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – rumuńska opłata paczkowa
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – koniec rumuńskiej opłaty 25 RON od paczki
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – fałszywe SMS-y i e-maile
 - [Komisja Europejska: reforma celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za rodzaj produktu do 150 € od 1 lipca 2026 r., opłata 2 € od 1 listopada 2026 r.
 - [Komisja Europejska: wytyczne dotyczące cła 3 € i unijnej opłaty manipulacyjnej (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € za rodzaj produktu niezależnie od wartości

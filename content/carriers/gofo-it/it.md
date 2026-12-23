@@ -3,7 +3,7 @@ title: GOFO Italy tracking: codici GFIT, stati e reclami
 description: Traccia un pacco GOFO Italy (codici GFIT e CIIT, anche CIRRO Parcel Italy): significato degli stati, giorni di consegna, reclami AGCOM e assistenza clienti.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 GOFO Italy (GOFO Italia s.r.l., nota nell'elenco di Peek anche come CIRRO Parcel Italy) è la rete italiana di GOFO e consegna pacchi con codici di tracking che iniziano con `GFIT` o `CIIT`. Per tracciare il pacco inserisci il codice sulla pagina italiana di GOFO su gofo.com oppure incollalo nel campo qui sopra, dove vedi ogni stato in italiano e, quando GOFO la indica, la data di consegna prevista. Non hai ancora il codice? Leggi [codice tracking, dove si trova](guide:find-tracking-number).
@@ -68,7 +68,7 @@ L'AGCOM può imporre rimborsi o indennizzi, non risarcimenti dei danni: per quel
 
 ## Assistenza clienti GOFO Italy
 
-La pagina di assistenza di GOFO Italy si trova sul suo sito italiano, gofo.com, e Peek la indica con «Chiedi aiuto a GOFO Italy» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima di partire per la consegna. La società, GOFO Italia s.r.l., ha sede legale in Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tieni a portata di mano il codice `GFIT` o `CIIT` e il numero d'ordine. L'AGCOM ricorda che ogni operatore postale deve offrire agli utenti canali di comunicazione gratuiti.
+La pagina di assistenza di GOFO Italy si trova sul suo sito italiano, gofo.com, e Peek la indica con «Chiedi aiuto a GOFO Italy» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima di partire per la consegna. La società, GOFO Italia s.r.l., ha sede legale in Via Juan Manuel Fangio 11, 20045 Lainate (MI). La [pagina dei contatti](https://www.gofo.com/it/contact-us) indica il telefono `+39 02 9994 9488`, dal lunedì al venerdì dalle 9:00 alle 18:00, e l'e-mail `cs@it.gofo.com`. Tieni a portata di mano il codice `GFIT` o `CIIT` e il numero d'ordine. L'AGCOM ricorda che ogni operatore postale deve offrire agli utenti canali di comunicazione gratuiti.
 
 ## Tracking GOFO Italy con Peek
 

@@ -3,7 +3,7 @@ title: Dachser tracking in Spain and Portugal: link and statuses
 description: Track a Dachser delivery in Spain or Portugal: why the full tracking link matters, what the statuses mean, delivery appointments and who to call.
 slug: dachser-tracking
 published: 2026-10-12
-updated: 2026-12-18
+updated: 2026-12-24
 ---
 
 Dachser is a German logistics group whose Spanish and Portuguese companies carry freight and pallets, mostly between businesses, and deliver bulky orders to homes for shops that book its targo on-site service. To track a delivery in Spain or Portugal, open the tracking link in the email or message you received about the delivery: it leads to Dachser's Customer Iberia page. Pasted whole in the box above, it works too.
@@ -73,8 +73,8 @@ You bought from the shop, and the shop or sender holds the contract with Dachser
 
 **Damage.** Dachser's terms want loss or damage described in writing when the goods are handed over, so look before the driver leaves and note any damage on the delivery papers. These deadlines are set in the contract between Dachser and its customer, in both Spain and Portugal:
 
-- **Hidden damage:** within 7 calendar days of delivery for domestic transport; for international transport, 7 days without Sundays and holidays.
-- **Delay:** written reservations within 21 days from the day after delivery (domestic).
+- **Hidden damage:** for domestic transport, within 7 calendar days of delivery in Spain and within 8 days without Sundays and holidays in Portugal; for international transport, 7 days without Sundays and holidays.
+- **Delay:** written reservations; for domestic transport, within 21 days from the day after delivery in Spain and as soon as possible after delivery in Portugal; for international transport, within 21 days of the goods being made available.
 
 Keep the goods in their original packaging for Dachser to see, and tell the shop the same day.
 
@@ -118,11 +118,11 @@ Yes, when the shop books it: targo on-site delivers to private customers by appo
 Sometimes. If the Customer Iberia page shows the "Arrange date." button, pick a day and a time range there; otherwise answer Dachser's call or ask the shop.
 
 :::sources
-- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/downloads/Spain/Spain_Terms_Conditions.zip) – phone appointments, Sundays, Saturdays, indicative times, missed delivery costs, extras, claims
-- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/downloads/Portugal/Portugal_Terms_Conditions.zip) – indicative times, missed delivery costs, extras, claims
-- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/mediaroom/DACHSER-amplia-su-cartera-de-servicios-para-entregas-B2C-24216) – targo on-site, kerbside, plus, fix
-- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/mediaroom/DACHSER-disponibiliza-servico-entargo-em-Portugal-e-Espanha-16917) – appointment delivery, mornings and afternoons
-- [DACHSER Spain: eLogistics](https://www.dachser.es/es/elogistics-116) – tracking link shared with customers
+- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/es/aviso-legal/terminos-y-condiciones-generales) – phone appointments, Sundays, Saturdays, indicative times, missed delivery costs, extras, claims
+- [DACHSER Portugal: Condições gerais de transporte](https://www.dachser.pt/pt/informacao-legal/termos-e-condicoes) – indicative times, missed delivery costs, extras, claims
+- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/news-and-media/newsroom/dachser-amplia-su-cartera-de-servicios-para-entregas-b2c) – targo on-site, kerbside, plus, fix
+- [DACHSER Portugal: DACHSER disponibiliza serviço entargo em Portugal e Espanha](https://www.dachser.pt/pt/news-media/newsroom/dachser-disponibiliza-servico-entargo-em-portugal-e-espanha) – appointment delivery, mornings and afternoons
+- [DACHSER Spain: eLogistics](https://www.dachser.es/es/servicios/soluciones-digitales-para-la-logistica/dachser-elogistics) – tracking link shared with customers
 - [DACHSER Spain: Información legal](https://www.dachser.es/es/aviso-legal/informacion-legal) – company, Zubieta, phone, email, DACHSER SE
 - [DACHSER Portugal: Aviso legal](https://www.dachser.pt/pt/informacao-legal/aviso-legal) – company, Vila do Conde, phone, email
 - [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto) – contact form

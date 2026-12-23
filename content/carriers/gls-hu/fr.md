@@ -1,9 +1,9 @@
 ---
 title: Suivi GLS Hungary : numéros, consignes, délais et aide
-description: Suis un colis GLS Hungary : codes à 10 ou 11 chiffres, FlexDeliveryService, garde de 5 jours en Parcel Shop et Locker, limite 40 kg et hotline.
+description: Suis un colis GLS Hungary : codes à 10 ou 11 chiffres, FlexDeliveryService, garde de 5 jours ouvrables en Parcel Shop, limite 40 kg et hotline.
 slug: suivi-gls-hungary
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 GLS Hungary (*GLS General Logistics Systems Hungary Csomag-Logisztikai Kft.*, basé à Alsónémedi près de Budapest) est la filiale hongroise du réseau européen de colis GLS. Avec une livraison standard le jour ouvrable suivant partout en Hongrie, près de 1 000 GLS Parcel Shops, des consignes GLS Parcel Locker et des liaisons européennes transfrontalières, GLS Hungary dessert aussi bien les boutiques en ligne que les particuliers (via *eCsomag* et les Parcel Shops). Tu peux consulter l’historique complet des scans et les options de redirection sur [le suivi anglais de GLS Hungary](https://gls-group.com/HU/en/parcel-tracking/) ou [le suivi hongrois](https://gls-group.com/HU/hu/csomagkovetes/), ou coller ton numéro de colis dans le champ ci-dessus.
@@ -39,7 +39,7 @@ D’après [la page d’accueil de GLS Hungary](https://gls-group.com/HU/en/home
 - **Délais de transit :** les colis nationaux en Hongrie arrivent généralement le **jour ouvrable suivant** (`< 24 heures`), du lundi au vendredi aux heures ouvrables, avec **livraison le samedi à Budapest** et option *Guaranteed24Service*. Les livraisons européennes prennent **24–48 heures** vers les pays voisins et **48–120 heures** (souvent 72–120 heures) vers les pays plus éloignés.
 - **Limites de poids et dimensions :** jusqu’à **40 kg** (national et export) ; dimensions maximales **200 cm de long × 80 cm de large × 60 cm de haut**, avec longueur + pourtour maximal de **300 cm** (`2 × hauteur + 2 × largeur + 1 × plus grand côté`).
 - **Absence et remise à un voisin :** si personne n’est présent au premier passage, GLS vérifie d’abord si un voisin peut accepter et signer pour le colis ; sinon le livreur laisse un avis et ramène le colis au dépôt. Une **seconde tentative** est planifiée, et une **troisième tentative** peut être demandée durant le **délai de garde de 5 jours ouvrables** avant retour à l’expéditeur.
-- **FlexDeliveryService, Parcel Shops et Lockers :** lorsque l’expéditeur active *FlexDeliveryService* (en transmettant ton e-mail à GLS), tu peux choisir un autre jour, une autre adresse, un retrait au dépôt (**5 jours ouvrables**), près de 1 000 **GLS Parcel Shops** (**5 jours ouvrables** de garde) ou une consigne **GLS Parcel Locker** (**5 jours** de garde ; l’avis contenant le code d’accès arrive par e-mail et Viber, ou par e-mail et SMS si tu n’utilises pas Viber).
+- **FlexDeliveryService, Parcel Shops et Lockers :** lorsque l’expéditeur active *FlexDeliveryService* (en transmettant ton e-mail à GLS), tu peux choisir un autre jour, une autre adresse, un retrait au dépôt (**5 jours ouvrables**), près de 1 000 **GLS Parcel Shops** (**5 jours ouvrables** de garde) ou une consigne **GLS Parcel Locker** (**7 jours calendaires** selon la [page consignes de GLS](https://gls-group.com/HU/en/gls-points/parcel-lockers/), **5 jours ouvrables** selon la FAQ et les conditions ; l’avis contenant le code d’accès arrive par e-mail et Viber, ou par e-mail et SMS si tu n’utilises pas Viber).
 - **Paiement à la livraison (COD) :** les colis contre remboursement peuvent être payés par carte bancaire lorsque l’expéditeur a activé *BankCardService* avec *CashService* (et dans les Parcel Shops compatibles).
 - **Importations hors UE :** les commandes expédiées hors UE supportent le droit de douane de 3 € jusqu’à 150 € et la taxe de traitement UE de 2 € par article selon la [réforme douanière de l’UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en), sauf règlement au paiement ; consulte [colis retenu en douane](guide:customs).
 
@@ -78,7 +78,7 @@ Tu peux choisir les réglages d’alerte « Chaque scan », « Étapes important
 
 ### Combien de temps GLS Hungary garde-t-il un colis en Parcel Shop ou Locker ?
 
-GLS Hungary garde les colis **5 jours ouvrables** en GLS Parcel Shop ou en dépôt et **5 jours** en GLS Parcel Locker avant de les retourner à l’expéditeur.
+GLS Hungary garde les colis **5 jours ouvrables** en GLS Parcel Shop ou en dépôt. Pour un GLS Parcel Locker, la page consignes de GLS indique **7 jours calendaires**, mais la FAQ et les conditions **5 jours ouvrables** : n’attends pas plus longtemps. Un colis non retiré repart chez l’expéditeur.
 
 ### Combien de tentatives de livraison GLS Hungary effectue-t-il ?
 
@@ -93,7 +93,7 @@ GLS Hungary accepte les colis jusqu’à **40 kg**, avec dimensions maximales de
 Les destinataires peuvent appeler le **`+36 29 886-700`** (expéditeurs : `+36 29 88 66 70`), écrire à `info@gls-hungary.com` ou utiliser le formulaire de contact sur [gls-group.com/HU/hu/kapcsolat/](https://gls-group.com/HU/hu/kapcsolat/).
 
 :::sources
-- [GLS Hungary : Home (anglais)](https://gls-group.com/HU/en/home/) – livraison nationale `< 24 h`, UE 24–48 h / 48–120 h, près de 1 000 Parcel Shops, garde 5 jours ouvrables en Parcel Shop / 5 jours en Locker et alertes fraude
+- [GLS Hungary : Home (anglais)](https://gls-group.com/HU/en/home/) – livraison nationale `< 24 h`, UE 24–48 h / 48–120 h, près de 1 000 Parcel Shops, garde 5 jours ouvrables en Parcel Shop et alertes fraude
 - [GLS Hungary : Parcel Tracking (anglais)](https://gls-group.com/HU/en/parcel-tracking/) – portail de suivi public
 - [GLS Hungary : Csomagkövetés (hongrois)](https://gls-group.com/HU/hu/csomagkovetes/) – portail de suivi hongrois
 - [GLS Hungary : FAQ (anglais)](https://gls-group.com/HU/en/faq/) – limites 40 kg / `200×80×60 cm` / `300 cm`, samedi à Budapest, remise au voisin, 2e/3e tentatives, FlexDeliveryService, avis Locker Viber/SMS, paiement carte BankCardService, refus en cas de dommage, `+36 29 886-700` et `+36 29 88 66 70`

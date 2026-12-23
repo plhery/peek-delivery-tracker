@@ -3,7 +3,7 @@ title: Mondial Relay rastreio: estados, InPost e levantamento
 description: Rastreio e contactos da Mondial Relay em Portugal (agora InPost, 211 245 624): número de 8 algarismos, estados em francês e quanto tempo espera no Ponto Pack.
 slug: mondial-relay-rastreio
 published: 2026-10-11
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Mondial Relay é uma transportadora francesa do grupo InPost que entrega em pontos de levantamento, Lockers e em casa; em Portugal, a InPost comprou-a em 2021 e o mondialrelay.pt redireciona para o inpost.pt. Para rastrear a encomenda, escreve o número de 8 algarismos na página [Rastrear Encomenda da InPost](https://www.inpost.pt/seguimento-do-envio/) ou cola-o acima. Para contactar a Mondial Relay em Portugal (InPost), liga para o 211 245 624 (segunda a sexta, das 9:00 às 18:00) ou usa o formulário e assistente virtual em «Fala connosco».
@@ -70,7 +70,7 @@ Os prazos que a InPost indica na sua página de contacto:
 Tal como os sites os indicavam a 10 de outubro de 2026:
 
 - **Portugal (InPost):** assistente virtual «Disponível 24/7», formulário na página [Fala connosco](https://www.inpost.pt/fala-connosco) e o 211 245 624, de segunda a sexta-feira, das 9:00 às 18:00 (horário visto a 9 de novembro de 2026), mais um serviço em língua gestual. A página não mostra número internacional nem WhatsApp.
-- **França:** vê a página de contacto do site francês da Mondial Relay.
+- **França:** [09 69 32 23 32](https://www.mondialrelay.fr/nous-contacter/) (preço de uma chamada local), de segunda a sexta-feira das 8:00 às 19:00 e ao sábado das 8:00 às 18:00, ou o [formulário](https://www.mondialrelay.fr/contact-clients-particuliers/).
 - **Bélgica:** +32 2 340 06 10 (preço de uma chamada local), de segunda a sexta-feira das 8:00 às 19:00 e ao sábado das 8:00 às 18:00, ou customerservice@mondialrelay.be.
 
 > Em Portugal, a InPost avisa que nunca te pede para ligares para um número de tarifa adicional, pagares taxas por um link enviado por SMS, fazeres uma transferência para libertar uma encomenda nem dares palavras-passe ou dados do cartão, e que as suas comunicações vêm de endereços @inpost.pt. Reencaminha mensagens suspeitas para a equipa de segurança da InPost, em fraude@inpost.es.
@@ -107,7 +107,7 @@ Em Portugal, pelo formulário da InPost na página Fala connosco; danos visívei
 
 :::sources
 - [InPost: Quem Somos](https://www.inpost.pt/quem-somos) – compra da Mondial Relay em 2021; Locker, ponto de conveniência e entrega ao domicílio
-- [InPost: Empresa de Encomendas InPost](https://www.mondialrelay.pt/) – o mondialrelay.pt leva ao inpost.pt
+- [InPost: Empresa de Encomendas InPost](https://www.inpost.pt/) – o mondialrelay.pt leva ao inpost.pt
 - [InPost: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio/) – só o número, de 8 caracteres; sem número, pede-o ao remetente
 - [InPost: Como Recolher uma Encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, QR, documentos, 5 ou 8 dias
 - [InPost: Procurar InPost Ponto Pack e Locker](https://www.inpost.pt/encontrar-um-ponto-pack-proximo-de-minha-casa/) – ponto mais próximo, Lockers 24 horas

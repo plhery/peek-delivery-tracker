@@ -3,7 +3,7 @@ title: La Poste / Colissimo tracking: numbers and statuses
 description: Track a Colissimo or La Poste parcel: what the tracking number looks like, what the French statuses mean, missed deliveries, pickup points and contacts.
 slug: la-poste-colissimo-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Colissimo is the parcel service of La Poste, France's national post. Paste a Colissimo or La Poste tracking number, or a laposte.fr tracking link, in the box above to follow the parcel. La Poste's own tracking is on laposte.fr. The number comes from the sender, usually in the shop's shipping email.
@@ -58,7 +58,7 @@ After a missed delivery, the tracking can say what comes next: another delivery 
 As read on arcep.fr, lannuaire.service-public.gouv.fr and aide.laposte.fr on 17 December 2026, La Poste's channels are:
 
 - **From abroad:** +33 810 821 821, the international customer service, in French or English, Monday to Friday, 8:30am to 7pm French time; it costs €0.06 a minute plus the price of the call.
-- **From France:** 3631, Monday to Friday 8:30am to 7pm and Saturday 8:30am to 1pm. The service is free; you pay the cost of a call to a landline.
+- **From France:** 3631, Monday to Friday 8:30am to 7pm and Saturday 8:30am to 1pm, except public holidays. The service is free; you pay the cost of a call to a landline.
 - **Online:** through [La Poste's French contact and claims page](https://aide.laposte.fr/kb/fr/page/nous-contacter/) (choose your topic, such as *"L'envoi ou la réception d'un courrier colis"*, to reach support or open a claim).
 - **By post:** Service consommateurs, 99 999 La Poste. Or ask at a post office.
 
@@ -86,7 +86,7 @@ La Poste's parcel service. Its tracking, on laposte.fr, also covers tracked and 
 
 ### How long does Colissimo take?
 
-La Poste Groupe says 41% of Colissimo parcels were delivered the day after posting in 2025, as it speeds up sorting and delivery towards next-day delivery as the standard. It gives no figure for the rest. Peek shows the expected delivery when La Poste gives one.
+La Poste Groupe says 41% of Colissimo parcels were delivered the day after posting in 2025, as it speeds up sorting and delivery towards next-day delivery as the standard. [La Poste's help page](https://aide.laposte.fr/kb/guide/fr/quels-sont-les-delais-de-distribution-des-colis-GA11zdbYnO) gives 48 hours, or two working days, within mainland France, 5 to 22 days to the French overseas territories and 3 to 15 days abroad, customs aside. Peek shows the expected delivery when La Poste gives one.
 
 ### Does La Poste deliver on Saturday?
 

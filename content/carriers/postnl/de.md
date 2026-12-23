@@ -3,7 +3,7 @@ title: PostNL Sendungsverfolgung: 3S- und NL-Nummern & Status
 description: PostNL-Sendung außerhalb der Niederlande verfolgen: Aufbau von NL- und 3S-Nummern, Bedeutung der Status auf postnl.post und wer das Paket bei dir zustellt.
 slug: postnl-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 PostNL ist die niederländische Post. Sie befördert Pakete und Briefe niederländischer Online-Shops ins Ausland und transportiert über ihre internationale Tochter Spring GDS weltweit Sendungen für Online-Händler. Beide verfolgst du auf der internationalen Seite von PostNL, [postnl.post](https://postnl.post/) (auf Englisch), oder oben im Suchfeld. In deinem Land übernimmt anschließend oft der nationale Postdienst oder ein lokaler Partner die Zustellung. Die Nummer steht in der Versandbestätigung des Shops oder in deiner Bestellübersicht; fehlt sie, hilft [Sendungsnummer finden](guide:find-tracking-number).
@@ -105,8 +105,8 @@ Häufig ja. Spring GDS, die internationale Sparte von PostNL, gibt an, dass Send
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – bis zu 150 Nummern, Fortschrittsleiste, Meldungen „not found“ und „incorrect“, Zielland und Verweis an den Webshop
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13- und 15-stellige 3S-Barcodes, Buchstaben-Kundencode und S10-Nummern auf NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU mit 13-stelligem 3S-Code (DE, AT, LU), Partner-Barcode, deutsche Abholstellen über Hermes bis 25 kg, Parcels Non-EU mit C/CW, LA/LW, RI/RF und UL/UE/UM
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13- und 15-stellige 3S-Barcodes, Buchstaben-Kundencode und S10-Nummern auf NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU mit 13-stelligem 3S-Code (DE, AT, LU), Partner-Barcode, deutsche Abholstellen über Hermes bis 25 kg, Parcels Non-EU mit C/CW, LA/LW, RI/RF und UL/UE/UM
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – internationale E-Commerce-Tochter der PostNL-Gruppe
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – Übergabe an lokalen Postdienst, lokaler Partner, 24–48 Stunden bis zum ersten Scan, Pausen im Transit und beim Zoll, zugestellt aber nicht erhalten, Schadensfotos, Rücksendungen und kein Endkundenkontakt
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – Rückfragen zur Sendungsverfolgung gehen an den Webshop

@@ -3,10 +3,10 @@ title: Seguimiento Blue Dart: números de guía y estados explicados
 description: Sigue un envío de Blue Dart: cómo es el número de 11 cifras, qué significan estados como Shipment Further Connected y seguimiento en Peek.
 slug: seguimiento-blue-dart
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-Blue Dart es una empresa india de mensajería: el catálogo de Peek la clasifica en India y lee sus escaneos con la hora de India. Un envío de Blue Dart lleva un número de guía (*waybill*) de 11 cifras que te da el remitente. En una compra online puede aparecer, por ejemplo, en el correo de envío de la tienda o en la página del pedido. Pégalo en la casilla de arriba o introdúcelo en el buscador de bluedart.com. Como Peek no ha podido consultar la web de Blue Dart para esta página, lo que sigue procede de lo que el código de Peek conoce del seguimiento de Blue Dart.
+Blue Dart es una empresa india de mensajería: el catálogo de Peek la clasifica en India y lee sus escaneos con la hora de India. Un envío de Blue Dart lleva un número de guía (*waybill*) de 11 cifras que te da el remitente. En una compra online puede aparecer, por ejemplo, en el correo de envío de la tienda o en la página del pedido. Pégalo en la casilla de arriba o introdúcelo en el buscador de bluedart.com. Lo que sigue procede de lo que el código de Peek conoce del seguimiento de Blue Dart y de las páginas de la propia Blue Dart.
 
 ## Número de guía Blue Dart: cómo es
 
@@ -16,7 +16,7 @@ Peek conoce un solo formato para Blue Dart: 11 cifras, donde la última es un d�
 | --- | --- |
 | `48291057360` | 11 cifras con dígito de control válido: la forma de una guía Blue Dart. Las redes de GLS, PostLogistics, Japan Post, Mainfreight y otros también usan 11 cifras, así que la forma por sí sola no garantiza que sea Blue Dart. |
 | `48291057361` | La misma forma con dígito de control incorrecto. Peek no sugiere Blue Dart para él: revisa si hay una errata. |
-| `4829105736` | 10 cifras: no es una guía Blue Dart. Si eliges Blue Dart con este número, Peek advierte que Blue Dart «no emite números como este». Lo mismo pasa con 12 cifras o con números que llevan letras. |
+| `4829105736` | 10 cifras. Blue Dart habla de guías de [8 a 11 cifras](https://www.bluedart.com/how-to-track), pero Peek solo admite las de 11: busca este número en bluedart.com. Si eliges Blue Dart con este número, Peek advierte que Blue Dart «no emite números como este». Lo mismo pasa con 12 cifras o con números que llevan letras. |
 
 Las guías de 11 cifras de Aramex y el correo certificado de Japan Post usan el mismo dígito de control, así que un número válido puede pertenecerles: comprueba qué transportista nombra la tienda. Los espacios y guiones no importan al pegarlo en Peek. El buscador de Blue Dart permite consultar otras referencias, pero Peek necesita el número de guía (*waybill*). ¿No lo encuentras? Mira [cómo encontrar tu número de seguimiento](guide:find-tracking-number).
 
@@ -43,7 +43,7 @@ Una línea que Peek aún no conozca aparece tal como la escribe Blue Dart y cuen
 
 ## Entrega de Blue Dart en India: identificación y código OTP
 
-Como Peek no ha podido consultar las normas de entrega de Blue Dart —cuántos intentos hace o cuántos días guarda un envío no entregado—, esta página no da cifras al respecto.
+Las [condiciones de transporte](https://www.bluedart.com/conditions) de Blue Dart no dicen cuántos intentos de entrega hace. Un envío que haya que redirigir o devolver se guarda en destino un máximo de 10 días desde la fecha de envío; después, Blue Dart puede destruirlo. Solo puede reclamar el remitente, por escrito y en los 30 días siguientes a que Blue Dart aceptara el envío, así que avisa pronto a la tienda.
 
 **Documento o código OTP.** La línea `Cnee Refused Id/Otp Not Shared-Incorrect` muestra que una entrega de Blue Dart puede requerir documento de identidad o un código de un solo uso (*OTP*). Si te enviaron un código para el envío, tenlo a mano el día de la entrega. Si aparece esta línea y no rechazaste nada, pide a la tienda que organice otra entrega. Mira [entregas fallidas](guide:missed-delivery) y [paquetes no recogidos](guide:uncollected-parcel).
 
@@ -55,7 +55,7 @@ Como Peek no ha podido consultar las normas de entrega de Blue Dart —cuántos 
 
 **Enviado con ICC Worldwide.** El seguimiento de ICC Worldwide puede nombrar a Blue Dart junto a un número de Blue Dart. Peek solo continúa el seguimiento en Blue Dart cuando ese número tiene 11 cifras: pregunta entonces a Blue Dart y, en cuanto Blue Dart muestre un escaneo al menos tan reciente como el último de ICC Worldwide, sigue el envío allí manteniendo el historial previo de ICC Worldwide. Con cualquier otro número, Peek se queda en ICC Worldwide. Añade el envío con el número de ICC Worldwide, pulsa «Cambiar» y busca ICC Worldwide: Peek no lo sugiere por el formato del número.
 
-**Aduanas.** El código de Peek solo conoce Blue Dart en India y no ha podido comprobar en su web sus envíos al extranjero. Si un paquete está retenido en aduanas, consulta [paquetes retenidos en aduanas](guide:customs).
+**Aduanas.** El código de Peek solo conoce Blue Dart en India. Para los envíos al extranjero, Blue Dart vende [servicios de DHL Express](https://www.bluedart.com/international-services), sujetos a las condiciones de DHL. Si un paquete está retenido en aduanas, consulta [paquetes retenidos en aduanas](guide:customs).
 
 ## Seguimiento Blue Dart sin actualizarse, retrasado o devuelto
 
@@ -75,7 +75,7 @@ Para un reembolso o un envío nuevo, habla con la tienda: ella contrató a Blue 
 
 ## Atención al cliente y contacto de Blue Dart
 
-Como Peek no ha podido consultar la web de Blue Dart, esta página no recoge teléfono ni correo electrónico: solo mostramos contactos leídos en las páginas del propio transportista. Si un envío queda parado, Peek enlaza la página de ayuda de Blue Dart como «Pide ayuda a Blue Dart».
+La página [Call Us](https://www.bluedart.com/call-us) de Blue Dart da los teléfonos `02240611234` y `08046611234` (desde el extranjero, `+912240611234` y `+918046611234`), y la de [atención al cliente](https://www.bluedart.com/centralized-customer-service), el correo `customerservice@bluedart.com`. Para una queja, usa el formulario [Write To Us](https://www.bluedart.com/write-to-us). Si un envío queda parado, Peek enlaza la página de ayuda de Blue Dart como «Pide ayuda a Blue Dart».
 
 En un pedido online, pregunta primero a la tienda que contrató a Blue Dart. Peek no puede contactar con Blue Dart ni con la tienda por ti.
 
@@ -112,9 +112,14 @@ Una entrega fallida por rechazo del destinatario o por un documento de identidad
 
 ### ¿Con quién contacto por un envío perdido de Blue Dart?
 
-Con la tienda o el remitente que contrató a Blue Dart. Como Peek no pudo revisar la web de Blue Dart, esta página no publica datos de contacto de Blue Dart.
+Con la tienda o el remitente que contrató a Blue Dart. También puedes llamar a Blue Dart al `02240611234` o escribir a `customerservice@bluedart.com`.
 
 :::sources
 - [Universal Parcel Scraper: Blue Dart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/blue-dart) – India, guía de 11 cifras con dígito de control, seguimiento y respuesta de no encontrado, textos y etapas, hora de India, datos descartados, enlaces de seguimiento y página de ayuda
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – otros transportistas de 11 cifras, dígito de control de Aramex y Japan Post, transportistas consultados en India y fuera, vínculo de ICC Worldwide con Blue Dart y regla de las 11 cifras, sin traspasos desde Blue Dart
+- [Blue Dart: Call Us](https://www.bluedart.com/call-us) – teléfonos
+- [Blue Dart: Customer Service](https://www.bluedart.com/centralized-customer-service) – correo electrónico
+- [Blue Dart: How to track](https://www.bluedart.com/how-to-track) – guías de 8 a 11 cifras
+- [Blue Dart: Conditions of carriage](https://www.bluedart.com/conditions) – custodia de envíos no entregados, reclamaciones
+- [Blue Dart: International services](https://www.bluedart.com/international-services) – servicios de DHL Express al extranjero
 :::

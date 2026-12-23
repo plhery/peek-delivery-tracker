@@ -3,7 +3,7 @@ title: SpeedX Sendungsverfolgung: SPX-Nummer, Status & Kontakt
 description: SpeedX Paket in den USA verfolgen: Aufbau der SPX-Sendungsnummer, Bedeutung der englischen Statusmeldungen, Zustellfoto per ZIP-Code, Fehlversuche und Support.
 slug: speedx-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc. mit Sitz in New Hyde Park, Bundesstaat New York) ist ein Letzte-Meile-Zustelldienst, der Onlinebestellungen in den **Vereinigten Staaten** an die Haustür liefert. Du kannst eine Sendung auf [tracking.speedx.io](https://tracking.speedx.io/) verfolgen oder ihre Nummer oben ins Suchfeld einfügen. Den Code erhältst du vom Onlineshop: SpeedX erzeugt das Versandetikett für den Händler, sodass dieser die Nummer bereits kennt, bevor SpeedX das Paket physisch übernimmt.
@@ -86,8 +86,8 @@ Für Sendungen im US-Netz von SpeedX gilt:
 Auf der [Supportseite von SpeedX](https://speedx.io/customer-service-and-support/) genannte Kanäle für Empfänger in den **USA**:
 
 - **Chat:** Chatbot Miles, täglich von 8:00 bis 20:00 Uhr ET (US-Ostküstenzeit) direkt im Trackingportal nach Eingabe der Nummer.
-- **Telefon in den USA:** `1-949-667-6769`, Montag bis Freitag von 9:00 bis 21:00 Uhr EST sowie am Wochenende von 11:00 bis 20:00 Uhr EST. An anderer Stelle derselben Hilfeseite heißt es allerdings, SpeedX habe derzeit keine Telefonnummer und verweise auf Miles – rechne also mit einer Weiterleitung in den Chat.
-- **E-Mail:** `speedxops@speedx.io`.
+- **Telefon in den USA:** `1-948-218-8088`, Montag bis Freitag von 9:00 bis 21:00 Uhr EST sowie am Wochenende von 11:00 bis 20:00 Uhr EST. An anderer Stelle derselben Hilfeseite heißt es allerdings, SpeedX habe derzeit keine Telefonnummer und verweise auf Miles – rechne also mit einer Weiterleitung in den Chat.
+- **E-Mail:** `speedxsupport@speedx.io`.
 
 ## SpeedX Pakete mit Peek verfolgen
 

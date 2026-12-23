@@ -3,7 +3,7 @@ title: TNT Sendungsverfolgung: Sendungsnummer, Status, Zustellung
 description: TNT Sendungsverfolgung in Deutschland: 9-stellige Frachtbriefnummer, Status auf Deutsch erklärt, Zustellkarte, Zoll, Kontakt (06107 6840660) und FedEx-Wechsel.
 slug: tnt-sendungsverfolgung
 published: 2026-10-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TNT liefert Pakete, Dokumente und Paletten per Express und gehört zu FedEx: In Deutschland firmieren FedEx Express und TNT seit dem 1. Dezember 2021 gemeinsam als FedEx Express Deutschland GmbH. Deine TNT-Sendung verfolgst du dennoch weiter auf tnt.com unter [Sendung verfolgen](https://www.tnt.com/express/de_de/site/shipping-tools/tracking.html) oder oben im Feld mit der 9-stelligen Sendungs- bzw. Frachtbriefnummer (mit der Referenz des Versenders sucht nur tnt.com, nicht Peek). Unten stehen die Statusmeldungen auf Deutsch, Infos zu verpasster Zustellung, Zoll und Kontakt.
@@ -52,7 +52,7 @@ TNT liefert nur an eine vollständige Hausanschrift, nicht an Postfächer oder P
 
 **Keine Karte, oder noch kein Zustellversuch?** Dann meldest du dich beim Kundendienst, mit Sendungsnummer, Lieferadresse und dem Tag, an dem TNT neu zustellen soll. Neu zugestellt wird nur von Montag bis Freitag. Mehr in [Paket verpasst](guide:missed-delivery).
 
-**Im Lager abholen.** Die Abholung vereinbarst du mit den Angaben auf der Karte. Wie lange die Sendung im Lager wartet und was du zum Abholen mitbringen musst, steht auf TNTs deutschen Seiten nicht: Frag beim Vereinbaren nach. Paketshops oder andere Abholstellen nennt TNT nicht. Was passiert, wenn niemand eine Sendung abholt, erklärt [Paket nicht abgeholt](guide:uncollected-parcel).
+**Im Lager abholen.** Die Abholung vereinbarst du mit den Angaben auf der Karte. Wie lange die Sendung im Lager wartet und was du zum Abholen mitbringen musst, steht auf TNTs deutschen Seiten nicht: Frag beim Vereinbaren nach. In [TNTs Kontaktformular auf fedex.com](https://www.fedex.com/de-de/tnt/contact-us.html) kannst du unter „Sendung verfolgen“, dann „Eine Sendung verwalten“ auch einen anderen Abholort oder ein neues Zustelldatum anfragen. Was passiert, wenn niemand eine Sendung abholt, erklärt [Paket nicht abgeholt](guide:uncollected-parcel).
 
 ## Zoll und Einfuhrumsatzsteuer bei Sendungen von außerhalb der EU
 

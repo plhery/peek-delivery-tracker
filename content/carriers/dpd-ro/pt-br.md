@@ -3,7 +3,7 @@ title: Rastreamento DPD Romania: status, Smart Control e contato
 description: Rastreie uma encomenda DPD Romania: código AWB de 11 dígitos, significado dos status em romeno e inglês, Smart Control, armários, prazos e atendimento.
 slug: dpd-romania-tracking
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DPD Romania (Dynamic Parcel Distribution S.A.) é a transportadora do grupo Geopost na Romênia, ativa no país desde 2008, com sede em Mogoșoaia, Ilfov. Cada encomenda recebe um código próprio de conhecimento de transporte (waybill): você pode consultá-lo no rastreador da DPD em tracking.dpd.ro, que tem versão em inglês, pelo link Smart Control no SMS de entrega da DPD ou na caixa acima.
@@ -71,7 +71,7 @@ Para reembolso ou reenvio, fale com a loja: é ela quem mantém o contrato com a
 
 **Reclamações.** Tanto o remetente quanto o destinatário podem registrar reclamação em até 6 meses da postagem, no formulário da DPD: por e-mail para reclamatii@dpd.ro, on-line, em um ponto DPD com atendimento ou por carta registrada. A DPD decide em até 3 meses e paga em até 15 dias após a decisão. Para pacotes extraviados ou danificados sem valor declarado nem cobrança na entrega, a indenização é de 5 vezes o valor do serviço. Em até 1 ano da postagem, você também pode recorrer à ANCOM, agência reguladora da Romênia, ou à Justiça. Veja [encomendas extraviadas](guide:lost-parcel), em inglês.
 
-**Alfândega.** Compras on-line vindas de fora da União Europeia pagam imposto aduaneiro da UE de €3 por tipo de produto em encomendas de até €150, desde 1º de julho de 2026, e taxa de manuseio da União de €2 por tipo de produto, qualquer que seja o valor, desde 1º de novembro de 2026. As páginas da DPD Romania não explicam como ela repassa esses valores: confirme com a loja se o preço já os incluía. O comunicado de 22 de dezembro de 2025 também trata da taxa fixa romena de 25 RON sobre cada pacote de fora da UE declarado abaixo de €150, em vigor desde 1º de janeiro de 2026: quem paga é o vendedor, remetente ou marketplace, e a DPD cobra diretamente deles. Mais detalhes em [encomendas retidas na alfândega](guide:customs), em inglês.
+**Alfândega.** Compras on-line vindas de fora da União Europeia pagam imposto aduaneiro da UE de €3 por tipo de produto em encomendas de até €150, desde 1º de julho de 2026, e taxa de manuseio da União de €2 por tipo de produto, qualquer que seja o valor, desde 1º de novembro de 2026. Pelos termos da DPD Romania, imposto de importação, IVA e outras taxas são cobrados do destinatário: confirme com a loja se o preço já os incluía. A taxa romena de 25 RON por pacote deixou de valer em 1º de novembro de 2026. Mais detalhes em [encomendas retidas na alfândega](guide:customs), em inglês.
 
 ## Contato e atendimento ao cliente da DPD Romania
 
@@ -126,11 +126,11 @@ Sim. O rastreador da DPD tem versão em inglês, e o Peek exibe os textos em ing
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 a 2 dias úteis, pagamento com cartão
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – pagamento na entrega
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – aplicativo, painel do destinatário
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativas, guarda, recusa, prazos de entrega e devolução, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativas, guarda, recusa, prazos de entrega e devolução, impostos de importação, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – complaints, compensation
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – since 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – empresa, sede
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – taxa romena sobre encomendas
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – fim da taxa romena de 25 RON por pacote
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – SMS e e-mails falsos
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto aduaneiro de €3 por tipo de produto até €150 desde 1º de julho de 2026, taxa de manuseio da União de €2 desde 1º de novembro de 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 por tipo de produto, qualquer que seja o valor

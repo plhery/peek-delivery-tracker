@@ -3,7 +3,7 @@ title: Tracciamento ZTO International: numeri 771, stati e contatti
 description: Traccia un pacco ZTO International (ZTO Global) verso il Sud-est asiatico o la Cina: codice 771, significato degli stati, consegna, dogana e assistenza.
 slug: tracciamento-zto-international
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 ZTO International (中通国际), che in inglese si presenta come ZTO Global Logistics, è la divisione internazionale del corriere espresso cinese ZTO Express. Trasporta pacchi in entrambe le direzioni: dalla Cina al Sud-est asiatico, dove gestisce proprie società di consegna, e dai propri magazzini esteri verso la Cina. Puoi tracciare un pacco sul [tracker mobile di ZTO](https://m.ztoglobal.com/?path=Search&lang=en) o nella casella qui sopra. Di solito lo stesso codice segue il pacco fino a casa.
@@ -56,9 +56,9 @@ Alcuni pacchi in Cina mostrano `Delivered` due volte. La prima volta la riga cin
 
 ## Consegna ZTO International nel Sud-est asiatico
 
-ZTO dichiara di avere proprie società di consegna a Singapore, in Cambogia, Vietnam e Thailandia, e offre consegna locale anche in Laos e Myanmar: in tutta la Cambogia con contrassegno, in Thailandia con contrassegno e assistenza in cinese e thailandese, in tutto il Laos, e porta a porta con mezzi propri nelle principali città del Myanmar. Le sue pagine Sud-est asiatico ed export indicano tempi diversi per gli stessi paesi: affidati alla stima del negozio. Le note di rotta di ZTO richiedono indirizzo completo e telefono reale, non una casella postale. Corriere mancato? Vedi [consegne mancate](guide:missed-delivery).
+La pagina Asia di ZTO indica due reti di consegna proprie, ciascuna estesa a tutto il paese: ZTO Cambodia, con quasi 400 filiali, e ZTO Laos, con più di 230. In Cambogia, secondo ZTO, un pacco impiega almeno 3 ore all’interno di Phnom Penh e raggiunge le altre città non prima del giorno dopo. La pagina non riporta nulla per Thailandia, Vietnam, Singapore o Myanmar. Corriere mancato? Vedi [consegne mancate](guide:missed-delivery).
 
-**Dazi.** Le note di ZTO per i mittenti indicano che la dogana locale riscuote i dazi dal destinatario oltre un valore dichiarato di 30 USD in Thailandia, 100 USD in Malesia e 300 USD a Singapore. Se rifiuti di pagare, l’importo ricade sul mittente. Approfondisci in [pacchi fermi in dogana](guide:customs).
+**Dazi.** Se la dogana chiede il pagamento dei dazi o una prova di identità e tu rifiuti, ZTO non risponde delle conseguenze, come stabilisce il suo contratto d’uso. Approfondisci in [pacchi fermi in dogana](guide:customs).
 
 ## Pacchi verso la Cina: dogana e documento d’identità
 
@@ -68,7 +68,7 @@ Gli ordini di e-commerce transfrontaliero (codici doganali 9610 e 1210) arrivano
 
 **Nessuna scansione.** ZTO indica che i pacchi sono tracciabili solo dopo l’accettazione in magazzino, e il suo tracker non mostra nulla per un codice sconosciuto: verifica il numero con il mittente. Consulta [tracciamento fermo](guide:tracking-not-updating) e [tracciare un pacco dalla Cina](guide:tracking-from-china).
 
-**Smarrito o danneggiato.** Le regole di reclamo di ZTO riguardano il mittente: sulle rotte esclusive, la richiesta va presentata entro 40 giorni dalla spedizione, con rimborso fino al valore dichiarato e massimo 30 USD. Rivolgiti quindi al negozio; vedi [pacchi smarriti](guide:lost-parcel).
+**Smarrito o danneggiato.** Il contratto d’uso di ZTO non fissa alcun importo: il risarcimento si concorda tra ZTO e il cliente che ha usato il servizio. Se il tracciamento indica che il pacco è stato firmato ma non hai ricevuto nulla, ZTO non accetta più reclami trascorsi 3 giorni lavorativi da quella data. Avvisa quindi subito il negozio; vedi [pacchi smarriti](guide:lost-parcel).
 
 **Consegnato, ma non c’è.** In Cina, la riga cinese di ZTO indica la stazione e chi ha firmato, per esempio un familiare o un punto pacchi. Le Misure di amministrazione del mercato espresso della Cina continentale vietano di lasciare un pacco in un locker o punto di ritiro senza il tuo consenso e consentono di fare ricorso alle autorità postali se un reclamo non viene risolto nei tempi o in modo soddisfacente. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 
@@ -77,11 +77,8 @@ Gli ordini di e-commerce transfrontaliero (codici doganali 9610 e 1210) arrivano
 Recapiti pubblicati da ZTO International:
 
 - **Cina continentale:** 95311 (dopo la voce guidata, chiedi assistenza internazionale). Linea commerciale: 021-59804505. Dal lunedì alla domenica, 8:30–17:30 (ora di Pechino).
-- **Vietnam:** 95311, canale internazionale, oppure ztoglobal@zto.com.
-- **Cambogia:** linea assistenza 85566666088.
-- **Thailandia:** linea assistenza 02-182-2181.
-- **Laos:** linea assistenza 02029770039.
-- **Myanmar:** linea assistenza 95-09989999668.
+- **Cambogia:** [ZTO Cambodia](https://kh.zto.com/kh-en/contents/88/631.html), 066666088 o 0236715000, 8:30–17:30 (ora della Cambogia).
+- **Laos:** [ZTO Laos](https://laos.zto.com/la/contents/119/781.html), 020-52452001 o 020-76596666.
 - **Corea del Sud (pacchi verso la Cina):** linea assistenza 010-5729-1681.
 
 Nel footer di `www.ztoglobal.com` è presente anche «Online Customer Service».
@@ -102,7 +99,7 @@ Sì. È stata fondata nel 2014 come divisione internazionale di ZTO Express — 
 
 ### Quanto impiega ZTO International a consegnare?
 
-Le pagine di ZTO non concordano: la pagina Sud-est asiatico e quella export indicano tempi diversi per gli stessi paesi e il tracker non fornisce una data stimata. Affidati alla stima del negozio.
+La pagina export di ZTO indica i tempi in giorni lavorativi per ogni servizio. Per i piccoli pacchi dei negozi online: da 7 a 18 verso l’Italia, da 12 a 18 verso la Svizzera. Per gli ordini raggruppati nel magazzino di Guangzhou: da 5 a 9 verso il Vietnam, da 8 a 11 verso la Thailandia, da 9 a 11 verso Cambogia e Laos. Il tracker non fornisce una data stimata: affidati alla stima del negozio.
 
 ### Cosa significa «Departure from inward office of exchange»?
 
@@ -110,16 +107,16 @@ Che il pacco ha lasciato una stazione o un hub ZTO. Non è un passaggio doganale
 
 ### Qual è il numero di telefono di ZTO International?
 
-In Cina continentale il 95311 (chiedi assistenza internazionale dopo la voce guidata, tutti i giorni dalle 8:30 alle 17:30 ora di Pechino). I numeri degli altri paesi sono elencati sopra.
+In Cina continentale il 95311 (chiedi assistenza internazionale dopo la voce guidata, tutti i giorni dalle 8:30 alle 17:30 ora di Pechino). I numeri per Cambogia, Laos e Corea del Sud sono elencati sopra.
 
 :::sources
 - [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – divisione internazionale di ZTO Express, fondata nel 2014
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – divisione internazionale di ZTO Express, quotazioni a New York e Hong Kong
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – consegne locali e numeri di assistenza per paese; 95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – proprie società di consegna, tempi diversi rispetto alla pagina Sud-est asiatico, tracciamento dal magazzino
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia), [ZTO Cambodia: Contact us](https://kh.zto.com/kh-en/contents/88/631.html), [ZTO Laos: 联系我们](https://laos.zto.com/la/contents/119/781.html) – reti e telefoni in Cambogia e Laos, numero per la Corea del Sud; 95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – tempi in giorni lavorativi per servizio e paese
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 e 1210, effetti personali e documento d’identità, franchigia fiscale, rotta EMS
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – magazzini in Cina, a Hong Kong e all’estero
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – note di rotta: dazi, indirizzi, caselle postali, reclami
+- [ZTO Global Logistics: 中通国际用户注册服务协议 (user agreement)](https://www.ztoglobal.com/#/zh/cn/policy-detail/service) – versione del 29 settembre 2026, in cinese: dogana, reclami, risarcimento
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – caricamento documento d’identità per la dogana
 - [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, linea commerciale, orari
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – tracker mobile

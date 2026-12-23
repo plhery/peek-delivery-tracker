@@ -3,7 +3,7 @@ title: Suivi Correos : suivre un colis d’Espagne vers la France
 description: Suivi Correos (Espagne) : format du numéro, traduction des statuts, livraison en France par La Poste, douane, délais, service client et suivi avec Peek.
 slug: correos-espagne-suivi
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos (`Sociedad Estatal Correos y Telégrafos, S.A., S.M.E`) est la poste nationale espagnole – distincte des postes du Chili ou du Mexique et de [Correos Express](carrier:correos-express), filiale express du Grupo Correos dotée de ses propres numéros. Ce guide s’adresse d’abord à qui attend en France un colis parti d’Espagne, avec plus bas une section pour la réception en Espagne. Suis ton envoi sur le [tracker anglais de Correos](https://www.correos.es/es/en/tools/tracker/items) (ou en espagnol sur le [Localizador de envíos](https://www.correos.es/es/es/herramientas/localizador/envios)), ou colle le code ci-dessus. Correos l’envoie par e-mail ou SMS et l’imprime sur l’avis de passage ; les boutiques l’ajoutent au mail d’expédition.
@@ -67,7 +67,7 @@ Après le SMS de Correos, compte 24 à 72 h. Avec deux passages inclus, un secon
 
 Selon les pages officielles de Correos :
 
-- **Téléphone (Espagne) :** `915 197 197` ou `900 400 004`, lundi–vendredi (hors fériés) 8 h–20 h, samedi 9 h–13 h.
+- **Téléphone (Espagne) :** `915 197 197` ou `900 400 004`, lundi–vendredi (hors fériés) 8 h–20 h, samedi 9 h–13 h ; 24 h/24 pour les clients de Correos.
 - **En ligne et réseaux :** [formulaire de réclamation](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details), Facebook, Instagram et X (`@CorreosAtiende`, lundi–vendredi 9 h–20 h), ou en bureau Correos.
 
 > Correos ne demande jamais de données personnelles, coordonnées bancaires ni paiement par e-mail ou SMS. Pour des frais de douane en Espagne, ouvre toi-même `correosaduanas.es`, `mioficina.correos.es` ou l’`App de Correos`, ou règle au facteur ou en bureau de poste comme indiqué plus haut. Voir [faux SMS de livraison](guide:delivery-scam-texts).

@@ -3,7 +3,7 @@ title: DAI Post（Parcel Right）物流查询：单号、状态与清关说明
 description: 查询澳大利亚、新西兰及新加坡的 DAI Post（Parcel Right）包裹：了解单号格式、状态含义、免签放门与自提规则及联系方式。
 slug: dai-post-tracking
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DAI Post 是一家面向网店的澳大利亚物流公司，于 2000 年创立于墨尔本，负责将来自美国、英国、欧洲和亚洲的包裹运送给澳大利亚、新西兰和新加坡的买家。其自有末端派送服务名为 Parcel Right。你可以在 DAI Post 的 [追踪页面](https://daipost.com/track) 查询，或直接把单号粘贴到上方输入框。单号位于商家的订单确认信息中；找不到请联系商家。
@@ -82,9 +82,10 @@ DAI Post 条款补充称，如果你不在场，包裹可能被放在安全位�
 
 DAI Post 的联系渠道：
 
-- **电话：** 澳大利亚 +61 3 8586 1200，新西兰 +64 800 451 718，新加坡 +65 800 321 1587。未标注服务时间。
 - **电子邮箱：** consumercare@daipost.com。
 - **在线表单：** [咨询表单](https://daipost.com/contact)，需填写姓名、电话、邮箱、追踪单号和咨询事由。
+
+联系页和帮助页均未公布电话或服务时间：页面提示请你在线查询包裹，或提交表单。
 
 ## 使用 Peek 追踪 DAI Post 包裹
 
@@ -115,9 +116,9 @@ DAI Post 条款写明标准时效仅为预估而非保证。其追踪页可以�
 
 :::sources
 - [DAI Post: Home](https://daipost.com/) – 墨尔本、2000 年创立、欧美亚发往澳大利亚/新西兰/新加坡包裹、Parcel Right
-- [DAI Post: Help and support](https://daipost.com/help-and-support) – 电话、覆盖率、时效、无近期更新、通知、免签放门、自提、退件、海关暂扣、投递证明
+- [DAI Post: Help and support](https://daipost.com/help-and-support) – 覆盖率、时效、无近期更新、通知、免签放门、自提、退件、海关暂扣、投递证明
 - [DAI Post: Delivery tracking](https://daipost.com/track) – 追踪页、最多同时查 10 个单号
-- [DAI Post: Contact](https://daipost.com/contact) – 咨询表单与事由、电话、consumercare@daipost.com
+- [DAI Post: Contact](https://daipost.com/contact) – 咨询表单与事由、consumercare@daipost.com
 - [DAI Post: Terms & conditions](https://daipost.com/terms) – 安全放置或自提点、预估时效、税费责任
 - [Universal Parcel Scraper: DAI Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dai-post) – 名称、单号格式、链接、状态措辞与阶段、时区、预计送达日
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 识别规则、Asendia 与 ePost Global 复用 DAI Post 扫描记录

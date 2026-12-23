@@ -1,12 +1,12 @@
 ---
 title: XLCourier 英国大件快递追踪：XLC 单号、状态与客服
-description: 追踪英国 XLCourier（30–70 公斤重货与大件）包裹：XLC 与 ZX 单号、100–1600 状态代码、1–3 天时效及伯明翰客服联系。
+description: 追踪英国 XLCourier（30–90 公斤重货与大件）包裹：XLC 与 ZX 单号、100–1600 状态代码、1–3 天时效及伯明翰客服联系。
 slug: xlcourier-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-XLCourier（法定名称 *XL Courier Limited*，总部位于英国伯明翰）是一家专营重型、超大及大件 B2B 与电商派送的英国快递公司，主打 30 至 70 公斤的大件商品，例如家具、家用电器、电动自行车、大容量电池、健身器材及易碎或工业设备。XLCourier 在英格兰东北部、东部与南部运营自有车队，同时覆盖英国全国分销网络，公布的平均运输时效为 1 至 3 个工作日，并提供实时 GPS 追踪和电子签收证明（POD）。你可以在 [XLCourier 追踪页面](https://www.xlcourier.com/trackOrder)查询包裹，或将单号粘贴到上方输入框中。
+XLCourier（法定名称 *XL Courier Limited*，总部位于英国伯明翰）是一家专营重型、超大及大件 B2B 与电商派送的英国快递公司，主打 30 至 90 公斤的大件商品，例如家具、家用电器、电动自行车、大容量电池、健身器材及易碎或工业设备。XLCourier 在英格兰东北部、东部与南部运营自有车队，同时覆盖英国全国分销网络，公布的平均运输时效为 1 至 3 个工作日，并提供实时 GPS 追踪和电子签收证明（POD）。你可以在 [XLCourier 追踪页面](https://www.xlcourier.com/trackOrder)查询包裹，或将单号粘贴到上方输入框中。
 
 ## XLCourier 追踪单号：XLC 与 ZX 格式
 
@@ -40,7 +40,7 @@ XLCourier 追踪系统为每条扫描分配一个数字事件代码（`100` 至 
 
 根据 [xlcourier.com](https://www.xlcourier.com/) 与 [XLCourier 关于我们页面](https://www.xlcourier.com/aboutUs)：
 
-- **重货与特种商品：** 专为 30–70 公斤及超大尺寸商品打造，包括沙发、柜体、白色家电、电动自行车、滑板车、户外电源/大容量电池、健身器械、玻璃/电视屏幕及工业设备，使用叉车与软垫绑带搬运。
+- **重货与特种商品：** 专为 30–90 公斤及超大尺寸商品打造，包括沙发、柜体、白色家电、电动自行车、滑板车、户外电源/大容量电池、健身器械、玻璃/电视屏幕及工业设备，使用叉车与软垫绑带搬运。
 - **时效与通知：** XLCourier 公布的英国平均派送时效为 **1 至 3 个工作日**，提供在线聊天、WhatsApp、短信和邮件客服支持，并在派送当天提供司机实时 GPS 位置。
 - **电子签收证明（POD）：** 派送员在送达时会采集收件人电子签名及多角度签收照片。
 
@@ -80,7 +80,7 @@ Peek 直接读取 XLCourier 的追踪系统，展示阶段（“已生成面单�
 
 ### 英国的 XLCourier 是什么快递公司？
 
-XLCourier（*XL Courier Limited*，总部位于伯明翰）是一家专注重货及超大件包裹（通常 30–70 公斤）的英国专业快递公司，承运家具、家电、电动自行车、大容量电池及健身器材等商品。
+XLCourier（*XL Courier Limited*，总部位于伯明翰）是一家专注重货及超大件包裹（通常 30–90 公斤）的英国专业快递公司，承运家具、家电、电动自行车、大容量电池及健身器材等商品。
 
 ### XLCourier 追踪单号长什么样？
 
@@ -95,7 +95,7 @@ XLCourier 在 [xlcourier.com](https://www.xlcourier.com/) 公布的英国平均�
 请携带 `XLC` 单号发送邮件至 `customerservice@xlcourier.com` 或致电 `07476 947927`。XLCourier 在 [xlcourier.com](https://www.xlcourier.com/) 亦标注提供在线聊天、WhatsApp 及短信客服。
 
 :::sources
-- [XLCourier：首页](https://www.xlcourier.com/) – 英国超大件/重货快递（30–70 公斤）、1–3 个工作日平均时效、实时 GPS、电子签名 POD 与英国覆盖范围
+- [XLCourier：首页](https://www.xlcourier.com/) – 英国超大件/重货快递（30–90 公斤）、1–3 个工作日平均时效、实时 GPS、电子签名 POD 与英国覆盖范围
 - [XLCourier：关于我们](https://www.xlcourier.com/aboutUs) – TMS/WMS 作业流程、专业装卸、电子 POD 与公司背景
 - [XLCourier：追踪订单](https://www.xlcourier.com/trackOrder) – 公开追踪查询门户
 - [XLCourier：联系我们](https://www.xlcourier.com/contactUs) – `customerservice@xlcourier.com`、`07476 947927`、德国联系方式及伯明翰总部地址（`Unit 40, Holly Park Industrial Estate, B24 9PB`）（Peek 帮助按钮链接地址）

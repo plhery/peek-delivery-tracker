@@ -3,7 +3,7 @@ title: 17FEIA csomagkövetés: FEI…YQ számok, státuszok és kézbesítés
 description: Kövesd kínai 17FEIA (一起飞) csomagodat: 17 karakteres FEI…YQ formátum, "Awaiting carrie scan" és vámstátuszok, DPD/DHL/FedEx átadás és ügyfélszolgálat.
 slug: 17feia-csomagkovetes
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Kövesd a 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) Kínából érkező csomagodat a 17 karakteres `FEI…YQ` szám (`FEI`, két betű, például `SZ`, tíz számjegy és `YQ`) beillesztésével a fenti mezőbe vagy a www.17feia.com oldalon. A 17FEIA sencseni vagy sanghaji raktáraiból indítja a csomagokat, elvégzi az importvámkezelést, majd átadja a kézbesítést egy helyi partnernek — amikor a nyilvántartása DPD Germany, DHL vagy FedEx partnert és partnerszámot nevez meg, a Peek automatikusan követi az átadást.
@@ -55,7 +55,7 @@ A 17FEIA nyilvántartása a legtöbb sorhoz egy rövid kínai címkét és egy s
 
 ## Ki kézbesíti a 17FEIA csomagokat
 
-Az importvámkezelés után a 17FEIA átadja a csomagot egy fuvarozónak, amely elviszi hozzád. A Peek nem tudta ellenőrizni a 17FEIA weboldalát, ezért ezen az oldalon nincs lista a partnereiről vagy a kézbesítési területeiről.
+Az importvámkezelés után a 17FEIA átadja a csomagot egy fuvarozónak, amely elviszi hozzád. A [17feia.com](https://www.17feia.com/) oldalon a 17FEIA Európában leggyorsabban 7, az Egyesült Királyságban 6, az USA-ban 12 napos kézbesítést hirdet.
 
 **Mit mutat a Peek kódja.** A Peek három nevet ismer, amelyet a 17FEIA a partnereinek ad: DPD-DE a [DPD Germany](carrier:dpd-de), DE-DHL a németországi [DHL](carrier:dhl) és FEDEX-GROUND a [FedEx](carrier:fedex) jelölésére. Öt célországot olvas ki a 17FEIA nyilvántartásából: Németországot, Franciaországot, Hollandiát, Lengyelországot és az Egyesült Államokat. A Peek kódjában szereplő egyik előzmény szerint a németországi DHL átvesz egy Franciaországba tartó csomagot, hogy átadja az ott kézbesítő cégnek.
 
@@ -79,7 +79,7 @@ A 17FEIA annak dolgozik, aki megrendelte a szállítást: az eladónak vagy az �
 
 ## 17FEIA kapcsolat és ügyfélszolgálat
 
-A 17FEIA weboldala botellenőrzéssel válaszolt a Peeknek, ezért ez az oldal nem sorol fel elérhetőségeket a 17FEIA-hoz. A rendeléseddel kapcsolatban az eladót vagy a szállítást megrendelő csomagtovábbítót kérdezd: ők a 17FEIA ügyfelei. A kézbesítésről a kézbesítő fuvarozót kérdezd.
+A [17feia.com](https://www.17feia.com/) oldalon a 17FEIA (2026. december 23-án) ezeket adja meg: telefon `400-880-9976` (kínai ügyfélszolgálati szám), e-mail `info@17feia.com`, sanghaji iroda: `上海市闵行区中春路7001号明谷科技园G栋7层`. A rendeléseddel kapcsolatban az eladót vagy a szállítást megrendelő csomagtovábbítót kérdezd: ők a 17FEIA ügyfelei. A kézbesítésről a kézbesítő fuvarozót kérdezd.
 
 ## 17FEIA csomag követése a Peekkel
 
@@ -113,7 +113,7 @@ Az a helyi fuvarozó, amelynek a 17FEIA az importvámkezelés után átadja a cs
 
 ### Kihez forduljak, ha elakadt vagy eltűnt a 17FEIA csomagom?
 
-Fordulj az eladóhoz vagy a szállítást megrendelő csomagtovábbítóhoz: ők a 17FEIA ügyfelei (a 17FEIA weboldala botellenőrzéssel válaszolt a Peeknek, ezért ezen az oldalon nincs 17FEIA telefonszám vagy e-mail-cím). Miután egy helyi fuvarozó beszkennelte a csomagot, a kézbesítésről náluk érdeklődj.
+Fordulj az eladóhoz vagy a szállítást megrendelő csomagtovábbítóhoz: ők a 17FEIA ügyfelei (a weboldalán a `400-880-9976` telefonszám és az `info@17feia.com` e-mail-cím szerepel). Miután egy helyi fuvarozó beszkennelte a csomagot, a kézbesítésről náluk érdeklődj.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tételenként €3 vám €150 értékig 2026. július 1. óta, €2 uniós kezelési díj 2026. november 1. óta

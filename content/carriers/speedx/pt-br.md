@@ -3,7 +3,7 @@ title: Rastreamento SpeedX: status, tentativas de entrega e contato
 description: Rastreie um pacote da SpeedX nos EUA: formato do código SPX, o que significam os status, entregas não realizadas, fotos de entrega e como falar com o suporte.
 slug: rastreamento-speedx
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A SpeedX (Speed Xpress Inc., com sede em New Hyde Park, Nova York) é uma transportadora de última milha que entrega compras online na porta dos clientes nos Estados Unidos. Rastreie uma encomenda em [tracking.speedx.io](https://tracking.speedx.io/) ou cole o código na caixa acima. O código vem da loja onde você comprou: a SpeedX gera a etiqueta para o lojista, então a loja recebe o número antes mesmo de a SpeedX estar com o pacote.
@@ -81,8 +81,8 @@ Quando o evento mais recente é um problema (`Parcel Void`, `Parcel Disposal` ou
 Estes são os canais da SpeedX para destinatários nos EUA listados em sua [página de suporte](https://speedx.io/customer-service-and-support/):
 
 - **Chat:** Miles, o chatbot da SpeedX, todos os dias das 8h às 20h (horário do Leste dos EUA — ET). Abra o rastreamento, digite seu código e o chat aparece no canto inferior da tela.
-- **Telefone:** 1-949-667-6769, das 9h às 21h (EST) de segunda a sexta e das 11h às 20h (EST) nos fins de semana. A mesma página também afirma que a SpeedX não oferece atendimento telefônico e direciona para o Miles, então espere ser encaminhado ao chat.
-- **E-mail:** speedxops@speedx.io.
+- **Telefone:** 1-948-218-8088, das 9h às 21h (EST) de segunda a sexta e das 11h às 20h (EST) nos fins de semana. A mesma página também afirma que a SpeedX não oferece atendimento telefônico e direciona para o Miles, então espere ser encaminhado ao chat.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## Como rastrear pacotes da SpeedX com o Peek
 

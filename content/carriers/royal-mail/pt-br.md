@@ -3,7 +3,7 @@ title: Rastreamento Royal Mail: códigos, status e nova entrega
 description: Rastreie encomendas do Royal Mail: formatos de código, significado dos status, entregas não realizadas e cartão vermelho, alfândega, indenizações e contato.
 slug: rastreamento-royal-mail
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 O Royal Mail é o serviço postal nacional do Reino Unido, e sua página "Track your item" também rastreia encomendas da Parcelforce. Digite o número lá ou cole-o na caixa acima. O código vem do remetente: procure no e-mail de confirmação do pedido, no aviso de envio ou na nota fiscal da loja.
@@ -51,38 +51,38 @@ O resumo do Royal Mail também pode exibir `Pending`, como acontece junto a even
 
 ## Entrega sem sucesso: cartão vermelho e nova entrega
 
-O Royal Mail entrega de segunda a sábado, geralmente até as 16h30, e aos domingos em algumas regiões. Encomendas com horário marcado podem chegar depois das 16h30, e não há entregas em feriados bancários. Cartas de 2ª classe (2nd Class) estão migrando para entrega em dias úteis alternados, agência por agência; encomendas, incluindo Tracked 24, seguem com entrega de segunda a sábado.
+O Royal Mail entrega de segunda a sábado, geralmente até as 16h30, e aos domingos em algumas regiões. Encomendas com horário marcado podem chegar depois das 16h30, e não há entregas em feriados bancários. Cartas de 2ª classe (2nd Class) passam a ser entregues em dias úteis alternados, de segunda a sexta; encomendas são entregues até sete dias por semana.
 
-Se ninguém atender à porta, o Royal Mail deixa o pacote no seu local seguro ou com um vizinho. Você pode definir um local seguro ou pedir para não deixar encomendas pelo aplicativo do Royal Mail ou pelo atendimento ao cliente; essas preferências ficam salvas por um ano, então revise-as após esse período. Para impedir entregas a vizinhos, preencha o formulário do Royal Mail e ele enviará um adesivo para colar perto da sua caixa de correio.
+Se ninguém atender à porta, o Royal Mail pode deixar um pacote que não exija assinatura em um local seguro ou com um vizinho. O local seguro de sua preferência (Safeplace) só pode ser definido ou recusado no aplicativo do Royal Mail; o atendimento ao cliente não faz isso por você. Para impedir entregas a vizinhos, preencha o formulário do Royal Mail e ele enviará um adesivo para colar perto da sua caixa de correio.
 
-Caso contrário, você recebe um cartão vermelho com o endereço e o horário do local para [retirar a encomenda](guide:missed-delivery): um Customer Service Point, normalmente na unidade de entrega. Confira o horário de funcionamento no site do Royal Mail antes de ir, ou agende uma nova entrega em casa por lá.
+Caso contrário, você recebe um cartão vermelho ("Something for you") e o Royal Mail tenta entregar de novo automaticamente no próximo dia útil. Se também não der certo, a encomenda fica 18 dias corridos (21 se houver taxa alfandegária) em um Customer Service Point, normalmente na unidade de entrega: [retire a encomenda](guide:missed-delivery) lá ou agende uma nova entrega gratuita no site do Royal Mail. Em uma agência dos correios (Post Office), o prazo é de 10 dias corridos; em um armário (Parcel Locker), de 3 dias, seguidos de mais 18 em um Customer Service Point.
 
-Quando houver IVA, tarifa alfandegária ou outros encargos em um item vindo do exterior, o Royal Mail envia uma cobrança informando exatamente o valor a pagar e costuma guardar o objeto por cerca de 3 semanas; sem pagamento, ele volta ao remetente. Presentes de até £ 39 não pagam IVA, e em compras de até £ 135 o vendedor normalmente já cobrou o IVA no checkout. Se você devolver a mercadoria ou achar que pagou a mais, solicite a restituição do IVA ou imposto usando o formulário BOR 286, próprio para itens entregues pelo Royal Mail ou pela Parcelforce.
+Quando houver IVA ou tarifa alfandegária em um item vindo do exterior, o Royal Mail envia um cartão "Fee to pay" com o valor mais a taxa de serviço de £ 8 e guarda o objeto por 21 dias a partir da data do cartão (19 se você pagar online); sem pagamento, ele volta ao remetente. Presentes de até £ 39 não pagam IVA, e em compras de até £ 135 o vendedor normalmente já cobrou o IVA no checkout. Se você devolver a mercadoria ou achar que pagou a mais, solicite a restituição do IVA ou imposto usando o formulário BOR 286, próprio para itens entregues pelo Royal Mail ou pela Parcelforce.
 
 Na Irlanda do Norte, mercadorias vindas de fora do Reino Unido e da UE podem ser classificadas como "em risco" ("at risk") de ingressar na UE; a transportadora avisa quando isso se aplica. Se você não for empresa, pagará imposto alfandegário e uma taxa de manuseio de € 2 por item, cobrada em libras esterlinas. Desde 1º de novembro de 2026, mercadorias compradas online e enviadas da Grã-Bretanha para um país da UE também pagam a taxa de manuseio da UE de € 2 por item (itens idênticos contam como um). A loja ou a transportadora paga a taxa e pode repassá-la a você; na Irlanda, se a loja não cobrou no checkout, os correios ou a transportadora podem cobrá-la antes da entrega. Veja [encomendas paradas na alfândega](guide:customs).
 
 ## Encomenda do Royal Mail parada, atrasada ou extraviada
 
-**Prazo esperado.** Desde 1º de abril de 2026, as metas da Ofcom exigem 90% das correspondências de 1ª classe entregues no dia útil seguinte e 95% das de 2ª classe em até três dias. Segundo a Citizens Advice, o Royal Mail não atingiu nenhuma das duas entre abril e junho de 2026; o Royal Mail pretende cumpri-las até a primavera de 2027.
+**Prazo esperado.** O Royal Mail pretende entregar a 1st Class no dia útil seguinte (sábados incluídos), a 2nd Class e o Tracked 48 em 2 a 3 dias úteis, o Tracked 24 no dia útil seguinte, o Special Delivery Guaranteed até as 9h ou as 13h do dia útil seguinte e o International Tracked em 3 a 5 dias úteis na Europa ou 5 a 7 no resto do mundo.
 
 **Ainda sem dados de rastreamento.** O Royal Mail pode não reconhecer um número antes da primeira leitura física, e `Sender preparing item` significa que ele ainda não recebeu o pacote. Se nada mudar, pergunte ao remetente se o item já foi postado. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
-**Atrasada ou extraviada.** Se foi uma compra, fale primeiro com o vendedor: a Citizens Advice aponta que normalmente se obtém um resultado melhor assim, podendo pedir reembolso ou reenvio. A indenização do Royal Mail pode ser pedida pelo remetente ou pelo destinatário em envios feitos no Reino Unido, mas apenas pelo remetente em Tracked 24 e Tracked 48. É preciso apresentar comprovante de postagem (como destinatário, a embalagem com o carimbo postal) e aguardar o prazo mínimo:
+**Atrasada ou extraviada.** Se foi uma compra, o Royal Mail orienta falar primeiro com o vendedor: ele é responsável por garantir que você receba o que pagou e pode providenciar reenvio ou reembolso. Se o item foi postado fora do Reino Unido, fale com o remetente, que faz o pedido aos correios do país de origem. Em envios feitos no Reino Unido, quem costuma pedir a indenização é o remetente, mas em alguns casos o destinatário também pode. É preciso apresentar comprovante de postagem e do valor do item (em caso de avaria, também fotos e a embalagem original) e aguardar o prazo mínimo:
 
-- **Extravio no Reino Unido:** 11 dias úteis após a postagem para 1st Class, 14 para 2nd Class e 5 dias úteis após a data prevista para Special Delivery; o pedido deve ser feito em até 80 dias da postagem. Para itens postados entre a primeira segunda-feira de dezembro e o primeiro dia útil de janeiro, aguarde um dia a mais.
+- **Extravio no Reino Unido:** 10 dias úteis após a data prevista para 1st Class, 2nd Class e Signed For (pedido em até 80 dias corridos da postagem), 7 para Tracked 24 e Tracked 48 (em até 37 dias corridos) e 5 para Special Delivery Guaranteed (em até 80 dias corridos; 14 dias para pedir o reembolso da tarifa por atraso).
 - **Extravio no exterior:** 20 dias úteis após a data prevista na Europa e 25 no resto do mundo; dentro de 6 meses da postagem.
 
-Não há indenização por atraso em Tracked 24, Tracked 48 ou envios internacionais. Para extravio ou avaria, o Royal Mail indeniza até £ 20 do valor do item em 1st ou 2nd Class, £ 75 em Tracked 24 ou Tracked 48, £ 50 em envios internacionais rastreados ou com assinatura e £ 750 em Special Delivery Guaranteed by 1pm; nos dois últimos casos, cobertura extra contratada pelo remetente amplia o limite. Abra o pedido no site do Royal Mail ou com formulário impresso em uma agência dos correios; a resposta chega em até 30 dias (ou 90 dias para envios ao exterior). Saiba mais em [encomendas extraviadas](guide:lost-parcel).
+A indenização cobre a perda real, isto é, o que o item custou para comprar, produzir ou consertar, até o limite do serviço usado. O pedido é feito no Claims Centre, no site do Royal Mail. Saiba mais em [encomendas extraviadas](guide:lost-parcel).
 
 **Marcada como entregue mas não recebida.** A linha de entrega pode citar quem assinou ou trazer `Delivered to Neighbour/Reception by`: pergunte a essa pessoa e aos moradores da casa, confira seu local seguro e depois fale com o remetente. Um pacote furtado pode ser registrado na polícia além do pedido de indenização. Veja [marcado como entregue mas não recebido](guide:delivered-not-received).
 
 ## Telefone e atendimento ao cliente do Royal Mail
 
-A Citizens Advice informa estes canais do Royal Mail:
+Estes são os canais que o Royal Mail e o POSTRS informam em seus sites:
 
-- **Atendimento ao cliente:** 03457 740 740, de segunda a sexta das 8h às 18h30, sábado das 8h às 15h e domingo das 9h às 14h. Textphone 03456 000 606; Relay UK 18001 seguido de 0345 266 0075.
+- **Atendimento ao cliente:** 03457 740 740, de segunda a sexta das 8h às 18h30, sábado das 8h às 15h e domingo das 9h às 14h. Para pessoas surdas ou com dificuldade de fala: Relay UK, 18001 0345 266 0075.
 - **Online:** indenizações, reclamações e nova entrega pelo site do Royal Mail; local seguro e preferências de entrega pelo aplicativo Royal Mail.
-- **Se a reclamação travar:** o Postal Review Panel reavalia o caso e deve responder em até 30 dias. Depois disso, ou se o Royal Mail demorar mais de 90 dias ou pular o procedimento de reclamação, o órgão independente Postal Redress Service (POSTRS) pode decidir: 020 7520 3766, postrs@cedr.com.
+- **Se a reclamação travar:** o Postal Review Panel é a última etapa interna e dá a resposta final do Royal Mail (as instruções estão no último e-mail ou carta que você recebeu). Depois disso, ou se o Royal Mail levar mais de 90 dias corridos para resolver, o órgão independente Postal Redress Service (POSTRS) pode decidir: 020 7520 3766 (+44 20 7520 3766 do exterior), postrs@cedr.com.
 
 > Em dúvida se um SMS ou e-mail sobre uma encomenda é verdadeiro? Não clique nos links nem informe dados bancários. No Reino Unido, encaminhe SMS fraudulentos gratuitamente para 7726 e e-mails falsos para report@phishing.gov.uk. Veja mais em [golpes de entrega por SMS](guide:delivery-scam-texts).
 
@@ -108,19 +108,19 @@ De segunda a sábado, normalmente até as 16h30, e aos domingos em algumas área
 
 ### O que significa "Due for Redelivery the Next Working Day"?
 
-O Royal Mail não encontrou ninguém e levará o item na próxima rota, que aparecerá como uma nova linha de saída para entrega. Após tentativas sem sucesso, o pacote fica aguardando em um Customer Service Point com o status `Available for Redelivery or Collection`.
+O Royal Mail não encontrou ninguém e levará o item na próxima rota, que aparecerá como uma nova linha de saída para entrega. Após tentativas sem sucesso, o pacote fica aguardando por 18 dias corridos em um Customer Service Point com o status `Available for Redelivery or Collection`.
 
 ### Meu código de rastreamento do Royal Mail é falso?
 
 Não necessariamente. O remetente pode gerar o código antes de postar o objeto, e o Royal Mail pode não reconhecê-lo antes da primeira leitura. Se continuar sem registros depois de alguns dias, fale com o remetente.
 
 :::sources
-- [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – dias e horários de entrega, cartas de 2ª classe em dias úteis alternados, domingos, feriados, Customer Service Points, telefone e horários
-- [Citizens Advice: Telling delivery companies about your delivery or collection needs](https://www.citizensadvice.org.uk/consumer/post-and-parcels/telling-delivery-companies-about-your-delivery-or-collection-needs/) – local seguro ou vizinho, adesivo, aplicativo Royal Mail, preferências mantidas por um ano, cartão vermelho e nova entrega
-- [Citizens Advice: Claiming compensation from Royal Mail](https://www.citizensadvice.org.uk/consumer/post-and-parcels/claiming-compensation-from-royal-mail/) – quem pode pedir, comprovante de postagem, embalagem com carimbo postal, prazos de espera e limites, um dia a mais em dezembro, atrasos, valores, como pedir, resposta em 30 ou 90 dias, textphone e Relay UK
-- [Citizens Advice: Damaged, lost or delayed post or parcel](https://www.citizensadvice.org.uk/consumer/post-and-parcels/damaged-lost-delayed-post-or-parcel/) – vendedor primeiro, Postal Review Panel e prazo de 30 dias, POSTRS e furto
-- [Citizens Advice: Response to Royal Mail's Quality of Service results, August 2026](https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-responds-to-royal-mails-latest-quality-of-service-results-august-2026/) – metas da Ofcom desde 1º de abril de 2026, descumprimento de abril a junho de 2026, plano de 12 meses e 2ª classe em dias úteis alternados até dezembro
-- [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – cobrança do Royal Mail, cerca de 3 semanas, IVA em presentes e compras até £ 135, reembolsos com formulário BOR 286 e taxa de manuseio de € 2 para mercadorias em risco na Irlanda do Norte
+- [Royal Mail: What time, what days do you deliver?](https://help.royalmail.com/personal/s/article/What-time-what-days-do-you-deliver), [The Future of Letter Deliveries](https://www.internationaldistributionservices.com/en/regulation/universal-service-obligation/the-future-of-letter-deliveries/), [Contact us](https://help.royalmail.com/s/contactsupport/complaintsclaims) – dias e horários de entrega, cartas de 2ª classe em dias úteis alternados, domingos, feriados, telefone, horários e Relay UK
+- [Royal Mail: What happens if Royal Mail can't deliver](https://help.royalmail.com/personal/s/article/What-happens-if-Royal-Mail-can-t-deliver), [I need to collect my delivery](https://help.royalmail.com/personal/s/article/I-need-to-collect-my-delivery), [How to change your delivery options](https://help.royalmail.com/personal/s/article/Change-delivery-options) – segunda tentativa automática, cartão vermelho, 18 dias no Customer Service Point, 10 na agência dos correios, 3 no armário, local seguro só no aplicativo
+- [Royal Mail: Claims Centre - process and options](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options), [Find out if my item is lost or delayed](https://help.royalmail.com/personal/s/article/Find-out-if-my-item-is-lost-or-delayed) – vendedor primeiro, quem pede, comprovantes, prazos de entrega, de espera e de pedido, perda real
+- [Royal Mail Group: Postal Review Panel](https://www.internationaldistributionservices.com/en/about-us/customer-support/postal-review-panel/), [POSTRS](https://www.cedr-assist.com/consumer/postrs/help-guides/) – resposta final do Royal Mail e decisão independente após 90 dias corridos
+- [Royal Mail: Pay customs fees](https://help.royalmail.com/personal/s/article/Pay-customs-fees) – cartão Fee to pay, taxa de serviço de £ 8, 21 dias (19 online), limites de £ 39 e £ 135
+- [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – reembolsos com formulário BOR 286 e taxa de manuseio de € 2 para mercadorias em risco na Irlanda do Norte
 - [Revenue: Union Handling Fee press release](https://www.revenue.ie/en/corporate/press-office/press-releases/2026/pr-092926-handling-fee.aspx) – € 2 por item desde 1º de novembro de 2026, itens idênticos contados como um, mercadorias da Grã-Bretanha incluídas, pago pela loja ou transportadora com possível repasse; na Irlanda cobrado antes da entrega
 - [GOV.UK: Avoid and report internet scams and phishing](https://www.gov.uk/report-suspicious-emails-websites-phishing) – 7726 e report@phishing.gov.uk
 - [UPU: S10 standard, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – dígito verificador, código de país do correio emissor e um número por item

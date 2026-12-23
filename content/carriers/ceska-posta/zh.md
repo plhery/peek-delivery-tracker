@@ -3,7 +3,7 @@ title: 捷克邮政（Česká pošta）物流查询：单号、状态与 Balíko
 description: 查询捷克邮政（Česká pošta）与 Balíkovna 包裹：单号格式与查找位置、英文状态含义、邮局与快递柜保管期、清关与客服。
 slug: ceska-posta-czech-post-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 捷克邮政（Česká pošta，Czech Post）是捷克国家邮政，Balíkovna 是其旗下的包裹品牌。你可以在捷克邮政英文 [Track & Trace 页面](https://www.postaonline.cz/en/trackandtrace)、Pošta Online 应用中查件，或直接将单号粘贴到上方输入框。运单号印在包裹面单上，也出现在捷克邮政的短信/邮件或信箱通知单上。
@@ -49,7 +49,7 @@ Track & Trace 提供捷克语与英语版本。以下是其英文表述；地点
 - 改投至另一家邮局；
 - 付费转寄至捷克境内其他地址。
 
-**Balíkovna 自提。** 网点涵盖邮局柜台、合作商店及自助快递柜（如 AlzaBox、OX Point 和 Penguin Box）。在邮局或合作门店保管 **7 个自然日**，在自助快递柜保管至就绪后**第二个工作日早上 07:00**。Balíkovna 保管期不可延长；到期前会发邮件或短信提醒，逾期退回寄件人。若柜门无法打开，请拨打柜身电话或 Balíkovna 热线 `218 218 218`。
+**Balíkovna 自提。** 网点涵盖邮局柜台、合作商店及自助快递柜（如 AlzaBox、Z-BOX、OX Point 和 Penguin Box）。在邮局或合作门店保管 **7 个自然日**，在自助快递柜保管至就绪后**第二个工作日早上 07:00**。Balíkovna 保管期不可延长；到期前会发邮件或短信提醒，逾期退回寄件人。若柜门无法打开，请拨打柜身电话或 Balíkovna 热线 `218 218 218`。
 
 **上门派送。** Balíkovna 会在派送当天发送短信且司机提前致电；无人签收则转存最近的自提点。大多数国内包裹可凭 6 位取件码加收件人姓名或单号在任意邮局免证件领取。
 
@@ -103,7 +103,7 @@ Balíkovna 表示大多数包裹在寄出后次工作日即可备妥待取，上
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456、服务时间
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – 绝不通过链接索取信息
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – 虚假短信与邮件提醒
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – 通知单、15 天与 30 天
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – 通知单、15 天与 30 天
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – 网点、次日送达、快递柜
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 天、快递柜、派送未成功、218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – 保管、派送未成功、退回

@@ -3,7 +3,7 @@ title: Correos tracking: Spaanse post, nummers en statussen
 description: Volg een Correos-pakket in Spanje: hoe het trackingnummer eruitziet, wat de Spaanse statussen betekenen, gemiste bezorging, Citypaq, douane en contact.
 slug: correos-spain-pakket-volgen
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos is de nationale post van Spanje. Volg een pakket op de Engelstalige [bezorgtracker](https://www.correos.es/es/en/tools/tracker/items) of plak het nummer in het vak hierboven. Het nummer komt per e-mail, sms of op het papieren afhaalbericht. Deze pagina gaat over Correos in Spanje, niet Chili of Mexico; [Correos Express](carrier:correos-express) is een dochterbedrijf van Correos met eigen nummers.
@@ -64,9 +64,9 @@ Goederen van buiten de EU, en vanaf de Canarische Eilanden, Ceuta en Melilla, do
 
 ## Klantenservicenummer van Correos
 
-De kanalen van Correos, zoals gelezen op 13 oktober 2026, zijn voor Engelstaligen gelijk:
+De kanalen van Correos, zoals gelezen op 23 december 2026, zijn voor Engelstaligen gelijk:
 
-- **Telefoon:** 915 197 197 of 900 400 004, maandag tot en met vrijdag (behalve feestdagen) van 08:00 tot 20:00, zaterdag van 09:00 tot 13:00.
+- **Telefoon:** 915 197 197 of 900 400 004, maandag tot en met vrijdag (behalve feestdagen) van 08:00 tot 20:00, zaterdag van 09:00 tot 13:00; voor klanten van Correos 24 uur per dag.
 - **Online:** het [vragen- en klachtenformulier](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sociale media:** Facebook, Instagram en X (@CorreosAtiende), maandag tot en met vrijdag van 09:00 tot 20:00.
 - **Persoonlijk:** elk postkantoor van Correos.

@@ -3,7 +3,7 @@ title: Śledzenie 360Lion: kody WSH i AR, statusy i kontakt
 description: Śledź paczkę 360Lion Express z Chin do Ameryki Łacińskiej lub USA: numery WSH i AR, kody skanów, lokalne doręczenie, przerwy i pomoc.
 slug: sledzenie-360lion
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 360Lion (*360Lion Express*, po chińsku *纬狮物流 / 纬狮物联网*) to chiński operator transgranicznej logistyki e-commerce założony w 2015 roku z siedzibą w Shenzhen oraz oddziałami i centrami operacyjnymi w Szanghaju, Kantonie, Dongguan, Yiwu i Hongkongu. Specjalizuje się w dedykowanych liniach lotniczych dla małych paczek, spedycji FBA/FBM oraz magazynach zagranicznych z Chin do Ameryki Łacińskiej i Stanów Zjednoczonych (Meksyk, Chile, Peru, Brazylia, Kolumbia, Ekwador, Argentyna, Urugwaj, Boliwia, Paragwaj, Salwador, Kostaryka, Gwatemala, Wenezuela, Panama i USA) dla sprzedawców na platformach Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart i Falabella. Przesyłki sprawdzisz w [portalu śledzenia 360Lion](https://toms.360lion.com/track) lub na [360lion.com/en/](https://www.360lion.com/en/) (do 50 numerów naraz), albo wklejając numer w pole powyżej.
@@ -58,8 +58,7 @@ Ponieważ 360Lion ma umowę ze sklepem lub platformą sprzedażową, a nie z kup
 
 Kontakty opublikowane na [stronie kontaktowej 360Lion](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) i na [360lion.com/en/](https://www.360lion.com/en/):
 
-- **E-mail do zapytań o przesyłki (*查件业务*):** `customerservice@360lion.com`.
-- **E-mail ogólny / biznesowy:** `info@360lion.com`.
+- **E-mail:** `info@360lion.com`.
 - **Telefon centrali w Shenzhen:** `+86 755 2360 1325` (Szanghaj `+86 21 6142 1360`, Kanton `+86 20 8653 4133`).
 - **Adres siedziby:** 7/F, Block A, Star River World, No. 1 Yabao Road, Bantian Street, Longgang District, Shenzhen, Guangdong, Chiny.
 
@@ -93,12 +92,12 @@ Możesz wybrać powiadomienia: „Każdy skan”, „Ważne etapy” lub „Tylk
 
 ### Jak skontaktować się z 360Lion w sprawie zaginionej paczki?
 
-Najpierw napisz do sprzedawcy lub na platformę w celu uruchomienia ochrony kupujących i zwrotu. Możesz też napisać do biura zapytań 360Lion na `customerservice@360lion.com` lub zadzwonić do biura w Shenzhen pod `+86 755 2360 1325`.
+Najpierw napisz do sprzedawcy lub na platformę w celu uruchomienia ochrony kupujących i zwrotu. Możesz też napisać do 360Lion na `info@360lion.com` lub zadzwonić do biura w Shenzhen pod `+86 755 2360 1325`.
 
 :::sources
 - [360Lion Express: English Home](https://www.360lion.com/en/) – założony w 2015 r., oddziały Shenzhen/Szanghaj/Kanton/Yiwu/Dongguan/Hongkong, tracker 50 numerów, partnerzy marketplace i adres siedziby
 - [360Lion: Chinese Home](https://www.360lion.com/) – dedykowane trasy małych paczek do 15 krajów Ameryki Łacińskiej i USA, loty czarterowe i magazyny zagraniczne
-- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`, `info@360lion.com`, telefony i adresy biur Shenzhen/Kanton/Szanghaj (adres pomocy linkowany przez Peek)
+- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`, telefony i adresy biur Shenzhen/Kanton/Szanghaj (adres pomocy linkowany przez Peek)
 - [360Lion: About Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – profil firmy
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – transgraniczna usługa małych paczek B2C
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – warunki transportu dla sprzedawców, towary zakazane i 30-dniowe reklamacje sprzedawców

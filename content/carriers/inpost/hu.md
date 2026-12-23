@@ -3,7 +3,7 @@ title: InPost csomagkövetés: számok, státuszok és automata
 description: Kövesd InPost csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában: JD/JJD/8YDR, 24 jegyű számok, Yodel, 3–5 napos átvétel.
 slug: inpost-csomagkovetes
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Kövesd InPost (vagy Yodel by InPost) csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában úgy, hogy a nyomkövetési számodat (`JD`/`JJD` + 16 számjegy, `8YDR` + 9 számjegy, 24 számjegy vagy 8 számjegy) beilleszted a fenti mezőbe vagy a helyi InPost oldalára, például az [inpost.co.uk/tracking](https://inpost.co.uk/tracking) címre. A nyomkövetési számot a webáruháztól vagy eladótól kapod meg — az automata átvételi kódja (9 számjegy az Egyesült Királyságban, 6 jegyű PIN Portugáliában) csak akkor nyitja ki a rekeszt, amikor a csomag megérkezett (3 napod van az átvételre az Egyesült Királyságban és körülbelül 3 Olaszországban).
@@ -76,7 +76,7 @@ A 2026. november 9-i adatok szerint:
 
 - **Egyesült Királyság:** 0330 335 0950 a hálózatod helyi tarifájával, hétfőtől péntekig 7:00–22:00, hétvégén 8:00–20:00, vagy „Leave a message” az [InPost súgóoldalán](https://inpost.co.uk/yodel-help).
 - **Lengyelország:** kapcsolatfelvételi űrlap, AI csevegőasszisztens az InPost Mobile alkalmazásban, +48 722 444 000 vagy +48 746 600 000, vagy levél az InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków címre.
-- **Olaszország:** +39 0238582894, hétfőtől szombatig 8:00–20:00, vagy servizioclienti@inpost24.it.
+- **Olaszország:** +39 0238582894, hétfőtől szombatig 8:00–20:00, vagy [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
 - **Portugália:** 211 245 624, munkanapokon 9:00–18:00.
 
 ## InPost csomag követése a Peekkel
@@ -109,7 +109,7 @@ Az InPost UK a feladóknak legfeljebb 3 munkanapos szállítást jelez automatá
 
 ### Hogyan érhetem el az InPost ügyfélszolgálatát?
 
-Egyesült Királyság: `0330 335 0950` (H–P 7:00–22:00, hétvégén 8:00–20:00) vagy „Leave a message” az [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help) oldalon. Lengyelország: `+48 722 444 000` / `+48 746 600 000` vagy InPost Mobile AI-chat. Olaszország: `+39 0238582894` (H–Szo 8:00–20:00) vagy `servizioclienti@inpost24.it`. Portugália: `211 245 624` (munkanapokon 9:00–18:00). Az Egyesült Királyságban az InPost szerint a visszatérítéseket a kereskedő vagy a piactér intézi.
+Egyesült Királyság: `0330 335 0950` (H–P 7:00–22:00, hétvégén 8:00–20:00) vagy „Leave a message” az [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help) oldalon. Lengyelország: `+48 722 444 000` / `+48 746 600 000` vagy InPost Mobile AI-chat. Olaszország: `+39 0238582894` (H–Szo 8:00–20:00) vagy [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugália: `211 245 624` (munkanapokon 9:00–18:00). Az Egyesült Királyságban az InPost szerint a visszatérítéseket a kereskedő vagy a piactér intézi.
 
 :::sources
 - [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 óra, nemzetközi csomagok, kódok, Tracking → Receiving, Remote Opening, szállítási idők (olvasva 2026. november 9.)
@@ -124,7 +124,7 @@ Egyesült Királyság: `0330 335 0950` (H–P 7:00–22:00, hétvégén 8:00–2
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania az Allegro Lokalnie felületen
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – szám, PIN, kódok, Apri a distanza, átirányítási link, telefon, problémák (olvasva 2026. november 9.)
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – kb. 3 nap, ingyenes visszaküldés (olvasva 2026. november 9.)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – ritka hosszabbítások
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – ritka hosszabbítások
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 karakter
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, igazolvány, 5 vagy 8 nap
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – feladó, 5 nap, üzemen kívüli pont, pont módosítása, kárigények, telefon és nyitvatartás (olvasva 2026. november 9.)

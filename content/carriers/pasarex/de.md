@@ -3,7 +3,7 @@ title: PasarEX Sendungsverfolgung: Amazon-AMZPSR, Zoll & Hilfe
 description: Verfolge PasarEX-Importe (Pasar Express) in Kolumbien, Chile, Panama und Barbados: AMZPSR-Codes, Zollstatus, PQR-Regeln und Telefonnummern.
 slug: pasarex-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 PasarEX (die Handelsmarke der 1993 gegründeten kolumbianischen Gesellschaft *PASAR EXPRESS SAS*) bietet Expresskurier, Luftfracht und Zustellung auf der letzten Meile für E-Commerce-Plattformen. Seine Websites decken **Kolumbien**, **Chile**, **Panama** und **Barbados** ab, ergänzt um ein Logistikzentrum in Miami und multimodale Transporte aus China.
@@ -45,7 +45,7 @@ Da PasarEX grenzüberschreitende Importe vor der Inlandsverteilung selbst als Zo
 
 ## PasarEX mit Peek verfolgen
 
-Füge deine Nummer oder einen Link `tracking.pasarex.com/?awb=...` in Peek ein, das über 5.500 Paketdienste verfolgt. Ein Link geht sofort an PasarEX. Bei einer bloßen Nummer fragt Peek PasarEX nie von sich aus an: Es prüft zunächst andere Dienste mit derselben Form, fragt dann Tracking-Dienste ab („Tracking-Dienste werden geprüft…“) und ordnet das Paket PasarEX nur zu, wenn ein Tracking-Dienst ausschließlich PasarEX mit datierten Schritten nennt. Tippe daher auf „Ändern“ und wähle PasarEX (bei einer `AMZPSR`-Nummer unter „Passt zu dieser Nummer“), oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
+Füge deine Nummer oder einen Link `tracking.pasarex.com/?awb=...` in Peek ein, das über 5.500 Paketdienste verfolgt. Eine `AMZPSR`-Nummer und ein Link gehen sofort an PasarEX. Bei jeder anderen bloßen Nummer fragt Peek PasarEX nicht von sich aus an: Es prüft zunächst andere Dienste mit derselben Form, fragt dann Tracking-Dienste ab („Tracking-Dienste werden geprüft…“) und ordnet das Paket PasarEX nur zu, wenn ein Tracking-Dienst ausschließlich PasarEX mit datierten Schritten nennt. Tippe daher auf „Ändern“ und wähle PasarEX, oder nutze „Paketdienst ändern“ bei einem bereits hinzugefügten Paket.
 
 Da der PasarEX-Tracker bei jeder Abfrage ein reCAPTCHA erfordert, liest Peek ihn über den Open-Source-[PasarEX-Adapter von universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pasarex) mit einer Browser-Hilfe aus. Peek liest Text, Stadt und Uhrzeit jedes Scans aus und ordnet sie chronologisch von neu nach alt statt nach den PasarEX-Rubriken. PasarEX nennt Ortszeiten ohne UTC-Versatz: Peek ordnet jeden Scan der Zeitzone seiner Stadt zu (New Yorker Zeit für Miami, Bogotá-Zeit für Bogotá, Medellín und Cali sowie Santiago-, Panama- oder Barbados-Zeit für diese Orte), einen Scan ohne Stadt der Zeitzone des Nachbarscans oder sonst der Bogotá-Zeit, und zeigt alle in der Uhrzeit deines Geräts an. Der PasarEX-Tracker liefert kein voraussichtliches Lieferdatum, kein Gewicht und keinen Zustellnachweis.
 
@@ -71,7 +71,7 @@ PasarEX veröffentlicht Telefonnummern und E-Mail-Adressen für jedes Land:
 
 ### Was ist eine `AMZPSR`-Sendungsnummer?
 
-`AMZPSR` gefolgt von 9 Ziffern (insgesamt 15 Zeichen, etwa `AMZPSR482917360`) ist eine Amazon-Nummer, die der PasarEX-Tracker abfragt. Kein anderer Paketdienst in Peek hat diese Form, Peek fragt PasarEX aber nicht automatisch an: Wähle PasarEX unter „Passt zu dieser Nummer“.
+`AMZPSR` gefolgt von 9 Ziffern (insgesamt 15 Zeichen, etwa `AMZPSR482917360`) ist eine Amazon-Nummer, die der PasarEX-Tracker abfragt. Kein anderer Paketdienst in Peek hat diese Form, deshalb erkennt Peek sie sofort als PasarEX.
 
 ### Warum meldet mein PasarEX-Paket `Orden de pedido recibida - paquete no arribado`?
 

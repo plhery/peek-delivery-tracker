@@ -3,7 +3,7 @@ title: ECMS Express csomagkövetés: számok, státuszok és kézbesítés
 description: ECMS Express (易客满) csomag követése: a 16 karakteres számok formátuma, mit jelentenek a beolvasások, ki kézbesít és elérhetőségek.
 slug: ecms-express-csomagkovetes
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Az ECMS Express (易客满, más néven ECMS Global) nemzetközi expressz fuvarozó, amely webáruházak számára szállít csomagokat. Ha egy webshop az ECMS-sel küldte el a rendelésed, a számod 16 karakterből áll és EC, ES, AP vagy AX betűkkel kezdődik: illeszd be a fenti mezőbe. Az ECMS elszállítja a csomagot külföldre és átviszi a vámon, majd egy helyi futárszolgálat kézbesíti.
@@ -69,7 +69,7 @@ Az utolsó szakaszra az ECMS azt mondja, hogy „megbízható helyi fuvarozókka
 
 **Elakadt a `Virtual Manifest has been received` ponton.** Az ECMS megkapta az adatokat, magát a csomagot még nem. Kérdezd meg a webshoptól, mikor adta át a csomagot.
 
-**Elakadt a vámon.** A `Shipment started customs clearance process.` után a csomag az országod vámhatóságára vár. Az ECMS GYIK-ja szerint DDU vagy DAP küldeményeknél a címzettnek vámot és adót kellhet fizetnie kézbesítés előtt; DDP küldeményeknél ezeket általában a feladó előre rendezi. Ha fizetésre kérnek, lásd: [vámon megakadt csomagok](guide:customs).
+**Elakadt a vámon.** A `Shipment started customs clearance process.` után a csomag az országod vámhatóságára vár. Az ECMS GYIK-ja szerint DDU vagy DAP küldeményeknél a címzettnek vámot és adót kellhet fizetnie kézbesítés előtt; DDP küldeményeknél ezeket általában a feladó előre rendezi. Az ECMS brit ügyfélszolgálati oldala szerint az ECMS addig nem kézbesít, amíg a vámot és az adót ki nem fizették, és ha 30 napon belül nem érkezik meg a fizetés, megkezdi a csomag visszaküldését. Ha fizetésre kérnek, lásd: [vámon megakadt csomagok](guide:customs).
 
 **Semmi a `Shipment is tendering to third party carrier for final delivery.` után.** A helyi futárszolgálatnál van a csomag, vagy hamarosan hozzá kerül, és a saját követése előrébb járhat az ECMS-énél. Keresd meg a nevét és a számát az ECMS „Last Mile Delivery” dobozában, és ha a Peek még nem ott követi a csomagot, add hozzá ezt a számot is a Peekhez. Bővebben: [miért nem frissül a csomagkövetés](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Az utolsó szakaszra az ECMS azt mondja, hogy „megbízható helyi fuvarozókka
 
 Az ECMS Contact Us oldala az alábbi számokat sorolja fel az angol nyelvű országokhoz, a nyitvatartási idők időzónájának megadása nélkül. Kanadának és Írországnak nincs saját bejegyzése.
 
-- **Egyesült Államok**: +1 626 956 5388, hétfőtől péntekig, 09:00–18:00.
-- **Egyesült Királyság**: 01753 528888, hétfőtől péntekig, 08:30–17:00.
-- **Ausztrália**: +61 2 8317 6262, hétfőtől péntekig 11:00–20:00, szombaton 11:00–15:00.
+- **Egyesült Államok**: +1 626 956 5388, customerserviceus@ecmsglobal.com, hétfőtől péntekig, 09:00–18:00.
+- **Egyesült Királyság**: 01753 528888, cs.uk@ecmsglobal.com, hétfőtől péntekig, 08:30–17:00.
+- **Ausztrália**: +61 2 8317 6262, cs.au@ecmsglobal.com, hétfőtől péntekig 11:00–20:00, szombaton 11:00–15:00.
 - **Üzenetküldő űrlap**: „Shipment Support” megkereséstípus, mezővel a követési szám számára. Minden régiónak van e-mail-címe is.
 
 ## ECMS Express csomag követése a Peekkel
@@ -132,6 +132,6 @@ Először az eladóhoz: az ECMS GYIK-ja visszatérítés és csere ügyében a k
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – képes ellenőrzés, összefoglaló szavak, beolvasások, „Last Mile Delivery” doboz, nem található üzenet, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – fuvarlevél, vámok és adók, visszaküldések, lemondás, elveszett csomagok, a feladó kárigénye 30 napon belül
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – regionális telefonszámok és nyitvatartás, üzenetküldő űrlap
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – az egyesült királysági szám helyi formátumban
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – kézbesítés csak a vám és az adó befizetése után, visszaküldés 30 nap nemfizetés után
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nevek, számformátumok, linkek, képes ellenőrzés és újrapróbálás, angol és kínai beolvasási szövegek és szakaszaik, időpontok, helyek, a helyi futárszolgálat és száma, mit hagy ki a Peek, követőszolgáltatások
 :::

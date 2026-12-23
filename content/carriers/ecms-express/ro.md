@@ -3,7 +3,7 @@ title: Urmărire ECMS Express: numere, scanări și cine livrează
 description: Urmărește un colet ECMS Express (易客满): cum arată numerele de 16 caractere, ce înseamnă scanările, cine livrează și contactul ECMS.
 slug: ecms-express-urmarire-colet
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, cunoscut și ca ECMS Global) este o companie internațională de curierat expres care transportă colete pentru magazine online. Dacă un magazin ți-a trimis comanda prin ECMS, numărul are 16 caractere și începe cu EC, ES, AP sau AX: lipește-l în caseta de mai sus. ECMS transportă coletul peste graniță și prin vamă, apoi un curier local îl livrează.
@@ -69,7 +69,7 @@ Pentru ultima etapă, ECMS spune că are parteneriate „cu transportatori local
 
 **Blocat pe `Virtual Manifest has been received`.** ECMS are detaliile, nu și coletul. Întreabă magazinul când a predat coletul.
 
-**Blocat la vamă.** După `Shipment started customs clearance process.`, coletul așteaptă vama din țara ta. Secțiunea FAQ a ECMS spune că la expedierile DDU sau DAP destinatarul poate fi nevoit să plătească taxe vamale și impozite înainte de livrare; la expedierile DDP expeditorul le plătește de obicei în avans. Dacă ți se cere să plătești, vezi [colete reținute la vamă](guide:customs).
+**Blocat la vamă.** După `Shipment started customs clearance process.`, coletul așteaptă vama din țara ta. Secțiunea FAQ a ECMS spune că la expedierile DDU sau DAP destinatarul poate fi nevoit să plătească taxe vamale și impozite înainte de livrare; la expedierile DDP expeditorul le plătește de obicei în avans. Pagina britanică de asistență a ECMS adaugă că ECMS nu livrează până când taxele vamale și impozitele nu sunt plătite și începe returul coletului dacă plata nu este primită în 30 de zile. Dacă ți se cere să plătești, vezi [colete reținute la vamă](guide:customs).
 
 **Nimic după `Shipment is tendering to third party carrier for final delivery.`** Curierul local are coletul sau îl va primi în curând, iar urmărirea lui proprie poate fi înaintea celei ECMS. Găsește numele și numărul lui în caseta „Last Mile Delivery” de la ECMS și, dacă Peek nu urmărește deja coletul acolo, adaugă și acel număr în Peek. Mai multe în [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Pentru ultima etapă, ECMS spune că are parteneriate „cu transportatori local
 
 Pagina Contact Us a ECMS enumeră aceste numere pentru țări vorbitoare de engleză, fără fus orar pentru program. Canada și Irlanda nu au o intrare proprie.
 
-- **Statele Unite**: +1 626 956 5388, luni până vineri, 09:00–18:00.
-- **Regatul Unit**: 01753 528888, luni până vineri, 08:30–17:00.
-- **Australia**: +61 2 8317 6262, luni până vineri 11:00–20:00, sâmbătă 11:00–15:00.
+- **Statele Unite**: +1 626 956 5388, customerserviceus@ecmsglobal.com, luni până vineri, 09:00–18:00.
+- **Regatul Unit**: 01753 528888, cs.uk@ecmsglobal.com, luni până vineri, 08:30–17:00.
+- **Australia**: +61 2 8317 6262, cs.au@ecmsglobal.com, luni până vineri 11:00–20:00, sâmbătă 11:00–15:00.
 - **Formular de mesaj**: „Shipment Support” ca tip de solicitare, cu un câmp pentru numărul de urmărire. Fiecare regiune are și o adresă de e-mail.
 
 ## Urmărirea unui colet ECMS Express cu Peek
@@ -132,6 +132,6 @@ Mai întâi vânzătorul: secțiunea FAQ a ECMS trimite destinatarii la magazin 
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – verificare prin imagine, etichete rezumative, scanări, caseta „Last Mile Delivery”, mesaj negăsit, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – scrisoare de trăsură, taxe vamale și impozite, retururi, anulare, colete pierdute, reclamații ale expeditorului în 30 de zile
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – numere de telefon regionale și program, formular de mesaj
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – numărul din Regatul Unit în forma sa locală
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – livrare doar după plata taxelor vamale și a impozitelor, retur după 30 de zile fără plată
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nume, formate de numere, linkuri, verificare prin imagine și reîncercare, formulări ale scanărilor în engleză și chineză și etapele lor, ore, locuri, curierul local și numărul lui, ce omite Peek, servicii de urmărire
 :::

@@ -3,7 +3,7 @@ title: TopYou tracking: codice TYZR, stati e consegna in Italia
 description: Tracking TopYou (通邮) in Italia: codice TYZR…YQ dalla Cina, significato degli stati doganali, consegna finale con GOFO o Poste Italiane e contatti utili.
 slug: topyou-tracking
 published: 2026-11-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou o SZTY56, *深圳市通邮物流科技（集团）股份有限公司*) è uno spedizioniere internazionale di Shenzhen che gestisce spedizioni dalla Cina verso l'Italia — volo e dogana compresi — prima di passare il pacco a un corriere locale come GOFO o Poste Italiane. Se il tuo codice inizia con `TYZ` e finisce con `YQ` (17 caratteri), incollalo nel box qui sopra per seguire le scansioni e scoprire l'eventuale secondo codice del corriere finale.
@@ -89,7 +89,7 @@ Se il secondo codice inizia con GFIT o CIIT, Peek lo chiede a GOFO Italy. Se è 
 
 ## TopYou contatti: numero di telefono e assistenza
 
-Al 16 novembre 2026 il sito di TopYou, [szty56.com](https://www.szty56.com/), indica un numero di telefono a Shenzhen, +86 755 8181 9898, e un orario nei giorni lavorativi, dalle 9:00 alle 18:00, senza fuso orario, ma nessun servizio per i destinatari. Per il tuo ordine scrivi al negozio, poi al marketplace se il negozio non risponde. Se il pacco ce l'ha Poste Italiane, per consegna e giacenza chiama il servizio clienti di Poste: 803 160, gratuito da rete fissa, o 06 4526 3160 da fisso e cellulare, al costo del tuo operatore, dal lunedì al sabato, festivi esclusi, dalle 8:00 alle 20:00.
+Al 23 dicembre 2026 il sito di TopYou, [szty56.com](https://www.szty56.com/), indica un numero di telefono a Shenzhen, +86 755 8181 9898, una linea per informazioni, +86 180 2584 4454, l'e-mail `2543370662@qq.com` e un orario nei giorni lavorativi, dalle 9:00 alle 18:00, senza fuso orario, ma nessun servizio per i destinatari. Per il tuo ordine scrivi al negozio, poi al marketplace se il negozio non risponde. Se il pacco ce l'ha Poste Italiane, per consegna e giacenza chiama il servizio clienti di Poste: 803 160, gratuito da rete fissa, o 06 4526 3160 da fisso e cellulare, al costo del tuo operatore, dal lunedì al sabato, festivi esclusi, dalle 8:00 alle 20:00.
 
 ## Tracking TopYou con Peek
 

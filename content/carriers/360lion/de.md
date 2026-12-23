@@ -3,7 +3,7 @@ title: 360Lion Sendungsverfolgung: WSH- & AR-Codes & Kontakt
 description: 360Lion-Express-Paket aus China nach Lateinamerika oder in die USA verfolgen: WSH- und AR-Nummern, Scan-Codes, letzte Meile, Pausen und Kontakt.
 slug: 360lion-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 360Lion (*360Lion Express*, chinesisch *纬狮物流 / 纬狮物联网*) ist ein chinesischer Logistikdienstleister für grenzüberschreitenden E-Commerce, gegründet 2015 mit Hauptsitz in Shenzhen sowie Niederlassungen und Betriebszentren in Shanghai, Guangzhou, Dongguan, Yiwu und Hongkong. Das Unternehmen ist auf eigene Luftfrachtlinien für Kleinsendungen, FBA-/FBM-Spedition und Auslandslager aus China nach Lateinamerika und in die USA spezialisiert (Mexiko, Chile, Peru, Brasilien, Kolumbien, Ecuador, Argentinien, Uruguay, Bolivien, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama und USA) – genutzt von Händlern auf Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart und Falabella. Sendungen lassen sich im [360Lion-Tracking-Portal](https://toms.360lion.com/track) oder auf [360lion.com/en/](https://www.360lion.com/en/) (bis zu 50 Nummern gleichzeitig) prüfen, oder du fügst deine Nummer oben ein.
@@ -50,7 +50,7 @@ Da 360Lion mit dem Onlineshop oder Marktplatz statt direkt mit dem Käufer kontr
 
 **Keine Updates zwischen China und Zielland.** Langstreckenflüge von China nach Lateinamerika und Warteschlangen beim Einfuhrzoll verursachen häufig mehrtägige Lücken zwischen `departed from airport` (`WSO04`) und `arrived at airport` (`WSD00`). Siehe [Warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating).
 
-**Lokale Übergabe ohne zweite Nummer.** Peek liest die Meldungen des lokalen Zustellers über den 360Lion-Tracker unter deiner `WSH`- oder `AR`-Nummer mit und zeigt keine zweite, lokale Nummer an. Scheitert eine Zustellung und du brauchst Kontakt oder Nummer des lokalen Partners, frag den Verkäufer oder schreib an die Paketauskunft von 360Lion.
+**Lokale Übergabe ohne zweite Nummer.** Peek liest die Meldungen des lokalen Zustellers über den 360Lion-Tracker unter deiner `WSH`- oder `AR`-Nummer mit und zeigt keine zweite, lokale Nummer an. Scheitert eine Zustellung und du brauchst Kontakt oder Nummer des lokalen Partners, frag den Verkäufer oder schreib an 360Lion.
 
 **Zugestellt, beschädigt oder verloren.** Frag bei `Delivered` zuerst im Haushalt, bei Nachbarn und am Empfang nach; fehlt die Sendung oder ist sie beschädigt, sichere Belege und melde den Fall rechtzeitig vor Ablauf des Käuferschutzes beim Händler oder Marktplatz. Siehe [Zugestellt, aber nicht erhalten](guide:delivered-not-received), [Beschädigtes Paket](guide:damaged-parcel), [Verlorenes Paket](guide:lost-parcel) und [Zurück an Absender](guide:returned-to-sender).
 
@@ -58,8 +58,7 @@ Da 360Lion mit dem Onlineshop oder Marktplatz statt direkt mit dem Käufer kontr
 
 Veröffentlichte Kontakte auf der [Kontaktseite von 360Lion](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) und auf [360lion.com/en/](https://www.360lion.com/en/):
 
-- **E-Mail für Sendungsanfragen (*查件业务*):** `customerservice@360lion.com`.
-- **Allgemeine / geschäftliche E-Mail:** `info@360lion.com`.
+- **E-Mail:** `info@360lion.com`.
 - **Telefon Zentrale Shenzhen:** `+86 755 2360 1325` (Shanghai `+86 21 6142 1360`, Guangzhou `+86 20 8653 4133`).
 - **Hauptsitz:** 7/F, Block A, Star River World, No. 1 Yabao Road, Bantian Street, Longgang District, Shenzhen, Guangdong, China.
 
@@ -93,12 +92,12 @@ Als Benachrichtigungsstufe kannst du „Jeden Scan“, „Wichtige Schritte“ o
 
 ### Wie kontaktiere ich 360Lion bei einem vermissten Paket?
 
-Frag für Käuferschutz und Erstattungen zuerst Verkäufer oder Marktplatz. Du kannst außerdem die Sendungsauskunft von 360Lion unter `customerservice@360lion.com` anschreiben oder das Büro in Shenzhen unter `+86 755 2360 1325` anrufen.
+Frag für Käuferschutz und Erstattungen zuerst Verkäufer oder Marktplatz. Du kannst außerdem 360Lion unter `info@360lion.com` anschreiben oder das Büro in Shenzhen unter `+86 755 2360 1325` anrufen.
 
 :::sources
 - [360Lion Express: English Home](https://www.360lion.com/en/) – gegründet 2015, Standorte Shenzhen/Shanghai/Guangzhou/Yiwu/Dongguan/Hongkong, 50-Nummern-Tracker, Marktplatzpartner und Sitzadresse
 - [360Lion: Chinese Home](https://www.360lion.com/) – eigene Kleinsendungslinien in 15 lateinamerikanische Länder und die USA, Charter-Luftfrachtkapazität und Auslandslager
-- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`, `info@360lion.com`, Rufnummern und Adressen Shenzhen/Guangzhou/Shanghai (Hilfe-URL in Peek)
+- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`, Rufnummern und Adressen Shenzhen/Guangzhou/Shanghai (Hilfe-URL in Peek)
 - [360Lion: About Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – Unternehmensporträt
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – grenzüberschreitender B2C-Kleinsendungsdienst
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – Händler-Versandbedingungen, verbotene Güter und 30-Tage-Händlerreklamation

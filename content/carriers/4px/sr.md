@@ -3,7 +3,7 @@ title: 4PX praćenje: brojevi, statusi i kontakt
 description: Pratite 4PX paket iz Kine: kako izgleda 4PX broj, šta znači svaki status, ko dostavlja poslednju milju i kome se obratiti kada praćenje stane.
 slug: 4px-pracenje-posiljke
 published: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) je prekogranična logistička kompanija sa sedištem u Šendženu u Kini, koja šalje pakete u inostranstvo za onlajn prodavce i predaje ih prevozniku u Vašoj zemlji za završnu dostavu. Broj pratite na sopstvenom sajtu kompanije 4PX, [track.4px.com](https://track.4px.com/), ili u polju iznad. Broj dobijate od prodavnice ili platforme na kojoj ste kupovali, u podacima o dostavi Vaše porudžbine.
@@ -94,7 +94,7 @@ Prodavac je kreirao pošiljku i poslao njene podatke, ali 4PX još nije primio p
 
 ### Koliko dugo traje dostava sa 4PX?
 
-4PX ne objavljuje rokove dostave za primaoce, pa se ravnajte prema proceni koju prodavnica ili platforma prikazuje za Vašu porudžbinu. Ako se ništa ne pomeri 15 dana, 4PX paket smatra zaustavljenim.
+4PX ne objavljuje rokove dostave za primaoce, pa se ravnajte prema proceni koju prodavnica ili platforma prikazuje za Vašu porudžbinu. Prodavcima 4PX za male pakete navodi 3–10, 7–10 ili 15–28 radnih dana, u zavisnosti od usluge. Ako se ništa ne pomeri 15 dana, 4PX paket smatra zaustavljenim.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – pravila brojeva, sažete oznake, prevod, okvir Terminal Service Provider

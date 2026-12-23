@@ -3,7 +3,7 @@ title: PostNL izsekošana: numuri, statusi un piegāde ārzemēs
 description: PostNL izsekošana ārpus Nīderlandes: ko nozīmē NL un 3S numuri, ko rāda postnl.post statusi, kas piegādā Jūsu valstī un kam jautāt.
 slug: postnl-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL ir Nīderlandes pasts. Tas sūta Nīderlandes veikalu pakas un vēstules uz ārzemēm, bet ar savas starptautiskās nodaļas Spring GDS starpniecību pārvadā pakas tiešsaistes pārdevējiem visā pasaulē. Abus var izsekot PostNL starptautiskajā vietnē [postnl.post](https://postnl.post/) vai augstāk esošajā lodziņā. Jūsu valstī sūtījumu piegādā vietējais pārvadātājs, bieži vien nacionālais pasts. Numurs ir veikala nosūtīšanas e-pastā vai Jūsu pasūtījuma lapā.
@@ -109,8 +109,8 @@ Parasti nacionālais pasts. Spring GDS, PostNL starptautiskā nodaļa, norāda, 
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numuri, gaitas josla, skenējumu formulējumi, atbildes „not found“ un „incorrect“, galamērķis, sazinieties ar savu interneta veikalu
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13 vai 15 rakstzīmju 3S svītrkodi, burtu klientu kods, S10 diapazons NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13 rakstzīmju 3S un galamērķi, partnera svītrkods, Parcel Non-EU C un CW, LA/LW, RI/RF, UL, ASV papildvienošanās muitošanai un iepriekš samaksātiem muitas nodokļiem
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13 vai 15 rakstzīmju 3S svītrkodi, burtu klientu kods, S10 diapazons NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13 rakstzīmju 3S un galamērķi, partnera svītrkods, Parcel Non-EU C un CW, LA/LW, RI/RF, UL, ASV papildvienošanās muitošanai un iepriekš samaksātiem muitas nodokļiem
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – PostNL grupas daļa, pārrobežu e-komercija
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – vietējais pasta dienests, vietējais partneris, numura formāts, pirmais skenējums, pauzes tranzītā un muitā, piegādāts, bet nav saņemts, pretenzijas, atgriešanas, atkārtotas piegādes, nav saziņas ar patērētājiem
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – jautājumi par izsekošanu adresējami interneta veikalam

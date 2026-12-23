@@ -3,7 +3,7 @@ title: Tracking PostNL: codici, stati e consegna in Italia
 description: Tracking PostNL in Italia: com'è fatto un codice 3S o NL, cosa dicono gli stati su postnl.post, chi ti consegna il pacco in Italia e a chi chiedere se si blocca.
 slug: postnl-tracking
 published: 2026-10-22
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 PostNL è la posta olandese. Porta all'estero i pacchi dei negozi olandesi e, con Spring GDS, la sua divisione internazionale, quelli di venditori online di tutto il mondo. Lo segui su [postnl.post](https://postnl.post/), il sito internazionale di PostNL, in inglese, o nel box qui sopra. In Italia lo consegna di solito Poste Italiane o, per i pacchi Parcel EU con codice 3S, un partner di PostNL. Il codice è nell'e-mail di spedizione del negozio.
@@ -102,8 +102,8 @@ Con un codice NL, di solito sì. Spring GDS, la divisione internazionale di Post
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 codici, barra di avanzamento, scansioni, risposte "not found" e "incorrect", rimando al negozio
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – codici 3S da 13 o 15 caratteri, codice cliente in lettere, codici S10 con NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU con 3S da 13 caratteri e Italia tra le destinazioni, codice del partner estero, LA/LW, RI/RF, UL
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – codici 3S da 13 o 15 caratteri, codice cliente in lettere, codici S10 con NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU con 3S da 13 caratteri e Italia tra le destinazioni, codice del partner estero, LA/LW, RI/RF, UL
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – divisione internazionale del gruppo PostNL
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – partner locale, servizio postale locale, prima scansione, consegnato ma non ricevuto, danni, resi, nuove consegne, nessun contatto con i consumatori
 - [Poste Italiane: Ricevere spedizioni dall'estero](https://www.poste.it/ricevere-spedizioni-da-estero) – Cerca Spedizioni, tracking dalla presa in carico in Italia, tratta estera

@@ -3,7 +3,7 @@ title: Naqel Express tracking: waybills, statuses and contact
 description: Track a Naqel Express parcel in Saudi Arabia and the Gulf: 8- and 9-digit waybills, status meanings, Parcelat lockers (48 h), complaints and phone numbers.
 slug: naqel-express-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 Track a Naqel Express parcel across Saudi Arabia and the Gulf by pasting its 8- or 9-digit waybill number (or a `naqelexpress.com` tracking link) into the box above. Founded as Hala Express in 1993, formed as a joint venture with Saudi Post in 2005 and fully acquired by Saudi Post (SPL) in 2022, Naqel Express handles 20 million shipments annually across 16 countries with 4,900 delivery points in Saudi Arabia and 24/7 in-house customs clearance. You can check a shipment on [naqelexpress.com/en/sa/tracking/](https://www.naqelexpress.com/en/sa/tracking/) or follow it in Peek with automatic updates.
@@ -64,10 +64,10 @@ According to Naqel Express's [About Us](https://www.naqelexpress.com/en/sa/About
 
 ## Naqel Express contact number and customer service
 
-As read on 28 November 2026, Naqel Express's [Reach Us](https://www.naqelexpress.com/en/sa/Complaints/reach-us/), [Contact Us](https://www.naqelexpress.com/en/sa/contactus/) and [FAQ](https://www.naqelexpress.com/en/FAQ/) pages list:
+As read on 23 December 2026, Naqel Express's [Reach Us](https://www.naqelexpress.com/en/sa/Complaints/reach-us/), [Contact Us](https://www.naqelexpress.com/en/sa/contactus/) and [FAQ](https://www.naqelexpress.com/en/FAQ/) pages list:
 
 - **Saudi Arabia:** Toll-free `8002464444`; unified / international `(+966) 920020505`.
-- **Other country lines:** UAE `(+971) 43131800`; Bahrain `800 20800`; Jordan `(+962) 62229119` / `80064444`; Egypt `(+20) 225878197`; Iraq `(+964) 662103127`.
+- **Other country lines:** UAE `(+971) 43131800`; Bahrain `800 20800`; any other country `(+966) 920020505`.
 - **WhatsApp Business & email:** WhatsApp `+966118296500`; email `care@naqel.com.sa`.
 - **Social media:** X (`@NAQELCARE`, `@NAQELHelp`, `@NAQELExpr`), Instagram DM (`@NAQELexpr`), Facebook Messenger (`@NAQELExpr`).
 - **Support hours:** Call centre 08:00–18:00 (Saturday–Thursday); social media 08:00–21:00 (daily).

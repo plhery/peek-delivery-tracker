@@ -3,7 +3,7 @@ title: Rastreamento Huaya Express: códigos HYYT e onde param
 description: Rastreamento Huaya Express (华亚运通) de Guangzhou: código HYYT…GZ, tradução das etapas em inglês e chinês, por que o rastreio para no repasse e quem procurar.
 slug: rastreamento-huaya-express
 published: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通) é a marca da 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), agente de cargas de Guangzhou, na China, que transporta encomendas internacionais para lojas online. Um código da Huaya tem `HYYT`, doze dígitos e `GZ`: cole-o na caixa acima ou abra o rastreador oficial pelo link 物流跟踪 no menu superior de hyytgz.com. O histórico da Huaya termina quando a encomenda é repassada a uma transportadora no seu país, ou após algumas leituras dessa transportadora (nos EUA, às vezes até a entrega), sem dizer qual empresa é, exceto em uma rota pela Alemanha e em uma para o México, em que copia leituras da DHL e da J&T Express, e em uma rota sueca que cita a Early Bird.
@@ -63,7 +63,7 @@ O registro da Huaya não informa a entregadora nem um segundo código, salvo a D
 
 Canais listados em hyytgz.com, todos em chinês:
 
-- **Telefone:** 18039073131, chamado de linha de atendimento da empresa (公司服务热线), um celular chinês (disque +86 ligando de fora da China continental). Sem horários nem idiomas informados.
+- **Telefone:** 18039073131, chamado de linha de atendimento da empresa (公司服务热线), 19927659392 e, na página de contato, 15659593733 (também no WeChat), todos celulares chineses (disque +86 ligando de fora da China continental). Sem horários nem idiomas informados.
 - **E-mail:** 2065332407@qq.com, conta QQ Mail indicada como e-mail da empresa (公司邮箱).
 - **Formulário:** a página 投诉建议 (reclamações e sugestões) pede nome, celular, e-mail e mensagem.
 - **Localização:** distrito de Baiyun, Guangzhou (广州市白云区), conforme o rodapé das páginas.
@@ -100,7 +100,7 @@ O registro da Huaya não divulga a entregadora final nem um segundo código, exc
 
 ### Como entrar em contato com a Huaya Express se a encomenda sumir?
 
-Procure primeiro a loja onde você comprou e, se ela não responder, abra disputa no marketplace: os termos de reclamação da Huaya valem apenas para remetentes. O site hyytgz.com publica apenas canais em chinês: celular 18039073131, e-mail 2065332407@qq.com e o formulário 投诉建议.
+Procure primeiro a loja onde você comprou e, se ela não responder, abra disputa no marketplace: os termos de reclamação da Huaya valem apenas para remetentes. O site hyytgz.com publica apenas canais em chinês: celulares 18039073131, 19927659392 e 15659593733, e-mail 2065332407@qq.com e o formulário 投诉建议.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (home)](http://hyytgz.com/) – razão social e logotipo, lojas atendidas, serviços principais, links 物流跟踪 (rastreador em chinês e inglês e 17TRACK), telefone, e-mail da empresa e bairro Baiyun

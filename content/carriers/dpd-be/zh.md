@@ -3,7 +3,7 @@ title: DPD Belgium 比利时物流查询：状态、派送与联系
 description: 查询比利时 DPD Belgium 包裹：14 位运单号格式、各项英文状态含义、派送时间、Pickup 自提网点、清关、丢件处理与客服电话。
 slug: dpd-belgium-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium 即 DPD (Belgium) N.V.，是负责比利时境内包裹派送的 DPD 分公司。使用 14 位包裹单号即可在 dpd.com/be 的 Track & Trace 页面、myDPD 应用或上方输入框中查询包裹。
@@ -85,7 +85,6 @@ DPD 每个阶段只向 Peek 提供一次及其最新日期，不带地点：阶�
 Peek 无法替你联系 DPD 或商家。DPD Belgium 英文页面列出的渠道包括：
 
 - **电话：** 070/222 222（每分钟 0.30 欧元），比利时时间周一至周五 8:00 至 18:00。
-- **聊天机器人：** DPD 也引导收件人使用其在线聊天机器人。
 - **工单表单：** 如果你联系寄件人后问题仍未解决，可通过 DPD 联系页面的表单向客服立案。
 
 DPD 网站提供英语、法语和荷兰语版本，但没有说明电话客服使用哪些语言。
@@ -134,7 +133,7 @@ DPD 周一至周六 8:30 至 18:00 派送。周六是否送货上门取决于寄
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – 周六上门派送与自提网点
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – 安全存放点、邻居、客服
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – 先联系寄件人、电话、工单表单
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V.、电话时段、聊天机器人
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V.、电话时段、在线表单
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – 丢失或破损包裹、电话时段
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – DPD (Belgium) NV 网站使用条款
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以内每类商品 3 欧元关税、自 2026 年 11 月 1 日起 2 欧元欧盟处理费

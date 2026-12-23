@@ -3,7 +3,7 @@ title: Rastreamento Chronopost: códigos, status e retirada
 description: Rastreie encomendas Chronopost na França ou vindas de lá: formatos do código, status em francês, pontos Pickup, entregas não realizadas e contato do suporte.
 slug: rastreamento-chronopost
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Chronopost é o serviço de encomendas expressas do grupo francês La Poste. Rastreie seu envio na página oficial da Chronopost ou na caixa acima.
@@ -66,7 +66,7 @@ Em um ponto ou armário Pickup, é necessário apresentar o Pickup Pass (QR code
 A página oficial de contato da Chronopost fica em chronopost.fr. O La Poste Groupe e a Pickup também informam:
 
 - **Léonard**, o chatbot da Chronopost para dúvidas sobre entrega; casos complexos são encaminhados a um atendente humano.
-- **Telefone:** 09 69 39 13 91.
+- **Telefone:** 09 69 39 13 91 (tarifa normal), de segunda a sexta, das 8h às 19h, exceto feriados, e aos sábados, das 8h às 12h, horário da França.
 - Encomendas Shop2Shop: chronoshop2shop.fr.
 
 Se a Chronopost deixar uma reclamação escrita, datada e assinada sem resposta por pelo menos dois meses, ou se você discordar da resposta, recorra ao Médiateur du Groupe La Poste no prazo de um ano a partir da reclamação.

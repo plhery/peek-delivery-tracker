@@ -3,7 +3,7 @@ title: 17FEIA izsekošana: FEI…YQ numuri, statusi un piegāde
 description: Izsekojiet 17FEIA (一起飞) paku no Ķīnas: 17 rakstzīmju FEI…YQ formāts, "Awaiting carrie scan" un muitas statusi, nodošana DPD/DHL/FedEx un atbalsts.
 slug: 17feia-sutijuma-sekosana
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Izsekojiet 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) paku no Ķīnas, ielīmējot tās 17 rakstzīmju `FEI…YQ` numuru (`FEI`, divi burti, piemēram `SZ`, desmit cipari un `YQ`) augstāk redzamajā laukā vai vietnē www.17feia.com. 17FEIA nosūta pakas no savām noliktavām Šeņdžeņā vai Šanhajā, veic importa muitošanu un nodod piegādi vietējam partnerim — kad tā ierakstā norādīts DPD Germany, DHL vai FedEx ar partnera numuru, Peek seko nodošanai automātiski.
@@ -55,7 +55,7 @@ Peek lietotnē mazie burti, atstarpes un defises nav svarīgas.
 
 ## Kas piegādā 17FEIA pakas
 
-Pēc importa muitas 17FEIA nodod paku pārvadātājam, kurš to nogādā jums. Peek nevarēja pārbaudīt 17FEIA vietni, tāpēc šajā lapā nav tās partneru vai piegādes zonu saraksta.
+Pēc importa muitas 17FEIA nodod paku pārvadātājam, kurš to nogādā jums. Vietnē [17feia.com](https://www.17feia.com/) 17FEIA reklamē piegādi, sākot no 7 dienām Eiropā, 6 dienām Apvienotajā Karalistē un 12 dienām ASV.
 
 **Ko rāda Peek kods.** Peek zina trīs nosaukumus, ko 17FEIA dod saviem partneriem: DPD-DE apzīmē [DPD Germany](carrier:dpd-de), DE-DHL — [DHL](carrier:dhl) Vācijā un FEDEX-GROUND — [FedEx](carrier:fedex). Tas nolasa piecus galamērķus 17FEIA ierakstā: Vāciju, Franciju, Nīderlandi, Poliju un ASV. Viena vēsture Peek kodā rāda, kā DHL Vācijā pieņem uz Franciju sūtītu paku, lai nodotu to uzņēmumam, kas piegādā tur.
 
@@ -79,7 +79,7 @@ Pēc importa muitas 17FEIA nodod paku pārvadātājam, kurš to nogādā jums. P
 
 ## 17FEIA kontakti un klientu atbalsts
 
-17FEIA vietne atbildēja Peek ar botu pārbaudi, tāpēc šajā lapā nav norādīta 17FEIA kontaktinformācija. Par savu pasūtījumu jautājiet pārdevējam vai starpniekam, kurš pasūtīja sūtījumu: viņi ir 17FEIA klienti. Par piegādi jautājiet piegādājošajam pārvadātājam.
+Vietnē [17feia.com](https://www.17feia.com/) 17FEIA norāda (2026. gada 23. decembrī) tālruni `400-880-9976`, kas ir Ķīnas apkalpošanas numurs, e-pastu `info@17feia.com` un biroja adresi Šanhajā: `上海市闵行区中春路7001号明谷科技园G栋7层`. Par savu pasūtījumu jautājiet pārdevējam vai starpniekam, kurš pasūtīja sūtījumu: viņi ir 17FEIA klienti. Par piegādi jautājiet piegādājošajam pārvadātājam.
 
 ## Izsekojiet 17FEIA paku ar Peek
 
@@ -113,7 +113,7 @@ Vietējais pārvadātājs, kuram 17FEIA nodod paku pēc importa muitošanas. Pee
 
 ### Ar ko sazināties, ja mana 17FEIA paka ir iestrēgusi vai pazudusi?
 
-Sazinieties ar pārdevēju vai starpnieku, kurš pasūtīja sūtījumu: viņi ir 17FEIA klients (17FEIA vietne atbildēja Peek ar botu pārbaudi, tāpēc šajā lapā nav norādīts 17FEIA tālrunis vai e-pasts). Tiklīdz vietējais pārvadātājs ir noskenējis paku, par piegādi sazinieties ar šo pārvadātāju.
+Sazinieties ar pārdevēju vai starpnieku, kurš pasūtīja sūtījumu: viņi ir 17FEIA klients (tās vietnē norādīts tālrunis `400-880-9976` un e-pasts `info@17feia.com`). Tiklīdz vietējais pārvadātājs ir noskenējis paku, par piegādi sazinieties ar šo pārvadātāju.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 muitas nodoklis par preču pozīciju līdz €150 kopš 2026. gada 1. jūlija, €2 Savienības apstrādes maksa kopš 2026. gada 1. novembra

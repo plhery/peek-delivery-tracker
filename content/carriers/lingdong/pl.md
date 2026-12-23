@@ -3,7 +3,7 @@ title: Śledzenie Lingdong International: numer SZLD i statusy
 description: Śledź paczkę Lingdong International (领东国际) z Shenzhen: jak wygląda numer SZLD, co oznacza każdy etap śledzenia, kto doręcza przesyłkę i opłaty celne.
 slug: sledzenie-lingdong
 published: 2026-11-18
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, pełna nazwa 深圳市领东国际货运代理有限公司, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) to spedytor z Shenzhen w Chinach, który wysyła za granicę zamówienia z chińskich sklepów internetowych. Jego własne numery śledzenia zaczynają się od SZLD: wklej swój numer w polu powyżej albo wpisz go w oknie 快件查询 (wyszukiwanie przesyłek) na stronie lingdong56.com, które otwiera stronę śledzenia Lingdong. Numer przekazuje sklep, który nadał twoje zamówienie.
@@ -73,7 +73,7 @@ W przypadku przesyłek spoza UE odprawianych w **Polsce** przez Pocztę Polską,
 
 Na stronie lingdong56.com, prowadzonej wyłącznie po chińsku:
 
-- **Telefon:** dwa chińskie numery komórkowe w nagłówku strony oraz w zakładce kontaktu (联系我们), bez podanych godzin pracy ani języków obsługi.
+- **Telefon:** dwa chińskie numery komórkowe w nagłówku strony oraz w zakładce kontaktu (联系我们): `173 3900 3327` i `18905025944` (z zagranicy z prefiksem +86), bez podanych godzin pracy ani języków obsługi.
 - **QQ:** przyciski czatu na stronie (wyceny, duże zlecenia oraz problematyczne paczki, roszczenia i skargi) otwierają rozmowę w chińskim komunikatorze QQ.
 - **Adres:** 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, w dzielnicy Bao'an w Shenzhen.
 

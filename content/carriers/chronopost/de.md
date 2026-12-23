@@ -3,7 +3,7 @@ title: Chronopost Sendungsverfolgung: Paket aus Frankreich, Status
 description: Chronopost-Sendungsverfolgung für Pakete aus Frankreich: Nummernformate, französische Status übersetzt, DPD-Übergabe in Deutschland, Pickup-Fristen und Kontakt.
 slug: chronopost-sendungsverfolgung
 published: 2026-11-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost ist der Express-Paketdienst der französischen La Poste Groupe innerhalb von Geopost (zu der auch DPD gehört) und liefert laut La Poste Groupe in 230 Länder; nach Deutschland stellt DPD zu, wenn Chronopost für das Paket eine DPD-Paketnummer nennt. Füge deine Sendungsnummer oben ins Feld ein oder prüfe sie auf chronopost.fr, um die französischen Statusmeldungen und den zuständigen Zusteller zu sehen.
@@ -80,7 +80,7 @@ Zum Abholen zeigst du den Pickup Pass (QR-Code) oder die Codes aus E-Mail oder S
 Chronoposts eigene Kontaktseite liegt auf chronopost.fr. La Poste Groupe, Geopost und Pickup nennen außerdem, Stand 4. November 2026:
 
 - **Léonard**, Chronoposts Chatbot, für Fragen zur Zustellung; schwierige Fälle übernimmt ein Mensch.
-- **Telefon** 09 69 39 13 91, eine französische Nummer, laut Pickup etwa, wenn deine Abholcodes nicht angekommen sind.
+- **Telefon** 09 69 39 13 91, eine französische Nummer zum normalen Tarif, Montag bis Freitag von 8 bis 19 Uhr (außer an Feiertagen) und Samstag von 8 bis 12 Uhr, laut Pickup etwa, wenn deine Abholcodes nicht angekommen sind.
 - Für Shop2Shop-Pakete: chronoshop2shop.fr.
 
 Antwortet Chronopost mindestens zwei Monate nicht auf deine schriftliche, datierte und unterschriebene Beschwerde oder passt dir die Antwort nicht, wende dich binnen eines Jahres nach der Beschwerde an die Schlichtungsstelle der Gruppe, den Médiateur du Groupe La Poste.

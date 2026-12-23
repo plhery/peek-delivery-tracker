@@ -3,7 +3,7 @@ title: Rastreio SkyPostal: códigos SKAMZUS, SP e apoio
 description: Rastreia uma encomenda SkyPostal dos EUA para a América Latina: códigos SKAMZUS e SP...BR, estados DTP, CEN e HTI, alfândega e apoio ao cliente.
 slug: rastreio-skypostal
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A **SkyPostal** é uma rede de entregas domésticas nos Estados Unidos e transfronteiriças para a América Latina com sede em Miami, fundada por Albert P. e A.J. Hernandez ([skypostal.com](https://www.skypostal.com/)). A partir do seu hub de exportação em Miami, Florida, transporta encomendas de lojas como Amazon, Temu e eBay para o Brasil, México, Colômbia, Peru, Equador, Chile e Costa Rica, assegurando o desalfandegamento e entregando a distribuição final a parceiros locais. Consulta o teu código `SKAMZUS` ou `SP...BR` em [tracking.skypostal.com](https://tracking.skypostal.com/) ou cola-o na caixa acima para ver os estados aduaneiros (`CEN`, `HTI`, `DTP`) e os contactos de apoio.
@@ -43,7 +43,7 @@ Nota que `DTP` (*Delivered from airline to operator*) significa apenas que a com
 Os envios transfronteiriços dos Estados Unidos para a América Latina através da SkyPostal exigem conformidade rigorosa com dados aduaneiros e fiscais:
 
 - **Número fiscal do comprador (`TIC` / `HTI`):** os registos da SkyPostal assinalam quando o número fiscal é recolhido (`TAX ID COLLECTED`) e quando uma encomenda fica retida por causa dele (`HOLD FOR PROBLEMATIC TAX ID`). Se aparecer `HTI`, pergunta ao vendedor ou submete um pedido na [página de suporte da SkyPostal](https://www.skypostal.com/support/) com o número de rastreio completo. Consulta o guia de [encomendas retidas na alfândega](guide:customs).
-- **Entrega local de última milha:** assim que aparecem `CCH` (*Customs cleared*) e `TTC` (*Tendered to local carrier*), uma transportadora local entrega a encomenda e o rastreio SkyPostal apresenta os seus registos com a cidade do parceiro.
+- **Entrega local de última milha:** assim que aparecem `CCH` (*Customs cleared*) e `TTC` (*Tendered to local carrier*), uma transportadora local entrega a encomenda e o rastreio SkyPostal apresenta os seus registos com a cidade do parceiro. Segundo a página da SkyPostal para lojistas, são feitas pelo menos duas tentativas de entrega por encomenda, e três em alguns países.
 
 ## Encomenda SkyPostal atrasada, retida ou desaparecida
 
@@ -52,10 +52,10 @@ Os envios transfronteiriços dos Estados Unidos para a América Latina através 
 
 ## Apoio ao cliente SkyPostal e formulários de suporte
 
-Em [SkyPostal Tracking & Support](https://www.skypostal.com/support/), a SkyPostal trata os pedidos de destinatários através de dois formulários online em vez de endereços de email diretos, prometendo resposta da equipa do teu país **em 24 horas** (podes escrever em inglês, espanhol ou português):
+Em [SkyPostal Tracking & Support](https://www.skypostal.com/support/), a SkyPostal trata os pedidos de destinatários através de formulários online por país em vez de endereços de email diretos; a equipa do teu país responde o mais depressa possível, com um pouco mais de demora na época alta (podes escrever em inglês, espanhol ou português):
 
-- **Formulário de ajuda na entrega (*Request Help With a Delivery*):** para encomendas atrasadas, não entregues, danificadas ou devolvidas (pede número de seguimento, nome, email e país de destino: Brasil, Colômbia, Peru, Equador, México, Costa Rica ou Outro).
-- **Formulário de questões gerais (*Questions or Something Else*):** para alteração de morada, alfândega e impostos, devoluções ou dúvidas gerais.
+- **Formulário do teu país:** escolhe de onde escreves (Peru, Brasil, México, Equador, Colômbia ou outro país, *Other country*). Pede nome, email, assunto e a tua dúvida; indica também o número de seguimento.
+- **Para que serve:** encomendas atrasadas, perdidas, danificadas ou devolvidas, alteração de morada, alfândega e impostos, devoluções ou dúvidas gerais.
 - **Sede nos EUA:** Miami, Flórida ([skypostal.com/about/](https://www.skypostal.com/about/)).
 
 > Desconfia de mensagens falsas por WhatsApp ou SMS a exigir pagamento urgente de impostos num site desconhecido para libertar uma importação para a América Latina. Confirma sempre qualquer imposto real na página da encomenda ou no portal oficial da alfândega ou dos correios nacionais. Consulta [mensagens SMS fraudulentas de entrega](guide:delivery-scam-texts).
@@ -92,12 +92,12 @@ A alfândega de destino assinalou um número fiscal em falta ou incorreto do des
 
 ### Como contactar o apoio ao cliente da SkyPostal?
 
-Usa o formulário de ajuda na entrega ou de questões gerais em [skypostal.com/support/](https://www.skypostal.com/support/) com o número de seguimento e país de destino (em inglês, espanhol ou português); a SkyPostal indica resposta da equipa do teu país em 24 horas.
+Escolhe o teu país em [skypostal.com/support/](https://www.skypostal.com/support/) (Peru, Brasil, México, Equador, Colômbia ou outro país) para abrir o formulário e escreve em português, espanhol ou inglês com o número de seguimento; a SkyPostal indica que a equipa do teu país responde o mais depressa possível.
 
 :::sources
 - [SkyPostal: Official Website](https://www.skypostal.com/) – envios domésticos EUA e transfronteiriços para a América Latina, sede em Miami FL
 - [SkyPostal: About](https://www.skypostal.com/about/) – história da empresa, sede em Miami e rede privada de distribuição na América Latina
-- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – formulários de apoio online por país (Brasil, Colômbia, Peru, Equador, México, Costa Rica, Outro), nota sobre Amazon/Temu/eBay, atendimento em espanhol/português e resposta em 24 horas
+- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – formulários de apoio online por país (Peru, Brasil, México, Equador, Colômbia e outros países), nota sobre Amazon/Temu/eBay e atendimento em espanhol/português
 - [SkyPostal: Tracking Portal](https://tracking.skypostal.com/) – portal público de rastreio individual
 - [Universal Parcel Scraper: skypostal](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/skypostal) – regras de deteção `SKAMZUS` e `SP...BR`, regras de ligação `tracking.skypostal.com`, mapa de códigos de 3 letras (`DRC`–`DEL`, `DTP`, `HTI`) e fusos horários dos registos
 :::

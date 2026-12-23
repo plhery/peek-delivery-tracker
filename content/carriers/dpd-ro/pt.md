@@ -3,7 +3,7 @@ title: Seguimento DPD Romania: estados, Smart Control e contacto
 description: Segue uma encomenda da DPD Romania: número AWB de 11 dígitos, estados em inglês e romeno, Smart Control, cacifos, balcões e contacto.
 slug: seguimento-dpd-romania
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A DPD Romania (Dynamic Parcel Distribution S.A.) é a transportadora do grupo Geopost na Roménia, ativa desde 2008 e com sede em Mogoșoaia, Ilfov. Cada encomenda recebe o seu número de guia (*waybill* ou AWB): acompanha-a em tracking.dpd.ro (que tem versão em inglês), através da ligação Smart Control no SMS de entrega da DPD ou na caixa acima.
@@ -71,7 +71,7 @@ Para reembolso ou novo envio, fala com a loja: é ela que detém o contrato com 
 
 **Reclamações.** Tanto o remetente como o destinatário podem reclamar em 6 meses desde a expedição com o formulário DPD: por e-mail para reclamatii@dpd.ro, online, num ponto DPD com atendimento ou por correio registado. A DPD decide em 3 meses e paga em 15 dias após a decisão. Em perda ou dano sem valor declarado nem cobrança, paga 5 vezes o preço do serviço. No prazo de 1 ano desde o envio podes também recorrer à ANCOM (regulador romeno das comunicações) ou aos tribunais. Vê [encomendas perdidas](guide:lost-parcel).
 
-**Alfândega.** Compras online vindas de fora da UE pagam um direito aduaneiro europeu de 3 € por tipo de produto em encomendas até 150 € desde 1 de julho de 2026 e uma taxa de tratamento da União de 2 € por tipo de produto, qualquer que seja o valor, desde 1 de novembro de 2026. As páginas da DPD Romania não explicam como os repassa: pergunta à loja se estavam incluídos. O aviso de 22 de dezembro de 2025 explica também a taxa fixa romena de 25 RON por encomenda extra-UE declarada abaixo de 150 €, em vigor desde 1 de janeiro de 2026: é paga pelo vendedor, remetente ou marketplace, e a DPD cobra-a a eles. Vê [encomendas retidas na alfândega](guide:customs).
+**Alfândega.** Compras online vindas de fora da UE pagam um direito aduaneiro europeu de 3 € por tipo de produto em encomendas até 150 € desde 1 de julho de 2026 e uma taxa de tratamento da União de 2 € por tipo de produto, qualquer que seja o valor, desde 1 de novembro de 2026. Segundo as condições da DPD Romania, os direitos de importação, o IVA e outras taxas são faturados ao destinatário: pergunta à loja se estavam incluídos no preço. A taxa romena de 25 RON por encomenda deixou de se aplicar a 1 de novembro de 2026. Vê [encomendas retidas na alfândega](guide:customs).
 
 ## Contacto e apoio ao cliente da DPD Romania
 
@@ -126,11 +126,11 @@ Sim. O seguimento da DPD tem versão inglesa e o Peek mostra os textos da DPD em
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 a 2 dias úteis, pagamento por cartão
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – pagamento contra entrega
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – app, painel de destinatário
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativas, guarda, recusa, prazos de entrega e devolução, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativas, guarda, recusa, prazos de entrega e devolução, taxas de importação, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – reclamações, indemnização
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – desde 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – empresa, sede
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – taxa romena de encomendas
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – fim da taxa romena de 25 RON por encomenda
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – SMS e e-mails falsos
 - [Comissão Europeia: reforma aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direitos de 3 € por tipo de produto até 150 € desde 1 de julho de 2026, taxa de 2 € desde 1 de novembro de 2026
 - [Comissão Europeia: guia sobre os direitos de 3 € e a taxa de tratamento da União (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por tipo de produto qualquer que seja o valor

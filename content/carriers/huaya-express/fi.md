@@ -3,7 +3,7 @@ title: Huaya Express seuranta: HYYT-numerot ja missä ne loppuvat
 description: Seuraa Huaya Express (华亚运通) -pakettia Guangzhousta: HYYT…GZ-muoto, skannausten merkitykset, miksi päivitykset päättyvät luovutukseen ja tuki.
 slug: huaya-express-paketin-seuranta
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) on guangzhoulainen huolitsija, joka toimittaa verkkotilauksia Kiinasta ulkomaille. Huaya ei julkaise numeromuotoa; Peekin tuntemat rahtikirjat ovat `HYYT`, kaksitoista numeroa ja `GZ`: liitä omasi yllä olevaan kenttään tai seuraa 物流跟踪 (logistiikkaseuranta) -linkkiä sivuston hyytgz.com ylävalikossa. Huayan seuranta päättyy merkintään `It has been handed over to the service provider.` tai joidenkin paikallisen kuljetusyhtiön skannausten jälkeen (Yhdysvalloissa ajoittain tilaan `Delivered` asti), eikä se koskaan nimeä kyseistä kuljetusyhtiötä tai sen numeroa lukuun ottamatta Saksan DHL-linjaa ja Meksikon linjaa, joilla se kopioi DHL:n ja J&T Expressin skannaukset, sekä ruotsalaista linjaa, joka mainitsee Early Birdin.
@@ -63,7 +63,7 @@ Huayan seurantatiedot eivät mainitse toimittavaa yritystä eivätkä toista num
 
 Mitä hyytgz.com listaa, kaikki kiinaksi:
 
-- **Puhelin**: 18039073131, jota sivusto kutsuu yrityksen palvelunumeroksi (公司服务热线). Se on kiinalainen matkapuhelinnumero: lisää +86 soittaessasi Manner-Kiinan ulkopuolelta. Aukioloaikoja tai kieliä ei mainita.
+- **Puhelin**: 18039073131, jota sivusto kutsuu yrityksen palvelunumeroksi (公司服务热线), 19927659392 ja yhteystietosivulla 15659593733 (myös WeChatissa). Ne ovat kiinalaisia matkapuhelinnumeroita: lisää +86 soittaessasi Manner-Kiinan ulkopuolelta. Aukioloaikoja tai kieliä ei mainita.
 - **Sähköposti**: 2065332407@qq.com, QQ Mail -osoite merkittynä yrityksen sähköpostiksi (公司邮箱).
 - **Lomake**: 投诉建议 (valitukset ja ehdotukset) -sivu kysyy nimeäsi, matkapuhelinnumeroasi, sähköpostiosoitettasi ja viestiäsi.
 - **Sijainti**: Guangzhoun Baiyunin alue (广州市白云区), kuten sivujen alatunniste ilmoittaa.
@@ -96,7 +96,7 @@ Huayan osuus päättyy, kun maasi paikallinen kuljetusyhtiö noutaa paketin tuon
 
 ### Kehen otan yhteyttä kadonneesta tai viivästyneestä Huaya Express -paketista?
 
-Ota yhteyttä kauppaan tai markkinapaikkaan, josta ostit: Huayan reklamaatioehdot on kirjoitettu lähettäjille, ja hyytgz.com listaa vain kiinalaisen mobiilipalvelunumeron (`18039073131`), QQ Mail -osoitteen (`2065332407@qq.com`) ja valituslomakkeen, kaikki kiinaksi, eikä yhtään vastaanottajille kirjoitettua sivua.
+Ota yhteyttä kauppaan tai markkinapaikkaan, josta ostit: Huayan reklamaatioehdot on kirjoitettu lähettäjille, ja hyytgz.com listaa vain kiinalaiset matkapuhelinnumerot (`18039073131`, `19927659392`, `15659593733`), QQ Mail -osoitteen (`2065332407@qq.com`) ja valituslomakkeen, kaikki kiinaksi, eikä yhtään vastaanottajille kirjoitettua sivua.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (etusivu)](http://hyytgz.com/) – yrityksen nimi ja logo, palvellut kaupat, pääpalvelut, 物流跟踪 -linkit (seuranta kiinaksi ja englanniksi, 17TRACK), palvelunumero, yrityksen sähköposti, Baiyunin osoite

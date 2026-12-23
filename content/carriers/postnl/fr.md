@@ -3,7 +3,7 @@ title: Suivi PostNL : numéros 3S et NL, statuts et livraison
 description: Suivi PostNL hors des Pays-Bas : format des numéros NL et 3S, sens des statuts sur postnl.post, qui livre le colis dans ton pays et qui contacter s'il bloque.
 slug: postnl-suivi
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 PostNL est l’opérateur postal néerlandais. Il achemine à l’étranger les colis et courriers des boutiques néerlandaises et, via sa filiale internationale Spring GDS, les commandes de vendeurs en ligne du monde entier. Dans les deux cas, tu peux suivre l’envoi sur le site international de PostNL, [postnl.post](https://postnl.post/) (en anglais), ou dans le champ ci-dessus. Une fois arrivé dans ton pays, le colis passe souvent au service postal local ou à un transporteur partenaire. Le numéro figure dans l’e-mail d’expédition ou sur ta page de commande ; sinon, lis [retrouver un numéro de suivi](guide:find-tracking-number).
@@ -105,9 +105,9 @@ Spring GDS, la branche internationale de PostNL, indique qu’une fois entré da
 
 :::sources
 - [PostNL : International Tracking](https://postnl.post/) – limite de 150 numéros, barre d’étapes, réponses « not found » et « incorrect », destination et renvoi vers la boutique
-- [PostNL Developer : Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – codes 3S de 13 ou 15 caractères, code client de 1 à 4 lettres, numéros S10 terminés par NL
-- [PostNL Developer : Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU en 3S de 13 caractères (France avec Monaco et Corse, hors Andorre ; Luxembourg), code-barres partenaire, Parcels Non-EU en C/CW, LA/LW, RI/RF et UL/UE/UM
-- [PostNL Developer : Product codes Dutch domestic](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-dutch-domestic) – envois Pays-Bas vers Belgique et points PostNL en Belgique
+- [PostNL Developer : Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – codes 3S de 13 ou 15 caractères, code client de 1 à 4 lettres, numéros S10 terminés par NL
+- [PostNL Developer : Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU en 3S de 13 caractères (France avec Monaco et Corse, hors Andorre ; Luxembourg), code-barres partenaire, Parcels Non-EU en C/CW, LA/LW, RI/RF et UL/UE/UM
+- [PostNL Developer : Product codes Dutch domestic](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-dutch-domestic) – envois Pays-Bas vers Belgique et points PostNL en Belgique
 - [Spring GDS : We are Spring GDS](https://www.spring-gds.com/about-us/) – filiale internationale du groupe PostNL spécialisée dans l’e-commerce transfrontalier
 - [Spring GDS : Track and Trace](https://www.spring-gds.com/track/) – remise au service postal local, partenaire local, délai de 24–48 h avant le premier scan, pauses en transit et en douane, livré mais non reçu, photos de dommage, retours et absence de contact direct avec les consommateurs
 - [Spring GDS : Contact us](https://www.spring-gds.com/contact-us/) – questions de suivi renvoyées vers la boutique en ligne

@@ -3,7 +3,7 @@ title: Rastreamento Intelcom / Dragonfly: códigos e status
 description: Rastreie uma encomenda Intelcom ou Dragonfly no Canadá: onde está o código, significado dos status descontraídos, entregas adiadas, golpes e telefones.
 slug: rastreamento-intelcom-dragonfly
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Intelcom é uma transportadora de última milha de Montreal que entrega pedidos online em todo o Canadá para lojas como Amazon, Walmart e Canadian Tire. Fora de Quebec, ela agora opera como Dragonfly (Dragonfly Shipping), então o mesmo pacote pode exibir qualquer um dos dois nomes. Rastreie em dragonflyshipping.ca ou intelcom.ca com o código do e-mail de envio ou da página do pedido na loja, ou cole esse código no campo acima.
@@ -73,7 +73,7 @@ Os canais nos sites da Intelcom e da Dragonfly:
 - **Dragonfly (fora de Quebec):** ligação gratuita 1-833-622-1570.
 - **Intelcom (Quebec):** (514) 807-6086, ligação gratuita 1-833-640-2301.
 - **Horário** para ambos: segunda a sexta das 8h às 23h, fins de semana das 9h às 20h (horário do Leste).
-- **Formulário** na [página de suporte da Dragonfly](https://dragonflyshipping.ca/en/support/), respondido em até 72 horas, além de um botão de chat.
+- **Formulário** na [página de suporte da Dragonfly](https://dragonflyshipping.ca/en/support/), que também tem um botão de chat.
 
 Os atendentes veem as mesmas informações de rastreamento que você, portanto tenha o código em mãos e não espere mais detalhes do que a página mostra.
 

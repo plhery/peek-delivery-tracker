@@ -3,7 +3,7 @@ title: Correos spårning: Spaniens post, nummer och statusar
 description: Spåra ett Correos-paket i Spanien: hur spårningsnumret ser ut, vad de spanska statusarna betyder, missad leverans, Citypaq, tull och kontakt.
 slug: correos-spain-spara-paket
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos är Spaniens nationella post. Spåra ett paket på deras engelska [leveransspårning](https://www.correos.es/es/en/tools/tracker/items) eller klistra in numret i rutan ovan. Numret kommer via mejl, sms eller på pappersavin. Den här sidan gäller Correos i Spanien, inte Chile eller Mexiko; [Correos Express](carrier:correos-express) är ett dotterbolag till Correos med egna nummer.
@@ -64,9 +64,9 @@ Varor från länder utanför EU samt från Kanarieöarna, Ceuta och Melilla geno
 
 ## Correos kundtjänstnummer
 
-Correos kontaktvägar, enligt uppgift den 13 oktober 2026, är desamma för engelsktalande:
+Correos kontaktvägar, enligt uppgift den 23 december 2026, är desamma för engelsktalande:
 
-- **Telefon:** 915 197 197 eller 900 400 004, måndag till fredag (utom helgdagar) 08:00–20:00, lördag 09:00–13:00.
+- **Telefon:** 915 197 197 eller 900 400 004, måndag till fredag (utom helgdagar) 08:00–20:00, lördag 09:00–13:00; för Correos egna kunder dygnet runt.
 - **Online:** [formuläret för frågor och klagomål](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Sociala medier:** Facebook, Instagram och X (@CorreosAtiende), måndag till fredag 09:00–20:00.
 - **Personligen:** vilket Correos-postkontor som helst.

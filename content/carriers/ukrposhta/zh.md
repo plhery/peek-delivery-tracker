@@ -3,7 +3,7 @@ title: 乌克兰邮政（Ukrposhta）物流查询：单号格式与状态含义
 description: 查询乌克兰邮政（Ukrposhta）包裹：13 位数字与 UA 国际单号格式、英文物流状态中文说明、网点自提、国际理赔规则及 Peek 跟踪方式。
 slug: ukrposhta-tracking
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 乌克兰邮政（Ukrposhta，*Укрпошта*）是乌克兰国家邮政。你可以在其查询页 track.ukrposhta.ua、Ukrposhta 应用中追踪包裹，或直接将运单号粘贴到上方输入框。运单号由寄件人提供：乌克兰境内邮件为 13 位数字，国际进出境邮件为两位字母、九位数字加两位字母。
@@ -59,7 +59,7 @@ Peek 向 Ukrposhta 请求英文物流记录。常见状态大致按顺序排列�
 
 ## Ukrposhta 客服
 
-如遇应用问题，Ukrposhta 在 Google Play 商店页面提供的邮箱为 `mobile-app@ukrposhta.ua`。如遇进出境包裹遗失或延误，请按上述流程提交查单：依据 UPU 规则，Ukrposhta 须同时受理寄件人与收件人提出的查单申请。
+Ukrposhta 的邮箱为 `ukrposhta@ukrposhta.ua`；其[客服中心页面](https://www.ukrposhta.ua/en/kontakt-tsentr)提供国内件和国际件的在线查询申请。如遇进出境包裹遗失或延误，请按上述流程提交查单：依据 UPU 规则，Ukrposhta 须同时受理寄件人与收件人提出的查单申请。Ukrposhta 自己的[申请清单](https://www.ukrposhta.ua/content/doc/contact-center/Perelik_zaiav_zvernen_kliientiv_ta_varianty_ikh_podannia_20012026.pdf)（乌克兰语）写明此项免费，可在线、发邮件或寄信提交。
 
 ## 使用 Peek 跟踪 Ukrposhta 包裹
 
@@ -89,5 +89,5 @@ Peek 读取 Ukrposhta 应用背后的服务；当该服务失败或查不到国�
 - [Universal Parcel Scraper: Ukrposhta](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ukrposhta) – 单号格式与校验位、track.ukrposhta.ua 链接、Peek 读取的应用服务与查询页、英文记录及其状态、退回记录、基辅时间与境外扫描、Peek 省略的内容
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 按单号询问的快递公司、乌克兰国家邮政、转交 Ukrposhta（DHL 的 C 开头单号转交 Meest）以及由其转交 Royal Mail 或 Parcelforce、Nova Poshta 与 Meest 单号
 - [Universal Postal Union: Convention Manual](https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/06-manualsInThreeVolumes/actInThreeVolumesConventionManual202609En.pdf) – 六个月内的查单、乌克兰对查单收费的权利、赔款付给寄件人或经书面放弃后付给你、交付时发现的破损及其记录单
-- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – 应用可查询包裹并查找网点及其邮编、地址与营业时间；应用问题的联系邮箱
+- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – 应用可查询包裹并查找网点及其邮编、地址与营业时间
 :::

@@ -3,7 +3,7 @@ title: GOFO Italy 意大利快递查询：GFIT 单号、状态与投诉指南
 description: 查询意大利 GOFO Italy（CIRRO Parcel）包裹：GFIT 与 CIIT 单号格式、意语物流状态含义、延误或丢失时如何投诉。
 slug: gofo-it-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy 是多国快递网络 GOFO 在意大利的分支，负责意大利境内派送。在 Peek 的快递目录中，它也称为 CIRRO Parcel Italy。其单号以 `GFIT` 或 `CIIT` 开头：可在 gofo.com 的意大利查询页查询，或直接把单号粘贴到上方查询框。还没有单号？请看[如何查找运单号](guide:find-tracking-number)（英文）。
@@ -68,7 +68,7 @@ AGCOM 可裁定按规退款或赔偿，但不裁定额外损害赔偿；如需�
 
 ## GOFO Italy 客服与公司信息
 
-GOFO Italy 的帮助页面位于其意大利网站 gofo.com；包裹已在 GOFO 手中、派送前连续四天无新扫描时，Peek 会通过“向 GOFO Italy 寻求帮助”直接链接到该页。背后运营主体为 GOFO Italia s.r.l.，注册地址为 Via Juan Manuel Fangio 11, 20045 Lainate (MI)。联系前请准备好 `GFIT` 或 `CIIT` 单号以及订单号。
+GOFO Italy 的帮助页面位于其意大利网站 gofo.com；包裹已在 GOFO 手中、派送前连续四天无新扫描时，Peek 会通过“向 GOFO Italy 寻求帮助”直接链接到该页。背后运营主体为 GOFO Italia s.r.l.，注册地址为 Via Juan Manuel Fangio 11, 20045 Lainate (MI)。其[联系页面](https://www.gofo.com/it/contact-us)（意大利语）列出电话 `+39 02 9994 9488`（周一至周五 9:00–18:00）和邮箱 `cs@it.gofo.com`。联系前请准备好 `GFIT` 或 `CIIT` 单号以及订单号。
 
 ## 使用 Peek 跟踪 GOFO Italy 包裹
 

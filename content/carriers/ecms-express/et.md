@@ -3,7 +3,7 @@ title: ECMS Express jälgimine: numbrid, skaneeringud ja tarne
 description: Jälgi ECMS Expressi (易客满) pakki: millised näevad välja 16-märgilised numbrid, mida skaneeringud tähendavad, kes tarnib ja kuidas ECMS-iga ühendust võtta.
 slug: ecms-express-paki-jalgimine
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 ECMS Express (易客满, ka ECMS Global) on rahvusvaheline ekspressfirma, mis saadab pakke veebipoodide nimel. Kui pood saatis sinu tellimuse ECMS-iga, on sinu numbril 16 märki ja see algab tähtedega EC, ES, AP või AX: kleebi see ülaltoodud kasti. ECMS toimetab paki välismaale ja läbi tolli, seejärel toob kohalik vedaja selle kohale.
@@ -69,7 +69,7 @@ Viimase etapi jaoks ütleb ECMS, et teeb koostööd „usaldusväärsete kohalik
 
 **Seisab real `Virtual Manifest has been received`.** ECMS-il on andmed, mitte pakk. Küsi poelt, millal see paki üle andis.
 
-**Kinni tollis.** Pärast rida `Shipment started customs clearance process.` ootab pakk sinu riigi tolli. ECMS-i KKK ütleb, et DDU või DAP saadetiste puhul võib saajal tulla enne kättetoimetamist maksta tollimaksud ja maksud; DDP saadetiste puhul maksab saatja need tavaliselt ette. Kui sinult küsitakse maksmist, vaata [tollis kinni peetud pakid](guide:customs).
+**Kinni tollis.** Pärast rida `Shipment started customs clearance process.` ootab pakk sinu riigi tolli. ECMS-i KKK ütleb, et DDU või DAP saadetiste puhul võib saajal tulla enne kättetoimetamist maksta tollimaksud ja maksud; DDP saadetiste puhul maksab saatja need tavaliselt ette. ECMS-i Briti tugileht lisab, et ECMS ei toimeta pakki kätte enne, kui tollimaksud ja maksud on tasutud, ning hakkab seda tagastama, kui makse ei laeku 30 päeva jooksul. Kui sinult küsitakse maksmist, vaata [tollis kinni peetud pakid](guide:customs).
 
 **Midagi ei järgne reale `Shipment is tendering to third party carrier for final delivery.`** Kohalikul vedajal on pakk käes või jõuab see kohe temani ja tema enda jälgimine võib olla ECMS-ist ees. Otsi tema nimi ja number ECMS-i kastist „Last Mile Delivery“ ning, kui Peek ei jälgi pakki juba seal, lisa ka see number Peeki. Lähemalt artiklis [miks jälgimine lakkab uuenemast](guide:tracking-not-updating).
 
@@ -85,9 +85,9 @@ Viimase etapi jaoks ütleb ECMS, et teeb koostööd „usaldusväärsete kohalik
 
 ECMS-i leht Contact Us loetleb need numbrid ingliskeelsetele riikidele ilma kellaaegade ajavööndita. Kanadal ja Iirimaal oma kirjet pole.
 
-- **Ameerika Ühendriigid**: +1 626 956 5388, esmaspäevast reedeni, 09:00 kuni 18:00.
-- **Ühendkuningriik**: 01753 528888, esmaspäevast reedeni, 08:30 kuni 17:00.
-- **Austraalia**: +61 2 8317 6262, esmaspäevast reedeni 11:00 kuni 20:00, laupäeval 11:00 kuni 15:00.
+- **Ameerika Ühendriigid**: +1 626 956 5388, customerserviceus@ecmsglobal.com, esmaspäevast reedeni, 09:00 kuni 18:00.
+- **Ühendkuningriik**: 01753 528888, cs.uk@ecmsglobal.com, esmaspäevast reedeni, 08:30 kuni 17:00.
+- **Austraalia**: +61 2 8317 6262, cs.au@ecmsglobal.com, esmaspäevast reedeni 11:00 kuni 20:00, laupäeval 11:00 kuni 15:00.
 - **Sõnumivorm**: päringu tüübiks „Shipment Support“ koos väljaga jälgimisnumbri jaoks. Igal piirkonnal on ka e-posti aadress.
 
 ## ECMS Expressi paki jälgimine Peekiga
@@ -132,6 +132,6 @@ Esmalt müüjaga: ECMS-i KKK suunab saajad tagasimaksete ja asenduste jaoks poe 
 - [ECMS Express: Track Your Shipment](https://www.ecmsglobal.com/en-us/tracking.html) – pildikontroll, kokkuvõttesõnad, skaneeringud, kast „Last Mile Delivery“, mitteleidmise teade, link
 - [ECMS Express: FAQ](https://www.ecmsglobal.com/en-us/faq.html) – saateleht, tollimaksud ja maksud, tagastused, tühistamine, kadunud pakid, saatja nõuded 30 päeva jooksul
 - [ECMS Express: Contact Us](https://www.ecmsglobal.com/en-us/contact-us.html) – piirkondlikud telefoninumbrid ja lahtiolekuajad, sõnumivorm
-- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – Ühendkuningriigi number kohalikul kujul
+- [ECMS Express: Support (UK)](https://www.ecmsglobal.com/en-uk/support.html) – kättetoimetamine alles pärast maksude tasumist, tagastamine pärast 30 päeva maksmata
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nimed, numbrikujud, lingid, pildikontroll ja korduskatse, skaneeringute sõnastused inglise ja hiina keeles ning nende etapid, kellaajad, kohad, kohalik vedaja ja selle number, mida Peek välja jätab, jälgimisteenused
 :::

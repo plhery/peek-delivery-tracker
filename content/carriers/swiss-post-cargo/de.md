@@ -3,7 +3,7 @@ title: Swiss Post Cargo Tracking: Status, Zustellung, Kontakt
 description: Swiss Post Cargo Track & Trace (ehem. PostLogistics): 20-stellige SSCC-Barcodes und PL-Referenzen verfolgen, Status, Zustellung bis 17 Uhr und Kontakt.
 slug: swiss-post-cargo-sendungsverfolgung
 published: 2026-10-12
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo ist seit 1. März 2025 die Güterlogistik-Marke der Schweizerischen Post (ehemals PostLogistics) für Paletten und Stückgut per Lastwagen, keine gewöhnlichen Pakete. Im Track & Trace auf tt.swisspost-cargo.com oder im Feld oben verfolgst du deinen 20-stelligen SSCC-Barcode (`00…`) oder eine `PL-`Referenz; laut der Stückgut-Broschüre der Post kommt Stückgut in der Regel am nächsten Arbeitstag, an Orte in der Schweiz und in Liechtenstein, die ein Lastwagen erreicht, bis 17 Uhr. Normale Postpakete gehören auf [die Seite der Schweizerischen Post](carrier:swiss-post).
@@ -61,7 +61,7 @@ Kunde von Swiss Post Cargo ist der Shop: Die Dienste bestellen Firmen. Verspätu
 
 ## Swiss Post Cargo Kontakt und Telefonnummer
 
-Swiss Post Cargo arbeitet für den Shop, also fang dort an: Er hat den Transport gebucht. Die Stückgut-Broschüre der Post vom April 2022 nennt einen einzigen Kontakt, für Geschäftskunden und ohne Telefonnummer: Kundendienst Transporte CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo arbeitet für den Shop, also fang dort an: Er hat den Transport gebucht. Eine zentrale Hotline hat Swiss Post Cargo nicht. Auf der [Kontaktseite](https://www.swisspost-cargo.com/ch-de/hilfe-und-kontakt) stehen Kundenmanagement.cargo@post.ch für Stückgut (nur für Geschäftskunden) und, für Möbel und Geräte vom Aufstellservice, +41 58 386 74 74, Montag bis Freitag 9 bis 12 Uhr und 14 bis 17 Uhr, sowie aufstellservice@post.ch.
 
 Für Briefe und Pakete der Post (nicht Cargo) gilt +41 848 888 888 (CHF 0.08 pro Minute vom Schweizer Festnetz), Montag bis Freitag 7.30 bis 18 Uhr und Samstag 8 bis 12 Uhr (Schweizer Zeit), dazu ein Chat auf post.ch.
 
@@ -96,7 +96,7 @@ Oft hat der Absender eine Avisierung per Telefon, E-Mail oder SMS als Zusatzleis
 Wende dich zuerst an den Shop oder Absender, denn Swiss Post Cargo arbeitet für Geschäftskunden. Für normale Briefe und Pakete der Schweizerischen Post gilt +41 848 888 888 (Mo–Fr 7.30–18 Uhr, Sa 8–12 Uhr) oder der Chat auf post.ch.
 
 :::sources
-- [Die Post: Stückgut-Broschüre](https://www.post.ch/de/-/media/post/gk/dokumente/stueckgut.pdf) – einzelne Stücke bis ganze Wagenladungen, Aufträge über Swiss Post Cargo Web von Geschäftskunden, nächster Arbeitstag, Berggebiete, Erdgeschoss, Abladen, Unterschrift, Zusatzleistungen samt Zweitzustellung, Status und Standort online, Kontakt in Dintikon und E-Mail
+- [Swiss Post Cargo: Stückgut (LKW) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw67eRpk4wBNJGropX34745KHT/spc-factsheet-stueckgut-de) – einzelne Stücke bis ganze Wagenladungen, Aufträge über Swiss Post Cargo Web von Geschäftskunden, nächster Arbeitstag, Berggebiete, Erdgeschoss, Abladen, Unterschrift, Zusatzleistungen samt Zweitzustellung, Status und Standort online
 - [Die Post: Logistikmarkt der Post](https://site.post.ch/de/ueber-uns/unternehmen/strategie/geschaeftstaetigkeit/logistik) – Swiss Post Cargo ist die Güterlogistik der Post, Logistiklösungen für Unternehmen, national und international
 - [Die Post: Konzerngesellschaften](https://site.post.ch/de/ueber-uns/unternehmen/governance/organisation/konzerngesellschaften) – Swiss Post Cargo CH AG, zu 100 % bei der Post
 - [Die Post: Hilfe und Kontakt](https://www.post.ch/de/hilfe-und-kontakt) – Nummer für Briefe und Pakete, Preis, Zeiten, Chat

@@ -3,7 +3,7 @@ title: 17FEIA sekimas: FEI…YQ numeriai, būsenos ir pristatymas
 description: Sekite 17FEIA (一起飞) siuntą iš Kinijos: 17 simbolių FEI…YQ formatas, "Awaiting carrie scan" ir muitinės būsenos, perdavimas DPD/DHL/FedEx ir pagalba.
 slug: 17feia-siuntos-sekimas
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Sekite 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) siuntą iš Kinijos įklijuodami jos 17 simbolių numerį `FEI…YQ` (`FEI`, dvi raidės, pavyzdžiui `SZ`, dešimt skaitmenų ir `YQ`) į laukelį viršuje arba svetainėje www.17feia.com. 17FEIA išsiunčia siuntas iš savo sandėlių Šendžene arba Šanchajuje, atlieka importo muitinės procedūras ir perduoda pristatymą vietiniam partneriui — kai jos įraše nurodomas DPD Germany, DHL arba FedEx su partnerio numeriu, Peek perdavimą seka automatiškai.
@@ -55,7 +55,7 @@ Peek programoje mažosios raidės, tarpai ir brūkšneliai neturi reikšmės.
 
 ## Kas pristato 17FEIA siuntas
 
-Po importo muitinės 17FEIA perduoda siuntą vežėjui, kuris ją pristato jums. Peek negalėjo patikrinti 17FEIA svetainės, todėl šiame puslapyje nėra jos partnerių ar pristatymo zonų sąrašo.
+Po importo muitinės 17FEIA perduoda siuntą vežėjui, kuris ją pristato jums. Svetainėje [17feia.com](https://www.17feia.com/) 17FEIA reklamuoja pristatymą nuo 7 dienų Europoje, 6 dienų Jungtinėje Karalystėje ir 12 dienų JAV.
 
 **Ką rodo Peek kodas.** Peek žino tris pavadinimus, kuriuos 17FEIA suteikia savo partneriams: DPD-DE — [DPD Germany](carrier:dpd-de), DE-DHL — [DHL](carrier:dhl) Vokietijoje ir FEDEX-GROUND — [FedEx](carrier:fedex). Iš 17FEIA įrašo jis nuskaito penkias paskirties šalis: Vokietiją, Prancūziją, Nyderlandus, Lenkiją ir Jungtines Valstijas. Viena istorija Peek kode rodo, kaip DHL Vokietijoje priima į Prancūziją keliaujančią siuntą, kad perduotų ją ten pristatančiai įmonei.
 
@@ -79,7 +79,7 @@ Po importo muitinės 17FEIA perduoda siuntą vežėjui, kuris ją pristato jums.
 
 ## 17FEIA kontaktai ir klientų aptarnavimas
 
-17FEIA svetainė atsakė Peek patikra nuo robotų, todėl šiame puslapyje nepateikiami jokie 17FEIA kontaktiniai duomenys. Dėl savo užsakymo klauskite pardavėjo arba tarpininko, užsakiusio siuntimą: jie yra 17FEIA klientai. Dėl pristatymo klauskite pristatančio vežėjo.
+Svetainėje [17feia.com](https://www.17feia.com/) 17FEIA nurodo (2026 m. gruodžio 23 d.) telefoną `400-880-9976` – tai Kinijos aptarnavimo numeris, el. paštą `info@17feia.com` ir biuro Šanchajuje adresą: `上海市闵行区中春路7001号明谷科技园G栋7层`. Dėl savo užsakymo klauskite pardavėjo arba tarpininko, užsakiusio siuntimą: jie yra 17FEIA klientai. Dėl pristatymo klauskite pristatančio vežėjo.
 
 ## Sekite 17FEIA siuntą su Peek
 
@@ -113,7 +113,7 @@ Vietinis vežėjas, kuriam 17FEIA perduoda siuntą po importo išmuitinimo. Peek
 
 ### Su kuo susisiekti, jei mano 17FEIA siunta užstrigo arba dingo?
 
-Susisiekite su pardavėju arba tarpininku, užsakiusiu siuntimą: jie yra 17FEIA klientas (17FEIA svetainė atsakė Peek patikra nuo robotų, todėl šiame puslapyje nepateikiamas 17FEIA telefonas ar el. paštas). Kai vietinis vežėjas nuskaitys siuntą, dėl pristatymo kreipkitės į tą vežėją.
+Susisiekite su pardavėju arba tarpininku, užsakiusiu siuntimą: jie yra 17FEIA klientas (jos svetainėje nurodytas telefonas `400-880-9976` ir el. paštas `info@17feia.com`). Kai vietinis vežėjas nuskaitys siuntą, dėl pristatymo kreipkitės į tą vežėją.
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 muitas už prekių poziciją iki €150 nuo 2026 m. liepos 1 d., €2 Sąjungos tvarkymo mokestis nuo 2026 m. lapkričio 1 d.

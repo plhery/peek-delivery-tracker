@@ -3,7 +3,7 @@ title: 4PX sporing: numre, statuser og hvem du kontakter
 description: Spor en 4PX-pakke fra Kina: hvordan et 4PX-nummer ser ut, hva hver status betyr, hvem som leverer siste strekning og hvem du spør når sporing stopper.
 slug: 4px-sporing
 published: 2026-12-02
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) er et grenseoverskridende logistikkselskap med base i Shenzhen, Kina, som sender pakker til utlandet for nettbutikker og overlater dem til en transportør i landet ditt for den siste strekningen. Spor nummeret på 4PX' egen side, [track.4px.com](https://track.4px.com/), eller i feltet ovenfor. Nummeret kommer fra butikken eller markedsplassen du handlet hos, i fraktopplysningene for bestillingen din.
@@ -94,7 +94,7 @@ Selgeren har opprettet forsendelsen og sendt opplysningene, men 4PX har ennå ik
 
 ### Hvor lang tid tar frakt med 4PX?
 
-4PX publiserer ingen leveringstider for mottakere, så anslaget du bør gå etter er det butikken eller markedsplassen viser for bestillingen din. Hvis ingenting beveger seg på 15 dager, regner 4PX pakken som stanset.
+4PX publiserer ingen leveringstider for mottakere, så anslaget du bør gå etter er det butikken eller markedsplassen viser for bestillingen din. Til selgere oppgir 4PX 3–10, 7–10 eller 15–28 virkedager for små pakker, avhengig av tjenesten. Hvis ingenting beveger seg på 15 dager, regner 4PX pakken som stanset.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – nummerregler, samlemerkelapper, oversettelse, boksen Terminal Service Provider

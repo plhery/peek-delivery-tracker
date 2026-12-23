@@ -3,7 +3,7 @@ title: TNT rastreio: carta de porte, estados e entrega
 description: Rastreio TNT em Portugal: onde está a carta de porte de 9 dígitos, o que quer dizer cada estado, entregas falhadas, alfândega, reclamações e contactos.
 slug: tnt-rastreio
 published: 2026-10-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A TNT entrega encomendas, documentos e paletes para empresas e particulares em todo o mundo, com uma rede rodoviária própria pela Europa. O site da TNT Portugal apresenta hoje a «FedEx Express e TNT» como «unidas». Cada envio tem uma carta de porte de 9 dígitos, a que a TNT também chama número de envio. Para saberes onde está a encomenda, introduz esse número no [Localizador de envios](https://www.tnt.com/express/pt_pt/site/shipping-tools/tracking.html) do tnt.com (ou o número de referência do remetente), ou cola-o na caixa no topo desta página.
@@ -48,7 +48,7 @@ O Localizador também diz quando a TNT espera que a encomenda chegue e, depois d
 
 A TNT entrega na morada do destinatário, a ti ou a quem pareça ter autorização para receber por ti. Nas perguntas frequentes, a TNT diz que não entrega em caixas postais e que precisa de uma morada completa; as condições de transporte admitem apartados em certos destinos internacionais, se o remetente der à TNT o teu número de telefone. Essas condições são as da TNT para envios com origem na Europa: um envio vindo de fora da Europa rege-se pelas condições da empresa da TNT que o aceitou.
 
-**Não estavas em casa.** O motorista deixa um cartão «Não atendeu». Segundo as perguntas frequentes, é com ele que marcas no Serviço de Re-entrega da TNT outra entrega ou a recolha da encomenda no armazém. Sem cartão, ou se o motorista ainda não tentou entregar, contacta a TNT com a carta de porte, a morada de entrega e o dia que queres. As reentregas só se fazem de segunda a sexta-feira.
+**Não estavas em casa.** O motorista deixa um cartão «Não atendeu». O Serviço de Re-entrega online da TNT fechou: para pedires outra entrega ou a recolha da encomenda numa estação TNT, usa [o formulário da TNT em fedex.com](https://www.fedex.com/pt-pt/tnt/contact-us.html), em «Rastrear uma expedição» e depois «Gerir uma expedição». Sem cartão, ou se o motorista ainda não tentou entregar, contacta a TNT com a carta de porte, a morada de entrega e o dia que queres. As reentregas só se fazem de segunda a sexta-feira.
 
 **O que as condições da TNT preveem.** Numa morada particular, quando a entrega exigia assinatura e a primeira tentativa falha, a TNT pode tentar outra vez, guardar a encomenda até tu ou o remetente darem instruções, ou entregá-la num local que ela escolhe. Numa morada de empresa, uma encomenda que continue por entregar depois de três tentativas, ou cinco dias úteis após a primeira, é considerada impossível de entregar. A TNT tenta então falar com o remetente para combinar a devolução; se não o conseguir em cinco dias úteis, pode devolvê-la, guardá-la num armazém ou eliminá-la nos termos da lei.
 
@@ -104,7 +104,7 @@ A TNT reutiliza os números de oito ou nove dígitos a cada três ou quatro sema
 
 ### Posso ir buscar a encomenda TNT ao armazém?
 
-Sim, depois de uma entrega falhada: com o cartão do motorista, marcas no Serviço de Re-entrega a recolha da encomenda no armazém da TNT.
+Sim, depois de uma entrega falhada: pede a recolha no formulário de contacto da TNT em fedex.com, em «Rastrear uma expedição» e depois «Gerir uma expedição». O apoio ao cliente analisa o pedido.
 
 ### Quanto tempo demora a TNT a entregar?
 

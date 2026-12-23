@@ -3,7 +3,7 @@ title: Correos rastreio: encomendas de Espanha para Portugal
 description: Rastreio Correos (Espanha): como é o número, o que querem dizer os estados, quem entrega em Portugal, quanto tempo a encomenda espera e os contactos úteis.
 slug: correos-espanha-rastreio
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Correos é o correio nacional de Espanha. Não é a mesma empresa que a [Correos Express](carrier:correos-express), a transportadora expresso do Grupo Correos, que tem números próprios. Esta página é sobretudo para quem está em Portugal à espera de uma encomenda enviada de Espanha com a Correos; mais abaixo há uma parte para quem vive em Espanha. Segues a encomenda com o número no [localizador da Correos](https://www.correos.es/es/es/herramientas/localizador/envios), em espanhol ou inglês, ou colando-o na caixa acima. O número chega por email ou SMS, ou vem no aviso de chegada; as lojas põem-no no email de envio.
@@ -90,7 +90,7 @@ Num Citypaq, um cacifo em supermercados, bombas de gasolina e centros comerciais
 
 Segundo as páginas de cada empresa, consultadas em outubro de 2026:
 
-- **Correos por telefone:** 915 197 197 ou 900 400 004 (números espanhóis), de segunda a sexta das 8h às 20h e ao sábado das 9h às 13h, exceto feriados.
+- **Correos por telefone:** 915 197 197 ou 900 400 004 (números espanhóis), de segunda a sexta das 8h às 20h e ao sábado das 9h às 13h, exceto feriados; para clientes da Correos, 24 horas por dia.
 - **Correos online:** o [formulário de consultas e reclamações](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Correos nas redes:** Facebook, Instagram e X (@CorreosAtiende), de segunda a sexta das 9h às 20h.
 - **CTT**, para envios internacionais já em Portugal: 21 047 16 16 (+351 21 047 16 16 do estrangeiro), nos dias úteis das 8h30 às 19h30.

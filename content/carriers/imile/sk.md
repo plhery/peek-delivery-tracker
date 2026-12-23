@@ -3,7 +3,7 @@ title: Sledovanie iMile: čísla, stavy a kto doručuje
 description: Sledujte balík iMile: ako vyzerajú čísla iMile, čo znamenajú anglické skeny, kto doručuje vo vašej krajine a ako kontaktovať iMile pri zdržaní.
 slug: imile-sledovanie-zasielok
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile je doručovacia spoločnosť pre e-commerce založená v Dubaji v roku 2017. Prepravuje balíky cez hranice, okrem iného z Číny, preclieva ich a v niektorých krajinách doručuje poslednú míľu vlastnými kuriérmi. Sledujte číslo na vlastnej stránke iMile, [imile.com/track](https://www.imile.com/en/track), alebo v poli vyššie. Číslo pochádza z obchodu, z údajov o odoslaní vašej objednávky.
@@ -86,10 +86,10 @@ Sledovacia stránka iMile má náhľad dokladu o doručení, ktorý žiada potvr
 
 ## Kontaktné číslo iMile a zákaznícky servis
 
-Podľa údajov z 22. októbra 2026 uvádza iMile tieto kanály:
+Podľa údajov z 23. decembra 2026 uvádza iMile tieto kanály:
 
 - **iMile Chat**: tlačidlo četu vpravo dole na imile.com otvorí virtuálneho asistenta, ktorý odpovedá po anglicky, arabsky, španielsky, taliansky, portugalsky, maďarsky alebo nemecky.
-- **Austrália**: linka +61 272 557 988, e-mail customerservice-aus@imile.me a +61 423796724 iba na správy WhatsApp.
+- **Slovensko**: telefón +421 48 260 1060, e-mail customerservice-svk@imile.me. **Austrália**: linka +61 272 557 988, e-mail customerservice-aus@imile.me a +61 423796724 iba na správy WhatsApp.
 - **Spojené kráľovstvo**: žiaden telefón ani e-mail. Britské právne oznámenie uvádza iba spoločnosť a jej registrovanú adresu.
 - **USA, Kanada, Írsko**: žiaden zverejnený kontakt.
 - **Formulár Customer Support**: na imile.com, pre „a query or need assistance regarding your shipment“, vyžaduje však aj názov firmy a počet denných objednávok.
@@ -127,7 +127,7 @@ Predajca vytvoril objednávku doručenia, ale iMile balík ešte nemá. Preklep 
 - [iMile: Track Your Shipment](https://www.imile.com/en/track) – sledovacia stránka, „ORDER STATUS“, prázdny výsledok, náhľad dokladu o doručení
 - [iMile: FAQs](https://www.imile.com/en/CustomerService/FAQ) – sledovanie, linka na preplánovanie, zmena adresy, Online Bot, doklad o doručení, nefunkčný odkaz
 - [iMile: International Dropshipping](https://www.imile.com/en/logistics-solutions/international-dropship-delivery) – vlastný tím pre poslednú míľu, linky z Číny
-- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – uvedené krajiny, spoločnosti v Nemecku a Taliansku, austrálska linka, e-mail a WhatsApp, žiaden britský kontakt
+- [iMile: Office Locations](https://www.imile.com/en/CustomerService/OfficeLocations) – uvedené krajiny, slovenský telefón a e-mail, spoločnosti v Nemecku a Taliansku, austrálska linka, e-mail a WhatsApp, žiaden britský kontakt
 - [iMile: Legal Notice (Australia)](https://www.imile.com/AU-en/LegalNotice) – iMile Delivery & Logistic Pty Ltd, telefón, e-mail
 - [iMile: Legal Notice (United Kingdom)](https://www.imile.com/GB-en/LegalNotice) – iMile Logistics Co., Ltd., iba registrovaná adresa
 - [iMile: Customer Support](https://www.imile.com/en/CustomerService/CustomerSupport) – kontaktný formulár a jeho polia

@@ -3,7 +3,7 @@ title: Śledzenie Huaya Express: numery HYYT…GZ, statusy i dostawa
 description: Huaya Express (华亚运通) wysyła zamówienia z Kantonu. Sprawdź format HYYT…GZ, znaczenie skanów oraz kogo zapytać o lokalnego przewoźnika po przekazaniu.
 slug: sledzenie-huaya-express
 published: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Huaya Express (`华亚运通`) to marka z logo firmy `华亚运通国际货运代理有限公司` (*Huaya Yuntong International Freight Forwarding*) — spedytora z Kantonu (Guangzhou) w Chinach kontynentalnych, wysyłającego zagraniczne paczki dla sklepów internetowych. List przewozowy Huaya zaczyna się od `HYYT` i kończy na `GZ`. Wklej go w polu powyżej albo przejdź przez link `物流跟踪` (śledzenie logistyki) w górnym menu strony `hyytgz.com` do własnej wyszukiwarki Huaya. Historia w Huaya urywa się z chwilą przekazania paczki lokalnemu przewoźnikowi w twoim kraju lub po kilku jego skanach (w USA czasem aż do doręczenia), nie podając nazwy tej firmy — z wyjątkiem linii przez [DHL](carrier:dhl) w Niemczech, gdzie kopiuje skany DHL, szwedzkiego wpisu o Early Bird oraz linii do Meksyku, gdzie kopiuje skany J&T Express.
@@ -65,7 +65,7 @@ Poza kopiowanymi skanami [DHL](carrier:dhl) na trasie do Niemiec, wzmianką o Ea
 
 Dane firmowe podane wyłącznie po chińsku na `hyytgz.com`:
 
-- **Telefon**: `18039073131`, opisany jako firmowa infolinia serwisowa (`公司服务热线`). To chiński numer komórkowy w Chinach kontynentalnych (z zagranicy dodaj `+86`); brak informacji o godzinach i językach obsługi.
+- **Telefon**: `18039073131`, opisany jako firmowa infolinia serwisowa (`公司服务热线`), `19927659392` oraz, na stronie kontaktowej, `15659593733` (także WeChat). To numery komórkowe w Chinach kontynentalnych (z zagranicy dodaj `+86`); brak informacji o godzinach i językach obsługi.
 - **E-mail**: `2065332407@qq.com`, adres QQ Mail oznaczony jako poczta firmowa (`公司邮箱`).
 - **Formularz**: podstrona `投诉建议` (`message.php`, skargi i sugestie) prosi o imię i nazwisko, telefon komórkowy, e-mail oraz treść wiadomości.
 - **Siedziba**: dzielnica Baiyun w Kantonie (`广州市白云区`), Chiny kontynentalne.
@@ -101,7 +101,7 @@ To kroki wpisane do systemu ponad 12 godzin przed podaną godziną skanu (lub po
 Ze sklepem, w którym złożono zamówienie: to on ma umowę z Huaya, a zasady reklamacji dotyczą nadawców. Huaya podaje kontakt wyłącznie po chińsku.
 
 :::sources
-- [Huaya Express: 华亚运通国际货运代理有限公司 (strona główna)](http://hyytgz.com/) – nazwa firmy i logo, obsługiwane platformy, główne usługi, linki 物流跟踪 (własny tracker i 17TRACK), infolinia 18039073131, e-mail 2065332407@qq.com i adres w Baiyun (Kanton)
+- [Huaya Express: 华亚运通国际货运代理有限公司 (strona główna)](http://hyytgz.com/) – nazwa firmy i logo, obsługiwane platformy, główne usługi, linki 物流跟踪 (własny tracker i 17TRACK), telefony 18039073131 i 19927659392, e-mail 2065332407@qq.com i adres w Baiyun (Kanton)
 - [Huaya Express: 欧洲双清包税小包 (linie do Europy i Wielkiej Brytanii)](http://hyytgz.com/ywfw.php?id=21) – karty linii brytyjskich z opisem USA kończącym się na USPS oraz zasady reklamacji dla nadawców
 - [Huaya Express: 澳大利亚专线小包 (linia do Australii)](http://hyytgz.com/ywfw.php?id=27) – linia australijska z przelotem do USA dla USPS oraz warunki dla nadawców
 - [Huaya Express: 投诉建议 (skargi i sugestie)](http://hyytgz.com/message.php) – pola formularza (imię, telefon, e-mail, wiadomość)

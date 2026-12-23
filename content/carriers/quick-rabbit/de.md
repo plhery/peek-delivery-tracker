@@ -3,7 +3,7 @@ title: Quick Rabbit Sendungsverfolgung: PKG-Code, Status, Citibox
 description: Verfolge ein Quick-Rabbit-Paket in Spanien: PKG-Code, Bedeutung der spanischen Statusmeldungen, Citibox-Paketkästen, Lieferänderung und Kontakt.
 slug: quick-rabbit-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Quick Rabbit ist ein spanischer Lieferdienst für Online-Shops und Einzelhändler mit Sitz in Madrid. Er liefert in ganz Spanien an deine Haustür, an Abholstellen und in Citibox-Paketkästen. Verfolge ein Paket mit seinem `PKG`-Code auf der [Trackingseite von Quick Rabbit](https://web.quickrabbit.es/es/tracking) oder füge ihn oben in das Feld ein. Laut Quick Rabbit steht der Code in deiner Bestätigungs-E-Mail oder auf dem Versandbeleg.
@@ -69,9 +69,10 @@ Bei jedem Problem mit einem Paket verweist die Kontaktseite von Quick Rabbit auf
 
 ## Kontakt zu Quick Rabbit
 
-- **E-Mail:** customer@quickrabbit.es, der Hauptkanal. Bei einem dringenden Vorfall schreib „URGENT“ in den Betreff.
-- **Zeiten:** Montag bis Freitag 8:00 bis 20:00 Uhr, Samstag 9:00 bis 14:00 Uhr, sonntags geschlossen (Madrider Zeit; laut FAQ gelten diese Zeiten für das Vertriebsteam).
-- **Adresse:** Avenida de Aragón, 404, 28022 Madrid.
+- **E-Mail:** info@quickrabbit.es, der Hauptkanal. Bei einem dringenden Vorfall schreib „URGENT“ in den Betreff.
+- **Telefon:** +34 686 343 261.
+- **Zeiten:** Montag bis Freitag 9:00 bis 18:00 Uhr, Samstag und Sonntag geschlossen (Madrider Zeit; laut FAQ gelten diese Zeiten für das Vertriebsteam).
+- **Adresse:** Avenida de Aragón, 404, acceso 19, módulo 1-2, nave 1, 28022 Madrid.
 
 Das Formular auf der Kontaktseite richtet sich an Geschäftskunden, die ein Angebot anfordern.
 
@@ -103,12 +104,12 @@ Klicke auf der Trackingseite auf `Actualizar datos de entrega` und gib deine E-M
 
 ### Wie erreiche ich Quick Rabbit?
 
-Per E-Mail an customer@quickrabbit.es, bei einem dringenden Vorfall mit „URGENT“ im Betreff. Bei einem Problem mit einem Paket nutze die Reklamation auf der Trackingseite, wie es die Kontaktseite vorgibt.
+Per E-Mail an info@quickrabbit.es, bei einem dringenden Vorfall mit „URGENT“ im Betreff, oder telefonisch unter +34 686 343 261, Montag bis Freitag 9:00 bis 18:00 Uhr (Madrider Zeit). Bei einem Problem mit einem Paket nutze die Reklamation auf der Trackingseite, wie es die Kontaktseite vorgibt.
 
 :::sources
 - [Quick Rabbit: Seguimiento de Paquetes](https://web.quickrabbit.es/es/tracking) – Trackingcode und Fundort, Nicht-gefunden-Meldung, Referenz, Status, Lieferänderung, Reklamationen, dringender Support
 - [Quick Rabbit: Package Tracking](https://web.quickrabbit.es/en/tracking) – Tracking auf Englisch
-- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – Reklamationen über das Tracking, E-Mail, dringende Vorfälle, Öffnungszeiten (laut FAQ die des Vertriebsteams), Adresse
+- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – Reklamationen über das Tracking, E-Mail, Telefon, dringende Vorfälle, Öffnungszeiten (laut FAQ die des Vertriebsteams), Adresse
 - [Quick Rabbit: Contact](https://web.quickrabbit.es/en/contact) – dieselbe Seite auf Englisch
 - [Quick Rabbit: E-commerce & retail logistics in Spain](https://web.quickrabbit.es/en) – 50 Provinzen, Reklamationen über die Trackingseite
 - [Quick Rabbit: About Us](https://web.quickrabbit.es/en/about) – mehr als 5 Jahre, Partner

@@ -3,10 +3,10 @@ title: Rastreamento DPD Alemanha: status, janelas e contato
 description: Rastreie encomendas DPD na Alemanha: onde achar o código de 14 dígitos, status em inglês, janelas de entrega, pontos Pickup e canais de contato.
 slug: rastreamento-dpd-alemanha
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-A DPD na Alemanha é a DPD Deutschland GmbH, transportadora de encomendas da rede Geopost, com 10.000 pontos Pickup parcelshop. Rastreie uma encomenda na página oficial da DPD usando o número de 14 dígitos (adicionando seu código postal para ver os detalhes) ou cole o número na caixa acima. Ele aparece na confirmação de envio da loja e no e-mail ou SMS da DPD.
+A DPD na Alemanha é a DPD Deutschland GmbH, transportadora de encomendas da rede Geopost, com [mais de 12.000 pontos de retirada](https://www.dpd.com/de/de/). Rastreie uma encomenda na página oficial da DPD usando o número de 14 dígitos (adicionando seu código postal para ver os detalhes) ou cole o número na caixa acima. Ele aparece na confirmação de envio da loja e no e-mail ou SMS da DPD.
 
 ## Código de rastreamento da DPD: onde encontrar
 

@@ -3,7 +3,7 @@ title: Sledování Cainiao: čísla, stavy a kontakty
 description: Sledujte balík Cainiao z AliExpressu: která čísla patří Cainiao, co znamená každý stav, kde čeká nevyzvednutý balík a koho kontaktovat při potížích.
 slug: cainiao-sledovani-zasilek
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao je logistická skupina Alibaby: posílá balíky do zahraničí pro prodejce na platformách jako AliExpress a její sledovací web [global.cainiao.com](https://global.cainiao.com/) sleduje pouze balíky Cainiao a AliExpress. Zadejte číslo tam nebo do pole výše. Na AliExpressu je číslo pod My Orders: najděte objednávku a klikněte na Tracking.
@@ -69,7 +69,7 @@ Ve Španělsku, kde má Cainiao vlastní síť a uvádí kontakty [Ecoscooting](
 Podle stavu z 9. října 2026 neuvádí anglická kontaktní stránka Cainiao žádné telefonní číslo. Uvádí:
 
 - **E-mail**: cainiaoglobalcs@service.cainiao.com, jako „Customer Service“, aniž by upřesnila, komu slouží.
-- **Objednávky AliExpress**: odkaz na zákaznickou podporu AliExpressu, jejíž Help Center nabízí „Online Service“ označenou 24/7.
+- **Objednávky AliExpress**: odkaz na zákaznickou podporu AliExpressu, jejíž Help Center nabízí „Online Service“.
 
 Čísla na čínském webu slouží Číně a obchodníkům. Začněte u prodejce nebo AliExpressu, pak u dopravce uvedeného ve sledování.
 

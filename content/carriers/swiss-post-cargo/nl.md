@@ -3,7 +3,7 @@ title: Swiss Post Cargo volgen: SSCC, statussen en levering
 description: Volg een Swiss Post Cargo vrachtzending (voorheen PostLogistics): streepjescode of referentie, statussen, levering aan stoep of laadperron en contact.
 slug: swiss-post-cargo-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Swiss Post Cargo (voorheen PostLogistics, actief onder deze merknaam sinds 1 maart 2025) is het vrachtnetwerk van de Zwitserse Post voor pallets en zware goederen die per vrachtwagen worden vervoerd door Zwitserland, Liechtenstein en het buitenland. Volg de streepjescode of de referentie die de afzender je gaf op `tt.swisspost-cargo.com` of plak die in het zoekvak hierboven (gewone pakketten van de Zwitserse Post vind je op de [pagina van Swiss Post](carrier:swiss-post)). Hieronder: wat `Data entry POST` en `Loaded for Delivery` betekenen, regels voor levering aan de stoep en contactgegevens.
@@ -61,7 +61,7 @@ De winkel is de opdrachtgever van Swiss Post Cargo: zakelijke klanten bestellen 
 
 ## Contactgegevens van Swiss Post Cargo
 
-Swiss Post Cargo werkt in opdracht van de winkel, dus begin daar: de winkel heeft het vervoer geboekt. De vrachtbrochure van Swiss Post (april 2022) vermeldt één contactadres voor zakelijke klanten zonder telefoonnummer: Customer Service Transport CH, Lagerstrasse 12, 5606 Dintikon, sales.ls4@post.ch.
+Swiss Post Cargo werkt in opdracht van de winkel, dus begin daar: de winkel heeft het vervoer geboekt. Swiss Post Cargo heeft geen centrale hotline. De [contactpagina](https://www.swisspost-cargo.com/ch-en/help-and-contact) vermeldt Kundenmanagement.cargo@post.ch voor vracht (alleen zakelijke klanten) en, voor meubels en apparaten van de installatieservice, +41 58 386 74 74, maandag tot en met vrijdag van 09:00 tot 12:00 uur en van 14:00 tot 17:00 uur, en aufstellservice@post.ch.
 
 Voor brieven en pakketten van Swiss Post (niet Cargo) is de lijn +41 848 888 888 (CHF 0,08 per minuut vanaf een Zwitserse vaste lijn), maandag tot en met vrijdag van 07:30 tot 18:00 uur en zaterdag van 08:00 tot 12:00 uur Zwitserse tijd.
 
@@ -93,10 +93,10 @@ De vrachtbrochure van Swiss Post vermeldt levering op de volgende werkdag vóór
 
 ### Hoe neem ik contact op met Swiss Post Cargo over levering, sms of schade?
 
-Begin bij de winkel die het transport heeft geboekt — vooral bij schade (meld direct met foto's), voor het verzetten van levering of het controleren van een sms. De vrachtbrochure noemt het zakelijke adres sales.ls4@post.ch (Dintikon); de pakket- en brievenlijn van Swiss Post is +41 848 888 888.
+Begin bij de winkel die het transport heeft geboekt — vooral bij schade (meld direct met foto's), voor het verzetten van levering of het controleren van een sms. De contactpagina van Swiss Post Cargo noemt Kundenmanagement.cargo@post.ch voor zakelijke klanten en +41 58 386 74 74 voor de installatieservice; de pakket- en brievenlijn van Swiss Post is +41 848 888 888.
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – enkele colli tot volle vrachtwagens, bestellingen via Swiss Post Cargo Web voor zakelijke klanten, volgende werkdag, berggebieden, begane grond, lossen, handtekening, extra diensten van de afzender inclusief tweede levering, regelmatige locatie-updates, adres en e-mail Dintikon
+- [Swiss Post Cargo: Small consignments (Truck) (PDF)](https://cdn.sanity.io/media-libraries/mlO0GuIhhoO8/files/containers/3Gw8Q9OxakkVviRbjm6zMQbEtTv/spc-factsheet-stueckgut-en) – enkele colli tot volle vrachtwagens, bestellingen via Swiss Post Cargo Web voor zakelijke klanten, volgende werkdag, berggebieden, begane grond, lossen, handtekening, extra diensten van de afzender inclusief tweede levering, regelmatige locatie-updates
 - [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo is de goederenlogistiek van Swiss Post voor bedrijven in Zwitserland en het buitenland
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
 - [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – telefoonlijn brieven en pakketten, tarief, openingstijden

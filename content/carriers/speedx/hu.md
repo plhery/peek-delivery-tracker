@@ -3,7 +3,7 @@ title: SpeedX csomagkövetés: státuszok, kézbesítés és kapcsolat
 description: Kövesd SpeedX csomagodat az USA-ban: hogyan néz ki egy SPX követési szám, mit jelentenek a SpeedX státuszok, kézbesítési kísérletek, fotók és ügyfélszolgálat.
 slug: speedx-csomagkovetes
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A SpeedX (Speed Xpress Inc., New Hyde Park, New York) utolsó mérföldes kézbesítő vállalat, amely online rendeléseket visz házhoz az Egyesült Államokban. Kövess egy csomagot a [tracking.speedx.io](https://tracking.speedx.io/) oldalon, vagy illeszd be a számát a fenti mezőbe. A szám abból a webáruházból származik, ahol rendeltél: a SpeedX a webáruház számára készíti el a címkét, így a webáruháznál hamarabb megvan a szám, mint hogy a csomag a SpeedX-hez kerülne.
@@ -81,8 +81,8 @@ Amikor a legutóbbi esemény probléma (`Parcel Void`, `Parcel Disposal`, nem ta
 A SpeedX csatornái amerikai címzetteknek a [támogatási oldalán](https://speedx.io/customer-service-and-support/) felsoroltak szerint:
 
 - **Chat:** Miles, a SpeedX chatbotja, minden nap 8:00 és 20:00 ET között. Nyisd meg a követést, add meg a számodat, és a chat megjelenik a képernyő alsó sarkában.
-- **Telefon:** 1-949-667-6769, hétfőtől péntekig 9:00 és 21:00 EST között, hétvégén 11:00 és 20:00 EST között. Ugyanez az oldal azt is írja, hogy a SpeedX-nek nincs telefonszáma és a Milesra mutat, ezért számíts arra, hogy a chatre irányítanak.
-- **E-mail:** speedxops@speedx.io.
+- **Telefon:** 1-948-218-8088, hétfőtől péntekig 9:00 és 21:00 EST között, hétvégén 11:00 és 20:00 EST között. Ugyanez az oldal azt is írja, hogy a SpeedX-nek nincs telefonszáma és a Milesra mutat, ezért számíts arra, hogy a chatre irányítanak.
+- **E-mail:** speedxsupport@speedx.io.
 
 ## SpeedX csomagok követése a Peekkel
 

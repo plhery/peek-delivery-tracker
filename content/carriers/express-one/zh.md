@@ -3,7 +3,7 @@ title: Express One 匈牙利快递追踪：单号、状态、自提点与客服
 description: 追踪匈牙利 Express One 包裹：了解单号从哪里来、各状态的含义、自提点与自提柜的保管期限、派送未成功时怎么办以及客服联系方式。
 slug: express-one-tracking
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary 是一家隶属于 [Austrian Post](carrier:austrian-post) 的匈牙利快递公司，拥有约 700 名派送员以及超过 2,300 个自提点与快递自提柜，为网店提供派送服务。你可以凭包裹编号（package ID）在 [tracking.expressone.hu](https://tracking.expressone.hu/) 查询物流，或直接粘贴到上方输入框中。该编号会在包裹完成登记并抵达 Express One 后随其发送的邮件一并告知你。
@@ -112,7 +112,7 @@ Express One 自提点页面称最长一周且可全天候领取；其博客则�
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – 营业时间及 3 天、2 天、7 天保管期
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 自提柜 72 小时保管期
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – 通知内容、出口件无通知、Exopoint 现金上限 250,000 福林
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – 子公司收购公告
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – 其他国家的 Express One 独立子公司
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – 子公司收购公告
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – 其他国家的 Express One 独立子公司
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 对 Express One 的读取规则
 :::

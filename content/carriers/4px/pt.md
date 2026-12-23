@@ -3,7 +3,7 @@ title: 4PX rastreio: números, estados e contacto em Portugal
 description: Rastreio 4PX em Portugal: como é um número 4PX, o que quer dizer cada estado, quem faz a entrega final e a quem perguntar quando a encomenda parece parada.
 slug: 4px-rastreio
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A 4PX (递四方速递, 4PX Express Co., Ltd.) é uma empresa de logística transfronteiriça de Shenzhen, na China: envia para o estrangeiro as encomendas de lojas online e entrega-as a uma transportadora do país de destino, que faz a última parte do caminho. Podes seguir o número no site da 4PX, [track.4px.com](https://track.4px.com/), ou colá-lo na caixa no topo desta página. O número vem da loja ou da plataforma onde compraste, nos dados de envio da encomenda.
@@ -98,7 +98,7 @@ A 4PX não o diz: só explica que passa a encomenda a uma transportadora do paí
 
 ### Quanto tempo demora a entrega da 4PX?
 
-A 4PX não publica prazos de entrega para quem recebe, por isso vale o prazo que a loja ou a plataforma mostra na tua encomenda. Se nada mudar em 15 dias, a 4PX trata a encomenda como parada.
+A 4PX não publica prazos de entrega para quem recebe, por isso vale o prazo que a loja ou a plataforma mostra na tua encomenda. Aos vendedores, a 4PX indica, para encomendas pequenas, 3 a 10, 7 a 10 ou 15 a 28 dias úteis, consoante o serviço. Se nada mudar em 15 dias, a 4PX trata a encomenda como parada.
 
 ### Onde fica a 4PX?
 

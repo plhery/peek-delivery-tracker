@@ -3,7 +3,7 @@ title: CTT Express pakket volgen: statussen, Collectt en contact
 description: Volg een CTT Express pakket in Spanje of Portugal: 22- en 25-cijferige nummers vs CTT Portugal, Spaanse statussen vertaald, Collectt-punten en contact.
 slug: ctt-express-pakket-volgen
 published: 2026-11-27
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Volg een CTT Express-pakket in Spanje of Portugal door je 22- of 25-cijferige verzendcode in te vullen op [cttexpress.com/localizador-de-envios](https://www.cttexpress.com/localizador-de-envios/) of in het zoekvak hierboven. CTT Express (voorheen Tourline Express) is de Spaanse exprespakketdochter van de Portugese CTT-groep — apart van [CTT](carrier:ctt), de nationale post van Portugal, die lettercodes gebruikt die eindigen op `PT`; CTT Express stuurt je code per sms of e-mail.
@@ -57,7 +57,7 @@ CTT Express doet twee bezorgpogingen, de tweede op de volgende werkdag. Na een m
 
 Je kunt de bezorging ook zelf wijzigen in de localizador met de volledige verzendcode, de postcode van bezorging en het telefoonnummer of e-mailadres dat de afzender doorgaf. Opties zijn een ander adres, een andere datum, een Collectt-punt, ochtend of middag, of een buur. Wijzigen kan alleen vóór `En reparto` en kan 24 uur extra kosten. Een ander adres binnen dezelfde bezorgzone en overstappen naar een Collectt-punt zijn gratis.
 
-**Collectt Express-punten:** CTT Express telt meer dan 20.000 afhaalpunten en Locky-kluizen in Spanje en Portugal. Een punt bewaart het pakket 10 dagen, een kluis 5 dagen; afhalen is gratis met de pincode die per e-mail en/of sms komt. Daarna gelden de voorwaarden van de zending. Gaat een kluis niet open, bel dan het nummer op de kluis of in de trackingmail.
+**Collectt Express-punten:** CTT Express telt meer dan 20.000 afhaalpunten en Locky-kluizen in Spanje en Portugal. Zowel een punt als een kluis bewaart het pakket 5 dagen; afhalen is gratis met de pincode die per e-mail en/of sms komt. Daarna gelden de voorwaarden van de zending. Gaat een kluis niet open, bel dan het nummer op de kluis of in de trackingmail.
 
 **In Portugal** gelden de hulppagina's van CTT: Collectt-punten zijn daar Lojas CTT, Pontos CTT, Payshop-agenten en Locky-kluizen. Mis je een bezorging, dan gaat het pakket afhankelijk van de instructies van de afzender naar zo'n punt, volgt een nieuwe poging of gaat het retour. CTT geeft 10 werkdagen om een Expresso-pakket uit Spanje af te halen en 5 dagen voor Locky.
 
@@ -117,7 +117,7 @@ Nee. Zowel de tracker als het contactformulier van de klantenservice vraagt om j
 - [CTT Express: Preguntas frecuentes de incidencias](https://www.cttexpress.com/preguntas-frecuentes/incidencias) – twee pogingen, vertragingen, claims
 - [CTT Express: Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – tijden, zaterdagen, telefoontjes chauffeur
 - [CTT Express: Cambiar dirección de entrega](https://www.cttexpress.com/cambiar-direccion-entrega/) – waar het nummer staat, regels voor wijziging
-- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – Collectt-punten, 10 en 5 dagen, pincode
+- [CTT Express: Recoge y devuelve tus paquetes en nuestros puntos](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – Collectt-punten en kluizen, 5 dagen, pincode
 - [CTT Express: Preguntas frecuentes Puntos Collectt Express](https://www.cttexpress.com/preguntas-frecuentes/puntos-collectt-express) – pincode, gratis wisselen naar afhaalpunt
 - [CTT Express: Qué significa "aceptado por la última milla"](https://www.cttexpress.com/blog/logistica/que-significa-aceptado-ultima-milla) – betekenis statussen
 - [CTT Express: Nota de prensa sobre envíos](https://www.cttexpress.com/zona-de-prensa/notas-de-prensa/como-localizo-mi-paquete-con-ctt-express-y-otras-preguntas-frecuentes-sobre-envios) – doorvoer vanuit het buitenland

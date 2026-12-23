@@ -3,7 +3,7 @@ title: 4PX śledzenie przesyłki: numery, statusy i kontakt
 description: Paczka z Chin wysłana przez 4PX Express: jak wygląda numer 4PX, co znaczą angielskie statusy, kto doręcza ją w Polsce i gdzie pytać, gdy śledzenie stoi.
 slug: 4px-sledzenie-przesylki
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX Express (递四方速递, 4PX Express Co., Ltd.) to chińska firma logistyczna z Shenzhen: wysyła za granicę paczki sprzedawców internetowych i w kraju odbiorcy przekazuje je lokalnemu przewoźnikowi. Paczkę śledzisz na stronie 4PX, [track.4px.com](https://track.4px.com/), albo w polu nad tym tekstem. Numer dostajesz od sklepu lub platformy, w której kupujesz, w szczegółach wysyłki zamówienia.
@@ -90,7 +90,7 @@ To chińska firma logistyczna z siedzibą w Shenzhen, działająca od 2004 roku,
 
 ### Jaki jest czas dostawy 4PX Express?
 
-4PX nie publikuje czasów dostawy dla odbiorców, więc kieruj się terminem, który sklep lub platforma pokazuje przy zamówieniu. Po 15 dniach bez aktualizacji 4PX sam uznaje śledzenie za wstrzymane.
+4PX nie publikuje czasów dostawy dla odbiorców, więc kieruj się terminem, który sklep lub platforma pokazuje przy zamówieniu. Sprzedawcom 4PX podaje dla małych paczek 3–10, 7–10 lub 15–28 dni roboczych, zależnie od usługi. Po 15 dniach bez aktualizacji 4PX sam uznaje śledzenie za wstrzymane.
 
 ### Czy 4PX Express ma kontakt w Polsce?
 

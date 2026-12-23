@@ -3,7 +3,7 @@ title: Śledzenie DPD Belgium: statusy, doręczenie i kontakt
 description: Śledź paczkę DPD w Belgii: 14-cyfrowy numer, znaczenie statusów DPD, dni doręczeń, punkty Pickup, cło i telefon do obsługi.
 slug: sledzenie-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium to DPD (Belgium) N.V. – belgijska spółka DPD doręczająca paczki w Belgii. Przesyłkę sprawdzisz za pomocą 14-cyfrowego numeru paczki w Track & Trace na dpd.com/be, w aplikacji myDPD lub w polu powyżej.
@@ -85,7 +85,6 @@ Klientem DPD jest nadawca i to on może otworzyć sprawę, dlatego DPD kieruje n
 Peek nie może skontaktować się z DPD ani ze sklepem za ciebie. Na stronach DPD Belgium:
 
 - **Telefon:** 070/222 222 (0,30 € za minutę), od poniedziałku do piątku 8:00–18:00 (czasu belgijskiego).
-- **Chatbot:** DPD kieruje odbiorców także do swojego chatbota.
 - **Formularz zgłoszenia:** jeśli kontakt z nadawcą nie rozwiązał sprawy, na stronie kontaktowej DPD znajdziesz formularz otwarcia zgłoszenia w obsłudze klienta.
 
 Strona DPD działa po angielsku, francusku i niderlandzku. DPD nie podaje, w jakich językach rozmawiają konsultanci telefoniczni.
@@ -134,7 +133,7 @@ Pod adresem domowym kurier może zostawić paczkę u sąsiada. Jeśli żaden są
 - [DPD Belgium: Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – sobotnie doręczenia do domu, punkty Pickup
 - [DPD Belgium: Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – bezpieczne miejsce, sąsiedzi, obsługa klienta
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – najpierw nadawca, telefon, formularz
-- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., godziny infolinii, chatbot
+- [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., godziny infolinii, formularz internetowy
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – zaginione lub uszkodzone paczki, godziny infolinii
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – warunki korzystania ze strony DPD (Belgium) NV
 - [Komisja Europejska: reforma celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za rodzaj produktu do 150 € od 1 lipca 2026 r., opłata 2 € od 1 listopada 2026 r.

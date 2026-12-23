@@ -3,7 +3,7 @@ title: TopYou seuranta: TYZR-numerot, skannaukset ja jakelijat
 description: Seuraa TopYou-pakettia (通邮 / SZTY56) Kiinasta: TYZR…YQ-numerot, skannausten merkitys, jakelijat (USPS, GOFO, iMile, DPD) ja yhteystiedot Shenzhenissä.
 slug: topyou-paketin-seuranta
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, 通邮集团 tai SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, joka kertoo, että se perustettiin Shenzhenissä vuonna 2016) on rajat ylittävä huolitsija, joka liikennöi kansainvälisiä linjoja Kiinasta. Liitä 17-merkkinen `TYZR…YQ`-rahtikirjanumerosi yllä olevaan kenttään (tai isoilla kirjaimilla sivustolla `track.szty56.com`) seurataksesi pakettia Shenzhenistä viennin, lennon, tullin ja loppujakeluun luovutuksen kautta, kuten USPS Yhdysvalloissa, GOFO Ranskassa ja Italiassa, iMile Saksassa tai DPD Itävallassa.
@@ -99,7 +99,7 @@ Kun kaksi päivää kuluu ilman uutta skannausta, TopYou kirjoittaa itse `Parcel
 
 ## TopYoun puhelinnumero ja asiakaspalvelu
 
-Tilanne 16.11.2026: TopYoun verkkosivusto [szty56.com](https://www.szty56.com/) antaa puhelinnumeron Shenzhenissä, +86 755 8181 9898 (0755-81819898 Kiinan sisällä), ja aukioloajat klo 9.00–18.00 arkipäivisin ilman aikavyöhykettä. Se ei mainitse vastaanottajien palvelua: sen asiakkaita ovat kaupat, jotka lähettävät sen kautta. Myyjä varasi paketin TopYoulta ja on se, jolta kysyt tilauksestasi, ja kauppapaikka, ellei myyjä vastaa.
+Tilanne 23.12.2026: TopYoun verkkosivusto [szty56.com](https://www.szty56.com/) antaa puhelinnumeron Shenzhenissä, +86 755 8181 9898 (0755-81819898 Kiinan sisällä), neuvontanumeron +86 180 2584 4454, sähköpostin `2543370662@qq.com` ja aukioloajat klo 9.00–18.00 arkipäivisin ilman aikavyöhykettä. Se ei mainitse vastaanottajien palvelua: sen asiakkaita ovat kaupat, jotka lähettävät sen kautta. Myyjä varasi paketin TopYoulta ja on se, jolta kysyt tilauksestasi, ja kauppapaikka, ellei myyjä vastaa.
 
 ## TopYou-paketin seuranta Peekillä
 

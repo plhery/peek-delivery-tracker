@@ -3,7 +3,7 @@ title: Seguimento Express One: estados, pontos e contactos
 description: Segue uma encomenda Express One na Hungria: de onde vem o número, estados, pontos de recolha, cacifos, entregas falhadas e contactos.
 slug: seguimento-express-one
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 A Express One Hungary é uma transportadora húngara detida pelos [Austrian Post](carrier:austrian-post), que entrega para lojas online com cerca de 700 estafetas e mais de 2300 pontos de recolha e cacifos. Segue uma encomenda pelo seu ID de volume em [tracking.expressone.hu](https://tracking.expressone.hu/) ou cola-o na caixa acima. O número vem no e-mail que a Express One envia assim que a encomenda é registada e chega à sua rede.
@@ -114,7 +114,7 @@ Não. Também pertencem à Austrian Post, mas são empresas distintas; esta pág
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – horários de abertura, 3, 2 e 7 dias
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 horas em cacifo
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – conteúdo das notificações, nenhuma na exportação, 250 000 Ft em dinheiro num Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – subsidiária
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – empresas Express One noutros países
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – subsidiária
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – empresas Express One noutros países
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – dados lidos pelo Peek
 :::

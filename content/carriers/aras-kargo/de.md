@@ -3,7 +3,7 @@ title: Aras Kargo Sendungsverfolgung: Nummern und Status
 description: Aras Kargo Paket verfolgen: Aufbau der 13-stelligen Nummer, türkische Status wie TESLİMAT ŞUBESİNDE auf Deutsch erklärt und Tracking in Peek.
 slug: aras-kargo-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aras Kargo (auch Aras Cargo geschrieben) ist ein Paketdienst in der Türkei. Das Tracking von Aras, wie Peek es ausliest, schreibt jeden Schritt auf Türkisch. Den Sendungscode bekommst du vom Shop oder Absender: Füge ihn oben ein. Die eigene Sendungsverfolgung von Aras Kargo liegt unter kargotakip.araskargo.com.tr. Die Tabellen unten erklären die türkischen Statusmeldungen auf Deutsch.
@@ -71,7 +71,7 @@ Ein Paket läuft von der annehmenden Aras-Filiale (`ÇIKIŞ ŞUBESİNDE`) über 
 
 **Außerhalb des Zustellgebiets.** `ALICI ADRESİ DAĞITIM ALANI DIŞINDA` heißt, dass die Filiale deine Adresse nicht anfährt: Frage beim Shop nach, wie es weitergeht.
 
-**Was diese Seite nicht sagen kann.** Peek konnte die Hilfeseiten von Aras Kargo nicht auslesen; deshalb stehen hier keine Laufzeiten, Zustellversuche, Lagerfristen oder Abholregeln. Das Aras-Tracking liefert für Peek keinen Abholpunkt, kein Gewicht und keinen Servicenamen. Bei verpasster Lieferung helfen [Zustellung verpasst](guide:missed-delivery) und [Nicht abgeholtes Paket](guide:uncollected-parcel).
+**Laufzeit und verpasste Zustellung.** Laut den [Beförderungsbedingungen von Aras](https://www.araskargo.com.tr/en/legal/contract-of-carriage) ist ein Paket bis 600 km Entfernung in 1 Werktag in der Provinzhauptstadt, darüber in 2 Werktagen. Kann niemand das Paket annehmen, schickt Aras eine SMS und du holst es in der Filiale ab, die es höchstens 3 Tage aufbewahrt. Ein unzustellbares Paket geht an den Absender zurück. Das Aras-Tracking liefert für Peek keinen Abholpunkt, kein Gewicht und keinen Servicenamen. Bei verpasster Lieferung helfen [Zustellung verpasst](guide:missed-delivery) und [Nicht abgeholtes Paket](guide:uncollected-parcel).
 
 ## Aras Kargo Sendung hängt, verloren oder zurückgeschickt
 
@@ -87,7 +87,7 @@ Ein Paket läuft von der annehmenden Aras-Filiale (`ÇIKIŞ ŞUBESİNDE`) über 
 
 ## Aras Kargo Kundenservice und Kontakt
 
-Peek konnte die Website von Aras Kargo nicht auslesen; deshalb nennt diese Seite keine Telefonnummer und keine E-Mail-Adresse, da Peek nur Kontakte übernimmt, die direkt auf den offiziellen Seiten des Paketdienstes gelesen wurden.
+Das Callcenter von Aras Kargo erreichst du unter 444 25 52, montags bis samstags von 8:30 bis 18 Uhr türkischer Zeit; die Zentrale hat die Nummer +90 216 538 55 00. Beide stehen auf der [Kontaktseite](https://www.araskargo.com.tr/en/contact), auch auf Englisch, und schreiben kannst du über das [Feedbackformular](https://www.araskargo.com.tr/en/support/write-to-us).
 
 Bei Onlinebestellungen frage zuerst den Shop als Auftraggeber. In Peek nennt der Ort jeder Bewegung die Filiale oder das Umschlagzentrum, und der Ort der Zustellung die zustellende Filiale — gib diesen Namen bei deiner Anfrage an.
 
@@ -127,7 +127,7 @@ Es bedeutet „unterwegs“: Das Paket befindet sich zwischen den Umschlagzentre
 
 ### Wie erreiche ich Aras Kargo?
 
-Wende dich zuerst an den Shop, der den Versand gebucht hat. Da Peek die Website von Aras Kargo nicht auslesen konnte, nennt diese Seite weder Telefonnummer noch E-Mail-Adresse.
+Wende dich zuerst an den Shop, der den Versand gebucht hat. Das Callcenter von Aras Kargo erreichst du unter 444 25 52, montags bis samstags von 8:30 bis 18 Uhr türkischer Zeit.
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – Namen, 13-stellige Nummer und Präfixe 60 und 65, Tracking-Seite und Link, Bereiche und türkische Begriffe samt Stufen, Nicht-gefunden-Meldung, geplanter Zustelltag, türkische Zeit, von Peek gelesene und verworfene Felder

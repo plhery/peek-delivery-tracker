@@ -3,7 +3,7 @@ title: Tracciamento Slovak Parcel Service (SPS): stati e aiuto
 description: Traccia un pacco SPS in Slovacchia: formato del numero, stati in slovacco, locker Balíkovo, reclami e contatti.
 slug: tracciamento-slovak-parcel-service
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) è un corriere slovacco, di proprietà di [Austrian Post](carrier:austrian-post) dal 2002, che consegna pacchi di negozi in tutta la Slovacchia, a domicilio oppure in un locker o negozio partner Balíkovo. Il numero di tracciamento è nell’e-mail di spedizione del negozio o nell’SMS o e-mail di SPS: inseriscilo su sps-sro.sk o incollalo nel campo qui sopra.
@@ -73,7 +73,7 @@ Da lì il sito rimanda a mySPS (mysps.sk), che mostra una barra di avanzamento i
 
 Secondo sps-sro.sk:
 
-- **Telefono:** il prefisso locale seguito da 16877, indica SPS; l’elenco dei centri riporta 02/16877 per Bratislava, Banská Bystrica, Trenčín, Trnava e Žilina, 055/16877 per Košice e 037/16877 per Nitra. Dall’estero: +421 2 168 77.
+- **Telefono:** 02/16877, il numero che l’elenco dei centri di SPS riporta per tutti, anche Košice e Nitra. Dall’estero: +421 2 168 77.
 - **Orari:** ogni giorno lavorativo, dalle 8:00 alle 16:30 (ora slovacca).
 - **mySPS:** SPS consiglia mysps.sk per la gestione più rapida: tracciamento 24 ore su 24 e richieste di assistenza.
 - **E-mail o chat:** nessuna indicata per i destinatari.
@@ -90,7 +90,7 @@ Gli orari delle scansioni SPS non includono fuso orario: Peek li legge sull’or
 
 ### Qual è il numero di telefono di Slovak Parcel Service?
 
-Componi il prefisso locale seguito da 16877, ad esempio 02/16877 a Bratislava, oppure +421 2 168 77 dall’estero. Le linee sono aperte nei giorni lavorativi dalle 8:00 alle 16:30 (ora slovacca).
+Componi 02/16877, oppure +421 2 168 77 dall’estero. Le linee sono aperte nei giorni lavorativi dalle 8:00 alle 16:30 (ora slovacca).
 
 ### Per quanto tempo SPS conserva un pacco in un locker Balíkovo?
 

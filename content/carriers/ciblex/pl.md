@@ -3,7 +3,7 @@ title: Śledzenie Ciblex: numery, francuskie statusy i kontakt
 description: Śledź paczkę Ciblex Express we Francji lub Belgii: jaki kod kreskowy wpisać, znaczenie francuskich statusów, punkty C Dispo i kontakt.
 slug: sledzenie-ciblex
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ciblex (Ciblex Express) to francuski przewoźnik ekspresowy założony w 1977 roku, realizujący doręczenia B2B we Francji, Belgii i za granicą — często wcześnie rano. Paczkę sprawdzisz bezpłatnie po kodzie kreskowym z etykiety na [stronie śledzenia Ciblex](https://ciblex.eu/en/fast-tracking-of-your-parcels/) albo wklejając numer w pole powyżej. Numer pochodzi od nadawcy: jeśli go nie masz, zapytaj sklep lub dostawcę.
@@ -109,7 +109,7 @@ Tak. Ciblex ma oddział w Zaventem i magazyny w Belgii — m.in. w Schaerbeek, C
 - [Ciblex: Legal notice](https://ciblex.eu/en/legal-notice/) – te same warunki po angielsku
 - [Ciblex: Entreprise](https://ciblex.eu/entreprise/) – przewoźnik ekspresowy B2B od 1977 r.
 - [Ciblex: C Dispo – Point relais](https://ciblex.eu/offres-de-livraison-express/cdispo-point-relais/) – 300 punktów relais, dokument, SMS, przypomnienie po 3 dniach
-- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/services/e-commerce-the-express-service-for-private-individuals/) – doręczenia dla osób prywatnych przez Relais Colis
+- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/offres-de-livraison-express/e-commerce-the-express-service-for-private-individuals/) – doręczenia dla osób prywatnych przez Relais Colis
 - [Ciblex: Agences](https://ciblex.eu/agences/) – oddziały, magazyny, godziny, 166 krajów
 - [Ciblex: Contact](https://ciblex.eu/en/contact/) – formularz handlowy
 - [Ciblex: H8 – L'express avant 8h](https://ciblex.eu/offres-de-livraison-express/h8-livraison-demain-8h/) – następny dzień przed 8:00, od poniedziałku do piątku, Francja metropolitalna

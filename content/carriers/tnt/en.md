@@ -3,7 +3,7 @@ title: TNT tracking: consignment number, statuses and delivery
 description: Track a TNT Express consignment on tnt.com: where the 9-digit number is, what the statuses mean, missed deliveries, customs, claims and who to call.
 slug: tnt-tracking
 published: 2026-10-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TNT delivers parcels, documents and freight for people and businesses across the world, with its own road network across Europe. tnt.com now presents FedEx Express and TNT as "coming together", and its US and Canadian pages say TNT is operating as FedEx there. A TNT consignment has a 9-digit number, also called the shipment or waybill number. Track it on [tnt.com's Track & Trace](https://www.tnt.com/express/en_gb/site/shipping-tools/tracking.html), by that number or by the sender's reference. A parcel sent within Italy belongs to [TNT Italy](carrier:tnt-it) instead.
@@ -49,7 +49,7 @@ Track & Trace also shows when TNT expects the parcel to arrive and, once deliver
 
 TNT delivers to the recipient's address, to you or to someone who appears to be allowed to accept it for you. Its FAQ says it can't deliver to PO boxes and needs a full street address; its conditions allow PO boxes for certain international destinations, if the sender gives TNT your phone number. Those conditions are TNT's for shipments sent from Europe: one sent from outside Europe is governed by the terms of the TNT company that accepted it.
 
-**Missed delivery.** The driver leaves a "We Missed You" card. TNT's FAQ says to use it with the Re-delivery Service to book another delivery or a pickup at the depot. No card, or no attempt yet? Contact TNT with the shipment number, the delivery address and the day you want. Redeliveries happen Monday to Friday only.
+**Missed delivery.** The driver leaves a "We Missed You" card. TNT's online Re-delivery Service has closed: to ask for another delivery or a pickup at a TNT depot, use [TNT's contact form on fedex.com](https://www.fedex.com/en-gb/tnt/contact-us.html), under "Tracking a shipment", then "Manage a shipment". No card, or no attempt yet? Contact TNT with the shipment number, the delivery address and the day you want. Redeliveries happen Monday to Friday only.
 
 **What TNT's conditions allow.** When a signature was required at a home address and the first attempt fails, TNT may try again, hold the parcel until you or the sender give instructions, or deliver it to a place it chooses. A parcel for a business address still not delivered after three attempts, or five business days after the first, counts as undeliverable. TNT then tries to reach the sender to arrange a return; if it can't within five business days, it may return the parcel, store it or dispose of it.
 
@@ -101,7 +101,7 @@ TNT reuses its 8- and 9-digit numbers every three or four weeks. Pick your shipm
 
 ### Can I pick up my TNT parcel from the depot?
 
-Yes, after a missed delivery: TNT's FAQ says to use the "We Missed You" card with its Re-delivery Service to book a new delivery or a pickup at the depot.
+Yes, after a missed delivery: ask for it in TNT's contact form on fedex.com, under "Tracking a shipment", then "Manage a shipment". TNT's customer service reviews the request.
 
 ### Does TNT deliver on Saturday?
 

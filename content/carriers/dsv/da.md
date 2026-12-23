@@ -3,10 +3,10 @@ title: DSV sporing — forsendelsesnumre, DB Schenker og status
 description: Spor en DSV- eller tidligere DB Schenker-forsendelse med vej-, luft- eller søfragt. Se nummerformater, myDSV-statusser, told, eClaims og kontakt i Danmark.
 slug: dsv-sporing
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-**DSV** er en dansk transport- og logistikkoncern med hovedkvarter i Hedehusene, der fragter gods med bil, fly og skib i mere end 90 lande ([dsv.com/da-dk](https://www.dsv.com/da-dk)). I april 2025 gennemførte DSV opkøbet af **Schenker (DB Schenker)** fra Deutsche Bahn, og `dbschenker.com` er integreret på `dsv.com`. Under sporing på [Book and track with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) findes fortsat to felter — *Track DSV shipment* (myDSV) og *Track Schenker shipment* (tidligere DB Schenker) — uden krav om login. Du kan også indsætte dit nummer i feltet ovenfor.
+**DSV** er en dansk transport- og logistikkoncern med hovedkvarter i Hedehusene, der fragter gods med bil, fly og skib i mere end 90 lande ([dsv.com/da-dk](https://www.dsv.com/da-dk)). I april 2025 gennemførte DSV opkøbet af **Schenker (DB Schenker)** fra Deutsche Bahn, og `dbschenker.com` er integreret på `dsv.com`. Under sporing på [myDSV](https://www.dsv.com/en/digital-solutions/mydsv) findes fortsat to felter — *Track DSV shipment* (myDSV) og *Track Schenker shipment* (tidligere DB Schenker) — uden krav om login. Du kan også indsætte dit nummer i feltet ovenfor.
 
 ## DSV og DB Schenker forsendelsesnumre
 
@@ -55,7 +55,7 @@ Det tidligere **DB Schenker**-sporingssystem bruger egne formuleringer på vejfr
 - **Paller og stykgods:** DSV driver et stort europæisk stykgodsnetværk i over 36 lande med mere end 400 terminaler og forsendelser op til 2.500 kg. DSV angiver ikke et fast antal leveringsforsøg eller liggetid på hjemmesiden; spørg det lokale DSV-kontor ved behov.
 - **Netbutikker og sidste mil:** Med DSV Parcel E-commerce konsolideres pakker på tværs af landegrænser og videregives derefter til lokale pakkedistributører. Hvis netbutikkens e-mail nævner et sekundært nummer fra en lokal pakkedistributør, så spor også dette nummer.
 - **Told i EU og Danmark:** DSV er autoriseret toldklarerer i de fleste lande, hvor selskabet har kontorer. For varer købt online uden for EU gælder fra 1. juli 2026 en told på € 3 pr. varetype på forsendelser op til € 150, og fra 1. november 2026 et EU-håndteringsgebyr på € 2 pr. varetype uanset værdi — se mere i [customs](guide:customs).
-- **Forsinkelse, skader og eClaims:** Hvis sporingen går i stå, tjek begge sporingsfelter på dsv.com og kontakt derefter afsenderen ([tracking not updating](guide:tracking-not-updating)). Skader eller bortkommet gods anmeldes hurtigst muligt via sælgeren eller DSV's [eClaims-portal](https://www.dsv.com/en/support/self-services/claims) ([damaged parcel](guide:damaged-parcel), [lost parcel](guide:lost-parcel)).
+- **Forsinkelse, skader og eClaims:** Hvis sporingen går i stå, tjek begge sporingsfelter på dsv.com og kontakt derefter afsenderen ([tracking not updating](guide:tracking-not-updating)). Skader eller bortkommet gods anmeldes hurtigst muligt: ved et køb i en netbutik via sælgeren, ellers i myDSV, som kræver login. DSV Danmark beder om kopi af handelsfakturaen, billeder af det skadede gods og kopi af det kvitterede fragtbrev, se [Skadesanmeldelse af gods](https://www.dsv.com/da-dk/online-services/selvbetjening/skadesanmeldelse-af-gods) ([damaged parcel](guide:damaged-parcel), [lost parcel](guide:lost-parcel)).
 - **Misbrug af DSV's navn:** I sin [Legal notice](https://www.dsv.com/en/about-dsv/legal-notice) advarer DSV mod svindlere, der uden tilknytning til DSV misbruger firmanavnet. Tjek altid tvivlsomme henvendelser hos et lokalt DSV-kontor ([delivery scam texts](guide:delivery-scam-texts)).
 
 ## Spor DSV med Peek
@@ -76,8 +76,8 @@ DSV's hjælpesider opgiver ikke et separat telefonnummer til pakkesporing, men h
 
 - **Kontaktformular:** [DSV Help and contact](https://www.dsv.com/en/support/help-and-contact)
 - **Find lokalt DSV-kontor:** [Find your local DSV office](https://www.dsv.com/en/support/find-dsv) (over 90 lande, herunder danske afdelinger)
-- **Skadesanmeldelse:** [DSV Claims / eClaims](https://www.dsv.com/en/support/self-services/claims)
-- **Hovedkontor (DSV A/S, Danmark):** Hedehusene, Danmark, `+45 43 20 30 40` ([Legal notice](https://www.dsv.com/en/about-dsv/legal-notice) — hovednummer, ikke en pakkesporingslinje)
+- **Skadesanmeldelse:** i myDSV, se [Skadesanmeldelse af gods](https://www.dsv.com/da-dk/online-services/selvbetjening/skadesanmeldelse-af-gods); hjælp til myDSV på `79 29 70 01` (tast 1)
+- **Hovedkontor (DSV A/S, Danmark):** Hedehusene, Danmark, `+45 43 20 30 40` på hverdage kl. 8.00–16.30, `info@dk.dsv.com` ([Hjælp og kontakt](https://www.dsv.com/da-dk/online-services/hjaelp-og-kontakt); hovednummer, ikke en pakkesporingslinje)
 - **Dansk forside:** [dsv.com/da-dk](https://www.dsv.com/da-dk)
 
 ## Ofte stillede spørgsmål
@@ -88,7 +88,7 @@ Ja. DSV (grundlagt i Danmark i 1976) gennemførte opkøbet af Schenker fra Deuts
 
 ### Hvordan sporer jeg en DB Schenker-forsendelse nu?
 
-Indtast nummeret i *Track Schenker shipment* på [dsv.com](https://www.dsv.com/en/digital-solutions/book-and-track) eller sæt det ind i Peek øverst på siden. Hvis nummeret ikke er 14 tegn med landekode forrest, vælger du selv **DSV** som transportør. Peek spørger myDSV og derefter Schenker-sporingen, hvis det er et tidligere DB Schenker-vejfragtsnummer eller en kolli-stregkode.
+Indtast nummeret i *Track Schenker shipment* på [dsv.com](https://www.dsv.com/en/digital-solutions/mydsv) eller sæt det ind i Peek øverst på siden. Hvis nummeret ikke er 14 tegn med landekode forrest, vælger du selv **DSV** som transportør. Peek spørger myDSV og derefter Schenker-sporingen, hvis det er et tidligere DB Schenker-vejfragtsnummer eller en kolli-stregkode.
 
 ### Hvad betyder "Handover of Cargo" i DSV's sporing?
 
@@ -96,11 +96,11 @@ Det betyder, at DSV har overdraget godset ved afslutningen af den aftalte transp
 
 ### Har DSV et dansk telefonnummer til pakkesporing?
 
-Nej — DSV's hjælpesider henviser til kontaktformularen på [Help and contact](https://www.dsv.com/en/support/help-and-contact) og det lokale DSV-kontor via [Find DSV](https://www.dsv.com/en/support/find-dsv). Hovedkontorets nummer `+45 43 20 30 40` i Hedehusene er ikke en sporingshotline.
+Nej — DSV's hjælpesider henviser til kontaktformularen på [Help and contact](https://www.dsv.com/en/support/help-and-contact) og det lokale DSV-kontor via [Find DSV](https://www.dsv.com/en/support/find-dsv). Hovedkontorets reception i Hedehusene svarer på `+45 43 20 30 40` på hverdage kl. 8.00–16.30, men er ikke en sporingshotline.
 
 :::sources
 - [DSV Danmark](https://www.dsv.com/da-dk)
-- [DSV — Book and track with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track)
+- [DSV — myDSV](https://www.dsv.com/en/digital-solutions/mydsv)
 - [DSV — Help and contact](https://www.dsv.com/en/support/help-and-contact)
 - [DSV — Find your local DSV office](https://www.dsv.com/en/support/find-dsv)
 - [DSV — Claims (eClaims)](https://www.dsv.com/en/support/self-services/claims)

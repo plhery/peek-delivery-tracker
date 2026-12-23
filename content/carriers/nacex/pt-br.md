@@ -3,7 +3,7 @@ title: Rastreamento NACEX: código com barra, status e contato
 description: Rastreie encomendas da NACEX na Espanha, Portugal e Andorra: código de 4 e 8 dígitos com barra, status em espanhol traduzidos, NACEX.shop e contatos.
 slug: rastreamento-nacex
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A NACEX é uma transportadora expressa do grupo Logista que realiza entregas na Espanha, Portugal, Andorra e Holanda. Para rastrear uma encomenda, digite o número (quatro dígitos, uma barra e oito dígitos) no campo do [site da NACEX](https://www.nacex.es/) ou cole-o na caixa acima. O número corresponde ao envio contratado pelo remetente (geralmente a loja); a NACEX não pesquisa por número de pedido nem por código postal.
@@ -58,7 +58,7 @@ Linhas iniciadas por `Solución de entrega…` são providências, não o fim do
 
 **Pontos NACEX.shop:** mais de 4.000 comércios e lockers na Espanha e em Portugal, muitos abertos nos fins de semana. Um pacote enviado a um ponto fica disponível no dia útil seguinte, a partir das 09h ou até 12h conforme o local, com aviso da NACEX. O [buscador NACEX Finder](https://www.nacex.es/irCerca.do) lista pontos e agências. A empresa não publica prazo fixo de guarda para pontos ou lockers.
 
-**Numa agência NACEX:** o volume aguarda até **15 dias** e depois retorna ao remetente. Avise a agência antes de ir e retire de segunda a sexta (os horários variam). Para retirada por terceiros, é preciso autorização assinada por você e fotocópia do seu documento.
+**Numa agência NACEX:** o volume aguarda até **15 dias** e depois retorna ao remetente. Avise a agência antes de ir e retire de segunda a sexta (os horários variam). Para retirada por terceiros, é preciso autorização assinada por você e fotocópia do seu documento, ou o PIN de segurança que a NACEX envia a você por SMS ou e-mail.
 
 Entrega aos sábados (09h às 13h) é serviço pago à parte em cidades com franquia NACEX e até 15 km ao redor; nas Canárias, apenas documentos. Domingos não contam como dias úteis. Você pode recusar um pacote na porta avisando o entregador.
 
@@ -78,13 +78,11 @@ Consta `Entregado` mas nada chegou? Veja [encomenda entregue mas não recebida](
 
 Canais divulgados nos sites da NACEX (sem horários publicados para telefone, e-mail ou chat):
 
-- **Espanha:** 900 100 000 (gratuito; páginas em inglês trazem +34 sem confirmar ligações do exterior), atencion.cliente@nacex.com e chat ao vivo na [página de contato](https://www.nacex.es/irContactenosContacto.do).
+- **Espanha:** +34 919 34 10 05 ou 900 100 000 (gratuito; páginas em inglês trazem +34 sem confirmar ligações do exterior), atencion.cliente@nacex.com e chat ao vivo na [página de contato](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** sem telefone ou e-mail próprios; use os canais da Espanha e a aba Andorra no NACEX Finder.
 - **Portugal:** 800 200 077 (gratuito), atencao.cliente@nacex.com e chat em [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Agência local:** pelo NACEX Finder acima.
 - **Reclamações:** na [página de reclamações da NACEX](https://www.nacex.es/irReclamaciones.do).
-
-As páginas de contato da NACEX não listam número de WhatsApp.
 
 ## Como rastrear encomendas da NACEX no Peek
 

@@ -3,7 +3,7 @@ title: Seguimiento DSV: números, estados y DB Schenker
 description: Sigue un envío de DSV o antiguo DB Schenker (carretera, aire o mar): qué número usar, significado de los estados, entrega, reclamos y contacto.
 slug: seguimiento-dsv
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DSV es un grupo danés de transporte y logística que mueve carga por carretera, aire y mar, y en 2025 adquirió Schenker (DB Schenker) a Deutsche Bahn. En dsv.com, el cuadro «Track your shipment» tiene dos opciones: «Track DSV shipment» abre el rastreador de DSV, myDSV, y «Track Schenker shipment» el antiguo de DB Schenker. No hace falta cuenta. El número te lo facilita quien reservó el transporte, normalmente el remitente o la tienda: pégalo en el recuadro superior.
@@ -123,8 +123,8 @@ DSV ha entregado la mercancía al concluir su servicio y el envío figura comple
 Sus páginas de ayuda no publican ninguno para seguimiento. Usa el formulario de contacto o busca tu oficina local de DSV en dsv.com. El teléfono del aviso legal de DSV A/S (+45 43 20 30 40 en Dinamarca) no es una línea de seguimiento.
 
 :::sources
-- [DSV: Book and track shipments with myDSV](https://www.dsv.com/en/digital-solutions/book-and-track) – seguimiento sin cuenta, dos campos, fusión de dbschenker.com en dsv.com
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – vista pública y privada, registro de escaneos, avisos, prueba de entrega
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – seguimiento sin cuenta, dos campos, fusión de dbschenker.com en dsv.com
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – avisos desde la recogida hasta la entrega, prueba de entrega
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – rastreadores DSV y Schenker, eClaims, sistemas Schenker hasta la migración
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – formulario de contacto, dos versiones de myDSV durante la transición
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – más de 90 países, buscador de oficinas

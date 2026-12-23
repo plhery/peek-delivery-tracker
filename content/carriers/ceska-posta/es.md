@@ -3,7 +3,7 @@ title: Seguimiento Česká pošta (Correos Checos) y Balíkovna
 description: Sigue un envío de Česká pošta o Balíkovna: formato del número, estados en español, entrega fallida, plazos de recogida, aduanas y contacto.
 slug: seguimiento-ceska-posta
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Česká pošta es el correo nacional de Chequia y Balíkovna es su marca de paquetería. Puedes seguir un paquete en la página en inglés [Track & Trace](https://www.postaonline.cz/en/trackandtrace) de Česká pošta, en la app Pošta Online o pegando el código en el cuadro de arriba. El número aparece en la etiqueta de envío, en el SMS o correo de Česká pošta, o en el aviso dejado en tu buzón.
@@ -49,7 +49,7 @@ Track & Trace está disponible en checo y en inglés. Estos son sus textos en in
 - moverlo a otra oficina postal;
 - reenviarlo a otra dirección en Chequia pagando una tarifa.
 
-**Balíkovna.** Sus puntos de recogida incluyen ventanillas postales, comercios asociados y taquillas automáticas como AlzaBox, OX Point y Penguin Box. El paquete espera 7 días naturales en oficina o comercio y 2 días laborables en una taquilla automática. El plazo de Balíkovna no se puede prorrogar; recibes un SMS o correo antes de que venza y, si no se recoge, vuelve al remitente. Si una taquilla no abre, llama al número del aparato o a Balíkovna al 218 218 218.
+**Balíkovna.** Sus puntos de recogida incluyen ventanillas postales, comercios asociados y taquillas automáticas como AlzaBox, Z-BOX, OX Point y Penguin Box. El paquete espera 7 días naturales en oficina o comercio y, en una taquilla automática, hasta las 7:00 del segundo día laborable después de quedar disponible. El plazo de Balíkovna no se puede prorrogar; recibes un SMS o correo antes de que venza y, si no se recoge, vuelve al remitente. Si una taquilla no abre, llama al número del aparato o a Balíkovna al 218 218 218.
 
 **Entrega a domicilio.** Balíkovna te manda un SMS ese día y el repartidor llama antes; si no estás, el paquete pasa al punto de recogida más cercano. La mayoría de paquetes nacionales registrados se recogen en cualquier oficina con el código alfanumérico de seis caracteres y tu nombre o el número de envío, sin documento de identidad — también puede recogerlo otra persona.
 
@@ -105,7 +105,7 @@ Balíkovna señala que la mayoría de paquetes están listos para recoger el sig
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, horarios
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – nunca pide pagos ni datos por enlaces
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – avisos de SMS y correos falsos
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – avisos, 15 y 30 días
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – avisos, 15 y 30 días
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – red, entrega al día siguiente, taquillas, 218 218 218
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 días naturales, 2 días laborables en taquilla, entrega fallida, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – custodia, entrega fallida, devolución

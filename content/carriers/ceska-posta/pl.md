@@ -3,7 +3,7 @@ title: Śledzenie Česká pošta (Poczta Czeska) i Balíkovna
 description: Śledź przesyłkę Česká pošta lub Balíkovna: format numeru, statusy po polsku, awizo, terminy odbioru w punktach i automatach, cło oraz kontakt.
 slug: sledzenie-ceska-posta
 published: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Česká pošta (Poczta Czeska) to narodowy operator pocztowy Czech, a Balíkovna to jej marka paczkowa. Przesyłkę możesz śledzić na angielskiej stronie [Track & Trace](https://www.postaonline.cz/en/trackandtrace) Česká pošta, w aplikacji Pošta Online lub wklejając numer w pole powyżej. Numer znajdziesz na etykiecie, w SMS-ie albo e-mailu od Česká pošta lub na awizie w skrzynce.
@@ -18,7 +18,7 @@ updated: 2026-12-23
 | `RR482917367CZ` | Przesyłka międzynarodowa nadana w Czechach: dwie litery, 9 cyfr i `CZ`. |
 | `RR482917367CN` | Przesyłka z zagranicy: zachowuje numer poczty nadania z jej kodem kraju na końcu. |
 
-Jeśli sklep przekazał Twoje dane kontaktowe, Česká pošta powiadomi Cię bezpłatnie e-mailem lub SMS-em, a e-mail zawiera link do Track & Trace. Sześciocyfrowy kod odbioru z tej wiadomości nie jest numerem śledzenia. Nie możesz go znaleźć? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
+Jeśli sklep przekazał Twoje dane kontaktowe, Česká pošta powiadomi Cię bezpłatnie e-mailem lub SMS-em, a e-mail zawiera link do Track & Trace. Sześcioznakowy kod odbioru z tej wiadomości nie jest numerem śledzenia. Nie możesz go znaleźć? Zobacz [jak znaleźć numer przesyłki](guide:find-tracking-number).
 
 Numery [Packeta](carrier:packeta) to `Z` i 10 cyfr, a PPL (czeski partner DHL) używa 11 cyfr — żaden z nich nie należy do Česká pošta. Przesyłkę z zagranicy śledzi poczta nadania do chwili wejścia do Czech; Česká pošta zastrzega, że wcześniejsze statusy zależą od danych przekazanych przez zagraniczną pocztę.
 
@@ -49,9 +49,9 @@ Track & Trace działa po czesku i po angielsku. Poniżej znajdują się angielsk
 - przenieść paczkę do innej placówki pocztowej;
 - przekierować ją za opłatą na inny adres w Czechach.
 
-**Balíkovna.** Punkty odbioru to okienka pocztowe, sklepy partnerskie oraz automaty samoobsługowe, m.in. AlzaBox, OX Point i Penguin Box. Paczka czeka 7 dni kalendarzowych na poczcie lub w sklepie i 2 dni robocze w automacie. Terminu w Balíkovna nie da się przedłużyć; przed końcem dostaniesz przypomnienie SMS-em lub e-mailem, a nieodebrana paczka wraca do nadawcy. Jeśli skrytka się nie otwiera, zadzwoń pod numer na maszynie lub na infolinię Balíkovna: 218 218 218.
+**Balíkovna.** Punkty odbioru to okienka pocztowe, sklepy partnerskie oraz automaty samoobsługowe, m.in. AlzaBox, Z-BOX, OX Point i Penguin Box. Paczka czeka 7 dni kalendarzowych na poczcie lub w sklepie a w automacie do godz. 7:00 drugiego dnia roboczego po udostępnieniu. Terminu w Balíkovna nie da się przedłużyć; przed końcem dostaniesz przypomnienie SMS-em lub e-mailem, a nieodebrana paczka wraca do nadawcy. Jeśli skrytka się nie otwiera, zadzwoń pod numer na maszynie lub na infolinię Balíkovna: 218 218 218.
 
-**Doręczenie pod adres.** Balíkovna wysyła SMS w dniu doręczenia, a kierowca dzwoni wcześniej; w razie nieobecności paczka trafia do najbliższego punktu odbioru. Większość krajowych paczek rejestrowanych odbierzesz w dowolnej placówce z sześciocyfrowym kodem alfanumerycznym oraz imieniem lub numerem przesyłki, bez dowodu tożsamości — może ją też odebrać inna osoba.
+**Doręczenie pod adres.** Balíkovna wysyła SMS w dniu doręczenia, a kierowca dzwoni wcześniej; w razie nieobecności paczka trafia do najbliższego punktu odbioru. Większość krajowych paczek rejestrowanych odbierzesz w dowolnej placówce z sześcioznakowym kodem z liter i cyfr oraz imieniem lub numerem przesyłki, bez dowodu tożsamości — może ją też odebrać inna osoba.
 
 ## Paczka Česká pošta stoi w miejscu, spóźniona, zaginiona lub uszkodzona
 
@@ -105,7 +105,7 @@ Balíkovna podaje, że większość paczek jest gotowa do odbioru następnego dn
 - [Česká pošta: Contacts](https://www.postaonline.cz/en/kontakty) – +420 210 123 456, godziny
 - [Česká pošta: Security Warning](https://www.ceskaposta.cz/en/o-spolecnosti/bezpecnostni-informace/bezpecnostni-upozorneni) – brak próśb o płatność czy dane przez linki
 - [Česká pošta: Aktuální informace](https://www.ceskaposta.cz/o-spolecnosti/bezpecnostni-informace/aktualni-informace) – ostrzeżenia o fałszywych SMS-ach i e-mailach
-- [Česká pošta: Poštovní podmínky](https://www.postaonline.cz/documents/10180/282441/zps.pdf) – awiza, 15 i 30 dni
+- [Česká pošta: Poštovní podmínky](https://www.ceskaposta.cz/ke-stazeni/postovni-a-obchodni-podminky) – awiza, 15 i 30 dni
 - [Balíkovna: Homepage](https://www.balikovna.cz/en/) – sieć, doręczenie następnego dnia, automaty, 218 218 218
 - [Balíkovna: FAQ](https://www.balikovna.cz/en/faq) – 7 dni kalendarzowych, 2 dni robocze w automacie, awizo, 218 218 218
 - [Balíkovna: Všeobecné podmínky](https://www.balikovna.cz/documents/20124/15302839/Balikovna-VPPS.pdf) – przechowywanie, nieudana dostawa, zwrot

@@ -3,7 +3,7 @@ title: Urmărire NACEX: număr, statusuri și contact
 description: Urmărește un colet NACEX în Spania, Portugalia sau Andorra: format agenție/aviz, statusuri în spaniolă, puncte NACEX.shop, termene și 900 100 000.
 slug: nacex-urmarire-colet
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Urmărește un colet NACEX în Spania, Portugalia, Andorra și Țările de Jos introducând numărul de expediere (agenția de franciză de 4 cifre, o bară oblică și numărul de aviz de 8 cifre) pe [nacex.es](https://www.nacex.es/) sau în caseta de mai sus. Fondată în 1995, NACEX face parte din grupul Logista, operează peste 4.000 de puncte NACEX.shop și lockere și nu poate căuta după numărul comenzii sau codul poștal; pentru serviciul clienți din Spania, sună la 900 100 000 sau scrie la atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Liniile `Solución de entrega…` sunt aranjamente de livrare, nu finaluri: cole
 
 **Puncte NACEX.shop:** peste 4.000 de magazine și lockere în Spania și Portugalia, multe deschise și în weekend. Un colet trimis către un astfel de punct este gata de ridicare în ziua lucrătoare următoare, de la 09:00 sau cel târziu până la 12:00 în funcție de punct, iar NACEX te anunță când ajunge. [NACEX Finder](https://www.nacex.es/irCerca.do) listează punctele și agențiile. NACEX nu publică un termen de păstrare pentru puncte sau lockere.
 
-**La o agenție NACEX:** un colet este păstrat până la 15 zile, apoi se întoarce la expeditor. Anunță agenția că vii, apoi ridică-l de luni până vineri; programul diferă de la o agenție la alta. Dacă îl ridică altcineva în locul tău, are nevoie de o împuternicire semnată de tine și de o fotocopie a actului tău de identitate.
+**La o agenție NACEX:** un colet este păstrat până la 15 zile, apoi se întoarce la expeditor. Anunță agenția că vii, apoi ridică-l de luni până vineri; programul diferă de la o agenție la alta. Dacă îl ridică altcineva în locul tău, are nevoie de o împuternicire semnată de tine și de o fotocopie a actului tău de identitate, sau de PIN-ul de securitate pe care NACEX ți-l trimite prin SMS sau e-mail.
 
 Livrarea sâmbăta, între 09:00 și 13:00, este un serviciu cu cost suplimentar pentru localitățile cu agenție de franciză NACEX și pe o rază de până la 15 km în jurul acesteia; în Insulele Canare se livrează doar documente. Duminicile nu sunt zile lucrătoare. Poți refuza un colet la ușă spunându-i curierului.
 
@@ -78,13 +78,11 @@ Urmărirea arată `Entregado`, dar nu ai primit nimic? Vezi [livrat, dar neprimi
 
 Site-urile NACEX listează aceste date, fără program de funcționare pentru telefon, e-mail sau chat:
 
-- **Spania:** 900 100 000, gratuit (+34 pe paginile în engleză, care nu spun dacă funcționează din străinătate), atencion.cliente@nacex.com și chatul live de pe [pagina de contact](https://www.nacex.es/irContactenosContacto.do).
+- **Spania:** +34 919 34 10 05 sau 900 100 000, gratuit (+34 pe paginile în engleză, care nu spun dacă funcționează din străinătate), atencion.cliente@nacex.com și chatul live de pe [pagina de contact](https://www.nacex.es/irContactenosContacto.do).
 - **Andorra:** fără telefon sau e-mail propriu; folosește canalele spaniole și fila Andorra din Finder.
 - **Portugalia:** 800 200 077, gratuit, atencao.cliente@nacex.com și chatul de pe [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Agenția locală:** în NACEX Finder de mai sus.
 - **Reclamații:** [pagina de reclamații](https://www.nacex.es/irReclamaciones.do) NACEX.
-
-Paginile de contact NACEX nu listează niciun număr de WhatsApp.
 
 ## Urmărirea coletelor NACEX cu Peek
 
@@ -108,7 +106,7 @@ Cu serviciul NACEX 19:00 H, livrarea are loc înainte de 19:00 în ziua lucrăto
 
 ### Cât timp păstrează o agenție NACEX un colet?
 
-Până la 15 zile la o agenție de franciză NACEX înainte de a se întoarce la expeditor; anunță agenția și ridică-l de luni până vineri (altcineva are nevoie de împuternicirea ta semnată și de o fotocopie a actului de identitate).
+Până la 15 zile la o agenție de franciză NACEX înainte de a se întoarce la expeditor; anunță agenția și ridică-l de luni până vineri (altcineva are nevoie de împuternicirea ta semnată și de o fotocopie a actului de identitate, sau de PIN-ul tău).
 
 ### Pot schimba adresa de livrare a unui colet NACEX?
 

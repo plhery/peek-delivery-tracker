@@ -3,7 +3,7 @@ title: DAI Post Sendungsverfolgung: Nummern, Status & Hilfe
 description: DAI-Post-Paket (Parcel Right) in Australien, Neuseeland und Singapur verfolgen: Nummern, Status erklärt, Abstellgenehmigung, Abholung und Kontakte.
 slug: dai-post-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 DAI Post ist ein australisches Versandunternehmen für Online-Shops, gegründet im Jahr 2000 in Melbourne. Es bringt Pakete aus den USA, Großbritannien, Europa und Asien zu Käufern in Australien, Neuseeland und Singapur. Die eigene Zustellung auf der letzten Meile heißt Parcel Right. Du verfolgst ein Paket auf der [Tracking-Seite von DAI Post](https://daipost.com/track) oder im Feld oben. Die Nummer steht in der Bestellbestätigung des Shops; findest du sie nicht, frag beim Shop nach.
@@ -82,9 +82,10 @@ In den Bedingungen von DAI Post steht zudem, dass das Paket bei Abwesenheit an e
 
 Die Kontaktkanäle von DAI Post:
 
-- **Telefon:** Australien +61 3 8586 1200, Neuseeland +64 800 451 718, Singapur +65 800 321 1587. Öffnungszeiten werden nicht genannt.
 - **E-Mail:** consumercare@daipost.com.
 - **Online:** das [Anfrageformular](https://daipost.com/contact). Es fragt nach Name, Telefonnummer, E-Mail, Sendungsnummer und dem Grund der Anfrage.
+
+Telefonnummern und Öffnungszeiten stehen auf keiner der beiden Seiten: Ein Hinweis bittet dich, die Sendung online zu verfolgen oder das Formular zu schicken.
 
 ## Ein DAI-Post-Paket mit Peek verfolgen
 
@@ -115,9 +116,9 @@ Laut Bedingungen von DAI Post sind Regellaufzeiten Schätzungen, keine Garantien
 
 :::sources
 - [DAI Post: Home](https://daipost.com/) – Melbourne, 2000, Pakete aus den USA, Großbritannien, Europa und Asien nach Australien, Neuseeland und Singapur, Parcel Right
-- [DAI Post: Help and support](https://daipost.com/help-and-support) – Telefonnummern, Abdeckung, Lieferzeiten, fehlende Updates, Benachrichtigungen, Abstellgenehmigung, Abholung, Rücksendungen, Zoll, Zustellnachweis
+- [DAI Post: Help and support](https://daipost.com/help-and-support) – Abdeckung, Lieferzeiten, fehlende Updates, Benachrichtigungen, Abstellgenehmigung, Abholung, Rücksendungen, Zoll, Zustellnachweis
 - [DAI Post: Delivery tracking](https://daipost.com/track) – Tracker, bis zu 10 Nummern
-- [DAI Post: Contact](https://daipost.com/contact) – Anfrageformular und Gründe, Telefonnummern, consumercare@daipost.com
+- [DAI Post: Contact](https://daipost.com/contact) – Anfrageformular und Gründe, consumercare@daipost.com
 - [DAI Post: Terms & conditions](https://daipost.com/terms) – sicherer Ort oder Collection Point, geschätzte Lieferzeiten, Gebühren
 - [Universal Parcel Scraper: DAI Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dai-post) – Namen, Nummernformate, Links, Texte und Stufen, Ortszeiten, erwartete Lieferung
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Erkennung, DAI-Post-Scans bei Asendia und ePost Global

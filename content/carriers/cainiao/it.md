@@ -3,7 +3,7 @@ title: Cainiao tracking: numero, stati e pacco che non arriva
 description: Tracking Cainiao per i pacchi AliExpress: quale numero usare, cosa vogliono dire gli stati in inglese e a chi scrivere se il pacco non arriva in Italia.
 slug: cainiao-tracking
 published: 2026-10-11
-updated: 2026-11-12
+updated: 2026-12-24
 ---
 
 Cainiao è il gruppo logistico di Alibaba: spedisce all'estero i pacchi dei venditori di piattaforme come AliExpress. Il suo sito di tracciamento, [global.cainiao.com](https://global.cainiao.com/), segue solo i pacchi Cainiao e AliExpress: inserisci lì il numero, oppure incollalo nel box qui sopra. Su AliExpress parti da «My Orders»: trova l'ordine e clicca «Tracking».
@@ -72,7 +72,7 @@ Chi consegna in Italia e in Ticino i pacchi dalla Cina, e cosa può toccarti in 
 Al 9 ottobre 2026 Cainiao non indica né un telefono né un modulo per chi riceve un pacco in Italia o in Svizzera, e il suo sito aziendale non ha una versione italiana. La sua pagina contatti in inglese elenca:
 
 - **E-mail**: cainiaoglobalcs@service.cainiao.com, come «Customer Service», senza dire a chi risponde.
-- **Ordini AliExpress**: un link al servizio clienti di AliExpress, il cui centro assistenza offre un «Online Service» indicato come «24/7».
+- **Ordini AliExpress**: un link al servizio clienti di AliExpress, il cui centro assistenza offre un «Online Service».
 
 I numeri di telefono del sito cinese di Cainiao sono per i clienti in Cina e per venditori e partner, non per chi riceve in Italia. Comincia quindi dal venditore o da AliExpress, poi contatta il corriere che compare nel tracking con i suoi canali.
 

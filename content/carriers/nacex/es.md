@@ -3,7 +3,7 @@ title: NACEX seguimiento: número de envío, estados y teléfono
 description: Pega tu número de NACEX (0000/00000000) y mira dónde está tu paquete: qué significa cada estado, qué hacer si no llega y el teléfono gratuito.
 slug: seguimiento-nacex
 published: 2026-10-10
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Pega tu número de NACEX en la casilla de arriba para ver dónde está tu paquete, o escríbelo en «Seguimiento de envío», en la [web de NACEX](https://www.nacex.es/). Suele tener la forma `4829/10573649`: la agencia, una barra y el albarán. Búscalo en el correo de envío de la tienda o en la página de tu pedido; si no lo tienes, pídeselo a la tienda, porque NACEX no busca por número de pedido ni por código postal. NACEX es una empresa de mensajería urgente del Grupo Logista que reparte en España, Portugal, Andorra y los Países Bajos con más de 300 franquicias.
@@ -61,7 +61,7 @@ No confundas `Solución de entrega concertada` con la «Entrega concertada», un
 
 **Puntos NACEX.shop y lockers.** La red NACEX.shop reúne más de 4000 comercios y lockers en España y Portugal, muchos abiertos sábados y domingos. Un envío dirigido a un punto está disponible al día siguiente a partir de las 9:00, o como máximo a las 12:00 si el punto abre más tarde, y NACEX te avisa cuando puedes recogerlo. El [localizador de puntos](https://www.nacex.es/irCerca.do) muestra puntos y franquicias en España, Portugal y Andorra. NACEX no publica cuánto tiempo guardan el paquete los puntos ni los lockers.
 
-**En una agencia NACEX.** El envío se queda allí un máximo de 15 días; si nadie lo retira, vuelve al remitente. Avisa a la agencia y recógelo de lunes a viernes, en su horario, que cambia de una agencia a otra. Otra persona puede recogerlo con una autorización firmada por ti y una fotocopia de tu DNI.
+**En una agencia NACEX.** El envío se queda allí un máximo de 15 días; si nadie lo retira, vuelve al remitente. Avisa a la agencia y recógelo de lunes a viernes, en su horario, que cambia de una agencia a otra. Otra persona puede recogerlo con una autorización firmada por ti y una fotocopia de tu DNI, o con el PIN de seguridad que NACEX te envía por SMS o correo electrónico.
 
 Puedes rehusar el paquete en el momento de la entrega, diciéndoselo al mensajero, o avisar antes a tu franquicia NACEX. NACEX no entrega en apartados de correos.
 
@@ -81,13 +81,13 @@ La página de Reclamaciones de NACEX se dirige a su cliente, quien contrató el 
 
 Ningún canal publica horario, así que NACEX no anuncia un teléfono 24 horas:
 
-- **Teléfono gratuito:** 900 100 000.
+- **Teléfono:** +34 919 34 10 05 o 900 100 000 (gratuito).
 - **Correo electrónico:** atencion.cliente@nacex.com.
 - **Chat:** en la [página de contacto](https://www.nacex.es/irContactenosContacto.do), con sus agentes.
 - **Tu agencia:** el [localizador de puntos](https://www.nacex.es/irCerca.do), con pestañas para España, Portugal y Andorra, te muestra la «Franquicia NACEX de tu zona».
 - **Reclamaciones:** la [página de Reclamaciones](https://www.nacex.es/irReclamaciones.do).
 
-Para Andorra, NACEX no da canales propios: usa los de España. En Portugal, su número gratuito es el 800 200 077. Ninguna página de NACEX da un número de WhatsApp.
+Para Andorra, NACEX no da canales propios: usa los de España. En Portugal, su número gratuito es el 800 200 077.
 
 **Pedir una recogida.** Si eres tú quien envía, la FAQ de NACEX da tres vías: el formulario [Solicitar Recogida](https://www.nacex.es/irRecogida.do) de su web; el 900 100 000 o atencion.cliente@nacex.com, que te ponen en contacto con la franquicia de tu zona; o la franquicia más cercana al punto de recogida. El formulario pide tus datos (NIF incluido), la fecha y tu horario de mañana o de tarde, las direcciones de recogida y de entrega, el servicio, los bultos, el peso y las medidas. Sin cuenta en una franquicia, se paga en efectivo; con el formulario web, en el momento de la recogida. NACEX lleva hasta 40 kg por bulto y menos de 200 cm sumando largo, alto y ancho; si te pasas, consulta antes con la agencia de tu zona. O llévalo a un punto NACEX.shop, donde también se hacen envíos. Para seguir tu petición, usa el bloque «Solicitud de envío» de la página de seguimiento, con la agencia y el «Nº solicitud».
 

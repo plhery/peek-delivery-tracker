@@ -3,7 +3,7 @@ title: Cainiao seguimiento en España: estados, entregas y teléfono
 description: Sigue tu paquete de Cainiao o AliExpress en España: cómo es el número, qué significa cada estado, qué pasa si falla la entrega y a quién llamar.
 slug: cainiao-seguimiento
 published: 2026-10-11
-updated: 2026-11-12
+updated: 2026-12-24
 ---
 
 Cainiao es el grupo logístico de Alibaba: lleva al extranjero los paquetes de vendedores de plataformas como AliExpress y en España dice tener su propia red de reparto. Para seguir tu paquete, escribe el número en [global.cainiao.com](https://global.cainiao.com/), su web de seguimiento, que solo sigue paquetes de Cainiao y AliExpress, o pégalo en la casilla de arriba. En AliExpress, el número está en tu pedido: entra en «My Orders», busca el pedido y pulsa «Tracking».
@@ -79,7 +79,7 @@ Datos consultados el 9 de octubre de 2026. La web de Cainiao España (es.cainiao
 
 El aviso legal de Ecoscooting da otro teléfono, el 931 222 879.
 
-La página de contacto de Cainiao en inglés no da teléfono: solo el correo cainiaoglobalcs@service.cainiao.com, como «Customer Service» y sin decir a quién atiende, y un enlace a la atención al cliente de AliExpress, que ofrece un «Online Service» 24/7. Con un pedido de AliExpress, empieza por el vendedor o por AliExpress; para el reparto, por la empresa que aparece en el seguimiento.
+La página de contacto de Cainiao en inglés no da teléfono: solo el correo cainiaoglobalcs@service.cainiao.com, como «Customer Service» y sin decir a quién atiende, y un enlace a la atención al cliente de AliExpress, que ofrece un «Online Service». Con un pedido de AliExpress, empieza por el vendedor o por AliExpress; para el reparto, por la empresa que aparece en el seguimiento.
 
 ## Seguir un paquete de Cainiao con Peek
 

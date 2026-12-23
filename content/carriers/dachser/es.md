@@ -3,7 +3,7 @@ title: Dachser seguimiento: enlace, estados y entrega con cita
 description: Sigue tu envío de Dachser en España: por qué cuenta el enlace completo, qué significa cada estado, cómo se concierta la entrega y a quién llamar.
 slug: dachser-seguimiento
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Dachser es un grupo logístico alemán que en España mueve sobre todo mercancía y palés entre empresas, y que entrega pedidos voluminosos en casa cuando la tienda contrata su servicio targo on-site. Para seguir el envío, abre el enlace de seguimiento del correo o mensaje que te llegó sobre la entrega: lleva a la página «Seguimiento público» de Dachser Customer Iberia. También puedes pegarlo entero en la casilla de arriba.
@@ -74,7 +74,7 @@ El contrato con Dachser lo tiene la tienda o el remitente, no tú, así que preg
 **Daños.** Las condiciones de Dachser piden que la pérdida o avería se reclame siempre por escrito, describiéndola, en el momento de la entrega. Revisa la mercancía antes de que se vaya el conductor y deja los daños por escrito en ese momento. Los plazos, fijados en el contrato entre Dachser y su cliente, son estos:
 
 - **Daños no visibles:** 7 días naturales desde la entrega en transporte nacional; en internacional, 7 días sin contar domingos ni festivos.
-- **Retraso:** reservas por escrito en 21 días desde el siguiente a la entrega (nacional).
+- **Retraso:** reservas por escrito en 21 días desde el siguiente a la entrega (nacional) o desde que la mercancía se pone a tu disposición (internacional).
 
 Pasados esos plazos, se presume que la mercancía se entregó en buen estado salvo prueba en contra. Guarda los bultos con su embalaje original a disposición de Dachser y avisa a la tienda ese mismo día.
 
@@ -85,7 +85,7 @@ Pasados esos plazos, se presume que la mercancía se entregó en buen estado sal
 Dachser no tiene una línea de atención para destinatarios. Esto es lo que publica dachser.es:
 
 - **Domicilio social:** DACHSER Spain, S.A., Centro de Transportes de Zubieta (Guipúzcoa), Calle Etzabal n.º 1, C.P. 20160. Teléfono +34 916 60 65 78, correo dachser-spain.iberia@dachser.com. No indica horario ni coste de la llamada.
-- **Formulario:** la página [Contacto](https://www.dachser.es/es/contacto-275) tiene un formulario con temas como «Servicios», «eLogistics» o «Ubicaciones».
+- **Formulario:** la página [Contacto](https://www.dachser.es/es/contacto) tiene un formulario con temas como «Servicios», «eLogistics» o «Ubicaciones».
 - **Delegaciones:** dachser.es tiene un buscador de centros, «Localizaciones en el mundo».
 - **Correos falsos:** en octubre de 2024 Dachser avisó de correos de phishing con un PDF adjunto que imitaba un formulario de DACHSER. Su consejo: no hagas clic en enlaces ni descargas y consulta a tu interlocutor habitual de DACHSER.
 
@@ -118,16 +118,16 @@ No publica ninguno. El número que da DACHSER Spain en su información legal es 
 A veces. Si la página de tu enlace muestra «Concertar Fecha», elige allí el día y el tramo horario; si no, responde a la llamada de Dachser o habla con la tienda.
 
 :::sources
-- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/downloads/Spain/Spain_Terms_Conditions.zip) – cita por teléfono, domingos, sábados, plazos orientativos, entrega fallida, segundas entregas, reclamaciones
-- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/mediaroom/DACHSER-amplia-su-cartera-de-servicios-para-entregas-B2C-24216) – targo on-site, acera, plus, fix
-- [DACHSER Spain: eLogistics](https://www.dachser.es/es/elogistics-116) – enlace de seguimiento compartido con clientes
-- [DACHSER Spain: Información legal](https://www.dachser.es/es/informacion-legal-273) – empresa, Zubieta, teléfono, correo
-- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto-275) – formulario, localizaciones
+- [DACHSER Spain: Condiciones generales European Logistics](https://www.dachser.es/es/aviso-legal/terminos-y-condiciones-generales) – cita por teléfono, domingos, sábados, plazos orientativos, entrega fallida, segundas entregas, reclamaciones
+- [DACHSER Spain: targo on-site fix permite fijar una fecha de entrega al realizar un pedido](https://www.dachser.es/es/news-and-media/newsroom/dachser-amplia-su-cartera-de-servicios-para-entregas-b2c) – targo on-site, acera, plus, fix
+- [DACHSER Spain: eLogistics](https://www.dachser.es/es/servicios/soluciones-digitales-para-la-logistica/dachser-elogistics) – enlace de seguimiento compartido con clientes
+- [DACHSER Spain: Información legal](https://www.dachser.es/es/aviso-legal/informacion-legal) – empresa, Zubieta, teléfono, correo
+- [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto) – formulario, localizaciones
 - [DACHSER Spain: Inicio](https://www.dachser.es/es/) – Track & Trace abre shipmentpointer
-- [DACHSER Spain: Aumento del número de correos electrónicos de phishing](https://www.dachser.es/es/mediaroom/Aumento-del-numero-de-correos-electronicos-de-phishing-a-clientes-y-partners-de-DACHSER-26725) – aviso de correos falsos
+- [DACHSER Spain: Aumento del número de correos electrónicos de phishing](https://www.dachser.es/es/news-and-media/newsroom/aumento-del-numero-de-correos-electronicos-de-phishing-a-clientes-y-partners-de-dachser) – aviso de correos falsos
 - [Dachser Customer Iberia: página de seguimiento público](https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle) – la página que abre el enlace
 - [Dachser Customer Iberia: textos de la página en español](https://customeriberia.dachser.com/customerarea/assets/i18n/common/es.json) – N.º Único, Historial de Incidencias, Concertar fecha de entrega
 - [Dachser: ayuda de shipmentpointer](https://elogistics.dachser.com/help/es/shp.html) – textos de los estados, ejemplos, enlace de seguimiento
-- [Dachser: Company](https://www.dachser.com/en/company-10) – grupo familiar, Kempten
+- [Dachser: Company history](https://www.dachser.com/en/about-us/corporate-dachser/company-history) – grupo familiar, Kempten
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – qué lee y muestra Peek
 :::

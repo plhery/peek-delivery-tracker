@@ -3,7 +3,7 @@ title: Correos csomagkövetés: spanyol posta, számok, állapotok
 description: Kövessen Correos csomagot Spanyolországban: a szám formátuma, a spanyol állapotok jelentése, sikertelen kézbesítés, Citypaq, vám és kapcsolat.
 slug: correos-spain-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Correos Spanyolország nemzeti postája. Kövesse csomagját az angol nyelvű [kézbesítéskövetőben](https://www.correos.es/es/en/tools/tracker/items), vagy illessze be a számot a fenti mezőbe. A szám e-mailben, SMS-ben vagy a papíralapú értesítőn érkezik. Ez az oldal a spanyolországi Correosról szól, nem a chilei vagy mexikói postáról; a [Correos Express](carrier:correos-express) a Correos leányvállalata, saját számokkal.
@@ -64,9 +64,9 @@ Az EU-n kívülről, valamint a Kanári-szigetekről, Ceutából és Melillábó
 
 ## A Correos ügyfélszolgálati száma
 
-A Correos elérhetőségei a 2026. október 13-i állapot szerint az angolul beszélők számára is azonosak:
+A Correos elérhetőségei a 2026. december 23-i állapot szerint az angolul beszélők számára is azonosak:
 
-- **Telefon:** 915 197 197 vagy 900 400 004, hétfőtől péntekig (ünnepnapok kivételével) 8:00–20:00, szombaton 9:00–13:00.
+- **Telefon:** 915 197 197 vagy 900 400 004, hétfőtől péntekig (ünnepnapok kivételével) 8:00–20:00, szombaton 9:00–13:00; a Correos ügyfeleinek éjjel-nappal.
 - **Online:** a [kérdés- és panaszűrlap](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Közösségi média:** Facebook, Instagram és X (@CorreosAtiende), hétfőtől péntekig 9:00–20:00.
 - **Személyesen:** bármely Correos postahivatal.

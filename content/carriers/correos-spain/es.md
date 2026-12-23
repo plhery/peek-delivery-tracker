@@ -3,7 +3,7 @@ title: Correos seguimiento: estados, entregas, aduanas y teléfono
 description: Seguimiento de Correos: cómo es el número de envío, qué significa cada estado, avisos de llegada, Citypaq, aduanas, reclamaciones y teléfonos.
 slug: seguimiento-correos
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos es el operador postal público de España. Para seguir tu envío, escribe el código en su [localizador de envíos](https://www.correos.es/es/es/herramientas/localizador/envios) o pégalo en la casilla de arriba. El código te llega por correo electrónico, SMS o en el aviso de llegada en papel, y la tienda lo pone en su correo de confirmación de compra. [Correos Express](carrier:correos-express) es otra empresa del mismo grupo, con sus propios números y su propio buscador.
@@ -72,10 +72,10 @@ Otros estados despistan. `En proceso de entrega` no significa que vaya en la fur
 
 ## Teléfono de Correos y atención al cliente
 
-Canales de Correos según su web, consultada el 10 de noviembre de 2026:
+Canales de Correos según su web, consultada el 23 de diciembre de 2026:
 
-- **Teléfono:** 915 197 197 o 900 400 004, de lunes a viernes no festivos de 8 a 20 h y los sábados de 9 a 13 h. Según su aviso legal, el 900 400 004 es para los servicios básicos de interés general (postal, transporte y financiero).
-- **Web:** el [formulario de consultas y reclamaciones](https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/formulario-consultas-reclamaciones/detalle). Correos responde en un mes las reclamaciones nacionales y en dos las internacionales (de media, en 10 y 20 días), y paga la indemnización, si la hay, en un mes como máximo desde que resuelve la reclamación.
+- **Teléfono:** 915 197 197 o 900 400 004, de lunes a viernes no festivos de 8 a 20 h y los sábados de 9 a 13 h; si eres cliente de Correos como consumidor, las 24 horas. Según su aviso legal, el 900 400 004 es para los servicios básicos de interés general (postal, transporte y financiero).
+- **Web:** el [formulario de consultas y reclamaciones](https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion/formulario-consultas-reclamaciones/detalle). Correos responde en un mes las reclamaciones nacionales y en dos las internacionales (de media, en 10 y 20 días), o en 15 días hábiles como máximo si eres cliente como consumidor, y paga la indemnización, si la hay, en un mes como máximo desde que resuelve la reclamación.
 - **Redes sociales:** Facebook, Instagram y X (@CorreosAtiende), de lunes a viernes de 9 a 20 h.
 - **En persona:** cualquier oficina de Correos.
 - **Aduanas:** documentos y pagos en correosaduanas.es (Correos Aduanas).

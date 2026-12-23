@@ -3,7 +3,7 @@ title: Rastreamento Lingdong International: códigos SZLD e status
 description: Rastreie encomendas Lingdong International de Shenzhen: formato SZLD, significado das etapas em inglês e por que o rastreamento costuma parar antes da entrega.
 slug: rastreamento-lingdong
 published: 2026-11-26
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) é uma agente de cargas em Shenzhen, na China, que transporta encomendas ao exterior para vendedores online. Seus códigos começam com SZLD: digite o seu na caixa 快件查询 (consulta de encomendas) no site da Lingdong, lingdong56.com — que abre seu rastreador — ou na caixa acima. A loja que enviou seu pedido fornece o código nos detalhes de envio.
@@ -73,7 +73,7 @@ A Lingdong não divulga prazos nem regras de tentativas de entrega, avisos, pont
 
 Canais listados em lingdong56.com, apenas em chinês:
 
-- **Telefone:** dois celulares chineses no cabeçalho do site e na página de contato (联系我们), sem horários nem idiomas informados.
+- **Telefone:** dois celulares chineses no cabeçalho do site e na página de contato (联系我们): `173 3900 3327` e `18905025944` (com +86 se ligar de fora da China), sem horários nem idiomas informados.
 - **QQ:** os botões de chat para cotações, grandes volumes e problemas/reclamações abrem todos uma conversa no QQ, mensageiro chinês.
 - **Endereço:** 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, no distrito de Bao'an, Shenzhen.
 

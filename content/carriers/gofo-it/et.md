@@ -3,7 +3,7 @@ title: GOFO Italy jälgimine: GFIT-numbrid, staatused ja kaebused
 description: Jälgi GOFO Italy (CIRRO Parcel Italy) pakki: GFIT- ja CIIT-numbrid, itaalia staatuste tõlked, luhtunud tarned, EL-i 30 päeva reegel ja AGCOM-i kaebused.
 slug: gofo-italy-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 GOFO Italy (märgitud ka kui CIRRO Parcel Italy, haldaja GOFO Italia s.r.l.) on GOFO riigisisene tarnevõrk üle kogu Itaalia. Jälgi `GFIT`- või `CIIT`-pakki GOFO Expressi itaaliakeelsel jälgimislehel aadressil gofo.com või kleebi jälgimisnumber ülalolevasse kasti. Kui sul veel numbrit pole, vaata, [kuidas jälgimisnumbrit leida](guide:find-tracking-number).
@@ -68,7 +68,7 @@ AGCOM saab määrata reeglites ettenähtud tagasimakseid või hüvitisi, kuid mi
 
 ## GOFO Italy klienditeenindus
 
-GOFO Italy abileht asub tema itaaliakeelsel saidil gofo.com ning Peek lingib sellele tekstiga „Get help from GOFO Italy“, kui neli päeva möödub ilma uue skaneeringuta pärast seda, kui pakk on GOFO käes, enne selle kulleriga väljumist. Selle taga oleva ettevõtte GOFO Italia s.r.l. registrijärgne asukoht on Via Juan Manuel Fangio 11, 20045 Lainate (MI). Hoia käepärast oma `GFIT`- või `CIIT`-number ja tellimuse number.
+GOFO Italy abileht asub tema itaaliakeelsel saidil gofo.com ning Peek lingib sellele tekstiga „Get help from GOFO Italy“, kui neli päeva möödub ilma uue skaneeringuta pärast seda, kui pakk on GOFO käes, enne selle kulleriga väljumist. Selle taga oleva ettevõtte GOFO Italia s.r.l. registrijärgne asukoht on Via Juan Manuel Fangio 11, 20045 Lainate (MI). [Kontaktileht](https://www.gofo.com/it/contact-us) annab telefoninumbri `+39 02 9994 9488`, esmaspäevast reedeni kell 9.00–18.00, ja e-posti aadressi `cs@it.gofo.com`. Hoia käepärast oma `GFIT`- või `CIIT`-number ja tellimuse number.
 
 ## GOFO Italy paki jälgimine Peekiga
 

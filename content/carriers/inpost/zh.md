@@ -3,7 +3,7 @@ title: InPost 物流查询：单号格式、状态说明与自提柜取件
 description: 查询英国、波兰、意大利和葡萄牙的 InPost 包裹：单号格式与查找、物流状态中文说明、自提柜取件码与保管期限，以及各国客服联系方式。
 slug: inpost-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 InPost 是一家起源于波兰的自提柜网络，目前在英国、波兰、意大利、葡萄牙及其他国家提供自提柜、合作门店及上门派送服务。你可以在对应国家或地区的 InPost 网站查询包裹（例如英国站 [inpost.co.uk/tracking](https://inpost.co.uk/tracking)），或直接把单号粘贴到上方输入框中。单号由商家或寄件人提供；自提柜取件码则是另外一组码。
@@ -76,7 +76,7 @@ InPost 英国 2024 年 7 月的官方博客按顺序列出了其网站显示的�
 
 - **英国：** 拨打 0330 335 0950（按运营商本地通话费计费），周一至周五 7:00 至 22:00、周末 8:00 至 20:00，或在 [InPost 帮助页面](https://inpost.co.uk/yodel-help)使用“Leave a message”留言。
 - **波兰：** 在线联系表单、InPost Mobile 应用内的 AI 聊天助手、电话 +48 722 444 000 或 +48 746 600 000，或致信 InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków。
-- **意大利：** 拨打 +39 0238582894，周一至周六 8:00–20:00，或发邮件至 servizioclienti@inpost24.it。
+- **意大利：** 拨打 +39 0238582894，周一至周六 8:00–20:00，或发邮件至 [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza)。
 - **葡萄牙：** 拨打 211 245 624，工作日 9:00–18:00。
 
 ## 使用 Peek 查询 InPost 包裹
@@ -120,7 +120,7 @@ InPost 英国的查询页面告知寄件人：寄至自提柜或合作门店不�
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – Allegro Lokalnie 中的 kod nadania 说明
 - [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – 单号、PIN 码、取件码、Apri a distanza、改派链接、电话与异常处理
 - [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – 约 3 天保管期与免费退回
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – 极少延期说明
+- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – 极少延期说明
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 位单号示例
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN 码、身份证件与 5 或 8 天保管期
 - [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – 联系寄件人、5 天延误线、网点停用、更改取件点、理赔、电话与服务时间

@@ -3,7 +3,7 @@ title: Huaya Express jälgimine: HYYT-numbrid ja kus need peatuvad
 description: Jälgi Huaya Expressi (华亚运通) pakki Guangzhoust: HYYT…GZ kuju, skaneeringute tähendus, miks uuendused peatuvad kohalikule vedajale üleandmisel ja kontakt.
 slug: huaya-express-paki-jalgimine
 published: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-24
 ---
 
 Huaya Express (华亚运通, 华亚运通国际货运代理有限公司, Huaya Yuntong International Freight Forwarding) on Guangzhou ekspediitor, mis saadab veebitellimusi Hiinast välismaale. Huaya ei avalda numbrivormingut; Peeki tuntud saatelehed on `HYYT`, kaksteist numbrit ja `GZ`: kleebi enda oma ülalolevasse kasti või järgi linki 物流跟踪 (logistikajälgimine) hyytgz.com ülamenüüs. Huaya jälgimine lõpeb reaga `It has been handed over to the service provider.` või pärast mõnda kohaliku vedaja skaneeringut (USA-s kohati kuni olekuni `Delivered`) ega nimeta kunagi seda vedajat ega tema numbrit, välja arvatud DHL-i kaudu läbi Saksamaa mineval liinil ja Mehhiko liinil, kus see kopeerib DHL-i ja J&T Expressi skaneeringuid, ning Rootsi liinil, mis nimetab Early Birdi.
@@ -63,7 +63,7 @@ Huaya jälgimiskirje ei nimeta ühtegi tarnefirmat ega teist numbrit peale DHL-i
 
 Mida hyytgz.com loetleb, kõik hiina keeles:
 
-- **Telefon**: 18039073131, mida sait nimetab ettevõtte teenindusliiniks (公司服务热线). See on Hiina mobiilinumber: väljastpoolt Mandri-Hiinat helistades lisa +86. Lahtiolekuaegu ega keeli ei ole antud.
+- **Telefon**: 18039073131, mida sait nimetab ettevõtte teenindusliiniks (公司服务热线), 19927659392 ja kontaktilehel 15659593733 (ka WeChatis). Need on Hiina mobiilinumbrid: väljastpoolt Mandri-Hiinat helistades lisa +86. Lahtiolekuaegu ega keeli ei ole antud.
 - **E-post**: 2065332407@qq.com, QQ Maili aadress, mis on märgitud ettevõtte e-postiks (公司邮箱).
 - **Vorm**: leht 投诉建议 (kaebused ja ettepanekud) küsib sinu nime, mobiilinumbrit, e-posti aadressi ja sõnumit.
 - **Asukoht**: Guangzhou Baiyuni piirkond (广州市白云区), nagu on kirjas selle lehtede jaluses.
@@ -96,7 +96,7 @@ Huaya lõik lõpeb niipea, kui sinu riigi kohalik vedaja võtab paki pärast imp
 
 ### Kellega võtta ühendust kadunud või hilineva Huaya Expressi paki korral?
 
-Võta ühendust poe või turuplatsiga, kust ostsid: Huaya kahjunõuete tingimused on kirjutatud saatjatele ning hyytgz.com loetleb ainult Hiina mobiililiini (`18039073131`), QQ Maili aadressi (`2065332407@qq.com`) ja kaebuste vormi, kõik hiina keeles, ilma ühegi saajatele mõeldud leheta.
+Võta ühendust poe või turuplatsiga, kust ostsid: Huaya kahjunõuete tingimused on kirjutatud saatjatele ning hyytgz.com loetleb ainult Hiina mobiilinumbrid (`18039073131`, `19927659392`, `15659593733`), QQ Maili aadressi (`2065332407@qq.com`) ja kaebuste vormi, kõik hiina keeles, ilma ühegi saajatele mõeldud leheta.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (avaleht)](http://hyytgz.com/) – ettevõtte nimi ja logo, teenindatavad poed, põhiteenused, 物流跟踪 lingid (hiina- ja ingliskeelne jälgija, 17TRACK), teenindusliin, ettevõtte e-post, Baiyuni aadress

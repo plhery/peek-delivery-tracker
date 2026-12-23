@@ -3,7 +3,7 @@ title: Correos tracking: Spain's post, numbers and statuses
 description: Track a Correos parcel in Spain: what the tracking number looks like, what the Spanish statuses mean, missed deliveries, Citypaq, customs and contacts.
 slug: correos-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Correos is Spain's national post. Track a parcel on its English [delivery tracker](https://www.correos.es/es/en/tools/tracker/items) or paste the number in the box above. The number comes by email, SMS or on the paper notice. This page covers Correos in Spain, not Chile or Mexico; [Correos Express](carrier:correos-express) is a Correos subsidiary with its own numbers.
@@ -64,9 +64,9 @@ Goods from outside the EU, and from the Canary Islands, Ceuta and Melilla, go th
 
 ## Correos customer service number
 
-As read on correos.es on 17 December 2026, Correos's channels are the same for English speakers:
+As read on correos.es on 23 December 2026, Correos's channels are the same for English speakers:
 
-- **Phone:** 915 197 197 or 900 400 004, Monday to Friday (excluding holidays) 8am to 8pm, Saturday 9am to 1pm.
+- **Phone:** 915 197 197 or 900 400 004, Monday to Friday (excluding holidays) 8am to 8pm, Saturday 9am to 1pm; 24 hours a day if you're a Correos customer.
 - **Online:** the [queries and complaints form](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
 - **Social media:** Facebook, Instagram and X (@CorreosAtiende), Monday to Friday 9am to 8pm.
 - **In person:** any Correos post office.

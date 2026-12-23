@@ -3,7 +3,7 @@ title: NACEX Sendungsverfolgung: Nummer, Status und Kontakt
 description: NACEX-Paket aus Spanien oder Portugal verfolgen: Nummer 4829/10573649, spanische Statusmeldungen auf Deutsch, NACEX.shop-Punkte, Zoll und Kontakt.
 slug: nacex-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 NACEX ist ein Express-Paketdienst der Logista-Gruppe mit eigenem Franchisenetz in Spanien, Portugal, Andorra und den Benelux-Ländern sowie Straßen- und Luftversand ins übrige Europa. Im deutschsprachigen Raum begegnet dir NACEX meist nach einer Bestellung bei einem spanischen oder portugiesischen Onlineshop oder bei einer Lieferung an eine Ferien- oder Geschäftsadresse auf der Iberischen Halbinsel. Zur Sendungsverfolgung gibst du die Sendungsnummer (vier Ziffern, Schrägstrich, acht Ziffern) auf der [Startseite von NACEX](https://www.nacex.es/irHome.do) oder oben ins Suchfeld ein – allein mit einer Bestellnummer des Händlers oder deiner Postleitzahl kann NACEX kein Paket finden.
@@ -61,7 +61,7 @@ Wichtig für Abholer: `Solución de entrega concertada` und `Solución de entreg
 
 **NACEX.shop und Smart Locker:** Das Netz umfasst über 4.000 Partnershops und Paketautomaten (*Smart Lockers*) in Spanien und Portugal, viele davon auch samstags und sonntags geöffnet. Ein dorthin adressiertes Einzelpaket steht am nächsten Werktag ab 09:00 Uhr – oder spätestens ab 12:00 Uhr bei später öffnenden Läden – nach einer Verfügbarkeitsnachricht bereit. Standorte findest du im [NACEX-Punktefinder](https://www.nacex.es/irCerca.do) (Reiter für Spanien und Andorra). Eine maximale Lagerfrist für NACEX.shop-Läden oder Locker veröffentlicht NACEX nicht.
 
-**Abholung in einer NACEX-Agentur:** Muss eine Sendung in einer Franchise-Niederlassung abgeholt werden, lagert sie dort höchstens **15 Tage** und geht danach kostenpflichtig an den Absender zurück. Gib der Agentur vorher Bescheid; die Abholung ist montags bis freitags möglich (je nach Standort durchgehend 08:00–20:00 Uhr oder 08:00–14:00 und 16:00–20:00 Uhr). Holt jemand anderes dein Paket ab, verlangt NACEX eine **unterschriebene Vollmacht** sowie eine **Kopie deines Ausweises**.
+**Abholung in einer NACEX-Agentur:** Muss eine Sendung in einer Franchise-Niederlassung abgeholt werden, lagert sie dort höchstens **15 Tage** und geht danach kostenpflichtig an den Absender zurück. Gib der Agentur vorher Bescheid; die Abholung ist montags bis freitags möglich (je nach Standort durchgehend 08:00–20:00 Uhr oder 08:00–14:00 und 16:00–20:00 Uhr). Holt jemand anderes dein Paket ab, verlangt NACEX eine **unterschriebene Vollmacht** sowie eine **Kopie deines Ausweises** – oder die Sicherheits-PIN, die NACEX dir per SMS oder E-Mail schickt.
 
 **Samstage, Feiertage und Annahmeverweigerung:** Samstage, Sonntage und Feiertage gelten nicht als Werktage. Samstagszustellung (09:00–13:00 Uhr) ist ein kostenpflichtiger Zusatzservice in Orten mit NACEX-Franchise und im Umkreis von 15 km (auf die Kanaren und in Zollgebiete nur für Dokumente). Ein bereits unterwegs befindliches Paket lässt sich nicht stornieren, du kannst die Annahme aber an der Tür verweigern oder deiner Agentur vorab Bescheid geben.
 
@@ -84,9 +84,9 @@ Bei Verbraucherkäufen in der EU haftet laut *Your Europe* der Onlinehändler f�
 
 ## NACEX Kontakt und Kundenservice
 
-Auf seinen spanischen Kontaktseiten nennt NACEX folgende Kanäle (ohne veröffentlichte Servicezeiten und ohne WhatsApp-Nummer):
+Auf seinen spanischen Kontaktseiten nennt NACEX folgende Kanäle (ohne veröffentlichte Servicezeiten):
 
-- **Telefon (Spanien und Andorra):** `900 100 000` (innerhalb Spaniens laut NACEX-FAQ und CNMC kostenlos aus Fest- und Mobilnetz; ob die Nummer aus dem Ausland erreichbar ist, sagt NACEX nicht).
+- **Telefon (Spanien und Andorra):** `+34 919 34 10 05` oder `900 100 000` (Letztere innerhalb Spaniens laut NACEX-FAQ und CNMC kostenlos aus Fest- und Mobilnetz; ob die Nummer aus dem Ausland erreichbar ist, sagt NACEX nicht).
 - **E-Mail:** `atencion.cliente@nacex.com` (sowie `shop@nacex.com` auf der Kontaktseite).
 - **Live-Chat:** auf der [NACEX-Kontaktseite](https://www.nacex.es/irContactenosContacto.do) (*„Chatee ahora con nuestros agentes“*).
 - **Lokale Agenturen:** Adressen und Öffnungszeiten im [NACEX-Punktefinder](https://www.nacex.es/irCerca.do).

@@ -3,7 +3,7 @@ title: 4PX suivi : numéro, statuts et qui contacter
 description: Suivre un colis 4PX venu de Chine : à quoi ressemble le numéro, ce que veut dire chaque statut, qui le livre en France ou en Belgique et qui contacter.
 slug: 4px-suivi
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 4PX (递四方速递, 4PX Express Co., Ltd.) est une société de logistique transfrontalière basée à Shenzhen, en Chine : elle expédie à l'étranger les colis de vendeurs en ligne, puis les confie à un transporteur de ton pays pour la livraison. Pour suivre ton colis, saisis son numéro sur [track.4px.com](https://track.4px.com/), le site de suivi de 4PX, ou colle-le dans le champ ci-dessus. Le numéro vient de la boutique ou de la plateforme où tu as commandé, dans les infos d'expédition de ta commande.
@@ -86,7 +86,7 @@ Les heures sont lues dans le fuseau de 4PX, celles d'un scan sans fuseau à l'he
 
 ### Quel est le délai de livraison 4PX ?
 
-4PX ne publie aucun délai pour les destinataires : fie-toi à l'estimation affichée par la boutique ou la plateforme pour ta commande. Si rien ne bouge pendant 15 jours, 4PX considère que le suivi stagne.
+4PX ne publie aucun délai pour les destinataires : fie-toi à l'estimation affichée par la boutique ou la plateforme pour ta commande. Aux vendeurs, 4PX indique pour les petits colis 3 à 10, 7 à 10 ou 15 à 28 jours ouvrés selon le service. Si rien ne bouge pendant 15 jours, 4PX considère que le suivi stagne.
 
 ### Peut-on retirer un colis 4PX en point relais ?
 

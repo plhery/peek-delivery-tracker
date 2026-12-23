@@ -3,7 +3,7 @@ title: Lingdong International sekimas: SZLD numeriai ir būsenos
 description: Sekite Lingdong International (领东国际) SZLD siuntą iš Šendženo: numerio formatas, būsenų reikšmės, kodėl sekimas sustoja po muitinės ir kontaktai.
 slug: lingdong-siuntos-sekimas
 published: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) yra Šendženo ekspeditorius, gabenantis tarptautines el. prekybos siuntas iš Kinijos. Jo važtaraščiai prasideda raidėmis `SZLD`, po kurių eina dešimt skaitmenų: įklijuokite savo numerį į laukelį viršuje arba įveskite jį į laukelį 快件查询 (siuntos paieška) svetainėje lingdong56.com. Pačios Lingdong sekimas paprastai baigiasi siuntai praėjus importo muitinę ir perdavus ją vietiniam pristatymo vežėjui — jei atnaujinimai tuo metu sustoja, paprašykite pardavėjo vietinio vežėjo pavadinimo ir jo sekimo numerio (arba Lingdong sekimo puslapyje paieškokite perdavimo numerio 渠道转单号).
@@ -73,7 +73,7 @@ Lingdong neskelbia pristatymo terminų nei taisyklių dėl pristatymo bandymų, 
 
 Kaip nurodyta lingdong56.com, tik kinų kalba:
 
-- **Telefonas**: du Kinijos mobiliojo telefono numeriai svetainės antraštėje ir kontaktų puslapyje (联系我们). Darbo valandos ar kalbos nenurodytos.
+- **Telefonas**: du Kinijos mobiliojo telefono numeriai svetainės antraštėje ir kontaktų puslapyje (联系我们): `173 3900 3327` ir `18905025944` (iš užsienio – su +86). Darbo valandos ar kalbos nenurodytos.
 - **QQ**: visi svetainės pokalbio mygtukai dėl kainų pasiūlymų, didelių užsakymų bei probleminių siuntų, pretenzijų ir skundų atidaro pokalbį QQ — kinų susirašinėjimo programėlėje.
 - **Adresas**: 深圳市宝安区福海街道展城社区福园二路10号濠和智创B栋625, Bao'an rajonas, Šendženas.
 

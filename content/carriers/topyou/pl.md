@@ -3,7 +3,7 @@ title: TopYou śledzenie przesyłki: numer TYZR, statusy
 description: Śledź przesyłkę TopYou (通邮) z Chin: jak wygląda numer TYZR…YQ, co oznaczają angielskie statusy, kto doręcza paczkę w Polsce oraz jak wyglądają opłaty celne.
 slug: topyou-sledzenie
 published: 2026-11-17
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 TopYou (通邮, Tongyou, także 通邮集团 lub SZTY56) to spółka 深圳市通邮物流科技（集团）股份有限公司 – międzynarodowy operator logistyczny z Shenzhen w Chinach, wysyłający zamówienia internetowe na własnych liniach międzynarodowych i pocztowych. Jeśli chiński sklep nadał twoje zamówienie przez TopYou, numer zaczyna się od TYZ i kończy na YQ: wklej go w pole powyżej. Historia TopYou prowadzi od magazynu w Chinach przez lot i odprawę celną, po czym doręczenie przejmuje lokalny przewoźnik.
@@ -87,7 +87,7 @@ Jeśli ten drugi numer jest prawidłowym [międzynarodowym numerem pocztowym](gu
 
 ## Kontakt z TopYou: do kogo się zwrócić
 
-Na dzień 16 listopada 2026 r. strona TopYou, [szty56.com](https://www.szty56.com/), podaje adres siedziby w Shenzhen, numer telefonu +86 755 8181 9898 (`0755-81819898` w Chinach), adres e-mail `2543370662@qq.com` oraz godziny pracy w dni robocze 9:00–18:00 dla nadawców biznesowych – bez obsługi adresatów za granicą. W sprawie zamówienia kontaktuj się ze sklepem (a gdy nie odpowiada – z platformą zakupową); jeśli paczkę przejęła już Poczta Polska, numery infolinii znajdziesz na stronie [Poczty Polskiej](carrier:poczta-polska).
+Na dzień 23 grudnia 2026 r. strona TopYou, [szty56.com](https://www.szty56.com/), podaje adres siedziby w Shenzhen, numer telefonu +86 755 8181 9898 (`0755-81819898` w Chinach), infolinię +86 180 2584 4454, adres e-mail `2543370662@qq.com` oraz godziny pracy w dni robocze 9:00–18:00 dla nadawców biznesowych – bez obsługi adresatów za granicą. W sprawie zamówienia kontaktuj się ze sklepem (a gdy nie odpowiada – z platformą zakupową); jeśli paczkę przejęła już Poczta Polska, numery infolinii znajdziesz na stronie [Poczty Polskiej](carrier:poczta-polska).
 
 ## Śledzenie przesyłki TopYou w Peek
 

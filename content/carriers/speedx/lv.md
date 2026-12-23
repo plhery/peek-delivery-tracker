@@ -3,7 +3,7 @@ title: SpeedX izsekošana: statusi, piegādes mēģinājumi, kontakti
 description: Izsekojiet SpeedX paku ASV: kā izskatās SPX izsekošanas numurs, ko nozīmē SpeedX statusi, piegādes mēģinājumi, fotoattēli un kā sasniegt atbalstu.
 slug: speedx-sutijuma-sekosana
 published: 2026-12-04
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, Ņujorka) ir pēdējās jūdzes piegādes uzņēmums, kas piegādā tiešsaistes pasūtījumus līdz durvīm Amerikas Savienotajās Valstīs. Izsekojiet paku vietnē [tracking.speedx.io](https://tracking.speedx.io/) vai ielīmējiet tās numuru lodziņā augstāk. Numurs nāk no veikala, kurā pasūtījāt: SpeedX izveido uzlīmi veikalam, tāpēc veikalam tas ir jau pirms SpeedX saņem paku.
@@ -81,8 +81,8 @@ Kad jaunākais notikums ir problēma (`Parcel Void`, `Parcel Disposal`, neatrast
 SpeedX kanāli saņēmējiem ASV, kā norādīts tā [atbalsta lapā](https://speedx.io/customer-service-and-support/):
 
 - **Čats:** Miles, SpeedX čatbots, katru dienu no plkst. 8 līdz 20 ET. Atveriet izsekošanu, ievadiet savu numuru, un čats parādīsies ekrāna apakšējā stūrī.
-- **Tālrunis:** 1-949-667-6769, no pirmdienas līdz piektdienai no plkst. 9 līdz 21 EST un nedēļas nogalēs no plkst. 11 līdz 20 EST. Tajā pašā lapā arī teikts, ka SpeedX nav tālruņa numura un norādīts uz Miles, tāpēc rēķinieties ar pārsūtīšanu uz čatu.
-- **E-pasts:** speedxops@speedx.io.
+- **Tālrunis:** 1-948-218-8088, no pirmdienas līdz piektdienai no plkst. 9 līdz 21 EST un nedēļas nogalēs no plkst. 11 līdz 20 EST. Tajā pašā lapā arī teikts, ka SpeedX nav tālruņa numura un norādīts uz Miles, tāpēc rēķinieties ar pārsūtīšanu uz čatu.
+- **E-pasts:** speedxsupport@speedx.io.
 
 ## SpeedX paku izsekošana ar Peek
 

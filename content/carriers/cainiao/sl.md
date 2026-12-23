@@ -3,7 +3,7 @@ title: Sledenje Cainiao: številke, statusi in stik
 description: Sledite pošiljki Cainiao z AliExpressa: katere številke so Cainiaove, kaj pomeni vsak status, kje čaka neprevzeta pošiljka in na koga se obrniti.
 slug: cainiao-sledenje-posiljke
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao je logistična skupina Alibabe: pošilja pošiljke v tujino za prodajalce na platformah, kot je AliExpress, njeno spletno mesto za sledenje [global.cainiao.com](https://global.cainiao.com/) pa spremlja samo pošiljke Cainiao in AliExpress. Vnesite številko tam ali v zgornje polje. Na AliExpressu je številka pod My Orders: poiščite naročilo in kliknite Tracking.
@@ -69,7 +69,7 @@ V Španiji, kjer ima Cainiao lastno omrežje in navaja stike [Ecoscooting](carri
 Po podatkih z dne 9. oktobra 2026 angleška kontaktna stran Cainiao ne navaja nobene telefonske številke. Ponuja:
 
 - **E-pošta**: cainiaoglobalcs@service.cainiao.com, kot »Customer Service«, ne da bi povedala, komu je namenjena.
-- **Naročila na AliExpressu**: povezavo do podpore strankam AliExpress, katere Help Center ponuja »Online Service« z oznako 24/7.
+- **Naročila na AliExpressu**: povezavo do podpore strankam AliExpress, katere Help Center ponuja »Online Service«.
 
 Številke na kitajskem spletnem mestu služijo Kitajski in trgovcem. Začnite pri prodajalcu ali AliExpressu, nato pri prevozniku, navedenem v sledenju.
 

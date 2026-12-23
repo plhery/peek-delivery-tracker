@@ -3,7 +3,7 @@ title: Suivi CTT Portugal : numéros, statuts, relais et douane
 description: Suivez un colis CTT Portugal depuis la France, la Belgique, la Suisse ou le Portugal : formats PT, statuts en français, délais de retrait, douane et contact.
 slug: suivi-ctt-portugal
 published: 2026-11-17
-updated: 2026-11-28
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) est l'opérateur postal national du Portugal, doté de sa branche express portugaise CTT Expresso. Suivez un envoi dans « Seguir objeto » sur [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (en portugais et en anglais), dans l'App CTT ou en collant votre code ci-dessus. Ce numéro provient de l'expéditeur, d'un SMS ou e-mail de CTT, ou d'un avis laissé dans la boîte aux lettres.
@@ -63,7 +63,7 @@ La garde d'une *Encomenda Postal* est prolongeable jusqu'à 30 jours, celle d'un
 
 **Consignes Locky :** réservées à CTT Expresso et Nacex (hors courrier, *Encomenda Postal* et contre-remboursement), garde de **5 jours**. Comptez jusqu'à 48 h après l'arrivée au suivi pour la mise en casier et jusqu'à 24 h pour recevoir le PIN par SMS ou e-mail.
 
-**Modifier une livraison Expresso :** seuls les codes débutant par `D` (*Para Amanhã*, *Em Dois Dias*) sont modifiables dans « Seguir objeto » ou l'App CTT avant mise en point CTT (payant hors contrat, p. ex. 5,01 € HT pour changer la date jusqu'à 5 jours ouvrables ; réponse sous 2 jours ouvrables). Chez [CTT Express](carrier:ctt-express), deux tentatives sont comprises du lundi au vendredi (9 h–19 h), avec 10 jours en point Collectt Express et 5 jours en Locky.
+**Modifier une livraison Expresso :** seuls les codes débutant par `D` (*Para Amanhã*, *Em Dois Dias*) sont modifiables dans « Seguir objeto » ou l'App CTT avant mise en point CTT (payant hors contrat, p. ex. 5,01 € HT pour changer la date jusqu'à 5 jours ouvrables ; réponse sous 2 jours ouvrables). Chez [CTT Express](carrier:ctt-express), deux tentatives sont comprises du lundi au vendredi (9 h–19 h), avec 5 jours de garde en point Collectt Express ou en Locky.
 
 ## Colis bloqué, en douane ou retourné
 
@@ -138,7 +138,7 @@ Aucune ligne francophone ni anglophone n'est mentionnée : le `+351 21 047 16 16
 - [CTT : Alertas de phishing](https://www.ctt.pt/transversais/alertas-de-phishing) – faux messages et domaines
 - [CTT Express : Envíos a Portugal](https://www.cttexpress.com/envios/portugal) – deux tentatives
 - [CTT Express : Horarios de reparto](https://www.cttexpress.com/preguntas-frecuentes/horarios) – horaires 9 h–19 h
-- [CTT Express : Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – garde 10 et 5 jours
+- [CTT Express : Envío y recogida Collectt](https://www.cttexpress.com/red-collectt-express/envio-y-recogida) – garde de 5 jours
 - [CTT Express : Cómo contactar](https://www.cttexpress.com/preguntas-frecuentes/como-contactar-con-ctt) – contacts Espagne
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – détection, fuseaux et relais Peek
 :::

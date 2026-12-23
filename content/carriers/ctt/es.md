@@ -3,7 +3,7 @@ title: Seguimiento CTT Portugal: números, estados y recogida
 description: Sigue tu paquete de CTT Portugal desde España o Portugal: diferencia con CTT Express, significado de los estados, plazos de recogida, aduanas y contacto.
 slug: ctt-portugal-seguimiento
 published: 2026-11-14
-updated: 2026-11-20
+updated: 2026-12-24
 ---
 
 CTT (CTT – Correios de Portugal) es el servicio postal nacional de Portugal y cuenta con su rama urgente, CTT Expresso. Sigue tu paquete en «Seguir objeto» dentro de [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) —en portugués o en inglés—, en la app de CTT o pegando el código en la casilla de arriba. El número llega por SMS o correo de CTT, en un aviso en el buzón o en el mensaje de la tienda.
@@ -47,7 +47,7 @@ Escríbelo sin espacios: en la ayuda en inglés de CTT, `Item not found` signifi
 
 ## Paquete no entregado: avisos, puntos y taquillas
 
-**En España.** Si un envío postal `PT` lo reparte [Correos](carrier:correos-spain) y no estás en casa, pasa a una oficina de Correos durante 15 días (lleva tu DNI). En envíos de [CTT Express](carrier:ctt-express) hay hasta dos intentos de lunes a viernes de 9:00 a 19:00; los puntos Collectt Express guardan el paquete 10 días y sus taquillas, 5.
+**En España.** Si un envío postal `PT` lo reparte [Correos](carrier:correos-spain) y no estás en casa, pasa a una oficina de Correos durante 15 días (lleva tu DNI). En envíos de [CTT Express](carrier:ctt-express) hay hasta dos intentos de lunes a viernes de 9:00 a 19:00; los puntos Collectt Express y las taquillas guardan el paquete 5 días.
 
 **En Portugal.** Según lo contratado por el remitente, el envío va a un punto de recogida (Loja CTT, Ponto CTT, taquilla Cacifo Locky o agente Payshop), recibe otro intento, espera instrucciones o vuelve a origen. Una *Encomenda Postal* va directa a Loja o Ponto CTT salvo pago de entrega a domicilio. Plazos en días laborables desde el día siguiente al aviso:
 

@@ -3,7 +3,7 @@ title: Rastreamento GOFO Italy: códigos GFIT, status e reclamações
 description: Rastreie um pacote da GOFO na Itália: formato dos códigos GFIT e CIIT, significado dos status em italiano e como reclamar em caso de atraso ou extravio.
 slug: rastreamento-gofo-italia
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A GOFO Italy é a rede italiana da GOFO, transportadora de encomendas presente em vários países, responsável por entregas dentro da Itália. A lista de transportadoras do Peek também a conhece como CIRRO Parcel Italy. Seus códigos começam com `GFIT` ou `CIIT`: rastreie na página italiana da GOFO em gofo.com ou cole o código na caixa acima. Ainda sem número? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
@@ -68,7 +68,7 @@ A AGCOM pode determinar reembolsos ou indenizações previstas nas normas, mas n
 
 ## Atendimento ao cliente da GOFO Italy
 
-A página de ajuda da GOFO Italy fica no site italiano em gofo.com, e o Peek exibe o link "Pedir ajuda a GOFO Italy" quando o pacote, já com a GOFO, passa quatro dias sem novidade antes da saída para entrega. A empresa responsável, GOFO Italia s.r.l., tem sede registrada na Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tenha em mãos o código `GFIT` ou `CIIT` e o número do pedido.
+A página de ajuda da GOFO Italy fica no site italiano em gofo.com, e o Peek exibe o link "Pedir ajuda a GOFO Italy" quando o pacote, já com a GOFO, passa quatro dias sem novidade antes da saída para entrega. A empresa responsável, GOFO Italia s.r.l., tem sede registrada na Via Juan Manuel Fangio 11, 20045 Lainate (MI). A [página de contato](https://www.gofo.com/it/contact-us) informa o telefone `+39 02 9994 9488`, de segunda a sexta, das 9h às 18h, e o e-mail `cs@it.gofo.com`. Tenha em mãos o código `GFIT` ou `CIIT` e o número do pedido.
 
 ## Como rastrear um pacote da GOFO Italy no Peek
 

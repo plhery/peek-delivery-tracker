@@ -49,7 +49,7 @@ Algunos remitentes transfronterizos muestran `Shipping information received. You
 
 ## Entrega, fotos de prueba, PIN y entregas fallidas
 
-UniUni ofrece a los comercios plazos desde el día siguiente hasta 7 días y cubre el 80 % de Canadá y el 65 % de Estados Unidos. La fecha estimada solo se muestra cuando UniUni recibe físicamente el paquete, a veces acompañada de una franja horaria.
+UniUni ofrece a los comercios plazos desde el día siguiente hasta 7 días y cubre el 100 % de las zonas con servicio en Canadá y el 75 % de Estados Unidos. La fecha estimada solo se muestra cuando UniUni recibe físicamente el paquete, a veces acompañada de una franja horaria.
 
 - **Entregas fallidas y almacén (`storage`)**: tras un primer intento fallido, UniUni vuelve a intentarlo en **48 horas** en la mayoría de los casos sin que tengas que hacer nada. Tras un segundo intento fallido, el envío pasa a `storage` en almacén durante **30 días**: solicita una nueva entrega en el chatbot indicando dirección completa, teléfono e instrucciones de acceso.
 - **Sin apartados postales y recogida limitada**: UniUni no entrega en oficinas de correos, apartados postales (*USPS PO Box* / *PO Box*) ni bases militares; si pusiste un apartado postal, corrige la dirección en el chatbot (si ya está en reparto, el aviso puede no llegar a tiempo al conductor). La recogida solo existe en contadas ciudades de Canadá (como Montreal, Toronto y North York).
@@ -101,7 +101,7 @@ Casi siempre porque el vendedor aún no entregó físicamente el paquete a UniUn
 - [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – hasta 25 códigos, fecha estimada, intentos y fotos de confirmación
 - [UniUni: Customer Support](https://www.uniuni.com/support/) – chatbot, reintento en 48 horas, custodia de 30 días, apartados postales, ciudades de recogida y daños
 - [UniUni: Home](https://www.uniuni.com/) – cobertura en EE. UU. y Canadá, teléfonos por zona horaria y horario
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – entrega de 1 a 7 días, cobertura 80 % Canadá / 65 % EE. UU. y tres fotos de prueba
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – entrega de 1 a 7 días, cobertura 100 % de las zonas con servicio en Canadá / 75 % EE. UU. y tres fotos de prueba
 - [UniUni: FAQ (francés)](https://www.uniuni.com/fr/faqs-fr/) – Shein/Temu/TikTok, paquetes mal encaminados vía USPS o Canada Post y bases militares
 - [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – códigos UR, lotes URB y pedidos UNI
 - [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – PIN de entrega en Canadá sin entrega desatendida

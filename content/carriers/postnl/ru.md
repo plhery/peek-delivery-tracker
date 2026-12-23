@@ -3,7 +3,7 @@ title: Отслеживание PostNL: номера, статусы и дост
 description: Отслеживание PostNL за пределами Нидерландов: что значат номера NL и 3S, статусы postnl.post, кто доставляет в вашей стране и куда обращаться при задержке.
 slug: postnl-tracking
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL — почта Нидерландов. Она отправляет посылки и письма из нидерландских магазинов за границу, а через Spring GDS, своё международное подразделение, перевозит посылки для онлайн-продавцов по всему миру. Оба вида отправлений отслеживаются на международном сайте PostNL, [postnl.post](https://postnl.post/), или в поле выше. В вашей стране посылку доставляет местный перевозчик, часто национальная почта. Номер указан в письме магазина об отправке или на странице заказа.
@@ -109,8 +109,8 @@ postnl.post не принимает этот штрихкод. Обычно эт
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 номеров, шкала прогресса, формулировки отметок, ответы «not found» и «incorrect», страна назначения, обратитесь в интернет-магазин
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – штрихкоды 3S из 13 или 15 символов, буквенный код клиента, диапазон S10 NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-символьный 3S и направления, штрихкод партнёра, Parcel Non-EU C и CW, LA/LW, RI/RF, UL, дополнение для США по таможенному оформлению и предоплате пошлин
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – штрихкоды 3S из 13 или 15 символов, буквенный код клиента, диапазон S10 NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-символьный 3S и направления, штрихкод партнёра, Parcel Non-EU C и CW, LA/LW, RI/RF, UL, дополнение для США по таможенному оформлению и предоплате пошлин
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – часть группы PostNL, трансграничная электронная коммерция
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – местная почтовая служба, местный партнёр, формат номера, первая отметка, паузы в пути и на таможне, доставлено но не получено, претензии, возвраты, повторные доставки, нет контактов с потребителями
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – вопросы по отслеживанию направляются в интернет-магазин

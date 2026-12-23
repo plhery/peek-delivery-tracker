@@ -3,7 +3,7 @@ title: Cainiao izsekošana: numuri, statusi un kontakti
 description: Izsekojiet Cainiao sūtījumu no AliExpress: kuri numuri pieder Cainiao, ko nozīmē katrs statuss, kur gaida neizņemts sūtījums un kam jautāt.
 slug: cainiao-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao ir Alibaba loģistikas grupa: tā nosūta uz ārzemēm tādu platformu kā AliExpress pārdevēju sūtījumus, un tās izsekošanas vietne [global.cainiao.com](https://global.cainiao.com/) seko tikai Cainiao un AliExpress sūtījumiem. Ievadiet numuru tur vai augšējā lodziņā. Vietnē AliExpress numurs atrodams sadaļā My Orders: atrodiet pasūtījumu un noklikšķiniet uz Tracking.
@@ -69,7 +69,7 @@ Spānijā, kur Cainiao ir savs tīkls un tā norāda [Ecoscooting](carrier:ecosc
 Uz 2026. gada 9. oktobri Cainiao kontaktu lapā angļu valodā nav norādīts neviens tālruņa numurs. Tajā ir:
 
 - **E-pasts**: cainiaoglobalcs@service.cainiao.com, kā „Customer Service“, nenorādot, kam tas paredzēts.
-- **AliExpress pasūtījumi**: saite uz AliExpress klientu apkalpošanu, kuras Help Center piedāvā „Online Service“ ar atzīmi 24/7.
+- **AliExpress pasūtījumi**: saite uz AliExpress klientu apkalpošanu, kuras Help Center piedāvā „Online Service“.
 
 Ķīniešu vietnes numuri apkalpo Ķīnu un tirgotājus. Sāciet ar pārdevēju vai AliExpress, pēc tam ar izsekošanā norādīto pārvadātāju.
 

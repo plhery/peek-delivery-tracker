@@ -3,7 +3,7 @@ title: Express One Sendungsverfolgung: Status & Kontakt
 description: Express One Paket in Ungarn verfolgen: Herkunft der Nummer, Statusmeldungen, Paketpunkte, Automaten, verpasste Zustellungen und Kontakt.
 slug: express-one-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary ist ein ungarischer Paketdienst im Eigentum der [Österreichischen Post](carrier:austrian-post), der für Online-Shops mit rund 700 Zustellern und mehr als 2.300 Paketpunkten und Paketautomaten liefert. Verfolge ein Paket über seine Paket-ID auf [tracking.expressone.hu](https://tracking.expressone.hu/) oder füge sie oben ein. Die Nummer steht in der E-Mail, die Express One verschickt, sobald das Paket registriert und dort eingetroffen ist.
@@ -114,7 +114,7 @@ Nein. Sie gehören ebenfalls zur Österreichischen Post, sind aber eigenständig
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – Öffnungszeiten, 3, 2 und 7 Tage
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 Stunden im Automaten
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – Inhalt der Benachrichtigungen, keine bei Export, 250.000 Ft bar am Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – Tochtergesellschaft
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – Express-One-Gesellschaften in anderen Ländern
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – Tochtergesellschaft
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – Express-One-Gesellschaften in anderen Ländern
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – von Peek ausgelesene Daten
 :::

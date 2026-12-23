@@ -3,7 +3,7 @@ title: Royal Mail 物流查询：单号格式、状态与重新派送
 description: 查询英国皇家邮政 Royal Mail 包裹：单号格式说明、英文物流状态中文对照、未签收红卡与改派、海关税单、丢件理赔及客服联系方式。
 slug: royal-mail-tracking
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Royal Mail（英国皇家邮政）是英国的国家邮政机构，其网站“Track your item”页面同时也支持查询 Parcelforce 包裹。你可以在其网站输入单号，或直接粘贴到上方输入框中查询。运单号由寄件人提供，通常位于商家的订单确认邮件、发货邮件或发票中。
@@ -51,38 +51,38 @@ Royal Mail 的顶部摘要有时还会显示 `Pending`（例如在海关扫描�
 
 ## 派送未成功：红卡与重新派送
 
-Royal Mail 周一至周六派送，通常在下午 4:30 前送达，部分地区周日也派送。有指定送达时限的包裹可能会晚于下午 4:30，公共节假日（bank holidays）不派送。二等信件（2nd Class letters）正按各邮局逐步过渡到隔个工作日派送；但包裹（包括 Tracked 24）仍维持周一至周六派送。
+Royal Mail 周一至周六派送，通常在下午 4:30 前送达，部分地区周日也派送。有指定送达时限的包裹可能会晚于下午 4:30，公共节假日（bank holidays）不派送。二等信件（2nd Class letters）改为周一至周五隔日派送；包裹则每周最多派送七天。
 
-如果你未应门，Royal Mail 会将包裹放在你的安全放置点或交给邻居代收。你可以在 Royal Mail 应用中或通过客服设置安全放置点，或要求不得留置包裹；相关设置有效期为一年，到期后请重新确认。若不想交给邻居代收，可填写 Royal Mail 表格申请一张贴在信箱旁的拒代收贴纸。
+如果你未应门，Royal Mail 可能会将无需签名的包裹放在安全放置点或交给邻居代收。安全放置点（Safeplace）只能在 Royal Mail 应用中设置或关闭，客服无法代为设置。若不想交给邻居代收，可填写 Royal Mail 表格申请一张贴在信箱旁的拒代收贴纸。
 
-未能妥投时，邮递员会留下一张红色通知卡（red card），上面印有[取件地点](guide:missed-delivery)（英文）的地址和营业时间——通常是当地派送邮局内的客户服务点（Customer Service Point）。前往前请先在 Royal Mail 网站核对营业时间，或直接在其网站预约重新送货上门。
+未能妥投时，邮递员会留下一张红色通知卡（Something for you），并在下一个工作日自动再次派送。如仍未妥投，包裹会在客户服务点（Customer Service Point，通常设在当地派送邮局内）保留 18 个自然日（需缴海关费用的为 21 天）：你可以[前往取件](guide:missed-delivery)（英文），或在 Royal Mail 网站免费预约重新派送。存放在邮局网点（Post Office）的包裹保留 10 个自然日；存放在包裹柜的保留 3 天，之后转至客户服务点再保留 18 个自然日。
 
-如果境外寄来的包裹需要缴纳增值税（VAT）、关税或其他费用，Royal Mail 会寄送账单写明应缴金额，并通常保留包裹约 3 周；逾期未付将退回寄件人。价值不超过 39 英镑的礼品免征增值税，购买的 135 英镑及以下商品通常已在结账时由卖家代收增值税。如果你退回了商品或认为多缴了税费，可使用 BOR 286 表格申请退还增值税或关税（该表格适用于 Royal Mail 或 Parcelforce 派送的包裹）。
+如果境外寄来的包裹需要缴纳增值税（VAT）或关税，Royal Mail 会寄送“Fee to pay”缴费卡，写明应缴金额（含 8 英镑手续费），并自卡上日期起保留包裹 21 天（在线付款须在 19 天内完成）；逾期未付将退回寄件人。价值不超过 39 英镑的礼品免征增值税，购买的 135 英镑及以下商品通常已在结账时由卖家代收增值税。如果你退回了商品或认为多缴了税费，可使用 BOR 286 表格申请退还增值税或关税（该表格适用于 Royal Mail 或 Parcelforce 派送的包裹）。
 
 在北爱尔兰，来自英国及欧盟以外的商品可能被判定存在进入欧盟的“风险”（at risk），承运公司会告知你是否适用。如果你不是企业用户，则须缴纳关税以及按英镑折算的每件 2 欧元处理费。自 2026 年 11 月 1 日起，从大不列颠发往欧盟国家的跨境网购商品同样适用欧盟每件 2 欧元的处理费（相同商品合并计为一件）。该费用由商家或派送公司缴纳并可能转嫁给收件人；在爱尔兰，如果商家结账时未收取，邮政或快递可在派送前向你收取。另请参阅[清关中的包裹指南](guide:customs)（英文）。
 
 ## Royal Mail 包裹停滞、延误或丢失
 
-**正常时效参考。** 自 2026 年 4 月 1 日起，英国通信管理局 Ofcom 设定的目标为：90% 的一等邮件（1st Class）次工作日送达，95% 的二等邮件（2nd Class）三天内送达。英国公民咨询局（Citizens Advice）指出，Royal Mail 在 2026 年 4 月至 6 月未能达成这两项指标；Royal Mail 计划在 2027 年春季前达标。
+**正常时效参考。** Royal Mail 的目标时效为：1st Class 下一个工作日（含周六）送达，2nd Class 和 Tracked 48 为 2–3 个工作日，Tracked 24 为下一个工作日，Special Delivery Guaranteed 为下一个工作日上午 9 点或下午 1 点前，International Tracked 寄往欧洲 3–5 个工作日、其他地区 5–7 个工作日。
 
 **暂无物流记录。** 在首次实体扫描前，Royal Mail 可能查不到该单号；出现 `Sender preparing item` 则表示 Royal Mail 尚未拿到包裹。如果一直无动态，请询问寄件人是否已经交寄。更多原因见[物流为什么停止更新](guide:tracking-not-updating)（英文）。
 
-**延误或丢失。** 若是网购商品，请先联系卖家：Citizens Advice 指出直接找卖家通常能获得更好结果，你可以要求退款或补发。英国境内寄出的邮件，寄件人与收件人均可向 Royal Mail 申请赔偿，但 Tracked 24 和 Tracked 48 仅限寄件人索赔。索赔需提供寄件凭证（作为收件人需保留带邮戳的外包装），且须满足等待期：
+**延误或丢失。** 若是网购商品，Royal Mail 建议先联系卖家：卖家有责任确保你收到所购商品，可安排补发或退款。从英国境外寄来的邮件请联系寄件人，由其向寄出国邮政索赔。英国境内寄出的邮件通常由寄件人索赔，某些情况下收件人也可以申请。索赔需提供寄件凭证和物品价值证明（破损件还需照片和原包装），且须满足等待期：
 
-- **英国境内丢失：** 1st Class 寄出后满 11 个工作日，2nd Class 满 14 个工作日，Special Delivery 超过预计送达日满 5 个工作日；均须在寄出后 80 天内提交。对于在 12 月第一个星期一至次年 1 月第一个工作日之间寄出的邮件，上述等待期各多加一天。
+- **英国境内丢失：** 1st Class、2nd Class 和 Signed For 超过预计送达日满 10 个工作日，须在寄出后 80 个自然日内提交；Tracked 24 和 Tracked 48 满 7 个工作日，须在 37 个自然日内提交；Special Delivery Guaranteed 满 5 个工作日，须在 80 个自然日内提交（因延误申请退还邮费须在寄出后 14 天内）。
 - **寄往海外丢失：** 欧洲地区超过预计送达日满 20 个工作日，其他地区满 25 个工作日；须在寄出后 6 个月内提交。
 
-Tracked 24、Tracked 48 及发往海外的邮件不提供延误赔偿。针对丢失或破损，Royal Mail 对 1st/2nd Class 最高按物品价值赔付 20 英镑，Tracked 24/48 最高赔付 75 英镑，国际追踪或签收件最高赔付 50 英镑，Special Delivery Guaranteed by 1pm 最高赔付 750 英镑；后两类服务若寄件人购买了额外保价可提高赔付上限。你可以在 Royal Mail 网站在线提交索赔，或在邮局领取纸质表格办理；Royal Mail 将在 30 天内答复（跨境寄出件为 90 天内）。更多内容见[包裹丢失指南](guide:lost-parcel)（英文）。
+赔偿以实际损失为准，即物品的购入、制作或维修成本，且不超过所用服务的赔付上限。你可以在 Royal Mail 网站的 Claims Centre 在线提交索赔。更多内容见[包裹丢失指南](guide:lost-parcel)（英文）。
 
 **显示已签收但未收到。** 签收记录可能会写明签收人姓名，或显示 `Delivered to Neighbour/Reception by`：请先询问对应人员及同住人、检查安全放置点，再联系寄件人。怀疑被盗的包裹除索赔外也可向警方报案。另见[显示已签收但未收到](guide:delivered-not-received)（英文）。
 
 ## Royal Mail 客服电话与联系方式
 
-Citizens Advice 列出的 Royal Mail 联系方式如下：
+Royal Mail 与 POSTRS 官网公布的联系方式如下：
 
-- **客服热线：** 03457 740 740，周一至周五 8:00 至 18:30，周六 8:00 至 15:00，周日 9:00 至 14:00。文字电话（Textphone）03456 000 606；Relay UK 请先拨 18001 再拨 0345 266 0075。
+- **客服热线：** 03457 740 740，周一至周五 8:00 至 18:30，周六 8:00 至 15:00，周日 9:00 至 14:00。听障或言语障碍人士可通过 Relay UK 拨打 18001 0345 266 0075。
 - **在线办理：** 索赔、投诉和预约重新派送均可在 Royal Mail 网站办理；安全放置点和派送偏好可在 Royal Mail 应用中设置。
-- **如果投诉陷入停滞：** 邮政复核小组（Postal Review Panel）会重新审核并应在 30 天内答复。此后，或如果 Royal Mail 超过 90 天未处理或跳过投诉流程，独立的邮政申诉服务机构（POSTRS）可作出裁决：电话 020 7520 3766，邮箱 postrs@cedr.com。
+- **如果投诉陷入停滞：** 邮政复核小组（Postal Review Panel）是 Royal Mail 内部投诉流程的最后一步，会代表 Royal Mail 给出最终答复（申请方式见你最近收到的 Royal Mail 邮件或信函）。此后，或如果 Royal Mail 超过 90 个自然日仍未解决，独立的邮政申诉服务机构（POSTRS）可作出裁决：电话 020 7520 3766（境外拨打 +44 20 7520 3766），邮箱 postrs@cedr.com。
 
 > 不确定收到的包裹短信或邮件是否真实？切勿点击其中链接或提供银行卡信息。英国境内可将诈骗短信免费转发至 7726，诈骗邮件转发至 report@phishing.gov.uk。更多防范技巧见[快递诈骗短信指南](guide:delivery-scam-texts)（英文）。
 
@@ -108,19 +108,19 @@ Peek 会在自有服务器的浏览器中访问 Royal Mail 网站。由于 Royal
 
 ### “Due for Redelivery the Next Working Day”是什么意思？
 
-表示 Royal Mail 未能妥投，并会在下一个工作日再次尝试派送，届时会出现一条新的派送中记录。多次未投递后，包裹会存放在客户服务点等待领取，物流状态会显示 `Available for Redelivery or Collection`。
+表示 Royal Mail 未能妥投，并会在下一个工作日再次尝试派送，届时会出现一条新的派送中记录。再次派送仍未成功的，包裹会在客户服务点保留 18 个自然日，物流状态会显示 `Available for Redelivery or Collection`。
 
 ### 我的 Royal Mail 运单号是假的吗？
 
 不一定。寄件人可能在交寄包裹之前就已生成单号，而在首次扫描前 Royal Mail 系统可能尚未收录该号码。如果几天后仍查不到任何记录，请联系寄件人核实。
 
 :::sources
-- [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – 派送日期与时间、二等信件隔日派送、周日与节假日、客户服务点、电话及服务时间
-- [Citizens Advice: Telling delivery companies about your delivery or collection needs](https://www.citizensadvice.org.uk/consumer/post-and-parcels/telling-delivery-companies-about-your-delivery-or-collection-needs/) – 安全放置点或邻居代收、贴纸、Royal Mail 应用、设置保留一年、红卡与重新派送
-- [Citizens Advice: Claiming compensation from Royal Mail](https://www.citizensadvice.org.uk/consumer/post-and-parcels/claiming-compensation-from-royal-mail/) – 索赔主体、寄件凭证、邮戳包装、等待期与截止期限、12 月初起寄出多等一天、延误规则、赔付上限、提交方式、30/90 天答复、Textphone 与 Relay UK
-- [Citizens Advice: Damaged, lost or delayed post or parcel](https://www.citizensadvice.org.uk/consumer/post-and-parcels/damaged-lost-delayed-post-or-parcel/) – 先找卖家、Postal Review Panel 30 天复核、POSTRS 与被盗处理
-- [Citizens Advice: Response to Royal Mail's Quality of Service results, August 2026](https://www.citizensadvice.org.uk/about-us/media-centre/press-releases/citizens-advice-responds-to-royal-mails-latest-quality-of-service-results-august-2026/) – 2026 年 4 月 1 日起 Ofcom 指标、4–6 月未达标、12 个月达标计划及 12 月前二等信件隔日派送推广
-- [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – Royal Mail 税单、约 3 周保管期、礼品与 135 英镑以内增值税规则、BOR 286 退税表及北爱尔兰风险商品 2 欧元处理费
+- [Royal Mail: What time, what days do you deliver?](https://help.royalmail.com/personal/s/article/What-time-what-days-do-you-deliver), [The Future of Letter Deliveries](https://www.internationaldistributionservices.com/en/regulation/universal-service-obligation/the-future-of-letter-deliveries/), [Contact us](https://help.royalmail.com/s/contactsupport/complaintsclaims) – 派送日期与时间、二等信件隔日派送、周日与节假日、电话、服务时间及 Relay UK
+- [Royal Mail: What happens if Royal Mail can't deliver](https://help.royalmail.com/personal/s/article/What-happens-if-Royal-Mail-can-t-deliver), [I need to collect my delivery](https://help.royalmail.com/personal/s/article/I-need-to-collect-my-delivery), [How to change your delivery options](https://help.royalmail.com/personal/s/article/Change-delivery-options) – 自动再次派送、红卡、客户服务点保留 18 天、邮局网点 10 天、包裹柜 3 天、安全放置点仅限应用内设置
+- [Royal Mail: Claims Centre - process and options](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options), [Find out if my item is lost or delayed](https://help.royalmail.com/personal/s/article/Find-out-if-my-item-is-lost-or-delayed) – 先找卖家、索赔主体、所需凭证、目标时效、等待期与截止期限、实际损失
+- [Royal Mail Group: Postal Review Panel](https://www.internationaldistributionservices.com/en/about-us/customer-support/postal-review-panel/), [POSTRS](https://www.cedr-assist.com/consumer/postrs/help-guides/) – Royal Mail 最终答复与 90 个自然日后的独立裁决
+- [Royal Mail: Pay customs fees](https://help.royalmail.com/personal/s/article/Pay-customs-fees) – “Fee to pay”缴费卡、8 英镑手续费、21 天（在线 19 天）、39 英镑与 135 英镑界线
+- [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – BOR 286 退税表及北爱尔兰风险商品 2 欧元处理费
 - [Revenue: Union Handling Fee press release](https://www.revenue.ie/en/corporate/press-office/press-releases/2026/pr-092926-handling-fee.aspx) – 自 2026 年 11 月 1 日起每件 2 欧元（同类商品合算一件）、涵盖大不列颠寄出货物、由商家或派送方缴纳并可转嫁，爱尔兰可在派送前收取
 - [GOV.UK: Avoid and report internet scams and phishing](https://www.gov.uk/report-suspicious-emails-websites-phishing) – 7726 短信举报与 report@phishing.gov.uk
 - [UPU: S10 standard, Identification of postal items](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) – 校验位、发件国邮政代码与每件邮件唯一编号规则

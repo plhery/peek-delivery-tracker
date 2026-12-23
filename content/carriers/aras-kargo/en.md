@@ -3,7 +3,7 @@ title: Aras Kargo tracking: numbers and statuses in English
 description: Track Aras Kargo Turkey in English: 13-digit numbers (60/65), Turkish status meanings (TESLİMAT ŞUBESİNDE, YOLDA, TESLİM EDİLDİ), failed delivery and help.
 slug: aras-kargo-tracking
 published: 2026-11-02
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Aras Kargo (Aras Cargo) is a Turkish courier whose official tracker at kargotakip.araskargo.com.tr prints every scan in Turkish. Paste the 13-digit tracking number from your shop or sender into the box above to track your parcel on Turkish time, and use the tables below to read statuses such as `TESLİMAT ŞUBESİNDE`, `YOLDA` and `TESLİM EDİLDİ` in English.
@@ -71,7 +71,7 @@ A parcel goes from the Aras branch that takes it in, through transfer centres (t
 
 **Outside the delivery area.** `ALICI ADRESİ DAĞITIM ALANI DIŞINDA` means the branch doesn't deliver to your address: ask the shop what happens next.
 
-**What this page can't tell you.** Peek couldn't read Aras Kargo's own pages, so this page gives no delivery times, number of attempts, holding periods or pickup rules. Aras's tracker, as Peek reads it, names no pickup point. For a missed parcel, see [missed delivery](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
+**Delivery times and missed parcels.** [Aras's terms](https://www.araskargo.com.tr/en/legal/contract-of-carriage) give 1 working day to provincial centres up to 600 km away and 2 working days beyond that. If nobody can take the parcel, Aras sends a text message and you collect it at the branch, which keeps it for 3 days at most. A parcel that can't be delivered goes back to the sender. Aras's tracker, as Peek reads it, names no pickup point. For a missed parcel, see [missed delivery](guide:missed-delivery) and [uncollected parcels](guide:uncollected-parcel).
 
 ## Aras Kargo tracking not updating, lost or returned
 
@@ -87,7 +87,7 @@ A parcel goes from the Aras branch that takes it in, through transfer centres (t
 
 ## Aras Kargo customer service and contact
 
-Peek couldn't read Aras Kargo's website, so this page lists no phone number or email: Peek gives only contacts read on a carrier's own pages.
+Aras Kargo's call centre answers on 444 25 52, Monday to Saturday, 8.30 a.m. to 6 p.m. Turkish time; the head office number is +90 216 538 55 00. Both are on its [contact page](https://www.araskargo.com.tr/en/contact), in English too, and you can write through its [feedback form](https://www.araskargo.com.tr/en/support/write-to-us).
 
 For an order from a shop, ask the shop first: it booked the delivery. On Peek, the place of each movement names the branch or transfer centre, and the delivery's place is the branch that delivered it: give that name when you ask.
 
@@ -127,7 +127,7 @@ That Turkish message means no result was found for the number entered — usuall
 
 ### Who do I contact if an Aras Kargo parcel is delayed, missing or outside the delivery area?
 
-Contact the shop or sender first (they booked the delivery), and quote the branch name shown on Peek's latest scan. If you see `ALICI ADRESİ DAĞITIM ALANI DIŞINDA`, the branch doesn't serve your address — ask the seller what happens next. Peek couldn't read Aras Kargo's site, so this page lists no phone number or email.
+Contact the shop or sender first (they booked the delivery), and quote the branch name shown on Peek's latest scan. If you see `ALICI ADRESİ DAĞITIM ALANI DIŞINDA`, the branch doesn't serve your address — ask the seller what happens next. Aras Kargo's call centre answers on 444 25 52, Monday to Saturday, 8.30 a.m. to 6 p.m. Turkish time.
 
 :::sources
 - [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – names, the 13-digit number and the 60 and 65 shape, the tracker and its link, its sections and Turkish wordings with their stages, the not-found message, planned delivery day, times on Turkish time, what Peek leaves out

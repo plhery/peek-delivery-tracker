@@ -3,7 +3,7 @@ title: Chronopost seguimiento: paquete desde Francia y estados
 description: Seguimiento de Chronopost desde Francia a España: formato del código, estados en francés traducidos, relación con SEUR y DPD, puntos Pickup y atención al cliente.
 slug: chronopost-seguimiento
 published: 2026-11-14
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Chronopost es el servicio de paquetería urgente del grupo francés La Poste dentro de Geopost (el mismo grupo de DPD y [SEUR](carrier:seur)) y, según La Poste Groupe, envía paquetes desde Francia a 230 países. Pega tu código en la casilla de arriba o consúltalo en chronopost.fr para ver qué significa cada estado en francés, qué ocurre al llegar a España y cómo actuar si hay retraso o incidencia.
@@ -77,7 +77,7 @@ Después vuelve automáticamente al remitente ([paquete no recogido](guide:uncol
 Además de la página de contacto en chronopost.fr, La Poste Groupe, Geopost y Pickup citan (a 14 de noviembre de 2026):
 
 - **Léonard**, chatbot de Chronopost que deriva los casos complejos a un agente.
-- **Teléfono:** `09 69 39 13 91` (número francés, útil si faltan códigos de recogida).
+- **Teléfono:** `09 69 39 13 91` (número francés sin recargo, útil si faltan códigos de recogida), de lunes a viernes de 8:00 a 19:00, salvo festivos, y los sábados de 8:00 a 12:00.
 - **Shop2Shop** (como envíos de leboncoin): chronoshop2shop.fr.
 
 Si una reclamación escrita, fechada y firmada a Chronopost lleva dos meses sin respuesta o esta no te convence, puedes acudir al *Médiateur du Groupe La Poste* dentro del año siguiente a la reclamación.

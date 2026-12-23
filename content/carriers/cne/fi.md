@@ -3,7 +3,7 @@ title: CNE Express seuranta: 3A5V-numerot, tilat ja yhteystiedot
 description: Seuraa CNE Express -pakettia (递一物流) Kiinasta: 3A5V…-tunnus, Arrived at destination ja tulli, paikalliset jakelijat, toimitusajat ja yhteystiedot.
 slug: cne-express-paketin-seuranta
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-24
 ---
 
 Seuraa Kiinasta tulevaa CNE Express -pakettia (递一物流, CNE EXPRESS CO LTD, perustettu Shanghaissa 2003) liittämällä sen `3A5V` + 9 numeron tunnus yllä olevaan kenttään tai [CNE:n englanninkieliseen seurantaan](https://www.cne.com/en/track). CNE lähettää rajat ylittäviä tilauksia eBayn, Walmartin, TikTokin, Temun ja SHEINin myyjien puolesta ja luovuttaa loppujakelun paikallisille kumppaneille, kuten USPS:lle, Royal Mailille, DHL:lle, La Postelle, Evrille, GLS:lle tai DPD:lle — tarkista `Last mile number` CNE:n seurannan kohdasta `Shipment Information` tai anna Peekin seurata tunnistettuja luovutuksia automaattisesti.
@@ -93,7 +93,7 @@ CNE:n asiakkaita ovat lähetyksen tilanneet myyjät: jos paketti on myöhässä,
 CNE:n [yhteystietosivulla](https://www.cne.com/en/about/contact):
 
 - **Palvelunumero**: 400-021-5600, kiinalainen palvelunumero, jota CNE kutsuu nimellä National Service Hotline.
-- **Shanghain pääkonttori**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Shanghain pääkonttori**: +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
 - **Aukioloajat**: 08:30–18:00, maanantaista sunnuntaihin. CNE ei ilmoita aikavyöhykettä; sen lajittelukeskukset toimivat ympäri vuorokauden.
 - **Verkkolomake**: neuvontalomake samalla sivulla. Valitse tyypiksi `Complaint` ja anna puhelinnumerosi, sähköpostisi, nimesi, seurantanumerosi ja viestisi.
 
@@ -129,7 +129,7 @@ CNE:n palvelusivuilla annetaan viiteajoiksi 3–8 arkipäivää CNE Priority Exp
 
 ### Miten otan yhteyttä CNE Expressiin juuttuneesta tai kadonneesta paketista?
 
-Kysy ensin myyjältä, sillä sopimus CNE:n kanssa on myyjällä. Tavoittaaksesi CNE:n suoraan soita sen kiinalaiseen palvelunumeroon `400-021-5600` tai Shanghain toimistoon `021-5109 6677` (08:30–18:00, maanantaista sunnuntaihin, aikavyöhykettä ei ole mainittu) tai lähetä neuvontalomake osoitteessa [cne.com/en/about/contact](https://www.cne.com/en/about/contact) tyypillä `Complaint`.
+Kysy ensin myyjältä, sillä sopimus CNE:n kanssa on myyjällä. Tavoittaaksesi CNE:n suoraan soita sen kiinalaiseen palvelunumeroon `400-021-5600` tai Shanghain toimistoon `+86 21-5109 6677` (08:30–18:00, maanantaista sunnuntaihin, aikavyöhykettä ei ole mainittu) tai lähetä neuvontalomake osoitteessa [cne.com/en/about/contact](https://www.cne.com/en/about/contact) tyypillä `Complaint`.
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – seuranta, tilanimikkeet, tapahtumarivit, Shipment Information, View POD

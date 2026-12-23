@@ -3,7 +3,7 @@ title: Cainiao sekimas: numeriai, būsenos ir kontaktai
 description: Sekite Cainiao siuntą iš AliExpress: kurie numeriai priklauso Cainiao, ką reiškia kiekviena būsena, kur laukia neatsiimta siunta ir kam rašyti.
 slug: cainiao-siuntos-sekimas
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-24
 ---
 
 Cainiao yra Alibaba logistikos grupė: ji siunčia į užsienį tokių platformų kaip AliExpress pardavėjų siuntas, o jos sekimo svetainė [global.cainiao.com](https://global.cainiao.com/) seka tik Cainiao ir AliExpress siuntas. Įveskite numerį ten arba aukščiau esančiame laukelyje. AliExpress svetainėje numeris yra skiltyje My Orders: raskite užsakymą ir spustelėkite Tracking.
@@ -69,7 +69,7 @@ Ispanijoje, kur Cainiao turi nuosavą tinklą ir nurodo [Ecoscooting](carrier:ec
 Pagal 2026 m. spalio 9 d. duomenis angliškas Cainiao kontaktų puslapis nenurodo jokio telefono numerio. Jame pateikiama:
 
 - **El. paštas**: cainiaoglobalcs@service.cainiao.com, kaip „Customer Service“, nenurodant, kam jis skirtas.
-- **AliExpress užsakymai**: nuoroda į AliExpress klientų aptarnavimą, kurio Help Center siūlo „Online Service“, pažymėtą 24/7.
+- **AliExpress užsakymai**: nuoroda į AliExpress klientų aptarnavimą, kurio Help Center siūlo „Online Service“.
 
 Kinų svetainės numeriai skirti Kinijai ir prekybininkams. Pradėkite nuo pardavėjo arba AliExpress, tada kreipkitės į sekime nurodytą vežėją.
 

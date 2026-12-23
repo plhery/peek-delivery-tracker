@@ -3,7 +3,7 @@ title: iMile Sendungsverfolgung: Nummer, Status, Zustellung
 description: iMile Sendungsverfolgung in Deutschland, Österreich und der Schweiz: wie die Nummer aussieht, was die Status heißen, wer zustellt und wie du iMile erreichst.
 slug: imile-sendungsverfolgung
 published: 2026-10-22
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 iMile ist ein Zustelldienst für den Onlinehandel, 2017 in Dubai gegründet. Er bringt Pakete über Grenzen, auch aus China, und hat Gesellschaften in Deutschland (Düsseldorf) und Österreich (Wien). Verfolge die Nummer auf iMiles [Tracking-Seite](https://www.imile.com/en/track) oder oben im Feld. Die Nummer bekommst du vom Shop, in den Versanddaten deiner Bestellung.
@@ -91,9 +91,9 @@ Weitere Gründe, die der Fahrer eintragen kann, neben `User not at home`: `wrong
 
 ## iMile Kontakt und Kundenservice
 
-Stand 22. Oktober 2026 nennt iMile diese Wege:
+Stand 23. Dezember 2026 nennt iMile diese Wege:
 
-- **Deutschland**: E-Mail kundenservice.de@imile.me auf der Seite der Bürostandorte, im Impressum de@imile.me. Eine Telefonnummer gibt iMile für Deutschland nicht an.
+- **Deutschland**: Telefon +49 211 90760157 und E-Mail kundenservice.de@imile.me auf der Seite der Bürostandorte, im Impressum de@imile.me.
 - **Österreich**: Telefon +43 6641974808 und E-Mail customerservice-at@imile.me, im Impressum und auf der Seite der Bürostandorte.
 - **Schweiz**: kein Kontakt.
 - **iMile Chat**: Der Chat-Button unten rechts auf imile.com öffnet einen virtuellen Assistenten, der auch Deutsch spricht.
@@ -117,7 +117,7 @@ Der letzte Scan zeigt, in welcher Phase es ist, und das Zentrum in den Klammern 
 
 ### Wer liefert iMile-Pakete in Deutschland aus?
 
-iMile sagt es nicht. Die Datenschutzerklärung der deutschen GmbH spricht von Subunternehmern für die letzte Meile und Fahrern, ohne Namen. Frag im Zweifel den Shop oder schreib an kundenservice.de@imile.me.
+iMile sagt es nicht. Die Datenschutzerklärung der deutschen GmbH spricht von Subunternehmern für die letzte Meile und Fahrern, ohne Namen. Frag im Zweifel den Shop oder iMiles Kundenservice (+49 211 90760157, kundenservice.de@imile.me).
 
 ### Was bedeutet Order Submited bei iMile?
 

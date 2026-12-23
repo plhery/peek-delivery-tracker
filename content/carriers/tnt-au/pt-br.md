@@ -3,7 +3,7 @@ title: Rastreio TNT Australia: códigos domésticos, status e ajuda
 description: Rastreie envios domésticos TNT Australia: códigos de 3 letras + 9 dígitos, status de depósito, reentrega de segunda a sexta e suporte 13 11 50.
 slug: tnt-australia-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-24
 ---
 
 A TNT Australia (*TNT Express Australia*, em integração com a FedEx Express) transporta encomendas, documentos e paletes por toda a Austrália por meio de seus depósitos ([tnt.com/express/en_au](https://www.tnt.com/express/en_au/site/home.html)). Remessas internacionais usam um rastreador separado (veja [TNT](carrier:tnt)); já remessas domésticas australianas contam com consulta dedicada em [tntexpress.com.au](https://www.tntexpress.com.au/interaction/Trackntrace.aspx).
@@ -41,7 +41,7 @@ A página doméstica da TNT Australia exibe quatro colunas — `Status`, `Date`,
 
 A [Central de Ajuda da TNT Australia](https://www.tnt.com/express/en_au/site/support.html) orienta como proceder se perder uma entrega ou precisar reagendar:
 
-- **Se o motorista deixou aviso:** use o serviço de reentrega da TNT (*Re-delivery Service*) para marcar nova data.
+- **Se o motorista deixou aviso:** digite o número do aviso no site [Sorry We Missed You](https://www.tnt.com.au/swmy/) da TNT para marcar nova entrega ou a retirada no depósito. Se o aviso disser que o pacote está em uma loja (FedEx / TNT Local Exchange), você tem [7 dias a partir da tentativa de entrega](https://www.tnt.com/express/en_au/site/shipping-services/tnt-local-exchange.html) para retirá-lo com o aviso e um documento com foto; depois disso, ele volta ao remetente.
 - **Se não houve aviso (ou ainda não houve tentativa):** fale com a TNT Australia informando o código da remessa, endereço completo e data desejada.
 - **Reentregas somente de segunda a sexta:** a TNT Australia esclarece que reentregas reagendadas ocorrem apenas de segunda a sexta-feira.
 - **`New delivery address required`:** o pacote permanece no depósito indicado na coluna `Depot` até você fornecer outro endereço ou retirá-lo; contate a TNT Australia. Veja também o [guia de entrega não realizada](guide:missed-delivery) e [quando o rastreio para de atualizar](guide:tracking-not-updating).

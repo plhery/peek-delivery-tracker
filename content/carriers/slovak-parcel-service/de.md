@@ -3,7 +3,7 @@ title: Slovak Parcel Service (SPS) Tracking: Status und Hilfe
 description: Verfolge ein SPS-Paket in der Slowakei: Nummernformat, slowakische Statusmeldungen, Balíkovo-Boxen, Reklamationen und Kontakt.
 slug: slovak-parcel-service-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-24
 ---
 
 Slovak Parcel Service (SPS) ist ein slowakischer Paketdienst, der seit 2002 zur [Österreichischen Post](carrier:austrian-post) gehört und Shop-Pakete in der gesamten Slowakei an die Haustür, in eine Balíkovo-Box oder an einen Partnershop liefert. Deine Sendungsnummer steht in der Versandmail des Shops oder in der SMS bzw. E-Mail von SPS: Gib sie auf sps-sro.sk ein oder füge sie oben ins Feld ein.
@@ -73,7 +73,7 @@ Von dort leitet die Seite zu mySPS (mysps.sk) weiter, das eine Fortschrittsleist
 
 Laut sps-sro.sk:
 
-- **Telefon:** deine lokale Vorwahl gefolgt von 16877, nennt SPS; die Zentrenliste führt 02/16877 für Bratislava, Banská Bystrica, Trenčín, Trnava und Žilina, 055/16877 für Košice sowie 037/16877 für Nitra auf. Aus dem Ausland: +421 2 168 77.
+- **Telefon:** 02/16877, laut Zentrenliste von SPS die Nummer aller Zentren, auch Košice und Nitra. Aus dem Ausland: +421 2 168 77.
 - **Erreichbarkeit:** jeden Werktag von 8:00 bis 16:30 Uhr (slowakische Zeit).
 - **mySPS:** SPS empfiehlt mysps.sk für die schnellste Bearbeitung – Tracking rund um die Uhr und Kundenservice-Anfragen.
 - **E-Mail oder Chat:** für Empfänger nicht aufgeführt.
@@ -90,7 +90,7 @@ Die Scan-Zeiten von SPS enthalten keine Zeitzone: Peek liest sie nach slowakisch
 
 ### Wie lautet die Telefonnummer von Slovak Parcel Service?
 
-Wähle deine lokale Vorwahl gefolgt von 16877, etwa 02/16877 in Bratislava, oder +421 2 168 77 aus dem Ausland. Die Leitungen sind werktags von 8:00 bis 16:30 Uhr (slowakische Zeit) besetzt.
+Wähle 02/16877 oder +421 2 168 77 aus dem Ausland. Die Leitungen sind werktags von 8:00 bis 16:30 Uhr (slowakische Zeit) besetzt.
 
 ### Wie lange bewahrt SPS ein Paket in einer Balíkovo-Box auf?
 

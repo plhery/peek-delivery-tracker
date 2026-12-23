@@ -3,7 +3,7 @@ title: Rastreamento CNE Express: códigos 3A5V, status e contato
 description: Rastreie encomendas da CNE Express (递一物流) da China: formato 3A5V, status explicados, quem entrega no destino, alfândega na UE e contato.
 slug: rastreamento-cne-express
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 A CNE Express (递一物流, CNE EXPRESS CO LTD) é uma empresa de logística internacional sediada em Xangai, China, fundada em 2003. Ela envia encomendas ao exterior para vendedores online — incluindo lojas no eBay, Walmart, TikTok, Temu e SHEIN —, despacha em voos saindo da China e entrega a um parceiro local no país de destino para o trecho final. Consulte o código no [rastreador da CNE](https://www.cne.com/en/track), em inglês, ou cole-o na caixa acima. Quem contrata a CNE é o vendedor, que fornece o código nos detalhes de envio do pedido.
@@ -93,7 +93,7 @@ Os clientes da CNE são os vendedores que contratam o frete: em caso de atraso, 
 Na [página Contact us da CNE](https://www.cne.com/en/about/contact):
 
 - **Central:** 400-021-5600, linha de atendimento na China chamada de National Service Hotline.
-- **Matriz em Xangai:** 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Xangai.
+- **Matriz em Xangai:** +86 21-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Xangai.
 - **Horário:** das 08h30 às 18h, de segunda a domingo (a CNE não informa fuso; seus centros de triagem operam 24 horas).
 - **Formulário online:** formulário na mesma página. Escolha `Complaint` como tipo e informe telefone, e-mail, nome, código de rastreamento e mensagem.
 

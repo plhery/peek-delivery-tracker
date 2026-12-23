@@ -3,7 +3,7 @@ title: Suivi DPD Belgium : statuts, livraison et contact
 description: Suivre un colis DPD en Belgique : numéro à 14 chiffres, statuts DPD, jours de livraison, points Pickup, colis manquant et contact.
 slug: suivi-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-24
 ---
 
 DPD Belgium est DPD (Belgium) N.V., la filiale DPD qui livre les colis en Belgique. Suis un colis avec le numéro de colis à 14 chiffres : sur le Track & Trace de DPD sur dpd.com/be, dans l'application myDPD ou dans le champ ci-dessus.
@@ -85,7 +85,6 @@ L'expéditeur est le client de DPD et peut ouvrir un dossier auprès de DPD : DP
 Peek ne peut pas contacter DPD ni le magasin à ta place. Sur les pages de DPD Belgium :
 
 - **Téléphone :** 070/222 222 (0,30 € par minute), du lundi au vendredi de 8 h à 18 h (heure belge).
-- **Chatbot :** DPD oriente aussi les destinataires vers son chatbot.
 - **Formulaire de dossier :** si tu as déjà contacté l'expéditeur et que le problème persiste, la page de contact de DPD propose un formulaire pour ouvrir un dossier auprès du service client.
 
 Le site de DPD est disponible en français, néerlandais et anglais. DPD ne précise pas quelles langues parlent ses conseillers téléphoniques.
@@ -134,7 +133,7 @@ Le 070/222 222 (0,30 € par minute), du lundi au vendredi de 8 h à 18 h (heure
 - [DPD Belgium : Does DPD deliver on Saturdays?](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/) – livraison à domicile le samedi, points relais
 - [DPD Belgium : Delivered but not arrived](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/) – endroit sûr, voisins, service client
 - [DPD Belgium : Support and help](https://www.dpd.com/be/en/contact/) – expéditeur en premier, téléphone, formulaire
-- [DPD Belgium : Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horaires téléphoniques, chatbot
+- [DPD Belgium : Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horaires téléphoniques, formulaire web
 - [DPD Belgium : Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – colis perdus ou abîmés, horaires téléphoniques
 - [DPD Belgium : Legal notice](https://www.dpd.com/be/en/legal-notice/) – conditions d'utilisation du site DPD (Belgium) NV
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de 3 € par type de produit jusqu'à 150 € depuis le 1er juillet 2026, frais de dossier de 2 € depuis le 1er novembre 2026

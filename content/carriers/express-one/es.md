@@ -3,7 +3,7 @@ title: Seguimiento Express One: estados, puntos y contacto
 description: Sigue un paquete de Express One en Hungría: de dónde sale el número, significado de estados, puntos de recogida, taquillas y contacto.
 slug: seguimiento-express-one
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Express One Hungary es una mensajería húngara propiedad de [Austrian Post](carrier:austrian-post) que reparte para tiendas online con unos 700 repartidores y más de 2300 puntos de recogida y taquillas. Sigue un paquete con su ID de paquete en [tracking.expressone.hu](https://tracking.expressone.hu/) o pégalo en el recuadro de arriba. El número llega en el correo que envía Express One cuando el paquete queda registrado y entra en su red.
@@ -114,7 +114,7 @@ No. También pertenecen a Austrian Post, pero son empresas independientes; esta 
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – horarios, 3, 2 y 7 días
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 horas en taquilla
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – contenido de notificaciones, ninguna en exportación, 250 000 Ft en efectivo en Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – filial
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – filiales Express One en otros países
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – filial
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – filiales Express One en otros países
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – datos leídos por Peek
 :::

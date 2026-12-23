@@ -1,12 +1,12 @@
 ---
 title: Suivi XLCourier : codes XLC, colis lourds UK et aide
-description: Suis un colis volumineux XLCourier (XL Courier UK) : formats XLC et ZX, codes 100–1600, délais 30–70 kg, preuve POD et contact à Birmingham.
+description: Suis un colis volumineux XLCourier (XL Courier UK) : formats XLC et ZX, codes 100–1600, délais 30–90 kg, preuve POD et contact à Birmingham.
 slug: suivi-xlcourier
 published: 2026-11-24
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
-XLCourier (*XL Courier Limited*, basé à Birmingham) est un transporteur britannique spécialisé dans les livraisons B2B et e-commerce lourdes et volumineuses — en particulier les colis de 30 à 70 kg comme les meubles, l’électroménager, les vélos électriques, les batteries de grande capacité, les appareils de fitness et le matériel fragile ou industriel. Exploitant sa propre flotte dans le nord-est, l’est et le sud de l’Angleterre ainsi qu’une distribution nationale au Royaume-Uni, XLCourier annonce un délai moyen de 1 à 3 jours ouvrables avec suivi GPS en direct et preuve de livraison électronique (POD). Tu peux suivre un colis sur [la page Track Your Order de XLCourier](https://www.xlcourier.com/trackOrder), ou coller ton numéro dans le champ ci-dessus.
+XLCourier (*XL Courier Limited*, basé à Birmingham) est un transporteur britannique spécialisé dans les livraisons B2B et e-commerce lourdes et volumineuses — en particulier les colis de 30 à 90 kg comme les meubles, l’électroménager, les vélos électriques, les batteries de grande capacité, les appareils de fitness et le matériel fragile ou industriel. Exploitant sa propre flotte dans le nord-est, l’est et le sud de l’Angleterre ainsi qu’une distribution nationale au Royaume-Uni, XLCourier annonce un délai moyen de 1 à 3 jours ouvrables avec suivi GPS en direct et preuve de livraison électronique (POD). Tu peux suivre un colis sur [la page Track Your Order de XLCourier](https://www.xlcourier.com/trackOrder), ou coller ton numéro dans le champ ci-dessus.
 
 ## Numéros de suivi XLCourier : formats XLC et ZX
 
@@ -40,7 +40,7 @@ XLCourier utilise le même titre `Scheduled` pour le code `200` (enlèvement che
 
 Selon [xlcourier.com](https://www.xlcourier.com/) et [la page About Us de XLCourier](https://www.xlcourier.com/aboutUs) :
 
-- **Articles lourds et spécialisés :** conçu pour les colis de 30–70 kg et hors gabarit tels que canapés, meubles, gros électroménager, vélos et trottinettes électriques, stations d’énergie portables / batteries haute capacité, appareils de musculation, verre/téléviseurs et équipements industriels, manipulés avec chariots élévateurs et sangles matelassées.
+- **Articles lourds et spécialisés :** conçu pour les colis de 30–90 kg et hors gabarit tels que canapés, meubles, gros électroménager, vélos et trottinettes électriques, stations d’énergie portables / batteries haute capacité, appareils de musculation, verre/téléviseurs et équipements industriels, manipulés avec chariots élévateurs et sangles matelassées.
 - **Délais et notifications :** XLCourier annonce un délai moyen de **1 à 3 jours ouvrables**, avec assistance client au Royaume-Uni par chat en direct, WhatsApp, SMS et e-mail ainsi qu’un suivi GPS du livreur le jour de la livraison.
 - **Preuve de livraison électronique (POD) :** les chauffeurs recueillent une signature numérique du destinataire et des photos POD sous plusieurs angles à la livraison.
 
@@ -80,7 +80,7 @@ Tu peux choisir les réglages d’alerte « Chaque scan », « Étapes important
 
 ### Qu’est-ce que XLCourier au Royaume-Uni ?
 
-XLCourier (*XL Courier Limited*, basé à Birmingham) est un transporteur britannique spécialisé dans les colis lourds et volumineux (généralement 30–70 kg) tels que meubles, électroménager, vélos électriques, batteries haute capacité et matériel de fitness.
+XLCourier (*XL Courier Limited*, basé à Birmingham) est un transporteur britannique spécialisé dans les colis lourds et volumineux (généralement 30–90 kg) tels que meubles, électroménager, vélos électriques, batteries haute capacité et matériel de fitness.
 
 ### À quoi ressemble un numéro de suivi XLCourier ?
 
@@ -95,7 +95,7 @@ Sur [xlcourier.com](https://www.xlcourier.com/), XLCourier indique un délai moy
 Écris à `customerservice@xlcourier.com` ou appelle le `07476 947927` avec ton numéro `XLC`. XLCourier propose aussi un chat en direct, WhatsApp et SMS sur [xlcourier.com](https://www.xlcourier.com/).
 
 :::sources
-- [XLCourier : Home](https://www.xlcourier.com/) – transporteur britannique de colis lourds/volumineux (30–70 kg), délai moyen 1–3 jours ouvrables, GPS en direct, signature POD et couverture UK
+- [XLCourier : Home](https://www.xlcourier.com/) – transporteur britannique de colis lourds/volumineux (30–90 kg), délai moyen 1–3 jours ouvrables, GPS en direct, signature POD et couverture UK
 - [XLCourier : About Us](https://www.xlcourier.com/aboutUs) – flux TMS/WMS, manutention spécialisée, POD électronique et présentation de l’entreprise
 - [XLCourier : Track Your Order](https://www.xlcourier.com/trackOrder) – portail public de suivi
 - [XLCourier : Contact Us](https://www.xlcourier.com/contactUs) – `customerservice@xlcourier.com`, `07476 947927`, contacts DE et siège à Birmingham (`Unit 40, Holly Park Industrial Estate, B24 9PB`) (URL d’aide liée par Peek)

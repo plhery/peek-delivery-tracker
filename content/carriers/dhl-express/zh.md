@@ -3,7 +3,7 @@ title: DHL Express 物流查询：10 位运单号与状态说明
 description: 查询 DHL Express 国际快递包裹：10 位运单号与 JD01 件号查找、英文物流状态中文对照、海关清关税费、派送未成功与丢件处理。
 slug: dhl-express-tracking
 published: 2026-11-24
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 将 DHL Express 运单号（waybill number）或 MyDHL+ 查询链接粘贴到上方输入框中，即可追踪包裹。DHL Express 的官方查询位于其网站（MyDHL+）和 DHL Express 手机应用中。
@@ -54,7 +54,7 @@ DHL 会循环复用旧运单号：部分单号可能附带先前旧货件的扫�
 寄往英国的非英国本土包裹，或寄往爱尔兰的欧盟外包裹，可能需要缴纳进口税费。清关期间物流会显示 `Customs clearance status updated…`、`Processed for clearance at` 或 `Clearance event`；缴清费用后显示 `Payment is received and recorded for shipment related fees`；海关放行后显示 `Clearance processing complete at`。
 
 - **英国：** 据 GOV.UK 说明，快递公司会向你发送增值税（VAT）、关税或派送相关费用的账单，并通常保管包裹约 3 周；逾期未付将退回寄件人。
-- **爱尔兰：** 自 2026 年 7 月 1 日起，大多数来自欧盟以外、货值 150 欧元及以下的包裹需按商品类别每类缴纳 3 欧元关税。如果商家结账时未代收，爱尔兰税务局（Revenue）说明快递公司会在派送前向你收取，快递公司还可能加收自己的手续费（administration fee），请向其核实金额。
+- **爱尔兰：** 自 2026 年 7 月 1 日起，大多数来自欧盟以外、货值 150 欧元及以下的包裹需按商品类别每类缴纳 3 欧元关税。如果商家结账时未代收，爱尔兰税务局（Revenue）说明快递公司会在派送前向你收取，快递公司还可能加收自己的手续费（administration fee），请向其核实金额。自 2026 年 11 月 1 日起，无论包裹货值高低，欧盟还按商品类别每类收取 [2 欧元处理费](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)。
 
 更多说明见[清关中的包裹指南](guide:customs)（英文）。
 

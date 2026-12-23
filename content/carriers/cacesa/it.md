@@ -3,7 +3,7 @@ title: Tracciamento CACESA: dogana, stati e chi consegna
 description: Segui un pacco CACESA verso Spagna o Portogallo: quale numero usare, cosa significano gli stati, pagamenti doganali, chi consegna e contatti CACESA.
 slug: tracciamento-cacesa
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-24
 ---
 
 CACESA (Compañía Auxiliar al Cargo Express, S.A.) è un agente doganale con sede a Madrid che gestisce gli acquisti online spediti dalla Cina verso la Spagna e il Portogallo: riceve i pacchi in diversi aeroporti, svolge le pratiche doganali e li affida al corriere incaricato della consegna finale. Non consegna nulla in proprio. Puoi seguire una spedizione sulla [pagina di tracciamento di CACESA](https://www.cacesa.com/en/tracking) con il numero fornito dal negozio, oppure incollando il codice nel riquadro qui sopra.
@@ -80,7 +80,7 @@ Le regole generali sono spiegate in [pacco fermo in dogana](guide:customs). Dal 
 
 CACESA non ha un sito in portoghese né una sede in Portogallo; valgono gli stessi canali per Spagna e Portogallo:
 
-- **E-mail:** atc@cacesa.com per pacchi fermi, documenti, pagamenti e abbandono (back office: postalcustomers@cacesa.com).
+- **E-mail:** atc@cacesa.com per pacchi fermi, documenti, pagamenti e abbandono (servizio clienti della sede: info@cacesa.com).
 - **Telefono:** +34 91 746 1860 (sede principale, Calle Golf 23, 28042 Madrid) o +34 91 333 54 50 (ufficio merci aeree di Madrid-Barajas e hub di Madrid). CACESA non indica orari né una linea dedicata ai destinatari.
 - **Reclami** sul servizio di CACESA: tramite il [modulo reclami](https://www.cacesa.com/en/legal-complaints), indicando riferimento della spedizione e motivo.
 - **Dov’è il pacco e quando arriva:** rivolgiti al venditore o al corriere finale.

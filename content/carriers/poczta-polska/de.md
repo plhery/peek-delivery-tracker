@@ -3,7 +3,7 @@ title: Poczta Polska Sendungsverfolgung: Nummern, Status, Abholung
 description: Sendung von Poczta Polska oder Pocztex verfolgen: Nummernformate, Statusmeldungen, Benachrichtigungen, Abholpunkte, Zoll und Kontakt.
 slug: poczta-polska-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 Poczta Polska ist das staatliche Postunternehmen Polens, und Pocztex ist dessen Kurierdienst. Du kannst Pakete und Einschreiben auf der eMonitoring-Seite von Poczta Polska verfolgen, die auch eine englische Version bietet, oder die Nummer oben ins Feld einfügen. Die Nummer steht auf dem Einlieferungsbeleg des Absenders – der Shop hat sie also –, und die SMS sowie Benachrichtigungen von Poczta Polska wiederholen sie.
@@ -121,8 +121,8 @@ Nicht als Empfänger. Laut Bedingungen von Poczta Polska darf nur der Absender A
 - [Poczta Polska: eMonitoring (Englisch)](https://emonitoring.poczta-polska.pl/?lang=en) – Beispiele, Fehlermeldung, nur informativ, kontakt@
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – polnische Version, Statusmeldungen
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – Pocztex-Tracking
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – Zustellung, Benachrichtigungen, Punkte, Automaten, Fristen, Reklamationen, Garantie
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – Awizo, Lagerung, Verlust, internationale Reklamationen
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – Zustellung, Benachrichtigungen, Punkte, Automaten, Fristen, Reklamationen, Garantie
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – Awizo, Lagerung, Verlust, internationale Reklamationen
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – Ereignisnamen und Änderungsmöglichkeit
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – Partnershops, Automaten, keine Umleitung, Contact Center
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – Benachrichtigungen, Abholpunkte, Schadensprotokoll

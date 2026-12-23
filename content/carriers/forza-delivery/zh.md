@@ -3,7 +3,7 @@ title: Forza Delivery 快递查询：FD 运单号、状态与客服
 description: 查询危地马拉、萨尔瓦多和洪都拉斯 Forza Delivery Express 包裹：FD 运单格式、西班牙语状态含义、自提网点及官方电话。
 slug: forza-delivery-kuaidi-chaxun
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Forza Delivery Express 是覆盖危地马拉、萨尔瓦多和洪都拉斯的包裹快递公司。它于 2020 年在危地马拉成立，隶属 Grupo Forza Logistics。它为网店和卖家承运包裹，提供送货上门或 Express Center 网点自提服务，并可提供货到代收订单款服务。你可以在 [Forza 官网查询页](https://rastreo.forzadelivery.com/)输入商家提供的 guía 运单号进行查询，或将该单号粘贴到上方输入框中。
@@ -48,7 +48,7 @@ Forza 使用西班牙语记录物流状态。其查询页按最新记录在前�
 
 **未派送成功。** 除非商家限制了部分选项，Forza 可能会就即将到达或派送失败的包裹通知你并提供选择：改日派送、免签收交付、更改地址，或改至 Forza 网点自提。如需预约派送，请见下文的 Programar Entrega 按钮。如果 Forza 联系不到你或你拒收包裹，条款规定包裹会退回商家。详见[错过派送怎么办](guide:missed-delivery)。
 
-**Express Center 网点自提。** 使用 Forza 的网点到网点服务（称为 Servicio Económico）时，包裹会送至 Express Center，由你前往领取。Express Center 负责收件、发件及退货。可在[危地马拉](https://www.forzadelivery.com/gt/agencias-express-center/)、[萨尔瓦多](https://www.forzadelivery.com/sv/agencias-express-center/)或[洪都拉斯](https://www.forzadelivery.com/hn/agencias-express-center-hn/)网点页面查询地址和营业时间。Forza 页面未注明网点保管期限，请直接咨询网点。详见[未领取的包裹](guide:uncollected-parcel)。
+**Express Center 网点自提。** 使用 Forza 的网点到网点服务（称为 Servicio Económico）时，包裹会送至 Express Center，由你前往领取。Express Center 可办理寄件、取件和退件。可在[危地马拉](https://www.forzadelivery.com/gt/agencias-express-center/)、[萨尔瓦多](https://www.forzadelivery.com/sv/agencias-express-center/)或[洪都拉斯](https://www.forzadelivery.com/hn/agencias-express-center-hn/)网点页面查询地址和营业时间。Forza 页面未注明网点保管期限，请直接咨询网点。详见[未领取的包裹](guide:uncollected-parcel)。
 
 **货到付款。** 通过 Forza 的 COD 服务，你可以在门口或 Express Center 收货时将订单款付给 Forza，再由 Forza 结算给商家。在危地马拉，Forza 通过该方式最高可代收 Q5,000。商家也可以让你在收货时支付运费，Forza 称其为 collect。在应付金额结清前，Forza 可以扣留包裹。
 

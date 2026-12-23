@@ -3,7 +3,7 @@ title: 荷兰邮政（PostNL）查询：NL 与 3S 单号、状态与派送
 description: 查询境外荷兰邮政（PostNL）与 Spring GDS 包裹：NL 和 3S 单号格式、postnl.post 英文状态对照、当地末端派送与客服途径。
 slug: postnl-helan-kuaidi-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-24
 ---
 
 荷兰邮政（PostNL）是荷兰的国家邮政机构。它不仅将荷兰网店的包裹和信件寄往海外，还通过其国际业务部门 Spring GDS 为全球电商卖家承运包裹。两类包裹均可在荷兰邮政国际查件网站 [postnl.post](https://postnl.post/) 查询，或直接粘贴到上方查询框中。包裹进入你所在国家后，通常由当地快递公司或国家邮政完成末端派送。运单号位于商家的发货邮件或订单页面里。
@@ -109,8 +109,8 @@ Peek 会读取 postnl.post，并在你提供邮编时读取 PostNL 自己的追�
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 个单号批量查询、进度条、扫描文案、“not found”与“incorrect”提示、目的国及联系网店指引
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13 位与 15 位 3S 条码、字母客户代码及 S10 NL 号段
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13 位 3S 及目的地、境外派送方条码、非欧盟包裹 C/CW、LA/LW、RI/RF、UL 及美国清关预缴关税补充协议
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13 位与 15 位 3S 条码、字母客户代码及 S10 NL 号段
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13 位 3S 及目的地、境外派送方条码、非欧盟包裹 C/CW、LA/LW、RI/RF、UL 及美国清关预缴关税补充协议
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – 隶属 PostNL 集团及跨境电商业务
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – 当地邮政、当地派送方、单号格式、首次扫描、运输与海关停留、已签收未收到、索赔、退件、重派及不直接对接个人收件人
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – 查件问题转交网店处理

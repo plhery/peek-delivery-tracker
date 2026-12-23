@@ -3,7 +3,7 @@ title: NACEX sekimas: numeris, būsenos ir kontaktai
 description: Sekite NACEX siuntą Ispanijoje, Portugalijoje ar Andoroje: biuro/važtaraščio formatas, ispanų būsenos, NACEX.shop punktai, terminai ir 900 100 000.
 slug: nacex-siuntos-sekimas
 published: 2026-12-04
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Sekite NACEX siuntą Ispanijoje, Portugalijoje, Andoroje ir Nyderlanduose įvedę jos siuntos numerį (4 skaitmenų franšizės biuras, pasvirasis brūkšnys ir 8 skaitmenų važtaraštis) svetainėje [nacex.es](https://www.nacex.es/) arba laukelyje viršuje. 1995 m. įkurta ir Logista grupei priklausanti NACEX valdo daugiau nei 4 000 NACEX.shop punktų ir paštomatų bei negali ieškoti pagal užsakymo numerį ar pašto kodą; dėl klientų aptarnavimo Ispanijoje skambinkite 900 100 000 arba rašykite atencion.cliente@nacex.com.
@@ -58,7 +58,7 @@ Eilutės `Solución de entrega…` yra susitarimai, o ne pabaiga: siunta vėl ju
 
 **NACEX.shop punktai:** daugiau nei 4 000 parduotuvių ir paštomatų Ispanijoje bei Portugalijoje, daugelis dirba ir savaitgaliais. Į tokį punktą siųsta siunta paruošta atsiimti kitą darbo dieną nuo 09:00 arba iki 12:00 priklausomai nuo punkto, o NACEX praneša, kai ji atvyksta. [NACEX Finder](https://www.nacex.es/irCerca.do) rodo punktus ir biurus. NACEX neskelbia saugojimo termino punktuose ar paštomatuose.
 
-**NACEX biure:** siunta saugoma iki 15 dienų, tada grąžinama siuntėjui. Praneškite biurui, kad atvykstate, ir atsiimkite nuo pirmadienio iki penktadienio; darbo valandos priklauso nuo biuro. Jei už Jus atsiima kitas asmuo, jam reikia Jūsų pasirašyto įgaliojimo ir Jūsų asmens tapatybės dokumento kopijos.
+**NACEX biure:** siunta saugoma iki 15 dienų, tada grąžinama siuntėjui. Praneškite biurui, kad atvykstate, ir atsiimkite nuo pirmadienio iki penktadienio; darbo valandos priklauso nuo biuro. Jei už Jus atsiima kitas asmuo, jam reikia Jūsų pasirašyto įgaliojimo ir Jūsų asmens tapatybės dokumento kopijos, arba saugos PIN kodo, kurį NACEX Jums siunčia SMS žinute ar el. paštu.
 
 Pristatymas šeštadieniais nuo 09:00 iki 13:00 yra papildomai mokama paslauga miestams, turintiems NACEX franšizės biurą, ir iki 15 km aplink jį; Kanarų salose tai galioja tik dokumentams. Sekmadieniai nėra darbo dienos. Siuntos galite atsisakyti prie durų pasakę kurjeriui.
 
@@ -78,13 +78,11 @@ Sekimas rodo `Entregado`, bet nieko negavote? Žr. [pristatyta, bet negauta](gui
 
 NACEX svetainėse nurodyti šie kontaktai be darbo valandų telefonui, el. paštui ar pokalbiui:
 
-- **Ispanija:** 900 100 000, nemokamas (+34 angliškuose puslapiuose, kuriuose nenurodyta, ar veikia iš užsienio), atencion.cliente@nacex.com ir tiesioginis pokalbis [kontaktų puslapyje](https://www.nacex.es/irContactenosContacto.do).
+- **Ispanija:** +34 919 34 10 05 arba 900 100 000, nemokamas (+34 angliškuose puslapiuose, kuriuose nenurodyta, ar veikia iš užsienio), atencion.cliente@nacex.com ir tiesioginis pokalbis [kontaktų puslapyje](https://www.nacex.es/irContactenosContacto.do).
 - **Andora:** atskiro telefono ar el. pašto nėra; naudokite Ispanijos kanalus ir Finder skiltį Andorai.
 - **Portugalija:** 800 200 077, nemokamas, atencao.cliente@nacex.com ir pokalbis svetainėje [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Jūsų vietinis biuras:** aukščiau esančiame NACEX Finder.
 - **Pretenzijos:** NACEX [pretenzijų puslapis](https://www.nacex.es/irReclamaciones.do).
-
-NACEX kontaktų puslapiuose WhatsApp numeris nenurodytas.
 
 ## NACEX siuntų sekimas su Peek
 
@@ -108,7 +106,7 @@ Su paslauga NACEX 19:00 H pristatymas vykdomas iki 19:00 kitą darbo dieną žem
 
 ### Kiek laiko NACEX biuras saugo siuntą?
 
-Iki 15 dienų NACEX franšizės biure, kol ji grąžinama siuntėjui; praneškite biurui ir atsiimkite nuo pirmadienio iki penktadienio (kitam asmeniui reikia Jūsų pasirašyto įgaliojimo ir asmens tapatybės dokumento kopijos).
+Iki 15 dienų NACEX franšizės biure, kol ji grąžinama siuntėjui; praneškite biurui ir atsiimkite nuo pirmadienio iki penktadienio (kitam asmeniui reikia Jūsų pasirašyto įgaliojimo ir asmens tapatybės dokumento kopijos, arba Jūsų PIN kodo).
 
 ### Ar galiu pakeisti NACEX siuntos pristatymo adresą?
 

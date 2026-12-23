@@ -3,7 +3,7 @@ title: DPD Romania Sendungsverfolgung: Status & Smart Control
 description: DPD-Romania-Paket verfolgen: 11-stellige AWB-Nummer, englische und rumänische Status, Smart Control, Locker, Zoll und Kontakt.
 slug: dpd-romania-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 DPD Romania (Dynamic Parcel Distribution S.A.) ist der Paketdienst der Geopost-Gruppe in Rumänien, dort seit 2008 aktiv, mit Sitz in Mogoșoaia (Ilfov). Jedes Paket hat eine eigene Frachtbriefnummer (*waybill* bzw. AWB): Verfolge sie auf tracking.dpd.ro (auch auf Englisch verfügbar), über den Smart-Control-Link in DPDs Liefer-SMS oder oben im Feld.
@@ -71,7 +71,7 @@ Für Erstattung oder Neuversand wende dich an den Shop, der den Vertrag mit DPD 
 
 **Beschwerden.** Sowohl Absender als auch Empfänger können binnen 6 Monaten ab Versand per DPD-Formular reklamieren: per E-Mail an reclamatii@dpd.ro, online, an einem besetzten DPD-Standort oder per Einschreiben. DPD entscheidet binnen 3 Monaten und zahlt binnen 15 Tagen nach Entscheidung. Bei Verlust oder Schaden ohne Wertangabe oder Nachnahme zahlt DPD das 5-Fache des Versandpreises. Binnen eines Jahres nach Versand kannst du dich zudem an die Regulierungsbehörde ANCOM oder an ein Gericht wenden. Siehe [verlorene Pakete](guide:lost-parcel).
 
-**Zoll.** Online-Käufe von außerhalb der EU unterliegen seit dem 1. Juli 2026 einem EU-Zoll von 3 € je Produktart auf Pakete bis 150 € und seit dem 1. November 2026 einer Unions-Bearbeitungsgebühr von 2 € je Produktart unabhängig vom Wert. Die Seiten von DPD Romania nennen nicht, wie DPD diese weitergibt: Frag den Shop, ob sie enthalten waren. DPDs Mitteilung vom 22. Dezember 2025 erklärt zudem Rumäniens feste Gebühr von 25 RON pro Nicht-EU-Paket unter 150 €, eingeführt am 1. Januar 2026: Verkäufer, Absender oder Marktplatz zahlen sie, und DPD zieht sie dort ein. Siehe [Paket beim Zoll](guide:customs).
+**Zoll.** Online-Käufe von außerhalb der EU unterliegen seit dem 1. Juli 2026 einem EU-Zoll von 3 € je Produktart auf Pakete bis 150 € und seit dem 1. November 2026 einer Unions-Bearbeitungsgebühr von 2 € je Produktart unabhängig vom Wert. Laut den Bedingungen von DPD Romania werden Einfuhrzoll, Mehrwertsteuer und andere Abgaben dem Empfänger berechnet: Frag den Shop, ob sie im Preis enthalten waren. Rumäniens eigene Gebühr von 25 RON pro Paket ist zum 1. November 2026 entfallen. Siehe [Paket beim Zoll](guide:customs).
 
 ## DPD Romania Kontakt und Kundenservice
 
@@ -126,11 +126,11 @@ Ja. Der DPD-Tracker hat eine englische Oberfläche, und Peek zeigt DPDs englisch
 - [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 bis 2 Werktage, Kartenzahlung
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – Nachnahme
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – App, Empfänger-Dashboard
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, Versuche, Lagerung, Annahmeverweigerung, Liefer- und Rücksendefristen, ANCOM
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, Versuche, Lagerung, Annahmeverweigerung, Liefer- und Rücksendefristen, Einfuhrabgaben, ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – Beschwerden, Entschädigung
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – seit 2008, Geopost
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – Gesellschaft, Hauptsitz
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – rumänische Paketgebühr
+- [ANAF: OUG 43/2026 (PDF)](https://static.anaf.ro/static/10/Anaf/legislatie/OUG_43_2026.pdf) – Ende der rumänischen Paketgebühr von 25 RON
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – gefälschte SMS und E-Mails
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll je Produktart bis 150 € seit 1. Juli 2026, 2 € Unions-Bearbeitungsgebühr seit 1. November 2026
 - [Europäische Kommission: Leitfaden zu 3-€-Zoll und Unions-Bearbeitungsgebühr (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € je Produktart unabhängig vom Wert

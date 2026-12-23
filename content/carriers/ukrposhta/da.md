@@ -3,7 +3,7 @@ title: Ukrposhta sporing: Ukraine Post-numre, statuser og told
 description: Spor en Ukrposhta-pakke (Ukraine Post): 13-cifrede og UA-numre, statusbetydninger, told og afhentning i filial samt overdragelse til Royal Mail og udlandet.
 slug: ukrposhta-sporing
 published: 2026-11-29
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Ukrposhta (Укрпошта) er Ukraines nationale postvæsen. Spor en pakke ved at indsætte nummeret i feltet ovenfor, på track.ukrposhta.ua eller i Ukrposhta-appen: 13 cifre inden for Ukraine, eller to bogstaver, ni cifre og to bogstaver til eller fra udlandet (`UA`, når den er indleveret i Ukraine). For pakker til eller fra udlandet kan Peek også følge overdragelsen hos partnerpostvæsenet under det samme internationale nummer.
@@ -59,7 +59,7 @@ Hvis intet rører sig i flere dage, se [sporing der ikke opdaterer](guide:tracki
 
 ## Ukrposhta kundeservice
 
-Ved problemer med appen oplyser Ukrposhtas Google Play-side mobile-app@ukrposhta.ua. For en pakke til eller fra udlandet, der er bortkommet eller forsinket, opret en efterlysning som beskrevet ovenfor: efter UPU's regler skal Ukrposhta tage imod den fra dig såvel som fra afsenderen.
+Du kan skrive til Ukrposhta på ukrposhta@ukrposhta.ua, og deres [kontaktcenter](https://www.ukrposhta.ua/en/kontakt-tsentr) har en online reklamation for indenlandske og internationale forsendelser. For en pakke til eller fra udlandet, der er bortkommet eller forsinket, opret en efterlysning som beskrevet ovenfor: efter UPU's regler skal Ukrposhta tage imod den fra dig såvel som fra afsenderen. Ifølge Ukrposhtas egen [liste over henvendelser](https://www.ukrposhta.ua/content/doc/contact-center/Perelik_zaiav_zvernen_kliientiv_ta_varianty_ikh_podannia_20012026.pdf) (på ukrainsk) er det gratis: online, via e-mail eller med brev.
 
 ## Sporing af Ukrposhta med Peek
 
@@ -93,5 +93,5 @@ Efter Verdenspostforeningens regler skal et nationalt postvæsen tage imod en ef
 - [Universal Parcel Scraper: Ukrposhta](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ukrposhta) – nummerformer og kontrolcifre, track.ukrposhta.ua-links, appens tjeneste og sporingen Peek læser, de engelske linjer og deres statuser, returlinjer, Kyiv-tid og trin i udlandet, hvad Peek udelader
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – fragtfirmaer Peek spørger pr. nummer, Ukraines nationale postvæsen, overdragelser til Ukrposhta (til Meest for DHL's C-numre) og fra det til Royal Mail eller Parcelforce, Nova Poshta- og Meest-numre
 - [Universal Postal Union: Convention Manual](https://www.upu.int/UPU/media/upu/files/aboutUpu/acts/06-manualsInThreeVolumes/actInThreeVolumesConventionManual202609En.pdf) – efterlysninger inden for seks måneder, Ukraines ret til at opkræve betaling for dem, erstatning til afsender eller efter skriftligt afkald til dig, skade konstateret ved levering og dens rapport
-- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – appen sporer pakker og finder filialer med postnumre, adresser og åbningstider; e-mail ved app-problemer
+- [Google Play: Ukrposhta](https://play.google.com/store/apps/details?id=ua.ukrposhta.android.app) – appen sporer pakker og finder filialer med postnumre, adresser og åbningstider
 :::

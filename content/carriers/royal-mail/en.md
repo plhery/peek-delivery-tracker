@@ -3,7 +3,7 @@ title: Royal Mail tracking: numbers, statuses and redelivery
 description: Track a Royal Mail or Parcelforce parcel: 13-character GB, 16- and 21-character numbers, status meanings, red card redelivery, customs bills and claims.
 slug: royal-mail-tracking
 published: 2026-10-13
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Royal Mail is the UK's national post, and its Track your item page tracks [Parcelforce](carrier:parcelforce) parcels as well as Royal Mail items. Paste your tracking number in the box above or enter it on Royal Mail's website to check its status, redelivery options and customs notices. Your number comes from the sender — check the shop's order confirmation, shipping email or invoice.
@@ -71,7 +71,7 @@ In Northern Ireland, goods from outside the UK and the EU may be "at risk" of en
 
 - **1st Class, 2nd Class and Signed For 1st/2nd Class:** 10 working days after the due delivery date; claim within 80 calendar days of posting.
 - **Tracked 24 and Tracked 48:** 7 working days after the due delivery date; claim within 37 calendar days of posting.
-- **Special Delivery Guaranteed:** 5 working days after the due delivery date; claim within 80 calendar days of posting (delay claims within 14 working days of posting).
+- **Special Delivery Guaranteed:** 5 working days after the due delivery date; claim within 80 calendar days of posting (refunds for late delivery within 14 days of posting).
 - **Sent from the UK to another country:** 20 working days after the due delivery date in Europe, 25 for the rest of the world; claim within 6 months of posting.
 
 Compensation is assessed on actual loss — what the item cost to buy, acquire, manufacture or repair, rather than necessarily its selling price — up to the limit for the service used. More in [lost parcels](guide:lost-parcel).
@@ -134,7 +134,7 @@ Royal Mail may not recognise a new number before its first scan, and `Sender pre
 - [Royal Mail Help & Support: Help with items left with a neighbour](https://help.royalmail.com/personal/s/article/Help-with-items-left-with-a-neighbour) – Delivery to Neighbour residential scope, Opt-Out Sticker arriving within four working days
 - [Royal Mail Help & Support: Pay customs fees](https://help.royalmail.com/personal/s/article/Pay-customs-fees) – £135 goods and £39 gift thresholds, £8 handling fee, 21 days from 'Fee to pay' card (19 days online)
 - [Royal Mail Help & Support: Find out if my item is lost or delayed](https://help.royalmail.com/personal/s/article/Find-out-if-my-item-is-lost-or-delayed) – UK and international delivery aims, Signed For two-scan tracking, waiting times before claiming loss
-- [Royal Mail Help & Support: Royal Mail Claims Centre - process and options](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options) – contact seller first for online/retail orders, sender claims for inbound international items, who claims, evidence needed, waiting periods and 37-day / 80-day / 6-month / 14-working-day deadlines, actual loss
+- [Royal Mail Help & Support: Royal Mail Claims Centre - process and options](https://help.royalmail.com/personal/s/article/Royal-Mail-Claims-Centre-process-and-options) – contact seller first for online/retail orders, sender claims for inbound international items, who claims, evidence needed, waiting periods and 37-day / 80-day / 6-month / 14-day deadlines, actual loss
 - [Royal Mail Help & Support: Marked as delivered but not received](https://help.royalmail.com/personal/s/article/Marked-as-delivered-but-not-received) – Proof of Delivery photo with postcode, checks before contacting, extra-day advice for same-day scans, contacting the sender
 - [Royal Mail Help & Support: My tracking message looks wrong](https://help.royalmail.com/personal/s/article/My-tracking-message-looks-wrong) – no tracking details yet, Signed For scanned twice
 - [Royal Mail Group (IDS): Postal Review Panel](https://www.internationaldistributionservices.com/en/about-us/customer-support/postal-review-panel/) – Postal Review Panel outside Customer Services, final stage and final response, instructions on latest email or letter

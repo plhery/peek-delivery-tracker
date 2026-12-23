@@ -3,7 +3,7 @@ title: Rastreio PostNL: códigos 3S e NL, estados e entrega
 description: Seguir encomenda PostNL fora dos Países Baixos: formato dos códigos NL e 3S, estados em postnl.post, quem entrega em Portugal ou no Brasil e como pedir ajuda.
 slug: postnl-rastreio
 published: 2026-11-17
-updated: 2026-11-21
+updated: 2026-12-24
 ---
 
 A PostNL é o operador postal dos Países Baixos. Envia para o estrangeiro encomendas e correio de lojas neerlandesas e, através da Spring GDS, o seu braço internacional, transporta pedidos de lojas online de todo o mundo. Podes seguir uns e outros no site internacional da PostNL, [postnl.post](https://postnl.post/) (em inglês), ou na caixa de pesquisa acima. Quando entra no teu país, a encomenda passa muitas vezes para o serviço postal local ou para um parceiro de distribuição. O código vem no e-mail de expedição ou na página da encomenda; se não o encontrares, vê [como encontrar o número de seguimento](guide:find-tracking-number).
@@ -105,8 +105,8 @@ Com frequência, sim. A Spring GDS, divisão internacional da PostNL, refere que
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – limite de 150 códigos, barra de progresso, respostas «not found» e «incorrect», destino e indicação para contactar a loja
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – códigos 3S de 13 ou 15 caracteres, código de cliente em letras e códigos S10 terminados em NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU com 3S de 13 caracteres (Portugal incluindo Açores e Madeira), código do parceiro estrangeiro, Parcels Non-EU com C/CW, LA/LW, RI/RF e UL/UE/UM
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – códigos 3S de 13 ou 15 caracteres, código de cliente em letras e códigos S10 terminados em NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU com 3S de 13 caracteres (Portugal incluindo Açores e Madeira), código do parceiro estrangeiro, Parcels Non-EU com C/CW, LA/LW, RI/RF e UL/UE/UM
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – empresa internacional de e-commerce integrada no grupo PostNL
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – entrega pelo serviço postal local ou parceiro local, 24–48 h até à primeira leitura, paragens em trânsito e na alfândega, entregue mas não recebido, fotografias de danos, devoluções e ausência de contacto com consumidores
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – pedidos de informação sobre seguimento remetidos para a loja online

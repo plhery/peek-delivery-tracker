@@ -3,7 +3,7 @@ title: PostNL seuranta: numerot, tilat ja toimitus ulkomaille
 description: PostNL seuranta Alankomaiden ulkopuolella: mitä NL- ja 3S-numerot tarkoittavat, mitä postnl.postin tilat sanovat, kuka toimittaa ja keneltä kysyä.
 slug: postnl-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 ---
 
 PostNL on Alankomaiden posti. Se lähettää alankomaalaisten kauppojen paketteja ja kirjeitä ulkomaille, ja kansainvälisen yksikkönsä Spring GDS:n kautta se kuljettaa verkkokauppiaiden paketteja ympäri maailmaa. Molempia seurataan PostNL:n kansainvälisellä sivustolla [postnl.post](https://postnl.post/) tai yllä olevassa kentässä. Omassa maassasi paketin toimittaa paikallinen kuljetusyhtiö, usein kansallinen posti. Numero on kaupan toimitusvahvistussähköpostissa tai tilaussivullasi.
@@ -109,8 +109,8 @@ Yleensä kansallinen posti. Spring GDS, PostNL:n kansainvälinen yksikkö, kerto
 
 :::sources
 - [PostNL: International Tracking](https://postnl.post/) – 150 numeroa, etenemispalkki, skannaustekstit, vastaukset "not found" ja "incorrect", kohdemaa, ota yhteyttä verkkokauppaasi
-- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-endpoints/send-track/barcode/guidelines) – 13- tai 15-merkkiset 3S-viivakoodit, kirjainasiakaskoodi, S10-alue NL
-- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/reference-data/product-codes-international) – Parcel EU 13-merkkinen 3S ja kohdemaat, kumppanin viivakoodi, Parcel Non-EU C ja CW, LA/LW, RI/RF, UL, Yhdysvaltain lisäsopimus tullaukselle ja ennakkoon maksetuille tulleille
+- [PostNL Developer: Barcode guidelines](https://developer.postnl.nl/docs/#/http/api-v2/api-s-v2/send-track/barcode/guidelines) – 13- tai 15-merkkiset 3S-viivakoodit, kirjainasiakaskoodi, S10-alue NL
+- [PostNL Developer: Product codes International](https://developer.postnl.nl/docs/#/http/api-v2/reference-data/product-codes-international) – Parcel EU 13-merkkinen 3S ja kohdemaat, kumppanin viivakoodi, Parcel Non-EU C ja CW, LA/LW, RI/RF, UL, Yhdysvaltain lisäsopimus tullaukselle ja ennakkoon maksetuille tulleille
 - [Spring GDS: We are Spring GDS](https://www.spring-gds.com/about-us/) – osa PostNL-konsernia, rajat ylittävä verkkokauppa
 - [Spring GDS: Track and Trace](https://www.spring-gds.com/track/) – paikallinen postipalvelu, paikallinen kumppani, numeromuoto, ensimmäinen skannaus, kuljetus- ja tullitauot, toimitettu mutta ei vastaanotettu, korvausvaatimukset, palautukset, uudelleentoimitukset, ei kuluttajayhteyttä
 - [Spring GDS: Contact us](https://www.spring-gds.com/contact-us/) – seurantakysymykset verkkokaupalle

@@ -3,7 +3,7 @@ title: Poczta Polska 波兰邮政查询：单号、状态与取件
 description: 查询波兰邮政 Poczta Polska 及 Pocztex 包裹：单号格式、英语状态中文说明、取件通知单、自提点与自提柜、清关税费与客服联系。
 slug: poczta-polska-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 Poczta Polska 是波兰国有邮政公司，Pocztex 是其旗下的快递业务。你可以在 Poczta Polska 的 eMonitoring 查询页面（提供英文版）查询包裹或挂号信，或直接将单号粘贴到上方输入框中。单号印在寄件人的交寄凭证上，因此发货商家掌握该单号，Poczta Polska 发送的短信和通知单上也会再次写明。
@@ -121,8 +121,8 @@ Poczta Polska 保证 Pocztex Kurier 在寄出后的第 5 个工作日内送达�
 - [Poczta Polska: eMonitoring (English)](https://emonitoring.poczta-polska.pl/?lang=en) – 单号示例、错误提示、仅供参考声明与 kontakt@ 邮箱
 - [Poczta Polska: eMonitoring](https://emonitoring.poczta-polska.pl/) – 波兰语查询页及状态原文
 - [Pocztex: Śledzenie przesyłek](https://www.pocztex.pl/sledzenie-przesylek/) – Pocztex 物流查询入口
-- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/08/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-24.08.2026-r.pdf) – 派送、通知单、自提点、自提柜、时效保证、期限与投诉条款
-- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/07/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity.pdf) – awizo 通知单、保管期、丢件认定与国际邮件申诉
+- [Poczta Polska: Regulamin usługi Pocztex](https://www.poczta-polska.pl/wp-content/uploads/2026/11/Regulamin-swiadczenia-uslugi-Pocztex-w-obrocie-krajowym-dla-klienta-detalicznego-obowiazuje-od-16.11.2026-r.pdf) – 派送、通知单、自提点、自提柜、时效保证、期限与投诉条款
+- [Poczta Polska: Regulamin usług powszechnych](https://www.poczta-polska.pl/wp-content/uploads/2026/12/Regulamin-swiadczenia-uslug-powszechnych-tekst-jednolity-01.08-31.12.2026.pdf) – awizo 通知单、保管期、丢件认定与国际邮件申诉
 - [Poczta Polska: Lista zdarzeń / Events list](https://www.poczta-polska.pl/wp-content/uploads/2025/02/PPSA_events_lists.pdf) – 事件名称列表及变动说明
 - [Poczta Polska: Pocztex PUNKT and AUTOMAT FAQ](https://odbiorwpunkcie.poczta-polska.pl/en/faq/) – 合作门店、自提柜、不可改派与呼叫中心
 - [Pocztex: FAQ](https://www.pocztex.pl/en/faq-en/) – 通知、取件点与破损记录

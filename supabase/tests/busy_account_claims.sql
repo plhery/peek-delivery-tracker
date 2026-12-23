@@ -41,6 +41,7 @@ do $$
 declare
   lookup jsonb;
   number text;
+  carrier text;
 begin
   if has_function_privilege('authenticated', 'private.accounts_under_way(text)', 'execute') then
     raise exception 'users can call the claims'' own function';
@@ -85,8 +86,8 @@ begin
 
   -- Lookups have no account: one under way leaves the others free, beside a busy account too.
   delete from public.sync_jobs;
-  for number in select 'BUSYLOOKUP000' || n from generate_series(1, 3) n loop
-    lookup := public.create_one_off_parcel(number, 'unknown', null, null, repeat('d', 64));
+  for number, carrier in select 'BUSYLOOKUP000' || n, (array['dhl', 'fedex', 'tnt'])[n] from generate_series(1, 3) n loop
+    lookup := public.create_one_off_parcel(number, carrier, null, null, repeat('d', 64));
     perform pg_temp.queue(number, 5);
   end loop;
   perform pg_temp.queue('BUSYTEST0001', 9);

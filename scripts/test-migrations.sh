@@ -795,28 +795,31 @@ if [[ "$listed" != "59000000-0000-4000-8000-000000000001|not_received|adapters" 
   exit 1
 fi
 
-# A worker claims no job of an account whose other job this process has under way, and two workers woken at once don't
-# take one each: the second claim waits for the first to commit (it sleeps here) and then sees it.
+# A worker claims no reader's job of an account, or of a carrier, whose other job this process has under way, and two workers
+# woken at once don't take one each: the second claim waits for the first to commit (it sleeps here) and then sees it.
 psql "$database_url" -X -q -f "$repo_root/supabase/tests/busy_account_claims.sql"
-psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
-  insert into public.packages (id, user_id, tracking_number, carrier) values
-    ('97200000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'CLAIMTEST0001', 'ups'),
-    ('97200000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'CLAIMTEST0002', 'dhl');
-  delete from public.sync_jobs;
-  insert into public.sync_jobs (user_id, package_id, kind, reason)
-  select user_id, id, 'package', 'opened' from public.packages where tracking_number like 'CLAIMTEST000_'"
-psql "$database_url" -X -q -At -v ON_ERROR_STOP=1 -c "
-  begin; select id from public.claim_reader_sync_job('host:7:a:readers'); select pg_sleep(3); commit" > /dev/null &
-first_claim=$!
-for _ in {1..100}; do
-  [[ $(psql "$database_url" -X -At -c "select count(*) from pg_stat_activity where wait_event = 'PgSleep'") == 0 ]] || break
-  sleep 0.05
+psql "$database_url" -X -q -f "$repo_root/supabase/tests/busy_carrier_claims.sql"
+for second_parcel in "10000000-0000-0000-0000-000000000001', 'CLAIMTEST0002', 'dhl" "20000000-0000-0000-0000-000000000002', 'CLAIMTEST0002', 'ups"; do
+  psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
+    insert into public.packages (id, user_id, tracking_number, carrier) values
+      ('97200000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'CLAIMTEST0001', 'ups'),
+      ('97200000-0000-0000-0000-000000000002', '$second_parcel');
+    delete from public.sync_jobs;
+    insert into public.sync_jobs (user_id, package_id, kind, reason)
+    select user_id, id, 'package', 'opened' from public.packages where tracking_number like 'CLAIMTEST000_'"
+  psql "$database_url" -X -q -At -v ON_ERROR_STOP=1 -c "
+    begin; select id from public.claim_reader_sync_job('host:7:a:readers'); select pg_sleep(3); commit" > /dev/null &
+  first_claim=$!
+  for _ in {1..100}; do
+    [[ $(psql "$database_url" -X -At -c "select count(*) from pg_stat_activity where wait_event = 'PgSleep'") == 0 ]] || break
+    sleep 0.05
+  done
+  second=$(psql "$database_url" -X -At -c "select count(*) from public.claim_reader_sync_job('host:7:b:readers')")
+  wait "$first_claim"
+  under_way=$(psql "$database_url" -X -At -c "select count(*) from public.sync_jobs where state = 'running'")
+  psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.packages where tracking_number like 'CLAIMTEST000_'"
+  if [[ "$second|$under_way" != "0|1" ]]; then
+    echo "two workers claiming at once: the second took '$second' jobs beside '$second_parcel', $under_way under way (0|1)" >&2
+    exit 1
+  fi
 done
-second=$(psql "$database_url" -X -At -c "select count(*) from public.claim_reader_sync_job('host:7:b:readers')")
-wait "$first_claim"
-under_way=$(psql "$database_url" -X -At -c "select count(*) from public.sync_jobs where state = 'running'")
-psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "delete from public.packages where tracking_number like 'CLAIMTEST000_'"
-if [[ "$second|$under_way" != "0|1" ]]; then
-  echo "two workers claiming at once: the second took '$second' jobs of the first one's account, $under_way under way (0|1)" >&2
-  exit 1
-fi

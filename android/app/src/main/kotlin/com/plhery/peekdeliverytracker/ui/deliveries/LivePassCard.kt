@@ -105,6 +105,7 @@ import com.plhery.peekdeliverytracker.core.shopSays
 import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
+import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
 import com.plhery.peekdeliverytracker.core.writtenDelivery
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -597,7 +598,10 @@ internal fun LivePassCard(
                 ParcelFlag(localizer.text("attention.generated"), "exclamationmark.triangle")
                 Text(localizer.text("link.generated", mapOf("carrier" to displayed)), color = secondary, style = type.caption.sfLines())
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage, returning = parcel.returnInProgress)
+            JourneyRail(
+                parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage,
+                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack,
+            )
         }
     }
 }

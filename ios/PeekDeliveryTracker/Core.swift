@@ -901,6 +901,12 @@ final class Localizer: ObservableObject {
         return eventDescription(description)
     }
 
+    /// A scan's words, else its stage's, "Sent back" for the return of a parcel that is (`sentBack`, `Parcel.wasSentBack`).
+    func eventWording(_ event: TrackingEvent, sentBack: Bool) -> String {
+        let stage = sentBack && event.stage == .returned ? Parcel.sentBackKey : event.stage.localizationKey
+        return eventDescription(event.description.nonEmpty ?? text(stage), template: event.template)
+    }
+
     /// "Yusuda posts a pre-written timeline, not real scans", naming `carrier`, which wrote it (`Parcel.writtenAheadOnly`).
     func writtenAheadLine(_ carrier: CarrierID) -> String {
         text("attention.writtenAhead", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])

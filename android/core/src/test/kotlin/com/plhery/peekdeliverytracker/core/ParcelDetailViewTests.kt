@@ -268,6 +268,12 @@ class ParcelDetailViewTests {
         val copies = listOf("Sorted at Z\u00fcrich", "Left the hub", "", "Left the hub", "Sorted at Zu\u0308rich").map { scan.copy(id = UUID.randomUUID(), description = it) }
         assertEquals(listOf("Left the hub", localizer.text("stage.in_transit")), localizer.relayedWordings(JournalEntry(scan, copies)))
         assertEquals(emptyList<String>(), localizer.relayedWordings(JournalEntry(scan, emptyList())))
+        // The return of a parcel sent back says so, and every other scan its own stage.
+        val back = scan.copy(stage = TrackingStage.Returned, description = "")
+        assertEquals("Returned to sender", localizer.journalWording(back))
+        assertEquals("Sent back", localizer.journalWording(back, sentBack = true))
+        assertEquals("Sorted at Zu\u0308rich", localizer.journalWording(scan, sentBack = true))
+        assertEquals(listOf("Sent back"), localizer.relayedWordings(JournalEntry(scan, listOf(back)), sentBack = true))
     }
 
     /** Under a carrier's run of the very same update, since when: its first scan's time on the row's day, else its day. */

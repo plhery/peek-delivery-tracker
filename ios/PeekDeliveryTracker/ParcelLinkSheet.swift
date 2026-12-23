@@ -680,7 +680,7 @@ private struct SharedParcelCard: View {
                 }
             }
             ExperimentalJourneyRail(stage: parcel.currentStage, written: gift ? nil : parcel.writtenAheadStep?.stage,
-                                    returning: parcel.returnInProgress,
+                                    returning: parcel.returnInProgress, sentBack: parcel.wasSentBack,
                                     tint: identity.ink.opacity(0.45), compact: true)
                 .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
                 .countsReturning(parcel)

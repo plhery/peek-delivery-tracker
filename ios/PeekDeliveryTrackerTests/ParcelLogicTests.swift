@@ -2982,6 +2982,63 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(shared.returnInProgress)
     }
 
+    /// As src/lib/parcelStatus.test.ts: a parcel whose carrier is not known to say when its sender has it (`sent_back`) says
+    /// "Sent back", on its way and at its carrier's last word alike, and stays in the list as it did.
+    @MainActor
+    func testAParcelSentBackSaysSoOnItsWayAndAtItsCarriersLastWord() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let id = UUID()
+        let start = event(id, .exception, "2026-12-01T10:00:00Z")
+        let now = try XCTUnwrap(DateParser.date("2026-12-03T12:00:00Z"))
+        var moving = makeParcel(id: id, events: [start, event(id, .inTransit, "2026-12-02T08:00:00Z")])
+        moving.sentBack = true
+        var under = moving
+        under.returnScan = start.id
+        var told = moving
+        told.trackingEvents.append(event(id, .returned, "2026-12-03T09:00:00Z"))
+
+        for parcel in [under, told] {
+            XCTAssertTrue(parcel.wasSentBack)
+            localizer.language = .en
+            XCTAssertEqual(localizer.parcelStatus(parcel, now: now), "Sent back")
+            XCTAssertEqual(localizer.widgetStatus(parcel, now: now), "Sent back")
+            XCTAssertEqual(parcel.displayStatus.tone, .warning)
+            XCTAssertEqual(parcel.lookStage, .returned)
+            localizer.language = .de
+            XCTAssertEqual(localizer.parcelStatus(parcel, now: now), "Zurückgeschickt")
+        }
+        localizer.language = .en
+        XCTAssertTrue(under.isActive)
+        XCTAssertEqual(under.notice(now: now)?.text(for: under, localizer, now: now), "Sent back")
+        XCTAssertFalse(told.isActive)
+
+        // A scan of the return without words says so, every other scan its own stage.
+        var back = event(id, .returned, "2026-12-03T09:00:00Z")
+        back.description = ""
+        XCTAssertEqual(localizer.eventWording(back, sentBack: true), "Sent back")
+        XCTAssertEqual(localizer.eventWording(back, sentBack: false), "Returned to sender")
+        back.stage = .inTransit
+        XCTAssertEqual(localizer.eventWording(back, sentBack: true), "In transit")
+
+        // Called off or delivered after all, the server's word alone says nothing.
+        XCTAssertFalse(moving.wasSentBack)
+        XCTAssertEqual(localizer.parcelStatus(moving, now: now), "In transit")
+        var delivered = told
+        delivered.trackingEvents.append(event(id, .delivered, "2026-12-03T10:00:00Z"))
+        XCTAssertEqual(localizer.parcelStatus(delivered, now: now), "Delivered")
+
+        // A parcel read through a link keeps it.
+        let shared = Parcel(shared: PublicPackage(
+            id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-11-29T08:00:00Z",
+            sentBack: true, syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
+            trackingEvents: told.trackingEvents
+        ))
+        XCTAssertEqual(localizer.parcelStatus(shared, now: now), "Sent back")
+    }
+
     /// As src/peek/ParcelPage.test.tsx: a shared parcel's card sends its reader to the sender, on the way back and once back.
     @MainActor
     func testASharedParcelsCardSaysWhoToAskAboutAReturn() {
@@ -3013,6 +3070,8 @@ final class ParcelLogicTests: XCTestCase {
     func testAReturnInProgressCountsAsShown() throws {
         XCTAssertEqual(ReturningShown.action, "parcel-returning-shown")
         XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(ReturningShown.action))
+        XCTAssertEqual(SentBackShown.action, "parcel-sent-back-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(SentBackShown.action))
     }
 
     /// As src/lib/roundOverShown.ts: a card or a page showing a round that is over counts once a day for each parcel.

@@ -449,6 +449,13 @@ extension Parcel {
         return !currentStage.isFinal
     }
 
+    /// The words of a parcel sent back (`wasSentBack`), whose stage is on its way back or `returned`.
+    static let sentBackKey = "stage.sent_back"
+
+    /// Whether the parcel reads "Sent back" (`sentBack`): on its way back with a carrier that is not known to say when its
+    /// sender has it, so neither "Return in progress", which would never end, nor "Returned", as on the web and Android.
+    var wasSentBack: Bool { sentBack == true && (returnInProgress || currentStage == .returned) }
+
     /// The scan that started the return the parcel is on, where its history holds it.
     var returnStart: TrackingEvent? {
         returnInProgress ? trackingEvents.first { $0.id == returnScan } : nil
@@ -506,6 +513,7 @@ extension Parcel {
         guard let currentStage else {
             return ParcelDisplayStatus(key: "status.unannounced", tone: .normal, syncing: false)
         }
+        if wasSentBack { return ParcelDisplayStatus(key: Self.sentBackKey, tone: .warning, syncing: false) }
         if returnInProgress { return ParcelDisplayStatus(key: "stage.returning", tone: .warning, syncing: false) }
         return ParcelDisplayStatus(
             key: currentStage.localizationKey,
@@ -968,6 +976,10 @@ final class ShownOnceADay {
 /// load and Android while it runs.
 @MainActor let ReturningShown = ShownOnceADay("parcel-returning-shown")
 
+/// Counts `parcel-sent-back-shown` as a card or a parcel's page says "Sent back" (`Parcel.wasSentBack`): at most once a
+/// day for each parcel while the app runs, as the web counts it on a page load and Android while it runs.
+@MainActor let SentBackShown = ShownOnceADay("parcel-sent-back-shown")
+
 /// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
 /// not real scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the app runs, as the web counts
 /// it on a page load and Android while it runs.
@@ -1086,7 +1098,9 @@ enum ParcelAttention: String, Sendable {
         if self == .stalled || self == .notAnnounced, let line = localizer.writtenAheadFlag(for: parcel, now: now) { return line }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
-        guard self == .stalled, let latest = parcel.currentEvent?.displayDate else { return localizer.text(localizationKey) }
+        guard self == .stalled, let latest = parcel.currentEvent?.displayDate else {
+            return localizer.text(self == .returning && parcel.wasSentBack ? Parcel.sentBackKey : localizationKey)
+        }
         return localizer.text("attention.stalledSince", ["date": localizer.shortDate(latest, now: now)])
     }
 }

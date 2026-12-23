@@ -210,20 +210,22 @@ fun Localizer.journalTime(event: TrackingEvent): String {
 
 /**
  * A scan's words in the journal (`wording`): the carrier's, or its template's in the app language when the carrier's are
- * in another, else its stage's. Its owner's delivered mark reads "Marked as delivered by you".
+ * in another, else its stage's, "Sent back" for the return of a parcel that is (`sentBack`, [Parcel.wasSentBack]). Its
+ * owner's delivered mark reads "Marked as delivered by you".
  */
-fun Localizer.journalWording(event: TrackingEvent): String =
+fun Localizer.journalWording(event: TrackingEvent, sentBack: Boolean = false): String =
     if (event.isMarked) {
         text("parcel.markedByYou")
     } else {
-        eventDescription(event.description.nonEmpty ?: text(event.stage.localizationKey), event.template)
+        val stage = if (sentBack && event.stage == TrackingStage.Returned) SENT_BACK_KEY else event.stage.localizationKey
+        eventDescription(event.description.nonEmpty ?: text(stage), event.template)
     }
 
 /** The words of a row's copies (`relayed`), once each, and only those that differ from the scan's. */
-fun Localizer.relayedWordings(entry: JournalEntry): List<String> {
+fun Localizer.relayedWordings(entry: JournalEntry, sentBack: Boolean = false): List<String> {
     // A Swift Set of strings: canonically equivalent words are the same words.
-    val seen = hashSetOf(journalWording(entry.event).nfc())
-    return entry.relays.map { journalWording(it) }.filter { seen.add(it.nfc()) }
+    val seen = hashSetOf(journalWording(entry.event, sentBack).nfc())
+    return entry.relays.map { journalWording(it, sentBack) }.filter { seen.add(it.nfc()) }
 }
 
 /**

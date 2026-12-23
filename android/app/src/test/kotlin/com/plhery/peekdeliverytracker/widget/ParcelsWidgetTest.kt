@@ -42,6 +42,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryWidgetSnapshot
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetStage
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
+import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.listDay
 import com.plhery.peekdeliverytracker.core.listLine
@@ -706,8 +707,8 @@ class ParcelsWidgetTest {
     }
 
     /**
-     * At the largest text, in three cells by two and on its side, a parcel's stage fits its row in every language, with
-     * or without the new-update dot: in the app's words where they fit at the line's least size, else in the widget's
+     * At the largest text, in three cells by two and on its side, a parcel's stage fits its row in every language, a
+     * return in progress and a parcel sent back among them, with or without the new-update dot: in the app's words where they fit at the line's least size, else in the widget's
      * shorter ones. Portuguese's "Pronta para levantamento" takes them at the default size too, and keeps its own where
      * the row has room.
      */
@@ -715,17 +716,18 @@ class ParcelsWidgetTest {
     fun aStageTooLongForItsRowTakesItsShorterWords() {
         val type = WidgetText(fontScaled(1.3f))
         var shortened = 0
+        val cut = mutableListOf<String>()
         for (language in AppLanguage.entries) {
             val copy = Localizer(language)
             val list = sampleList(language)
             for (size in listOf(LIST_THREE_BY_TWO, LAUNCHER_ON_ITS_SIDE)) {
                 val layout = sections(list, size, type).layout
-                for (stage in TrackingStage.entries) {
+                for ((stage, key) in TrackingStage.entries.map { it to it.localizationKey } + listOf("stage.returning", SENT_BACK_KEY).map { TrackingStage.Returned to it }) {
                     for (newUpdate in listOf(null, true)) {
-                        val parcel = staged(list, copy, stage).copy(newUpdate = newUpdate)
+                        val parcel = staged(list, copy, stage, key).copy(newUpdate = newUpdate)
                         val (line, points, room) = drawnLine(parcel, layout)
-                        val what = "${language.rawValue} ${stage.rawValue} ${size.width}, dot $newUpdate: $line at $points"
-                        assertTrue(what, type.lines(line, points, FontWeight.Normal, room) <= 1)
+                        val what = "${language.rawValue} $key ${size.width}, dot $newUpdate: $line at $points"
+                        if (type.lines(line, points, FontWeight.Normal, room) > 1) cut += what
                         val own = parcel.listStatus.openingLine(layout.locale)
                         if (type.lines(own, layout.statusPoints * LINE_FLOOR, FontWeight.Normal, room) <= 1) {
                             assertEquals(what, own, line)
@@ -737,6 +739,7 @@ class ParcelsWidgetTest {
                 }
             }
         }
+        assertEquals(emptyList<String>(), cut)
         assertTrue(shortened > 0)
         val portuguese = sampleList(AppLanguage.Pt)
         val pickup = staged(portuguese, Localizer(AppLanguage.Pt), TrackingStage.ReadyForPickup)
@@ -744,10 +747,10 @@ class ParcelsWidgetTest {
         assertEquals("Pronta para levantamento", drawnLine(pickup, sections(portuguese, LIST_MEDIUM).layout).first)
     }
 
-    /** The list's first parcel at `stage`, with no day, as the app publishes it in `copy`'s words. */
-    private fun staged(list: DeliveryWidgetList, copy: Localizer, stage: TrackingStage): DeliveryWidgetParcel {
-        val status = copy.text(stage.localizationKey)
-        val short = copy.widgetShortStatus(stage.localizationKey, status)
+    /** The list's first parcel at `stage`, with no day, as the app publishes it in `copy`'s words for `key`. */
+    private fun staged(list: DeliveryWidgetList, copy: Localizer, stage: TrackingStage, key: String = stage.localizationKey): DeliveryWidgetParcel {
+        val status = copy.text(key)
+        val short = copy.widgetShortStatus(key, status)
         return list.parcels.first().copy(detail = status, stage = DeliveryWidgetStage.of(stage, status, short))
     }
 

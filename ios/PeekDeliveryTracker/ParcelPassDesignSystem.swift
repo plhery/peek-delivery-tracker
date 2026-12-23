@@ -303,6 +303,8 @@ struct ExperimentalJourneyRail: View {
     var written: TrackingStage? = nil
     /// On its way back to its sender (`Parcel.returnInProgress`): the rail stops where the parcel was, and says so.
     var returning = false
+    /// Sent back (`Parcel.wasSentBack`): it says that instead.
+    var sentBack = false
     let tint: Color
     var compact = false
     /// Nothing has started: every step is empty, as for an order no carrier has yet.
@@ -352,7 +354,7 @@ struct ExperimentalJourneyRail: View {
             localizer.text("progress.step", [
                 "step": current + 1,
                 "total": TrackingStage.core.count,
-                "stage": localizer.text(returning ? "stage.returning" : stage?.localizationKey ?? "status.pending"),
+                "stage": localizer.text(sentBack ? Parcel.sentBackKey : returning ? "stage.returning" : stage?.localizationKey ?? "status.pending"),
             ])
         )
     }

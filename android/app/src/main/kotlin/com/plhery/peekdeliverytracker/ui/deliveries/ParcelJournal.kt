@@ -85,6 +85,7 @@ import com.plhery.peekdeliverytracker.core.predictedStepLabel
 import com.plhery.peekdeliverytracker.core.relayedWordings
 import com.plhery.peekdeliverytracker.core.sameSince
 import com.plhery.peekdeliverytracker.core.showsTime
+import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
@@ -215,7 +216,7 @@ internal fun ParcelJournal(parcel: Parcel, tint: Color, modifier: Modifier = Mod
                     } else {
                         JournalHeading(day.label, bottom = 13.dp, Modifier.testTag(JOURNAL_DAY))
                     }
-                    JournalDayRows(day, tint, currentId, syncing, checkingWith?.takeIf { index == 0 && todayFirst })
+                    JournalDayRows(day, tint, currentId, syncing, parcel.wasSentBack, checkingWith?.takeIf { index == 0 && todayFirst })
                 }
                 // The times are the phone's, wherever the carrier scanned: one quiet line under the history says so.
                 if (entries.any { it.event.showsTime } || predicted.any { it.showsTime }) {
@@ -499,10 +500,10 @@ private fun JournalHeader(count: Int, full: Boolean, reduceMotion: Boolean, onTo
 
 /** A day's rows (`JournalEventRow`), 18 apart. */
 @Composable
-private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, syncing: Boolean, checkingWith: String? = null) {
+private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, syncing: Boolean, sentBack: Boolean, checkingWith: String? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         if (checkingWith != null) CheckingRow(checkingWith)
-        for (entry in day.entries) JournalEventRow(entry, tint, current = entry.id == currentId, syncing = syncing)
+        for (entry in day.entries) JournalEventRow(entry, tint, current = entry.id == currentId, syncing = syncing, sentBack = sentBack)
     }
 }
 
@@ -543,7 +544,7 @@ private fun CheckingRow(carrier: String) {
  * TalkBack reads the row as one.
  */
 @Composable
-private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, syncing: Boolean) {
+private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, syncing: Boolean, sentBack: Boolean) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -566,13 +567,13 @@ private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, 
     val details = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                if (syncing && current && event.stage == TrackingStage.Pending) localizer.text("timeline.syncing") else localizer.journalWording(event),
+                if (syncing && current && event.stage == TrackingStage.Pending) localizer.text("timeline.syncing") else localizer.journalWording(event, sentBack),
                 color = colors.label,
                 style = type.footnote.sfLines(),
             )
             event.journalLocation?.let { EventLocation(it, event.place, event.writtenPlace) }
             // A copy's words stay in sight, in case it was a scan of its own.
-            for (line in localizer.relayedWordings(entry)) {
+            for (line in localizer.relayedWordings(entry, sentBack)) {
                 Text(line, color = colors.secondaryText, style = type.caption2.sfLines())
             }
             // A carrier's run of the very same update says since when the parcel sat.

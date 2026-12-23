@@ -743,7 +743,7 @@ struct ParcelDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     ExperimentalJourneyRail(stage: parcel.currentStage, written: frozen ? nil : parcel.writtenAheadStep?.stage,
-                                            returning: parcel.returnInProgress,
+                                            returning: parcel.returnInProgress, sentBack: parcel.wasSentBack,
                                             tint: branding.ink.opacity(0.45), compact: true)
                 })
             }
@@ -2467,7 +2467,7 @@ struct ParcelJournal: View {
                         ForEach(group.entries) { entry in
                             JournalEventRow(event: entry.event, relays: entry.relays, runStart: entry.runStart, tint: tint,
                                 isCurrent: entry.id == currentEventID,
-                                syncing: syncing)
+                                syncing: syncing, sentBack: parcel.wasSentBack)
                         }
                     }
                 }
@@ -2593,6 +2593,7 @@ private struct JournalEventRow: View {
     let tint: Color
     let isCurrent: Bool
     let syncing: Bool
+    let sentBack: Bool
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.dynamicTypeSize) private var typeSize
     /// The time's column grows with its text; at the largest sizes the time goes above the scan instead.
@@ -2660,7 +2661,7 @@ private struct JournalEventRow: View {
     private func wording(_ event: TrackingEvent) -> String {
         // The delivery its owner marked reads as theirs, not as a carrier's words.
         if event.isMarked { return localizer.text("parcel.markedByYou") }
-        return localizer.eventDescription(event.description.nonEmpty ?? localizer.text(event.stage.localizationKey), template: event.template)
+        return localizer.eventWording(event, sentBack: sentBack)
     }
 
     /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that

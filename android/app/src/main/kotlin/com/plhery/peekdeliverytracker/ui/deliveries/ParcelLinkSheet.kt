@@ -146,6 +146,7 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.sharedReturnLines
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
 import com.plhery.peekdeliverytracker.core.writtenDelivery
@@ -1246,7 +1247,10 @@ private fun SharedParcelCard(
                 // Without a route to draw, the kraft parcel keeps the card company, its carrier's label on its side.
                 if (!placed && !arrived && !large) SmallPip(Modifier.size(width = 84.dp, height = Dp.Unspecified).testTag(LINK_PIP), label = label)
             }
-            JourneyRail(parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage, returning = parcel.returnInProgress)
+            JourneyRail(
+                parcel.currentStage, ink.copy(alpha = ink.alpha * 0.45f), compact = true, written = writtenStep?.stage,
+                returning = parcel.returnInProgress, sentBack = parcel.wasSentBack,
+            )
         }
     }
     if (atlas != null && route != null) {

@@ -4548,12 +4548,18 @@ extension View {
             .onChange(of: shown) { _, now in CollectByShown.count(parcel.id, now) }
     }
 
-    /// Counts a card or a parcel's page saying that its return is in progress (`Parcel.returnInProgress`): once a day for
-    /// each parcel (`ReturningShown`), as the web and Android count theirs.
+    /// Counts a card or a parcel's page saying that its return is in progress (`Parcel.returnInProgress`), or that it was
+    /// sent back (`Parcel.wasSentBack`): once a day for each parcel (`ReturningShown`, `SentBackShown`), as the web and
+    /// Android count theirs.
     func countsReturning(_ parcel: Parcel) -> some View {
-        let returning = parcel.returnInProgress
-        return onAppear { ReturningShown.count(parcel.id, returning) }
-            .onChange(of: returning) { _, now in ReturningShown.count(parcel.id, now) }
+        let sentBack = parcel.wasSentBack
+        let returning = parcel.returnInProgress && !sentBack
+        return onAppear {
+            ReturningShown.count(parcel.id, returning)
+            SentBackShown.count(parcel.id, sentBack)
+        }
+        .onChange(of: returning) { _, now in ReturningShown.count(parcel.id, now) }
+        .onChange(of: sentBack) { _, now in SentBackShown.count(parcel.id, now) }
     }
 
     /// Counts a card or a parcel's page saying that its carrier can't be checked (`Parcel.shownCarrierTrouble`): once a day

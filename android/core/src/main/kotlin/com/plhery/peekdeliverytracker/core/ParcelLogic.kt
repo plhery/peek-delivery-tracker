@@ -524,12 +524,21 @@ val Parcel.awaitedCarrier: CarrierId?
  */
 val Parcel.returnInProgress: Boolean get() = returnScan != null && currentStage?.isFinal == false
 
+/**
+ * Whether the parcel reads "Sent back" ([Parcel.sentBack]): on its way back with a carrier that is not known to say when
+ * its sender has it, so neither "Return in progress", which would never end, nor "Returned", as on the web and the iPhone.
+ */
+val Parcel.wasSentBack: Boolean get() = sentBack == true && (returnInProgress || currentStage == TrackingStage.Returned)
+
 /** The scan that started the return the parcel is on, where its history holds it. */
 val Parcel.returnStart: TrackingEvent?
     get() = if (returnInProgress) trackingEvents.firstOrNull { it.id == returnScan } else null
 
 /** The stage a parcel takes its colours, its symbol and Pip's mood from: a return's from the day it starts. */
 val Parcel.lookStage: TrackingStage? get() = if (returnInProgress) TrackingStage.Returned else currentStage
+
+/** The words of a parcel sent back ([Parcel.wasSentBack]), whose stage is on its way back or `returned`. */
+const val SENT_BACK_KEY = "stage.sent_back"
 
 val Parcel.displayStatus: ParcelDisplayStatus
     get() {
@@ -563,6 +572,7 @@ val Parcel.displayStatus: ParcelDisplayStatus
             return ParcelDisplayStatus(key, ParcelTone.Normal, syncing = false)
         }
         val currentStage = currentStage ?: return ParcelDisplayStatus("status.unannounced", ParcelTone.Normal, syncing = false)
+        if (wasSentBack) return ParcelDisplayStatus(SENT_BACK_KEY, ParcelTone.Warning, syncing = false)
         if (returnInProgress) return ParcelDisplayStatus("stage.returning", ParcelTone.Warning, syncing = false)
         return ParcelDisplayStatus(currentStage.localizationKey, currentStage.metadata.tone, syncing = false)
     }
@@ -661,6 +671,12 @@ object CollectByShown : ShownOnceADay("parcel-collect-by-shown")
  * at most once a day for each parcel while the app runs, as the web counts it on a page load.
  */
 object ReturningShown : ShownOnceADay("parcel-returning-shown")
+
+/**
+ * Counts `parcel-sent-back-shown` as a card or a parcel's page says "Sent back" ([Parcel.wasSentBack]): at most once a day
+ * for each parcel while the app runs, as the web counts it on a page load.
+ */
+object SentBackShown : ShownOnceADay("parcel-sent-back-shown")
 
 /**
  * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
@@ -1137,7 +1153,7 @@ enum class ParcelAttention(val rawValue: String) {
         // A round that is over names its day in the status line: the flag says only what is missing.
         if (this == Stalled && parcel.currentEvent?.stage == TrackingStage.OutForDelivery) return localizer.text("attention.noDeliveryYet")
         val latest = if (this == Stalled) parcel.currentEvent?.displayDate else null
-        if (latest == null) return localizer.text(localizationKey)
+        if (latest == null) return localizer.text(if (this == Returning && parcel.wasSentBack) SENT_BACK_KEY else localizationKey)
         return localizer.text("attention.stalledSince", mapOf("date" to localizer.shortDate(latest, now)))
     }
 

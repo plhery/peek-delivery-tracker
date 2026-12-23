@@ -12,6 +12,7 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.sortedEvents
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -49,6 +50,16 @@ class PeekAppFunctionsTest {
         assertNotNull(summary.pickupPoint)
         assertEquals(waiting.pickupPlace, summary.pickupPoint)
         assertTrue(summary.name!!.isNotBlank())
+    }
+
+    @Test
+    fun aParcelSentBackSaysSoBesideItsStage() {
+        val parcel = parcels.first { it.currentEvent?.stage == TrackingStage.InTransit }
+        assertFalse(PeekAppFunctions.summary(parcel).sentBack)
+        val summary = PeekAppFunctions.summary(parcel.copy(returnScan = parcel.currentEvent?.id, sentBack = true))
+        assertTrue(summary.sentBack)
+        assertEquals("returning", summary.needsAttention)
+        assertEquals("in_transit", summary.status)
     }
 
     @Test

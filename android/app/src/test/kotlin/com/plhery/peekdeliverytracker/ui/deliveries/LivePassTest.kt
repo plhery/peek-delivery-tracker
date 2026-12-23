@@ -68,6 +68,7 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.ReturningShown
+import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.WorldAtlas
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
@@ -869,6 +870,36 @@ class LivePassTest {
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-returning-shown" })
         ReturningShown.reset()
+    }
+
+    /**
+     * As ParcelDetail.returning.test.tsx: with a carrier that is not known to say when the sender has it, the card and the
+     * page say "Sent back" once the return is under way, counted apart from "Return in progress".
+     */
+    @Test
+    fun aParcelSentBackSaysSoOnItsCardAndItsPageCountedOnce() {
+        ReturningShown.reset()
+        SentBackShown.reset()
+        val parcels = DemoCards.parcels().map { parcel ->
+            if (!parcel.label.startsWith("Moon lamp")) return@map parcel
+            val latest = parcel.trackingEvents.maxBy { DateParser.date(it.occurredAt)!! }
+            val start = latest.copy(
+                id = UUID.randomUUID(), stage = TrackingStage.Exception, description = "Refused by the recipient",
+                occurredAt = DateParser.isoString(DateParser.date(latest.occurredAt)!!.plusSeconds(60)),
+            )
+            parcel.copy(trackingEvents = parcel.trackingEvents + start, returnScan = start.id, sentBack = true)
+        }
+        show(parcels = parcels)
+        assertEquals(1, compose.onAllNodes(hasText("Sent back", substring = true), useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.mainClock.advanceTimeBy(1_000)
+        open("Moon lamp")
+        assertTrue(textExists("Sent back"))
+        assertFalse(textExists("Return in progress"))
+        assertTrue(textExists("is taking it back to the sender. Contact the sender about a refund or a new delivery."))
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-sent-back-shown" })
+        assertEquals(0, source.actions.count { it == "parcel-returning-shown" })
+        SentBackShown.reset()
     }
 
     /**

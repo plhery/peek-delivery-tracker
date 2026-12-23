@@ -30,6 +30,7 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.sortedEvents
+import com.plhery.peekdeliverytracker.core.wasSentBack
 import java.time.Duration
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -196,6 +197,7 @@ abstract class PeekAppFunctions : AppFunctionService() {
                 status = (latest?.stage ?: TrackingStage.Pending).rawValue,
                 statusText = latest?.description ?: parcel.lastStatusText,
                 needsAttention = parcel.attention()?.rawValue,
+                sentBack = parcel.wasSentBack,
                 expectedDelivery = parcel.expectedDelivery,
                 deliveredAt = latest?.takeIf { it.stage == TrackingStage.Delivered }?.let { it.day ?: it.occurredAt },
                 lastUpdateAt = latest?.let { it.day ?: it.occurredAt },
@@ -258,6 +260,11 @@ data class ParcelSummary(
      * not_announced.
      */
     val needsAttention: String?,
+    /**
+     * Whether its carrier sent it back and is not known to say when its sender has it: say "sent back" then, not
+     * "returned".
+     */
+    val sentBack: Boolean,
     /** The day it is expected, as the carrier or Peek gives it (ISO 8601), if known. */
     val expectedDelivery: String?,
     /** When it was delivered (ISO 8601), once it is. */

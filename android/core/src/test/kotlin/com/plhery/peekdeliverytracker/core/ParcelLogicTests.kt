@@ -1481,6 +1481,51 @@ class ParcelLogicTests {
         assertTrue(shared.returnInProgress)
     }
 
+    /**
+     * As src/lib/parcelStatus.test.ts: a parcel whose carrier is not known to say when its sender has it (`sent_back`) says
+     * "Sent back", on its way and at its carrier's last word alike, and stays in the list as it did.
+     */
+    @Test
+    fun aParcelSentBackSaysSoOnItsWayAndAtItsCarriersLastWord() {
+        val localizer = Localizer(AppLanguage.En)
+        val id = UUID.randomUUID()
+        val start = event(id, TrackingStage.Exception, "2026-12-01T10:00:00Z")
+        val now = Instant.parse("2026-12-03T12:00:00Z")
+        val moving = makeParcel(id, events = listOf(start, event(id, TrackingStage.InTransit, "2026-12-02T08:00:00Z")))
+        val under = moving.copy(returnScan = start.id, sentBack = true)
+        val told = moving.copy(trackingEvents = moving.trackingEvents + event(id, TrackingStage.Returned, "2026-12-03T09:00:00Z"), sentBack = true)
+
+        for (parcel in listOf(under, told)) {
+            assertTrue(parcel.wasSentBack)
+            assertEquals("Sent back", localizer.parcelStatus(parcel, now))
+            assertEquals("Sent back", localizer.widgetStatus(parcel, now))
+            assertEquals(ParcelTone.Warning, parcel.displayStatus.tone)
+            assertEquals(TrackingStage.Returned, parcel.lookStage)
+            assertEquals("Zurückgeschickt", Localizer(AppLanguage.De).parcelStatus(parcel, now))
+        }
+        assertTrue(under.isActive)
+        assertEquals("Sent back", under.notice(now)?.label(under, localizer, now))
+        assertFalse(told.isActive)
+        // A widget's small column takes the shorter word where the language has one.
+        assertEquals("Renvoyé", Localizer(AppLanguage.Fr).widgetShortStatus("stage.sent_back", "Renvoyé à l’expéditeur"))
+
+        // Called off or delivered after all, the server's word alone says nothing.
+        assertFalse(moving.copy(sentBack = true).wasSentBack)
+        assertEquals("In transit", localizer.parcelStatus(moving.copy(sentBack = true), now))
+        val delivered = told.copy(trackingEvents = told.trackingEvents + event(id, TrackingStage.Delivered, "2026-12-03T10:00:00Z"))
+        assertEquals("Delivered", localizer.parcelStatus(delivered, now))
+
+        // A parcel read through a link keeps it.
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, createdAt = "2026-11-29T08:00:00Z",
+                sentBack = true, syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(), notificationsMuted = false,
+                trackingEvents = told.trackingEvents,
+            ),
+        )
+        assertEquals("Sent back", localizer.parcelStatus(shared, now))
+    }
+
     /** As src/peek/ParcelPage.test.tsx: a shared parcel's card sends its reader to the sender, on the way back and once back. */
     @Test
     fun aSharedParcelsCardSaysWhoToAskAboutAReturn() {
@@ -1516,6 +1561,12 @@ class ParcelLogicTests {
         assertFalse(ReturningShown.take(first, morning.plusSeconds(10 * 3_600), zone))
         assertTrue(ReturningShown.take(first, morning.plusSeconds(86_400), zone))
         ReturningShown.reset()
+        // "Sent back" has a count of its own.
+        SentBackShown.reset()
+        assertTrue(SentBackShown.action in AnalyticsCatalog.bundled!!.actions)
+        assertTrue(SentBackShown.take(first, morning, zone))
+        assertFalse(SentBackShown.take(first, morning.plusSeconds(10 * 3_600), zone))
+        SentBackShown.reset()
     }
 
     /** Sent out late on 5 August UTC, its round ending at midnight on the carrier's clock, ten hours east. */

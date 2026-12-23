@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ReturningShown
+import com.plhery.peekdeliverytracker.core.SentBackShown
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.shopStoppedBanners
@@ -121,6 +122,7 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.shopStopped
 import com.plhery.peekdeliverytracker.core.roundOver
+import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
@@ -1434,15 +1436,15 @@ internal fun CollectByCounted(parcel: Parcel, named: Boolean, action: (String) -
 }
 
 /**
- * Counts a card or a parcel's page saying that its return is in progress ([returnInProgress]): once a day for each parcel
- * ([ReturningShown]), as the web and the iPhone count theirs.
+ * Counts a card or a parcel's page saying that its return is in progress ([returnInProgress]), or that it was sent back
+ * ([wasSentBack]): once a day for each parcel ([ReturningShown], [SentBackShown]), as the web and the iPhone count theirs.
  */
 @Composable
 internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
     val now = LocalNow.current
-    val returning = parcel.returnInProgress
-    LaunchedEffect(parcel.id, returning) {
-        if (returning && ReturningShown.take(parcel.id, now())) action(ReturningShown.action)
+    val shown = if (parcel.wasSentBack) SentBackShown else if (parcel.returnInProgress) ReturningShown else null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown != null && shown.take(parcel.id, now())) action(shown.action)
     }
 }
 

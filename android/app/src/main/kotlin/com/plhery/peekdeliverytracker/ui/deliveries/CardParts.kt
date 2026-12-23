@@ -88,6 +88,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -374,7 +375,8 @@ private fun stillAhead(parcel: Parcel, time: Instant): Boolean {
  * alone, or the appearance changing, shows at once. The steps past `stage`'s up to `written`'s, the stage a carrier's
  * route written in advance reaches ([com.plhery.peekdeliverytracker.core.writtenAheadStep]), are dashed in `tint` at
  * 45 %, 4 on and 3 off, never filled: no real scan. TalkBack reads it as one element: "Delivery progress", and the step.
- * Of a parcel on its way back to its sender (`returning`) the rail stops where the parcel was, and says so.
+ * Of a parcel on its way back to its sender (`returning`) the rail stops where the parcel was, and says so, or that it was
+ * sent back (`sentBack`).
  */
 @Composable
 fun JourneyRail(
@@ -385,6 +387,7 @@ fun JourneyRail(
     empty: Boolean = false,
     written: TrackingStage? = null,
     returning: Boolean = false,
+    sentBack: Boolean = false,
 ) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
@@ -393,10 +396,12 @@ fun JourneyRail(
     val current = (stage?.metadata?.progress ?: 0).coerceIn(0, steps - 1)
     val reach = if (empty) -1 else written?.metadata?.progress ?: -1
     val label = localizer.text("native.deliveryProgress")
-    val step = localizer.text(
-        "progress.step",
-        mapOf("step" to current + 1, "total" to steps, "stage" to localizer.text(if (returning) "stage.returning" else stage?.localizationKey ?: "status.pending")),
-    )
+    val word = when {
+        sentBack -> SENT_BACK_KEY
+        returning -> "stage.returning"
+        else -> stage?.localizationKey ?: "status.pending"
+    }
+    val step = localizer.text("progress.step", mapOf("step" to current + 1, "total" to steps, "stage" to localizer.text(word)))
     val rest = colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.15f)
     val drawn = remember { RailStep(current) }
     val fills: AnimationSpec<Color> = if (reduceMotion || drawn.current == current) snap() else Motion.easeOut(0.24)

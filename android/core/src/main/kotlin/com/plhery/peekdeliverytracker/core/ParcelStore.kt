@@ -3001,7 +3001,7 @@ class ParcelStore(
                 DeliveryWidgetStep(
                     // A step dated by its day alone is on that day where the reader is, and has no time.
                     at = day ?: at,
-                    text = localizer.journalWording(event),
+                    text = localizer.journalWording(event, parcel.wasSentBack),
                     place = event.journalLocation?.let { TrackingLocation.spoken(it, event.place, localizer.language, event.writtenPlace) } ?: event.place?.name,
                     clock = if (day == null) localizer.clockTime(at) else "",
                 )

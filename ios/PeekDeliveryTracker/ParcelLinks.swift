@@ -14,6 +14,7 @@ extension Parcel {
             expectedDeliveryPassed: package.expectedDeliveryPassed,
             pickupDeadline: package.pickupDeadline,
             returnScan: package.returnScan,
+            sentBack: package.sentBack,
             deliveryRoundEndsAt: package.deliveryRoundEndsAt,
             deliveryRoundOverAt: package.deliveryRoundOverAt,
             peekAi: package.peekAi,

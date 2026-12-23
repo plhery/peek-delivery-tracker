@@ -1,6 +1,6 @@
 import { recognitionCandidates } from 'universal-parcel-scraper';
-import { describe, expect, it } from 'vitest';
-import { newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { lateCarriers, lateUnfiled, newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
 import { catalogRules, opensBrowser, recognizers } from './trackingRouting';
 import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import type { JsonObject } from './types';
@@ -378,5 +378,61 @@ describe('the delivery partner a release hands a parcel over to', () => {
     expect(newDeliveryPartner(bound({ current_stage: 'delivered' }))).toBeNull();
     expect(newDeliveryPartner(bound({}, { original_carrier: 'emirates-post', active_tracking_carrier: 'algerie-poste' }))).toBeNull();
     expect(newDeliveryPartner(bound({ tracking_number: 'RR123456785AE' }))).toBeNull();
+  });
+});
+
+describe('an open parcel filed under no carrier for more than a month', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  const added = '2026-08-01T12:00:00Z';
+  const old = (data: JsonObject = {}, values: JsonObject = {}) => parcel({ created_at: added, ...values }, data);
+  // A ten-digit waybill several carriers' recognition takes.
+  const shared = (state: JsonObject = {}, values: JsonObject = {}) => old({ routing: state }, { tracking_number: '1234567891', ...values });
+  const takes = async () => false;
+  const late = (item: JsonObject, refuses: (carrier: string, number: string) => Promise<boolean> = takes) => lateCarriers(item, now, refuses);
+
+  it('is asked for the carrier its number is detected as, or a provider named, that it never asked', async () => {
+    expect(await late(old())).toEqual(['ups']);
+    expect(await late(old({ routing: { discovered_carrier: 'ups' } }, { tracking_number: UNCLAIMED }))).toEqual(['ups']);
+    // Nothing takes the number, or only a carrier without an adapter of its own does.
+    expect(await late(old({}, { tracking_number: UNCLAIMED }))).toEqual([]);
+    expect(await late(old({}, { tracking_number: NO_ADAPTER.number }))).not.toContain(NO_ADAPTER.id);
+  });
+
+  it('is asked for the carriers whose recognition took its number up since its month ended', async () => {
+    const all = recognizers('1234567891');
+    expect(all.length).toBeGreaterThan(1);
+    expect(await late(shared({ recognizers: all.filter((carrier) => carrier !== NEXT) }))).toEqual([NEXT]);
+    expect(await late(shared({ recognizers: all }))).toEqual([]);
+    // Without a note of those it could ask then: each it never asked.
+    expect(await late(shared({ candidate_probes: { [NEXT]: { count: 3, retry_at: added } } }))).not.toContain(NEXT);
+    expect(await late(shared())).toContain(NEXT);
+  });
+
+  it('asks each carrier once, whatever it answered', async () => {
+    expect(await late(old({ routing: { late_asks: ['ups'] } }))).toEqual([]);
+    expect(await late(old({ routing: { failures: { ups: { kind: 'transport', count: 1, retry_at: added } } } }))).toEqual([]);
+    expect(await late(old({ routing: { set_aside: { ups: { reason: 'older', count: 1, checked_at: added } } } }))).toEqual([]);
+    // One that refused the number's shape under an older release has not said whether it knows it.
+    expect(await late(old({ routing: { failures: { ups: { kind: 'schema', count: 1, retry_at: added, user_error: 'carrier:invalid_input' } } } })))
+      .toEqual(['ups']);
+  });
+
+  it('leaves out a carrier that refuses the number, wants an input the parcel lacks, or is asked through a metered line', async () => {
+    expect(await late(old(), async (carrier) => carrier === 'ups')).toEqual([]);
+    expect(await late(old({ routing: { discovered_carrier: 'transmission' } }, { tracking_number: UNCLAIMED }))).toEqual([]);
+    vi.stubEnv('TRACKING_METERED_CARRIERS', 'fedex, ups');
+    expect(await late(old())).toEqual([]);
+  });
+
+  it.each([
+    ['added within the month', { created_at: '2026-08-20T12:00:00Z' }],
+    ['filed under a carrier', { carrier: 'dhl' }],
+    ['delivered', { current_stage: 'delivered' }],
+    ['returned', { current_stage: 'returned' }],
+    ['archived', { archived_at: '2026-09-01T12:00:00Z' }],
+  ])('is not one %s', async (_label, values) => {
+    expect(lateUnfiled(old({}, values), now)).toBe(false);
+    expect(await late(old({}, values))).toEqual([]);
   });
 });

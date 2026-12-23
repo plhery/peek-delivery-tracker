@@ -74,7 +74,7 @@ import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
 import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult, type RoutingState } from './trackingRouting';
-import { newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
+import { lateCarriers, lateUnfiled, newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
 import { COLLECT_BY, lastDayKept } from './collectBy';
@@ -153,6 +153,10 @@ const MAX_UNSEEN_RECHECKS_PER_SYNC = 3;
 const ONE_OFF_FOLLOWED_MS = 24 * 60 * 60 * 1_000;
 /** A catalog queues the checks of parcels its rules point to another carrier this many at a time. */
 const MAX_REDETECTIONS = 50;
+/** A release has at most this many parcels past recognition's month ask one carrier; the next releases take the others. */
+const MAX_LATE_ASKS_PER_CARRIER = 50;
+/** Their rank among the parcels a release checks (RerouteLead): after every other. */
+const LATE_RANK = 3;
 /**
  * The re-checks a scraper release queued (queueRedetections) that a scheduled run makes itself, within its share of
  * lookups: they wait behind every other job, and in a busy hour the runs leave them hardly a gap.
@@ -2537,7 +2541,7 @@ export class TrackingSyncService {
    * with when each one's cooldown ends, and the batch queued last.
    */
   #redetections: { rules: string; listed: boolean;
-    waiting: Array<{ packageId: string; userId: string | null; dueAt: number; partner: string | null }>; batch: string[] } | null = null;
+    waiting: Array<{ packageId: string; userId: string | null; dueAt: number; partner: string | null; late: boolean }>; batch: string[] } | null = null;
   /**
    * The lookups of the scheduled run that last stopped for another check, and when its time is up
    * (performance.now()): the run queued again, when this process runs it, takes them over until then.
@@ -2950,7 +2954,8 @@ export class TrackingSyncService {
    * taught a carrier to recognize, and of each delivered or returned unfiled one for a
    * carrier a provider named that it never asked (redetection.ts). So is each open parcel whose last answer the
    * release hands over to a delivery partner it never asked, once per parcel and partner (newDeliveryPartner),
-   * however long ago anyone waited for it. The checks
+   * however long ago anyone waited for it, and each open one filed under no carrier for more than a month, for the
+   * carriers it never asked that can now answer for its number, once each (lateCarriers). The checks
    * most likely to change the parcel's answer go first, 50 at a time: the next batch
    * waits until the last one's checks are done. A parcel still in its cooldown is queued by the first run after it ends.
    * Returns how many checks were queued; they wait behind every other job, a lookup's
@@ -2964,13 +2969,25 @@ export class TrackingSyncService {
     const now = this.now().getTime();
     let queued = 0;
     let handoffs = 0;
+    let late = 0;
     try {
       if (!redetections.listed) {
         const leads: Array<{ packageId: string; userId: string | null; dueAt: number; rank: number; partner: string | null }> = [];
+        const lateAsks = new Map<string, number>();
         // Every page, however many parcels the catalog points elsewhere.
         for (let before: string | undefined, more = true; more;) {
           const candidates = await this.client.listRedetectionCandidates(new Date(now - REDETECTION_WINDOW_MS), rules, before);
           for (const parcel of candidates) {
+            if (lateUnfiled(parcel, now)) {
+              const carriers = await lateCarriers(parcel, now);
+              const dueAt = trackingSyncDueAt(parcel);
+              if (!carriers.length || dueAt === Infinity
+                || carriers.some((carrier) => (lateAsks.get(carrier) ?? 0) >= MAX_LATE_ASKS_PER_CARRIER)) continue;
+              for (const carrier of carriers) lateAsks.set(carrier, (lateAsks.get(carrier) ?? 0) + 1);
+              leads.push({ packageId: String(parcel.id), userId: typeof parcel.user_id === 'string' ? parcel.user_id : null, dueAt,
+                rank: LATE_RANK, partner: null });
+              continue;
+            }
             const lead = await rerouteAskable(parcel, rules, now);
             // A parcel filed under no carrier is checked for a carrier it never asked, or one the
             // release taught its number's shape. Asking again the carriers it asked rarely finds
@@ -2989,7 +3006,7 @@ export class TrackingSyncService {
         }
         // Listed newest first; the sort keeps that order within a rank.
         redetections.waiting = leads.sort((a, b) => a.rank - b.rank)
-          .map(({ packageId, userId, dueAt, partner }) => ({ packageId, userId, dueAt, partner }));
+          .map(({ packageId, userId, dueAt, rank, partner }) => ({ packageId, userId, dueAt, partner, late: rank === LATE_RANK }));
         redetections.listed = true;
       }
       if (redetections.batch.length && await this.client.packageSyncJobsPending(redetections.batch)) return 0;
@@ -3010,12 +3027,13 @@ export class TrackingSyncService {
         redetections.batch.push(parcel.packageId);
         queued += 1;
         if (parcel.partner) handoffs += 1;
+        if (parcel.late) late += 1;
       }
     } catch (error) {
       signal?.throwIfAborted();
       captureOperationalError(error, { component: 'tracking', operation: 'queue_redetections' });
     }
-    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, waiting: redetections.waiting.length });
+    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, late, waiting: redetections.waiting.length });
     return queued;
   }
 
@@ -3627,6 +3645,9 @@ export class TrackingSyncService {
       const sparse = !askedFor(context)
         && (unseenRecheckDue(subject, now) !== undefined || sparseLookupRecheck(subject, now));
       const unseen = unseenFor(subject, now);
+      // A release's check of a parcel past recognition's month asks the carriers it never asked, and nobody else.
+      const lateAsks = context.trigger === 'release' && lateUnfiled(subject, now.getTime())
+        ? new Set(await lateCarriers(subject, now.getTime())) : undefined;
       // What the providers had for each carrier's parcels orders them: read hourly, and no check waits for the read.
       void loadProviderCoverage(this.client, now.getTime());
       // Only a check someone asked for, or a lookup's, skips the scheduled cadence: a release's re-check keeps it.
@@ -3649,6 +3670,7 @@ export class TrackingSyncService {
               if (end) audit.noteRested(carrier);
               return end;
             } } : {}),
+            ...(lateAsks ? { lateAsks } : {}),
             // The checks a carrier's own pacing deferred come back a run apart (pacedTurns.ts).
             pacedTurn: (carrier: string, free: number) => pacedTurns.take(carrier, subjectNumber, free, this.now().getTime()),
             ...(unseen !== null ? { hourlyUntil: now.getTime() - unseen + UNSEEN_HOURLY_MS } : {}),

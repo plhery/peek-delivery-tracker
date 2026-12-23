@@ -6450,7 +6450,7 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(2);
     expect(client.listRedetectionCandidates).toHaveBeenCalledExactlyOnceWith(new Date('2026-08-10T10:00:00Z'), catalogRules(), undefined);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'owned', userId: 'a', background: true }], [{ packageId: 'lookup', userId: null, background: true }]]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, handoffs: 0, waiting: 0 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, handoffs: 0, late: 0, waiting: 0 });
     // The same catalog is not looked at twice.
     await expect(service.queueRedetections()).resolves.toBe(0);
     expect(client.listRedetectionCandidates).toHaveBeenCalledOnce();
@@ -6475,7 +6475,7 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(1);
     expect(client.claimHandoffRecheck.mock.calls).toEqual([['quiet', 'algerie-poste'], ['noted', 'algerie-poste']]);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'quiet', userId: null, background: true }]]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, waiting: 0 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, late: 0, waiting: 0 });
   });
 
   it('skips a parcel deleted after the release listed it and queues the rest', async () => {
@@ -6515,7 +6515,7 @@ describe('TrackingSyncService', () => {
     const queued = () => client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId);
     await expect(service.queueRedetections()).resolves.toBe(50);
     expect(queued()).toEqual(['refused', ...Array.from({ length: 49 }, (_, index) => `due-${index}`)]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, handoffs: 0, waiting: 3 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, handoffs: 0, late: 0, waiting: 3 });
     // The rest wait until that batch's checks are done.
     now = new Date('2026-09-09T10:30:00Z');
     await expect(service.queueRedetections()).resolves.toBe(0);
@@ -6555,6 +6555,26 @@ describe('TrackingSyncService', () => {
       () => new Date('2026-09-09T10:00:00Z'));
     await expect(service.queueRedetections()).resolves.toBe(3);
     expect(client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId)).toEqual(['never-asked', 'taught', 'delivered']);
+  });
+
+  it('queues the parcels filed under no carrier for more than a month last, for a carrier they never asked, at most 50 a carrier', async () => {
+    const parcel = (id: string, created_at: string, routing: JsonObject = {}) => ({ id, user_id: null, carrier: 'unknown',
+      tracking_number: '1Z999AA10123456784', current_stage: 'pending', created_at, last_synced_at: '2026-08-20T09:00:15Z', sync_status: 'waiting',
+      carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older', ...routing } } });
+    const july = '2026-07-20T09:00:00Z';
+    const client = { ...fakeClient(), packageSyncJobsPending: vi.fn().mockResolvedValue(false),
+      listRedetectionCandidates: vi.fn().mockResolvedValue([parcel('asked-late', july, { late_asks: ['ups'] }),
+        ...Array.from({ length: 52 }, (_, index) => parcel(`old-${index}`, july)), parcel('recent', '2026-09-01T09:00:00Z')]),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,
+      () => new Date('2026-09-09T10:00:00Z'));
+    await expect(service.queueRedetections()).resolves.toBe(50);
+    await expect(service.queueRedetections()).resolves.toBe(1);
+    expect(client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId))
+      .toEqual(['recent', ...Array.from({ length: 50 }, (_, index) => `old-${index}`)]);
+    expect(logged.mock.calls.filter(([event]) => event === 'tracking_redetections_queued').map(([, values]) => values))
+      .toEqual([{ queued: 50, handoffs: 0, late: 49, waiting: 1 }, { queued: 1, handoffs: 0, late: 1, waiting: 0 }]);
   });
 
   it('lists every page of the parcels the catalog may point elsewhere', async () => {

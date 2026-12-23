@@ -920,7 +920,8 @@ Key JSON events:
   An answer the router did not take is recorded the same way: one it set aside (`set_aside_` and the
   router's reason, such as `set_aside_local_clock`, `set_aside_refused_number` for a provider's parcel of a
   carrier that refuses the number, or `set_aside_elsewhere` for a carrier's parcel going to another country than the
-  Add preflight's answer says), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
+  Add preflight's answer says, or `set_aside_later_parcel` for one that began more than a month after the
+  parcel was added), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
   recognition that knows the number only with no movement in 60 days (`older_answer`). One set aside that gave the
   carrier's status alone (a `summary_only` result) is `summary_only` instead, reason `summary_only`, in health too,
   which Postgres leaves out of the outage rate as it does `not_found`. A check holds its
@@ -1057,10 +1058,13 @@ Key JSON events:
   found nothing, `answered` when it found scans all the same, and the `tracking_number` as
   typed. Nothing
   is suggested to the reader: it counts how often a "did you mean" would apply;
-- `tracking_redetections_queued`: how many parcels added in the last 30 days were queued for
+- `tracking_redetections_queued`: how many parcels were queued for
   a check because a scraper release's catalog now points them to a carrier they never asked
-  (`queued`, at most 50 a batch) and how many wait for a later batch or their cooldown to end
-  (`waiting`) ([ROUTING.md](ROUTING.md));
+  (`queued`, at most 50 a batch), how many of them for a delivery partner (`handoffs`) and how many
+  because they have been filed under no carrier for over 30 days (`late`), and how many wait for a
+  later batch or their cooldown to end (`waiting`) ([ROUTING.md](ROUTING.md)). The carriers a
+  `late` check asked stay in the parcel's `routing.late_asks`: one of them found it when the parcel is
+  now filed under it;
 - `parcel_links_forgotten`: how many expired lookups, and parcels with them, a maintenance
   pass forgot, how many stopped links from accounts it purged and how many alerts of
   finished journeys it ended. `parcel_link_maintenance_failed` when it could not run.

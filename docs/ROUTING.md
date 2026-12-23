@@ -1345,6 +1345,16 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   last answer the new catalog hands over to a delivery partner it never asked (a destination post the
   scraper now proposes) is queued too, once per parcel and partner (`handoff_rechecks`), however long ago
   anyone waited for it: its own check asks that partner. The run logs how many it queued (`handoffs`).
+  An open parcel filed under no carrier for more than those 30 days, whose checks ask no carrier for
+  recognition any more, is queued for the carriers it never asked that can now answer: the one its
+  number is detected as with high confidence, or that a provider named, once it has an adapter of its
+  own, and those whose recognition takes the number and did not at the last check that could ask one
+  (`routing.recognizers`, which later checks leave as it was; without that note, those the parcel never
+  asked). That check asks these carriers alone, each once (`routing.late_asks`), and no provider. It comes
+  after the release's other checks, for at most 50 parcels a carrier and release, and a carrier in
+  `TRACKING_METERED_CARRIERS` is never asked. A history whose first scan came more than 30 days after the
+  parcel was added is another parcel's under a reused number and is set aside; any other files the parcel as
+  a probe's answer would.
 
 ## Handoffs (two carriers)
 

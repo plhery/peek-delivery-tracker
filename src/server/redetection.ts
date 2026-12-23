@@ -7,10 +7,13 @@ import { localClockCarrier } from './directLocalHistory';
 import { normalizedLookupCountry } from './lookupCountry';
 import { refusesNumber } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
-import { asNewAs, catalogRules, directCarrier, opensBrowser, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
+import { asNewAs, catalogRules, directCarrier, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 
-/** Only parcels added this recently are looked at again, as carrier recognition only asks for them. */
+/**
+ * Only parcels added this recently are looked at again, as carrier recognition only asks for them. Of the older ones,
+ * those filed under no carrier are, for a carrier they never asked (`lateCarriers`).
+ */
 export const REDETECTION_WINDOW_MS = 30 * 24 * 60 * 60 * 1_000;
 
 /**
@@ -184,6 +187,43 @@ export async function rerouteAskable(parcel: JsonObject, rules = catalogRules(),
     refused.add(lead.carrier);
   }
   return null;
+}
+
+/** Whether the parcel is an open one filed under no carrier, past the month recognition asks in. */
+export function lateUnfiled(parcel: JsonObject, now = Date.now()): boolean {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  return ['unknown', 'intl-post'].includes(String(parcel.carrier)) && !data.original_carrier && !parcel.archived_at
+    && !['delivered', 'returned'].includes(String(parcel.current_stage)) && pastRecognition(parcel, now);
+}
+
+/**
+ * The carriers a release's check asks about the number of a parcel filed under no carrier for more than a month
+ * (`lateUnfiled`), once each: those that can answer for it since the parcel stopped asking. That is the carrier
+ * detection names with high confidence, or a provider named, once it has an adapter of its own, and each carrier whose
+ * recognition takes the number and did not at the last check that could ask one (`routing.recognizers`), or, when no
+ * check noted that, that the parcel never asked. Not one that refuses the number by its own check, one that wants an
+ * input the parcel does not hold, or one of `TRACKING_METERED_CARRIERS`. Nothing is sent. The check asks these alone,
+ * with no provider, and notes them in `routing.late_asks`.
+ */
+export async function lateCarriers(parcel: JsonObject, now = Date.now(),
+  refuses: (carrier: string, number: string) => Promise<boolean> = refusesNumber): Promise<string[]> {
+  if (!lateUnfiled(parcel, now)) return [];
+  const routing = routingState(parcel);
+  const number = String(parcel.tracking_number ?? '');
+  const metered = new Set((process.env.TRACKING_METERED_CARRIERS ?? '').split(',').map((carrier) => carrier.trim()));
+  // A carrier that refused the number under an older release counts as not asked.
+  const asked = (carrier: string) => Boolean(routing.late_asks?.includes(carrier) || routing.set_aside?.[carrier]
+    || routing.candidate_probes?.[carrier] || carrier === routing.confirmed_carrier
+    || (routing.failures[carrier] && !refusedNumberCode(routing.failures[carrier].user_error)));
+  const detected = detectCarrierMatch(number);
+  const able = [detected.confidence === 'high' ? detected.carrier : undefined, routing.discovered_carrier,
+    ...recognizers(number).filter((carrier) => !routing.recognizers?.includes(carrier))];
+  const late: string[] = [];
+  for (const carrier of new Set(able)) {
+    if (carrier && AUTOMATIC_CARRIER_IDS.has(carrier) && directCarrier(carrier) && !asked(carrier) && !metered.has(carrier)
+      && !requiredRequirements(carrier, number).length && !await refuses(carrier, number)) late.push(carrier);
+  }
+  return late;
 }
 
 /**

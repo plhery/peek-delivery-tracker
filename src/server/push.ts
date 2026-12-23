@@ -1295,13 +1295,13 @@ const DAY_MS = 24 * 60 * 60 * 1_000;
  *   scans from the hours before the add, is still announced.
  * - Stale: more than a day old when it would be announced. A leg a provider
  *   reports days late is stored and shown, but no longer worth a
- *   notification. A scan without a clock has no age to judge.
+ *   notification. A scan told by its day alone is stale a week after it.
  */
 function isOldNews(newest: JsonObject, { latest, joined }: ParcelTimes, now: number): boolean {
   const packageId = stringField(newest, 'package_id');
   const scanned = Date.parse(stringField(newest, 'occurred_at'));
   const clockless = newest.event_has_time === false;
-  if (!clockless && scanned < now - DAY_MS) return true;
+  if (scanned < now - (clockless ? 7 * DAY_MS : DAY_MS)) return true;
   const parcel = Date.parse(latest.get(packageId) ?? '');
   if (Number.isFinite(scanned) && Number.isFinite(parcel) && scanned < parcel - BACKFILL_TOLERANCE_MS
     && !(newest.returning === true && scanned + (clockless ? DAY_MS : 0) >= now - DAY_MS)) return true;

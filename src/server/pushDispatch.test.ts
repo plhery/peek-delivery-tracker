@@ -61,6 +61,20 @@ function server(client: ReturnType<typeof database>['client'], sending?: Promise
 
 afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); });
 
+it('does not tell a scan more than a day old, nor one known by its day alone more than a week after it', async () => {
+  const told = async (values: JsonObject) => {
+    const { client, recorded } = database([{ ...scan('event-1', 'package-1'), ...values }]);
+    const { push, send } = server(client);
+    await push.dispatch();
+    expect([...recorded]).toEqual(['event-1']);
+    return send.mock.calls.length;
+  };
+  expect(await told({ occurred_at: '2026-09-06T13:00:00Z' })).toBe(1);
+  expect(await told({ occurred_at: '2026-09-06T12:00:00Z' })).toBe(0);
+  expect(await told({ occurred_at: '2026-09-01T00:00:00Z', event_has_time: false })).toBe(1);
+  expect(await told({ occurred_at: '2026-08-30T00:00:00Z', event_has_time: false })).toBe(0);
+});
+
 describe('one dispatch at a time across servers', () => {
   it('sends each scan once when two servers dispatch together, and the one that waited sends nothing', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => undefined);

@@ -271,6 +271,7 @@ export interface RoutingState extends JsonObject {
   /**
    * For a parcel filed under no carrier, the carriers recognition could ask about its number
    * under those rules (`recognizers`): a release that adds one checks it again (redetection.ts).
+   * From CANDIDATE_PROBE_WINDOW on it keeps those of the last check that could ask one.
    */
   recognizers?: string[];
   /**
@@ -278,6 +279,11 @@ export interface RoutingState extends JsonObject {
    * rules, null for none: a release whose rules name another asks that one again (redetection.ts).
    */
   detected?: string | null;
+  /**
+   * The carriers a release asked about the number of a parcel filed under no carrier, past the month recognition asks
+   * in, once each (`lateCarriers` in redetection.ts).
+   */
+  late_asks?: string[];
   /** The last check that ran a lookup opened a browser: its own or the browser service. */
   browser_check?: true;
   /**
@@ -866,6 +872,16 @@ function oldLabel(addedAt: unknown, ...results: (CarrierResult | undefined)[]): 
   return newest > 0 && newest < millis(addedAt) - OLD_LABEL_GAP
     && !results.some((result) => result && finished(result));
 }
+/**
+ * Whether an answer's oldest scan, a handoff's earlier leg included, came once the parcel was past the month recognition
+ * asks in: a parcel is on its way within weeks of being added, so it is another one the number was given to since. An
+ * answer without a date is no later parcel.
+ */
+function beganLater(addedAt: unknown, ...results: (CarrierResult | undefined)[]): boolean {
+  const oldest = Math.min(...results.flatMap((result) => (result?.events ?? []).map((event) => event.time ?? event.local_time))
+    .map((time) => Date.parse(eventTimestamp(time) ?? '')).filter(Number.isFinite));
+  return Number.isFinite(oldest) && oldest > millis(addedAt) + CANDIDATE_PROBE_WINDOW;
+}
 /** The countries the catalog places a carrier in; none for one it places in no country. */
 const countriesOf = (carrier: string): readonly string[] =>
   (CARRIER_DEFINITIONS as Record<string, { countries?: readonly string[] } | undefined>)[carrier]?.countries ?? [];
@@ -1027,6 +1043,11 @@ export function detectionExpects(number: string, carrier: string, countryHint?: 
 /** How long after a parcel is added recognition asks the carriers its number could belong to. */
 export const CANDIDATE_PROBE_WINDOW = 30 * DAY;
 
+/** Whether the parcel was added too long ago for recognition to ask about its number. */
+export function pastRecognition(parcel: JsonObject, now = Date.now()): boolean {
+  return typeof parcel.created_at === 'string' && now - millis(parcel.created_at) >= CANDIDATE_PROBE_WINDOW;
+}
+
 /**
  * How long a carrier that said it does not know the number of a parcel added less than a day ago waits, the first
  * time: the carrier often gets its data an hour or two after the parcel is added. Later misses wait a day.
@@ -1114,6 +1135,11 @@ export class TrackingRouter {
      * doesn't (carrierRests.ts): given to scheduled checks only. */
     restsUntil?: (carrier: string) => number;
     /**
+     * Given to a release's check of a parcel past CANDIDATE_PROBE_WINDOW: the carriers it asks (`lateCarriers` in
+     * redetection.ts). It asks no other carrier and no provider.
+     */
+    lateAsks?: ReadonlySet<string>;
+    /**
      * The turn of a check the parcel's own carrier's pacing deferred until `free`, as epoch milliseconds: a run apart
      * from the other checks that carrier deferred (pacedTurns.ts). Without it, `free`.
      */
@@ -1188,8 +1214,9 @@ export class TrackingRouter {
     const postcode = String(parcel.dpd_postcode ?? '').trim();
     // The owner changing the postcode clears the parcel's last check: the refusal was of the old one.
     if (state.postcode_refused?.carrier !== declared || !postcode || parcel.last_synced_at == null) delete state.postcode_refused;
+    const young = !pastRecognition(parcel, now().getTime());
     if (declared === 'unknown' || declared === 'intl-post') {
-      state.recognizers = recognizers(number);
+      if (young) state.recognizers = recognizers(number);
       const named = detectCarrierMatch(number);
       state.detected = named.confidence === 'high' ? named.carrier : null;
     } else {
@@ -1646,7 +1673,9 @@ export class TrackingRouter {
     // Those this check asked: the lookup that follows a carrier's recognition is part of the same ask.
     const askedNow = new Set<string>();
     const pacedOut = (carrier: string) => !askedNow.has(carrier) && askableAt(carrier) > now().getTime();
+    const late = this.options.lateAsks;
     const noteAsk = (carrier: string) => {
+      if (late?.has(carrier)) state.late_asks = [...new Set([...state.late_asks ?? [], carrier])];
       if (carrier === declared || !minimumInterval(carrier)) return;
       state.paced_asks = { ...state.paced_asks, [carrier]: now().toISOString() };
       askedNow.add(carrier);
@@ -1816,6 +1845,12 @@ export class TrackingRouter {
           report('foreign_history_rejected', carrier);
           markLookup(carrier, 'older_parcel');
           throw new NoHistoryError(carrier, `${carrier} returned an older parcel for this number`);
+        }
+        // So does a parcel first scanned once this one was past the month recognition asks in: the number was given again.
+        if (late && beganLater(parcel.created_at, value.result, value.earlierResult)) {
+          report('foreign_history_rejected', carrier, 'later_parcel');
+          markLookup(carrier, 'set_aside_later_parcel');
+          throw new NoHistoryError(carrier, `${carrier} returned a later parcel for this number`);
         }
         // An answer names the rows it holds back as written ahead beside the scans it keeps, as a
         // failure does: a provider asked after it shows its copies of them as scans.
@@ -2183,7 +2218,7 @@ export class TrackingRouter {
       detected.confidence === 'high' ? detected.carrier : undefined,
       changed && state.confirmed_number === number ? state.confirmed_carrier : state.discovered_carrier,
       state.failures[primary]?.holder,
-    ])].filter((candidate): candidate is string => Boolean(candidate) && candidate !== primary);
+    ])].filter((candidate): candidate is string => Boolean(candidate) && candidate !== primary && (!late || late.has(candidate!)));
     for (const candidate of partialDirect ? [] : candidates) {
       const value = await tryDirect(candidate, true);
       if (value) return persistResult(value, candidate);
@@ -2230,12 +2265,12 @@ export class TrackingRouter {
     // for a matching shape is not that, nor is a not-found for a number the
     // carrier already confirmed. Before the universals, ask the carriers the number could
     // belong to whether they know it, never another network of the filed
-    // carrier's own brand, for open parcels in their first month.
+    // carrier's own brand, for open parcels in their first month. A release's check of an older one asks those the
+    // parcel never asked (`lateAsks`), once each; its other checks ask none.
     const open = !['delivered', 'returned'].includes(String(parcel.current_stage));
-    const young = typeof parcel.created_at !== 'string' || now().getTime() - millis(parcel.created_at) < CANDIDATE_PROBE_WINDOW;
     const recognize = this.options.recognize;
     // Whether recognition asks for a parcel whose carrier first asked is `filed`.
-    const recognizes = (filed: string) => Boolean(recognize || this.options.recognizeBrowser) && open && young
+    const recognizes = (filed: string, asks = young) => Boolean(recognize || this.options.recognizeBrowser) && open && asks
       && universalNumber === number && !metadata.original_carrier
       && !(state.confirmed_carrier === filed && state.confirmed_number === number) && (!directCarrier(filed)
         || state.failures[filed]?.kind === 'not_found'
@@ -2267,9 +2302,9 @@ export class TrackingRouter {
       const probe = state.candidate_probes?.[carrier];
       return probe && (!probe.asked_as || probe.asked_as === askedAs) ? millis(probe.retry_at) : 0;
     };
-    if ((!prefetchedUniversal.size || probesFirst) && recognizes(primary)) {
+    if ((!prefetchedUniversal.size || probesFirst) && recognizes(primary, young || Boolean(late?.size))) {
       const excluded = ownBrand(primary);
-      const skip = (candidate: string) => excluded(candidate) || attemptedDirect.has(candidate)
+      const skip = (candidate: string) => excluded(candidate) || attemptedDirect.has(candidate) || (late !== undefined && !late.has(candidate))
           || probeTurn(candidate) > now().getTime()
           || millis(state.failures[candidate]?.retry_at) > now().getTime() || pacedOut(candidate);
       const ordering = recognitionOrder(skip);
@@ -2612,6 +2647,7 @@ export class TrackingRouter {
     // the call. `again`: the second ask of a provider left reading.
     const universal = async (source: UniversalSource, visit?: 'patient' | 'again'): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
+      if (late) return null;
       // Node's AbortSignal.timeout requires integer milliseconds.
       const remaining = Math.floor(universalDeadline - performance.now());
       if ((visit !== 'again' && attemptedUniversal.has(source)) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()

@@ -2359,6 +2359,48 @@ describe('persistent tracking routing', () => {
       expect(direct.mock.calls.map(([, carrier]) => carrier)).toEqual(['asendia', 'dpd']);
       expect(result.result).toMatchObject({ auto_changed_from: 'asendia', auto_changed_to: 'dpd' });
     });
+    describe("a release's check of a parcel filed under no carrier for more than a month", () => {
+      const old = (routing: JsonObject = {}) => parcel({ tracking_number: swissDpd, current_stage: 'pending', created_at: '2026-08-01T00:00:00Z',
+        carrier_data: { routing: state({ recognizers: ['dpd'], ...routing }) } });
+      const answer = (carrier: string, stamp: string): RoutedResult => ({ ...directValue(carrier), result: history(stamp) });
+
+      it('asks the carriers it never asked, nobody else and no provider, and notes them', async () => {
+        const { router, direct, universal, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockImplementation(async (carrier: string) => { throw notFound(carrier); });
+        const failed = await router.fetch(old(), false).then(() => null, (error: RoutingDeferred) => error);
+        expect(asked(recognize)).toEqual(['seur']);
+        expect(direct).not.toHaveBeenCalled();
+        expect(universal).not.toHaveBeenCalled();
+        // The carriers its recognition could ask stay those of the last check that could.
+        expect(failed!.routing).toMatchObject({ late_asks: ['seur'], recognizers: ['dpd'] });
+      });
+
+      it('asks nobody at its other checks but the providers', async () => {
+        const { router, universal, recognize } = setup();
+        const result = await router.fetch(old({ late_asks: ['seur'] }), false);
+        expect(recognize).not.toHaveBeenCalled();
+        expect(universal).toHaveBeenCalled();
+        expect(result.result.routing).toMatchObject({ late_asks: ['seur'], recognizers: ['dpd'] });
+      });
+
+      it('files it under a carrier that has its history', async () => {
+        const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockImplementation(knows('seur'));
+        direct.mockResolvedValue(answer('seur', '2026-08-05T11:00:00Z'));
+        expect(await router.fetch(old(), false)).toMatchObject({ sourceCarrierId: 'seur', correction: { carrier: 'seur' },
+          result: { routing: { late_asks: ['seur'] } } });
+      });
+
+      it('leaves it unfiled when the history began after the month: another parcel has the number now', async () => {
+        const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockImplementation(knows('seur'));
+        direct.mockResolvedValue(answer('seur', '2026-09-09T11:00:00Z'));
+        const failed = await router.fetch(old(), false).then(() => null, (error: RoutingDeferred) => error);
+        expect(failed!.routing).toMatchObject({ late_asks: ['seur'], candidate_probes: { seur: { count: 1 } } });
+        expect(failed!.routing).not.toHaveProperty('confirmed_carrier');
+        expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'seur', category: 'later_parcel' }));
+      });
+    });
     it('keeps a parcel whose provider-named carrier answers with the filed carrier\'s codes', async () => {
       // Sixteen digits fit Correos Express, not Correos, whose localizador lists Correos Express's scans too. Six
       // zeros first would be A Tu Hora Express's.

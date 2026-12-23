@@ -328,14 +328,14 @@ describe('one-off parcels and their links', () => {
     const sent = params(request.mock.calls[0][0]);
     expect(sent.get('select')).toBe('id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at');
     expect(sent.get('archived_at')).toBe('is.null');
-    expect(sent.get('created_at')).toBe('gte.2026-09-16T10:00:00.000Z');
+    // However long ago an open one filed under no carrier was added.
+    expect(sent.get('or')).toBe('(created_at.gte.2026-09-16T10:00:00.000Z,and(carrier.in.(unknown,intl-post),current_stage.not.in.(delivered,returned)))');
     expect(sent.get('and')).toBe('(or(current_stage.not.in.(delivered,returned),carrier.in.(unknown,intl-post)),'
       + 'or(carrier_data->routing->>rules.is.null,carrier_data->routing->>rules.neq.rules-1))');
     expect(sent.get('limit')).toBe('500');
     // The next page starts before the last parcel of this one.
     await client.listRedetectionCandidates(new Date('2026-09-16T10:00:00Z'), 'rules-1', '2026-09-20T08:00:00.123456+00:00');
-    expect(params(request.mock.calls[1][0]).getAll('created_at'))
-      .toEqual(['gte.2026-09-16T10:00:00.000Z', 'lt.2026-09-20T08:00:00.123456+00:00']);
+    expect(params(request.mock.calls[1][0]).getAll('created_at')).toEqual(['lt.2026-09-20T08:00:00.123456+00:00']);
   });
 
   it('tells whether a check of any of the given parcels is still queued or running', async () => {

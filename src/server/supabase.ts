@@ -1837,8 +1837,9 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * The open, unarchived parcels added since `addedSince`, with or without an
-   * account, that were last routed with other catalog rules than `rules`, and the
-   * delivered or returned ones filed under no carrier, the newest first: what
+   * account, that were last routed with other catalog rules than `rules`, the
+   * delivered or returned ones filed under no carrier, and the open ones filed under
+   * no carrier however long ago they were added, the newest first: what
    * redetection.ts reads, without their events. A page holds
    * {@link REDETECTION_PAGE} of them; the next one starts `before` the last one's `created_at`.
    */
@@ -1846,7 +1847,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     const params = query([
       ['select', 'id,user_id,tracking_number,carrier,current_stage,last_synced_at,sync_status,sync_error,carrier_data,created_at'],
       ['archived_at', 'is.null'],
-      ['created_at', `gte.${addedSince.toISOString()}`],
+      ['or', `(created_at.gte.${addedSince.toISOString()},and(carrier.in.(unknown,intl-post),current_stage.not.in.(delivered,returned)))`],
       ...(before ? [['created_at', `lt.${before}`] as [string, string]] : []),
       ['and', '(or(current_stage.not.in.(delivered,returned),carrier.in.(unknown,intl-post)),'
         + `or(carrier_data->routing->>rules.is.null,carrier_data->routing->>rules.neq.${rules}))`],

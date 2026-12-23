@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -160,13 +162,13 @@ internal fun ExplanationPopover(visible: Boolean, anchor: Rect, onDismiss: () ->
 
 /**
  * `explanationBubble(title:explanation:)`: the title as a heading and what it means under it in the ink's secondary,
- * 260 wide and as tall as they are, in by 20.
+ * 260 wide and as tall as they are, in by 20; they scroll where the window has no room for them.
  */
 @Composable
 private fun ExplanationBubble(title: String, explanation: String, tag: String) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    Column(Modifier.testTag(tag).fillMaxWidth().padding(BUBBLE_PADDING), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.testTag(tag).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BUBBLE_PADDING), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, Modifier.semantics { heading() }, color = colors.ink, style = type.headline.sfLines())
         Text(explanation, color = colors.secondaryText, style = type.subheadline.sfLines())
     }

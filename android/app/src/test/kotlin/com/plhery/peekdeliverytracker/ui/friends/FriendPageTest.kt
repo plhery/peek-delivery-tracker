@@ -17,9 +17,11 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -28,6 +30,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
@@ -336,6 +340,27 @@ class FriendPageTest {
         open(mila)
         tap(friendCompareTag(FriendStamp.Ten))
         assertEquals(listOf(title(FriendStamp.Ten), text(FriendStamp.Ten.explanationKey) + "\nYou’re at 1 of 10"), popover())
+    }
+
+    /** On a small phone the bar names the page whole, and at the largest text a stamp's popover scrolls to its last line. */
+    @Test
+    @Config(qualifiers = "w320dp-h480dp-xhdpi")
+    fun aSmallPhoneReadsThePagesTitleAndAStampsWholeExplanation() {
+        show(parcels = firstAndExpress, fontScale = 2f) { snapshot = FriendFixtures.circle(listOf(mila.copy(stats = mila.stats?.copy(stamps = FriendStamp.entries)))) }
+        open(mila)
+        val title = compose.onNode(hasText(text("passport.title")) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        assertFalse(layout(title).isLineEllipsized(0))
+        tap(friendCompareTag(FriendStamp.AroundWorld))
+        val popover = compose.onNodeWithTag(FRIENDS_POPOVER, useUnmergedTree = true).fetchSemanticsNode()
+        val explanation = compose.onNode(hasText(text(FriendStamp.AroundWorld.explanationKey), substring = true) and hasAnyAncestor(hasTestTag(FRIENDS_POPOVER)), useUnmergedTree = true)
+        assertEquals(layout(explanation).size.height, explanation.fetchSemanticsNode().size.height)
+        assertTrue(popover.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > 0)
+    }
+
+    private fun layout(node: SemanticsNodeInteraction): TextLayoutResult {
+        val results = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        return results.single()
     }
 
     @Test

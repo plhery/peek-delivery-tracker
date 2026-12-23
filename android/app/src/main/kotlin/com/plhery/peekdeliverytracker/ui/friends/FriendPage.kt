@@ -623,7 +623,7 @@ internal fun progress(stamp: FriendStamp, earned: Boolean, count: Int, underTwoD
 }
 
 private val PAGE_MAX_WIDTH = 680.dp
-private val TITLE_CLEARANCE = 128.dp
+private val TITLE_CLEARANCE = 72.dp
 private val BAR_BUTTON = 44.dp
 private val BAR_MARGIN = 20.dp
 private val ROOMY_MARGIN = 10.dp

@@ -59,10 +59,12 @@ import androidx.compose.ui.test.percentOffset
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.height
@@ -2374,6 +2376,16 @@ class AddParcelTest {
         val three = node(ADD_TRACKING).getUnclippedBoundsInRoot().height
         assertTrue("A third line makes it taller: $two, then $three", three > two)
         assertEquals(two.value, empty.value, 1f)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xhdpi")
+    fun atTheAccessibilitySizesOptionalStandsUnderTheTrackingLabelOnOneLine() {
+        show(fontScale = 2f)
+        open()
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithTag(ADD_TRACKING_OPTIONAL, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        assertEquals(1, results.single().lineCount)
     }
 
     @Test

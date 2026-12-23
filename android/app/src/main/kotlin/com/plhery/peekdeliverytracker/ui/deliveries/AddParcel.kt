@@ -1166,12 +1166,7 @@ private fun TrackingSection(
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             // Where a name alone keeps an order, the number is optional too, tagged as the name is.
-            Row(Modifier.padding(end = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(localized("add.tracking"), Modifier.alignByBaseline(), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines())
-                if (optional) {
-                    Text(localized("add.optional"), Modifier.alignByBaseline().testTag(ADD_TRACKING_OPTIONAL), color = colors.secondaryText, style = type.caption.sfLines())
-                }
-            }
+            FieldLabel(localized("add.tracking"), FontWeight.Medium, optional, Modifier.padding(end = 4.dp), ADD_TRACKING_OPTIONAL)
             // `captureActions`, 12 apart.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 PasteButton(actions::paste)
@@ -2105,6 +2100,24 @@ private fun PhoneDigitsPrivate() {
     }
 }
 
+/** A field's name, and "Optional" beside it, or under it where the line has no room for the word. */
+@Composable
+private fun FieldLabel(title: String, weight: FontWeight, optional: Boolean, modifier: Modifier = Modifier, optionalTag: String? = null) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, Modifier.alignByBaseline(), color = colors.ink, style = type.style(IosTextStyle.Subheadline, weight).sfLines())
+        if (optional) {
+            Text(
+                localized("add.optional"),
+                Modifier.alignByBaseline().then(if (optionalTag == null) Modifier else Modifier.testTag(optionalTag)),
+                color = colors.secondaryText,
+                style = type.caption.sfLines(),
+            )
+        }
+    }
+}
+
 /**
  * `requirementField`: its title in subheadline semibold, "Optional" beside it where it is, the field raised with
  * 12-point corners and a hairline, and what it is for under it, none where another field's line speaks for both;
@@ -2122,10 +2135,7 @@ private fun RequirementField(
     val type = PeekTheme.type
     val shape = ContinuousRoundedShape(12.dp)
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, Modifier.alignByBaseline(), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
-            if (optional) Text(localized("add.optional"), Modifier.alignByBaseline(), color = colors.secondaryText, style = type.caption.sfLines())
-        }
+        FieldLabel(title, FontWeight.SemiBold, optional)
         Row(
             Modifier
                 .fillMaxWidth()
@@ -2155,10 +2165,7 @@ private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addit
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(localized("design.parcelTitle"), Modifier.alignByBaseline(), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines())
-            Text(localized("add.optional"), Modifier.alignByBaseline(), color = colors.secondaryText, style = type.caption.sfLines())
-        }
+        FieldLabel(localized("design.parcelTitle"), FontWeight.Medium, optional = true)
         AddTextField(
             value = form.label,
             onValueChange = { form.label = ParcelAddition.label(it) },

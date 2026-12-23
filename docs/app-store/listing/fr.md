@@ -76,10 +76,11 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Un colis livré reste désormais livré partout : un scan tardif ne le fait plus repasser en route ni dans « Passeport » ni sur la carte de son trajet, et les colis que tu marques toi-même comme livrés comptent aussi.
-• Toucher une notification ou un widget ouvre désormais le colis concerné, quel que soit l’onglet affiché.
-• Pour un colis Temu, « Importer depuis les boutiques » affiche désormais les mises à jour de Temu, jusqu’au premier scan du transporteur chargé de la livraison.
-• Dès la deuxième fois, « Importer depuis les boutiques » lit désormais tes commandes Amazon plus vite et commence par les colis encore en route.
-• Dans « Livraisons », la recherche et les filtres prennent désormais aussi en compte tes commandes.
-• Les dix traductions de Peek, y compris la française, se lisent mieux.
+• Colle ou partage un texte contenant plusieurs numéros de suivi et Peek les liste tous : décoche ceux dont tu ne veux pas et ajoute les autres d’un seul geste.
+• Les retours sont plus clairs : « Retour en cours » tant que le colis fait le chemin inverse, ou « Renvoyé à l’expéditeur » si le transporteur ne dit pas s’il est arrivé.
+• Quand Peek ne peut pas consulter un transporteur, le colis l’indique désormais, avec un lien vers la page du transporteur.
+• Quand aucun transporteur n’est trouvé pour un numéro, Peek te demande qui livre le colis et te propose jusqu’à trois transporteurs au choix.
+• Un colis en point de retrait affiche désormais le dernier jour pour le retirer, si le transporteur l’indique.
+• « Importer depuis les boutiques » : une page qui ne se charge pas est désormais signalée et un colis supprimé peut être ajouté de nouveau.
+• Un colis partagé avec toi affiche désormais le message exact du transporteur après une livraison manquée ou un problème.
 ```

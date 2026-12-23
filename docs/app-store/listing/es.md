@@ -74,10 +74,11 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Un paquete entregado ahora sigue como entregado en todas partes: un escaneo tardío ya no hace que vuelva a aparecer en camino en «Pasaporte» ni en su mapa. Los que marcas tú como entregados también cuentan.
-• Al tocar una notificación o un widget, ahora se abre el paquete correspondiente, estés en la pestaña que estés.
-• «Importar desde tiendas» ahora muestra las novedades de la propia Temu en los paquetes de Temu hasta el primer escaneo del transportista que los entrega.
-• A partir de la segunda vez, «Importar desde tiendas» ahora lee tus pedidos de Amazon más rápido y empieza por los paquetes que aún están en camino.
-• La búsqueda y los filtros de «Entregas» ahora también incluyen tus pedidos.
-• Las diez traducciones de Peek, incluida la española, ahora se leen mejor.
+• Pega o comparte un texto con varios números de seguimiento y Peek los muestra todos en una lista: desmarca los que no quieras y añade el resto con un toque.
+• Las devoluciones se entienden mejor: «Devolución en curso» mientras el paquete vuelve, o «Enviado de vuelta» si el transportista no dice si ha llegado.
+• Cuando Peek no puede consultar a un transportista, ahora el paquete lo indica, con un enlace a la página del transportista.
+• Si no se encuentra ningún transportista para un número, Peek te pregunta quién entrega el paquete y te propone hasta tres transportistas para elegir con un toque.
+• Un paquete en un punto de recogida ahora muestra el último día para recogerlo, si el transportista lo indica.
+• «Importar desde tiendas»: si una página no se carga, Peek ahora te lo dice. También puedes volver a añadir un paquete que habías eliminado.
+• Un paquete que comparten contigo ahora muestra el mensaje exacto del transportista tras un intento de entrega fallido o una incidencia.
 ```

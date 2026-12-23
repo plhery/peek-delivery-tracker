@@ -74,10 +74,11 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Dostarczona przesyłka ma teraz wszędzie status „Dostarczona”: spóźniony skan nie zmienia go już z powrotem na „W drodze” ani w sekcji „Paszport”, ani na mapie. Liczą się też przesyłki ręcznie oznaczone jako dostarczone.
-• Stuknięcie powiadomienia lub widżetu otwiera teraz właściwą przesyłkę, niezależnie od tego, która sekcja była otwarta.
-• Przy przesyłkach z Temu „Import ze sklepów” pokazuje teraz komunikaty samego Temu, aż do pierwszego skanu przewoźnika, który je dostarcza.
-• Od drugiego razu „Import ze sklepów” szybciej wczytuje teraz zamówienia z Amazona i zaczyna od przesyłek, które są jeszcze w drodze.
-• Wyszukiwanie i filtry w sekcji „Dostawy” obejmują teraz także zamówienia.
-• Dziesięć tłumaczeń Peek, w tym polskie, czyta się teraz lepiej.
+• Wklej lub udostępnij tekst z kilkoma numerami przesyłek, a Peek pokaże je wszystkie na liście: odznacz zbędne i dodaj resztę jednym stuknięciem.
+• Zwroty są czytelniejsze: „Zwrot w toku”, gdy przesyłka wraca, albo „Odesłana do nadawcy”, gdy przewoźnik nie podaje, czy już dotarła.
+• Gdy Peek nie może sprawdzić przewoźnika, przy przesyłce pojawia się teraz taka informacja i link do strony przewoźnika.
+• Gdy dla numeru nie znaleziono przewoźnika, Peek pyta, kto dostarcza przesyłkę, i podpowiada maksymalnie trzech przewoźników do wyboru.
+• Przesyłka w punkcie odbioru pokazuje teraz ostatni dzień odbioru, jeśli przewoźnik go podaje.
+• „Import ze sklepów”: gdy strona się nie wczyta, Peek teraz o tym poinformuje. Usuniętą przesyłkę można dodać ponownie.
+• Udostępniona ci przesyłka pokazuje teraz dokładny komunikat przewoźnika po nieudanej próbie doręczenia lub w razie problemu.
 ```

@@ -74,10 +74,11 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Ein zugestelltes Paket bleibt jetzt überall zugestellt: Ein verspäteter Scan setzt es weder im „Reisepass“ noch in der Kartenansicht auf „Unterwegs“ zurück. Pakete, die du selbst als zugestellt markierst, zählen auch mit.
-• Tippst du auf eine Mitteilung oder ein Widget, öffnet sich jetzt das zugehörige Paket, egal in welchem Tab du gerade warst.
-• Bei Temu-Paketen zeigt „Aus Shops importieren“ jetzt Temus eigene Meldungen, bis der zustellende Paketdienst das Paket zum ersten Mal scannt.
-• Ab dem zweiten Mal liest „Aus Shops importieren“ deine Amazon-Bestellungen jetzt schneller ein und beginnt mit den Paketen, die noch unterwegs sind.
-• Suche und Filter unter „Sendungen“ berücksichtigen jetzt auch deine Bestellungen.
-• Die zehn Übersetzungen von Peek, auch die deutsche, lesen sich jetzt besser.
+• Füge einen Text mit mehreren Sendungsnummern ein oder teile ihn mit Peek: Peek listet alle auf, du wählst ab, was du nicht brauchst, und fügst den Rest mit einem Tipp hinzu.
+• Rücksendungen sind klarer: „Rücksendung läuft“, solange ein Paket zurückgeht, oder „Zurückgeschickt“, wenn der Paketdienst nicht mitteilt, ob es angekommen ist.
+• Wenn Peek einen Paketdienst gerade nicht abfragen kann, steht das jetzt beim Paket, mit einem Link zur Seite des Paketdienstes.
+• Wenn zu einer Nummer kein Paketdienst gefunden wird, fragt Peek, wer das Paket liefert, und schlägt bis zu drei Paketdienste zum Antippen vor.
+• Bei einem Paket in einer Abholstelle steht jetzt, bis wann du es abholen kannst, sofern der Paketdienst das angibt.
+• „Aus Shops importieren“: Lädt eine Seite nicht, sagt Peek das jetzt. Ein gelöschtes Paket lässt sich wieder hinzufügen.
+• Ein Paket, das jemand mit dir teilt, zeigt jetzt nach einem erfolglosen Zustellversuch oder bei einem Problem die Meldung des Paketdienstes im Wortlaut.
 ```

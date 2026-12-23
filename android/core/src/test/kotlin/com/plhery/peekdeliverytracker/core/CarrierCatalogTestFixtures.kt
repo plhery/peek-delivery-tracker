@@ -154,6 +154,50 @@ internal object CarrierCatalogTestFixtures {
     }
     """.trimIndent().toByteArray()
 
+    /** Issuers with no tracker, with only universal ones and with their own, beside a carrier whose preferred rule fits them all. */
+    val untrackedIssuerCatalogData: ByteArray = """
+    {
+      "x-carriers": {
+        "agent-express": {
+          "displayName": "Agent Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^Y\\d{10}W\\d$", "confidence": "high" }]
+        },
+        "relayed-express": {
+          "displayName": "Relayed Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "universal" },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^RX\\d{10}$", "confidence": "high" }]
+        },
+        "tracked-express": {
+          "displayName": "Tracked Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "tracked-express" },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^TX\\d{10}$", "confidence": "high" }]
+        },
+        "last-mile": {
+          "displayName": "Last Mile", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "last-mile", "recognitionRank": 2 },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^(?:Y\\d{10}W\\d|[RT]X\\d{10})$", "confidence": "low", "preferred": true }]
+        },
+        "plain-post": {
+          "displayName": "Plain Post", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "plain-post", "recognitionRank": 1 },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^[A-Z]{1,2}\\d{10}(?:W\\d)?$", "confidence": "low" }]
+        },
+        "unknown": {
+          "displayName": "Carrier", "color": "#8e8e93", "selectable": false, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": []
+        }
+      }
+    }
+    """.trimIndent().toByteArray()
+
     val recognitionPatternCatalogData: ByteArray = """
     {
       "x-carriers": {

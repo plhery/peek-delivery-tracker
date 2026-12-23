@@ -896,11 +896,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     func recognitionCandidates(for raw: String, browser: Bool = false) -> [CarrierID] {
         let match = detect(raw)
         let unknownPostalCarrier = match.carrier == .internationalPost
-        // A carrier only universal providers track names its own numbers, but a
-        // carrier carrying some of them under that number can still know one:
-        // DHLink, on four of Juxi Express's lines.
+        // A carrier only universal providers track, or that shows its parcels only on
+        // its own site, names its own numbers, but a carrier carrying some of them under
+        // that number can still know one: DHLink, on four of Juxi Express's lines, and
+        // GOFO France, of Hipobuy's parcels.
         let untrackedIssuer = match.confidence == .high && !unknownPostalCarrier
-            && definitions[match.carrier]?.tracking.adapter == "universal"
+            && definitions[match.carrier].map { ($0.tracking.adapter ?? "universal") == "universal" } == true
         guard match.confidence == .low || unknownPostalCarrier || untrackedIssuer else { return [] }
         var candidates = match.candidates
         var preferred = match.preferred

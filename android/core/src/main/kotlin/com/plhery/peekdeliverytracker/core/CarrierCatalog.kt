@@ -234,10 +234,11 @@ class CarrierCatalog private constructor(
         val match = detect(raw)
         val unknownPostalCarrier = match.carrier == CarrierId.InternationalPost
         val definitions = definitions
-        // A carrier only universal providers track names its own numbers, but a carrier carrying some of them
-        // under that number can still know one: DHLink, on four of Juxi Express's lines.
+        // A carrier only universal providers track, or that shows its parcels only on its own site, names its
+        // own numbers, but a carrier carrying some of them under that number can still know one: DHLink, on four
+        // of Juxi Express's lines, and GOFO France, of Hipobuy's parcels.
         val untrackedIssuer = match.confidence == CarrierMatch.Confidence.High && !unknownPostalCarrier &&
-            definitions[match.carrier]?.tracking?.adapter == "universal"
+            definitions[match.carrier]?.let { (it.tracking.adapter ?: "universal") == "universal" } == true
         if (match.confidence != CarrierMatch.Confidence.Low && !unknownPostalCarrier && !untrackedIssuer) return emptyList()
         var candidates = match.candidates
         var preferred = match.preferred

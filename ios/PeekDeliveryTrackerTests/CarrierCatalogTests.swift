@@ -2524,6 +2524,23 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(dynamic.recognitionCandidates(for: "1300000000000000"), [weak, plain])
     }
 
+    func testACarrierWhosePreferredRuleFitsIsAskedAboutANumberOfAnIssuerThatHasNoTracker() throws {
+        let dynamic = try CarrierCatalog(data: Self.untrackedIssuerCatalogData)
+        let lastMile = CarrierID(rawValue: "last-mile")
+
+        // An issuer that shows its parcels only on its own site, one only universal providers track, one Peek asks.
+        let cases: [(number: String, issuer: String, asked: [CarrierID])] = [
+            ("Y2601150000W1", "agent-express", [lastMile]), ("RX2601150000", "relayed-express", [lastMile]),
+            ("TX2601150000", "tracked-express", []),
+        ]
+        for (number, issuer, asked) in cases {
+            XCTAssertEqual(dynamic.detect(number).carrier, CarrierID(rawValue: issuer))
+            XCTAssertEqual(dynamic.detect(number).confidence, .high)
+            XCTAssertEqual(dynamic.recognitionCandidates(for: number), asked, number)
+            XCTAssertEqual(dynamic.recognitionCandidates(for: number, browser: true), [], number)
+        }
+    }
+
     func testACarrierIsOnlySuggestedForANumberItsRecognitionCannotAnswer() throws {
         let dynamic = try CarrierCatalog(data: Self.recognitionPatternCatalogData)
         let freight = CarrierID(rawValue: "pro-freight")
@@ -2988,6 +3005,49 @@ final class CarrierCatalogTests: XCTestCase {
           "tracking": { "mode": "automatic", "adapter": "plain-post", "recognitionRank": 1 },
           "linkRules": [],
           "detectionRules": [{ "pattern": "^\\d{16}$", "confidence": "low" }]
+        },
+        "unknown": {
+          "displayName": "Carrier", "color": "#8e8e93", "selectable": false, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": []
+        }
+      }
+    }
+    """#.utf8)
+
+    private static let untrackedIssuerCatalogData = Data(#"""
+    {
+      "x-carriers": {
+        "agent-express": {
+          "displayName": "Agent Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "link-only", "adapter": null },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^Y\\d{10}W\\d$", "confidence": "high" }]
+        },
+        "relayed-express": {
+          "displayName": "Relayed Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "universal" },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^RX\\d{10}$", "confidence": "high" }]
+        },
+        "tracked-express": {
+          "displayName": "Tracked Express", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "tracked-express" },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^TX\\d{10}$", "confidence": "high" }]
+        },
+        "last-mile": {
+          "displayName": "Last Mile", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "last-mile", "recognitionRank": 2 },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^(?:Y\\d{10}W\\d|[RT]X\\d{10})$", "confidence": "low", "preferred": true }]
+        },
+        "plain-post": {
+          "displayName": "Plain Post", "color": "#123456", "selectable": true, "timezone": "UTC",
+          "tracking": { "mode": "automatic", "adapter": "plain-post", "recognitionRank": 1 },
+          "linkRules": [],
+          "detectionRules": [{ "pattern": "^[A-Z]{1,2}\\d{10}(?:W\\d)?$", "confidence": "low" }]
         },
         "unknown": {
           "displayName": "Carrier", "color": "#8e8e93", "selectable": false, "timezone": "UTC",

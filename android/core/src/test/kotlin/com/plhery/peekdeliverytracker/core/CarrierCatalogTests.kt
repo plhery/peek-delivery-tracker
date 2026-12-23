@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.phoneDigit
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.recognitionPatternCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unknownChecksumCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unreadableCarrierCatalogData
+import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.untrackedIssuerCatalogData
 import java.io.File
 import java.io.IOException
 import java.time.Duration
@@ -2337,6 +2338,23 @@ class CarrierCatalogTests {
         assertEquals(listOf(plain, weak), dynamic.detect("1700000000000001").candidates.sortedBy { it.rawValue })
         assertEquals(listOf(plain), dynamic.recognitionCandidates("1700000000000001"))
         assertEquals(listOf(weak, plain), dynamic.recognitionCandidates("1300000000000000"))
+    }
+
+    @Test
+    fun aCarrierWhosePreferredRuleFitsIsAskedAboutANumberOfAnIssuerThatHasNoTracker() {
+        val dynamic = CarrierCatalog(untrackedIssuerCatalogData)
+        val lastMile = listOf(CarrierId("last-mile"))
+
+        // An issuer that shows its parcels only on its own site, one only universal providers track, one Peek asks.
+        for ((number, issuer, asked) in listOf(
+            Triple("Y2601150000W1", "agent-express", lastMile), Triple("RX2601150000", "relayed-express", lastMile),
+            Triple("TX2601150000", "tracked-express", emptyList()),
+        )) {
+            assertEquals(CarrierId(issuer), dynamic.detect(number).carrier)
+            assertEquals(CarrierMatch.Confidence.High, dynamic.detect(number).confidence)
+            assertEquals(number, asked, dynamic.recognitionCandidates(number))
+            assertEquals(number, emptyList<CarrierId>(), dynamic.recognitionCandidates(number, browser = true))
+        }
     }
 
     @Test

@@ -810,6 +810,19 @@ class ParcelLinkSheetTest {
         assertEquals(1, links.actions.count { it == "carrier-refusal-shown" })
     }
 
+    @Test
+    fun aRefusingCarriersPageIsNotLinkedOnALinkThatHidesTheNumber() {
+        val viewer = LinkFixtures.viewer()
+        val refusal = CarrierRefusal(carrier = CarrierId.Dpd, since = "2026-11-19T12:20:41Z", trackingUrl = null)
+        show(FakeParcelLinks().apply { read = { _, _ -> viewer.copy(parcel = viewer.parcel.copy(carrierRefusal = refusal)) } })
+        open()
+        val dpd = mapOf("carrier" to CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName)
+        assertTrue(shows(text("parcel.carrierRefusal", dpd)))
+        assertFalse(exists(LINK_OUTAGE_PAGE))
+        // The carrier's search page stays under the masked number.
+        assertTrue(exists(PAGE_CARRIER_LINK))
+    }
+
     // As src/peek/ParcelPage.test.tsx: after a missed delivery or a problem, the page quotes the carrier; not on the way, nor of a wrapped gift.
     @Test
     fun aMissedDeliveryOrAProblemQuotesTheCarrierOnALinkThatIsNoSurprise() {

@@ -22,6 +22,9 @@ describe('/track/<number>', () => {
     GET(new Request('https://peek.example.test/track/TEST0001', { method: 'HEAD' }));
     expect(GET(new Request('https://peek.example.test/track/hello')).status).toBe(404);
     expect(await visits()).toBe(before + 1);
-    expect(await metricsText()).not.toContain('4567');
+    // A number could only leak into a series' name or labels: a sample's value may hold any digits by chance.
+    const named = (await metricsText()).split('\n').map(line => line.startsWith('#') ? line : line.slice(0, line.lastIndexOf(' ')));
+    expect(named).toContain('track_address_total');
+    expect(named.filter(line => /0123|4567|8901|TEST0001/.test(line))).toEqual([]);
   });
 });

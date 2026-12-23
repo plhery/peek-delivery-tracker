@@ -630,6 +630,9 @@ final class DeviceParcels {
     /// Whether a check the service said it queued, such as one its owner asked for by hand, is still to land.
     var isChecking: Bool { entries.contains { !$0.isFrozen && checking.contains($0.linkID) } }
 
+    /// Whether a check of this parcel the service said it queued is still to land.
+    func isChecking(_ id: UUID) -> Bool { entries.contains { $0.parcel.id == id && !$0.isFrozen && checking.contains($0.linkID) } }
+
     private func waits(_ entry: DeviceParcel) -> Bool {
         !entry.isFrozen && (Self.waiting(entry.parcel) || checking.contains(entry.linkID) || checkingSince[entry.linkID] != nil)
     }
@@ -781,10 +784,10 @@ final class DeviceParcels {
                 let read: DeviceParcelRead = key == nil && mode == .byHand ? .shown
                     : entry.markedDeliveredAt != nil && mode == .shown ? .hidden : mode
                 let asked = entries.first { $0.linkID == entry.linkID }?.parcel
+                let filed = refilings[entry.linkID]
                 let response = try await client.read(entry.linkID, key, read)
                 contacted = true
                 if let response { heard(response.notice) }
-                let filed = refilings[entry.linkID]
                 // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is
                 // the newer one.
                 guard refilings[entry.linkID] == filed else { continue }
@@ -1170,10 +1173,10 @@ final class DeviceParcels {
             throw DeliveryAPIError.parcelMissing
         }
         let number = entry.parcel.trackingNumber
+        refilings[entry.linkID, default: 0] += 1
         let parcel = Parcel(shared: response.package, link: response.link)
         if parcel.id == id {
             entries[index].take(parcel)
-        refilings[entry.linkID, default: 0] += 1
         } else {
             // Another lookup of the number: what it tells so far is no news, as with a new lookup.
             entries[index].parcel = parcel

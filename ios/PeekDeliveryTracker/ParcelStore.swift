@@ -1996,8 +1996,11 @@ final class ParcelStore: ObservableObject {
             try await askingAgainIfUnanswered { try await device.refresh(only: parcel.id, read: .byHand) }
             try session.checkGeneration(generation)
             parcels = deviceList()
-            // The check it queued shows as it lands, while the arrow turns; one that takes longer comes with the list.
-            _ = try? await followDeviceChecks(generation: generation)
+            // The check it queued shows as it lands, while the arrow turns; one that takes longer comes with the list, and
+            // the page doesn't call it done.
+            _ = try? await followDeviceChecks(of: parcel.id, generation: generation)
+            try session.checkGeneration(generation)
+            if device.isChecking(parcel.id) { throw DeliveryAPIError.refreshTimeout }
         } else {
             let jobIDs = try await askingAgainIfUnanswered { try await api.queueRefresh(id: parcel.id) }
             try session.checkGeneration(generation)
@@ -2029,11 +2032,12 @@ final class ParcelStore: ObservableObject {
 
     /// Reads the device's parcels again while the service says a check of one is queued or under way: after 2 s, then
     /// ever more slowly up to 10 s, for a minute at most, as an opened link is read. Returns whether every check landed;
-    /// the first trouble is thrown.
-    private func followDeviceChecks(generation: UUID) async throws -> Bool {
+    /// the first trouble is thrown. With `id`, only that parcel's check counts.
+    private func followDeviceChecks(of id: UUID? = nil, generation: UUID) async throws -> Bool {
+        let checking = { [device] in id.map { device.isChecking($0) } ?? device.isChecking }
         var wait = ParcelLinkStore.checkReadFirst
         var waited = Duration.zero
-        while device.isChecking, waited < ParcelLinkStore.checkReadFor {
+        while checking(), waited < ParcelLinkStore.checkReadFor {
             try await Task.sleep(for: wait)
             try session.checkGeneration(generation)
             waited += wait
@@ -2043,7 +2047,7 @@ final class ParcelStore: ObservableObject {
             parcels = deviceList()
             listReadAt = device.lastCheckedAt
         }
-        return !device.isChecking
+        return !checking()
     }
 
     func exportAccount() async throws -> URL {

@@ -1262,6 +1262,42 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k", "read 22222222222A k by hand"])
     }
 
+    /// A guest's refresh of one parcel whose check is still to land is not done: its page says the check takes longer,
+    /// rather than "no new update". Another parcel's check doesn't count.
+    func testAGuestsRefreshOfAParcelSaysItsCheckIsStillToLand() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let slow = UUID(), quick = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key]
+        storage.parcels = [ownLookup("22222222222A", slow, label: "Lamp", checkedAt: Date()),
+                           ownLookup("22222222222B", quick, label: "Trainers", number: "TESTPARCEL999", checkedAt: Date())]
+        let answers = ["22222222222A": PublicParcelResponse(link: link("22222222222A"), package: package(slow)),
+                       "22222222222B": PublicParcelResponse(link: link("22222222222B"), package: package(quick))]
+        var lines = client(Calls())
+        lines.read = { linkID, _, mode in
+            // The connection goes while the check is followed, so the test doesn't wait its minute out.
+            guard mode == .byHand else { throw URLError(.notConnectedToInternet) }
+            var answer = answers[linkID]
+            if linkID == "22222222222A" { answer?.checkQueued = true }
+            return answer
+        }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: lines, storage: storage), deviceNotifications: quietNotifications())
+        await store.load()
+
+        do {
+            try await store.refresh(try XCTUnwrap(store.parcels.first { $0.id == slow }))
+            XCTFail("Its check is still to land")
+        } catch DeliveryAPIError.refreshTimeout {}
+        try await store.refresh(try XCTUnwrap(store.parcels.first { $0.id == quick }))
+    }
+
     /// A guest's file is the web's: each parcel as shown, with its link, its shop, its note and its files' names, then the
     /// orders kept here under the names an account's file gives them. No owner key and no check under way goes in.
     func testAGuestsFileListsEachParcelWithItsLinkAndTheOrdersKeptHereWithoutAKey() async throws {

@@ -495,15 +495,21 @@ final class ShopSignInTests: XCTestCase {
     }
 
     /// A page off the shop's site, where the frame doesn't go, never comes: the frame says at once that it didn't load.
-    /// In WebKit, a form its page posts off the site.
+    /// In WebKit, a form its page posts off the site; one for a new window leaves the page as it is.
     func testAPageOffTheSiteDidntLoad() async throws {
         let frame = frame()
         let page = WebKitShopPage(owner: frame)
         frame.page = page
         await startWebKit(on: page)
         let signIn = URL(string: "https://www.amazon.fr/ap/signin")!
-        page.web.loadHTMLString("<!doctype html><form method=\"post\" action=\"https://off.example/\"></form>", baseURL: signIn)
+        page.web.loadHTMLString("""
+        <!doctype html><form method="post" action="https://off.example/"></form>
+        <form method="post" action="https://off.example/" target="_blank"></form>
+        """, baseURL: signIn)
         try await waitUntil({ frame.url == signIn && !page.web.isLoading }, within: webKitTimeout)
+        XCTAssertFalse(frame.failed)
+        _ = await page.evaluate("document.forms[1].submit(); ''")
+        try await Task.sleep(for: .milliseconds(500))
         XCTAssertFalse(frame.failed)
         _ = await page.evaluate("document.forms[0].submit(); ''")
         try await waitUntil({ frame.failed }, within: webKitTimeout)

@@ -259,7 +259,8 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
             return .cancel
         case .block?, nil:
             let web = ["http", "https"].contains(action.request.url?.scheme?.lowercased() ?? "")
-            if web && (asking || action.navigationType == .formSubmitted) { frame?.refused() }
+            // One meant for a window of its own leaves this page as it is.
+            if web && action.targetFrame != nil && (asking || action.navigationType == .formSubmitted) { frame?.refused() }
             return .cancel
         }
     }

@@ -2015,6 +2015,53 @@ class DeviceParcelTests {
     }
 
     /**
+     * A guest's Refresh on a parcel's page waits for the check it asked for, 10 s at most as an account's: what the page
+     * then says ("New updates found", "No new updates") is what the check found. One that takes longer says it still
+     * checks, and the list reads it as it lands.
+     */
+    @Test
+    fun aGuestsRefreshOfOneParcelWaitsForTheCheckItAskedFor() = runTest {
+        val start = Instant.parse("2026-12-12T09:00:00Z")
+        val clock = { start.plusMillis(testScheduler.currentTime) }
+        val transport = RecordingTransport { jsonResponse(404) }
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        storage.parcels = listOf(parcel("22222222222A", "Trainers", id, date(start.minusSeconds(60))))
+        var landsAfter = 4_000L
+        var asked = 0L
+        fun answer(queued: Boolean? = null): PublicParcelResponse {
+            val landed = asked > 0 && testScheduler.currentTime >= asked + landsAfter
+            return PublicParcelResponse(
+                link = link("22222222222A"), checkQueued = queued,
+                parcel = pkg(id, stage = if (landed) TrackingStage.OutForDelivery else TrackingStage.InTransit)
+                    .copy(lastSyncedAt = if (landed) DateParser.isoString(start.plusMillis(asked + landsAfter)) else "2026-12-12T08:00:00Z"),
+            )
+        }
+        val device = device(
+            client(Calls(), read = { answer() }, check = { answer(queued = true).also { asked = testScheduler.currentTime } }), storage, backgroundScope, now = clock,
+        )
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = clock,
+        )
+        store.load()
+        advanceTimeBy(1)
+
+        store.refresh(store.parcels.single())
+        assertEquals("The refresh ends before its check", TrackingStage.OutForDelivery, store.parcels.single().currentStage)
+
+        landsAfter = 30_000
+        val slow = runCatching { store.refresh(store.parcels.single()) }
+        assertTrue("$slow", slow.exceptionOrNull() is DeliveryApiError.RefreshTimeout)
+        assertTrue(testScheduler.currentTime - asked in 9_000..11_000)
+        assertEquals(TrackingStage.InTransit, store.parcels.single().currentStage)
+        advanceTimeBy(40_000)
+        assertEquals("The check that landed later isn't read", TrackingStage.OutForDelivery, store.parcels.single().currentStage)
+    }
+
+    /**
      * A guest's file is the web's: each parcel as shown, with its link, its shop, its note and its files' names, then the
      * orders kept here under the names an account's file gives them. No owner key and no check under way goes in.
      */

@@ -1781,9 +1781,9 @@ class ParcelStore(
     }
 
     /**
-     * Checks the parcel again. An account's check is waited for 10 s at most ([ParcelChecks.REFRESH_HOLD]), then this
-     * throws [DeliveryApiError.RefreshTimeout] while the follow carries on: the parcel's mark shows while its check runs
-     * and it settles as the check ends ([followChecks]).
+     * Checks the parcel again. The check is waited for 10 s at most ([ParcelChecks.REFRESH_HOLD]), then this throws
+     * [DeliveryApiError.RefreshTimeout] while the follow carries on: the parcel's mark shows while its check runs and it
+     * settles as the check ends ([followChecks]; a guest's list reads it, [beginDevicePolling]).
      */
     suspend fun refresh(parcel: Parcel) {
         val generation = session.generation
@@ -1794,8 +1794,24 @@ class ParcelStore(
             askingAgainIfUnanswered { device.refresh(only = parcel.id, check = true) }
             session.checkGeneration(generation)
             parcels = deviceList()
-            // The check it asked for is read as it lands, soon and a few times, as a parcel's first check is.
+            for (wait in listOf(2, 3, 5)) {
+                if (!device.isChecking(parcel.id)) break
+                delay(wait.seconds)
+                session.checkGeneration(generation)
+                try {
+                    device.refresh()
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (_: Exception) {
+                    break
+                }
+                session.checkGeneration(generation)
+                parcels = deviceList()
+                listReadAt = device.lastCheckedAt
+            }
+            // One that takes longer is read as it lands, soon and a few times, as a parcel's first check is.
             if (device.isWaiting) beginDevicePolling()
+            if (device.isChecking(parcel.id)) throw DeliveryApiError.RefreshTimeout()
         } else {
             val jobIds = askingAgainIfUnanswered { api.queueRefresh(parcel.id) }
             session.checkGeneration(generation)

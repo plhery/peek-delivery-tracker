@@ -840,6 +840,9 @@ class DeviceParcels(
     /** Whether a check the service said it queued, such as one asked for by hand, is still to land. */
     val isChecking: Boolean get() = entries.any { !it.isFrozen && awaitsCheck(it.linkId) }
 
+    /** Whether such a check of the parcel with `id` is still to land. */
+    fun isChecking(id: UUID): Boolean = entries.any { it.parcel.id == id && !it.isFrozen && awaitsCheck(it.linkId) }
+
     /** A check of the link's parcel was said to be on its way less than [checkReadFor] ago, and hasn't landed yet. */
     private fun awaitsCheck(linkId: String): Boolean {
         val check = queued.keyOf(linkId) ?: return false

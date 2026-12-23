@@ -652,6 +652,47 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('gives the upper row of a relay pair that names no place the place of the row under it', () => {
+    const scan = (id: string, source: string, stage: string, occurredAt: string, location: string | null) => ({
+      ...event(id, location, occurredAt), stage, provider_event_id: `${source}:${id}`,
+    });
+    const served = (withEventPlaces({
+      id: 'parcel', carrier: 'topyou',
+      carrier_data: { original_carrier: 'topyou', active_tracking_carrier: 'gofo-fr', destination_country: 'FR' },
+      tracking_events: [
+        // TopYou's "in transit" heads GOFO's acceptance at its sorting centre, which alone says where that was.
+        { ...scan('received', 'gofo-fr', 'accepted', '2026-10-21T08:00:12+00:00', 'Lyon'), description: 'Taken in at the sorting centre' },
+        { ...scan('received-copy', 'topyou', 'in_transit', '2026-10-21T08:00:12+00:00', null), description: 'On its way' },
+        // A row that names a place keeps its own, and one on its own has none to take.
+        scan('sorted', 'gofo-fr', 'in_transit', '2026-10-21T18:00:12+00:00', 'Paris'),
+        scan('sorted-copy', 'topyou', 'in_transit', '2026-10-21T18:00:12+00:00', null),
+        scan('left', 'gofo-fr', 'in_transit', '2026-10-21T21:00:12+00:00', null),
+      ],
+    }) as { tracking_events: { id: string; relay_of?: string; location: string | null; place: places.EventPlace | null }[] }).tracking_events;
+    expect(served.map(({ id, relay_of, location, place }) => [id, relay_of, location, place?.name])).toEqual([
+      ['received', 'received-copy', 'Lyon', 'Lyon'], ['received-copy', undefined, 'Lyon', 'Lyon'],
+      ['sorted', undefined, 'Paris', 'Paris'], ['sorted-copy', 'sorted', null, undefined],
+      ['left', undefined, null, undefined],
+    ]);
+  });
+
+  it('leaves the earlier carrier\'s notice after a missed delivery under the scan the new carrier tells beside it', () => {
+    const scan = (id: string, source: string, stage: string, occurredAt: string, stageSource?: string) => ({
+      ...event(id, 'Austin, TX', occurredAt), stage, provider_event_id: `${source}:${id}`, ...stageSource ? { stage_source: stageSource } : {},
+    });
+    const relayOf = (rows: object[]) => (withEventPlaces({
+      id: 'parcel', carrier: 'js-express', carrier_data: { original_carrier: 'js-express', active_tracking_carrier: 'speedx' }, tracking_events: rows,
+    }) as { tracking_events: Record<string, unknown>[] }).tracking_events.map(({ id, relay_of }) => [id, relay_of]);
+    // "Delivery address corrected" keeps the missed delivery's stage and tells no other one.
+    expect(relayOf([scan('missed', 'speedx', 'failed_attempt', '2026-10-21T17:00:12+00:00'),
+      scan('corrected', 'speedx', 'in_transit', '2026-10-22T09:00:12+00:00'),
+      scan('corrected-copy', 'js-express', 'failed_attempt', '2026-10-22T09:00:12+00:00', 'none')]))
+      .toEqual([['missed', undefined], ['corrected', undefined], ['corrected-copy', 'corrected']]);
+    expect(relayOf([scan('moving', 'speedx', 'in_transit', '2026-10-22T09:00:12+00:00'),
+      scan('missed-copy', 'js-express', 'failed_attempt', '2026-10-22T09:00:12+00:00', 'code')]))
+      .toEqual([['moving', 'missed-copy'], ['missed-copy', undefined]]);
+  });
+
   it('shows the problem the filed carrier tells to the minute over the tracked carrier\'s scan of that minute', () => {
     const scan = (id: string, source: string, stage: string, occurredAt: string, location: string | null) => ({
       ...event(id, location, occurredAt), stage, provider_event_id: `${source}:${id}`,

@@ -571,6 +571,23 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
   return shown;
 }
 
+/**
+ * The rows with the place of a row under them (`relays`) where they say nothing of where they were: the apps show the
+ * upper row's place alone, and TopYou's "in transit" is on top of GOFO's acceptance at its sorting centre in Paris.
+ */
+function withPlaceBelow(events: JsonObject[], relays: ReadonlyMap<string, string>): JsonObject[] {
+  const byId = new Map(events.map((event) => [String(event.id), event]));
+  const below = new Map<string, JsonObject>();
+  for (const [id, lead] of relays) {
+    const row = byId.get(id);
+    if (row && placed(row) && !below.has(lead)) below.set(lead, row);
+  }
+  return events.map((event) => {
+    const row = placed(event) ? undefined : below.get(String(event.id));
+    return row ? { ...event, location: row.location, point: row.point } : event;
+  });
+}
+
 /** The stages before a parcel moves: a scan in one after another carrier's scan in transit is no step of its own. */
 const BEFORE_MOVING: ReadonlySet<unknown> = new Set(['pending', 'registered', 'accepted']);
 
@@ -986,8 +1003,9 @@ function placedEvents(row: JsonObject): JsonObject {
       relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)), words);
   };
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
+  const located = withPlaceBelow(events, relays);
   try {
-    const ordered = [...events].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at))
+    const ordered = [...located].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at))
       || laterAtOneInstant({ stage: b.stage, tie: b.tie_order }, { stage: a.stage, tie: a.tie_order }));
     const destination = typeof carrierData.destination_country === 'string' ? carrierData.destination_country : null;
     const carriers = [carrierData.active_tracking_carrier, row.carrier].filter((carrier): carrier is string => typeof carrier === 'string');
@@ -1028,9 +1046,10 @@ function placedEvents(row: JsonObject): JsonObject {
     const byEvent = new Map(ordered.map((event, index) => [event, { place: places[index] ?? null, written: written[index] }]));
     return {
       ...row,
-      tracking_events: events.map((event) => {
-        const { place, written: words } = byEvent.get(event) ?? { place: null, written: null };
-        return { ...shown(event), place, ...words ? { written_place: words } : {} };
+      tracking_events: events.map((event, index) => {
+        const where = located[index]!;
+        const { place, written: words } = byEvent.get(where) ?? { place: null, written: null };
+        return { ...shown(event), ...where !== event ? { location: where.location } : {}, place, ...words ? { written_place: words } : {} };
       }),
     };
   } catch (error) {

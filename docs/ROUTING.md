@@ -1558,7 +1558,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   the earlier carrier's row says where the scan was (unless the other row has passed transit and it
   has not: Royal Mail's row in transit beside An Post's out for delivery), or only it tells a problem beside the other's
   routine, customs or delivery-round step (Chronopost's parcel held as damaged beside DPD's "on its way", a
-  failed delivery beside the round), or, in the other's
+  failed delivery beside the round; a notice that keeps the stage of the problem before it tells none), or, in the other's
   stage and words, names more of the place (a postcode or number aside), or has come further than
   a row that only tells again, in its stage and words, a step its carrier told before (La Poste
   repeats Posti's deposit whenever Posti's data reaches it, at the minute of Posti's sort), or, in the
@@ -1614,7 +1614,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   scan, and every other row of it is served with `relay_of` that one, never a row with `relay_of` itself.
   A copy with an hour goes on top of a scan in its stage dated by its day alone, unless the scan alone says where it was.
   A copy an hour or more from the scan it tells, on another clock, never goes on top: the step keeps the
-  scan's time.
+  scan's time. The row on top that says nothing of where it was is served with the place of the row under it.
   An earlier carrier's copy whose words read as a stage neither row is in, or that tells the scan's
   second (not a minute's first) and stage in words sharing none of three letters or more, or adding
   none to the scan's words and place, or that tells the scan's stage within a minute of it, a minute's

@@ -175,9 +175,14 @@ const UNNAMED_PROVIDER = ' unnamed';
 const PROBLEM_STAGES = new Set(['exception', 'failed_attempt']);
 const ROUTINE_STAGES = new Set(['pending', 'registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery']);
 
-/** Whether the earlier carrier's copy tells a problem that its pair's scan, a routine step, customs or the round, does not. */
+/**
+ * Whether the earlier carrier's copy tells a problem that its pair's scan, a routine step, customs or the round, does not.
+ * A notice in the stage of the problem before it (`stage_source` `none`: "Delivery address corrected" after a missed
+ * delivery) tells none itself, though beside a scan without a stage it says more.
+ */
 export function copyTellsProblem(copy: JsonObject, scan: JsonObject): boolean {
-  return PROBLEM_STAGES.has(String(copy.stage)) && ROUTINE_STAGES.has(String(scan.stage));
+  return PROBLEM_STAGES.has(String(copy.stage)) && ROUTINE_STAGES.has(String(scan.stage))
+    && (copy.stage_source !== 'none' || scan.stage === 'pending');
 }
 
 /** A scan's words, case, spacing and punctuation aside. */

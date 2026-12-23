@@ -62446,8 +62446,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^957\\d{7}[0-6]$",
+        "pattern": "^957\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "servedCountriesOnly": true
       }
     ],
@@ -67201,11 +67202,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Argentina/Buenos_Aires",
     "tracking": {
       "mode": "automatic",
-      "adapter": "aerolineas-argentinas-cargo"
+      "adapter": "aerolineas-argentinas-cargo",
+      "recognitionRank": 144
     },
     "trackingUrlTemplate": "https://aerolineas.smartkargo.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^044\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://aerolineas.smartkargo.com/FrmAWBTracking.aspx",
     "helpUrl": "https://cargo.aerolineas.com.ar/es-ar/contactenos"
   },
@@ -67224,10 +67233,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "air-europa-cargo"
+      "adapter": "air-europa-cargo",
+      "recognitionRank": 148
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^996\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.uxtracking.com/tracking.asp",
     "helpUrl": "https://www.uxtracking.com/Contact.asp"
   },
@@ -67245,11 +67262,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Nuuk",
     "tracking": {
       "mode": "automatic",
-      "adapter": "air-greenland"
+      "adapter": "air-greenland",
+      "recognitionRank": 149
     },
     "trackingUrlTemplate": "https://airgreenland.com/cargo/tracking-awb/",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^631\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://airgreenland.com/cargo/tracking-awb/",
     "helpUrl": "https://airgreenland.com/cargo/contact-air-greenland-cargo/"
   },
@@ -67267,11 +67292,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "akasa-air-cargo"
+      "adapter": "akasa-air-cargo",
+      "recognitionRank": 158
     },
     "trackingUrlTemplate": "https://cargo.akasaair.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^516\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.akasaair.com/FrmAWBTracking.aspx",
     "helpUrl": "https://www.akasaair.com/quick-links/cargo"
   },
@@ -67314,11 +67347,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "astral-aviation"
+      "adapter": "astral-aviation",
+      "recognitionRank": 161
     },
     "trackingUrlTemplate": "https://astral.fr8booking.com/trackAndTrace",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^485\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://astral.fr8booking.com/trackAndTrace",
     "helpUrl": "https://astral-aviation.com/contact"
   },
@@ -67559,11 +67600,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jakarta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "citilink-cargo"
+      "adapter": "citilink-cargo",
+      "recognitionRank": 166
     },
     "trackingUrlTemplate": "https://cargo.garuda-indonesia.com/Search",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^888\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.garuda-indonesia.com/Search",
     "helpUrl": "https://cargo.garuda-indonesia.com/Contact-Us"
   },
@@ -67926,12 +67975,20 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "ethiopian-cargo"
+      "adapter": "ethiopian-cargo",
+      "recognitionRank": 168
     },
     "trackingUrlTemplate": "https://cargo.ethiopianairlines.com/my-cargo/track-your-shipment",
     "trackingSiteName": "Ethiopian Cargo Track Your Shipment",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^071\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.ethiopianairlines.com/my-cargo/track-your-shipment",
     "helpUrl": "https://cargo.ethiopianairlines.com/customer-care/contact-us"
   },
@@ -68098,11 +68155,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jakarta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "garuda-indonesia-cargo"
+      "adapter": "garuda-indonesia-cargo",
+      "recognitionRank": 169
     },
     "trackingUrlTemplate": "https://cargo.garuda-indonesia.com/Search",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^126\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.garuda-indonesia.com/Search",
     "helpUrl": "https://cargo.garuda-indonesia.com/Contact-Us"
   },
@@ -68415,11 +68480,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "indigo-cargo"
+      "adapter": "indigo-cargo",
+      "recognitionRank": 171
     },
     "trackingUrlTemplate": "https://6ecargo.goindigo.in/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^312\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://6ecargo.goindigo.in/FrmAWBTracking.aspx",
     "helpUrl": "https://www.goindigo.in/cargo/frequently-asked-questions.html"
   },
@@ -68856,12 +68929,20 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "qatar-airways-cargo"
+      "adapter": "qatar-airways-cargo",
+      "recognitionRank": 175
     },
     "trackingUrlTemplate": "https://www.qrcargo.com/s/track-your-shipment",
     "trackingSiteName": "Qatar Airways Cargo Tracking",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^157\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.qrcargo.com/s/track-your-shipment",
     "helpUrl": "https://www.qrcargo.com/s/help-centre/contact-us"
   },
@@ -69231,11 +69312,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
-      "adapter": "thai-airways-cargo"
+      "adapter": "thai-airways-cargo",
+      "recognitionRank": 177
     },
     "trackingUrlTemplate": "https://chorus.thaicargo.com/skychain/app?service=page%2Fnwp%3ATrackshipmt",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^217\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://chorus.thaicargo.com/skychain/app?service=page%2Fnwp%3ATrackshipmt",
     "helpUrl": "https://www.thaicargo.com/en/contact"
   },
@@ -69414,11 +69503,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Mexico_City",
     "tracking": {
       "mode": "automatic",
-      "adapter": "volaris-cargo"
+      "adapter": "volaris-cargo",
+      "recognitionRank": 178
     },
     "trackingUrlTemplate": "https://volarisy4.smartkargo.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^036\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://volarisy4.smartkargo.com/FrmAWBTracking.aspx",
     "helpUrl": "https://cms.volaris.com/es/informacion-util/carga-y-mensajeria/"
   },
@@ -69459,11 +69556,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Edmonton",
     "tracking": {
       "mode": "automatic",
-      "adapter": "westjet-cargo"
+      "adapter": "westjet-cargo",
+      "recognitionRank": 179
     },
     "trackingUrlTemplate": "https://westjet.smartkargo.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^838\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://westjet.smartkargo.com/FrmAWBTracking.aspx",
     "helpUrl": "https://www.westjetcargo.com/en-ca/help-center/contact-us"
   },
@@ -70363,8 +70468,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^997\\d{7}[0-6]$",
+        "pattern": "^997\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -70485,11 +70591,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
       "mode": "automatic",
-      "adapter": "airasia-cargo"
+      "adapter": "airasia-cargo",
+      "recognitionRank": 155
     },
     "trackingUrlTemplate": "https://airasia.smartkargo.com/FrmAWBTracking.aspx",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:807|975)\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://airasia.smartkargo.com/FrmAWBTracking.aspx",
     "helpUrl": "https://help.teleport.it/category/cargo/cargo-knowledgebase"
   },
@@ -70509,10 +70623,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Luxembourg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "cargolux"
+      "adapter": "cargolux",
+      "recognitionRank": 163
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:172|356)\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.cargolux.com/track-and-trace/",
     "helpUrl": "https://www.cargolux.com/customer-service/"
   },
@@ -70538,8 +70660,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^230\\d{7}[0-6]$",
+        "pattern": "^230\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -71589,11 +71712,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Taipei",
     "tracking": {
       "mode": "automatic",
-      "adapter": "china-airlines-cargo"
+      "adapter": "china-airlines-cargo",
+      "recognitionRank": 165
     },
     "trackingUrlTemplate": "https://icargowebportal.china-airlines.com/icargoneoportal/app/main/#/app/tracking/awb",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^297\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://icargowebportal.china-airlines.com/icargoneoportal/app/main/#/app/tracking/awb",
     "helpUrl": "https://cargo.china-airlines.com/CCNetv2/content/home/index.aspx"
   },
@@ -71861,11 +71992,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "air-arabia-cargo"
+      "adapter": "air-arabia-cargo",
+      "recognitionRank": 146
     },
     "trackingUrlTemplate": "https://cargo.airarabia.com/cargo-tracking/",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:514|049|452|844|772)\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo.airarabia.com/cargo-tracking/",
     "helpUrl": "https://cargo.airarabia.com/"
   },
@@ -71917,11 +72056,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Colombo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "srilankan-cargo"
+      "adapter": "srilankan-cargo",
+      "recognitionRank": 176
     },
     "trackingUrlTemplate": "https://srilankancargo.ibsplc.aero/icargoneoportal/app/main/#/app/tracking/awb",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^603\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://srilankancargo.ibsplc.aero/icargoneoportal/app/main/#/app/tracking/awb",
     "helpUrl": "https://www.srilankancargo.com/"
   },
@@ -76650,10 +76797,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "alaska-air-cargo"
+      "adapter": "alaska-air-cargo",
+      "recognitionRank": 159
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^027\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://alaska-icargo.ibsplc.aero/icargoportal/portal/loginFlow",
     "trackingUrlTemplate": "https://www.alaskacargo.com/",
     "helpUrl": "https://www.alaskacargo.com/faqs"
@@ -78433,8 +78588,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^724\\d{7}[0-6]$",
+        "pattern": "^724\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -78928,11 +79084,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lot-cargo"
+      "adapter": "lot-cargo",
+      "recognitionRank": 173
     },
     "trackingUrlTemplate": "https://cargo-tracking.lot.com/",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^080\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cargo-tracking.lot.com/",
     "helpUrl": "https://www.lot.com/pl/en/cargo/cargo-offices"
   },
@@ -79023,7 +79187,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "emirates-skycargo"
+      "adapter": "emirates-skycargo",
+      "recognitionRank": 167
     },
     "trackingUrlTemplate": "https://eskycargo.emirates.com/app/offerandorder/#/home/find-offer",
     "linkRules": [
@@ -79035,7 +79200,14 @@ export const CARRIER_CAPABILITIES = {
         "fragment": "^/shipments/list\\?(?:[^#]*&)?values=(176\\d{8})(?:&|$)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^176\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://eskycargo.emirates.com/app/offerandorder/#/home/find-offer"
   },
   "korean-air-cargo": {
@@ -79308,11 +79480,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Detroit",
     "tracking": {
       "mode": "automatic",
-      "adapter": "kalitta-air"
+      "adapter": "kalitta-air",
+      "recognitionRank": 172
     },
     "trackingUrlTemplate": "https://www.kalittaair.com/utilities/track-cargo",
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^272\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.kalittaair.com/utilities/track-cargo",
     "helpUrl": "https://www.kalittaair.com/services/cargo-services/sales-contacts"
   },
@@ -81831,10 +82011,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "atlas-air-cargo"
+      "adapter": "atlas-air-cargo",
+      "recognitionRank": 162
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:369|403)\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://jumpseat.atlasair.com/aa/tracktracehtml/TrackTrace.html"
   },
   "ausdirect": {
@@ -82894,8 +83082,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^047\\d{7}[0-6]$",
+        "pattern": "^047\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -126596,8 +126785,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^729\\d{7}[0-6]$",
+        "pattern": "^729\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -127225,8 +127415,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^160\\d{7}[0-6]$",
+        "pattern": "^160\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -130770,8 +130961,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^229\\d{7}[0-6]$",
+        "pattern": "^229\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -132838,8 +133030,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^065\\d{7}[0-6]$",
+        "pattern": "^065\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -134793,8 +134986,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^932\\d{7}[0-6]$",
+        "pattern": "^932\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -138514,8 +138708,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^738\\d{7}[0-6]$",
+        "pattern": "^738\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -139478,8 +139673,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^108\\d{7}[0-6]$",
+        "pattern": "^108\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -141999,7 +142195,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#107fb4",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -142008,14 +142204,14 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://atiempocargo.com/newpage/tracking/"
   },
   "acs-logstic": {
     "displayName": "ACS Logstic",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#e56c1b",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -142024,7 +142220,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "http://www.acslogstic.com.cn/"
   },
   "adapost": {
     "displayName": "AdaPost",
@@ -142077,18 +142273,21 @@ export const CARRIER_CAPABILITIES = {
   "aerotrans": {
     "displayName": "Aerotrans",
     "countries": [
-      "CN"
+      "IN"
     ],
-    "color": "#333333",
+    "color": "#f58220",
     "selectable": true,
-    "timezone": "Asia/Shanghai",
+    "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "Aero Trans Global Forwarding"
+    ],
+    "helpUrl": "https://www.aerotransglobal.com/contact-us/"
   },
   "aersure": {
     "displayName": "Aersure",
@@ -142143,7 +142342,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "IN"
     ],
-    "color": "#333333",
+    "color": "#ff4500",
     "selectable": true,
     "timezone": "Asia/Kolkata",
     "tracking": {
@@ -142152,7 +142351,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "AI Airport Services"
+    ]
   },
   "aiduk": {
     "displayName": "Aiduk Transportation",
@@ -142374,12 +142575,13 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "安通物流",
       "ATL",
-      "Antong Holdings"
+      "Antong Holdings",
+      "安通控股"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#002d74",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -142388,7 +142590,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.antong56.com/aboutUs"
   },
   "antron-express": {
     "displayName": "Antron Express",
@@ -142479,7 +142681,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#f91c1c",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -142488,7 +142690,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.apexltl.com/"
   },
   "aprche": {
     "displayName": "Aprche",
@@ -142530,7 +142732,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#006edf",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -142538,8 +142740,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "artlog-express": {
     "displayName": "Artlog Express",
@@ -142597,7 +142798,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1e50ae",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -142606,7 +142807,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "繁星国际"
+    ],
+    "helpUrl": "http://www.astra-express.com/col.jsp?id=149"
   },
   "astrack": {
     "displayName": "Astrack",
@@ -142715,12 +142919,12 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "AU"
     ],
-    "color": "#333333",
+    "color": "#00263a",
     "selectable": true,
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "australian-regional-xpress"
     },
     "linkRules": [],
     "detectionRules": [
@@ -142729,7 +142933,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://arxp.com.au/"
   },
   "axfba": {
     "displayName": "AX",
@@ -142835,12 +143039,13 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Beteng Logistics",
     "aliases": [
       "Beteng",
-      "百腾物流"
+      "百腾物流",
+      "百腾供应链"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#904388",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -142849,7 +143054,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.beteng.com/single20.html",
+    "helpUrl": "https://www.beteng.com/single29.html"
   },
   "bex-canada": {
     "displayName": "Bex Canada",
@@ -143130,7 +143336,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#a9803a",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -143139,7 +143345,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "广东博威国际货运代理有限公司",
+      "博威国际货运"
+    ],
+    "helpUrl": "https://www.broadway-logistics.com/contact.html"
   },
   "brokers-worldwide": {
     "displayName": "Brokers Worldwide",
@@ -143223,7 +143433,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#db0f31",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -143232,7 +143442,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "中印物流"
+    ],
+    "trackingSearchUrl": "https://www.cntin.com/language/en/",
+    "helpUrl": "https://www.cntin.com/language/en/contact/"
   },
   "cacc": {
     "displayName": "CACC",
@@ -143365,7 +143579,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "KR"
     ],
-    "color": "#333333",
+    "color": "#1428a0",
     "selectable": true,
     "timezone": "Asia/Seoul",
     "tracking": {
@@ -143374,7 +143588,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.cello-square.com/en/contact.do"
   },
   "central-transit": {
     "displayName": "Central Transit",
@@ -143397,7 +143611,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "HK"
     ],
-    "color": "#333333",
+    "color": "#ed4223",
     "selectable": true,
     "timezone": "Asia/Hong_Kong",
     "tracking": {
@@ -143405,8 +143619,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "cfl-multimodal": {
     "displayName": "CFL Multimodal",
@@ -143586,7 +143799,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ff7200",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -143595,7 +143808,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市诚和通供应链管理有限公司",
+      "诚和通供应链"
+    ],
+    "helpUrl": "http://www.cht361.com/page6.html"
   },
   "chuangyu-logistics": {
     "displayName": "Chuangyu Logistics",
@@ -143631,7 +143848,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "MY"
     ],
-    "color": "#333333",
+    "color": "#027ac4",
     "selectable": true,
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
@@ -143640,7 +143857,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "http://www.cjcentury.com/contact-us.php"
   },
   "ckb": {
     "displayName": "CKB",
@@ -143835,7 +144052,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#008bcd",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -143844,7 +144061,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "邦通国际"
+    ],
+    "helpUrl": "http://www.comexpress.ca/contact.html"
   },
   "concise": {
     "displayName": "Concise",
@@ -143913,12 +144133,13 @@ export const CARRIER_CAPABILITIES = {
   "cowin-logistics": {
     "displayName": "Cowin Logistics",
     "aliases": [
-      "Cowin"
+      "Cowin",
+      "旗云国际物流"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#c30d23",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -143927,7 +144148,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "http://www.cowin-intl.com/Page/70.html",
+    "helpUrl": "http://www.cowin-intl.com/Page/40.html"
   },
   "cr-russia": {
     "displayName": "CR-Russia",
@@ -143966,7 +144188,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "AU"
     ],
-    "color": "#333333",
+    "color": "#efb509",
     "selectable": true,
     "timezone": "Australia/Sydney",
     "tracking": {
@@ -143975,7 +144197,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.crlexpress.com/tracking/",
+    "helpUrl": "https://www.crlexpress.com/contact/"
   },
   "croshot": {
     "displayName": "Croshot",
@@ -144045,12 +144268,14 @@ export const CARRIER_CAPABILITIES = {
   "dachen": {
     "displayName": "Dachen",
     "aliases": [
-      "SZDC"
+      "SZDC",
+      "深圳市达辰国际物流有限公司",
+      "达辰国际物流"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#993ae3",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -144059,17 +144284,18 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "http://dcaexp.com/"
   },
   "daesin": {
     "displayName": "Daesin",
     "aliases": [
-      "Daeshin"
+      "Daeshin",
+      "대신택배"
     ],
     "countries": [
       "KR"
     ],
-    "color": "#333333",
+    "color": "#026735",
     "selectable": true,
     "timezone": "Asia/Seoul",
     "tracking": {
@@ -144078,7 +144304,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.ds3211.co.kr/"
   },
   "darwynn-driver": {
     "displayName": "Darwynn Driver",
@@ -144478,7 +144704,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "RU"
     ],
-    "color": "#333333",
+    "color": "#006a72",
     "selectable": true,
     "timezone": "Europe/Moscow",
     "tracking": {
@@ -144487,14 +144713,15 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://business.dme.ru/cargo/",
+    "helpUrl": "https://business.dme.ru/cargo/about/"
   },
   "dorje": {
     "displayName": "Dorje",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#135293",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -144503,7 +144730,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "多杰国际供应链"
+    ],
+    "helpUrl": "http://www.dorje56.com/contact.html"
   },
   "dpexpress": {
     "displayName": "DPExpress",
@@ -144543,7 +144773,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#8b5a2b",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -144552,7 +144782,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳多途供应链管理有限公司"
+    ],
+    "helpUrl": "http://www.duotuexpress.com/contact.html"
   },
   "dywl": {
     "displayName": "DYWL",
@@ -144858,7 +145091,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "egoint": {
     "displayName": "Egoint",
-    "color": "#333333",
+    "color": "#104ab3",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -144867,9 +145100,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down",
     "countries": [
       "CN"
+    ],
+    "aliases": [
+      "丝路易购"
     ]
   },
   "elinex": {
@@ -145074,7 +145309,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#017ac3",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -145083,7 +145318,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.diligentusa.com/contact-us/"
   },
   "express-courier-limited": {
     "displayName": "Express Courier",
@@ -145106,7 +145341,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "SI"
     ],
-    "color": "#333333",
+    "color": "#ff7a00",
     "selectable": true,
     "timezone": "Europe/Ljubljana",
     "tracking": {
@@ -145115,14 +145350,15 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://expressone.si/si",
+    "helpUrl": "https://expressone.si/si/kontakt-in-podpora"
   },
   "expresso-sao-miguel": {
     "displayName": "Expresso São Miguel",
     "countries": [
       "BR"
     ],
-    "color": "#333333",
+    "color": "#009a17",
     "selectable": true,
     "timezone": "America/Sao_Paulo",
     "tracking": {
@@ -145131,7 +145367,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://portaldocliente.expressosaomiguel.com.br/rastrear-mercadoria"
   },
   "fairsenden": {
     "displayName": "fairsenden",
@@ -145382,7 +145618,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#3535de",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -145391,7 +145627,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.logisticsff.com/tracking/",
+    "helpUrl": "https://www.logisticsff.com/contact/"
   },
   "fizzpa": {
     "displayName": "Fizzpa",
@@ -145401,7 +145638,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "SA"
     ],
-    "color": "#333333",
+    "color": "#993e57",
     "selectable": true,
     "timezone": "Asia/Riyadh",
     "tracking": {
@@ -145409,8 +145646,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "flash-express-my": {
     "displayName": "Flash Express Malaysia",
@@ -145471,16 +145707,16 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#066a26",
     "selectable": true,
-    "timezone": "America/Toronto",
+    "timezone": "America/Edmonton",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://edtracking.forexcargo.ca/"
   },
   "frayun": {
     "displayName": "Frayun",
@@ -145763,7 +145999,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#e30016",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -145771,8 +146007,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "gobopost": {
     "displayName": "Gobopost",
@@ -146225,7 +146460,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0272bb",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146234,7 +146469,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市汉洋国际物流有限公司",
+      "汉洋国际物流"
+    ],
+    "helpUrl": "http://www.han-sea.com/aspcms/about/about-19.html"
   },
   "hangbang": {
     "displayName": "HangBang",
@@ -146343,7 +146582,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1f86d6",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146352,7 +146591,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "Hanjin Global Express"
+    ],
+    "trackingSearchUrl": "https://www.hanjinexp.com/en/support/tracking",
+    "helpUrl": "https://www.hanjinexp.com/en/contact"
   },
   "hhsd": {
     "displayName": "HHSD",
@@ -146615,7 +146858,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0759c7",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146623,8 +146866,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "huantong": {
     "displayName": "HuanTong",
@@ -146701,7 +146943,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0068b7",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146710,14 +146952,16 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "汇森速运"
+    ]
   },
   "huodull": {
     "displayName": "Huodull",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#6583fb",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146726,14 +146970,18 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "货兜"
+    ],
+    "trackingSearchUrl": "http://www.huodull.com/front/expressSingle/index.html",
+    "helpUrl": "http://www.huodull.com/contact.html"
   },
   "hy-logistics": {
     "displayName": "HY Logistics",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#046db4",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146742,14 +146990,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "航逸国际物流"
+    ],
+    "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10600"
   },
   "hyzt": {
     "displayName": "HYZT",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#00acec",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146758,7 +147009,12 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "河南环宇智通国际物流有限公司",
+      "环宇智通"
+    ],
+    "trackingSearchUrl": "http://www.huanyu-56.com/track.php",
+    "helpUrl": "http://www.huanyu-56.com/content.php?f1=5"
   },
   "hzwl": {
     "displayName": "HZWL",
@@ -146781,7 +147037,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "IT"
     ],
-    "color": "#333333",
+    "color": "#002060",
     "selectable": true,
     "timezone": "Europe/Rome",
     "tracking": {
@@ -146790,7 +147046,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.i-dika.com/contatti/"
   },
   "i-parcel": {
     "displayName": "i-parcel",
@@ -147024,7 +147280,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#daad72",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147033,7 +147289,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "极兔国际物流"
+    ]
   },
   "jam-express": {
     "displayName": "Jam Express",
@@ -147186,7 +147444,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0053a1",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147195,7 +147453,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "箭步国际"
+    ]
   },
   "jiayi-express": {
     "displayName": "Jiayi Express",
@@ -147535,7 +147795,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ffe800",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147544,14 +147804,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "聚盟共建"
+    ],
+    "trackingSearchUrl": "https://www.jumstc.com/"
   },
   "junteng-international": {
     "displayName": "Junteng International",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#355dd6",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147560,7 +147823,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "河南骏腾国际货运代理有限公司"
+    ],
+    "trackingSearchUrl": "http://jt.kingtrans.cn/WebTrack",
+    "helpUrl": "http://www.hnjtexp.com/html/contact/"
   },
   "jx-express": {
     "displayName": "JX Express",
@@ -147613,12 +147880,13 @@ export const CARRIER_CAPABILITIES = {
   "jykj": {
     "displayName": "JYKJ",
     "aliases": [
-      "MYWL"
+      "MYWL",
+      "深圳美迎跨境供应链有限公司"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ff0000",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147627,7 +147895,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://jykjwl.cn/text_lists_536.html"
   },
   "jywlcn": {
     "displayName": "JYWLCN",
@@ -147650,7 +147918,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#312e81",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147659,7 +147927,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "莆田市桔洲大道物流有限公司"
+    ]
   },
   "k-mestu": {
     "displayName": "K-mestu",
@@ -147920,7 +148190,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "TR"
     ],
-    "color": "#333333",
+    "color": "#076ce0",
     "selectable": true,
     "timezone": "Europe/Istanbul",
     "tracking": {
@@ -147929,14 +148199,14 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "http://www.kingruns.com/col.jsp?id=102"
   },
   "kjk-express": {
     "displayName": "KJK Express",
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#028a2b",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -147945,7 +148215,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "广东快捷快物流"
+    ],
+    "trackingSearchUrl": "http://www.gdkjk56.com/",
+    "helpUrl": "http://www.gdkjk56.com/guanyu-women.html"
   },
   "klg-europe": {
     "displayName": "KLG Europe",
@@ -148073,7 +148347,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www4.kurumeunsou.co.jp/kurume-trans/toi_frm.asp"
   },
   "lastmilenexus": {
     "displayName": "LastMileNexus",
@@ -148152,7 +148426,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "HK"
     ],
-    "color": "#333333",
+    "color": "#dc0032",
     "selectable": true,
     "timezone": "Asia/Hong_Kong",
     "tracking": {
@@ -148160,8 +148434,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "lex-express-cn": {
     "displayName": "LEX Express",
@@ -148276,7 +148549,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#006b6e",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -148285,7 +148558,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://tracking.linexsolutions.com/",
+    "helpUrl": "https://www.linexsolutions.com/contact-us/"
   },
   "lingjing": {
     "displayName": "Lingjing",
@@ -148491,7 +148765,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#153d40",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -148500,7 +148774,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳邮好运供应链有限公司"
+    ]
   },
   "lxd": {
     "displayName": "LXD",
@@ -148591,7 +148867,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#003879",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -148600,7 +148876,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "满天星国际供应链",
+      "AllStar"
+    ],
+    "trackingSearchUrl": "https://allstar56.com/"
   },
   "maroon-freight": {
     "displayName": "Maroon Freight",
@@ -148802,7 +149082,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#004380",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -148811,14 +149091,15 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://gsaforce.com/tracking/",
+    "helpUrl": "https://mercuryamericas.com/contact/"
   },
   "meyer-logistics": {
     "displayName": "Meyer Logistics",
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#3573ba",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -148827,7 +149108,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.meyerlogistics.com/shipment-tracker",
+    "helpUrl": "https://www.meyerlogistics.com/contact-us"
   },
   "mglobal-logistics": {
     "displayName": "MGlobal Logistics",
@@ -149169,7 +149451,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#0071c1",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -149178,14 +149460,17 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "NLS"
+    ],
+    "trackingSearchUrl": "https://portal.nls.ca/"
   },
   "national-sameday": {
     "displayName": "National Sameday",
     "countries": [
       "GB"
     ],
-    "color": "#333333",
+    "color": "#00225b",
     "selectable": true,
     "timezone": "Europe/London",
     "tracking": {
@@ -149194,7 +149479,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://nationalsameday.com/contact/"
   },
   "nationwide-express-my": {
     "displayName": "Nationwide Express",
@@ -149300,7 +149585,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#14853c",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -149309,7 +149594,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "诺艾尔国际"
+    ],
+    "trackingSearchUrl": "http://www.noelworld.com/chaxun/genzong",
+    "helpUrl": "http://www.noelworld.com/contact/"
   },
   "north-korea-post": {
     "displayName": "North Korea Post",
@@ -149434,7 +149723,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#2a3691",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -149443,7 +149732,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "链仓科技"
+    ],
+    "helpUrl": "https://www.onetouch-tech.com/contact/"
   },
   "ouguan-supply-chain": {
     "displayName": "Ouguan Supply Chain",
@@ -149504,7 +149796,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#162e59",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -149513,7 +149805,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.overlandwest.ca/",
+    "helpUrl": "https://www.overlandwest.ca/?p=19"
   },
   "p2p-delivery": {
     "displayName": "P2P Delivery",
@@ -149600,7 +149893,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#267a48",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -149608,8 +149901,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "papa": {
     "displayName": "Papa",
@@ -150232,7 +150524,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "quiposte": {
     "displayName": "QuiPoste",
-    "color": "#333333",
+    "color": "#0266a2",
     "selectable": true,
     "timezone": "Europe/Rome",
     "tracking": {
@@ -150241,10 +150533,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down",
     "countries": [
       "IT"
-    ]
+    ],
+    "trackingSearchUrl": "https://www.quiposte.com/tracking-pacco/"
   },
   "qysc": {
     "displayName": "QYSC",
@@ -150712,7 +151004,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#20a53a",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -150721,7 +151013,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://logisticsoa.com/Track/"
   },
   "sca-express": {
     "displayName": "SCA Express",
@@ -151025,7 +151317,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "RU"
     ],
-    "color": "#333333",
+    "color": "#c42038",
     "selectable": true,
     "timezone": "Europe/Moscow",
     "tracking": {
@@ -151034,7 +151326,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.shercargo.ru/"
   },
   "shibida": {
     "displayName": "Shibida",
@@ -151210,7 +151502,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "BR"
     ],
-    "color": "#333333",
+    "color": "#174da5",
     "selectable": true,
     "timezone": "America/Sao_Paulo",
     "tracking": {
@@ -151218,8 +151510,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "skelton": {
     "displayName": "Skelton",
@@ -151253,18 +151544,20 @@ export const CARRIER_CAPABILITIES = {
   "smart-consign": {
     "displayName": "Smart Consign",
     "countries": [
-      "US"
+      "GB",
+      "IE"
     ],
-    "color": "#333333",
+    "color": "#006dc6",
     "selectable": true,
-    "timezone": "America/New_York",
+    "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://tracking.smartconsign.io/",
+    "helpUrl": "https://www.smartconsign.io/contact-us"
   },
   "smart-post-global": {
     "displayName": "SMART Post Global",
@@ -151533,7 +151826,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1e50ae",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -151542,7 +151835,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "胜琪国际"
+    ],
+    "helpUrl": "http://suzsq.com/h-col-102.html"
   },
   "sre-korea": {
     "displayName": "SRE Korea",
@@ -151629,7 +151925,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1f325d",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -151638,7 +151934,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "企航物流"
+    ]
   },
   "sugouex": {
     "displayName": "Sugouex",
@@ -151824,7 +152122,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#4ab344",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -151833,7 +152131,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市胜驿供应链有限公司",
+      "胜驿供应链"
+    ],
+    "trackingSearchUrl": "http://159.75.123.29:8082/trackIndex.htm"
   },
   "sy-express": {
     "displayName": "SY Express",
@@ -151923,7 +152225,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ffb92c",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -151932,7 +152234,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市联运通物流有限公司",
+      "联运通物流"
+    ],
+    "trackingSearchUrl": "http://www.lyt56.cn/?pages_12/"
   },
   "t-w-delivery": {
     "displayName": "T&W Delivery",
@@ -151966,12 +152272,13 @@ export const CARRIER_CAPABILITIES = {
   "tanex": {
     "displayName": "Tanex",
     "aliases": [
-      "江苏探路者国际物流"
+      "江苏探路者国际物流",
+      "探路国际速运"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#dd0000",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -151980,7 +152287,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.tanex56.com/track"
   },
   "taqbin-my": {
     "displayName": "TA-Q-BIN Malaysia",
@@ -152009,7 +152316,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "MY"
     ],
-    "color": "#333333",
+    "color": "#f37a20",
     "selectable": true,
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
@@ -152018,7 +152325,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.tasco.com.my/contact-detail/"
   },
   "tata-express": {
     "displayName": "Tata Express",
@@ -152061,7 +152368,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1d7cff",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -152070,7 +152377,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "天富航（深圳）运通有限公司",
+      "天富航"
+    ]
   },
   "thunder-express-au": {
     "displayName": "Thunder Express Australia",
@@ -152091,13 +152401,14 @@ export const CARRIER_CAPABILITIES = {
   "tiansheng-international": {
     "displayName": "Tiansheng International",
     "aliases": [
-      "天胜国际"
+      "天胜国际",
+      "天勝國際通運"
     ],
     "countries": [
       "CN",
       "TW"
     ],
-    "color": "#333333",
+    "color": "#1abc9c",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -152106,7 +152417,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://tsl-logistics.tw/en/shipment_query",
+    "helpUrl": "https://tsl-logistics.tw/contact"
   },
   "tianzi": {
     "displayName": "Tianzi",
@@ -152401,7 +152713,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#f0982d",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -152410,7 +152722,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "TST速运通"
+    ],
+    "trackingSearchUrl": "http://www.tstexp.com/"
   },
   "ttk-delivery": {
     "displayName": "TTK Delivery",
@@ -152452,7 +152767,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "BE"
     ],
-    "color": "#333333",
+    "color": "#d40e14",
     "selectable": true,
     "timezone": "Europe/Brussels",
     "tracking": {
@@ -152461,7 +152776,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://www.tuifly.be/en/contact"
   },
   "typ-delivery": {
     "displayName": "TYP",
@@ -152526,7 +152841,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ffaf00",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -152534,8 +152849,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "ucs": {
     "displayName": "UCS",
@@ -152801,7 +153115,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1a5eb7",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -152810,7 +153124,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "小袋鼠(深圳)国际货运代理有限公司"
+    ],
+    "trackingSearchUrl": "https://www.wallabyexpress.com/trajectory/",
+    "helpUrl": "https://www.wallabyexpress.com/contact/"
   },
   "wanyu-express": {
     "displayName": "Wanyu Express",
@@ -152884,7 +153202,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#0c5ea8",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -152893,7 +153211,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "浙江维靳国际货运代理有限公司"
+    ],
+    "trackingSearchUrl": "http://ywwj.rtb56.com/track_query.aspx",
+    "helpUrl": "http://wj56global.com/contact.html"
   },
   "weiku": {
     "displayName": "Weiku",
@@ -152946,7 +153268,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "west-bank-courier": {
     "displayName": "West Bank",
-    "color": "#333333",
+    "color": "#1f6f68",
     "selectable": true,
     "timezone": "UTC",
     "tracking": {
@@ -152954,18 +153276,24 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down",
+    "detectionRules": [
+      {
+        "pattern": "^WBC[A-Z]{2}\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "countries": [
       "US"
-    ]
+    ],
+    "trackingSearchUrl": "https://westbankcourier.com/",
+    "helpUrl": "https://westbankcourier.com/help"
   },
   "western-canada-express": {
     "displayName": "Western Canada Express",
     "countries": [
       "CA"
     ],
-    "color": "#333333",
+    "color": "#0053a1",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -152974,14 +153302,14 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.westerncanadaexpress.com/"
   },
   "westgate-global": {
     "displayName": "Westgate Global",
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#ee2722",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -152990,7 +153318,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://shipwestgate.com/contact-us/"
   },
   "wexsu": {
     "displayName": "Wexsu",
@@ -153016,7 +153344,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#4851ec",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -153025,7 +153353,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://wineshipping.com/contact-us/"
   },
   "wiselution": {
     "displayName": "Wiselution",
@@ -153102,7 +153430,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#2b65f4",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -153111,7 +153439,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市华汉诚国际货运代理有限公司"
+    ],
+    "trackingSearchUrl": "http://tracking.nextsls.com/trace?app=64edac9973f04204755ef4b8"
   },
   "wsgd-logistics": {
     "displayName": "WSGD Logistics",
@@ -153150,7 +153481,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#002e7d",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -153159,7 +153490,11 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "物友速递"
+    ],
+    "trackingSearchUrl": "https://www.51cargo.com/",
+    "helpUrl": "https://www.51cargo.com/contact_cn.html"
   },
   "xbhgj": {
     "displayName": "XBHGJ",
@@ -153196,12 +153531,14 @@ export const CARRIER_CAPABILITIES = {
   "xf-express": {
     "displayName": "XF Express",
     "aliases": [
-      "Sinfor"
+      "Sinfor",
+      "信丰物流",
+      "广东省信丰物流有限公司"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#e56612",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -153210,7 +153547,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.xf-express.com.cn/customer/trace",
+    "helpUrl": "https://www.xf-express.com.cn/contact"
   },
   "xianghai": {
     "displayName": "Xianghai",
@@ -153511,7 +153849,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#078eea",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -153520,7 +153858,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "深圳市粤安国际供应链有限公司"
+    ],
+    "trackingSearchUrl": "http://szyagj.nextsls.com/tracking/app#/tracking"
   },
   "yanghai-international": {
     "displayName": "Yanghai International",
@@ -154056,7 +154397,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#1677ff",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -154065,7 +154406,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "有寄（厦门）国际物流有限公司"
+    ],
+    "trackingSearchUrl": "https://www.yotech.cc/"
   },
   "youjiaus": {
     "displayName": "Youjiaus",
@@ -154088,7 +154432,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#084485",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -154097,17 +154441,23 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "广州优美运通",
+      "优美运通"
+    ],
+    "trackingSearchUrl": "http://www.gzymyt.com/",
+    "helpUrl": "http://www.gzymyt.com/1.aspx"
   },
   "youwei": {
     "displayName": "Youwei",
     "aliases": [
-      "YWGJ"
+      "YWGJ",
+      "有为国际供应链"
     ],
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#266da4",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -154116,7 +154466,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "http://track.youwei-china.com/track.aspx",
+    "helpUrl": "http://www.youwei-china.com/about/contact/"
   },
   "yrc-freight": {
     "displayName": "YRC Freight",
@@ -154126,7 +154477,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#333333",
+    "color": "#ff8000",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -154135,7 +154486,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://myyellow.com/contact-us/"
   },
   "ysk": {
     "displayName": "YSK",
@@ -154530,7 +154881,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#ff8c02",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -154539,7 +154890,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "aliases": [
+      "质蕙国际物流"
+    ],
+    "trackingSearchUrl": "https://www.szzhwl27.com/"
   },
   "zhilianda": {
     "displayName": "Zhilianda",
@@ -154731,7 +155085,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#333333",
+    "color": "#fd7f41",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -154740,7 +155094,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "trackingSearchUrl": "https://www.zjs.com.cn/yscp/index.jhtml",
+    "helpUrl": "https://www.zjs.com.cn/lxwm/index.jhtml"
   },
   "zkgj": {
     "displayName": "ZKGJ",
@@ -154942,8 +155297,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^139\\d{7}[0-6]$",
+        "pattern": "^139\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155071,8 +155427,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:057|074|129)\\d{7}[0-6]$",
+        "pattern": "^(?:057|074|129)\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155124,8 +155481,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^098\\d{7}[0-6]$",
+        "pattern": "^098\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155378,8 +155736,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^771\\d{7}[0-6]$",
+        "pattern": "^771\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155574,10 +155933,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Manila",
     "tracking": {
       "mode": "automatic",
-      "adapter": "cebu-pacific-cargo"
+      "adapter": "cebu-pacific-cargo",
+      "recognitionRank": 164
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^203\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://cebu.smartkargo.com/FrmAWBTracking.aspx",
     "helpUrl": "https://cebcargocare.freshdesk.com/support/home",
     "trackingUrlTemplate": "https://cebu.smartkargo.com/FrmAWBTracking.aspx"
@@ -155791,8 +156158,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^607\\d{7}[0-6]$",
+        "pattern": "^607\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155887,8 +156255,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^072\\d{7}[0-6]$",
+        "pattern": "^072\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -155992,8 +156361,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "noOfficialPage": "down"
+    "detectionRules": []
   },
   "jeju-air-cargo": {
     "displayName": "Jeju Air Cargo",
@@ -156329,7 +156697,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://nordwindairlines.ru/ru/contacts"
   },
   "nouvelair-cargo": {
     "displayName": "Nouvelair Cargo",
@@ -156416,7 +156784,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "helpUrl": "https://ikar.aero/ru/contacts"
   },
   "philippine-airlines-cargo": {
     "displayName": "PAL Cargo",
@@ -156439,8 +156807,9 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^079\\d{7}[0-6]$",
+        "pattern": "^079\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],
@@ -156524,10 +156893,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "qantas-cargo"
+      "adapter": "qantas-cargo",
+      "recognitionRank": 174
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^081\\d{8}$",
+        "confidence": "low",
+        "checksum": "air-waybill",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://freight.qantas.com/en-au/online-tracking",
     "trackingUrlTemplate": "https://freight.qantas.com/en-au/online-tracking",
     "helpUrl": "https://freight.qantas.com/en-au/help/tracking-glossary"
@@ -156818,8 +157195,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^016\\d{7}[0-6]$",
+        "pattern": "^016\\d{8}$",
         "confidence": "low",
+        "checksum": "air-waybill",
         "preferred": true
       }
     ],

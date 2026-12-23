@@ -9766,6 +9766,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "alaska-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -9776,7 +9777,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "alaska-air-cargo"
+    ],
     "asked": [
+      "alaska-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -9788,6 +9793,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "alaska-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -9798,7 +9804,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "alaska-air-cargo"
+    ],
     "asked": [
+      "alaska-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -9810,6 +9820,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "alaska-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -9821,7 +9832,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "alaska-air-cargo"
+    ],
     "asked": [
+      "alaska-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -9833,6 +9848,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "alaska-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -9843,7 +9859,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "alaska-air-cargo"
+    ],
     "asked": [
+      "alaska-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -10873,6 +10893,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "volaris-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -10883,7 +10904,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "volaris-cargo"
+    ],
     "asked": [
+      "volaris-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -10895,6 +10920,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "volaris-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -10905,7 +10931,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "volaris-cargo"
+    ],
     "asked": [
+      "volaris-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -11332,6 +11362,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "aerolineas-argentinas-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -11342,7 +11373,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "aerolineas-argentinas-cargo"
+    ],
     "asked": [
+      "aerolineas-argentinas-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -11354,6 +11389,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "aerolineas-argentinas-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -11364,7 +11400,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "aerolineas-argentinas-cargo"
+    ],
     "asked": [
+      "aerolineas-argentinas-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -13860,6 +13900,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "ethiopian-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -13870,7 +13911,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "ethiopian-cargo"
+    ],
     "asked": [
+      "ethiopian-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -13882,6 +13927,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "ethiopian-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -13892,7 +13938,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "ethiopian-cargo"
+    ],
     "asked": [
+      "ethiopian-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -14408,6 +14458,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "lot-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14418,7 +14469,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "lot-cargo"
+    ],
     "asked": [
+      "lot-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -14430,6 +14485,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "lot-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14440,7 +14496,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "lot-cargo"
+    ],
     "asked": [
+      "lot-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -14452,6 +14512,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "lot-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14464,12 +14525,15 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "lot-cargo"
+    ],
     "asked": [
+      "lot-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -14477,6 +14541,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "lot-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14487,7 +14552,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "lot-cargo"
+    ],
     "asked": [
+      "lot-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -14499,6 +14568,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "lot-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14509,7 +14579,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "lot-cargo"
+    ],
     "asked": [
+      "lot-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -14601,6 +14675,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "qantas-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -14611,7 +14686,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "qantas-cargo"
+    ],
     "asked": [
+      "qantas-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -20780,6 +20859,34 @@
     ]
   },
   {
+    "input": "108-93847563",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "icelandair-cargo",
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "cdek",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex"
+    ],
+    "preferred": [
+      "icelandair-cargo"
+    ],
+    "asked": [
+      "icelandair-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "1080110716496",
     "carrier": "unknown",
     "confidence": "low",
@@ -20856,7 +20963,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "icelandair-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -20869,15 +20975,12 @@
       "mainfreight",
       "nationex"
     ],
-    "preferred": [
-      "icelandair-cargo"
-    ],
     "asked": [
-      "icelandair-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch"
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -24507,6 +24610,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "garuda-indonesia-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -24521,7 +24625,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "garuda-indonesia-cargo"
+    ],
     "asked": [
+      "garuda-indonesia-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -24533,6 +24641,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "garuda-indonesia-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -24547,7 +24656,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "garuda-indonesia-cargo"
+    ],
     "asked": [
+      "garuda-indonesia-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -24870,7 +24983,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "air-france-klm-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -24880,9 +24992,6 @@
       "gls-pl",
       "mainfreight",
       "nationex"
-    ],
-    "preferred": [
-      "air-france-klm-cargo"
     ],
     "asked": [
       "gls-fr",
@@ -28900,6 +29009,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "qatar-airways-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -28910,7 +29020,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "qatar-airways-cargo"
+    ],
     "asked": [
+      "qatar-airways-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -30790,6 +30904,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "cargolux",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -30800,7 +30915,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "cargolux"
+    ],
     "asked": [
+      "cargolux",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -31296,6 +31415,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "emirates-skycargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -31307,12 +31427,15 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "emirates-skycargo"
+    ],
     "asked": [
+      "emirates-skycargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -31320,6 +31443,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "emirates-skycargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -31330,7 +31454,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "emirates-skycargo"
+    ],
     "asked": [
+      "emirates-skycargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -31342,6 +31470,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "emirates-skycargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -31352,7 +31481,11 @@
       "mainfreight",
       "nationex"
     ],
+    "preferred": [
+      "emirates-skycargo"
+    ],
     "asked": [
+      "emirates-skycargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -37329,6 +37462,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "cebu-pacific-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -37344,7 +37478,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "cebu-pacific-cargo"
+    ],
     "asked": [
+      "cebu-pacific-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -39779,6 +39917,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "thai-airways-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -39794,7 +39933,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "thai-airways-cargo"
+    ],
     "asked": [
+      "thai-airways-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -39806,6 +39949,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "thai-airways-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -39821,7 +39965,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "thai-airways-cargo"
+    ],
     "asked": [
+      "thai-airways-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46660,6 +46808,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46672,7 +46821,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46684,6 +46837,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46696,12 +46850,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -46709,6 +46866,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46720,7 +46878,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46732,6 +46894,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46743,7 +46906,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46755,6 +46922,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46766,7 +46934,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46778,6 +46950,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46789,7 +46962,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46801,6 +46978,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46812,7 +46990,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -46824,6 +47006,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46836,12 +47019,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -46849,6 +47035,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "kalitta-air",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -46862,12 +47049,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "kalitta-air"
+    ],
     "asked": [
+      "kalitta-air",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -49074,6 +49264,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "china-airlines-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -49086,12 +49277,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "china-airlines-cargo"
+    ],
     "asked": [
+      "china-airlines-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -51474,6 +51668,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "indigo-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -51486,12 +51681,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "indigo-cargo"
+    ],
     "asked": [
+      "indigo-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -51499,6 +51697,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "indigo-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -51511,12 +51710,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "indigo-cargo"
+    ],
     "asked": [
+      "indigo-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -56252,6 +56454,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "atlas-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -56263,7 +56466,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "atlas-air-cargo"
+    ],
     "asked": [
+      "atlas-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -59461,6 +59668,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "atlas-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -59473,12 +59681,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "atlas-air-cargo"
+    ],
     "asked": [
+      "atlas-air-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -64403,6 +64614,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "astral-aviation",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -64415,7 +64627,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "astral-aviation"
+    ],
     "asked": [
+      "astral-aviation",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -67821,6 +68037,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "air-arabia-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -67832,7 +68049,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "air-arabia-cargo"
+    ],
     "asked": [
+      "air-arabia-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -68284,6 +68505,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "akasa-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -68296,12 +68518,15 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "akasa-air-cargo"
+    ],
     "asked": [
+      "akasa-air-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -68309,6 +68534,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "akasa-air-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -68320,7 +68546,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "akasa-air-cargo"
+    ],
     "asked": [
+      "akasa-air-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -74194,6 +74424,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "srilankan-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -74207,12 +74438,15 @@
       "ppl",
       "speedy"
     ],
+    "preferred": [
+      "srilankan-cargo"
+    ],
     "asked": [
+      "srilankan-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -77631,6 +77865,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "air-greenland",
       "speedy",
       "postlogistics",
       "gls-de",
@@ -77644,14 +77879,15 @@
       "ppl"
     ],
     "preferred": [
+      "air-greenland",
       "speedy"
     ],
     "asked": [
+      "air-greenland",
       "speedy",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -77659,6 +77895,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "air-greenland",
       "speedy",
       "postlogistics",
       "gls-de",
@@ -77673,14 +77910,15 @@
       "ppl"
     ],
     "preferred": [
+      "air-greenland",
       "speedy"
     ],
     "asked": [
+      "air-greenland",
       "speedy",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -77688,6 +77926,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "air-greenland",
       "speedy",
       "postlogistics",
       "gls-de",
@@ -77701,14 +77940,15 @@
       "ppl"
     ],
     "preferred": [
+      "air-greenland",
       "speedy"
     ],
     "asked": [
+      "air-greenland",
       "speedy",
       "gls-fr",
       "gls-de",
-      "gls-ch",
-      "postlogistics"
+      "gls-ch"
     ]
   },
   {
@@ -86199,7 +86439,7 @@
     ]
   },
   {
-    "input": "77118110520",
+    "input": "771-93847563",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -86220,6 +86460,29 @@
     ],
     "asked": [
       "azerbaijan-airlines-cargo",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
+    "input": "77118110520",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-de",
+      "gls-ch",
+      "gls-fr",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "nationex",
+      "ppl"
+    ],
+    "asked": [
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -86547,7 +86810,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "azerbaijan-airlines-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -86560,15 +86822,12 @@
       "nationex",
       "ppl"
     ],
-    "preferred": [
-      "azerbaijan-airlines-cargo"
-    ],
     "asked": [
-      "azerbaijan-airlines-cargo",
       "dhl-ecommerce-pl",
       "gls-fr",
       "gls-de",
-      "gls-ch"
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -86576,7 +86835,6 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "azerbaijan-airlines-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -86589,11 +86847,7 @@
       "nationex",
       "ppl"
     ],
-    "preferred": [
-      "azerbaijan-airlines-cargo"
-    ],
     "asked": [
-      "azerbaijan-airlines-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -92006,6 +92260,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "westjet-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -92018,7 +92273,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "westjet-cargo"
+    ],
     "asked": [
+      "westjet-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -94123,6 +94382,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "citilink-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -94135,7 +94395,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "citilink-cargo"
+    ],
     "asked": [
+      "citilink-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -99022,11 +99286,11 @@
       "ppl"
     ],
     "asked": [
+      "latam-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
-      "postlogistics",
-      "latam-cargo"
+      "postlogistics"
     ]
   },
   {
@@ -99870,6 +100134,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "airasia-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -99882,7 +100147,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "airasia-cargo"
+    ],
     "asked": [
+      "airasia-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -100932,6 +101201,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "air-europa-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -100943,7 +101213,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "air-europa-cargo"
+    ],
     "asked": [
+      "air-europa-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -148856,6 +149130,14 @@
     ],
     "asked": [
       "rl-carriers"
+    ]
+  },
+  {
+    "input": "WBCXX0000000000YQ",
+    "carrier": "west-bank-courier",
+    "confidence": "high",
+    "candidates": [
+      "west-bank-courier"
     ]
   },
   {

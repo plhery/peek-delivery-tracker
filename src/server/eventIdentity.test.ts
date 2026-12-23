@@ -2409,6 +2409,13 @@ describe('rows only a universal provider wrote', () => {
     for (const location of ['HANKAMER, TX', 'Hankamer, TX 77560', 'TX, US']) expect(placesConflict(placeWords({ location }), placeWords(next))).toBe(false);
     expect(placesConflict(placeWords({ location: 'SCARBOROUGH - ON - CANADA' }), placeWords({ location: 'Toronto, ON, CA' }))).toBe(true);
     expect(placeWords({ location: 'Sydney, NSW, AU' })).toEqual(['sydney']);
+    // A US town with a country's name is a town when its state follows, and the country's name alone is none.
+    for (const location of ['JAMAICA,NY', 'JAMAICA, NY, US']) expect(placeWords({ location })).toEqual(['jamaica']);
+    expect(placeWords({ location: 'JAMAICA NY DISTRIBUTION CENTER' })).toContain('jamaica');
+    expect(placeWords({ location: 'Lebanon, IN' })).toEqual(['lebanon']);
+    for (const location of ['JAMAICA', 'Kingston, JAMAICA']) expect(placeWords({ location })).not.toContain('jamaica');
+    expect(placeWords({ location: 'Berlin Germany, DE' })).toEqual(['berlin']);
+    expect(placeWords({ location: 'INDIA IN' })).toEqual([]);
     // A postcode alone names no town to tell apart.
     expect(placesConflict(['2664'], placeWords(next))).toBe(false);
     expect(placesConflict(['2664'], ['2665'])).toBe(false);

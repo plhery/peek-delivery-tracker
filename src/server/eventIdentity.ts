@@ -982,14 +982,20 @@ function withoutRegion(place: string, country: string | null): string {
 /**
  * The words of a scan's place, without accents, case, countries or states ("Paris, FR"
  * and "PARIS CDG" share paris; "Sierra Blanca, TX, US" and "Hankamer, TX, US" share
- * none), umlauts spelt out (ZUERICH is Zürich). A word with letters beyond a to z
- * (Cyrillic, Chinese, ł) is left out.
+ * none), umlauts spelt out (ZUERICH is Zürich). A US town that bears a country's name
+ * and is told with its state keeps it ("JAMAICA,NY", "Lebanon, IN", "JAMAICA NY
+ * DISTRIBUTION CENTER"), but for one before the country's own code ("Berlin Germany, DE").
+ * A word with letters beyond a to z (Cyrillic, Chinese, ł) is left out.
  */
 export function placeWords(row: JsonObject): string[] {
   const { place, country } = trackingPlace(String(row.location ?? ''));
-  return withoutRegion(place, country).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => /^[a-z0-9]+$/.test(word) && trackingPlace(word.toUpperCase()).country === null)
+  const words = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u);
+  const stated = /^([^,]+?)(?:\s*,\s*|\s+)([A-Z]{2})\b/.exec(place);
+  const town = new Set(stated && (country ?? 'US') === 'US' && REGION_CODES.US!.has(stated[2]!) ? words(stated[1]!) : []);
+  const named = (word: string) => trackingPlace(word.toUpperCase()).country;
+  return words(withoutRegion(place, country))
+    .filter((word) => /^[a-z0-9]+$/.test(word) && (named(word) === null || (town.has(word) && named(word) !== stated![2])))
     .map((word) => word.replace(/([aou])e/g, '$1'));
 }
 

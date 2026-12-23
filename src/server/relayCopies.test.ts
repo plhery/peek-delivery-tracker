@@ -90,6 +90,18 @@ describe('relayCopies', () => {
     ]))).toEqual(new Map());
   });
 
+  it('pairs two carriers\' rows on a minute\'s first second at a US town that bears a country\'s name', () => {
+    // Yanwen tells USPS's acceptance in Queens in transit, without the postcode.
+    const parcel = (copyPlace: string) => ({
+      carrier: 'yanwen', carrier_data: { original_carrier: 'yanwen', active_tracking_carrier: 'usps' }, tracking_events: [
+        { ...scan('accepted', 'usps', 'accepted', '2026-09-09T14:16:00Z'), description: 'Accepted at USPS Facility', location: 'JAMAICA, NY 11434' },
+        { ...scan('accepted-copy', 'yanwen', 'in_transit', '2026-09-09T14:16:00Z'), description: 'Accepted at USPS Origin Facility', location: copyPlace },
+      ],
+    });
+    for (const place of ['JAMAICA,NY', 'JAMAICA, NY']) expect(relayCopies(parcel(place))).toEqual(new Map([['accepted-copy', 'accepted']]));
+    expect(relayCopies(parcel('LEBANON,IN'))).toEqual(new Map());
+  });
+
   it('pairs two rows on a minute\'s first second that tell the same words, when only one names the place', () => {
     const told = (id: string, source: string, stage: string, description: string, location?: string) =>
       ({ ...scan(id, source, stage, '2026-11-12T09:00:00Z'), description, location });

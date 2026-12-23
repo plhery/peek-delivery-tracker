@@ -5070,7 +5070,23 @@
       "timezone": "UTC",
       "tracking": {
         "mode": "automatic",
-        "adapter": "jd-logistics"
+        "adapter": "jd-logistics",
+        "requirements": [
+          {
+            "field": "phoneDigits",
+            "whenTrackingNumber": "^JD(?:\\d{13}|[A-VX-Z]\\d{12}|[A-Z]{2}\\d{11})$",
+            "validator": "phoneLastFour",
+            "optional": true,
+            "showsMore": true,
+            "label": "Last 4 digits of the phone number",
+            "type": "text",
+            "help": "JD Logistics shows a parcel in mainland China only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+            "pattern": "^[0-9]{4}$",
+            "maxLength": 4,
+            "inputMode": "numeric",
+            "autoComplete": "off"
+          }
+        ]
       },
       "linkRules": [
         {

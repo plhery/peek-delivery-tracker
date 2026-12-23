@@ -84,8 +84,10 @@ struct ParcelListView: View {
         // opens its parcel there. They come forward for it from any tab, even before they were ever shown, and take it
         // once they appear.
         .onAppear { if ShareInbox.isPending() || TrackLinks.isPending || AppDelegate.pendingParcelID != nil { selection = 0 } }
-        .onReceive(NotificationCenter.default.publisher(for: .didOpenTrackLink)) { _ in selection = 0 }
-        .onReceive(NotificationCenter.default.publisher(for: .didOpenParcelNotification)) { _ in selection = 0 }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenTrackLink)) { _ in showDeliveries() }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenParcelNotification)) { _ in showDeliveries() }
+        // So does a parcel tapped in Import from shops: its page opened under the Settings of the first screen's gear.
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenShopParcel)) { _ in showDeliveries() }
         .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in
             if ShareInbox.isPending() { selection = 0 }
         }
@@ -146,6 +148,12 @@ struct ParcelListView: View {
             Button(ExperimentalCopy(localizer: localizer).passport) { choose(1) }.keyboardShortcut(MenuKey.tab(1))
             Button(localizer.text("friends.title")) { choose(2) }.keyboardShortcut(MenuKey.tab(2))
         }
+    }
+
+    /// The deliveries in front, out from under the Settings the first screen's gear opened.
+    private func showDeliveries() {
+        selection = 0
+        showingSettings = false
     }
 
     private func choose(_ tab: Int) {

@@ -8868,6 +8868,58 @@ extension ParcelLogicTests {
         }
     }
 
+    /// Settings left open over the deliveries close as a friend's notification brings Friends forward, as Friends' own do
+    /// for the deliveries.
+    @MainActor func testSettingsOverTheDeliveriesCloseAsAnotherTabComesForward() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let suite = "settings-over-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        await store.load()
+        let choice = TabChoice(0)
+        let (host, window) = try chosenTab(choice, session: session, store: store, localizer: localizer,
+                                           links: ParcelLinkStore(defaults: defaults, configuration: demo), defaults: defaults)
+        defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+        let button = { self.accessibilityElements(host.view).first { $0.accessibilityLabel == localizer.text("native.account") } }
+        for _ in 0..<200 where button() == nil { try await Task.sleep(for: .milliseconds(50)) }
+        // A sheet asked for before the page has settled never opens.
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertTrue(try XCTUnwrap(button(), "\(accessibilityLabels(host.view))").accessibilityActivate())
+        for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNotNil(host.presentedViewController, "Settings are open")
+        try await Task.sleep(for: .seconds(1))
+        choice.tab = 2
+        for _ in 0..<150 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(host.presentedViewController, "Settings stay over Friends")
+    }
+
+    @MainActor private func chosenTab(_ choice: TabChoice, session: SessionStore, store: ParcelStore, localizer: Localizer,
+                                      links: ParcelLinkStore, defaults: UserDefaults) throws -> (UIViewController, UIWindow) {
+        let host = UIHostingController(rootView: ChosenTab(choice: choice)
+            .environmentObject(session)
+            .environmentObject(store)
+            .environmentObject(localizer)
+            .environmentObject(FriendInvitationStore(defaults: defaults))
+            .environmentObject(FriendsActivityStore())
+            .environmentObject(links)
+            .environment(\.locale, AppLanguage.en.locale))
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        window.rootViewController = host
+        window.isHidden = false
+        return (host, window)
+    }
+
     /// The bubble of a friend's stamp closes as another tab comes forward, as the deliveries do for a notification,
     /// rather than stay over it.
     @MainActor func testAStampsBubbleClosesAsAnotherTabComesForward() async throws {

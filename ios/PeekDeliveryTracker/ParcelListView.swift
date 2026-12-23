@@ -643,6 +643,8 @@ private struct DeliveryListView: View {
             settleSheets()
         }
         .onChange(of: showingAccount) { _, _ in settleSheets() }
+        // Another tab came forward, as a friend's notification brings theirs: nothing of the list stays over it.
+        .onChange(of: isSelected) { _, selected in if !selected { showingAccount = false; showingFilters = false } }
         .onChange(of: firstParcel) { _, request in
             guard let request else { return }
             firstParcel = nil

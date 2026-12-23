@@ -8934,9 +8934,49 @@ extension ParcelLogicTests {
         XCTAssertNil(links.route, "The parcel opened under the shared one")
     }
 
-    /// Settings left open over the deliveries close as a friend's notification brings Friends forward, as Friends' own do
-    /// for the deliveries.
-    @MainActor func testSettingsOverTheDeliveriesCloseAsAnotherTabComesForward() async throws {
+    /// Settings, Add or a parcel's own sheet left open over the deliveries close as a friend's notification brings
+    /// Friends forward, as Friends' own do for the deliveries.
+    @MainActor func testWhatIsOpenOverTheDeliveriesClosesAsAnotherTabComesForward() async throws {
+        try await overTheDemosDeliveries { host, choice, _, open in
+            for button in ["native.account", "app.addParcelAria"] {
+                try await open(button)
+                choice.tab = 2
+                try await self.nothingOver(host, "\(button) stays over Friends")
+                choice.tab = 0
+            }
+        }
+        try await overTheDemosDeliveries { host, choice, parcels, open in
+            NotificationCenter.default.post(name: .didOpenParcelNotification, object: parcels[0].id)
+            try await open("link.shareAria")
+            choice.tab = 2
+            try await self.nothingOver(host, "The parcel's sheet stays over Friends")
+        }
+    }
+
+    /// A parcel's page gives way with the sheet open over it, whether a notification names another parcel or its own: over
+    /// another parcel's page, that sheet would save its postcode, carrier or name for the wrong one.
+    @MainActor func testAPagesSheetClosesForTheParcelANotificationOpens() async throws {
+        try await overTheDemosDeliveries { host, _, parcels, open in
+            NotificationCenter.default.post(name: .didOpenParcelNotification, object: parcels[0].id)
+            for next in [parcels[1], parcels[1]] {
+                try await open("link.shareAria")
+                NotificationCenter.default.post(name: .didOpenParcelNotification, object: next.id)
+                try await self.nothingOver(host, "The sheet stays over the parcel the notification opened")
+                for _ in 0..<100 where !self.accessibilityLabels(host.view).contains(next.label) { try await Task.sleep(for: .milliseconds(50)) }
+                XCTAssertTrue(self.accessibilityLabels(host.view).contains(next.label))
+            }
+        }
+    }
+
+    @MainActor private func nothingOver(_ host: UIViewController, _ message: String) async throws {
+        for _ in 0..<150 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(host.presentedViewController, message)
+    }
+
+    /// The demo's deliveries in a window, with its named parcels and a way to open a sheet by its button's label.
+    @MainActor private func overTheDemosDeliveries(
+        _ then: (UIViewController, TabChoice, [Parcel], (String) async throws -> Void) async throws -> Void
+    ) async throws {
         let localizer = Localizer()
         let previousLanguage = localizer.language
         defer { localizer.language = previousLanguage }
@@ -8957,17 +8997,18 @@ extension ParcelLogicTests {
         let (host, window) = try chosenTab(choice, session: session, store: store, localizer: localizer,
                                            links: ParcelLinkStore(defaults: defaults, configuration: demo), defaults: defaults)
         defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
-        let button = { self.accessibilityElements(host.view).first { $0.accessibilityLabel == localizer.text("native.account") } }
-        for _ in 0..<200 where button() == nil { try await Task.sleep(for: .milliseconds(50)) }
-        // A sheet asked for before the page has settled never opens.
+        for _ in 0..<200 where !choice.shown { try await Task.sleep(for: .milliseconds(50)) }
         try await Task.sleep(for: .seconds(1))
-        XCTAssertTrue(try XCTUnwrap(button(), "\(accessibilityLabels(host.view))").accessibilityActivate())
-        for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
-        XCTAssertNotNil(host.presentedViewController, "Settings are open")
-        try await Task.sleep(for: .seconds(1))
-        choice.tab = 2
-        for _ in 0..<150 where host.presentedViewController != nil { try await Task.sleep(for: .milliseconds(20)) }
-        XCTAssertNil(host.presentedViewController, "Settings stay over Friends")
+        try await then(host, choice, store.parcels.filter { !$0.isArchived && !$0.label.isEmpty }) { label in
+            let button = { self.accessibilityElements(host.view).last { $0.accessibilityLabel == localizer.text(label) } }
+            for _ in 0..<200 where button() == nil { try await Task.sleep(for: .milliseconds(50)) }
+            // A sheet asked for before the page has settled never opens.
+            try await Task.sleep(for: .seconds(1))
+            XCTAssertTrue(try XCTUnwrap(button(), "\(self.accessibilityLabels(host.view))").accessibilityActivate())
+            for _ in 0..<200 where host.presentedViewController == nil { try await Task.sleep(for: .milliseconds(20)) }
+            XCTAssertNotNil(host.presentedViewController, "\(label) opens a sheet")
+            try await Task.sleep(for: .seconds(1))
+        }
     }
 
     @MainActor private func chosenTab(_ choice: TabChoice, session: SessionStore, store: ParcelStore, localizer: Localizer,

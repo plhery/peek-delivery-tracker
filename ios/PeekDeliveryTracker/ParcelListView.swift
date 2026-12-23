@@ -376,6 +376,8 @@ private struct DeliveryListView: View {
     @State private var steppedCard: UUID?
     /// The parcel's page has something of its own open over it.
     @State private var pageCovered = false
+    /// How often a page was made to give up what it had open over it (`putAway`): the page starts again.
+    @State private var pageTurn = 0
     /// The sample parcel, while its page is open from the empty deliveries.
     @State private var sample: Parcel?
     @State private var query = ""
@@ -643,8 +645,8 @@ private struct DeliveryListView: View {
             settleSheets()
         }
         .onChange(of: showingAccount) { _, _ in settleSheets() }
-        // Another tab came forward, as a friend's notification brings theirs: nothing of the list stays over it.
-        .onChange(of: isSelected) { _, selected in if !selected { showingAccount = false; showingFilters = false } }
+        // Another tab came forward, as a friend's notification brings theirs: nothing of the deliveries stays over it.
+        .onChange(of: isSelected) { _, selected in if !selected { putAway() } }
         .onChange(of: firstParcel) { _, request in
             guard let request else { return }
             firstParcel = nil
@@ -774,7 +776,9 @@ private struct DeliveryListView: View {
                     }
                 )) {
                     list(layout, leaving: leaving)
-                        .navigationDestination(for: UUID.self) { page($0).safeAreaInset(edge: .top, spacing: 0) { DemoModeBar() } }
+                        .navigationDestination(for: UUID.self) {
+                            page($0).id(PageID(parcel: $0, turn: pageTurn)).safeAreaInset(edge: .top, spacing: 0) { DemoModeBar() }
+                        }
                 }
             case .sideBySide:
                 NavigationSplitView(columnVisibility: .constant(.all)) {
@@ -842,7 +846,7 @@ private struct DeliveryListView: View {
     @ViewBuilder private func beside(_ layout: DeliveryListLayout) -> some View {
         if let parcelID = navigation.shown {
             page(parcelID, release: { [rows = rows(layout)] in navigation.leave(parcelID, cards: rows) })
-                .id(parcelID)
+                .id(PageID(parcel: parcelID, turn: pageTurn))
         } else {
             ExperimentalBackdrop()
         }
@@ -861,6 +865,13 @@ private struct DeliveryListView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .safeAreaInset(edge: .bottom, spacing: 8) { bottomControls }
+    }
+
+    /// Each parcel's page is its own: one opened in another's place, as a notification does over the list, takes over
+    /// neither the sheet open there nor what was typed in it.
+    private struct PageID: Hashable {
+        let parcel: UUID
+        let turn: Int
     }
 
     @ViewBuilder private func page(_ parcelID: UUID, release: (() -> Void)? = nil) -> some View {
@@ -950,6 +961,11 @@ private struct DeliveryListView: View {
     private func closeSheets() {
         bringForward()
         links.makeWay()
+        putAway()
+    }
+
+    /// Closes what the deliveries have open over the list or over a parcel's page.
+    private func putAway() {
         showingAdd = false
         showingAccount = false
         showingFilters = false
@@ -958,6 +974,7 @@ private struct DeliveryListView: View {
         stoppedResuming = false
         #endif
         prompts = CardPrompts()
+        if pageCovered { pageTurn += 1 }
     }
 
     /// The parcels the list shows a card or a row for, in its order: the archive's rows count while they show.

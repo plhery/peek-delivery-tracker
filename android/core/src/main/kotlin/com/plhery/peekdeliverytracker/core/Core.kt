@@ -661,19 +661,28 @@ class Localizer(
      * Compact dates with explicit weekdays and months: "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", with the year after
      * them when the date is in another year and more than a month from `now` ([showsYear]): "Sat 12 Sep 2025". Names
      * keep the language's own case, since the date often sits mid-sentence, and the day keeps the period German writes
-     * after it. The names and the period are the iPhone's "EEE", "MMM" and "dMMM" (FormatData.kt), not the phone's CLDR.
-     * Chinese writes its own order, as the web's `localizedCalendarDate` does: "9月12日周六", "2025年9月12日周六", where
-     * the iPhone writes "周六 12 9月". Without the `weekday`, as a carrier's plan names its day: "12 Sep", "12. Sept",
+     * after it. The names and the period are the iPhone's ([shortWeekday], "MMM" and "dMMM", FormatData.kt), not the
+     * phone's CLDR. Chinese writes its own order, as the web's `localizedCalendarDate` and the iPhone do: "9月12日周六",
+     * "2025年9月12日周六". Without the `weekday`, as a carrier's plan names its day: "12 Sep", "12. Sept",
      * "9月12日".
      */
     fun shortDate(date: Instant, now: Instant = AppClock.now(), weekday: Boolean = true): String {
         val fields = fields(date)
         val format = FormatData.language(language)
-        val name = if (weekday) format.weekdays[fields.weekday - 1].replace(".", "") else ""
+        val name = if (weekday) shortWeekday(fields.weekday - 1) else ""
         val month = format.months[fields.month - 1].replace(".", "")
         val withYear = showsYear(date, now)
         if (language == AppLanguage.Zh) return (if (withYear) "${fields.yearOfEra}年" else "") + "$month${fields.dayOfMonth}日$name"
         return (if (weekday) "$name " else "") + "${fields.dayOfMonth}${format.dayPeriod} $month" + if (withYear) " ${fields.yearOfEra}" else ""
+    }
+
+    /**
+     * A weekday's short name without its period, Sunday being 0: "Thu", "jeu", "Do". Russian writes it small, as the web
+     * and the iPhone do, where Foundation gives "Чт".
+     */
+    fun shortWeekday(index: Int): String {
+        val name = FormatData.language(language).weekdays[index].replace(".", "")
+        return if (language == AppLanguage.Ru) name.lowercase(language.locale) else name
     }
 
     /**
@@ -684,7 +693,7 @@ class Localizer(
     fun stepTime(date: Instant, now: Instant = AppClock.now(), clock: String? = null): String {
         val time = clock ?: clockTime(date)
         if (localDay(date) == localDay(now)) return time
-        val weekday = FormatData.language(language).weekdays[fields(date).weekday - 1].replace(".", "")
+        val weekday = shortWeekday(fields(date).weekday - 1)
         return if (time.isEmpty()) weekday else "$weekday $time"
     }
 

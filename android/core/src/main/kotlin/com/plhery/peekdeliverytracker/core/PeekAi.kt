@@ -541,14 +541,13 @@ fun Localizer.peekAiStrip(ai: PeekAi, now: Instant = AppClock.now()): PeekAiStri
         return PeekAiStrip(PeekAiStrip.Kind.Hours, cells.shaded())
     }
     val days = ai.days.orEmpty().ifEmpty { return null }
-    val weekdays = FormatData.language(language).weekdays
     val today = isoDay(now)
     return PeekAiStrip(
         PeekAiStrip.Kind.Days,
         days.mapNotNull { entry ->
             val date = dateOf(entry.day) ?: return@mapNotNull null
             PeekAiCell(
-                key = entry.day, over = weekdays[date.dayOfWeek.value % 7].replace(".", ""), main = date.dayOfMonth.toString(),
+                key = entry.day, over = shortWeekday(date.dayOfWeek.value % 7), main = date.dayOfMonth.toString(),
                 chance = entry.p, level = 0, carrier = entry.day == ai.carrierDay, past = entry.day < today,
             )
         }.shaded(),

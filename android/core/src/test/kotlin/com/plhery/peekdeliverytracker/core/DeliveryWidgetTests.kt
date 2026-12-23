@@ -615,6 +615,7 @@ class DeliveryWidgetTests {
         assertEquals("Thu 21:40", Localizer(AppLanguage.En).stepTime(thursday, today))
         assertEquals("jeu 21:40", Localizer(AppLanguage.Fr).stepTime(thursday, today))
         assertEquals("Do 21:40", Localizer(AppLanguage.De).stepTime(thursday, today))
+        assertEquals("чт 21:40", Localizer(AppLanguage.Ru).stepTime(thursday, today))
     }
 
     /**

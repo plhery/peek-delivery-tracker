@@ -205,7 +205,8 @@ class CarrierCatalog private constructor(
 
     fun info(carrier: CarrierId, language: AppLanguage? = null): CarrierDefinition {
         val definition = definitions[carrier] ?: definitions[CarrierId.Unknown] ?: fallbackDefinitions.getValue(CarrierId.Unknown)
-        val name = language?.let { definition.displayNames?.get(it.catalogLanguage.rawValue) } ?: return definition
+        // In the reader's own language where the catalog has it, as the unknown carrier's name.
+        val name = language?.let { definition.displayNames?.run { get(it.rawValue) ?: get(it.catalogLanguage.rawValue) } } ?: return definition
         return definition.copy(displayName = name)
     }
 

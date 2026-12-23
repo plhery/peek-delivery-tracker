@@ -1627,14 +1627,16 @@ class CarrierCatalogTests {
             trackingNumber = "ZZ12345678900",
             trackingUrl = "https://parcelsapp.com/fr/tracking/ZZ12345678900",
         )
-        // The catalog has no Brazilian, Russian or Chinese: Brazilian Portuguese reads its Portuguese, the others its English.
+        // Brazilian Portuguese reads the catalog's Portuguese; Russian and Chinese their own name where it has one, else its
+        // English, and its English site.
+        val names = catalog.info(CarrierId.Unknown).displayNames
         for ((language, name, site) in listOf(
             Triple(AppLanguage.Es, "Transportista desconocido", "es"),
             Triple(AppLanguage.Pt, "Transportadora desconhecida", "pt"),
             Triple(AppLanguage.Pl, "Nieznany przewoźnik", "en"),
             Triple(AppLanguage.PtBr, "Transportadora desconhecida", "pt"),
-            Triple(AppLanguage.Ru, "Unknown carrier", "en"),
-            Triple(AppLanguage.Zh, "Unknown carrier", "en"),
+            Triple(AppLanguage.Ru, names?.get("ru") ?: "Unknown carrier", "en"),
+            Triple(AppLanguage.Zh, names?.get("zh") ?: "Unknown carrier", "en"),
         )) {
             assertEquals(name, catalog.info(CarrierId.Unknown, language = language).displayName)
             val url = catalog.trackingLinks(parcel, language).first().url
@@ -2345,6 +2347,28 @@ class CarrierCatalogTests {
     private fun withGuidePages(value: Boolean?): ByteArray {
         val contract = Json.parseToJsonElement(futureCatalogData.decodeToString()).jsonObject
         return (if (value == null) contract else JsonObject(contract + ("guidePages" to JsonPrimitive(value)))).toString().toByteArray()
+    }
+
+    /**
+     * A carrier is named in the reader's own language where the catalog has it, else in the nearest it has: Portuguese for
+     * Brazil's, English for the others.
+     */
+    @Test
+    fun aCarriersNameIsInTheReadersOwnLanguageWhereTheCatalogHasIt() {
+        val contract = Json.parseToJsonElement(futureCatalogData.decodeToString()).jsonObject
+        val carriers = contract.getValue("x-carriers").jsonObject
+        val given = mapOf("en" to "Future Express", "pt" to "Expresso do Futuro", "ru" to "Экспресс будущего")
+        val future = JsonObject(
+            carriers.getValue("future-express").jsonObject + ("displayNames" to JsonObject(given.mapValues { JsonPrimitive(it.value) })),
+        )
+        val answer = JsonObject(contract + ("x-carriers" to JsonObject(carriers + ("future-express" to future))))
+        val named = CarrierCatalog(answer.toString().toByteArray())
+        for ((language, name) in listOf(
+            AppLanguage.Ru to "Экспресс будущего", AppLanguage.Uk to "Future Express", AppLanguage.Zh to "Future Express",
+            AppLanguage.PtBr to "Expresso do Futuro", AppLanguage.De to "Future Express",
+        )) {
+            assertEquals(name, named.info(CarrierId("future-express"), language).displayName)
+        }
     }
 
     /** The bundled catalog says nothing of the guides, so a fresh install links none until a server says it serves them. */

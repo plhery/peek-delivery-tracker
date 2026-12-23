@@ -240,19 +240,19 @@ class CoreParityTests {
         val expected = mapOf(
             "2026-09-12T12:00:00Z" to listOf(
                 "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", "sab 12 set", "sáb 12 sept", "sábado 12 set", "sáb 12 set", "sob 12 wrz",
-                "Сб 12 сент", "9月12日周六", "сб 12 вер",
+                "сб 12 сент", "9月12日周六", "сб 12 вер",
             ),
             "2026-05-04T12:00:00Z" to listOf(
-                "Mon 4 May", "Mo 4. Mai", "lun 4 mai", "lun 4 mag", "lun 4 may", "segunda 4 mai", "seg 4 mai", "pon 4 maj", "Пн 4 мая",
+                "Mon 4 May", "Mo 4. Mai", "lun 4 mai", "lun 4 mag", "lun 4 may", "segunda 4 mai", "seg 4 mai", "pon 4 maj", "пн 4 мая",
                 "5月4日周一", "пн 4 трав",
             ),
             "2026-03-01T12:00:00Z" to listOf(
                 "Sun 1 Mar", "So 1. März", "dim 1 mars", "dom 1 mar", "dom 1 mar", "domingo 1 mar", "dom 1 mar", "niedz 1 mar",
-                "Вс 1 марта", "3月1日周日", "нд 1 бер",
+                "вс 1 марта", "3月1日周日", "нд 1 бер",
             ),
             "2026-06-17T12:00:00Z" to listOf(
                 "Wed 17 Jun", "Mi 17. Juni", "mer 17 juin", "mer 17 giu", "mié 17 jun", "quarta 17 jun", "qua 17 jun", "śr 17 cze",
-                "Ср 17 июня", "6月17日周三", "ср 17 черв",
+                "ср 17 июня", "6月17日周三", "ср 17 черв",
             ),
         )
         for ((value, texts) in expected) {

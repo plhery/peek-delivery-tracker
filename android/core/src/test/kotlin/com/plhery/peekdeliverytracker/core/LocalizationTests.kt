@@ -585,7 +585,7 @@ class LocalizationTests {
             AppLanguage.Fr to "sam 12 sept", AppLanguage.It to "sab 12 set",
             AppLanguage.Es to "sáb 12 sept", AppLanguage.Pt to "sábado 12 set",
             AppLanguage.PtBr to "sáb 12 set", AppLanguage.Pl to "sob 12 wrz",
-            AppLanguage.Ru to "Сб 12 сент", AppLanguage.Zh to "9月12日周六",
+            AppLanguage.Ru to "сб 12 сент", AppLanguage.Zh to "9月12日周六",
         )
         for ((language, expected) in cases) {
             localizer.language = language
@@ -700,8 +700,8 @@ class LocalizationTests {
         assertEquals("明天 14:00–16:00", localizer.expectedDelivery("2026-09-09 14:00-16:00", now = now))
         assertEquals("明天 14:00–16:00 – 9月12日周六", localizer.deliveryWindow("2026-09-09 14:00-16:00", "2026-09-12", now = now))
         assertEquals("9月12日周六 14:05", localizer.dateTime(DateParser.isoString(settingTime(day, hour = 14, minute = 5)), now))
-        assertEquals("Сб 12 сент 2026", Localizer(AppLanguage.Ru).shortDate(day, nextYear))
-        assertEquals("Сб 12 сент, 14:05", Localizer(AppLanguage.Ru).dateTime(DateParser.isoString(settingTime(day, hour = 14, minute = 5)), now))
+        assertEquals("сб 12 сент 2026", Localizer(AppLanguage.Ru).shortDate(day, nextYear))
+        assertEquals("сб 12 сент, 14:05", Localizer(AppLanguage.Ru).dateTime(DateParser.isoString(settingTime(day, hour = 14, minute = 5)), now))
         assertEquals("sáb 12 set 2026", Localizer(AppLanguage.PtBr).shortDate(day, nextYear))
     }
 

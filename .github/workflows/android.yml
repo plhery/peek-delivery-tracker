@@ -16,6 +16,11 @@ concurrency:
   group: android-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Maven Central answers 429 (too many requests) to GitHub's shared addresses now and then. Gradle's own three
+# tries end within 3 seconds and fail the job. Six, waiting 2, 4, 8, 16 and 32 seconds, outlast it.
+env:
+  GRADLE_OPTS: -Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=2000
+
 jobs:
   changes:
     name: Select Android tests
@@ -57,6 +62,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # The Linux jobs share one Gradle cache. Only this job saves it, as only it needs the test libraries too.
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
         with:
           cache-provider: basic
@@ -143,6 +149,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
         with:
           cache-provider: basic
+          cache-read-only: true
       - name: Make a throwaway upload key and release settings
         run: |
           dir="$RUNNER_TEMP/release"

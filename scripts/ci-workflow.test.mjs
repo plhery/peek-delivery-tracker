@@ -223,6 +223,25 @@ it('checks the Android screenshots on a Mac with Apple silicon, and the core in 
   }
 });
 
+// The Linux jobs share one Gradle cache, saved by the first to finish. Saved by a job that resolves no test library,
+// it left the core tests to download theirs on every run, until Maven Central answered 429 and failed the job.
+it('lets only the Android build job save the Linux Gradle cache, and waits out a busy Maven Central', () => {
+  const savers = [];
+  for (const file of ['android.yml', 'adopt-scraper.yml']) {
+    const workflow = load(read(`.github/workflows/${file}`));
+    for (const [id, { 'runs-on': runner, steps = [] }] of Object.entries(workflow.jobs)) {
+      const setup = steps.find(({ uses = '' }) => uses.startsWith('gradle/actions/setup-gradle@'));
+      if (!setup) continue;
+      if (setup.with['cache-read-only'] !== true) savers.push(`${file} ${id} ${runner}`);
+      for (const { name, env = {} } of steps.filter((step) => step.run?.includes('./gradlew '))) {
+        const options = env.GRADLE_OPTS ?? workflow.env?.GRADLE_OPTS ?? '';
+        assert.match(options, /-Dorg\.gradle\.internal\.repository\.max\.tentatives=6 -Dorg\.gradle\.internal\.repository\.initial\.backoff=2000$/, `${file}: ${name}`);
+      }
+    }
+  }
+  assert.deepEqual(savers, ['android.yml build ubuntu-latest', 'android.yml screenshots macos-26']);
+});
+
 // On main no push replaces an Android run in progress, so a job that ends canceled timed out, lost its runner or
 // was stopped, and must not read like a replaced run.
 it('fails an Android run on main when one of its jobs failed or was canceled', () => {

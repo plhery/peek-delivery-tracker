@@ -292,12 +292,16 @@ jobs:
         if: steps.tests.outcome == 'success'
         with:
           cache-provider: basic
+          # The Android workflow's build job saves the cache, with more in it.
+          cache-read-only: true
       - name: Test the Android core with the release
         id: android
         if: steps.tests.outcome == 'success'
         working-directory: android
         env:
           TEST_TIME_ZONE: UTC
+          # Outlasts Maven Central's 429, as in android.yml.
+          GRADLE_OPTS: -Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=2000
         run: ./gradlew :core:test
 
       # The tests take minutes, and main can change a file the adoption owns

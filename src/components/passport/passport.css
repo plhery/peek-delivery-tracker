@@ -29,6 +29,7 @@
 
 .stamp-card { position: relative; gap: 8px; }
 .stamp-card__name { font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+.stamp-card__name > span { display: inline-block; max-width: 100%; hyphens: auto; }
 .stamp-card__day { margin-top: -6px; color: var(--ink-soft); font-size: 10px; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .passport-new-pill { position: absolute; top: -6px; right: calc(50% - 38px); padding: 1px 6px; background: var(--yellow); color: var(--on-yellow); font-size: 9px; font-weight: 650; line-height: 15px; border-radius: 8px; animation: passport-pop 200ms calc(var(--press-delay, 0ms) + 416ms) var(--passport-settle) both; }
 

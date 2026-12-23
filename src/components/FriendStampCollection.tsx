@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { friendStamps } from '../lib/friends';
 import { Icon } from './Icon';
 import { StampBubble } from './StampBubble';
+import { StampName } from './StampName';
 
 /** Friends only exposes these shared milestones; never infer private tracking history. */
 export function FriendStampCollection({ stats }: { stats: NonNullable<ApiFriendCard['stats']> }) {
@@ -18,7 +19,7 @@ export function FriendStampCollection({ stats }: { stats: NonNullable<ApiFriendC
     const stamp = friendStamps[key], earned = stats.stamps.includes(key);
     const progress = earned ? '' : key === 'first' || key === 'ten' || key === 'theRegular' ? `${Math.min(stats.deliveredCount, key === 'first' ? 1 : key === 'ten' ? 10 : 25)} / ${key === 'first' ? 1 : key === 'ten' ? 10 : 25}` : key === 'express' ? t('passport.underTwoDays') : '';
     return <div key={key}><StampBubble title={t(stamp.title)} explanation={t(stamp.explanation)} progress={progress} className={`tone-${stamp.tone}${earned ? ' stamp-card--earned' : ''}`}>
-      <span className={`passport-seal${earned ? '' : ' passport-seal--locked'}`} aria-hidden="true"><span className="passport-seal__frame">{stamp.icon === 'stamp' ? <span className="passport-seal__ten">{stamp.numeral ?? '10'}</span> : <Icon name={stamp.icon} />}</span></span><span>{t(stamp.title)}</span>
+      <span className={`passport-seal${earned ? '' : ' passport-seal--locked'}`} aria-hidden="true"><span className="passport-seal__frame">{stamp.icon === 'stamp' ? <span className="passport-seal__ten">{stamp.numeral ?? '10'}</span> : <Icon name={stamp.icon} />}</span></span><StampName title={t(stamp.title)} />
     </StampBubble></div>;
   })}</div>{hasMore && <button type="button" className="passport-collection-toggle" aria-expanded={showAll} aria-controls={`${prefix}-collection`} onClick={() => setShowAll((value) => !value)}>{t(showAll ? 'passport.showLess' : 'passport.showAll')}</button>}</section>;
 }

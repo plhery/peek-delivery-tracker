@@ -7,6 +7,7 @@ import { countrySeenKey, formatJourneyDuration, stampSeenKey, type StampProgress
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import { placeBubble } from '../lib/bubble';
 import { formatNumber } from '../lib/units';
+import { StampName } from './StampName';
 import { PassportSeal } from './passport/PassportSeal';
 import { STAMP_COPY, stampDay, stampFullDay, stampProgress } from './passport/copy';
 import type { PassportNews } from './passport/news';
@@ -144,7 +145,7 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
         <>
           <PassportSeal stamp={stamp} earned={stamp.earned} press={press >= 0 ? press : undefined} />
           {press >= 0 && <span className="passport-new-pill" aria-hidden="true">{t('passport.new')}</span>}
-          <span className="stamp-card__name">{title}</span>
+          <StampName title={title} />
           {under && <span className="stamp-card__day" aria-hidden="true">{under}</span>}
         </>, () => trackAction('stamp-open'))}</div>;
     })}</div>

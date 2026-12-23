@@ -7,6 +7,7 @@ import { passportBook, SHARED_STAMPS, STAMPS, type StampProgress } from '../lib/
 import type { ParcelWithEvents } from '../types';
 import { FriendStampCollection } from './FriendStampCollection';
 import { StampBubble } from './StampBubble';
+import { StampName } from './StampName';
 import { CountryInk } from './passport/CountryInk';
 import { PassportSeal } from './passport/PassportSeal';
 
@@ -62,7 +63,7 @@ export function FriendPassportCompare({ friend, stats, parcels }: { friend: ApiF
         return <li key={key} className="friend-compare__stamp" style={rise()}>
           <StampBubble title={t(title)} explanation={t(explanation)} progress={progress} className="stamp-card--earned">
             <PassportSeal stamp={stamp} postmark={false} />
-            <span className="stamp-card__name">{t(title)}</span>
+            <StampName title={t(title)} />
             {progress && <span className="friend-compare__progress">{progress}</span>}
           </StampBubble>
         </li>;

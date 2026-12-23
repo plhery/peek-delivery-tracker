@@ -498,16 +498,10 @@ struct CarrierVisualIdentity {
         return identity
     }
 
-    /// The carrier a card or the parcel's header shows: the parcel's own, or while none is known, the one
-    /// its number points to, named as probable in the livery of no carrier.
+    /// The carrier a card or the parcel's header shows.
     @MainActor
     static func shown(for parcel: Parcel, catalog: CarrierCatalog = .shared, localizer: Localizer) -> CarrierVisualIdentity {
-        var identity = of(parcel.displayedCarrier, catalog: catalog, language: localizer.language)
-        guard parcel.displayedCarrier == .unknown, let likely = parcel.likelyCarrier else { return identity }
-        let probable = localizer.text("link.likely.carrier", ["carrier": catalog.info(for: likely, language: localizer.language).displayName])
-        identity.name = probable
-        identity.fullName = probable
-        return identity
+        of(parcel.displayedCarrier, catalog: catalog, language: localizer.language)
     }
 
     init(id: String, carrier: CarrierDefinition) {

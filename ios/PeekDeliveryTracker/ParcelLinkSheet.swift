@@ -192,7 +192,7 @@ struct ParcelLinkSheet: View {
                         ParcelJournal(parcel: parcel, tint: tint, checkingWith: sweeping ? checkedCarrier : nil)
                     }
                     // The question waits while the check runs, then simply appears.
-                    if feedback.standing != nil, !sweeping { ParcelFeedbackQuestionView(model: feedback, reportsInPlace: true) }
+                    if feedback.standing, !sweeping { ParcelFeedbackQuestionView(model: feedback, reportsInPlace: true) }
                 }
                 .padding(.horizontal, 6)
                 .padding(.top, 6)

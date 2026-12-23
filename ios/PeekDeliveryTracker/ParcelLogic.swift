@@ -165,23 +165,21 @@ extension Parcel {
         return catalog.requirements(for: carrier, trackingNumber: trackingNumber).contains { $0.field == .phoneDigits }
     }
 
-    /// How long a carrier may go without listing a number of its own format before the reader is asked to check it.
-    static let likelyCarrierWait: TimeInterval = 7 * 24 * 60 * 60
+    /// How long a number may go without a carrier before its reader is asked to check it: nine in ten found later are by then.
+    static let unfoundWeek: TimeInterval = 7 * 24 * 60 * 60
 
-    /// Nobody has answered for the number yet, and it points to a carrier that does not list it yet: the
-    /// carrier the parcel probably travels with, which its card and header name as probable.
-    var likelyCarrier: CarrierID? {
-        guard let likely = carrierData?.routing?.likelyCarrier, carrier == .unknown, !hasCarrierUpdate else { return nil }
-        return likely.carrier
+    /// No carrier was found for the number yet: the carriers its owner may say deliver it, asked under its card as the
+    /// web's `question` on the parcel's page. A postcode asked for goes first.
+    var carrierAsk: CarrierQuestion? {
+        guard inputNeededPrompt == nil, carrierData?.routing?.providerInputNeeded == nil, carrier == .unknown, !isArchived,
+              !hasCarrierUpdate else { return nil }
+        return carrierData?.routing?.carrierQuestion
     }
 
-    /// The likely carrier, said under the header. `waited` once it has not listed the number for a week,
-    /// when its owner is asked to check the number or choose another carrier.
-    func likelyCarrierPrompt(now: Date = .now) -> (carrier: CarrierID, waited: Bool)? {
-        guard inputNeededPrompt == nil, inputSuggestedPrompt == nil, let likely = carrierData?.routing?.likelyCarrier,
-              likelyCarrier != nil, !isArchived else { return nil }
-        let since = DateParser.date(likely.since)
-        return (likely.carrier, since.map { now.timeIntervalSince($0) >= Self.likelyCarrierWait } ?? false)
+    /// Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number.
+    func unfoundForAWeek(now: Date = .now) -> Bool {
+        guard carrier == .unknown, !hasCarrierUpdate, let created = DateParser.date(createdAt) else { return false }
+        return now.timeIntervalSince(created) >= Self.unfoundWeek
     }
 
     /// Nobody has answered for the number, its format points to no carrier of its own, and it looks like
@@ -190,7 +188,7 @@ extension Parcel {
     /// number is, or that it may be mistyped, and may choose the carrier.
     var nonTrackingShape: NonTrackingShape? {
         guard inputNeededPrompt == nil, inputSuggestedPrompt == nil, carrierData?.routing?.likelyCarrier == nil,
-              carrier == .unknown, !isArchived, !hasCarrierUpdate, syncError != "carrier:placeholder_number" else { return nil }
+              carrierData?.routing?.carrierQuestion == nil, carrier == .unknown, !isArchived, !hasCarrierUpdate, syncError != "carrier:placeholder_number" else { return nil }
         return CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
     }
 
@@ -459,7 +457,7 @@ extension Parcel {
             // A provider that refused the parcel's own postcode asks for it all the same: the owner should check that one.
             let key = providerRefusedPostcode != nil ? "status.postcodeRefused"
                 : carrierData?.routing?.providerInputNeeded != nil ? "status.inputNeeded" : carrier != .unknown ? "status.unannounced"
-                : likelyCarrier != nil ? "status.likelyCarrier" : "status.noHistory"
+                : "status.noHistory"
             return ParcelDisplayStatus(key: key, tone: .normal, syncing: false)
         }
         guard let currentStage else {

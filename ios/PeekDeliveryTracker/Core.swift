@@ -1240,16 +1240,14 @@ final class Localizer: ObservableObject {
         language == .zh ? "\(day) \(time)" : "\(day), \(time)"
     }
 
-    /// The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that
-    /// carrier's first scan, and the day of a delivery round that is over with no scan since (`Parcel.roundOverDay`):
-    /// "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
+    /// The status line, which names the carrier a parcel waits for, and the day of a delivery round that is over with no
+    /// scan since (`Parcel.roundOverDay`): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
     func parcelStatus(_ parcel: Parcel, now: Date = Date()) -> String {
         let key = parcel.displayStatus.key
         if key == TrackingStage.outForDelivery.localizationKey, let day = parcel.roundOverDay(now: now) {
             return text("status.outForDeliveryOn", ["when": datePhrase(deliveryDate(day, now: now))])
         }
-        let named = key == "status.waitingFor" ? parcel.awaitedCarrier : key == "status.likelyCarrier" ? parcel.likelyCarrier : nil
-        guard let named else { return text(key) }
+        guard key == "status.waitingFor", let named = parcel.awaitedCarrier else { return text(key) }
         return text(key, ["carrier": CarrierCatalog.shared.info(for: named, language: language).displayName])
     }
 

@@ -45,6 +45,10 @@ struct ParcelDetailView: View {
     @State private var working = false
     @State private var errorMessage: String?
     @State private var carrierEditor: CarrierEditorRequest?
+    /// The list opened from "Do you know who delivers it?".
+    @State private var pickingCarrier: CarrierAskPicking?
+    /// The carrier its reader said delivers it, while it is being asked.
+    @State private var askingCarrier: CarrierAsking?
     @State private var showingDeleteConfirmation = false
     @State private var notificationAnimation = 0
     @State private var showingMap = false
@@ -113,7 +117,7 @@ struct ParcelDetailView: View {
                         // answered, nothing stands there until the parcel's next update, but the line naming the carrier
                         // to contact after an answer a delivery issue may lie behind; the menu opens it again. While
                         // its carrier is being checked on opening the question waits, then simply appears.
-                        if feedback.standing != nil, feedback.moment != .held || feedback.contactLine != nil,
+                        if feedback.standing, feedback.moment != .held || feedback.contactLine != nil,
                            check(parcel)?.sweeping != true {
                             ParcelFeedbackQuestionView(model: feedback)
                                 .padding(.horizontal, 8)
@@ -156,8 +160,12 @@ struct ParcelDetailView: View {
         .focusedSceneValue(\.parcelMenu, MenuBar.shown && keyboard ? parcelMenu : nil)
         .onChange(of: covered, initial: true) { _, covered in covering?.wrappedValue = covered }
         .onDisappear { covering?.wrappedValue = false }
-        .parcelFeedback(feedback, busy: showingShare || showingAlerts || showingMap || carrierEditor != nil
+        .parcelFeedback(feedback, busy: showingShare || showingAlerts || showingMap || carrierEditor != nil || pickingCarrier != nil
             || showingTitleEditor || showingDeleteConfirmation || errorMessage != nil || editingNote || noteFile != nil)
+        // Whether the carrier its reader named for it turned out to have it, counted once its scans are here.
+        .onChange(of: answeredCarrier, initial: true) { _, carrier in
+            if let carrier, let parcel { CarrierPicks().settle(parcel.trackingNumber, answered: carrier) }
+        }
         .onChange(of: parcel.flatMap(feedbackPage), initial: true) { _, page in
             feedback.show(page, through: parcel.map { store.feedbackClient(for: $0) })
         }
@@ -178,7 +186,7 @@ struct ParcelDetailView: View {
                             items: ParcelMenuItem.menu(for: parcel, onCard: false, reader: store.viewerLink(for: parcel) != nil,
                                                        frozen: store.isFrozen(parcel),
                                                        help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
-                                                       report: feedback.standing == .found && feedback.moment == .held,
+                                                       report: feedback.standing && feedback.moment == .held,
                                                        notes: takesNote(parcel), own: store.ownsDelivery(parcel),
                                                        shopPage: store.offersShopPage(parcel)),
                             busy: working, shortcuts: keyboard,
@@ -530,7 +538,7 @@ struct ParcelDetailView: View {
                         if let needed = parcel.inputNeededPrompt {
                             inputNeededPrompt(needed.carrier, text: needed.carrier == parcel.carrier
                                 ? "detail.carrierInputNeeded" : "detail.inputNeeded", tint: branding.ink)
-                        } else if let suggested = parcel.inputSuggestedPrompt {
+                        } else if parcel.carrierAsk == nil, let suggested = parcel.inputSuggestedPrompt {
                             switch suggested.field {
                             case .dpdPostcode:
                                 inputNeededPrompt(suggested.carrier, text: "detail.inputSuggested", tint: branding.ink)
@@ -538,8 +546,6 @@ struct ParcelDetailView: View {
                                 inputNeededPrompt(suggested.carrier, text: "detail.phoneDigitsSuggested", action: "detail.phoneDigitsAction",
                                                   tint: branding.ink)
                             }
-                        } else if let likely = parcel.likelyCarrierPrompt() {
-                            likelyCarrierPrompt(likely.carrier, waited: likely.waited, tint: branding.ink)
                         } else if let shape = parcel.nonTrackingShape {
                             nonTrackingPrompt(shape, label: parcel.label, tint: branding.ink)
                         }
@@ -750,6 +756,16 @@ struct ParcelDetailView: View {
             .cardEdge(RoundedRectangle(cornerRadius: 18))
             .background(branding.surface, in: RoundedRectangle(cornerRadius: 18)))
 
+            // No carrier was found for it yet: its owner may say who delivers it, and that carrier is asked at once.
+            if editable, let question = parcel.carrierAsk {
+                AnyView(CarrierQuestionView(
+                    question: question,
+                    note: question.kind == .none ? "link.unknown.noFit" : parcel.unfoundForAWeek() ? "link.unknown.week" : nil,
+                    parcelID: parcel.id, used: CarrierPickerSearch.usedCarriers(store.parcels, catalog: catalog),
+                    asking: askingCarrier, disabled: working, picking: $pickingCarrier
+                ) { askCarrier($0, spot: $1, reason: question.kind, of: parcel) })
+            }
+
             AnyView(Group {
                 // Peek AI's own estimate while it holds; none on a copy no longer updated.
                 if store.showPeekAi, !frozen, parcel.shownPeekAi() != nil {
@@ -941,30 +957,6 @@ struct ParcelDetailView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(TactileButtonStyle())
-        }
-        .foregroundStyle(tint)
-        .accessibilityElement(children: .contain)
-    }
-
-    /// The carrier the number points to, which the header names as probable and which does not list it
-    /// yet. After a week, the owner is asked to check the number or choose another carrier.
-    private func likelyCarrierPrompt(_ carrier: CarrierID, waited: Bool, tint: Color) -> some View {
-        let name = catalog.info(for: carrier, language: localizer.language).displayName
-        return VStack(alignment: .leading, spacing: 2) {
-            Text(localizer.text(waited ? "link.likely.week" : "link.likely.body", ["carrier": name]))
-                .font(.footnote)
-                .fixedSize(horizontal: false, vertical: true)
-            if waited {
-                Button {
-                    carrierEditor = CarrierEditorRequest()
-                } label: {
-                    Text(localizer.text("link.likely.choose"))
-                        .font(.footnote.weight(.semibold))
-                        .frame(minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(TactileButtonStyle())
-            }
         }
         .foregroundStyle(tint)
         .accessibilityElement(children: .contain)
@@ -1279,7 +1271,7 @@ struct ParcelDetailView: View {
     /// Something of the page's own stands over it: a sheet, the map, an alert or a question.
     private var covered: Bool {
         showingTitleEditor || showingDeleteConfirmation || showingShare || showingAlerts || showingMap
-            || carrierEditor != nil || errorMessage != nil || feedback.words != nil || feedback.namingCarrier
+            || carrierEditor != nil || pickingCarrier != nil || errorMessage != nil || feedback.words != nil
             || editingNote || noteFile != nil || peekAiSheet != nil
     }
 
@@ -1409,6 +1401,28 @@ struct ParcelDetailView: View {
             return
         }
         run { try await store.changeCarrier(parcel, carrier: carrier, trackingURL: nil, dpdPostcode: nil, dpdPostcodeCountry: nil) }
+    }
+
+    /// The carrier whose scans the parcel has; a made-up parcel's say nothing of who delivers it.
+    private var answeredCarrier: CarrierID? {
+        guard sample == nil, !store.isDemo, let parcel, parcel.hasCarrierUpdate, parcel.carrier != .unknown else { return nil }
+        return parcel.carrier
+    }
+
+    /// The carrier the reader says delivers the parcel files it, and is asked at once; one that needs a postcode, phone
+    /// digits or a link, or finds the number only with them, has its fields opened instead.
+    private func askCarrier(_ carrier: CarrierID, spot: CarrierAskSpot, reason: CarrierQuestionKind, of parcel: Parcel) {
+        CarrierPicks().note(parcel.trackingNumber, carrier, spot: spot, reason: reason)
+        let needs = catalog.requirements(for: carrier, trackingNumber: parcel.trackingNumber).contains { !$0.isOptional }
+        if needs || parcel.carrierData?.routing?.inputSuggested?.carrier == carrier {
+            carrierEditor = CarrierEditorRequest(initialCarrier: carrier)
+            return
+        }
+        run("detail.changeCarrierFailed") {
+            askingCarrier = CarrierAsking(carrier: carrier, spot: spot)
+            defer { askingCarrier = nil }
+            try await store.changeCarrier(parcel, carrier: carrier, trackingURL: nil, dpdPostcode: nil, dpdPostcodeCountry: nil)
+        }
     }
 
     /// The list reads out an archive with its Undo; a restore or a delete is read out here. Each counts its parcel's line

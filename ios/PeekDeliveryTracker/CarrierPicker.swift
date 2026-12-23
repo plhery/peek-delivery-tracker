@@ -79,9 +79,35 @@ enum CarrierPickerSearch {
         return inCountry ? plain(5) : nil
     }
 
+    /// The host of a web address, with or without its scheme and without its "www.".
+    private static func host(of address: String) -> String {
+        let bare = address.range(of: "://").map { address[$0.upperBound...] } ?? address[...]
+        let host = bare.prefix { !"/?#:".contains($0) }.lowercased()
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+
+    /// The carriers whose site a pasted address is on: the one a tracking page's address names, then the ones with a page
+    /// (to track on, to type a number in or for help) on that very host, then on another of the same site ("dpd.de" for
+    /// tracking.dpd.de).
+    private static func atAddress(_ query: String, catalog: CarrierCatalog, language: AppLanguage) -> [Result] {
+        guard query.range(of: #"^(https?://)?([\p{L}\p{N}-]+\.)+\p{L}{2,}(:\d+)?([/?#]\S*)?$"#,
+                          options: [.regularExpression, .caseInsensitive]) != nil else { return [] }
+        let host = host(of: query)
+        let linked = catalog.parse(query).carrier
+        return catalog.selectableCarriers.compactMap { carrier in
+            func found(_ score: Double) -> Result { Result(carrier: carrier, score: score, highlight: nil, alias: nil) }
+            if carrier == linked { return found(-2) }
+            let definition = catalog.info(for: carrier, language: language)
+            let own = [definition.trackingURLTemplate, definition.trackingSearchURL, definition.helpURL].compactMap { $0.map(Self.host) }
+            if own.contains(host) { return found(-1) }
+            return own.contains { $0.hasSuffix(".\(host)") || host.hasSuffix(".\($0)") } ? found(-0.5) : nil
+        }
+    }
+
     /// Carriers matching a query, best first: the name's start, a word in it, an
     /// other name ("Colissimo", "Hugger"), anywhere in the name, then a country.
-    /// The carriers that fit the number rank a little higher.
+    /// The carriers that fit the number rank a little higher. The address of a
+    /// tracking page, or of a carrier's site, finds the carriers it belongs to.
     static func search(
         _ query: String,
         catalog: CarrierCatalog,
@@ -89,12 +115,13 @@ enum CarrierPickerSearch {
         preferred: Set<CarrierID> = []
     ) -> [Result] {
         let names = countryNames(language)
-        return catalog.selectableCarriers.compactMap { carrier -> Result? in
+        let located = atAddress(query.trimmingCharacters(in: .whitespacesAndNewlines), catalog: catalog, language: language)
+        return (!located.isEmpty ? located : catalog.selectableCarriers.compactMap { carrier -> Result? in
             let definition = catalog.info(for: carrier, language: language)
             guard let found = match(carrier, definition: definition, query: query, countryNames: names) else { return nil }
             return Result(carrier: carrier, score: found.score - (preferred.contains(carrier) ? 0.3 : 0),
                           highlight: found.highlight, alias: found.alias)
-        }
+        })
         .sorted { left, right in
             if left.score != right.score { return left.score < right.score }
             return compare(catalog.info(for: left.carrier, language: language).displayName,

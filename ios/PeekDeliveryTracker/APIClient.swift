@@ -65,7 +65,7 @@ extension URLRequest {
     /// The inputs beyond the delivery postcode this app can ask a reader for, which its requests to Peek's API name in
     /// `X-Peek-Inputs`: the service suggests one that may find a parcel (`inputSuggested`) only to apps that name it, as
     /// apps from before it reject an answer with an input they don't know.
-    static let peekInputs = "phoneDigits"
+    static let peekInputs = "phoneDigits, carrierQuestion"
 
     /// Names `peekInputs` to the service, on every request to Peek's API, signed in or not, and the app
     /// (`AppNotices.header`), which the server serves its notice to.

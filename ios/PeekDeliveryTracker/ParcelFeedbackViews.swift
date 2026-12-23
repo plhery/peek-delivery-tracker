@@ -3,8 +3,7 @@ import SwiftUI
 import UIKit
 #endif
 
-/// The standing question, below a page's history: Pip's for a parcel a carrier answers for, a
-/// row for one none was found for. It stands on every visit, for a reader who has more to say
+/// The standing question, below the history of a parcel a carrier answers for: Pip's. It stands on every visit, for a reader who has more to say
 /// later; once they answered, whatever the answer, it waits for the parcel's next update: the
 /// account page shows nothing and its menu reports a problem, while a link's page, which has no
 /// menu, keeps a quiet way to report one in its place (`reportsInPlace`). After an answer a delivery
@@ -36,11 +35,8 @@ struct ParcelFeedbackQuestionView: View {
 
     var body: some View {
         Group {
-            switch model.standing {
-            case .found:
+            if model.standing {
                 if model.moment != .held { pip } else { held }
-            case .unknown: row
-            case nil: EmptyView()
             }
         }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : Self.settle, value: model.moment)
@@ -139,7 +135,7 @@ struct ParcelFeedbackQuestionView: View {
                         }
                     }
                 }
-            case .ask, .held, .early, .named:
+            case .ask, .held:
                 beside {
                     question("feedback.pip.question")
                 } then: {
@@ -310,38 +306,6 @@ struct ParcelFeedbackQuestionView: View {
         .buttonStyle(.plain)
         .foregroundStyle(Brand.secondaryText)
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// No Pip here: he found nothing to show.
-    private var row: some View {
-        let shown = arrived || reduceMotion
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        return turning {
-            switch model.moment {
-            case .early:
-                said("feedback.unknown.early")
-            case .named:
-                said("feedback.unknown.sent")
-            case .ask, .held, .reasons, .right, .sent, .noted, .missing, .missingNoted:
-                beside {
-                    question("feedback.unknown.question")
-                } then: {
-                    HStack(spacing: 6) {
-                        FeedbackPill(title: localizer.text("feedback.yes"), onControl: true) { model.elsewhere() }
-                        FeedbackPill(title: localizer.text("feedback.unknown.notYet"), onControl: true) { model.notYet() }
-                    }
-                }
-            }
-        }
-        .padding(.leading, 16)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-        .background(Brand.ink.opacity(0.07), in: shape)
-        .clipShape(shape)
-        .opacity(shown ? 1 : 0)
-        .offset(y: shown ? 0 : 10)
-        .animation(.spring(response: 0.46, dampingFraction: 0.86), value: shown)
     }
 
     /// What an answer brings comes in after it, as what it replaces folds away: the bubble or
@@ -575,10 +539,6 @@ private struct ParcelFeedbackOverlays: ViewModifier {
                 ParcelFeedbackWordsSheet(model: model, words: words)
                     .environmentObject(localizer)
             }
-            .sheet(isPresented: $model.namingCarrier) {
-                ParcelFeedbackCarrierSheet(model: model)
-                    .environmentObject(localizer)
-            }
             // A sheet shown from UIKit does not hear the scene's phase: the app's own notices reach every page.
             .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didEnterBackgroundNotification)) { _ in model.left() }
             .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in model.returned(busy: busy) }
@@ -654,8 +614,6 @@ private struct ParcelFeedbackOverlays: ViewModifier {
         case .right: "feedback.pip.right"
         case .sent, .noted: "feedback.pip.sent"
         case .missingNoted: "feedback.missing.noted"
-        case .early: "feedback.unknown.early"
-        case .named: "feedback.unknown.sent"
         case .ask, .held, .reasons, .missing: nil
         }
     }
@@ -747,66 +705,6 @@ private struct ParcelFeedbackWordsSheet: View {
         Task {
             failed = false
             failed = !(await model.sendWords(reasons, note: note))
-        }
-    }
-}
-
-/// Who carries a parcel no carrier was found for, and where its own site shows it.
-private struct ParcelFeedbackCarrierSheet: View {
-    @ObservedObject var model: ParcelFeedbackModel
-
-    @EnvironmentObject private var localizer: Localizer
-    @State private var who = ""
-    @State private var page = ""
-    @State private var failed = false
-    @FocusState private var writing: Field?
-
-    private enum Field { case who, page }
-
-    private var empty: Bool {
-        ParcelFeedbackRequest.words(who, limit: ParcelFeedbackRequest.carrierNameLimit) == nil
-            && ParcelFeedbackRequest.words(page, limit: ParcelFeedbackRequest.trackingPageLimit) == nil
-    }
-
-    var body: some View {
-        FeedbackSheet(title: localizer.text("feedback.unknown.title"), busy: model.sending, writing: writing != nil) {
-            FeedbackField(label: localizer.text("feedback.unknown.who"), focused: writing == .who) { writing = .who } input: {
-                TextField(text: $who, prompt: Text(verbatim: "")) { Text(localizer.text("feedback.unknown.who")) }
-                    .drawnField()
-                    .autocorrectionDisabled()
-                    .submitLabel(.next)
-                    .focused($writing, equals: .who)
-                    .onSubmit { writing = .page }
-            }
-            FeedbackField(label: localizer.text("feedback.unknown.where"), focused: writing == .page) { writing = .page } input: {
-                // An address as its reader has it, with or without its scheme: a person reads it, nothing opens it.
-                TextField(text: $page, prompt: Text(verbatim: "")) { Text(localizer.text("feedback.unknown.where")) }
-                    .drawnField()
-                    .keyboardType(.URL)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.send)
-                    .focused($writing, equals: .page)
-                    .onSubmit { if !empty { send() } }
-            }
-            if failed { FeedbackFailure() }
-            FeedbackSendButton(busy: model.sending, disabled: empty, action: send)
-            FeedbackPromise(text: localizer.text("feedback.unknown.promise"))
-        }
-        .onChange(of: who) { _, typed in
-            let kept = ParcelFeedbackRequest.limited(typed, to: ParcelFeedbackRequest.carrierNameLimit)
-            if kept != typed { who = kept }
-        }
-        .onChange(of: page) { _, typed in
-            let kept = ParcelFeedbackRequest.limited(typed, to: ParcelFeedbackRequest.trackingPageLimit)
-            if kept != typed { page = kept }
-        }
-    }
-
-    private func send() {
-        Task {
-            failed = false
-            failed = !(await model.sendCarrier(name: who, page: page))
         }
     }
 }
@@ -967,8 +865,8 @@ private struct FeedbackPromise: View {
 #if DEBUG
 /// Opens a demo parcel's page at launch with its question in a given state, to look at it in
 /// the simulator: `-sdt.debug.parcelFeedback ask`, `held` (or `quiet`), `reasons`, `right`, `sent`, `noted`, `missing`,
-/// `missingNoted`, `early`, `named`, `back` (asked on the way back), `backSent`, `failed`, `words`,
-/// `missingWords` or `carrier` (the sheets). `-sdt.debug.parcelFeedback.parcel <id>` names the parcel. Start the demo with
+/// `missingNoted`, `back` (asked on the way back), `backSent`, `failed`, `words`
+/// or `missingWords` (the sheets). `-sdt.debug.parcelFeedback.parcel <id>` names the parcel. Start the demo with
 /// `-sdt.native.experience.v1 demo`: it asks nothing of its parcels but under this argument.
 enum ParcelFeedbackPreview {
     static var variant: String? { UserDefaults.standard.string(forKey: "sdt.debug.parcelFeedback") }

@@ -706,7 +706,6 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(parcel.carrierData?.routing?.inputSuggested)
         XCTAssertNil(parcel.inputSuggestedPrompt)
         XCTAssertEqual(parcel.carrierData?.routing?.likelyCarrier?.carrier, .jAndT)
-        XCTAssertEqual(parcel.likelyCarrier, .jAndT)
     }
 
     func testAsksForThePostcodeACheckedParcelsCarrierShowsMoreWith() throws {
@@ -822,47 +821,69 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(cleared.phoneDigits)
     }
 
-    func testNamesTheLikelyCarrierWhileNobodyAnsweredAndAsksToChooseAfterAWeek() throws {
+    /// "Do you know who delivers it?" stands under the card of a parcel nobody answered for, whatever else its number
+    /// suggests; a postcode asked for goes first.
+    func testAsksWhoDeliversAParcelOnlyWhileNobodyAnsweredForIt() throws {
         let packageID = UUID()
         let json = """
         {
           "packages": [{
             "id": "\(packageID.uuidString)",
-            "tracking_number": "EOB10293847561029384",
+            "tracking_number": "12345678",
             "label": "Test parcel",
             "carrier": "unknown",
             "created_at": "2026-08-01T10:00:00Z",
             "sync_status": "waiting",
-            "carrier_data": { "routing": { "likely_carrier": { "carrier": "brt", "since": "2026-08-01T10:00:00Z" } } },
+            "carrier_data": { "routing": {
+              "input_suggested": { "carrier": "mondial-relay", "field": "dpdPostcode" },
+              "carrier_question": { "kind": "several", "choices": [
+                { "name": "DPD", "carriers": ["dpd-fr", "dpd-de"] }, { "carriers": ["mondial-relay"] }
+              ] }
+            } },
             "notifications_muted": false,
             "tracking_events": []
           }]
         }
         """
         let parcel = try XCTUnwrap(JSONDecoder.deliveryTracker.decode(PackageListResponse.self, from: Data(json.utf8)).packages.first)
-        let since = try XCTUnwrap(DateParser.date("2026-08-01T10:00:00Z"))
-        let early = try XCTUnwrap(parcel.likelyCarrierPrompt(now: since.addingTimeInterval(24 * 60 * 60)))
-        XCTAssertEqual(early.carrier, .brt)
-        XCTAssertFalse(early.waited)
-        XCTAssertEqual(parcel.likelyCarrierPrompt(now: since.addingTimeInterval(Parcel.likelyCarrierWait))?.waited, true)
+        XCTAssertEqual(parcel.carrierAsk, CarrierQuestion(kind: .several, choices: [
+            CarrierQuestionChoicesItem(name: "DPD", carriers: [.dpdFr, .dpdDe]), CarrierQuestionChoicesItem(carriers: [.mondialRelay]),
+        ]))
+        // The postcode is asked for once that carrier is tapped; without the question, on the card.
+        XCTAssertNil(parcel.postcodeAsk)
+        var suggested = parcel
+        suggested.carrierData?.routing?.carrierQuestion = nil
+        XCTAssertNil(suggested.carrierAsk)
+        XCTAssertEqual(suggested.postcodeAsk, "suggested")
 
-        // Filed under a carrier, archived, with a scan, or once a postcode is asked for: no likely carrier.
+        // Filed under a carrier, archived, with a scan, or once a postcode is asked for: nobody is asked who delivers it.
         var filed = parcel
-        filed.carrier = .brt
-        XCTAssertNil(filed.likelyCarrierPrompt(now: since))
+        filed.carrier = .mondialRelay
+        XCTAssertNil(filed.carrierAsk)
         var archived = parcel
         archived.archivedAt = "2026-08-10T10:00:00Z"
-        XCTAssertNil(archived.likelyCarrierPrompt(now: since))
+        XCTAssertNil(archived.carrierAsk)
         var scanned = parcel
         scanned.trackingEvents.append(event(packageID, .inTransit, "2026-08-10T10:00:00Z"))
-        XCTAssertNil(scanned.likelyCarrierPrompt(now: since))
-        var suggested = parcel
-        suggested.carrierData?.routing?.inputSuggested = CarrierInputSuggested(carrier: .mondialRelay, field: .dpdPostcode)
-        XCTAssertNil(suggested.likelyCarrierPrompt(now: since))
+        XCTAssertNil(scanned.carrierAsk)
+        var needed = parcel
+        needed.carrierData?.routing?.inputNeeded = CarrierInputNeeded(carrier: .glsCh, field: .dpdPostcode)
+        XCTAssertNil(needed.carrierAsk)
+        var provider = parcel
+        provider.carrierData?.routing?.providerInputNeeded = ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode)
+        XCTAssertNil(provider.carrierAsk)
+
+        // A week after it was added, its reader is asked to check the number.
+        let added = try XCTUnwrap(DateParser.date(parcel.createdAt))
+        XCTAssertFalse(parcel.unfoundForAWeek(now: added.addingTimeInterval(Parcel.unfoundWeek - 1)))
+        XCTAssertTrue(parcel.unfoundForAWeek(now: added.addingTimeInterval(Parcel.unfoundWeek)))
+        XCTAssertFalse(filed.unfoundForAWeek(now: added.addingTimeInterval(Parcel.unfoundWeek)))
+        XCTAssertFalse(scanned.unfoundForAWeek(now: added.addingTimeInterval(Parcel.unfoundWeek)))
     }
 
+    /// The carrier its number points to is a guess: neither the status nor the name says it.
     @MainActor
-    func testNamesTheProbableCarrierWhereTheCarrierIsNamedUntilACarrierAnswers() throws {
+    func testNamesNoCarrierUntilOneAnswers() throws {
         let packageID = UUID()
         // A synthetic number in DPD Switzerland's depot range, which no carrier has answered for yet.
         let json = """
@@ -884,34 +905,54 @@ final class ParcelLogicTests: XCTestCase {
         let localizer = Localizer()
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
-        localizer.language = .en
-        XCTAssertEqual(parcel.likelyCarrier, .dpd)
-        XCTAssertEqual(parcel.displayStatus.key, "status.likelyCarrier")
-        XCTAssertEqual(localizer.parcelStatus(parcel), "Waiting for DPD Switzerland’s first scan")
-        let identity = CarrierVisualIdentity.shown(for: parcel, localizer: localizer)
-        XCTAssertEqual(identity.name, "Probably DPD Switzerland")
-        XCTAssertEqual(identity.decal, CarrierVisualIdentity.of(.unknown, language: .en).decal)
-        // Every language names the carrier in both lines.
+        XCTAssertEqual(parcel.displayStatus.key, "status.noHistory")
         for language in AppLanguage.allCases {
             localizer.language = language
-            XCTAssertTrue(localizer.parcelStatus(parcel).contains("DPD Switzerland"), "\(language)")
-            XCTAssertTrue(CarrierVisualIdentity.shown(for: parcel, localizer: localizer).name.contains("DPD Switzerland"), "\(language)")
+            XCTAssertFalse(localizer.parcelStatus(parcel).contains("DPD"), "\(language)")
+            XCTAssertEqual(CarrierVisualIdentity.shown(for: parcel, localizer: localizer).name,
+                           CarrierVisualIdentity.of(.unknown, language: language).name, "\(language)")
         }
         localizer.language = .en
-
-        // A shape nobody leads keeps the words of a number no carrier knows yet.
-        var shared = parcel
-        shared.carrierData = nil
-        XCTAssertNil(shared.likelyCarrier)
-        XCTAssertEqual(shared.displayStatus.key, "status.noHistory")
-        XCTAssertEqual(CarrierVisualIdentity.shown(for: shared, localizer: localizer).name, CarrierVisualIdentity.of(.unknown, language: .en).name)
-        // Once another carrier answers for the number, the parcel is filed under it and the guess goes.
+        // Once a carrier answers for the number, the parcel is filed under it and named after it.
         var filed = parcel
         filed.carrier = .seur
-        XCTAssertNil(filed.likelyCarrier)
         XCTAssertEqual(filed.displayStatus.key, "status.waitingFor")
         XCTAssertEqual(localizer.parcelStatus(filed), "Waiting for SEUR")
         XCTAssertEqual(CarrierVisualIdentity.shown(for: filed, localizer: localizer).name, "SEUR")
+    }
+
+    /// The carrier tapped is remembered until a carrier's scans arrive, and counted once whether they are its own.
+    @MainActor
+    func testCountsOnceWhetherTheCarrierTappedHadTheParcel() throws {
+        let suite = "carrier-picks-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var now = Date(timeIntervalSince1970: 1_796_000_000)
+        var counted: [String] = []
+        let picks = CarrierPicks(defaults: defaults, now: { now }) { counted.append("\($0.rawValue) \($1.rawValue) \($2.rawValue)") }
+
+        picks.settle("12345678", answered: .packeta)
+        XCTAssertEqual(counted, [], "Nothing was tapped")
+        picks.note("1234 5678", .packeta, spot: .second, reason: .several)
+        picks.note("87654321", .dhl, spot: .other, reason: .none)
+        XCTAssertFalse(String(decoding: try XCTUnwrap(defaults.data(forKey: CarrierPicks.key)), as: UTF8.self).contains("5678"), "Kept by its digest")
+        picks.settle("12345678", answered: .packeta)
+        picks.settle("12345678", answered: .packeta)
+        XCTAssertEqual(counted, ["success second several"])
+        picks.settle("87654321", answered: .glsDe)
+        XCTAssertEqual(counted, ["success second several", "error other none"])
+        XCTAssertNil(defaults.data(forKey: CarrierPicks.key))
+
+        // The last tap counts, for a month.
+        picks.note("12345678", .packeta, spot: .first, reason: .guess)
+        picks.note("12345678", .dhl, spot: .third, reason: .guess)
+        now += CarrierPicks.kept - 1
+        picks.settle("12345678", answered: .dhl)
+        XCTAssertEqual(counted.last, "success third guess")
+        picks.note("12345678", .dhl, spot: .first, reason: .guess)
+        now += CarrierPicks.kept
+        picks.settle("12345678", answered: .dhl)
+        XCTAssertEqual(counted.count, 3)
     }
 
     @MainActor func testTellsAnOrderNumberOrAShortNumberNoCarrierAnsweredFor() throws {
@@ -1055,6 +1096,10 @@ final class ParcelLogicTests: XCTestCase {
         var likely = parcel
         likely.carrierData = CarrierData(routing: CarrierDataRouting(likelyCarrier: LikelyCarrier(carrier: .brt, since: "2026-08-01T10:00:00Z")))
         XCTAssertNil(likely.nonTrackingShape)
+        // Nor beside "Do you know who delivers it?".
+        var asked = parcel
+        asked.carrierData = CarrierData(routing: CarrierDataRouting(carrierQuestion: CarrierQuestion(kind: .none, choices: [])))
+        XCTAssertNil(asked.nonTrackingShape)
     }
 
     func testDecodesSharedAPIContractFixture() throws {

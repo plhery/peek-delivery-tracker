@@ -793,6 +793,14 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertNotEqual(search("gls").first?.carrier, .glsCh)
         XCTAssertEqual(search("gls", preferred: [.glsCh]).first?.carrier, .glsCh)
         XCTAssertEqual(search("zzqx"), [])
+        // The address of a tracking page or of a site finds the carriers it belongs to.
+        XCTAssertEqual(search("https://www.inpost.pl/sledzenie-przesylek?number=000000000000000000000001").first?.carrier.rawValue.hasPrefix("inpost"), true)
+        XCTAssertTrue(found("seur.com").contains(.seur))
+        XCTAssertTrue(found("HTTPS://WWW.SEUR.COM/").contains(.seur))
+        XCTAssertTrue(found("dpd.de").contains(.dpdDe))
+        XCTAssertFalse(found("dpd.de").contains(.dhl))
+        XCTAssertEqual(search("shop.example.test/orders/1"), [])
+        XCTAssertFalse(search("st. ").isEmpty, "A name with a dot is still a name")
     }
 
     func testFittingCarriersOfTheReadersCountryComeFirst() {

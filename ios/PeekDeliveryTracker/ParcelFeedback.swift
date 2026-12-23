@@ -1,29 +1,16 @@
 import CryptoKit
 import Foundation
 
-/// What a parcel's page asks its reader. For a parcel a carrier answers for, Pip asks where the
-/// history ends whether he got it right, and the page asks once more on the way back from the
-/// carrier's own site. For a parcel no carrier was found for, a row asks whether the carrier's
-/// site shows it.
-enum ParcelFeedbackQuestion: Equatable, Sendable {
-    case found
-    case unknown
-
-    /// Nil asks nothing: the parcel is archived, still waits for its first answer, or has a
-    /// carrier whose history the page does not show.
-    init?(parcel: Parcel, showsHistory: Bool) {
-        guard !parcel.isArchived else { return nil }
-        if !parcel.hasCarrierUpdate {
-            // Asked about for the first time: there is nothing to judge yet.
-            if parcel.syncStatus == .pending || parcel.syncStatus == .syncing { return nil }
-            if parcel.carrier == .unknown { self = .unknown; return }
-        }
-        guard showsHistory else { return nil }
-        self = .found
-    }
-}
-
 extension Parcel {
+    /// Whether the parcel's page asks its reader whether it is right: Pip asks where the history ends, and the page asks
+    /// once more on the way back from the carrier's own site. Not of an archived parcel, of one still waiting for its
+    /// first answer or no carrier was found for ("Do you know who delivers it?" stands under its card, `carrierAsk`),
+    /// nor of one with a carrier whose history the page does not show.
+    func asksFeedback(showsHistory: Bool) -> Bool {
+        guard showsHistory, !isArchived else { return false }
+        return hasCarrierUpdate || (carrier != .unknown && syncStatus != .pending && syncStatus != .syncing)
+    }
+
     /// What the page ends on: its newest scan, and how many it has. Empty before the first one. A delivery its owner
     /// marked is no scan: answering "It has arrived" marks the parcel, and the question stays answered.
     var feedbackScan: String {
@@ -204,8 +191,6 @@ extension ParcelFeedbackRequest {
     static let noteLimit = 4_000
     /// A note this close to its limit shows how many characters are left, so nothing is cut off unseen.
     static let noteWarning = 200
-    static let carrierNameLimit = 120
-    static let trackingPageLimit = 500
 
     /// What is shown is right. It comes alone.
     static func right(id: UUID = UUID(), asked: ParcelFeedbackRequestAsked, language: AppLanguage) -> ParcelFeedbackRequest {
@@ -224,12 +209,6 @@ extension ParcelFeedbackRequest {
     static func notReceived(id: UUID = UUID(), pageSaid: ParcelFeedbackPageSaid, note: String = "", language: AppLanguage) -> ParcelFeedbackRequest {
         ParcelFeedbackRequest(id: id, answer: .notReceived, note: words(note, limit: noteLimit), pageSaid: pageSaid,
                               asked: .page, app: .ios, locale: locale(language))
-    }
-
-    /// Who carries a parcel no carrier was found for: a name, its tracking page as typed, or both.
-    static func foundElsewhere(id: UUID = UUID(), carrierName: String, trackingPage: String, language: AppLanguage) -> ParcelFeedbackRequest {
-        ParcelFeedbackRequest(id: id, answer: .foundElsewhere, carrierName: words(carrierName, limit: carrierNameLimit),
-                              trackingPage: words(trackingPage, limit: trackingPageLimit), asked: .page, app: .ios, locale: locale(language))
     }
 
     /// Typed words as an answer carries them: without the space around them, within their limit, nil when nothing is left.
@@ -261,12 +240,12 @@ extension ParcelFeedbackModel.Page {
     /// (`Parcel.markDeliveredItem`), and "It has arrived" marks it too.
     init?(parcel: Parcel, subject: ParcelFeedbackSubject, showsHistory: Bool, madeUp: Bool, carrier: String, language: AppLanguage,
           marks: Bool = false) {
-        guard !madeUp, let question = ParcelFeedbackQuestion(parcel: parcel, showsHistory: showsHistory) else { return nil }
+        guard !madeUp, parcel.asksFeedback(showsHistory: showsHistory) else { return nil }
         // The step's help page is the one the menu's "Contact … support" opens: the same lookup.
-        let step: ParcelFeedbackMissingStep? = question == .found ? .of(parcel, carrier: carrier, language: language) : nil
-        self.init(subject: subject, question: question, update: parcel.feedbackUpdate, carrier: carrier, language: language,
+        let step = ParcelFeedbackMissingStep.of(parcel, carrier: carrier, language: language)
+        self.init(subject: subject, update: parcel.feedbackUpdate, carrier: carrier, language: language,
                   untroubled: parcel.untroubled(), scanned: parcel.currentScan.map { $0.stage != .pending } ?? false,
-                  missing: step, contact: step?.help,
+                  missing: step, contact: step.help,
                   helpShown: parcel.displayedCarrier != .unknown && parcel.attention() == .stalled && !parcel.awaitingHandover(),
                   marks: marks)
     }
@@ -302,16 +281,11 @@ final class ParcelFeedbackModel: ObservableObject {
         case missing
         /// The note about a parcel that hasn't come was sent.
         case missingNoted
-        /// "Not yet": the carrier's own site does not show the parcel either.
-        case early
-        /// The reader named the carrier.
-        case named
     }
 
     /// What a page shows of its parcel, as far as the question goes.
     struct Page: Equatable {
         var subject: ParcelFeedbackSubject
-        var question: ParcelFeedbackQuestion
         /// What the page shows of the parcel (`Parcel.feedbackUpdate`): an answer holds the question back until it changes.
         var update: String
         /// The carrier's name, for the line that says what an answer carries.
@@ -371,8 +345,6 @@ final class ParcelFeedbackModel: ObservableObject {
     @Published private(set) var page: Page?
     @Published private(set) var moment = Moment.ask
     @Published var words: Words?
-    /// The sheet that asks who carries the parcel is open.
-    @Published var namingCarrier = false
     @Published private(set) var word: Word?
     @Published private(set) var sending = false
     /// A "Yes" the service took was the moment to ask for a rating (`ReviewPrompt`), and the page has not asked yet.
@@ -413,10 +385,10 @@ final class ParcelFeedbackModel: ObservableObject {
         self.review = review
     }
 
-    /// The question standing on the page, or nil while there is none to ask. It stands on every
+    /// Whether the question stands on the page. It stands on every
     /// visit, for what its reader tells only later; Pip asks it until they answer, whatever the
     /// answer, then it waits for the parcel's next update (`Moment.held`).
-    var standing: ParcelFeedbackQuestion? { page?.question }
+    var standing: Bool { page != nil }
 
     /// Pip's reply to a wrong status or estimate just given in place: the carrier to contact, beside the details.
     var contactReply: ParcelFeedbackMissingStep.Help? {
@@ -440,7 +412,6 @@ final class ParcelFeedbackModel: ObservableObject {
         self.page = page
         if before?.subject != page?.subject {
             words = nil
-            namingCarrier = false
             word = nil
             visit = nil
             reviewDue = false
@@ -449,7 +420,7 @@ final class ParcelFeedbackModel: ObservableObject {
             lineCounted = nil
             markedArrival = false
         }
-        if before?.subject != page?.subject || before?.question != page?.question {
+        if before?.subject != page?.subject {
             moment = start(page)
             given = nil
             repliesContact = false
@@ -480,7 +451,7 @@ final class ParcelFeedbackModel: ObservableObject {
 
     /// Where the question starts: held back by an answer about what the page shows.
     private func start(_ page: Page?) -> Moment {
-        guard let page, page.question == .found, memory.heldBack(page.subject, update: page.update) else { return .ask }
+        guard let page, memory.heldBack(page.subject, update: page.update) else { return .ask }
         return .held
     }
 
@@ -488,7 +459,7 @@ final class ParcelFeedbackModel: ObservableObject {
 
     /// The reader opens a carrier's own page, named as its link names it.
     func visited(_ site: String) {
-        guard page?.question == .found else { return }
+        guard page != nil else { return }
         visit = (site, nil)
     }
 
@@ -503,7 +474,7 @@ final class ParcelFeedbackModel: ObservableObject {
     func returned(busy: Bool = false) {
         guard let visit, let left = visit.left else { return }
         self.visit = nil
-        guard let page, page.question == .found, !busy, words == nil, !namingCarrier,
+        guard let page, !busy, words == nil,
               moment == .ask || moment == .held || moment == .reasons,
               now().timeIntervalSince(left) >= Self.away,
               memory.asksOnReturn(page.subject, update: page.update) else { return }
@@ -521,7 +492,7 @@ final class ParcelFeedbackModel: ObservableObject {
 
     /// What is shown is right: said in place, or on the way back.
     func right(_ asked: ParcelFeedbackRequestAsked = .page) async {
-        guard let page, page.question == .found else { return }
+        guard let page else { return }
         let before = moment
         moment = .right
         word = asked == .back ? .backRight : nil
@@ -630,18 +601,6 @@ final class ParcelFeedbackModel: ObservableObject {
         words = Words(id: UUID(), reasons: [], asked: .back)
     }
 
-    /// The carrier's own site shows the parcel: the reader says whose it is.
-    func elsewhere() {
-        review.noteBadMoment(at: now())
-        namingCarrier = true
-    }
-
-    /// Nothing to send: tomorrow the carrier's site may show it, and the row asks again.
-    func notYet() {
-        guard page?.question == .unknown else { return }
-        moment = .early
-    }
-
     /// Sends what the open sheet holds. False keeps the sheet open with what was typed.
     func sendWords(_ reasons: Set<ParcelFeedbackReason>, note: String) async -> Bool {
         guard let page, let words, !sending else { return false }
@@ -658,20 +617,8 @@ final class ParcelFeedbackModel: ObservableObject {
         guard await deliver(feedback, for: page, counted: words.asked == .back) else { return false }
         guard self.page?.subject == page.subject else { return true }
         self.words = nil
-        if self.page?.question == .found { moment = words.pageSaid != nil ? .missingNoted : .noted }
+        moment = words.pageSaid != nil ? .missingNoted : .noted
         if words.asked == .back { word = .backSent }
-        return true
-    }
-
-    /// Sends who carries the parcel. False keeps the sheet open with what was typed.
-    func sendCarrier(name: String, page address: String) async -> Bool {
-        guard let page, !sending else { return false }
-        sending = true
-        defer { sending = false }
-        guard await deliver(.foundElsewhere(carrierName: name, trackingPage: address, language: page.language), for: page) else { return false }
-        guard self.page?.subject == page.subject else { return true }
-        namingCarrier = false
-        if self.page?.question == .unknown { moment = .named }
         return true
     }
 
@@ -733,13 +680,10 @@ extension ParcelFeedbackModel {
             repliesContact = page.contact != nil
             moment = variant == "contactNoted" ? .noted : .sent
         case "contactLine": (moment, heldContact) = (.held, true)
-        case "early": moment = .early
-        case "named": moment = .named
         case "back": word = .back(site: page.carrier)
         case "backSent": (moment, word) = (.noted, .backSent)
         case "failed": word = .failed
         case "words": words = given
-        case "carrier": namingCarrier = true
         default: moment = .ask
         }
     }

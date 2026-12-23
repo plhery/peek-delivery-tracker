@@ -88,6 +88,18 @@ final class ParcelLinkTests: XCTestCase {
         var viewer = try link("phoneDigits")
         viewer.role = .viewer
         XCTAssertNil(Parcel(shared: package, link: viewer).inputSuggestedPrompt)
+
+        // So do the carriers its owner may say deliver it, alone or beside a suggested input.
+        let question = CarrierQuestion(kind: .guess, choices: [CarrierQuestionChoicesItem(carriers: [.jAndT])])
+        var asking = unknown
+        asking.carrierQuestion = question
+        XCTAssertEqual(Parcel(shared: package, link: asking).carrierAsk, question)
+        asking.role = .viewer
+        XCTAssertNil(Parcel(shared: package, link: asking).carrierAsk)
+        var both = try link("phoneDigits")
+        both.carrierQuestion = question
+        XCTAssertEqual(Parcel(shared: package, link: both).carrierAsk, question)
+        XCTAssertEqual(Parcel(shared: package, link: both).inputSuggestedPrompt?.carrier, .jAndTCn)
     }
 
     func testClaimRequestSendsOnlyTheLinkAndItsSuggestedName() throws {
@@ -875,12 +887,12 @@ final class ParcelLinkTests: XCTestCase {
             "POST /api/carriers/detect",
         ])
         for request in requests {
-            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Peek-Inputs"), "phoneDigits", request.url?.path ?? "")
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Peek-Inputs"), "phoneDigits, carrierQuestion", request.url?.path ?? "")
             // And the app, which the server serves its notice to.
             let app = request.value(forHTTPHeaderField: "X-Peek-App") ?? ""
             XCTAssertNotNil(app.range(of: #"^(iphone|ipad|mac) \d+(\.\d+)+ \d+$"#, options: .regularExpression), request.url?.path ?? "")
         }
-        XCTAssertEqual(URLRequest.peekInputs, "phoneDigits")
+        XCTAssertEqual(URLRequest.peekInputs, "phoneDigits, carrierQuestion")
     }
 
     @MainActor func testALinkReadWithNothingOnScreenSaysSo() async throws {

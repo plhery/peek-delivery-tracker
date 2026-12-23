@@ -207,13 +207,6 @@ final class ReviewPromptTests: XCTestCase {
         await later.right()
         XCTAssertFalse(later.reviewDue)
 
-        clock.now = day(4)
-        let elsewhere = visit(page(.unknown), store, clock)
-        elsewhere.elsewhere()
-        let next = visit(page(), store, clock)
-        await next.right()
-        XCTAssertFalse(next.reviewDue)
-
         clock.now = day(5)
         let fine = visit(page(), store, clock)
         await fine.right()
@@ -241,8 +234,8 @@ final class ReviewPromptTests: XCTestCase {
         ParcelFeedbackModel.Page(parcel: parcel, subject: .parcel(parcel.id), showsHistory: true, madeUp: false, carrier: "DHL", language: .en)
     }
 
-    private func page(_ question: ParcelFeedbackQuestion = .found, untroubled: Bool = true) -> ParcelFeedbackModel.Page {
-        ParcelFeedbackModel.Page(subject: .parcel(UUID()), question: question, update: "1:2026-10-02T08:00:00Z|in_transit|", carrier: "DHL",
+    private func page(untroubled: Bool = true) -> ParcelFeedbackModel.Page {
+        ParcelFeedbackModel.Page(subject: .parcel(UUID()), update: "1:2026-10-02T08:00:00Z|in_transit|", carrier: "DHL",
                                  language: .en, untroubled: untroubled)
     }
 

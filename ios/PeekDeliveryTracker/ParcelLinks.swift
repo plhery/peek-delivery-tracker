@@ -72,8 +72,9 @@ extension Parcel {
     /// Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or
     /// shows it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries
     /// the postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), and a
-    /// tracking service's ask for one (`link.providerInputNeeded`). The parcel's page asks for them as an account's does,
-    /// and `DeviceParcels.changeCarrier` gives them.
+    /// tracking service's ask for one (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none
+    /// was found for (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and
+    /// `DeviceParcels.changeCarrier` gives them.
     init(shared package: PublicPackage, link: ParcelLink) {
         self.init(shared: package)
         // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
@@ -88,7 +89,8 @@ extension Parcel {
             if given.verified == false { carrierData?.dpdPostcodeVerified = false }
         }
         var routing = carrierData?.routing ?? CarrierDataRouting()
-        var asks = false
+        routing.carrierQuestion = link.carrierQuestion
+        var asks = link.carrierQuestion != nil
         if link.postcode?.refused == true, dpdPostcode != nil {
             routing.postcodeRefused = CarrierPostcodeRefused(carrier: carrier)
             asks = true
@@ -120,7 +122,8 @@ extension Parcel {
     /// for the one its carrier refused (`refused`) or could not check (`unverified`). Nil when it asks for none.
     var postcodeAsk: String? {
         if let needed = inputNeededPrompt { return needed.carrier == carrier ? "own" : "other" }
-        if let suggested = inputSuggestedPrompt { return suggested.field == .dpdPostcode ? "suggested" : nil }
+        // Under "Do you know who delivers it?", the postcode is asked for once that carrier is tapped.
+        if let suggested = inputSuggestedPrompt { return carrierAsk == nil && suggested.field == .dpdPostcode ? "suggested" : nil }
         guard !isArchived else { return nil }
         if carrierData?.routing?.providerInputNeeded?.field == .dpdPostcode { return "provider" }
         if refusedPostcode != nil { return "refused" }

@@ -51,7 +51,7 @@ O resumo do Royal Mail também pode exibir `Pending`, como acontece junto a even
 
 ## Entrega sem sucesso: cartão vermelho e nova entrega
 
-O Royal Mail entrega de segunda a sábado, geralmente até as 16h30, e aos domingos em algumas regiões. Encomendas com horário marcado podem chegar depois das 16h30, e não há entregas em feriados bancários. Cartas de 2ª classe (2nd Class) estão migrando para entrega em dias úteis alternados, agência por agência até dezembro de 2026; encomendas, incluindo Tracked 24, seguem com entrega de segunda a sábado.
+O Royal Mail entrega de segunda a sábado, geralmente até as 16h30, e aos domingos em algumas regiões. Encomendas com horário marcado podem chegar depois das 16h30, e não há entregas em feriados bancários. Cartas de 2ª classe (2nd Class) estão migrando para entrega em dias úteis alternados, agência por agência; encomendas, incluindo Tracked 24, seguem com entrega de segunda a sábado.
 
 Se ninguém atender à porta, o Royal Mail deixa o pacote no seu local seguro ou com um vizinho. Você pode definir um local seguro ou pedir para não deixar encomendas pelo aplicativo do Royal Mail ou pelo atendimento ao cliente; essas preferências ficam salvas por um ano, então revise-as após esse período. Para impedir entregas a vizinhos, preencha o formulário do Royal Mail e ele enviará um adesivo para colar perto da sua caixa de correio.
 

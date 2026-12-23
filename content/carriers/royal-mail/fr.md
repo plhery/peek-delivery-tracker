@@ -79,7 +79,7 @@ La Suisse n'applique ni les 3 € ni les 2 € européens. Pour l'OFDF (BAZG), `
 
 ## Si tu vis au Royaume-Uni : carte rouge, livraison et douane britannique
 
-Au Royaume-Uni, Royal Mail livre du lundi au samedi (souvent avant 16h30) et le dimanche dans certaines zones, hors *bank holidays*. Les lettres *2nd Class* passent d'ici décembre 2026 à une tournée un jour ouvré sur deux ; les colis (*Tracked 24* compris) restent livrés six jours sur sept. Depuis le 1er avril 2026, les cibles Ofcom sont de 90 % en *1st Class* à J+1 et 95 % en *2nd Class* sous trois jours (manquées d'avril à juin 2026 selon Citizens Advice).
+Au Royaume-Uni, Royal Mail livre du lundi au samedi (souvent avant 16h30) et le dimanche dans certaines zones, hors *bank holidays*. Les lettres *2nd Class* passent peu à peu à une tournée un jour ouvré sur deux ; les colis (*Tracked 24* compris) restent livrés six jours sur sept. Depuis le 1er avril 2026, les cibles Ofcom sont de 90 % en *1st Class* à J+1 et 95 % en *2nd Class* sous trois jours (manquées d'avril à juin 2026 selon Citizens Advice).
 
 En cas d'absence, remise en lieu sûr (*safe place*) ou chez un voisin (préférences valables un an dans l'application ; autocollant pour exclure les voisins), sinon carte rouge (*red card*) indiquant le *Customer Service Point* pour [récupérer ton colis](guide:missed-delivery) ou replanifier la livraison sur `royalmail.com`. Pour des taxes britanniques à l'importation, Royal Mail envoie une facture et garde l'envoi environ 3 semaines (cadeaux exonérés de TVA jusqu'à 39 £ ; achats jusqu'à 135 £ généralement taxés en caisse ; remboursement via BOR 286 ; en Irlande du Nord, droits plus 2 € par type de produit en livres sur les biens hors UK/UE dits « à risque »).
 

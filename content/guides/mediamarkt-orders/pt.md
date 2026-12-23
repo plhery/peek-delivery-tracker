@@ -4,7 +4,7 @@ description: Entrega ao domicílio e seguimento de encomendas MediaMarkt em Port
 slug: seguimento-encomenda-mediamarkt-darty
 picture: Uma caixa plana de televisor e uma encomenda pequena ao lado de uma carrinha de entregas, o Pip contente e uma loja com uma placa de recolha.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Em Portugal, a MediaMarkt passou a chamar-se Darty (do grupo Fnac Darty): o histórico de encomendas passou para darty.pt, e as garantias da MediaMarkt continuam válidas. Na entrega ao domicílio (em Portugal continental, de segunda a sexta das 8h às 19h em artigos standard e segunda a sábado das 8h às 20h em volumosos), acompanhas o envio pelo link no e-mail da transportadora ou em «Minha conta» em darty.pt; se precisares de apoio, a Darty atende no 210 042 210.
@@ -67,7 +67,7 @@ Se o prazo passar, a Darty diz que és informado da nova previsão; se a data da
 
 ## Opções e portes de envio da Darty
 
-Os portes são grátis em compras online acima de 49 €, exceto grandes eletrodomésticos e TVs com mais de 51"; na campanha de Black Friday, de 29 de outubro a 1 de dezembro de 2026, são grátis em tudo a partir de 49 €. Quando pagas portes, somas um custo base de 2,70 € ao valor do 1.º, 2.º e 3.º artigo:
+Os portes são grátis em compras online acima de 49 €, exceto grandes eletrodomésticos e TVs com mais de 51". Quando pagas portes, somas um custo base de 2,70 € ao valor do 1.º, 2.º e 3.º artigo:
 
 | Tipo de produto | 1.º artigo | 2.º artigo | 3.º artigo |
 | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ O Peek mostra o que a transportadora publica. As reclamações, os reembolsos e 
 - [Darty: Perguntas Frequentes](https://darty.pt/pages/faqs) – compras na MediaMarkt continuam válidas, reparações, cartões oferta, Cartão de Crédito MediaMarkt, nova password, conta com o mesmo e-mail
 - [Darty: Gerir as Minhas Encomendas](https://darty.pt/pages/minhas-encomendas) – e-mail da transportadora, link em tempo real, Minha conta, SMS, produto errado, até 10 dias úteis, nova previsão
 - [Darty: Enviar para uma morada ou recolher na loja](https://darty.pt/pages/enviar-morada-recolher-loja) – 24 horas a 5 dias úteis, 22h, vários produtos, 30 dias na loja, PIN, documentos, terceiros, 30 minutos antes, 48 horas, guia de entrega, 72 horas, serviços extra, horários, equipamento antigo
-- [Darty: Entrega numa Morada](https://darty.pt/pages/entrega-numa-morada) – 49 €, 1 a 3 dias úteis, Portugal continental, volumosos, portes por artigo, campanhas, portes grátis em tudo até 1 de dezembro de 2026, horário de Natal do 210 042 210 (lida a 9 de novembro de 2026)
+- [Darty: Entrega numa Morada](https://darty.pt/pages/entrega-numa-morada) – 49 €, 1 a 3 dias úteis, Portugal continental, volumosos, portes por artigo, horário de Natal do 210 042 210 (lida a 9 de novembro de 2026)
 - [Darty: Recolha em Loja](https://darty.pt/pages/recolha-em-loja) – e-mail, documento, grátis
 - [Darty: Condições gerais de utilização e venda](https://darty.pt/pages/termos-e-condicoes) – 2 a 5 dias úteis, 7 dias úteis na loja, segunda tentativa, SMS, franquia 10 dias, 30 dias para devolver
 - [Darty: Devoluções e Incidências de Produtos](https://darty.pt/pages/devolucoes-incidencias) – 30 dias, formulário ou telefone, loja, 24 horas, 30 kg, guia da transportadora, custo do transporte, transferência bancária, 7 e 14 dias

@@ -1094,6 +1094,19 @@ describe('FrontDoor', () => {
       counted.mockRestore();
     });
 
+    it('counts neither the tap nor the parcel once the reader typed another number', async () => {
+      linkTo(UPS);
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      const { field, user } = door();
+      await waitFor(() => expect(field).toHaveValue(UPS));
+      await user.clear(field);
+      await user.type(field, '1ZDEMO202600000029');
+      await user.click(screen.getByRole('button', { name: 'Track' }));
+      await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+      expect(counted.mock.calls.filter(([name]) => name.startsWith('track-link-'))).toEqual([['track-link-shown', undefined, 'door']]);
+      counted.mockRestore();
+    });
+
     it('offers an iPhone to open the number in the app, and Android its intent link to it', async () => {
       const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
       const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)');

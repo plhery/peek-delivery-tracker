@@ -45,7 +45,7 @@ import { askedAdd, onAskedAdd, takeAskedAdd } from './askedAdd';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
 import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, shopParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
-import { takeTrackLink, type TrackLink } from './trackAddress';
+import { linkNames, takeTrackLink, type TrackLink } from './trackAddress';
 import { TrackLinkApp } from './TrackLinkApp';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 
@@ -428,6 +428,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     }
     const typed = field.current?.value ?? '';
     if (typed !== state.text) send({ type: 'edit', text: typed, via: 'typing' });
+    if (fromLink.current && !linkNames(fromLink.current, typed)) fromLink.current = null;
     countLink('track-link-tap');
     send({ type: 'submit' });
   }

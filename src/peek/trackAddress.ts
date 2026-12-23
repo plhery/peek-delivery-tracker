@@ -64,3 +64,8 @@ export function takeTrackLink(location: Location = window.location, history: His
   if (atTrackPath(location)) history.replaceState(history.state, '', `/${location.search}${location.hash}`);
   return link;
 }
+
+const bare = (text: string) => text.replace(/[^a-z\d]/gi, '').toUpperCase();
+
+/** Whether what the reader adds or tracks is still the link's number, however it is spaced, not another typed in its place. */
+export const linkNames = (link: TrackLink, text: string): boolean => bare(link.text).includes(bare(text));

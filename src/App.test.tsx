@@ -435,6 +435,23 @@ describe('App', () => {
     expect(counted).not.toHaveBeenCalledWith('track-link-add', undefined, 'add');
   });
 
+  it('counts no parcel for a link whose number the reader replaced', async () => {
+    const counted = vi.spyOn(await import('./lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    window.history.replaceState({}, '', '/track#LF123436785DE');
+    holdTrackLink();
+    const user = userEvent.setup();
+    renderApp(createDemoRepo(window.localStorage));
+    const sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    const field = within(sheet).getByLabelText(/tracking number or link/i);
+    await user.clear(field);
+    await user.type(field, 'LX123436785NL');
+    await user.click(within(sheet).getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add a parcel' })).not.toBeInTheDocument());
+    expect(counted).toHaveBeenCalledWith('track-link-shown', undefined, 'add');
+    expect(counted).not.toHaveBeenCalledWith('track-link-add', undefined, 'add');
+  });
+
   it('counts apart a link whose number stood in the address', async () => {
     const counted = vi.spyOn(await import('./lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());

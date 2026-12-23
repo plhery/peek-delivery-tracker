@@ -57,7 +57,7 @@ import {
   type SharedParcel,
 } from './lib/shareTarget';
 import { takePendingAdd } from './peek/pendingAdd';
-import { takeTrackLink, type TrackLink } from './peek/trackAddress';
+import { linkNames, takeTrackLink, type TrackLink } from './peek/trackAddress';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
@@ -971,7 +971,10 @@ export default function App({
         <screens.AddParcelSheet
           key={addSheet}
           apiAuth={apiAuth}
-          onAdd={addParcel}
+          onAdd={(input) => {
+            if (fromLink.current && !linkNames(fromLink.current, input.trackingNumber)) fromLink.current = null;
+            return addParcel(input);
+          }}
           onClose={closeAdd}
           onAdded={(id) => {
             if (fromLink.current) trackAction('track-link-add', undefined, 'add', ...fromLink.current.address ? ['address'] as const : []);

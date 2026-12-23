@@ -47,6 +47,7 @@ import {
   shownScanText,
   stageToSave,
   TrackingSyncService,
+  onDeliveryClock,
   type TrackingAdapter,
 } from './trackingSync';
 import type { JsonObject } from './types';
@@ -2325,6 +2326,38 @@ describe('TrackingSyncService', () => {
         delivery_clock_date: '2026-10-30' });
       expect(lastDay.started).toMatchObject({ previous_expected_delivery: '2026-10-29', delivery_clock_date: '2026-10-29' });
       expect(first.started).toMatchObject({ previous_stage: 'pending', previous_expected_delivery: null, delivery_clock_date: null });
+    });
+
+    it('given in UTC is kept on the delivery clock, whose day it is, and counts as no new estimate when it is repeated', async () => {
+      // An evening in Toronto, the next day in UTC.
+      const evening = { expected_delivery: '2026-10-28T01:10:00Z', expected_delivery_from: '2026-10-27T21:10:00Z' };
+      const kept = { expected_delivery: '2026-10-27T21:10:00-04:00', carrier_data: { expected_delivery_from: '2026-10-27T17:10:00-04:00' } };
+      const check = parcel({ carrier: 'intelcom' });
+      expect(await check('2026-10-27T07:00:00Z', answer('in_transit', evening, hub))).toMatchObject(kept);
+      const supplied = '2026-10-27T07:00:00.000Z';
+      const again = await check('2026-10-27T13:00:00Z', answer('in_transit', { ...evening, expected_delivery: '2026-10-28T01:10:00.250Z' }, hub));
+      expect(again).toMatchObject({ ...kept, carrier_data: { ...kept.carrier_data, expected_delivery_supplied_at: supplied } });
+      // Past midnight in Toronto its day has passed, though UTC's is the one the carrier wrote.
+      const after = await check('2026-10-28T05:00:00Z', answer('in_transit', {}, hub));
+      expect(after).toMatchObject({ expected_delivery: null, carrier_data: { last_expected_delivery: '2026-10-27T21:10:00-04:00' } });
+
+      // One stored in UTC before keeps its words until the carrier names another moment: an alert would call it changed.
+      const stored = parcel({ carrier: 'intelcom', expected_delivery: evening.expected_delivery });
+      expect((await stored('2026-10-27T07:00:00Z', answer('in_transit', evening, hub))).expected_delivery).toBe('2026-10-28T01:10:00Z');
+      const later = await stored('2026-10-27T13:00:00Z', answer('in_transit', { expected_delivery: '2026-10-28T02:00:00Z' }, hub));
+      expect(later.expected_delivery).toBe('2026-10-27T22:00:00-04:00');
+    });
+
+    it.each([
+      { name: 'an evening in New York', carrier: 'veho', given: '2026-10-28T00:58:05.012Z', read: '2026-10-27T20:58:05-04:00' },
+      { name: 'an afternoon in Kyiv', carrier: 'nova-poshta', given: '2026-10-27T16:00:00Z', read: '2026-10-27T18:00:00+02:00' },
+      { name: 'the end of a day, on any clock', carrier: 'nova-poshta', given: '2026-10-27T23:59:59.999Z', read: '2026-10-27' },
+      { name: 'a moment where the clock is UTC', carrier: 'royal-mail', given: '2026-10-27T14:00:00Z', read: '2026-10-27T14:00:00Z' },
+      { name: 'a moment that states its offset', carrier: 'intelcom', given: '2026-10-27T21:10:00+01:00', read: '2026-10-27T21:10:00+01:00' },
+      { name: 'a day', carrier: 'intelcom', given: '2026-10-27', read: '2026-10-27' },
+      { name: 'a slot', carrier: 'intelcom', given: '2026-10-27 13:00–15:00', read: '2026-10-27 13:00–15:00' },
+    ])('reads $name as $read', ({ carrier, given, read }) => {
+      expect(onDeliveryClock(given, { carrier, carrier_data: {} })).toBe(read);
     });
 
     it('is kept apart once its day has passed, for the page to say when it was expected, until a day is named again', async () => {

@@ -929,6 +929,30 @@ function instant(value: unknown): number | null {
 }
 
 /**
+ * A carrier's expected moment, on the delivery clock (`deliveryClock`) where the carrier wrote it in UTC ("…Z"): the day
+ * a parcel is expected is read off the value's first ten characters, and an evening in Toronto is the next day in UTC.
+ * The last second of a UTC day stands for that day, on any clock. Any other value stays as the carrier gave it.
+ */
+export function onDeliveryClock(value: unknown, parcel: JsonObject): unknown {
+  const at = instant(value);
+  const written = String(value).trim();
+  if (at === null || !written.endsWith('Z')) return value;
+  if (/T23:59:59(?:\.\d+)?Z$/.test(written)) return written.slice(0, 10);
+  const local = DateTime.fromMillis(at, { zone: deliveryClock(parcel) }).startOf('second');
+  return local.isValid && local.offset !== 0 ? local.toISO({ suppressMilliseconds: true }) : value;
+}
+
+/** Whether two expected moments are the same one, whichever clock each is written on (`onDeliveryClock`). */
+function sameEstimate(one: unknown, other: unknown, parcel: JsonObject): boolean {
+  const [first, second] = [one, other].map((value) => {
+    const read = onDeliveryClock(value, parcel);
+    const at = instant(read);
+    return at === null ? read : Math.floor(at / 1000);
+  });
+  return first === second;
+}
+
+/**
  * The clock a carrier's expected day and slot are on: the zone its answer declares or the catalog names for the carrier
  * delivering the parcel (the one a handoff moved it to, else the one it is filed under, not an earlier leg that answered
  * last), else the carrier's clock (`carrierClock`). The newest scan's offset alone may be the origin's.
@@ -4400,7 +4424,15 @@ export class TrackingSyncService {
         }
         values.last_status_text = stageText || result.last_status_text || null;
         // A parcel on its way back to the sender has no delivery to expect.
-        values.expected_delivery = result.expected_delivery && selectedStage !== 'returned' ? String(result.expected_delivery) : null;
+        // One written in UTC is kept on the delivery clock, whose day it is (`onDeliveryClock`). A moment the parcel
+        // already has keeps its words: rewritten, it would count as a new estimate, and an alert would say it changed.
+        const expectedOn = { ...parcel, ...fetched.correction ? { carrier: fetched.correction.carrier } : {}, carrier_data: carrierData };
+        if (carrierData.expected_delivery_from != null) {
+          carrierData.expected_delivery_from = onDeliveryClock(carrierData.expected_delivery_from, expectedOn);
+        }
+        values.expected_delivery = !result.expected_delivery || selectedStage === 'returned' ? null
+          : parcel.expected_delivery && sameEstimate(result.expected_delivery, parcel.expected_delivery, expectedOn)
+            ? parcel.expected_delivery : String(onDeliveryClock(result.expected_delivery, expectedOn));
         values.carrier_data = carrierData;
         if (selectedStage && (hasUpdate || !swissPostReady)) {
           const rows = rowsOnceSaved();

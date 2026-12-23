@@ -1980,6 +1980,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   A day that passed and goes this way is kept apart (`last_expected_delivery`) until the
   carrier names a day again, the parcel arrives or goes back, or the router changes the carrier
   the same way.
+- An estimate the carrier writes in UTC ("…Z") is stored on the delivery carrier's clock (`onDeliveryClock`),
+  since its day is read off its first ten characters: an evening in Toronto is the next day in UTC.
 - An answer that withdraws the estimate (`expected_delivery_withdrawn`: the carrier states its
   day no longer holds and names none) keeps neither the stored day nor a passed one.
 - A parcel's page says when the parcel was expected once that day has passed, muted ("Was

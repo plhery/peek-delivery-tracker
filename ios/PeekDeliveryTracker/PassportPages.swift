@@ -31,6 +31,8 @@ struct PassportPageLayout: Equatable {
 
 /// The passport pages' labels: a pill slides to the chosen one; a dot just after its word marks a page with news not shown yet.
 struct PassportPageLabels: View {
+    /// How small a word may be drawn to stand whole in its third: at the largest text size, "Briefmarken" needs under half.
+    static let least: CGFloat = 0.3
     let label: String
     let titles: [String]
     let dots: [Bool]
@@ -46,7 +48,7 @@ struct PassportPageLabels: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(index == page ? Brand.ink : Brand.secondaryText)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                        .minimumScaleFactor(Self.least)
                         .overlay(alignment: .topTrailing) {
                             // Just after the word, its top a point above the line's.
                             if dots.indices.contains(index), dots[index] {

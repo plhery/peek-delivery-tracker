@@ -845,16 +845,8 @@ private struct FriendStampButton<Label: View>: View {
             .accessibilityLabel(accessibilityLabel)
             .accessibilityHint(localizer.text("passport.detailsHint"))
             .popover(isPresented: Binding(get: { open == value }, set: { if !$0 { open = nil } })) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(localizer.text(value.titleKey)).font(.headline)
-                    Text([localizer.text(value.explanationKey), progress].compactMap { $0 }.joined(separator: "\n")).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(idealWidth: 260, maxWidth: 280, alignment: .leading)
-                .padding(20)
-                .foregroundStyle(Brand.ink)
-                .presentationBackground(Brand.raised)
-                .presentationCompactAdaptation(.popover)
+                PassportBubble(title: localizer.text(value.titleKey),
+                               explanation: [localizer.text(value.explanationKey), progress].compactMap { $0 }.joined(separator: "\n"))
             }
     }
 }

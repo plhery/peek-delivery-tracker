@@ -599,6 +599,45 @@ final class PassportTests: XCTestCase {
         XCTAssertTrue(FriendPassportComparison(stats: FriendStats(deliveredCount: 0, stamps: []), book: PassportBook(parcels: []), language: .en).groups.isEmpty)
     }
 
+    /// The passport's three labels stand whole on the narrowest iPhone at the largest text size, in every language.
+    func testThePassportsLabelsFitAtTheLargestTextSize() {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        let largest = UIFont.preferredFont(forTextStyle: .footnote, compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraExtraExtraLarge))
+        let font = UIFont.systemFont(ofSize: largest.pointSize, weight: .semibold)
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            for key in ["passport.pages.countries", "passport.stamps", "passport.pages.numbers"] {
+                let word = localizer.text(key)
+                let width = (word as NSString).size(withAttributes: [.font: font]).width
+                XCTAssertLessThanOrEqual(width * PassportPageLabels.least, 335 / 3 - 16, word)
+            }
+        }
+    }
+
+    /// A bubble too tall for its screen scrolls, so its first and last words can be read at the largest text size; one that
+    /// fits stands still at its own height.
+    @MainActor func testABubbleTallerThanItsScreenScrolls() async throws {
+        let screen = CGRect(x: 0, y: 0, width: 300, height: 700)
+        let explanation = "Dein erstes zugestelltes Paket. Der Anfang deines Reisepasses.\n\nGesammelt am 28. November 2026"
+        func scrollView(_ view: UIView) -> UIScrollView? { view as? UIScrollView ?? view.subviews.lazy.compactMap(scrollView).first }
+        for (size, scrolls) in [(DynamicTypeSize.large, false), (.accessibility5, true)] {
+            let host = UIHostingController(rootView: PassportBubble(title: "Erste Ankunft", explanation: explanation).environment(\.dynamicTypeSize, size))
+            let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+            window.frame = screen
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true; window.rootViewController = nil }
+            // What the bubble asks for is the whole of its words, whatever the screen then leaves it.
+            let asked = host.sizeThatFits(in: CGSize(width: screen.width, height: .greatestFiniteMagnitude)).height
+            for _ in 0..<40 where (scrollView(host.view) != nil) != scrolls { try await Task.sleep(for: .milliseconds(50)) }
+            XCTAssertEqual(scrollView(host.view) != nil, scrolls, "\(size)")
+            XCTAssertEqual(asked > screen.height, scrolls, "\(size): \(asked)")
+            if let scroll = scrollView(host.view) { XCTAssertGreaterThan(scroll.contentSize.height, scroll.bounds.height, "\(size)") }
+        }
+    }
+
     // MARK: - Parcels
 
     static func parcel(id: UUID, label: String, carrier: CarrierID, archivedAt: String? = nil, createdAt: String = "2026-01-01T00:00:00Z", events: [TrackingEvent]) -> Parcel {

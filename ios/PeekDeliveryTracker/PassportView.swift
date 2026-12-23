@@ -336,7 +336,7 @@ struct PassportView: View {
             .accessibilityValue(expansionValue(.cover, explanation: copy.deliveredExplanation))
             .accessibilityHint(copy.expansionHint(expanded: expandedCard == .cover))
             .popover(isPresented: presentation(.cover)) {
-                explanationBubble(title: copy.delivered(stats.deliveredCount), explanation: copy.deliveredExplanation)
+                PassportBubble(title: copy.delivered(stats.deliveredCount), explanation: copy.deliveredExplanation)
             }
         }
         .padding(.vertical, 26)
@@ -426,7 +426,7 @@ struct PassportView: View {
         .accessibilityValue(expansionValue(id, explanation: stampCopy.details(country)))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))
         .popover(isPresented: presentation(id)) {
-            explanationBubble(title: stampCopy.countryName(country.code), explanation: stampCopy.details(country))
+            PassportBubble(title: stampCopy.countryName(country.code), explanation: stampCopy.details(country))
         }
     }
 
@@ -532,7 +532,7 @@ struct PassportView: View {
         .accessibilityValue(expansionValue(id, explanation: stampCopy.explanation(stamp.key)))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))
         .popover(isPresented: presentation(id)) {
-            explanationBubble(title: title, explanation: stampCopy.details(stamp))
+            PassportBubble(title: title, explanation: stampCopy.details(stamp))
         }
     }
 
@@ -721,7 +721,7 @@ struct PassportView: View {
         .accessibilityValue(expansionValue(id, explanation: explanation))
         .accessibilityHint(copy.expansionHint(expanded: expandedCard == id))
         .popover(isPresented: presentation(id)) {
-            explanationBubble(title: title, explanation: explanation)
+            PassportBubble(title: title, explanation: explanation)
         }
     }
 
@@ -751,20 +751,6 @@ struct PassportView: View {
         })
     }
 
-    private func explanationBubble(title: String, explanation: String) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
-            Text(explanation).font(.subheadline).foregroundStyle(Brand.secondaryText)
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(idealWidth: 260, maxWidth: 280, alignment: .leading)
-        .padding(20)
-        .foregroundStyle(Brand.ink)
-        // One step up from the page's paper, as a sheet's rows are.
-        .presentationBackground(Brand.raised)
-        .presentationCompactAdaptation(.popover)
-    }
-
     private func expansionValue(_ id: PassportSelection, explanation: String) -> String {
         let expanded = expandedCard == id
         let state = copy.expansionState(expanded: expanded)
@@ -781,6 +767,35 @@ struct PassportView: View {
         withAnimation(reduceMotion ? nil : opening ? PassportMotion.popover.animation(420) : .easeIn(duration: 0.16)) {
             expandedCard = opening ? id : nil
         }
+    }
+}
+
+/// What a stamp, a country or a number opens, on one's own passport and on a friend's: its name and the words on it. They
+/// scroll where they're taller than the screen, as at the largest text sizes.
+struct PassportBubble: View {
+    let title: String
+    let explanation: String
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            words
+            ScrollView { words }
+        }
+        .frame(idealWidth: 300, maxWidth: 320, alignment: .leading)
+        .foregroundStyle(Brand.ink)
+        // One step up from the page's paper, as a sheet's rows are.
+        .presentationBackground(Brand.raised)
+        .presentationCompactAdaptation(.popover)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(explanation).font(.subheadline).foregroundStyle(Brand.secondaryText)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20)
     }
 }
 

@@ -733,7 +733,9 @@ Key server modules:
     `verify_context`. The carrier's first answer with scans confirms it, and the write that stores them clears the mark,
     or shows another shipment (`src/server/firstAnswer.ts`): a newest scan more than 30 days before the email, a delivery
     a day or more before it, or, where both name one, another country, postcode or shop. That parcel is deleted, with
-    nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). A rename, a note, a
+    nothing stored or announced, and the check ends as superseded (`delete_contradicted_parcel`). For 90 days no email
+    adds that code in doubt again to the account (`account_contradicted_numbers`): an email that did nothing else is
+    logged `none`. One that gives the code for certain adds it, and so does its reader by hand. A rename, a note, a
     file, a share link, a mute, a carrier picked, an archive or a restore keeps the parcel and clears its mark, and the
     database keeps one with a note, a file or a share link from both whatever wrote it. The scheduled upkeep archives a parcel whose week is over with no scan or carrier confirmed and nothing
     its reader did, and clears any other mark that is over (`put_away_unconfirmed_parcels`). The account's own routes
@@ -1848,7 +1850,8 @@ number, which no carrier tracks.
   days, so neither gives a new allowance.
 - **A parcel deleted for good** (`delete_owned_package`) leaves, in `private.deleted_numbers`, a
   SHA-256 of the account's id with each number it answered to, never the number, so that an email
-  does not add it again. The scheduled maintenance pass deletes a hash 90 days after the delete;
+  does not add it again. So does a parcel an email added in doubt that its carrier's answer
+  contradicted. The scheduled maintenance pass deletes a hash 90 days after the delete;
   deleting the account deletes them at once.
 - **A connected assistant** is a grant: its name, where its answers go, the scopes, when it
   was made and last used, and its tokens' digests. Disconnecting deletes the grant and its

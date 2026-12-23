@@ -31,6 +31,9 @@ begin
   if has_function_privilege('authenticated', 'public.delete_contradicted_parcel(uuid,uuid)', 'execute')
       or has_function_privilege('anon', 'public.put_away_unconfirmed_parcels()', 'execute')
       or has_function_privilege('authenticated', 'public.put_away_unconfirmed_parcels()', 'execute')
+      or has_function_privilege('authenticated', 'public.account_contradicted_numbers(uuid,text[])', 'execute')
+      or has_function_privilege('anon', 'public.account_contradicted_numbers(uuid,text[])', 'execute')
+      or not has_function_privilege('service_role', 'public.account_contradicted_numbers(uuid,text[])', 'execute')
       or not has_function_privilege('service_role', 'public.delete_contradicted_parcel(uuid,uuid)', 'execute')
       or not has_function_privilege('service_role', 'public.put_away_unconfirmed_parcels()', 'execute') then
     raise exception 'The functions for parcels to verify have the wrong grants';
@@ -68,6 +71,27 @@ begin
   end if;
   if exists (select from public.packages where id = marked.id) then
     raise exception 'A contradicted parcel is still there';
+  end if;
+  -- Its number is remembered as contradicted, for its account alone, and a parcel left in place leaves none: no email
+  -- adds it in doubt again, while one that gives it for certain does.
+  if (select array_agg(tracking_number) from public.account_contradicted_numbers(owner, array['VRFYTEST0001', 'VRFYTEST0002', 'VRFYTEST0003', '', null]))
+      is distinct from array['VRFYTEST0001'] then
+    raise exception 'The contradicted parcel''s number was not remembered, or another was';
+  end if;
+  if exists (select from public.account_deleted_numbers(owner, array['VRFYTEST0001'])) then
+    raise exception 'A contradicted number counts as one its reader deleted';
+  end if;
+  if exists (select from public.account_contradicted_numbers(gen_random_uuid(), array['VRFYTEST0001'])) then
+    raise exception 'One account''s contradicted number counted for another';
+  end if;
+  -- Added by hand and deleted for good, it is one its reader deleted.
+  insert into public.packages (user_id, tracking_number, carrier) values (owner, 'VRFYTEST0001', 'unknown') returning * into marked;
+  if not public.delete_account_package(owner, marked.id) then
+    raise exception 'A parcel added by hand was not deleted';
+  end if;
+  if not exists (select from public.account_deleted_numbers(owner, array['VRFYTEST0001']))
+      or exists (select from public.account_contradicted_numbers(owner, array['VRFYTEST0001'])) then
+    raise exception 'The reader''s own delete did not count over the contradiction';
   end if;
   update public.packages set verify_until = null where id = kept.id;
   if public.delete_contradicted_parcel(kept.id, kept.tracking_generation) then

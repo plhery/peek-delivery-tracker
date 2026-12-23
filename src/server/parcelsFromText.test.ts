@@ -621,6 +621,7 @@ describe('a parcel an email adds from a doubtful code', () => {
     vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
     vi.spyOn(service, 'markAddedBy').mockResolvedValue(undefined);
     vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined);
+    vi.spyOn(service, 'accountContradictedNumbers').mockResolvedValue(new Set());
     const mark = vi.spyOn(service, 'markToVerify').mockResolvedValue(undefined);
     return { service, mark };
   }

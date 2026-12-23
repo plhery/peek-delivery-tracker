@@ -32,9 +32,9 @@ export interface RereadNumber {
   /** A dry run's: how sure the reading is of its carrier. */
   confidence?: string;
   /**
-   * A dry run's: `new`, `followed` (the account follows it already), `not added` (the email tells of its delivery), or
-   * `deleted` (its owner deleted its parcel for good, and it is not added again). Once added: what became of it
-   * (ParcelAddition's outcome).
+   * A dry run's: `new`, `followed` (the account follows it already), `not added` (the email tells of its delivery),
+   * `deleted` (its owner deleted its parcel for good, and it is not added again) or `contradicted` (a doubtful code
+   * whose carrier's answer showed another shipment). Once added: what became of it (ParcelAddition's outcome).
    */
   outcome: string;
   /** For a carrier that finds a parcel only with its postcode: the email gives it, or its owner is asked for it. */
@@ -108,6 +108,8 @@ export async function rereadKeptMail(
   const followed = await followedNumbers(service, kept.userId, numbers, pairs);
   const deleted = reading.delivered ? new Set<string>()
     : await service.accountDeletedNumbers(kept.userId, numbers.flatMap(({ normalized }) => (followed.has(normalized) ? [] : [normalized])));
+  const doubtful = ladder?.add?.verify && !followed.has(ladder.add.normalized) ? [ladder.add.normalized] : [];
+  const contradicted = await service.accountContradictedNumbers(kept.userId, doubtful);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({
     read,
@@ -115,11 +117,13 @@ export async function rereadKeptMail(
     redirects: reading.linksOnly || numbers.some(({ match }) => match.confidence === 'high') ? 0 : mail.redirectLinks.length,
     numbers: numbers.map(({ normalized, match }) => {
       const known = followed.has(normalized);
+      const outcome = known ? 'followed' : reading.delivered ? 'not added' : deleted.has(normalized) ? 'deleted'
+        : contradicted.has(normalized) ? 'contradicted' : 'new';
       return {
         carrier: match.carrier,
         confidence: match.confidence,
-        outcome: known ? 'followed' : reading.delivered ? 'not added' : deleted.has(normalized) ? 'deleted' : 'new',
-        ...!known && !reading.delivered && !deleted.has(normalized) && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
+        outcome,
+        ...outcome === 'new' && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
         ...!known && ladder?.add?.verify && ladder.add.normalized === normalized ? { toVerify: true as const } : {},
       };
     }),

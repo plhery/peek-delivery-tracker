@@ -53,7 +53,10 @@ export type ParcelAddition =
     order?: string;
   }
   | { trackingNumber: string; carrier: string; outcome: 'known'; packageId: string | null }
-  /** Not a number the account can follow, such as an Amazon number only Amazon's own account tracks. */
+  /**
+   * Not a number the account can follow, such as an Amazon number only Amazon's own account tracks, or a doubtful code
+   * whose carrier already showed another shipment under it (AddingOptions.verify).
+   */
   | { trackingNumber: string; carrier: string; outcome: 'refused'; reason: string }
   /** The account's daily allowance, or every account's hourly one, is used up. */
   | { trackingNumber: string; carrier: string; outcome: 'limited'; retryAfter: number | null }
@@ -547,7 +550,8 @@ export interface AddingOptions {
   order?: { id: string; keepTitle?: boolean };
   /**
    * For an email that adds a parcel from a doubtful code: what it says of it (toVerify.ts). Each parcel it adds, but
-   * an order it fills, is marked to verify, and the carrier's first answer with scans is checked against it.
+   * an order it fills, is marked to verify, and the carrier's first answer with scans is checked against it. One such
+   * an answer contradicted in the last 90 days (accountContradictedNumbers) is not added again.
    */
   verify?: ToVerify;
   /**
@@ -659,6 +663,9 @@ export async function addNumbersToAccount(
     deleted.add(pair.earlier.normalized);
     deleted.add(pair.later.normalized);
   }
+  const contradicted = verify && addNew && unfollowed.length
+    ? await service.accountContradictedNumbers(userId, unfollowed)
+    : new Set<string>();
   const additions: ParcelAddition[] = [];
   let stopped: ParcelAddition | null = null;
   // Read once, for the first number to add.
@@ -682,6 +689,10 @@ export async function addNumbersToAccount(
     if (!addNew) continue;
     if (deleted.has(normalized)) {
       additions.push({ trackingNumber: normalized, carrier, outcome: 'deleted' });
+      continue;
+    }
+    if (contradicted.has(normalized)) {
+      additions.push({ trackingNumber: normalized, carrier, outcome: 'refused', reason: 'Its carrier shows another shipment under this code' });
       continue;
     }
     if (stopped) {

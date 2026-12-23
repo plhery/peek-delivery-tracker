@@ -523,6 +523,7 @@ function account(options: { known?: string[]; deleted?: string[]; allowance?: nu
     // The numbers whose parcel the account's owner deleted for good.
     deleted: vi.spyOn(service, 'accountDeletedNumbers').mockImplementation(async (_, numbers) =>
       new Set(numbers.filter((n) => options.deleted?.includes(n)))),
+    contradicted: vi.spyOn(service, 'accountContradictedNumbers').mockResolvedValue(new Set()),
     claim: vi.spyOn(service, 'claimAccountTracking').mockImplementation(async () => {
       allowance -= 1;
       return { allowed: allowance >= 0, scope: allowance >= 0 ? null : 'account', overallUsed: 1 };

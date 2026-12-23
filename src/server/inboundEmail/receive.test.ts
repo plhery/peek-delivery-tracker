@@ -13,6 +13,7 @@ function database(followed = new Map<string, string>()) {
   vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async () => followed);
   vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]);
   vi.spyOn(service, 'accountDeletedNumbers').mockResolvedValue(new Set());
+  vi.spyOn(service, 'accountContradictedNumbers').mockResolvedValue(new Set());
   vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
   const create = vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
   vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
@@ -80,6 +81,28 @@ describe('an email whose one code the doubt ladder takes', () => {
     expect(mark).not.toHaveBeenCalled();
   });
 
+  it('adds no code its carrier showed to be another shipment, and says of the email what it says of one with no number', async () => {
+    const mail = await golden('shop-carrier-line.eml');
+    const { service, create, mark } = database();
+    vi.mocked(service.accountContradictedNumbers).mockResolvedValue(new Set(['K7Q2MZ4P']));
+    const { additions, result } = await addFromMail(service, 'user', mail, mailReading(mail));
+    expect(result).toBe('none');
+    expect(additions).toMatchObject([{ trackingNumber: 'K7Q2MZ4P', outcome: 'refused' }]);
+    expect(service.accountContradictedNumbers).toHaveBeenCalledExactlyOnceWith('user', ['K7Q2MZ4P']);
+    expect(create).not.toHaveBeenCalled();
+    expect(mark).not.toHaveBeenCalled();
+  });
+
+  it('leaves such a code alone once its reader added it by hand', async () => {
+    const mail = await golden('shop-carrier-line.eml');
+    const { service, create } = database(new Map([['K7Q2MZ4P', 'by-hand']]));
+    vi.mocked(service.accountContradictedNumbers).mockResolvedValue(new Set(['K7Q2MZ4P']));
+    const { additions, result } = await addFromMail(service, 'user', mail, mailReading(mail));
+    expect(result).toBe('known');
+    expect(additions).toMatchObject([{ trackingNumber: 'K7Q2MZ4P', outcome: 'known', packageId: 'by-hand' }]);
+    expect(create).not.toHaveBeenCalled();
+  });
+
   it('adds nothing for a shipment’s code only the text’s carrier could be asked about (row 4)', async () => {
     const mail = await golden('courier-named-in-text.eml');
     const { service, create } = database();
@@ -103,6 +126,8 @@ describe('an email from a shop Peek knows', () => {
     const reading = mailReading(mail);
     expect(reading.shop).toBe('Temu');
     const { additions } = await addFromMail(service, 'user', mail, reading);
+    // A number the email gives for certain is not asked about, whatever an earlier doubtful email came to.
+    expect(service.accountContradictedNumbers).not.toHaveBeenCalled();
     expect(additions).toMatchObject([{ trackingNumber: '1Z999AA10123456784', outcome: 'added', packageId: 'new-1Z999AA10123456784' }]);
     expect(mark).toHaveBeenCalledExactlyOnceWith('user', ['new-1Z999AA10123456784'], 'Temu');
   });

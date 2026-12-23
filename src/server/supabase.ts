@@ -1673,7 +1673,8 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * Deletes a parcel to verify whose carrier's first answer contradicts its email (firstAnswer.ts), unless its owner
-   * kept it or its carrier, number or inputs changed since the check read it. False when it did not.
+   * kept it or its carrier, number or inputs changed since the check read it, and remembers its numbers
+   * (accountContradictedNumbers). False when it did not.
    */
   async deleteContradictedParcel(packageId: string, trackingGeneration: string): Promise<boolean> {
     return await this.request('/rest/v1/rpc/delete_contradicted_parcel', {
@@ -1945,6 +1946,19 @@ export class SupabaseServiceClient extends SupabaseClient {
   async accountDeletedNumbers(userId: string, numbers: string[]): Promise<Set<string>> {
     if (!numbers.length) return new Set();
     const found = await this.request('/rest/v1/rpc/account_deleted_numbers', {
+      method: 'POST',
+      body: { p_user_id: userId, p_numbers: numbers },
+    });
+    return new Set(rows(found).flatMap((row) => (typeof row.tracking_number === 'string' ? [row.tracking_number] : [])));
+  }
+
+  /**
+   * The numbers among `numbers` whose parcel an email of the account's added in doubt and its carrier's first answer
+   * contradicted in the last 90 days (delete_contradicted_parcel), which no email adds in doubt again.
+   */
+  async accountContradictedNumbers(userId: string, numbers: string[]): Promise<Set<string>> {
+    if (!numbers.length) return new Set();
+    const found = await this.request('/rest/v1/rpc/account_contradicted_numbers', {
       method: 'POST',
       body: { p_user_id: userId, p_numbers: numbers },
     });

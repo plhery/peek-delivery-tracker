@@ -39,6 +39,7 @@ function kept(raw: Uint8Array, hours: number, known: string[] = [], deleted: str
     known: vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) => new Map(numbers.filter((n) => known.includes(n)).map((n) => [n, `known-${n}`]))),
     parcels: vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]),
     deleted: vi.spyOn(service, 'accountDeletedNumbers').mockImplementation(async (_, numbers) => new Set(numbers.filter((n) => deleted.includes(n)))),
+    contradicted: vi.spyOn(service, 'accountContradictedNumbers').mockResolvedValue(new Set()),
     country: vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null),
     claimReceived: vi.spyOn(service, 'claimReceivedInboundMail').mockResolvedValue(true),
     claimMail: vi.spyOn(service, 'claimInboundMail').mockResolvedValue({ allowed: true, scope: null }),
@@ -125,6 +126,17 @@ describe('a kept email read again', () => {
     expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'ups', outcome: 'deleted' }] });
     const report = await (await posted({ id: 7, apply: true })).json();
     expect(report).toMatchObject({ applied: true, result: 'deleted', numbers: [{ carrier: 'ups', outcome: 'deleted' }] });
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.record).not.toHaveBeenCalled();
+  });
+
+  it('says a doubtful code whose carrier showed another shipment is not added again, and adds none', async () => {
+    const db = kept(readFileSync(new URL('./fixtures/golden-emails/shop-carrier-line.eml', import.meta.url)), 2);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'unknown', outcome: 'new', toVerify: true }] });
+    db.contradicted.mockImplementation(async (_, numbers) => new Set(numbers));
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({ numbers: [{ carrier: 'unknown', outcome: 'contradicted' }] });
+    const report = await (await posted({ id: 7, apply: true })).json();
+    expect(report).toMatchObject({ applied: true, result: 'none', numbers: [{ carrier: 'unknown', outcome: 'refused' }] });
     expect(db.create).not.toHaveBeenCalled();
     expect(db.record).not.toHaveBeenCalled();
   });

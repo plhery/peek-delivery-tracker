@@ -404,6 +404,24 @@ describe('providerCopies', () => {
     expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])], ['u2', new Set(['c2'])]]));
   });
 
+  it('leaves out a problem told up to two days later without the carrier\'s comment in brackets, each row for its own scan', () => {
+    const problem = (id: string, at: string, comment = '', extra: Record<string, unknown> = {}) => scan(
+      id, id.startsWith('c') ? 'posti' : 'unknown', `2026-12-${at}:00Z`,
+      { ...(id.startsWith('c') ? {} : named), stage: 'exception', description: `Incomplete address${comment}`, ...extra },
+    );
+    const row = {
+      carrier_data: confirmed,
+      tracking_events: [
+        problem('c1', '10T13:00', ' (No house number)'), problem('c2', '11T13:00', ' (No house number)'),
+        // Nearest to c2 both: the first can tell c1 instead.
+        problem('u1', '12T03:16'), problem('u2', '13T05:01'),
+        // Over two days later, and one with a comment of its own.
+        problem('c3', '15T13:00', ' (Closed)'), problem('u3', '17T13:01'), problem('u4', '16T09:20', ' (Moved)'),
+      ],
+    };
+    expect(providerCopyScans(row)).toEqual(new Map([['u1', new Set(['c1'])], ['u2', new Set(['c2'])]]));
+  });
+
   it('leaves out the later rows whatever their place once the provider tells three of the scans so', () => {
     // ParcelsApp dates SkyPostal's scans when its hub sends them on, and places them at that hub.
     const told = (n: number) => [

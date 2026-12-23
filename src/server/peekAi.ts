@@ -495,10 +495,11 @@ const dayOf = (text: string) => Math.round(Date.parse(`${text}T00:00:00Z`) / 86_
 /** Whether the carrier delivers on a day (days since 1970-01-01). */
 type Delivers = (day: number) => boolean;
 
-/** The day `b` delivery days after day `snap`. */
+/** The day `b` delivery days after day `snap`; `snap` itself for none, or the next delivery day when it isn't one. */
 function endDay(delivers: Delivers, snap: number, b: number): number {
+  const ahead = b === 0 && !delivers(snap) ? 1 : b;
   let day = snap;
-  for (let n = 0; n < b; day++) if (delivers(day + 1)) n++;
+  for (let n = 0; n < ahead; day++) if (delivers(day + 1)) n++;
   return day;
 }
 
@@ -609,6 +610,10 @@ const BANK_HOLIDAYS: Holidays = { days: (y) => [y.easter(-2), y.easter(1), y.nth
 // Amazon delivers on most holidays: it closes on Christmas Day, and in the US on New Year's Day and Thanksgiving too.
 const amazonHolidays = (country: string): Holidays => ({ days: (y) => country === 'US' ? [y.date(1, 1), y.nth(11, 3, 4), y.date(12, 25)] : [y.date(12, 25)] });
 
+// BRT (https://www.brt.it/it/news/2026/12/14/operativit-del-servizio-il-24-e-31-dicembre/) and Poste Italiane (its
+// "Calendario operativo", linked from https://www.poste.it/aggiornamenti-operativi.html) deliver on neither eve.
+const ITALIAN_EVES: Holidays = { days: (y) => [y.date(12, 24), y.date(12, 31)] };
+
 /** Carriers whose holidays differ from their country's other carriers': more in one country, or their own in each. */
 const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { instead: (country: string) => Holidays }> = {
   // The federal holidays it closes on besides the six.
@@ -619,6 +624,8 @@ const CARRIER_HOLIDAYS: Record<string, { country: string; also: Holidays } | { i
   'dpd-uk': { country: 'GB', also: BANK_HOLIDAYS },
   // The national holidays it closes on besides the couriers'.
   'canada-post': { country: 'CA', also: { days: (y) => [y.easter(1), y.date(9, 30), y.date(11, 11)] } },
+  brt: { country: 'IT', also: ITALIAN_EVES },
+  'poste-italiane': { country: 'IT', also: ITALIAN_EVES },
   'amazon-logistics': { instead: amazonHolidays },
   'amazon-order': { instead: amazonHolidays },
   'amazon-shipping': { instead: amazonHolidays },
@@ -981,6 +988,8 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   const days = blob.deliveryDays[c]?.length ? blob.deliveryDays[c]! : DEFAULT_DELIVERY_DAYS;
   const closed = closedDays(holidayCountry(row, past, blob.homeCountries[c] ?? []), [local.year, local.year + 1], c);
   const delivers: Delivers = (day) => days.includes(mod(day + 3, 7)) && !closed.has(day);
+  // "Today or tomorrow" only when the carrier delivers on both.
+  const orTomorrow = delivers(today) && delivers(today + 1);
   const estimate = /^\d{4}-\d{2}-\d{2}/.exec(typeof row.expected_delivery === 'string' ? row.expected_delivery.trim() : '')?.[0];
   const carrierDay = estimate ? dayOf(estimate) : null;
   // A check no source answered tells nothing of the parcel: the time counts from the last one that did.
@@ -1059,7 +1068,7 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
     if (id) noteCase({ package_id: id, why: 'missed_date', carrier_day: isoDay(carrierDay),
       holds_until: DateTime.fromISO(isoDay(by), { zone }).plus({ days: 1 }).toISO({ suppressMilliseconds: true })! });
     const sure = proven('missed_date');
-    return sure === null ? null : { says: by <= today + 1 ? 'today_or_tomorrow' : 'by_day', why: 'missed_date', day: isoDay(by),
+    return sure === null ? null : { says: orTomorrow && by <= today + 1 ? 'today_or_tomorrow' : 'by_day', why: 'missed_date', day: isoDay(by),
       carrier_day: isoDay(carrierDay), sure: capped(sure) };
   }
   if (carrierDay !== null && carrierDay < today) return null;
@@ -1118,8 +1127,7 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
     // it comes before that Sunday, and stands in for it when that call does not hold.
     const far = rules.far && hourly.farAhead !== undefined ? { day: by(rules.far), sure: rules.far[1], ahead: hourly.farAhead } : null;
     const later = far && far.day > today + hourly.dayAhead && far.day <= today + far.ahead ? far : null;
-    // "Today or tomorrow" only when the carrier delivers tomorrow.
-    const made = soon <= today + 1 ? said(delivers(today + 1) ? 'today_or_tomorrow' : 'by_day', soon, rules.soon[1])
+    const made = soon <= today + 1 ? said(orTomorrow ? 'today_or_tomorrow' : 'by_day', soon, rules.soon[1])
       : day <= today + hourly.dayAhead ? said('by_day', day, rules.day[1])
       : later && later.day < nextSunday ? said('by_day', later.day, later.sure)
       : week <= nextSunday ? said('by_end_of_next_week', nextSunday, rules.week[1])
@@ -1131,8 +1139,8 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   if (range && range.b - range.a <= byDayWidth) {
     const by = endDay(delivers, snapDay, range.b);
     if (by < today) return null;
-    // "Today or tomorrow" only when the carrier delivers tomorrow; a call made last night still holds this morning.
-    return said(by <= today + 1 && delivers(today + 1) ? 'today_or_tomorrow' : 'by_day', by);
+    // A call made last night still holds this morning.
+    return said(by <= today + 1 && orTomorrow ? 'today_or_tomorrow' : 'by_day', by);
   }
   const sunday = today + 6 - mod(today + 3, 7);
   const snapSunday = snapDay + 6 - mod(snapDay + 3, 7);

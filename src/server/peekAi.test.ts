@@ -314,9 +314,43 @@ describe('the model', () => {
     // On Christmas Eve, a Thursday: Christmas and Boxing Day close Germany, a weekend follows.
     expect(de('dpd', '2026-12-24T13:30:00Z', 'JP')).toMatchObject({ says: 'today_or_tomorrow', day: '2026-12-25' });
     expect(de('dpd', '2026-12-24T13:30:00Z')).toMatchObject({ says: 'by_day', day: '2026-12-28' });
-    // On Easter Sunday: DPD keeps Easter Monday, Amazon delivers on it.
+    // On Easter Sunday: DPD keeps Easter Monday, Amazon delivers on it. Neither delivers on a Sunday in Germany.
     expect(de('dpd', '2026-04-05T12:30:00Z')).toMatchObject({ says: 'by_day', day: '2026-04-07' });
-    expect(de('amazon-logistics', '2026-04-05T12:30:00Z')).toMatchObject({ says: 'today_or_tomorrow', day: '2026-04-06' });
+    expect(de('amazon-logistics', '2026-04-05T12:30:00Z')).toMatchObject({ says: 'by_day', day: '2026-04-06' });
+  });
+
+  it('names no closed day while it lasts: neither "today or tomorrow" nor today as the likeliest day', () => {
+    // A parcel on Berlin's clock, checked at 09:00, likely the same day: 0.7 of the chance.
+    const F = [0.7, 0.95, 0.98, 0.99];
+    const at = (now: string, carrier: string, model: PeekAiBlob, country = 'DE') => ai(row({ carrier, last_synced_at: now,
+      carrier_data: { timezone: 'Europe/Berlin', destination_country: country } },
+    [scan('accepted', new Date(Date.parse(now) - 2 * 86_400_000).toISOString()), scan('in_transit', new Date(Date.parse(now) - 6 * 3_600_000).toISOString())]), now, model);
+    const daily = (carrier: string, days: number[], model: PeekAiBlob) => ({ ...model, deliveryDays: { ...model.deliveryDays, [carrier]: days } });
+    for (const model of [() => blob(F), () => hourly(F)]) {
+      // Christmas Day, a Friday: Boxing Day and the Sunday are closed too.
+      expect(at('2026-12-25T08:00:00Z', 'gls', model())).toMatchObject({ says: 'by_day', day: '2026-12-28' });
+      expect(at('2026-12-25T08:00:00Z', 'gls', model())?.days?.[0]).toMatchObject({ day: '2026-12-28', p: 0.95 });
+      // A Sunday before a working Monday.
+      expect(at('2026-11-22T08:00:00Z', 'gls', model())).toMatchObject({ says: 'by_day', day: '2026-11-23' });
+      // A normal day, and carriers that deliver on that Sunday or that holiday.
+      expect(at('2026-11-24T08:00:00Z', 'gls', model())).toMatchObject({ says: 'today_or_tomorrow', day: '2026-11-25' });
+      expect(at('2026-11-22T08:00:00Z', 'ywe', daily('ywe', [0, 1, 2, 3, 4, 5, 6], model()))).toMatchObject({ says: 'today_or_tomorrow', day: '2026-11-23' });
+      expect(at('2026-05-14T08:00:00Z', 'gls', model())).toMatchObject({ says: 'by_day', day: '2026-05-15' });
+      expect(at('2026-05-14T08:00:00Z', 'amazon-logistics', model())).toMatchObject({ says: 'today_or_tomorrow', day: '2026-05-15' });
+    }
+    const likely = (now: string, carrier = 'gls', model = hourly(F)) => at(now, carrier, model)?.likely_day;
+    expect(likely('2026-12-25T08:00:00Z')).toBe('2026-12-28');
+    expect(likely('2026-11-22T08:00:00Z')).toBe('2026-11-23');
+    expect(likely('2026-11-24T08:00:00Z')).toBe('2026-11-24');
+    expect(likely('2026-11-22T08:00:00Z', 'ywe', daily('ywe', [0, 1, 2, 3, 4, 5, 6], hourly(F)))).toBe('2026-11-22');
+  });
+
+  it("names tomorrow alone after a carrier's day that has passed, on a day it doesn't deliver", () => {
+    setPeekAiCallRecord('missed_date', { cases: 30, right: 26 });
+    const missed = (day: string) => ai(row({ expected_delivery: new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10),
+      last_synced_at: `${day}T08:00:00Z` }, [ACCEPTED, scan('in_transit', `${day}T02:00:00Z`)]), `${day}T08:00:00Z`);
+    expect(missed('2026-11-24')).toMatchObject({ says: 'today_or_tomorrow', why: 'missed_date', day: '2026-11-25' });
+    expect(missed('2026-11-22')).toMatchObject({ says: 'by_day', why: 'missed_date', day: '2026-11-23' });
   });
 
   it('reads the holidays of the country the parcel is most likely going to when nothing names it', () => {
@@ -378,6 +412,11 @@ describe('the model', () => {
       '2026-01-01', '2026-04-03', '2026-05-18', '2026-07-01', '2026-09-07', '2026-10-12', '2026-12-25', '2026-12-26', '2026-12-28',
     ]);
     expect(days('CA', [2026], 'canada-post')).toEqual(expect.arrayContaining(['2026-04-06', '2026-09-30', '2026-11-11']));
+    // BRT and Poste Italiane also close on 24 and 31 December, in Italy only.
+    for (const carrier of ['brt', 'poste-italiane']) {
+      expect(days('IT', [2026], carrier).filter((day) => !days('IT', [2026]).includes(day))).toEqual(['2026-12-24', '2026-12-31']);
+      expect(days('FR', [2026], carrier)).toEqual(days('FR', [2026]));
+    }
     // Amazon closes on Christmas Day, and in the US on New Year's Day and Thanksgiving, on no weekday instead.
     expect(days('DE', [2026], 'amazon-order')).toEqual(['2026-12-25']);
     expect(days('US', [2027], 'amazon-shipping')).toEqual(['2027-01-01', '2027-11-25', '2027-12-25']);

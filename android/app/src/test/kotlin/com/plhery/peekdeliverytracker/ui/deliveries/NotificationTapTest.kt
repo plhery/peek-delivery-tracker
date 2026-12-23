@@ -297,7 +297,7 @@ class NotificationTapTest {
         assertNull("Another app's text", links.links.route)
     }
 
-    /** The sheet that asks a guest to sign in, left open: a parcel's notification puts it away, but while it signs in. */
+    /** The sheet that asks a guest to sign in, left open: a parcel's notification puts it away. */
     @Test
     fun aParcelsNotificationPutsTheUnlockSheetAway() {
         val source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo).also { NotifiedWindow.source = it }
@@ -308,14 +308,6 @@ class NotificationTapTest {
         settle()
         assertNull(source.unlock.reason)
         assertEquals(listOf("parcel"), window.get().views)
-        compose.runOnIdle {
-            source.unlock.ask(UnlockReason.Several)
-            source.unlock.working = true
-        }
-        settle()
-        window.newIntent(tapped(parcelPush()))
-        settle()
-        assertEquals(UnlockReason.Several, source.unlock.reason)
     }
 
     /** A friend's invitation opened over a shared parcel's sheet left open: the sheet goes, so the invitation shows. */

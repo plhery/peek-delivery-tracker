@@ -1,4 +1,5 @@
 import { standInForAbortSignalAny } from './src/lib/abortSignalStandIn';
+import { endStoredDemo } from './src/lib/entryHintConfig';
 import { watchBrowserErrors } from './src/lib/errorReports';
 import { holdInstallPrompt } from './src/lib/installPrompt';
 import { toleratePageTranslation } from './src/lib/pageTranslation';
@@ -7,8 +8,7 @@ import { holdMove } from './src/peek/moveAddress';
 import { holdTrackLink } from './src/peek/trackAddress';
 
 // Before the router reads the address: a move's owner keys never reach it, nor a link's tracking number.
-holdMove();
-holdTrackLink();
+if (holdMove() || holdTrackLink()) endStoredDemo();
 
 // Before React loads: its scheduler reads `performance` as it starts.
 standInForPerformance();

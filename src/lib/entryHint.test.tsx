@@ -159,6 +159,15 @@ describe('the entry hint script', () => {
     expect(bootstrap()).toBe('device');
   });
 
+  it.each(['/track', '/move'])('waits for the deliveries at %s as at `/`, and shows the landing there to a browser left in the demo', (path) => {
+    history.replaceState(null, '', path);
+    localStorage.setItem(EXPERIENCE_STORAGE_KEY, 'demo');
+    expect(bootstrap()).toBeUndefined();
+    localStorage.setItem(SESSION_KEY, session('owner@example.test'));
+    expect(bootstrap()).toBe('app');
+    expect(root.dataset.entryFrame).toBe('O');
+  });
+
   it('leaves every other address alone', () => {
     localStorage.setItem(SESSION_KEY, '{"access_token":"a"}');
     for (const path of ['/p/k7Qm2xHd9RtW', '/demo', '/en', '/de/more', '/home/more', '/xde', '/xx']) {

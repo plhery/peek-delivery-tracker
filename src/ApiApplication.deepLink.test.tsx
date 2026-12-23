@@ -54,6 +54,20 @@ afterEach(() => {
   window.history.replaceState(null, '', '/');
 });
 
+describe('a link to a number, opened signed out', () => {
+  it('ends the demo this browser was left in, and puts the number in the door’s field', async () => {
+    localStorage.setItem('sdt.web.experience.v1', 'demo');
+    window.history.replaceState(null, '', '/track#LF123436785DE');
+    // What runs before the app starts.
+    await import('../instrumentation-client');
+    app(authClient().client);
+    await door();
+    await waitFor(() => expect(screen.getByRole('textbox', { name: /tracking number/i })).toHaveValue('LF123436785DE'));
+    expect(window.location.pathname).toBe('/');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
 describe('a link to one of the account’s parcels, opened signed out', () => {
   it('keeps the parcel in the address through the front door and a sign-in by emailed code, then opens it', async () => {
     window.history.replaceState(null, '', PARCEL_LINK);

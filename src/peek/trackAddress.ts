@@ -40,17 +40,18 @@ const atTrackPath = (location: Location) => location.pathname.replace(/\/$/, '')
 
 /**
  * Takes a link's number out of the address before the app starts, so it never reaches the router, the history, an
- * error report or anything else that reads the address. The page keeps its path and query. Runs from
- * `instrumentation-client.ts`, so it imports nothing.
+ * error report or anything else that reads the address. The page keeps its path and query. Says whether there was one.
+ * Runs from `instrumentation-client.ts`, so it imports nothing.
  */
-export function holdTrackLink(location: Location = window.location, history: History = window.history): void {
-  if (!atTrackPath(location) || location.hash.length < 2) return;
+export function holdTrackLink(location: Location = window.location, history: History = window.history): boolean {
+  if (!atTrackPath(location) || location.hash.length < 2) return false;
   let text = location.hash.slice(1);
   try { text = decodeURIComponent(text); } catch { /* A `%` that starts no escape is part of the text. */ }
   history.replaceState(history.state, '', `${location.pathname}${location.search}`);
   const address = text.startsWith(FROM_ADDRESS);
   text = text.slice(address ? FROM_ADDRESS.length : 0).trim().slice(0, MAX_LENGTH);
   held = text ? { text, address } : null;
+  return held !== null;
 }
 
 /**

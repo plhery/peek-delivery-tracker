@@ -1475,6 +1475,7 @@ The server draws the landing at `/` for everyone, because a sign-in lives in the
 storage. A script that runs before the first paint
 ([`entryHintConfig.ts`](../src/lib/entryHintConfig.ts)) marks a browser that holds a
 sign-in, or has the demo open, so it shows something else until its own screen is ready.
+`/track` and `/move` do the same, except that what they bring ends the demo.
 For a saved sign-in that is the Deliveries frame ([`EntryFrame.tsx`](../src/peek/EntryFrame.tsx)):
 the app's header and tabs in the reader's language, greyed, with the account's initial
 from the saved sign-in, which stays in place until the deliveries draw. The demo, the

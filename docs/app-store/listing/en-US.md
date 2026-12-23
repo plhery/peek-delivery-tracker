@@ -76,10 +76,11 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• A delivered parcel now stays delivered everywhere: a late scan no longer puts it back on its way in Passport or on its map, and a parcel you marked as delivered yourself counts too.
-• Tapping a notification or a widget now opens its parcel, whichever tab you were on.
-• Import from shops now shows Temu’s own updates for a Temu parcel until the delivery carrier’s first scan.
-• After the first time, Import from shops reads Amazon faster, and starts with the parcels still on their way.
-• Search and filters in Deliveries now include your orders.
-• Peek’s ten translations read better.
+• Paste or share a text with several tracking numbers and Peek lists them all: untick any you don’t want, and one tap adds the rest.
+• Returns are clearer: “Return in progress” while a parcel travels back, or “Sent back” when its carrier doesn’t say whether it has arrived.
+• When Peek can’t check a carrier, the parcel now says so, with a link to the carrier’s page.
+• When no carrier is found for a number, Peek asks who delivers the parcel, with up to three carriers to tap.
+• A parcel at a pickup point now shows the last day to collect it, if the carrier gives one.
+• Import from shops: a page that doesn’t load now says so, and a parcel you deleted can be added again.
+• A parcel shared with you now shows the carrier’s own words after a missed delivery or a problem.
 ```

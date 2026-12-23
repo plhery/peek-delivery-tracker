@@ -74,10 +74,11 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Uma encomenda entregue continua agora entregue em todo o lado: um registo tardio já não a faz voltar a aparecer a caminho no «Passaporte» nem no mapa. As encomendas que tu marcas como entregues também contam.
-• Tocar numa notificação ou num widget abre agora a encomenda correspondente, seja qual for o separador aberto.
-• «Importar de lojas» mostra agora as atualizações da própria Temu nas encomendas da Temu, até ao primeiro registo da transportadora que faz a entrega.
-• A partir da segunda vez, «Importar de lojas» lê agora os teus pedidos da Amazon mais depressa e começa pelas encomendas que ainda estão a caminho.
-• A pesquisa e os filtros em «Entregas» incluem agora também os teus pedidos.
-• As dez traduções do Peek, incluindo a portuguesa, leem-se agora melhor.
+• Cola ou partilha um texto com vários números de seguimento e o Peek mostra-os todos numa lista: desmarca os que não queres e adiciona os restantes com um toque.
+• As devoluções estão mais claras: «Devolução em curso» enquanto a encomenda regressa, ou «Enviada de volta» quando a transportadora não diz se já chegou.
+• Quando o Peek não consegue consultar uma transportadora, a encomenda indica-o agora, com uma ligação para a página da transportadora.
+• Quando não é encontrada nenhuma transportadora para um número, o Peek pergunta-te quem entrega a encomenda e sugere até três transportadoras para escolheres com um toque.
+• Uma encomenda num ponto de levantamento mostra agora o último dia para a levantar, se a transportadora o indicar.
+• «Importar de lojas»: o Peek avisa agora quando uma página não carrega, e uma encomenda eliminada pode ser adicionada de novo.
+• Uma encomenda partilhada contigo mostra agora a mensagem exata da transportadora após uma tentativa de entrega sem sucesso ou um problema.
 ```

@@ -74,10 +74,11 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Un pacco consegnato ora resta consegnato ovunque: una scansione tardiva non lo fa più risultare in arrivo né in «Passaporto» né sulla sua mappa, e contano anche i pacchi che hai segnato tu come consegnati.
-• Toccando una notifica o un widget ora si apre il pacco corrispondente, in qualunque sezione ti trovi.
-• Per i pacchi Temu, «Importa dai negozi» ora mostra gli aggiornamenti di Temu stessa fino alla prima scansione del corriere che li consegna.
-• Dalla seconda volta in poi, «Importa dai negozi» ora legge i tuoi ordini Amazon più velocemente e comincia dai pacchi ancora in arrivo.
-• La ricerca e i filtri in «Consegne» ora includono anche i tuoi ordini.
-• Le dieci traduzioni di Peek, compresa quella italiana, ora si leggono meglio.
+• Incolla o condividi un testo con più numeri di tracciamento e Peek li elenca tutti: deseleziona quelli che non vuoi e aggiungi gli altri con un tocco.
+• I resi sono più chiari: «Restituzione in corso» mentre il pacco torna indietro, o «Rispedito al mittente» se il corriere non dice se è arrivato.
+• Quando Peek non può consultare un corriere, ora il pacco lo segnala, con un link alla pagina del corriere.
+• Se non si trova nessun corriere per un numero, Peek ti chiede chi consegna il pacco e ti propone fino a tre corrieri tra cui scegliere con un tocco.
+• Un pacco in un punto di ritiro ora mostra l’ultimo giorno per ritirarlo, se il corriere lo indica.
+• «Importa dai negozi»: ora una pagina che non si carica viene segnalata e un pacco eliminato si può aggiungere di nuovo.
+• Un pacco condiviso con te ora mostra il messaggio esatto del corriere dopo una mancata consegna o in caso di problemi.
 ```

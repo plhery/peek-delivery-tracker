@@ -74,10 +74,11 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Uma encomenda entregue agora continua entregue em todo lugar: uma movimentação tardia não a faz mais voltar a aparecer a caminho no “Passaporte” nem no mapa. As encomendas que você marca como entregues também contam.
-• Tocar em uma notificação ou em um widget agora abre a encomenda correspondente, não importa em que aba você esteja.
-• “Importar de lojas” agora mostra as atualizações da própria Temu nas encomendas da Temu, até a primeira movimentação da transportadora que faz a entrega.
-• A partir da segunda vez, “Importar de lojas” agora lê seus pedidos da Amazon mais rápido e começa pelas encomendas que ainda estão a caminho.
-• A busca e os filtros em “Entregas” agora também incluem seus pedidos.
-• As dez traduções do Peek, incluindo a brasileira, agora estão mais naturais.
+• Cole ou compartilhe um texto com vários códigos de rastreamento e o Peek lista todos: desmarque os que não quiser e adicione o resto com um toque.
+• As devoluções estão mais claras: “Devolução em andamento” enquanto a encomenda volta, ou “Enviada de volta” quando a transportadora não informa se ela chegou.
+• Quando o Peek não consegue consultar uma transportadora, a encomenda agora mostra isso, com um link para a página da transportadora.
+• Quando nenhuma transportadora é encontrada para um código, o Peek pergunta quem entrega a encomenda e sugere até três transportadoras para você escolher com um toque.
+• Uma encomenda em um ponto de retirada agora mostra o último dia para retirá-la, se a transportadora informar.
+• “Importar de lojas”: agora o Peek avisa quando uma página não carrega, e uma encomenda excluída pode ser adicionada de novo.
+• Uma encomenda compartilhada com você agora mostra a mensagem exata da transportadora após uma tentativa de entrega sem sucesso ou um problema.
 ```

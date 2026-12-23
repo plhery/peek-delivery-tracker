@@ -392,6 +392,8 @@ private struct DeliveryListView: View {
     @State private var addStands = false
     /// How Add opens again once the one on its way down has gone.
     @State private var nextAdd: AddOpening?
+    /// Opens what waits for the Add on its way down, should the screen never say that it has gone.
+    @State private var onceGone: Task<Void, Never>?
     /// Whether Add and the account open as forms, and the filters in a popover, as they do beside a list with room
     /// around it. Settled while none is open, so that a fold or a resize keeps an open one as it is, and what was typed in it.
     @State private var sheetsAsForms = false
@@ -1128,11 +1130,13 @@ private struct DeliveryListView: View {
         showingAdd = true
     }
 
-    /// `addClosed` opens what waits for Add to go. Should the screen never say that it has, a second is enough.
+    /// `addClosed` opens what waits for Add to go. Should the screen never say that it has, two seconds are enough, for
+    /// this Add alone: the next one may be on its way down by then.
     private func openOnceGone() {
-        Task {
-            try? await Task.sleep(for: .seconds(1))
-            if addClosing { addClosed() }
+        onceGone?.cancel()
+        onceGone = Task {
+            try? await Task.sleep(for: .seconds(2))
+            if !Task.isCancelled, addClosing { addClosed() }
         }
     }
 
@@ -1227,6 +1231,8 @@ private struct DeliveryListView: View {
     }
 
     private func addClosed() {
+        onceGone?.cancel()
+        onceGone = nil
         addStands = false
         scanning = false
         numberFor = nil

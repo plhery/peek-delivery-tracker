@@ -306,7 +306,7 @@ import XCTest
             try await wait("The first number wasn't added") { opened.sent.count == 1 }
             try await newAdd("shared as it asked to close")
 
-            // On its way down.
+            // On its way down, soon after the other: what waited for the first Add to go doesn't hurry this one.
             try await press("Add parcel")
             try await wait("Add didn't close", every: 5) {
                 self.window.rootViewController?.presentedViewController?.isBeingDismissed ?? true

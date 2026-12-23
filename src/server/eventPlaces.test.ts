@@ -1891,15 +1891,15 @@ it('names the day of a scan the carrier dated without a clock time, flags a stat
     stored('wall-clock-and-time', { time: '2026-10-16T18:20:00+08:00', local_time: '2026-10-16T18:20:00' }),
   ] };
   const days = (served: { tracking_events: Array<Record<string, unknown>> }) => served.tracking_events.map((scan) => [scan.id, scan.day]);
-  const expected = [['local-day', '2026-10-19'], ['day', '2026-10-18'], ['clock', undefined], ['clock-and-day', undefined], ['local-clock', undefined], ['observed', undefined],
+  const expected = [['local-day', '2026-10-19'], ['day', '2026-10-18'], ['clock', undefined], ['clock-and-day', undefined], ['local-clock', undefined], ['observed', '2026-10-17'],
     ['wall-clock', '2026-10-16'], ['wall-clock-and-time', undefined]];
   const served = withEventPlaces(row) as { tracking_events: Array<Record<string, unknown>> };
   expect(days(served)).toEqual(expected);
   expect(days(withoutEventSources(row) as typeof served)).toEqual(expected);
   expect(served.tracking_events.some((scan) => 'local_time' in scan || 'time' in scan)).toBe(false);
-  // Its time is the check's, not the carrier's: the apps show the day alone.
+  // Its time is the check's, not the carrier's: the apps show the day alone, the carrier's when it named one.
   expect(served.tracking_events.filter((scan) => 'observed' in scan).map((scan) => [scan.id, scan.observed]))
-    .toEqual([['local-clock', true], ['observed', true]]);
+    .toEqual([['local-clock', true]]);
 });
 
 it('serves a scan or stage change seen without the carrier\'s words without Peek\'s stand-in, so the apps name the stage', () => {

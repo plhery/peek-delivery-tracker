@@ -1915,6 +1915,27 @@ function endWithNewestScan(
     ? new Date(at(newest)).toISOString() : null;
 }
 
+/**
+ * The day an answer that is the carrier's status alone (`summary_only`) names for it, on the clock of `zone`: up to the
+ * check's day there, null without one. Amazon's order page says "Delivered 5 December".
+ */
+function statusDay(result: CarrierResult, zone: string, checked: Date): string | null {
+  if (result.summary_only !== true || (result.events ?? []).length) return null;
+  const day = scanDay({ time: result.last_update, local_time: result.last_update_local });
+  return day && day <= (DateTime.fromJSDate(checked, { zone }).toISODate() ?? '') ? day : null;
+}
+
+/**
+ * Where a status known by its day alone stands: after every step of that day, so at the day's last second, or at the
+ * check when the day isn't over. A stored row past that day which the check found the status after doesn't pass it.
+ */
+function endOfDay(day: string, zone: string, stored: readonly JsonObject[], checked: Date): Date {
+  const last = DateTime.fromISO(day, { zone }).endOf('day').startOf('second').toMillis();
+  const newest = Math.max(...stored.filter((row) => !String(row.provider_event_id ?? '').startsWith('app:'))
+    .map((row) => Date.parse(String(row.occurred_at ?? ''))).filter(Number.isFinite));
+  return new Date(Math.min(checked.getTime(), Math.max(last, newest + 1_000)));
+}
+
 export function buildEvents(
   parcel: JsonObject,
   result: CarrierResult,
@@ -2058,7 +2079,10 @@ export function buildEvents(
       matchingEvent?.description ?? result.last_status_text ?? UNWORDED_STEP,
     ).trim() || UNWORDED_STEP;
     const location = String(matchingEvent?.location ?? '').trim();
-    const occurredAt = explicitDelivery ?? endWithNewestScan(parcel, previousStage, current, rows, providerCopy) ?? observedAt.toISOString();
+    // The day a status without scans names is that status's (Amazon's "Delivered 5 December"), not the check's.
+    const day = explicitDelivery ? null : statusDay(result, dayZone, observedAt);
+    const occurredAt = explicitDelivery ?? endWithNewestScan(parcel, previousStage, current, rows, providerCopy)
+      ?? (day ? endOfDay(day, dayZone, storedEventIdentities(parcel), observedAt) : observedAt).toISOString();
     const declaredCurrent = String(result.current_stage ?? '');
     rows.push({
       package_id: parcel.id,
@@ -2076,7 +2100,7 @@ export function buildEvents(
       ),
       raw_data: {
         ...(result.tracking_provider === 'UPU' || result.direct_local_fallback === true ? matchingEvent : {}),
-        ...(explicitDelivery ? { time: result.delivered_at } : { observed_without_provider_timestamp: true }),
+        ...(explicitDelivery ? { time: result.delivered_at } : { ...(day ? { local_time: day } : {}), observed_without_provider_timestamp: true }),
         stage_source: stageSource(
           VALID_STAGES.has(declaredCurrent) ? declaredCurrent : String(matchingEvent?.stage ?? ''),
           description,

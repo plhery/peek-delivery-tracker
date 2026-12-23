@@ -1517,6 +1517,72 @@ describe('status observation collection', () => {
       anomalies: [] });
   });
 
+  describe('a status without scans that names its day', () => {
+    // Amazon's shared order page: a line for its stage, the day it names on the page's own clock, and no scan.
+    const line = (stage: string, text: string, day: string | null = null) => ({ status: stage, current_stage: stage, current_stage_source: 'carrier_map',
+      last_status_text: text, last_update: null, ...(day ? { last_update_local: day, timezone: 'Europe/Berlin' } : {}), summary_only: true, events: [] });
+    const followed = (...answers: Array<readonly [string, ReturnType<typeof line>]>) => {
+      const store = eventStore();
+      let now = new Date(0);
+      const adapter = { fetch: vi.fn(), fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+      const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => now);
+      let parcel: JsonObject = { id: 'order', carrier: 'amazon-order', tracking_number: 'SYNTHSHARETOKEN3', current_stage: 'pending' };
+      return (async () => {
+        for (const [at, answer] of answers) {
+          now = new Date(at);
+          adapter.fetch.mockResolvedValueOnce(answer);
+          await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+          parcel = { ...parcel, ...store.client.updatePackage.mock.calls.at(-1)![1] };
+        }
+        const stored = [...store.rows.values()].map((row): JsonObject => {
+          const raw = row.raw_data as JsonObject;
+          return { ...row, id: String(row.provider_event_id), local_time: raw.local_time, observed: raw.observed_without_provider_timestamp };
+        });
+        const served = (withEventPlaces({ ...parcel, tracking_events: stored }).tracking_events as JsonObject[])
+          .sort((left, right) => Date.parse(String(right.occurred_at)) - Date.parse(String(left.occurred_at)));
+        return { stage: parcel.current_stage, rows: served.map((row) => [row.stage, row.occurred_at, row.day ?? null, row.observed ?? false]) };
+      })();
+    };
+
+    it('stands after the steps seen that day, and the next day\'s wording adds no row', async () => {
+      expect(await followed(
+        ['2026-12-22T07:30:00Z', line('out_for_delivery', 'Out for delivery')],
+        ['2026-12-22T14:05:00Z', line('delivered', 'Heute zugestellt', '2026-12-22')],
+        ['2026-12-23T09:00:00Z', line('delivered', 'Delivered 22 December', '2026-12-22')],
+      )).toEqual({ stage: 'delivered', rows: [
+        ['delivered', '2026-12-22T14:05:00.000Z', '2026-12-22', false],
+        ['out_for_delivery', '2026-12-22T07:30:00.000Z', null, true],
+      ] });
+    });
+
+    it('stands at the end of that day when a later check reads it, in the next year too', async () => {
+      expect(await followed(
+        ['2026-12-28T08:00:00Z', line('out_for_delivery', 'Out for delivery')],
+        ['2027-01-04T10:00:00Z', line('delivered', 'Delivered 28 December', '2026-12-28')],
+      )).toEqual({ stage: 'delivered', rows: [
+        ['delivered', '2026-12-28T22:59:59.000Z', '2026-12-28', false],
+        ['out_for_delivery', '2026-12-28T08:00:00.000Z', null, true],
+      ] });
+    });
+
+    it('stays the newest step when an earlier one was seen after midnight', async () => {
+      expect(await followed(
+        ['2026-12-15T23:10:00Z', line('out_for_delivery', 'Out for delivery')],
+        ['2026-12-16T03:40:00Z', line('delivered', 'Delivered yesterday', '2026-12-15')],
+      )).toEqual({ stage: 'delivered', rows: [
+        ['delivered', '2026-12-15T23:10:01.000Z', '2026-12-15', false],
+        ['out_for_delivery', '2026-12-15T23:10:00.000Z', null, true],
+      ] });
+    });
+
+    it('is dated by the check without a day, or with one still ahead', async () => {
+      for (const day of [null, '2026-12-23']) {
+        expect(await followed(['2026-12-22T14:05:00Z', line('delivered', 'Delivered', day)]))
+          .toEqual({ stage: 'delivered', rows: [['delivered', '2026-12-22T14:05:00.000Z', null, true]] });
+      }
+    });
+  });
+
   it('keeps the progress it read in a carrier answer no rule stages when the same answer comes again', async () => {
     const store = eventStore();
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'pending', current_stage: 'registered', events: [

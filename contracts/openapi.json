@@ -169138,7 +169138,7 @@
           "day": {
             "type": "string",
             "format": "date",
-            "description": "Set when the carrier dated the scan by its day alone, with no clock time: that day, as the carrier gave it. occurred_at then only places the scan in order, from the start of that day in the carrier's zone. Apps list the scan under this day and show no time for it."
+            "description": "Set when the carrier dated the scan by its day alone, with no clock time: that day, as the carrier gave it. occurred_at then only places the scan in order. Apps list the scan under this day and show no time for it."
           },
           "observed": {
             "type": "boolean",

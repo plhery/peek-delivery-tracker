@@ -101,11 +101,12 @@ function scanAction(event: JsonObject): string | undefined {
 /**
  * A scan with the times it was stored with read: the day it names, if any, and nothing else of
  * them. A wall clock in no zone dates its scan by its day too. A status the sync saw with no time
- * from the carrier is dated by the check that saw it, which the apps show as a day (`observed`).
+ * from the carrier is dated by the check that saw it, which the apps show as a day (`observed`),
+ * unless the carrier named its day (Amazon's "Delivered 5 December").
  */
 function dated(event: JsonObject): JsonObject {
-  const observed = event.observed === true;
-  const day = observed ? null : scanDay(event) ?? clockDay(event);
+  const day = scanDay(event) ?? (event.observed === true ? null : clockDay(event));
+  const observed = event.observed === true && !day;
   const rest: JsonObject = { ...event, ...(day ? { day } : {}) };
   for (const key of ['time', 'local_time', 'observed']) delete rest[key];
   return observed ? { ...rest, observed: true } : rest;

@@ -97139,6 +97139,30 @@
     ]
   },
   {
+    "input": "92419901047916583212840353",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ups",
+      "usps"
+    ],
+    "asked": [
+      "ups"
+    ]
+  },
+  {
+    "input": "92419999955771553013225071",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ups",
+      "usps"
+    ],
+    "asked": [
+      "ups"
+    ]
+  },
+  {
     "input": "9249090267338802160054",
     "carrier": "usps",
     "confidence": "high",
@@ -133107,12 +133131,9 @@
   },
   {
     "input": "OCK99999999980",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "ock-cn",
+    "confidence": "high",
     "candidates": [
-      "ock-cn"
-    ],
-    "asked": [
       "ock-cn"
     ]
   },

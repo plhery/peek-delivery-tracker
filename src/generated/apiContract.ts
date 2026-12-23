@@ -948,7 +948,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ups",
       "recognitionRank": 671,
-      "recognitionPattern": "^(?:9261\\d{22}|80\\d{16})$"
+      "recognitionPattern": "^(?:9261\\d{22}|92419\\d{9}5\\d{11}|80\\d{16})$"
     },
     "trackingUrlTemplate": "https://www.ups.com/track?tracknum={trackingNumber}",
     "linkRules": [
@@ -973,7 +973,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^9261\\d{22}$",
+        "pattern": "^(?:9261\\d{22}|92419\\d{9}5\\d{11})$",
         "confidence": "low",
         "checksum": "usps"
       },
@@ -3796,18 +3796,18 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "usps"
       },
       {
-        "pattern": "^(?!9261)92\\d{3}9\\d{20}$",
+        "pattern": "^(?!9261|92419\\d{9}5)92\\d{3}9\\d{20}$",
         "confidence": "high",
         "checksum": "usps"
       },
       {
-        "pattern": "^(?!9261\\d{22}$)9[1-5]\\d{20}(?:\\d{4})?$",
+        "pattern": "^(?!(?:9261\\d{22}|92419\\d{9}5\\d{11})$)9[1-5]\\d{20}(?:\\d{4})?$",
         "confidence": "low",
         "checksum": "usps",
         "preferred": true
       },
       {
-        "pattern": "^9261\\d{22}$",
+        "pattern": "^(?:9261\\d{22}|92419\\d{9}5\\d{11})$",
         "confidence": "low",
         "checksum": "usps"
       },
@@ -4987,7 +4987,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [
       {
         "domains": [
-          "yto.net.cn"
+          "yto.net.cn",
+          "ytoglobal.com"
         ],
         "params": [
           "mailNo",
@@ -31045,7 +31046,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^[A-Z]{2}\\d{16}NGUS$",
+        "pattern": "^[A-Z]{2}(?:\\d{16}|[A-Z]{2}\\d{14})NGUS$",
         "confidence": "high"
       }
     ],
@@ -59848,7 +59849,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^OCK\\d{11}$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://www.ock56.com/track.php",

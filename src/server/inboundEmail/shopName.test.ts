@@ -218,6 +218,19 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('On its way', notice('www.'), ['FedEx'])).toBe('');
   });
 
+  it('reads the shop after its sender\'s two-letter code', () => {
+    const read = (from: string) => shopNamedIn('Your shipment is on the way 401234567890', `Hi, Alex\nYour shipment from ${from}`, ['FedEx']);
+    expect(read('US - Example is on the way.')).toBe('Example');
+    expect(read('DE – Example Shop has been delivered.')).toBe('Example Shop');
+    expect(read('US - Example.')).toBe('Example');
+    // A short name keeps its own when a dash opens something else.
+    expect(read('HP - Estimated delivery Monday')).toBe('HP');
+    expect(read('HP - Is on the way.')).toBe('HP');
+    expect(read('HP - next step')).toBe('HP');
+    expect(read('ABC Shop - Example is on the way.')).toBe('ABC Shop');
+    expect(read('US - FedEx is on the way.')).toBe('');
+  });
+
   it('reads the sender at the top of its address when no sentence names it', () => {
     const notice = (sender: string, from = 'De', to = 'À') => `FedEx\n\nVous recevez un envoi.\n\nNuméro de suivi\n\n*401234567890*\n\n${from}\n\n\t\n`
       + `${sender}\n\n${to}\n\n\t\nALEX SAMPLE\n1 RUE DU TEST\nPARIS, FR\n75001\n\nNombre de pièces\n1`;

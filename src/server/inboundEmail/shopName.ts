@@ -178,6 +178,23 @@ function nameWithBang(rest: string): string {
     && !words.slice(1).some((word) => AFTER_NAME.has(word.replace(/!$/, '').toLowerCase())) ? found[1]! : '';
 }
 
+/** A country's or a branch's two capitals before the shop's name, a dash between them: "US - Example". */
+const LEADING_CODE = /^\p{Lu}{2}\s+[-–—]\s+(?=\p{Lu})/u;
+
+/**
+ * The name after a sender's two-letter code ("Your shipment from US - Example is on the way"), or nothing: the sentence
+ * must go on as it does after a name, or end there. A dash after a short name may open anything else.
+ */
+function nameAfterCode(start: string): string {
+  const code = LEADING_CODE.exec(start)?.[0];
+  if (!code) return '';
+  const rest = start.slice(code.length).replace(/\s+/g, ' ');
+  const name = nameAtStart(rest);
+  if (!name || AFTER_NAME.has(name.split(' ', 1)[0]!.toLowerCase()) || !rest.startsWith(name)) return '';
+  const next = /^(?:\.(?=\s|$)|\s(\p{L}+))/u.exec(rest.slice(name.length));
+  return next && (!next[1] || AFTER_NAME.has(next[1].toLowerCase())) ? name : '';
+}
+
 /**
  * The name at the start of what follows "from": its capitalised words, and the small words between them, a name that
  * ends in "!" (nameWithBang), or the web address that stands for the shop ("Your shipment from www.example-shop.com is
@@ -187,6 +204,8 @@ function nameAtStart(rest: string): string {
   const start = rest.trim().replace(LEADING_TITLES, '');
   const bang = nameWithBang(start);
   if (bang) return bang;
+  const coded = nameAfterCode(start);
+  if (coded) return coded;
   const all = start.split(NAME_END, 1)[0]!.trim().split(/\s+/).filter(Boolean);
   const site = WEB_ADDRESS.exec(all[0] ?? '')?.[1];
   if (site) return site;

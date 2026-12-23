@@ -388,6 +388,10 @@ private struct DeliveryListView: View {
     @State private var showingSearch = false
     @FocusState private var searchFocused: Bool
     @State private var showingAdd = false
+    /// Add is on screen: it still is for a moment once `showingAdd` has gone false, on its way down (`addClosing`).
+    @State private var addStands = false
+    /// How Add opens again once the one on its way down has gone.
+    @State private var nextAdd: AddOpening?
     /// Whether Add and the account open as forms, and the filters in a popover, as they do beside a list with room
     /// around it. Settled while none is open, so that a fold or a resize keeps an open one as it is, and what was typed in it.
     @State private var sheetsAsForms = false
@@ -888,9 +892,7 @@ private struct DeliveryListView: View {
                 leave: { leavePending(parcelID, release: release) },
                 added: { addedToOrder($0, from: parcelID, release: release) },
                 needsAdd: { order, text in
-                    sharedDraft = SharedParcelDraft(label: order.label, trackingInput: text)
-                    numberFor = order
-                    showingAdd = true
+                    openAdd(AddOpening(draft: SharedParcelDraft(label: order.label, trackingInput: text), order: order))
                 }
             )
             .environment(\.keyboardInFront, keyboardFree && !searchFocused)
@@ -951,9 +953,7 @@ private struct DeliveryListView: View {
     /// Add, with the number a mistyped parcel's note suggests under that parcel's name, over the list it reveals the
     /// new parcel on.
     private func trackSuggested(_ number: String, label: String) {
-        showList()
-        sharedDraft = SharedParcelDraft(label: label, trackingInput: number)
-        showingAdd = true
+        openAdd(AddOpening(draft: SharedParcelDraft(label: label, trackingInput: number)), onList: true)
     }
 
     /// The list, as the widget opens it. Beside a parcel, it is in view already.
@@ -972,6 +972,7 @@ private struct DeliveryListView: View {
     /// Closes what the deliveries have open over the list or over a parcel's page.
     private func putAway() {
         showingAdd = false
+        nextAdd = nil
         arriving = nil
         waiting = []
         showingAccount = false
@@ -1011,7 +1012,7 @@ private struct DeliveryListView: View {
         if !keys.isEmpty {
             KeyboardShortcuts {
                 if keys.contains(.add) {
-                    Button(localizer.text("app.addParcel")) { sharedDraft = nil; showingAdd = true }
+                    Button(localizer.text("app.addParcel")) { openAdd() }
                         .keyboardShortcut(MenuKey.add)
                 }
                 if keys.contains(.find) {
@@ -1047,7 +1048,7 @@ private struct DeliveryListView: View {
             canUndo: undoing != nil
         )
         return DeliveriesMenu(
-            add: keys.contains(.add) ? { sharedDraft = nil; showingAdd = true } : nil,
+            add: keys.contains(.add) ? { openAdd() } : nil,
             find: keys.contains(.find) ? find : nil,
             refresh: keyboardFree && listShown && !store.parcels.isEmpty && !store.refreshing
                 ? { Task { await refreshFromButton() } } : nil
@@ -1096,9 +1097,43 @@ private struct DeliveryListView: View {
             if showingAdd && scenePhase == .active { addedParcelID = id }
         }, onArriving: answerArriving, onKept: showKept, onImport: importFromShop, onWay: openWay)
             .id(numberFor?.id)
+            .onAppear { addStands = true }
             .environmentObject(store)
             .environmentObject(session)
             .environmentObject(localizer)
+    }
+
+    /// What Add opens with: text, an order's number to give, or the scanner.
+    private struct AddOpening {
+        var draft: SharedParcelDraft?
+        var order: ParcelOrder?
+        var scanning = false
+    }
+
+    /// Add has closed and is still on its way down. Opened again then, it would come back as it was, still saving what
+    /// it has saved: a new one waits until it has gone (`addClosed`).
+    private var addClosing: Bool { addStands && !showingAdd }
+
+    /// Opens Add, over the list itself where `onList`, once one on its way down has gone.
+    private func openAdd(_ opening: AddOpening = AddOpening(), onList: Bool = false) {
+        let closing = addClosing
+        if onList { showList() }
+        if closing {
+            nextAdd = opening
+            return openOnceGone()
+        }
+        sharedDraft = opening.draft
+        if let order = opening.order { numberFor = order }
+        scanning = opening.scanning
+        showingAdd = true
+    }
+
+    /// `addClosed` opens what waits for Add to go. Should the screen never say that it has, a second is enough.
+    private func openOnceGone() {
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            if addClosing { addClosed() }
+        }
     }
 
     /// A parcel Add found in Peek already, in front: the numbers that wait for Add come after it.
@@ -1124,14 +1159,20 @@ private struct DeliveryListView: View {
     /// Opens Add with a number shared or linked, over the list it reveals the new parcel on, in front from any tab. Add
     /// already open takes it once it is not saving (`ArrivingNumberQuestion`): in place of what it holds, or, open for an
     /// order, asking first which parcel the number is for, unless the order took one of several already. Of several, the
-    /// first goes in, and Add opens again with each of the others as it closes.
+    /// first goes in, and Add opens again with each of the others as it closes. All wait for an Add on its way down.
     private func receive(_ arrived: [ArrivingNumber]) {
         guard !arrived.isEmpty else { return }
-        let open = showingAdd
-        // One that waits for Add to be done keeps its place, and a text that comes twice is one.
+        let open = showingAdd, closing = addClosing
+        // One that waits for Add to be done, or gone, keeps its place, and a text that comes twice is one.
+        let before: [ArrivingNumber] = (arriving.map { [$0] } ?? []) + waiting
         var line: [ArrivingNumber] = []
-        for number in arriving.map({ [$0] + waiting + arrived }) ?? arrived + waiting
+        for number in arriving != nil || closing ? before + arrived : arrived + before
         where !line.contains(where: { $0.draft.trackingInput == number.draft.trackingInput }) { line.append(number) }
+        if closing {
+            showList()
+            waiting = line
+            return openOnceGone()
+        }
         if !open || !store.orders.contains(where: { $0.id == numberFor?.id }) {
             showList()
             showingAdd = true
@@ -1141,9 +1182,15 @@ private struct DeliveryListView: View {
         waiting = line
     }
 
-    /// Opens Add with the next number that arrived while it was open, once nothing else is over the list.
+    /// Opens Add as it was asked for while it was on its way down, or with the next number that arrived while it was
+    /// there, once nothing else is over the list.
     private func addNext() {
-        guard !showingAdd, let next = arriving ?? waiting.first else { return }
+        guard !showingAdd, !addStands else { return }
+        if let opening = nextAdd {
+            nextAdd = nil
+            return openAdd(opening)
+        }
+        guard let next = arriving ?? waiting.first else { return }
         if arriving == nil { waiting.removeFirst() }
         arriving = nil
         fill(next)
@@ -1180,6 +1227,7 @@ private struct DeliveryListView: View {
     }
 
     private func addClosed() {
+        addStands = false
         scanning = false
         numberFor = nil
         if settingsAfterAdd {
@@ -1379,10 +1427,7 @@ private struct DeliveryListView: View {
     #endif
 
     private var addButton: some View {
-        Button {
-            sharedDraft = nil
-            showingAdd = true
-        } label: {
+        Button { openAdd() } label: {
             Image(systemName: "plus")
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Brand.ink)
@@ -1656,7 +1701,7 @@ private struct DeliveryListView: View {
                         .foregroundStyle(Brand.secondaryText).padding(.bottom, 6).accessibilityHidden(true)
                     Text(localizer.text("app.allArrived")).font(.title2.weight(.semibold))
                     Text(localizer.text("app.allArrivedDescription")).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    Button(localizer.text("app.trackAnother")) { sharedDraft = nil; showingAdd = true }
+                    Button(localizer.text("app.trackAnother")) { openAdd() }
                         .buttonStyle(.borderedProminent).tint(Brand.accent).foregroundStyle(Brand.onAccent)
                         .padding(.top, 6)
                 }
@@ -2306,9 +2351,7 @@ private struct DeliveryListView: View {
 
     /// Opens the sheet that adds a parcel, the way the person asked for it.
     private func add(_ request: FirstParcelRequest) {
-        scanning = request == .scan
-        sharedDraft = request.draft
-        showingAdd = true
+        openAdd(AddOpening(draft: request.draft, scanning: request == .scan))
     }
 
     /// Text dropped on the deliveries or on Add opens Add with it, as a paste does. A drop with no tracking
@@ -2332,9 +2375,7 @@ private struct DeliveryListView: View {
         if let number = link.trackingInput.nonEmpty {
             receive([ArrivingNumber(draft: SharedParcelDraft(trackingInput: number), counted: link.counted)])
         } else {
-            showList()
-            sharedDraft = nil
-            showingAdd = true
+            openAdd(onList: true)
         }
     }
 
@@ -2381,6 +2422,7 @@ private struct DeliveryListView: View {
         links.consumeArrival()
         let elsewhere = !listShown || showingAdd || showingAccount || showingFilters || sitePage != nil || prompts.covers
         showingAdd = false
+        nextAdd = nil
         arriving = nil
         waiting = []
         showingAccount = false

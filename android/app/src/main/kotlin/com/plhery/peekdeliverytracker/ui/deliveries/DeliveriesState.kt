@@ -1021,6 +1021,7 @@ internal class DeliveriesState(
      * already open takes them in place of what it holds, as a paste does (`fill(_:)`, [AddRequest.fill]), once it is
      * not saving. Add open for an order that still waits for its number asks first which parcel it is for ([arriving]).
      * Of several, the first goes in, or waits so, and Add opens again with each of the others as it closes ([waiting]).
+     * All wait for an Add on its way down, which may hold one that arrived as it saved ([addClosed]).
      * Text from a link to a number on the site ([trackLink]) is counted shown in Add (`track-link-shown`), and Add's
      * save then counted too ([saveAddition]).
      */
@@ -1033,7 +1034,7 @@ internal class DeliveriesState(
         }.filter { it.draft !in known }
         if (arrived.isEmpty()) return
         // One that waits for Add to be done keeps its place.
-        if (before != null) {
+        if (before != null || (open == null && additionClosing)) {
             waiting = waiting + arrived
             return
         }

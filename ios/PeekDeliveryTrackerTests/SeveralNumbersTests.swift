@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import XCTest
 @testable import PeekDeliveryTracker
@@ -271,6 +272,63 @@ import XCTest
 
     /// Over the deliveries, Add keeps what it is adding as other numbers are shared, then opens again with each of them.
     func testNumbersSharedWhileAddSavesOpenAddAgain() async throws {
+        try await overDeliveries { opened, share in
+            share("\(Self.post)\n\(Self.plain)")
+            try await wait("Add didn't open") { self.element(ending: Self.post) != nil }
+            let held = DispatchSemaphore(value: 0)
+            opened.held = held
+            try await press("Add 2 parcels")
+            try await wait("Nothing is being added") { opened.sent.count == 1 }
+            share("Your parcel \(Self.ups) is on its way")
+            share(Self.other)
+            try await Task.sleep(for: .milliseconds(400))
+            XCTAssertNotNil(element(ending: Self.post), "Add lost what it was adding")
+            for _ in 0..<4 { held.signal() }
+            try await press("Add parcel")
+            try await wait("The first number shared wasn't added") { opened.sent.count == 3 }
+            try await press("Add parcel")
+            try await wait("The second number shared wasn't added") { opened.sent.count == 4 }
+            XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.plain, Self.ups, Self.other])
+        }
+    }
+
+    /// A number that arrives as Add closes, its parcel added, waits for an Add of its own: the one on its way down would
+    /// come back still adding, its Close greyed out.
+    func testANumberSharedAsAddClosesOpensANewAdd() async throws {
+        try await overDeliveries { opened, share in
+            // Right after Add has asked to close, before the screen has heard: the turn after its parcel joins the list.
+            let added = opened.store.$parcels.first { $0.contains { $0.trackingNumber == Self.post } }.sink { _ in
+                DispatchQueue.main.async { MainActor.assumeIsolated { share(Self.ups) } }
+            }
+            defer { added.cancel() }
+            share(Self.post)
+            try await press("Add parcel")
+            try await wait("The first number wasn't added") { opened.sent.count == 1 }
+            try await newAdd("shared as it asked to close")
+
+            // On its way down.
+            try await press("Add parcel")
+            try await wait("Add didn't close", every: 5) {
+                self.window.rootViewController?.presentedViewController?.isBeingDismissed ?? true
+            }
+            share(Self.other)
+            try await newAdd("shared on its way down")
+            try await press("Add parcel")
+            try await wait("The number shared last wasn't added") { opened.sent.count == 3 }
+            XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.ups, Self.other])
+        }
+    }
+
+    private func newAdd(_ moment: String) async throws {
+        try await wait("Add came back as it was with a number \(moment)") {
+            self.element("Close")?.accessibilityTraits.contains(.notEnabled) == false && self.element("Add parcel") != nil
+        }
+    }
+
+    /// The deliveries of an account, and a way to share text into Peek over them.
+    private func overDeliveries(
+        _ body: @MainActor (_ opened: Opened, _ share: @escaping @MainActor (String) -> Void) async throws -> Void
+    ) async throws {
         let inbox = try XCTUnwrap(ShareInbox.defaults)
         let key = "sdt.sharedParcelDraft"
         let waiting = inbox.data(forKey: key)
@@ -282,10 +340,6 @@ import XCTest
             MainActor.assumeIsolated { sharing.arrive() }
         }
         defer { NotificationCenter.default.removeObserver(heard) }
-        func share(_ text: String) {
-            sharing.draft = SharedParcelDraft(trackingInput: text)
-            NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
-        }
         let opened = account()
         try serve(opened)
         try await opened.session.verifyCode(email: "test@example.test", code: "123456")
@@ -294,23 +348,10 @@ import XCTest
             .environmentObject(FriendInvitationStore(defaults: defaults)).environmentObject(FriendsActivityStore())
             .environmentObject(ParcelLinkStore(defaults: defaults, configuration: ParcelOrderTestURLProtocol.configuration)))
         try await Task.sleep(for: .milliseconds(400))
-
-        share("\(Self.post)\n\(Self.plain)")
-        try await wait("Add didn't open") { self.element(ending: Self.post) != nil }
-        let held = DispatchSemaphore(value: 0)
-        opened.held = held
-        try await press("Add 2 parcels")
-        try await wait("Nothing is being added") { opened.sent.count == 1 }
-        share("Your parcel \(Self.ups) is on its way")
-        share(Self.other)
-        try await Task.sleep(for: .milliseconds(400))
-        XCTAssertNotNil(element(ending: Self.post), "Add lost what it was adding")
-        for _ in 0..<4 { held.signal() }
-        try await press("Add parcel")
-        try await wait("The first number shared wasn't added") { opened.sent.count == 3 }
-        try await press("Add parcel")
-        try await wait("The second number shared wasn't added") { opened.sent.count == 4 }
-        XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.plain, Self.ups, Self.other])
+        try await body(opened) { text in
+            sharing.draft = SharedParcelDraft(trackingInput: text)
+            NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
+        }
     }
 
     // MARK: - Add over a stubbed service
@@ -436,8 +477,8 @@ import XCTest
         unsafeBitCast(handler as AnyObject, to: Handler.self)(action)
     }
 
-    private func wait(_ failure: String, until done: () -> Bool) async throws {
-        for _ in 0..<200 where !done() { try await Task.sleep(for: .milliseconds(50)) }
+    private func wait(_ failure: String, every milliseconds: Int = 50, until done: () -> Bool) async throws {
+        for _ in 0..<10_000 / milliseconds where !done() { try await Task.sleep(for: .milliseconds(milliseconds)) }
         XCTAssertTrue(done(), failure)
     }
 }

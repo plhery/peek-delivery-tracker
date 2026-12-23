@@ -307,6 +307,49 @@ class SharedDraftTest {
         assertEquals(3, received())
     }
 
+    /** One shared while Add saves and one as Add, saved, goes down: each has an Add of its own, in that order. */
+    @Test
+    fun aDraftSharedAsAddGoesDownWaitsBehindTheOneSharedWhileItSaved() {
+        show()
+        val held = saveHeld(ups)
+        share(second, label = "Running shoes")
+        comeBack()
+        held.complete(Unit)
+        compose.runOnUiThread {
+            deliveries.closeAdd()
+            assertTrue("On its way down", deliveries.additionClosing)
+            deliveries.receiveSharedDrafts(listOf(SharedParcelDraft(trackingInput = third)))
+        }
+        settle()
+        assertEquals(second, fieldText(ADD_TRACKING))
+        assertEquals("Running shoes", fieldText(ADD_NAME))
+        tap(ADD_CLOSE)
+        assertEquals(third, fieldText(ADD_TRACKING))
+        assertEquals("", fieldText(ADD_NAME))
+        tap(ADD_SAVE)
+        assertEquals(listOf(ups, third), source.additions.map { it.trackingNumber })
+        assertNull(deliveries.addition)
+    }
+
+    /** Alone, it opens an Add of its own, which saves, once the one before has gone. */
+    @Test
+    fun aDraftSharedAsAddGoesDownOpensAnAddOfItsOwn() {
+        show()
+        val held = saveHeld(ups)
+        val saving = deliveries.addition?.id
+        held.complete(Unit)
+        compose.runOnUiThread {
+            deliveries.closeAdd()
+            deliveries.receiveSharedDrafts(listOf(SharedParcelDraft(trackingInput = second)))
+        }
+        settle()
+        assertNotEquals(saving, deliveries.addition?.id)
+        assertEquals(second, fieldText(ADD_TRACKING))
+        tap(ADD_SAVE)
+        assertEquals(listOf(ups, second), source.additions.map { it.trackingNumber })
+        assertNull(deliveries.addition)
+    }
+
     @Test
     fun draftsSharedBeforeTheAppOpensComeOneAfterTheOther() {
         share(ups, label = "Desk lamp")

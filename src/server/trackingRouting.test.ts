@@ -2453,6 +2453,7 @@ describe('persistent tracking routing', () => {
       expect(kept.correction).toBeUndefined();
       expect(kept.result).not.toHaveProperty('auto_changed_to');
       expect(kept.result.routing).toMatchObject({ configured_carrier: 'correios-br' });
+      expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.map(([code]) => code)).not.toContain('carrier_mismatch_confirmed');
       // The post is asked first at every check, and serves the parcel once it answers again.
       expect(kept.result.routing).not.toHaveProperty('confirmed_carrier');
       expect((await check('correios-br', '', { ...kept.result.routing as JsonObject, failures: {} })).sourceCarrierId).toBe('correios-br');

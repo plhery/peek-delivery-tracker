@@ -1973,9 +1973,11 @@ export class TrackingRouter {
         // A probe finding the carrier its number points to is the expected
         // outcome, not a detection gap: log it without raising an alert. The
         // same holds when detection already names the confirming carrier. Nor is the carrier the parcel
-        // was handed to, asked again by name after the handoff's lookup of it gave no answer.
+        // was handed to, asked again by name after the handoff's lookup of it gave no answer, nor the EMS
+        // Cooperative, which answers for the post the parcel stays under.
         const delivers = metadata.original_carrier === declared && metadata.active_tracking_carrier === carrier;
-        if (carrier !== declared && state.confirmed_carrier !== carrier && !confirmedBefore(carrier) && !delivers) {
+        if (carrier !== declared && state.confirmed_carrier !== carrier && !confirmedBefore(carrier) && !delivers
+          && !issuersItem(declared, carrier, number)) {
           report(probe ? 'candidate_probe_confirmed'
             : detectionExpects(number, carrier, countryHint) ? 'detected_carrier_confirmed' : 'carrier_mismatch_confirmed', carrier);
         }

@@ -262,10 +262,13 @@ class NotificationTapTest {
         assertNull(window.get().inbox.notifiedLink.value)
     }
 
-    /** Each kind the server names is counted as itself: a parcel added from an email or by an assistant opens as a parcel's. */
+    /**
+     * Each kind the server names is counted as itself: a parcel added from an email or by an assistant, or one whose last
+     * day to collect is tomorrow, opens as a parcel's.
+     */
     @Test
     fun eachKindIsCountedAsItself() {
-        for (kind in listOf("delivery", "email-added", "assistant-added")) {
+        for (kind in listOf("delivery", "email-added", "assistant-added", "pickup-reminder")) {
             val window = window(tapped(parcelPush(kind)))
             assertEquals(listOf("parcel"), window.get().views)
             assertEquals(listOfNotNull(PushKind(remoteNotification = mapOf("push_kind" to kind))), window.get().opened)

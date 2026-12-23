@@ -10,6 +10,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -91,6 +92,46 @@ class ParcelLogicFormattingTests {
         )
         assertEquals("2026-11-17", shared.expectedDeliveryPassed)
         assertEquals("Was expected Tue 17 Nov", localizer.parcelPassedEstimate(shared, now))
+    }
+
+    /** As src/lib/parcelStatus.ts `parcelCollectBy`: until when a parcel waiting at its pickup point can be collected. */
+    @Test
+    fun aParcelAtItsPickupPointSaysUntilWhenItCanBeCollected() {
+        // Days are counted on the phone's calendar, from one midnight to the next.
+        fun on(day: String, hour: Int = 12): Instant = LocalDate.parse(day).atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant()
+        val localizer = Localizer(AppLanguage.En)
+        val german = Localizer(AppLanguage.De)
+        val id = UUID.randomUUID()
+        val waiting = makeParcel(id, events = listOf(event(id, TrackingStage.ReadyForPickup, "2026-12-21T10:00:00Z"))).copy(pickupDeadline = "2026-12-28")
+        assertNull("Its carrier names no last day", localizer.parcelCollectBy(waiting.copy(pickupDeadline = null), on("2026-12-22")))
+        assertEquals("collect by Mon 28 Dec", localizer.parcelCollectBy(waiting, on("2026-12-22")))
+        assertEquals("collect by Mon 28 Dec", localizer.parcelCollectBy(waiting, on("2026-12-26", hour = 23)))
+        assertEquals("collect by tomorrow", localizer.parcelCollectBy(waiting, on("2026-12-27", hour = 0)))
+        assertEquals("last day to collect", localizer.parcelCollectBy(waiting, on("2026-12-28", hour = 0)))
+        assertEquals("last day to collect", localizer.parcelCollectBy(waiting, on("2026-12-28", hour = 23)))
+        assertNull("The day has passed", localizer.parcelCollectBy(waiting, on("2026-12-29", hour = 0)))
+        assertEquals("bis Mo 28. Dez abholen", german.parcelCollectBy(waiting, on("2026-12-22")))
+        assertEquals("bis morgen abholen", german.parcelCollectBy(waiting, on("2026-12-27")))
+
+        // Collected, archived, or not at its pickup point, it says nothing of it.
+        val collected = waiting.copy(trackingEvents = waiting.trackingEvents + event(id, TrackingStage.Delivered, "2026-12-22T09:00:00Z"))
+        assertNull(localizer.parcelCollectBy(collected, on("2026-12-22")))
+        assertNull(localizer.parcelCollectBy(waiting.copy(archivedAt = "2026-12-22T09:00:00Z"), on("2026-12-22")))
+        val moving = waiting.copy(trackingEvents = listOf(event(id, TrackingStage.InTransit, "2026-12-21T10:00:00Z")))
+        assertNull(localizer.parcelCollectBy(moving, on("2026-12-22")))
+
+        // Through a link, on a line of its own under the pickup point's name; a gift says no more than when it arrives.
+        val shared = Parcel(
+            shared = PublicPackage(
+                id = id, trackingNumber = waiting.trackingNumber, label = "", carrier = waiting.carrier, createdAt = waiting.createdAt,
+                syncStatus = SyncStatus.Ok, carrierData = PublicPackageCarrierData(pickupPoint = "Kiosk"), notificationsMuted = false,
+                trackingEvents = waiting.trackingEvents, pickupDeadline = "2026-12-28",
+            ),
+        )
+        assertEquals("2026-12-28", shared.pickupDeadline)
+        assertEquals("Kiosk · collect by Mon 28 Dec", localizer.sharedParcelDetail(shared, on("2026-12-22")))
+        assertEquals("Collect by Mon 28 Dec", localizer.sharedParcelDetail(waiting, on("2026-12-22")))
+        assertNull(localizer.giftDetail(shared, opened = false, now = on("2026-12-22")))
     }
 
     @Test

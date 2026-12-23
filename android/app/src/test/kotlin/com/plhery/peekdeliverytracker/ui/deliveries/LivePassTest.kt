@@ -44,6 +44,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -59,6 +60,7 @@ import androidx.window.testing.layout.TestWindowLayoutInfo
 import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
@@ -730,6 +732,82 @@ class LivePassTest {
         shown = lamp
         compose.waitForIdle()
         assertTrue(exists(PAGE_PASSED_ESTIMATE))
+    }
+
+    // Until when it can be collected.
+
+    /** The demo with New trainers and Moon lamp at their pickup points, the carriers' last days to collect them given. */
+    private fun waitingParcels(trainers: String?, lamp: String?): List<Parcel> {
+        val ready = requireNotNull(DemoCards.parcel("New trainers").currentEvent)
+        return DemoCards.parcels().map { parcel ->
+            when {
+                parcel.label.startsWith("New trainers") -> parcel.copy(pickupDeadline = trainers)
+                parcel.label.startsWith("Moon lamp") -> parcel.copy(
+                    pickupDeadline = lamp, trackingEvents = parcel.trackingEvents + ready.copy(id = UUID(0, 807), packageId = parcel.id),
+                )
+                else -> parcel
+            }
+        }
+    }
+
+    private fun says(name: String, words: String): Boolean {
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToNode(cardNamed(name))
+        return words in compose.card(name).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
+    }
+
+    @Test
+    fun aParcelAtItsPickupPointSaysUntilWhenOnItsCardAndItsPageCountedOnce() {
+        CollectByShown.reset()
+        show(parcels = waitingParcels(trainers = "2026-11-04", lamp = "2026-10-30"))
+        val next = requireNotNull(deliveries.layout.next)
+        // Under the status of the card at the list's top, and in the date's place on the others.
+        for ((name, words) in listOf("New trainers" to "ollect by Wed 4 Nov", "Moon lamp" to "ollect by tomorrow")) {
+            assertTrue(name, says(name, (if (next.label.startsWith(name)) "C" else "c") + words))
+        }
+        assertTrue(textExists("collect by"))
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(2, source.actions.count { it == "parcel-collect-by-shown" })
+
+        compose.runOnUiThread { deliveries.navigator.open(DemoCards.parcel("New trainers").id) }
+        settle()
+        node(PAGE_COLLECT_BY).assertTextEquals("Collect by Wed 4 Nov")
+        // Counted once that day for each parcel, its card and its page together.
+        assertEquals(2, source.actions.count { it == "parcel-collect-by-shown" })
+        CollectByShown.reset()
+    }
+
+    @Test
+    fun theLastDayToCollectGoesOnceItHasPassedOrTheParcelIsCollected() {
+        val trainers = DemoCards.parcel("New trainers")
+        var shown by mutableStateOf(trainers.copy(pickupDeadline = "2026-10-29"))
+        card({ shown })
+        node(PAGE_COLLECT_BY).assertTextEquals("Last day to collect")
+        for (parcel in listOf(
+            trainers, trainers.copy(pickupDeadline = "2026-10-28"), shown.copy(archivedAt = "2026-10-29T09:00:00Z"),
+            DemoCards.parcel("Coffee beans").copy(pickupDeadline = "2026-10-29"),
+        )) {
+            shown = parcel
+            compose.waitForIdle()
+            assertFalse(exists(PAGE_COLLECT_BY))
+        }
+    }
+
+    @Test
+    fun aCopyNoLongerUpdatedDoesNotSayUntilWhen() {
+        CollectByShown.reset()
+        val parcels = waitingParcels(trainers = "2026-11-04", lamp = null)
+        val trainers = parcels.first { it.label.startsWith("New trainers") }
+        show(session = AuthenticationState.Welcome, parcels = parcels) {
+            isGuest = true
+            frozen = setOf(trainers.id)
+        }
+        assertFalse(says("New trainers", "ollect by"))
+        compose.runOnUiThread { deliveries.navigator.open(trainers.id) }
+        settle()
+        assertTrue(exists(PAGE_STATUS))
+        assertFalse(exists(PAGE_COLLECT_BY))
+        assertEquals(0, source.actions.count { it == "parcel-collect-by-shown" })
+        CollectByShown.reset()
     }
 
     // The quiet note.

@@ -81,7 +81,8 @@ import kotlin.math.roundToInt
  * `ExperimentalParcelPassCard` (A-S35): a parcel's card in the list. Its carrier and date on top (the date under the
  * carrier when both don't fit on one line), its name, and its status or the problem it has (`notice`, the list's
  * attention for the parcel), with a small route at its end when its scans have places and the text is not one of the
- * accessibility sizes. A past delivery's card is paler.
+ * accessibility sizes. A parcel at its pickup point says until when it can be collected in the date's place
+ * ([Localizer.parcelCollectBy]). A past delivery's card is paler.
  *
  * `arrived`, `decorative`, `onName`, `selected`, `onLongClick`, `swipeAction` and `onTap` are as on [NextDeliveryPass];
  * an arrived card swells a little as the news lands. `newUpdate`, a scan the reader hasn't seen (#72), puts a
@@ -131,7 +132,11 @@ fun ParcelPassCard(
     val type = PeekTheme.type
     val reduceMotion = PeekTheme.reduceMotion
 
-    val date = if (stale) null else localizer.parcelExpectedDay(parcel, now) ?: localizer.parcelCompletionDate(parcel, now)
+    val date = if (stale) {
+        null
+    } else {
+        localizer.parcelExpectedDay(parcel, now) ?: localizer.parcelCompletionDate(parcel, now) ?: localizer.parcelCollectBy(parcel, now)
+    }
     val peekAiWords = if (stale) null else localizer.parcelPeekAiWords(parcel, peekAi, now)
     // Peek AI's doubt on the carrier's date is a "?" after that date, in place of its words.
     val doubt = if (stale) null else localizer.parcelPeekAiDoubt(parcel, peekAi, now)

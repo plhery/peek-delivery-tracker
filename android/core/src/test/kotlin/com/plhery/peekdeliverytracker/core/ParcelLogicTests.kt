@@ -1366,6 +1366,21 @@ class ParcelLogicTests {
         RoundOverShown.reset()
     }
 
+    /** The last day to collect counts once a day for each parcel, by a name the usage dashboard knows. */
+    @Test
+    fun aLastDayToCollectCountsOnceADay() {
+        CollectByShown.reset()
+        val zone = ZoneId.of("Europe/Paris")
+        val first = UUID.randomUUID()
+        val morning = java.time.LocalDate.of(2026, 12, 27).atTime(9, 0).atZone(zone).toInstant()
+        assertTrue(CollectByShown.take(first, morning, zone))
+        assertFalse(CollectByShown.take(first, morning.plusSeconds(10 * 3_600), zone))
+        assertTrue(CollectByShown.take(UUID.randomUUID(), morning, zone))
+        assertTrue(CollectByShown.take(first, morning.plusSeconds(86_400), zone))
+        CollectByShown.reset()
+        assertTrue(CollectByShown.action in AnalyticsCatalog.bundled!!.actions)
+    }
+
     /** Sent out late on 5 August UTC, its round ending at midnight on the carrier's clock, ten hours east. */
     private fun outForDeliveryOnAugustFifth(): Parcel {
         val id = UUID.randomUUID()

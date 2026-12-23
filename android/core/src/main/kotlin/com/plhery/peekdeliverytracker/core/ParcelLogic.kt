@@ -626,6 +626,13 @@ fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean =
 object RoundOverShown : ShownOnceADay("parcel-round-over-shown")
 
 /**
+ * Counts `parcel-collect-by-shown` as a card or a parcel's page names the last day to collect it
+ * ([Localizer.parcelCollectBy]): at most once a day for each parcel while the app runs, as the web counts it on a page
+ * load.
+ */
+object CollectByShown : ShownOnceADay("parcel-collect-by-shown")
+
+/**
  * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
  * not real scans ([writtenAheadOnly]): at most once a day for each parcel while the app runs, as the web counts it on a
  * page load (`useWrittenAheadShown`).

@@ -879,6 +879,24 @@ class Localizer(
         return text("parcel.wasExpected", mapOf("date" to shortDate(day.atStartOfDay(zone).toInstant(), now)))
     }
 
+    /**
+     * Until when a parcel waiting at its pickup point can be collected, where its carrier says ([Parcel.pickupDeadline]):
+     * "collect by Mon 28 Dec", "collect by tomorrow", "last day to collect", and nothing once that day has passed.
+     */
+    fun parcelCollectBy(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        val value = parcel.pickupDeadline ?: return null
+        if (parcel.isArchived || parcel.currentStage != TrackingStage.ReadyForPickup) return null
+        val zone = ZoneId.systemDefault()
+        val day = DateParser.deliveryDate(value)?.atZone(zone)?.toLocalDate() ?: return null
+        val today = now.atZone(zone).toLocalDate()
+        return when {
+            day < today -> null
+            day == today -> text("parcel.collectToday")
+            day == today.plusDays(1) -> text("parcel.collectTomorrow")
+            else -> text("parcel.collectBy", mapOf("date" to shortDate(day.atStartOfDay(zone).toInstant(), now)))
+        }
+    }
+
     /** The carrier's estimate while the parcel is on its way and the estimate's last day has not passed. */
     private fun liveEstimate(parcel: Parcel, now: Instant): Pair<String, Instant>? {
         val value = parcel.expectedDelivery ?: return null

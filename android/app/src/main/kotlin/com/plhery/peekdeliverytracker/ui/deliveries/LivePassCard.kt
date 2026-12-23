@@ -89,6 +89,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
 import com.plhery.peekdeliverytracker.core.likelyCarrierPrompt
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
+import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.postcodeAsk
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
@@ -536,6 +537,15 @@ internal fun LivePassCard(
                     // A day the carrier expected that has passed: when it was, muted, for a week.
                     localizer.parcelPassedEstimate(parcel, now)?.let {
                         Text(it, Modifier.testTag(PAGE_PASSED_ESTIMATE), color = secondary, style = type.caption.sfLines())
+                    }
+                }
+                // One that waits at a pickup point: until when, where its carrier says.
+                if (!frozen) {
+                    localizer.parcelCollectBy(parcel, now)?.let {
+                        Text(
+                            it.openingLine(language.locale), Modifier.checkSweep(check.sweeping).testTag(PAGE_COLLECT_BY),
+                            color = ink, style = type.caption.sfLines(),
+                        )
                     }
                 }
             }

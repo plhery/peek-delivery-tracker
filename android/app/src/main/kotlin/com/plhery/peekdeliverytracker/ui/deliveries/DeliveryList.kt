@@ -95,6 +95,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
@@ -1098,6 +1099,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
+    CollectByCounted(state, parcel)
     PeekAiCounted(state, shown, peekAi)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
@@ -1129,6 +1131,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
+    CollectByCounted(state, parcel)
     // One just delivered keeps the flag it showed as it was until it lets it go, a moment later, so that the card's new
     // height moves the cards under it rather than jumping them (`unflagged`); under Reduce Motion it goes at once.
     var unflagged by remember(parcel.id) { mutableStateOf(arrived) }
@@ -1172,6 +1175,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
     val newUpdate = !parcel.isArchived && parcel.marksNewUpdate(markNew)
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
+    CollectByCounted(state, parcel)
     when {
         item.kind == ParcelSectionKind.Delivered -> {
             val place = state.cardPlace(parcel.id)
@@ -1402,6 +1406,20 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
     val roundOver = parcel.roundOver(now())
     LaunchedEffect(parcel.id, roundOver) {
         if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.action)
+    }
+}
+
+/**
+ * Counts a card or a parcel's page naming the last day to collect it ([Localizer.parcelCollectBy]), which a copy no
+ * longer updated doesn't: once a day for each parcel ([CollectByShown]), as the web counts its cards and pages.
+ */
+@Composable
+internal fun CollectByCounted(state: DeliveriesState, parcel: Parcel) {
+    val localizer = LocalLocalizer.current
+    val now = LocalNow.current
+    val shown = !state.source.isFrozen(parcel) && localizer.parcelCollectBy(parcel, now()) != null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && CollectByShown.take(parcel.id, now())) state.source.action(CollectByShown.action)
     }
 }
 

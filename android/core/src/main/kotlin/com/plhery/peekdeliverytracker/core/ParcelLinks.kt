@@ -64,6 +64,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         createdAt = shared.createdAt,
         expectedDelivery = shared.expectedDelivery,
         expectedDeliveryPassed = shared.expectedDeliveryPassed,
+        pickupDeadline = shared.pickupDeadline,
         deliveryRoundEndsAt = shared.deliveryRoundEndsAt,
         deliveryRoundOverAt = shared.deliveryRoundOverAt,
         peekAi = shared.peekAi,

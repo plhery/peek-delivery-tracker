@@ -556,7 +556,7 @@ class AppRoutingTests {
     fun aNotificationNamesItsKindForItsTapToBeCounted() {
         val kinds = listOf(
             "delivery" to PushKind.Delivery, "link" to PushKind.Link, "email-added" to PushKind.EmailAdded,
-            "assistant-added" to PushKind.AssistantAdded, "friend" to PushKind.Friend,
+            "assistant-added" to PushKind.AssistantAdded, "friend" to PushKind.Friend, "pickup-reminder" to PushKind.PickupReminder,
         )
         for ((raw, kind) in kinds) {
             assertEquals(kind, PushKind(remoteNotification = mapOf("parcel_id" to UUID.randomUUID().uuidString, "push_kind" to raw)))

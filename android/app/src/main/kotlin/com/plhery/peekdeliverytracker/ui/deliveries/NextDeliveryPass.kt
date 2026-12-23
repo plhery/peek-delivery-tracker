@@ -45,6 +45,7 @@ import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
+import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
@@ -82,7 +83,7 @@ import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
 /**
  * `ExperimentalNextDeliveryPass` (A-S34): the large card of the parcel that comes next. Its carrier and "Next up" on
  * top, its route engraved behind the top of the card when its scans have places, its name beside its stamp, and its
- * status, pickup place and estimate under them.
+ * status, pickup place and estimate under them, then until when it can be collected.
  *
  * - `arrived`: just delivered and still shown where it stood. "Next up" keeps its room and goes, the status line takes
  *   a tick and the delivery's date, and the card gives a little as the news lands.
@@ -167,6 +168,8 @@ fun NextDeliveryPass(
         parcel.pickupPlace,
         localizer.parcelExpectedDay(parcel, now) ?: if (arrived) localizer.parcelCompletionDate(parcel, now) else null,
     ).joinToString(" · ")
+    // One that waits at a pickup point: until when, under where.
+    val collectBy = localizer.parcelCollectBy(parcel, now)?.openingLine(language.locale)
     val peekAiWords = localizer.parcelPeekAiWords(parcel, peekAi, now)
     // Peek AI's doubt on the carrier's date is a "?" after that date, which ends the status, in place of its words.
     val doubt = localizer.parcelPeekAiDoubt(parcel, peekAi, now)
@@ -189,7 +192,7 @@ fun NextDeliveryPass(
                 label = newUpdateLabel(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
-                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(fromShop, stopped), notice, delivering, status,
+                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(fromShop, stopped), notice, delivering, status, collectBy,
                         checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) } ?: doubt, flag,
                     ),
                 ),
@@ -288,6 +291,9 @@ fun NextDeliveryPass(
                     { PeekAiPhrase(words, ink, type.caption, Modifier.graphicsLayer { alpha = line.opacity() }) }
                 },
             )
+            if (collectBy != null) {
+                Text(collectBy, Modifier.padding(top = 4.dp).checkSweep(check.sweeping), color = ink, style = type.caption.sfLines())
+            }
             if (flag != null) ParcelFlag(flag, "arrow.clockwise", Modifier.padding(top = 8.dp), calm = outage != null)
         }
         SelectedCardRing(selected, Radii.nextUp, Modifier.matchParentSize())

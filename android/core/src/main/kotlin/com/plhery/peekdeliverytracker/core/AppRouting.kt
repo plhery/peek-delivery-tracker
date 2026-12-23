@@ -373,13 +373,15 @@ sealed class NativeRoute {
 
 /**
  * What a notification was about, as the server names it (`push_kind`, src/lib/pushKinds.ts): a parcel's news to its
- * account, a parcel link's alert, a parcel added from an email or by an assistant, or a friend's. A tap on it counts
- * `notification-open` with the kind as its spot; the test notification has none and counts nothing.
+ * account, a parcel link's alert, the last day to collect a parcel, a parcel added from an email or by an assistant, or
+ * a friend's. A tap on it counts `notification-open` with the kind as its spot; the test notification has none and
+ * counts nothing.
  */
 enum class PushKind(val rawValue: String) {
     Delivery("delivery"),
     Link("link"),
     Friend("friend"),
+    PickupReminder("pickup-reminder"),
     EmailAdded("email-added"),
     AssistantAdded("assistant-added"),
     ;

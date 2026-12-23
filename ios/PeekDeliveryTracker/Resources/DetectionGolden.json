@@ -65533,6 +65533,14 @@
     ]
   },
   {
+    "input": "4PX4PX3069999999990CN",
+    "carrier": "four-px",
+    "confidence": "high",
+    "candidates": [
+      "four-px"
+    ]
+  },
+  {
     "input": "4PX9999999999980CN",
     "carrier": "unknown",
     "confidence": "none",
@@ -117672,6 +117680,19 @@
     ]
   },
   {
+    "input": "FD999999811",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "forza-delivery",
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it",
+      "forza-delivery"
+    ]
+  },
+  {
     "input": "FDA130288253CA",
     "carrier": "unknown",
     "confidence": "low",
@@ -120356,6 +120377,14 @@
   },
   {
     "input": "GZXH9999999980YQ",
+    "carrier": "xinghe-freight",
+    "confidence": "high",
+    "candidates": [
+      "xinghe-freight"
+    ]
+  },
+  {
+    "input": "GZXHGZXH9999999950YQ",
     "carrier": "xinghe-freight",
     "confidence": "high",
     "candidates": [
@@ -123571,6 +123600,14 @@
   },
   {
     "input": "JDVA34246758676",
+    "carrier": "jd-logistics",
+    "confidence": "high",
+    "candidates": [
+      "jd-logistics"
+    ]
+  },
+  {
+    "input": "JDVA9999999990111",
     "carrier": "jd-logistics",
     "confidence": "high",
     "candidates": [

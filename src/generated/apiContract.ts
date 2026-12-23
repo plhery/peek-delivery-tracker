@@ -5072,7 +5072,7 @@ export const CARRIER_CAPABILITIES = {
       "requirements": [
         {
           "field": "phoneDigits",
-          "whenTrackingNumber": "^JD(?:\\d{13}|[A-VX-Z]\\d{12}|[A-Z]{2}\\d{11})$",
+          "whenTrackingNumber": "^JD(?:\\d{13}|(?:[A-VX-Z]\\d{12}|[A-Z]{2}\\d{11})(?:[1-9]{2}\\d?)?)$",
           "validator": "phoneLastFour",
           "optional": true,
           "showsMore": true,
@@ -5103,6 +5103,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^JD(?:\\d{13}|[A-Z]\\d{12}|[A-Z]{2}\\d{11})$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^JD(?:[A-Z]\\d{12}|[A-Z]{2}\\d{11})(?:1[1-9]|2[2-9]|3[3-9]|4[4-9]|5[5-9]|6[6-9]|7[7-9]|8[89]|99|[1-9]{2}\\d)$",
         "confidence": "high"
       }
     ],
@@ -23310,7 +23314,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^FD\\d{6,8}$",
+        "pattern": "^FD(?:\\d{6,8}|\\d{8}1)$",
         "confidence": "low"
       }
     ],

@@ -3599,6 +3599,23 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("4px 3001 5216 6217 0c"), "4PX3001521662170CN")
         XCTAssertEqual(CarrierCatalog.normalize("4PX3001521662171C"), "4PX3001521662171C")
         XCTAssertEqual(CarrierCatalog.normalize("4PX3001521662170"), "4PX3001521662170")
+        // A carrier's code typed twice, as the shared engine's letterSlips.test.ts lists them.
+        for (typed, waybill) in [
+            ("4PX4PX3001521662170CN", "4PX3001521662170CN"),
+            ("4px 4px 3001 5216 6217 0cn", "4PX3001521662170CN"),
+            ("GZXHGZXH9999999970YQ", "GZXH9999999970YQ"),
+            ("JSEJSEAB9999999970YQ", "JSEAB9999999970YQ"),
+            ("TYZRTYZRB0099999970YQ", "TYZRB0099999970YQ"),
+            ("SXWSXW999999999970", "SXW999999999970"),
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), waybill, typed)
+        }
+        for typed in [
+            "4PX4PX300152166217CN", "4PX4PX3001521662170", "4PX4XP3001521662170CN", "GZXHGZXH999999970YQ",
+            "GZXHSWECN999999999970YQ", "JSEJSE9999999970YQ",
+        ] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
+        }
         // The word a copy button said beside a number is no part of it.
         XCTAssertEqual(CarrierCatalog.normalize("01234567890128COPIED"), "01234567890128")
         XCTAssertEqual(CarrierCatalog.normalize("rr 123 456 785 de copied"), "RR123456785DE")

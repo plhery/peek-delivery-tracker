@@ -3278,6 +3278,23 @@ class CarrierCatalogTests {
         assertEquals("4PX3001521662170CN", CarrierCatalog.normalize("4px 3001 5216 6217 0c"))
         assertEquals("4PX3001521662171C", CarrierCatalog.normalize("4PX3001521662171C"))
         assertEquals("4PX3001521662170", CarrierCatalog.normalize("4PX3001521662170"))
+        // A carrier's code typed twice, as the shared engine's letterSlips.test.ts lists them.
+        for ((typed, waybill) in listOf(
+            "4PX4PX3001521662170CN" to "4PX3001521662170CN",
+            "4px 4px 3001 5216 6217 0cn" to "4PX3001521662170CN",
+            "GZXHGZXH9999999970YQ" to "GZXH9999999970YQ",
+            "JSEJSEAB9999999970YQ" to "JSEAB9999999970YQ",
+            "TYZRTYZRB0099999970YQ" to "TYZRB0099999970YQ",
+            "SXWSXW999999999970" to "SXW999999999970",
+        )) {
+            assertEquals(typed, waybill, CarrierCatalog.normalize(typed))
+        }
+        for (typed in listOf(
+            "4PX4PX300152166217CN", "4PX4PX3001521662170", "4PX4XP3001521662170CN", "GZXHGZXH999999970YQ",
+            "GZXHSWECN999999999970YQ", "JSEJSE9999999970YQ",
+        )) {
+            assertEquals(typed, CarrierCatalog.normalize(typed))
+        }
         // The word a copy button said beside a number is no part of it.
         assertEquals("01234567890128", CarrierCatalog.normalize("01234567890128COPIED"))
         assertEquals("RR123456785DE", CarrierCatalog.normalize("rr 123 456 785 de copied"))

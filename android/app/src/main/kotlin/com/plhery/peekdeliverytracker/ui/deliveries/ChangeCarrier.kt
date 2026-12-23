@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -430,21 +431,15 @@ private fun ChangeCarrierForm(
             ) {
                 for (requirement in requirements) {
                     when (requirement.field) {
-                        CarrierRequirement.Field.TrackingUrl -> FormRowFrame(Modifier) {
+                        CarrierRequirement.Field.TrackingUrl -> FieldRow(requirement.isOptional) {
                             CarrierField(
                                 form.trackingUrlField, localized("add.requirement.trackingUrl"), CHANGE_CARRIER_URL,
                                 KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
                                 singleLine = false,
                             )
-                            if (requirement.isOptional) {
-                                Text(
-                                    localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
-                                    style = type.caption.sfLines(),
-                                )
-                            }
                         }
                         CarrierRequirement.Field.DpdPostcode -> {
-                            FormRowFrame(Modifier) {
+                            FieldRow(requirement.isOptional) {
                                 val country = change.offeredPostcodeCountry
                                 val carrierRequirement = change.carrierPostcodeRequirement
                                 if (country != null && carrierRequirement != null) {
@@ -460,12 +455,6 @@ private fun ChangeCarrierForm(
                                     postalCode = true,
                                     filter = remember(requirement) { KeptTyping(requirement::typedValue) },
                                 )
-                                if (requirement.isOptional) {
-                                    Text(
-                                        localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
-                                        style = type.caption.sfLines(),
-                                    )
-                                }
                             }
                             // An optional postcode is offered from those given before, as in Add, never filled in for
                             // the reader.
@@ -479,7 +468,7 @@ private fun ChangeCarrierForm(
                                 }
                             }
                         }
-                        CarrierRequirement.Field.HouseNumber -> FormRowFrame(Modifier) {
+                        CarrierRequirement.Field.HouseNumber -> FieldRow(requirement.isOptional) {
                             CarrierField(
                                 form.houseNumberField, localized("add.requirement.houseNumber"), CHANGE_CARRIER_HOUSE_NUMBER,
                                 KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii),
@@ -487,15 +476,9 @@ private fun ChangeCarrierForm(
                                 filter = remember(requirement) { KeptTyping(requirement::typedValue) },
                                 onFocus = { inside -> leftHouseNumber = if (inside) null else form.houseNumber },
                             )
-                            if (requirement.isOptional) {
-                                Text(
-                                    localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
-                                    style = type.caption.sfLines(),
-                                )
-                            }
                         }
                         // Number keys, and no autofill hint: nothing on the phone fills in these digits.
-                        CarrierRequirement.Field.PhoneDigits -> FormRowFrame(Modifier) {
+                        CarrierRequirement.Field.PhoneDigits -> FieldRow(requirement.isOptional) {
                             CarrierField(
                                 form.phoneDigitsField, localized("add.requirement.phoneDigits"), CHANGE_CARRIER_PHONE_DIGITS,
                                 KeyboardOptions(
@@ -505,12 +488,6 @@ private fun ChangeCarrierForm(
                                 monospacedDigits = true,
                                 filter = remember(requirement) { KeptTyping(requirement::normalizedValue) },
                             )
-                            if (requirement.isOptional) {
-                                Text(
-                                    localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
-                                    style = type.caption.sfLines(),
-                                )
-                            }
                         }
                     }
                 }
@@ -518,18 +495,12 @@ private fun ChangeCarrierForm(
         }
         if (change.needsProviderPostcode) {
             FormSection(null, footer = localizer.text("detail.providerInputNeeded", mapOf("provider" to change.inputProvider.orEmpty()))) {
-                FormRowFrame(Modifier) {
+                FieldRow(change.providerOptional) {
                     CarrierField(
                         form.providerPostcodeField, localized("add.requirement.dpdPostcode"), CHANGE_CARRIER_PROVIDER_POSTCODE,
                         KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false),
                         postalCode = true,
                     )
-                    if (change.providerOptional) {
-                        Text(
-                            localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
-                            style = type.caption.sfLines(),
-                        )
-                    }
                 }
             }
         }
@@ -595,6 +566,25 @@ private fun CarrierRow(change: CarrierChange, refused: Boolean, focus: Accessibi
     }
 }
 
+/** A field's row, with "Optional" after it, or under it at the largest text sizes, where one line leaves the field too little. */
+@Composable
+private fun FieldRow(optional: Boolean, field: @Composable RowScope.() -> Unit) {
+    val word: @Composable (Modifier) -> Unit = {
+        Text(localized("add.optional"), it, color = PeekTheme.colors.secondaryText, style = PeekTheme.type.caption.sfLines())
+    }
+    FormRowFrame(Modifier) {
+        if (optional && PeekTheme.dynamicTypeSize.isAccessibilitySize) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, content = field)
+                word(Modifier)
+            }
+        } else {
+            field()
+            if (optional) word(Modifier.padding(start = 6.dp))
+        }
+    }
+}
+
 /**
  * A field of the form as iOS draws one, its placeholder in the tertiary grey while it is empty, the cursor in the
  * accent. TalkBack reads the placeholder as its name. A postcode's ([postalCode]) offers the postcodes autofill knows.
@@ -602,7 +592,7 @@ private fun CarrierRow(change: CarrierChange, refused: Boolean, focus: Accessibi
  * It keeps the focus and the keyboard through the window made again.
  */
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.CarrierField(
+private fun RowScope.CarrierField(
     state: TextFieldState,
     placeholder: String,
     tag: String,

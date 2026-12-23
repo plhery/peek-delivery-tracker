@@ -52,6 +52,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpRect
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -375,6 +376,36 @@ class ChangeCarrierTest {
         assertEquals("Detect automatically", carrierRowValue())
         assertTrue(!exists(CHANGE_CARRIER_POSTCODE))
         node(CHANGE_CARRIER_SAVE).assertIsNotEnabled()
+    }
+
+    /** DPD's postcode and its "Optional", which stand on one line. */
+    private fun optionalPostcode(): Pair<DpRect, DpRect> {
+        val word = compose.onNode(hasText("Optional") and hasAnyAncestor(hasTestTag(CHANGE_CARRIER_SHEET)))
+        return node(CHANGE_CARRIER_POSTCODE).getUnclippedBoundsInRoot() to word.getUnclippedBoundsInRoot()
+    }
+
+    @Test
+    fun optionalFollowsItsFieldOnTheLine() {
+        show()
+        fromCard(chair)
+        pushPicker()
+        pick(CarrierId.Dpd)
+        val (field, word) = optionalPostcode()
+        assertTrue("$word beside $field", word.left >= field.right && word.top < field.bottom)
+    }
+
+    /** At the largest text, where "Optional" left the field a few letters' room, it stands under it, and the field has the row. */
+    @Test
+    fun atTheLargestTextOptionalStandsUnderItsField() {
+        show(fontScale = 2f)
+        fromCard(chair)
+        pushPicker()
+        pick(CarrierId.Dpd)
+        val (field, word) = optionalPostcode()
+        assertTrue("$word under $field", word.top >= field.bottom)
+        assertEquals(field.left.value, word.left.value, 1f)
+        val sheet = node(SHEET_PANEL).getUnclippedBoundsInRoot()
+        assertTrue("$field in $sheet", field.right - field.left > (sheet.right - sheet.left) * 0.75f)
     }
 
     @Test

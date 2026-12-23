@@ -183,6 +183,11 @@ fun NextDeliveryPass(
     val flag = outage ?: if (parcel.updateFailed) localizer.text("attention.sync_error") else null
     val ink = colors.resolve(identity.ink)
     val atlas = rememberWorldAtlas(wanted = placed)
+    val largeText = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    // A parcel that has arrived is nobody's next: the words keep their room and go.
+    val nextUpWords = @Composable { map: Boolean, modifier: Modifier ->
+        NextUpWords(nextUp, identity, language.locale, map, modifier.graphicsLayer { alpha = nextUpOpacity.value })
+    }
 
     Box(
         modifier
@@ -240,12 +245,13 @@ fun NextDeliveryPass(
             NextUpHeader(
                 mark = { CarrierFleetMark(identity) },
                 badge = shop?.let { { ShopBadge(it.name) } },
-                // A parcel that has arrived is nobody's next: the words keep their room and go. They keep to the top
-                // of the card, clear of the route drawn below them.
-                nextUp = { NextUpWords(nextUp, identity, language.locale, map = placed, Modifier.graphicsLayer { alpha = nextUpOpacity.value }) },
+                // They keep to the top of the card, clear of the route drawn below them.
+                nextUp = if (largeText) null else { { nextUpWords(placed, Modifier) } },
             )
+            // At the largest text sizes the carrier's name takes that line whole, and the words stand over the parcel's.
+            if (largeText) nextUpWords(false, Modifier.padding(top = if (placed) 96.dp else 14.dp))
             Row(
-                Modifier.padding(top = if (placed) 101.dp else 19.dp, bottom = 15.dp),
+                Modifier.padding(top = if (largeText) 5.dp else if (placed) 101.dp else 19.dp, bottom = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -301,27 +307,28 @@ fun NextDeliveryPass(
 }
 
 /**
- * The card's top row: the carrier, and "Next up" at the trailing end, both on top, at least 24 points apart. The
- * [badge] naming the parcel's shop goes 8 points after the carrier, centred on it, 12 points clear of "Next up", where
- * the room the two leave it holds [badgeLeast]: its whole name, or a good part of a long one. It never moves them, and
- * a long name ends in an ellipsis where the room is short. With less room it goes on a line of its own under the two,
- * 4 points down, as wide as its name and the card allow.
+ * The card's top row: the carrier, and "Next up" at the trailing end, both on top, at least 24 points apart; or the
+ * carrier alone, which then has all of it. The [badge] naming the parcel's shop goes 8 points after the carrier, centred
+ * on it, 12 points clear of "Next up", where the room the two leave it holds [badgeLeast]: its whole name, or a good part
+ * of a long one. It never moves them, and a long name ends in an ellipsis where the room is short. With less room it goes
+ * on a line of its own under the two, 4 points down, as wide as its name and the card allow.
  */
 @Composable
-private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () -> Unit)?, nextUp: @Composable () -> Unit) {
+private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () -> Unit)?, nextUp: (@Composable () -> Unit)?) {
     val part = shopBadgePart()
-    Layout(contents = listOf<@Composable () -> Unit>(mark, nextUp, badge ?: {})) { (marks, words, badges), constraints ->
+    Layout(contents = listOf<@Composable () -> Unit>(mark, nextUp ?: {}, badge ?: {})) { (marks, words, badges), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val spacing = 12.dp.roundToPx()
+        val spacing = if (nextUp == null) 0 else 12.dp.roundToPx()
         // `HStack(spacing: 12)` with a spacer between: the carrier first, then "Next up" in what is left.
         val markPlaced = marks[0].measure(loose.copy(maxWidth = (constraints.maxWidth - 2 * spacing).coerceAtLeast(0)))
-        val wordsPlaced = words[0].measure(loose.copy(maxWidth = (constraints.maxWidth - 2 * spacing - markPlaced.width).coerceAtLeast(0)))
+        val wordsPlaced = words.firstOrNull()?.measure(loose.copy(maxWidth = (constraints.maxWidth - 2 * spacing - markPlaced.width).coerceAtLeast(0)))
+        val wordsWidth = wordsPlaced?.width ?: 0
         val badgeStart = markPlaced.width + SHOP_BADGE_GAP.roundToPx()
-        val badgeRoom = constraints.maxWidth - badgeStart - wordsPlaced.width - spacing
+        val badgeRoom = constraints.maxWidth - badgeStart - wordsWidth - spacing
         val badge = badges.firstOrNull()
         val beside = badge != null && badgeRoom >= badgeLeast(badge, part)
         val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
-        val rowHeight = maxOf(markPlaced.height, wordsPlaced.height)
+        val rowHeight = maxOf(markPlaced.height, wordsPlaced?.height ?: 0)
         val under = SHOP_BADGE_UNDER.roundToPx()
         val height = if (badgePlaced == null || beside) rowHeight else rowHeight + under + badgePlaced.height
         layout(constraints.maxWidth, height) {
@@ -329,7 +336,7 @@ private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () ->
             if (badgePlaced != null) {
                 if (beside) badgePlaced.place(badgeStart, (markPlaced.height - badgePlaced.height) / 2) else badgePlaced.place(0, rowHeight + under)
             }
-            wordsPlaced.place(constraints.maxWidth - wordsPlaced.width, 0)
+            wordsPlaced?.place(constraints.maxWidth - wordsWidth, 0)
         }
     }
 }

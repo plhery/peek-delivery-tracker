@@ -485,37 +485,42 @@ class PassportTest {
         assertEquals("Carriers you’ve used, Swiss Post", label(PASSPORT_CARRIERS))
     }
 
-    /**
-     * As iOS's `lineLimit(1)` and `minimumScaleFactor(0.7)`: on a 411 dp phone at text size 2.0, each page's label
-     * keeps to one line, whole, smaller where it has to be, where it wrapped ("Coun-tries").
-     */
-    @Test
-    @Config(qualifiers = "w411dp-h914dp-xxhdpi")
-    fun atTheLargestTextThePagesLabelsShrinkToTheirLine() {
-        show(fontScale = 2f)
+    /** The pages' labels in `words`' language, each on one line, whole, and breaking no syllable. */
+    private fun assertPageLabelsWhole(words: Localizer) {
         val latest = pageLabels.associateBy { it.layoutInput.text.text }
-        for (label in listOf(text("passport.pages.countries"), text("passport.stamps"), text("passport.pages.numbers"))) {
+        for (key in listOf("passport.pages.countries", "passport.stamps", "passport.pages.numbers")) {
+            val label = words.text(key)
             val layout = checkNotNull(latest[label]) { "No layout for $label" }
             assertEquals(label, 1, layout.lineCount)
             assertEquals("$label whole", label.length, layout.getLineEnd(0))
             assertFalse("$label ends in an ellipsis", layout.isLineEllipsized(0))
             assertFalse("$label clipped", layout.hasVisualOverflow)
+            assertEquals("$label breaks no syllable", Hyphens.None, layout.layoutInput.style.hyphens)
         }
     }
 
     /**
-     * On a 360 dp phone at text size 2.0, "Countries" is too long for its label even at 70 %: it ends in "…", as iOS's
-     * `lineLimit(1)` does, and breaks no syllable, whose hyphen Android drew after the "…" ("Countri…-").
+     * As iOS's `lineLimit(1)` and `minimumScaleFactor`: on a 411 dp phone at text size 2.0, each page's label keeps to
+     * one line, whole, smaller where it has to be, where it wrapped ("Coun-tries").
      */
     @Test
-    @Config(qualifiers = "w360dp-h640dp-xhdpi")
-    fun onASmallPhoneALabelTooLongForItsLineEndsInAnEllipsisWithoutAHyphen() {
+    @Config(qualifiers = "w411dp-h914dp-xxhdpi")
+    fun atTheLargestTextThePagesLabelsShrinkToTheirLine() {
         show(fontScale = 2f)
-        val latest = pageLabels.associateBy { it.layoutInput.text.text }
-        for (label in listOf(text("passport.pages.countries"), text("passport.stamps"), text("passport.pages.numbers"))) {
-            val layout = checkNotNull(latest[label]) { "No layout for $label" }
-            assertEquals(label, 1, layout.lineCount)
-            assertEquals("$label breaks no syllable", Hyphens.None, layout.layoutInput.style.hyphens)
+        assertPageLabelsWhole(localizer)
+    }
+
+    /** So on a 360 dp phone, in the languages with the longest words too: "Countries" ended in "…", as did "Briefmarken". */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun onASmallPhoneAtTheLargestTextThePagesLabelsAreWholeInEveryLanguage() {
+        show(fontScale = 2f)
+        assertPageLabelsWhole(localizer)
+        for (each in AppLanguage.entries) {
+            pageLabels.clear()
+            compose.runOnUiThread { language = each }
+            settle()
+            if (each != AppLanguage.En) assertPageLabelsWhole(Localizer(each, variant = "android"))
         }
     }
 

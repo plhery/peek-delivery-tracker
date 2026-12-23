@@ -307,8 +307,8 @@ private fun PassportSheet(index: Int, shown: Boolean, modifier: Modifier, conten
 
 private val LABEL_HEIGHT = 38.dp
 
-/** A label's `lineLimit(1)` and `minimumScaleFactor(0.7)`: one line, down to 70 %, then "…". */
-private const val LABEL_MINIMUM_SCALE = 0.7f
+/** How small a label's one line may be drawn (`minimumScaleFactor`), so that the largest text sizes leave no language's word cut. */
+private const val LABEL_MINIMUM_SCALE = 0.3f
 
 /** Told how each page's label is laid out: the tests check that it keeps to one line, whole. */
 internal val LocalPassportPageLabel = staticCompositionLocalOf<((TextLayoutResult) -> Unit)?> { null }

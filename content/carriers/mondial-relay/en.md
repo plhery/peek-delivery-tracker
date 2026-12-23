@@ -3,7 +3,7 @@ title: Mondial Relay tracking: statuses in English and pickup
 description: Track a Mondial Relay parcel in English: 8-digit shipment number and postcode, French status meanings, 5-day Point Relais and locker pickup, and contacts.
 slug: mondial-relay-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 Mondial Relay (part of the InPost group) delivers parcels to Points Relais, lockers and homes in France, Belgium, the Netherlands and Luxembourg, while Spain and Portugal operate as InPost. Track a parcel on [Mondial Relay's Belgian tracking page](https://www.mondialrelay.be/fr-be/suivi-de-colis/) with your 8-digit shipment number and delivery postcode, or paste the number in the box above; below are English translations of its French statuses, 5-day pickup deadlines and customer service contacts.
@@ -71,7 +71,7 @@ For France, see the contact page on Mondial Relay's French site. As read on mond
 
 ## Tracking a Mondial Relay parcel with Peek
 
-[Peek](/) recognises the 26-digit barcode at once. With 8, 10, 12 or 14 digits it doesn't name Mondial Relay on its own: other carriers share those lengths, and Peek asks Mondial Relay automatically only for InPost Spain's `FV` numbers (FV and 8 digits), unless a tracking service names it. For an `FV` number, Peek asks Mondial Relay alongside [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it); if Mondial Relay alone knows it, Peek names Mondial Relay, and if another carrier knows it too, you choose yours. If no carrier or tracking service knows an 8-digit number, Peek offers Mondial Relay itself, with a field for the delivery postcode, when you look it up from France, Belgium, Luxembourg, Spain, Portugal or the Netherlands. Otherwise press "Change" and pick Mondial Relay, or paste a tracking link from mondialrelay.fr, .be, .nl or .com (links from its Spanish and Portuguese sites aren't read).
+[Peek](/) recognises the 26-digit barcode at once. Other carriers share the lengths of 8, 10, 12 and 14 digits, so a number alone doesn't name Mondial Relay. Peek asks Mondial Relay by itself about 10 digits, when you look them up from France, Belgium, Luxembourg, Spain, Portugal or the Netherlands, and about InPost Spain's `FV` numbers (FV and 8 digits); with 8, 12 or 14 digits, it names Mondial Relay only if a tracking service does. For an `FV` number, Peek asks Mondial Relay alongside [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it); if Mondial Relay alone knows it, Peek names Mondial Relay, and if another carrier knows it too, you choose yours. If no carrier or tracking service knows an 8-digit number, Peek offers Mondial Relay itself, with a field for the delivery postcode, when you look it up from France, Belgium, Luxembourg, Spain, Portugal or the Netherlands. Otherwise press "Change" and pick Mondial Relay, or paste a tracking link from mondialrelay.fr, .be, .nl or .com (links from its Spanish and Portuguese sites aren't read).
 
 An 8-digit number also needs the "Delivery postcode": type the number alone, then the postcode in its field. Peek compares it with the recipient's as typed, in any country's format, but a Portuguese one needs all seven digits (1234-567, hyphen optional). A wrong one reads as not found. It's sent to Mondial Relay and, when needed, to tracking services.
 
@@ -137,5 +137,5 @@ Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgi
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – Spanish lines, hours, 24/7 assistant, 5 days
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – Portuguese line, hours, 24/7 assistant, contact form, 5 days
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – 5 or 8 days
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, 14-digit numbers, labels and stages, Mondial Relay asked only about `FV` numbers
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, 14-digit numbers, labels and stages, Mondial Relay asked about 10 digits and `FV` numbers
 :::

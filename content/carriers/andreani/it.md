@@ -43,7 +43,7 @@ Il tracciamento Andreani raggruppa le righe sotto titoli in spagnolo. I quattro 
 
 Le filiali e città in tabella sono solo esempi: le tue righe indicano quelle del tuo percorso. `C.a.b.a.` è la Città Autonoma di Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek mostra ogni riga nelle parole spagnole di Andreani, sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Peek rimuove numeri di telefono e di documento dalle righe. Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+Peek mostra ogni riga nelle parole spagnole di Andreani, sotto una fase Peek in italiano. Una riga che Peek ancora non conosce eredita la fase del titolo sotto cui compare: ogni riga sotto `En camino` figura come «In transito». Peek rimuove i numeri di documento dalle righe. Altri dettagli in [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 ## Come consegna Andreani in Argentina
 
@@ -118,7 +118,7 @@ Il negozio potrebbe non aver ancora consegnato il pacco, oppure Andreani non ha 
 Incolla il numero in Peek. Peek inserisce ogni riga di Andreani sotto una fase in italiano, e la tabella qui sopra le traduce.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomi e paesi, formato a 15 cifre, altri riferimenti, link andreani.com, interrogazione del tracciamento, righe e titoli spagnoli con le rispettive fasi, rimozione di numeri di telefono e documenti, fuso orario argentino, cosa mostra il tracciamento e cosa Peek omette, giorno di consegna promesso, filiale e ultimo giorno per il ritiro
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nomi e paesi, formato a 15 cifre, altri riferimenti, link andreani.com, interrogazione del tracciamento, righe e titoli spagnoli con le rispettive fasi, rimozione dei numeri di documento, fuso orario argentino, cosa mostra il tracciamento e cosa Peek omette, giorno di consegna promesso, filiale e ultimo giorno per il ritiro
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formati a 15 cifre di altri corrieri, quali corrieri interroga Peek, servizi di tracciamento, nessun passaggio di mano per Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – reclami contro un’azienda inadempiente, Ventanilla Federal Única, gratuito e online, requisiti, numero di reclamo via e-mail
 :::

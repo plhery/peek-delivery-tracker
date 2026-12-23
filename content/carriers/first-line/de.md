@@ -3,7 +3,7 @@ title: FIRST LINE Sendungsverfolgung: 1ST-Nummern und Status
 description: FIRST-LINE-Paket (壹号专线) aus China verfolgen: Aufbau der 1ST-Nummer, Bedeutung der Status, Zusteller in den USA und wen du kontaktierst.
 slug: first-line-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) ist ein Spediteur aus Shenzhen, der Pakete aus China für Onlinehändler – vor allem in die USA – transportiert und dort an einen lokalen Zusteller übergibt. Das Unternehmen gehört zur 1ST-Gruppe (一代国际集团), deren Spediteure Frachtbriefe mit dem Präfix `1ST` ausstellen. Verfolge dein Paket im Suchfeld auf der Startseite von firstline56.com, das die Seite 追踪单号 (Sendung verfolgen) öffnet, oder im Feld oben. Die Nummer steht in den Versanddetails deiner Bestellung beim Shop.
@@ -80,7 +80,7 @@ Diese Kanäle richten sich an Verkäufer als Kunden von FIRST LINE; für Empfän
 
 ## FIRST-LINE-Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine `1ST`-Nummer mit 11 Ziffern sofort als FIRST LINE – unabhängig von Groß-/Kleinschreibung oder Leerzeichen. FIRST-LINE-Links liest Peek nicht aus, füge daher die Nummer selbst ein.
+[Peek](/) erkennt eine `1ST`-Nummer mit 11 Ziffern sofort als FIRST LINE – unabhängig von Groß-/Kleinschreibung oder Leerzeichen. Beginnt sie mit `1ST18`, gehört sie einem anderen Spediteur, 3PE Express: Dann nennt Peek diesen. FIRST-LINE-Links liest Peek nicht aus, füge daher die Nummer selbst ein.
 
 Peek ruft FIRST LINEs Tracker ab und zeigt Status, Verlauf (bis zu 100 Scans), Scan-Ort ohne Postleitzahl sowie jede Scan-Zeit nach der Ortszeit des Standorts, umgerechnet in die Zeitzone deines Geräts; auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Da der Tracker weder Zielland noch Zusteller, Letzte-Meile-Nummer oder Zustellnachweis liefert, zeigt Peek keine an. Einzige Schätzung ist ein weitergeleiteter USPS-Scan „Out for Delivery, Expected Delivery …“: Solange er der neueste ist, zeigt Peek das dort genannte Zeitfenster des Tages. Peek wechselt nicht automatisch zu USPS, GOFO oder UniUni: Bekommst du vom Verkäufer die lokale Nummer, füge sie als eigenes Paket hinzu (Peek verfolgt über 5500 Paketdienste).
 

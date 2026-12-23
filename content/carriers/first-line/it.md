@@ -3,7 +3,7 @@ title: Tracciamento FIRST LINE: codici 1ST, stati e consegna
 description: Traccia un pacco FIRST LINE (壹号专线) dalla Cina: formato del codice 1ST, significato degli stati, chi consegna negli USA e a chi rivolgersi.
 slug: tracciamento-first-line
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) è uno spedizioniere di Shenzhen che trasporta pacchi dalla Cina per venditori online, soprattutto verso gli Stati Uniti, affidandoli poi a un corriere locale per la consegna. Fa parte del gruppo 1ST (一代国际集团), i cui spedizionieri emettono lettere di vettura che iniziano con `1ST`. Traccia il pacco nel riquadro in home page su firstline56.com, che apre la pagina 追踪单号 (traccia un numero), oppure nel campo qui sopra. Il codice arriva dal negozio nei dettagli di spedizione dell'ordine.
@@ -80,7 +80,7 @@ Questi canali servono i venditori, clienti di FIRST LINE; non viene offerto supp
 
 ## Tracciare un pacco FIRST LINE con Peek
 
-[Peek](/) riconosce subito come FIRST LINE un codice `1ST` con 11 cifre, in maiuscolo o minuscolo, con o senza spazi. Peek non legge link FIRST LINE: incolla direttamente il numero.
+[Peek](/) riconosce subito come FIRST LINE un codice `1ST` con 11 cifre, in maiuscolo o minuscolo, con o senza spazi. Un codice che inizia con `1ST18` è di un altro spedizioniere, 3PE Express: in quel caso Peek indica quest’ultimo. Peek non legge link FIRST LINE: incolla direttamente il numero.
 
 Peek legge il tracker di FIRST LINE e mostra stato, cronologia (fino a 100 scansioni), località di ogni scansione senza CAP e orario letto sull'ora locale del luogo e mostrato nel fuso del tuo dispositivo; su peektracker.com e nelle app per iPhone e Android la cronologia termina con «Orari nel tuo fuso orario:» e il suo nome. Il tracker non fornisce paese di destinazione, corriere finale, numero locale né prova di consegna, quindi Peek non li mostra. L'unica stima deriva da una scansione USPS inoltrata «Out for Delivery, Expected Delivery …»: finché resta l'ultima, Peek mostra la fascia oraria di quel giorno se indicata. Non passa automaticamente a USPS, GOFO o UniUni: se il venditore ti dà il codice locale, aggiungilo come spedizione separata (Peek traccia oltre 5.500 corrieri).
 

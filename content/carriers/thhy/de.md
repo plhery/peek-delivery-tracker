@@ -6,15 +6,16 @@ published: 2026-10-31
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, auch THHY oder TH) ist ein chinesischer Spediteur. Hat ein Shop in China deine Bestellung mit Tianhui Hengyuan verschickt, besteht deine Sendungsnummer aus AT, zehn Ziffern und TH: Füg sie oben ins Feld ein. Eine Website der Firma kennt Peek nicht, und ihre Tracking-Seite hat nicht einmal einen Domainnamen, nur eine Serveradresse aus Ziffern. Was sie anzeigt, ist mit Vorsicht zu genießen: Nach den ersten eigenen Zeilen von Tianhui Hengyuan folgen Zeilen, die nach einer Vorlage geschrieben sind und nicht zeigen, wo dein Paket ist.
+Tianhui Hengyuan (天汇恒源, auch THHY oder TH) ist ein chinesischer Spediteur. Hat ein Shop in China deine Bestellung mit Tianhui Hengyuan verschickt, besteht deine Sendungsnummer aus AT, zehn Ziffern und TH oder aus TH, elf Ziffern und CN: Füg sie oben ins Feld ein. Eine Website der Firma kennt Peek nicht, und ihre Tracking-Seite hat nicht einmal einen Domainnamen, nur eine Serveradresse aus Ziffern. Was sie anzeigt, ist mit Vorsicht zu genießen: Nach den ersten eigenen Zeilen von Tianhui Hengyuan folgen Zeilen, die nach einer Vorlage geschrieben sind und nicht zeigen, wo dein Paket ist.
 
 ## Tianhui Hengyuan Sendungsnummer: so sieht sie aus
 
-Die Sendungsnummern von Tianhui Hengyuan bestehen aus AT, zehn Ziffern und TH, zusammen 14 Zeichen. Sie entstehen nach einer Nummernregel von Hualei (华磊), der Spediteursplattform, auf der die Tracking-Seite läuft. Mit erfundenen Ziffern:
+Die Sendungsnummern von Tianhui Hengyuan bestehen aus AT, zehn Ziffern und TH (14 Zeichen) oder aus TH, elf Ziffern und CN (15 Zeichen). Sie entstehen nach einer Nummernregel von Hualei (华磊), der Spediteursplattform, auf der die Tracking-Seite läuft. Mit erfundenen Ziffern:
 
 | Nummer | Was sie ist |
 | --- | --- |
 | `AT4829173654TH` | AT, zehn Ziffern und TH: So sehen die Nummern von Tianhui Hengyuan aus. Peek fragt dazu bei der Tracking-Seite von Tianhui Hengyuan nach (mehr unten). |
+| `TH48291736054CN` | TH, elf Ziffern und CN: die andere Form von Tianhui Hengyuan. |
 | `AT482917367TH` | Nur neun Ziffern. Zwei Buchstaben, neun Ziffern und TH: So sieht eine internationale Postnummer der thailändischen Post (Thailand Post) aus, keine von Tianhui Hengyuan. |
 | `AT48291736542TH` | Elf Ziffern: Diese Form nutzt kein Paketdienst in Peeks Katalog. Prüf, ob eine Ziffer zu viel ist. |
 
@@ -77,7 +78,7 @@ Peek hat keine Kontaktdaten von Tianhui Hengyuan gefunden: Eine Website der Firm
 
 ## Tianhui Hengyuan Paket verfolgen mit Peek
 
-[Peek](/) kann eine Tianhui-Hengyuan-Nummer an ihrer Form allein nicht sicher zuordnen: AT, zehn Ziffern und TH ist nur ein schwacher Hinweis. Füg sie trotzdem ein: Peek verfolgt mehr als 5.500 Paketdienste. Beim Hinzufügen fragt Peek bei der Tracking-Seite von Tianhui Hengyuan nach („Tracking-Dienste werden geprüft…“) und zeigt „Tianhui Hengyuan hat dieses Paket.“, wenn sie die Nummer kennt. Sonst wähl Tianhui Hengyuan mit „Ändern“ aus (auch über 天汇恒源 oder THHY findest du ihn), oder nimm „Paketdienst ändern“ bei einem Paket, das du schon hinzugefügt hast. Genauso gehst du bei einer Referenz des Shops vor: Peek zeigt dann die eigene Nummer der Bestellung mit der Beschriftung „Tianhui Hengyuan führt die Sendung unter“. Peek entfernt allerdings Bindestriche, deshalb findet es eine Referenz mit Bindestrichen nicht: Frag den Shop nach der AT…TH-Nummer.
+[Peek](/) erkennt Tianhui Hengyuan an beiden Formen sofort („Erkannter Paketdienst“). Bei einer Referenz des Shops wähl Tianhui Hengyuan mit „Ändern“ aus (auch über 天汇恒源 oder THHY findest du ihn), oder nimm „Paketdienst ändern“ bei einem Paket, das du schon hinzugefügt hast: Peek zeigt dann die eigene Nummer der Bestellung mit der Beschriftung „Tianhui Hengyuan führt die Sendung unter“. Peek entfernt allerdings Bindestriche, deshalb findet es eine Referenz mit Bindestrichen nicht: Frag den Shop nach der Sendungsnummer.
 
 Peek liest die eigene Tracking-Seite von Tianhui Hengyuan und zeigt den Status, jede Zeile mit ihrem Ort und, wenn der Datensatz es nennt, das Zielland. Die Uhrzeiten liest Peek in Pekinger Zeit und zeigt sie in der Zeitzone deines Geräts. Gewicht, Gebühren, Unterschrift und Zustellnachweis, die der Datensatz enthalten kann, lässt Peek weg. Einen voraussichtlichen Liefertermin zeigt es nicht, weil Tianhui Hengyuan keinen nennt.
 
@@ -91,7 +92,7 @@ Solange du das Paket in Peek geöffnet hast, schaut Peek bis zu alle 10 Minuten 
 
 ### Was ist Tianhui Hengyuan (THHY)?
 
-Ein chinesischer Spediteur, 天汇恒源, auch THHY oder TH geschrieben, dessen Tracking-Seite auf der Spediteursplattform Hualei läuft. Peeks Katalog führt zwei Firmennamen dafür: 深圳市天汇恒源供应链有限公司 und 广州市天慧恒源供应链有限公司, dem Namen nach ein Lieferkettenunternehmen (供应链) in Shenzhen und eines in Guangzhou. Seine Sendungsnummern bestehen aus AT, zehn Ziffern und TH.
+Ein chinesischer Spediteur, 天汇恒源, auch THHY oder TH geschrieben, dessen Tracking-Seite auf der Spediteursplattform Hualei läuft. Peeks Katalog führt zwei Firmennamen dafür: 深圳市天汇恒源供应链有限公司 und 广州市天慧恒源供应链有限公司, dem Namen nach ein Lieferkettenunternehmen (供应链) in Shenzhen und eines in Guangzhou. Seine Sendungsnummern bestehen aus AT, zehn Ziffern und TH oder aus TH, elf Ziffern und CN.
 
 ### Ist eine AT…TH-Nummer eine Nummer der thailändischen Post?
 
@@ -110,5 +111,5 @@ Das weiß Peek nicht, und die Datensätze von Tianhui Hengyuan nennen keine Post
 Den Shop, bei dem du bestellt hast: Er hat den Versand bei Tianhui Hengyuan gebucht. Eine Website oder Kontaktdaten von Tianhui Hengyuan kennt Peek nicht.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Namen und Firmennamen, Hualei-Plattform, Tracking-Seite auf einer Serveradresse aus Ziffern über HTTP und kein veröffentlichter Link, AT…TH-Form und ihre schwache Zuordnung, Suche nach Nummer oder Referenz mit Bindestrichen, die eigenen Zeilen von Spediteur und Plattform und ihr Englisch, die Zeilen nach Vorlage und woran du sie erkennst, Pekinger Zeit, Antwort bei unbekannter Nummer, keine Postnummer im Datensatz, Übergaberegel und Nummernformen der Schweizerischen Post, was Peek zeigt, zurückhält, weglässt und übergibt
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Namen und Firmennamen, Hualei-Plattform, Tracking-Seite auf einer Serveradresse aus Ziffern über HTTP und kein veröffentlichter Link, AT…TH- und TH…CN-Form, Suche nach Nummer oder Referenz mit Bindestrichen, die eigenen Zeilen von Spediteur und Plattform und ihr Englisch, die Zeilen nach Vorlage und woran du sie erkennst, Pekinger Zeit, Antwort bei unbekannter Nummer, keine Postnummer im Datensatz, Übergaberegel und Nummernformen der Schweizerischen Post, was Peek zeigt, zurückhält, weglässt und übergibt
 :::

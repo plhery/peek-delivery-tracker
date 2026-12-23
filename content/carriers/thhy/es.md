@@ -6,15 +6,16 @@ published: 2026-11-22
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, también escrito THHY o TH) es un transitario chino. Si una tienda en China envió tu pedido con esta empresa, tu número está formado por `AT`, diez dígitos y `TH`: pégalo en la casilla de arriba. Peek no conoce ninguna web oficial de la empresa, y su rastreador funciona en una dirección de servidor sin dominio. Lee ese seguimiento con cautela: tras las primeras líneas propias de Tianhui Hengyuan, las siguientes siguen un guion predefinido y no muestran dónde está tu paquete.
+Tianhui Hengyuan (天汇恒源, también escrito THHY o TH) es un transitario chino. Si una tienda en China envió tu pedido con esta empresa, tu número está formado por `AT`, diez dígitos y `TH`, o por `TH`, once dígitos y `CN`: pégalo en la casilla de arriba. Peek no conoce ninguna web oficial de la empresa, y su rastreador funciona en una dirección de servidor sin dominio. Lee ese seguimiento con cautela: tras las primeras líneas propias de Tianhui Hengyuan, las siguientes siguen un guion predefinido y no muestran dónde está tu paquete.
 
 ## Número de seguimiento Tianhui Hengyuan: qué aspecto tiene
 
-Las guías de Tianhui Hengyuan llevan `AT`, diez dígitos y `TH`, 14 caracteres en total. Proceden de una regla de numeración de Hualei (华磊), la plataforma de transitarios sobre la que funciona su rastreador. Con dígitos inventados:
+Las guías de Tianhui Hengyuan llevan `AT`, diez dígitos y `TH` (14 caracteres), o `TH`, once dígitos y `CN` (15 caracteres). Proceden de una regla de numeración de Hualei (华磊), la plataforma de transitarios sobre la que funciona su rastreador. Con dígitos inventados:
 
 | Número (inventado) | Qué es |
 | --- | --- |
 | `AT4829173654TH` | `AT`, diez dígitos y `TH`: el formato de las guías de Tianhui Hengyuan. Peek lo consulta en el rastreador de Tianhui Hengyuan (más abajo). |
+| `TH48291736054CN` | `TH`, once dígitos y `CN`: el otro formato de Tianhui Hengyuan. |
 | `AT482917367TH` | Solo nueve dígitos. Dos letras, nueve dígitos y `TH` corresponden a un número postal internacional de Thailand Post, no de Tianhui Hengyuan. |
 | `AT48291736542TH` | Once dígitos: ningún transportista del catálogo de Peek usa este formato. Comprueba si sobra un dígito. |
 
@@ -77,7 +78,7 @@ Peek no ha encontrado datos de contacto de Tianhui Hengyuan: no conoce ninguna w
 
 ## Seguir un paquete de Tianhui Hengyuan con Peek
 
-[Peek](/) no puede confirmar un número de Tianhui Hengyuan solo por su formato: `AT`, diez dígitos y `TH` son únicamente una coincidencia débil. Pégalo igualmente: Peek sigue a más de 5500 transportistas. Mientras lo añades, Peek pregunta al rastreador de Tianhui Hengyuan («Comprobando servicios de seguimiento…») y muestra «Tianhui Hengyuan tiene este paquete.» si el rastreador reconoce el número. Si no, pulsa «Cambiar» y elige Tianhui Hengyuan (escribir `天汇恒源` o `THHY` también lo encuentra), o usa «Cambiar transportista» en un paquete ya añadido. Haz lo mismo con una referencia del vendedor: Peek mostrará el número propio del pedido bajo «Tianhui Hengyuan lo sigue con el número». Eso sí, Peek elimina guiones, por lo que una referencia con guiones no se encuentra en Peek: pide al vendedor el número `AT…TH`.
+[Peek](/) reconoce Tianhui Hengyuan al instante por cualquiera de los dos formatos («Transportista detectado»). Con una referencia del vendedor, pulsa «Cambiar» y elige Tianhui Hengyuan (escribir `天汇恒源` o `THHY` también lo encuentra), o usa «Cambiar transportista» en un paquete ya añadido: Peek mostrará el número propio del pedido bajo «Tianhui Hengyuan lo sigue con el número». Eso sí, Peek elimina guiones, por lo que una referencia con guiones no se encuentra en Peek: pide al vendedor el número de guía.
 
 Peek lee directamente el rastreador de Tianhui Hengyuan y muestra el estado, cada línea con su ubicación y el país de destino cuando figura en el registro. Las horas se leen en hora de Pekín y se muestran en la zona horaria de tu dispositivo («Horas en tu zona horaria:»). Peek omite peso, tasas, firma y prueba de entrega que el registro pueda incluir, y no muestra fecha estimada de entrega porque Tianhui Hengyuan no facilita ninguna.
 
@@ -91,7 +92,7 @@ Mientras tengas el paquete abierto en Peek, comprueba directamente hasta cada 10
 
 ### ¿Qué es Tianhui Hengyuan (THHY)?
 
-Un transitario chino, 天汇恒源, también escrito THHY o TH, cuyo rastreador funciona en la plataforma Hualei. El catálogo de Peek recoge dos nombres de empresa: 深圳市天汇恒源供应链有限公司 y 广州市天慧恒源供应链有限公司, compañías de cadena de suministro (供应链) de Shenzhen y Cantón. Sus guías son `AT`, diez dígitos y `TH`.
+Un transitario chino, 天汇恒源, también escrito THHY o TH, cuyo rastreador funciona en la plataforma Hualei. El catálogo de Peek recoge dos nombres de empresa: 深圳市天汇恒源供应链有限公司 y 广州市天慧恒源供应链有限公司, compañías de cadena de suministro (供应链) de Shenzhen y Cantón. Sus guías son `AT`, diez dígitos y `TH`, o `TH`, once dígitos y `CN`.
 
 ### ¿Un número AT…TH es de Thailand Post?
 
@@ -110,5 +111,5 @@ Peek no lo sabe y los registros de Tianhui Hengyuan no incluyen número postal: 
 Con el vendedor donde compraste: fue quien contrató a Tianhui Hengyuan. Peek no conoce ninguna web ni datos de contacto de Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nombres y razones sociales, plataforma Hualei, rastreador en dirección numérica HTTP sin enlace publicado, formato AT…TH y coincidencia débil, búsqueda por número o referencia con guiones, líneas propias del transitario y de la plataforma en inglés, líneas guionizadas del seguimiento personalizado y cómo identificarlas, hora de Pekín, respuesta ante número desconocido, ausencia de número postal en el registro, regla de traspaso a Swiss Post y formatos de Swiss Post, lo que Peek muestra, retiene, omite y traspasa
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nombres y razones sociales, plataforma Hualei, rastreador en dirección numérica HTTP sin enlace publicado, formatos AT…TH y TH…CN, búsqueda por número o referencia con guiones, líneas propias del transitario y de la plataforma en inglés, líneas guionizadas del seguimiento personalizado y cómo identificarlas, hora de Pekín, respuesta ante número desconocido, ausencia de número postal en el registro, regla de traspaso a Swiss Post y formatos de Swiss Post, lo que Peek muestra, retiene, omite y traspasa
 :::

@@ -3,7 +3,7 @@ title: Rastreio FIRST LINE: códigos 1ST, estados e entrega
 description: Segue uma encomenda FIRST LINE (壹号专线) da China: formato 1ST, significado dos estados, quem entrega nos Estados Unidos e a quem reclamar.
 slug: rastreio-first-line
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) é um transitário de Shenzhen que envia encomendas da China para lojas online, sobretudo para os Estados Unidos, entregando-as ali a uma transportadora local. Pertence ao grupo 1ST (一代国际集团), cujas empresas imprimem guias começadas por `1ST`. Segue a tua encomenda na caixa de pesquisa da página inicial de firstline56.com, que abre a página 追踪单号 (seguir um número), ou na caixa acima. O número vem da loja nos detalhes de envio do teu pedido.
@@ -80,7 +80,7 @@ Estes canais servem os vendedores, clientes da FIRST LINE; não há apoio public
 
 ## Seguir uma encomenda FIRST LINE com o Peek
 
-O [Peek](/) identifica logo como FIRST LINE um número `1ST` com 11 algarismos, em maiúsculas ou minúsculas, com ou sem espaços. O Peek não lê links da FIRST LINE: cola o número diretamente.
+O [Peek](/) identifica logo como FIRST LINE um número `1ST` com 11 algarismos, em maiúsculas ou minúsculas, com ou sem espaços. Um número começado por `1ST18` é de outro transitário, a 3PE Express, e é essa que o Peek indica. O Peek não lê links da FIRST LINE: cola o número diretamente.
 
 O Peek consulta o rastreio da FIRST LINE e mostra o estado, o histórico (até 100 registos), o local de cada leitura sem código postal e cada hora lida no relógio local do sítio e apresentada no fuso do teu dispositivo; em peektracker.com e nas apps para iPhone e Android, o histórico termina com «Horas no teu fuso horário:» e o respetivo nome. Como o rastreio não fornece país de destino, transportadora final, número local nem prova de entrega, o Peek não os mostra. A única previsão vem de um registo USPS retransmitido «Out for Delivery, Expected Delivery …»: enquanto for o mais recente, o Peek mostra a janela horária desse dia quando indicada. Não muda sozinho para USPS, GOFO ou UniUni: se o vendedor te der o número local, adiciona-o como encomenda separada (o Peek segue mais de 5500 transportadoras).
 

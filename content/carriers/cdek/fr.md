@@ -55,7 +55,7 @@ Les étapes indiquent le mode de livraison de ton colis.
 
 **En point de retrait ou consigne.** Après `Отправлен в пункт выдачи`, attends `Поступил. Заберите заказ` avant d’aller le récupérer.
 
-La page de commande sur my.cdek.ru affiche le point de retrait, son adresse, ses coordonnées, ses horaires d’ouverture et la date limite de retrait. Peek affiche aussi l’adresse et le dernier jour ; pour le téléphone et les horaires, regarde sur my.cdek.ru. Comme le site principal cdek.ru bloque les consultations automatisées, cette page ne donne ni délais de livraison, ni durées de garde, ni règles sur le nombre de tentatives. Voir [colis non retiré](guide:uncollected-parcel), [livraison manquée](guide:missed-delivery) et [consignes automatiques](guide:parcel-lockers).
+La page de commande sur my.cdek.ru affiche le point de retrait, son adresse, ses coordonnées, ses horaires d’ouverture et la date limite de retrait. Peek affiche aussi l’adresse et cette date limite ; pour le téléphone et les horaires, regarde sur my.cdek.ru. Comme le site principal cdek.ru bloque les consultations automatisées, cette page ne donne ni délais de livraison, ni durées de garde, ni règles sur le nombre de tentatives. Voir [colis non retiré](guide:uncollected-parcel), [livraison manquée](guide:missed-delivery) et [consignes automatiques](guide:parcel-lockers).
 
 **Depuis l’étranger.** `Принят СДЭК на территории РФ` signifie que CDEK a pris en charge le colis en Russie. Faute d’accès direct aux pages officielles de cdek.ru, cette page n’indique ni frais ni règles douanières propres à CDEK ; voir [colis bloqué à la douane](guide:customs).
 

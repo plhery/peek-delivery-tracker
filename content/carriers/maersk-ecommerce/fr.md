@@ -10,7 +10,7 @@ updated: 2026-12-23
 
 ## Numéros de suivi Maersk eCommerce (format `1M`)
 
-Maersk eCommerce attribue des numéros de colis alphanumériques de 19 caractères commençant par `1M`, suivis d’un code marchand/client de 7 caractères (contenant au moins une lettre) et de 10 chiffres :
+Maersk eCommerce attribue surtout des numéros de colis alphanumériques de 19 caractères commençant par `1M`, suivis d’un code marchand/client de 7 caractères (contenant au moins une lettre) et de 10 chiffres :
 
 | Format (inventé) | De quoi il s’agit |
 | --- | --- |
@@ -81,7 +81,7 @@ Maersk eCommerce est le réseau de consolidation et de livraison de colis B2C d�
 
 ### À quoi ressemble un numéro de suivi Maersk eCommerce ?
 
-Les numéros de colis Maersk eCommerce comptent 19 caractères : `1M`, suivi d’un code client alphanumérique de 7 caractères (contenant au moins une lettre) et de 10 chiffres — par exemple `1MAB4829C7360514928` (inventé).
+La plupart des numéros de colis Maersk eCommerce comptent 19 caractères : `1M`, suivi d’un code client alphanumérique de 7 caractères (contenant au moins une lettre) et de 10 chiffres — par exemple `1MAB4829C7360514928` (inventé). Un colis envoyé à l’intérieur de l’Europe peut porter à la place un numéro `TYP`, comme `TYPABC748291736`, qui demande aussi le code postal de livraison.
 
 ### Qui livre mon colis Maersk eCommerce chez moi ?
 

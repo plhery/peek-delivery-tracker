@@ -43,7 +43,7 @@ Andreani 查询系统用西班牙语标题为记录分组。Peek 已知的四组
 
 表中的网点与城镇仅为示例，你的记录会显示实际途经的网点。`C.a.b.a.` 指布宜诺斯艾利斯自治市（Ciudad Autónoma de Buenos Aires）。
 
-Peek 会将 Andreani 的记录归入 Peek 的状态阶段。Peek 尚未单独映射的句子会沿用其所在分组的阶段：例如 `En camino` 下的任意记录均显示为“运输中”。Peek 会去掉记录中的电话号码和身份证件号。更多见[物流状态含义](guide:tracking-statuses)（英文）。
+Peek 会将 Andreani 的记录归入 Peek 的状态阶段。Peek 尚未单独映射的句子会沿用其所在分组的阶段：例如 `En camino` 下的任意记录均显示为“运输中”。Peek 会去掉记录中的身份证件号。更多见[物流状态含义](guide:tracking-statuses)（英文）。
 
 ## Andreani 在阿根廷如何派送
 

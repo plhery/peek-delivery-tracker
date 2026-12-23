@@ -10,7 +10,7 @@ updated: 2026-12-23
 
 ## Maersk eCommerce tracking numbers (`1M` format)
 
-Maersk eCommerce issues 19-character parcel numbers beginning with `1M`, followed by a 7-character merchant/client code (containing at least one letter) and 10 digits, and its tracker also takes 26-character `1MSPX` numbers (three letters and 18 digits) for parcels [SpeedX](carrier:speedx) delivers:
+Most Maersk eCommerce parcel numbers have 19 characters: `1M`, a 7-character merchant/client code (containing at least one letter) and 10 digits. Its tracker also takes 26-character `1MSPX` numbers (three letters and 18 digits) for parcels [SpeedX](carrier:speedx) delivers:
 
 | Format (invented) | What it is |
 | --- | --- |
@@ -64,13 +64,13 @@ Maersk's support page offers a live chat and case management, mostly for its bus
 
 ## Track a Maersk eCommerce parcel with Peek
 
-[Peek](/) asks Maersk eCommerce alone when you enter a 19-character `1M` parcel number (`1MAB4829C7360514928` or `1MKX7391E4829173605`, invented): while checking, Peek shows "Checking tracking services…", and once Maersk's tracker confirms it, "Maersk eCommerce has this parcel." While Maersk doesn't list it yet, Peek shows "Probably Maersk eCommerce" and "Waiting for Maersk eCommerce’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Maersk eCommerce still doesn’t list it after a week. Check the number with the sender, or choose another carrier." A 26-character `1MSPX` number (`1MSPXABC482917360514829173`, invented) or a tracking link from maersk.com that carries the parcel number names Maersk eCommerce straight away ("Detected carrier").
+[Peek](/) asks Maersk eCommerce alone when you enter a 19-character `1M` parcel number (`1MAB4829C7360514928` or `1MKX7391E4829173605`, invented): while checking, Peek shows "Checking tracking services…", and once Maersk's tracker confirms it, "Maersk eCommerce has this parcel." While Maersk doesn't list it yet, Peek shows "Probably Maersk eCommerce" and "Waiting for Maersk eCommerce’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "Maersk eCommerce still doesn’t list it after a week. Check the number with the sender, or choose another carrier." A 26-character `1MSPX` number (`1MSPXABC482917360514829173`, invented), a `TYP` number or a tracking link from maersk.com or trackyourparcel.eu names Maersk eCommerce straight away ("Detected carrier").
 
 If you ever need to select Maersk eCommerce manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `B2C Europe`, `InterPost`, `Maersk Parcel`, `Maersk E-Delivery` or `TrackYourParcel` finds it too). At Maersk eCommerce Peek can track a 19-character `1M` parcel number, a 26-character `1MSPX` SpeedX number, a `TYP` number with the delivery postcode, or a shop's trackyourparcel.eu link; for any other number it says "Maersk eCommerce doesn’t issue numbers like this one".
 
 Filed under Maersk eCommerce before its first scan, a parcel shows "Waiting for Maersk eCommerce"; if Maersk still doesn't know the number two days later and nothing else answers for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Maersk eCommerce yet."
 
-Peek reads Maersk's parcel tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), the wording of Maersk's and the last-mile carrier's scans, the town and region, the estimated delivery day when Maersk gives one, the destination country and the delivery time. While Maersk eCommerce's own tracker answers, "Open the Maersk eCommerce website" opens the parcel on maersk.com. Maersk states a time-zone offset for its own scans and most partners'; a partner scan without one, such as DPD's, is dated on its place's time zone (Vienna's for a scan in Graz), or else on the zone of the scan beside it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
+Peek reads Maersk's parcel tracker and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), the wording of Maersk's and the last-mile carrier's scans, the town and region, the estimated delivery day when Maersk gives one, the destination country and the delivery time. While Maersk eCommerce's own tracker answers, "Open the Maersk eCommerce website" opens the parcel on maersk.com. For a `TYP` number Peek shows the status, the scans and the weight, but no town or expected day. Maersk states a time-zone offset for its own scans and most partners'; a partner scan without one, such as DPD's, is dated on its place's time zone (Vienna's for a scan in Graz), or else on the zone of the scan beside it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 Peek keeps one copy of a partner scan the tracker lists twice. When Maersk names [Amazon Logistics](carrier:amazon-logistics), [OnTrac](carrier:ontrac), [SpeedX](carrier:speedx) or [DPD Austria](carrier:dpd-at) with a number that fits that carrier's own format, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers.
 
@@ -88,7 +88,7 @@ Maersk eCommerce is A.P. Moller–Maersk's B2C parcel consolidation and delivery
 
 ### What does a Maersk eCommerce tracking number look like?
 
-Maersk eCommerce parcel numbers are 19 characters long: `1M`, followed by a 7-character alphanumeric client code (with at least one letter) and 10 digits — for example `1MAB4829C7360514928` (invented).
+Most Maersk eCommerce parcel numbers are 19 characters long: `1M`, followed by a 7-character alphanumeric client code (with at least one letter) and 10 digits — for example `1MAB4829C7360514928` (invented). Parcels within Europe can have a `TYP` number instead, such as `TYPABC748291736`, and need the delivery postcode too.
 
 ### Who delivers my Maersk eCommerce parcel to my door?
 

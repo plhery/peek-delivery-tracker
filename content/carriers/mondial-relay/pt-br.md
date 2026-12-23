@@ -71,7 +71,7 @@ Estes são os canais de contato da Mondial Relay:
 
 ## Como rastrear uma encomenda Mondial Relay com o Peek
 
-O [Peek](/) reconhece imediatamente o código de barras de 26 dígitos. Em códigos de 8, 10, 12 ou 14 dígitos, ele pode não identificar a Mondial Relay sozinho, pois outras transportadoras compartilham esses tamanhos; o Peek só consulta a Mondial Relay automaticamente para códigos `FV` da InPost Espanha (`FV` e 8 dígitos). Se nenhuma transportadora nem serviço de rastreamento reconhecer um código de 8 dígitos, o próprio Peek sugere a Mondial Relay com um campo para o código postal de entrega quando você acessa da França, Bélgica, Luxemburgo, Espanha, Portugal ou Países Baixos. Nos demais casos, clique em "Trocar" e escolha Mondial Relay, ou cole um link de rastreamento de mondialrelay.fr, .be, .nl ou .com (links dos sites espanhol e português não são lidos).
+O [Peek](/) reconhece imediatamente o código de barras de 26 dígitos. Em códigos de 8, 12 ou 14 dígitos, ele pode não identificar a Mondial Relay sozinho, pois outras transportadoras compartilham esses tamanhos. O Peek consulta a Mondial Relay automaticamente para códigos de 10 dígitos, quando você pesquisa da França, da Bélgica, de Luxemburgo, da Espanha, de Portugal ou dos Países Baixos, e para códigos `FV` da InPost Espanha (`FV` e 8 dígitos). Se nenhuma transportadora nem serviço de rastreamento reconhecer um código de 8 dígitos, o próprio Peek sugere a Mondial Relay com um campo para o código postal de entrega quando você acessa da França, Bélgica, Luxemburgo, Espanha, Portugal ou Países Baixos. Nos demais casos, clique em "Trocar" e escolha Mondial Relay, ou cole um link de rastreamento de mondialrelay.fr, .be, .nl ou .com (links dos sites espanhol e português não são lidos).
 
 Um código de 8 dígitos também exige o "Código postal de entrega": digite apenas o código de rastreamento e informe o código postal no campo correspondente. O Peek compara exatamente o que você digitou com o do destinatário em qualquer formato nacional, mas códigos postais portugueses precisam ter todos os sete dígitos (`1234-567`, hífen opcional). Um código postal errado retorna como não encontrado. Ele é enviado à Mondial Relay e, quando necessário, a serviços de rastreamento.
 
@@ -127,5 +127,5 @@ Sim: a Mondial Relay SASU é uma empresa francesa com sede em Villeneuve-d'Ascq.
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – telefone na Espanha e prazo de 5 dias
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – telefone em Portugal e prazo de 5 dias
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – prazo de 5 ou 8 dias
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê, códigos de 14 dígitos, nomes de status e etapas, Mondial Relay consultada só para códigos `FV`
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê, códigos de 14 dígitos, nomes de status e etapas, Mondial Relay consultada para códigos de 10 dígitos e códigos `FV`
 :::

@@ -10,7 +10,7 @@ updated: 2026-12-23
 
 ## Numery śledzenia Maersk eCommerce (format `1M`)
 
-Maersk eCommerce nadaje 19-znakowe alfanumeryczne numery paczek zaczynające się od `1M`, po których następuje 7-znakowy kod klienta/sklepu (zawierający co najmniej jedną literę) oraz 10 cyfr:
+Maersk eCommerce nadaje najczęściej 19-znakowe alfanumeryczne numery paczek zaczynające się od `1M`, po których następuje 7-znakowy kod klienta/sklepu (zawierający co najmniej jedną literę) oraz 10 cyfr:
 
 | Format (wymyślony) | Co to jest |
 | --- | --- |
@@ -81,7 +81,7 @@ Maersk eCommerce to sieć konsolidacji i doręczeń paczek B2C należąca do A.P
 
 ### Jak wygląda numer śledzenia Maersk eCommerce?
 
-Numery paczek Maersk eCommerce mają 19 znaków: `1M`, 7-znakowy alfanumeryczny kod klienta (z co najmniej jedną literą) oraz 10 cyfr — na przykład `1MAB4829C7360514928` (wymyślony).
+Większość numerów paczek Maersk eCommerce ma 19 znaków: `1M`, 7-znakowy alfanumeryczny kod klienta (z co najmniej jedną literą) oraz 10 cyfr — na przykład `1MAB4829C7360514928` (wymyślony). Paczki wysyłane w obrębie Europy mogą mieć zamiast tego numer `TYP`, np. `TYPABC748291736`, który wymaga też kodu pocztowego dostawy.
 
 ### Kto doręcza moją przesyłkę Maersk eCommerce pod moje drzwi?
 

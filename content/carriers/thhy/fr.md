@@ -6,15 +6,16 @@ published: 2026-11-22
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, aussi écrit THHY ou TH) est un transitaire chinois. Si un vendeur en Chine a expédié ta commande par son intermédiaire, ton numéro commence par `AT`, suivi de dix chiffres et de `TH` : colle-le dans la case ci-dessus. Peek ne connaît aucun site web officiel pour cette société, et son outil de suivi tourne sur une adresse serveur nue. Lis ce suivi avec prudence : après les premières lignes propres à Tianhui Hengyuan, les suivantes sont générées selon un scénario et ne montrent pas où se trouve ton colis.
+Tianhui Hengyuan (天汇恒源, aussi écrit THHY ou TH) est un transitaire chinois. Si un vendeur en Chine a expédié ta commande par son intermédiaire, ton numéro se compose de `AT`, dix chiffres et `TH`, ou de `TH`, onze chiffres et `CN` : colle-le dans la case ci-dessus. Peek ne connaît aucun site web officiel pour cette société, et son outil de suivi tourne sur une adresse serveur nue. Lis ce suivi avec prudence : après les premières lignes propres à Tianhui Hengyuan, les suivantes sont générées selon un scénario et ne montrent pas où se trouve ton colis.
 
 ## Numéro de suivi Tianhui Hengyuan : à quoi il ressemble
 
-Les bordereaux Tianhui Hengyuan comportent `AT`, dix chiffres et `TH`, soit 14 caractères au total. Ils proviennent d’une règle de numérotation de Hualei (华磊), la plateforme de transitaires sur laquelle tourne son suivi. Avec des chiffres inventés :
+Les bordereaux Tianhui Hengyuan comportent `AT`, dix chiffres et `TH` (14 caractères), ou `TH`, onze chiffres et `CN` (15 caractères). Ils proviennent d’une règle de numérotation de Hualei (华磊), la plateforme de transitaires sur laquelle tourne son suivi. Avec des chiffres inventés :
 
 | Numéro (inventé) | Ce que c’est |
 | --- | --- |
 | `AT4829173654TH` | `AT`, dix chiffres et `TH` : le format des bordereaux Tianhui Hengyuan. Peek le vérifie auprès du suivi de Tianhui Hengyuan (ci-dessous). |
+| `TH48291736054CN` | `TH`, onze chiffres et `CN` : l’autre format de Tianhui Hengyuan. |
 | `AT482917367TH` | Seulement neuf chiffres. Deux lettres, neuf chiffres et `TH` forment un numéro postal international de Thailand Post, pas de Tianhui Hengyuan. |
 | `AT48291736542TH` | Onze chiffres : aucun transporteur du catalogue de Peek n’utilise ce format. Vérifie qu’il n’y a pas un chiffre en trop. |
 
@@ -77,7 +78,7 @@ Peek n’a trouvé aucune coordonnée de contact pour Tianhui Hengyuan : il ne c
 
 ## Suivre un colis Tianhui Hengyuan avec Peek
 
-[Peek](/) ne peut pas être certain qu’un numéro appartient à Tianhui Hengyuan d’après sa seule forme : `AT`, dix chiffres et `TH` constituent seulement une correspondance faible. Colle-le tout de même : Peek suit plus de 5 500 transporteurs. Pendant l’ajout, Peek interroge le suivi de Tianhui Hengyuan (« Vérification des services de suivi… ») et affiche « Tianhui Hengyuan a ce colis. » lorsque le suivi connaît le numéro. Sinon, appuie sur « Changer » et choisis Tianhui Hengyuan (taper `天汇恒源` ou `THHY` le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà ajouté. Procède de même pour une référence vendeur : Peek affiche alors le numéro propre de la commande sous le libellé « Tianhui Hengyuan le suit sous le numéro ». Peek supprime toutefois les tirets, si bien qu’une référence avec tirets ne peut pas être trouvée via Peek : demande au vendeur le numéro `AT…TH`.
+[Peek](/) reconnaît tout de suite Tianhui Hengyuan à l’un ou l’autre format (« Transporteur détecté »). Pour une référence vendeur, appuie sur « Changer » et choisis Tianhui Hengyuan (taper `天汇恒源` ou `THHY` le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà ajouté : Peek affiche alors le numéro propre de la commande sous le libellé « Tianhui Hengyuan le suit sous le numéro ». Peek supprime toutefois les tirets, si bien qu’une référence avec tirets ne peut pas être trouvée via Peek : demande au vendeur le numéro du bordereau.
 
 Peek lit directement le suivi de Tianhui Hengyuan et affiche le statut, chaque ligne avec son lieu, et le pays de destination lorsqu’il figure au dossier. Les heures sont lues sur l’heure de Pékin et affichées dans ton fuseau horaire (« Heures dans ton fuseau horaire : » suivi de son nom). Peek laisse de côté poids, frais, signature et preuve de livraison éventuellement présents dans le dossier, et n’affiche aucune date de livraison estimée puisque Tianhui Hengyuan n’en donne pas.
 
@@ -91,7 +92,7 @@ Tant que tu as le colis ouvert dans Peek, il vérifie directement jusqu’à tou
 
 ### Qu’est-ce que Tianhui Hengyuan (THHY) ?
 
-Un transitaire chinois, 天汇恒源, également écrit THHY ou TH, dont le suivi tourne sur la plateforme Hualei. Le catalogue de Peek recense deux raisons sociales : 深圳市天汇恒源供应链有限公司 et 广州市天慧恒源供应链有限公司, des sociétés de chaîne logistique (供应链) de Shenzhen et de Guangzhou. Ses bordereaux portent le format `AT`, dix chiffres et `TH`.
+Un transitaire chinois, 天汇恒源, également écrit THHY ou TH, dont le suivi tourne sur la plateforme Hualei. Le catalogue de Peek recense deux raisons sociales : 深圳市天汇恒源供应链有限公司 et 广州市天慧恒源供应链有限公司, des sociétés de chaîne logistique (供应链) de Shenzhen et de Guangzhou. Ses bordereaux portent le format `AT`, dix chiffres et `TH`, ou `TH`, onze chiffres et `CN`.
 
 ### Un numéro AT…TH est-il un numéro Thailand Post ?
 
@@ -110,5 +111,5 @@ Peek ne le sait pas, et les dossiers de Tianhui Hengyuan ne contiennent pas de n
 Le vendeur chez qui tu as commandé : c’est lui qui a confié l’envoi à Tianhui Hengyuan. Peek ne connaît aucun site web ni aucune coordonnée de contact pour Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – noms et raisons sociales, plateforme Hualei, suivi sur adresse nue en HTTP sans lien publié, format AT…TH et correspondance faible, recherche par numéro ou référence avec tirets, lignes propres du transitaire et de la plateforme en anglais, lignes scénarisées du suivi personnalisé et comment les repérer, heure de Pékin, réponse pour numéro inconnu, absence de numéro postal au dossier, règle de relais Swiss Post et formats Swiss Post, ce que Peek affiche, retient, écarte et transmet
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – noms et raisons sociales, plateforme Hualei, suivi sur adresse nue en HTTP sans lien publié, formats AT…TH et TH…CN, recherche par numéro ou référence avec tirets, lignes propres du transitaire et de la plateforme en anglais, lignes scénarisées du suivi personnalisé et comment les repérer, heure de Pékin, réponse pour numéro inconnu, absence de numéro postal au dossier, règle de relais Swiss Post et formats Swiss Post, ce que Peek affiche, retient, écarte et transmet
 :::

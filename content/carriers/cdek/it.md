@@ -55,7 +55,7 @@ Le tappe ti dicono con quale modalità arriva il pacco.
 
 **Al punto di ritiro o locker.** Dopo `Отправлен в пункт выдачи`, attendi `Поступил. Заберите заказ` per andare a ritirarlo.
 
-La pagina d’ordine su my.cdek.ru riporta punto di ritiro, indirizzo, contatti, orari e scadenza di ritiro. Anche Peek mostra indirizzo e ultimo giorno; telefono e orari li trovi lì. Poiché il sito principale cdek.ru blocca gli accessi automatici, questa pagina non indica tempi di consegna, giacenza o numero di tentativi. Vedi [pacchi non ritirati](guide:uncollected-parcel), [consegna mancata](guide:missed-delivery) e [armadietti per pacchi](guide:parcel-lockers).
+La pagina d’ordine su my.cdek.ru riporta punto di ritiro, indirizzo, contatti, orari e scadenza di ritiro. Anche Peek mostra indirizzo e scadenza; telefono e orari li trovi lì. Poiché il sito principale cdek.ru blocca gli accessi automatici, questa pagina non indica tempi di consegna, giacenza o numero di tentativi. Vedi [pacchi non ritirati](guide:uncollected-parcel), [consegna mancata](guide:missed-delivery) e [armadietti per pacchi](guide:parcel-lockers).
 
 **Dall’estero.** `Принят СДЭК на территории РФ` indica che CDEK ha preso in carico un pacco estero in Russia. Senza accesso alle pagine ufficiali di cdek.ru, questa pagina non elenca tariffe o regole doganali; vedi [pacchi fermi in dogana](guide:customs).
 

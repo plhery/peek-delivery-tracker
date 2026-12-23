@@ -6,15 +6,16 @@ published: 2026-11-27
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, även skrivet THHY eller TH) är en kinesisk speditör vars 14-teckens fraktsedlar börjar med `AT`, följt av tio siffror och `TH`. Klistra in ditt `AT…TH`-nummer i fältet ovan för att se verkliga skanningar: Peek känner inte till någon webbplats för företaget, och efter företagets egna första skanningar lägger dess Hualei-spårning till skriptade rader som inte visar var ditt paket faktiskt befinner sig.
+Tianhui Hengyuan (天汇恒源, även skrivet THHY eller TH) är en kinesisk speditör vars fraktsedlar har `AT`, tio siffror och `TH`, eller `TH`, elva siffror och `CN`. Klistra in ditt nummer i fältet ovan för att se verkliga skanningar: Peek känner inte till någon webbplats för företaget, och efter företagets egna första skanningar lägger dess Hualei-spårning till skriptade rader som inte visar var ditt paket faktiskt befinner sig.
 
 ## Tianhui Hengyuan spårningsnummer: hur det ser ut
 
-Tianhui Hengyuans fraktsedlar består av `AT`, tio siffror och `TH`, 14 tecken totalt. De kommer från en nummerregel i Hualei (华磊), speditörsplattformen som spårningen körs på. Med påhittade siffror:
+Tianhui Hengyuans fraktsedlar består av `AT`, tio siffror och `TH` (14 tecken), eller `TH`, elva siffror och `CN` (15 tecken). De kommer från en nummerregel i Hualei (华磊), speditörsplattformen som spårningen körs på. Med påhittade siffror:
 
 | Nummer | Vad det är |
 | --- | --- |
 | `AT4829173654TH` | `AT`, tio siffror och `TH`: formatet för Tianhui Hengyuans fraktsedlar. Peek kontrollerar det mot Tianhui Hengyuans spårning (nedan). |
+| `TH48291736054CN` | `TH`, elva siffror och `CN`: Tianhui Hengyuans andra format. |
 | `AT482917367TH` | Bara nio siffror. Två bokstäver, nio siffror och `TH` är formatet för ett internationellt postnummer från Thailand Post, inte Tianhui Hengyuan. |
 | `AT48291736542TH` | Elva siffror: ingen transportör i Peeks katalog använder denna form. Kontrollera om det är en siffra för mycket. |
 
@@ -77,7 +78,7 @@ Peek hittade inga kontaktuppgifter för Tianhui Hengyuan: det känner inte till 
 
 ## Spåra ett Tianhui Hengyuan-paket med Peek
 
-[Peek](/) kan inte vara säker på Tianhui Hengyuan enbart utifrån numrets form: `AT`, tio siffror och `TH` är bara en svag träff. Klistra in det ändå: Peek följer över 5 500 transportörer. Medan du lägger till paketet frågar Peek Tianhui Hengyuans spårning ("Checking tracking services…") och visar "Tianhui Hengyuan has this parcel." när spårningen känner till numret. Annars trycker du "Change" och väljer Tianhui Hengyuan (att söka på 天汇恒源 eller THHY hittar den också), eller använder "Change carrier" på ett redan tillagt paket. Gör likadant för en säljarreferens: då visar Peek orderns eget nummer med "Tianhui Hengyuan tracks this as". Peek tar dock bort bindestreck, så en referens med bindestreck hittas inte via Peek — be säljaren om `AT…TH`-numret.
+[Peek](/) känner genast igen Tianhui Hengyuan på båda formaten ("Detected carrier"). För en säljarreferens trycker du "Change" och väljer Tianhui Hengyuan (att söka på 天汇恒源 eller THHY hittar den också), eller använder "Change carrier" på ett redan tillagt paket: då visar Peek orderns eget nummer med "Tianhui Hengyuan tracks this as". Peek tar dock bort bindestreck, så en referens med bindestreck hittas inte via Peek — be säljaren om fraktsedelsnumret.
 
 Peek läser Tianhui Hengyuans egen spårning och visar status, varje rad med sin plats samt destinationslandet när posten ger det. Tider läses i Pekingtid och visas i din enhets tidszon. Peek utelämnar vikt, avgifter, signatur och leveransbevis som posten kan innehålla, och visar inget förväntat leveransdatum eftersom Tianhui Hengyuan inte ger något.
 
@@ -91,7 +92,7 @@ Medan paketet är öppet i Peek kontrollerar Peek upp till var 10:e minut, och v
 
 ### Vad är Tianhui Hengyuan (THHY / 天汇恒源)?
 
-En kinesisk speditör, 天汇恒源 (även THHY eller TH), vars spårning körs på speditörsplattformen Hualei. Peeks katalog listar två företagsnamn: 深圳市天汇恒源供应链有限公司 och 广州市天慧恒源供应链有限公司. Fraktsedlarna har formatet `AT`, tio siffror och `TH`.
+En kinesisk speditör, 天汇恒源 (även THHY eller TH), vars spårning körs på speditörsplattformen Hualei. Peeks katalog listar två företagsnamn: 深圳市天汇恒源供应链有限公司 och 广州市天慧恒源供应链有限公司. Fraktsedlarna har formatet `AT`, tio siffror och `TH`, eller `TH`, elva siffror och `CN`.
 
 ### Tillhör ett AT…TH-spårningsnummer Thailand Post eller Tianhui Hengyuan?
 
@@ -110,5 +111,5 @@ Peek vet inte, och Tianhui Hengyuans poster anger inget nummer från något post
 Säljaren du beställde från, eftersom säljaren bokade transporten hos Tianhui Hengyuan. Peek känner inte till någon webbplats eller kontaktuppgifter för Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names and company names, Hualei platform, the tracker on a bare address over plain HTTP and no link published, AT…TH number shape and its weak match, search by number or reference with its dashes, the forwarder's and the platform's own lines and their English, the custom track's scripted lines and how to spot them, Beijing clock, the answer for an unknown number, no post number on the record, the Swiss Post handover rule and Swiss Post's number shapes, what Peek shows, holds back, leaves out and hands over
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names and company names, Hualei platform, the tracker on a bare address over plain HTTP and no link published, AT…TH and TH…CN number shapes, search by number or reference with its dashes, the forwarder's and the platform's own lines and their English, the custom track's scripted lines and how to spot them, Beijing clock, the answer for an unknown number, no post number on the record, the Swiss Post handover rule and Swiss Post's number shapes, what Peek shows, holds back, leaves out and hands over
 :::

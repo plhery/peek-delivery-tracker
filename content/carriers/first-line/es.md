@@ -3,7 +3,7 @@ title: FIRST LINE seguimiento: números 1ST, estados y entrega
 description: Sigue tu paquete de FIRST LINE (壹号专线) desde China: cómo es un número 1ST, qué significa cada estado, quién lo entrega y a quién preguntar si se para.
 slug: first-line-seguimiento
 published: 2026-11-02
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) es una empresa de logística de Shenzhen, fundada en 2018, que envía paquetes de tiendas online desde China, sobre todo a Estados Unidos, y en destino se los da a un transportista local. Forma parte del grupo 1ST (一代国际集团). Para seguir tu paquete, pega el número en la casilla de arriba o búscalo en la web de seguimiento de firstline56.com, que admite hasta 5 números a la vez.
@@ -83,7 +83,7 @@ Son canales para los vendedores que contratan a FIRST LINE: pregúntale al vende
 
 ## Seguir un paquete de FIRST LINE con Peek
 
-[Peek](/) reconoce al momento un número 1ST con 11 cifras, en mayúsculas o minúsculas, con o sin espacios, y lo sigue con FIRST LINE. Peek no lee enlaces de la web de FIRST LINE: pega solo el número.
+[Peek](/) reconoce al momento un número 1ST con 11 cifras, en mayúsculas o minúsculas, con o sin espacios, y lo sigue con FIRST LINE. Los que empiezan por `1ST18` son de otro transitario, 3PE Express, y Peek los asigna a él. Peek no lee enlaces de la web de FIRST LINE: pega solo el número.
 
 Peek muestra el estado, el historial (hasta 100 escaneos) y el lugar de cada escaneo sin su código postal. Lee cada hora con el reloj del lugar del escaneo (en China y Hong Kong, la hora de China) y te la muestra en la zona horaria de tu dispositivo.
 

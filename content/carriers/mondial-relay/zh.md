@@ -71,7 +71,7 @@ Mondial Relay 官方查询页面仅提供法语（比利时站提供法语或荷
 
 ## 使用 Peek 查询 Mondial Relay 包裹
 
-[Peek](/) 会直接识别 26 位完整面单条码。若是 8 位、10 位、12 位或 14 位数字，由于多家快递共用这些长度，Peek 可能不会自动给出 Mondial Relay；Peek 只会对 InPost 西班牙的 `FV` 单号（`FV` 加 8 位数字）主动向 Mondial Relay 核验。如果没有快递公司或物流查询服务认领一个 8 位单号，且你位于法国、比利时、卢森堡、西班牙、葡萄牙或荷兰，Peek 会直接推荐 Mondial Relay 并弹出收件邮编输入框。其他情况下，可点击“更换”手动选择 Mondial Relay，或直接粘贴 mondialrelay.fr、.be、.nl 或 .com 的查询链接（西班牙和葡萄牙站点的链接不会被读取）。
+[Peek](/) 会直接识别 26 位完整面单条码。若是 8 位、12 位或 14 位数字，由于多家快递共用这些长度，Peek 可能不会自动给出 Mondial Relay。对于 10 位数字，如果你在法国、比利时、卢森堡、西班牙、葡萄牙或荷兰查询，Peek 会主动向 Mondial Relay 核验；对 InPost 西班牙的 `FV` 单号（`FV` 加 8 位数字）也是如此。如果没有快递公司或物流查询服务认领一个 8 位单号，且你位于法国、比利时、卢森堡、西班牙、葡萄牙或荷兰，Peek 会直接推荐 Mondial Relay 并弹出收件邮编输入框。其他情况下，可点击“更换”手动选择 Mondial Relay，或直接粘贴 mondialrelay.fr、.be、.nl 或 .com 的查询链接（西班牙和葡萄牙站点的链接不会被读取）。
 
 使用 8 位单号查询时还需要填写“收件邮编”：先只输入单号，再在对应栏位填写邮编。Peek 会按你输入的原文与收件人邮编比对，支持各国邮编格式，但葡萄牙邮编必须填满全部七位数字（例如 `1234-567`，连字符可省略）。邮编错误会显示为查无此件。邮编会发送给 Mondial Relay，必要时也会发送给物流查询服务。
 
@@ -127,5 +127,5 @@ Peek 会在地图上标出每条扫描对应的物流站点，同时在官方提
 - [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – 西班牙热线与 5 天保管期
 - [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – 葡萄牙热线与 5 天保管期
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – 5 天或 8 天保管期说明
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容、14 位单号、状态名称与阶段、仅对 `FV` 单号向 Mondial Relay 核验
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容、14 位单号、状态名称与阶段、对 10 位单号和 `FV` 单号向 Mondial Relay 核验
 :::

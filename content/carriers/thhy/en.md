@@ -6,15 +6,16 @@ published: 2026-10-30
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, also written THHY or TH) is a Chinese cross-border forwarder whose 14-character waybills start with `AT`, followed by ten digits and `TH`. Paste your `AT…TH` number in the box above to check real scans: Peek knows of no website for the company, and after its own early scans its Hualei tracker appends scripted lines that don't show where your parcel really is.
+Tianhui Hengyuan (天汇恒源, also written THHY or TH) is a Chinese cross-border forwarder whose waybills are `AT`, ten digits and `TH`, or `TH`, eleven digits and `CN`. Paste your number in the box above to check real scans: Peek knows of no website for the company, and after its own early scans its Hualei tracker appends scripted lines that don't show where your parcel really is.
 
 ## Tianhui Hengyuan tracking number: what it looks like
 
-Tianhui Hengyuan's waybills are AT, ten digits and TH, 14 characters in all. They come from a number rule of Hualei (华磊), the forwarder platform its tracker runs on. With invented digits:
+Tianhui Hengyuan's waybills are AT, ten digits and TH (14 characters), or TH, eleven digits and CN (15 characters). They come from a number rule of Hualei (华磊), the forwarder platform its tracker runs on. With invented digits:
 
 | Number | What it is |
 | --- | --- |
 | `AT4829173654TH` | AT, ten digits and TH: the layout of Tianhui Hengyuan's waybills. Peek checks it with Tianhui Hengyuan's tracker (below). |
+| `TH48291736054CN` | TH, eleven digits and CN: Tianhui Hengyuan's other layout. |
 | `AT482917367TH` | Only nine digits. Two letters, nine digits and TH is the layout of an international postal number from Thailand Post, not Tianhui Hengyuan's. |
 | `AT48291736542TH` | Eleven digits: no carrier in Peek's catalog uses this layout. Check for a digit too many. |
 
@@ -77,7 +78,7 @@ Peek found no contact details for Tianhui Hengyuan: it knows of no website for t
 
 ## Track a Tianhui Hengyuan parcel with Peek
 
-[Peek](/) can't be sure of a Tianhui Hengyuan number by its shape alone: AT, ten digits and TH is only a weak match. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek asks Tianhui Hengyuan's tracker ("Checking tracking services…") and shows "Tianhui Hengyuan has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Tianhui Hengyuan (typing 天汇恒源 or THHY finds it too), or use "Change carrier" on a parcel you already added. Do the same for a seller's reference: Peek then shows the order's own number, labelled "Tianhui Hengyuan tracks this as". Peek drops dashes, though, so a reference with dashes isn't found through Peek: ask the seller for the AT…TH number.
+[Peek](/) names Tianhui Hengyuan at once from either layout ("Detected carrier"). For a seller's reference, press "Change" and pick Tianhui Hengyuan (typing 天汇恒源 or THHY finds it too), or use "Change carrier" on a parcel you already added: Peek then shows the order's own number, labelled "Tianhui Hengyuan tracks this as". Peek drops dashes, though, so a reference with dashes isn't found through Peek: ask the seller for the waybill number.
 
 Peek reads Tianhui Hengyuan's own tracker and shows the status, each line with its place, and the destination country when Tianhui Hengyuan's record gives it. Times are read on Beijing time and shown in your device's time zone. Peek leaves out the weight, fees, signature and proof of delivery Tianhui Hengyuan's record can hold, and shows no expected delivery date: Tianhui Hengyuan gives none.
 
@@ -91,7 +92,7 @@ While you have the parcel open in Peek, it checks up to every 10 minutes, and ho
 
 ### What is Tianhui Hengyuan (THHY / 天汇恒源)?
 
-A Chinese forwarder, 天汇恒源, also written THHY or TH, whose tracker runs on the Hualei forwarder platform. Peek's catalog lists two company names for it, 深圳市天汇恒源供应链有限公司 and 广州市天慧恒源供应链有限公司, a Shenzhen and a Guangzhou supply-chain (供应链) company by their names. Its waybills are AT, ten digits and TH.
+A Chinese forwarder, 天汇恒源, also written THHY or TH, whose tracker runs on the Hualei forwarder platform. Peek's catalog lists two company names for it, 深圳市天汇恒源供应链有限公司 and 广州市天慧恒源供应链有限公司, a Shenzhen and a Guangzhou supply-chain (供应链) company by their names. Its waybills are AT, ten digits and TH, or TH, eleven digits and CN.
 
 ### Is an AT…TH tracking number Thailand Post or Tianhui Hengyuan?
 
@@ -110,5 +111,5 @@ Peek doesn't know, and Tianhui Hengyuan's records name no post number: ask the s
 The seller you ordered from: it booked the parcel with Tianhui Hengyuan. Peek knows of no website or contact details for Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names and company names, Hualei platform, the tracker on a bare address over plain HTTP and no link published, AT…TH number shape and its weak match, search by number or reference with its dashes, the forwarder's and the platform's own lines and their English, the custom track's scripted lines and how to spot them, Beijing clock, the answer for an unknown number, no post number on the record, the Swiss Post handover rule and Swiss Post's number shapes, what Peek shows, holds back, leaves out and hands over
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – names and company names, Hualei platform, the tracker on a bare address over plain HTTP and no link published, AT…TH and TH…CN number shapes, search by number or reference with its dashes, the forwarder's and the platform's own lines and their English, the custom track's scripted lines and how to spot them, Beijing clock, the answer for an unknown number, no post number on the record, the Swiss Post handover rule and Swiss Post's number shapes, what Peek shows, holds back, leaves out and hands over
 :::

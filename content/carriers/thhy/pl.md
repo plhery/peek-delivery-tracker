@@ -6,15 +6,16 @@ published: 2026-11-22
 updated: 2026-12-23
 ---
 
-Tianhui Hengyuan (天汇恒源, zapisywane też jako THHY lub TH) to chiński spedytor. Jeśli sklep w Chinach nadał przez niego twoje zamówienie, numer ma postać `AT`, dziesięć cyfr i `TH` — wklej go w polu powyżej. Peek nie zna żadnej strony internetowej tej firmy, a jej śledzenie działa pod gołym adresem serwera. Czytaj te zapisy ostrożnie: po pierwszych własnych wpisach Tianhui Hengyuan kolejne są generowane według skryptu i nie pokazują, gdzie faktycznie znajduje się paczka.
+Tianhui Hengyuan (天汇恒源, zapisywane też jako THHY lub TH) to chiński spedytor. Jeśli sklep w Chinach nadał przez niego twoje zamówienie, numer ma postać `AT`, dziesięć cyfr i `TH` albo `TH`, jedenaście cyfr i `CN` — wklej go w polu powyżej. Peek nie zna żadnej strony internetowej tej firmy, a jej śledzenie działa pod gołym adresem serwera. Czytaj te zapisy ostrożnie: po pierwszych własnych wpisach Tianhui Hengyuan kolejne są generowane według skryptu i nie pokazują, gdzie faktycznie znajduje się paczka.
 
 ## Numer śledzenia Tianhui Hengyuan: jak wygląda
 
-Listy przewozowe Tianhui Hengyuan składają się z `AT`, dziesięciu cyfr i `TH` — łącznie 14 znaków. Powstają według reguły numeracji platformy spedycyjnej Hualei (华磊), na której działa tracker. Ze zmyślonymi cyframi:
+Listy przewozowe Tianhui Hengyuan składają się z `AT`, dziesięciu cyfr i `TH` (14 znaków) albo z `TH`, jedenastu cyfr i `CN` (15 znaków). Powstają według reguły numeracji platformy spedycyjnej Hualei (华磊), na której działa tracker. Ze zmyślonymi cyframi:
 
 | Numer (zmyślony) | Co to jest |
 | --- | --- |
 | `AT4829173654TH` | `AT`, dziesięć cyfr i `TH`: układ listów przewozowych Tianhui Hengyuan. Peek sprawdza go w śledzeniu Tianhui Hengyuan (niżej). |
+| `TH48291736054CN` | `TH`, jedenaście cyfr i `CN`: drugi układ Tianhui Hengyuan. |
 | `AT482917367TH` | Tylko dziewięć cyfr. Dwie litery, dziewięć cyfr i `TH` to międzynarodowy numer pocztowy Thailand Post, nie Tianhui Hengyuan. |
 | `AT48291736542TH` | Jedenaście cyfr: żaden przewoźnik w katalogu Peek nie używa takiego układu. Sprawdź, czy nie ma jednej cyfry za dużo. |
 
@@ -77,7 +78,7 @@ Peek nie znalazł żadnych danych kontaktowych Tianhui Hengyuan: nie zna strony 
 
 ## Śledzenie paczki Tianhui Hengyuan w Peek
 
-[Peek](/) nie rozpoznaje numeru Tianhui Hengyuan z pewnością po samym układzie: `AT`, dziesięć cyfr i `TH` to tylko słabe dopasowanie. Wklej go mimo to: Peek obsługuje ponad 5500 przewoźników. Podczas dodawania Peek pyta tracker Tianhui Hengyuan („Sprawdzanie usług śledzenia…”) i pokazuje „Tianhui Hengyuan ma tę przesyłkę.”, jeśli tracker zna numer. W przeciwnym razie stuknij „Zmień” i wybierz Tianhui Hengyuan (wpisanie `天汇恒源` lub `THHY` również go znajdzie) albo użyj „Zmień przewoźnika” w już dodanej przesyłce. Tak samo postąp z referencją sprzedawcy: Peek wyświetli wtedy własny numer zamówienia pod etykietą „Tianhui Hengyuan śledzi przesyłkę pod numerem”. Peek usuwa jednak myślniki, więc referencji z myślnikami nie znajdzie — poproś sprzedawcę o numer `AT…TH`.
+[Peek](/) od razu rozpoznaje Tianhui Hengyuan po obu układach („Wykryty przewoźnik”). Przy referencji sprzedawcy stuknij „Zmień” i wybierz Tianhui Hengyuan (wpisanie `天汇恒源` lub `THHY` również go znajdzie) albo użyj „Zmień przewoźnika” w już dodanej przesyłce: Peek wyświetli wtedy własny numer zamówienia pod etykietą „Tianhui Hengyuan śledzi przesyłkę pod numerem”. Peek usuwa jednak myślniki, więc referencji z myślnikami nie znajdzie — poproś sprzedawcę o numer listu przewozowego.
 
 Peek czyta bezpośrednio tracker Tianhui Hengyuan i pokazuje status, każdą linię z miejscem oraz kraj docelowy, jeśli widnieje w zapisie. Godziny są odczytywane w czasie pekińskim i wyświetlane w strefie czasowej twojego urządzenia („Godziny w twojej strefie czasowej:”). Peek pomija wagę, opłaty, podpis i potwierdzenie odbioru, jakie zapis może zawierać, i nie wyświetla przewidywanej daty dostawy, ponieważ Tianhui Hengyuan żadnej nie podaje.
 
@@ -91,7 +92,7 @@ Dopóki masz przesyłkę otwartą w Peek, aplikacja sprawdza bezpośrednio nawet
 
 ### Czym jest Tianhui Hengyuan (THHY)?
 
-To chiński spedytor, 天汇恒源, zapisywany też jako THHY lub TH, którego śledzenie działa na platformie Hualei. Katalog Peek wymienia dwie nazwy spółek: 深圳市天汇恒源供应链有限公司 oraz 广州市天慧恒源供应链有限公司 — firmy logistyczne (供应链) z Shenzhen i Kantonu. Jego listy przewozowe mają format `AT`, dziesięć cyfr i `TH`.
+To chiński spedytor, 天汇恒源, zapisywany też jako THHY lub TH, którego śledzenie działa na platformie Hualei. Katalog Peek wymienia dwie nazwy spółek: 深圳市天汇恒源供应链有限公司 oraz 广州市天慧恒源供应链有限公司 — firmy logistyczne (供应链) z Shenzhen i Kantonu. Jego listy przewozowe mają format `AT`, dziesięć cyfr i `TH` albo `TH`, jedenaście cyfr i `CN`.
 
 ### Czy numer AT…TH należy do Thailand Post?
 
@@ -110,5 +111,5 @@ Peek tego nie wie, a zapisy Tianhui Hengyuan nie podają numeru pocztowego: zapy
 Ze sprzedawcą, u którego kupiłeś: to on zlecił przewóz Tianhui Hengyuan. Peek nie zna strony internetowej ani danych kontaktowych Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nazwy i spółki, platforma Hualei, tracker pod gołym adresem HTTP bez publikowanego linku, układ AT…TH i słabe dopasowanie, wyszukiwanie po numerze lub referencji z myślnikami, własne linie spedytora i platformy po angielsku, wiersze ze skryptu i jak je rozpoznać, czas pekiński, odpowiedź dla nieznanego numeru, brak numeru pocztowego w zapisie, zasada przekazania do Swiss Post i układy Swiss Post, co Peek wyświetla, wstrzymuje, pomija i przekazuje
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nazwy i spółki, platforma Hualei, tracker pod gołym adresem HTTP bez publikowanego linku, układy AT…TH i TH…CN, wyszukiwanie po numerze lub referencji z myślnikami, własne linie spedytora i platformy po angielsku, wiersze ze skryptu i jak je rozpoznać, czas pekiński, odpowiedź dla nieznanego numeru, brak numeru pocztowego w zapisie, zasada przekazania do Swiss Post i układy Swiss Post, co Peek wyświetla, wstrzymuje, pomija i przekazuje
 :::

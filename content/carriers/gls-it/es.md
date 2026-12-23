@@ -39,7 +39,7 @@ El seguimiento de GLS Italy muestra estos textos en inglés en gls-group.com/IT/
 | `Delivery scheduled during the day.` | En reparto hoy. |
 | `Parcel not delivered as the consignee was absent, please book redelivery within 3 working days as per instructions provided by email or sms.` | No había nadie. Usa el enlace del correo o SMS de GLS. |
 | `Not in delivery. Awaiting instructions by link included in received email or sms` | Retenido en depósito hasta que programes nueva entrega por ese enlace. |
-| `Available for collection at GLS POINT.` | Disponible en un GLS Point; el seguimiento no indica cuál. |
+| `Available for collection at GLS POINT.` | Disponible en un GLS Point; Peek muestra su nombre y dirección cuando GLS los da. |
 | `Delivered.` | Entregado en puerta o recogido en un GLS Point. |
 
 La FAQ de GLS añade más etiquetas. `AWAITING SENDER’S INSTRUCTIONS – SHIPMENT IN STORAGE` significa que el paquete está retenido y el remitente debe gestionar la nueva entrega: en compras online, escribe a la tienda. `REFUSED` e `INCOMPLETE OR INCORRECT ADDRESS` solo puede liberarlos el remitente. `SHIPMENT WAITING IN STORAGE` indica que te espera en el depósito con documento de identidad y el número GLS.
@@ -83,7 +83,7 @@ Canales de GLS Italy:
 
 Los horarios de GLS Italy llegan sin zona horaria: Peek los lee en hora italiana y muestra el historial de GLS Italy. Cuando el último escaneo tiene fecha pero no hora, Peek toma los horarios de los servicios de seguimiento universales que conozcan el envío. También se muestra el peso.
 
-Como día previsto muestra el que anuncia un escaneo del depósito (el siguiente día laborable o en dos días laborables) o el que reservas tras una entrega fallida: GLS lo escribe `Consegna prenotata il` y la fecha, en italiano incluso entre estados ingleses. Cuando GLS deja el paquete en un GLS Point, muestra su nombre y dirección. No muestra el remitente y descarta tu nombre; tu ciudad, que GLS da con la dirección de entrega, marca el final de la ruta en tu propio mapa, y los enlaces compartidos nunca la muestran. No sigue paquetes reenviados o devueltos con otro número, y los envíos antiguos aparecen como no encontrados.
+Como día previsto, Peek muestra el que anuncia un escaneo del depósito (el siguiente día laborable o en los próximos días laborables) o el que reservas tras una entrega fallida: GLS lo escribe `Consegna prenotata il` y la fecha, en italiano incluso entre estados ingleses. Cuando GLS deja el paquete en un GLS Point, Peek muestra el nombre y la dirección del punto. No muestra el remitente y descarta tu nombre; tu ciudad, que GLS da con la dirección de entrega, marca el final de la ruta en tu propio mapa, y los enlaces compartidos nunca la muestran. No sigue paquetes reenviados o devueltos con otro número, y los envíos antiguos aparecen como no encontrados.
 
 ## Preguntas sobre el seguimiento de GLS en Italia
 

@@ -39,7 +39,7 @@ GLS 意大利网站在 gls-group.com/IT/en 显示英语状态（/IT/it 显示意
 | `Delivery scheduled during the day.` | 今天已安排出车派送。 |
 | `Parcel not delivered as the consignee was absent, please book redelivery within 3 working days as per instructions provided by email or sms.` | 上门无人签收，请在 3 个工作日内按邮件或短信中的指引预约重新派送。 |
 | `Not in delivery. Awaiting instructions by link included in received email or sms` | 包裹暂存网点，等待你通过邮件或短信里的链接提交派送指示。 |
-| `Available for collection at GLS POINT.` | 已在 GLS Point 自提点等待领取（轨迹不直接写明具体哪家店）。 |
+| `Available for collection at GLS POINT.` | 已在 GLS Point 自提点等待领取；GLS 给出时，Peek 会显示该自提点的名称和地址。 |
 | `Delivered.` | 已送达门口或已在 GLS Point 取走。 |
 
 GLS 常见问题页还解释了其他几种状态：`AWAITING SENDER’S INSTRUCTIONS – SHIPMENT IN STORAGE` 表示包裹已进入滞留保管，必须由寄件人安排重派（网购订单请联系商家）；`REFUSED` 和 `INCOMPLETE OR INCORRECT ADDRESS` 也只能由寄件人解除并放行；`SHIPMENT WAITING IN STORAGE` 表示包裹在网点等你携带身份证件和 GLS 单号自提。
@@ -83,7 +83,7 @@ GLS 意大利官方客服渠道：
 
 GLS 意大利扫描时间不带时区，Peek 按意大利时间解析并展示 GLS 意大利官方历史。当最新扫描只给日期不给时刻时，Peek 会借助查到该包裹的物流查询服务补全时间轴。Peek 也会显示包裹重量。
 
-Peek 显示的预计派送日期，是网点扫描中写明的日期（下一个工作日或两个工作日内），或派送未成功后你自行预约的新派送日：GLS 即使在英文轨迹中也以意大利语写作 `Consegna prenotata il` 加日期。GLS 把包裹留在 GLS Point 时，Peek 会显示该网点的名称和地址。Peek 不显示寄件人，也会隐去你的姓名；GLS 随收件地址给出的城镇只用于在你本人的地图上标出路线终点，绝不会出现在分享链接里。转寄或退回时若换了新单号，Peek 不会继续跟踪，过久的历史运单也会返回未找到。
+Peek 显示的预计派送日期，是网点扫描中写明的日期（下一个工作日或接下来几个工作日内），或派送未成功后你自行预约的新派送日：GLS 即使在英文轨迹中也以意大利语写作 `Consegna prenotata il` 加日期。GLS 把包裹留在 GLS Point 时，Peek 会显示该自提点的名称和地址。Peek 不显示寄件人，也会隐去你的姓名；GLS 随收件地址给出的城镇只用于在你本人的地图上标出路线终点，绝不会出现在分享链接里。转寄或退回时若换了新单号，Peek 不会继续跟踪，过久的历史运单也会返回未找到。
 
 ## GLS 意大利查询常见问题
 

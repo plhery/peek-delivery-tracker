@@ -3,7 +3,7 @@ title: Ukrposhta sporing: Ukraine Post-numre, statuser og told
 description: Spor en Ukrposhta-pakke (Ukraine Post): 13-cifrede og UA-numre, statusbetydninger, told og afhentning i filial samt overdragelse til Royal Mail og udlandet.
 slug: ukrposhta-sporing
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-23
 ---
 
 Ukrposhta (Укрпошта) er Ukraines nationale postvæsen. Spor en pakke ved at indsætte nummeret i feltet ovenfor, på track.ukrposhta.ua eller i Ukrposhta-appen: 13 cifre inden for Ukraine, eller to bogstaver, ni cifre og to bogstaver til eller fra udlandet (`UA`, når den er indleveret i Ukraine). For pakker til eller fra udlandet kan Peek også følge overdragelsen hos partnerpostvæsenet under det samme internationale nummer.
@@ -67,7 +67,7 @@ Ved 13 cifre med Ukrposhtas kontrolciffer spørger [Peek](/) Ukrposhta sammen me
 
 Et nummer fra et andet lands postvæsen tilbydes ikke Ukrposhta. Når forsendelsen er på vej til Ukraine, kan Peek følge den til Ukrposhta, eller du kan vælge "Ukrposhta" med "Change".
 
-Peek læser tjenesten bag Ukrposhtas app; når den tjeneste fejler eller ikke kender en forsendelse til eller fra udlandet, åbner Peek Ukrposhtas sporingsside i en browser på sin server. Den viser hvert trin på et kort med sted og land, toldtrinnene og tidspunktet, hvor den blev leveret. Ukrposhta opgiver sine tidspunkter uden tidszone: Peek læser et trin i Ukraine efter Kyiv-tid og udleder tidszonen for et trin i udlandet ud fra stedet eller de omkringliggende trin, så det tidspunkt kan afvige; hvert tidspunkt vises i din enheds tidszone. Peek viser ingen forventet ankomstdag og udelader Ukrposhtas planlagte dato og postnumre; det eneste udleveringssted, der nævnes, er filialen ved `Arrived to the Branch`. Statuser beholder Ukrposhtas engelske ordlyd, inklusive `Final delivery`.
+Peek læser tjenesten bag Ukrposhtas app; når den tjeneste fejler eller ikke kender en forsendelse til eller fra udlandet, åbner Peek Ukrposhtas sporingsside i en browser på sin server. Den viser hvert trin på et kort med sted og land, toldtrinnene og tidspunktet, hvor den blev leveret. Ukrposhta opgiver sine tidspunkter uden tidszone: Peek læser et trin i Ukraine efter Kyiv-tid og udleder tidszonen for et trin i udlandet ud fra stedet eller de omkringliggende trin, så det tidspunkt kan afvige; hvert tidspunkt vises i din enheds tidszone. Peek viser ingen forventet ankomstdag og udelader Ukrposhtas planlagte dato; ved `Arrived to the Branch` viser det filialens by og postnummer som udleveringssted. Statuser beholder Ukrposhtas engelske ordlyd, inklusive `Final delivery`.
 
 Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut. Når forsendelsen er ude til levering, tjekker den op til hvert 2. minut, eller hvert 5. minut når sidste tjek måtte åbne den browser: på den dag, fra kl. 6:00 efter uret for dens seneste scanning (Kyiv-tid i Ukraine), mens Ukrposhtas egen tjeneste eller side svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag). Ellers, og efter to dage uden nyt trin (12 timer mens den viser "Label created" eller "Received by carrier"), tjekker den hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Den kan give dig besked, når status ændrer sig.
 

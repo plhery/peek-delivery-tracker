@@ -3,7 +3,7 @@ title: Rastreamento FIRST LINE: códigos 1ST, status e entrega
 description: Rastreie uma encomenda FIRST LINE (壹号专线) da China: formato do código 1ST, significado de cada status, quem entrega nos EUA e quem procurar se travar.
 slug: rastreamento-first-line
 published: 2026-11-26
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 A FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) é um agente de cargas de Shenzhen que envia encomendas da China em nome de vendedores online, sobretudo para os Estados Unidos, e as repassa a uma transportadora local para a entrega. Ela faz parte do grupo 1ST (一代国际集团), cujos agentes de cargas emitem conhecimentos de transporte iniciados por 1ST. Rastreie sua encomenda na caixa de busca da página inicial de firstline56.com, que abre a página 追踪单号 (rastrear um número) da FIRST LINE, ou no campo acima. A loja informa o código junto aos dados de envio do seu pedido.
@@ -80,7 +80,7 @@ Esses canais atendem os vendedores, que são os clientes da FIRST LINE; ela não
 
 ## Acompanhe uma encomenda FIRST LINE com o Peek
 
-O [Peek](/) identifica a FIRST LINE imediatamente para um código 1ST seguido de 11 dígitos, em maiúsculas ou minúsculas, com ou sem espaços. O Peek não lê links da FIRST LINE, então cole o número em si.
+O [Peek](/) identifica a FIRST LINE imediatamente para um código 1ST seguido de 11 dígitos, em maiúsculas ou minúsculas, com ou sem espaços. Um código que começa com `1ST18` é de outro agente de cargas, a 3PE Express, e é ela que o Peek indica. O Peek não lê links da FIRST LINE, então cole o número em si.
 
 O Peek consulta o rastreador da FIRST LINE e mostra o status, o histórico (até 100 movimentações), o local de cada leitura sem o código postal e o horário lido no relógio daquele local. O rastreador não informa país de destino, empresa entregadora, código da última milha nem comprovante de entrega, então o Peek não mostra esses dados. A única estimativa de entrega possível é uma leitura repassada da USPS do tipo "Out for Delivery, Expected Delivery …": enquanto essa leitura for a mais recente, o Peek exibe a janela daquele dia quando ela vier informada; uma leitura apenas com horário-limite não adiciona estimativa, pois "Saiu para entrega" já indica hoje. O Peek não passa a acompanhar a encomenda pela USPS, GOFO ou UniUni: se o vendedor passar o código da última milha, adicione-o como uma encomenda à parte.
 

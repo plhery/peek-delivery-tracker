@@ -3,7 +3,7 @@ title: FIRST LINE tracking: 1ST numbers, statuses and delivery
 description: Track a FIRST LINE (壹号专线) 1ST parcel from China: the 1ST number, English tracking statuses, USPS/GOFO/UniUni delivery in the US, transit times and support.
 slug: first-line-tracking
 published: 2026-10-21
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, *Shenzhen First Line Supply Chain Co., Ltd.*) is a Shenzhen forwarder in the 1ST group (*一代国际集团*) that ships e-commerce parcels from China, mostly to the US but also to Canada and Europe, and hands them to a local carrier for delivery. Paste the number from your shop's shipping details (a FIRST LINE waybill is `1ST` and 11 digits) in the box above or into the tracking box on `firstline56.com`.
@@ -80,7 +80,7 @@ These channels serve the sellers, FIRST LINE's customers; it publishes no help f
 
 ## Track a FIRST LINE parcel with Peek
 
-[Peek](/) names FIRST LINE at once for a 1ST number with 11 digits, in capitals or not, with or without spaces. Peek reads no FIRST LINE links, so paste the number itself.
+[Peek](/) names FIRST LINE at once for a 1ST number with 11 digits, in capitals or not, with or without spaces. One starting `1ST18` belongs to another forwarder, 3PE Express: Peek names that one instead. Peek reads no FIRST LINE links, so paste the number itself.
 
 Peek reads FIRST LINE's tracker and shows the status, the history (up to 100 scans), the place of each scan without its postcode, and each scan's time, read on that place's clock. The tracker gives no destination country, delivering company, last-mile number or proof of delivery, so Peek shows none. Its only delivery estimate is a relayed USPS "Out for Delivery, Expected Delivery …" scan: while that scan is the newest, Peek shows that day's window when the scan gives one; a scan with only a latest time adds no estimate, since "Out for delivery" already means today. It doesn't switch to USPS, GOFO or UniUni: if the seller gives you the last-mile number, add it as a parcel of its own.
 

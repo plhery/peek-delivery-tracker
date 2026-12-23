@@ -43,7 +43,7 @@ El seguimiento de Andreani agrupa sus avisos bajo encabezados en español. Los c
 
 Las sucursales y localidades de esta tabla son solo ejemplos: en tu envío verás las de tu recorrido. `C.a.b.a.` corresponde a la Ciudad Autónoma de Buenos Aires.
 
-Peek muestra cada línea con el texto original de Andreani, bajo una etapa propia. Si aparece una línea que Peek todavía no conoce, toma la etapa de su encabezado: cualquier línea bajo `En camino` aparece como «En tránsito». Peek elimina los números de teléfono y de documento de identidad de las líneas. Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
+Peek muestra cada línea con el texto original de Andreani, bajo una etapa propia. Si aparece una línea que Peek todavía no conoce, toma la etapa de su encabezado: cualquier línea bajo `En camino` aparece como «En tránsito». Peek elimina los números de documento de identidad de las líneas. Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
 ## Cómo entrega Andreani en Argentina
 
@@ -118,7 +118,7 @@ Puede que la tienda aún no haya entregado el paquete o que Andreani no haya reg
 Pega el número o el enlace de andreani.com en Peek. Verás cada texto de Andreani ordenado bajo su etapa clara, con la sucursal, la hora en tu zona horaria y alertas opcionales.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nombres y países, formato de 15 dígitos, otras referencias, enlaces andreani.com, consulta al rastreador, líneas y encabezados en español y sus etapas, eliminación de teléfonos y documentos, hora de Argentina, lo que muestra el rastreador y lo que Peek omite, fecha límite de entrega prometida, sucursal y último día para retirar
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nombres y países, formato de 15 dígitos, otras referencias, enlaces andreani.com, consulta al rastreador, líneas y encabezados en español y sus etapas, eliminación de números de documento, hora de Argentina, lo que muestra el rastreador y lo que Peek omite, fecha límite de entrega prometida, sucursal y último día para retirar
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formatos de 15 dígitos de otros transportistas, qué transportistas consulta Peek, servicios de seguimiento, sin traspaso para Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – reclamos por incumplimiento de una empresa, Ventanilla Federal Única, gratis y online, requisitos, número de reclamo por correo electrónico
 :::

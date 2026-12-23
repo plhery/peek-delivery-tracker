@@ -118,7 +118,7 @@ The shop may not have handed the parcel over yet, or Andreani has no new step to
 Paste the number into Peek. Peek puts each of Andreani's lines under an English stage, and the table above explains them.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – names and countries, the 15-digit shape, other references, andreani.com links, the tracker's lookup, Spanish lines and headings and their stages, phone and identity numbers removed, Argentina's clock, what the tracker shows and Peek leaves out, the promised delivery day, the branch and the last day to collect
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – names and countries, the 15-digit shape, other references, andreani.com links, the tracker's lookup, Spanish lines and headings and their stages, identity-card numbers removed, Argentina's clock, what the tracker shows and Peek leaves out, the promised delivery day, the branch and the last day to collect
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – other carriers' 15-digit shapes, which carriers Peek asks, tracking services, no hand-off for Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – complaints about a company that didn't keep its promise, Ventanilla Federal Única, free and online, what you need, complaint number by email
 :::

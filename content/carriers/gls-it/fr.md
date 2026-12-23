@@ -39,7 +39,7 @@ Le suivi de GLS Italy affiche ces libellés anglais sur gls-group.com/IT/en (et 
 | `Delivery scheduled during the day.` | En livraison aujourd'hui. |
 | `Parcel not delivered as the consignee was absent, please book redelivery within 3 working days as per instructions provided by email or sms.` | Personne n'était là. Utilise le lien reçu par e-mail ou SMS de GLS. |
 | `Not in delivery. Awaiting instructions by link included in received email or sms` | Gardé au dépôt jusqu'à ce que tu programmes une relivraison via ce lien. |
-| `Available for collection at GLS POINT.` | En attente dans un GLS Point ; le suivi ne précise pas lequel. |
+| `Available for collection at GLS POINT.` | En attente dans un GLS Point ; Peek affiche son nom et son adresse quand GLS les donne. |
 | `Delivered.` | Livré à domicile ou retiré dans un GLS Point. |
 
 La FAQ de GLS mentionne d'autres libellés. `AWAITING SENDER’S INSTRUCTIONS – SHIPMENT IN STORAGE` signifie que le colis est retenu et que l'expéditeur doit autoriser la relivraison : pour un achat en ligne, contacte le magasin. `REFUSED` et `INCOMPLETE OR INCORRECT ADDRESS` ne peuvent être débloqués que par l'expéditeur. `SHIPMENT WAITING IN STORAGE` indique que le colis t'attend au dépôt sur présentation d'une pièce d'identité et du numéro GLS.
@@ -83,7 +83,7 @@ Canaux de GLS Italy :
 
 Les heures de scan de GLS Italy n'incluent pas de fuseau horaire : Peek les lit à l'heure italienne et affiche l'historique propre à GLS Italy. Lorsque le dernier scan porte un jour sans heure, Peek complète les dates via les services de suivi universels qui connaissent le colis. Le poids s'affiche aussi.
 
-Le jour de livraison prévu affiché est celui qu'annonce un scan du dépôt (le prochain jour ouvré ou sous deux jours ouvrés) ou celui que tu réserves après une livraison manquée : GLS l'écrit `Consegna prenotata il` suivi de la date, en italien même au milieu de ses statuts anglais. Quand GLS dépose le colis dans un GLS Point, Peek affiche le nom et l'adresse du point. Il n'affiche pas l'expéditeur et laisse de côté ton nom ; ta ville, que GLS donne avec l'adresse de livraison, marque la fin du trajet sur ta propre carte, et les liens partagés ne la montrent jamais. Un colis réacheminé ou retourné sous un nouveau numéro n'est pas suivi, et les anciens envois ressortent comme introuvables.
+Le jour de livraison prévu affiché est celui qu'annonce un scan du dépôt (le prochain jour ouvré ou dans les prochains jours ouvrés) ou celui que tu réserves après une livraison manquée : GLS l'écrit `Consegna prenotata il` suivi de la date, en italien même au milieu de ses statuts anglais. Quand GLS dépose le colis dans un GLS Point, Peek affiche le nom et l'adresse du point. Il n'affiche pas l'expéditeur et laisse de côté ton nom ; ta ville, que GLS donne avec l'adresse de livraison, marque la fin du trajet sur ta propre carte, et les liens partagés ne la montrent jamais. Un colis réacheminé ou retourné sous un nouveau numéro n'est pas suivi, et les anciens envois ressortent comme introuvables.
 
 ## Questions sur le suivi GLS en Italie
 

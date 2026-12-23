@@ -10,7 +10,7 @@ A **Maersk eCommerce** (*Maersk Logistics & Services USA Inc.*, integrando as an
 
 ## Números de rastreio Maersk eCommerce (formato `1M`)
 
-A Maersk eCommerce emite números alfanuméricos de 19 carateres começados por `1M`, seguidos por um código de cliente/comerciante de 7 carateres (com pelo menos uma letra) e 10 dígitos:
+A Maersk eCommerce emite sobretudo números alfanuméricos de 19 carateres começados por `1M`, seguidos por um código de cliente/comerciante de 7 carateres (com pelo menos uma letra) e 10 dígitos:
 
 | Formato (inventado) | O que é |
 | --- | --- |
@@ -81,7 +81,7 @@ A Maersk eCommerce é a rede de consolidação e entrega B2C da A.P. Moller–Ma
 
 ### Como é um número de rastreio Maersk eCommerce?
 
-Os números de encomenda Maersk eCommerce têm 19 carateres: `1M`, seguido de um código alfanumérico de cliente de 7 carateres (com pelo menos uma letra) e 10 dígitos — por exemplo `1MAB4829C7360514928` (inventado).
+A maioria dos números de encomenda Maersk eCommerce tem 19 carateres: `1M`, seguido de um código alfanumérico de cliente de 7 carateres (com pelo menos uma letra) e 10 dígitos — por exemplo `1MAB4829C7360514928` (inventado). As encomendas dentro da Europa podem ter em vez disso um número `TYP`, como `TYPABC748291736`, que precisa também do código postal de entrega.
 
 ### Quem entrega a minha encomenda Maersk eCommerce à minha porta?
 

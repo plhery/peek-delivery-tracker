@@ -43,7 +43,7 @@ Nie możesz znaleźć numeru? Zobacz [jak znaleźć numer śledzenia](guide:find
 
 Oddziały i miasta w tabeli to tylko przykłady: w twojej historii zobaczysz punkty z własnej trasy. `C.a.b.a.` oznacza miasto Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek pokazuje każdy wpis w oryginalnych hiszpańskich słowach Andreani, pod polskim etapem Peek. Wpis, którego Peek jeszcze nie zna, przejmuje etap nagłówka: każdy wpis pod `En camino` wyświetla się jako „W transporcie”. Peek usuwa z treści wpisów numery telefonów i dokumentów tożsamości. Więcej w poradniku [co oznaczają statusy przesyłek](guide:tracking-statuses).
+Peek pokazuje każdy wpis w oryginalnych hiszpańskich słowach Andreani, pod polskim etapem Peek. Wpis, którego Peek jeszcze nie zna, przejmuje etap nagłówka: każdy wpis pod `En camino` wyświetla się jako „W transporcie”. Peek usuwa z treści wpisów numery dokumentów tożsamości. Więcej w poradniku [co oznaczają statusy przesyłek](guide:tracking-statuses).
 
 ## Jak Andreani doręcza w Argentynie
 
@@ -118,7 +118,7 @@ Sklep mógł jeszcze nie przekazać paczki albo Andreani nie dodał nowego kroku
 Wklej numer w Peek. Peek przypisuje każdy opis Andreani do polskiego etapu, a tabela powyżej tłumaczy komunikaty.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nazwy i kraje, 15-cyfrowy format, inne referencje, linki andreani.com, zapytanie do śledzenia, hiszpańskie opisy i nagłówki wraz z etapami, usuwanie numerów telefonów i dokumentów, czas Argentyny, co pokazuje śledzenie i co pomija Peek, obiecany dzień doręczenia, oddział i ostatni dzień odbioru
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – nazwy i kraje, 15-cyfrowy format, inne referencje, linki andreani.com, zapytanie do śledzenia, hiszpańskie opisy i nagłówki wraz z etapami, usuwanie numerów dokumentów, czas Argentyny, co pokazuje śledzenie i co pomija Peek, obiecany dzień doręczenia, oddział i ostatni dzień odbioru
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 15-cyfrowe formaty innych przewoźników, których przewoźników pyta Peek, usługi śledzenia, brak przekazania dla Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – skargi na firmę niedotrzymującą warunków, Ventanilla Federal Única, bezpłatnie i online, wymagane dane, numer skargi e-mailem
 :::

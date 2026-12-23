@@ -3,7 +3,7 @@ title: Śledzenie FIRST LINE: numery 1ST, statusy i doręczenie
 description: Śledź paczkę FIRST LINE (壹号专线) z Chin: jak wygląda numer 1ST, znaczenie statusów, kto doręcza w USA i do kogo zgłosić problem z przesyłką.
 slug: sledzenie-first-line
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) to spedytor z Shenzhen wysyłający paczki z Chin dla sprzedawców internetowych — głównie do Stanów Zjednoczonych — i przekazujący je tam lokalnemu przewoźnikowi do doręczenia. Należy do grupy 1ST (一代国际集团), której spółki wydają listy przewozowe zaczynające się od `1ST`. Paczkę sprawdzisz w polu wyszukiwania na stronie głównej firstline56.com (otwiera stronę 追踪单号 — śledzenie numeru) albo w polu powyżej. Numer podaje sklep w danych wysyłkowych zamówienia.
@@ -80,7 +80,7 @@ Kanały te służą sprzedawcom będącym klientami FIRST LINE; nie ma publiczne
 
 ## Śledzenie paczki FIRST LINE w Peek
 
-[Peek](/) od razu rozpoznaje numer `1ST` z 11 cyframi jako FIRST LINE, niezależnie od wielkości liter i spacji. Peek nie odczytuje linków FIRST LINE — wklej sam numer.
+[Peek](/) od razu rozpoznaje numer `1ST` z 11 cyframi jako FIRST LINE, niezależnie od wielkości liter i spacji. Numer zaczynający się od `1ST18` należy do innego spedytora, 3PE Express, i wtedy Peek wskazuje jego. Peek nie odczytuje linków FIRST LINE — wklej sam numer.
 
 Peek odczytuje tracker FIRST LINE i wyświetla status, historię (do 100 skanów), miejsce każdego skanu bez kodu pocztowego oraz czas odczytany według lokalnego zegara miejsca i przeliczony na strefę Twojego urządzenia; na peektracker.com oraz w aplikacjach na iPhone'a i Androida historia kończy się wierszem „Godziny w twojej strefie czasowej:” z jej nazwą. Ponieważ tracker nie podaje kraju docelowego, firmy doręczającej, numeru ostatniej mili ani dowodu doręczenia, Peek ich nie pokazuje. Jedyną prognozą jest przekazany skan USPS „Out for Delivery, Expected Delivery …”: dopóki jest najnowszy, Peek pokazuje podane okno czasowe na ten dzień. Peek nie przełącza się automatycznie na USPS, GOFO ani UniUni — jeśli sprzedawca poda Ci lokalny numer, dodaj go osobno (Peek śledzi ponad 5500 przewoźników).
 

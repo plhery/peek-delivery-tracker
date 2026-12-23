@@ -39,7 +39,7 @@ Jedenaście cyfr pasuje też do PostLogistics oraz GLS we Francji, Niemczech i S
 | `Delivery scheduled during the day.` | Dziś w doręczeniu. |
 | `Parcel not delivered as the consignee was absent, please book redelivery within 3 working days as per instructions provided by email or sms.` | Nikogo nie zastano. Użyj linku z e-maila lub SMS-a od GLS. |
 | `Not in delivery. Awaiting instructions by link included in received email or sms` | Czeka w oddziale, dopóki nie umówisz ponownej dostawy tym linkiem. |
-| `Available for collection at GLS POINT.` | Czeka w punkcie GLS Point; śledzenie nie podaje, w którym. |
+| `Available for collection at GLS POINT.` | Czeka w punkcie GLS Point; Peek pokazuje jego nazwę i adres, gdy GLS je podaje. |
 | `Delivered.` | Doręczona pod drzwi lub odebrana w GLS Point. |
 
 FAQ GLS opisuje dodatkowe etykiety. `AWAITING SENDER’S INSTRUCTIONS – SHIPMENT IN STORAGE` oznacza wstrzymanie w magazynie – ponowne doręczenie musi zlecić nadawca, więc przy zakupie online napisz do sklepu. `REFUSED` oraz `INCOMPLETE OR INCORRECT ADDRESS` odblokować może wyłącznie nadawca. `SHIPMENT WAITING IN STORAGE` oznacza, że paczka czeka w oddziale do odbioru z dokumentem i numerem GLS.
@@ -83,7 +83,7 @@ Kanały GLS Italy:
 
 Godziny skanów GLS Italy nie zawierają strefy czasowej: Peek odczytuje je w czasie włoskim i pokazuje historię GLS Italy. Gdy najnowszy skan ma datę bez godziny, Peek uzupełnia godziny z uniwersalnych usług śledzenia znających paczkę. Wyświetlana jest też waga.
 
-Jako przewidywany dzień doręczenia Peek pokazuje dzień zapowiedziany w skanie oddziału (następny dzień roboczy lub w ciągu dwóch dni roboczych) albo termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Gdy GLS zostawi paczkę w GLS Point, Peek pokazuje nazwę i adres punktu. Nie wyświetla nadawcy i pomija twoje imię; twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
+Jako przewidywany dzień doręczenia Peek pokazuje dzień zapowiedziany w skanie oddziału (następny dzień roboczy lub w ciągu najbliższych dni roboczych) albo termin zarezerwowany przez ciebie po nieudanej próbie: GLS zapisuje go jako `Consegna prenotata il` z datą, po włosku nawet wśród angielskich statusów. Gdy GLS zostawi paczkę w GLS Point, Peek pokazuje nazwę i adres punktu. Nie wyświetla nadawcy i pomija twoje imię; twoje miasto, które GLS podaje z adresem doręczenia, wyznacza koniec trasy na twojej własnej mapie, a udostępnione linki nigdy go nie pokazują. Przesyłka przekierowana lub zwrócona pod nowym numerem nie jest dalej śledzona, a stare przesyłki widnieją jako nieznalezione.
 
 ## Pytania o śledzenie GLS we Włoszech
 

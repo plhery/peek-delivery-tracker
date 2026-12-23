@@ -3,7 +3,7 @@ title: Suivi FIRST LINE : numéros 1ST, statuts et livraison
 description: Suivre un colis FIRST LINE (壹号专线) depuis la Chine : format 1ST, signification des statuts, transporteur final aux États-Unis et qui contacter.
 slug: suivi-first-line
 published: 2026-11-22
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 FIRST LINE (壹号专线, Shenzhen First Line Supply Chain Co., Ltd.) est un transitaire basé à Shenzhen qui expédie des colis depuis la Chine pour des vendeurs en ligne, surtout vers les États-Unis, avant de les remettre à un transporteur local. Il fait partie du groupe 1ST (一代国际集团), dont les transitaires émettent des bordereaux commençant par `1ST`. Suis ton colis dans la case de suivi sur la page d'accueil de firstline56.com, qui ouvre la page 追踪单号 (suivre un numéro), ou colle le numéro dans la case ci-dessus. Le numéro vient de la boutique, dans les détails d'expédition de ta commande.
@@ -80,7 +80,7 @@ Ces canaux s'adressent aux vendeurs, qui sont les clients de FIRST LINE ; aucun 
 
 ## Suivre un colis FIRST LINE avec Peek
 
-[Peek](/) reconnaît immédiatement comme FIRST LINE un numéro `1ST` suivi de 11 chiffres, en majuscules ou minuscules, avec ou sans espaces. Peek ne lit pas les liens FIRST LINE : colle directement le numéro.
+[Peek](/) reconnaît immédiatement comme FIRST LINE un numéro `1ST` suivi de 11 chiffres, en majuscules ou minuscules, avec ou sans espaces. Un numéro commençant par `1ST18` est celui d’un autre transitaire, 3PE Express : c’est lui que Peek nomme. Peek ne lit pas les liens FIRST LINE : colle directement le numéro.
 
 Peek lit le suivi de FIRST LINE et affiche le statut, l'historique (jusqu'à 100 scans), le lieu de chaque scan sans son code postal, ainsi que l'heure lue à l'horloge locale du lieu puis convertie dans le fuseau de ton appareil ; sur peektracker.com et dans les applis iPhone et Android, l'historique se termine par « Heures dans ton fuseau horaire : » suivi de son nom. Le suivi ne fournissant ni pays de destination, ni nom du transporteur local, ni numéro final ni preuve de livraison, Peek n'en affiche pas. Sa seule estimation vient d'un scan USPS relayé du type « Out for Delivery, Expected Delivery … » : tant que ce scan est le plus récent, Peek affiche la fenêtre horaire du jour si elle est précisée. Peek ne bascule pas automatiquement vers USPS, GOFO ou UniUni : si le vendeur te donne le numéro final, ajoute-le comme colis distinct (Peek suit plus de 5 500 transporteurs).
 

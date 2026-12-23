@@ -43,7 +43,7 @@ Das Tracking von Andreani gruppiert seine Zeilen unter spanischen Überschriften
 
 Die Filialen und Städte in dieser Tabelle sind nur Beispiele: Deine Zeilen nennen die Stationen deiner Sendung. `C.a.b.a.` steht für die Stadt Buenos Aires (*Ciudad Autónoma de Buenos Aires*).
 
-Peek zeigt jede Zeile im spanischen Wortlaut von Andreani unter einer deutschen Statusstufe von Peek. Eine Zeile, die Peek noch nicht kennt, übernimmt die Stufe ihrer Überschrift: Jede Zeile unter `En camino` erscheint als „Unterwegs“. Telefon- und Ausweisnummern entfernt Peek aus dem Text. Mehr dazu in [was Tracking-Status bedeuten](guide:tracking-statuses).
+Peek zeigt jede Zeile im spanischen Wortlaut von Andreani unter einer deutschen Statusstufe von Peek. Eine Zeile, die Peek noch nicht kennt, übernimmt die Stufe ihrer Überschrift: Jede Zeile unter `En camino` erscheint als „Unterwegs“. Ausweisnummern entfernt Peek aus dem Text. Mehr dazu in [was Tracking-Status bedeuten](guide:tracking-statuses).
 
 ## Wie Andreani in Argentinien zustellt
 
@@ -118,7 +118,7 @@ Vielleicht hat der Shop das Paket noch nicht übergeben, oder Andreani hat noch 
 Füge die Nummer in Peek ein. Peek ordnet jede Zeile von Andreani einer deutschen Stufe zu, und die Tabelle oben übersetzt sie.
 
 :::sources
-- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – Namen und Länder, 15-stelliges Format, andere Referenzen, andreani.com-Links, Tracking-Abruf, spanische Zeilen und Überschriften samt Stufen, Entfernung von Telefon- und Ausweisnummern, argentinische Zeit, was das Tracking zeigt und Peek weglässt, zugesagter Liefertag, Filiale und letzter Abholtag
+- [Universal Parcel Scraper: Andreani](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/andreani) – Namen und Länder, 15-stelliges Format, andere Referenzen, andreani.com-Links, Tracking-Abruf, spanische Zeilen und Überschriften samt Stufen, Entfernung von Ausweisnummern, argentinische Zeit, was das Tracking zeigt und Peek weglässt, zugesagter Liefertag, Filiale und letzter Abholtag
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 15-stellige Formate anderer Dienste, welche Dienste Peek fragt, Tracking-Dienste, keine Übergabe bei Andreani
 - [Argentina.gob.ar: Iniciar un reclamo ante Defensa del Consumidor](https://www.argentina.gob.ar/servicio/iniciar-un-reclamo-ante-defensa-del-consumidor) – Beschwerden über ein Unternehmen, das seine Zusage nicht einhält, Ventanilla Federal Única, kostenlos und online, benötigte Angaben, Vorgangsnummer per E-Mail
 :::

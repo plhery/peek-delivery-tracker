@@ -6,15 +6,16 @@ published: 2026-11-26
 updated: 2026-12-23
 ---
 
-A Tianhui Hengyuan (天汇恒源, também grafada THHY ou TH) é um agente de cargas chinês. Se uma loja na China enviou seu pedido por ela, o código tem AT, dez dígitos e TH: cole-o no campo acima. O Peek não conhece site institucional da empresa, e o rastreador dela roda em um endereço numérico de servidor. Leia esse rastreador com cautela: depois das primeiras linhas da própria Tianhui Hengyuan, as seguintes são geradas por um roteiro automático e não mostram onde a encomenda realmente está.
+A Tianhui Hengyuan (天汇恒源, também grafada THHY ou TH) é um agente de cargas chinês. Se uma loja na China enviou seu pedido por ela, o código tem AT, dez dígitos e TH, ou TH, onze dígitos e CN: cole-o no campo acima. O Peek não conhece site institucional da empresa, e o rastreador dela roda em um endereço numérico de servidor. Leia esse rastreador com cautela: depois das primeiras linhas da própria Tianhui Hengyuan, as seguintes são geradas por um roteiro automático e não mostram onde a encomenda realmente está.
 
 ## Código de rastreamento Tianhui Hengyuan: como ele é
 
-Os conhecimentos da Tianhui Hengyuan têm AT, dez dígitos e TH, totalizando 14 caracteres. Eles seguem uma regra de numeração da Hualei (华磊), a plataforma de agentes de cargas usada pelo rastreador dela. Com dígitos inventados:
+Os conhecimentos da Tianhui Hengyuan têm AT, dez dígitos e TH (14 caracteres), ou TH, onze dígitos e CN (15 caracteres). Eles seguem uma regra de numeração da Hualei (华磊), a plataforma de agentes de cargas usada pelo rastreador dela. Com dígitos inventados:
 
 | Código | O que é |
 | --- | --- |
 | `AT4829173654TH` | AT, dez dígitos e TH: o formato dos códigos da Tianhui Hengyuan. O Peek consulta no rastreador da Tianhui Hengyuan (abaixo). |
+| `TH48291736054CN` | TH, onze dígitos e CN: o outro formato da Tianhui Hengyuan. |
 | `AT482917367TH` | Apenas nove dígitos. Duas letras, nove dígitos e TH é o formato de um número postal internacional da Thailand Post, não da Tianhui Hengyuan. |
 | `AT48291736542TH` | Onze dígitos: nenhuma transportadora no catálogo do Peek usa esse formato. Confira se há um dígito a mais. |
 
@@ -77,7 +78,7 @@ O Peek não encontrou dados de contato da Tianhui Hengyuan: não conhece site da
 
 ## Acompanhe uma encomenda Tianhui Hengyuan com o Peek
 
-O [Peek](/) não pode ter certeza de que um código é da Tianhui Hengyuan só pelo formato: AT, dez dígitos e TH é apenas uma correspondência fraca. Cole-o mesmo assim: o Peek acompanha mais de 5.500 transportadoras. Ao adicionar, o Peek consulta o rastreador da Tianhui Hengyuan ("Consultando serviços de rastreamento…") e exibe "Tianhui Hengyuan está com esta encomenda." quando o rastreador reconhece o código. Caso contrário, toque em "Trocar" e escolha Tianhui Hengyuan (buscar por 天汇恒源 ou THHY também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada. Faça o mesmo para uma referência do vendedor: o Peek mostra então o código do próprio pedido em "Tianhui Hengyuan rastreia com o código". O Peek remove hífens, porém, então uma referência com hífens não é localizada pelo Peek: peça ao vendedor o código AT…TH.
+O [Peek](/) identifica a Tianhui Hengyuan na hora por qualquer um dos dois formatos ("Transportadora detectada"). Para uma referência do vendedor, toque em "Trocar" e escolha Tianhui Hengyuan (buscar por 天汇恒源 ou THHY também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada: o Peek mostra então o código do próprio pedido em "Tianhui Hengyuan rastreia com o código". O Peek remove hífens, porém, então uma referência com hífens não é localizada pelo Peek: peça ao vendedor o código do conhecimento de transporte.
 
 O Peek lê o rastreador da Tianhui Hengyuan e exibe o status, cada linha com seu local e o país de destino quando constar no registro. Os horários são lidos no horário de Pequim e exibidos no fuso do seu dispositivo. O Peek omite peso, taxas, assinatura e comprovante de entrega que possam constar no registro da Tianhui Hengyuan, e não mostra data prevista de entrega, pois a Tianhui Hengyuan não fornece nenhuma.
 
@@ -91,7 +92,7 @@ Enquanto a encomenda estiver aberta no Peek, ele consulta até a cada 10 minutos
 
 ### O que é a Tianhui Hengyuan (THHY)?
 
-É um agente de cargas chinês, 天汇恒源, também grafado THHY ou TH, cujo rastreador roda na plataforma de agentes de cargas Hualei. O catálogo do Peek lista duas razões sociais para ela — 深圳市天汇恒源供应链有限公司 e 广州市天慧恒源供应链有限公司, empresas de cadeia de suprimentos (供应链) de Shenzhen e Guangzhou. Seus códigos têm AT, dez dígitos e TH.
+É um agente de cargas chinês, 天汇恒源, também grafado THHY ou TH, cujo rastreador roda na plataforma de agentes de cargas Hualei. O catálogo do Peek lista duas razões sociais para ela — 深圳市天汇恒源供应链有限公司 e 广州市天慧恒源供应链有限公司, empresas de cadeia de suprimentos (供应链) de Shenzhen e Guangzhou. Seus códigos têm AT, dez dígitos e TH, ou TH, onze dígitos e CN.
 
 ### Um código AT…TH é da Thailand Post?
 
@@ -110,5 +111,5 @@ O Peek não sabe, e os registros da Tianhui Hengyuan não trazem número postal:
 O vendedor onde você fez a compra: foi ele quem contratou a Tianhui Hengyuan. O Peek não conhece site nem dados de contato da Tianhui Hengyuan.
 
 :::sources
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nomes e razões sociais, plataforma Hualei, rastreador em endereço numérico por HTTP simples sem link publicado, formato AT…TH e correspondência fraca, busca por número ou referência com hífens, linhas do agente de cargas e da plataforma e seus textos em inglês, linhas de roteiro do rastreamento personalizado e como identificá-las, fuso de Pequim, resposta para código desconhecido, ausência de número postal no registro, regra de transferência para a Swiss Post e formatos da Swiss Post, o que o Peek exibe, retém, omite e transfere
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nomes e razões sociais, plataforma Hualei, rastreador em endereço numérico por HTTP simples sem link publicado, formatos AT…TH e TH…CN, busca por número ou referência com hífens, linhas do agente de cargas e da plataforma e seus textos em inglês, linhas de roteiro do rastreamento personalizado e como identificá-las, fuso de Pequim, resposta para código desconhecido, ausência de número postal no registro, regra de transferência para a Swiss Post e formatos da Swiss Post, o que o Peek exibe, retém, omite e transfere
 :::

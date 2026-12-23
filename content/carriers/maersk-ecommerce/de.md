@@ -10,7 +10,7 @@ updated: 2026-12-23
 
 ## Maersk-eCommerce-Sendungsnummern (Format `1M`)
 
-Maersk eCommerce vergibt 19-stellige alphanumerische Paketnummern, beginnend mit `1M`, gefolgt von einem 7-stelligen Händler-/Kundencode (mit mindestens einem Buchstaben) und 10 Ziffern:
+Maersk eCommerce vergibt meist 19-stellige alphanumerische Paketnummern, beginnend mit `1M`, gefolgt von einem 7-stelligen Händler-/Kundencode (mit mindestens einem Buchstaben) und 10 Ziffern:
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |
@@ -81,7 +81,7 @@ Maersk eCommerce ist das B2C-Paketkonsolidierungs- und Zustellnetz von A.P. Moll
 
 ### Wie sieht eine Sendungsnummer von Maersk eCommerce aus?
 
-Paketnummern von Maersk eCommerce sind 19 Zeichen lang: `1M`, gefolgt von einem 7-stelligen alphanumerischen Kundencode (mit mindestens einem Buchstaben) und 10 Ziffern — zum Beispiel `1MAB4829C7360514928` (erfunden).
+Paketnummern von Maersk eCommerce sind meist 19 Zeichen lang: `1M`, gefolgt von einem 7-stelligen alphanumerischen Kundencode (mit mindestens einem Buchstaben) und 10 Ziffern — zum Beispiel `1MAB4829C7360514928` (erfunden). Pakete innerhalb Europas können stattdessen eine `TYP`-Nummer wie `TYPABC748291736` haben; dafür braucht Peek auch die Postleitzahl der Lieferadresse.
 
 ### Wer liefert mein Maersk-eCommerce-Paket bis an meine Tür?
 

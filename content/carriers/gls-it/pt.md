@@ -39,7 +39,7 @@ O seguimento da GLS Italy apresenta estes textos em inglês em gls-group.com/IT/
 | `Delivery scheduled during the day.` | Em distribuição hoje. |
 | `Parcel not delivered as the consignee was absent, please book redelivery within 3 working days as per instructions provided by email or sms.` | Não estava ninguém. Usa a ligação do e-mail ou SMS da GLS. |
 | `Not in delivery. Awaiting instructions by link included in received email or sms` | Retida no depósito até agendares nova entrega por essa ligação. |
-| `Available for collection at GLS POINT.` | Pronta num GLS Point; o seguimento não diz qual. |
+| `Available for collection at GLS POINT.` | Pronta num GLS Point; o Peek mostra o nome e a morada quando a GLS os dá. |
 | `Delivered.` | Entregue em casa ou levantada num GLS Point. |
 
 As FAQ da GLS indicam outras etiquetas. `AWAITING SENDER’S INSTRUCTIONS – SHIPMENT IN STORAGE` significa que a encomenda está retida e o remetente tem de autorizar nova entrega: numa compra online, fala com a loja. `REFUSED` e `INCOMPLETE OR INCORRECT ADDRESS` só podem ser desbloqueados pelo remetente. `SHIPMENT WAITING IN STORAGE` significa que aguarda no depósito para levantamento com documento e número GLS.
@@ -83,7 +83,7 @@ O [Peek](/) pergunta à GLS Italy tanto pelos números nacionais de duas letras 
 
 As horas dos registos da GLS Italy não têm fuso horário: o Peek lê-as na hora italiana e mostra o histórico da GLS Italy. Quando o último registo tem data sem hora, o Peek obtém as horas junto de serviços de seguimento universais que conheçam a encomenda. Mostra-se também o peso.
 
-Como dia previsto mostra o que um registo do depósito anuncia (o dia útil seguinte ou em dois dias úteis) ou o da nova entrega que marcas após uma tentativa falhada: a GLS escreve-o como `Consegna prenotata il` e a data, em italiano mesmo entre estados em inglês. Quando a GLS deixa a encomenda num GLS Point, mostra o nome e a morada do ponto. Não mostra o remetente e descarta o teu nome; a tua cidade, que a GLS dá com a morada de entrega, marca o fim do percurso no teu próprio mapa, e as ligações partilhadas nunca a mostram. Não acompanha envios reencaminhados ou devolvidos sob novo número, e envios antigos surgem como não encontrados.
+Como dia previsto, o Peek mostra o que um registo do depósito anuncia (o dia útil seguinte ou nos próximos dias úteis) ou o da nova entrega que marcas após uma tentativa falhada: a GLS escreve-o como `Consegna prenotata il` e a data, em italiano mesmo entre estados em inglês. Quando a GLS deixa a encomenda num GLS Point, o Peek mostra o nome e a morada do ponto. Não mostra o remetente e descarta o teu nome; a tua cidade, que a GLS dá com a morada de entrega, marca o fim do percurso no teu próprio mapa, e as ligações partilhadas nunca a mostram. Não acompanha envios reencaminhados ou devolvidos sob novo número, e envios antigos surgem como não encontrados.
 
 ## Perguntas sobre o seguimento da GLS em Itália
 

@@ -39,7 +39,7 @@ Il tracciamento di GLS Italy esiste in italiano (gls-group.com/IT/it) e in ingle
 | `Spedizione non in consegna. Il destinatario puo' prenotare la riconsegna tramite link presente in email / sms ricevuto` | È ferma in Sede finché non prenoti la riconsegna da quel link. |
 | `Consegnata.` | Consegnata, a casa o ritirata in un GLS Point. |
 
-Per altri stati è nota solo la dicitura inglese: `Shipment in transit.` (smistato in un hub tra le due sedi), `The shipment has not yet arrived at the receiving GLS Depot.` (la Sede locale lo aspettava e non è ancora arrivato) e `Available for collection at GLS POINT.` (ti aspetta in un GLS Point, senza dire quale).
+Per altri stati è nota solo la dicitura inglese: `Shipment in transit.` (smistato in un hub tra le due sedi), `The shipment has not yet arrived at the receiving GLS Depot.` (la Sede locale lo aspettava e non è ancora arrivato) e `Available for collection at GLS POINT.` (ti aspetta in un GLS Point: Peek ne mostra nome e indirizzo quando GLS li dà).
 
 Le FAQ di GLS spiegano altre etichette. `IN ATTESA DI ISTRUZIONI DAL MITTENTE – SPEDIZIONE IN GIACENZA` vuol dire che la riconsegna la organizza il mittente: per un ordine online, scrivi al negozio. `RIFIUTATA` e `INDIRIZZO INCOMPLETO O ERRATO` le può sbloccare solo il mittente. `SPEDIZIONE FERMO DEPOSITO` vuol dire che il pacco ti aspetta in Sede: vai con un documento e il numero GLS. `AFFIDATA AL CORRISPONDENTE` indica che l'ultimo tratto lo fa un partner locale, per esempio sulle isole minori.
 
@@ -84,7 +84,7 @@ Chat o WhatsApp: GLS Italy non ne indica.
 
 Gli orari di GLS Italy non hanno fuso orario: Peek li legge nell'ora italiana e mostra la cronologia di GLS Italy. Quando l'ultima scansione ha la data ma non l'ora, Peek prende le date dai servizi di tracciamento universali che conoscono il pacco. Si vedono anche la città di ogni scansione e il peso, e puoi ricevere notifiche quando lo stato cambia.
 
-Come giorno di consegna previsto mostra quello annunciato da una scansione della sede (il giorno lavorativo successivo o entro due giorni lavorativi) o quello per cui prenoti la riconsegna dopo un tentativo non riuscito: GLS lo scrive `Consegna prenotata il` con la data, in italiano anche tra gli stati in inglese. Quando GLS lascia il pacco in un GLS Point, mostra il nome e l'indirizzo del punto. Non mostra il mittente e lascia fuori il tuo nome; la tua città, che GLS indica con l'indirizzo di consegna, segna la fine del percorso sulla tua mappa, e i link condivisi non la mostrano mai. Non segue una spedizione inoltrata o resa con un nuovo numero, e le spedizioni vecchie risultano non trovate.
+Come giorno di consegna previsto Peek mostra quello annunciato da una scansione della sede (il giorno lavorativo successivo o entro i prossimi giorni lavorativi) o quello per cui prenoti la riconsegna dopo un tentativo non riuscito: GLS lo scrive `Consegna prenotata il` con la data, in italiano anche tra gli stati in inglese. Quando GLS lascia il pacco in un GLS Point, Peek mostra il nome e l'indirizzo del punto. Non mostra il mittente e lascia fuori il tuo nome; la tua città, che GLS indica con l'indirizzo di consegna, segna la fine del percorso sulla tua mappa, e i link condivisi non la mostrano mai. Non segue una spedizione inoltrata o resa con un nuovo numero, e le spedizioni vecchie risultano non trovate.
 
 ## Domande sul tracking GLS
 

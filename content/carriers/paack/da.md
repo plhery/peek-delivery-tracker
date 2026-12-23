@@ -85,7 +85,7 @@ Når din pakke når `Ready for pickup`, viser Paacks sporingsside PaackGo Pointe
 
 ### Hvad er Paack, og hvordan hænger det sammen med Colis Privé?
 
-Paack er et last-mile-leveringsfirma for e-handel, der slog sig sammen med Colis Privé i sommeren 2026 for at operere under det fælles Paack-brand, som rulles ud gradvist fra januar 2027 i Frankrig, Belgien, Luxembourg, Spanien og Portugal. Indtil da oplyser Colis Privé, at levering og sporing fortsætter som normalt: spor din pakke hos det fragtfirma, som din butik nævner.
+Paack er et last-mile-leveringsfirma for e-handel, der slog sig sammen med Colis Privé i sommeren 2026 for at operere under det fælles Paack-brand, som rulles ud gradvist fra januar 2027 i Frankrig, Belgien, Luxembourg, Spanien og Portugal. Spor din pakke hos det fragtfirma, som din butik nævner.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16. oktober 2026: sammen siden sommeren 2026, ét brand fra januar 2027, fem lande, levering og sporing som normalt

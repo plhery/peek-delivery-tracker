@@ -85,7 +85,7 @@ Kui pakk jõuab olekusse `Ready for pickup`, loetleb Paacki jälgimisleht PaackG
 
 ### Mis on Paack ja kuidas see on seotud Colis Privéga?
 
-Paack on e-kaubanduse viimase miili vedaja, mis ühines Colis Privéga 2026. aasta suvel, et tegutseda ühtse Paacki kaubamärgi all, mida võetakse järk-järgult kasutusele alates 2027. aasta jaanuarist Prantsusmaal, Belgias, Luksemburgis, Hispaanias ja Portugalis. Seni jätkuvad Colis Privé sõnul tarne ja jälgimine tavapäraselt: jälgi oma pakki selle vedaja juures, kelle pood nimetab.
+Paack on e-kaubanduse viimase miili vedaja, mis ühines Colis Privéga 2026. aasta suvel, et tegutseda ühtse Paacki kaubamärgi all, mida võetakse järk-järgult kasutusele alates 2027. aasta jaanuarist Prantsusmaal, Belgias, Luksemburgis, Hispaanias ja Portugalis. Jälgi oma pakki selle vedaja juures, kelle pood nimetab.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16. oktoober 2026: koos alates 2026. aasta suvest, üks kaubamärk alates 2027. aasta jaanuarist, viis riiki, tarne ja jälgimine nagu tavaliselt

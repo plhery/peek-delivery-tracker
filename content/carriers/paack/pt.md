@@ -75,7 +75,7 @@ Começa pela loja onde compraste: é ela que confia a encomenda à Paack, e na U
 
 ### A Paack e a Colis Privé são a mesma empresa?
 
-São duas empresas que se juntaram e vão ter o mesmo nome. A 16 de outubro de 2026, a Colis Privé anunciou que, depois da aproximação concluída no verão de 2026, passam a usar uma marca comum, Paack, introduzida aos poucos a partir de janeiro de 2027. Até lá, a entrega e o seguimento das encomendas continuam como de costume: segue a encomenda na transportadora que ta anunciou.
+São duas empresas que se juntaram e vão ter o mesmo nome. A 16 de outubro de 2026, a Colis Privé anunciou que, depois da aproximação concluída no verão de 2026, passam a usar uma marca comum, Paack, introduzida aos poucos a partir de janeiro de 2027. Segue a encomenda na transportadora que ta anunciou.
 
 ### Quanto tempo demora a Paack a entregar?
 

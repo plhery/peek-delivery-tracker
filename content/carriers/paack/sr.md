@@ -85,7 +85,7 @@ Kada paket dostigne `Ready for pickup`, Paackova stranica za praćenje navodi na
 
 ### Šta je Paack i kako je povezan sa Colis Privé?
 
-Paack je dostavna služba poslednje milje za e-trgovinu koja se u leto 2026. spojila sa Colis Privé kako bi poslovala pod jedinstvenim brendom Paack, koji se postepeno uvodi od januara 2027. u Francuskoj, Belgiji, Luksemburgu, Španiji i Portugalu. Do tada, navodi Colis Privé, dostava i praćenje teku kao i obično: pratite svoj paket kod prevoznika kojeg navodi prodavnica.
+Paack je dostavna služba poslednje milje za e-trgovinu koja se u leto 2026. spojila sa Colis Privé kako bi poslovala pod jedinstvenim brendom Paack, koji se postepeno uvodi od januara 2027. u Francuskoj, Belgiji, Luksemburgu, Španiji i Portugalu. Pratite svoj paket kod prevoznika kojeg navodi prodavnica.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16. oktobar 2026: zajedno od leta 2026, jedan brend od januara 2027, pet zemalja, dostava i praćenje kao obično

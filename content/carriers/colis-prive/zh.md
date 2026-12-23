@@ -3,10 +3,10 @@ title: 法国 Colis Privé 快递查询：12 位单号、邮编与状态
 description: 查询法国、比利时和卢森堡 Colis Privé 包裹：12 位单号与邮编输入规则、法语物流状态中文解读、自提点改派、理赔及客服联系方式。
 slug: colis-prive-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
-Colis Privé 是法国面向电商的包裹快递公司，在法国、比利时和卢森堡提供送货上门、自提点以及（法国境内）快递柜派送服务。你可以凭 12 位运单号和收件邮编在法国网站 [colisprive.fr](https://colisprive.fr/en/) 或比利时/卢森堡网站 [colisprive.be](https://colisprive.be/en/) 查件。运单号可在商家的发货邮件或 Colis Privé 的通知里找到。2026 年 10 月 16 日，Colis Privé 宣布将与 [Paack](carrier:paack) 统一使用 Paack 一个品牌，自 2027 年 1 月起逐步推行；在此之前其服务（包括派送与查询）照常运行。
+Colis Privé 是法国面向电商的包裹快递公司，在法国、比利时和卢森堡提供送货上门、自提点以及（法国境内）快递柜派送服务。你可以凭 12 位运单号和收件邮编在法国网站 [colisprive.fr](https://colisprive.fr/en/) 或比利时/卢森堡网站 [colisprive.be](https://colisprive.be/en/) 查件。运单号可在商家的发货邮件或 Colis Privé 的通知里找到。2026 年 10 月 16 日，Colis Privé 宣布将与 [Paack](carrier:paack) 统一使用 Paack 一个品牌，自 2027 年 1 月起逐步推行。
 
 ## Colis Privé 运单号在哪里找？
 

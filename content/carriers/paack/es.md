@@ -86,7 +86,7 @@ Porque Paack solo muestra un pedido si coinciden a la vez el número y el códig
 
 ### ¿Qué es Paack?
 
-Una empresa de reparto de última milla para tiendas online. Paack y Colis Privé se unieron en el verano de 2026 y compartirán la marca Paack a partir de enero de 2027 en Francia, Bélgica, Luxemburgo, España y Portugal; hasta entonces, según Colis Privé, la entrega y el seguimiento siguen como siempre, con la empresa que indique la tienda.
+Una empresa de reparto de última milla para tiendas online. Paack y Colis Privé se unieron en el verano de 2026 y pasan a compartir la marca Paack, implantada poco a poco desde enero de 2027, en Francia, Bélgica, Luxemburgo, España y Portugal; sigue tu paquete con la empresa que indique la tienda.
 
 ### ¿Cuánto tarda Paack en llegar?
 

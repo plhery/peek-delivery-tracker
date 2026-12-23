@@ -81,7 +81,7 @@ Du siehst den aktuellen Status, den Verlauf sowie Liefertag und Zeitfenster in d
 
 ### Was ist Paack und wie hängt Paack mit Colis Privé zusammen?
 
-Paack ist ein auf planbare Zeitfenster spezialisierter Letzte-Meile-Zusteller für Onlineshops mit eigener Präsenz in Spanien, Frankreich, Italien und Portugal. Am 16. Oktober 2026 gab Colis Privé bekannt, dass sich Colis Privé und Paack nach dem Abschluss ihrer Partnerschaft im Sommer 2026 unter der gemeinsamen Marke **Paack** zusammenschließen, die ab Januar 2027 schrittweise ausgerollt wird (mit gemeinsamer Präsenz in Frankreich, Belgien, Luxemburg, Spanien und Portugal). Bis dahin laufen Zustellung und Sendungsverfolgung unverändert über den Paketdienst weiter, den dir der Shop nennt.
+Paack ist ein auf planbare Zeitfenster spezialisierter Letzte-Meile-Zusteller für Onlineshops mit eigener Präsenz in Spanien, Frankreich, Italien und Portugal. Am 16. Oktober 2026 gab Colis Privé bekannt, dass sich Colis Privé und Paack nach dem Abschluss ihrer Partnerschaft im Sommer 2026 unter der gemeinsamen Marke **Paack** zusammenschließen, die ab Januar 2027 schrittweise ausgerollt wird (mit gemeinsamer Präsenz in Frankreich, Belgien, Luxemburg, Spanien und Portugal). Verfolge dein Paket bei dem Paketdienst, den dir der Shop nennt.
 
 ### Warum fragt Paack nach der Postleitzahl – und warum erscheint „Order not found“?
 

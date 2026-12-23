@@ -3,10 +3,10 @@ title: Colis Privé tracking: French statuses and what to do
 description: Track a Colis Privé parcel in France, Belgium or Luxembourg: 12-character number and postcode, French status meanings, 8-day pickup, claims and contacts.
 slug: colis-prive-tracking
 published: 2026-10-10
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
-Colis Privé is a French parcel carrier delivering online orders in France, Belgium and Luxembourg to homes, pickup points and (in France) outdoor lockers. Track your 12-character parcel number with the delivery postcode on [colisprive.fr](https://colisprive.fr/en/) (France), [colisprive.be](https://colisprive.be/en/) (Belgium and Luxembourg) or in Peek above; below are English meanings for its French statuses, 8-day pickup rules, claims and contacts. On 16 October 2026 Colis Privé announced that it and [Paack](carrier:paack) are uniting under the Paack brand, rolled out gradually from January 2027, with tracking and deliveries running as normal until then.
+Colis Privé is a French parcel carrier delivering online orders in France, Belgium and Luxembourg to homes, pickup points and (in France) outdoor lockers. Track your 12-character parcel number with the delivery postcode on [colisprive.fr](https://colisprive.fr/en/) (France), [colisprive.be](https://colisprive.be/en/) (Belgium and Luxembourg) or in Peek above; below are English meanings for its French statuses, 8-day pickup rules, claims and contacts. On 16 October 2026 Colis Privé announced that it and [Paack](carrier:paack) are uniting under the Paack brand, rolled out gradually from January 2027.
 
 ## Colis Privé tracking number: where to find it
 
@@ -79,7 +79,7 @@ While you have the parcel open in Peek, or on its delivery day with notification
 
 ### What is Colis Privé, and is it becoming Paack?
 
-Colis Privé is a French parcel carrier founded in 1993 that has also delivered in Belgium and Luxembourg since 2021. On 16 October 2026 it announced it is joining [Paack](carrier:paack) under the Paack brand, rolled out gradually from January 2027, with current tracking and delivery continuing as before until then.
+Colis Privé is a French parcel carrier founded in 1993 that has also delivered in Belgium and Luxembourg since 2021. On 16 October 2026 it announced it is joining [Paack](carrier:paack) under the Paack brand, rolled out gradually from January 2027.
 
 ### How long does Colis Privé take to deliver, and does it deliver on Saturday?
 

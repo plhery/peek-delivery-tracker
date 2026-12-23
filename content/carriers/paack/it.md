@@ -80,7 +80,7 @@ Vedi stato, cronologia e finestra prevista nell'ora locale di consegna (o primo 
 
 ### Che cos'è Paack e cosa c'entra con Colis Privé?
 
-Paack è un corriere ultimo miglio attivo in Italia, Spagna, Francia e Portogallo. Il 16 ottobre 2026 Colis Privé ha annunciato che, dopo l'unione dell'estate 2026, Colis Privé e Paack adotteranno gradualmente da gennaio 2027 l'unico marchio **Paack** (con rete congiunta in Francia, Belgio, Lussemburgo, Spagna e Portogallo); fino ad allora consegne e tracking restano invariati presso il corriere indicato dal negozio.
+Paack è un corriere ultimo miglio attivo in Italia, Spagna, Francia e Portogallo. Il 16 ottobre 2026 Colis Privé ha annunciato che, dopo l'unione dell'estate 2026, Colis Privé e Paack adotteranno gradualmente da gennaio 2027 l'unico marchio **Paack** (con rete congiunta in Francia, Belgio, Lussemburgo, Spagna e Portogallo); segui il pacco presso il corriere indicato dal negozio.
 
 ### Perché Paack chiede il codice postale e risponde «Order not found»?
 

@@ -85,7 +85,7 @@ Amint a csomagod eléri a `Ready for pickup` státuszt, a Paack követési oldal
 
 ### Mi a Paack, és hogyan kapcsolódik a Colis Privéhez?
 
-A Paack e-kereskedelmi utolsó mérföldes futárszolgálat, amely 2026 nyarán egyesült a Colis Privével, hogy 2027 januárjától fokozatosan bevezetett egységes Paack márkanév alatt működjön Franciaországban, Belgiumban, Luxemburgban, Spanyolországban és Portugáliában. Addig a Colis Privé közlése szerint a kézbesítés és a követés a megszokott módon zajlik: kövesd a csomagodat a webáruház által megnevezett futárszolgálatnál.
+A Paack e-kereskedelmi utolsó mérföldes futárszolgálat, amely 2026 nyarán egyesült a Colis Privével, hogy 2027 januárjától fokozatosan bevezetett egységes Paack márkanév alatt működjön Franciaországban, Belgiumban, Luxemburgban, Spanyolországban és Portugáliában. Kövesd a csomagodat a webáruház által megnevezett futárszolgálatnál.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 2026. október 16.: együtt 2026 nyara óta, egy márka 2027 januárjától, öt ország, kézbesítés és követés a megszokott módon

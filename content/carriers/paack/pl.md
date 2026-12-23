@@ -81,7 +81,7 @@ W Peek zobaczysz bieżący status, historię zdarzeń oraz przewidywany dzień i
 
 ### Czym jest Paack i co łączy go z Colis Privé?
 
-Paack to firma kurierska ostatniej mili specjalizująca się w dostawach w wybranym oknie czasowym dla sklepów internetowych, obecna lokalnie w Hiszpanii, Francji, Włoszech i Portugalii. 16 października 2026 r. firma Colis Privé ogłosiła, że po sfinalizowaniu partnerstwa latem 2026 r. Colis Privé i Paack łączą siły pod jedną wspólną marką **Paack**, wdrażaną stopniowo od stycznia 2027 r. (ze wspólną siecią we Francji, Belgii, Luksemburgu, Hiszpanii i Portugalii). Do tego czasu doręczenia i śledzenie działają bez zmian u przewoźnika wskazanego przez sklep.
+Paack to firma kurierska ostatniej mili specjalizująca się w dostawach w wybranym oknie czasowym dla sklepów internetowych, obecna lokalnie w Hiszpanii, Francji, Włoszech i Portugalii. 16 października 2026 r. firma Colis Privé ogłosiła, że po sfinalizowaniu partnerstwa latem 2026 r. Colis Privé i Paack łączą siły pod jedną wspólną marką **Paack**, wdrażaną stopniowo od stycznia 2027 r. (ze wspólną siecią we Francji, Belgii, Luksemburgu, Hiszpanii i Portugalii). Śledź paczkę u przewoźnika wskazanego przez sklep.
 
 ### Dlaczego Paack prosi o kod pocztowy i wyświetla „Order not found”?
 

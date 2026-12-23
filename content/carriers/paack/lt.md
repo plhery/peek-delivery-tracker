@@ -85,7 +85,7 @@ Kai siunta pasiekia `Ready for pickup`, Paack sekimo puslapyje nurodomas PaackGo
 
 ### Kas yra Paack ir kaip jis susijęs su Colis Privé?
 
-Paack yra el. prekybos paskutinės mylios vežėjas, kuris 2026 m. vasarą susijungė su Colis Privé, kad veiktų su vienu Paack prekės ženklu, nuo 2027 m. sausio pamažu diegiamu Prancūzijoje, Belgijoje, Liuksemburge, Ispanijoje ir Portugalijoje. Iki tol, pasak Colis Privé, pristatymas ir sekimas tęsiasi kaip įprasta: sekite siuntą pas vežėją, kurį nurodo jūsų parduotuvė.
+Paack yra el. prekybos paskutinės mylios vežėjas, kuris 2026 m. vasarą susijungė su Colis Privé, kad veiktų su vienu Paack prekės ženklu, nuo 2027 m. sausio pamažu diegiamu Prancūzijoje, Belgijoje, Liuksemburge, Ispanijoje ir Portugalijoje. Sekite siuntą pas vežėją, kurį nurodo jūsų parduotuvė.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 2026 m. spalio 16 d.: kartu nuo 2026 m. vasaros, vienas prekės ženklas nuo 2027 m. sausio, penkios šalys, pristatymas ir sekimas kaip įprasta

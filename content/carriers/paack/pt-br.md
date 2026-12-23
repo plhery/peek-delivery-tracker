@@ -69,7 +69,7 @@ Você vê o status, o histórico e o dia e faixa previstos no horário do endere
 
 ### O que é a Paack?
 
-É uma transportadora de última milha que atende lojas online. Paack e Colis Privé uniram-se no verão de 2026 e passarão a compartilhar a marca Paack, adotada gradualmente a partir de janeiro de 2027; juntas atuam na França, Bélgica, Luxemburgo, Espanha e Portugal. Até lá, segundo a Colis Privé, entregas e rastreamento continuam normais: acompanhe pela transportadora informada pela loja.
+É uma transportadora de última milha que atende lojas online. Paack e Colis Privé uniram-se no verão de 2026 e passam a compartilhar a marca Paack, adotada gradualmente a partir de janeiro de 2027; juntas atuam na França, Bélgica, Luxemburgo, Espanha e Portugal. Acompanhe o pacote pela transportadora informada pela loja.
 
 ### Por que a Paack pede meu código postal?
 

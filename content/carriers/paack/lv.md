@@ -85,7 +85,7 @@ Kad paka sasniedz `Ready for pickup`, Paack izsekošanas lapā parādās PaackGo
 
 ### Kas ir Paack un kā tas saistīts ar Colis Privé?
 
-Paack ir e-komercijas pēdējās jūdzes pārvadātājs, kas 2026. gada vasarā apvienojās ar Colis Privé, lai darbotos ar vienotu Paack zīmolu, ko pakāpeniski ievieš no 2027. gada janvāra Francijā, Beļģijā, Luksemburgā, Spānijā un Portugālē. Līdz tam, kā norāda Colis Privé, piegāde un izsekošana turpinās kā parasti: izsekojiet paku pie pārvadātāja, kuru norāda jūsu veikals.
+Paack ir e-komercijas pēdējās jūdzes pārvadātājs, kas 2026. gada vasarā apvienojās ar Colis Privé, lai darbotos ar vienotu Paack zīmolu, ko pakāpeniski ievieš no 2027. gada janvāra Francijā, Beļģijā, Luksemburgā, Spānijā un Portugālē. Izsekojiet paku pie pārvadātāja, kuru norāda jūsu veikals.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 2026. gada 16. oktobris: kopā kopš 2026. gada vasaras, viens zīmols no 2027. gada janvāra, piecas valstis, piegāde un izsekošana kā parasti

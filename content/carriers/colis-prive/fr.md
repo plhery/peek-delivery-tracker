@@ -3,10 +3,10 @@ title: Colis Privé suivi : statuts, relais et service client
 description: Suivi Colis Privé en France, en Belgique et au Luxembourg : le numéro de 12 caractères et le code postal, chaque statut, les relais et qui contacter.
 slug: suivi-colis-prive
 published: 2026-10-10
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
-Colis Privé est un transporteur de colis français pour les boutiques en ligne, qui livre en France, en Belgique et au Luxembourg, à domicile ou en point relais. Pour suivre ton colis, saisis son numéro de 12 caractères et le code postal de livraison sur [colisprive.fr](https://colisprive.fr/) (France) ou [colisprive.be](https://colisprive.be/) (Belgique, Luxembourg). Le numéro arrive dans l'e-mail de la boutique ou dans les notifications de Colis Privé. Rapprochés à l'été 2026, Colis Privé et [Paack](carrier:paack) passent sous une marque commune, Paack, déployée progressivement à partir de janvier 2027 ; d'ici là, la livraison et le suivi des colis continuent comme d'habitude, selon l'annonce de Colis Privé du 16 octobre 2026.
+Colis Privé est un transporteur de colis français pour les boutiques en ligne, qui livre en France, en Belgique et au Luxembourg, à domicile ou en point relais. Pour suivre ton colis, saisis son numéro de 12 caractères et le code postal de livraison sur [colisprive.fr](https://colisprive.fr/) (France) ou [colisprive.be](https://colisprive.be/) (Belgique, Luxembourg). Le numéro arrive dans l'e-mail de la boutique ou dans les notifications de Colis Privé. Rapprochés à l'été 2026, Colis Privé et [Paack](carrier:paack) passent sous une marque commune, Paack, déployée progressivement à partir de janvier 2027, selon l'annonce de Colis Privé du 16 octobre 2026.
 
 ## Numéro de suivi Colis Privé : où le trouver
 

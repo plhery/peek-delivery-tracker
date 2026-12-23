@@ -89,7 +89,7 @@ Once your parcel reaches `Ready for pickup`, Paack's tracking page lists the Paa
 
 ### What is Paack, and how is it connected to Colis Privé?
 
-Paack is an e-commerce last-mile carrier that joined with Colis Privé in summer 2026 to operate under the single Paack brand rolled out gradually from January 2027 across France, Belgium, Luxembourg, Spain and Portugal. Until then, Colis Privé says, delivery and tracking carry on as usual: track your parcel with the carrier your shop names.
+Paack is an e-commerce last-mile carrier that joined with Colis Privé in summer 2026 to operate under the single Paack brand rolled out gradually from January 2027 across France, Belgium, Luxembourg, Spain and Portugal. Track your parcel with the carrier your shop names.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16 October 2026: together since summer 2026, one brand from January 2027, five countries, delivery and tracking as usual

@@ -3,10 +3,10 @@ title: Tracciamento Colis Privé: stati francesi e cosa fare
 description: Traccia un pacco Colis Privé in Francia, Belgio o Lussemburgo: codice a 12 caratteri, CAP, significato degli stati in francese e contatti.
 slug: tracciamento-colis-prive
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
-Colis Privé è un corriere francese per negozi online che consegna in Francia, Belgio e Lussemburgo a domicilio, in punti di ritiro e, in Francia, in armadietti. Traccia un pacco con il codice di 12 caratteri e il codice postale di consegna su [colisprive.fr](https://colisprive.fr/en/) per la Francia o [colisprive.be](https://colisprive.be/en/) per Belgio e Lussemburgo. Il numero si trova nell’e-mail di spedizione del negozio o nelle notifiche di Colis Privé. Il 16 ottobre 2026 Colis Privé ha annunciato l’unione con [Paack](carrier:paack) sotto un unico marchio, Paack, con adozione graduale da gennaio 2027; fino ad allora consegne e tracciamento proseguono come prima.
+Colis Privé è un corriere francese per negozi online che consegna in Francia, Belgio e Lussemburgo a domicilio, in punti di ritiro e, in Francia, in armadietti. Traccia un pacco con il codice di 12 caratteri e il codice postale di consegna su [colisprive.fr](https://colisprive.fr/en/) per la Francia o [colisprive.be](https://colisprive.be/en/) per Belgio e Lussemburgo. Il numero si trova nell’e-mail di spedizione del negozio o nelle notifiche di Colis Privé. Il 16 ottobre 2026 Colis Privé ha annunciato l’unione con [Paack](carrier:paack) sotto un unico marchio, Paack, con adozione graduale da gennaio 2027.
 
 ## Numero di tracciamento Colis Privé: dove trovarlo
 

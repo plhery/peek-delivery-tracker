@@ -85,7 +85,7 @@ Jakmile balík dosáhne stavu `Ready for pickup`, sledovací stránka Paack zobr
 
 ### Co je Paack a jak souvisí s Colis Privé?
 
-Paack je e-commerce dopravce poslední míle, který se v létě 2026 spojil se společností Colis Privé, aby působil pod jednotnou značkou Paack zaváděnou postupně od ledna 2027 ve Francii, Belgii, Lucembursku, Španělsku a Portugalsku. Do té doby podle Colis Privé pokračují doručování i sledování jako dosud: sledujte balík u dopravce, kterého uvádí váš obchod.
+Paack je e-commerce dopravce poslední míle, který se v létě 2026 spojil se společností Colis Privé, aby působil pod jednotnou značkou Paack zaváděnou postupně od ledna 2027 ve Francii, Belgii, Lucembursku, Španělsku a Portugalsku. Sledujte balík u dopravce, kterého uvádí váš obchod.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16. října 2026: spolu od léta 2026, jedna značka od ledna 2027, pět zemí, doručování a sledování jako obvykle

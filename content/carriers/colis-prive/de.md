@@ -3,10 +3,10 @@ title: Colis Privé Sendungsverfolgung: französische Status erklärt
 description: Colis-Privé-Paket in Frankreich, Belgien oder Luxemburg verfolgen: 12-stellige Nummer, Postleitzahl, französische Status und Kontakt.
 slug: colis-prive-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
-Colis Privé ist ein französischer Paketdienst für Online-Shops, der in Frankreich, Belgien und Luxemburg an Haustüren, Abholstellen und in Frankreich auch an Paketstationen liefert. Verfolge ein Paket mit seiner 12-stelligen Nummer und der Lieferpostleitzahl auf [colisprive.fr](https://colisprive.fr/en/) für Frankreich oder [colisprive.be](https://colisprive.be/en/) für Belgien und Luxemburg. Die Nummer steht in der Versandmail des Shops oder in Nachrichten von Colis Privé. Am 16. Oktober 2026 gab Colis Privé bekannt, sich mit [Paack](carrier:paack) ab Januar 2027 schrittweise unter der gemeinsamen Marke Paack zusammenzuschließen; bis dahin laufen Zustellung und Sendungsverfolgung wie gewohnt weiter.
+Colis Privé ist ein französischer Paketdienst für Online-Shops, der in Frankreich, Belgien und Luxemburg an Haustüren, Abholstellen und in Frankreich auch an Paketstationen liefert. Verfolge ein Paket mit seiner 12-stelligen Nummer und der Lieferpostleitzahl auf [colisprive.fr](https://colisprive.fr/en/) für Frankreich oder [colisprive.be](https://colisprive.be/en/) für Belgien und Luxemburg. Die Nummer steht in der Versandmail des Shops oder in Nachrichten von Colis Privé. Am 16. Oktober 2026 gab Colis Privé bekannt, sich mit [Paack](carrier:paack) ab Januar 2027 schrittweise unter der gemeinsamen Marke Paack zusammenzuschließen.
 
 ## Colis-Privé-Sendungsnummer: wo du sie findest
 

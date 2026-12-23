@@ -85,7 +85,7 @@ Kun pakettisi saavuttaa tilan `Ready for pickup`, Paackin seurantasivu näyttä�
 
 ### Mikä Paack on ja miten se liittyy Colis Privéen?
 
-Paack on verkkokaupan viimeisen mailin kuljetusyhtiö, joka yhdistyi Colis Privén kanssa kesällä 2026 toimiakseen yhteisen Paack-brändin alla, joka otetaan vähitellen käyttöön tammikuusta 2027 alkaen Ranskassa, Belgiassa, Luxemburgissa, Espanjassa ja Portugalissa. Siihen asti Colis Privén mukaan toimitus ja seuranta jatkuvat tavalliseen tapaan: seuraa pakettiasi kaupan nimeämällä kuljetusyhtiöllä.
+Paack on verkkokaupan viimeisen mailin kuljetusyhtiö, joka yhdistyi Colis Privén kanssa kesällä 2026 toimiakseen yhteisen Paack-brändin alla, joka otetaan vähitellen käyttöön tammikuusta 2027 alkaen Ranskassa, Belgiassa, Luxemburgissa, Espanjassa ja Portugalissa. Seuraa pakettiasi kaupan nimeämällä kuljetusyhtiöllä.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16. lokakuuta 2026: yhdessä kesästä 2026, yksi brändi tammikuusta 2027, viisi maata, toimitus ja seuranta tavalliseen tapaan

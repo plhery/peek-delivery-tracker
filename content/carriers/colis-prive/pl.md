@@ -3,10 +3,10 @@ title: Śledzenie Colis Privé: francuskie statusy i co zrobić
 description: Śledzenie paczki Colis Privé we Francji, Belgii i Luksemburgu: 12-znakowy numer, kod pocztowy, tłumaczenie statusów z francuskiego i kontakt.
 slug: sledzenie-colis-prive
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
-Colis Privé to francuska firma kurierska dla sklepów internetowych, doręczająca we Francji, Belgii i Luksemburgu pod adres, do punktów odbioru, a we Francji także do automatów paczkowych. Paczkę śledzisz 12-znakowym numerem wraz z kodem pocztowym doręczenia na [colisprive.fr](https://colisprive.fr/en/) dla Francji lub [colisprive.be](https://colisprive.be/en/) dla Belgii i Luksemburga. Numer znajdziesz w e-mailu wysyłkowym sklepu lub w powiadomieniach Colis Privé. 16 października 2026 r. Colis Privé ogłosiło połączenie z [Paack](carrier:paack) pod wspólną marką Paack, wdrażaną stopniowo od stycznia 2027 r.; do tego czasu doręczenia i śledzenie działają bez zmian.
+Colis Privé to francuska firma kurierska dla sklepów internetowych, doręczająca we Francji, Belgii i Luksemburgu pod adres, do punktów odbioru, a we Francji także do automatów paczkowych. Paczkę śledzisz 12-znakowym numerem wraz z kodem pocztowym doręczenia na [colisprive.fr](https://colisprive.fr/en/) dla Francji lub [colisprive.be](https://colisprive.be/en/) dla Belgii i Luksemburga. Numer znajdziesz w e-mailu wysyłkowym sklepu lub w powiadomieniach Colis Privé. 16 października 2026 r. Colis Privé ogłosiło połączenie z [Paack](carrier:paack) pod wspólną marką Paack, wdrażaną stopniowo od stycznia 2027 r.
 
 ## Numer śledzenia Colis Privé: gdzie go znaleźć
 

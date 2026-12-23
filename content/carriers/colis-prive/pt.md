@@ -3,10 +3,10 @@ title: Seguimento Colis Privé: estados franceses e o que fazer
 description: Acompanha uma encomenda Colis Privé em França, Bélgica ou Luxemburgo: número de 12 caracteres, código postal, estados em francês e contactos.
 slug: seguimento-colis-prive
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
-A Colis Privé é uma transportadora francesa de encomendas para lojas online, com entregas em França, Bélgica e Luxemburgo ao domicílio, em pontos de levantamento e, em França, em cacifos. Acompanha uma encomenda com o número de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) para França ou [colisprive.be](https://colisprive.be/en/) para Bélgica e Luxemburgo. O número aparece no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou a fusão de marca com a [Paack](carrier:paack) sob o nome único Paack, com adoção gradual a partir de janeiro de 2027; até lá entregas e seguimento mantêm-se inalterados.
+A Colis Privé é uma transportadora francesa de encomendas para lojas online, com entregas em França, Bélgica e Luxemburgo ao domicílio, em pontos de levantamento e, em França, em cacifos. Acompanha uma encomenda com o número de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) para França ou [colisprive.be](https://colisprive.be/en/) para Bélgica e Luxemburgo. O número aparece no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou a fusão de marca com a [Paack](carrier:paack) sob o nome único Paack, com adoção gradual a partir de janeiro de 2027.
 
 ## Número de seguimento Colis Privé: onde o encontrar
 

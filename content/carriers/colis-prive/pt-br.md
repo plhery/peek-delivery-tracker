@@ -3,10 +3,10 @@ title: Rastreamento Colis Privé: código, CEP e status em francês
 description: Rastreie encomendas da Colis Privé na França, Bélgica e Luxemburgo: código de 12 caracteres, exigência do código postal, status, pontos e atendimento.
 slug: rastreamento-colis-prive
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
-A Colis Privé é uma transportadora francesa voltada a lojas online, com entregas na França, Bélgica e Luxemburgo em domicílio, pontos de retirada e, na França, lockers. Rastreie uma encomenda com o código de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) (França) ou [colisprive.be](https://colisprive.be/en/) (Bélgica e Luxemburgo). O número vem no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou que ela e a [Paack](carrier:paack) passarão a operar sob uma única marca, Paack, com transição gradual a partir de janeiro de 2027; até lá, entregas e rastreamento continuam normalmente.
+A Colis Privé é uma transportadora francesa voltada a lojas online, com entregas na França, Bélgica e Luxemburgo em domicílio, pontos de retirada e, na França, lockers. Rastreie uma encomenda com o código de 12 caracteres e o código postal de entrega em [colisprive.fr](https://colisprive.fr/en/) (França) ou [colisprive.be](https://colisprive.be/en/) (Bélgica e Luxemburgo). O número vem no e-mail de envio da loja ou nas notificações da Colis Privé. Em 16 de outubro de 2026, a Colis Privé anunciou que ela e a [Paack](carrier:paack) passarão a operar sob uma única marca, Paack, com transição gradual a partir de janeiro de 2027.
 
 ## Código de rastreamento Colis Privé: onde encontrar
 

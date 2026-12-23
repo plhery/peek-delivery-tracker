@@ -576,6 +576,150 @@
     "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
   },
   {
+    "page": "carriers/dpd-ch/de.md",
+    "line": "Am 24. und 31. Dezember 2026 nur 8 bis 12 Uhr.",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/es.md",
+    "line": "El 24 y el 31 de diciembre de 2026",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/fr.md",
+    "line": "Les 24 et 31 décembre 2026, de 8 h à 12 h.",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/hr.md",
+    "line": "Dana 24. i 31. prosinca 2026.",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/it.md",
+    "line": "Il 24 e il 31 dicembre 2026",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/pl.md",
+    "line": "W dniach 24 i 31 grudnia 2026 r.",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/pt-br.md",
+    "line": "Em 24 e 31 de dezembro de 2026",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/pt.md",
+    "line": "A 24 e 31 de dezembro de 2026",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/sr.md",
+    "line": "Dana 24. i 31. decembra 2026.",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/zh.md",
+    "line": "2026 年 12 月 24 日与 31 日服务时间为",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "carriers/dpd-ch/it.md",
+    "line": "il 6 gennaio è chiuso il deposito di Giubiasco (TI)",
+    "until": "2027-01-06",
+    "then": "Drop the paragraph „Feste“, or give the closed days DPD's Swiss home page lists for the next season."
+  },
+  {
+    "page": "guides/mediamarkt-orders/en.md",
+    "line": "can go back until 31 December 2026",
+    "until": "2026-12-31",
+    "then": "Drop MediaMarkt's longer autumn returns, unless its returns page gives a new season's window; also drop them from the source line on MediaMarkt Germany: Returns."
+  },
+  {
+    "page": "guides/mediamarkt-orders/de.md",
+    "line": "bis einschließlich 31. Dezember 2026 zurückgeben",
+    "until": "2026-12-31",
+    "then": "Drop MediaMarkt's longer autumn returns, unless its returns page gives a new season's window."
+  },
+  {
+    "page": "guides/customs/it.md",
+    "line": "l'ultima al 1° gennaio 2027",
+    "until": "2026-12-31",
+    "then": "Say that the Italian €2 contribution applies since 1 January 2027, or give the new date and the decree that postponed it again, with its source."
+  },
+  {
+    "page": "carriers/japan-post/de.md",
+    "line": "Bis zum 19. Januar 2027 sind Geschenke",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/en.md",
+    "line": "Until 19 January 2027, gifts",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/es.md",
+    "line": "Hasta el 19 de enero de 2027 los regalos",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/fr.md",
+    "line": "Jusqu’au 19 janvier 2027, les cadeaux",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/it.md",
+    "line": "Fino al 19 gennaio 2027 i regali",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/pl.md",
+    "line": "Do 19 stycznia 2027 r. prezenty",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/pt.md",
+    "line": "Até 19 de janeiro de 2027 ofertas",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/pt-br.md",
+    "line": "Até 19 de janeiro de 2027, presentes",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "carriers/japan-post/zh.md",
+    "line": "在 2027 年 1 月 19 日前",
+    "until": "2027-01-19",
+    "then": "Drop the sentence, or give what Japan Post's page on mail for the United States says about gifts from then."
+  },
+  {
+    "page": "guides/otto-orders/de.md",
+    "line": "bis zum 31. Januar 2027 kostenlos zurück",
+    "until": "2027-01-31",
+    "then": "Drop OTTO's longer Christmas returns from the returns section, and „kostenlose Rücksendung bis 31. Januar 2027“ from its FAQ source, unless OTTO's FAQ gives a new window."
+  },
+  {
     "page": "carriers/tiptop/nl.md",
     "line": "tot 1 juli 2028",
     "until": "2028-07-01",

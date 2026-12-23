@@ -607,6 +607,7 @@ struct ParcelDetailView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
+                                .multilineTextAlignment(.leading)
                         }
                     } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: store.knowsPhoneDigits(for: parcel),
                                                                          postcodeGiven: postcodeGiven) {
@@ -617,6 +618,7 @@ struct ParcelDetailView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
+                                .multilineTextAlignment(.leading)
                         }
                     }
                     if asksHouseNumber {
@@ -1793,6 +1795,7 @@ private struct HouseNumberAsk: View {
                 .fixedSize(horizontal: false, vertical: true)
             Button(localizer.text("detail.houseNumberAction"), action: add)
                 .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.leading)
         }
         .task { DeliveryAnalytics.shared.action("house-number-shown", spot: "page") }
     }
@@ -1804,6 +1807,7 @@ struct ChangeCarrierView: View {
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// Nil while automatic detection is chosen.
     @State private var chosenCarrier: CarrierID?
@@ -2229,25 +2233,37 @@ struct ChangeCarrierView: View {
         return phoneDigitsRequirement.normalizedValue(phoneDigits)
     }
 
+    /// A field with "Optional" after it, or under it at the largest text sizes, where one line leaves the field too little.
+    private func requirementRow(_ requirement: CarrierRequirement, alignment: VerticalAlignment = .firstTextBaseline,
+                                @ViewBuilder field: () -> some View) -> some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: alignment, spacing: 6))
+        return layout {
+            HStack(alignment: alignment, spacing: 6) { field() }
+            if requirement.isOptional {
+                Text(localizer.text("add.optional"))
+                    .font(.caption)
+                    .foregroundStyle(Brand.secondaryText)
+            }
+        }
+        // The line under the row starts with the field, not with "Optional".
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+    }
+
     @ViewBuilder
     private func requirementField(_ requirement: CarrierRequirement) -> some View {
         switch requirement.field {
         case .trackingURL:
             // On the row's middle: a field of several lines gives no baseline to line up with.
-            HStack(spacing: 6) {
+            requirementRow(requirement, alignment: .center) {
                 TextField(placeholder: localizer.text("add.requirement.trackingUrl"), text: $trackingURL, axis: .vertical)
                     .drawnField()
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                if requirement.isOptional {
-                    Text(localizer.text("add.optional"))
-                        .font(.caption)
-                        .foregroundStyle(Brand.secondaryText)
-                }
             }
         case .dpdPostcode:
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+            requirementRow(requirement) {
                 if let country = offeredPostcodeCountry, let carrierRequirement = carrierPostcodeRequirement {
                     PostcodeCountryMenu(carrier: selectedCarrier, requirement: carrierRequirement, country: country) {
                         postcodes.choose($0, for: selectedCarrier)
@@ -2270,11 +2286,6 @@ struct ChangeCarrierView: View {
                 .onChange(of: deliveryPostcode) { _, value in
                     deliveryPostcode = requirement.typedValue(value)
                 }
-                if requirement.isOptional {
-                    Text(localizer.text("add.optional"))
-                        .font(.caption)
-                        .foregroundStyle(Brand.secondaryText)
-                }
             }
             // An optional postcode is offered, never filled in for the reader.
             if let suggestion = offeredPostcode {
@@ -2285,7 +2296,7 @@ struct ChangeCarrierView: View {
                 .font(.subheadline)
             }
         case .houseNumber:
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+            requirementRow(requirement) {
                 TextField(placeholder: localizer.text("add.requirement.houseNumber"),
                           text: Binding(get: { houseNumber }, set: { houseNumber = $0 }))
                     .drawnField()
@@ -2296,14 +2307,9 @@ struct ChangeCarrierView: View {
                     .onChange(of: houseNumber) { _, value in
                         if let limit = requirement.maxLength, value.count > limit { houseNumber = String(value.prefix(limit)) }
                     }
-                if requirement.isOptional {
-                    Text(localizer.text("add.optional"))
-                        .font(.caption)
-                        .foregroundStyle(Brand.secondaryText)
-                }
             }
         case .phoneDigits:
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+            requirementRow(requirement) {
                 // Number keys, and no content type: nothing on the iPhone fills in these digits.
                 TextField(placeholder: localizer.text("add.requirement.phoneDigits"), text: $phoneDigits)
                     .drawnField()
@@ -2313,11 +2319,6 @@ struct ChangeCarrierView: View {
                     .onChange(of: phoneDigits) { _, value in
                         phoneDigits = requirement.normalizedValue(value)
                     }
-                if requirement.isOptional {
-                    Text(localizer.text("add.optional"))
-                        .font(.caption)
-                        .foregroundStyle(Brand.secondaryText)
-                }
             }
         }
     }

@@ -9011,6 +9011,38 @@ extension ParcelLogicTests {
         }
     }
 
+    /// Change carrier's optional fields keep their line at the largest text size, with "Optional" under them.
+    @MainActor func testOptionalStandsUnderItsFieldAtTheLargestTextSize() async throws {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .de
+        let suite = "optional-fields-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        let parcel = Parcel(id: UUID(), trackingNumber: "38000000000000015", label: "Lamp", carrier: CarrierID(rawValue: "trans-o-flex"),
+                            createdAt: "2026-12-20T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
+        // Tall enough for the whole form.
+        window.frame = CGRect(x: 0, y: 0, width: 390, height: 4_000)
+        window.rootViewController = UIHostingController(rootView: ChangeCarrierView(parcel: parcel).environment(\.dynamicTypeSize, .accessibility5)
+            .environmentObject(session).environmentObject(store).environmentObject(localizer))
+        window.isHidden = false
+        defer { window.isHidden = true; window.rootViewController = nil }
+        func fields(_ view: UIView) -> [UITextField] { (view as? UITextField).map { [$0] } ?? view.subviews.flatMap(fields) }
+        let named = [localizer.text("add.requirement.dpdPostcode"), localizer.text("add.requirement.houseNumber")]
+        let found = { fields(window).filter { $0.placeholder.map(named.contains) == true || $0.attributedPlaceholder.map { named.contains($0.string) } == true } }
+        for _ in 0..<100 where found().count < 2 { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertEqual(found().count, 2)
+        for field in found() { XCTAssertGreaterThan(field.bounds.width, 260, "\(field.placeholder ?? "") shares its line") }
+    }
+
     @MainActor private func chosenTab(_ choice: TabChoice, session: SessionStore, store: ParcelStore, localizer: Localizer,
                                       links: ParcelLinkStore, defaults: UserDefaults) throws -> (UIViewController, UIWindow) {
         let host = UIHostingController(rootView: ChosenTab(choice: choice)

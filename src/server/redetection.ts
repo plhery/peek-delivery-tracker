@@ -7,7 +7,7 @@ import { localClockCarrier } from './directLocalHistory';
 import { normalizedLookupCountry } from './lookupCountry';
 import { refusesNumber } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
-import { asNewAs, catalogRules, directCarrier, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
+import { asNewAs, catalogRules, directCarrier, lastResort, opensBrowser, pastRecognition, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -201,9 +201,10 @@ export function lateUnfiled(parcel: JsonObject, now = Date.now()): boolean {
  * (`lateUnfiled`), once each: those that can answer for it since the parcel stopped asking. That is the carrier
  * detection names with high confidence, or a provider named, once it has an adapter of its own, and each carrier whose
  * recognition takes the number and did not at the last check that could ask one (`routing.recognizers`), or, when no
- * check noted that, that the parcel never asked. Not one that refuses the number by its own check, one that wants an
- * input the parcel does not hold, or one of `TRACKING_METERED_CARRIERS`. Nothing is sent. The check asks these alone,
- * with no provider, and notes them in `routing.late_asks`.
+ * check noted that, that the parcel never asked. Not one recognition asks only after every other (`lastResort`), whose
+ * country the parcel's is not: its answer would be another parcel's. Nor one that refuses the number by its own check,
+ * one that wants an input the parcel does not hold, or one of `TRACKING_METERED_CARRIERS`. Nothing is sent. The check
+ * asks these alone, with no provider, and notes them in `routing.late_asks`.
  */
 export async function lateCarriers(parcel: JsonObject, now = Date.now(),
   refuses: (carrier: string, number: string) => Promise<boolean> = refusesNumber): Promise<string[]> {
@@ -216,8 +217,10 @@ export async function lateCarriers(parcel: JsonObject, now = Date.now(),
     || routing.candidate_probes?.[carrier] || carrier === routing.confirmed_carrier
     || (routing.failures[carrier] && !refusedNumberCode(routing.failures[carrier].user_error)));
   const detected = detectCarrierMatch(number);
-  const able = [detected.confidence === 'high' ? detected.carrier : undefined, routing.discovered_carrier,
-    ...recognizers(number).filter((carrier) => !routing.recognizers?.includes(carrier))];
+  const countryHint = normalizedLookupCountry(isRecord(parcel.carrier_data) ? parcel.carrier_data.lookup_country_hint : undefined);
+  const taught = [...recognitionCandidates(number, { countryHint }), ...recognitionCandidates(number, { countryHint, phase: 'browser' })]
+    .filter((candidate) => !lastResort(candidate) && !routing.recognizers?.includes(candidate.carrier)).map(({ carrier }) => carrier);
+  const able = [detected.confidence === 'high' ? detected.carrier : undefined, routing.discovered_carrier, ...taught];
   const late: string[] = [];
   for (const carrier of new Set(able)) {
     if (carrier && AUTOMATIC_CARRIER_IDS.has(carrier) && directCarrier(carrier) && !asked(carrier) && !metered.has(carrier)

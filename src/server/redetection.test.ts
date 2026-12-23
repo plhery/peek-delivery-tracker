@@ -409,6 +409,15 @@ describe('an open parcel filed under no carrier for more than a month', () => {
     expect(await late(shared())).toContain(NEXT);
   });
 
+  it('leaves out a carrier recognition only asks as a last resort for the country it is looked up from', async () => {
+    // Nine digits are a collection code of Jadlog's, a Brazilian carrier that has given most of them out.
+    const nine = (country?: string) => old({ ...(country ? { lookup_country_hint: country } : {}), routing: { recognizers: [] } },
+      { tracking_number: '123456789' });
+    expect(await late(nine('BR'))).toContain('jadlog');
+    expect(await late(nine('IT'))).not.toContain('jadlog');
+    expect(await late(nine())).not.toContain('jadlog');
+  });
+
   it('asks each carrier once, whatever it answered', async () => {
     expect(await late(old({ routing: { late_asks: ['ups'] } }))).toEqual([]);
     expect(await late(old({ routing: { failures: { ups: { kind: 'transport', count: 1, retry_at: added } } } }))).toEqual([]);

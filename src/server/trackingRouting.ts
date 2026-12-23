@@ -1852,6 +1852,12 @@ export class TrackingRouter {
           markLookup(carrier, 'set_aside_later_parcel');
           throw new NoHistoryError(carrier, `${carrier} returned a later parcel for this number`);
         }
+        // An answer without a date does not say whose parcel it is, months later: Jadlog knows most nine-digit numbers.
+        if (late && !newestScan([value.result, value.earlierResult])) {
+          report('foreign_history_rejected', carrier, 'undated');
+          markLookup(carrier, 'set_aside_undated');
+          throw new NoHistoryError(carrier, `${carrier} returned no dated scan for this number`);
+        }
         // An answer names the rows it holds back as written ahead beside the scans it keeps, as a
         // failure does: a provider asked after it shows its copies of them as scans.
         const keepAnswer = (source: string, answer: CarrierResult) => {

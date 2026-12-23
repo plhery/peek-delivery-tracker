@@ -1354,11 +1354,12 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   number is detected as with high confidence, or that a provider named, once it has an adapter of its
   own, and those whose recognition takes the number and did not at the last check that could ask one
   (`routing.recognizers`, which later checks leave as it was; without that note, those the parcel never
-  asked). That check asks these carriers alone, each once (`routing.late_asks`), and no provider. It comes
+  asked), but for a carrier recognition would only ask as a last resort for the parcel's lookup country.
+  That check asks these carriers alone, each once (`routing.late_asks`), and no provider. It comes
   after the release's other checks, for at most 50 parcels a carrier and release, and a carrier in
   `TRACKING_METERED_CARRIERS` is never asked. A history whose first scan came more than 30 days after the
-  parcel was added is another parcel's under a reused number and is set aside; any other files the parcel as
-  a probe's answer would.
+  parcel was added is another parcel's under a reused number and is set aside, and so is an answer without a
+  dated scan, which does not say whose parcel it is; any other files the parcel as a probe's answer would.
 
 ## Handoffs (two carriers)
 

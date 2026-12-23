@@ -2400,6 +2400,17 @@ describe('persistent tracking routing', () => {
         expect(failed!.routing).not.toHaveProperty('confirmed_carrier');
         expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'seur', category: 'later_parcel' }));
       });
+
+      it('leaves it unfiled when the answer dates nothing: it does not say whose parcel it is', async () => {
+        const { router, direct, recognize } = setup(time, { lateAsks: new Set(['seur']) });
+        recognize.mockImplementation(knows('seur'));
+        direct.mockResolvedValue({ ...directValue('seur'), result: { status: 'registered', current_stage: 'registered', summary_only: true,
+          events: [{ description: 'Order in process', stage: 'registered' }] } });
+        const failed = await router.fetch(old(), false).then(() => null, (error: RoutingDeferred) => error);
+        expect(failed!.routing).toMatchObject({ late_asks: ['seur'], candidate_probes: { seur: { count: 1 } } });
+        expect(failed!.routing).not.toHaveProperty('confirmed_carrier');
+        expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'seur', category: 'undated' }));
+      });
     });
     it('keeps a parcel whose provider-named carrier answers with the filed carrier\'s codes', async () => {
       // Sixteen digits fit Correos Express, not Correos, whose localizador lists Correos Express's scans too. Six

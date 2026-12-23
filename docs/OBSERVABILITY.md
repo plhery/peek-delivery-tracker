@@ -920,8 +920,8 @@ Key JSON events:
   An answer the router did not take is recorded the same way: one it set aside (`set_aside_` and the
   router's reason, such as `set_aside_local_clock`, `set_aside_refused_number` for a provider's parcel of a
   carrier that refuses the number, or `set_aside_elsewhere` for a carrier's parcel going to another country than the
-  Add preflight's answer says, or `set_aside_later_parcel` for one that began more than a month after the
-  parcel was added), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
+  Add preflight's answer says, `set_aside_later_parcel` for one that began more than a month after the
+  parcel was added, or `set_aside_undated` for one without a dated scan at a `late` check), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
   recognition that knows the number only with no movement in 60 days (`older_answer`). One set aside that gave the
   carrier's status alone (a `summary_only` result) is `summary_only` instead, reason `summary_only`, in health too,
   which Postgres leaves out of the outage rate as it does `not_found`. A check holds its

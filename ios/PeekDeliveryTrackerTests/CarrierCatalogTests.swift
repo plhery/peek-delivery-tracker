@@ -1156,6 +1156,43 @@ final class CarrierCatalogTests: XCTestCase {
         }
     }
 
+    /// The words typed after a number are no part of it, and a carrier they name is read, as in the scraper.
+    func testLeavesTheWordsTypedAfterANumberOutOfIt() {
+        // Synthetic: twelve digits several carriers' shapes fit, DHL's among them.
+        let number = "384756102938"
+        let alone = catalog.parse(number)
+        XCTAssertEqual(alone.carrier, .unknown)
+        for label in ["", "Tracking number: ", "Sendungsnummer ", "Numer przesyłki: "] {
+            for words in ["from DHL", "with DHL", "von DHL", "bei DHL", "od DHL", "van DHL", "from DHL and on its way", "DHL"] {
+                let parsed = catalog.parse("\(label)\(number) \(words)")
+                XCTAssertEqual(parsed.trackingNumber, number, "\(label)… \(words)")
+                XCTAssertEqual(parsed.carrier, .dhl, "\(label)… \(words)")
+                XCTAssertEqual(parsed.source, .text, "\(label)… \(words)")
+            }
+            for words in ["and more", "on its way", "is here", "for you", "ist da", "via UPS"] {
+                let parsed = catalog.parse("\(label)\(number) \(words)")
+                XCTAssertEqual(parsed.trackingNumber, number, "\(label)… \(words)")
+                XCTAssertEqual(parsed.candidates, alone.candidates, "\(label)… \(words)")
+            }
+        }
+        XCTAssertEqual(catalog.parse("Tracking number: \(number) has shipped").trackingNumber, number)
+        // The groups a number is printed in stay, the letters that close it included.
+        for (text, whole) in [
+            ("Tracking number: RR 123 456 785 FR from La Poste", "RR 123 456 785 FR"),
+            ("1Z 999 AA1 01 2345 6784 from UPS", "1Z 999 AA1 01 2345 6784"),
+            ("0034 0434 1234 5678 and more", "0034 0434 1234 5678"),
+            ("1234 5678 90 AB", "1234 5678 90 AB"),
+            ("1234 5678 ABC DEF", "1234 5678 ABC DEF"),
+        ] {
+            XCTAssertEqual(catalog.parse(text).trackingNumber, whole, text)
+        }
+        // A carrier's name beside its number, apart or glued.
+        for text in ["DPD 01234567890128", "01234567890128 DPD", "01234567890128DPD", "DPD01234567890128"] {
+            XCTAssertEqual(catalog.parse(text).trackingNumber, "01234567890128", text)
+            XCTAssertEqual(catalog.parse(text).carrier, .dpdDe, text)
+        }
+    }
+
     func testReadsNoSingleNumberFromTwoJoinedByAWord() {
         for word in ["or", "oder", "ou", "o", "of", "lub", "OR"] {
             let text = "5555666677 \(word) 7777888899"
@@ -3292,7 +3329,8 @@ extension CarrierCatalogTests {
             let listed = catalog.numbers(in: example.text)
             XCTAssertEqual(listed.map { Number(number: $0.normalized, carrier: $0.match.carrier.rawValue) }, example.numbers,
                            String(reflecting: example.text))
-            XCTAssertTrue(listed.allSatisfy { $0.match.confidence == .high }, String(reflecting: example.text))
+            // Only one label's own list vouches for a number whose shape proves no carrier.
+            XCTAssertTrue(listed.allSatisfy { $0.match.confidence == .high || $0.match.carrier == .unknown }, String(reflecting: example.text))
         }
     }
 

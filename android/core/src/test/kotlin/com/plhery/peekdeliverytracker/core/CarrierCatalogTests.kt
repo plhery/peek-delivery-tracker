@@ -1238,6 +1238,44 @@ class CarrierCatalogTests {
         }
     }
 
+    /** The words typed after a number are no part of it, and a carrier they name is read, as in the scraper. */
+    @Test
+    fun leavesTheWordsTypedAfterANumberOutOfIt() {
+        // Synthetic: twelve digits several carriers' shapes fit, DHL's among them.
+        val number = "384756102938"
+        val alone = catalog.parse(number)
+        assertEquals(CarrierId.Unknown, alone.carrier)
+        for (label in listOf("", "Tracking number: ", "Sendungsnummer ", "Numer przesyłki: ")) {
+            for (words in listOf("from DHL", "with DHL", "von DHL", "bei DHL", "od DHL", "van DHL", "from DHL and on its way", "DHL")) {
+                val parsed = catalog.parse("$label$number $words")
+                assertEquals("$label… $words", number, parsed.trackingNumber)
+                assertEquals("$label… $words", CarrierId.Dhl, parsed.carrier)
+                assertEquals("$label… $words", TrackingInputMatch.Source.Text, parsed.source)
+            }
+            for (words in listOf("and more", "on its way", "is here", "for you", "ist da", "via UPS")) {
+                val parsed = catalog.parse("$label$number $words")
+                assertEquals("$label… $words", number, parsed.trackingNumber)
+                assertEquals("$label… $words", alone.candidates, parsed.candidates)
+            }
+        }
+        assertEquals(number, catalog.parse("Tracking number: $number has shipped").trackingNumber)
+        // The groups a number is printed in stay, the letters that close it included.
+        for ((text, whole) in listOf(
+            "Tracking number: RR 123 456 785 FR from La Poste" to "RR 123 456 785 FR",
+            "1Z 999 AA1 01 2345 6784 from UPS" to "1Z 999 AA1 01 2345 6784",
+            "0034 0434 1234 5678 and more" to "0034 0434 1234 5678",
+            "1234 5678 90 AB" to "1234 5678 90 AB",
+            "1234 5678 ABC DEF" to "1234 5678 ABC DEF",
+        )) {
+            assertEquals(text, whole, catalog.parse(text).trackingNumber)
+        }
+        // A carrier's name beside its number, apart or glued.
+        for (text in listOf("DPD 01234567890128", "01234567890128 DPD", "01234567890128DPD", "DPD01234567890128")) {
+            assertEquals(text, "01234567890128", catalog.parse(text).trackingNumber)
+            assertEquals(text, CarrierId.DpdDe, catalog.parse(text).carrier)
+        }
+    }
+
     @Test
     fun readsNoSingleNumberFromTwoJoinedByAWord() {
         for (word in listOf("or", "oder", "ou", "o", "of", "lub", "OR")) {
@@ -2962,7 +3000,8 @@ class CarrierCatalogTests {
             val listed = catalog.numbers(example.text)
             val shown = Json.encodeToString(String.serializer(), example.text)
             assertEquals(shown, example.numbers, listed.map { ListedNumber(number = it.normalized, carrier = it.match.carrier.rawValue) })
-            assertTrue(shown, listed.all { it.match.confidence == CarrierMatch.Confidence.High })
+            // Only one label's own list vouches for a number whose shape proves no carrier.
+            assertTrue(shown, listed.all { it.match.confidence == CarrierMatch.Confidence.High || it.match.carrier == CarrierId.Unknown })
         }
     }
 

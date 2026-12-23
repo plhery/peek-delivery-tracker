@@ -1,4 +1,4 @@
-import { certainNumbers, linkedNumbersOnce, numberAlone, type NumberInText } from '../peek/lookup/reading';
+import { certainNumbers, linkedNumbersOnce, numberAlone, withListedNumbers, type NumberInText } from '../peek/lookup/reading';
 import type { CarrierFrom, CarrierId, NewParcelInput } from '../types';
 import { isAmazonTrackingNumber, requiresAmazonAccount } from './amazon';
 import { carrierRequirements, isPickupCode, notTrackingNumber, requirementSatisfied } from './carriers';
@@ -26,11 +26,11 @@ function listed(text: string): NumberInText[] | null {
 
 /**
  * The parcels' numbers a text pasted in Add names, when there are several: a list of numbers, or those a message names,
- * read as an email's. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
+ * read as an email's, or that one of its tracking labels lists. One that Add adds only with more, or never, is left out: Amazon's own, a pickup code, a phone's.
  */
 export function severalNumbers(text: string, country: string | null): NumberInText[] {
   if (!text.trim()) return [];
-  const each = new Map((listed(text) ?? linkedNumbersOnce(certainNumbers(text)))
+  const each = new Map((listed(text) ?? linkedNumbersOnce(withListedNumbers(certainNumbers(text), text)))
     .filter(({ normalized, match }) => !isAmazonTrackingNumber(normalized) && !requiresAmazonAccount(match.carrier)
       && !isPickupCode(normalized) && !notTrackingNumber(normalized, country))
     .map((number) => [number.normalized, number]));

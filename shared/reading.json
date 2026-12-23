@@ -119,7 +119,12 @@
     { "text": "LX9999999B7DE\nRR123456785CH\nLX999999987DE", "numbers": [{ "number": "RR123456785CH", "carrier": "swiss-post" }, { "number": "LX999999987DE", "carrier": "dhl" }], "why": "A number whose check digit doesn't add up proves no carrier, so it is not listed." },
     { "text": "1ZDEMO202600000001", "numbers": [], "why": "One number is no choice." },
     { "text": "Track it with DHL: 1234567899\nUPS 1ZDEMO202600000001", "numbers": [], "why": "A number whose shape proves no carrier is not listed, and one certain number is no choice." },
-    { "text": "For additional information:\nUPS 1ZDEMO202600000001\nUPS 1ZDEMO202600000029", "numbers": [{ "number": "1ZDEMO202600000001", "carrier": "ups" }, { "number": "1ZDEMO202600000029", "carrier": "ups" }], "why": "A word a carrier's rule claims is not listed: a number holds a digit." }
+    { "text": "For additional information:\nUPS 1ZDEMO202600000001\nUPS 1ZDEMO202600000029", "numbers": [{ "number": "1ZDEMO202600000001", "carrier": "ups" }, { "number": "1ZDEMO202600000029", "carrier": "ups" }], "why": "A word a carrier's rule claims is not listed: a number holds a digit." },
+    { "text": "Tracking number(s): 1234567899, 9987654321", "numbers": [{ "number": "1234567899", "carrier": "unknown" }, { "number": "9987654321", "carrier": "unknown" }], "why": "The numbers one tracking label lists are all parcels', whatever their shapes prove." },
+    { "text": "Hello,\nTracking numbers: 384756102938 and 384756102949\nThank you", "numbers": [{ "number": "384756102938", "carrier": "unknown" }, { "number": "384756102949", "carrier": "unknown" }] },
+    { "text": "Tracking number: 1234567899, order 9987654321", "numbers": [], "why": "A word before the next number says it is another kind." },
+    { "text": "Tracking number: 1234567899, 0421384759", "numbers": [], "why": "A list's numbers are printed alike, and a phone's opens with a 0." },
+    { "text": "Tracking number: 1234567899\nParcel number: 9987654321", "numbers": [], "why": "Two labels can name one parcel twice." }
   ],
   "examples": [
     { "text": "302-4571983-2294617", "shop": "amazon" },

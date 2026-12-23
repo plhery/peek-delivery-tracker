@@ -24,6 +24,14 @@ describe('the numbers of a pasted text', () => {
     for (const list of [`${UPS}\n${PLAIN}`, `${UPS}, ${PLAIN}`, ` ${UPS} ; ${PLAIN};\n`, `${UPS} ${PLAIN}`, `${UPS}\n${PLAIN}\n${UPS}`]) expect(read(list), list).toEqual([UPS, PLAIN]);
   });
 
+  it('reads those one tracking label lists, though their shapes prove no carrier', () => {
+    for (const list of ['Tracking number(s): 384756102938, 384756102949', 'Hello,\nTracking numbers: 384756102938 and 384756102949\nThank you']) {
+      expect(read(list), list).toEqual(['384756102938', '384756102949']);
+    }
+    // One label, one number: what follows is another kind's.
+    for (const text of ['Tracking number: 384756102938, order 384756102949', 'Tracking number: 384756102938 from DHL']) expect(read(text), text).toEqual([]);
+  });
+
   it('leaves one number, its groups, an order’s number and what Add holds back as they were', () => {
     for (const text of ['', UPS, `${UPS}\n${UPS}`, '1Z DEMO 2026 0000 0001', '0000 0000 0000 01', '0000000 0000001',
       `Order 304-1234567-1234567, parcel ${UPS}`, `${UPS}\nTBA123456789012`, `${UPS}\n123456`, `Hello\n${UPS}`]) expect(read(text), text).toEqual([]);

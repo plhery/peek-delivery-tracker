@@ -591,6 +591,8 @@ interface LabelRead {
   match: TrackingInputMatch;
   /** The line's words before the number, its label last. */
   before: string;
+  /** Its label gave another number before it. */
+  listed: boolean;
 }
 
 /**
@@ -606,7 +608,7 @@ function* labelReads(text: string): Generator<LabelRead> {
       if (!match) break;
       const [start, end] = numberSpan(prose, match.trackingNumber);
       const before = prose.slice(0, start);
-      yield { match, before };
+      yield { match, before, listed: false };
       // A list's next number is read as the first one is, with its label put right before it.
       const printed = prose.slice(start, end);
       prose = prose.slice(end);
@@ -615,7 +617,7 @@ function* labelReads(text: string): Generator<LabelRead> {
         const number = prose.slice(parted, parted + printed.length);
         const next = parted ? keywordNumberMatchInText(before + prose.slice(parted)) : undefined;
         if (!next || normalizeTrackingNumber(next.trackingNumber) !== normalizeTrackingNumber(number)) break;
-        yield { match: next, before };
+        yield { match: next, before, listed: true };
         prose = prose.slice(parted + printed.length);
       }
     }
@@ -646,6 +648,26 @@ export function labelledNumbersInText(text: string, trust?: TextTrust): NumberIn
     if (shape === 'low' || (trust && shape === 'none')) found.set(normalized, { normalized, match });
   }
   return [...found.values()];
+}
+
+/**
+ * The numbers one tracking label lists, when it lists several: "Tracking number(s): 1234567899, 9987654321". Their
+ * shapes prove no carrier, or `numbersInText` has them; the label says they are all parcels' as it does of one alone.
+ */
+export function listedNumbersInText(text: string): NumberInText[] {
+  const lists: Map<string, NumberInText>[] = [];
+  for (const { match, listed } of labelReads(text)) {
+    if (!listed) lists.push(new Map());
+    const normalized = normalizeTrackingNumber(match.trackingNumber);
+    if (match.confidence !== 'none' && !nonTrackingShape(normalized)) lists.at(-1)!.set(normalized, { normalized, match });
+  }
+  return [...new Map(lists.filter((list) => list.size > 1).flatMap((list) => [...list])).values()];
+}
+
+/** The numbers carriers claim in a text, and where they are no several, those one of its tracking labels lists after them. */
+export function withListedNumbers(certain: NumberInText[], text: string): NumberInText[] {
+  if (certain.length > 1) return certain;
+  return [...new Map([...certain, ...listedNumbersInText(text)].map((number) => [number.normalized, number])).values()];
 }
 
 /** A code a tracking or parcel label stands right before, whatever its length and shape (`labelledCodesInText`). */
@@ -866,7 +888,7 @@ export function readText(text: string): Reading {
   if (known) return known;
   const parsed = parse(text);
   const match = parsed.trackingNumber ? parsed : uncertainNumberInText(text) ?? parsed;
-  const numbers = numbersInText(text);
+  const numbers = withListedNumbers(numbersInText(text), text);
   const order = match.confidence === 'high' ? null : orderShop(match.trackingNumber || text);
   const reading: Reading = { match, numbers: numbers.length > 1 ? numbers : [], order };
   if (read.size >= 16) read.delete(read.keys().next().value!);

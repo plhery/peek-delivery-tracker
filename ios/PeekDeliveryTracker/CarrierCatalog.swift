@@ -1450,7 +1450,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's IBAN is a business's,
     /// which Amazon's shape also fits, one after an order's label is the shop's order number unless its check digit proves
     /// it the carrier's ("Track your order: 1Z999AA10123456784"), and one after a phone's label ("T: 0421/38475926") is the
-    /// phone's.
+    /// phone's. A text that names no two so gives those one of its tracking labels lists (`withListedNumbers`).
     func numbers(in raw: String) -> [NumberInText] {
         if let memo = numbersRead.object(forKey: raw as NSString) { return memo.value }
         var found: [NumberInText] = []
@@ -1492,10 +1492,80 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 keep(makeMatch(candidate.number, source: .text))
             }
         }
+        if found.count < 2 { raw.components(separatedBy: "\n").flatMap(listedNumbers).forEach(keep) }
         let numbers = found.count > 1 ? found : []
         numbersRead.setObject(Memo(numbers), forKey: raw as NSString)
         return numbers
     }
+
+    /// The numbers one tracking label lists on a line, when it lists several, as the front door reads them
+    /// (`listedNumbersInText` in src/peek/lookup/reading.ts): "Tracking number(s): 1234567899, 9987654321". Their shapes
+    /// prove no carrier, or `numbers(in:)` has them; the label says they are all parcels' as it does of one alone. A
+    /// list's next number is read as the first one is, with its label put right before it.
+    private func listedNumbers(_ line: String) -> [TrackingInputMatch] {
+        var prose = Self.withoutOrders(Self.blanking(Self.linkPattern, in: Self.withoutBankAccounts(line), caseInsensitive: true)) as NSString
+        var listed: [TrackingInputMatch] = []
+        for _ in 0..<Self.mostLabelsPerLine {
+            guard var labelled = labelledTrackingNumber(prose as String),
+                  let span = Self.numberSpan(in: prose, labelled.number) else { return listed }
+            let before = prose.substring(to: span.location)
+            let printed = prose.substring(with: span)
+            prose = prose.substring(from: NSMaxRange(span)) as NSString
+            var list: [(normalized: String, match: TrackingInputMatch)] = []
+            for _ in 0..<Self.mostNumbersPerLabel {
+                let normalized = Self.normalize(labelled.number)
+                let match = namedDetection(labelled.number, carriers: labelled.carriers)
+                if match.confidence != .none, Self.nonTrackingShape(normalized, catalog: self) == nil,
+                   !list.contains(where: { $0.normalized == normalized }) { list.append((normalized, match)) }
+                guard let parted = Self.separatorBeforeNext(printed, in: prose as String),
+                      let next = labelledTrackingNumber(before + prose.substring(from: parted)) else { break }
+                let alike = NSRange(location: parted, length: span.length)
+                guard Self.normalize(next.number) == Self.normalize(prose.substring(with: alike)) else { break }
+                labelled = next
+                prose = prose.substring(from: NSMaxRange(alike)) as NSString
+            }
+            if list.count > 1 { listed += list.map(\.match) }
+        }
+        return listed
+    }
+
+    /// Where a number the label reader read stands in the text: it joins one printed in groups ("1234 5678 9012").
+    private static func numberSpan(in prose: NSString, _ number: String) -> NSRange? {
+        let digits = Array(number.utf16)
+        for start in 0..<prose.length {
+            var end = start
+            let stands = digits.indices.allSatisfy { index in
+                if index > 0, end < prose.length, Unicode.Scalar(prose.character(at: end))?.properties.isWhitespace == true { end += 1 }
+                guard end < prose.length, prose.character(at: end) == digits[index] else { return false }
+                end += 1
+                return true
+            }
+            if stands { return NSRange(location: start, length: end - start) }
+        }
+        return nil
+    }
+
+    /// How much of a text parts a label's number from the next one it gives ("1234567899, 9987654321"), in UTF-16 units,
+    /// or nil when none follows. The next is printed exactly as the first is, its digits, letters and groups in the same
+    /// places, so a count, a price or a phone number after it is none; nor is a number that opens with a 0 where the
+    /// first does not.
+    private static func separatorBeforeNext(_ printed: String, in rest: String) -> Int? {
+        let alike = printed.enumerated().map { index, character in
+            if character.isASCII, character.isNumber { return index > 0 ? "[0-9]" : character == "0" ? "0" : "[1-9]" }
+            return character.isLetter ? "\\p{L}" : character.isWhitespace ? "\\s" : "[\\\(character)]"
+        }.joined()
+        return capture(rest, pattern: "^(\(listSeparatorPattern))\(alike)(?![\\p{L}0-9]|[.\\-][0-9])", caseInsensitive: true)?.utf16.count
+    }
+
+    /// The most labels read on one line: a row of a shipping email names a parcel or two.
+    private static let mostLabelsPerLine = 4
+
+    /// The most numbers one label gives: "Tracking number(s): A, B, C".
+    private static let mostNumbersPerLabel = 20
+
+    /// What parts the numbers of a list: a comma, a semicolon, a stroke, an ampersand or a word for "and".
+    private static let listSeparatorPattern =
+        "\\s*(?:[,;/&+](?:\\s*(?:and|und|et|y|e|en|i|и|та)(?=\\s))?|(?<=\\s)(?:and|und|et|y|e|en|i|и|та)(?=\\s))\\s*"
 
     private func parseTrimmed(_ input: String) -> TrackingInputMatch {
         // Runs a link held in mixed letter cases, and a redirect's own values, which the text read after the links skips too.
@@ -1517,8 +1587,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return makeMatch(recognized, source: input == recognized ? .number : .text)
         }
 
+        // A carrier's name typed beside a number no carrier claims names its carrier: "01234567890128DPD".
+        if let named = numberBesideName(input) { return named }
         // An entry that holds its number whole comes before a label in prose, as in the scraper: "AWB1234567890" stays whole.
-        if let whole = numberEnteredWhole(input) { return makeMatch(whole.number, source: whole.labelled ? .text : .number) }
+        if let whole = numberEnteredWhole(input) { return whole }
         // The labels are read in the text as pasted: "tracking%3D201234567" holds no label.
         if let labelled = labelledTrackingNumber(input) { return namedDetection(labelled.number, carriers: labelled.carriers) }
         return Self.emptyMatch
@@ -1877,6 +1949,39 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return []
     }
 
+    /// The carriers a joining word names right after a number: DHL in " from DHL and on its way" (`carriersNamedAfter`).
+    private func carriersNamedAfter(_ text: String) -> [CarrierID] {
+        guard let name = Self.capture(text, pattern: Self.namedAfterPattern, caseInsensitive: true) else { return [] }
+        return carriersNamedFirst(name.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init))
+    }
+
+    /// Whether a number's shape fits one of the carriers a name stands for (`fitsNamedCarrier`).
+    private func fitsNamedCarrier(_ number: String, _ carriers: [CarrierID]) -> Bool {
+        let detected = detect(number, inText: true)
+        return ([detected.carrier] + detected.candidates).contains { carriers.contains($0) }
+    }
+
+    /// What detection makes of a number beside the carriers a name stands for; nil when its shape fits none of them.
+    private func numberOfNamed(_ number: String, _ carriers: [CarrierID]) -> TrackingInputMatch? {
+        guard !carriers.isEmpty, !Self.matches(number, pattern: Self.wholePhonePattern), fitsNamedCarrier(number, carriers),
+              Self.validInText(number) else { return nil }
+        return namedDetection(number, carriers: carriers)
+    }
+
+    /// The number of an entry that is a carrier's name and that number and holds no number whole, read only when the
+    /// number's shape fits a carrier the name stands for, as the shared engine reads it (`numberBesideName`):
+    /// "01234567890128DPD" reads as DPD's 01234567890128.
+    private func numberBesideName(_ input: String) -> TrackingInputMatch? {
+        guard detect(input).confidence == .none else { return nil }
+        for pattern in [Self.nameThenNumberPattern, Self.numberThenNamePattern] {
+            let match = Self.namedMatch(in: input, pattern: pattern, from: 0, names: ["number", "gluedNumber", "name", "glued"], caseInsensitive: true)
+            guard let groups = match?.groups, let number = groups["number"] ?? groups["gluedNumber"],
+                  let name = groups["name"] ?? groups["glued"] else { continue }
+            if let named = numberOfNamed(number, namedCarriers(name)) { return named }
+        }
+        return nil
+    }
+
     /// A number after a carrier's name used as its label, before a colon or alone on the line above it, read only when
     /// the number's shape fits a carrier the name stands for, as the shared engine reads it (`namedNumberInText`).
     private func namedNumberInText(_ raw: String) -> LabelledNumber? {
@@ -1886,8 +1991,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             guard let number = match.groups["number"], let name = match.groups["name"] ?? match.groups["alone"] else { return nil }
             let carriers = namedCarriers(name)
             if carriers.isEmpty || Self.matches(number, pattern: Self.wholePhonePattern) { continue }
-            let detected = detect(number, inText: true)
-            if !([detected.carrier] + detected.candidates).contains(where: { carriers.contains($0) }) { continue }
+            if !fitsNamedCarrier(number, carriers) { continue }
             let rest = (raw as NSString).substring(from: NSMaxRange(match.range))
             if Self.matches(rest, pattern: Self.alternativeNumberPattern, caseInsensitive: true) { return nil }
             return Self.validInText(number) ? LabelledNumber(number: number, carriers: carriers) : nil
@@ -1905,8 +2009,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let carriers = carriersNamedFirst(head.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init))
             if carriers.isEmpty || Self.matches(number, pattern: Self.wholePhonePattern)
                 || Self.matches("\(head) \(match.groups["between"] ?? "")", pattern: Self.notTrackingWordsPattern, caseInsensitive: true) { continue }
-            let detected = detect(number, inText: true)
-            if !([detected.carrier] + detected.candidates).contains(where: { carriers.contains($0) }) { continue }
+            if !fitsNamedCarrier(number, carriers) { continue }
             return Self.validInText(number) ? LabelledNumber(number: number, carriers: carriers) : nil
         }
         return nil
@@ -1968,11 +2071,13 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let grouped = groups.count > 1 && groups.allSatisfy({ $0.utf16.count <= 6 }) && last.utf16.count >= 8 ? last : nil
             let candidate = claimed ?? grouped ?? joins[0]
             guard candidate.utf16.count >= 4, !Self.isDateToken(candidate), Self.validInText(candidate) else { return none }
-            // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking number:".
+            // The label's carrier, between it and the number, or else the words on its line before it: "DPD tracking
+            // number:", or the carrier a joining word names after the number.
             let newline = units.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: match.range.location))
             let lineStart = newline.location == NSNotFound ? 0 : newline.location + 1
             let before = units.substring(with: NSRange(location: lineStart, length: match.range.location - lineStart))
-            return LabelledNumber(number: candidate, carriers: (carrier ?? bracketed).map { namedCarriers($0) } ?? carriersNamedLast(before))
+            let carriers = (carrier ?? bracketed).map { namedCarriers($0) } ?? carriersNamedLast(before)
+            return LabelledNumber(number: candidate, carriers: carriers.isEmpty ? carriersNamedAfter(units.substring(from: end)) : carriers)
         }
         return nil
     }
@@ -1995,11 +2100,29 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             + "(?:\\s+(?:no|nr)\\.)?(?:[.:#\\s]+|(?<=[°º]|waybill|tracking))(?=[0-9])([\\s\\S]*)"
     }()
 
+    /// An entry's number, the words typed after it and the carriers those name, as the shared engine parts them
+    /// (`numberAndWords`): "384756102938 from DHL", "… on its way", "… and more". Groups of letters alone can close a
+    /// number, as Royal Mail's "32-000 000 0000-000 ABC DEF" does, so words are no part of it only when they name a
+    /// carrier after a word that joins the two, or are in small letters where the number has none. Those that fit a
+    /// carrier's shape with the number, and are not said of one, stay.
+    private func numberAndWords(_ entry: String) -> (number: String, words: String, carriers: [CarrierID]) {
+        guard let number = Self.capture(entry, pattern: Self.postalGroupsPattern) ?? Self.capture(entry, pattern: Self.upToLastDigitPattern) else {
+            return (entry, "", [])
+        }
+        let words = (entry as NSString).substring(from: (number as NSString).length)
+        guard Self.matches(words, pattern: Self.wordsAfterPattern), valid(number) else { return (entry, "", []) }
+        let carriers = carriersNamedAfter(words)
+        let said = Self.matches(words, pattern: "\\p{Ll}") && !Self.matches(number, pattern: "\\p{Ll}")
+            && (Self.matches(words, pattern: Self.saidOfNumberPattern) || detect(entry).confidence == .none)
+        return !carriers.isEmpty || said ? (number, words, carriers) : (entry, "", [])
+    }
+
     /// The number a short entry holds whole, groups a label prints apart included, as in
     /// "1Z 999 AA1 01 2345 6784", as the shared engine reads it (`numberEnteredWhole`). A word offering
     /// a second number leaves it unread, and a label word before the digits is no part of it, unless a
-    /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole.
-    private func numberEnteredWhole(_ input: String) -> (number: String, labelled: Bool)? {
+    /// carrier confidently claims the two together. Nor is any other word: a sentence holds no number whole, and
+    /// short words after the number are left out, "384756102938 from DHL" naming DHL where the number's shape fits.
+    private func numberEnteredWhole(_ input: String) -> TrackingInputMatch? {
         guard !input.contains("://"), !Self.readsAsHostName(input) else { return nil }
         var alternatives = [""]
         for word in input.split(whereSeparator: \.isWhitespace) {
@@ -2010,19 +2133,26 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             }
         }
         guard alternatives.filter({ Self.matches($0, pattern: "[0-9]") }).count <= 1 else { return nil }
-        let claimed = detect(input).confidence == .high
+        let parts = numberAndWords(input)
+        let claimed = parts.words.isEmpty && detect(input).confidence == .high
         // A label of an order's or a phone's number names no tracking number, and a date after a label is no number.
-        if let number = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true), !claimed,
-           !Self.matches(String(input.utf16.dropLast(number.utf16.count)) ?? "", pattern: Self.otherNumberPattern, caseInsensitive: true) {
-            if Self.isDateToken(number.replacingOccurrences(of: "\\s+", with: ".", options: .regularExpression)) { return nil }
-            if valid(number), !Self.holdsWord(number), !Self.readsAsHostName(number) { return (number, true) }
+        if let entry = Self.capture(input, pattern: Self.entryLabelPattern, caseInsensitive: true), !claimed,
+           !Self.matches(String(input.utf16.dropLast(entry.utf16.count)) ?? "", pattern: Self.otherNumberPattern, caseInsensitive: true) {
+            let labelled = numberAndWords(entry)
+            if Self.isDateToken(labelled.number.replacingOccurrences(of: "\\s+", with: ".", options: .regularExpression)) { return nil }
+            if valid(labelled.number), !Self.holdsWord(entry), !Self.readsAsHostName(labelled.number) {
+                return numberBesideName(entry) ?? numberOfNamed(labelled.number, labelled.carriers) ?? makeMatch(labelled.number, source: .text)
+            }
         }
         // A tracking word pasted onto a number a carrier confidently claims, its space lost: "SuiviJRT…MM".
         if !claimed, let glued = Self.capture(input, pattern: Self.gluedTrackingWordPattern, caseInsensitive: true),
            valid(glued), detect(glued).confidence == .high {
-            return (glued, true)
+            return makeMatch(glued, source: .text)
         }
-        return valid(input) && (claimed || !Self.holdsWord(input)) ? (input, false) : nil
+        // A carrier's name vouches for the number before it, whatever the words' length.
+        let whole = parts.carriers.isEmpty ? input : parts.number
+        guard valid(whole), claimed || !Self.holdsWord(whole) else { return nil }
+        return numberOfNamed(parts.number, parts.carriers) ?? makeMatch(parts.number, source: parts.words.isEmpty ? .number : .text)
     }
 
     /// A label of another number: an order's, a customer's, an invoice's, a phone's or a voucher's.
@@ -2933,6 +3063,35 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     private static let namedLinePattern =
         "(?:^|\\n)[ \\t]*(?<head>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})(?![\\p{L}'’&-])(?<between>[^\\n:：]{0,80}?)"
         + "[ \\t]*[:：][ \\t]*(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})[ \\t.]*(?=\\r?\\n|$)"
+
+    /// Words that join a number to the carrier named after it (`JOINING_WORDS`): "384756102938 from DHL".
+    private static let joiningWords = "from|with|by|via|von|vom|bei|mit|per|durch|par|chez|avec|por|con|da|de|di|du|van|door|bij|met|od|przez|z"
+
+    /// The name a joining word puts after a number.
+    private static let namedAfterPattern = "^[ \\t]+(?:\(joiningWords))[ \\t]+(\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})"
+
+    /// An entry that is a carrier's name and a number, the name first, apart or glued: "DPD 01234567890128".
+    private static let nameThenNumberPattern =
+        "^(?:(?<name>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})(?:[ \\t]*[:#-][ \\t]*|[ \\t]+)(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})"
+        + "|(?<glued>\\p{L}{2,20})(?<gluedNumber>[0-9][A-Z0-9]{7,39}))$"
+
+    /// The number first: "01234567890128DPD", "01234567890128 from DPD". A number glued before a name ends on a digit.
+    private static let numberThenNamePattern =
+        "^(?:(?<number>(?=[A-Z]*[0-9])[A-Z0-9]{8,40})(?:[ \\t]*[:#-][ \\t]*|[ \\t]+(?:(?:\(joiningWords))[ \\t]+)?)"
+        + "(?<name>\(nameWordPattern)(?:[ \\t]+\(nameWordPattern)){0,2})"
+        + "|(?<gluedNumber>[A-Z0-9]{7,39}[0-9])(?<glued>\\p{L}{2,20}))$"
+
+    /// A postal number printed in groups, which its country's two capitals close: "RR 123 456 785 FR".
+    private static let postalGroupsPattern = "^([A-Z]{2}\\s?(?:[0-9]\\s?){8}[0-9]\\s[A-Z]{2})(?!\\S)"
+
+    /// An entry up to the end of the group that holds its last digit.
+    private static let upToLastDigitPattern = "^([\\s\\S]*[0-9]\\S*)"
+
+    /// Two words or more, or one in small letters.
+    private static let wordsAfterPattern = "^\\s+(?:\\S+\\s+\\S|\\p{Ll}{3,}$)"
+
+    /// Words that start what is said of a number, whatever shape they make with it.
+    private static let saidOfNumberPattern = "^\\s+(?:\(joiningWords)|and|on|is|has|was|for|to|in|at|now|und|ist|für|et|est|y|es|i|jest)(?!\\S)"
 
     /// A national phone number written whole: a 0 and eight to ten more digits.
     private static let wholePhonePattern = "^0[0-9]{8,10}$"
@@ -3872,7 +4031,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Japanese text a full-width colon. The token holds a digit, so a label followed by a plain word does not end
     /// the search, and groups printed apart may follow it: "1Z 999 AA1 01 2345 6784".
     private static let labelledNumberPattern: String = {
-        let suffix = "(?:numbers?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
+        let suffix = "(?:numbers?(?:\\s?\\(s\\))?(?!\\p{L})|no\\.|(?:no|id)(?![\\p{L}0-9.]))"
         let trackingCode = "(?:\\s*|-)codes?(?!\\p{L})"
         let parcelWords = "suivi|colis|envoi|exp[eé]dition|sendung|paket|pakket|zending|seguimiento|rastreo|env[ií]o|paquete"
             + "|gu[ií]a|tracciamento|spedizione|pacco|rastreio|rastreamento|encomenda|przesy[lł]k[ai]|paczk[ai]"

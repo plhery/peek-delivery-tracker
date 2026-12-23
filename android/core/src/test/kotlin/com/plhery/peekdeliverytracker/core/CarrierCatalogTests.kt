@@ -149,6 +149,28 @@ class CarrierCatalogTests {
     }
 
     @Test
+    fun colisPriveLinkTakesThePostcodeAsItsPageWritesIt() {
+        // Synthetic numbers and postcodes.
+        fun link(postcode: String) = catalog.trackingLinks(
+            parcel("AB0000000001", "Example", CarrierId.ColisPrive, "2026-09-10T12:00:00Z", dpdPostcode = postcode),
+            AppLanguage.Fr,
+        ).first().url
+        fun page(postcode: String = "") = "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis=AB0000000001$postcode&lang=fr"
+        for ((typed, sent) in listOf(
+            "75001" to "75001", " 75 001 " to "75001", "BE 1000" to "B1000", "B-1000" to "B1000", "be1000" to "B1000",
+            "1000" to "1000", "LU 1234" to "L1234", "L-1234" to "L1234",
+        )) {
+            assertEquals(typed, sent, CarrierCatalog.colisPrivePostcode(typed))
+            assertEquals(typed, page(sent), link(typed))
+        }
+        // One its page doesn't take is left out.
+        for (typed in listOf("1234 AB", "CH 8000", "FR 75001", "99001")) {
+            assertNull(typed, CarrierCatalog.colisPrivePostcode(typed))
+            assertEquals(typed, page(), link(typed))
+        }
+    }
+
+    @Test
     fun inPostUKNumbersOpenInPostUK() {
         fun link(number: String): String {
             val parcel = parcel(number, "Example", CarrierId.Inpost, "2026-09-10T12:00:00Z")

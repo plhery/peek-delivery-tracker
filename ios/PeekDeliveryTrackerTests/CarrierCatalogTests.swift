@@ -67,6 +67,29 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertFalse(try XCTUnwrap(catalog.trackingLinks(for: swiss, language: .en).first).url.absoluteString.contains("8000"))
     }
 
+    func testColisPriveLinkTakesThePostcodeAsItsPageWritesIt() throws {
+        // Synthetic number and postcodes.
+        var parcel = Parcel(id: UUID(), trackingNumber: "AB0000000001", label: "Example", carrier: .colisPrive,
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        func page(_ postcode: String = "") -> String {
+            "https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis=AB0000000001\(postcode)&lang=fr"
+        }
+        for (typed, sent) in [
+            ("75001", "75001"), (" 75 001 ", "75001"), ("BE 1000", "B1000"), ("B-1000", "B1000"), ("be1000", "B1000"),
+            ("1000", "1000"), ("LU 1234", "L1234"), ("L-1234", "L1234"),
+        ] {
+            parcel.dpdPostcode = typed
+            XCTAssertEqual(CarrierCatalog.colisPrivePostcode(typed), sent, typed)
+            XCTAssertEqual(try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first).url.absoluteString, page(sent), typed)
+        }
+        // One its page doesn't take is left out.
+        for typed in ["1234 AB", "CH 8000", "FR 75001", "99001"] {
+            parcel.dpdPostcode = typed
+            XCTAssertNil(CarrierCatalog.colisPrivePostcode(typed), typed)
+            XCTAssertEqual(try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first).url.absoluteString, page(), typed)
+        }
+    }
+
     func testInPostUKNumbersOpenInPostUK() throws {
         func link(_ number: String) throws -> String {
             let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .inpost,

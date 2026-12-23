@@ -4006,6 +4006,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return value.addingPercentEncoding(withAllowedCharacters: kept) ?? value
     }
 
+    /// A Colis Privé recipient postcode as its page takes it after the number (the scraper's `colisPrivePostcode`):
+    /// France's five digits, or Belgium's or Luxembourg's four, bare or after B or L. A written country prefix (B-1000,
+    /// LU 1234) becomes that letter. Nil for anything else.
+    static func colisPrivePostcode(_ value: String) -> String? {
+        let text = String(value.uppercased().filter { !$0.isWhitespace })
+        if text.range(of: "^(?:0[1-9]|[1-8][0-9]|9[0-5]|97|98)[0-9]{3}$", options: .regularExpression) != nil { return text }
+        guard text.range(of: "^(?:(?:BE?|LU?)-?)?[1-9][0-9]{3}$", options: .regularExpression) != nil else { return nil }
+        return String(text.prefix(1).filter(\.isLetter) + text.suffix(4))
+    }
+
     /// The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one.
     private static func renderTrackingURL(
         _ template: String?,
@@ -4073,7 +4083,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if carrier == .maerskEcommerce, normalized.range(of: "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$", options: .regularExpression) != nil {
             return "https://www.trackyourparcel.eu/"
         }
-        let code = postcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        // Colis Privé's page takes the postcode at the end of a 12-character number, without a space or a country's second
+        // letter. A longer number carries its own.
+        let code = carrier == .colisPrive
+            ? normalized.range(of: "^[A-Z0-9]{12}$", options: .regularExpression).flatMap { _ in postcode.flatMap(colisPrivePostcode) }
+            : postcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
         let page = code.flatMap { code in postcodeTemplate?.replacingOccurrences(of: "{postcode}", with: postcodeEncode(code)) } ?? template
         return page.replacingOccurrences(
             of: "{trackingNumber}",

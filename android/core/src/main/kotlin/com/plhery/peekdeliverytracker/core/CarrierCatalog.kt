@@ -2753,6 +2753,18 @@ class CarrierCatalog private constructor(
         /** A postcode as `encodeURIComponent` writes it, so that it stays one value of the link. */
         private val POSTCODE_ALLOWED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()".toSet()
 
+        /**
+         * A Colis Privé recipient postcode as its page takes it after the number (the scraper's `colisPrivePostcode`):
+         * France's five digits, or Belgium's or Luxembourg's four, bare or after B or L. A written country prefix
+         * (B-1000, LU 1234) becomes that letter. Null for anything else.
+         */
+        internal fun colisPrivePostcode(value: String): String? {
+            val text = value.uppercased().removingWhitespace()
+            if (foundationMatches(text, "^(?:0[1-9]|[1-8][0-9]|9[0-5]|97|98)[0-9]{3}$")) return text
+            if (!foundationMatches(text, "^(?:(?:BE?|LU?)-?)?[1-9][0-9]{3}$")) return null
+            return text.take(1).filter { it.isLetter() } + text.takeLast(4)
+        }
+
         /** The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one. */
         private fun renderTrackingUrl(
             template: String?,
@@ -2821,7 +2833,13 @@ class CarrierCatalog private constructor(
             if (carrier == CarrierId.MaerskEcommerce && foundationMatches(normalized, "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$")) {
                 return "https://www.trackyourparcel.eu/"
             }
-            val code = postcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+            // Colis Privé's page takes the postcode at the end of a 12-character number, without a space or a country's
+            // second letter. A longer number carries its own.
+            val code = if (carrier == CarrierId.ColisPrive) {
+                postcode?.takeIf { foundationMatches(normalized, "^[A-Z0-9]{12}$") }?.let(::colisPrivePostcode)
+            } else {
+                postcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+            }
             val page = code?.let { postcodeTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) } ?: template
             return page.replace("{trackingNumber}", urlEncode(linkNumber))
         }

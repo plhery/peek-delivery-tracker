@@ -857,6 +857,12 @@ describe('carrier detection', () => {
     expect(parcelTrackingLinks(eight)[0].url).toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678&codePostal=75001');
     expect(parcelTrackingLinks({ ...eight, postcodeRefused: true })[0].url)
       .toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678');
+    // Colis Privé's page takes the postcode after the number, without a country's second letter (synthetic too).
+    const colisPrive = (dpdPostcode?: string) => parcelTrackingLinks({ carrier: 'colis-prive', trackingNumber: 'TESTCP000001', dpdPostcode })[0].url;
+    const page = (postcode: string) => `https://www.colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP000001${postcode}&lang=fr`;
+    for (const typed of ['BE 1000', 'be-1000', 'B1000']) expect(colisPrive(typed)).toBe(page('B1000'));
+    expect(colisPrive('LU 1234')).toBe(page('L1234'));
+    expect(colisPrive('75001')).toBe(page('75001'));
     expect(detectCarrierMatch('0'.repeat(26)).carrier).not.toBe('mondial-relay');
     for (const number of [barcode.slice(0, -1) + '5', barcode.slice(0, 14) + '1' + barcode.slice(15)]) {
       expect(detectCarrierMatch(number).carrier).not.toBe('mondial-relay');

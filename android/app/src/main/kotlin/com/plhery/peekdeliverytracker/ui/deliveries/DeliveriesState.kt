@@ -300,8 +300,8 @@ internal fun rememberTextFieldStateForLaunch(launch: UUID, initial: String = "")
 /**
  * What ParcelListView keeps in `@State` for its search and its filters (A-SE04): whether the search shows, the query,
  * the status, the carrier (its raw value, which a window keeps) and the sort, whether the filters or the account are
- * open and whether sheets show as forms, each held for the launch ([rememberForLaunch]), whether the search field has
- * the focus, and the query last counted.
+ * open, the account's page a guest is signing in for and whether sheets show as forms, each held for the launch
+ * ([rememberForLaunch]), whether the search field has the focus, and the query last counted.
  */
 internal class ListViewStates(
     val showingSearch: MutableState<Boolean>,
@@ -311,6 +311,7 @@ internal class ListViewStates(
     val sort: MutableState<ParcelSort>,
     val showingFilters: MutableState<Boolean>,
     val showingAccount: MutableState<Boolean>,
+    val pageAfterSignIn: MutableState<String?>,
     val sheetsAsForms: MutableState<Boolean>,
     val searchFocused: MutableState<Boolean>,
     val countedQuery: MutableState<String?>,
@@ -325,6 +326,7 @@ internal fun rememberListViewStates(launch: UUID): ListViewStates = ListViewStat
     sort = rememberForLaunch(launch, ParcelSort.Eta),
     showingFilters = rememberForLaunch(launch, false),
     showingAccount = rememberForLaunch(launch, false),
+    pageAfterSignIn = rememberForLaunch<String?>(launch, null),
     sheetsAsForms = rememberForLaunch(launch, false),
     searchFocused = rememberForLaunch(launch, false),
     countedQuery = rememberForLaunch<String?>(launch, null),
@@ -980,11 +982,7 @@ internal class DeliveriesState(
         navigator.reset()
         addedParcel = null
         endArrival()
-        pageAfterSignIn?.let {
-            pageAfterSignIn = null
-            pageAsk = it
-            account()
-        }
+        openPageAfterSignIn()
     }
 
     /**
@@ -1119,7 +1117,13 @@ internal class DeliveriesState(
     }
 
     /** The page of Add's other ways a guest signs in for, opened once signed in ([signedIn]). */
-    private var pageAfterSignIn: String? = null
+    private var pageAfterSignIn: String? by views.pageAfterSignIn
+
+    private fun openPageAfterSignIn() {
+        pageAsk = pageAfterSignIn ?: return
+        pageAfterSignIn = null
+        account()
+    }
 
     /**
      * One of Add's other ways pressed ([AddWaysRow]): Add closes, and Settings opens on the [way]'s page, as Add's offer
@@ -1140,9 +1144,12 @@ internal class DeliveriesState(
         }
     }
 
-    /** The sign-in sheet went with nobody signed in: the page a guest signed in for won't open later on its own. */
+    /**
+     * No sign-in sheet is up. Where nobody signed in, the page a guest was to sign in for won't open later on its own;
+     * where someone did while the window was being made again, it opens now.
+     */
     fun unlockClosed() {
-        if (source.session.value !is AuthenticationState.SignedIn) pageAfterSignIn = null
+        if (source.session.value is AuthenticationState.SignedIn) openPageAfterSignIn() else pageAfterSignIn = null
     }
 
     /** `showingAccount = false`: Settings closes, its Close, a drag, the back or what it did; the list is counted again. */

@@ -3,6 +3,9 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -81,6 +84,9 @@ class AddWaysTest {
     private val localizer = Localizer(AppLanguage.En, variant = "android")
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 11), email = "reader@example.com"))
 
+    /** Who is signed in, as [show] starts and as a test then changes it. */
+    private var session by mutableStateOf<AuthenticationState>(reader)
+
     private val lamp = Parcel(
         id = UUID.fromString("00000000-0000-4000-8000-000000000701"), trackingNumber = "TESTLAMP0001", label = "Desk lamp",
         carrier = CarrierId.Unknown, createdAt = DateParser.isoString(CAPTURED.minus(Duration.ofHours(1))),
@@ -98,6 +104,7 @@ class AddWaysTest {
         recreation: Recreation? = null,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
+        this.session = session
         source = FakeDeliveries(listOf(lamp), session).apply {
             isGuest = session == AuthenticationState.Welcome
             if (offered) {
@@ -109,7 +116,7 @@ class AddWaysTest {
         }
         val content: @Composable () -> Unit = {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
-                RootHost(state = session, source = source, reduceMotion = true)
+                RootHost(state = this.session, source = source, reduceMotion = true)
             }
         }
         if (recreation != null) recreation.setContent(content) else compose.setContent(content)
@@ -370,5 +377,40 @@ class AddWaysTest {
         press(ADD_WAYS_CHATGPT)
         assertEquals(UnlockReason.Account, source.unlock.reason)
         assertEquals(Triple("add-ways-open", "chatgpt", "sign-in"), counted().last())
+    }
+
+    /** The phone turned while a guest signs in for Emails: its page still opens once signed in. */
+    @Test
+    fun aWindowMadeAgainDuringTheSignInStillOpensThePage() {
+        val recreation = Recreation(compose)
+        show(session = AuthenticationState.Welcome, recreation = recreation)
+        open()
+        press(ADD_WAYS_EMAILS)
+        assertEquals(UnlockReason.Account, source.unlock.reason)
+        recreation.recreate(parceled = true)
+        compose.mainClock.autoAdvance = true
+        settle()
+        assertFalse(deliveries.showingAccount)
+        compose.runOnIdle { this.session = reader }
+        settle()
+        assertTrue(deliveries.showingAccount)
+        assertTrue(exists(ADD_BY_EMAIL_START))
+    }
+
+    /** Signed in while the window was away: its page opens with the window. */
+    @Test
+    fun signedInWhileTheWindowIsMadeAgainOpensThePage() {
+        val recreation = Recreation(compose)
+        show(session = AuthenticationState.Welcome, recreation = recreation)
+        open()
+        press(ADD_WAYS_EMAILS)
+        recreation.recreate(parceled = true) {
+            this.session = reader
+            source.unlock.close()
+        }
+        compose.mainClock.autoAdvance = true
+        settle()
+        assertTrue(deliveries.showingAccount)
+        assertTrue(exists(ADD_BY_EMAIL_START))
     }
 }

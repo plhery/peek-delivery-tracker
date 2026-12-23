@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
+import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 
 describe('scans dated after the check', () => {
   const now = new Date('2026-10-30T13:21:00Z');
@@ -13,12 +13,24 @@ describe('scans dated after the check', () => {
   it('leaves out a stored row the carrier re-dated after it was stored', () => {
     const row = { time: '2026-10-30T01:01:00-07:00', description: 'Synthetic departure', occurred_at: '2026-10-30T08:01:00Z',
       created_at: '2026-10-30T06:38:00Z' };
-    expect(storedAheadOfCheck([row])).toEqual(new Set([scanKey(row.time, row.description)]));
+    expect(storedAheadOfCheck([row])).toEqual(new Set([scanKey(row)]));
     expect(storedAheadOfCheck([{ ...row, retimed_from: '2026-10-29T23:35:00-07:00' }])).toEqual(new Set());
     // A provider that dated the scan before the check (its wall clock read again in the zone of the scan's place).
     expect(storedAheadOfCheck([{ ...row, provider_time_iso: '2026-10-30T01:01:00-05:00' }])).toEqual(new Set());
-    expect(storedAheadOfCheck([{ ...row, provider_time_iso: '2026-10-30T08:01:00Z' }])).toEqual(new Set([scanKey(row.time, row.description)]));
-    expect(storedAheadOfCheck([{ ...row, provider_time_iso: 'not a time' }])).toEqual(new Set([scanKey(row.time, row.description)]));
+    expect(storedAheadOfCheck([{ ...row, provider_time_iso: '2026-10-30T08:01:00Z' }])).toEqual(new Set([scanKey(row)]));
+    expect(storedAheadOfCheck([{ ...row, provider_time_iso: 'not a time' }])).toEqual(new Set([scanKey(row)]));
+  });
+
+  it('tells a scan by its day where its carrier gave no time', () => {
+    const day = (local_time: string, created_at: string) => ({ time: null, local_time, description: 'Synthetic transit scan',
+      occurred_at: `${local_time}T00:00:00Z`, created_at });
+    const early = day('2026-10-31', '2026-10-30T13:21:00Z');
+    const ahead = aheadOfCheck([early, day('2026-10-29', '2026-10-29T09:00:00Z')], new Date('2026-11-02T09:00:00Z'));
+    expect(ahead(early)).toBe(true);
+    // Later days in the same words are scans of their own, stored or in an answer.
+    expect(ahead(day('2026-11-01', '2026-11-01T09:00:00Z'))).toBe(false);
+    expect(ahead({ occurred_at: '2026-11-02T00:00:00Z', description: early.description, raw_data: { local_time: '2026-11-02' } })).toBe(false);
+    expect(ahead({ occurred_at: early.occurred_at, description: early.description, raw_data: { local_time: '2026-10-31' } })).toBe(true);
   });
 
   it('takes the summary from the newest scan before the check, and leaves a summary no future scan gave', () => {

@@ -45,7 +45,7 @@ export function withoutFutureSummary(result: CarrierResult, carrierId: string, n
   const events = result.events ?? [];
   const storedAhead = storedAheadOfCheck(stored);
   const ahead = events.filter((event) => datedAfterCheck(event.time, timezone, now)
-    || storedAhead.has(scanKey(event.time, event.description)));
+    || storedAhead.has(scanKey(event)));
   if (ahead.length === 0) return result;
   const summaryAhead = datedAfterCheck(result.last_update, timezone, now)
     || ahead.some((event) => event.description === result.last_status_text);
@@ -111,7 +111,7 @@ export function insteadOfAheadLine(line: unknown, stored: readonly JsonObject[],
  * The stored rows dated over an hour after they were first stored (`storedAhead`), by `scanKey`.
  */
 export function storedAheadOfCheck(stored: readonly JsonObject[]): Set<string> {
-  return new Set(stored.filter((row) => storedAhead(row, row.created_at)).map((row) => scanKey(row.time, row.description)));
+  return new Set(stored.filter((row) => storedAhead(row, row.created_at)).map(scanKey));
 }
 
 /**
@@ -135,12 +135,16 @@ export function storedAhead(row: JsonObject, storedAt: unknown): boolean {
 export function aheadOfCheck(stored: readonly JsonObject[], now: Date): (row: JsonObject) => boolean {
   const storedAhead = storedAheadOfCheck(stored);
   return (row) => datedAfterCheck(row.occurred_at, 'UTC', now)
-    || storedAhead.has(scanKey(isRecord(row.raw_data) ? row.raw_data.time : row.time, row.description));
+    || storedAhead.has(scanKey(row));
 }
 
-/** A scan as its carrier gave it: its raw time and wording. */
-export function scanKey(time: unknown, description: unknown): string {
-  return JSON.stringify([time ?? null, description ?? null]);
+/**
+ * A scan as its carrier gave it, in an answer or its normalized event (`raw_data`), or as stored: its raw time, or the
+ * day or wall clock alone where it gave no instant (`local_time`), and its wording.
+ */
+export function scanKey(scan: { time?: unknown; local_time?: unknown; description?: unknown; raw_data?: unknown }): string {
+  const given = isRecord(scan.raw_data) ? scan.raw_data : scan;
+  return JSON.stringify([given.time ?? given.local_time ?? null, scan.description ?? null]);
 }
 
 /** Whether the result's stage is the one a future scan gave it. */

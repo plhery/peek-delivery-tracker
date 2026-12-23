@@ -457,7 +457,7 @@ export function earlierLead(
   const scans = earlier.filter((event) => event.stage !== 'pending' && Number.isFinite(at(event))
     && !(isRecord(event.raw_data) && event.raw_data.observed_without_provider_timestamp === true)
     && !datedAfterCheck(event.occurred_at, 'UTC', now)
-    && !storedAhead.has(scanKey(isRecord(event.raw_data) ? event.raw_data.time : undefined, event.description)));
+    && !storedAhead.has(scanKey(event)));
   const [newest] = [...scans].sort((left, right) => at(right) - at(left) || laterAtOneInstant(instantScan(left), instantScan(right)));
   if (!newest) return null;
   const end = ['delivered', 'returned'].includes(String(newest.stage)) && !EARLY_STAGES.includes(partnerStage ?? 'pending');
@@ -524,7 +524,7 @@ function siblingLead(
       && MOVING_STAGES.has(String(row.stage)) && !fedexOptionRequest(row)
       && row.observed_without_provider_timestamp !== true && row.time_zone_basis !== 'label'
       && scanDay(row) === null && Number.isFinite(at(row)) && !datedAfterCheck(row.occurred_at, 'UTC', now)
-      && !storedAhead.has(scanKey(row.time, row.description)) && ends.every((end) => at(row) > end) && !copied(row);
+      && !storedAhead.has(scanKey(row)) && ends.every((end) => at(row) > end) && !copied(row);
   });
   return candidates.sort((left, right) => at(right) - at(left))[0] ?? null;
 }
@@ -3834,7 +3834,7 @@ export class TrackingSyncService {
         // A scan dated hours after the check that returned it sets no stage, then or later (`storedAhead`).
         const storedAhead = storedAheadOfCheck(storedEventIdentities(parcel));
         const newestEvents = normalizedEvents.filter((event) => !datedAfterCheck(event.occurred_at, 'UTC', now)
-          && !storedAhead.has(scanKey(isRecord(event.raw_data) ? event.raw_data.time : undefined, event.description))).sort(newestScanFirst);
+          && !storedAhead.has(scanKey(event))).sort(newestScanFirst);
         // A scan no rule reads yet is pending; it does not undo the progress
         // of the scans before it.
         const progressEvent = newestEvents.find((event) => event.stage !== 'pending');

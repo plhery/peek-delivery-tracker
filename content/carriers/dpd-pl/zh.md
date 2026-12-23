@@ -36,7 +36,7 @@ DPD 波兰查询页默认以波兰语打开，切换至“English”即可查看
 | `Parcel collected by pickup point` | 已到达自提点，可以前去领取。 |
 | `The Parcel has been placed in the DPD Pickup Station` | 已存入 DPD Pickup 自提柜，可以前去取件。 |
 | `Waiting for pickup timeout` | 逾期未取，包裹将退回寄件人。 |
-| `Parcel return` | 正以新单号退回寄件人；Peek 显示为“已退回寄件人”。 |
+| `Parcel return` | 正以新单号退回寄件人；Peek 显示为“已寄回”。 |
 | `Parcel delivered` | 已签收。 |
 
 英文中的“Collected”指的是快递员或自提点接收了包裹，而不是你本人取件，因此 `Parcel collected by pickup point` 是好消息。`Parcel not delivered - recipient resigned` 表示收件人拒收，包裹将退回寄件人且运费由寄件人承担。`Mail notification` 和 `SMS notification` 只是 DPD 向你发送了邮件或短信通知，并非实际物流移动。

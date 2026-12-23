@@ -44,7 +44,7 @@ Rekord 17FEIA przypisuje większości wpisów krótką etykietę po chińsku i w
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Po przylocie do portu odprawy urząd celny kontroluje przesyłkę i jeszcze jej nie zwolnił. | „W urzędzie celnym” |
 | `Customs Clearance Completed.` (`清关完成`) | Urząd celny zwolnił przesyłkę. | „W transporcie” |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Przekazana do magazynu przewoźnika doręczającego. Dalej następuje jego pierwszy skan („carrie” to pisownia ze strony śledzenia). | „W transporcie” |
-| `包裹已做国内退回处理` (`国内退回`) | Zwrot krajowy w Chinach: po potwierdzeniu zlecenia w magazynie paczka wraca do nadawcy w Chinach zamiast wyjechać za granicę. | „Zwrócona nadawcy” |
+| `包裹已做国内退回处理` (`国内退回`) | Zwrot krajowy w Chinach: po potwierdzeniu zlecenia w magazynie paczka wraca do nadawcy w Chinach zamiast wyjechać za granicę. | „Odesłana do nadawcy” |
 
 **Dwa wpisy, które nie zmieniają etapu.** `Estimated departure date:` z datą (`预计起飞日期`) to plan wpisany przed lotem, a nie skan – Peek go pomija. `Flight delayed.` (`航班延误`) oznacza opóźnienie lotu – Peek utrzymuje etap z poprzedniego wiersza.
 

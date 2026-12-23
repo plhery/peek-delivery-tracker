@@ -106,7 +106,7 @@ To myli wiele osób: ostatnie „doręczona” w historii zwrotu dotyczy nadawcy
 
 [Peek](/) przy ustawieniu „Ważne etapy” wysyła powiadomienia także o zwrotach, więc dowiesz się, gdy paczka zawróci. Zatrzymać jej nie może.
 
-Gdy śledzenie pokazuje, że paczka wraca, na jej stronie na peektracker.com widać „Zwrot w toku” i „W drodze powrotnej od” z datą. Gdy paczka jest już u nadawcy, Peek pokazuje „Zwrócona nadawcy”. Niektórzy przewoźnicy nie podają tego ostatniego kroku: w ich przypadku Peek od razu pokazuje „Zwrócona nadawcy”.
+Gdy śledzenie pokazuje, że paczka wraca, na jej stronie na peektracker.com widać „Zwrot w toku” i „W drodze powrotnej od” z datą. Gdy paczka jest już u nadawcy, Peek pokazuje „Zwrócona nadawcy”. Niektórzy przewoźnicy nie podają tego ostatniego kroku: w ich przypadku peektracker.com od razu pokazuje „Odesłana do nadawcy”.
 
 ## Szybkie odpowiedzi
 

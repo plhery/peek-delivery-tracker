@@ -105,7 +105,7 @@ Achte auf den letzten Scan: Bei der Österreichischen Post heißt `Sendung wurde
 
 [Peek](/) meldet dir Rücksendungen schon mit der Einstellung „Wichtige Schritte“, so merkst du, wenn ein Paket kehrtmacht. Aufhalten kann Peek es nicht.
 
-Sobald der Paketdienst die Rücksendung meldet, zeigt die Seite des Pakets auf peektracker.com „Rücksendung läuft“ und „Auf dem Rückweg seit“ mit dem Datum. Bei DHL ist das zum Beispiel `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`, bei DPD `At parcel delivery centre. (Return to sender)`. Ein Hinweis sagt, was zu tun ist, etwa „DHL bringt es zum Absender zurück. Frag beim Absender nach einer Erstattung oder einer neuen Lieferung.“ Hat der Absender das Paket wieder (bei DPD: `Delivered. (Return to sender)`), zeigt Peek „Zurück an Absender“, und in deiner Liste steht es unter „Zurückgesendet“. Manche Paketdienste melden diesen letzten Schritt nie: Bei ihnen zeigt Peek von Anfang an „Zurück an Absender“.
+Sobald der Paketdienst die Rücksendung meldet, zeigt die Seite des Pakets auf peektracker.com „Rücksendung läuft“ und „Auf dem Rückweg seit“ mit dem Datum. Bei DHL ist das zum Beispiel `Die Sendung wurde nicht abgeholt und wird zurückgesandt.`, bei DPD `At parcel delivery centre. (Return to sender)`. Ein Hinweis sagt, was zu tun ist, etwa „DHL bringt es zum Absender zurück. Frag beim Absender nach einer Erstattung oder einer neuen Lieferung.“ Hat der Absender das Paket wieder (bei DPD: `Delivered. (Return to sender)`), zeigt Peek „Zurück an Absender“, und in deiner Liste steht es unter „Zurückgesendet“. Manche Paketdienste melden diesen letzten Schritt nie: Bei ihnen zeigt peektracker.com von Anfang an „Zurückgeschickt“.
 
 ## Wie lange dauert die Rücksendung an den Absender?
 

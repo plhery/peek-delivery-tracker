@@ -36,7 +36,7 @@ Dit betekenen de scans van GOFO, met de fase die Peek erbij toont:
 | `Bezorger is onderweg` | Mee met de bezorger. | "Out for delivery" |
 | `Bezorgd op het bezorgadres` / `Bezorgd in de brievenbus` | Bezorgd op je adres of door je brievenbus. | "Delivered" |
 | `Waarschuwing` | Algemene melding; op zichzelf geen mislukte poging. | "Needs attention" |
-| `Teruggebracht` | Onderweg terug naar de afzender. | "Returned to sender" |
+| `Teruggebracht` | Onderweg terug naar de afzender. | "Sent back" |
 
 ## Bezorgopties, brievenbuspakjes en gemiste bezorgingen
 

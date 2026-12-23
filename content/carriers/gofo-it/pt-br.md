@@ -40,7 +40,7 @@ O Peek lê o rastreamento italiano da GOFO. Os registros mais comuns, na ordem e
 
 Duas mensagens confundem. Enquanto nenhum registro vier após a primeira, a GOFO ainda não tem o pacote, e o Peek exibe "Etiqueta criada". Já `Il pacco è stato restituito al centro di smistamento` não quer dizer que o pacote voltou para a loja: ele retornou ao centro de triagem da GOFO, e o Peek mostra "Precisa de atenção".
 
-O rastreamento da GOFO também classifica os pacotes em categorias amplas. `Avviso` sinaliza um problema registrado pela GOFO, exibido pelo Peek como "Precisa de atenção"; sozinho, não significa tentativa de entrega. `Restituito` indica devolução ao remetente, mostrado como "Devolvida ao remetente".
+O rastreamento da GOFO também classifica os pacotes em categorias amplas. `Avviso` sinaliza um problema registrado pela GOFO, exibido pelo Peek como "Precisa de atenção"; sozinho, não significa tentativa de entrega. `Restituito` indica devolução ao remetente, mostrado como "Enviada de volta".
 
 Se a [YunExpress](carrier:yunexpress) entregou seu pacote à GOFO Italy, o rastreamento da própria YunExpress pode repassar os eventos da GOFO em inglês: `Preparing for delivery` no depósito antes de o entregador sair, e `Package departed from sorting center` ao lado do italiano `Il pacco ha lasciato il centro di smistamento`.
 

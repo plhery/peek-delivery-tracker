@@ -37,7 +37,7 @@ Peek reads GOFO's Dutch tracker directly. Its scans mean:
 | `Bezorgd op het bezorgadres` | Delivered at your address. | "Delivered" |
 | `Bezorgd in de brievenbus` | Delivered through your letterbox. | "Delivered" |
 | `Waarschuwing` | Generic alert flagged by GOFO; does not by itself mean a failed attempt. | "Needs attention" |
-| `Teruggebracht` | Returning to the sender. | "Returned to sender" |
+| `Teruggebracht` | Returning to the sender. | "Sent back" |
 
 Until a sorting-centre, hub or depot scan follows `Zending nog niet ontvangen of verwerkt`, GOFO Netherlands does not physically have your parcel yet, and Peek keeps it at "Label created".
 

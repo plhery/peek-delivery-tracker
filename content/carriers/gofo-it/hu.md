@@ -40,7 +40,7 @@ A Peek a GOFO olasz nyomkövetését olvassa. A leggyakoribb beolvasások abban 
 
 Két sor gyakran megtévesztő. Amíg az első sort nem követi újabb beolvasás, a csomag még nincs a GOFO-nál, és a Peek „Label created” állapotként mutatja. Az `Il pacco è stato restituito al centro di smistamento` pedig nem jelenti azt, hogy a csomag már visszamegy a boltba: visszakerült a GOFO elosztóközpontjába, és a Peek „Needs attention” állapotként jeleníti meg.
 
-A GOFO követése tágabb kategóriákba is sorolja a csomagokat. Az `Avviso` a GOFO által jelzett probléma, amelyet a Peek „Needs attention” állapotként mutat; önmagában nem jelenti azt, hogy kézbesítést kíséreltek meg. A `Restituito` a feladóhoz visszaküldött csomagot jelöli, amely „Returned to sender” állapotként jelenik meg.
+A GOFO követése tágabb kategóriákba is sorolja a csomagokat. Az `Avviso` a GOFO által jelzett probléma, amelyet a Peek „Needs attention” állapotként mutat; önmagában nem jelenti azt, hogy kézbesítést kíséreltek meg. A `Restituito` a feladóhoz visszaküldött csomagot jelöli, amely „Sent back” állapotként jelenik meg.
 
 Ha a csomagját a [YunExpress](carrier:yunexpress) adta át a GOFO Italy számára, a YunExpress saját nyomkövetése angolul is továbbíthatja a GOFO beolvasásait: `Preparing for delivery` a depóban a futár indulása előtt, és `Package departed from sorting center` az olasz `Il pacco ha lasciato il centro di smistamento` mellett.
 

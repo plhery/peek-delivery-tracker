@@ -45,7 +45,7 @@ In Peek, small letters, spaces and dashes don't matter.
 | `Customs Clearance Completed.` (`清关完成`) | Import customs let it through. | "In transit" |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Handed in at the delivering carrier's depot. That carrier's first scan comes next. ("carrie" is the tracker's spelling.) | "In transit" |
 
-**Lines that move nothing, and domestic returns.** Four lines followed by a date are plans written ahead, not scans, and Peek leaves them out: `Estimated departure date:` (`预计起飞日期`), `Estimated sail date:` (`预计开船时间`), `Estimated Arrival at Clearance Port on:` (`预计到达清关港时间`) and `Estimated arrival at destination port on:` (`预计到达目的港时间`). `Flight delayed.` (`航班延误`) means the flight is late: Peek keeps the status of the line before it. A `国内退回` label means the parcel is going back to the sender inside China, which Peek shows as "Returned to sender".
+**Lines that move nothing, and domestic returns.** Four lines followed by a date are plans written ahead, not scans, and Peek leaves them out: `Estimated departure date:` (`预计起飞日期`), `Estimated sail date:` (`预计开船时间`), `Estimated Arrival at Clearance Port on:` (`预计到达清关港时间`) and `Estimated arrival at destination port on:` (`预计到达目的港时间`). `Flight delayed.` (`航班延误`) means the flight is late: Peek keeps the status of the line before it. A `国内退回` label means the parcel is going back to the sender inside China, which Peek shows as "Sent back".
 
 **The progress bar.** 17FEIA's tracking page also shows a bar from 仓库收货 (warehouse receipt) through 飞机起飞 (plane took off) and 飞机落地 (plane landed) to 成功签收 (signed for). Peek doesn't copy the bar, but shows a line labelled 成功签收 as "Delivered".
 

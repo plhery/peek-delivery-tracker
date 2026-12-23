@@ -40,7 +40,7 @@ Peek 读取的是 GOFO 意大利语查询数据。常见状态按先后顺序如
 
 有两条状态容易产生误解。在第一条状态之后出现新扫描前，GOFO 尚未拿到实物包裹，Peek 会显示为“已生成面单”。另外，`Il pacco è stato restituito al centro di smistamento` 并不代表包裹退回商家，而是退回了 GOFO 分拨中心，Peek 会将其显示为“需要留意”。
 
-GOFO 查询系统还会把包裹归入大类状态：`Avviso` 表示 GOFO 标记了异常，Peek 显示为“需要留意”，单独出现并不代表已尝试派送；`Restituito` 表示正在退回寄件人，显示为“已退回寄件人”。
+GOFO 查询系统还会把包裹归入大类状态：`Avviso` 表示 GOFO 标记了异常，Peek 显示为“需要留意”，单独出现并不代表已尝试派送；`Restituito` 表示正在退回寄件人，显示为“已寄回”。
 
 如果包裹由[云途物流](carrier:yunexpress)交接给 GOFO Italy，云途自己的轨迹可能会用英文转发 GOFO 的扫描： `Preparing for delivery`（网点派前准备）以及与意大利语 `Il pacco ha lasciato il centro di smistamento` 并列出现的 `Package departed from sorting center`。
 

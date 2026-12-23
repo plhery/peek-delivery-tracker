@@ -44,7 +44,7 @@ Il record di 17FEIA abbina alla maggior parte delle righe una breve etichetta in
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Dopo l'arrivo al porto di sdoganamento, la dogana sta ispezionando il pacco e non lo ha ancora rilasciato. | «In dogana» |
 | `Customs Clearance Completed.` (`清关完成`) | La dogana d'importazione ha sdoganato il pacco. | «In transito» |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Consegnato al deposito del corriere finale. Segue la prima scansione di quel corriere («carrie» è la grafia del portale). | «In transito» |
-| `包裹已做国内退回处理` (`国内退回`) | Reso interno in Cina: dopo la conferma in magazzino il pacco torna al mittente in Cina invece di lasciare il Paese. | «Restituito al mittente» |
+| `包裹已做国内退回处理` (`国内退回`) | Reso interno in Cina: dopo la conferma in magazzino il pacco torna al mittente in Cina invece di lasciare il Paese. | «Rispedito al mittente» |
 
 **Due righe che non cambiano stato.** `Estimated departure date:` seguito da una data (`预计起飞日期`) è una stima inserita prima del volo, non una scansione: Peek la esclude. `Flight delayed.` (`航班延误`) segnala un ritardo del volo: Peek mantiene la fase della riga precedente.
 

@@ -36,7 +36,7 @@ DPD's tracking site opens in Polish; switch to "English" for these wordings. In 
 | `Parcel collected by pickup point` | Ready for you to pick up at the point. |
 | `The Parcel has been placed in the DPD Pickup Station` | Ready to pick up from a DPD Pickup locker. |
 | `Waiting for pickup timeout` | Nobody picked it up in time; it goes back to the sender. |
-| `Parcel return` | Going back to the sender under a new number; Peek shows "Returned to sender". |
+| `Parcel return` | Going back to the sender under a new number; Peek shows "Sent back". |
 | `Parcel delivered` | Delivered. |
 
 "Collected" means the courier or the pickup point took the parcel, not you, so `Parcel collected by pickup point` is good news. `Parcel not delivered - recipient resigned` means the parcel was refused; it then goes back to the sender at the sender's cost. `Mail notification` and `SMS notification` are messages DPD sent you, not movements.

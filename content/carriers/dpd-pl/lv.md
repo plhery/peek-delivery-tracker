@@ -36,7 +36,7 @@ DPD izsekošanas vietne atveras poļu valodā; pārslēdzieties uz „English“
 | `Parcel collected by pickup point` | Gatavs izņemšanai saņemšanas punktā. |
 | `The Parcel has been placed in the DPD Pickup Station` | Gatavs izņemšanai DPD Pickup pakomātā. |
 | `Waiting for pickup timeout` | Neviens to neizņēma laikā; sūtījums dodas atpakaļ pie nosūtītāja. |
-| `Parcel return` | Dodas atpakaļ pie nosūtītāja ar jaunu numuru; Peek rāda „Returned to sender“. |
+| `Parcel return` | Dodas atpakaļ pie nosūtītāja ar jaunu numuru; Peek rāda „Sent back“. |
 | `Parcel delivered` | Piegādāts. |
 
 „Collected“ nozīmē, ka sūtījumu paņēma kurjers vai saņemšanas punkts, nevis jūs, tāpēc `Parcel collected by pickup point` ir laba ziņa. `Parcel not delivered - recipient resigned` nozīmē, ka no sūtījuma atteicās; tas tad dodas atpakaļ pie nosūtītāja uz nosūtītāja rēķina. `Mail notification` un `SMS notification` ir DPD jums nosūtīti ziņojumi, nevis sūtījuma kustība.

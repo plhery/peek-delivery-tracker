@@ -38,7 +38,7 @@ Le suivi de Take Send renvoie des lignes en anglais (de la plus récente à la p
 | `Shipment out for delivery` | En tournée avec le livreur local aujourd'hui. | « En livraison » |
 | `Shipment delivered` | Livré au destinataire ou à l'adresse indiquée. | « Livré » |
 
-Hors de cette liste, Peek lit le libellé récapitulatif : `Info Received` (« Étiquette créée »), `Outbound` / `In Transit` / `Transit` (« En transit »), `Delivery` (« Livré »), `Alert` (« À vérifier ») et `Return` (« Retourné à l’expéditeur »). Les mentions internes `No Update`, `Enquiry`, `Case close` et les avis de calendrier maritime ne changent pas l'étape. Les lignes datées dans le futur (comme un `Flight Arrived（航班抵达）` anticipé) restent à part jusqu'à leur heure.
+Hors de cette liste, Peek lit le libellé récapitulatif : `Info Received` (« Étiquette créée »), `Outbound` / `In Transit` / `Transit` (« En transit »), `Delivery` (« Livré »), `Alert` (« À vérifier ») et `Return` (« Renvoyé à l’expéditeur »). Les mentions internes `No Update`, `Enquiry`, `Case close` et les avis de calendrier maritime ne changent pas l'étape. Les lignes datées dans le futur (comme un `Flight Arrived（航班抵达）` anticipé) restent à part jusqu'à leur heure.
 
 **Fuseaux horaires.** Take Send date les scans en Chine à l'heure de Pékin et les scans à l'étranger à l'heure de l'aéroport ou du lieu ; Peek date chaque scan d'après son lieu et convertit tout dans ton fuseau horaire.
 

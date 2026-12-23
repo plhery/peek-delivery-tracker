@@ -37,7 +37,7 @@ En dehors du polonais, Peek interroge la version anglaise du portail de DPD Polo
 | `Parcel collected by pickup point` | Arrivé au point relais : vous pouvez aller le retirer (`« Prêt à être retiré »`). |
 | `The Parcel has been placed in the DPD Pickup Station` | Déposé dans un automate DPD Pickup (`« Prêt à être retiré »`, tout comme `To be collected personally`). |
 | `Waiting for pickup timeout` | Délai de garde expiré sans retrait (`« À vérifier »`), le colis repart vers l'expéditeur. |
-| `Parcel return` | Retour vers l'expéditeur sous un nouveau numéro (`« Retourné à l’expéditeur »`). |
+| `Parcel return` | Retour vers l'expéditeur sous un nouveau numéro (`« Renvoyé à l’expéditeur »`). |
 | `Parcel delivered` | Remis au destinataire (`« Livré »`). |
 
 Attention au faux ami anglais *collected* : dans `Parcel collected by pickup point`, c'est le commerçant relais qui a réceptionné votre colis auprès du chauffeur, pas un tiers qui l'aurait retiré à votre place. Le message `Parcel not delivered - recipient resigned` signifie que le colis a été refusé (retour aux frais de l'expéditeur). Quant à `Mail notification`, `SMS notification` et `Sent notification`, ce sont de simples avis envoyés au destinataire sans déplacement du colis.

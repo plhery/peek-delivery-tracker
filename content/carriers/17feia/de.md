@@ -44,7 +44,7 @@ Der Datensatz von 17FEIA versieht die meisten Einträge mit einem kurzen chinesi
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Nach der Landung am Abfertigungsort überprüft der Einfuhrzoll die Sendung und hat sie noch nicht freigegeben. | „Beim Zoll“ |
 | `Customs Clearance Completed.` (`清关完成`) | Der Einfuhrzoll hat das Paket freigegeben. | „Unterwegs“ |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Im Depot des ausliefernden Paketdienstes abgegeben. Als Nächstes folgt dessen erster Scan („carrie“ steht so im Tracker). | „Unterwegs“ |
-| `包裹已做国内退回处理` (`国内退回`) | Inlandsrücksendung in China: Nach der Auftragsbestätigung im Lager geht das Paket an den Absender in China zurück, statt das Land zu verlassen. | „Zurück an Absender“ |
+| `包裹已做国内退回处理` (`国内退回`) | Inlandsrücksendung in China: Nach der Auftragsbestätigung im Lager geht das Paket an den Absender in China zurück, statt das Land zu verlassen. | „Zurückgeschickt“ |
 
 **Zwei Zeilen ohne Statuswechsel.** `Estimated departure date:` mit einem Datum (`预计起飞日期`) ist eine Planung vor dem Flug, kein Scan: Peek lässt sie weg. `Flight delayed.` (`航班延误`) meldet eine Flugverspätung: Peek behält den Status der vorherigen Zeile bei.
 

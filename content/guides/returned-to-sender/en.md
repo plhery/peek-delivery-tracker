@@ -101,7 +101,7 @@ The parcel goes back along much the same route, and the tracking runs backwards:
 
 [Peek](/) can notify you of returns as an important step, so you hear when a parcel turns around. It can't stop one.
 
-When the tracking says a parcel is going back, such as USPS's `Refused` or Canada Post's `Recipient not located at address provided. Item being returned to sender.`, its page on peektracker.com shows "Return in progress" and "On its way back since" with the date. A note adds what to do, for example "USPS is taking it back to the sender. Contact the sender about a refund or a new delivery." Once the sender has it back, Peek shows "Returned to sender", and the parcel moves to "Returned" in your list. Some carriers never report that last step: with them, Peek shows "Returned to sender" from the start.
+When the tracking says a parcel is going back, such as USPS's `Refused` or Canada Post's `Recipient not located at address provided. Item being returned to sender.`, its page on peektracker.com shows "Return in progress" and "On its way back since" with the date. A note adds what to do, for example "USPS is taking it back to the sender. Contact the sender about a refund or a new delivery." Once the sender has it back, Peek shows "Returned to sender", and the parcel moves to "Returned" in your list. Some carriers never report that last step: with them, peektracker.com shows "Sent back" from the start.
 
 ## How long does a return to sender take?
 

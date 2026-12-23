@@ -40,7 +40,7 @@ Peek liest das italienische Tracking von GOFO aus. Die üblichen Meldungen in ty
 
 Zwei Zeilen führen oft in die Irre. Solange der ersten Zeile kein weiterer Scan folgt, hat GOFO das Paket noch nicht, und Peek zeigt „Etikett erstellt“. Und `Il pacco è stato restituito al centro di smistamento` bedeutet nicht, dass das Paket an den Shop zurückgeht: Es liegt wieder im GOFO-Sortierzentrum, und Peek zeigt „Handlungsbedarf“.
 
-GOFO ordnet Sendungen zudem groben Kategorien zu. `Avviso` meldet ein von GOFO vermerktes Problem, das Peek als „Handlungsbedarf“ zeigt; für sich allein bedeutet es keinen Zustellversuch. `Restituito` steht für ein Paket auf dem Rückweg zum Absender („Zurück an Absender“).
+GOFO ordnet Sendungen zudem groben Kategorien zu. `Avviso` meldet ein von GOFO vermerktes Problem, das Peek als „Handlungsbedarf“ zeigt; für sich allein bedeutet es keinen Zustellversuch. `Restituito` steht für ein Paket auf dem Rückweg zum Absender („Zurückgeschickt“).
 
 Hat [YunExpress](carrier:yunexpress) das Paket an GOFO Italy übergeben, kann das Tracking von YunExpress GOFO-Scans auf Englisch weitergeben: `Preparing for delivery` im Depot vor der Tour und `Package departed from sorting center` neben dem italienischen `Il pacco ha lasciato il centro di smistamento`.
 

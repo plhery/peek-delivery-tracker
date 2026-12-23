@@ -100,7 +100,7 @@ Il pacco rifà più o meno la stessa strada, e il tracking si legge al contrario
 
 [Peek](/) ti avvisa quando un pacco torna indietro, anche se scegli «Passaggi importanti»: i resi sono tra i passaggi importanti. Fermarlo, però, non può.
 
-Quando Poste scrive una riga che comincia con `In restituzione al mittente`, la pagina del pacco su peektracker.com mostra «Restituzione in corso» e «In viaggio di ritorno, partito» con la data, e la nota «Poste Italiane lo sta riportando al mittente. Contatta il mittente per un rimborso o una nuova consegna.» Quando il mittente lo ha di nuovo, Peek mostra «Restituito al mittente», e nella tua lista il pacco passa tra i «Restituiti». Alcuni corrieri non segnalano mai quest'ultimo passaggio: con loro Peek mostra «Restituito al mittente» fin dall'inizio.
+Quando Poste scrive una riga che comincia con `In restituzione al mittente`, la pagina del pacco su peektracker.com mostra «Restituzione in corso» e «In viaggio di ritorno, partito» con la data, e la nota «Poste Italiane lo sta riportando al mittente. Contatta il mittente per un rimborso o una nuova consegna.» Quando il mittente lo ha di nuovo, Peek mostra «Restituito al mittente», e nella tua lista il pacco passa tra i «Restituiti». Alcuni corrieri non segnalano mai quest'ultimo passaggio: con loro peektracker.com mostra «Rispedito al mittente» fin dall'inizio.
 
 ## Quanto ci mette un pacco a tornare al mittente?
 

@@ -102,7 +102,7 @@ C'est le piège : à la fin d'un retour, La Poste comme La Poste suisse marquent
 
 [Peek](/) peut t'envoyer une notification pour les retours avec le réglage « Étapes importantes » : tu sais quand un colis fait demi-tour. Il ne peut pas l'arrêter.
 
-Quand le suivi dit que le colis repart vers l'expéditeur, comme `Retour à l'expéditeur` chez Mondial Relay ou `Colis en retour expéditeur` chez Chronopost, sa page sur peektracker.com affiche « Retour en cours » et « Sur le chemin du retour depuis » avec la date. Une note te dit quoi faire, par exemple « Mondial Relay le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison. » Une fois le colis revenu chez l'expéditeur, Peek affiche « Retourné à l’expéditeur » et, dans ta liste, le colis passe dans « Retournés ». Certains transporteurs n'annoncent jamais cette dernière étape : pour eux, Peek affiche « Retourné à l’expéditeur » dès le début du retour.
+Quand le suivi dit que le colis repart vers l'expéditeur, comme `Retour à l'expéditeur` chez Mondial Relay ou `Colis en retour expéditeur` chez Chronopost, sa page sur peektracker.com affiche « Retour en cours » et « Sur le chemin du retour depuis » avec la date. Une note te dit quoi faire, par exemple « Mondial Relay le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison. » Une fois le colis revenu chez l'expéditeur, Peek affiche « Retourné à l’expéditeur » et, dans ta liste, le colis passe dans « Retournés ». Certains transporteurs n'annoncent jamais cette dernière étape : pour eux, peektracker.com affiche « Renvoyé à l’expéditeur » dès le début du retour.
 
 ## Retour à l'expéditeur : quel délai ?
 

@@ -36,7 +36,7 @@ O site de rastreamento da DPD abre em polonês; mude para "English" para ver est
 | `Parcel collected by pickup point` | Pronto para você retirar no ponto. |
 | `The Parcel has been placed in the DPD Pickup Station` | Pronto para retirada em um armário DPD Pickup. |
 | `Waiting for pickup timeout` | Ninguém retirou a tempo; o pacote volta ao remetente. |
-| `Parcel return` | Retornando ao remetente sob um novo código; o Peek mostra "Devolvida ao remetente". |
+| `Parcel return` | Retornando ao remetente sob um novo código; o Peek mostra "Enviada de volta". |
 | `Parcel delivered` | Entregue. |
 
 "Collected" significa que o entregador ou o ponto de retirada recebeu o pacote — não você —, portanto `Parcel collected by pickup point` é uma boa notícia. `Parcel not delivered - recipient resigned` indica recusa da encomenda, que retorna ao remetente à custa do remetente. `Mail notification` e `SMS notification` são avisos enviados pela DPD, não movimentações físicas.

@@ -37,7 +37,7 @@ En cualquier idioma distinto del polaco, Peek lee la versión en inglés del loc
 | `Parcel collected by pickup point` | Recibido en la tienda DPD Pickup: ya puedes pasar a recogerlo («Listo para recoger»). |
 | `The Parcel has been placed in the DPD Pickup Station` | Depositado en una taquilla automática DPD Pickup («Listo para recoger», igual que `To be collected personally`). |
 | `Waiting for pickup timeout` | Venció el plazo de recogida («Requiere atención») y el paquete vuelve al remitente. |
-| `Parcel return` | Devolución al remitente bajo un número nuevo («Devuelto al remitente»). |
+| `Parcel return` | Devolución al remitente bajo un número nuevo («Enviado de vuelta»). |
 | `Parcel delivered` | Entregado («Entregado»). |
 
 Ojo con el término inglés *collected*: en `Parcel collected by pickup point` significa que el punto de recogida ha recepcionado el paquete del mensajero, no que alguien se lo haya llevado. `Parcel not delivered - recipient resigned` indica rechazo del destinatario (vuelve a costa del remitente), mientras que `Mail notification`, `SMS notification` y `Sent notification` son avisos enviados por DPD sin movimiento físico.

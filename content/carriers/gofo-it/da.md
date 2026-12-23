@@ -40,7 +40,7 @@ Peek læser GOFO's italienske sporing. De sædvanlige scanninger, i den rækkef�
 
 To linjer snyder ofte folk. Indtil en scanning følger efter den første, har GOFO ikke pakken, og Peek viser den som "Label created". Og `Il pacco è stato restituito al centro di smistamento` betyder ikke, at pakken er på vej tilbage til butikken: den er tilbage på GOFO's sorteringscenter, og Peek viser den som "Needs attention".
 
-GOFO's sporing inddeler også pakker i brede kategorier. `Avviso` er et problem, GOFO har markeret, som Peek viser som "Needs attention"; i sig selv betyder det ikke, at levering blev forsøgt. `Restituito` er en pakke på vej tilbage til afsenderen, vist som "Returned to sender".
+GOFO's sporing inddeler også pakker i brede kategorier. `Avviso` er et problem, GOFO har markeret, som Peek viser som "Needs attention"; i sig selv betyder det ikke, at levering blev forsøgt. `Restituito` er en pakke på vej tilbage til afsenderen, vist som "Sent back".
 
 Hvis [YunExpress](carrier:yunexpress) overdrog din pakke til GOFO Italy, kan YunExpress' egen sporing videresende GOFO's scanninger på engelsk: `Preparing for delivery` på depotet før kuréren kører ud, og `Package departed from sorting center` ved siden af det italienske `Il pacco ha lasciato il centro di smistamento`.
 

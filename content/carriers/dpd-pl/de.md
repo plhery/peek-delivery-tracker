@@ -37,7 +37,7 @@ Außerhalb des Polnischen liest Peek die englische Sendungsverfolgung von DPD Po
 | `Parcel collected by pickup point` | Im DPD-Pickup-Shop eingetroffen und abholbereit („Abholbereit“). |
 | `The Parcel has been placed in the DPD Pickup Station` | Liegt im DPD-Pickup-Paketautomaten bereit („Abholbereit“, ebenso `To be collected personally`). |
 | `Waiting for pickup timeout` | Abholfrist verstrichen („Handlungsbedarf“); das Paket geht zurück an den Absender. |
-| `Parcel return` | Rücksendung an den Absender unter einer neuen Paketnummer („Zurück an Absender“). |
+| `Parcel return` | Rücksendung an den Absender unter einer neuen Paketnummer („Zurückgeschickt“). |
 | `Parcel delivered` | Zugestellt („Zugestellt“). |
 
 Lass dich vom englischen *collected* nicht irritieren: `Parcel collected by pickup point` heißt, dass der Paketshop die Sendung vom Fahrer entgegengenommen hat – du kannst sie jetzt abholen. `Parcel not delivered - recipient resigned` steht für Annahmeverweigerung (Rücktransport auf Kosten des Absenders). `Mail notification`, `SMS notification` und `Sent notification` dokumentieren lediglich versandte Benachrichtigungen und ändern die Versandphase nicht.

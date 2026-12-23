@@ -40,7 +40,7 @@ Peek skaito itališką GOFO sekimą. Įprasti statusai ta tvarka, kuria siunta j
 
 Dvi eilutės dažnai suklaidina. Kol po pirmosios eilutės nepasirodo naujas skenavimas, GOFO siuntos neturi, o Peek ją rodo kaip „Label created“. O `Il pacco è stato restituito al centro di smistamento` nereiškia, kad siunta grįžta į parduotuvę: ji grįžo į GOFO rūšiavimo centrą, ir Peek ją rodo kaip „Needs attention“.
 
-GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Avviso` yra GOFO pažymėta problema, kurią Peek rodo kaip „Needs attention“; pati savaime ji nereiškia, kad buvo bandyta pristatyti. `Restituito` yra siuntėjui grįžtanti siunta, rodoma kaip „Returned to sender“.
+GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Avviso` yra GOFO pažymėta problema, kurią Peek rodo kaip „Needs attention“; pati savaime ji nereiškia, kad buvo bandyta pristatyti. `Restituito` yra siuntėjui grįžtanti siunta, rodoma kaip „Sent back“.
 
 Jei Jūsų siuntą GOFO Italy perdavė [YunExpress](carrier:yunexpress), pačios YunExpress sekimas gali perduoti GOFO skenavimus anglų kalba: `Preparing for delivery` sandėlyje prieš kurjeriui išvykstant ir `Package departed from sorting center` šalia itališkojo `Il pacco ha lasciato il centro di smistamento`.
 

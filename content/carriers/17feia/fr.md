@@ -44,7 +44,7 @@ Le dossier 17FEIA associe à la plupart des lignes un libellé court en chinois 
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Après l'arrivée au port de dédouanement, la douane inspecte l'envoi et ne l'a pas encore libéré. | « À la douane » |
 | `Customs Clearance Completed.` (`清关完成`) | La douane d'importation a libéré le colis. | « En transit » |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Remis au dépôt du transporteur qui livre. Le premier scan de ce transporteur suit. (« carrie » est l'orthographe du suivi.) | « En transit » |
-| `包裹已做国内退回处理` (`国内退回`) | Retour intérieur en Chine : après confirmation à l'entrepôt, le colis repart vers l'expéditeur au lieu de quitter le pays. | « Retourné à l’expéditeur » |
+| `包裹已做国内退回处理` (`国内退回`) | Retour intérieur en Chine : après confirmation à l'entrepôt, le colis repart vers l'expéditeur au lieu de quitter le pays. | « Renvoyé à l’expéditeur » |
 
 **Deux lignes qui ne font pas avancer le statut.** `Estimated departure date:` suivi d'une date (`预计起飞日期`) est une prévision écrite avant le vol, pas un scan : Peek l'écarte. `Flight delayed.` (`航班延误`) signale un vol retardé : Peek conserve l'étape de la ligne précédente.
 

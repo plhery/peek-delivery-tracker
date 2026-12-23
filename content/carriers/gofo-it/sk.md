@@ -40,7 +40,7 @@ Peek číta talianske sledovanie GOFO. Obvyklé stavy v poradí, v akom sa pri b
 
 Dva riadky ľudí často mätú. Kým po prvom riadku nenasleduje ďalší sken, GOFO balík nemá a Peek ho zobrazuje ako „Label created“. A `Il pacco è stato restituito al centro di smistamento` neznamená, že sa balík vracia do obchodu: je späť v triediacom centre GOFO a Peek ho zobrazuje ako „Needs attention“.
 
-Sledovanie GOFO tiež radí balíky do širších kategórií. `Avviso` je problém označený GOFO, ktorý Peek zobrazuje ako „Needs attention“; samo o sebe to neznamená, že prebehol pokus o doručenie. `Restituito` označuje balík vracajúci sa odosielateľovi, zobrazený ako „Returned to sender“.
+Sledovanie GOFO tiež radí balíky do širších kategórií. `Avviso` je problém označený GOFO, ktorý Peek zobrazuje ako „Needs attention“; samo o sebe to neznamená, že prebehol pokus o doručenie. `Restituito` označuje balík vracajúci sa odosielateľovi, zobrazený ako „Sent back“.
 
 Ak váš balík odovzdal GOFO Italy dopravca [YunExpress](carrier:yunexpress), vlastné sledovanie YunExpress môže preposielať skeny GOFO v angličtine: `Preparing for delivery` na depe pred odchodom kuriéra a `Package departed from sorting center` popri talianskom `Il pacco ha lasciato il centro di smistamento`.
 

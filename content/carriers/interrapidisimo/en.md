@@ -33,9 +33,9 @@ Peek reads Inter Rapidísimo's live tracker directly. Its scans mean:
 | `1a entrega fallida` | First delivery attempt failed; Inter Rapidísimo numbers each failed attempt. | "Delivery attempted" |
 | `Esperando tu acción` | Paused after a missed delivery or expired office hold until instructions are given. | "Needs attention" |
 | `Entregamos tu envío` | Delivered. | "Delivered" |
-| `Devuelto al remitente` | Returning to sender. This guide closes here; the return uses a new guide number. | "Returned to sender" |
+| `Devuelto al remitente` | Returning to sender. This guide closes here; the return uses a new guide number. | "Sent back" |
 
-Older tracking responses also use alternate labels mapped the same way: `Envío Admitido` ("Received by carrier"); `Ingresado a Bodega`, `Viajando en Ruta Nacional`, `Viajando en Ruta Regional` and `Transito nacional` ("In transit"); `En Distribución Urbana` and `Reparto` ("Out for delivery"); `Intento de entrega` ("Delivery attempted"); and `En Proceso de Devolución` ("Returned to sender").
+Older tracking responses also use alternate labels mapped the same way: `Envío Admitido` ("Received by carrier"); `Ingresado a Bodega`, `Viajando en Ruta Nacional`, `Viajando en Ruta Regional` and `Transito nacional` ("In transit"); `En Distribución Urbana` and `Reparto` ("Out for delivery"); `Intento de entrega` ("Delivery attempted"); and `En Proceso de Devolución` ("Sent back").
 
 **Watch `Esperando tu acción` and `Devuelto al remitente`.** When `Esperando tu acción` appears, act quickly on Sigue tu envío or by phone before the parcel returns. Once `Devuelto al remitente` appears, open `siguetuenvio.interrapidisimo.com` to see the separate return guide number (Peek does not read return numbers).
 

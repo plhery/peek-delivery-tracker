@@ -44,7 +44,7 @@ El registro de 17FEIA incluye en la mayoría de líneas una etiqueta corta en ch
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Tras llegar al puerto de despacho, la aduana de importación está inspeccionando el envío y aún no lo ha liberado. | «En aduanas» |
 | `Customs Clearance Completed.` (`清关完成`) | La aduana de importación lo ha dejado pasar. | «En tránsito» |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Entregado en el centro del transportista final. Lo siguiente es su primer escaneo («carrie» es tal cual aparece en el rastreador). | «En tránsito» |
-| `包裹已做国内退回处理` (`国内退回`) | Devolución nacional en China: tras la confirmación en almacén, el paquete vuelve al remitente en China en lugar de salir del país. | «Devuelto al remitente» |
+| `包裹已做国内退回处理` (`国内退回`) | Devolución nacional en China: tras la confirmación en almacén, el paquete vuelve al remitente en China en lugar de salir del país. | «Enviado de vuelta» |
 
 **Dos líneas que no mueven el estado.** `Estimated departure date:` seguido de una fecha (`预计起飞日期`) es una previsión anotada antes del vuelo, no un escaneo: Peek la descarta. `Flight delayed.` (`航班延误`) indica retraso en el vuelo: Peek mantiene la etapa de la línea anterior.
 

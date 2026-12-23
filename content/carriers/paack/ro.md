@@ -85,7 +85,7 @@ Odată ce coletul ajunge la `Ready for pickup`, pagina de urmărire Paack afișe
 
 ### Ce este Paack și ce legătură are cu Colis Privé?
 
-Paack este un curier de livrare pe ultimul kilometru pentru comerțul electronic care s-a unit cu Colis Privé în vara anului 2026 pentru a opera sub marca unică Paack, lansată treptat din ianuarie 2027 în Franța, Belgia, Luxemburg, Spania și Portugalia. Urmărește coletul cu curierul indicat de magazin.
+Paack este un curier de livrare pe ultimul kilometru pentru comerțul electronic care s-a unit cu Colis Privé în vara anului 2026 pentru a opera sub marca unică Paack, lansată treptat din ianuarie 2027 în Franța, Belgia, Luxemburg, Spania și Portugalia. Urmărește coletul la curierul indicat de magazin.
 
 :::sources
 - [Colis Privé: Colis Privé and Paack unite under one brand: Paack](https://colisprive.fr/en/blog/colis-prive-and-paack-unite-under-one-brand-paack/) – 16 octombrie 2026: împreună din vara 2026, o singură marcă din ianuarie 2027, cinci țări, livrare și urmărire ca de obicei

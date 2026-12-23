@@ -68,7 +68,7 @@ Paquetexpress 追踪记录使用西班牙语，并带有内部事件代码（`SW
 
 ## 使用 Peek 追踪 Paquetexpress 包裹
 
-由于 11 至 13 位纯数字追踪码与许多国际快递重叠，[Peek](/) 会根据你的所在地区决定向 Paquetexpress 发起查询的顺位。在墨西哥地区，Peek 会针对匹配的 *guía* 运单号（如虚构单号 `MEX48WW2917364`）与 11 至 13 位追踪码（`482917364058`）在首轮直接询问 Paquetexpress，确认后显示“Paquetexpress 有这个包裹的记录。”在墨西哥以外地区，*guía* 运单号仍直接发往 Paquetexpress，而 11 至 13 位数字码则最后才尝试 Paquetexpress。无论身在何处，粘贴 `paquetexpress.com.mx/rastreo/...`（或 `/en/rastreo/...`）链接均可直接指定 Paquetexpress，也可以在添加时点击“更换”或在包裹页面点击“更换快递公司”（搜索“Paquete Express”同样能找到）。
+由于 11 至 13 位纯数字追踪码与许多国际快递重叠，[Peek](/) 会根据你的所在地区决定向 Paquetexpress 发起查询的顺位。在墨西哥地区，Peek 会针对匹配的 *guía* 运单号（如虚构单号 `MEX48WW2917364`）与 11 至 13 位追踪码（`482917364058`）在首轮直接询问 Paquetexpress，确认后显示“Paquetexpress 有这个包裹的记录。”在墨西哥以外地区，*guía* 运单号仍直接发往 Paquetexpress；11 至 13 位数字码请在上方输入框中查询，Peek 会先询问 Paquetexpress。无论身在何处，粘贴 `paquetexpress.com.mx/rastreo/...`（或 `/en/rastreo/...`）链接均可直接指定 Paquetexpress，也可以在添加时点击“更换”或在包裹页面点击“更换快递公司”（搜索“Paquete Express”同样能找到）。
 
 Peek 直接查询 Paquetexpress 历史接口（支持追踪码与 *guía* 运单号，不支持寄件人参考号），展示映射阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“待取件”、“已签收”）、西班牙语状态说明、网点/城市位置、有效的预计送达日期、签收时间以及墨西哥各网点当地时区偏移（兼容太平洋、山区、中部及金塔纳罗奥时区，并转换为你设备的本地时钟）。对于一票多件的 *guía*，只要其中任一包裹仍在运输中，即使另一件已送达，Peek 也会保持货件处于跟踪状态；对于 *Ocurre* 自提件（`ENT_OCU`），出现 `Recibida En Sucursal destino` 时会自动标为“待取件”。包裹在网点待取时，Peek 会显示该网点的名称和地址。Peek 会隐藏网站进度条、服务类型、始发/目的地抬头、客户参考号、寄件人姓名和签名/签收照片；重量与尺寸数据亦不对外展示。
 

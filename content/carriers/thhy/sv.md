@@ -78,7 +78,7 @@ Peek hittade inga kontaktuppgifter för Tianhui Hengyuan: det känner inte till 
 
 ## Spåra ett Tianhui Hengyuan-paket med Peek
 
-[Peek](/) känner genast igen Tianhui Hengyuan på båda formaten ("Detected carrier"). För en säljarreferens trycker du "Change" och väljer Tianhui Hengyuan (att söka på 天汇恒源 eller THHY hittar den också), eller använder "Change carrier" på ett redan tillagt paket: då visar Peek orderns eget nummer med "Tianhui Hengyuan tracks this as". Peek tar dock bort bindestreck, så en referens med bindestreck hittas inte via Peek — be säljaren om fraktsedelsnumret.
+[Peek](/) känner genast igen Tianhui Hengyuan på båda formaten ("Detected carrier"). För en säljarreferens trycker du "Change" och väljer Tianhui Hengyuan (en sökning på 天汇恒源 eller THHY hittar den också), eller använder "Change carrier" på ett redan tillagt paket: då visar Peek orderns eget nummer med "Tianhui Hengyuan tracks this as". Peek tar dock bort bindestreck, så en referens med bindestreck hittas inte via Peek — be säljaren om fraktsedelsnumret.
 
 Peek läser Tianhui Hengyuans egen spårning och visar status, varje rad med sin plats samt destinationslandet när posten ger det. Tider läses i Pekingtid och visas i din enhets tidszon. Peek utelämnar vikt, avgifter, signatur och leveransbevis som posten kan innehålla, och visar inget förväntat leveransdatum eftersom Tianhui Hengyuan inte ger något.
 

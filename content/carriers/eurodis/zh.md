@@ -91,7 +91,7 @@ EURODIS 的 [Track & Trace 页面](https://eurodis.com/track-trace/)可用四种
 
 **当地合作伙伴单号。** 如果你所在国家的合作伙伴提供了它自己的单号，请将其作为独立包裹添加到 Peek：Peek 跟踪 5,500 多家快递公司，包括奥地利邮政和 Express One（匈牙利）。若 Peek 没有显示该合作伙伴，点“更换”选择即可。粘贴带 `ref=` 和单号的 trans-o-flex 查询链接（trans-o-flex.com/sendungsverfolgung/tracking）会归入 trans-o-flex，由 Peek 通过追踪服务查询。
 
-**EURODIS 单号。** Peek 无法仅凭格式判定 EURODIS 单号，因为没有任何格式为 EURODIS 独有。遇到 13 位数字时，Peek 会先查询 [FAN Courier](carrier:fan-courier)，再查询追踪服务（显示“正在查询物流服务…”），均无结果后才尝试 Delhivery、Econt、Ozon 和 Paquetexpress；遇到 24 位数字时，则依次查询 [Austrian Post](carrier:austrian-post)、InPost 和 Ciblex，再查追踪服务，均无结果才查 Express One；只有以 `158` 或 `563` 开头的 24 位数字，才会在最后查询 EURODIS。若各方都查不到，包裹会显示“暂无物流记录”。要归类到 EURODIS，请点“更换”，搜索并选择 EURODIS；对已添加的包裹请使用“更换快递公司”。粘贴 eurodis.com 查询页链接则会立即归类到 EURODIS，显示为“识别出的快递公司”。针对 EURODIS，Peek 接受 13 位纯数字，或至少包含一位数字的 24 位字母数字组合；若格式不符，会提示 EURODIS “不使用这种格式的单号”。
+**EURODIS 单号。** Peek 无法仅凭格式判定 EURODIS 单号，因为没有任何格式为 EURODIS 独有。在上方输入框中输入单号时，Peek 会先查询 EURODIS。在其他页面，Peek 会先查询同样使用 13 位或 24 位单号的其他快递公司和追踪服务（显示“正在查询物流服务…”），最后才查询 EURODIS，且仅限以 `158` 或 `563` 开头的 24 位数字。若各方都查不到，包裹会显示“暂无物流记录”。要归类到 EURODIS，请点“更换”，搜索并选择 EURODIS；对已添加的包裹请使用“更换快递公司”。粘贴 eurodis.com 查询页链接则会立即归类到 EURODIS，显示为“识别出的快递公司”。针对 EURODIS，Peek 接受 13 位纯数字，或至少包含一位数字的 24 位字母数字组合；若格式不符，会提示 EURODIS “不使用这种格式的单号”。
 
 **交接、查询频率与提醒。** 当 EURODIS 标明由 Express One 或 Austrian Post 派送时，Peek 会显示该成员名称和单号，并在其轨迹出现不早于 EURODIS 最新记录的扫描后切换至该成员并按其频率跟进；其他成员则不跟进。当你打开包裹页面或在派送日开启通知时，只要 EURODIS 查询页正常响应，Peek 最高每 10 分钟检查一次，在出库派送当天则自最新扫描所在时钟的早上 6 点起每 2 分钟检查一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间，以及若连续两天无新动态（处于“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时查询一次；在“已生成面单”满七天无更新后，改为每 6 小时查询一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若停在“已生成面单”、“已揽收”或“运输中”连续四天无新扫描，Peek 会显示“自……起没有物流更新”；离开“已生成面单”阶段后，还会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”并提供“向 EURODIS 寻求帮助”链接。通知可按“每次扫描”、“重要环节”或“仅派送当天”推送。
 
@@ -125,5 +125,5 @@ EURODIS 的 [Track & Trace 页面](https://eurodis.com/track-trace/)可用四种
 - [trans-o-flex: Imprint](https://www.trans-o-flex.com/en/imprint/) – 总部位于魏恩海姆
 - [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 天、额外宽限期、取消订单与退款、卖家承担损坏责任、先联系卖家
 - [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – 单号格式、查询链接、EURODIS 单号旁的合作伙伴单号、仅见于归档页面的措辞、Peek 读取的查询页
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – EURODIS 无格式识别、Austrian Post 与 Express One、trans-o-flex 链接、查询页无响应时改用物流查询服务
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – trans-o-flex 链接、查询页无响应时改用物流查询服务
 :::

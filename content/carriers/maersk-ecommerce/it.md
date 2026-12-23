@@ -81,7 +81,7 @@ Maersk eCommerce è la rete di consolidamento e consegna pacchi B2C di A.P. Moll
 
 ### Come si presenta un numero di tracciamento Maersk eCommerce?
 
-Quasi tutti i numeri pacco Maersk eCommerce hanno 19 caratteri: `1M`, seguito da un codice cliente alfanumerico di 7 caratteri (con almeno una lettera) e 10 cifre — ad esempio `1MAB4829C7360514928` (inventato). I pacchi all’interno dell’Europa possono avere invece un numero `TYP`, come `TYPABC748291736`, che richiede anche il CAP di consegna.
+La maggior parte dei numeri pacco Maersk eCommerce ha 19 caratteri: `1M`, seguito da un codice cliente alfanumerico di 7 caratteri (con almeno una lettera) e 10 cifre — ad esempio `1MAB4829C7360514928` (inventato). I pacchi all’interno dell’Europa possono avere invece un numero `TYP`, come `TYPABC748291736`, che richiede anche il CAP di consegna.
 
 ### Chi consegna il mio pacco Maersk eCommerce fino a casa?
 

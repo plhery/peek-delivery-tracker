@@ -93,7 +93,7 @@ The Bologna number on BRT's documents is its office, not customer service.
 
 Typed in the box on this page, 12- and 14-digit numbers are asked of BRT first too, from any country. If BRT alone knows it, Peek names BRT; if another carrier knows it too, you choose yours (for a 15-digit number starting `089`, BRT wins). Tracking links from vas.brt.it carrying the BRTcode work too; 19-digit BRTcodes and mybrt.it links don't.
 
-Peek puts each scan's place on a map, shows the weight and can notify you when the status changes. It drops the sender, recipient, merchant reference, parcel count and volume. It shows no pickup point's name or address, only the last day to collect when BRT gives one.
+Peek puts each scan's place on a map, shows the weight and can notify you when the status changes. It drops the sender, recipient, merchant reference, parcel count and volume. It doesn't show the pickup point's name or address, only the last day to collect when BRT gives one.
 
 Peek shows the expected day BRT gives for some parcels; without one, for a 14-digit number, it can show the delivery estimate from DPD's tracking, which also reads BRT's numbers, or from Chronopost's if Chronopost brought the parcel to Italy. The estimate disappears once its day has passed, or sooner if BRT delivers or returns the parcel, leaves it at a pickup point, makes a failed delivery attempt or reports a problem. For a single-parcel shipment BRT sends abroad on DPD's network, Peek can also name that DPD network as the delivering carrier and read its onward scans. BRT's scan times carry no time zone: Peek reads them on Italian time, or on a depot's local time abroad, and lists BRT's own history in BRT's order.
 

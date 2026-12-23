@@ -34,18 +34,27 @@ export async function askForNotifications(): Promise<{ permission: NotificationP
   }
 }
 
-/** Calls `then` once the reader allows notifications behind the bell, unless the component is gone by then. */
+/** The places that wait for the reader's yes, the last to ask at the end: it alone turns notifications on. */
+let waits: AbortController[] = [];
+function stopWaiting(wait: AbortController | null) {
+  wait?.abort();
+  waits = waits.filter((other) => other !== wait);
+}
+
+/** Calls `then` once the reader allows notifications behind the bell, unless the component is gone by then or another asked since. */
 export function useOnceAllowed(): (then: () => void) => void {
   const waiting = useRef<AbortController | null>(null);
-  useEffect(() => () => waiting.current?.abort(), []);
+  useEffect(() => () => stopWaiting(waiting.current), []);
   return (then) => {
-    waiting.current?.abort();
+    stopWaiting(waiting.current);
     const wait = new AbortController();
     waiting.current = wait;
+    waits.push(wait);
     void navigator.permissions?.query({ name: 'notifications' }).then((status) => {
       status.addEventListener('change', () => {
-        if (Notification.permission !== 'granted') return;
-        wait.abort();
+        if (Notification.permission !== 'granted' || waits.at(-1) !== wait) return;
+        waits.forEach((each) => each.abort());
+        waits = [];
         then();
       }, { signal: wait.signal });
     }).catch(() => undefined);

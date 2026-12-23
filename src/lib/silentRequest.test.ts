@@ -1,6 +1,7 @@
+import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DESKTOP_EDGE, restoreAlertBrowser, stubAlertBrowser } from '../test/alertBrowser';
-import { askForNotifications, mayStaySilent } from './silentRequest';
+import { DESKTOP_EDGE, restoreAlertBrowser, stubAlertBrowser, stubBell } from '../test/alertBrowser';
+import { askForNotifications, mayStaySilent, useOnceAllowed } from './silentRequest';
 
 const CHROME = DESKTOP_EDGE.replace(/ Edg\/.*/, '');
 
@@ -41,6 +42,30 @@ describe('askForNotifications', () => {
     const { requestPermission } = stubAlertBrowser({ permission: 'granted', userAgent: DESKTOP_EDGE });
     expect(await askForNotifications()).toEqual({ permission: 'granted', silent: false });
     expect(requestPermission).not.toHaveBeenCalled();
+  });
+});
+
+describe('useOnceAllowed', () => {
+  it('gives one yes to the last place that asked and is still there', async () => {
+    stubAlertBrowser({ userAgent: DESKTOP_EDGE });
+    const bell = stubBell();
+    const [card, settings] = [renderHook(() => useOnceAllowed()), renderHook(() => useOnceAllowed())];
+    const [fromCard, fromSettings] = [vi.fn(), vi.fn()];
+    card.result.current(fromCard);
+    settings.result.current(fromSettings);
+    await bell.answer('default');
+    await bell.answer('granted');
+    await bell.answer('granted');
+    expect(fromSettings).toHaveBeenCalledOnce();
+    expect(fromCard).not.toHaveBeenCalled();
+
+    card.result.current(fromCard);
+    settings.result.current(fromSettings);
+    settings.unmount();
+    await bell.answer('default');
+    await bell.answer('granted');
+    expect(fromCard).toHaveBeenCalledOnce();
+    expect(fromSettings).toHaveBeenCalledOnce();
   });
 });
 

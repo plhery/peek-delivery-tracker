@@ -11,9 +11,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.SizeF
 import android.widget.TextView
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.glance.GlanceId
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.testing.unit.GlanceAppWidgetUnitTest
 import androidx.glance.appwidget.testing.unit.hasStartActivityClickAction
 import androidx.glance.appwidget.testing.unit.runGlanceAppWidgetUnitTest
@@ -21,6 +26,7 @@ import androidx.glance.testing.unit.hasAnyDescendant
 import androidx.glance.testing.unit.hasContentDescriptionEqualTo
 import androidx.glance.testing.unit.hasTextEqualTo
 import androidx.glance.text.FontWeight
+import androidx.glance.text.Text
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.MainActivity
@@ -48,9 +54,10 @@ import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import java.time.Duration
 import java.util.Locale
-import kotlin.coroutines.cancellation.CancellationException
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ceil
 import kotlin.math.pow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -895,22 +902,36 @@ class ParcelsWidgetTest {
     }
 
     /**
-     * A widget's drawing that fails is tried again, as Glance's copy of what it composed fails now and then: up to three
-     * times, after which the failure stands; a cancelled one isn't tried again.
+     * A drawing's parts take turns, whichever threads the app draws from: at the same time, Glance could miss that the
+     * layout had settled, and the drawing never came, nor any after it.
      */
     @Test
-    fun aFailedDrawingIsTriedAgain() = runBlocking {
-        var tries = 0
-        assertEquals("drawn", ParcelsWidget.retried { if (++tries < 3) throw NullPointerException("child") else "drawn" })
-        assertEquals(3, tries)
-        tries = 0
-        val failure = runCatching { ParcelsWidget.retried<String> { tries += 1; throw IndexOutOfBoundsException("Index 1 out of bounds for length 0") } }
-        assertTrue(failure.exceptionOrNull() is IndexOutOfBoundsException)
-        assertEquals(3, tries)
-        tries = 0
-        val cancelled = runCatching { ParcelsWidget.retried<String> { tries += 1; throw CancellationException("gone") } }
-        assertTrue(cancelled.exceptionOrNull() is CancellationException)
-        assertEquals(1, tries)
+    fun aDrawingsPartsTakeTurns() {
+        val component = ComponentName(app, NextDeliveryWidgetReceiver::class.java)
+        val widgets = shadowOf(AppWidgetManager.getInstance(app))
+        widgets.addInstalledProvider(AppWidgetProviderInfo().apply { provider = component })
+        widgets.bindAppWidgetId(3, component)
+        val running = AtomicInteger()
+        val together = AtomicInteger()
+        val ran = AtomicInteger()
+        val widget = object : GlanceAppWidget() {
+            override suspend fun provideGlance(context: Context, id: GlanceId) {
+                provideContent {
+                    repeat(4) {
+                        LaunchedEffect(Unit) {
+                            if (running.incrementAndGet() > 1) together.incrementAndGet()
+                            Thread.sleep(20)
+                            running.decrementAndGet()
+                            ran.incrementAndGet()
+                        }
+                    }
+                    Text("Drawn")
+                }
+            }
+        }
+        runBlocking(Dispatchers.Default) { ParcelsWidget.composed(widget, app, GlanceAppWidgetManager(app).getGlanceIdBy(3), Bundle()) }
+        assertEquals(4, ran.get())
+        assertEquals(0, together.get())
     }
 
     /**

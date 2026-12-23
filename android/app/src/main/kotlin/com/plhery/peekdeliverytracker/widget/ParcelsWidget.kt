@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.SizeF
+import android.widget.RemoteViews
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceId
@@ -19,7 +20,6 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.compose
 import androidx.glance.appwidget.provideContent
 import com.plhery.peekdeliverytracker.core.AppClock
-import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.floor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,9 +79,7 @@ class ParcelsWidget : GlanceAppWidget() {
         /**
          * One at a time ([drawing]): the launcher's update and the app's reload can come at once, and Glance ends a
          * widget's [compose] with an exception when another for it starts. A widget removed meanwhile is left alone:
-         * Glance no longer takes its id. A [compose] that fails is tried again ([retried]): Glance copies the layout
-         * it has composed while its next composition may already be changing it, and the copy then fails now and then
-         * (an index out of bounds, a null child), which would end the app.
+         * Glance no longer takes its id.
          */
         suspend fun draw(context: Context, id: Int, options: Bundle) {
             val glanceId = try {
@@ -90,28 +88,23 @@ class ParcelsWidget : GlanceAppWidget() {
                 return
             }
             drawing.withLock {
-                val views = retried { ParcelsWidget().compose(context, glanceId, fitting(options)) }
+                val views = composed(ParcelsWidget(), context, glanceId, fitting(options))
                 AppWidgetManager.getInstance(context).updateAppWidget(id, views)
             }
         }
 
         private val drawing = Mutex()
 
-        /** How many times a widget's [compose] is tried before its failure stands. */
-        private const val COMPOSE_TRIES = 3
+        /**
+         * `widget`'s [compose], its parts one at a time ([composing]), as Glance runs its own sessions on the main thread:
+         * one part composes while another waits for the layout to settle and copies it. At once on several threads, the
+         * wait can miss that the layout settled, and the drawing never ends, nor any after it, which wait for it
+         * ([drawing]); or the copy fails on a layout still changing (an index out of bounds, a null child).
+         */
+        internal suspend fun composed(widget: GlanceAppWidget, context: Context, id: GlanceId, options: Bundle): RemoteViews =
+            withContext(composing) { widget.compose(context, id, options) }
 
-        /** `block`'s result, tried [tries] times while it fails, short of being cancelled; then its failure stands. */
-        internal suspend fun <T> retried(tries: Int = COMPOSE_TRIES, block: suspend () -> T): T {
-            repeat(tries - 1) {
-                try {
-                    return block()
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: RuntimeException) {
-                }
-            }
-            return block()
-        }
+        private val composing = Dispatchers.Default.limitedParallelism(1)
 
         /**
          * `options` with each size the launcher gives (and, where it gives none, its least and most width and height)

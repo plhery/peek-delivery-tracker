@@ -361,6 +361,15 @@ class ParcelOrdersStore(
     /** The guest's order [id] on this phone, which a number added to it gives its name and note to. */
     fun onDevice(id: UUID): ParcelOrder? = deviceState.value.firstOrNull { it.id == id }
 
+    /**
+     * The ids an account gave the orders it took from this phone, by their ids here: Add open for one as the guest signs
+     * in gives it its number all the same.
+     */
+    private val movedIds = mutableMapOf<UUID, UUID>()
+
+    /** The id the order [id] has now: the one its account gave it, once it left this phone for one. */
+    fun current(id: UUID): UUID = movedIds[id] ?: id
+
     /** The orders the reader removed or numbered, which a read that began before the server forgot them doesn't bring back. */
     private val gone = mutableSetOf<UUID>()
 
@@ -579,8 +588,9 @@ class ParcelOrdersStore(
             return
         }
         val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
-        gone += id
-        shownState.value = shown.copy(orders = shown.orders.filterNot { it.id == id })
+        val kept = current(id)
+        gone += kept
+        shownState.value = shown.copy(orders = shown.orders.filterNot { it.id == kept })
         read(owner)
     }
 
@@ -616,7 +626,10 @@ class ParcelOrdersStore(
                 // Kept, it leaves the phone even if the account changed meanwhile: it is in the account it went to.
                 if (kept != null) {
                     setDevice(deviceState.value.filterNot { it.id == order.id })
-                    kept.id?.let { moved(order.id, it) }
+                    kept.id?.let {
+                        movedIds[order.id] = it
+                        moved(order.id, it)
+                    }
                     brought = true
                 }
             }

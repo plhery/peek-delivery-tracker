@@ -2740,6 +2740,7 @@ class DeviceParcelTests {
         notes: Map<String, String> = emptyMap(),
         marked: Set<String> = emptySet(),
         noteFiles: DeviceNoteFiles? = null,
+        adds: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
         uploads: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
     ): SigningIn {
         val user = AuthUser(id = UUID.randomUUID(), email = "test@example.com", isAnonymous = false)
@@ -2753,6 +2754,7 @@ class DeviceParcelTests {
         val list = JsonEncoder.deliveryTracker.encode(PackageListResponse.serializer(), PackageListResponse(emptyList())).decodeToString()
         val transport = RecordingTransport { request ->
             if (request.method == "POST" && request.path?.endsWith("/files") == true) return@RecordingTransport uploads(request)
+            if (request.addsANumber) return@RecordingTransport adds(request)
             when (request.method to request.path) {
                 "POST" to "/auth/v1/verify" -> jsonResponse(200, signedIn)
                 "POST" to "/api/packages/claim" -> {
@@ -2777,6 +2779,9 @@ class DeviceParcelTests {
         val calls = Calls()
         return SigningIn(transport, device(client(calls), storage, scope, noteFiles = noteFiles), MemoryDefaults(), MemorySessionPersistence(), storage, calls)
     }
+
+    /** Whether the request adds a number: to an order, or on its own. */
+    private val HttpRequest.addsANumber get() = method == "POST" && (path == "/api/packages" || path?.endsWith("/number") == true)
 
     private fun SigningIn.session(scope: CoroutineScope) =
         testSessionStore(postcodeConfiguration, scope, persistence = persistence, transport = transport, defaults = defaults)
@@ -2930,6 +2935,57 @@ class DeviceParcelTests {
         assertEquals(listOf("move Running shoes from Temu", "move Desk lamp", "list"), account.requests)
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(phone.defaults).load())
         assertEquals(listOf("Running shoes", "Desk lamp"), orders.orders(owner).map { it.label })
+        session.forceSignOut()
+    }
+
+    /**
+     * Add open for an order since before the guest signed in gives its number to the order the account made of it. One
+     * whose order is gone, as when it took the number and the answer was lost on the way, is added as any other: the
+     * parcel the account follows by it already is found, and the order leaves the list.
+     */
+    @Test
+    fun aNumberFindsItsOrderInTheAccountAndIsAddedAloneOnceTheOrderIsGone() = runTest {
+        val followed = UUID.randomUUID()
+        val account = AccountOrders()
+        fun inAccount(order: ParcelOrder) = account.orders.single { it.label == order.label }.id
+        val phone = signingIn(emptyList(), AccountRoom(0), backgroundScope, adds = { request ->
+            when (request.path) {
+                "/api/orders/${inAccount(shoesOrder)}/number" -> jsonResponse(
+                    201, ApiJson.encodeToString(CreatePackageResponse.serializer(), CreatePackageResponse(jobIds = emptyList(), parcel = ParcelLogicTestFixtures.makeParcel())),
+                )
+                "/api/packages" -> jsonResponse(409, """{"error":"Already tracked","packageId":"$followed"}""")
+                else -> jsonResponse(404, """{"error":"Order not found"}""")
+            }
+        })
+        DeviceOrders(phone.defaults).save(listOf(shoesOrder, lampOrder))
+        val orders = ParcelOrdersStore(account, DeviceOrders(phone.defaults))
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope, orders)
+        session.verifyCode(email = "test@example.com", code = "123456")
+        val owner = session.state.ordersOwner
+        orders.show(owner)
+        store.start()
+        suspend fun add(order: ParcelOrder) =
+            store.add(trackingNumber = "TESTPARCEL123789", label = order.label, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = order.id)
+
+        add(shoesOrder)
+        orders.numbered(owner, shoesOrder.id)
+        assertEquals(listOf("Desk lamp"), orders.orders(owner).map { it.label })
+
+        val already = try {
+            add(lampOrder)
+            null
+        } catch (error: DeliveryApiError.DuplicateTracking) {
+            error.parcelId
+        }
+        runCurrent()
+        assertEquals(followed, already)
+        assertEquals(
+            listOf("/api/orders/${inAccount(shoesOrder)}/number", "/api/orders/${inAccount(lampOrder)}/number", "/api/packages"),
+            phone.transport.requests.filter { it.addsANumber }.map { it.path },
+        )
+        assertEquals(emptyList<ParcelOrder>(), orders.orders(owner))
         session.forceSignOut()
     }
 

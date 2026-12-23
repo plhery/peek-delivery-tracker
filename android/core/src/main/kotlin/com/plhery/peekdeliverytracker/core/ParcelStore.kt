@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.FromShop
@@ -1038,7 +1039,7 @@ class ParcelStore(
             val language = localizer.language
             scope.launch { askForDeviceAlerts(language) }
         } else {
-            val response = if (order != null) api.addOrderNumber(order, request) else api.add(request)
+            val response = if (order != null) addOrderNumber(orders?.current(order) ?: order, request) else api.add(request)
             parcel = response.parcel
             session.checkGeneration(generation)
             monitorJobs(response.jobIds)
@@ -1046,6 +1047,22 @@ class ParcelStore(
         session.checkGeneration(generation)
         upsert(parcel)
         return parcel
+    }
+
+    /**
+     * Gives an account's order its number. Where the order waits for none any more, as when it took this very number and
+     * the answer was lost on the way, the number is added as any other: one the account follows already says so.
+     */
+    private suspend fun addOrderNumber(order: UUID, request: CreatePackageRequest): CreatePackageResponse {
+        val generation = session.generation
+        return try {
+            api.addOrderNumber(order, request)
+        } catch (error: DeliveryApiError.Service) {
+            if (error.serviceMessage != "Order not found") throw error
+            session.checkGeneration(generation)
+            session.user?.let { user -> scope.launch { orders?.numbered(OrdersOwner.Account(user.id), order) } }
+            api.add(request)
+        }
     }
 
     /**

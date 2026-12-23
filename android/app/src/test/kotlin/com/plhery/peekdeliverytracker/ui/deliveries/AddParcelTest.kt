@@ -1314,6 +1314,7 @@ class AddParcelTest {
         val refusal = DeliveryApiError.Service("This is a placeholder, not a real tracking number")
         show {
             addedId = null
+            errorLocalizer = localizer
             additionFailures = mapOf(ups to refusal)
         }
         open()

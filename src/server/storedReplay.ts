@@ -21,7 +21,8 @@
  * the next check of the parcel settles those. A wording Postal Ninja relays for a carrier whose map reads it
  * whole is read with that map first (`relayedAnswer`), as its adapter reads it. A wording rule scoped to the carrier
  * behind a universal provider's copy, the one the row names or else the parcel's own, outranks the wording rules but no
- * map, as the provider's reading does (`scopedStage`). A universal provider's copy of a scan to
+ * map, as the provider's reading does (`scopedStage`). A scan whose stage changes takes what the release says of a return
+ * on it, from its wording and code (`return_state`). A universal provider's copy of a scan to
  * the minute, stored beside its copy to the second when its answer listed the scan twice, goes where the release leaves
  * it out (`withoutMinuteCopies`), and the copy to the second takes its place. Peek's own rows and the stage changes it saw without
  * a scan time are left out. It is a dry run: it lists the rows that would change, the parcels
@@ -39,6 +40,7 @@ import type { Stage } from '../types';
 import { KEEPS_STAGE, RETURN_FOLLOWED_MS, scanStages, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { providerEventId, scanDay, UNIVERSAL_PROVIDER, unnamedRowCarrier } from './eventIdentity';
 import { datedAfterCheck } from './futureScans';
+import { RETURN_STATE, type ReturnState } from './returnState';
 import { keptStage } from './stageNotices';
 import { isRecord, type JsonObject } from './types';
 
@@ -94,6 +96,8 @@ export interface StageChange extends Change {
   /** The stage its adapter would give the scan, which the sync keeps in the row's raw data; null for none. */
   declared: string | null;
   stageSource: string;
+  /** What the release says of a return on the scan in its new stage (`return_state`); null for nothing. Changes built by hand may leave it out. */
+  returnState?: ReturnState | null;
   /** What the stage was read from, as exported: a row the sync wrote again since is not restaged. */
   read: { description: string; raw: JsonObject };
 }
@@ -168,6 +172,8 @@ const relayedWordingStage = (scraperApp as Partial<typeof scraperApp>).relayedWo
 const withoutMinuteCopies = (scraperApp as Partial<typeof scraperApp>).withoutMinuteCopies;
 /** A release before 0.1388.0 exports no wording rules scoped to a carrier: looked up the same way. */
 const scopedWordingStage = (scraperApp as Partial<typeof scraperApp>).scopedWordingStage;
+/** A release before 0.1878.0 says nothing of a return under way: looked up the same way. */
+const scanReturnState = (scraperApp as Partial<typeof scraperApp>).returnState;
 const UNIVERSAL = 'unknown';
 /**
  * By when Peek ran a release that reads late registrations (0.740.0, the first it adopted that does). The sync writes
@@ -407,6 +413,7 @@ function replayedStages(parcel: StoredParcel, source: string, ordered: StoredSca
       code: text(scan.raw.provider_code), reason, declared: text(scans[index].stage),
       stageSource: reason === 'mapped' || reason === 'late' ? 'carrier_map' : reason === 'scoped' ? 'wording:provider'
         : reason === 'wording' ? classifyStage(scan.description).source : 'none',
+      returnState: scanReturnState?.({ ...scan.raw, stage: to, description: scan.description }) ?? null,
       read: { description: scan.description, raw: scan.raw },
     }];
   });
@@ -592,8 +599,9 @@ end $$;`;
     // Only while it holds the wording and raw data the stage was read from: a sync that wrote it again since aborts
     // the plan. A clock change to the row before it writes only the clock's fields.
     : `  update public.tracking_events set stage = ${literal(change.to)},
-    raw_data = (raw_data - 'kept_stage') || ${literal(JSON.stringify({ ...change.declared ? { stage: change.declared } : {},
-      stage_source: change.stageSource, ...change.reason === 'notice' ? { kept_stage: true } : {} }))}::jsonb
+    raw_data = (raw_data - 'kept_stage'${change.read.raw[RETURN_STATE] === undefined ? '' : ` - '${RETURN_STATE}'`}) || ${literal(JSON.stringify({ ...change.declared ? { stage: change.declared } : {},
+      stage_source: change.stageSource, ...change.reason === 'notice' ? { kept_stage: true } : {},
+      ...change.returnState ? { [RETURN_STATE]: change.returnState } : {} }))}::jsonb
    where id = ${literal(change.row)} and stage = ${literal(change.from)} and description = ${literal(change.read.description)}
      and raw_data - ${CLOCK_FIELDS_SQL} = ${literal(JSON.stringify(withoutClockFields(change.read.raw)))}::jsonb;
   get diagnostics n = row_count; total := total + n;`);

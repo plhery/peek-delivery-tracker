@@ -282,7 +282,8 @@ adapter can state itself, or where the new zone dates the scan over an hour afte
 (a sync refuses that zone at its read), and a scan's stage is read again from its source's status map and the
 wording rules, a notice stored as the sync stores it, marked one even where its stage stays. A wording Postal Ninja relays for the carrier it
 names (`reporting_carrier`) is read with that carrier's map first, when the map reads relayed wordings
-whole (PostNL's), as the adapter reads it. A wording rule scoped to the carrier behind a universal
+whole (PostNL's), as the adapter reads it. A scan whose stage changes takes what the release says of a return
+on it (`return_state`) from its wording and code; one only its adapter's code tells apart takes it at the parcel's next check. A wording rule scoped to the carrier behind a universal
 provider's copy, the one the row names or else the parcel's own, outranks the wording rules but no
 map, as the provider's reading does. A scan its adapter gave the stage of the scan
 before it, with no source of its own (Chronopost's RB), keeps it. The scan before is the one its source listed

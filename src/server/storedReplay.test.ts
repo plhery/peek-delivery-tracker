@@ -436,6 +436,18 @@ describe('stored scan replay', () => {
     }
   });
 
+  it('says a return is under way on a scan an earlier release read as the return, and says nothing on one that ends it', () => {
+    const started = scan('started', 'dhl', '2026-12-17T09:00:00Z', 'returned', 'Die Sendung wurde nicht abgeholt und wird zurückgesandt.', { stage: 'returned' });
+    const [change] = replayParcel(parcel(started));
+    expect(change).toMatchObject({ row: 'started', from: 'returned', to: 'exception', returnState: 'under_way' });
+    expect(replaySql([change])).toContain(`raw_data = (raw_data - 'kept_stage') || '{"stage":"exception","stage_source":"carrier_map","return_state":"under_way"}'::jsonb`);
+
+    const back = scan('back', 'inpost', '2026-12-18T10:00:00Z', 'exception', 'Returned to Sender', { stage: 'exception', return_state: 'under_way' });
+    const [ended] = replayParcel(parcel(back));
+    expect(ended).toMatchObject({ row: 'back', to: 'returned', returnState: null });
+    expect(replaySql([ended])).toContain(`raw_data = (raw_data - 'kept_stage' - 'return_state') || '{"stage":"returned","stage_source":"carrier_map"}'::jsonb`);
+  });
+
   it('steps a returned parcel back once no row shows the return, to its newest row', () => {
     // A return to the seller the carrier only announced, which an earlier release read as the return.
     const transit = scan('transit', 'spx-br', '2026-11-16T13:00:00Z', 'in_transit', 'In transit', { provider_code: 'F510', stage: 'in_transit' });

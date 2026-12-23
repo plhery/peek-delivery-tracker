@@ -12909,6 +12909,7 @@ struct ShopReadingRequest: Codable, Equatable, Hashable, Sendable {
     var expectedDelivery: String? = nil
     var updates: [ShopReadingUpdate]? = nil
     var number: String? = nil
+    var returned: ShopReturnReading? = nil
 }
 
 struct ShopReadResultRequest: Codable, Equatable, Hashable, Sendable {
@@ -12954,6 +12955,19 @@ enum ShopPause: String, Codable, CaseIterable, Hashable, Sendable, Identifiable 
     case disconnected
 
     var id: String { rawValue }
+}
+
+enum ShopReturn: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case underWay = "under_way"
+    case back
+    case calledOff = "called_off"
+
+    var id: String { rawValue }
+}
+
+struct ShopReturnReading: Codable, Equatable, Hashable, Sendable {
+    var state: ShopReturn
+    var text: String? = nil
 }
 
 struct DeliveryPostcode: Codable, Equatable, Hashable, Sendable {
@@ -13108,6 +13122,7 @@ struct ParcelShop: Codable, Equatable, Hashable, Sendable {
     var site: String
     var readAt: String? = nil
     var paused: ShopPause? = nil
+    var returned: ShopReturn? = nil
 }
 
 struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {

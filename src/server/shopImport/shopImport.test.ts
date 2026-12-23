@@ -5,7 +5,8 @@ import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
 import { describe, expect, it } from 'vitest';
 import { HttpError } from '../api';
 import { SettingError } from '../settingError';
-import { keptShopUpdates, MOST_SHOP_UPDATES, readShopReading, shopEventRows } from './readings';
+import { withEventPlaces } from '../eventPlaces';
+import { keptShopUpdates, MOST_SHOP_UPDATES, nextShopReturn, readShopReading, readShopReturn, shopEventRows, type ShopReturn } from './readings';
 import { checkShopRules, offeredShops, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
 import { shopFollow, withShopReading } from './served';
 import { shopImportConfigured, shopImportSettings } from './settings';
@@ -259,6 +260,35 @@ describe('a reading', () => {
   });
 });
 
+describe('a reading of a return', () => {
+  const base = { site: 'amazon.fr', rulesVersion: '2026-12-23.1' };
+  const reading = (state: string, text?: string, readAt = '2026-12-12T09:00:00.000Z') =>
+    readShopReturn({ ...base, readAt, returned: { state, ...text === undefined ? {} : { text } } }, 'amazon.fr', now)!;
+
+  it('is the orders page\'s word alone, and none is a reading of the Track page', () => {
+    expect(readShopReturn({ ...base, status: { code: 'SHIPPED' } }, 'amazon.fr', now)).toBeNull();
+    expect(reading('under_way', ' Return  started ')).toEqual({ readAt: '2026-12-12T09:00:00.000Z', state: 'under_way', text: 'Return started' });
+    for (const wrong of [{ returned: 'under_way' }, { returned: { state: 'returned' } }, { returned: null }, { returned: { state: 'back', text: 7 } },
+      { returned: { state: 'back' }, updates: [] }, { returned: { state: 'back' }, number: '6A12345678901' }, { returned: { state: 'back' }, site: 'amazon.de' },
+      { returned: { state: 'back' }, rulesVersion: undefined }, { returned: { state: 'back' }, readAt: '2026-12-10T09:00:00Z' }]) {
+      expect(status(() => readShopReturn({ ...base, ...wrong }, 'amazon.fr', now)), JSON.stringify(wrong)).toBe(400);
+    }
+  });
+
+  it('keeps when each step was first read, and forgets a return the page says nothing more of until the shop has it', () => {
+    const started = nextShopReturn(null, reading('under_way', 'Return started'))!;
+    expect(started).toEqual({ change: 'started', next: { started_at: '2026-12-12T09:00:00.000Z', text: 'Return started' } });
+    expect(nextShopReturn(started.next, reading('under_way', 'Dropped off', '2026-12-12T09:30:00.000Z'))).toBeNull();
+    expect(nextShopReturn(started.next, reading('called_off'))).toEqual({ change: 'called_off', next: null });
+    const back = nextShopReturn(started.next, reading('back', 'Return complete', '2026-12-12T09:30:00.000Z'))!;
+    expect(back).toEqual({ change: 'back', next: { ...started.next, back_at: '2026-12-12T09:30:00.000Z', back_text: 'Return complete' } });
+    for (const state of ['under_way', 'back', 'called_off']) expect(nextShopReturn(back.next, reading(state))).toBeNull();
+    // Over before Peek ever read of it, and none at all.
+    expect(nextShopReturn(null, reading('back'))).toEqual({ change: 'back', next: { back_at: '2026-12-12T09:00:00.000Z', back_text: null } });
+    expect(nextShopReturn(null, reading('called_off'))).toBeNull();
+  });
+});
+
 describe('a parcel from a shop, as served', () => {
   const id = '5c000000-0000-4000-a000-0000000000aa';
   const shared = { id, carrier: 'amazon-order', tracking_number: 'AMZORDERTEST1' };
@@ -275,6 +305,62 @@ describe('a parcel from a shop, as served', () => {
     expect(withShopReading({ id, shop_site: null, shop_read_at: null, shop_paused: null, shop_updates: null })).toEqual({ id });
     expect(withShopReading({ id, shop_site: 'amazon.fr', shop_read_at: null, shop_paused: 'signed_out', shop_updates: null }))
       .toEqual({ id, shop: { site: 'amazon.fr', read_at: null, paused: 'signed_out' } });
+  });
+
+  describe('that goes back to its shop', () => {
+    const delivered = { id: '5c000000-0000-4000-a000-0000000000b3', package_id: id, stage: 'delivered', description: 'Delivered', location: null,
+      occurred_at: '2026-12-09T12:00:00.000Z', stored_at: '2026-12-09T12:05:00.000Z', provider_event_id: 'colissimo:1' };
+    const started: ShopReturn = { started_at: '2026-12-12T09:00:00.000Z', text: 'Return started' };
+    const row = (returned: ShopReturn | null, more: Record<string, unknown> = {}) => ({ id, carrier: 'colissimo', tracking_number: '6A12345678901', carrier_data: {},
+      tracking_events: [delivered], expected_delivery: null, shop_site: 'amazon.fr', shop_read_at: null, shop_paused: null, shop_updates: null, shop_return: returned, ...more });
+    const events = (served: Record<string, unknown>) => (served.tracking_events as Array<Record<string, unknown>>)
+      .map(({ stage, description, occurred_at }) => [stage, description, occurred_at]);
+
+    it.each([['its carrier', {}], ['the phone', { carrier: 'amazon-logistics', tracking_number: 'TBA730194826553' }],
+      ['the server, from a link', shared]])('says so while its return is under way, followed by %s', (_who, more) => {
+      const served = withEventPlaces(row(started, more));
+      expect(served.shop).toMatchObject({ returned: 'under_way' });
+      expect(served).not.toHaveProperty('shop_return');
+      expect(events(served)).toContainEqual(['exception', 'Return started', started.started_at]);
+      const scan = (served.tracking_events as Array<{ id: string; stage: string }>).find(({ stage }) => stage === 'exception')!;
+      expect(served.return_scan).toBe(scan.id);
+      expect(JSON.stringify(served)).not.toMatch(/return_state|return-started/);
+      // The same scan at each serving, and another one for another parcel.
+      expect((withEventPlaces(row(started, more)).tracking_events as Array<{ id: string }>).map((event) => event.id)).toContain(scan.id);
+      expect((withShopReading(row(started, { ...more, id: '5c000000-0000-4000-a000-0000000000ab' })).tracking_events as Array<{ id: string }>)
+        .map((event) => event.id)).not.toContain(scan.id);
+    });
+
+    it('is returned once its shop has it, and delivered as before once the return is called off', () => {
+      const back = withEventPlaces(row({ ...started, back_at: '2026-12-12T09:30:00.000Z', back_text: 'Return complete' }));
+      expect(back.shop).toMatchObject({ returned: 'back' });
+      expect(back).not.toHaveProperty('return_scan');
+      expect(events(back)).toEqual(expect.arrayContaining([['exception', 'Return started', started.started_at], ['returned', 'Return complete', '2026-12-12T09:30:00.000Z']]));
+      expect(events(withEventPlaces(row({ back_at: '2026-12-12T09:30:00.000Z', back_text: null })))).toContainEqual(['returned', '', '2026-12-12T09:30:00.000Z']);
+      const off = withEventPlaces(row(null));
+      expect(events(off)).toEqual([['delivered', 'Delivered', delivered.occurred_at]]);
+      expect(off.shop).toEqual({ site: 'amazon.fr', read_at: null, paused: null });
+    });
+
+    it('is told by its carrier alone where the carrier says so itself, until its shop has it back', () => {
+      const scan = { id: '5c000000-0000-4000-a000-0000000000b4', package_id: id, stage: 'exception', description: 'Return to the sender', location: 'Exempleville',
+        occurred_at: '2026-12-11T12:00:00.000Z', stored_at: '2026-12-11T12:05:00.000Z', provider_event_id: 'colissimo:2', return_state: 'under_way' };
+      const moving = { ...delivered, stage: 'in_transit', description: 'On its way' };
+      const served = withEventPlaces(row(started, { tracking_events: [moving, scan] }));
+      expect(served.shop).toEqual({ site: 'amazon.fr', read_at: null, paused: null });
+      expect(served.return_scan).toBe(scan.id);
+      expect(events(served).map(([stage]) => stage)).toEqual(['in_transit', 'exception']);
+      // The carrier's word is over: a parcel delivered after that return, and sent back from there.
+      const again = { ...delivered, occurred_at: '2026-12-11T18:00:00.000Z' };
+      expect(withEventPlaces(row(started, { tracking_events: [moving, scan, again] })).shop).toMatchObject({ returned: 'under_way' });
+      const back = withEventPlaces(row({ ...started, back_at: '2026-12-13T09:30:00.000Z', back_text: 'Return complete' }, { tracking_events: [moving, scan] }));
+      expect(back.shop).toMatchObject({ returned: 'back' });
+      expect(back).not.toHaveProperty('return_scan');
+    });
+
+    it('is nobody\'s without a shop\'s site', () => {
+      expect(withShopReading({ id, tracking_events: [], shop_site: null, shop_return: started })).toEqual({ id, tracking_events: [] });
+    });
   });
 
   it('shows the phone\'s updates among the link\'s rows, in place of a row seen at a check in the same step', () => {

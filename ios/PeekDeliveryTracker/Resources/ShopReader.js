@@ -469,10 +469,96 @@
     return orders;
   }
 
+  /** Whether `text` matches one of the rules' patterns `names`. */
+  function saysOne(text, names) {
+    return list(names).some(function (name) {
+      try {
+        return new RegExp(name).test(text);
+      } catch {
+        return false;
+      }
+    });
+  }
+
+  /**
+   * What a box's links say of its return (`returns.links`: a link's path and the parameter that holds the return, matching
+   * `is` where the rule gives one). The first rule one of whose links has the parameter decides: `named` where one has a
+   * value; where all are empty, `none` (Amazon's link to the status of a refund without a return), or `unnamed` where the
+   * rule is `open`, as its link is there before any return and may name one late. `none` too where a rule's links name a
+   * return for some of the box's items only: the package stays where it was delivered. Null where no link has it.
+   */
+  function returnLinked(box, rule) {
+    var links = select(box, 'a[href]').map(function (link) { return onSite(link.getAttribute('href')); }).filter(Boolean);
+    var linked = null;
+    var some = false;
+    list(rule.links).forEach(function (entry) {
+      var named = 0;
+      var empty = 0;
+      links.forEach(function (target) {
+        if (!under(pathOf(target), entry.path) || !target.searchParams.has(entry.param)) return;
+        var value = param(target, entry.param);
+        if (entry.is === undefined) {
+          if (value === null) empty += 1;
+          else named += 1;
+        } else if (value !== null && saysOne(value, entry.is)) named += 1;
+      });
+      if (named && empty) some = true;
+      if (linked === null && named + empty > 0) linked = named ? 'named' : entry.open === true ? 'unnamed' : 'none';
+    });
+    return some ? 'none' : linked;
+  }
+
+  /**
+   * How far the return of a package has come (`read.orders.returns`): `under_way` once it is asked for, `back` once the
+   * shop says it has the items or its money went back, with the shop's words; `refunded` where it says only that the
+   * money went back, which ends a return the app knows of and is none otherwise. `stays` for a package that stays, whole
+   * or in part, as one with an item kept is still where it was delivered: by a link that names no return, or by words the
+   * rules know, which ends a return called off. Null where the box tells neither. A box is a return by its links, in any
+   * language, or by its words where they name none; how far it has come is only in its words, and one whose words the
+   * rules don't know is under way. Words of a return still only offered (`offer`: its window, which ends too) say nothing,
+   * and none says that the parcel is back where the delivered item's own link names no return.
+   */
+  function returnOf(boxes) {
+    var rule = (read.orders || {}).returns;
+    if (!rule) return null;
+    var stays = false;
+    var found = boxes.map(function (box) {
+      var words = [];
+      all(box, rule.text).forEach(function (element) {
+        var said = clean(element.textContent, 200);
+        if (said && words.indexOf(said) < 0 && !saysOne(fold(said), rule.offer)) words.push(said);
+      });
+      var says = function (names) {
+        return words.filter(function (said) { return saysOne(fold(said), names); })[0] || null;
+      };
+      var linked = returnLinked(box, rule);
+      if (linked === 'none' || says(rule.kept)) {
+        stays = true;
+        return null;
+      }
+      var underWay = says(rule.underWay);
+      if (underWay) return { state: 'under_way', text: underWay };
+      var back = linked === 'unnamed' ? null : says(rule.back);
+      var refunded = says(rule.refunded);
+      if (back || (linked === 'named' && refunded)) return { state: 'back', text: back || refunded };
+      if (linked === 'named') return { state: 'under_way', text: words[0] || null };
+      if (refunded) return { state: 'refunded', text: refunded };
+      if (linked === 'unnamed' || says(rule.stays)) stays = true;
+      return null;
+    });
+    if (!found.length || found.indexOf(null) >= 0) return stays ? { state: 'stays' } : null;
+    return ['under_way', 'refunded', 'back'].map(function (state) {
+      return found.filter(function (one) { return one.state === state; })[0];
+    }).filter(Boolean)[0];
+  }
+
   /**
    * The orders on the page, each with its Track links' packages: an order card's number, day, items and stage (its
    * status line in the words of the rules' `stages`), and per package the items and status line of the box its link sits
-   * in, `delivered` where that line says so. An order with no Track link has no packages: not shipped yet, or one with
+   * in, `delivered` where that line says so or, unless it says another stage, its link is one only a delivered package has
+   * (`overview.stage`), and `returned` where its box says it goes back to the shop (`returnOf`), so that nothing more of
+   * it is to come, or that its money went back; `stays` where it says that it doesn't.
+   * An order with no Track link has no packages: not shipped yet, or one with
    * nothing to send (`nothing`), which a cancelled one is too: its links are left, as a shop's page for an order that
    * won't ship tracks nothing (AliExpress shows an expired order's as an error). Without cards, the packages are grouped
    * by the order their link names.
@@ -491,6 +577,7 @@
     });
     var linkless = {};
     var seen = {};
+    var boxes = {};
     var count = 0;
     all(doc, rule.links).forEach(function (link) {
       if (count >= MOST_PACKAGES) return;
@@ -504,8 +591,11 @@
       var index = param(target, params.index);
       var key = [order, shipment || item || '', index || ''].join('/');
       var box = closest(link, rule.box);
+      var arrived = target !== named && ((rule.overview || {}).stage === 'delivered');
       // A package with a link in each of its items' boxes (a tile per item): one package, with every item.
       if (seen[key]) {
+        if (arrived && !stageOfUpdate(seen[key].status)) seen[key].stage = 'delivered';
+        if (box && boxes[key].indexOf(box) < 0) boxes[key].push(box);
         itemsOf(box || link, MOST_PACKAGE_ITEMS).forEach(function (name) {
           if (seen[key].items.indexOf(name) < 0 && seen[key].items.length < MOST_PACKAGE_ITEMS) seen[key].items.push(name);
         });
@@ -530,9 +620,24 @@
         items: itemsOf(box || link, MOST_PACKAGE_ITEMS),
         status: first(box || card || link, rule.status, 120),
       };
-      // Delivered, in the words the rules know a Track page's updates by: the apps open its Track page last, if at all.
-      if (stageOfUpdate(seen[key].status) === 'delivered') seen[key].stage = 'delivered';
+      boxes[key] = box ? [box] : [];
+      // Delivered, by its link or in the words the rules know a Track page's updates by: the apps open its Track page
+      // last, if at all.
+      var told = stageOfUpdate(seen[key].status);
+      if (told === 'delivered' || (arrived && !told)) seen[key].stage = 'delivered';
       entry.packages.push(seen[key]);
+    });
+    Object.keys(seen).forEach(function (key) {
+      var returned = returnOf(boxes[key]);
+      if (returned === null) return;
+      if (returned.state === 'stays') {
+        seen[key].stays = true;
+        return;
+      }
+      // Money alone may come back for a parcel that was late: where it stands is for its status line and Track page.
+      if (returned.state !== 'refunded') seen[key].stage = 'delivered';
+      seen[key].returned = returned.state;
+      if (returned.text) seen[key].returnText = returned.text;
     });
     // A package whose box names no item has the order's, when it is the order's only package.
     orders.forEach(function (entry) {

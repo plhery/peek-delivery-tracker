@@ -79,6 +79,27 @@ begin
   perform public.apply_shop_reading(owner, phone, 'amazon.fr', now(), '{}', '[]', null);
   if (select shop_paused from public.packages where id = phone) is not null then raise exception 'A reading left the parcel paused'; end if;
 
+  -- Going back to its shop: kept apart from the parcel's rows, stage and last reading, until it is called off.
+  update public.packages set current_stage = 'delivered' where id = link;
+  select * into parcel from public.packages where id = link;
+  if not public.apply_shop_reading(owner, link, 'amazon.fr', now(), '{"shop_return": {"started_at": "2026-12-20T09:00:00.000Z", "text": "Return started"}}', '[]', null) then
+    raise exception 'The return was not written';
+  end if;
+  if (select shop_return->>'text' from public.packages where id = link) is distinct from 'Return started'
+      or exists (select from public.packages where id = link and (current_stage <> 'delivered'
+        or shop_updates is distinct from parcel.shop_updates or shop_read_at is distinct from parcel.shop_read_at)) then
+    raise exception 'A return was not kept apart from the parcel';
+  end if;
+  perform public.apply_shop_reading(owner, link, 'amazon.fr', now(), '{}', '[]', '[]');
+  if (select shop_return from public.packages where id = link) is null then raise exception 'A reading forgot the return'; end if;
+  perform public.apply_shop_reading(owner, link, 'amazon.fr', now(), '{"shop_return": null}', '[]', null);
+  if (select shop_return from public.packages where id = link) is not null then raise exception 'A return called off was kept'; end if;
+  begin
+    perform public.apply_shop_reading(owner, link, 'amazon.fr', now(), '{"shop_return": "started"}', '[]', null);
+    raise exception 'A malformed return was kept';
+  exception when check_violation then null;
+  end;
+
   begin
     update public.packages set added_by = 'robot' where id = phone;
     raise exception 'An unknown added_by was kept';

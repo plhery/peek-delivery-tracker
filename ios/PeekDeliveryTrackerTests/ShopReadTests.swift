@@ -745,6 +745,12 @@ final class ShopReadTests: XCTestCase {
         /// The orders whose Track pages answer with an error, and with the sign-in page.
         var broken: Set<Int> = []
         var signedOut: Set<Int> = []
+        /// The orders whose Track pages never load.
+        var stuck: Set<Int> = []
+        /// What the orders page says of the orders that go back to the shop (`ShopReaderPackage.returned`), or that one
+        /// stays, and what the server knows of it.
+        var returned: [Int: String] = [:]
+        var known: [Int: ShopReturn] = [:]
         var now = Date(timeIntervalSince1970: 1_797_325_200)
         let imports: ShopImports
         let account: UUID
@@ -770,6 +776,7 @@ final class ShopReadTests: XCTestCase {
                                    uniquingKeysWith: { first, _ in first })
             guard url.path == "/your-orders/orders" else {
                 guard let order = orders.first(where: { "S\($0.n)" == query["shipmentId"] }) else { return nil }
+                if stuck.contains(order.n) { return nil }
                 if signedOut.contains(order.n) { return #"{"schema":1,"page":"signIn","understood":true}"# }
                 return #"""
                     {"schema":1,"page":"track","understood":true,"parcel":{"order":"\#(number(order.n))","shipment":"S\#(order.n)","index":"0",
@@ -780,11 +787,12 @@ final class ShopReadTests: XCTestCase {
             let start = Int(query["startIndex"] ?? "") ?? 0
             let listed = orders.dropFirst(start).prefix(10).map { order in
                 let delivered = order.stage == .delivered
+                let back = returned[order.n].map { $0 == "stays" ? #","stays":true"# : #","returned":"\#($0)","returnText":"Retour lancé""# } ?? ""
                 return #"""
                     {"order":"\#(number(order.n))","items":["Article \#(order.n)"],"nothing":false,"packages":[
                       {"order":"\#(number(order.n))","shipment":"S\#(order.n)","index":"0","items":["Article \#(order.n)"],
                        "track":"\#(track(order.n))",
-                       "status":"\#(delivered ? "Livré le 9 décembre" : "Arrive jeudi")"\#(delivered ? #","stage":"delivered""# : "")}]}
+                       "status":"\#(delivered ? "Livré le 9 décembre" : "Arrive jeudi")"\#(delivered ? #","stage":"delivered""# : "")\#(back)}]}
                     """#
             }
             let next = start + 10 < orders.count
@@ -797,7 +805,7 @@ final class ShopReadTests: XCTestCase {
                 guard let id = order.parcel else { return nil }
                 var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN\(order.n)", label: "Article \(order.n)", carrier: .amazonOrder,
                                     createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
-                parcel.shop = ParcelShop(site: "amazon.fr")
+                parcel.shop = ParcelShop(site: "amazon.fr", returned: known[order.n])
                 parcel.carrierData = CarrierData(deliveryCarrier: .amazonLogistics,
                                                  deliveryTrackingNumber: "TBA\(String(format: "%012d", order.n))")
                 parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: served[order.n] ?? order.stage, description: "",
@@ -822,19 +830,183 @@ final class ShopReadTests: XCTestCase {
         }
     }
 
-    /// A read of `shop`: the orders pages it loaded, the packages whose Track pages it opened, in turn, the parcels the
-    /// server heard of, by order, and what the counter was told.
-    private func later(_ shop: Account) async -> (lists: Int, tracks: [Int], sent: [Int], counted: String) {
+    /// A read of `shop` to its end: the orders pages it loaded, the packages whose Track pages it opened, in turn, the
+    /// parcels the server heard of, by order, what the counter was told, and the returns the server heard of.
+    private func later(_ shop: Account) async -> (lists: Int, tracks: [Int], sent: [Int], counted: String, returns: [String]) {
         let page = AnswerPage(shop.answer)
         page.errors = Set(shop.broken.compactMap { URL(string: shop.track($0)) })
         let added = Added()
         let read = read(page, imports: shop.imports, now: { shop.now })
         _ = await read.run(shop.holding, with: added.adder)
-        let tracks = page.loads.compactMap { url in
+        await read.rest()
+        let tracks = Self.tracks(page)
+        func order(_ parcel: UUID) -> Int? { shop.orders.first { $0.parcel == parcel }?.n }
+        let sent = added.readings.filter { $0.1.returned == nil }.compactMap { order($0.0) }
+        let returns = added.readings.compactMap { id, reading in
+            reading.returned.map { "\(order(id) ?? 0) \($0.state.rawValue) \($0.text ?? "-")" }
+        }
+        // A return is told by itself.
+        XCTAssertTrue(added.readings.allSatisfy { $0.1.returned == nil || ($0.1.status == nil && $0.1.updates == nil) })
+        return (page.loads.count - tracks.count, tracks, sent, added.readTimes.joined(separator: ", "), returns)
+    }
+
+    /// The packages of an `Account` whose Track pages `page` opened, in turn.
+    private static func tracks(_ page: AnswerPage) -> [Int] {
+        page.loads.compactMap { url in
             URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "shipmentId" }?.value.flatMap { Int($0.dropFirst()) }
         }
-        let sent = added.readings.compactMap { reading in shop.orders.first { $0.parcel == reading.0 }?.n }
-        return (page.loads.count - tracks.count, tracks, sent, added.readTimes.joined(separator: ", "))
+    }
+
+    /// A first read shows its list once the packages still to come are read; the delivered ones come into it one at a
+    /// time as their pages are. Those left when the sheet closes are the next read's.
+    func testTheDeliveredPackagesAreReadOnceTheListShows() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let shop = Account(orders: 5, open: [1], imports: imports, account: account)
+        let page = AnswerPage(shop.answer)
+        let added = Added()
+        let first = read(page, timeout: .seconds(60), imports: imports, now: { shop.now })
+        shop.stuck = [4]
+        let outcome = await first.run(shop.holding, with: added.adder)
+        XCTAssertEqual(outcome, .nothing)
+        guard case .allInPeek = first.state else { return XCTFail("Only the parcel in Peek, not \(first.state)") }
+        XCTAssertEqual(Self.tracks(page), [1])
+        XCTAssertEqual(added.readTimes, ["amazon.fr first 0 1 1 0"], "What the reader waited for")
+        func left() -> [String]? { imports.kept(account, site: "amazon.fr")?.later }
+        XCTAssertEqual(left(), [shop.key(2), shop.key(3), shop.key(4), shop.key(5)])
+
+        let rest = Task { await first.rest() }
+        while Self.tracks(page).last != 4 { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertEqual(try list(first).delivered.flatMap(\.picks).map(\.key), [shop.key(2), shop.key(3)])
+        XCTAssertFalse(try list(first).delivered.flatMap(\.picks).contains { first.ticked($0) })
+        rest.cancel()
+        let whole = await rest.value
+        XCTAssertFalse(whole)
+        XCTAssertEqual(left(), [shop.key(4), shop.key(5)])
+        // Nothing is left to do for this read.
+        await first.rest()
+        XCTAssertEqual(Self.tracks(page), [1, 2, 3, 4])
+        // Its page can still be sent.
+        page.sampled = { _ in Self.sampled }
+        page.image = Self.picture()
+        let sent = await first.sample(.missing)
+        XCTAssertNotNil(sent)
+
+        shop.stuck = []
+        shop.now += 600
+        let next = await later(shop)
+        XCTAssertEqual(next.tracks, [4, 5])
+        XCTAssertNil(left())
+        XCTAssertEqual(next.counted, "amazon.fr later 0 1 0 3")
+    }
+
+    /// The next read opens ten pages at most too: the delivered packages past them stay for the one after.
+    func testTheDeliveredPackagesTheNextReadHasNoRoomForStayForTheOneAfter() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let shop = Account(orders: 20, open: [], imports: imports, account: account)
+        let first = read(AnswerPage(shop.answer), imports: imports, now: { shop.now })
+        _ = await first.run(shop.holding, with: Added().adder)
+        XCTAssertTrue(first.hasRest)
+        XCTAssertEqual(imports.kept(account, site: "amazon.fr")?.later, (2...10).map(shop.key))
+
+        // Eight are on their way by the time the whole list is read again.
+        for n in 11...18 { shop.orders[n - 1].stage = .inTransit }
+        shop.now += ShopReading.wholeListAge
+        let next = await later(shop)
+        XCTAssertEqual(next.tracks, Array(11...18) + [2, 3])
+        XCTAssertEqual(imports.kept(account, site: "amazon.fr")?.later, (4...10).map(shop.key))
+    }
+
+    /// The list opened from the parcel list shows the page of a read still under the tabs, whose view leaves first.
+    func testAPageTwoViewsShowStopsAsTheLastOneLeaves() {
+        let page = WebKitShopPage(owner: read(AnswerPage { _ in nil }))
+        let (tabs, sheet) = (ShopReadPageView.Shown(), ShopReadPageView.Shown())
+        tabs.show(page)
+        sheet.show(page)
+        tabs.leave()
+        tabs.leave()
+        XCTAssertEqual(page.views, 1)
+        sheet.leave()
+        XCTAssertEqual(page.views, 0)
+    }
+
+    /// Where the list would be empty without them, their pages are read until one has something to list.
+    func testADeliveredPackageIsReadAtOnceWhereTheListHasNothingElse() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let shop = Account(orders: 3, open: [], imports: imports, account: account)
+        let page = AnswerPage(shop.answer)
+        let added = Added()
+        let read = read(page, imports: imports, now: { shop.now })
+        let outcome = await read.run(shop.holding, with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(try list(read).delivered.count, 1)
+        XCTAssertEqual(Self.tracks(page), [1])
+        XCTAssertEqual(added.readTimes, ["amazon.fr first 0 1 1 0"])
+        let whole = await read.rest()
+        XCTAssertTrue(whole)
+        XCTAssertEqual(try list(read).delivered.count, 3)
+        XCTAssertTrue(added.parcels.isEmpty, "Never added by themselves")
+    }
+
+    /// A site disconnected while they are read keeps nothing of it.
+    func testTheDeliveredPackagesOfADisconnectedSiteAreLeft() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let shop = Account(orders: 4, open: [1], imports: imports, account: account)
+        let page = AnswerPage(shop.answer)
+        let read = read(page, imports: imports, now: { shop.now })
+        _ = await read.run(shop.holding, with: Added().adder)
+        imports.forget(account, site: "amazon.fr")
+        await read.rest()
+        XCTAssertEqual(Self.tracks(page), [1, 2])
+        XCTAssertNil(imports.kept(account, site: "amazon.fr"))
+    }
+
+    /// What the orders page says of a return reaches the server without a Track page, once: that it has started, that the
+    /// shop has the parcel back, or that it was called off. An older order's is told once its page is read again.
+    func testAReadTellsTheServerOfAReturnTheOrdersPageShows() async {
+        let shop = Account(orders: 30, open: [1, 2, 25], imports: ShopImports(defaults: defaults()), account: account)
+        for n in [2, 25] { shop.orders[n - 1].stage = .delivered }
+        let first = await later(shop)
+        XCTAssertEqual(first.returns, [])
+
+        shop.now += 600
+        shop.returned = [2: "under_way", 25: "under_way", 7: "under_way"]
+        let started = await later(shop)
+        XCTAssertEqual(started.lists, 1)
+        XCTAssertEqual(started.tracks, [])
+        XCTAssertEqual(started.returns, ["2 under_way Retour lancé"])
+        shop.known[2] = .underWay
+        shop.now += 600
+        let quiet = await later(shop)
+        XCTAssertEqual(quiet.returns, [])
+
+        shop.now += ShopReading.wholeListAge
+        shop.returned[2] = "back"
+        let whole = await later(shop)
+        XCTAssertEqual(whole.lists, 3)
+        XCTAssertEqual(whole.returns, ["2 back Retour lancé", "25 under_way Retour lancé"])
+        shop.known = [2: .back, 25: .underWay]
+        shop.now += ShopReading.wholeListAge
+        shop.returned[25] = nil
+        let unsaid = await later(shop)
+        XCTAssertEqual(unsaid.returns, [], "A page that no longer says it doesn't call it off")
+        shop.now += ShopReading.wholeListAge
+        shop.returned[25] = "stays"
+        let off = await later(shop)
+        XCTAssertEqual(off.returns, ["25 called_off -"])
+    }
+
+    /// A package that goes back to the shop is never added by itself, however its Track page reads.
+    func testAPackageThatGoesBackIsNotAddedByItself() async {
+        let shop = Account(orders: 3, open: [1], imports: ShopImports(defaults: defaults()), account: account)
+        shop.orders[1].stage = .inTransit
+        shop.returned = [2: "under_way"]
+        let page = AnswerPage(shop.answer)
+        let added = Added()
+        let read = read(page, imports: shop.imports, now: { shop.now })
+        _ = await read.run(shop.holding, with: added.adder)
+        await read.rest()
+        XCTAssertEqual(Self.tracks(page), [1, 3])
+        XCTAssertTrue(added.parcels.isEmpty && added.automatic.isEmpty)
     }
 
     /// A typical account, 30 orders of which 3 open in Peek by their share links. A later read opens the first orders page
@@ -847,7 +1019,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(first.lists, 3)
         XCTAssertEqual(first.tracks, [1, 2, 12, 3, 4, 5, 6, 7, 8, 9])
         XCTAssertEqual(first.sent, [1, 2, 12])
-        XCTAssertEqual(first.counted, "amazon.fr first 0 3 10 0")
+        XCTAssertEqual(first.counted, "amazon.fr first 0 3 3 0", "The seven delivered come once the list shows")
 
         // Ten minutes later, nothing new: the first orders page alone. The server is sent what the pages said again.
         shop.now += 600
@@ -1779,6 +1951,27 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(page.samples, 1)
     }
 
+    /// It takes the page from the delivered packages still being read, which are left to the next read.
+    func testSomethingMissingStopsTheDeliveredPackagesBeingRead() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let shop = Account(orders: 4, open: [1], imports: imports, account: account)
+        shop.stuck = [3]
+        let page = AnswerPage(shop.answer)
+        page.sampled = { _ in Self.sampled }
+        page.image = Self.picture()
+        let read = read(page, timeout: .seconds(60), imports: imports, now: { shop.now })
+        _ = await read.run(shop.holding, with: Added().adder)
+        let rest = Task { await read.rest() }
+        while Self.tracks(page).last != 3 { try await Task.sleep(for: .milliseconds(10)) }
+        let made = await read.sample(.missing)
+        XCTAssertEqual(made?.request.why, .missing)
+        let whole = await rest.value
+        XCTAssertFalse(whole)
+        XCTAssertEqual(Self.tracks(page), [1, 2, 3])
+        XCTAssertEqual(page.loads.last, read.start)
+        XCTAssertEqual(imports.kept(account, site: "amazon.fr")?.later, [shop.key(3), shop.key(4)])
+    }
+
     func testSendingShowsThePageThenSaysWhetherPeekKeptIt() async throws {
         let read = await failedRead()
         let send = ShopPageSend(read: read, why: .failed)
@@ -1866,6 +2059,8 @@ final class ShopReadTests: XCTestCase {
     /// which never resolves): no other page loads.
     private final class FixturePage: NSObject, ShopWebPage, WKNavigationDelegate {
         weak var owner: ShopRead?
+        /// The fixture of the orders page.
+        var orders = "orders"
         let web: WKWebView
         var loads: [URL] = []
         private var current: URL?
@@ -1878,11 +2073,11 @@ final class ShopReadTests: XCTestCase {
             web.navigationDelegate = self
         }
 
-        private static func fixture(_ url: URL) -> String? {
+        private func fixture(_ url: URL) -> String? {
             let query = url.query ?? ""
             let name: String
             if url.path == "/your-orders/orders" {
-                name = "orders"
+                name = orders
             } else if query.contains("SynthShip01") {
                 name = "track-amazon"
             } else if query.contains("SynthShip02") {
@@ -1898,7 +2093,7 @@ final class ShopReadTests: XCTestCase {
 
         func load(_ url: URL) {
             loads.append(url)
-            guard let html = Self.fixture(url) else { return }
+            guard let html = fixture(url) else { return }
             current = url
             web.loadHTMLString(html, baseURL: url)
         }
@@ -1939,7 +2134,13 @@ final class ShopReadTests: XCTestCase {
         let readOutcome = await read.run(inPeek: [])
 
         XCTAssertEqual(readOutcome, .read)
-        // The orders page, its next (the same fixture: no order twice), then the three Track pages.
+        // The orders page, its next (the same fixture: no order twice), then the Track pages of the two on their way.
+        XCTAssertEqual(page.loads.map(\.host), Array(repeating: "shop.invalid", count: 4))
+        XCTAssertEqual(try list(read).picks.map(\.kind), [.onTheWay, .notShipped, .nothing])
+        // The delivered one's comes after the list.
+        XCTAssertTrue(read.hasRest)
+        let whole = await read.rest()
+        XCTAssertTrue(whole)
         XCTAssertEqual(page.loads.map(\.host), Array(repeating: "shop.invalid", count: 5))
         let list = try list(read)
         XCTAssertEqual(list.onTheWay.map(\.order), ["402-0000000-0000001", "402-0000000-0000002"])
@@ -1947,6 +2148,41 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(list.picks.map(\.number), ["TBA312345678901", "1Z999AA10123456784", nil, nil])
         XCTAssertEqual(list.picks.map(\.kind), [.delivered, .onTheWay, .notShipped, .nothing])
         XCTAssertEqual(list.onTheWay[0].picks[1].carrier, "UPS")
+    }
+
+    /// The orders going back to the shop, each a parcel in Peek the carrier has delivered: the server hears of every
+    /// return from the orders page alone.
+    func testTheSharedReaderReadsReturnsInWebKit() async throws {
+        let served = Self.served.replacingOccurrences(of: #""hosts": ["www.amazon.fr", "amazon.fr"]"#, with: #""hosts": ["shop.invalid"]"#)
+        let rules = Self.rules(served)
+        let site = try XCTUnwrap(rules.sites.first { $0.site == "amazon.fr" })
+        let page = FixturePage()
+        page.orders = "orders-returns"
+        let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
+                            pageTimeout: Self.webKitTimeout)
+        page.owner = read
+        read.page = page
+        await start(page)
+        var lines: [String: ShopImport] = [:]
+        var shipments: [UUID: Int] = [:]
+        var parcels: [Parcel] = []
+        for (n, order) in [(10, 10), (11, 11), (12, 12), (13, 13), (14, 14), (15, 15), (16, 15), (17, 16)] {
+            var parcel = Parcel(id: UUID(), trackingNumber: "1Z999AA101234567\(n)", label: "Article \(n)", carrier: .ups,
+                                createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            parcel.shop = ParcelShop(site: "amazon.fr", returned: n == 14 || n == 16 ? .underWay : nil)
+            parcels.append(parcel)
+            shipments[parcel.id] = n
+            lines["402-0000000-00000\(order)/SynthShip\(n)/0"] = ShopImport(parcel: parcel.id)
+        }
+        let added = Added()
+
+        _ = await read.run(ShopRead.Holding(added: lines, parcels: parcels), with: added.adder)
+
+        XCTAssertEqual(page.loads.count, 1, "No Track page")
+        XCTAssertEqual(added.readings.map { "\(shipments[$0.0] ?? 0) \($0.1.returned?.state.rawValue ?? "-")" },
+                       ["10 under_way", "11 under_way", "12 back", "13 under_way", "14 called_off", "15 back", "16 called_off"])
+        XCTAssertEqual(added.readings.first?.1.returned?.text, "Your refund will be processed when we receive your item.")
+        XCTAssertTrue(added.parcels.isEmpty)
     }
 
     #if os(iOS)

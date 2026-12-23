@@ -405,6 +405,11 @@ extension Parcel {
     var shopStoppedName: String {
         fromShop?.name.nonEmpty ?? shop.flatMap { FromShop.named($0.site)?.name } ?? shop?.site ?? ""
     }
+
+    /// The shop the parcel goes back to by the shop's own word (`shop.returned`), or nil. The reader sends it back
+    /// themselves: the page quotes the shop, and says neither that a carrier takes it back nor whom to ask about it. When
+    /// it left is not known either: the shop says a return was asked for, not that the parcel is on its way.
+    var returnShop: String? { shop?.returned == nil ? nil : shopStoppedName }
 }
 
 /// What a parcel's page says of a parcel whose updates stopped (`Parcel.shopStopped`), by why: the line under its

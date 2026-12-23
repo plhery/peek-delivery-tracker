@@ -10,6 +10,7 @@ import {
 } from '../../lib/messages';
 import { parcelAttention, type ParcelAttention } from '../../lib/parcelPriority';
 import { parcelArrivesToday, parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { returnShop } from '../../lib/shopReturn';
 import { currentEvent, heldReturn, isFinal, parcelStage, returnInProgress, returnStart } from '../../lib/stages';
 import type { ParcelWithEvents, TrackingEvent } from '../../types';
 
@@ -73,9 +74,10 @@ export function parcelHeadline(parcel: ParcelWithEvents, t: Translate, languageT
   return parcelStatusLabel(parcel, t, undefined, languageTag, now);
 }
 
-/** "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. */
+/** "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. Null for one
+ * its shop alone says is being returned (shopReturn.ts). */
 export function returningSince(parcel: ParcelWithEvents, { t, languageTag, now = Date.now() }: Wording): string | null {
-  const start = returnStart(parcel);
+  const start = returnShop(parcel) === null ? returnStart(parcel) : null;
   const when = start && scanDate(start);
   return when ? t('link.returningSince', { date: localizedDeliveryDate(when.date, t, languageTag, now) }) : null;
 }

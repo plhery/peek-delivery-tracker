@@ -241,7 +241,7 @@ struct ShopImportPage: View {
             DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
             ShopFinds.shared.shown(read, imports: imports)
         case .nothing, .allInPeek:
-            if shown(read), !queue.isEmpty { readNext(after: read) }
+            if !read.hasRest, shown(read), !queue.isEmpty { readNext(after: read) }
         case .signedOut:
             if shown(read) { signIn(read.rules, read.site, adding: false) }
         case .check:
@@ -250,6 +250,18 @@ struct ShopImportPage: View {
             break
         }
         reload()
+        guard shown(read) else { return }
+        // The list shows: the delivered packages come into it as their pages are read. One that has nothing to add after
+        // them either goes on to the next site.
+        let state = read.state
+        let whole = await read.rest()
+        guard shown(read) else { return }
+        guard case .picking = read.state else {
+            if whole, read.automatic.isEmpty, !queue.isEmpty { readNext(after: read) }
+            return
+        }
+        if case .allInPeek = state, read.automatic.isEmpty { DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site) }
+        ShopFinds.shared.shown(read, imports: imports)
     }
 
     /// Whether `read` is the one the sheet shows.

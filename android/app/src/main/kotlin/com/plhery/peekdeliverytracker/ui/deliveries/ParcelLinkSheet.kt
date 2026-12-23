@@ -139,6 +139,7 @@ import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.returnShop
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
@@ -1203,7 +1204,7 @@ private fun SharedParcelCard(
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
                     // progress sends the reader to the sender.
-                    if (!gift && (parcel.heldReturn || parcel.returnInProgress)) {
+                    if (!gift && parcel.returnShop == null && (parcel.heldReturn || parcel.returnInProgress)) {
                         Text(
                             localizer.text(
                                 if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay",

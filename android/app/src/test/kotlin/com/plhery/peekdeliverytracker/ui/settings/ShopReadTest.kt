@@ -64,6 +64,7 @@ import java.time.Duration
 import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -340,6 +341,43 @@ class ShopReadTest {
             source.shopImportFake.results,
         )
         assertTrue(exists(SHOP_READ_NOTHING))
+    }
+
+    /**
+     * Read now over amazon.fr, whose kettle and tea are in Peek with the [numbers] given and whose lamp was delivered, then
+     * amazon.de, which has nothing to add.
+     */
+    private fun readTwoSites(vararg numbers: String) {
+        val list = JSONObject(FakeShop.pages().getValue(ORDERS))
+        val orders = list.getJSONArray("orders")
+        orders.getJSONObject(3).getJSONArray("packages").getJSONObject(0).put("stage", "delivered")
+        orders.remove(1)
+        val pages = FakeShop.pages() + (ORDERS to list.toString())
+        read({ url -> if ("amazon.de" in url) FakeShop.nothing()[url.replace("amazon.de", "amazon.fr")] else pages[url] }) {
+            shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de")))
+            shopConnections.connected(account, "amazon", "amazon.de", background = true)
+            parcels.value = parcels.value + numbers.mapIndexed { n, number -> DemoCards.parcels().first().copy(id = UUID(0, 99L + n), trackingNumber = number) }
+        }
+        repeat(10) { settle() }
+    }
+
+    /** All in Peek but a delivered package, whose page is read once the list shows: the read stops there, for the reader to add it. */
+    @Test
+    fun aDeliveredPackageLeftToAddKeepsTheReadFromGoingOn() {
+        readTwoSites(CARRIER_NUMBER, AMAZON_NUMBER)
+        assertEquals(listOf("amazon.fr"), source.shopImportFake.results.map { it.first })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        unfoldDelivered()
+        assertEquals(ToggleableState.Off, tick(lamp))
+    }
+
+    /** All in Peek, the delivered package too: the read goes on to the next site, once. */
+    @Test
+    fun aReadWhoseDeliveredPackagesAreInPeekTooGoesOn() {
+        readTwoSites(CARRIER_NUMBER, AMAZON_NUMBER, LAMP_NUMBER)
+        assertEquals(listOf("amazon.fr", "amazon.de"), source.shopImportFake.results.map { it.first })
+        assertTrue(exists(SHOP_READ_NOTHING))
+        assertTrue(counted("shop-import-pick-shown").isEmpty())
     }
 
     /**
@@ -738,6 +776,26 @@ class ShopReadTest {
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
+    }
+
+    /**
+     * A package the orders page says was delivered joins the list once it shows, not ticked: the list counts once, and what
+     * the reader waited for is told without that package's page.
+     */
+    @Test
+    fun aDeliveredPackageJoinsTheListOnceItShows() {
+        shownBefore()
+        val pages = FakeShop.pages()
+        val arrived = """"status":"Delivered 4 December""""
+        read(pages + (ORDERS to pages.getValue(ORDERS).replace(arrived, """$arrived,"stage":"delivered"""")))
+        assertEquals(listOf(track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), source.shopPages.made.single().loads.drop(1))
+        assertTrue(counted("shop-import-read-time").single()!!.endsWith(" 1 2 0"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        assertEquals(ToggleableState.On, tick(kettle))
+        unfoldDelivered()
+        assertEquals(ToggleableState.Off, tick(lamp))
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
     }
 
     /** Takes the parcels of [numbers] out of Peek for good, as Delete permanently does. */

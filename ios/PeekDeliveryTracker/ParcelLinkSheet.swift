@@ -648,7 +648,7 @@ private struct SharedParcelCard: View {
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
                     // progress sends the reader to the sender.
-                    if !gift, parcel.heldReturn || parcel.returnInProgress {
+                    if !gift, parcel.returnShop == nil, parcel.heldReturn || parcel.returnInProgress {
                         Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)

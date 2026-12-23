@@ -163449,6 +163449,7 @@ export interface ApiPackageRow {
   "site": string;
   "read_at": string | null;
   "paused": ApiShopPause | null;
+  "returned"?: ApiShopReturn;
 };
   "from_shop"?: ApiFromShop;
   "shop_page"?: boolean;
@@ -163990,6 +163991,7 @@ export interface ApiPublicPackage {
   "site": string;
   "read_at": string | null;
   "paused": ApiShopPause | null;
+  "returned"?: ApiShopReturn;
 };
 }
 
@@ -164461,6 +164463,7 @@ export interface ApiShopReadingRequest {
   "expectedDelivery"?: string | null;
   "updates"?: Array<ApiShopReadingUpdate>;
   "number"?: string;
+  "returned"?: ApiShopReturnReading;
 }
 
 export interface ApiShopReadResultRequest {
@@ -164509,6 +164512,13 @@ export interface ApiShopPageSampleResponse {
 }
 
 export type ApiShopPause = "signed_out" | "check" | "disconnected";
+
+export type ApiShopReturn = "under_way" | "back" | "called_off";
+
+export interface ApiShopReturnReading {
+  "state": ApiShopReturn;
+  "text"?: string;
+}
 
 export interface ApiDeliveryPostcode {
   "postcode": string;

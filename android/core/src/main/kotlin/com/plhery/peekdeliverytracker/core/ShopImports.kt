@@ -86,6 +86,8 @@ data class ShopReadKept(
     @Serializable(with = IsoInstantSerializer::class) val wholeAt: Instant? = null,
     /** The lines deleted from Peek before this read ([ShopLinesLeft.gone]), which it read as those not in Peek. */
     val gone: Set<String>? = null,
+    /** The delivered packages whose Track pages it was still to open when it was given up, by key. */
+    val later: List<String>? = null,
 ) {
     /**
      * Whether this read can't offer a line deleted from Peek since ([gone], by key): it left the page of a package in

@@ -112,9 +112,10 @@ class ShopFinds {
 
     /**
      * Reads [account]'s sites due on opening ([ShopConnection.dueOnOpening]) one after another, with the rules the server
-     * offers now: none where no site is due, nor where it no longer offers the site. Answers the reads.
+     * offers now: none where no site is due, nor where it no longer offers the site. Each goes to [listed] once its list
+     * is there, before the delivered packages come into it ([ShopRead.rest]). Answers the reads.
      */
-    internal suspend fun readDue(source: DeliveriesSource, account: UUID, only: String? = null): List<ShopRead> {
+    internal suspend fun readDue(source: DeliveriesSource, account: UUID, only: String? = null, listed: (ShopRead) -> Unit = {}): List<ShopRead> {
         val now = { AppClock.now().toEpochMilli() }
         // A site [only] names is read now, as a notification of what a read added while the app was closed is opened.
         fun due(connection: ShopConnection?) = connection != null && (
@@ -123,15 +124,17 @@ class ShopFinds {
             )
         if (source.shopConnections.connections(account).none(::due)) return emptyList()
         return reading.withLock {
-            readEach(source, account, ::due) { read ->
+            readEach(source, account, ::due) { read, ended ->
                 tried[read.site.site] = now()
                 going = read
                 try {
-                    read.run(source)
+                    ended(read.run(source))
+                    listed(read)
+                    read.rest()
                 } finally {
                     going = null
                 }
-            }.map { it.first }
+            }
         }
     }
 
@@ -175,7 +178,10 @@ class ShopFinds {
         val today = AppClock.now().atZone(ZoneOffset.UTC).toLocalDate()
         fun waits(site: String): Boolean {
             val kept = source.shopImports.of(account, site).values.mapNotNull { line -> line.orderId?.let { id -> orders.firstOrNull { it.id == id } } }
-            val phoneFollows = parcels.any { it.shop?.site == site && it.syncStatus == SyncStatus.Unsupported && !it.isDelivered && !it.isArchived }
+            // One that goes back to the shop is told by the orders page, which can wait.
+            val phoneFollows = parcels.any {
+                it.syncStatus == SyncStatus.Unsupported && !it.isDelivered && !it.isArchived && it.shop?.let { shop -> shop.site == site && shop.returned == null } == true
+            }
             val numberWaits = parcels.any { it.shop?.site == site && it.waitsForShopNumber }
             return shopSiteWaits(kept.map { order -> orderDay(order.orderedOn ?: order.createdAt) }, phoneFollows, today, numberWaits)
         }
@@ -185,7 +191,16 @@ class ShopFinds {
         fun due(connection: ShopConnection?) = connection != null && (connection.dueInBackground(now(), waits(connection.site)) || onNews(connection))
         if (source.shopConnections.connections(account).none(::due)) return
         reading.withLock {
-            readEach(source, account, ::due) { read ->
+            readEach(source, account, ::due) { read, ended ->
+                fun over(outcome: ShopReadResultRequestOutcome) {
+                    ended(outcome)
+                    source.action("shop-import-bg-read", reason = outcome.rawValue)
+                    val told = source.shopImports.told(account, read.site.site)
+                    val untold = read.added().filter { (pick) -> pick.key !in told }
+                    if (untold.isEmpty()) return
+                    tell(read, untold)
+                    source.shopImports.tell(account, read.site.site, untold.map { it.first.key })
+                }
                 if (newsSite == read.site.site) source.action("shop-import-bg-news-read", reason = read.site.site)
                 val page = try {
                     source.shopPages.page(context, read.profile, read.rules.computer == true, read::keeps, read)
@@ -194,7 +209,7 @@ class ShopFinds {
                 }
                 if (page == null) {
                     read.attach(null)
-                    return@readEach read.run(source)
+                    return@readEach over(read.run(source))
                 }
                 // Out of sight, the page has the phone's size: a shop lays its page out for the width it has.
                 val screen = context.resources.displayMetrics
@@ -205,18 +220,11 @@ class ShopFinds {
                 page.view.layout(0, 0, screen.widthPixels, screen.heightPixels)
                 read.attach(page)
                 try {
-                    read.run(source)
+                    over(read.run(source))
+                    read.rest()
                 } finally {
                     read.detach(page)
                     page.tearDown()
-                }
-            }.forEach { (read, outcome) ->
-                source.action("shop-import-bg-read", reason = outcome.rawValue)
-                val told = source.shopImports.told(account, read.site.site)
-                val untold = read.added().filter { (pick) -> pick.key !in told }
-                if (untold.isNotEmpty()) {
-                    tell(read, untold)
-                    source.shopImports.tell(account, read.site.site, untold.map { it.first.key })
                 }
             }
         }
@@ -224,18 +232,19 @@ class ShopFinds {
 
     /**
      * Reads, with [run], each of [account]'s sites [due] the server offers now, one after another: none where no site is
-     * due, nor where it no longer offers the site. Each read's end is kept and sent ([shopReadEnded]); what it added by
-     * itself, and what it couldn't add, takes the place of its site's find. Answers each read with how it ended.
+     * due, nor where it no longer offers the site. [run] is given what each read's end goes to, as it ends: it is kept and
+     * sent ([shopReadEnded]), and what the read added by itself, and what it couldn't add, takes the place of its site's
+     * find. Answers the reads.
      */
     private suspend fun readEach(
         source: DeliveriesSource,
         account: UUID,
         due: (ShopConnection?) -> Boolean,
-        run: suspend (ShopRead) -> ShopReadResultRequestOutcome,
-    ): List<Pair<ShopRead, ShopReadResultRequestOutcome>> {
+        run: suspend (ShopRead, ended: (ShopReadResultRequestOutcome) -> Unit) -> Unit,
+    ): List<ShopRead> {
         source.shopImport.read(account)
         val offer = source.shopImport.offer(account) ?: return emptyList()
-        val ended = mutableListOf<Pair<ShopRead, ShopReadResultRequestOutcome>>()
+        val reads = mutableListOf<ShopRead>()
         for (connection in source.shopConnections.connections(account)) {
             val rules = offer.shops.firstOrNull { it.shop == connection.shop } ?: continue
             val site = rules.openSites.firstOrNull { it.site == connection.site } ?: continue
@@ -243,14 +252,15 @@ class ShopFinds {
             if (!due(source.shopConnections.connections(account).firstOrNull { it.site == site.site })) continue
             val served = source.shopImport.served(account, rules.shop) ?: continue
             val read = ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
-            val outcome = run(read)
-            source.shopReadEnded(account, read, outcome)
-            val find = ShopFind(read, read.automatic.size, read.fresh(source.shopImports.seen(account, site.site)).size)
-            found.removeAll { it.read.site.site == site.site }
-            if (find.added > 0 || find.fresh > 0) found += find
-            ended += read to outcome
+            reads += read
+            run(read) { outcome ->
+                source.shopReadEnded(account, read, outcome)
+                val find = ShopFind(read, read.automatic.size, read.fresh(source.shopImports.seen(account, site.site)).size)
+                found.removeAll { it.read.site.site == site.site }
+                if (find.added > 0 || find.fresh > 0) found += find
+            }
         }
-        return ended
+        return reads
     }
 
     /** The reader was shown [read]'s list, here or in Settings: its lines are seen, and its site's find goes. */
@@ -320,9 +330,8 @@ internal fun ShopOpeningReads(source: DeliveriesSource, inbox: DeliveriesInbox? 
         inbox.notifiedShopFound.filterNotNull().collect { site ->
             inbox.consumeNotifiedShopFound(site)
             source.action("shop-import-bg-added-open", reason = site)
-            val reads = if (finds.found.none { it.read.site.site == site }) finds.readDue(source, account, only = site) else emptyList()
-            val shown = finds.found.firstOrNull { it.read.site.site == site }?.read ?: reads.firstOrNull { it.site.site == site && it.pickList != null }
-            if (shown != null) finds.open(shown)
+            val find = finds.found.firstOrNull { it.read.site.site == site }?.read
+            if (find != null) finds.open(find) else finds.readDue(source, account, only = site) { read -> if (read.pickList != null) finds.open(read) }
         }
     }
     finds.going?.let { read ->

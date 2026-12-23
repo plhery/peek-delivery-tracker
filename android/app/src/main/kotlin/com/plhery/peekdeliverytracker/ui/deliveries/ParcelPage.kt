@@ -103,6 +103,8 @@ import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.receivedBy
+import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.returnShop
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.waitingAt
@@ -555,8 +557,9 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val language = LocalLanguage.current
     val words = carrierSays(parcel)?.quotedWords
     if (words != null) {
-        val carrier = LocalCarrierIdentities.current?.displayName(parcel.activeTrackingCarrier, language)
-        if (carrier != null) CarrierSaysNote(words, carrier, Modifier.testTag(PAGE_CARRIER_SAYS))
+        val says = parcel.returnShop?.takeIf { parcel.returnInProgress }
+            ?: LocalCarrierIdentities.current?.displayName(parcel.activeTrackingCarrier, language)
+        if (says != null) CarrierSaysNote(words, says, Modifier.testTag(PAGE_CARRIER_SAYS))
     }
     // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it. A copy no
     // longer updated says nothing of going quiet.

@@ -428,13 +428,14 @@ private fun <T : Any> PagePush(pushed: T?, onPop: () -> Unit, under: @Composable
 /**
  * The read [read] under way, over the whole window: run as it starts, against what [account] holds, its outcome sent
  * to the server once it ends and kept for the site on this device; a sign-in or check page hands over to the sign-in
- * frame, which reads again once the reader is back in. A list shown again from the site's last read
+ * frame, which reads again once the reader is back in. The delivered packages come into its list after it shows
+ * ([ShopRead.rest]), while the reader keeps it open. A list shown again from the site's last read
  * ([ShopRead.fromKept]) runs nothing. The pick list counts each time it shows, a list shown again included
  * ("shop-import-pick-shown", by site), and so does the list of a read that added lines by itself, which stops on it
  * with a success haptic until its Done goes on to the next site Read now reads ([onNext]). Add adds what is ticked
  * ("shop-import-add", by site), and the screen goes on to the next site once all of it is in, or says why a line
- * couldn't be. A read that finds nothing to add, or whose lines were all in Peek already, goes on to the next site
- * where there is one ([hasNext]), and says so on the last.
+ * couldn't be. A read that finds nothing to add, or whose lines were all in Peek already, its delivered packages
+ * included, goes on to the next site where there is one ([hasNext]), and says so on the last.
  */
 @Composable
 private fun ShopReading(
@@ -450,17 +451,23 @@ private fun ShopReading(
     val source = state.source
     val haptics = rememberHaptics()
     if (read != null) {
-        LaunchedEffect(read) { if (!read.fromKept) source.shopReadEnded(account, read, read.run(source)) }
+        LaunchedEffect(read) {
+            if (read.fromKept) return@LaunchedEffect
+            source.shopReadEnded(account, read, read.run(source))
+            if (read.rest() && read.state is ShopReadState.AllInPeek && read.automatic.isEmpty() && hasNext()) onNext()
+        }
         val ended = read.state
+        // The list counts once: the delivered packages come into it as their pages are read.
+        val listed = ended is ShopReadState.Picking || ended is ShopReadState.AllInPeek && read.automatic.isNotEmpty()
+        LaunchedEffect(read, listed) {
+            if (!listed) return@LaunchedEffect
+            source.action("shop-import-pick-shown", reason = read.site.site)
+            if (read.automatic.isNotEmpty()) haptics.success()
+        }
         LaunchedEffect(read, ended) {
-            val shown = {
-                source.action("shop-import-pick-shown", reason = read.site.site)
-                source.shopFinds.shown(source, account, read)
-                if (read.automatic.isNotEmpty()) haptics.success()
-            }
+            if (listed) source.shopFinds.shown(source, account, read)
             when (ended) {
-                is ShopReadState.Picking -> shown()
-                is ShopReadState.AllInPeek -> if (read.automatic.isNotEmpty()) shown() else if (hasNext()) onNext()
+                is ShopReadState.AllInPeek -> if (!listed && !read.hasRest && hasNext()) onNext()
                 ShopReadState.Nothing -> if (hasNext()) onNext()
                 ShopReadState.SignedOut, ShopReadState.Check -> {
                     onClose()

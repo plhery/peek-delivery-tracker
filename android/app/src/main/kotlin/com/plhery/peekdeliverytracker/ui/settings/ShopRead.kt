@@ -51,6 +51,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersOwner
@@ -79,6 +80,7 @@ import com.plhery.peekdeliverytracker.core.shopPageStillMasked
 import com.plhery.peekdeliverytracker.core.shopReaderScript
 import com.plhery.peekdeliverytracker.core.shopReadingRequest
 import com.plhery.peekdeliverytracker.core.shopReadyScript
+import com.plhery.peekdeliverytracker.core.shopReturns
 import com.plhery.peekdeliverytracker.core.shopSettled
 import com.plhery.peekdeliverytracker.core.shopShares
 import com.plhery.peekdeliverytracker.core.shopSharedParcel
@@ -98,7 +100,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -194,12 +198,14 @@ internal sealed interface ShopSendState {
  * packages it lists with their numbers (at most ten, [shopListedShares]), which tell the shop's own steps before the
  * carrier's first scan, for a package to add and for a parcel already in Peek. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
- * sign-in or check page stops it. A read adds by itself the packages on their way and the orders not shipped yet that
+ * sign-in or check page stops it. The Track pages of packages delivered already, which are only listed for the reader to
+ * add, come once the list shows ([rest]). A read adds by itself the packages on their way and the orders not shipped yet that
  * this device never showed the reader ([automatic]), but none the reader deleted from Peek since it was added, which the
  * list offers again ([ShopPick.deleted]). It ends with the list of what it found, or why there is none
  * ([state]), and what the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone
  * during a read but what it moves on in Peek: what it adds, an order kept without a number takes the first one its
- * packages show, and the parcels it finds in Peek are given their shop and items ([describe]). What each line added
+ * packages show, the parcels it finds in Peek are given their shop and items ([describe]), and the server hears what the
+ * orders page says of those going back to the shop ([sendReturns]). What each line added
  * became is kept on this device ([imports], for [account]), and so is what the read found, which shows the list again
  * without reading ([show]).
  *
@@ -306,6 +312,16 @@ internal class ShopRead(
     private val shareScript by lazy { shopReaderScript(reader, served, site.site, share = true) }
     private var preparing: Job? = null
 
+    /** What the read has found, while Track pages of delivered packages are left to open ([rest]). */
+    private var left by mutableStateOf<Told?>(null)
+
+    /** Whether [run] left some for after its list, which isn't all the site has before [rest] has read them. */
+    var hasRest = false
+        private set
+
+    /** They are being opened. */
+    private var resting: Job? = null
+
     fun keeps(url: String): Boolean = rules.keeps(site, url)
 
     /** The page the read runs in, once its screen has made it; null where none could be made. A page sent is masked in the one held last. */
@@ -340,6 +356,114 @@ internal class ShopRead(
         loads.trySend(true)
     }
 
+    /** What the orders and Track pages of a read told so far. */
+    private inner class Told(
+        val orders: List<ShopReaderOrder>,
+        val plan: ShopTrackPlan,
+        /** The site's last read here, for Amazon's, and when the orders pages were last read to their end. */
+        val earlier: ShopReadKept?,
+        val wholeAt: Instant?,
+        val inPeek: Set<String>,
+        val parcels: List<Parcel>,
+        val added: Map<String, ShopImport>,
+        val gone: Map<String, ShopImport>,
+    ) {
+        /** What the Track pages said, by key: this read's, and the last one's that stand. */
+        val readings = plan.known.toMutableMap()
+
+        /** The pages opened, by key, with what they said: null where the reader didn't understand one. */
+        val seen = mutableMapOf<String, ShopReaderParcel?>()
+
+        /** The ones that didn't load. */
+        val failed = mutableSetOf<String>()
+
+        /** The share links the shop gave, by key. */
+        val shares = mutableMapOf<String, String>()
+
+        /** The delivered packages whose page is still to open. */
+        val later = plan.later.toMutableList()
+
+        /** The list as far as the read has come. */
+        fun list(): ShopPickList = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares.toMap(), gone)
+
+        /** Keeps the read on this device: Amazon's with what its next one goes by. */
+        fun keep() = imports.keep(
+            account, site.site,
+            if (amazon) {
+                val pages = shopPagesSeen(orders, plan, seen, earlier, added, parcels, readAt, failed)
+                ShopReadKept(readAt, orders, plan.earlier + readings, shares.toMap(), pages, wholeAt, gone.keys, (later.map { it.key } + plan.over).ifEmpty { null })
+            } else {
+                ShopReadKept(readAt, orders, plan.earlier + readings, shares.toMap(), gone = gone.keys)
+            },
+        )
+    }
+
+    /** What came of opening a Track page. */
+    private sealed interface Loaded {
+        /** The shop reader read it. */
+        data class Read(val parcel: ShopReaderParcel) : Loaded
+
+        /** It didn't load, or the reader didn't understand it. */
+        data object Nothing : Loaded
+
+        /** The shop asks the reader to sign in, or for a check. */
+        data class Stopped(val answer: ShopReaderAnswer) : Loaded
+    }
+
+    /** Opens the Track page of [box], the package [next] coming after it, and puts what it says in [told]. */
+    private suspend fun load(page: ShopWebPage, box: ShopReaderPackage, next: ShopReaderPackage?, told: Told): Loaded {
+        val track = box.track ?: return Loaded.Nothing
+        // The next page is told from this one, still loading, by its shipment: without one, this one loads to its end.
+        val early = next == null || next.shipment != null
+        val answer = if (amazon) openTrack(page, track, box, early) else open(page, track)
+        // The link kept of a package the orders pages no longer list may ask to sign in where they don't.
+        if (answer == null || answer.page == SIGN_IN && told.plan.unlisted.any { it.key == box.key }) {
+            told.failed += box.key
+            return Loaded.Nothing
+        }
+        if (answer.page == SIGN_IN || answer.page == CHECK) return Loaded.Stopped(answer)
+        val parcel = answer.parcel
+        if (answer.page != TRACK || answer.understood != true || parcel == null) {
+            told.seen[box.key] = null
+            return Loaded.Nothing
+        }
+        told.seen[box.key] = parcel
+        told.readings[box.key] = parcel
+        return Loaded.Read(parcel)
+    }
+
+    /**
+     * Opens the Track pages of the delivered packages that [run] left for after its list, one at a time: each adds its
+     * line as it is read. Those left where the reader closes the list, sends its page or is asked to sign in there are the
+     * next read's. Answers whether it came to its end: not where there were none, nor where the page was wanted to send it.
+     */
+    suspend fun rest(): Boolean {
+        val told = left ?: return false
+        val page = held.value
+        return try {
+            if (page == null) return false
+            coroutineScope {
+                val opening = launch {
+                    while (told.later.isNotEmpty()) {
+                        val box = told.later.first()
+                        if (load(page, box, told.later.getOrNull(1), told) is Loaded.Stopped) break
+                        told.later.removeAt(0)
+                        // Disconnected meanwhile, or read again elsewhere: what is kept of the site is no longer this read's.
+                        if (imports.kept(account, site.site)?.readAt != readAt) break
+                        told.keep()
+                        state = listed(told.list())
+                    }
+                }
+                resting = opening
+                opening.join()
+                !opening.isCancelled
+            }
+        } finally {
+            resting = null
+            left = null
+        }
+    }
+
     /**
      * Reads the site against what [source] holds: the numbers in Peek, the lines added from earlier lists and the
      * orders still waiting for a number, which take theirs from the packages found; then adds the lines new to the
@@ -362,11 +486,12 @@ internal class ShopRead(
         val opened = mutableSetOf(start)
         var more = first.next
         var wholeAt: Instant? = began
+        var older = emptyList<ShopReaderOrder>()
         while (opened.size < MOST_ORDERS_PAGES) {
             val next = more ?: break
-            val older = shopOlder(orders, earlier, added, began)
-            if (older != null) {
-                orders += older
+            val past = shopOlder(orders, earlier, added, began)
+            if (past != null) {
+                older = past
                 wholeAt = earlier?.wholeAt
                 break
             }
@@ -382,6 +507,9 @@ internal class ShopRead(
             more = answer.next
         }
         val pages = opened.size
+        // What the pages say now, which the last read's older orders may not.
+        val current = orders.toList()
+        orders += older
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         became.putAll(added)
         this.gone = gone.keys
@@ -397,13 +525,9 @@ internal class ShopRead(
             ShopTrackPlan(trackPages(orders, shopSettled(added, followed) - pageReads.keys))
         }
         val tracks = plan.open
-        val readings = plan.known.toMutableMap()
-        // The pages opened, by key, with what they said: null where the reader didn't understand one.
-        val seen = mutableMapOf<String, ShopReaderParcel?>()
-        // The ones that didn't load.
-        val failed = mutableSetOf<String>()
+        val told = Told(orders, plan, earlier, wholeAt, inPeek, source.parcels.value, added, gone)
+        val shares = told.shares
         var asks = 0
-        val shares = mutableMapOf<String, String>()
         var asked = 0
         var sharing = true
         readAt = now()
@@ -412,10 +536,9 @@ internal class ShopRead(
         val asking = carrier?.let {
             shopListedShares(orders, it, added, source.parcels.value, readAt, imports.seen(account, site.site) + gone.keys, source.isGuest)
         }.orEmpty()
-        val steps = pages + asking.size + tracks.size
+        val steps = pages + asking.size + tracks.size + minOf(told.later.size, 1)
         // The list as far as the read has come, once the orders pages are read, then as each Track page is.
-        val fill = { partial = shopPickList(orders, plan.earlier + readings, inPeek, rules.name, added, shares, gone) }
-        fill()
+        partial = told.list()
         for ((index, wanted) in asking.withIndex()) {
             progress = (pages + index).toFloat() / steps
             if (index > 0) delay(LISTED_SHARE_PAUSE)
@@ -429,25 +552,11 @@ internal class ShopRead(
         }
         tracks.forEachIndexed { index, box ->
             progress = (pages + asking.size + index).toFloat() / steps
-            val track = box.track ?: return@forEachIndexed
-            asks++
-            // The next page is told from this one, still loading, by its shipment: without one, this one loads to its end.
-            val early = index + 1 == tracks.size || tracks[index + 1].shipment != null
-            val answer = if (amazon) openTrack(page, track, box, early) else open(page, track)
-            // The link kept of a package the orders pages no longer list may ask to sign in where they don't.
-            if (answer == null || answer.page == SIGN_IN && plan.unlisted.any { it.key == box.key }) {
-                failed += box.key
-                return@forEachIndexed
-            }
-            stopped(answer)?.let { return it }
-            val parcel = answer.parcel
-            if (answer.page != TRACK || answer.understood != true || parcel == null) {
-                seen[box.key] = null
-                return@forEachIndexed
-            }
-            seen[box.key] = parcel
-            readings[box.key] = parcel
-            if (sharing && asked < MOST_SHARES && shopShares(parcel, box.key, rules.name, inPeek, added)) {
+            if (box.track != null) asks++
+            val loaded = load(page, box, tracks.getOrNull(index + 1) ?: told.later.firstOrNull(), told)
+            if (loaded is Loaded.Stopped) stopped(loaded.answer)?.let { return it }
+            val parcel = (loaded as? Loaded.Read)?.parcel ?: return@forEachIndexed
+            if (sharing && asked < MOST_SHARES && !box.goesBack && shopShares(parcel, box.key, rules.name, inPeek, added)) {
                 asked++
                 when (val shared = share(page, box.key, shareScript)) {
                     is Shared.Link -> shares[box.key] = shared.link
@@ -455,24 +564,23 @@ internal class ShopRead(
                     is Shared.Failed -> source.action("shop-import-share-failed", reason = shared.why)
                 }
             }
-            fill()
+            partial = told.list()
+        }
+        // The delivered packages come after the list, unless it has nothing without them.
+        while (told.later.isNotEmpty() && listed(told.list()) == ShopReadState.Nothing) {
+            progress = (steps - 1).toFloat() / steps
+            val box = told.later.removeAt(0)
+            if (box.track != null) asks++
+            val loaded = load(page, box, told.later.firstOrNull(), told)
+            if (loaded is Loaded.Stopped) stopped(loaded.answer)?.let { return it }
         }
         progress = 1f
         source.action(
             "shop-import-read-time", spot = site.site,
             reason = readTime(later = before != null, Duration.between(began, now()), pages, asks, plan.skipped),
         )
-        val shown = plan.earlier + readings
-        imports.keep(
-            account, site.site,
-            if (amazon) {
-                val kept = shopPagesSeen(orders, plan, seen, earlier, added, source.parcels.value, readAt, failed)
-                ShopReadKept(readAt, orders, shown, shares, kept, wholeAt, gone.keys)
-            } else {
-                ShopReadKept(readAt, orders, shown, shares, gone = gone.keys)
-            },
-        )
-        val list = shopPickList(orders, shown, inPeek, rules.name, added, shares, gone)
+        told.keep()
+        val list = told.list()
         val waiting = waiting(source)
         // The orders this device kept from a list, then those kept elsewhere (the assistant, another device) under the
         // shop's order number of one of the list's: the package shipped gives each its number, not a parcel beside it.
@@ -494,15 +602,18 @@ internal class ShopRead(
         }
         // What the parcels in Peek hear is what this read's pages said, those off the orders pages too.
         val unlisted = plan.unlisted.map { ShopReaderOrder(order = it.order, packages = listOf(it)) }
-        val said = shopPickList(orders + unlisted, readings, inPeek, rules.name, added, shares)
+        val said = shopPickList(orders + unlisted, told.readings, inPeek, rules.name, added, shares)
         refresh(source, said)
         sendShared(source, said, orders, pageReads, numberTakes.keys)
         describe(source, list, added)
         adopt(source, list)
+        sendReturns(source, current)
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         val found = listed(list) is ShopReadState.Picking
         addAutomatic(source, list)
         if (carrier != null) link(source, asking, shares, carrier)
+        if (told.later.isNotEmpty()) left = told
+        hasRest = left != null
         return end(listed(list), if (found) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
     }
 
@@ -667,6 +778,24 @@ internal class ShopRead(
             try {
                 source.shopImportClient.reading(id, request)
                 source.action(if (request.number != null) "shop-import-share-numbered" else "shop-import-share-read", reason = site.site)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    /**
+     * Tells the server of the parcels in Peek whose return the orders pages just read ([orders]) say has started, has
+     * ended or was called off ([shopReturns]). The server counts them (`shop_import_returns_total`); one that doesn't
+     * reach it waits for the next read.
+     */
+    private suspend fun sendReturns(source: DeliveriesSource, orders: List<ShopReaderOrder>) {
+        for ((parcel, reading) in shopReturns(orders, became, source.parcels.value, site.site)) {
+            try {
+                source.shopImportClient.reading(
+                    parcel, ShopReadingRequest(site = site.site, rulesVersion = rules.version, readAt = readAt.toString(), returned = reading),
+                )
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
@@ -903,11 +1032,11 @@ internal class ShopRead(
         }
 
     /**
-     * Whether the read's screen holds its page: while it reads, then while the page it ended on may still be sent,
-     * and while a page to send is prepared.
+     * Whether the read's screen holds its page: while it reads, its delivered packages included ([rest]), then while the
+     * page it ended on may still be sent, and while a page to send is prepared.
      */
     val holdsPage: Boolean
-        get() = state == ShopReadState.Reading || send == ShopSendState.Preparing ||
+        get() = state == ShopReadState.Reading || left != null || send == ShopSendState.Preparing ||
             state == ShopReadState.Failed && rules.takesSamples
 
     /**
@@ -932,6 +1061,7 @@ internal class ShopRead(
     }
 
     private suspend fun sample(why: ShopPageSampleRequestWhy): ShopSendState.Preview? {
+        resting?.cancelAndJoin()
         val page = withTimeoutOrNull(PAGE_TIMEOUT) { held.filterNotNull().first() } ?: return null
         if (why == ShopPageSampleRequestWhy.Missing || !loaded) {
             val start = rules.ordersUrl(site) ?: return null

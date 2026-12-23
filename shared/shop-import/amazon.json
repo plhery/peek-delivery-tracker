@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-14.2",
+  "version": "2026-12-23.1",
   "enabled": true,
   "samples": true,
   "paths": {
@@ -195,7 +195,7 @@
       ],
       "trackPaths": ["/gp/your-account/ship-track"],
       "skipPaths": ["/preship/", "/share"],
-      "overview": { "paths": ["/your-orders/pop"], "index": { "param": "packageId", "first": 1 } },
+      "overview": { "paths": ["/your-orders/pop"], "index": { "param": "packageId", "first": 1 }, "stage": "delivered" },
       "params": {
         "order": ["orderId", "orderID"],
         "shipment": ["shipmentId"],
@@ -226,6 +226,65 @@
         ".od-status-message", ".past-purchase-tile__asin-information-secondary-text-container",
         ".past-purchase-tile__asin-information-primary-text-container"
       ],
+      "returns": {
+        "links": [
+          { "path": "/spr/returns/prep", "param": "rmaId" },
+          { "path": "/spr/returns/cart", "param": "ref_", "is": "_rr_status_" },
+          { "path": "/your-orders/pop", "param": "returnUnitMappingId", "open": true }
+        ],
+        "text": [
+          ".delivery-box__primary-text", ".delivery-box__secondary-text", ".yohtmlc-shipment-status-primaryText",
+          ".yohtmlc-shipment-status-secondaryText", ".past-purchase-tile__asin-information-primary-text-container",
+          ".past-purchase-tile__asin-information-secondary-text-container"
+        ],
+        "offer": [
+          "(return|refund|replacement|exchange) (window|period)",
+          "(ruckgabe|rucksende|umtausch|widerrufs)(frist|zeitraum|fenster)",
+          "(periode|delai|fenetre) (de|du) retour",
+          "(plazo|periodo|ventana) (de|para) (la )?devol",
+          "(periodo|finestra|termine) (di|per il) reso",
+          "retour(periode|termijn|venster)"
+        ],
+        "kept": [
+          "(no need|n't need|n't have|not need|not have) to return|keep the item",
+          "nicht zuruck(zu)?(senden|schicken|geben|gesendet|geschickt|gegeben)",
+          "(pas|inutile) (besoin |necessaire )?(de |d'|a )?(etre )?(retourn|renvoy)",
+          "no (es necesario|hace falta|tienes que|tiene que|necesitas|necesita) (que )?(devolver|devuelva)",
+          "non (e necessario|devi|deve|occorre|serve) (restituire|rendere)",
+          "niet (te retourneren|terug)"
+        ],
+        "underWay": [
+          "return (is |was |has been )?(started|requested|initiated|in progress|in transit|on its way)|return request (is |was |has been )?(approved|accepted|received|submitted|sent)|(approved|accepted|received) your return request",
+          "refund.*(when|once|after) we('ve| have)? (receive|get)|(when|once|after) we('ve| have)? (receive|get).*refund",
+          "(rucksendung|retoure|ruckgabe) (ist |wurde )?(gestartet|begonnen|eingeleitet|angefordert|beantragt|angemeldet|unterwegs)|(rucksende|ruckgabe|retouren)(antrag|anfrage) (ist |wurde )?(genehmigt|angenommen|erhalten|gestellt)",
+          "erstatt.*(sobald|wenn|nachdem) wir|(sobald|wenn|nachdem) wir.*erstatt",
+          "retour (est |a ete )?(commence|demarre|lance|demande|initie|en cours|en transit|en route)|demande de retour (est |a ete )?(approuve|accepte|recu|envoye)",
+          "rembours.*(lorsque|quand|des que|une fois que) nous|(lorsque|quand|des que|une fois que) nous.*rembours",
+          "devolucion (esta )?(iniciada|solicitada|en curso|en camino|en transito)|solicitud de devolucion (ha sido |fue |esta )?(aprobada|aceptada|recibida|enviada)",
+          "reembols.*(cuando|una vez que|en cuanto) (recibamos|hayamos)|(cuando|una vez que|en cuanto) (recibamos|hayamos).*reembols",
+          "reso (e (stato )?)?(avviato|iniziato|richiesto|in corso|in transito)|richiesta di reso (e (stata )?)?(approvata|accettata|ricevuta|inviata)",
+          "rimbors.*(quando|dopo che|una volta che|non appena) (avremo|abbiamo|riceve)|(quando|dopo che|una volta che|non appena) (avremo|abbiamo|riceve).*rimbors",
+          "retour(zending)? (is )?(gestart|aangevraagd|aangemeld|onderweg)|retour(aanvraag|verzoek) (is )?(goedgekeurd|geaccepteerd|ontvangen|ingediend)",
+          "terugbeta.*(zodra|wanneer|nadat) we|(zodra|wanneer|nadat) we.*terugbeta"
+        ],
+        "back": [
+          "return (is |was |has been )?(complete|received|processed)|(received|processed) your return(?! request)",
+          "(rucksendung|retoure|ruckgabe) (ist |wurde )?(abgeschlossen|erhalten|eingegangen|bearbeitet)|(rucksendung|retoure) erhalten",
+          "retour (est |a ete )?(termine|complet|recu|traite|finalise)|(recu|traite) votre retour",
+          "devolucion (esta |se ha )?(complet|recibid|finalizad|procesad)|(recibido|procesado) (tu|su) devolucion",
+          "reso (e (stato )?)?(completato|completo|ricevuto|elaborato)|(ricevuto|elaborato) il (tuo |suo )?reso",
+          "retour(zending)? (is )?(voltooid|ontvangen|verwerkt)"
+        ],
+        "refunded": [
+          "^(refunded|returned|refund (issued|complete))|refund (has been|was) issued",
+          "^(erstattet|(ruck)?erstattung (veranlasst|abgeschlossen|erfolgt))|erstattung wurde (veranlasst|ausgestellt)",
+          "^(rembourse|remboursement (emis|effectue|termine))|remboursement a ete (emis|effectue)",
+          "^(reembolsado|reembolso (emitido|completado|realizado))|reembolso se ha (emitido|realizado)",
+          "^(rimborsato|rimborso (emesso|effettuato|completato))|rimborso e stato (emesso|effettuato)",
+          "^(terugbetaald|terugbetaling (uitgevoerd|voltooid|verwerkt))|terugbetaling is (uitgevoerd|verwerkt)"
+        ],
+        "stays": ["^(delivered|livree?|zugestellt|entregad[oa]|consegnat[oa]|bezorgd)( |$)"]
+      },
       "next": ["ul.a-pagination li.a-last a"],
       "more": {
         "state": { "css": "script[type='a-state']", "attr": "data-a-state", "key": "chunkState" },
@@ -276,7 +335,10 @@
         "place": ".tracking-event-location"
       },
       "updateStages": {
-        "delivered": ["delivered", "livré", "livrée", "zugestellt", "entregado", "consegnato", "bezorgd"],
+        "delivered": [
+          "delivered", "livré", "livrée", "zugestellt", "entregado", "consegnato", "bezorgd", "return started",
+          "return requested", "return complete", "your return is", "your refund will be processed when we receive"
+        ],
         "out_for_delivery": [
           "out for delivery", "en cours de livraison", "in zustellung", "wird heute zugestellt", "en reparto",
           "in consegna", "wordt vandaag bezorgd"

@@ -148,13 +148,135 @@ final class ShopReadingTests: XCTestCase {
         return parcel
     }
 
-    /// Amazon's first read: every package it lists is new, those the orders page says were delivered come last.
+    /// Amazon's first read: every package it lists is new; the pages of those the orders page says were delivered wait
+    /// until the list shows.
     func testAFirstReadOfAmazonOpensThePackagesStillToComeFirst() {
         let boxes = (1...14).map { box($0, delivered: $0 % 2 == 0) }
         let plan = ShopReading.trackPlan(listing(boxes + [boxes[0]]))
-        XCTAssertEqual(plan.open.map(\.shipment), ["S1", "S3", "S5", "S7", "S9", "S11", "S13", "S2", "S4", "S6"])
+        XCTAssertEqual(plan.open.map(\.shipment), ["S1", "S3", "S5", "S7", "S9", "S11", "S13"])
+        XCTAssertEqual(plan.later.map(\.shipment), ["S2", "S4", "S6"], "Ten pages at most, both together")
         XCTAssertEqual(plan.skipped, 0)
         XCTAssertTrue(plan.known.isEmpty && plan.unlisted.isEmpty)
+        // A read given up before it came to them leaves them to the next, which opens them after what is new; one it had
+        // no page left for stays closed.
+        let all = listing(boxes)
+        var last = ShopReadKept(readAt: Date(), orders: all, readings: [:], pages: [:])
+        last.later = [box(4).key, box(6).key]
+        let next = ShopReading.trackPlan(listing([box(15)] + boxes), last: last)
+        XCTAssertEqual(next.open.map(\.shipment), ["S15", "S1", "S3", "S5", "S7", "S9", "S11", "S13"])
+        XCTAssertEqual(next.later.map(\.shipment), ["S4", "S6"])
+        XCTAssertEqual(next.over, [])
+        // Those that find no room in this read either stay the next one's.
+        last.later = [2, 4, 6, 8, 10].map { box($0).key }
+        let full = ShopReading.trackPlan(all, last: last)
+        XCTAssertEqual(full.later.map(\.shipment), ["S2", "S4", "S6"])
+        XCTAssertEqual(full.over, [box(8).key, box(10).key])
+    }
+
+    /// The page of a package that goes back to the shop tells nothing more: it is opened only where an order waits for its
+    /// number, or for a parcel deleted from Peek. A parcel in Peek the server knows goes back isn't opened again.
+    func testAPackageThatGoesBackToAmazonKeepsItsTrackPageClosed() {
+        let now = Date(timeIntervalSince1970: 1_797_325_200)
+        var (back, over, stays) = (box(1), box(2, delivered: true), box(3))
+        back.returned = "under_way"
+        over.returned = "back"
+        stays.stays = true
+        let all = listing([back, over, stays])
+        let plan = ShopReading.trackPlan(all, now: now)
+        XCTAssertEqual(plan.open.map(\.shipment), ["S3"])
+        XCTAssertEqual(plan.later, [])
+        XCTAssertEqual(plan.skipped, 2)
+        let waiting = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z", shopOrder: over.order)
+        XCTAssertEqual(ShopReading.trackPlan(all, waiting: [waiting], now: now).open.map(\.shipment), ["S2", "S3"])
+        XCTAssertEqual(ShopReading.trackPlan(all, gone: [back.key], now: now).later.map(\.shipment), ["S1"])
+
+        // In Peek, one whose return the server hasn't heard of is read as before; one it has isn't.
+        var parcel = self.parcel(.inTransit)
+        let added = [stays.key: ShopImport(parcel: parcel.id)]
+        func open(phone: Bool) -> [String?] {
+            ShopReading.trackPlan(listing([stays]), added: added, shared: phone || !parcel.readsShopPage ? [] : [stays.key],
+                                  phone: phone ? [parcel.id] : [], parcels: [parcel], now: now).open.map(\.shipment)
+        }
+        XCTAssertEqual(open(phone: true), ["S3"])
+        XCTAssertEqual(open(phone: false), ["S3"])
+        parcel.shop?.returned = .underWay
+        XCTAssertEqual(open(phone: true), [])
+        XCTAssertEqual(open(phone: false), [])
+    }
+
+    /// What the orders pages say of a return goes to the server once, for the parcels in Peek added from that site: that
+    /// it has started, that the shop has the parcel back, or that it was called off, once the box says the package stays.
+    func testTheOrdersPageTellsOfTheReturnsOfTheParcelsInPeek() {
+        func told(_ returned: String?, stays: Bool? = nil, known: ShopReturn? = nil, site: String = "amazon.fr") -> [ShopReturnReading] {
+            var box = self.box(1, delivered: returned == nil)
+            (box.returned, box.returnText, box.stays) = (returned, returned == nil ? nil : "Retour lancé", stays)
+            var parcel = self.parcel(.delivered)
+            parcel.shop?.returned = known
+            let told = ShopReading.returns(listing([box, box, self.box(2)]), added: [box.key: ShopImport(parcel: parcel.id)],
+                                           parcels: [parcel, self.parcel(.inTransit)], site: site)
+            XCTAssertTrue(told.allSatisfy { $0.parcel == parcel.id })
+            return told.map(\.reading)
+        }
+        XCTAssertEqual(told("under_way"), [ShopReturnReading(state: .underWay, text: "Retour lancé")])
+        XCTAssertEqual(told("under_way", known: .underWay), [], "The server knows")
+        XCTAssertEqual(told("under_way", known: .back), [], "The shop has it: that is the end")
+        XCTAssertEqual(told("back"), [ShopReturnReading(state: .back, text: "Retour lancé")])
+        XCTAssertEqual(told("back", known: .underWay), [ShopReturnReading(state: .back, text: "Retour lancé")])
+        XCTAssertEqual(told("back", known: .back), [])
+        // Money back with nothing sent back is no return; it ends one under way.
+        XCTAssertEqual(told("refunded"), [])
+        XCTAssertEqual(told("refunded", known: .underWay), [ShopReturnReading(state: .back, text: "Retour lancé")])
+        // A box that says nothing of a return may say it in words Peek doesn't know: only one that stays calls it off.
+        XCTAssertEqual(told(nil, known: .underWay), [])
+        XCTAssertEqual(told(nil, stays: true, known: .underWay), [ShopReturnReading(state: .calledOff, text: nil)])
+        XCTAssertEqual(told(nil, stays: true), [])
+        XCTAssertEqual(told(nil, stays: true, known: .back), [])
+        XCTAssertEqual(told("swapped"), [], "What a later reader may say")
+        XCTAssertEqual(told("under_way", site: "amazon.de"), [], "Another site's parcel")
+        // A line that is no parcel in Peek, or whose parcel was deleted, tells nothing.
+        var box = self.box(1)
+        box.returned = "under_way"
+        XCTAssertTrue(ShopReading.returns(listing([box]), added: [:], parcels: [self.parcel(.delivered)], site: "amazon.fr").isEmpty)
+        XCTAssertTrue(ShopReading.returns(listing([box]), added: [box.key: ShopImport(parcel: UUID())], parcels: [], site: "amazon.fr").isEmpty)
+        XCTAssertTrue(ShopReading.returns(listing([box]), added: [box.key: ShopImport(order: UUID())], parcels: [], site: "amazon.fr").isEmpty)
+    }
+
+    /// A package that goes back to the shop is never ticked nor added by itself: with a number, it is with the delivered
+    /// ones under the shop's words; without, there is nothing to track.
+    func testAPackageThatGoesBackIsListedWithTheDelivered() throws {
+        var (box, other) = (self.box(1), self.box(2))
+        (box.returned, box.returnText) = ("under_way", "Remboursement à réception de l’article")
+        other.returned = "back"
+        let all = listing([box, other])
+        let moving = ShopReaderParcel(order: box.order, shipment: "S1", index: "0", stage: "in_transit", text: "Arrive jeudi",
+                                      number: "1Z999AA10123456784", carrier: "UPS")
+        let list = ShopReading.pickList(all, readings: [box.key: moving, other.key: ShopReaderParcel(stage: "returned", text: "Retourné")],
+                                        inPeek: [], shop: "Amazon")
+        XCTAssertTrue(list.onTheWay.isEmpty)
+        let picks = list.delivered.flatMap(\.picks)
+        XCTAssertEqual(picks.map(\.kind), [.delivered, .nothing])
+        XCTAssertEqual(picks.map(\.stage), [.delivered, .delivered])
+        XCTAssertEqual(picks.map(\.status), ["Remboursement à réception de l’article", "Retourné"])
+        XCTAssertEqual(ShopReading.automatic(list, seen: []).count, 0)
+        // Its Track page alone may say so, where the orders page is in words Peek doesn't know.
+        let said = ShopReading.pickList(listing([self.box(3)]), readings: [self.box(3).key: ShopReaderParcel(
+            stage: "returned", text: "Retourné", number: "1Z999AA10123456784", carrier: "UPS")], inPeek: [], shop: "Amazon")
+        XCTAssertEqual(said.delivered.flatMap(\.picks).map(\.kind), [.delivered])
+        // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
+        var refunded = self.box(4)
+        (refunded.returned, refunded.returnText) = ("refunded", "Remboursement effectué")
+        XCTAssertEqual(ShopReading.trackPlan(listing([refunded])).open.map(\.shipment), ["S4"])
+        let paid = ShopReading.pickList(listing([refunded]), readings: [refunded.key: moving], inPeek: [], shop: "Amazon")
+        XCTAssertEqual(paid.onTheWay.flatMap(\.picks).map(\.kind), [.onTheWay])
+        XCTAssertEqual(paid.onTheWay.flatMap(\.picks).map(\.status), ["Arrive jeudi"])
+        XCTAssertEqual(ShopReading.automatic(paid, seen: []).count, 1)
+        // In Peek, its line says what the shop says, its page unread.
+        let mine = ShopReading.pickList(listing([box]), readings: [:], inPeek: [], shop: "Amazon",
+                                        added: [box.key: ShopImport(parcel: UUID())])
+        let line = try XCTUnwrap((mine.onTheWay + mine.delivered).first?.picks.first)
+        XCTAssertEqual(line.kind, .inPeek)
+        XCTAssertEqual(line.status, "Remboursement à réception de l’article")
+        XCTAssertEqual(line.stage, .delivered)
     }
 
     /// A later one opens no page of a package the last read saw delivered, nor of one it listed and never opened that is
@@ -197,15 +319,15 @@ final class ShopReadingTests: XCTestCase {
         let (mine, other) = (box(1, delivered: true), box(2, delivered: true))
         let all = listing([mine, other])
         var last = ShopReadKept(readAt: now, orders: all, readings: [:], pages: [:])
-        XCTAssertEqual(ShopReading.trackPlan(all, last: last, now: soon).open, [])
-        XCTAssertEqual(ShopReading.trackPlan(all, last: last, gone: [mine.key], now: soon).open.map(\.shipment), ["S1"])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, now: soon), ShopTrackPlan(skipped: 2))
+        XCTAssertEqual(ShopReading.trackPlan(all, last: last, gone: [mine.key], now: soon).later.map(\.shipment), ["S1"])
         XCTAssertTrue(last.misses([mine.key], shop: "Amazon"))
         XCTAssertFalse(last.misses([], shop: "Amazon"))
         XCTAssertFalse(last.misses([box(3).key], shop: "Amazon"), "Not on the list")
         // The next read opened the page, or found it told nothing: it isn't opened again.
         let said = ShopReaderParcel(order: mine.order, shipment: "S1", index: "0", stage: "delivered", number: "1Z999AA10123456784", carrier: "UPS")
         let next = ShopReadKept(readAt: soon, orders: all, readings: [mine.key: said], pages: [mine.key: ShopPageSeen(at: soon)], gone: [mine.key])
-        XCTAssertEqual(ShopReading.trackPlan(all, last: next, gone: [mine.key], now: soon).open, [])
+        XCTAssertEqual(ShopReading.trackPlan(all, last: next, gone: [mine.key], now: soon).later, [])
         XCTAssertFalse(next.misses([mine.key], shop: "Amazon"))
         last.gone = [mine.key]
         XCTAssertFalse(last.misses([mine.key], shop: "Amazon"))
@@ -259,7 +381,8 @@ final class ShopReadingTests: XCTestCase {
             ShopReading.trackPlan(all, last: last, added: added, shared: [first.key, second.key], parcels: parcels, waiting: waiting, now: at)
         }
         let opened = plan(nil, at: now)
-        XCTAssertEqual(opened.open.map(\.shipment), ["S1", "S2", "S4", "S3", "S5"])
+        XCTAssertEqual(opened.open.map(\.shipment), ["S1", "S2", "S4"])
+        XCTAssertEqual(opened.later.map(\.shipment), ["S3", "S5"])
         var pages = ShopReading.pages(all, plan: opened, opened: [second.key: ShopReaderParcel(stage: "in_transit"), stuck.key: nil],
                                       failed: [first.key, over.key, new.key], last: nil, added: added, parcels: parcels, now: now)
         XCTAssertEqual(pages[first.key], ShopPageSeen(track: first.track, at: now))
@@ -269,10 +392,13 @@ final class ShopReadingTests: XCTestCase {
         pages[second.key]?.at = now.addingTimeInterval(-ShopReading.pageAgain)
         let last = ShopReadKept(readAt: now, orders: all, readings: [:], pages: pages)
         XCTAssertEqual(plan(last, at: soon).open.map(\.shipment), ["S2", "S1", "S4"])
-        XCTAssertEqual(plan(last, at: later).open.map(\.shipment), ["S2", "S1", "S4", "S3"])
+        XCTAssertEqual(plan(last, at: soon).later, [])
+        XCTAssertEqual(plan(last, at: later).open.map(\.shipment), ["S2", "S1", "S4"])
+        XCTAssertEqual(plan(last, at: later).later.map(\.shipment), ["S3"])
         let waiting = ParcelOrder(id: UUID(), label: "Lampe", createdAt: "2026-12-12T10:00:00Z", shopOrder: stuck.order)
         XCTAssertEqual(plan(last, waiting: [waiting], at: soon).open.map(\.shipment), ["S2", "S1", "S4"])
-        XCTAssertEqual(plan(last, waiting: [waiting], at: later).open.map(\.shipment), ["S2", "S1", "S4", "S5", "S3"])
+        XCTAssertEqual(plan(last, waiting: [waiting], at: later).open.map(\.shipment), ["S2", "S1", "S4", "S5"])
+        XCTAssertEqual(plan(last, waiting: [waiting], at: later).later.map(\.shipment), ["S3"])
     }
 
     /// The open parcels in Peek take the slots first, the one read longest ago before the others, those the orders pages

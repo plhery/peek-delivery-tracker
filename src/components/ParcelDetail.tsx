@@ -68,6 +68,7 @@ import {
   writtenAheadPlanLine,
   writtenAheadStep,
 } from '../lib/parcelStatus';
+import { returnShop } from '../lib/shopReturn';
 import { awaitingHandover, currentEvent, heldReturn, lookStage, returnInProgress, returnStart } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
@@ -241,7 +242,7 @@ export function ParcelDetail({
   const writtenOnly = writtenAheadOnly(parcel);
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
-  const stageNote = returning ? (parcel.archivedAt ? null : t('link.returning', { carrier: displayedCarrier.name }))
+  const stageNote = returning ? (parcel.archivedAt || returnShop(parcel) !== null ? null : t('link.returning', { carrier: displayedCarrier.name }))
     : writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
     : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
@@ -953,7 +954,7 @@ export function ParcelDetail({
       {waitingAt && <PickupPointCard point={waitingAt} />}
       {carrierSays && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">
         <span className="peekp-note__icon" aria-hidden="true"><Glyph name="info" /></span>
-        <div><strong>{t('link.carrierSays', { carrier: carrier.name })}</strong><blockquote>{carrierSays}</blockquote></div>
+        <div><strong>{t('link.carrierSays', { carrier: (returning && returnShop(parcel)) || carrier.name })}</strong><blockquote>{carrierSays}</blockquote></div>
       </div>}
       {quiet && <div className="detail__quiet"><NoteCard note={quiet} /></div>}
       {noteStore && <ParcelNote

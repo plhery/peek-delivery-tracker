@@ -722,7 +722,7 @@ struct ParcelDetailView: View {
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in
                     // progress sends the reader to the sender.
-                    if !parcel.isArchived, !frozen, parcel.heldReturn || parcel.returnInProgress {
+                    if !parcel.isArchived, !frozen, parcel.returnShop == nil, parcel.heldReturn || parcel.returnInProgress {
                         Text(localizer.text(parcel.returnInProgress ? "link.returning" : "parcel.returnUnderWay",
                                             ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
@@ -794,7 +794,7 @@ struct ParcelDetailView: View {
                     pickupPointCard(waitingAt, identity: branding)
                 }
                 if let words = carrierSays(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                    carrierSaysNote(words, carrier: carrier.displayName)
+                    carrierSaysNote(words, carrier: parcel.returnInProgress ? parcel.returnShop ?? carrier.displayName : carrier.displayName)
                 }
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
                 // for its handover has not gone quiet on the way: the card says the sender still has it.

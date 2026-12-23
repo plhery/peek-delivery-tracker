@@ -72,6 +72,21 @@ begin
       or not exists (select from public.tracking_events where package_id = parcel.id and provider_event_id = 'shop:amazon:0f1e2d3c') then
     raise exception 'The guest''s parcel was not summed up from its reading';
   end if;
+  -- The server decides on a reading by what the link's owner is shown of the import; a viewer learns nothing of it.
+  if not public.apply_link_shop_reading(phone#>>'{link,id}', key_a, 'amazon.fr', now(),
+      '{"shop_return": {"started_at": "2026-12-12T09:00:00.000Z"}}', '[]', null) then
+    raise exception 'The return of a guest''s parcel was not written';
+  end if;
+  again := public.parcel_link_view(phone#>>'{link,id}', key_a)->'package';
+  if again->>'shop_site' is distinct from 'amazon.fr' or again->>'shop_read_at' is null
+      or not again ?& array['shop_paused', 'shop_updates']
+      or again#>>'{shop_return,started_at}' is distinct from '2026-12-12T09:00:00.000Z' then
+    raise exception 'The owner is not shown the import of their parcel: %', again - 'tracking_number';
+  end if;
+  again := public.parcel_link_view(phone#>>'{link,id}')->'package';
+  if again is null or again ?| array['shop_site', 'shop_read_at', 'shop_paused', 'shop_updates', 'shop_return'] then
+    raise exception 'A viewer is shown the import of the parcel';
+  end if;
   begin
     perform public.apply_link_shop_reading(phone#>>'{link,id}', key_a, 'amazon.fr', now(), '{"carrier": "dhl"}', '[]', null);
     raise exception 'A reading changed the carrier';

@@ -36,14 +36,15 @@ enum ShopReadState: Equatable {
 /// that an outside carrier has now has its Track page read again, and the server is given the carrier's number it shows.
 /// An orders or Track page the reader doesn't understand
 /// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
-/// after they have loaded. A sign-in or check page stops it. A read that may add (`run(_:with:)`) adds by itself the
+/// after they have loaded. A sign-in or check page stops it. The Track pages of packages delivered already, which are only
+/// listed for the reader to add, come once the list shows (`rest`). A read that may add (`run(_:with:)`) adds by itself the
 /// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`), but none
 /// the reader deleted from Peek since it was added, which the list offers again (`ShopPick.deleted`). It ends
 /// with the list of what it found, or why there is none (`state`), and what the server is told (`outcome`), with the
 /// census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's site,
 /// and nothing leaves the device during a read but what it moves on in Peek: what it adds, an order kept without a
-/// number takes the first one its packages show, and the parcels the phone follows from the site hear what their Track
-/// pages say. What each line added became is kept on this device (`imports`, for `account`), and so is what the read found, which
+/// number takes the first one its packages show, the parcels the phone follows from the site hear what their Track pages
+/// say, and those going back to the shop what the orders page says. What each line added became is kept on this device (`imports`, for `account`), and so is what the read found, which
 /// shows the list again without reading (`show`). Where the shop's signed rules ask for them (`samples`), the reader may
 /// then send Peek the page masked (`sample`).
 @MainActor
@@ -124,6 +125,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         case failed
         /// A time `arm` set has come, by its number: a page's deadline, or the moment to read a page again.
         case timer(Int)
+        /// `rest` is to stop.
+        case halted
         case cancelled
     }
 
@@ -134,6 +137,14 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// The lines that give an order kept without a number its number (`number`): one that couldn't waits for the next
     /// read, and isn't added by itself in the order's place.
     private var numbering: Set<String> = []
+    /// What the read has found, while Track pages of delivered packages are left to open (`rest`).
+    private var left: Told?
+    /// Whether `run` left some for after its list, which isn't all the site has before `rest` has read them.
+    private(set) var hasRest = false
+    /// They are being opened.
+    private var resting: Task<Void, Never>?
+    /// The page is wanted for something else: they are left to the next read.
+    private var halted = false
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
          imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), sendsPages: Bool = true,
@@ -213,9 +224,92 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
+    /// What the orders and Track pages of a read told so far.
+    private struct Told {
+        let holding: Holding
+        let shop: String
+        /// The site's last read here, for Amazon's.
+        let last: ShopReadKept?
+        let orders: [ShopReaderOrder]
+        let wholeAt: Date?
+        let plan: ShopTrackPlan
+        /// What the Track pages said, by key: this read's, and the last one's that stand.
+        var readings: [String: ShopReaderParcel]
+        /// The pages opened, by key, with what they said: nil where the reader didn't understand one.
+        var seen: [String: ShopReaderParcel?] = [:]
+        /// The ones that didn't load.
+        var failed: Set<String> = []
+        /// The share links the shop gave, by key.
+        var shares: [String: String] = [:]
+        /// The delivered packages whose page is still to open.
+        var later: [ShopReaderPackage]
+
+        /// The Track pages the list goes by.
+        private var shown: [String: ShopReaderParcel] { plan.earlier.merging(readings) { _, read in read } }
+
+        /// The list as far as the read has come.
+        var list: ShopPickList {
+            ShopReading.pickList(orders, readings: shown, inPeek: holding.inPeek, shop: shop, added: holding.added,
+                                 shares: shares, gone: holding.gone)
+        }
+
+        /// What this device keeps of the read, `amazon`'s with what its next one goes by.
+        func kept(_ readAt: Date, amazon: Bool) -> ShopReadKept {
+            var kept = ShopReadKept(readAt: readAt, orders: orders, readings: shown, shares: shares, gone: Set(holding.gone.keys))
+            guard amazon else { return kept }
+            kept.wholeAt = wholeAt
+            kept.pages = ShopReading.pages(orders, plan: plan, opened: seen, failed: failed, last: last,
+                                           added: holding.added, parcels: holding.parcels, now: readAt)
+            let next = later.map(\.key) + plan.over
+            kept.later = next.isEmpty ? nil : next
+            return kept
+        }
+    }
+
+    /// Opens the Track pages of the delivered packages that `run` left for after its list, one at a time: each adds its
+    /// line as it is read. Those left where the reader closes the list, or a page asks them to sign in, are the next
+    /// read's. Answers whether it came to its end: not where there were none, nor where it was stopped (`halt`).
+    @discardableResult
+    func rest() async -> Bool {
+        guard left != nil, resting == nil else { return false }
+        halted = false
+        let reading = Task { await readRest() }
+        resting = reading
+        await withTaskCancellationHandler {
+            await reading.value
+        } onCancel: {
+            Task { @MainActor [weak self] in self?.halt() }
+        }
+        resting = nil
+        return !halted && !Task.isCancelled
+    }
+
+    /// Stops `rest`, whose page may still be used: to send it, or for a list its screen shows again.
+    private func halt() {
+        guard resting != nil, !halted else { return }
+        halted = true
+        post(.halted)
+    }
+
+    private func readRest() async {
+        defer { left = nil }
+        while !halted, let page, var told = left, !told.later.isEmpty {
+            let box = told.later.removeFirst()
+            let opened = await load(box, before: told.later.first, on: page, &told)
+            if halted { return }
+            if case .stopped = opened { return }
+            // Disconnected meanwhile, or read again elsewhere: what is kept of the site is no longer this read's.
+            if let imports, imports.kept(account, site: site.site)?.readAt != readAt { return }
+            left = told
+            imports?.keep(account, site: site.site, told.kept(readAt, amazon: amazon))
+            state = listed(told.list)
+        }
+    }
+
     private func read(_ holding: Holding, _ adder: Adder?) async -> ShopReadResultRequestOutcome? {
         became = holding.added
         gone = Set(holding.gone.keys)
+        left = nil
         let began = now()
         // What the site's last read found here: Amazon's reads don't do again what it settles.
         let before = imports?.kept(account, site: site.site)
@@ -231,9 +325,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var opened: Set<URL> = [start]
         var more = first.next
         var wholeAt: Date? = began
+        var older: [ShopReaderOrder] = []
         while opened.count < ShopReading.mostOrdersPages, let next = more.flatMap(URL.init(string:)) {
-            if let older = ShopReading.older(orders, last: earlier, added: holding.added, now: began) {
-                orders += older
+            if let past = ShopReading.older(orders, last: earlier, added: holding.added, now: began) {
+                older = past
                 wholeAt = earlier?.wholeAt
                 break
             }
@@ -253,6 +348,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             more = answer.next
         }
         let pages = opened.count
+        // What the pages say now, which the last read's older orders may not.
+        let current = orders
+        orders += older
         // A parcel added by its share link and still to come has its Track page read again: the server shows what it
         // says, and takes the number it shows until it lists one.
         let pageReads = holding.pageReads.merging(holding.numberWaits) { read, _ in read }
@@ -267,13 +365,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 .subtracting(pageReads.keys))
         }
         let tracks = plan.open
-        var readings = plan.known
-        // The pages opened, by key, with what they said: nil where the reader didn't understand one.
-        var seen: [String: ShopReaderParcel?] = [:]
-        // The ones that didn't load.
-        var failed: Set<String> = []
+        var told = Told(holding: holding, shop: rules.name, last: earlier, orders: orders, wholeAt: wholeAt, plan: plan,
+                        readings: plan.known, later: plan.later)
         var asks = 0
-        var shares: [String: String] = [:]
         var asked = 0
         var sharing = true
         readAt = now()
@@ -284,14 +378,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                                      seen: (imports?.seen(account, site: site.site) ?? []).union(holding.gone.keys),
                                      parcels: holding.parcels, guest: holding.guest, now: readAt)
         } ?? []
-        let steps = pages + asking.count + tracks.count
+        let steps = pages + asking.count + tracks.count + min(told.later.count, 1)
         // The list as far as the read has come, once the orders pages are read, then as each Track page is.
-        func fill() {
-            partial = ShopReading.pickList(orders, readings: plan.earlier.merging(readings) { _, read in read },
-                                           inPeek: holding.inPeek, shop: rules.name, added: holding.added, shares: shares,
-                                           gone: holding.gone)
-        }
-        fill()
+        partial = told.list
         for (index, wanted) in asking.enumerated() {
             progress = Double(pages + index) / Double(steps)
             if index > 0 { await wait(ShopReading.listedSharePause) }
@@ -301,76 +390,99 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                                      since: readAt.addingTimeInterval(-ShopReading.listedShareAgain))
             if cancelled { return nil }
             if shared == .none { break }
-            if case .link(let link) = shared { shares[wanted.package.key] = link }
+            if case .link(let link) = shared { told.shares[wanted.package.key] = link }
             if case .failed(let why) = shared { adder?.shareFailed(why) }
         }
         for (index, box) in tracks.enumerated() {
             progress = Double(pages + asking.count + index) / Double(steps)
-            guard let track = box.track.flatMap(URL.init(string:)) else { continue }
-            asks += 1
-            // The next page is told from this one, still loading, by its shipment: without one, this one loads to its end.
-            let early = index + 1 == tracks.count || tracks[index + 1].shipment != nil
-            guard let answer = await open(page, track, of: amazon ? box : nil, early: early) else {
-                if cancelled { return nil }
-                failed.insert(box.key)
-                continue
-            }
-            // The link kept of a package the orders pages no longer list may ask to sign in where they don't.
-            if answer.page == Self.signIn, plan.unlisted.contains(where: { $0.key == box.key }) {
-                failed.insert(box.key)
-                continue
-            }
-            if let stop = stopped(answer) { return stop }
-            guard answer.page == Self.track, answer.understood == true, let parcel = answer.parcel else {
-                seen.updateValue(nil, forKey: box.key)
-                continue
-            }
-            seen[box.key] = parcel
-            readings[box.key] = parcel
-            defer { fill() }
-            guard sharing, asked < ShopReading.mostShares,
+            if box.track != nil { asks += 1 }
+            let loaded = await load(box, before: index + 1 < tracks.count ? tracks[index + 1] : told.later.first, on: page, &told)
+            if cancelled { return nil }
+            if case .stopped(let answer) = loaded, let stop = stopped(answer) { return stop }
+            guard case .read(let parcel) = loaded else { continue }
+            defer { partial = told.list }
+            guard sharing, asked < ShopReading.mostShares, !box.goesBack,
                   ShopReading.shares(parcel, key: box.key, shop: rules.name, inPeek: holding.inPeek, added: holding.added)
             else { continue }
             asked += 1
             let shared = await share(page, key: box.key, asked: shareScript)
             if cancelled { return nil }
             switch shared {
-            case .link(let link): shares[box.key] = link
+            case .link(let link): told.shares[box.key] = link
             case .none: sharing = false
             case .failed(let why): adder?.shareFailed(why)
             }
         }
+        // The delivered packages come after the list, unless it has nothing without them.
+        while !told.later.isEmpty, listed(told.list) == .nothing {
+            progress = Double(steps - 1) / Double(steps)
+            let box = told.later.removeFirst()
+            if box.track != nil { asks += 1 }
+            let loaded = await load(box, before: told.later.first, on: page, &told)
+            if cancelled { return nil }
+            if case .stopped(let answer) = loaded, let stop = stopped(answer) { return stop }
+        }
         progress = 1
         adder?.readTime(site.site, Self.readTime(later: before != nil, now().timeIntervalSince(began), lists: pages,
                                                  opened: asks, skipped: plan.skipped))
-        let shown = plan.earlier.merging(readings) { _, read in read }
-        var kept = ShopReadKept(readAt: readAt, orders: orders, readings: shown, shares: shares, gone: Set(holding.gone.keys))
-        if amazon {
-            kept.wholeAt = wholeAt
-            kept.pages = ShopReading.pages(orders, plan: plan, opened: seen, failed: failed, last: earlier,
-                                           added: holding.added, parcels: holding.parcels, now: readAt)
-        }
-        imports?.keep(account, site: site.site, kept)
-        let list = ShopReading.pickList(orders, readings: shown, inPeek: holding.inPeek, shop: rules.name,
-                                        added: holding.added, shares: shares, gone: holding.gone)
+        imports?.keep(account, site: site.site, told.kept(readAt, amazon: amazon))
+        let list = told.list
         if let adder {
             // What the parcels in Peek hear is what this read's pages said, those off the orders pages too.
             let unlisted = plan.unlisted.map { ShopReaderOrder(order: $0.order, packages: [$0]) }
-            let said = ShopReading.pickList(orders + unlisted, readings: readings, inPeek: holding.inPeek, shop: rules.name,
-                                            added: holding.added, shares: shares)
+            let said = ShopReading.pickList(orders + unlisted, readings: told.readings, inPeek: holding.inPeek,
+                                            shop: rules.name, added: holding.added, shares: told.shares)
             await follow(said, holding.followed, adder)
             await number(list, holding, adder)
             await sendShared(said, orders, pageReads, waiting: Set(holding.numberWaits.keys), adder)
             await describe(list, holding, adder)
             adopt(list, holding)
+            await sendReturns(current, holding, adder)
         }
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         let found = listed(list) == .picking(list)
         if let adder {
             await addAutomatic(list, adder)
-            if let carrier { await link(asking, shares, to: carrier, adder) }
+            if let carrier { await link(asking, told.shares, to: carrier, adder) }
         }
+        if !told.later.isEmpty { left = told }
+        hasRest = left != nil
         return end(listed(list), found ? .read : .nothing)
+    }
+
+    /// What came of opening a Track page.
+    private enum Loaded {
+        /// The shop reader read it.
+        case read(ShopReaderParcel)
+        /// It didn't load, or the reader didn't understand it.
+        case nothing
+        /// The shop asks the reader to sign in, or for a check.
+        case stopped(ShopReaderAnswer)
+    }
+
+    /// Opens the Track page of `box`, the package `next` coming after it, and puts what it says in `told`.
+    private func load(_ box: ShopReaderPackage, before next: ShopReaderPackage?, on page: ShopWebPage,
+                      _ told: inout Told) async -> Loaded {
+        guard let track = box.track.flatMap(URL.init(string:)) else { return .nothing }
+        // The next page is told from this one, still loading, by its shipment: without one, this one loads to its end.
+        let early = next == nil || next?.shipment != nil
+        guard let answer = await open(page, track, of: amazon ? box : nil, early: early) else {
+            told.failed.insert(box.key)
+            return .nothing
+        }
+        // The link kept of a package the orders pages no longer list may ask to sign in where they don't.
+        if answer.page == Self.signIn, told.plan.unlisted.contains(where: { $0.key == box.key }) {
+            told.failed.insert(box.key)
+            return .nothing
+        }
+        if answer.page == Self.signIn || answer.page == Self.check { return .stopped(answer) }
+        guard answer.page == Self.track, answer.understood == true, let parcel = answer.parcel else {
+            told.seen.updateValue(nil, forKey: box.key)
+            return .nothing
+        }
+        told.seen[box.key] = parcel
+        told.readings[box.key] = parcel
+        return .read(parcel)
     }
 
     /// The list the read shows: to pick from, or all in Peek; nil while it reads, or where it found none or stopped.
@@ -517,6 +629,16 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 try await adder.reading(parcel, request)
                 if request.number != nil { adder.shareNumbered(site.site) } else { adder.shareRead(site.site) }
             } catch {}
+        }
+    }
+
+    /// Tells the server of the parcels in Peek whose return the orders pages just read (`orders`) say has started, has
+    /// ended or was called off (`ShopReading.returns`). The server counts them (`shop_import_returns_total`); one that
+    /// doesn't reach it waits for the next read.
+    private func sendReturns(_ orders: [ShopReaderOrder], _ holding: Holding, _ adder: Adder) async {
+        for (parcel, reading) in ShopReading.returns(orders, added: became, parcels: holding.parcels, site: site.site) {
+            try? await adder.reading(parcel, ShopReadingRequest(
+                site: site.site, rulesVersion: rules.version, readAt: ISO8601DateFormatter().string(from: readAt), returned: reading))
         }
     }
 
@@ -697,7 +819,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 if errorPage { continue }
             case .failed: return nil
             case .timer(let at) where at == deadline: return building
-            case .cancelled: return nil
+            case .cancelled, .halted: return nil
             case .attached, .timer: continue
             }
             let answer = ShopReaderAnswer.of(await page.evaluate(script))
@@ -1049,6 +1171,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         guard takesSamples, let page, !sampling else { return nil }
         sampling = true
         defer { sampling = false }
+        if let resting {
+            halt()
+            await resting.value
+        }
         if why == .missing {
             guard let start, await open(page, start) != nil else { return nil }
         }
@@ -1259,14 +1385,16 @@ final class ShopFinds: ObservableObject {
             attach?(read)
             let outcome = await read.run(ShopRead.holding(parcels, account: account, site: site.site, imports: imports),
                                          with: ShopRead.adder(parcels, client: client))
-            going = nil
             guard let outcome else {
+                going = nil
                 tried[site.site] = nil
                 return
             }
             read.ended(outcome, connections: connections, client: client)
             found.removeAll { $0.read.site.site == site.site }
             if let find = ShopFind.of(read, seen: imports.seen(account, site: site.site)) { found.append(find) }
+            await read.rest()
+            going = nil
         }
     }
 

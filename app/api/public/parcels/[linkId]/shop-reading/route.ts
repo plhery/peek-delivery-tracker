@@ -17,7 +17,9 @@ export const runtime = 'nodejs';
  * for the holder of its owner key alone (`X-Parcel-Key`): stored as an account's reading is
  * (POST /api/packages/{id}/shop-reading), on the link's own parcel. A parcel only the phone follows takes the updates as
  * its scans and summary, one the server follows from Amazon's share link shows them among its rows and is checked at
- * once with the carrier's number the page shows, and one its carrier follows takes none (409). Any other link, or a wrong key, is unavailable (404). Answers the parcel as its owner sees it.
+ * once with the carrier's number the page shows, and one its carrier follows takes none (409). Any of them takes what the
+ * shop's orders page says of its return. Any other link, or a wrong key, is unavailable (404). Answers the parcel as its
+ * owner sees it.
  */
 export const POST = apiRoute<LinkParameters>(async (context) => {
   const settings = openShopImport();
@@ -35,7 +37,7 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
     if (error instanceof HttpError && error.status === 404) return json(PARCEL_UNAVAILABLE, 404);
     throw error;
   }
-  if (!await service.applyLinkShopReading(linkId, keyHash!, reading.site, reading.write)) {
+  if (reading.write && !await service.applyLinkShopReading(linkId, keyHash!, reading.site, reading.write)) {
     reading.count('not_found');
     return json(PARCEL_UNAVAILABLE, 404);
   }

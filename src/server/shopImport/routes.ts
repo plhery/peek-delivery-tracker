@@ -3,11 +3,11 @@ import 'server-only';
 import type { NextRequest } from 'next/server';
 import { HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
-import { recordShopImportRead, recordShopImportReading, recordShopImportSettings } from '../metrics';
+import { recordShopImportRead, recordShopImportReading, recordShopImportReturn, recordShopImportSettings } from '../metrics';
 import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopImportWho } from './access';
-import { keptShopUpdates, readShopReading, shopEventRows } from './readings';
+import { keptShopUpdates, nextShopReturn, readShopReading, readShopReturn, shopEventRows } from './readings';
 import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
 import { shopFollow, type ShopFollow } from './served';
 import type { ShopImportSettings } from './settings';
@@ -102,7 +102,8 @@ export interface CheckedShopReading {
   rules: ShopRules;
   site: string;
   follow: ShopFollow;
-  write: ShopReadingWrite;
+  /** Null for a return the parcel holds already: nothing to write. */
+  write: ShopReadingWrite | null;
   /**
    * The number the reading gives a parcel the server follows from a share link, where the parcel doesn't hold it yet:
    * once written, the parcel is checked at once, which asks that carrier with it, or lists it where only the shop's
@@ -118,7 +119,8 @@ export interface CheckedShopReading {
  * null for none (readings.ts): 404 for a parcel not added from a shop, 409 for one its carrier follows or whose site is
  * paused, 400 for a malformed reading. A parcel only the phone follows takes the updates as its scans and summary; one
  * the server follows from a link keeps them beside its rows (`shop_updates`), and the carrier's number the page shows
- * (`shop_number`). Each refusal is counted.
+ * (`shop_number`). Its return, which the orders page tells, is taken for any of them (`shop_return`). Each refusal is
+ * counted, and each step of a return.
  */
 export function checkedShopReading(parcel: JsonObject | null, settings: ShopImportSettings, body: JsonObject, who: ShopImportWho): CheckedShopReading {
   const site = typeof parcel?.shop_site === 'string' ? parcel.shop_site : null;
@@ -128,13 +130,22 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     throw new HttpError(404, 'Package not found');
   }
   const follow = shopFollow(parcel);
-  if (follow === 'carrier') {
+  const returned = readShopReturn(body, site);
+  if (follow === 'carrier' && !returned) {
     recordShopImportReading(rules.shop, site, follow, 'carrier', who);
     throw new HttpError(409, 'Its carrier tells this parcel\'s updates');
   }
   if (!shopSiteEnabled(settings, rules.shop, site)) {
     recordShopImportReading(rules.shop, site, follow, 'paused', who);
     throw new HttpError(409, 'Import from that site is paused', undefined, { code: 'shop_paused' });
+  }
+  if (returned) {
+    const step = nextShopReturn(parcel.shop_return, returned);
+    return { rules, site, follow, write: step && { readAt: returned.readAt, values: { shop_return: step.next as JsonObject | null }, events: [], updates: null },
+      number: null, count: (outcome) => {
+        recordShopImportReading(rules.shop, site, follow, outcome, who);
+        if (outcome === 'stored' && step) recordShopImportReturn(rules.shop, site, step.change, who);
+      } };
   }
   const reading = readShopReading(body, rules, site);
   // Only a parcel the server follows from a share link takes a number, checked at once where it is new to the parcel.

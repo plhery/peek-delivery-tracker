@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { createHash } from 'node:crypto';
-import type { ApiStage } from '../../generated/apiContract';
+import type { ApiShopReturn, ApiStage } from '../../generated/apiContract';
 import { HttpError } from '../api';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopRules } from './rules';
@@ -19,6 +19,10 @@ import type { ShopRules } from './rules';
  *   outside carrier's makes the check ask that carrier with it, as the parcel's delivery partner, and follow the parcel
  *   there once it has scanned it; the shop's own (Amazon Logistics') is listed beside the link;
  * - a parcel the server follows from a carrier's number: the carrier gives the scans, and a reading is refused.
+ *
+ * That the parcel goes back to the shop is said on the shop's orders page alone, for any of them and long after its
+ * delivery (`readShopReturn`): it is kept beside the parcel's rows too (`packages.shop_return`), whose stage stays the
+ * delivery's, so nothing is checked again and calling the return off leaves the parcel delivered.
  */
 
 /** Updates a reading keeps, the newest. */
@@ -58,6 +62,23 @@ export interface ShopReading {
   number: string | null;
 }
 
+/** How far a parcel's return to its shop has come, `called_off` where the orders page says nothing of one any more. */
+const RETURN_STATES: ReadonlySet<unknown> = new Set<ApiShopReturn>(['under_way', 'back', 'called_off']);
+
+export interface ShopReturnReading {
+  readAt: string;
+  state: ApiShopReturn;
+  text: string | null;
+}
+
+/** A parcel's return as it is stored (`packages.shop_return`): when each step was first read, in the shop's words. */
+export interface ShopReturn {
+  started_at?: string;
+  text?: string | null;
+  back_at?: string;
+  back_text?: string | null;
+}
+
 function text(value: unknown, name: string, most: number): string | null {
   if (value === undefined || value === null) return null;
   if (typeof value !== 'string') throw new HttpError(400, `${name} must be text`);
@@ -86,20 +107,54 @@ function updateId(shop: string, site: string, occurredAt: string, words: string)
   return `shop:${shop}:${hash.slice(0, 32)}`;
 }
 
-/** Reads a reading's body for a parcel of `site`; anything malformed is a 400. */
-export function readShopReading(body: JsonObject, rules: ShopRules, site: string, now = new Date()): ShopReading {
+/** What every reading says: the site its parcel came from, the rules its page was read with, and when. */
+function readFrom(body: JsonObject, site: string, now: Date): { rulesVersion: string; readAt: string } {
   if (body.site !== site) throw new HttpError(400, 'site must be the site the parcel came from');
   const rulesVersion = text(body.rulesVersion, 'rulesVersion', 40);
   if (!rulesVersion) throw new HttpError(400, 'Send rulesVersion');
-  let readAt = now.toISOString();
-  if (body.readAt !== undefined) {
-    if (typeof body.readAt !== 'string' || !DATE_TIME.test(body.readAt)) throw new HttpError(400, 'readAt must be a date and time');
-    const at = Date.parse(body.readAt);
-    if (!(at > now.getTime() - OLDEST_READING_MS && at < now.getTime() + LATEST_READING_MS)) {
-      throw new HttpError(400, 'readAt must be within the last day');
-    }
-    readAt = new Date(Math.min(at, now.getTime())).toISOString();
+  if (body.readAt === undefined) return { rulesVersion, readAt: now.toISOString() };
+  if (typeof body.readAt !== 'string' || !DATE_TIME.test(body.readAt)) throw new HttpError(400, 'readAt must be a date and time');
+  const at = Date.parse(body.readAt);
+  if (!(at > now.getTime() - OLDEST_READING_MS && at < now.getTime() + LATEST_READING_MS)) {
+    throw new HttpError(400, 'readAt must be within the last day');
   }
+  return { rulesVersion, readAt: new Date(Math.min(at, now.getTime())).toISOString() };
+}
+
+/**
+ * What the orders page says of the parcel's return, or null for a reading of its Track page. The two come from two
+ * pages, so a reading that says both is a 400.
+ */
+export function readShopReturn(body: JsonObject, site: string, now = new Date()): ShopReturnReading | null {
+  if (body.returned === undefined) return null;
+  const { readAt } = readFrom(body, site, now);
+  if (['status', 'expectedDelivery', 'updates', 'number'].some((key) => body[key] !== undefined)) {
+    throw new HttpError(400, 'Send returned without the Track page\'s reading');
+  }
+  if (!isRecord(body.returned) || !RETURN_STATES.has(body.returned.state)) {
+    throw new HttpError(400, 'returned.state must be under_way, back or called_off');
+  }
+  return { readAt, state: body.returned.state as ApiShopReturn, text: text(body.returned.text, 'returned.text', 200) };
+}
+
+/** What a reading changes in a parcel's return. */
+export type ShopReturnChange = 'started' | 'back' | 'called_off';
+
+/**
+ * A parcel's return after a reading, with what changed, or null where nothing did: each step keeps the first time it was
+ * read. One the shop has back stays so, whatever its orders page says or leaves out later; one no longer said is off.
+ */
+export function nextShopReturn(stored: unknown, reading: ShopReturnReading): { next: ShopReturn | null; change: ShopReturnChange } | null {
+  const kept: ShopReturn | null = isRecord(stored) ? stored : null;
+  if (kept?.back_at) return null;
+  if (reading.state === 'called_off') return kept ? { next: null, change: 'called_off' } : null;
+  if (reading.state === 'back') return { next: { ...kept, back_at: reading.readAt, back_text: reading.text }, change: 'back' };
+  return kept?.started_at ? null : { next: { started_at: reading.readAt, text: reading.text }, change: 'started' };
+}
+
+/** Reads a reading's body for a parcel of `site`; anything malformed is a 400. */
+export function readShopReading(body: JsonObject, rules: ShopRules, site: string, now = new Date()): ShopReading {
+  const { rulesVersion, readAt } = readFrom(body, site, now);
   const status = body.status === undefined || body.status === null ? {} : body.status;
   if (!isRecord(status)) throw new HttpError(400, 'status must be an object');
   let expectedDelivery: string | null | undefined;

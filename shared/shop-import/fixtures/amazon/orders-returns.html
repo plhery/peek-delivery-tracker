@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Written by hand for Peek's tests, after the shape public order readers describe: made-up orders, items and ids. Orders
+     going back to the shop: a return's status link names it (`rmaId`), and is there with no name for a refund whose item
+     stays; the link to a delivered item's overview names the returned unit. -->
+<html lang="en-GB"><head><meta charset="utf-8"><title>Your Orders</title></head><body>
+<div class="your-orders-content-container">
+  <h1>Your Orders</h1>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 1 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000010</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Your refund will be processed when we receive your item.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0010">Desk lamp, warm white</a></div></div>
+      <span class="track-package-button"><a href="/progress-tracker/package?orderId=402-0000000-0000010&amp;shipmentId=SynthShip10&amp;packageIndex=0">Track package</a></span>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 2 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000011</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Return started</span></div>
+        <div class="a-row"><span class="delivery-box__secondary-text">Drop off the item by 20 December.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0011">Rain jacket, blue</a></div></div>
+      <span class="track-package-button"><a href="/progress-tracker/package?orderId=402-0000000-0000011&amp;shipmentId=SynthShip11&amp;packageIndex=0">Track package</a></span>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000011&amp;rmaId=SynthReturn11&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000011&amp;lineItemId=synthline11&amp;shipmentId=SynthShip11&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 3 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000012</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Return complete</span></div>
+        <div class="a-row"><span class="delivery-box__secondary-text">Your return is complete. Your refund has been issued.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0012">Yoga mat</a></div></div>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000012&amp;rmaId=SynthReturn12&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000012&amp;lineItemId=synthline12&amp;shipmentId=SynthShip12&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 4 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000013</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Refunded</span></div>
+        <div class="a-row"><span class="delivery-box__secondary-text">Your return is in transit. Your refund has been issued.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0013">Kettle, 1.7 L</a></div></div>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000013&amp;rmaId=SynthReturn13&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000013&amp;lineItemId=synthline13&amp;shipmentId=SynthShip13&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 5 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000014</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Refunded</span></div>
+        <div class="a-row"><span class="delivery-box__secondary-text">There's no need to return your item. Your refund has been issued.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0014">Glass bowl</a></div></div>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000014&amp;rmaId=&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000014&amp;lineItemId=synthline14&amp;shipmentId=SynthShip14&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 6 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000015</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Refund issued</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0015">Phone case</a></div></div>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000015&amp;rmaId=SynthReturn15&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000015&amp;lineItemId=synthline15&amp;shipmentId=SynthShip15&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Delivered 9 December</span></div>
+        <div class="a-row"><span class="delivery-box__secondary-text">Package was left near the front door.</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0016">Screen protector</a></div></div>
+      <span class="track-package-button"><a href="/progress-tracker/package?orderId=402-0000000-0000015&amp;shipmentId=SynthShip16&amp;packageIndex=0">Track package</a></span>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000015&amp;lineItemId=synthline16&amp;shipmentId=SynthShip16&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=">View your item</a>
+    </div>
+  </div>
+
+  <div class="order-card js-order-card">
+    <div class="order-header">
+      <span class="order-date-invoice-item">Order placed 7 December 2026</span>
+      <div class="yohtmlc-order-id"><span>Order #</span> <span dir="ltr">402-0000000-0000016</span></div>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Return started</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0017">Running shoes, 42</a></div></div>
+      <a href="/spr/returns/prep?orderId=402-0000000-0000016&amp;rmaId=SynthReturn17&amp;ref_=ppx_yo2ov_dt_b_return">View return/refund status</a>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000016&amp;lineItemId=synthline17&amp;shipmentId=SynthShip17&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=1%231">View your item</a>
+    </div>
+    <div class="delivery-box">
+      <div class="js-shipment-info-container">
+        <div class="a-row"><span class="delivery-box__primary-text">Delivered 9 December</span></div>
+      </div>
+      <div class="yohtmlc-item"><div class="yohtmlc-product-title"><a href="/dp/B0SYNTH0018">Running socks</a></div></div>
+      <a href="/your-orders/pop?ref=ppx_yo2ov_dt_b_pop&amp;orderId=402-0000000-0000016&amp;lineItemId=synthline18&amp;shipmentId=SynthShip17&amp;packageId=1&amp;asin=B0SYNTH0000&amp;returnUnitMappingId=">View your item</a>
+    </div>
+  </div>
+</div>
+</body></html>

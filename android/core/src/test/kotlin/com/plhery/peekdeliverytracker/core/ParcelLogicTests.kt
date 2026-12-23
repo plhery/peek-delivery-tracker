@@ -21,16 +21,20 @@ import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.FriendStamp
 import com.plhery.peekdeliverytracker.core.api.FriendsSnapshot
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.NativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
 import com.plhery.peekdeliverytracker.core.api.PackageListResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
 import com.plhery.peekdeliverytracker.core.api.RecipientAction
+import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopReturn
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -1427,6 +1431,13 @@ class ParcelLogicTests {
         assertEquals("Return in progress", localizer.parcelStatus(short, now))
         assertNull(short.returnStart)
         assertNull(localizer.parcelReturningSince(short, now))
+
+        // Its shop alone says so: its reader sends it back, so nothing says since when it is on its way.
+        assertNull(back.returnShop)
+        val sent = back.copy(shop = ParcelShop(site = "amazon.de", returned = ShopReturn.UnderWay), fromShop = FromShop(ShopId.Amazon, "Amazon"))
+        assertEquals("Amazon", sent.returnShop)
+        assertEquals("Return in progress", localizer.parcelStatus(sent, now))
+        assertNull(localizer.parcelReturningSince(sent, now))
 
         // Only its label so far, by a carrier that writes its route ahead: it waits neither for its sender nor for the
         // written delivery.

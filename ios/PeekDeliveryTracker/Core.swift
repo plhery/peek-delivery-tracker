@@ -1285,9 +1285,10 @@ final class Localizer: ObservableObject {
         return deliveryWindow(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
-    /// "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it.
+    /// "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. Nil for
+    /// one its shop alone says is being returned (`Parcel.returnShop`).
     func parcelReturningSince(_ parcel: Parcel, now: Date = Date()) -> String? {
-        guard let day = parcel.returnStart?.displayDate else { return nil }
+        guard parcel.returnShop == nil, let day = parcel.returnStart?.displayDate else { return nil }
         return text("link.returningSince", ["date": deliveryDate(day, now: now)])
     }
 

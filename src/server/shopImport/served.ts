@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { requiresAmazonAccount } from '../../lib/amazon';
 import { isOrderStage } from '../../lib/orderStages';
 import { fromShop } from '../../lib/shops';
+import { returnScan } from '../returnInProgress';
 import { isRecord, type JsonObject } from '../types';
 
 /**
@@ -32,7 +33,7 @@ function updateUuid(id: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${((parseInt(hex[16]!, 16) & 0x3) | 0x8).toString(16)}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
-const SHOP_COLUMNS = ['shop_site', 'shop_read_at', 'shop_paused', 'shop_updates'] as const;
+const SHOP_COLUMNS = ['shop_site', 'shop_read_at', 'shop_paused', 'shop_updates', 'shop_return'] as const;
 
 /**
  * A stored package row as it is served with its shop: `from_shop` names the shop it was bought from (lib/shops.ts),
@@ -65,15 +66,21 @@ function withShopPage(row: JsonObject): JsonObject {
  * A stored package row as it is served once its shop's reading is merged: `shop` says the site it came from, when the
  * phone last read it and whether reading is paused; a parcel the server follows from a link shows the phone's updates
  * among its rows, in place of a row of the server's in the same stage seen within 12 hours without a time of its own.
- * Rows without a shop's site are served as they are, without the columns.
+ * One that goes back to the shop says how far (`shop.returned`) and shows its steps among its rows, whoever follows it
+ * (`returnRows`), unless the carrier's own rows tell of the return under way. Rows without a shop's site are served as they are, without the columns.
  */
 function withShopSite(row: JsonObject): JsonObject {
   if (!SHOP_COLUMNS.some((column) => column in row)) return row;
-  const { shop_site: site, shop_read_at: readAt, shop_paused: paused, shop_updates: stored, ...rest } = row;
+  const { shop_site: site, shop_read_at: readAt, shop_paused: paused, shop_updates: stored, shop_return: goesBack, ...rest } = row;
   if (typeof site !== 'string' || !site) return rest;
-  const shop = { site, read_at: typeof readAt === 'string' ? readAt : null, paused: typeof paused === 'string' ? paused : null };
+  const said = isRecord(goesBack) ? goesBack : null;
+  // Where the parcel's carrier says itself that it is on its way back, its scans tell the return, with their times and
+  // places: the shop's word is left out until the shop has it back.
+  const returned = said && !said.back_at && returnScan(rest, scans(rest)) ? null : said;
+  const shop = { site, read_at: typeof readAt === 'string' ? readAt : null, paused: typeof paused === 'string' ? paused : null,
+    ...returned ? { returned: returned.back_at ? 'back' : 'under_way' } : {} };
   const updates = shopFollow(rest) === 'server' && Array.isArray(stored) ? stored.filter(isRecord) : [];
-  if (!updates.length || !Array.isArray(rest.tracking_events)) return { ...rest, shop };
+  if (!(updates.length || returned) || !Array.isArray(rest.tracking_events)) return { ...rest, shop };
   const packageId = String(rest.id ?? '');
   const phone = updates.flatMap((update): JsonObject[] => {
     const occurred = typeof update.occurred_at === 'string' ? Date.parse(update.occurred_at) : NaN;
@@ -89,5 +96,27 @@ function withShopSite(row: JsonObject): JsonObject {
   const sameStep = (event: JsonObject) => event.observed === true && phone.some((update) => update.stage === event.stage
     && Math.abs(Date.parse(String(update.occurred_at)) - Date.parse(String(event.occurred_at))) <= SAME_STEP_MS);
   const kept = rest.tracking_events.filter((event) => !isRecord(event) || !sameStep(event));
-  return { ...rest, shop, tracking_events: [...kept, ...phone] };
+  return { ...rest, shop, tracking_events: [...kept, ...phone, ...returned ? returnRows(packageId, site, returned) : []] };
+}
+
+const scans = (row: JsonObject): JsonObject[] => Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord) : [];
+
+/**
+ * The rows of a parcel that goes back to its shop, at the times the phone first read each step on the orders page, which
+ * gives none: the problem that starts a return, said as a carrier's scan says it (`return_state`, returnInProgress.ts),
+ * and the parcel back with the shop.
+ */
+function returnRows(packageId: string, site: string, returned: JsonObject): JsonObject[] {
+  const row = (step: 'started' | 'back', at: unknown, words: unknown, stage: string, more: JsonObject): JsonObject[] => {
+    const seen = typeof at === 'string' ? Date.parse(at) : NaN;
+    if (!Number.isFinite(seen)) return [];
+    const when = new Date(seen).toISOString();
+    const source = `shop:${site}:return-${step}`;
+    return [{
+      id: updateUuid(`${packageId}:${source}`), package_id: packageId, stage, description: typeof words === 'string' ? words : '',
+      location: null, occurred_at: when, stored_at: when, provider_event_id: source, observed: true, ...more,
+    }];
+  };
+  return [...row('started', returned.started_at, returned.text, 'exception', { return_state: 'under_way' }),
+    ...row('back', returned.back_at, returned.back_text, 'returned', {})];
 }

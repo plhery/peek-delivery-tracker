@@ -169,6 +169,16 @@ describe('Import from shops for guests', () => {
       expect(counted).toHaveBeenCalledExactlyOnceWith('amazon', 'amazon.fr', 'phone', 'stored', 'guest');
     });
 
+    it('takes the orders page\'s word on a parcel\'s return, its carrier\'s too', async () => {
+      find({}, { carrier: 'colissimo', tracking_number: '6A12345678901' });
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyLinkShopReading').mockResolvedValue(true);
+      const counted = vi.spyOn(metrics, 'recordShopImportReturn');
+      expect((await post({ site: 'amazon.fr', rulesVersion: '2026-12-23.1', returned: { state: 'back', text: 'Return complete' } })).status).toBe(200);
+      expect(apply).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, 'amazon.fr', { readAt: '2026-12-12T10:00:00.000Z',
+        values: { shop_return: { back_at: '2026-12-12T10:00:00.000Z', back_text: 'Return complete' } }, events: [], updates: null });
+      expect(counted).toHaveBeenCalledExactlyOnceWith('amazon', 'amazon.fr', 'back', 'guest');
+    });
+
     it('gives a parcel Peek follows from Amazon\'s link the carrier\'s number its page shows, and checks it at once', async () => {
       find({}, { carrier: 'amazon-order', tracking_number: 'AMZORDERTEST1' });
       const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyLinkShopReading').mockResolvedValue(true);

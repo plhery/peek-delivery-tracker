@@ -875,25 +875,46 @@ private typealias ShopReadPageRepresentable = UIViewRepresentable
 #endif
 
 /// The read's page, made in a web view of the site's own data store and given to the read, which loads it, or the one
-/// it was read in already (a read on opening's, under the app's tabs); it stops as it leaves.
+/// it was read in already (a read on opening's, under the app's tabs); it stops as the last view showing it leaves.
 struct ShopReadPageView: ShopReadPageRepresentable {
     let read: ShopRead
 
     #if os(macOS)
-    func makeNSView(context: Context) -> WKWebView { make() }
+    func makeNSView(context: Context) -> WKWebView { make(context.coordinator) }
     func updateNSView(_ web: WKWebView, context: Context) {}
-    static func dismantleNSView(_ web: WKWebView, coordinator: ()) { web.stopLoading() }
+    static func dismantleNSView(_ web: WKWebView, coordinator: Shown) { coordinator.leave() }
     #else
-    func makeUIView(context: Context) -> WKWebView { make() }
+    func makeUIView(context: Context) -> WKWebView { make(context.coordinator) }
     func updateUIView(_ web: WKWebView, context: Context) {}
-    static func dismantleUIView(_ web: WKWebView, coordinator: ()) { web.stopLoading() }
+    static func dismantleUIView(_ web: WKWebView, coordinator: Shown) { coordinator.leave() }
     #endif
 
-    private func make() -> WKWebView {
-        if let page = read.page as? WebKitShopPage { return page.web }
-        let page = WebKitShopPage(owner: read)
-        read.page = page
+    func makeCoordinator() -> Shown { Shown() }
+
+    private func make(_ shown: Shown) -> WKWebView {
+        let page = read.page as? WebKitShopPage ?? WebKitShopPage(owner: read)
+        if read.page == nil { read.page = page }
+        shown.show(page)
         return page.web
+    }
+
+    /// The page one view shows. The list opened from the parcel list takes the page of a read still under the tabs,
+    /// whose own view leaves after it: that must not stop the load under way.
+    @MainActor
+    final class Shown {
+        private var page: WebKitShopPage?
+
+        func show(_ page: WebKitShopPage) {
+            page.views += 1
+            self.page = page
+        }
+
+        func leave() {
+            guard let page else { return }
+            self.page = nil
+            page.views -= 1
+            if page.views == 0 { page.web.stopLoading() }
+        }
     }
 }
 

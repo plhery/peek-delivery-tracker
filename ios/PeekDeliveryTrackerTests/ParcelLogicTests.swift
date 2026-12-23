@@ -2912,6 +2912,14 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(short.returnStart)
         XCTAssertNil(localizer.parcelReturningSince(short, now: now))
 
+        // Its shop alone says so: its reader sends it back, so nothing says since when it is on its way.
+        XCTAssertNil(back.returnShop)
+        var sent = back
+        (sent.shop, sent.fromShop) = (ParcelShop(site: "amazon.de", returned: .underWay), FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(sent.returnShop, "Amazon")
+        XCTAssertEqual(localizer.parcelStatus(sent, now: now), "Return in progress")
+        XCTAssertNil(localizer.parcelReturningSince(sent, now: now))
+
         // Only its label so far, by a carrier that writes its route ahead: it waits neither for its sender nor for the
         // written delivery.
         var label = makeParcel(id: id, events: [event(id, .registered, "2026-12-01T10:00:00Z")])

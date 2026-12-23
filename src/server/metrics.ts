@@ -97,6 +97,7 @@ interface PrometheusRuntime {
   shopImportSettingsTotal: Counter<'platform' | 'who'>;
   shopImportAddedTotal: Counter<'shop' | 'site' | 'follow' | 'platform' | 'who'>;
   shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome' | 'who'>;
+  shopImportReturnTotal: Counter<'shop' | 'site' | 'step' | 'who'>;
   shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform' | 'who'>;
   shopImportSampleTotal: Counter<'shop' | 'site' | 'why' | 'platform' | 'outcome'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
@@ -425,6 +426,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'shop_import_readings_total',
       help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading, POST /api/public/parcels/:linkId/shop-reading), by shop, site, who follows the parcel, outcome (stored, paused, carrier: refused for a parcel its carrier follows, not_found) and who (account, guest).',
       labelNames: ['shop', 'site', 'follow', 'outcome', 'who'] as const,
+      registers: [registry],
+    }),
+    shopImportReturnTotal: new Counter({
+      name: 'shop_import_returns_total',
+      help: 'Import from shops: returns the shop\'s orders page told of for parcels an app added, each step once, by shop, site, step (started, back, called_off) and who (account, guest).',
+      labelNames: ['shop', 'site', 'step', 'who'] as const,
       registers: [registry],
     }),
     shopImportReadTotal: new Counter({
@@ -1099,6 +1106,11 @@ export function recordShopImportAdded(shop: string, site: string, follow: string
 export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'not_found',
   who: 'account' | 'guest'): void {
   count(runtime.shopImportReadingTotal, 'shop_import_readings_total', { shop, site, follow, outcome, who });
+}
+
+/** Import from shops: a step of a parcel's return to its shop, read on the shop's orders page. */
+export function recordShopImportReturn(shop: string, site: string, step: 'started' | 'back' | 'called_off', who: 'account' | 'guest'): void {
+  count(runtime.shopImportReturnTotal, 'shop_import_returns_total', { shop, site, step, who });
 }
 
 /** Import from shops: how a read of a shop's site ended on the phone. */

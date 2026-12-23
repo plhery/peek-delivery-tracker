@@ -56,6 +56,7 @@ const PACKAGE_COLUMNS = [
   'shop_read_at',
   'shop_paused',
   'shop_updates',
+  'shop_return',
   // The shop's order link it came from (shopWaits.ts), served as `shop_page`, and the stage the shop gives it.
   'shop_wait_id',
   'shop_stage',
@@ -788,6 +789,8 @@ export class SupabaseClient {
       ['archived_at', 'is.null'],
       // A parcel its owner marked as delivered goes as long after the mark.
       ['or', `(and(current_stage.eq.delivered,last_synced_at.lt.${before}),marked_delivered_at.lt.${before})`],
+      // One going back to its shop goes as long after its return's last step (shopImport/readings.ts).
+      ['or', `(shop_return.is.null,shop_return->>back_at.lt.${before},and(shop_return->>back_at.is.null,shop_return->>started_at.lt.${before}))`],
       // A one-off parcel has no list to leave: it is forgotten with its links.
       ['one_off', 'is.false'],
     ]);

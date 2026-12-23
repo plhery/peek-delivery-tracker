@@ -8363,8 +8363,8 @@
     {
       "type": "timeseries",
       "id": 100,
-      "title": "Import from shops: the phone's reads and readings, and the pages readers sent, per day",
-      "description": "How the phone's reads of a shop's site ended, per site (shop_import_reads_total): read, nothing to read, a page the rules did not understand, signed out, a check of the site's for the reader, disconnected or failed. Readings sent for one parcel and how the server took them (shop_import_readings_total): stored, refused because its carrier follows it, its site paused, or no such parcel. Both split by who: account or guest; a guest's read keeps no census and a guest sends no page. Pages readers sent from a read that failed or didn't understand its page, or with something missing from the pick list, and whether the server kept them or had the day's in (shop_import_samples_total{why, outcome}). A rise in not_understood says the site changed its pages: pause it (SHOP_IMPORT_PAUSED) and fix the rules. From Prometheus; the counters restart with each deploy.",
+      "title": "Import from shops: the phone's reads and readings, returns to the shop, and the pages readers sent, per day",
+      "description": "How the phone's reads of a shop's site ended, per site (shop_import_reads_total): read, nothing to read, a page the rules did not understand, signed out, a check of the site's for the reader, disconnected or failed. Readings sent for one parcel and how the server took them (shop_import_readings_total): stored, refused because its carrier follows it, its site paused, or no such parcel. Returns: parcels added from the site that its orders page says go back to the shop (shop_import_returns_total), each step once: started, back once the shop has it, or called off. All split by who: account or guest; a guest's read keeps no census and a guest sends no page. Pages readers sent from a read that failed or didn't understand its page, or with something missing from the pick list, and whether the server kept them or had the day's in (shop_import_samples_total{why, outcome}). A rise in not_understood says the site changed its pages: pause it (SHOP_IMPORT_PAUSED) and fix the rules. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -8404,6 +8404,16 @@
           "refId": "C",
           "expr": "sum by (site, why, outcome) (increase(shop_import_samples_total[1d]))",
           "legendFormat": "page sent {{site}} {{why}} {{outcome}}",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "D",
+          "expr": "sum by (site, step, who) (increase(shop_import_returns_total[1d]))",
+          "legendFormat": "return {{site}} {{step}} {{who}}",
           "range": true
         }
       ],
@@ -10174,7 +10184,7 @@
       "type": "table",
       "id": 154,
       "title": "Import from shops: how long a read takes and the pages it opens, per week and site",
-      "description": "Each read of a shop's site on the reader's device that got through its orders and Track pages, each week (from Monday, UTC), platform and site, guests and accounts together. First: this device kept no earlier read of the site. Later: it did, and a read of Amazon opens only the pages that may have news. Seconds run from the read's start to its last page. Track pages left closed: those of packages Amazon's last read settled; other shops count none. A read that a sign-in, a check or a failure stopped isn't counted here. From Umami's shop-import-read-time event.",
+      "description": "Each read of a shop's site on the reader's device that got through its orders and Track pages, each week (from Monday, UTC), platform and site, guests and accounts together. First: this device kept no earlier read of the site. Later: it did, and a read of Amazon opens only the pages that may have news. Seconds run from the read's start until its list shows; the pages of packages Amazon delivered are opened after that and count in none of the columns. Track pages left closed: those of packages Amazon's last read settled; other shops count none. A read that a sign-in, a check or a failure stopped isn't counted here. From Umami's shop-import-read-time event.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"

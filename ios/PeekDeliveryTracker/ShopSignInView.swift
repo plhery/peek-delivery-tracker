@@ -181,6 +181,8 @@ extension View {
 @MainActor
 final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDelegate {
     let web: WKWebView
+    /// How many views show a read's page (`ShopReadPageView`).
+    var views = 0
     private weak var frame: (any ShopPageOwner)?
     /// The main frame's answer was an HTTP error, for the navigation under way, then for the page it committed.
     private var answeredError = false

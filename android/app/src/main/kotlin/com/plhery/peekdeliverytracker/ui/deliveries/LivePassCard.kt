@@ -96,6 +96,7 @@ import com.plhery.peekdeliverytracker.core.providerRequest
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.refusedPostcode
 import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.returnShop
 import com.plhery.peekdeliverytracker.core.returnStart
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
@@ -582,7 +583,7 @@ internal fun LivePassCard(
             }
             // A return the carrier still scans on its way back stays returned, and Peek keeps following it. One in progress
             // sends the reader to the sender.
-            if (!parcel.isArchived && !frozen && (parcel.heldReturn || parcel.returnInProgress)) {
+            if (!parcel.isArchived && !frozen && parcel.returnShop == null && (parcel.heldReturn || parcel.returnInProgress)) {
                 Text(
                     localizer.text(if (parcel.returnInProgress) "link.returning" else "parcel.returnUnderWay", mapOf("carrier" to displayed)),
                     color = secondary,

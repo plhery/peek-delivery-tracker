@@ -82,8 +82,18 @@ struct ShopReaderPackage: Codable, Equatable {
     var carrier: String?
     /// A Track page's stage (`delivered`).
     var stage: String?
+    /// How far its return has come where its box says it goes back to the shop: `under_way`, `back` once the shop has it,
+    /// or `refunded` where the box says only that the money went back.
+    var returned: String?
+    /// The shop's words for that.
+    var returnText: String?
+    /// Its box says that it doesn't go back.
+    var stays: Bool?
 
     var trackingStage: TrackingStage? { stage.flatMap(TrackingStage.init(rawValue:)) }
+
+    /// It goes back to the shop, or is there. Money back alone says nothing of where the package is, which may still come.
+    var goesBack: Bool { returned == "under_way" || returned == "back" }
 
     /// What tells it from the order's other packages, from read to read.
     var key: String { [order ?? "", shipment ?? item ?? "", index ?? ""].joined(separator: "/") }
@@ -426,6 +436,28 @@ enum ShopReading {
         return request
     }
 
+    /// What the orders pages a read has just read (`orders`) tell of the returns of the parcels in Peek (`parcels`) added
+    /// from `site`'s lists (`added`, by key), each where it is news to the server (`Parcel.shop`'s `returned`): a return
+    /// under way, the parcel back with the shop, or a return called off, once the box says that the package stays. Money
+    /// back alone ends a return the server knows of, and tells of none.
+    static func returns(_ orders: [ShopReaderOrder], added: [String: ShopImport], parcels: [Parcel],
+                        site: String) -> [(parcel: UUID, reading: ShopReturnReading)] {
+        let inPeek = Dictionary(parcels.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var told: Set<UUID> = []
+        return orders.flatMap { $0.packages ?? [] }.compactMap { box in
+            guard let id = added[box.key]?.parcel, let shop = inPeek[id]?.shop, shop.site == site else { return nil }
+            let state: ShopReturn
+            switch (box.returned, shop.returned) {
+            case ("under_way", nil): state = .underWay
+            case ("back", nil), ("back", .underWay), ("refunded", .underWay): state = .back
+            case (nil, .underWay) where box.stays == true: state = .calledOff
+            default: return nil
+            }
+            guard told.insert(id).inserted else { return nil }
+            return (id, ShopReturnReading(state: state, text: box.returnText))
+        }
+    }
+
     /// The site's lines added as parcels that Peek follows without the phone (`added`, by key; `followed`, the parcels
     /// the phone follows): their Track pages would tell Peek nothing, so a read opens none for them.
     static func settled(_ added: [String: ShopImport], followed: Set<UUID>) -> Set<String> {
@@ -456,10 +488,13 @@ enum ShopReading {
     /// - An open parcel in Peek goes first, the one read longest ago before the others, by the link kept of its page
     ///   where the orders pages no longer list it; `pageDue` says when it is opened again. Until then the server is sent
     ///   again what the page said, which one just added, or a send that failed, still owes it.
-    /// - Then the packages not in Peek, newest first, those the orders page says were delivered last: `mostNewPages`
-    ///   pages stay for those still to come. One the last read listed without trying its page isn't opened once
-    ///   delivered, unless an order in Peek waits for its number, or its parcel was deleted from Peek since (`gone`, by
-    ///   key), which the list offers again.
+    /// - Then the packages not in Peek still to come, newest first: `mostNewPages` pages stay for them. Those the orders
+    ///   page says were delivered are read once the list shows (`later`). One the last read listed without trying its page
+    ///   isn't opened once delivered, unless that read was given up before its turn (`ShopReadKept.later`), an order in
+    ///   Peek waits for its number, or its parcel was deleted from Peek since (`gone`, by key), which the list offers
+    ///   again.
+    /// - One that goes back to the shop has nothing more to tell: its page is opened only for an order that waits for its
+    ///   number, or for a parcel deleted from Peek.
     /// - One whose page told nothing waits `pageAgain` while the orders page says the same, and isn't opened again once
     ///   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read,
     ///   after the others; one delivered, `pageAgain` later.
@@ -479,7 +514,8 @@ enum ShopReading {
         /// Whether the line `key` is a parcel in Peek still to come whose page tells Peek something.
         func open(_ key: String) -> Bool {
             guard let id = added[key]?.parcel else { return false }
-            return shared.contains(key) || (phone.contains(id) && !ended.contains(inPeek[id]?.currentStage))
+            return shared.contains(key)
+                || (phone.contains(id) && !ended.contains(inPeek[id]?.currentStage) && inPeek[id]?.shop?.returned == nil)
         }
         /// Whether an order Peek keeps without a number waits for this package's.
         func numbers(_ box: ShopReaderPackage) -> Bool {
@@ -530,10 +566,12 @@ enum ShopReading {
                 plan.earlier[box.key] = last?.readings[box.key]
             } else if done(box) || waits(box) {
                 plan.skipped += 1
-            } else if box.trackingStage != .delivered || numbers(box) {
+            } else if numbers(box) || (box.trackingStage != .delivered && !box.goesBack) {
                 new.append(box)
+            } else if box.goesBack, !gone.contains(box.key) {
+                plan.skipped += 1
             } else if before[box.key] != nil, !gone.contains(box.key), last?.pages?[box.key]?.at == nil,
-                      last?.readings[box.key] == nil {
+                      last?.readings[box.key] == nil, last?.later?.contains(box.key) != true {
                 plan.skipped += 1
             } else {
                 delivered.append(box)
@@ -548,9 +586,10 @@ enum ShopReading {
         }
 
         let first = turns.enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element.box)
-        let others = new + delivered
         let mine = first.prefix(mostTrackPages - min(new.count, mostNewPages))
-        plan.open = Array(mine + others.prefix(mostTrackPages - mine.count))
+        plan.open = Array(mine + new.prefix(mostTrackPages - mine.count))
+        plan.later = Array(delivered.prefix(mostTrackPages - plan.open.count))
+        plan.over = delivered.dropFirst(plan.later.count).map(\.key).filter { last?.later?.contains($0) == true }
         for box in first.dropFirst(mine.count) { plan.earlier[box.key] = last?.readings[box.key] }
         return plan
     }
@@ -624,7 +663,8 @@ enum ShopReading {
     /// name ("Amazon"). A package whose number the orders page names is read from it (`ShopReaderPackage.said`); one
     /// added as a parcel whose page wasn't read is in Peek; another whose page wasn't read this time (past
     /// `mostTrackPages`, or it didn't answer) is left for the next read, and so is an order left with none. A package the
-    /// shop gave a share link for (`shares`, by key) is on its way, with or without a number.
+    /// shop gave a share link for (`shares`, by key) is on its way, with or without a number. One that goes back to the
+    /// shop, by its box or its Track page, is as one delivered: nothing of it is still to come.
     ///
     /// A line deleted from Peek (`gone`, by key, which `added` is without) can be picked again but isn't ticked
     /// (`ShopPick.deleted`). Another package of its order, never in Peek itself, is new as any other while a package of
@@ -650,28 +690,31 @@ enum ShopReading {
                     let read = readings[box.key]
                     let boxItems = box.items ?? []
                     let items = boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems
+                    let words = box.goesBack ? box.returnText : nil
                     guard let reading = read ?? box.said else {
                         guard added[box.key]?.parcel != nil else { return nil }
                         return ShopPick(key: box.key, kind: .inPeek, index: index + 1, of: packages.count, carrier: nil,
-                                        byShop: false, number: nil, status: box.status, stage: nil, items: items, reading: nil)
+                                        byShop: false, number: nil, status: words ?? box.status,
+                                        stage: box.goesBack ? .delivered : nil, items: items, reading: nil)
                     }
                     let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
-                    let stage = reading.trackingStage
+                    let over = box.goesBack || ended.contains(reading.trackingStage)
                     let share = shares[box.key]
                     let kind: ShopPick.Kind
                     if let number, inPeek.contains(number) || added[box.key]?.parcel != nil {
                         kind = .inPeek
                     } else if number != nil {
-                        kind = stage == .delivered ? .delivered : .onTheWay
-                    } else if share != nil, stage != .delivered {
+                        kind = over ? .delivered : .onTheWay
+                    } else if share != nil, !over {
                         kind = .onTheWay
                     } else {
-                        kind = stage == .delivered ? .nothing : waiting(box.key)
+                        kind = over ? .nothing : waiting(box.key)
                     }
                     return ShopPick(
                         key: box.key, kind: kind, index: index + 1, of: packages.count, carrier: reading.carrier,
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
-                        status: reading.text ?? box.status, stage: stage, items: items, reading: read, share: share
+                        status: words ?? reading.text ?? box.status, stage: over ? .delivered : reading.trackingStage,
+                        items: items, reading: read, share: share
                     )
                 }
             }
@@ -685,7 +728,9 @@ enum ShopReading {
             } else if picks.contains(where: { $0.kind == .inPeek }) || added.keys.contains(where: { $0.hasPrefix(own) }) {
                 whole = false
             } else {
-                let arrived = packages.filter { ((readings[$0.key] ?? $0.said)?.trackingStage ?? $0.trackingStage) == .delivered }
+                let arrived = packages.filter {
+                    $0.goesBack || ((readings[$0.key] ?? $0.said)?.trackingStage ?? $0.trackingStage) == .delivered
+                }
                 whole = parcels.isEmpty || !parcels.isSubset(of: arrived.map(\.key))
             }
             for index in picks.indices where picks[index].pickable && (whole || gone[picks[index].key] != nil) {
@@ -1005,6 +1050,8 @@ struct ShopReadKept: Codable, Equatable {
     var wholeAt: Date? = nil
     /// The lines deleted from Peek before this read (`ShopLinesLeft.gone`), which it read as those not in Peek.
     var gone: Set<String>? = nil
+    /// The delivered packages whose Track pages it was still to open when it was given up, by key.
+    var later: [String]? = nil
 
     /// Whether this read can't offer a line deleted from Peek since (`gone`, by key): it left the page of a package in
     /// Peek closed, or has no share link for one only the phone could follow without it (`shop` being the shop's name).
@@ -1036,6 +1083,11 @@ struct ShopPageSeen: Codable, Equatable {
 struct ShopTrackPlan: Equatable {
     /// The packages whose page is opened, in turn.
     var open: [ShopReaderPackage] = []
+    /// The delivered ones whose page is opened after those, once the list shows (`ShopRead.rest`).
+    var later: [ShopReaderPackage] = []
+    /// Those the last read left for this one (`ShopReadKept.later`) that find no room in it either, by key: the next
+    /// read's.
+    var over: [String] = []
     /// What the last read's pages said of the packages that have arrived, and of the open parcels the server follows whose
     /// page stays closed, by key: it is this read's too.
     var known: [String: ShopReaderParcel] = [:]
@@ -1202,9 +1254,11 @@ struct ShopImports {
 extension Parcel {
     /// Whether this parcel, added from a shop by its share link, is still to come: Peek's server follows it from the
     /// link, whose page says little of a package the shop delivers itself, so a read opens its Track page again and
-    /// sends the server what it said, shown among the parcel's updates (`ShopReading.numberRequest`).
+    /// sends the server what it said, shown among the parcel's updates (`ShopReading.numberRequest`). Not one that goes
+    /// back to the shop, which only its orders page tells (`ShopReading.returns`).
     var readsShopPage: Bool {
-        carrier == .amazonOrder && shop != nil && !isArchived && currentStage != .delivered && currentStage != .returned
+        guard let shop, shop.returned == nil else { return false }
+        return carrier == .amazonOrder && !isArchived && currentStage != .delivered && currentStage != .returned
     }
 
     /// Whether this parcel, added from a shop by its share link (`readsShopPage`), takes the number its Track page shows:

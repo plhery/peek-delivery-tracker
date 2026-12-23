@@ -939,8 +939,12 @@ class Localizer(
         return date.atZone(zone).toLocalDate() == today || parcel.currentEvent?.displayDate?.atZone(zone)?.toLocalDate() == today
     }
 
-    /** "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. */
+    /**
+     * "On its way back since Mon 21 Dec", for a parcel whose return is in progress, by the scan that started it. Null for
+     * one its shop alone says is being returned ([returnShop]).
+     */
     fun parcelReturningSince(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        if (parcel.returnShop != null) return null
         val day = parcel.returnStart?.displayDate ?: return null
         return text("link.returningSince", mapOf("date" to deliveryDate(day, now)))
     }

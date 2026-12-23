@@ -829,6 +829,20 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 
+  it('names the shop the reader sends a parcel back to, and says nothing of a carrier taking it back', async () => {
+    const shop = { site: 'amazon.de', readAt: null, paused: null } as const;
+    const started = scan('exception', 5, 'Return started');
+    await shown(view([...journey, scan('delivered', 90), started], { returnScan: started.id, shop: { ...shop, returned: 'under_way' } }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Return in progress' })).toBeVisible();
+    expect(within(card()).queryByText(/On its way back/)).toBeNull();
+    expect(screen.getAllByRole('note').map((note) => note.textContent)).toEqual([expect.stringMatching(/^What Amazon says.*Return started/)]);
+    cleanup();
+
+    await shown(view([...journey, scan('delivered', 90), started, scan('returned', 1, 'Return complete')], { shop: { ...shop, returned: 'back' } }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
   it('no longer waits for its sender to hand it over once its return is in progress', async () => {
     const label = scan('registered', 40);
     await shown(view([label]));

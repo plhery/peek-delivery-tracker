@@ -102,7 +102,7 @@ describe('the shop reader on Amazon', () => {
             order: '402-0000000-0000001', shipment: 'SynthShip01', item: 'synthitem01', index: '0',
             track: 'https://www.amazon.fr/progress-tracker/package/ref=ppx_yo2ov_dt_b_track_package?_encoding=UTF8'
               + '&itemId=synthitem01&orderId=402-0000000-0000001&packageIndex=0&shipmentId=SynthShip01',
-            items: ['Bouilloire électrique 1,7 L'], status: 'Livré le 9 décembre', stage: 'delivered',
+            items: ['Bouilloire électrique 1,7 L'], status: 'Livré le 9 décembre', stage: 'delivered', stays: true,
           },
           {
             order: '402-0000000-0000001', shipment: 'SynthShip02', item: 'synthitem02', index: '0',
@@ -180,10 +180,127 @@ describe('the shop reader on Amazon', () => {
         packages: [{
           order: '402-0000000-0000005', shipment: 'SynthShip09', item: 'synthline05', index: '0',
           track: 'https://www.amazon.fr/-/en/progress-tracker/package?orderId=402-0000000-0000005&shipmentId=SynthShip09&packageIndex=0',
-          items: ['Electric kettle, 1.7 L'], status: 'Delivered 9 December', stage: 'delivered',
+          items: ['Electric kettle, 1.7 L'], status: 'Delivered 9 December', stage: 'delivered', stays: true,
         }],
       },
     ]);
+  });
+
+  describe('on orders going back to the shop', () => {
+    type Box = { shipment: string; status: string; stage?: string; returned?: string; returnText?: string; stays?: boolean };
+    const boxes = (html: string, rules: unknown = amazon) => (read(html, orders, now, rules).orders as { packages: Box[] }[])
+      .flatMap(({ packages }) => packages).map(({ shipment, stage, returned, returnText, stays }) => ({ shipment, stage, returned, returnText, stays }));
+
+    it('says how far each package\'s return has come, by its links and Amazon\'s words', () => {
+      expect(boxes(fixture('orders-returns.html'))).toEqual([
+        // Only its words say so: never a package on its way.
+        { shipment: 'SynthShip10', stage: 'delivered', returned: 'under_way', returnText: 'Your refund will be processed when we receive your item.' },
+        { shipment: 'SynthShip11', stage: 'delivered', returned: 'under_way', returnText: 'Return started' },
+        { shipment: 'SynthShip12', stage: 'delivered', returned: 'back', returnText: 'Return complete' },
+        // Refunded before the item is back.
+        { shipment: 'SynthShip13', stage: 'delivered', returned: 'under_way', returnText: 'Your return is in transit. Your refund has been issued.' },
+        // Refunded, and the item stays with the reader.
+        { shipment: 'SynthShip14', stage: 'delivered', stays: true },
+        // One of an order's two packages, and one of a package's two items.
+        { shipment: 'SynthShip15', stage: 'delivered', returned: 'back', returnText: 'Refund issued' },
+        { shipment: 'SynthShip16', stage: 'delivered', stays: true },
+        { shipment: 'SynthShip17', stage: 'delivered', stays: true },
+      ]);
+    });
+
+    it('knows a return by its link in a language whose words the rules don\'t have, and a delivered package by its own', () => {
+      const other = fixture('orders-returns.html').replace(/(delivery-box__(?:primary|secondary)-text">)[^<]*/g, '$1Słowa sklepu');
+      expect(boxes(other)).toEqual([
+        { shipment: 'SynthShip10' },
+        { shipment: 'SynthShip11', stage: 'delivered', returned: 'under_way', returnText: 'Słowa sklepu' },
+        { shipment: 'SynthShip12', stage: 'delivered', returned: 'under_way', returnText: 'Słowa sklepu' },
+        { shipment: 'SynthShip13', stage: 'delivered', returned: 'under_way', returnText: 'Słowa sklepu' },
+        { shipment: 'SynthShip14', stage: 'delivered', stays: true },
+        { shipment: 'SynthShip15', stage: 'delivered', returned: 'under_way', returnText: 'Słowa sklepu' },
+        { shipment: 'SynthShip16', stage: 'delivered', stays: true },
+        { shipment: 'SynthShip17', stage: 'delivered', stays: true },
+      ]);
+    });
+
+    it('reads the return of a tile of the page a phone gets, and the older page\'s status link, not its offer of one', () => {
+      const tile = (words: string) => fixture('orders-mobile.html').replace('Delivered 9 December', words);
+      expect(boxes(tile('Your refund will be processed when we receive your item.'))[2])
+        .toMatchObject({ shipment: 'SynthShip09', stage: 'delivered', returned: 'under_way' });
+      expect(boxes(tile('Return complete'))[2]).toMatchObject({ returned: 'back', returnText: 'Return complete' });
+      // Money alone, with no link that names a return: the end of one the app knows of, else none. Without a delivered
+      // item's link, it says nothing of where the parcel is, which may still come.
+      expect(boxes(tile('Refund issued'))[2]).toEqual({ shipment: 'SynthShip09', stage: 'delivered', returned: 'refunded', returnText: 'Refund issued' });
+      expect(boxes(fixture('orders-returns.html').replace('Your refund will be processed when we receive your item.', 'Refund issued'))[0])
+        .toEqual({ shipment: 'SynthShip10', returned: 'refunded', returnText: 'Refund issued' });
+      const cart = (ref: string) => fixture('orders.html').replace('<a href="/gp/your-account/ship-track',
+        `<a href="/spr/returns/cart?orderId=402-0000000-0000001&amp;ref_=${ref}">Retour</a><a href="/gp/your-account/ship-track`);
+      expect(boxes(cart('ppx_yo_dt_b_rr_status_o00'))[0]).toMatchObject({ stage: 'delivered', returned: 'under_way' });
+      expect(boxes(cart('ppx_yo_dt_b_return_replace_o00'))[0]).toEqual({ shipment: 'SynthShip01', stage: 'delivered', stays: true });
+    });
+
+    it('takes a package with an item the reader keeps as one that stays, and no window of a return as the parcel back', () => {
+      const pop = (item: string, unit: string) => `<a href="/your-orders/pop?orderId=402-0000000-0000011&amp;lineItemId=${item}&amp;shipmentId=SynthShip11&amp;packageId=1&amp;returnUnitMappingId=${unit}">View your item</a>`;
+      const second = (html: string, links: string) => html.replace(/<a href="\/your-orders\/pop[^>]*orderId=402-0000000-0000011[^<]*<\/a>/, links);
+      const page = fixture('orders-returns.html');
+      // Two items in the box, one going back; then both; then neither named yet beside the return's own link.
+      expect(boxes(second(page, pop('a', '1%231') + pop('b', '')))[1]).toEqual({ shipment: 'SynthShip11', stage: 'delivered', stays: true });
+      expect(boxes(second(page, pop('a', '1%231') + pop('b', '2%231')))[1]).toMatchObject({ returned: 'under_way' });
+      expect(boxes(second(page, pop('a', '') + pop('b', '')))[1]).toMatchObject({ returned: 'under_way' });
+
+      // A delivered package whose own link names no return: its words may start one, and never end it.
+      const delivered = (words: string) => boxes(page.replace('Package was left near the front door.', words))[6];
+      expect(delivered('Return started')).toMatchObject({ returned: 'under_way' });
+      expect(delivered('Return complete')).toEqual({ shipment: 'SynthShip16', stage: 'delivered', stays: true });
+      expect(delivered('Return window closed on 9 January')).toEqual({ shipment: 'SynthShip16', stage: 'delivered', stays: true });
+    });
+
+    it('takes a package as delivered by its link unless its status line says another stage', () => {
+      const status = (words: string) => boxes(fixture('orders-returns.html').replace('Delivered 9 December', words))[6];
+      expect(status('Zboże').stage).toBe('delivered');
+      expect(status('Out for delivery').stage).toBeUndefined();
+    });
+
+    it.each([
+      ['Return requested on 5 December: we\'ve accepted your return request', 'under_way'],
+      ['The seller has approved your return request.', 'under_way'], ['We\'ve processed your return request', undefined],
+      ['Once we\'ve received your return, we\'ll issue your refund', 'under_way'],
+      ['We\'ve received your return. Your replacement is complete.', 'back'],
+      ['Rücksendung gestartet', 'under_way'], ['Deine Erstattung wird bearbeitet, sobald wir deinen Artikel erhalten', 'under_way'],
+      ['Rücksendung abgeschlossen', 'back'], ['Du musst den Artikel nicht zurücksenden. Rücksendung abgeschlossen', undefined],
+      ['Retour demandé', 'under_way'], ['Votre remboursement sera traité lorsque nous recevrons votre article', 'under_way'],
+      ['Retour terminé', 'back'], ['Vous n\'avez pas besoin de renvoyer l\'article. Retour terminé', undefined],
+      ['Devolución solicitada', 'under_way'], ['Tu reembolso se procesará cuando recibamos el producto', 'under_way'],
+      ['Devolución completada', 'back'], ['Reso avviato', 'under_way'],
+      ['Il rimborso verrà elaborato non appena avremo ricevuto l\'articolo', 'under_way'], ['Reso completato', 'back'],
+      ['Retour aangevraagd', 'under_way'], ['Je terugbetaling wordt verwerkt zodra we je artikel ontvangen', 'under_way'],
+      ['Retour ontvangen', 'back'],
+      // No return: a delay, a delivery and a refund alone.
+      ['We\'ll email you when we receive the item', undefined], ['Delivered 9 December', undefined], ['Refunded', 'refunded'],
+      // Nor the offer of one, and the end of the time it stood.
+      ['Return window closed on 9 January 2027', undefined], ['Return request available until 9 January', undefined],
+      ['Rückgabefrist abgeschlossen am 9. Januar', undefined], ['Période de retour terminée le 9 janvier', undefined],
+      ['Délai de retour terminé', undefined], ['Demande de retour possible jusqu\'au 9 janvier', undefined],
+      ['Plazo de devolución finalizado el 9 de enero', undefined], ['Solicitud de devolución disponible hasta el 9 de enero', undefined],
+      ['Periodo di reso completato', undefined], ['Richiesta di reso possibile fino al 9 gennaio', undefined],
+      ['Retourperiode voltooid', undefined],
+    ])('reads "%s" as %s', (words, returned) => {
+      expect(boxes(fixture('orders-mobile.html').replace('Delivered 9 December', words))[2].returned).toBe(returned);
+    });
+
+    it.each([
+      ['Delivered 9 December', true], ['Zugestellt: 9. Dezember', true], ['Livré le 9 décembre', true], ['Entregado el 9 de diciembre', true],
+      ['Consegnato il 9 dicembre', true], ['Bezorgd op 9 december', true],
+      // Not known to have stayed: a return the app knows of stands.
+      ['Dostarczono 9 grudnia', undefined], ['Return started', undefined], ['Refund issued', undefined],
+    ])('reads "%s" as one that stays: %s', (words, stays) => {
+      expect(boxes(fixture('orders-mobile.html').replace('Delivered 9 December', words))[2].stays).toBe(stays);
+    });
+
+    it('reads no return for a shop whose rules say nothing of one', () => {
+      const silent = { ...amazon, read: { ...amazon.read, orders: { ...amazon.read.orders, returns: undefined } } };
+      expect(boxes(fixture('orders-returns.html'), silent)
+        .every(({ returned, stays }) => returned === undefined && stays === undefined)).toBe(true);
+    });
   });
 
   it('takes the next orders of the page a phone gets from its state: the page with its token and filters', () => {
@@ -499,10 +616,16 @@ describe('the shop reader on Amazon', () => {
     const blank = page('<html><body></body></html>');
     const { orders: list, track: one } = amazon.read;
     const css = (entry: string | { css: string }) => typeof entry === 'string' ? entry : entry.css;
-    const selectors = [...list.links, ...list.card, ...list.placed, ...list.box, ...list.items.map(css), ...list.status, ...list.next, ...list.list,
+    const selectors = [...list.links, ...list.card, ...list.placed, ...list.box, ...list.items.map(css), ...list.status, ...list.next, ...list.list, ...list.returns.text,
       one.state.css, ...one.promise, ...one.number, ...one.carrier, ...Object.values(one.updates)];
     for (const selector of selectors) expect(() => blank.querySelectorAll(selector), selector).not.toThrow();
     for (const prefix of one.carrierPrefixes) expect(() => new RegExp(prefix, 'iu'), prefix).not.toThrow();
+    // Read on folded text: no accent or capital in them ever matches.
+    const { offer, kept, underWay, back, refunded, stays } = list.returns;
+    for (const words of [offer, kept, underWay, back, refunded, stays].flat()) {
+      expect(() => new RegExp(words), words).not.toThrow();
+      expect(fold(words), words).toBe(words);
+    }
     for (const site of amazon.sites) {
       expect(() => new Intl.DateTimeFormat(site.locales, { timeZone: site.timeZone }), site.site).not.toThrow();
       expect(site.hosts, site.site).toEqual([`www.${site.site}`, site.site]);

@@ -12816,6 +12816,7 @@ data class ShopReadingRequest(
     val expectedDelivery: String? = null,
     val updates: List<ShopReadingUpdate>? = null,
     val number: String? = null,
+    val returned: ShopReturnReading? = null,
 )
 
 @Serializable
@@ -12871,6 +12872,24 @@ enum class ShopPause(val rawValue: String) {
         fun fromRawValue(rawValue: String): ShopPause? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+@Serializable
+enum class ShopReturn(val rawValue: String) {
+    @SerialName("under_way") UnderWay("under_way"),
+    @SerialName("back") Back("back"),
+    @SerialName("called_off") CalledOff("called_off"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ShopReturn? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+data class ShopReturnReading(
+    val state: ShopReturn,
+    val text: String? = null,
+)
 
 @Serializable
 data class DeliveryPostcode(
@@ -13002,6 +13021,7 @@ data class ParcelShop(
     val site: String,
     @SerialName("read_at") val readAt: String? = null,
     val paused: ShopPause? = null,
+    val returned: ShopReturn? = null,
 )
 
 @Serializable

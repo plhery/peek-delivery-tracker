@@ -8,6 +8,7 @@ import { POST as postReading } from '../../app/api/packages/[id]/shop-reading/ro
 import contract from '../../contracts/openapi.json';
 import amazon from '../../shared/shop-import/amazon.json';
 import { SupabaseAuthenticator } from './auth';
+import * as metrics from './metrics';
 import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
 // Synthetic account ids, made-up numbers and words only.
@@ -288,6 +289,35 @@ describe('Import from shops', () => {
       expect((await post({ site: reading.site, rulesVersion: reading.rulesVersion, number: 'FR9999999981' })).status).toBe(200);
       expect(apply.mock.calls[2]![3].updates).toEqual(kept);
       expect(queue).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes the orders page\'s word on a parcel\'s return whoever follows it, writes each step once and counts it', async () => {
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
+      const counted = vi.spyOn(metrics, 'recordShopImportReturn');
+      const returned = (state: string, text?: string) => post({ site: reading.site, rulesVersion: reading.rulesVersion, returned: { state, text } });
+      const parcel = { tracking_number: '6A12345678901', carrier: 'colissimo', shop_site: 'amazon.fr' };
+      stored(parcel);
+      expect((await returned('under_way', 'Return started')).status).toBe(200);
+      const step = { started_at: '2026-12-12T10:00:00.000Z', text: 'Return started' };
+      expect(apply).toHaveBeenCalledExactlyOnceWith(userId, packageId, 'amazon.fr',
+        { readAt: step.started_at, values: { shop_return: step }, events: [], updates: null });
+      // The same again: the parcel holds it, and nothing is written or counted.
+      stored({ ...parcel, shop_return: step });
+      const again = await returned('under_way', 'Return started');
+      expect(again.status).toBe(200);
+      expect((await again.json()).package.shop.returned).toBe('under_way');
+      expect(apply).toHaveBeenCalledOnce();
+      expect((await returned('called_off')).status).toBe(200);
+      expect(apply.mock.calls[1]![3].values).toEqual({ shop_return: null });
+      expect(counted.mock.calls).toEqual([['amazon', 'amazon.fr', 'started', 'account'], ['amazon', 'amazon.fr', 'called_off', 'account']]);
+      // Beside a Track page's reading, for a parcel not added from a shop and while the site is paused: refused.
+      expect((await post({ ...reading, returned: { state: 'back' } })).status).toBe(400);
+      stored({ ...parcel, shop_site: null });
+      expect((await returned('back')).status).toBe(404);
+      stored(parcel);
+      vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon.fr');
+      expect((await returned('back')).status).toBe(409);
+      expect(apply).toHaveBeenCalledTimes(2);
     });
 
     it('is refused for a parcel its carrier follows, one not added from a shop, and while its site is paused', async () => {

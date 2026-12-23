@@ -127,6 +127,13 @@ val Parcel.shopStopped: ShopPause?
 /** The shop a stopped parcel's notice names ("Updates from Amazon stopped"): the one its shop line names, else its site. */
 val Parcel.stoppedShopName: String get() = fromShop?.name?.takeIf { it.isNotBlank() } ?: shop?.site.orEmpty()
 
+/**
+ * The shop the parcel goes back to by the shop's own word (`shop.returned`), or null. The reader sends it back themselves:
+ * the page quotes the shop, and says neither that a carrier takes it back nor whom to ask about it. When it left is not
+ * known either: the shop says a return was asked for, not that the parcel is on its way.
+ */
+val Parcel.returnShop: String? get() = if (shop?.returned == null) null else stoppedShopName
+
 /** The parcel page's line under "Updates from … stopped" that says why, with the site (`{{site}}`). */
 val ShopPause.stoppedKey: String
     get() = when (this) {

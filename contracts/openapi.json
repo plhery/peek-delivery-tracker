@@ -160608,7 +160608,7 @@
       ],
       "post": {
         "operationId": "postGuestShopReading",
-        "description": "POST /api/packages/{packageId}/shop-reading for a guest's parcel link, for the holder of its owner key alone: stored the same way, on the link's own parcel (a parcel imported from a shop is never shared with another link). A parcel only the phone can follow takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link shows the phone's updates among its scans; one its carrier follows takes none (409). The link's viewers see those scans masked as any link's are, and no shop. Signing in keeps the parcel with its site and readings, so the account's own import reads it on. 404 (parcel_unavailable) for an unknown link, a wrong key, or a parcel not imported from a shop. 409 with code shop_paused while its site is paused. Rate limited by network (429).",
+        "description": "POST /api/packages/{packageId}/shop-reading for a guest's parcel link, for the holder of its owner key alone: stored the same way, on the link's own parcel (a parcel imported from a shop is never shared with another link). A parcel only the phone can follow takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link shows the phone's updates among its scans; one its carrier follows takes none (409); any of them takes its return (returned). The link's viewers see those scans masked as any link's are, and no shop. Signing in keeps the parcel with its site and readings, so the account's own import reads it on. 404 (parcel_unavailable) for an unknown link, a wrong key, or a parcel not imported from a shop. 409 with code shop_paused while its site is paused. Rate limited by network (429).",
         "requestBody": {
           "required": true,
           "content": {
@@ -162408,7 +162408,7 @@
       ],
       "post": {
         "operationId": "postShopReading",
-        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused.",
+        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). Any of them takes what the shop's orders page says of its return (returned), sent alone. The updates of a parcel only the phone follows notify as scans do; those beside the link's and a return notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused.",
         "requestBody": {
           "required": true,
           "content": {
@@ -169830,6 +169830,10 @@
                   }
                 ],
                 "description": "Null while the phone reads the site."
+              },
+              "returned": {
+                "$ref": "#/components/schemas/ShopReturn",
+                "description": "Only on a parcel whose shop says it goes back to it, under_way or back. Its scans say so too."
               }
             }
           },
@@ -172262,6 +172266,10 @@
                   }
                 ],
                 "description": "Null while the phone reads the site."
+              },
+              "returned": {
+                "$ref": "#/components/schemas/ShopReturn",
+                "description": "Only on a parcel whose shop says it goes back to it, under_way or back. Its scans say so too."
               }
             }
           }
@@ -174418,6 +174426,10 @@
             "type": "string",
             "maxLength": 60,
             "description": "The carrier's number the page shows, for a parcel Peek's server follows from the shop's share link, which names the carrier delivering it but never its number: the server asks that carrier with it at once, and follows the parcel there once the carrier has scanned it. Ignored for other parcels."
+          },
+          "returned": {
+            "$ref": "#/components/schemas/ShopReturnReading",
+            "description": "What the shop's orders page says of the parcel's return, sent without the Track page's fields above: under_way once it is asked for, back once the shop has it, called_off where the page says nothing more of a return the parcel holds. Taken for any parcel added from a shop, its carrier's too, and notifies nothing."
           }
         }
       },
@@ -174660,6 +174672,32 @@
           "disconnected"
         ],
         "description": "Why the phone stopped reading a shop's site, until the reader signs in again, answers the site's check or connects it again."
+      },
+      "ShopReturn": {
+        "type": "string",
+        "enum": [
+          "under_way",
+          "back",
+          "called_off"
+        ],
+        "description": "How far a parcel's return to its shop has come: under_way once it is asked for, back once the shop has it. called_off is only sent, never served: the shop's page says nothing more of a return the parcel holds."
+      },
+      "ShopReturnReading": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/ShopReturn"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "The shop's own words for it."
+          }
+        }
       },
       "DeliveryPostcode": {
         "type": "object",

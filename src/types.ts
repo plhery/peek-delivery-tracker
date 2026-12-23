@@ -12,6 +12,7 @@ import type {
   ApiRecipientAction,
   ApiScanTemplate,
   ApiShopPause,
+  ApiShopReturn,
   ApiStage,
   ApiSyncStatus,
   ApiWrittenPlace,
@@ -39,6 +40,8 @@ export interface ParcelShop {
   site: string;
   readAt: string | null;
   paused: ShopPause | null;
+  /** The shop says the parcel goes back to it, or has it back (lib/shopReturn.ts). */
+  returned?: Exclude<ApiShopReturn, 'called_off'>;
 }
 
 export type SyncStatus = ApiSyncStatus;

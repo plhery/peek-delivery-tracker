@@ -15,6 +15,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
 import com.plhery.peekdeliverytracker.core.api.ShopReadingUpdate
+import com.plhery.peekdeliverytracker.core.api.ShopReturn
+import com.plhery.peekdeliverytracker.core.api.ShopReturnReading
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.text.Normalizer
 import java.time.Duration
@@ -115,8 +117,20 @@ data class ShopReaderPackage(
     val carrier: String? = null,
     /** A Track page's stage (`delivered`). */
     val stage: String? = null,
+    /**
+     * How far its return has come where its box says it goes back to the shop: `under_way`, `back` once the shop has it, or
+     * `refunded` where the box says only that the money went back.
+     */
+    val returned: String? = null,
+    /** The shop's words for that. */
+    val returnText: String? = null,
+    /** Its box says that it doesn't go back. */
+    val stays: Boolean? = null,
 ) {
     val trackingStage: TrackingStage? get() = stage?.let(TrackingStage::fromRawValue)
+
+    /** It goes back to the shop, or is there. Money back alone says nothing of where the package is, which may still come. */
+    val goesBack: Boolean get() = returned == "under_way" || returned == "back"
 
     /** What tells it from the order's other packages, from read to read. */
     val key: String get() = listOf(order.orEmpty(), shipment ?: item.orEmpty(), index.orEmpty()).joinToString("/")
@@ -319,6 +333,10 @@ fun trackPages(orders: List<ShopReaderOrder>, settled: Set<String> = emptySet())
 data class ShopTrackPlan(
     /** The packages whose page is opened, in turn. */
     val open: List<ShopReaderPackage> = emptyList(),
+    /** The delivered ones whose page is opened after those, once the list shows. */
+    val later: List<ShopReaderPackage> = emptyList(),
+    /** Those the last read left for this one ([ShopReadKept.later]) that find no room in it either, by key: the next read's. */
+    val over: List<String> = emptyList(),
     /**
      * What the last read's pages said of the packages that have arrived, and of the open parcels the server follows whose
      * page stays closed, by key: it is this read's too.
@@ -343,10 +361,12 @@ data class ShopTrackPlan(
  * - An open parcel in Peek goes first, the one read longest ago before the others, by the link kept of its page where
  *   the orders pages no longer list it; [shopPageDue] says when it is opened again. Until then the server is sent again
  *   what the page said, which one just added, or a send that failed, still owes it.
- * - Then the packages not in Peek, newest first, those the orders page says were delivered last: [MOST_NEW_PAGES] pages
- *   stay for those still to come. One the last read listed without trying its page isn't opened once delivered, unless
- *   an order in Peek waits for its number, or its parcel was deleted from Peek since ([gone], by key), which the list
- *   offers again.
+ * - Then the packages not in Peek still to come, newest first: [MOST_NEW_PAGES] pages stay for them. Those the orders
+ *   page says were delivered are read once the list shows ([ShopTrackPlan.later]). One the last read listed without trying
+ *   its page isn't opened once delivered, unless that read was given up before its turn ([ShopReadKept.later]), an order
+ *   in Peek waits for its number, or its parcel was deleted from Peek since ([gone], by key), which the list offers again.
+ * - One that goes back to the shop has nothing more to tell: its page is opened only for an order that waits for its
+ *   number, or for a parcel deleted from Peek.
  * - One whose page told nothing waits [SHOP_PAGE_AGAIN] while the orders page says the same, and isn't opened again once
  *   delivered, unless an order waits for its number. One whose page didn't load is tried again at the next read, after
  *   the others; one delivered, [SHOP_PAGE_AGAIN] later.
@@ -377,7 +397,7 @@ fun trackPlan(
     // Whether the line [key] is a parcel in Peek still to come whose page tells Peek something.
     fun open(key: String): Boolean {
         val id = added[key]?.parcelId ?: return false
-        return key in shared || (id in phone && inPeek[id]?.currentStage !in ENDED)
+        return key in shared || (id in phone && inPeek[id]?.currentStage !in ENDED && inPeek[id]?.shop?.returned == null)
     }
     // Whether an order Peek keeps without a number waits for this package's.
     fun numbers(box: ShopReaderPackage): Boolean =
@@ -425,8 +445,10 @@ fun trackPlan(
             // The phone followed it to its end; Peek follows the others without the phone.
             id != null -> if (id in phone) skip(box)
             done(box) || waits(box) -> skipped++
-            box.trackingStage != TrackingStage.Delivered || numbers(box) -> new += box
-            box.key in before && box.key !in gone && last?.pages?.get(box.key)?.at == null && last?.readings?.get(box.key) == null -> skipped++
+            numbers(box) || box.trackingStage != TrackingStage.Delivered && !box.goesBack -> new += box
+            box.goesBack && box.key !in gone -> skipped++
+            box.key in before && box.key !in gone && last?.pages?.get(box.key)?.at == null && last?.readings?.get(box.key) == null &&
+                box.key !in last?.later.orEmpty() -> skipped++
             else -> delivered += box
         }
     }
@@ -443,7 +465,10 @@ fun trackPlan(
     val first = turns.sortedBy { it.second }.map { it.first }
     val mine = first.take(MOST_TRACK_PAGES - minOf(new.size, MOST_NEW_PAGES))
     for (box in first.drop(mine.size)) last?.readings?.get(box.key)?.let { earlier[box.key] = it }
-    return ShopTrackPlan(mine + (new + delivered).take(MOST_TRACK_PAGES - mine.size), known, earlier, unlisted, skipped)
+    val open = mine + new.take(MOST_TRACK_PAGES - mine.size)
+    val room = MOST_TRACK_PAGES - open.size
+    val over = delivered.drop(room).map { it.key }.filter { it in last?.later.orEmpty() }
+    return ShopTrackPlan(open, delivered.take(room), over, known, earlier, unlisted, skipped)
 }
 
 /** Whether [at] is less than [age] before [now]: not where the clock went back. */
@@ -525,6 +550,32 @@ fun shopOlder(orders: List<ShopReaderOrder>, last: ShopReadKept?, added: Map<Str
         }
     }
     return past.takeIf { done }
+}
+
+/** What the orders page tells the server of the return of a [parcel] in Peek ([shopReturns]). */
+data class ShopParcelReturn(val parcel: UUID, val reading: ShopReturnReading)
+
+/**
+ * What the orders pages a read has just read ([orders]) tell of the returns of the parcels in Peek ([parcels]) added from
+ * [site]'s lists ([added], by key), each where it is news to the server (`returned` of [Parcel.shop]): a return under way,
+ * the parcel back with the shop, or a return called off, once the box says that the package stays. Money back alone ends
+ * a return the server knows of, and tells of none.
+ */
+fun shopReturns(orders: List<ShopReaderOrder>, added: Map<String, ShopImport>, parcels: List<Parcel>, site: String): List<ShopParcelReturn> {
+    val inPeek = parcels.associateBy { it.id }
+    return orders.flatMap { it.packages.orEmpty() }.mapNotNull { box ->
+        val id = added[box.key]?.parcelId ?: return@mapNotNull null
+        val shop = inPeek[id]?.shop?.takeIf { it.site == site } ?: return@mapNotNull null
+        val known = shop.returned
+        val state = when (box.returned) {
+            "under_way" -> ShopReturn.UnderWay.takeIf { known == null }
+            "back" -> ShopReturn.Back.takeIf { known == null || known == ShopReturn.UnderWay }
+            "refunded" -> ShopReturn.Back.takeIf { known == ShopReturn.UnderWay }
+            null -> ShopReturn.CalledOff.takeIf { known == ShopReturn.UnderWay && box.stays == true }
+            else -> null
+        } ?: return@mapNotNull null
+        ShopParcelReturn(id, ShopReturnReading(state = state, text = box.returnText))
+    }.distinctBy { it.parcel }
 }
 
 /**
@@ -616,10 +667,11 @@ fun shopListedShares(
 /**
  * Whether [this], a parcel added from a shop by its share link, is still to come: Peek's server follows it from the link,
  * whose page says little of a package the shop delivers itself, so a read opens its Track page again and sends the
- * server what it said, shown among the parcel's updates ([shopNumberRequest]).
+ * server what it said, shown among the parcel's updates ([shopNumberRequest]). Not one that goes back to the shop, which
+ * only its orders page tells ([shopReturns]).
  */
 val Parcel.readsShopPage: Boolean
-    get() = carrier == CarrierId.AmazonOrder && shop != null && !isArchived && currentStage !in ENDED
+    get() = carrier == CarrierId.AmazonOrder && shop?.let { it.returned == null } == true && !isArchived && currentStage !in ENDED
 
 /**
  * Whether [this], a parcel added from a shop by its share link ([readsShopPage]), waits for its carrier's number: the
@@ -770,7 +822,8 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * package whose number the orders page names is read from it ([ShopReaderPackage.said]); one added as a parcel whose page
  * wasn't read is in Peek; another whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is
  * left for the next read, and so is an order left with none. A package the shop gave a share link for ([shares], by
- * key) is on its way, with or without a number.
+ * key) is on its way, with or without a number. One that goes back to the shop, by its box or its Track page, is as one
+ * delivered: nothing of it is still to come.
  *
  * A line deleted from Peek ([gone], by key, which [added] is without) can be picked again but isn't ticked
  * ([ShopPick.deleted]). Another package of its order, never in Peek itself, is new as any other while a package of the
@@ -798,19 +851,23 @@ fun shopPickList(
             packages.mapIndexedNotNull { index, box ->
                 val read = readings[box.key]
                 val items = box.items.orEmpty().ifEmpty { if (packages.size == 1) order.items.orEmpty() else emptyList() }
+                val words = box.returnText.takeIf { box.goesBack }
                 val reading = read ?: box.said
                 if (reading == null) {
                     if (added[box.key]?.parcel == null) return@mapIndexedNotNull null
-                    return@mapIndexedNotNull ShopPick(box.key, ShopPick.Kind.InPeek, index + 1, packages.size, null, false, null, box.status, null, items, null)
+                    return@mapIndexedNotNull ShopPick(
+                        box.key, ShopPick.Kind.InPeek, index + 1, packages.size, null, false, null, words ?: box.status,
+                        if (box.goesBack) TrackingStage.Delivered else null, items, null,
+                    )
                 }
                 val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
-                val stage = reading.trackingStage
+                val over = box.goesBack || reading.trackingStage in ENDED
                 val share = shares[box.key]
                 val kind = when {
                     number != null && (number in inPeek || added[box.key]?.parcel != null) -> ShopPick.Kind.InPeek
-                    number != null -> if (stage == TrackingStage.Delivered) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
-                    share != null && stage != TrackingStage.Delivered -> ShopPick.Kind.OnTheWay
-                    stage == TrackingStage.Delivered -> ShopPick.Kind.Nothing
+                    number != null -> if (over) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
+                    share != null && !over -> ShopPick.Kind.OnTheWay
+                    over -> ShopPick.Kind.Nothing
                     else -> waiting(box.key)
                 }
                 ShopPick(
@@ -821,8 +878,8 @@ fun shopPickList(
                     carrier = reading.carrier,
                     byShop = reading.carrier?.let { fold(it) == fold(shop) } == true,
                     number = number,
-                    status = reading.text ?: box.status,
-                    stage = stage,
+                    status = words ?: reading.text ?: box.status,
+                    stage = if (over) TrackingStage.Delivered else reading.trackingStage,
                     items = items,
                     reading = read,
                     share = share,
@@ -836,7 +893,9 @@ fun shopPickList(
             !packages.map { it.key }.containsAll(parcels) -> true
             picks.any { it.kind == ShopPick.Kind.InPeek } || added.keys.any { it.startsWith(orderKey) } -> false
             else -> {
-                val arrived = packages.filter { ((readings[it.key] ?: it.said)?.trackingStage ?: it.trackingStage) == TrackingStage.Delivered }
+                val arrived = packages.filter {
+                    it.goesBack || ((readings[it.key] ?: it.said)?.trackingStage ?: it.trackingStage) == TrackingStage.Delivered
+                }
                 parcels.isEmpty() || !arrived.map { it.key }.containsAll(parcels)
             }
         }

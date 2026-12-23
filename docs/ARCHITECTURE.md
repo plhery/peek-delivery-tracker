@@ -1010,8 +1010,9 @@ Key server modules:
     every order past them is delivered or in Peek; all of them are read again once a day. The
     ten Track pages go to the open parcels in Peek first, the one read longest ago before the
     others, by the link kept of their page where the orders pages no longer list them, then to
-    the packages not in Peek, for which three stay, those delivered last. A package whose
-    delivery the last read kept isn't opened again. The page of a parcel only the phone follows
+    the packages not in Peek still to come, for which three stay, then to those delivered. A
+    package whose delivery the last read kept isn't opened again. The page of a parcel only the
+    phone follows
     is opened at each read. That of a parcel the server follows by its share link is opened when
     the server or the orders page says a stage the page didn't have, 3 hours after the last
     time, and at each read while an outside carrier's number is missing: the server checks the
@@ -1020,8 +1021,23 @@ Key server modules:
     else since; one that didn't load is tried again at the next read, after the others. A page
     still loading its pictures is read as soon as it has the number and the updates, 2 seconds
     after it was asked for at the earliest, and one the reader doesn't understand is given up 5
-    seconds after it has loaded. How long a read of any shop took, and the pages it opened and
-    left closed, are counted (`shop-import-read-time`, by site).
+    seconds after it has loaded.
+  - The delivered packages' pages, which say only the number and carrier to add one by hand
+    with, are opened once a read of Amazon shows its list and has added what is on its way, one
+    at a time: each joins the list as it is read (`rest`). Where the list would be empty without
+    them, they are read first until it has a line. Those left as the reader closes the list are
+    the next read's (`ShopReadKept.later`). How long a read of any shop took until its list
+    showed, and the pages it opened and left closed for it, are counted
+    (`shop-import-read-time`, by site).
+  - Amazon's orders page says when a package goes back to it: by the link of its box to the
+    return, else in words (`read.orders.returns`), and that it was delivered by a link too,
+    where its words are in a language the rules don't know (`read.orders.overview.stage`). Such a package
+    is never added by itself nor ticked, and its Track page stays closed. For a parcel in Peek
+    that was added from the site, a read tells the server what is new of it (`returned` on the
+    parcel's shop reading): that the return has started, that the shop has the parcel back, or
+    that it was called off, said only where the box shows the package stays. A refund with
+    nothing to send back is no return, and says nothing of where the package is. An older order's return is seen when all the orders
+    pages are read, once a day.
   - Where the rules' `read.track.share` says how, a read asks the shop for the share link of a
     package still to come, shipped or not, that only the phone could follow (the shop's own
     delivery, or one whose Track page names no number yet), as the page's Share button does: one request from the Track
@@ -1138,6 +1154,14 @@ Key server modules:
     among them, each in place of a row a check saw in the same step without a time of its
     own ([served.ts](../src/server/shopImport/served.ts)). The server's own fields stay
     the server's: a reading never changes them.
+  - A parcel's return is kept apart from its scans too (`packages.shop_return`: when each step
+    was first read, in the shop's words), whoever follows the parcel, so it notifies nothing.
+    It is served as `shop.returned` and as rows after the others: the parcel says "Return in
+    progress", then "Returned to sender", or is delivered again once the return is called off.
+    Its page quotes the shop, and names no carrier taking it back, as the reader sends it
+    themselves. Where the carrier's own scans tell of the return under way, they alone are
+    served until the shop has the parcel back. Only the parcel's owner sees it, not a viewer of its shared link. Its steps are
+    counted (`shop_import_returns_total`).
   - A phone signed out of the site, meeting the site's check or disconnected from it marks
     the account's parcels from that site still out as paused (`shop.paused` on the row,
     `POST /api/account/shop-import/reads`), so every device says their updates stopped; the

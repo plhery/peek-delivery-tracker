@@ -28,6 +28,7 @@ import {
 } from '../../lib/carriers';
 import type { ParcelAttention } from '../../lib/parcelPriority';
 import { awaitedCarrier } from '../../lib/parcelStatus';
+import { returnShop } from '../../lib/shopReturn';
 import { awaitingHandover, currentEvent, heldReturn, returnInProgress, returnStart } from '../../lib/stages';
 import type { ParcelWithEvents, Stage } from '../../types';
 import { maskedNumber, parcelLinkErrorKey, type ParcelLinkError, type ParcelLinkView } from '../links';
@@ -245,11 +246,12 @@ export function Notes({ view, stage, flag, trouble, carrier, outage, onAddHouseN
   if (flag === 'generated') notes.push({ id: 'generated', icon: <Glyph name="warning" />, body: t('link.generated', { carrier: carrier.name }), paper: true });
   // On a return, the words that started it say why.
   const returning = returnInProgress(parcel);
+  const backTo = returnShop(parcel);
   const quoted = returning ? returnStart(parcel) : stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction ? scan : null;
   if (quoted?.description.trim()) {
-    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: carrier.name }), body: quoted.description.trim(), quoted: true, paper: true });
+    notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: (returning && backTo) || carrier.name }), body: quoted.description.trim(), quoted: true, paper: true });
   }
-  if (returning || stage === 'returned') notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
+  if (backTo === null && (returning || stage === 'returned')) notes.push({ id: 'returned', icon: <Glyph name="back" />, body: t(returning || heldReturn(parcel, stage) ? 'link.returning' : 'link.returned', { carrier: carrier.name }), paper: true });
   if (!notes.length) return null;
 
   return <div className="peekp-notes">

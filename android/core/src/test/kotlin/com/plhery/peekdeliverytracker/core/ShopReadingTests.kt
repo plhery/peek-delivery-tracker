@@ -18,6 +18,8 @@ import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
+import com.plhery.peekdeliverytracker.core.api.ShopReturn
+import com.plhery.peekdeliverytracker.core.api.ShopReturnReading
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.time.Instant
@@ -715,13 +717,142 @@ class ShopReadingTests {
 
     private fun List<ShopReaderPackage>.shipments() = map { it.shipment }
 
-    /** Amazon's first read: every package it lists is new, those the orders page says were delivered come last. */
+    /** Amazon's first read: every package it lists is new; the pages of those the orders page says were delivered wait until the list shows. */
     @Test
     fun aFirstReadOfAmazonOpensThePackagesStillToComeFirst() {
         val boxes = (1..14).map { box(it, delivered = it % 2 == 0) }
         val plan = trackPlan(listing(boxes + boxes[0]), now = now)
-        assertEquals(listOf("S1", "S3", "S5", "S7", "S9", "S11", "S13", "S2", "S4", "S6"), plan.open.shipments())
-        assertEquals(ShopTrackPlan(plan.open), plan)
+        assertEquals(listOf("S1", "S3", "S5", "S7", "S9", "S11", "S13"), plan.open.shipments())
+        assertEquals("Ten pages at most, both together", listOf("S2", "S4", "S6"), plan.later.shipments())
+        assertEquals(ShopTrackPlan(plan.open, plan.later), plan)
+        // A read given up before it came to them leaves them to the next, which opens them after what is new; one it had no
+        // page left for stays closed.
+        val last = ShopReadKept(now, listing(boxes), emptyMap(), pages = emptyMap(), later = listOf(box(4).key, box(6).key))
+        val next = trackPlan(listing(listOf(box(15)) + boxes), last, now = now)
+        assertEquals(listOf("S15", "S1", "S3", "S5", "S7", "S9", "S11", "S13"), next.open.shipments())
+        assertEquals(listOf("S4", "S6"), next.later.shipments())
+        assertEquals(emptyList<String>(), next.over)
+        // Those that find no room in this read either stay the next one's.
+        val full = trackPlan(listing(boxes), last.copy(later = listOf(2, 4, 6, 8, 10).map { box(it).key }), now = now)
+        assertEquals(listOf("S2", "S4", "S6"), full.later.shipments())
+        assertEquals(listOf(box(8).key, box(10).key), full.over)
+    }
+
+    /**
+     * The page of a package that goes back to the shop tells nothing more: it is opened only where an order waits for its
+     * number, or for a parcel deleted from Peek. A parcel in Peek the server knows goes back isn't opened again.
+     */
+    @Test
+    fun aPackageThatGoesBackToAmazonKeepsItsTrackPageClosed() {
+        val back = box(1).copy(returned = "under_way")
+        val over = box(2, delivered = true).copy(returned = "back")
+        val stays = box(3).copy(stays = true)
+        val all = listing(back, over, stays)
+        val plan = trackPlan(all, now = now)
+        assertEquals(listOf("S3"), plan.open.shipments())
+        assertEquals(emptyList<ShopReaderPackage>(), plan.later)
+        assertEquals(2, plan.skipped)
+        val waiting = ParcelOrder(id = UUID.randomUUID(), label = "Lampe", createdAt = "2026-12-12T10:00:00Z", shopOrder = over.order)
+        assertEquals(listOf("S2", "S3"), trackPlan(all, waiting = listOf(waiting), now = now).open.shipments())
+        assertEquals(listOf("S1"), trackPlan(all, gone = setOf(back.key), now = now).later.shipments())
+
+        // In Peek, one whose return the server hasn't heard of is read as before; one it has isn't.
+        fun open(parcel: Parcel, phone: Boolean) = trackPlan(
+            listing(stays), added = mapOf(stays.key to ShopImport(parcel = parcel.id.toString())),
+            shared = if (phone || !parcel.readsShopPage) emptySet() else setOf(stays.key),
+            phone = if (phone) setOf(parcel.id) else emptySet(), parcels = listOf(parcel), now = now,
+        ).open.shipments()
+        val parcel = shared(TrackingStage.InTransit)
+        assertEquals(listOf("S3"), open(parcel, phone = true))
+        assertEquals(listOf("S3"), open(parcel, phone = false))
+        val returning = parcel.copy(shop = ParcelShop(site = "amazon.fr", returned = ShopReturn.UnderWay))
+        assertEquals(emptyList<String>(), open(returning, phone = true))
+        assertEquals(emptyList<String>(), open(returning, phone = false))
+    }
+
+    /**
+     * What the orders pages say of a return goes to the server once, for the parcels in Peek added from that site: that it
+     * has started, that the shop has the parcel back, or that it was called off, once the box says the package stays.
+     */
+    @Test
+    fun theOrdersPageTellsOfTheReturnsOfTheParcelsInPeek() {
+        fun told(returned: String?, stays: Boolean? = null, known: ShopReturn? = null, site: String = "amazon.fr"): List<ShopReturnReading> {
+            val box = box(1, delivered = returned == null).copy(returned = returned, returnText = returned?.let { "Retour lancé" }, stays = stays)
+            val parcel = shared(TrackingStage.Delivered).copy(shop = ParcelShop(site = "amazon.fr", returned = known))
+            val told = shopReturns(
+                listing(box, box, box(2)), mapOf(box.key to ShopImport(parcel = parcel.id.toString())),
+                listOf(parcel, shared(TrackingStage.InTransit)), site,
+            )
+            assertTrue(told.all { it.parcel == parcel.id })
+            return told.map { it.reading }
+        }
+        val started = listOf(ShopReturnReading(state = ShopReturn.UnderWay, text = "Retour lancé"))
+        val over = listOf(ShopReturnReading(state = ShopReturn.Back, text = "Retour lancé"))
+        val none = emptyList<ShopReturnReading>()
+        assertEquals(started, told("under_way"))
+        assertEquals("The server knows", none, told("under_way", known = ShopReturn.UnderWay))
+        assertEquals("The shop has it: that is the end", none, told("under_way", known = ShopReturn.Back))
+        assertEquals(over, told("back"))
+        assertEquals(over, told("back", known = ShopReturn.UnderWay))
+        assertEquals(none, told("back", known = ShopReturn.Back))
+        // Money back with nothing sent back is no return; it ends one under way.
+        assertEquals(none, told("refunded"))
+        assertEquals(over, told("refunded", known = ShopReturn.UnderWay))
+        // A box that says nothing of a return may say it in words Peek doesn't know: only one that stays calls it off.
+        assertEquals(none, told(null, known = ShopReturn.UnderWay))
+        assertEquals(listOf(ShopReturnReading(state = ShopReturn.CalledOff)), told(null, stays = true, known = ShopReturn.UnderWay))
+        assertEquals(none, told(null, stays = true))
+        assertEquals(none, told(null, stays = true, known = ShopReturn.Back))
+        assertEquals("What a later reader may say", none, told("swapped"))
+        assertEquals("Another site's parcel", none, told("under_way", site = "amazon.de"))
+        // A line that is no parcel in Peek, or whose parcel was deleted, tells nothing.
+        val box = box(1).copy(returned = "under_way")
+        val id = UUID.randomUUID().toString()
+        assertEquals(emptyList<ShopParcelReturn>(), shopReturns(listing(box), emptyMap(), listOf(shared(TrackingStage.Delivered)), "amazon.fr"))
+        assertEquals(emptyList<ShopParcelReturn>(), shopReturns(listing(box), mapOf(box.key to ShopImport(parcel = id)), emptyList(), "amazon.fr"))
+        assertEquals(emptyList<ShopParcelReturn>(), shopReturns(listing(box), mapOf(box.key to ShopImport(order = id)), emptyList(), "amazon.fr"))
+    }
+
+    /**
+     * A package that goes back to the shop is never ticked nor added by itself: with a number, it is with the delivered ones
+     * under the shop's words; without, there is nothing to track.
+     */
+    @Test
+    fun aPackageThatGoesBackIsListedWithTheDelivered() {
+        val words = "Remboursement à réception de l’article"
+        val box = box(1).copy(returned = "under_way", returnText = words)
+        val other = box(2).copy(returned = "back")
+        val moving = ShopReaderParcel(
+            order = box.order, shipment = "S1", index = "0", stage = "in_transit", text = "Arrive jeudi", number = "1Z999AA10123456784", carrier = "UPS",
+        )
+        val list = shopPickList(
+            listing(box, other), mapOf(box.key to moving, other.key to ShopReaderParcel(stage = "returned", text = "Retourné")), emptySet(), "Amazon",
+        )
+        assertTrue(list.onTheWay.isEmpty())
+        val picks = list.delivered.flatMap { it.picks }
+        assertEquals(listOf(ShopPick.Kind.Delivered, ShopPick.Kind.Nothing), picks.map { it.kind })
+        assertEquals(listOf(TrackingStage.Delivered, TrackingStage.Delivered), picks.map { it.stage })
+        assertEquals(listOf(words, "Retourné"), picks.map { it.status })
+        assertTrue(shopAutomatic(list, emptySet()).isEmpty())
+        // Its Track page alone may say so, where the orders page is in words Peek doesn't know.
+        val third = box(3)
+        val said = ShopReaderParcel(stage = "returned", text = "Retourné", number = "1Z999AA10123456784", carrier = "UPS")
+        assertEquals(
+            listOf(ShopPick.Kind.Delivered),
+            shopPickList(listing(third), mapOf(third.key to said), emptySet(), "Amazon").delivered.flatMap { it.picks }.map { it.kind },
+        )
+        // Money back alone doesn't say where the package is: it is listed, added and read as any other, under its own words.
+        val refunded = box(4).copy(returned = "refunded", returnText = "Remboursement effectué")
+        assertEquals(listOf("S4"), trackPlan(listing(refunded), now = now).open.shipments())
+        val paid = shopPickList(listing(refunded), mapOf(refunded.key to moving), emptySet(), "Amazon")
+        assertEquals(listOf(ShopPick.Kind.OnTheWay to "Arrive jeudi"), paid.onTheWay.flatMap { it.picks }.map { it.kind to it.status })
+        assertEquals(1, shopAutomatic(paid, emptySet()).size)
+        // In Peek, its line says what the shop says, its page unread.
+        val mine = shopPickList(listing(box), emptyMap(), emptySet(), "Amazon", added = mapOf(box.key to ShopImport(parcel = UUID.randomUUID().toString())))
+        val line = (mine.onTheWay + mine.delivered).first().picks.first()
+        assertEquals(ShopPick.Kind.InPeek, line.kind)
+        assertEquals(words, line.status)
+        assertEquals(TrackingStage.Delivered, line.stage)
     }
 
     /**
@@ -773,15 +904,15 @@ class ShopReadingTests {
         val all = listing(mine, other)
         val last = ShopReadKept(now, all, emptyMap(), pages = emptyMap())
         val soon = now.plusSeconds(600)
-        assertEquals(emptyList<String>(), trackPlan(all, last, now = soon).open.shipments())
-        assertEquals(listOf("S1"), trackPlan(all, last, gone = setOf(mine.key), now = soon).open.shipments())
+        assertEquals(ShopTrackPlan(emptyList(), skipped = 2), trackPlan(all, last, now = soon))
+        assertEquals(listOf("S1"), trackPlan(all, last, gone = setOf(mine.key), now = soon).later.shipments())
         assertTrue(last.misses(setOf(mine.key), "Amazon"))
         assertFalse(last.misses(emptySet(), "Amazon"))
         assertFalse("Not on the list", last.misses(setOf(box(3).key), "Amazon"))
         // The next read opened the page, or found it told nothing: it isn't opened again.
         val said = ShopReaderParcel(order = mine.order, shipment = "S1", index = "0", stage = "delivered", number = "1Z999AA10123456784", carrier = "UPS")
         val next = ShopReadKept(soon, all, mapOf(mine.key to said), pages = mapOf(mine.key to ShopPageSeen(at = soon)), gone = setOf(mine.key))
-        assertEquals(emptyList<String>(), trackPlan(all, next, gone = setOf(mine.key), now = soon).open.shipments())
+        assertEquals(emptyList<String>(), trackPlan(all, next, gone = setOf(mine.key), now = soon).later.shipments())
         assertFalse(next.misses(setOf(mine.key), "Amazon"))
         assertFalse(last.copy(gone = setOf(mine.key)).misses(setOf(mine.key), "Amazon"))
         // One still to come that only the phone could follow needs its share link, which a read of a parcel in Peek doesn't ask for.
@@ -841,7 +972,8 @@ class ShopReadingTests {
         fun plan(last: ShopReadKept?, at: Instant, waiting: List<ParcelOrder> = emptyList()) =
             trackPlan(all, last, added, added.keys, parcels = parcels, waiting = waiting, now = at)
         val opened = plan(null, now)
-        assertEquals(listOf("S1", "S2", "S4", "S3", "S5"), opened.open.shipments())
+        assertEquals(listOf("S1", "S2", "S4"), opened.open.shipments())
+        assertEquals(listOf("S3", "S5"), opened.later.shipments())
         val pages = shopPagesSeen(
             all, opened, mapOf(second.key to ShopReaderParcel(stage = "in_transit"), stuck.key to null), null, added, parcels, now,
             failed = setOf(first.key, over.key, new.key),
@@ -853,10 +985,11 @@ class ShopReadingTests {
         val turned = pages + (second.key to pages.getValue(second.key).copy(at = now.minus(SHOP_PAGE_AGAIN)))
         val last = ShopReadKept(now, all, emptyMap(), pages = turned)
         assertEquals(listOf("S2", "S1", "S4"), plan(last, soon).open.shipments())
-        assertEquals(listOf("S2", "S1", "S4", "S3"), plan(last, later).open.shipments())
+        assertEquals(emptyList<ShopReaderPackage>(), plan(last, soon).later)
+        plan(last, later).let { assertEquals(listOf("S2", "S1", "S4") to listOf("S3"), it.open.shipments() to it.later.shipments()) }
         val waiting = listOf(ParcelOrder(id = UUID.randomUUID(), label = "Lampe", createdAt = "2026-12-12T10:00:00Z", shopOrder = stuck.order))
         assertEquals(listOf("S2", "S1", "S4"), plan(last, soon, waiting).open.shipments())
-        assertEquals(listOf("S2", "S1", "S4", "S5", "S3"), plan(last, later, waiting).open.shipments())
+        plan(last, later, waiting).let { assertEquals(listOf("S2", "S1", "S4", "S5") to listOf("S3"), it.open.shipments() to it.later.shipments()) }
     }
 
     /**

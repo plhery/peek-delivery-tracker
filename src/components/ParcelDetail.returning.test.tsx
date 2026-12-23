@@ -38,6 +38,22 @@ describe('a parcel on its way back to its sender', () => {
     expect(screen.queryByText(/Needs attention/)).toBeNull();
   });
 
+  it('names the shop the reader sends it back to, and says neither who takes it back nor since when', () => {
+    const shop = { site: 'amazon.fr', readAt: null, paused: null } as const;
+    const sentBack = [scan('home', 'delivered', 'Delivered', 90), scan('refused', 'exception', 'Return started', 2)];
+    const { rerender } = render(page({ carrier: 'ups', shop: { ...shop, returned: 'under_way' }, events: sentBack }));
+    expect(screen.getAllByText('Return in progress').length).toBeGreaterThan(0);
+    const says = document.querySelector('.detail__carrier-says');
+    expect(says).toHaveTextContent('What Amazon says');
+    expect(says).toHaveTextContent('Return started');
+    expect(screen.queryByText(/^On its way back since /)).toBeNull();
+    expect(screen.queryByText(/taking it back to the sender/)).toBeNull();
+    // Called off, it is the delivered parcel it was.
+    rerender(page({ carrier: 'ups', shop, returnScan: undefined, events: sentBack.slice(0, 1) }));
+    expect(screen.queryByText('Return in progress')).toBeNull();
+    expect(screen.getAllByText('Delivered').length).toBeGreaterThan(0);
+  });
+
   it('says so on its card, without a second mark for the problem', () => {
     const { container, rerender } = render(<ParcelCard parcel={parcel} onOpen={vi.fn()} />);
     expect(screen.getAllByText('Return in progress')).toHaveLength(1);

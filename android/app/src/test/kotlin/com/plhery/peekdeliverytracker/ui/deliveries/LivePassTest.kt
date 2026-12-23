@@ -76,12 +76,16 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.ProviderInputNeeded
 import com.plhery.peekdeliverytracker.core.api.ProviderInputNeededField
+import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopReturn
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.currentEvent
@@ -844,6 +848,34 @@ class LivePassTest {
         assertFalse(textExists("Expected: "))
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-returning-shown" })
+        ReturningShown.reset()
+    }
+
+    /**
+     * As ParcelPage.test.tsx: where the shop alone says so, the page quotes the shop, and says neither that a carrier takes
+     * the parcel back nor since when.
+     */
+    @Test
+    fun aReturnTheShopTellsOfNamesTheShopAndNoCarrierTakingItBack() {
+        val parcels = DemoCards.parcels().map { parcel ->
+            if (!parcel.label.startsWith("Moon lamp")) return@map parcel
+            val latest = parcel.trackingEvents.maxBy { DateParser.date(it.occurredAt)!! }
+            val start = latest.copy(
+                id = UUID.randomUUID(), stage = TrackingStage.Exception, description = "Return started",
+                occurredAt = DateParser.isoString(DateParser.date(latest.occurredAt)!!.plusSeconds(60)),
+            )
+            parcel.copy(
+                trackingEvents = parcel.trackingEvents + start, returnScan = start.id,
+                shop = ParcelShop(site = "amazon.fr", returned = ShopReturn.UnderWay), fromShop = FromShop(ShopId.Amazon, "Amazon"),
+            )
+        }
+        show(parcels = parcels)
+        open("Moon lamp")
+        assertTrue(textExists("Return in progress"))
+        assertFalse(exists(PAGE_DATE))
+        assertFalse(textExists("is taking it back to the sender"))
+        assertTrue(textExists("What Amazon says"))
+        assertTrue(textExists("Return started"))
         ReturningShown.reset()
     }
 

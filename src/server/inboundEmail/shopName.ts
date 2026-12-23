@@ -68,9 +68,10 @@ const SENDER_AND_NUMBER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LA
 const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /**
  * A service that prints postage for shops, which a post's notice names as the shipper when the label gives no other:
- * "Package Shipped from: Stamps.com", "Auctane ShipStation". The parcel comes from one of its customers.
+ * "Package Shipped from: Stamps.com", "Auctane ShipStation". The parcel comes from one of its customers. "Shipped with X"
+ * says how it was sent, whatever the service.
  */
-const POSTAGE_SERVICE = /^(?:stamps\.com|endicia|auctane|ship\s?station|ship\s?works|ship\s?engine|shipping\s?easy|pirate\s?ship|(?:go\s?)?shippo|easy\s?post|easyship|pitney\s?bowes)(?![\p{L}\p{N}])/iu;
+const POSTAGE_SERVICE = /^(?:shipped(?:\s+(?:with|using)|$)|stamps\.com|endicia|auctane|ship\s?station|ship\s?works|ship\s?engine|shipping\s?easy|pirate\s?ship|(?:go\s?)?shippo|easy\s?post|easyship|pitney\s?bowes)(?![\p{L}\p{N}])/iu;
 /** The lines that head the sender's and the recipient's address, each on its own, as FedEx's notices write them. */
 const SENDER_LINE = /^(?:from|de|von|da|van|från|fra|od)$/iu;
 const RECIPIENT_LINE = /^(?:to|à|a|an|aan|naar|para|till|til|do)$/iu;

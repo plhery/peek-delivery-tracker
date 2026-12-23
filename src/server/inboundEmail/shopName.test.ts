@@ -193,8 +193,9 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: FBX TX1'))).toBe('FBX TX1');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from:'))).toBe('');
     // The service that printed the label is no shop.
-    for (const service of ['Stamps.com', 'AUCTANE SHIPSTATION', 'Pirate Ship', 'ShipStation', 'EasyPost'])
+    for (const service of ['Stamps.com', 'AUCTANE SHIPSTATION', 'Pirate Ship', 'ShipStation', 'EasyPost', 'SHIPPED WITH PIRATESHIP.COM', 'Shipped via Example Post'])
       expect(shopNamedIn('Expected delivery', notice(`Package Shipped from: ${service}`))).toBe('');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: SHIPPED GOODS'))).toBe('Shipped Goods');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Stamps'))).toBe('Example Stamps');
     expect(shopNamedIn('In transit', notice('Your package shipped from Exampleton, CA on Monday.'))).toBe('');
     expect(shopNamedIn('Info', 'Absender: *Example Shop GmbH*')).toBe('Example Shop');

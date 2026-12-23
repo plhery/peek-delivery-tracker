@@ -124765,6 +124765,14 @@
     "candidates": []
   },
   {
+    "input": "JPE999999999980",
+    "carrier": "j-and-t-pe",
+    "confidence": "high",
+    "candidates": [
+      "j-and-t-pe"
+    ]
+  },
+  {
     "input": "JPMY4551840739",
     "carrier": "jumppoint-international",
     "confidence": "high",
@@ -125160,13 +125168,18 @@
   },
   {
     "input": "JTC999999999901",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "j-and-t-co",
+    "confidence": "high",
     "candidates": [
-      "360lion"
-    ],
-    "asked": [
-      "360lion"
+      "j-and-t-co"
+    ]
+  },
+  {
+    "input": "JTC999999999980",
+    "carrier": "j-and-t-co",
+    "confidence": "high",
+    "candidates": [
+      "j-and-t-co"
     ]
   },
   {

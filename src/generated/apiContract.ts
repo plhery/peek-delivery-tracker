@@ -54194,7 +54194,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Bogota",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "j-and-t-co",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the phone number",
+          "type": "text",
+          "help": "J&T Express Colombia shows a parcel only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ]
     },
     "linkRules": [
       {
@@ -54208,9 +54223,15 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^JTC\\d{12}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.jtexpress.co/tracking",
-    "helpUrl": "https://www.jtexpress.co/contact"
+    "helpUrl": "https://www.jtexpress.co/contact",
+    "trackingUrlTemplate": "https://www.jtexpress.co/tracking?q={trackingNumber}"
   },
   "kyrgyz-express-post": {
     "displayName": "Kyrgyz Express Post",
@@ -157574,6 +157595,61 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://mypoint.kz/tracking"
+  },
+  "j-and-t-pe": {
+    "displayName": "J&T Express Peru",
+    "aliases": [
+      "J&T Express Perú",
+      "J&T Express (PE)",
+      "J&T Express PE",
+      "J&T Peru"
+    ],
+    "countries": [
+      "PE"
+    ],
+    "color": "#e60000",
+    "selectable": true,
+    "timezone": "America/Lima",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "j-and-t-pe",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the phone number",
+          "type": "text",
+          "help": "J&T Express Peru shows a parcel only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ]
+    },
+    "trackingUrlTemplate": "https://www.jtexpress.pe/tracking?q={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.jtexpress.pe",
+          "jtexpress.pe"
+        ],
+        "pathPattern": "^/tracking/?$",
+        "params": [
+          "q"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^JPE\\d{12}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.jtexpress.pe/tracking",
+    "helpUrl": "https://www.jtexpress.pe/contact"
   }
 } as const;
 
@@ -163174,7 +163250,8 @@ export const CARRIER_IDS = [
   "dealfy",
   "melhor-envio",
   "temu-order",
-  "kimigo"
+  "kimigo",
+  "j-and-t-pe"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

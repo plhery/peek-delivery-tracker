@@ -460,6 +460,50 @@ describe('tracking event normalization', () => {
       .toEqual(['2026-10-30T15:00:01Z', '2026-10-30T15:00:00Z']);
   });
 
+  it('leaves the scans of a day out of order as given and still moves those of another day', () => {
+    // Česká pošta dates its scans by the day alone; the carrier it took the parcel from timed its own (synthetic scans).
+    const stored = (id: string, at: string, stage: string): JsonObject =>
+      ({ provider_event_id: `dhl:${id}`, occurred_at: at, stage, description: id });
+    const answer = [
+      { local_time: '2026-11-18', description: 'Delivered', stage: 'delivered' },
+      { local_time: '2026-11-18', description: 'Out for delivery', stage: 'out_for_delivery' },
+      { local_time: '2026-11-16', description: 'Address wrong', stage: 'exception' },
+      { local_time: '2026-11-16', description: 'At the depot', stage: 'in_transit' },
+    ];
+    const dated = (rows: JsonObject[], events: JsonObject[] = answer) => buildEvents(
+      { id: 'package-1', carrier: 'ceska-posta', current_stage: 'in_transit', [STORED_EVENT_IDENTITIES]: rows },
+      { status: 'in_transit', current_stage: events[0]!.stage, last_status_text: 'Step', last_update: null, events } as CarrierResult,
+      'ceska-posta', new Date('2026-11-19T08:00:00Z')).map((row) => row.occurred_at);
+    const sorted = stored('Sorted', '2026-11-18T05:40:00+00:00', 'in_transit');
+    // A day starts at 23:00 UTC in Prague. The 16th holds a later step before a scan in transit: that day stays as given.
+    expect(dated([sorted, stored('Round', '2026-11-16T07:00:00+00:00', 'out_for_delivery'), stored('Left', '2026-11-16T09:00:00+00:00', 'in_transit')]))
+      .toEqual(['2026-11-18T05:40:02Z', '2026-11-18T05:40:01Z', '2026-11-15T23:00:01Z', '2026-11-15T23:00:00Z']);
+    expect(dated([sorted, stored('Left', '2026-11-16T09:00:00+00:00', 'in_transit')]))
+      .toEqual(['2026-11-18T05:40:02Z', '2026-11-18T05:40:01Z', '2026-11-16T09:00:02Z', '2026-11-16T09:00:01Z']);
+    // A scan its carrier lists after one that stands past another source's later step stands past it too.
+    expect(dated([stored('Attempt', '2026-11-18T09:00:00+00:00', 'failed_attempt')], [
+      { local_time: '2026-11-18', description: 'Back at the depot', stage: 'in_transit' },
+      { local_time: '2026-11-18', description: 'Delivery attempt failed', stage: 'failed_attempt' },
+      { local_time: '2026-11-17', description: 'Sorted', stage: 'in_transit' },
+    ])).toEqual(['2026-11-18T09:00:02Z', '2026-11-18T09:00:01Z', '2026-11-16T23:00:00Z']);
+  });
+
+  it('dates a delivery given by its day alone a second after the one another source timed, whatever was scanned after it', () => {
+    const stored = (id: string, at: string, stage: string): JsonObject =>
+      ({ provider_event_id: `dhl:${id}`, occurred_at: at, stage, description: id });
+    const dated = (stage: string, rows: JsonObject[]) => buildEvents(
+      { id: 'package-1', carrier: 'ceska-posta', current_stage: stage, [STORED_EVENT_IDENTITIES]: rows },
+      { status: 'in_transit', current_stage: stage, last_status_text: 'Step', last_update: null,
+        events: [{ local_time: '2026-11-18', description: 'Step', stage }] } as CarrierResult,
+      'ceska-posta', new Date('2026-11-19T08:00:00Z')).map((row) => row.occurred_at);
+    const late = stored('Data sent', '2026-11-18T17:30:00+00:00', 'in_transit');
+    expect(dated('delivered', [stored('Delivered', '2026-11-18T13:12:00+00:00', 'delivered'), late])).toEqual(['2026-11-18T13:12:01Z']);
+    expect(dated('delivered', [late])).toEqual(['2026-11-18T17:30:01Z']);
+    // Any other step stays the newest of its day: the parcel does not go back to the one before it.
+    expect(dated('in_transit', [stored('Sorted', '2026-11-18T06:00:00+00:00', 'in_transit'),
+      stored('Collected', '2026-11-18T08:00:00+00:00', 'accepted')])).toEqual(['2026-11-18T08:00:01Z']);
+  });
+
   it('starts a day on the carrier\'s home clock, not its catalog zone of UTC', () => {
     // USPS dates pre-shipment info by its day alone; its catalog zone is UTC (synthetic scans).
     const rows = buildEvents({ id: 'package-1', carrier: 'usps', current_stage: 'registered' }, {
@@ -7761,6 +7805,26 @@ describe('TrackingSyncService', () => {
     // A second after the partner's round, not at midnight in Paris (23:00 UTC the day before): the relay of that round.
     expect(rows.filter((row) => String(row.provider_event_id).startsWith('la-poste:')).map((row) => [row.description, row.occurred_at]))
       .toEqual([['Out for delivery', '2026-01-12T07:00:01Z'], ['In transport', '2026-01-11T10:00:00Z']]);
+  });
+
+  it('dates the delivery carrier\'s scans given by their day alone after the earlier carrier\'s scans of that day in the same check', async () => {
+    // Česká pošta gives its round and its delivery by their day; the carrier before it timed its own (synthetic scans).
+    const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+    const origin: CarrierResult = { status: 'in_transit', destination_country: 'CZ', delivery_carrier: 'ceska-posta', last_update: '2026-01-12T05:10:00Z',
+      events: [{ time: '2026-01-12T05:10:00Z', description: 'Arrived at the delivery station', stage: 'in_transit' },
+        { time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] };
+    const delivery: CarrierResult = { status: 'delivered', current_stage: 'delivered', last_update: null, last_update_local: '2026-01-12', events: [
+      { local_time: '2026-01-12', description: 'Delivered', stage: 'delivered' },
+      { local_time: '2026-01-12', description: 'Out for delivery', stage: 'out_for_delivery' },
+      { local_time: '2026-01-10', description: 'Data received', stage: 'registered' }] };
+    const adapter = { fetch: vi.fn(async (carrier: string) => carrier === 'ceska-posta' ? delivery : origin), fetchUniversal: vi.fn() };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-01-12T17:30:00Z'));
+    await service.syncPackage({ id: 'by-its-day', carrier: 'la-poste', tracking_number: 'CW123456785FR' });
+    const rows = client.insertEvents.mock.calls.flatMap((call) => call[0] as JsonObject[]);
+    // After the morning at the depot, not at midnight in Prague (23:00 UTC the day before).
+    expect(rows.filter((row) => String(row.provider_event_id).startsWith('ceska-posta:')).map((row) => [row.stage, row.occurred_at]))
+      .toEqual([['delivered', '2026-01-12T05:10:02Z'], ['out_for_delivery', '2026-01-12T05:10:01Z'], ['registered', '2026-01-09T23:00:00Z']]);
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ current_stage: 'delivered' });
   });
 
   it('asks an earlier carrier with a minimum interval of its own no sooner than it allows', async () => {

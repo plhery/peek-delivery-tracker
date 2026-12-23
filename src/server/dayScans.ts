@@ -5,15 +5,29 @@ import type { JsonObject } from './types';
 
 const SECOND_MS = 1_000;
 
+/** For each of an answer's scans, newest first, the instant of the next one listed after it that has a clock. */
+function clockedAfter(instants: readonly (string | null)[], days: readonly (string | null)[]): number[] {
+  let next = Number.POSITIVE_INFINITY;
+  return instants.map((instant, index) => {
+    const listed = next;
+    const at = Date.parse(String(instant ?? ''));
+    if (!days[index] && Number.isFinite(at)) next = at;
+    return listed;
+  });
+}
+
 /**
  * The instants of an answer's scans (`instants`, as `buildEvents` dates them) once a scan its carrier
  * dates by its day alone (`days`, which start on `dayZone`) also follows the newest scan of that day
  * in a stage no further on than its own (`stages`), of the answer or stored from any source: a second
- * after it. FedEx gives its pickup by its day; 17TRACK timed the label that day. A scan dated after
+ * after it. FedEx gives its pickup by its day; 17TRACK timed the label that day. A delivery follows
+ * the delivery another source timed that day, whatever was scanned after it. A scan dated after
  * the check (`now`) leads none. The answer's own order stands: such a scan stays at its date when the
  * move would take it past the next scan the answer lists after it, a scan of that day in a later
- * stage, or a stage change Peek saw that day without a time, in its stage or a later one. Then every
- * instant stays as given. A wall clock in no zone (YunExpress's) keeps its date and leads none.
+ * stage, or a stage change Peek saw that day without a time, in its stage or a later one. Then the
+ * scans of that day all stay as given; those of other days move. A row that the scan its carrier lists
+ * before it already stands past holds it back no more. A wall clock in no zone (YunExpress's) keeps its
+ * date and leads none.
  */
 export function afterSameDayScans(
   scans: readonly JsonObject[],
@@ -35,19 +49,15 @@ export function afterSameDayScans(
   ].filter((row) => Number.isFinite(row.at) && row.rank > 0);
   const seen = stored.filter((row) => scan(row) && row.observed_without_provider_timestamp === true)
     .map((row) => ({ at: at(row.occurred_at), rank: rank(row.stage) })).filter((row) => Number.isFinite(row.at) && row.rank > 0);
-  const moved = [...instants];
+  const nextClocked = clockedAfter(instants, days);
+  const kept = new Set<string>();
+  let moved = [...instants];
   let older = Number.NaN;
-  let next = Number.POSITIVE_INFINITY;
-  const nextClocked = instants.map((instant, index) => {
-    const listed = next;
-    if (!days[index] && Number.isFinite(at(instant))) next = at(instant);
-    return listed;
-  });
   for (let index = instants.length - 1; index >= 0; index -= 1) {
     const given = at(instants[index]);
     if (!Number.isFinite(given)) continue;
     const day = days[index];
-    if (!day || scanDay(scans[index]) === null) {
+    if (!day || kept.has(day) || scanDay(scans[index]) === null) {
       older = given;
       continue;
     }
@@ -55,11 +65,22 @@ export function afterSameDayScans(
     const nextDay = start.plus({ days: 1 }).toMillis();
     const ofDay = (row: { at: number }) => row.at >= start.toMillis() && row.at < nextDay;
     const own = rank(stages[index]);
-    const lead = Math.max(...clocked.filter((row) => ofDay(row) && row.rank <= own && (!now || row.at <= now.getTime())).map((row) => row.at));
+    const newest = (leads: (rank: number) => boolean) => Math.max(...clocked
+      .filter((row) => ofDay(row) && leads(row.rank) && (!now || row.at <= now.getTime())).map((row) => row.at));
+    const delivery = stages[index] === 'delivered' ? newest((other) => other === own) : Number.NEGATIVE_INFINITY;
+    const lead = Number.isFinite(delivery) ? delivery : newest((other) => other <= own);
     const to = Math.min(nextDay - 1, Math.max(given, ofDay({ at: older }) ? older + SECOND_MS : given, lead + SECOND_MS));
-    const bound = Math.min(nextClocked[index]!, ...clocked.filter((row) => ofDay(row) && row.rank > own).map((row) => row.at),
-      ...seen.filter((row) => ofDay(row) && row.rank >= own).map((row) => row.at));
-    if (to > given && to >= bound) return [...instants];
+    const passed = (row: { at: number }) => row.at <= older;
+    const bound = Math.min(nextClocked[index]!, ...clocked.filter((row) => ofDay(row) && row.rank > own && !passed(row)).map((row) => row.at),
+      ...seen.filter((row) => ofDay(row) && row.rank >= own && !passed(row)).map((row) => row.at));
+    if (to > given && to >= bound) {
+      // Read again with that day's scans at their dates.
+      kept.add(day);
+      moved = [...instants];
+      older = Number.NaN;
+      index = instants.length;
+      continue;
+    }
     if (to > given) moved[index] = DateTime.fromMillis(to, { zone: 'utc' }).toISO({ suppressMilliseconds: true });
     older = to;
   }

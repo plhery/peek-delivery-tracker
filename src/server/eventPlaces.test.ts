@@ -390,6 +390,22 @@ describe('withEventPlaces', () => {
     expect(news([arrived, copy]).news_at).toBe('2026-11-15T07:00:00+00:00');
   });
 
+  it('tells a delivery one carrier dates by its day alone with the hour another gives it', () => {
+    // The sync dates the delivery known by its day a second after the timed one (synthetic scans).
+    const scan = (id: string, source: string, occurredAt: string, extra: Record<string, unknown>) => ({
+      ...event(id, '', occurredAt), location: null, stage: 'delivered', provider_event_id: `${source}:${id}`, stored_at: occurredAt, ...extra,
+    });
+    const timed = scan('timed', 'js-express', '2026-11-18T13:12:00+00:00', { description: 'Delivered', time: '2026-11-18T14:12:00+01:00' });
+    const day = scan('day', 'colis-prive', '2026-11-18T13:12:01+00:00', { description: 'Votre colis est livré', local_time: '2026-11-18' });
+    const served = (events: object[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'colis-prive', current_stage: 'delivered',
+      carrier_data: { original_carrier: 'js-express', active_tracking_carrier: 'colis-prive' }, tracking_events: events }) as
+      { tracking_events: { id: string; relay_of?: string }[] }).tracking_events.map(({ id, relay_of }) => [id, relay_of ?? null]));
+    expect(served([timed, day])).toEqual({ timed: null, day: 'timed' });
+    // Two clocks: the delivery carrier's stays on top, as does the only one that says where it was.
+    expect(served([timed, { ...day, local_time: undefined, time: '2026-11-18T14:12:01+01:00' }])).toEqual({ timed: 'day', day: null });
+    expect(served([timed, { ...day, location: 'Lyon' }])).toEqual({ timed: 'day', day: null });
+  });
+
   it('dates the news of a step by its first row stored, whatever the timeline shows under it (#72)', () => {
     const scan = (id: string, source: string, stage: string, description: string, occurredAt: string, storedAt: string) => ({
       ...event(id, 'Lyon', occurredAt), stage, description, provider_event_id: `${source}:${id}`, stored_at: storedAt,

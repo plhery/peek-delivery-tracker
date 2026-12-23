@@ -3848,7 +3848,12 @@ export class TrackingSyncService {
 
       operation = 'normalize';
       const normalized = await audit.step('normalize', () => {
-        const normalizedEvents = buildEvents(parcel, result!, sourceCarrierId!, now);
+        // A scan the delivery carrier dates by its day alone follows the scans the earlier carrier gives that day in this
+        // same check too, not only the stored ones: Colis Privé's delivery stood before JS Express's morning at its depot.
+        const earlierBeside = fetched.earlierResult && fetched.earlierCarrierId
+          && result!.events?.some((event) => scanDay(event as JsonObject) !== null)
+          ? buildEvents(parcel, fetched.earlierResult, fetched.earlierCarrierId) : [];
+        const normalizedEvents = buildEvents(parcel, result!, sourceCarrierId!, now, earlierBeside);
         const normalizedReportedStage = resultStage(result!);
         // A scan dated hours after the check that returned it sets no stage, then or later (`storedAhead`).
         const storedAhead = storedAheadOfCheck(storedEventIdentities(parcel));

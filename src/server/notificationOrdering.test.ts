@@ -488,6 +488,12 @@ it.each(['web', 'native'] as const)('announces once a delivery one carrier dates
   // Of another day by its own calendar, or from the source that gave the day, it is news.
   expect(await dispatched([{ ...day, local_time: '2026-12-17' }, timed], 'timed')).toEqual(['timed']);
   expect(await dispatched([{ ...day, provider_event_id: 'yunexpress:day' }, timed], 'timed')).toEqual(['timed']);
+  // The sync dates the one known by its day a second after the timed one: whichever comes second is no news.
+  const placed = { ...day, occurred_at: '2026-12-18T14:13:01Z' };
+  expect(await dispatched([placed, timed], 'timed')).toEqual([]);
+  const later = { ...placed, created_at: '2026-12-18T21:00:00Z' };
+  expect(await dispatched([later, timed], 'day')).toEqual([]);
+  expect(await dispatched([later, timed], 'day', 'timed')).toEqual(['timed']);
 });
 
 it.each([

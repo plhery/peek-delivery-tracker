@@ -500,6 +500,8 @@ const OTHER_SCRIPT = /(?=\p{L})\P{Script=Latin}/u;
  * minute's first second or not: the stage wins, as the acceptance on top would read as a step back from the scans on
  * the way and the apps' headline would fall back to an older scan. Not when the places are apart, nor when one row's
  * words hold the other's: a consolidator's copy of the next carrier's notice tells that notice and stays under it.
+ * A copy with an hour is on top of a scan in its stage dated by its day alone, unless only the scan says where it was: Colis Privé
+ * gives a delivery its day, JS Express the minute.
  * A copy an hour or more from its scan, on another clock, never is: the step is dated by the row on top.
  * The apps show the lower row's words, not its place. Of a scan's several copies, the first in `relays` that leads is the
  * one on top.
@@ -531,7 +533,10 @@ function relayLeads(events: readonly JsonObject[], relays: Map<string, string>, 
   const handedOn = (copy: JsonObject, scan: JsonObject) => copy.stage === 'in_transit'
     && (scan.stage === 'registered' || scan.stage === 'accepted') && source(scan) === current && !placesApart(copy, scan)
     && !holds(copy, scan) && !holds(scan, copy);
-  const leads = (copy: JsonObject, scan: JsonObject) => !otherClock(copy, scan) && ((placed(copy) && !placed(scan) && !pastTransit(scan, copy))
+  const byDay = (event: JsonObject) => event.observed !== true && (scanDay(event) ?? clockDay(event)) !== null;
+  const tellsTheHour = (copy: JsonObject, scan: JsonObject) => copy.stage === scan.stage && copy.observed !== true
+    && byDay(scan) && !byDay(copy) && (placed(copy) || !placed(scan));
+  const leads = (copy: JsonObject, scan: JsonObject) => !otherClock(copy, scan) && (tellsTheHour(copy, scan) || (placed(copy) && !placed(scan) && !pastTransit(scan, copy))
     || copyTellsProblem(copy, scan)
     || (copy.stage === scan.stage && sameWords(copy, scan) && namesMoreOfThePlace(copy, scan))
     || (copy.stage === scan.stage && namesTheTown(copy, scan))

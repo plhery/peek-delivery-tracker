@@ -12660,6 +12660,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var postcodeAsk: TokenPostcodeAsk? = nil
     var carrierWarning: String? = nil
     var expectedDelivery: String? = nil
+    var expectedDeliveryFrom: String? = nil
     var peekAi: TokenPeekAi? = nil
     var deliveredAt: String? = nil
     var lastUpdate: TokenParcelUpdate? = nil

@@ -29,6 +29,7 @@ import { SupabaseAuthenticator } from './auth';
 import { HttpError } from './api';
 import { downloadedFile } from './assistants/noteFile';
 import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, recordParcelShare } from './metrics';
+import * as observability from './observability';
 import { addParcelsFromText, trackingNumbersInText } from './parcelsFromText';
 import * as shopLinks from './shopLinks';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
@@ -110,6 +111,9 @@ beforeEach(() => {
   // The account's days are this machine's, as `dayFromToday` counts them.
   vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
+  // A refusal looks among the account's parcels for the words it was given, and a number followed already in the archive.
+  vi.spyOn(service, 'listAccountPackages').mockResolvedValue([]);
+  vi.spyOn(service, 'archivedAccountPackages').mockResolvedValue(new Set());
   vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
   vi.spyOn(service, 'deletedParcelFacts').mockResolvedValue({ stage: null, addedBy: null, addedByAssistant: null });
   vi.spyOn(service, 'accountPackageShared').mockResolvedValue(false);
@@ -349,7 +353,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.11.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.12.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -617,6 +621,40 @@ describe('the MCP endpoint', () => {
     const parcels = answer.result!.structuredContent!.parcels as Array<{ id: string }>;
     expect(parcels.find((parcel) => parcel.id === handedOver.id)).toMatchObject({ statusText: 'Latest scan', lastUpdate: { description: 'Latest scan' } });
     expect(parcels.find((parcel) => parcel.id === unscanned.id)).toMatchObject({ statusText: 'Label created', lastUpdate: null });
+  });
+
+  it('says of a parcel no carrier scanned yet where its lookup stands, as the app does, not that its tracking was added', async () => {
+    const added = (index: number, more: Record<string, unknown>) => ({
+      ...stored(index, 'pending'), ...more,
+      tracking_events: [{
+        id: `added-${index}`, package_id: stored(index, 'pending').id, stage: 'pending', description: 'Tracking added', location: null,
+        occurred_at: ADDED, provider_event_id: 'app:pending',
+      }],
+    });
+    const saidOf = async (parcel: ReturnType<typeof added>) => {
+      vi.spyOn(service, 'listAccountPackages').mockResolvedValue([parcel]);
+      const { parcels } = (await call(connect(['parcels:read']), 'list_parcels')).result!.structuredContent as { parcels: Array<{ statusText: string }> };
+      return parcels[0]!.statusText;
+    };
+    expect(await saidOf(added(61, { sync_status: 'waiting' }))).toBe('Waiting for UPS');
+    expect(await saidOf(added(62, { sync_status: 'waiting', carrier: 'unknown' }))).toBe('No tracking history yet');
+    expect(await saidOf(added(63, { sync_status: 'pending' }))).toBe('Checking for updates');
+  });
+
+  it('gives a delivery window with the hour it starts, and a scan\'s bare country code as the country\'s name', async () => {
+    const parcel = stored(64, 'in_transit', { trackingNumber: UPS, expected: `${dayFromToday(2)}T14:00:00+01:00` });
+    const from = `${dayFromToday(2)}T10:00:00+01:00`;
+    const windowed = {
+      ...parcel, carrier_data: { ...parcel.carrier_data, expected_delivery_from: from },
+      tracking_events: [{ ...parcel.tracking_events[0]!, location: 'Marseille, FR' }, { ...parcel.tracking_events[1]!, location: 'FR' }],
+    };
+    ownParcel(windowed);
+    const answer = (await call(connect(['parcels:read']), 'get_parcel', { parcel: UPS })).result!.structuredContent!;
+    expect(answer).toMatchObject({ expectedDelivery: parcel.expected_delivery, expectedDeliveryFrom: from, lastUpdate: { location: 'France' } });
+    expect((answer.history as Array<{ location: string }>).map(({ location }) => location)).toEqual(['France', 'Marseille, FR']);
+
+    ownParcel(parcel);
+    expect((await call(connect(['parcels:read']), 'get_parcel', { parcel: UPS })).result!.structuredContent).not.toHaveProperty('expectedDeliveryFrom');
   });
 
   it("gives Peek AI's estimate as Peek AI's, and none to an account that switched it off", async () => {
@@ -890,6 +928,107 @@ describe('the MCP endpoint', () => {
     expect(addParcelsFromText).not.toHaveBeenCalled();
   });
 
+  it('counts apart a list or a search that found nothing, and arguments the tool does not take', async () => {
+    const reader = connect(['parcels:read']);
+    await call(reader, 'list_parcels', { status: 'today' });
+    await call(reader, 'find_carriers', { search: 'no carrier is called this' });
+    const invalid = (await call(reader, 'get_parcel', { id: UPS })).result!;
+    expect(invalid).toMatchObject({ isError: true });
+    // What is missing, and that the argument given in its place is none of the tool's.
+    expect(invalid.content![0]!.text).toMatch(/parcel: .*get_parcel takes no "id", which changed nothing here: it takes parcel\.$/);
+    expect(vi.mocked(recordAssistantToolCall).mock.calls).toEqual([
+      ['claude', 'list_parcels', 'empty'],
+      ['claude', 'find_carriers', 'empty'],
+      ['claude', 'get_parcel', 'invalid'],
+    ]);
+  });
+
+  it('names an argument the tool does not take beside the answer, rather than dropping it without a word', async () => {
+    const reader = connect(['parcels:read']);
+    const listed = (await call(reader, 'list_parcels', { filter: 'delivered', _meta: { any: 1 } })).result!;
+    expect(listed.structuredContent).toMatchObject({ status: 'active', parcels: [] });
+    expect(listed.content!.slice(1)).toEqual([{
+      type: 'text', text: 'list_parcels takes no "filter", which changed nothing here: it takes status, sort, search, limit, timeZone.',
+    }]);
+    const refused = (await call(reader, 'find_carriers', { query: 'UPS' })).result!;
+    expect(refused).toMatchObject({ isError: true, content: [
+      { text: 'Give a carrier\'s name or country as search, a tracking number as trackingNumber, or both.' },
+      { text: 'find_carriers takes no "query", which changed nothing here: it takes search, trackingNumber.' },
+    ] });
+    // Known arguments say nothing more, nor does the filler some clients send a tool that takes none.
+    expect((await call(reader, 'list_parcels', { status: 'all' })).result!.content).toHaveLength(1);
+    expect((await call(connect(['parcels:write']), 'amazon_import_steps', { random_string: 'x' })).result!.content).toHaveLength(1);
+  });
+
+  it('reports a fault of its own, and tells the assistant what to do rather than the error\'s words', async () => {
+    const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
+    const fault = new SupabaseError('the database said something of its own');
+    vi.spyOn(service, 'listAccountPackages').mockRejectedValue(fault);
+    const answer = (await call(connect(['parcels:read']), 'list_parcels')).result!;
+    expect(answer).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('Try once more in a minute') }] });
+    expect(JSON.stringify(answer)).not.toContain('the database said');
+    expect(report).toHaveBeenCalledExactlyOnceWith(fault, { component: 'assistants', operation: 'list_parcels' });
+    expect(recordAssistantToolCall).toHaveBeenCalledExactlyOnceWith('claude', 'list_parcels', 'failed');
+  });
+
+  it('says what to give for a parcel it can\'t find: the ids of those the words fit, or that an id is gone', async () => {
+    const lamp = stored(71, 'in_transit', { trackingNumber: 'SYNTHETIC71', label: 'Desk lamp' });
+    const shade = stored(72, 'in_transit', { trackingNumber: 'SYNTHETIC72', label: 'Lamp shade' });
+    vi.spyOn(service, 'accountTrackingNumbers').mockResolvedValue(new Map());
+    vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(null);
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([lamp, shade, stored(73, 'in_transit', { label: 'Shoes' })]);
+    const secret = connect(['parcels:read', 'parcels:edit']);
+    const refusedFor = async (name: string, parcel: string, by = secret) => {
+      const { result } = await call(by, name, { parcel });
+      expect(result).toMatchObject({ isError: true });
+      return result!;
+    };
+
+    const several = await refusedFor('get_parcel', ' lamp ');
+    expect(several.structuredContent).toEqual({ parcels: expect.arrayContaining([
+      { id: lamp.id, name: 'Desk lamp', trackingNumber: 'SYNTHETIC71' }, { id: shade.id, name: 'Lamp shade', trackingNumber: 'SYNTHETIC72' },
+    ]) });
+    expect(several.content![0]!.text).toContain('these hold the words "lamp"');
+    expect(several.content![0]!.text).toContain(`"Desk lamp", SYNTHETIC71 (${lamp.id})`);
+    expect((await refusedFor('archive_parcel', 'desk lamp')).content![0]!.text).toContain('this one holds the words "desk lamp"');
+    // Nothing fits: how a parcel is named, and what adds a number.
+    const unknown = (await refusedFor('check_parcel', '1Z999AA10123456785')).content![0]!.text;
+    expect(unknown).toContain('No such parcel in this Peek account.');
+    expect(unknown).toContain('add_parcels follows a number');
+    // An id no parcel has any more is not worth asking for again.
+    expect((await refusedFor('get_parcel', '7d000000-0000-4000-a000-0000000000ff')).content![0]!.text).toContain('Asking again finds nothing either');
+    // A grant that may not see the parcels is told none of their names.
+    const blind = await refusedFor('archive_parcel', 'lamp', connect(['parcels:edit']));
+    expect(blind).not.toHaveProperty('structuredContent');
+    expect(JSON.stringify(blind)).not.toContain('Desk lamp');
+  });
+
+  it('says that an order without a number is one, where only a parcel will do', async () => {
+    orders({ ...SHOES });
+    vi.spyOn(service, 'accountTrackingNumbers').mockResolvedValue(new Map());
+    vi.spyOn(service, 'getOwnedPackage').mockResolvedValue(null);
+    const secret = connect(['parcels:read', 'parcels:edit']);
+    for (const parcel of [SHOES.label, SHOES.id]) {
+      expect((await call(secret, 'share_parcel', { parcel })).result).toMatchObject({
+        isError: true, content: [{ text: `"${SHOES.label}" is an order without a tracking number, and this takes a parcel: once the shop sends its number, add_order_number makes it one.` }],
+      });
+    }
+  });
+
+  it('says when a number the user follows already is in their archive', async () => {
+    vi.mocked(addParcelsFromText).mockResolvedValue([
+      { trackingNumber: UPS, carrier: 'ups', outcome: 'known', packageId: ADDED_ID },
+      { trackingNumber: 'SYNTHETIC9', carrier: 'ups', outcome: 'known', packageId: '7d000000-0000-4000-a000-0000000000ad' },
+    ]);
+    vi.mocked(service.archivedAccountPackages).mockResolvedValue(new Set([ADDED_ID]));
+    const answer = (await call(connect(['parcels:write']), 'add_parcels', { text: UPS })).result!;
+    expect(service.archivedAccountPackages).toHaveBeenCalledExactlyOnceWith(userId, [ADDED_ID, '7d000000-0000-4000-a000-0000000000ad']);
+    const [away, listed] = answer.structuredContent!.parcels as Array<Record<string, unknown>>;
+    expect(away).toMatchObject({ id: ADDED_ID, outcome: 'known', archived: true });
+    expect(listed).not.toHaveProperty('archived');
+    expect(answer.content![0]!.text).toContain(`${UPS} (UPS): already followed, in the archive: restore_parcel brings it back\nSYNTHETIC9 (UPS): already followed\n`);
+  });
+
   it('adds parcels with the delivery postcode the assistant gives, and says which took it, never the postcode', async () => {
     // A synthetic DPD Germany number, whose carrier takes a postcode, and UPS's sample, whose carrier takes none.
     const DPD = '09981234567452';
@@ -1064,7 +1203,7 @@ describe('the MCP endpoint', () => {
     });
     const answer = (await call(connect(['parcels:write']), 'add_parcels', { text: 'https://hm.delivery-status.com/?orderNo=x', name: 'Coat', note: ' Size 42 ' })).result!;
     expect(vi.mocked(addParcelsFromText).mock.calls[0]![5]).toMatchObject({ orderNote: 'Size 42' });
-    expect(answer.structuredContent).toEqual({ parcels: [], waiting: [{ id: '7d000000-0000-4000-a000-0000000000ae', shop: 'H&M', via: 'parcelLab', title: 'Coat' }] });
+    expect(answer.structuredContent).toEqual({ parcels: [], waiting: [{ id: '7d000000-0000-4000-a000-0000000000ae', shop: 'H&M', via: 'parcelLab', title: 'Coat', order: SHOES.id }] });
     expect(answer.content![0]!.text).not.toContain('14 days');
   });
 
@@ -1144,6 +1283,17 @@ describe('the MCP endpoint', () => {
     expect(writeOnly.result).toMatchObject({ isError: true });
   });
 
+  it('names the day an order was placed as the tool does when it can\'t be one', async () => {
+    orders({ ...SHOES });
+    const writer = connect(['parcels:write', 'parcels:edit']);
+    expect((await call(writer, 'keep_order', { title: 'Lamp', ordered: '2019-02-30' })).result).toMatchObject({
+      isError: true, content: [{ text: 'Not kept: ordered must be a recent day, as YYYY-MM-DD.' }],
+    });
+    expect((await call(writer, 'update_order', { order: SHOES.id, ordered: '2019-01-01' })).result).toMatchObject({
+      isError: true, content: [{ text: 'Not changed: ordered must be a recent day, as YYYY-MM-DD.' }],
+    });
+  });
+
   it('keeps an order under its shop\'s number, and answers the order an import kept under it already', async () => {
     // The app's import kept the order under its first item's name, with its number and nothing else.
     const imported = { id: '7e000000-0000-4000-a000-000000000001', label: 'Tapis de yoga', note: null, created_at: ADDED,
@@ -1172,7 +1322,7 @@ describe('the MCP endpoint', () => {
     const other = await call(writer, 'keep_order', { title: 'Desk lamp', shop: 'Amazon', orderNumber: '402-0000000-0000082' });
     expect(other.result!.structuredContent).toMatchObject({ order: { title: 'Desk lamp', orderNumber: '402-0000000-0000082' }, outcome: 'kept' });
     const refused = await call(writer, 'keep_order', { title: 'Mug', orderNumber: 'ABCDE' });
-    expect(refused.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('shop_order must be') }] });
+    expect(refused.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('orderNumber must be') }] });
     // update_order gives an order its number, or forgets it.
     const given = await call(writer, 'update_order', { order: 'desk lamp', orderNumber: '402-0000000-0000083' });
     expect(given.result!.structuredContent).toMatchObject({ order: { orderNumber: '402-0000000-0000083' } });
@@ -1379,7 +1529,7 @@ describe('the MCP endpoint', () => {
     expect(archive).toHaveBeenCalledExactlyOnceWith(userId, parcel.id, true);
 
     const elsewhere = await call(secret, 'get_parcel', { parcel: '7d000000-0000-4000-a000-0000000000ff' });
-    expect(elsewhere.result).toMatchObject({ isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }] });
+    expect(elsewhere.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }] });
     const other = await call(connect(['parcels:read', 'parcels:edit'], otherUser), 'archive_parcel', { parcel: parcel.id });
     expect(other.result).toMatchObject({ isError: true });
     expect(archive).toHaveBeenCalledTimes(1);
@@ -1445,7 +1595,7 @@ describe('the MCP endpoint', () => {
 
     orders();
     expect((await call(otherAccount(), 'rename_parcel', { parcel: parcel.id, name: 'Mine' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }],
     });
     expect(update).toHaveBeenCalledTimes(3);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
@@ -1501,7 +1651,7 @@ describe('the MCP endpoint', () => {
 
     orders();
     expect((await call(otherAccount(), 'set_parcel_note', { parcel: parcel.id, note: 'Mine' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }],
     });
     // The database's own check answers as the app's does, and a parcel gone since is none.
     write.mockRejectedValueOnce(new SupabaseError('Notes can be at most 1,000 characters', 400, '22023'));
@@ -1510,7 +1660,7 @@ describe('the MCP endpoint', () => {
     });
     write.mockResolvedValueOnce(false);
     expect((await call(secret, 'set_parcel_note', { parcel: parcel.id, note: 'Size 42' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     expect(write).toHaveBeenCalledTimes(5);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
@@ -1550,7 +1700,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: 'An order needs a title' }],
     });
     expect((await call(otherAccount(), 'rename_parcel', { parcel: SHOES.id, name: 'Mine' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }],
     });
     expect(request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'PATCH')).toHaveLength(3);
     // An order is no parcel: nothing marks it to verify.
@@ -1602,7 +1752,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: 'The user keeps no order without a tracking number.' }],
     });
     expect((await call(otherAccount(), 'archive_parcel', { parcel: boots.id })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }],
     });
     expect(removals()).toHaveLength(1);
     // delete_parcel deletes an order too, with no tracking number to give.
@@ -1636,7 +1786,7 @@ describe('the MCP endpoint', () => {
       order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', shop: 'Temu', stage: 'preparing' },
     });
     expect((await call(otherAccount(), 'get_parcel', { parcel: SHOES.label })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel or order in this Peek account.') }],
     });
   });
 
@@ -1756,12 +1906,22 @@ describe('the MCP endpoint', () => {
     expect(await listed('delivered')).not.toHaveProperty('waiting');
 
     expect((await call(secret, 'stop_shop_wait', { wait: open.id.toUpperCase() })).result!.structuredContent).toEqual({ id: open.id, stopped: true });
-    expect(request).toHaveBeenCalledWith(`/rest/v1/shop_waits?id=eq.${open.id}&user_id=eq.${userId}&followed_at=is.null&select=id`, { method: 'DELETE', prefer: 'return=representation' });
+    expect(request).toHaveBeenCalledWith(`/rest/v1/shop_waits?id=eq.${open.id}&user_id=eq.${userId}&followed_at=is.null&select=id%2Corder_id`, { method: 'DELETE', prefer: 'return=representation' });
     expect((await call(secret, 'stop_shop_wait', { wait: open.id })).result).toMatchObject({
       isError: true, content: [{ text: expect.stringContaining('No such wait') }],
     });
     expect((await call(otherAccount(), 'stop_shop_wait', { wait: ended.id })).result).toMatchObject({ isError: true });
     expect((await listed('all')).waiting).toMatchObject([{ id: ended.id }]);
+  });
+
+  it('says that the order kept for a shop\'s link stays once Peek stops waiting for it', async () => {
+    const wait = '7d000000-0000-4000-a000-0000000000b3';
+    const kept = orders({ ...SHOES });
+    const answered = kept.getMockImplementation()!;
+    kept.mockImplementation(async (path, init) => (String(path).startsWith('/rest/v1/shop_waits?') ? [{ id: wait, order_id: SHOES.id }] : answered(path, init)));
+    const answer = (await call(connect(['parcels:edit']), 'stop_shop_wait', { wait })).result!;
+    expect(answer.structuredContent).toEqual({ id: wait, stopped: true, order: { id: SHOES.id, title: SHOES.label, note: SHOES.note } });
+    expect(answer.content![0]!.text).toContain(`The order "${SHOES.label}" it kept for this link stays`);
   });
 
   it('writes the note given with add_parcels on each parcel it adds, never on one the user follows already', async () => {
@@ -1833,7 +1993,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: expect.stringContaining('could not start the check') }],
     });
     expect((await call(otherAccount(), 'check_parcel', { parcel: parcel.id })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     expect(enqueue).toHaveBeenCalledTimes(3);
   });
@@ -1867,6 +2027,7 @@ describe('the MCP endpoint', () => {
     const LINK = 'AbCdEfGhJkMn';
     let live: Record<string, unknown> | null = null;
     const request = vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+      if (String(path).startsWith('/rest/v1/parcel_orders?')) return [];
       const body = (init as { body: Record<string, unknown> }).body;
       if (path === '/rest/v1/rpc/share_account_package') {
         const created = !live;
@@ -1924,7 +2085,7 @@ describe('the MCP endpoint', () => {
     expect(await share({ gift: false, giftNote: 'Hi' })).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('gift link') }] });
     expect(await share({ giftNote: 'x'.repeat(281) })).toMatchObject({ isError: true, content: [{ text: 'A gift\'s note can be at most 280 characters' }] });
     expect((await call(otherAccount(), 'share_parcel', { parcel: parcel.id })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
 
     expect((await call(secret, 'stop_sharing_parcel', { parcel: UPS })).result!.structuredContent).toEqual({ id: parcel.id, stopped: true });
@@ -1965,12 +2126,12 @@ describe('the MCP endpoint', () => {
 
     parcel.package_email_notes = { note: block, removed: false };
     expect((await call(otherAccount(), 'remove_email_note', { parcel: parcel.id })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     // A parcel gone between the read and the removal is none.
     remove.mockResolvedValueOnce(false);
     expect((await call(secret, 'remove_email_note', { parcel: UPS })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     expect(remove).toHaveBeenCalledTimes(2);
     expect(service.clearToVerify).toHaveBeenCalledOnce();
@@ -2022,7 +2183,7 @@ describe('the MCP endpoint', () => {
     });
     expect((await call(secret, 'report_tracking_difference', { ...report, differs: [] })).result).toMatchObject({ isError: true });
     expect((await call(otherAccount(), 'report_tracking_difference', report)).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     // A Peek whose operator reads no answers takes no reports either.
     vi.stubEnv('PARCEL_FEEDBACK', '');
@@ -2039,6 +2200,7 @@ describe('the MCP endpoint', () => {
     ownParcel(parcel);
     vi.mocked(downloadedFile).mockResolvedValue({ bytes: PDF, type: 'application/pdf', name: 'Receipt.pdf' });
     const request = vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+      if (String(path).startsWith('/rest/v1/parcel_orders?')) return [];
       if (path === '/rest/v1/rpc/add_account_package_file') {
         const body = (init as { body: Record<string, unknown> }).body;
         const file = { id: FILE, name: body.p_name, content_type: body.p_content_type, size: Buffer.from(String(body.p_content), 'base64').byteLength, created_at: ADDED };
@@ -2100,7 +2262,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: `No one file on this parcel's note is "Invoice.pdf". Its files: "Receipt.pdf" (${FILE}).` }],
     });
     expect((await call(otherAccount(), 'remove_parcel_file', { parcel: parcel.id, file: FILE })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
     expect((await call(secret, 'remove_parcel_file', { parcel: UPS, file: 'receipt.pdf' })).result!.structuredContent).toEqual({
       id: parcel.id, removed: { id: FILE, name: 'Receipt.pdf', type: 'application/pdf', size: PDF.byteLength },
@@ -2194,7 +2356,7 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: expect.stringContaining('not a delivery postcode') }],
     });
     expect((await call(otherAccount(), 'change_carrier', { parcel: asked.id, carrier: 'swiss-post', postcode: '8001' })).result).toMatchObject({
-      isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
+      isError: true, content: [{ text: expect.stringContaining('No such parcel in this Peek account.') }],
     });
 
     // A parcel under no carrier keeps it to give the tracking service its postcode.

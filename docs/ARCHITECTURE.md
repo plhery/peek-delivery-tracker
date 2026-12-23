@@ -1354,8 +1354,10 @@ Key server modules:
     track the parcel or view the order, whole, beside its numbers: a shop's tracking or order page
     and an Amazon Share tracking link are read as in Add, and a page that names no parcel yet is
     kept as a wait, which needs no `keep_order`: `list_parcels` lists the waits with their ids,
-    and `stop_shop_wait` stops one as the app's "Stop waiting" does. `add_parcels` writes the
-    note it is given on each parcel it adds. A mailing tool's click link is followed only for
+    and `stop_shop_wait` stops one as the app's "Stop waiting" does; an order that stood for the
+    link stays, and the answer names it. `add_parcels` writes the
+    note it is given on each parcel it adds, and says of a number followed already whether its
+    parcel is archived. A mailing tool's click link is followed only for
     an email received, not for a text an assistant sends.
   - Each parcel an assistant adds starts unseen and is notified once, "Added by <assistant>"
     then its name and carrier, to each browser and phone of the account, after quiet hours
@@ -1391,6 +1393,13 @@ Key server modules:
     still follow every scan.
     `get_parcel` lists each scan once, as the journal does: a row served under another
     (`relay_of`) gives its other words as `also`.
+  - A call Peek can't answer says what to do next. No tool takes a parcel by its name: a
+    refusal names the parcels the words fit, with their ids, to a grant that may read them,
+    says of an id no parcel has any more not to ask again, and of an order without a number,
+    where only a parcel will do, that it is one. An argument the tool doesn't take is named
+    beside the answer, as the schema drops it without a word. A fault of Peek's goes to
+    Sentry, and the assistant is told to try once more rather than given the error's words.
+  - A parcel without a scan reads as the app heads it ("Waiting for DHL").
   - The server's `version` (`serverInfo`) versions what the tools take and answer, and
     `TokenParcel` in the contract: a minor step for a field added, a major one for a field
     removed or changed.

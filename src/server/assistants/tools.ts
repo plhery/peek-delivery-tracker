@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { createHash } from 'node:crypto';
-import { McpServer } from '@modelcontextprotocol/server';
+import { McpServer, type CallToolResult, type ToolAnnotations } from '@modelcontextprotocol/server';
 import { DateTime, IANAZone } from 'luxon';
 import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
 import { z } from 'zod';
@@ -13,17 +13,20 @@ import type {
 } from '../../generated/apiContract';
 import { searchCarriers, shapeCarrier } from '../../lib/carrierPicker';
 import { tagLocale } from '../../lib/locale';
+import { translateMessage, type Translate } from '../../lib/messages';
 import {
   carrierInfo, carrierRequirements, detectCarrierMatch, normalizeTrackingNumber, SELECTABLE_CARRIERS,
 } from '../../lib/carriers';
 import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryRound } from '../../lib/parcelPriority';
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
+import { parcelHasCarrierUpdate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
+import { scanPlace } from '../../lib/scanPlace';
 import { currentEvent, currentStage, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
 import { cleanParcelName } from '../../peek/parcelName';
 import { toParcel } from '../../store/apiRepo';
-import type { CarrierId, ParcelWithEvents } from '../../types';
+import type { CarrierId, ParcelWithEvents, TrackingEvent } from '../../types';
 import { amazonGuideUrl } from '../amazonGuide';
 import { verifyAmazonShippingAddition } from '../amazonShippingEligibility';
 import { HttpError } from '../api';
@@ -69,6 +72,8 @@ const NO_PARCEL_OR_ORDER = 'No such parcel or order in this Peek account.';
 const NO_CARRIER = 'Peek has no carrier with this id: find_carriers gives the ids.';
 /** A parcel deleted this soon after it was added may have been added wrongly, as from an email misread. */
 const DELETED_SOON_MS = 86_400_000;
+/** The parcels a refusal names for words that are no parcel's id or number. */
+const MOST_FITTING = 5;
 
 /**
  * Who a call is for: the account behind the token, the grant it was issued for, what the token may do, and the kind
@@ -102,17 +107,19 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     trackingNumber: parcel.trackingNumber,
     status: currentStage(parcel.events, parcel.returnHeld) ?? 'pending',
     // The newest scan, as the apps head the parcel and as `status` and `lastUpdate` read it: the saved summary is the
-    // delivery carrier's after a handoff, while the earlier carrier may have scanned the parcel since.
-    statusText: latest?.description ?? parcel.lastStatusText ?? null,
+    // delivery carrier's after a handoff, while the earlier carrier may have scanned the parcel since. Without a scan
+    // or a summary, the app's own line says where the lookup stands ("Waiting for DHL").
+    statusText: (parcelHasCarrierUpdate(parcel) ? latest?.description : null) ?? parcel.lastStatusText ?? parcelStatusLabel(parcel, inEnglish),
     needsAttention: tokenAttention(parcel, now, ask),
     ...(wasSentBack(parcel) ? { sentBack: true } : {}),
     ...(ask ? { postcodeAsk: ask } : {}),
     ...(parcel.servedElsewhere ? { carrierWarning: ENGLISH['detail.pickedCarrierSilent']!
       .replace('{{picked}}', carrierInfo(parcel.carrier).name).replace('{{carrier}}', carrierInfo(parcel.servedElsewhere).name) } : {}),
     expectedDelivery: parcel.expectedDelivery ?? null,
+    ...(parcel.expectedDelivery && parcel.expectedDeliveryFrom ? { expectedDeliveryFrom: parcel.expectedDeliveryFrom } : {}),
     ...(parcel.peekAi && showPeekAi ? { peekAi: tokenPeekAi(parcel.peekAi) } : {}),
     deliveredAt: delivered ? delivered.day ?? delivered.occurredAt : null,
-    lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: latest.description, location: latest.location ?? null } : null,
+    lastUpdate: latest ? { time: latest.day ?? latest.occurredAt, description: latest.description, location: locationWords(latest) } : null,
     pickupPoint: parcel.pickupPoint ?? null,
     ...(parcel.pickupDeadline ? { lastDayToCollect: parcel.pickupDeadline } : {}),
     sender: parcel.senderName ?? null,
@@ -282,10 +289,20 @@ function noteMatches(note: AssistantNote | undefined, words: string): boolean {
 }
 
 const ENGLISH: Record<string, string> = en;
+/** The English app's words, which the tools answer in. */
+const inEnglish: Translate = (key, variables) => translateMessage('en', key, variables, en);
 
 /** A stage as the English app names it, such as "Ready for pickup". */
 function stageWords(stage: string): string {
   return ENGLISH[`stage.${stage}`] ?? stage;
+}
+
+/** Where a scan was made, in its carrier's words: a country's code alone reads as the app shows it, by the country's name. */
+function locationWords({ location, place, writtenPlace }: TrackingEvent): string | null {
+  if (!location) return null;
+  if (!/^[A-Z]{2}$/.test(location.trim())) return location;
+  const { country } = scanPlace(location, place, 'en', writtenPlace);
+  return country ? regionNames.of(country) ?? location : location;
 }
 
 /**
@@ -384,6 +401,17 @@ export function findCarriers(search: string, trackingNumber: string) {
 function refused(error: unknown) {
   if (error instanceof HttpError) return refusal(error.message);
   throw error;
+}
+
+/** A check's message under the names the tools take: the app's API calls an order's day and number otherwise. */
+function toolWords(message: string): string {
+  return message.replace(/^ordered_on\b/, 'ordered').replace(/^shop_order\b/, 'orderNumber');
+}
+
+/** Whether an answer found nothing: its lists of parcels, orders, waits or carriers are there, and all empty. */
+function foundNothing(value: unknown): boolean {
+  const lists = isRecord(value) ? ['parcels', 'orders', 'waiting', 'carriers'].map((key) => value[key]).filter(Array.isArray) : [];
+  return lists.length > 0 && lists.every((list) => list.length === 0);
 }
 
 function answer(value: object, text?: string) {
@@ -675,12 +703,12 @@ async function listedOrders(service: SupabaseServiceClient, userId: string, { st
 
 /**
  * A shop wait as a tool describes it: the shop and its platform, its title, and until when Peek asks, or when it stopped.
- * One an order stands for is asked as long as the order is kept: the day its row gives is for older apps alone.
+ * One an order stands for is asked as long as the order is kept, and names it: the day its row gives is for older apps alone.
  */
 function waitSummary(wait: ApiShopWait) {
   return {
     id: wait.id, shop: wait.shop_name, via: wait.platform_name, title: wait.label,
-    ...wait.expired_at ? { ranOut: wait.expired_at } : wait.order_id ? {} : { until: wait.expires_at },
+    ...wait.expired_at ? { ranOut: wait.expired_at } : wait.order_id ? { order: wait.order_id } : { until: wait.expires_at },
   };
 }
 
@@ -790,7 +818,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.11.0' },
+    { name: serverName(title), title, version: '1.12.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -842,23 +870,86 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     return answer(value, `Deleted the order "${order.label}" from Peek. To keep it again, give keep_order what this answer `
       + `holds.\n\n${JSON.stringify(value)}`);
   };
-  /** A tool's work, once the token's scopes cover it, counted by its outcome (recordAssistantToolCall). */
-  const allowed = <Args, Result>(tool: ToolName, work: (args: Args) => Promise<Result>) => async (args: Args) => {
-    if (!caller.scopes.includes(TOOL_SCOPES[tool])) {
-      recordAssistantToolCall(caller.assistant, tool, 'scope');
-      return missingScope(TOOL_SCOPES[tool], resourceMetadata);
+  /**
+   * A refusal for a parcel Peek can't find by `named`, which says what to give instead, as no tool takes a parcel by its
+   * name: an id no parcel has any more is not to be asked for again, a name gets the parcels it fits, and where only a
+   * parcel will do (no `orders`), an order's title or id says it is one.
+   */
+  const noParcel = async (named: string, { orders = false }: { orders?: boolean } = {}) => {
+    const value = named.trim();
+    const none = orders ? NO_PARCEL_OR_ORDER : NO_PARCEL;
+    const order = orders ? null : await findOrder(service, caller.userId, named);
+    if (order) {
+      return refusal(`"${order.label}" is an order without a tracking number, and this takes a parcel: once the shop sends its `
+        + 'number, add_order_number makes it one.');
     }
-    let outcome: 'ok' | 'refused' | 'failed' = 'failed';
-    try {
-      const result = await work(args);
-      outcome = isRecord(result) && result.isError === true ? 'refused' : 'ok';
-      return result;
-    } finally {
-      recordAssistantToolCall(caller.assistant, tool, outcome);
+    if (UUID.test(value)) {
+      return refusal(`${none} Nothing here has this id: what had it was deleted or merged into another parcel, or it is no `
+        + 'id of Peek\'s. Asking again finds nothing either: list_parcels gives each parcel\'s id as it is now.');
     }
+    const { parcels } = caller.scopes.includes('parcels:read')
+      ? await listParcels(service, caller.userId, { search: value, limit: MOST_FITTING }) : { parcels: [] };
+    if (!parcels.length) {
+      return refusal(`${none} Give a parcel's id or tracking number, as list_parcels gives them; with status "all" it lists `
+        + 'every parcel, archived ones too. add_parcels follows a number Peek does not have yet.');
+    }
+    const fitting = parcels.map(({ id, name, trackingNumber }) => ({ id, name, trackingNumber }));
+    return {
+      ...refusal(`${none} A parcel goes by its id or tracking number, and ${fitting.length > 1 ? 'these hold' : 'this one holds'} the words `
+        + `"${value}": ${fitting.map(({ id, name, trackingNumber }) => `${name ? `"${name}", ` : ''}${trackingNumber} (${id})`).join('; ')}.`),
+      structuredContent: { parcels: fitting },
+    };
+  };
+  /**
+   * Adds a tool. Its work runs once the token's scopes cover it, and each call is counted by how it ended
+   * (recordAssistantToolCall). An argument the tool doesn't take is named in the answer: dropped without a word, as the
+   * schema drops it, it would leave the assistant to read the answer as one to it. A fault of Peek's is reported, and
+   * the assistant told what to do rather than the error's own words.
+   */
+  const tool = <Schema extends z.ZodObject>(
+    name: ToolName,
+    config: { title: string; description: string; inputSchema: Schema; annotations: ToolAnnotations; _meta: Record<string, unknown> },
+    work: (args: z.output<Schema>) => Promise<CallToolResult>,
+  ) => {
+    const takes = Object.keys(config.inputSchema.shape);
+    const dropped = new WeakMap<object, string>();
+    /** What is said of arguments the tool doesn't take, or null. A tool that takes none is often sent a filler. */
+    const strange = (given: unknown): string | null => {
+      const names = takes.length && isRecord(given) ? Object.keys(given).filter((key) => !takes.includes(key) && !key.startsWith('_')) : [];
+      if (!names.length) return null;
+      return `${name} takes no ${names.slice(0, 5).map((key) => JSON.stringify(key.slice(0, 40))).join(' or ')}, which changed nothing here: it takes ${takes.join(', ')}.`;
+    };
+    const standard = config.inputSchema['~standard'];
+    const validate: typeof standard.validate = async (given) => {
+      const read = await standard.validate(given);
+      const note = strange(given);
+      if (read.issues) {
+        recordAssistantToolCall(caller.assistant, name, 'invalid');
+        return note ? { issues: [...read.issues, { message: note }] } : read;
+      }
+      if (note) dropped.set(read.value, note);
+      return read;
+    };
+    server.registerTool(name, { ...config, inputSchema: { '~standard': { ...standard, validate } } }, async (args: z.output<Schema>) => {
+      if (!caller.scopes.includes(TOOL_SCOPES[name])) {
+        recordAssistantToolCall(caller.assistant, name, 'scope');
+        return missingScope(TOOL_SCOPES[name], resourceMetadata);
+      }
+      let result: CallToolResult;
+      try {
+        result = await work(args);
+      } catch (error) {
+        recordAssistantToolCall(caller.assistant, name, 'failed');
+        captureOperationalError(error, { component: 'assistants', operation: name });
+        return refusal('Peek could not do this just now, through a fault of its own. Try once more in a minute; if it fails again, tell the user.');
+      }
+      recordAssistantToolCall(caller.assistant, name, result.isError ? 'refused' : foundNothing(result.structuredContent) ? 'empty' : 'ok');
+      const note = dropped.get(args);
+      return note ? { ...result, content: [...result.content, { type: 'text' as const, text: note }] } : result;
+    });
   };
 
-  server.registerTool('add_parcels', {
+  tool('add_parcels', {
     title: 'Add parcels',
     description: 'Finds the tracking numbers in a text, such as the shipping part of an order email, and adds each to '
       + 'the user\'s Peek, which then follows it. Send only the shipping part: the tracking numbers, the carrier names '
@@ -895,7 +986,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     _meta: security('add_parcels'),
-  }, allowed('add_parcels', async ({ text, name, note: written, shop: bought, carrier: named, postcode: given, postcodeCountry }: {
+  }, async ({ text, name, note: written, shop: bought, carrier: named, postcode: given, postcodeCountry }: {
     text: string; name?: string; note?: string; shop?: string; carrier?: string; postcode?: string; postcodeCountry?: string;
   }) => {
     // An empty carrier, note or postcode is none given, as assistants fill in what they leave out.
@@ -944,20 +1035,25 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + 'An order not shipped yet that Peek can\'t wait for can be kept with keep_order. '
         + `${amazon}${link ? ` Peek's guide shows where: ${link}` : ''}`);
     }
+    // A number the user follows already may be one they put away, which their list doesn't show.
+    const known = additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : []));
+    const archived = await service.archivedAccountPackages(caller.userId, known).catch(() => new Set<string>());
+    const putAway = (addition: ParcelAddition) => addition.outcome === 'known' && addition.packageId !== null && archived.has(addition.packageId);
     const parcels = await Promise.all(additions.map(async (addition) => {
-      const summary = additionSummary(addition);
+      const summary = { ...additionSummary(addition), ...putAway(addition) ? { archived: true } : {} };
       return summary.reason ? { ...summary, reason: await withAmazonGuide(summary.reason) } : summary;
     }));
     const lines = additions.map((addition) => `${displayReference(addition)} (${carrierInfo(addition.carrier as Parameters<typeof carrierInfo>[0]).name}): `
-      + `${OUTCOME_TEXT[addition.outcome]}${addition.outcome === 'added' && addition.postcode ? ', with the delivery postcode' : ''}`);
+      + `${OUTCOME_TEXT[addition.outcome]}${addition.outcome === 'added' && addition.postcode ? ', with the delivery postcode' : ''}`
+      + `${putAway(addition) ? ', in the archive: restore_parcel brings it back' : ''}`);
     // A parcel added without a carrier is one Peek looks for: the assistant says so rather than that Peek doesn't know it.
     const searching = additions.some((addition) => addition.outcome === 'added' && addition.carrier === 'unknown')
       ? ['Peek is looking for the carrier of the parcels added under "Unknown carrier": that can take a while.']
       : [];
     return answer({ parcels }, `${[...lines, ...searching].join('\n')}\n\n${JSON.stringify({ parcels })}`);
-  }));
+  });
 
-  server.registerTool('keep_order', {
+  tool('keep_order', {
     title: 'Keep an order without a tracking number',
     description: 'Keeps an order the user waits for that has no tracking number yet, as before the shop ships it, '
       + 'under a title such as the shop and what was ordered ("Shoes from Zalando"), with a note when the user gives '
@@ -978,7 +1074,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('keep_order'),
-  }, allowed('keep_order', async ({ title, note, shop, orderNumber: givenNumber, ordered, stage }: {
+  }, async ({ title, note, shop, orderNumber: givenNumber, ordered, stage }: {
     title: string; note?: string; shop?: string; orderNumber?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
   }) => {
     const label = title.trim();
@@ -989,7 +1085,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         number = orderNumber(givenNumber, false);
       } catch (error) {
         if (!(error instanceof HttpError)) throw error;
-        return refusal(`Not kept: ${error.message}.`);
+        return refusal(`Not kept: ${toolWords(error.message)}.`);
       }
     }
     // An order kept under this title is this one, unless it holds another order number: then the number tells.
@@ -1013,7 +1109,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
           order = await updateOrder(service, caller.userId, kept.id, changes) ?? kept;
         } catch (error) {
           if (!(error instanceof HttpError) || error.status >= 500) throw error;
-          return refusal(`"${kept.label}" is already kept, as order ${kept.id}, and was not changed: ${error.message}.`);
+          return refusal(`"${kept.label}" is already kept, as order ${kept.id}, and was not changed: ${toolWords(error.message)}.`);
         }
       }
       const value = { order: orderSummary(order), outcome: Object.keys(changes).length ? 'updated' : 'known' };
@@ -1029,7 +1125,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       }, 'assistant'));
     } catch (error) {
       if (!(error instanceof HttpError) || error.status >= 500) throw error;
-      return refusal(error.status === 409 ? 'Not kept: the account follows as many parcels as it may.' : `Not kept: ${error.message}.`);
+      return refusal(error.status === 409 ? 'Not kept: the account follows as many parcels as it may.' : `Not kept: ${toolWords(error.message)}.`);
     }
     if (matched) {
       // Kept already under its number, as an import keeps the orders it reads: it took what it lacked, kept its title.
@@ -1041,9 +1137,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const value = { order: orderSummary(order), outcome: 'kept' };
     return answer(value, `Kept "${order.label}" as order ${order.id}: Peek shows it beside the parcels. Once the shop `
       + `sends its tracking number, give it with add_order_number.\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('add_order_number', {
+  tool('add_order_number', {
     title: 'Add an order\'s tracking number',
     description: 'Gives one of the user\'s orders without a tracking number, kept with keep_order or in Peek, its '
       + 'number once the shop or the carrier sends it: Peek follows the parcel in the order\'s place, named as the '
@@ -1062,7 +1158,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     _meta: security('add_order_number'),
-  }, allowed('add_order_number', async ({ order: named, trackingNumber, name, carrier, postcode: given, postcodeCountry }: {
+  }, async ({ order: named, trackingNumber, name, carrier, postcode: given, postcodeCountry }: {
     order: string; trackingNumber: string; name?: string; carrier?: string; postcode?: string; postcodeCountry?: string;
   }) => {
     const order = await findOrder(service, caller.userId, named);
@@ -1081,9 +1177,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const place = filled ? `, in the place of the order "${order.label}"` : addition.outcome === 'added' ? '' : `; the order "${order.label}" stays`;
     return answer(value, `${outcome}${place}.`
       + `\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('update_order', {
+  tool('update_order', {
     title: 'Update an order, or a parcel\'s shop',
     description: 'Changes one of the user\'s orders without a tracking number, kept with keep_order or in Peek: its '
       + 'title, note, shop, its order number, the day it was ordered or its stage as the shop moves it along: preparing once the shop '
@@ -1108,7 +1204,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('update_order'),
-  }, allowed('update_order', async ({ order: named, title, note, shop: given, orderNumber: number, ordered, stage, forget = [] }: {
+  }, async ({ order: named, title, note, shop: given, orderNumber: number, ordered, stage, forget = [] }: {
     order: string; title?: string; note?: string; shop?: string; orderNumber?: string; ordered?: string;
     stage?: typeof ORDER_STAGES[number]; forget?: Array<'shop' | 'orderNumber' | 'ordered' | 'stage'>;
   }) => {
@@ -1119,7 +1215,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       // A parcel with a number takes its shop alone: rename_parcel and set_parcel_note change the rest, and its
       // carrier's scans give its stage.
       const parcel = await ownedRow(service, caller.userId, named);
-      if (!parcel) return noSuchOrder(named);
+      if (!parcel) return noSuchOrder(named, 'The user keeps no order without a tracking number, and no parcel has this id or tracking number: list_parcels gives them.');
       if (ordered || stage || number?.trim() || forget.some((what) => what !== 'shop')) {
         return refusal('A parcel with a tracking number has no order number, ordered day or stage here: its stage '
           + 'comes from its carrier\'s scans. Give its shop alone.');
@@ -1153,14 +1249,14 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       changed = await updateOrder(service, caller.userId, order.id, changes);
     } catch (error) {
       if (!(error instanceof HttpError) || error.status >= 500) throw error;
-      return refusal(`Not changed: ${error.message}.`);
+      return refusal(`Not changed: ${toolWords(error.message)}.`);
     }
     if (!changed) return refusal(NO_PARCEL_OR_ORDER);
     const value = { order: orderSummary(changed) };
     return answer(value, `Changed the order "${changed.label}".\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('amazon_import_steps', {
+  tool('amazon_import_steps', {
     title: 'How to import Amazon parcels',
     description: 'What adding the user\'s Amazon parcels to Peek takes, and the steps. Call it first whenever the user '
       + 'asks you to import, add or follow their Amazon orders, before you browse, search their emails or call '
@@ -1170,14 +1266,14 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     inputSchema: z.object({}),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('amazon_import_steps'),
-  }, allowed('amazon_import_steps', async () => {
+  }, async () => {
     const guide = await amazonGuideLink();
     const pictures = guide ? ` Give the user Peek's guide, which shows where with pictures: ${guide}` : '';
     const steps = `${AMAZON_WHERE}\n\n${AMAZON_BROWSER}\n\n${AMAZON_WITHOUT}${pictures}\n\n${amazonWith(guide !== null)}`;
     return answer({ guide, steps }, steps);
-  }));
+  });
 
-  server.registerTool('archive_parcel', {
+  tool('archive_parcel', {
     title: 'Archive a parcel',
     description: 'Moves one of the user\'s parcels, or an order without a tracking number, to the archive, out of the '
       + 'list of deliveries, as Archive does in Peek. restore_parcel or the user brings it back.',
@@ -1185,20 +1281,20 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'tracking number; an order\'s id from list_parcels\' orders, or its title') }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('archive_parcel'),
-  }, allowed('archive_parcel', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const parcel = await ownedParcel(service, caller.userId, named);
     if (!parcel) {
       const order = await findOrder(service, caller.userId, named);
-      if (!order) return refusal(NO_PARCEL_OR_ORDER);
+      if (!order) return await noParcel(named, { orders: true });
       const archived = await setOrderArchived(service, caller.userId, order.id, true);
       return archived ? answer({ order: orderSummary(archived) }) : refusal(NO_PARCEL_OR_ORDER);
     }
     if (!parcel.archivedAt && !await service.setAccountPackageArchived(caller.userId, parcel.id, true)) return refusal(NO_PARCEL);
     await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, archived: true });
-  }));
+  });
 
-  server.registerTool('restore_parcel', {
+  tool('restore_parcel', {
     title: 'Restore a parcel',
     description: 'Brings one of the user\'s archived parcels, or an archived order without a tracking number, back to '
       + 'the list of deliveries. list_parcels with status "archived" lists them.',
@@ -1206,11 +1302,11 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'tracking number; an order\'s id from list_parcels\' orders, or its title') }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('restore_parcel'),
-  }, allowed('restore_parcel', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const parcel = await ownedParcel(service, caller.userId, named);
     if (!parcel) {
       const order = await findOrder(service, caller.userId, named);
-      if (!order) return refusal(NO_PARCEL_OR_ORDER);
+      if (!order) return await noParcel(named, { orders: true });
       let restored: ApiParcelOrder | null;
       try {
         restored = await setOrderArchived(service, caller.userId, order.id, false);
@@ -1234,9 +1330,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, archived: false });
-  }));
+  });
 
-  server.registerTool('answer_same_parcel', {
+  tool('answer_same_parcel', {
     title: 'Answer whether two numbers are one parcel',
     description: 'Answers what Peek asks on a parcel\'s page when two of the user\'s numbers seem to be one parcel. '
       + 'When get_parcel gives a parcel a sameParcelAs, whose scans match its own, "merge" follows both numbers as one '
@@ -1250,9 +1346,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('answer_same_parcel'),
-  }, allowed('answer_same_parcel', async ({ parcel: named, answer: given }: { parcel: string; answer: SameParcelAnswer }) => {
+  }, async ({ parcel: named, answer: given }: { parcel: string; answer: SameParcelAnswer }) => {
     const parcel = await ownedParcel(service, caller.userId, named);
-    if (!parcel) return refusal(NO_PARCEL);
+    if (!parcel) return await noParcel(named);
     let result: string | true | null;
     try {
       result = await service.answerAccountSameParcel(caller.userId, parcel.id, given);
@@ -1282,9 +1378,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       dismiss: 'Peek no longer shows the merge on the parcel; both numbers stay one parcel.',
     }[given];
     return answer(value, `${said}\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('delete_parcel', {
+  tool('delete_parcel', {
     title: 'Delete a parcel for good',
     description: 'Deletes one of the user\'s parcels from Peek for good, as Delete does in Peek: its scans, the user\'s '
       + 'note, photos and PDFs and its shared link go, on all their devices, and Peek can\'t bring them back. Delete only '
@@ -1302,11 +1398,11 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('delete_parcel'),
-  }, allowed('delete_parcel', async ({ parcel: named, trackingNumber = '' }: { parcel: string; trackingNumber?: string }) => {
+  }, async ({ parcel: named, trackingNumber = '' }: { parcel: string; trackingNumber?: string }) => {
     const row = await ownedRow(service, caller.userId, named, { note: true });
     if (!row) {
       const order = await findOrder(service, caller.userId, named);
-      if (!order) return refusal(NO_PARCEL_OR_ORDER);
+      if (!order) return await noParcel(named, { orders: true });
       return await deleteOrder(order);
     }
     const parcel = asParcel(row);
@@ -1343,9 +1439,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     };
     return answer(value, `Deleted ${parcel.label ? `"${parcel.label}" (${parcel.trackingNumber})` : parcel.trackingNumber} `
       + `from Peek. To follow it again, give add_parcels its number with carrier "${parcel.carrier}".\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('remove_order', {
+  tool('remove_order', {
     title: 'Delete an order without a tracking number',
     description: 'Deletes one of the user\'s orders without a tracking number from Peek for good, as Delete does in '
       + 'Peek, as delete_parcel given an order does. When the user only wants it off the list, archive_parcel puts it away '
@@ -1357,7 +1453,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('remove_order'),
-  }, allowed('remove_order', async ({ order: named }: { order: string }) => {
+  }, async ({ order: named }: { order: string }) => {
     const order = await findOrder(service, caller.userId, named);
     if (!order) {
       const parcel = await ownedParcel(service, caller.userId, named);
@@ -1365,9 +1461,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return noSuchOrder(named, 'The user keeps no order without a tracking number.');
     }
     return await deleteOrder(order);
-  }));
+  });
 
-  server.registerTool('stop_shop_wait', {
+  tool('stop_shop_wait', {
     title: 'Stop waiting for a shop',
     description: 'Stops Peek waiting for a shop\'s tracking or order page to name a parcel, as "Stop waiting" does in '
       + 'Peek, or removes a wait that ran out: Peek no longer asks the shop and forgets its link. list_parcels lists the '
@@ -1378,13 +1474,20 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('stop_shop_wait'),
-  }, allowed('stop_shop_wait', async ({ wait }: { wait: string }) => {
+  }, async ({ wait }: { wait: string }) => {
     const id = wait.trim().toLowerCase();
-    if (!UUID.test(id) || !await removeShopWait(service, caller.userId, id)) {
-      return refusal('No such wait in this Peek account: list_parcels lists the waits as waiting.');
+    const stopped = UUID.test(id) ? await removeShopWait(service, caller.userId, id) : null;
+    if (!stopped) {
+      return refusal('No such wait in this Peek account: list_parcels lists the waits as waiting, and an order Peek keeps for a '
+        + 'shop\'s link among its orders, which remove_order deletes with its wait.');
     }
-    return answer({ id, stopped: true });
-  }));
+    // The order add_parcels kept for the link stays, as a kept order does: the user may want it gone too.
+    const order = stopped.orderId ? await findOrder(service, caller.userId, stopped.orderId) : null;
+    if (!order) return answer({ id, stopped: true });
+    const value = { id, stopped: true, order: orderSummary(order) };
+    return answer(value, `Peek no longer asks the shop. The order "${order.label}" it kept for this link stays among the user's `
+      + `deliveries: remove_order deletes it when they want it gone too.\n\n${JSON.stringify(value)}`);
+  });
 
   /**
    * Changes the title or note of the order without a number a tool's `parcel` names, when no parcel answers to it: by
@@ -1401,7 +1504,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
   };
 
-  server.registerTool('rename_parcel', {
+  tool('rename_parcel', {
     title: 'Rename a parcel',
     description: 'Gives one of the user\'s parcels the name Peek lists it by, such as what it holds or the shop it comes '
       + 'from. An empty name clears it. It also gives an order without a tracking number its title, which can\'t be '
@@ -1414,7 +1517,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('rename_parcel'),
-  }, allowed('rename_parcel', async ({ parcel: named, name }: { parcel: string; name: string }) => {
+  }, async ({ parcel: named, name }: { parcel: string; name: string }) => {
     let label: string;
     try {
       label = packageLabel({ label: name });
@@ -1422,13 +1525,13 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return refused(error);
     }
     const parcel = await ownedParcel(service, caller.userId, named);
-    if (!parcel) return await changeOrder(named, { label: name }) ?? refusal(NO_PARCEL_OR_ORDER);
+    if (!parcel) return await changeOrder(named, { label: name }) ?? await noParcel(named, { orders: true });
     if (!await service.updateAccountPackage(caller.userId, parcel.id, { label })) return refusal(NO_PARCEL);
     await keptByOwner(service, caller.userId, parcel.id);
     return answer({ id: parcel.id, name: label || null });
-  }));
+  });
 
-  server.registerTool('set_parcel_note', {
+  tool('set_parcel_note', {
     title: 'Write a parcel\'s note',
     description: 'Writes the user\'s private note on one of their parcels, as "Add a note" does in Peek: what is inside, '
       + 'a size, a door code, a date to return it by. The note given replaces the whole note: to add to one the user '
@@ -1443,7 +1546,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('set_parcel_note'),
-  }, allowed('set_parcel_note', async ({ parcel: named, note: given }: { parcel: string; note: string }) => {
+  }, async ({ parcel: named, note: given }: { parcel: string; note: string }) => {
     let note: string | null;
     try {
       note = packageNote(given);
@@ -1451,7 +1554,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return refused(error);
     }
     const row = await ownedRow(service, caller.userId, named);
-    if (!row) return await changeOrder(named, { note: given }) ?? refusal(NO_PARCEL_OR_ORDER);
+    if (!row) return await changeOrder(named, { note: given }) ?? await noParcel(named, { orders: true });
     const id = String(row.id);
     try {
       if (!await service.setAccountPackageNote(caller.userId, id, note)) return refusal(NO_PARCEL);
@@ -1462,9 +1565,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // A note keeps a parcel an email added to verify, as the app's note does (toVerify.ts).
     await keptByOwner(service, caller.userId, id);
     return answer({ id, note });
-  }));
+  });
 
-  server.registerTool('remove_email_note', {
+  tool('remove_email_note', {
     title: 'Remove what an email listed for a parcel',
     description: 'Removes what an email the user forwarded to Peek listed for one of their parcels, which get_parcel '
       + 'gives as emailNote and the user sees above their note, as "Remove" does in Peek: its items, order number and '
@@ -1473,9 +1576,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('remove_email_note'),
-  }, allowed('remove_email_note', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const row = await ownedRow(service, caller.userId, named, { note: true });
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     // Only a parcel with a list loses it: removing none would also keep later emails from listing anything.
     if (!assistantNote(row).emailNote) {
@@ -1485,9 +1588,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     // An edit keeps a parcel an email added to verify, as the app's does (toVerify.ts).
     await keptByOwner(service, caller.userId, id);
     return answer({ id, removed: true });
-  }));
+  });
 
-  server.registerTool('add_parcel_file', {
+  tool('add_parcel_file', {
     title: 'Add a photo or PDF to a parcel\'s note',
     description: 'Adds a photo (JPEG, PNG or WebP) or a PDF to the user\'s private note on one of their parcels, as '
       + '"Add a note" does in Peek: a receipt, a return label, a picture of what is inside. Give the file the user '
@@ -1508,13 +1611,13 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     _meta: { ...security('add_parcel_file'), 'openai/fileParams': ['file'] },
-  }, allowed('add_parcel_file', async ({ parcel: named, file, link, name }: {
+  }, async ({ parcel: named, file, link, name }: {
     parcel: string; file?: { download_url: string; file_name?: string }; link?: string; name?: string;
   }) => {
     const from = file?.download_url ?? link?.trim();
     if (!from || (file && link?.trim())) return refusal('Give the photo or PDF either as file or as link.');
     const row = await ownedRow(service, caller.userId, named, { note: true });
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     const full = `A parcel's note holds up to ${MAX_PARCEL_FILES} files: remove_parcel_file takes one away first.`;
     if (assistantNote(row).files.length >= MAX_PARCEL_FILES) return refusal(full);
@@ -1538,9 +1641,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     await keptByOwner(service, caller.userId, id);
     return answer({ id, file: { id: added.id, name: added.name, type: added.content_type, size: added.size }, outcome: 'added' });
-  }));
+  });
 
-  server.registerTool('remove_parcel_file', {
+  tool('remove_parcel_file', {
     title: 'Remove a photo or PDF from a parcel\'s note',
     description: 'Deletes one of the photos or PDFs on the user\'s private note on a parcel, for good. get_parcel lists '
       + 'them with their ids.',
@@ -1550,9 +1653,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('remove_parcel_file'),
-  }, allowed('remove_parcel_file', async ({ parcel: named, file: wanted }: { parcel: string; file: string }) => {
+  }, async ({ parcel: named, file: wanted }: { parcel: string; file: string }) => {
     const row = await ownedRow(service, caller.userId, named, { note: true });
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     const { files } = assistantNote(row);
     const value = wanted.trim();
@@ -1568,7 +1671,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     if (!await service.deleteAccountPackageFile(caller.userId, id, file.id)) return refusal('This parcel\'s note no longer has this file.');
     return answer({ id, removed: file });
-  }));
+  });
 
   /**
    * Gives a tracking service the delivery postcode it asked for, saved where the app's "Add postcode" saves it, and
@@ -1603,7 +1706,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     return answer({ id, carrier: carrierInfo(carrier as CarrierId).name, carrierId: carrier, postcodeFor: provider, checking });
   };
 
-  server.registerTool('change_carrier', {
+  tool('change_carrier', {
     title: 'Change a parcel\'s carrier',
     description: 'Sets the carrier that delivers one of the user\'s parcels, when Peek has the wrong one, and checks the '
       + 'parcel with it at once. Take the carrier\'s id from find_carriers. A carrier that asks for the delivery '
@@ -1623,12 +1726,12 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('change_carrier'),
-  }, allowed('change_carrier', async ({ parcel: named, carrier, postcode, postcodeCountry, trackingLink, phoneDigits }: {
+  }, async ({ parcel: named, carrier, postcode, postcodeCountry, trackingLink, phoneDigits }: {
     parcel: string; carrier: string; postcode?: string; postcodeCountry?: string; trackingLink?: string; phoneDigits?: string;
   }) => {
     if (!VALID_CARRIER_IDS.has(carrier) && carrier !== 'unknown') return refusal(NO_CARRIER);
     const row = await ownedRow(service, caller.userId, named);
-    if (!row || typeof row.tracking_number !== 'string') return refusal(NO_PARCEL);
+    if (!row || typeof row.tracking_number !== 'string') return await noParcel(named);
     // A parcel under no carrier keeps it only to give a tracking service its postcode, as below.
     if (!VALID_CARRIER_IDS.has(carrier) && carrier !== row.carrier) return refusal(NO_CARRIER);
     const id = String(row.id);
@@ -1690,9 +1793,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     });
     const checking = row.archived_at == null && (await queueCarrierCheck(service, caller.userId, id)).length > 0;
     return answer({ id, carrier: carrierInfo(values.carrier as CarrierId).name, carrierId: values.carrier, checking });
-  }));
+  });
 
-  server.registerTool('set_parcel_notifications', {
+  tool('set_parcel_notifications', {
     title: 'Turn a parcel\'s notifications off or on',
     description: 'Stops or resumes the news Peek sends the user about one parcel: the app\'s notifications, its emails, '
       + 'or both. What is left out stays as it is.',
@@ -1703,12 +1806,12 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('set_parcel_notifications'),
-  }, allowed('set_parcel_notifications', async ({ parcel: named, notifications, emails }: {
+  }, async ({ parcel: named, notifications, emails }: {
     parcel: string; notifications?: boolean; emails?: boolean;
   }) => {
     if (notifications === undefined && emails === undefined) return refusal('Say whether to turn the notifications, the emails or both off or on.');
     const parcel = await ownedParcel(service, caller.userId, named);
-    if (!parcel) return refusal(NO_PARCEL);
+    if (!parcel) return await noParcel(named);
     const values = {
       ...notifications === undefined ? {} : { notifications_muted: !notifications },
       ...emails === undefined ? {} : { email_muted: !emails },
@@ -1722,7 +1825,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       ...notifications !== undefined || reads ? { notifications: notifications ?? !parcel.notificationsMuted } : {},
       ...emails !== undefined || reads ? { emails: emails ?? !parcel.emailMuted } : {},
     });
-  }));
+  });
 
   /** Where a parcel's link leads: the site's own address, which the tokens are issued at. */
   const linkOrigin = new URL(resourceMetadata).origin;
@@ -1733,7 +1836,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     throw error;
   };
 
-  server.registerTool('share_parcel', {
+  tool('share_parcel', {
     title: 'Share a parcel',
     description: 'Makes the link that shows one of the user\'s parcels to anyone who has it, without an account, as '
       + '"Share…" does in Peek, or changes what the link already shared shows; the answer gives the link. Share only '
@@ -1757,7 +1860,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     _meta: security('share_parcel'),
-  }, allowed('share_parcel', async ({ parcel: named, showNumber, showName, showShop, gift, giftNote, giftFrom, giftNoteNow }: {
+  }, async ({ parcel: named, showNumber, showName, showShop, gift, giftNote, giftFrom, giftNoteNow }: {
     parcel: string; showNumber?: boolean; showName?: boolean; showShop?: boolean; gift?: boolean; giftNote?: string; giftFrom?: string;
     giftNoteNow?: boolean;
   }) => {
@@ -1772,7 +1875,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       return refused(error);
     }
     const row = await ownedRow(service, caller.userId, named);
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     const label = cleanParcelName(nullableText(row.label));
     const shop = shopName(row.shop_name);
@@ -1818,18 +1921,18 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       created: share.created,
     };
     return answer(value, `${share.created ? 'Shared' : 'The shared link now shows what was asked'}: ${link}\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('stop_sharing_parcel', {
+  tool('stop_sharing_parcel', {
     title: 'Stop sharing a parcel',
     description: 'Stops the link that shows one of the user\'s parcels, made with share_parcel or in Peek: whoever opens '
       + 'it reads that the parcel is no longer shared. Sharing it again makes a new link.',
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('stop_sharing_parcel'),
-  }, allowed('stop_sharing_parcel', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const row = await ownedRow(service, caller.userId, named);
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     let stopped: boolean;
     try {
@@ -1840,9 +1943,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (stopped) recordParcelShare('account', 'stopped');
     const value = { id, stopped };
     return answer(value, `${stopped ? 'Sharing stopped.' : 'The parcel was not shared.'}\n\n${JSON.stringify(value)}`);
-  }));
+  });
 
-  server.registerTool('list_parcels', {
+  tool('list_parcels', {
     title: 'List parcels',
     description: 'The user\'s parcels in Peek, with each one\'s status, expected delivery day (expectedDelivery), delivery '
       + 'time once delivered (deliveredAt) and latest scan, and, when Peek has a strong hint and the account shows it, '
@@ -1875,15 +1978,15 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('list_parcels'),
-  }, allowed('list_parcels', async (query: ParcelQuery) => {
+  }, async (query: ParcelQuery) => {
     if (query.timeZone !== undefined && !knownTimeZone(query.timeZone)) return refusal('Peek knows no timezone by this name: give an IANA name such as "Europe/Paris".');
     const [listed, orders, waiting] = await Promise.all([
       listParcels(service, caller.userId, query), listedOrders(service, caller.userId, query), listedWaits(service, caller.userId, query),
     ]);
     return answer({ ...listed, ...orders.length ? { orders } : {}, ...waiting.length ? { waiting } : {} });
-  }));
+  });
 
-  server.registerTool('get_parcel', {
+  tool('get_parcel', {
     title: 'Get a parcel',
     description: 'One of the user\'s parcels: its status, expected delivery day, pickup point and the carrier\'s scans, newest first. Each scan is listed once: '
       + 'when another carrier told it in other words, those come as also. note is the user\'s own private note on the parcel, '
@@ -1901,13 +2004,13 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'order\'s id or title from list_parcels\' orders') }),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('get_parcel'),
-  }, allowed('get_parcel', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const [row, showPeekAi] = await Promise.all([
       ownedRow(service, caller.userId, named, { note: true }), service.accountShowsPeekAi(caller.userId),
     ]);
     if (!row) {
       const order = await findOrder(service, caller.userId, named);
-      return order ? answer({ order: orderSummary(order) }) : refusal(NO_PARCEL_OR_ORDER);
+      return order ? answer({ order: orderSummary(order) }) : await noParcel(named, { orders: true });
     }
     const parcel = asParcel(row);
     const [shared, same] = await Promise.all([
@@ -1926,7 +2029,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         time: event.day ?? event.occurredAt,
         status: event.stage,
         description: event.description,
-        location: event.location ?? null,
+        location: locationWords(event),
         ...also.length ? { also } : {},
       };
     });
@@ -1942,9 +2045,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       } : {},
       history,
     });
-  }));
+  });
 
-  server.registerTool('check_parcel', {
+  tool('check_parcel', {
     title: 'Check a parcel now',
     description: 'Asks a parcel\'s carrier and Peek\'s tracking services for its news now, as pulling down to refresh '
       + 'does in Peek, waits up to 20 seconds for the answer, and gives the parcel as list_parcels does. Peek checks '
@@ -1959,9 +2062,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('check_parcel'),
-  }, allowed('check_parcel', async ({ parcel: named }: { parcel: string }) => {
+  }, async ({ parcel: named }: { parcel: string }) => {
     const row = await ownedRow(service, caller.userId, named);
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const id = String(row.id);
     // As the app's refresh: a parcel checked a moment ago, or within the hour once refreshes used its day's checks, is
     // left as it is (refreshHold), and the answer says so.
@@ -1998,9 +2101,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const parcel = asParcel(after);
     const news = parcel.events.some((event) => !before.has(event.id));
     return answer({ ...parcelSummary(parcel, showPeekAi), check, news });
-  }));
+  });
 
-  server.registerTool('report_tracking_difference', {
+  tool('report_tracking_difference', {
     title: 'Tell Peek its tracking differs from the carrier\'s',
     description: 'Tells Peek that the carrier\'s own tracking website shows one of the user\'s parcels otherwise than '
       + 'Peek does: another status, scans Peek lacks, another time, place or pickup point, another carrier, a delivery '
@@ -2019,7 +2122,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('report_tracking_difference'),
-  }, allowed('report_tracking_difference', async ({ parcel: named, differs, what }: {
+  }, async ({ parcel: named, differs, what }: {
     parcel: string; differs: Difference[]; what: string;
   }) => {
     if (!parcelFeedbackOn()) return refusal('This Peek takes no reports.');
@@ -2027,7 +2130,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const note = what.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
     if (!note) return refusal('Say what the carrier\'s website shows and how Peek differs.');
     const row = await ownedRow(service, caller.userId, named);
-    if (!row) return refusal(NO_PARCEL);
+    if (!row) return await noParcel(named);
     const reasons = [...new Set(differs.map((difference) => DIFFERENCES[difference]))].sort();
     const stored = await service.getAuthAccount(caller.userId).then((account) => account?.locale ?? null, () => null);
     const outcome = await keepParcelFeedback(service, row, {
@@ -2047,9 +2150,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     return outcome === 'stored'
       ? answer({ id, reported: true }, 'Reported: Peek\'s team will look at it.')
       : answer({ id, reported: false }, 'This report was sent already.');
-  }));
+  });
 
-  server.registerTool('find_carriers', {
+  tool('find_carriers', {
     title: 'Find carriers',
     description: 'The carriers Peek can follow a parcel with, and the id change_carrier and add_parcels take. Search by '
       + 'a carrier\'s name or country, give a tracking number for the carriers whose numbers look like it, or both. Each '
@@ -2061,12 +2164,12 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('find_carriers'),
-  }, allowed('find_carriers', async ({ search, trackingNumber }: { search?: string; trackingNumber?: string }) => {
-    if (!search?.trim() && !trackingNumber?.trim()) return refusal('Give a carrier\'s name or country, a tracking number, or both.');
+  }, async ({ search, trackingNumber }: { search?: string; trackingNumber?: string }) => {
+    if (!search?.trim() && !trackingNumber?.trim()) return refusal('Give a carrier\'s name or country as search, a tracking number as trackingNumber, or both.');
     const found = findCarriers(search ?? '', trackingNumber ?? '');
     if (!found.carriers.length) return answer(found, 'No carrier found. Try another name, or the country the parcel is delivered in.');
     return answer(found);
-  }));
+  });
 
   return server;
 }

@@ -2521,7 +2521,7 @@
       "type": "timeseries",
       "id": 40,
       "title": "Assistant tool calls per day",
-      "description": "Tool calls from connected assistants each day, by kind of assistant (read from where its sign-in returned to; personal tokens apart), from Prometheus: every MCP tool and GET /api/parcels, whatever their outcome (ok, refused, scope, failed in assistant_tool_calls_total). The counters restart with each deploy.",
+      "description": "Tool calls from connected assistants each day, by kind of assistant (read from where its sign-in returned to; personal tokens apart), from Prometheus: every MCP tool and GET /api/parcels, whatever their outcome (ok, empty, refused, invalid, scope, failed in assistant_tool_calls_total). The counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"

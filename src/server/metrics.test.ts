@@ -453,9 +453,13 @@ describe('prometheus carrier metrics', () => {
     metrics.recordAssistantToolCall('claude', 'add_parcels', 'ok');
     metrics.recordAssistantToolCall('claude', 'add_parcels', 'ok');
     metrics.recordAssistantToolCall('home_assistant', 'api_parcels', 'scope');
+    metrics.recordAssistantToolCall('chatgpt', 'find_carriers', 'empty');
+    metrics.recordAssistantToolCall('chatgpt', 'find_carriers', 'invalid');
     const text = await scraped();
     expect(text).toContain('assistant_tool_calls_total{assistant="claude",tool="add_parcels",outcome="ok"} 2');
     expect(text).toContain('assistant_tool_calls_total{assistant="home_assistant",tool="api_parcels",outcome="scope"} 1');
+    expect(text).toContain('assistant_tool_calls_total{assistant="chatgpt",tool="find_carriers",outcome="empty"} 1');
+    expect(text).toContain('assistant_tool_calls_total{assistant="chatgpt",tool="find_carriers",outcome="invalid"} 1');
   });
 
   it('counts delivery emails by how they ended and why, and nothing else', async () => {

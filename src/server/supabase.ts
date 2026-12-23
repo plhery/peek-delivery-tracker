@@ -1940,6 +1940,13 @@ export class SupabaseServiceClient extends SupabaseClient {
     return known;
   }
 
+  /** Which of these parcels of the account are in its archive. */
+  async archivedAccountPackages(userId: string, ids: string[]): Promise<Set<string>> {
+    if (!ids.length) return new Set();
+    const params = query({ select: 'id', user_id: `eq.${userId}`, id: `in.(${ids.join(',')})`, archived_at: 'not.is.null' });
+    return new Set(rows(await this.request(`/rest/v1/packages?${params}`)).map((row) => String(row.id)));
+  }
+
   /**
    * The numbers among `numbers` whose parcel the account deleted for good in the last 90 days (delete_owned_package
    * keeps a hash of each), which a forwarded email does not add again.

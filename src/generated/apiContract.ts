@@ -164410,6 +164410,7 @@ export interface ApiTokenParcel {
   "postcodeAsk"?: ApiTokenPostcodeAsk;
   "carrierWarning"?: string;
   "expectedDelivery": string | null;
+  "expectedDeliveryFrom"?: string;
   "peekAi"?: ApiTokenPeekAi;
   "deliveredAt": string | null;
   "lastUpdate": ApiTokenParcelUpdate | null;

@@ -544,7 +544,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     assistantToolCallTotal: new Counter({
       name: 'assistant_tool_calls_total',
-      help: 'Assistant tool calls by assistant kind (claude, chatgpt, …), tool (an MCP tool, or api_parcels) and outcome (ok, refused, scope, failed).',
+      help: 'Assistant tool calls by assistant kind (claude, chatgpt, …), tool (an MCP tool, or api_parcels) and outcome (ok, empty, refused, invalid, scope, failed).',
       labelNames: ['assistant', 'tool', 'outcome'] as const,
       registers: [registry],
     }),
@@ -893,10 +893,11 @@ export function recordHandoverOriginFinal(carrier: string, partner: string, stag
 
 /**
  * One assistant tool call: an MCP tool, or `GET /api/parcels` (`api_parcels`), by the kind of assistant (family.ts).
- * `refused` is the tool's own refusal (no such parcel, an unknown carrier…), `scope` a call outside the token's
- * scopes, `failed` an error.
+ * `empty` is a list or a search that found nothing, `refused` the tool's own refusal (no such parcel, an unknown
+ * carrier…), `invalid` arguments the tool's schema doesn't take, `scope` a call outside the token's scopes, `failed` an
+ * error.
  */
-export function recordAssistantToolCall(assistant: string, tool: string, outcome: 'ok' | 'refused' | 'scope' | 'failed'): void {
+export function recordAssistantToolCall(assistant: string, tool: string, outcome: 'ok' | 'empty' | 'refused' | 'invalid' | 'scope' | 'failed'): void {
   count(runtime.assistantToolCallTotal, 'assistant_tool_calls_total', { assistant, tool, outcome });
 }
 

@@ -12561,6 +12561,7 @@ data class TokenParcel(
     val postcodeAsk: TokenPostcodeAsk? = null,
     val carrierWarning: String? = null,
     val expectedDelivery: String? = null,
+    val expectedDeliveryFrom: String? = null,
     val peekAi: TokenPeekAi? = null,
     val deliveredAt: String? = null,
     val lastUpdate: TokenParcelUpdate? = null,

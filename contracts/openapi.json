@@ -173628,7 +173628,7 @@
               "string",
               "null"
             ],
-            "description": "The carrier's latest status, in its words."
+            "description": "The carrier's latest status, in its words; before its first scan, where the lookup stands, as the English app says it, such as \"Waiting for DHL\"."
           },
           "needsAttention": {
             "type": [
@@ -173655,7 +173655,11 @@
               "string",
               "null"
             ],
-            "description": "The day the carrier expects to deliver it (YYYY-MM-DD)."
+            "description": "When the carrier expects to deliver it: a day (YYYY-MM-DD), a day with its hours, or a time with its offset; the end of the window when the carrier gave one (see expectedDeliveryFrom)."
+          },
+          "expectedDeliveryFrom": {
+            "type": "string",
+            "description": "Only when the carrier gave a window of days or hours: its start, written as expectedDelivery is."
           },
           "peekAi": {
             "description": "Only when Peek AI has a strong hint: Peek's own estimate of when the parcel will come (see TokenPeekAi).",

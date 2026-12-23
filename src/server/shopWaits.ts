@@ -135,10 +135,14 @@ export async function accountShopWaits(service: SupabaseServiceClient, userId: s
   return waitRows(await service.request(`/rest/v1/shop_waits?${params}`)).map(shopWaitResponse);
 }
 
-/** Removes one of the account's plain waits, with its link. False when the account has no such wait. */
-export async function removeShopWait(service: SupabaseServiceClient, userId: string, id: string): Promise<boolean> {
-  const params = new URLSearchParams({ id: `eq.${id}`, user_id: `eq.${userId}`, followed_at: 'is.null', select: 'id' });
-  return waitRows(await service.request(`/rest/v1/shop_waits?${params}`, { method: 'DELETE', prefer: 'return=representation' })).length > 0;
+/**
+ * Removes one of the account's waits, with its link, and says which order stood for it, which stays. Null when the
+ * account has no such wait.
+ */
+export async function removeShopWait(service: SupabaseServiceClient, userId: string, id: string): Promise<{ orderId: string | null } | null> {
+  const params = new URLSearchParams({ id: `eq.${id}`, user_id: `eq.${userId}`, followed_at: 'is.null', select: 'id,order_id' });
+  const [removed] = waitRows(await service.request(`/rest/v1/shop_waits?${params}`, { method: 'DELETE', prefer: 'return=representation' }));
+  return removed ? { orderId: typeof removed.order_id === 'string' ? removed.order_id : null } : null;
 }
 
 /**

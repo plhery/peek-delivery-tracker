@@ -1852,10 +1852,12 @@ final class CarrierCatalogTests: XCTestCase {
         parcel.carrier = .unknown
         parcel.trackingNumber = "ZZ12345678900"
         parcel.trackingURL = "https://parcelsapp.com/fr/tracking/ZZ12345678900"
-        // The catalog has no Brazilian, Russian or Chinese: Brazilian Portuguese reads its Portuguese, the others its English.
+        // Brazilian Portuguese reads the catalog's Portuguese; Russian and Chinese their own name where it has one, else its
+        // English, and its English site.
+        let names = catalog.info(for: .unknown).displayNames
         let cases: [(AppLanguage, String, String)] = [
             (.es, "Transportista desconocido", "es"), (.pt, "Transportadora desconhecida", "pt"), (.pl, "Nieznany przewoźnik", "en"),
-            (.ptBR, "Transportadora desconhecida", "pt"), (.ru, "Unknown carrier", "en"), (.zh, "Unknown carrier", "en"),
+            (.ptBR, "Transportadora desconhecida", "pt"), (.ru, names?["ru"] ?? "Unknown carrier", "en"), (.zh, names?["zh"] ?? "Unknown carrier", "en"),
         ]
         for (language, name, site) in cases {
             XCTAssertEqual(catalog.info(for: .unknown, language: language).displayName, name)
@@ -2399,6 +2401,21 @@ final class CarrierCatalogTests: XCTestCase {
             dynamic.parse("https://tracking.future.example/FX12345678").carrier,
             futureCarrier
         )
+    }
+
+    /// A carrier is named in the reader's own language where the catalog has it, else in the nearest it has: Portuguese for
+    /// Brazil's, English for the others.
+    func testACarriersNameIsInTheReadersOwnLanguageWhereTheCatalogHasIt() throws {
+        var answer = try XCTUnwrap(JSONSerialization.jsonObject(with: Self.futureCatalogData) as? [String: Any])
+        var carriers = try XCTUnwrap(answer["x-carriers"] as? [String: Any])
+        var future = try XCTUnwrap(carriers["future-express"] as? [String: Any])
+        future["displayNames"] = ["en": "Future Express", "pt": "Expresso do Futuro", "ru": "Экспресс будущего"]
+        carriers["future-express"] = future
+        answer["x-carriers"] = carriers
+        let named = try CarrierCatalog(data: JSONSerialization.data(withJSONObject: answer))
+        for (language, name) in [(AppLanguage.ru, "Экспресс будущего"), (.uk, "Future Express"), (.zh, "Future Express"), (.ptBR, "Expresso do Futuro"), (.de, "Future Express")] {
+            XCTAssertEqual(named.info(for: CarrierID(rawValue: "future-express"), language: language).displayName, name)
+        }
     }
 
     func testAnUnknownChecksumOnAHighRuleNeverSelectsTheCarrier() throws {

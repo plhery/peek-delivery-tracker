@@ -627,7 +627,7 @@ function carrierDisplayName(value: unknown, locale: Locale): string {
   if (!carrier) return appWord(locale, 'add.carrier')!;
   const capability: { displayName: string; displayNames?: Partial<Record<Locale, string>> } =
     CARRIER_CAPABILITIES[(Object.hasOwn(CARRIER_CAPABILITIES, carrier) ? carrier : 'unknown') as keyof typeof CARRIER_CAPABILITIES];
-  return capability.displayNames?.[catalogLanguage(locale)] ?? capability.displayName;
+  return capability.displayNames?.[locale] ?? capability.displayNames?.[catalogLanguage(locale)] ?? capability.displayName;
 }
 
 /** The language a notification is written in: its device's, or English. */

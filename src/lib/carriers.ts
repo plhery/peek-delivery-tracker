@@ -56,8 +56,10 @@ function catalogLocale(locale?: string): string | undefined {
   return language ? catalogLanguage(language) : locale;
 }
 
+/** A carrier, named in the reader's own language where the catalog has it, as the unknown carrier's name, else as `catalogLocale` says. */
 export function carrierInfo(id: CarrierId, locale?: string) {
-  return scraperCarrierInfo(id, catalogLocale(locale));
+  const own = scraperCarrierInfo(id, (locale && tagLocale(locale)) || locale);
+  return own === scraperCarrierInfo(id) ? scraperCarrierInfo(id, catalogLocale(locale)) : own;
 }
 
 export function localizedCarrierUrl(carrierId: CarrierId, url: string, locale?: string): string {

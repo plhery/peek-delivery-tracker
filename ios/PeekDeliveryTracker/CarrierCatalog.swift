@@ -817,7 +817,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     func info(for carrier: CarrierID, language: AppLanguage? = nil) -> CarrierDefinition {
         var definition = definitions[carrier] ?? definitions[.unknown] ?? Self.fallbackDefinitions[.unknown]!
-        if let language, let name = definition.displayNames?[language.catalogLanguage.rawValue] {
+        // In the reader's own language where the catalog has it, as the unknown carrier's name.
+        if let language, let name = definition.displayNames?[language.rawValue] ?? definition.displayNames?[language.catalogLanguage.rawValue] {
             definition.displayName = name
         }
         return definition

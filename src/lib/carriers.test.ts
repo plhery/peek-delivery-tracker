@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import {
   CARRIERS,
   addressForm,
@@ -1671,6 +1672,14 @@ describe('normalizeTrackingNumber', () => {
     ['pl', 'Nieznany przewoźnik'],
   ])('names undetected carriers clearly in %s', (locale, name) => {
     expect(carrierInfo('unknown', locale).name).toBe(name);
+  });
+  it("names a carrier in the reader's own language where the catalog has it, else in the nearest it has", () => {
+    const names: Record<string, string | undefined> = CARRIER_CAPABILITIES.unknown.displayNames;
+    for (const locale of ['ru', 'uk', 'zh', 'zh-CN', 'pt-BR']) {
+      const [language] = locale.split('-');
+      expect(carrierInfo('unknown', locale).name, locale).toBe(names[language] ?? 'Unknown carrier');
+    }
+    expect(carrierInfo('dhl', 'ru').name).toBe('DHL');
   });
   it('uppercases and strips spaces, dots and dashes', () => {
     expect(normalizeTrackingNumber('99.34.123456.99999980')).toBe(

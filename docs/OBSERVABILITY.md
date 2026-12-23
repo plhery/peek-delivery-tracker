@@ -1759,8 +1759,10 @@ the Supabase stack's network to reach the database.
   and kind (`delivery`, a parcel's news to its account; `link`, a parcel link's alert), one per
   send to a browser or phone. The notices of a parcel added from an email or by an assistant,
   and friends', keep their sends a few hours or days only and are left out, as are the reminders of a last day to
-  collect, counted above by parcel. A send goes with its browser, phone, link alert or parcel when that is removed, so a week reads a little
-  lower the later it is read. The "Notifications opened" row sets beside them the taps counted
+  collect, counted above by parcel. The rows also hold the batches Peek skipped, so parcel news reads about 20 % too high. A send
+  goes with its browser, phone, link alert or parcel when that is removed, and an alert goes when its parcel's journey
+  ends, so link alerts read far too low. "Notifications sent per day" reads the last 14 days from `account_push_sent_total` and
+  `parcel_alert_sent_total` instead, with what was skipped on its own lines. The "Notifications opened" row sets beside them the taps counted
   as `notification-open` of the same kinds, and the share opened.
 
 Days from before the schema existed were rebuilt from the rows stored then, so they miss

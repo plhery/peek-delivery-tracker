@@ -6072,10 +6072,10 @@
       "type": "timeseries",
       "id": 61,
       "title": "Notifications sent per day, by platform and kind",
-      "description": "Notifications sent each UTC day, from metrics.push_sends_daily: one per send to a browser or phone, which may tell several of a parcel's events at once. Parcel news is a parcel's news to its account, link alerts a parcel link's alerts. The notices that a parcel was added from an email or by an assistant, and friends' notices, keep their sends a few hours or days only and are not counted. A send to a browser, phone or link alert removed since, or about a parcel deleted since, is not counted, so older days read a little lower.",
+      "description": "Notifications sent each UTC day, one per send to a browser or phone, which may tell several of a parcel's events at once. Parcel news is a parcel's news to its account, link alerts a parcel link's alerts. The lines are what Peek skipped, as it held nothing new to tell: they are not in the bars. The last 14 days are counted as they are sent (account_push_sent_total and parcel_alert_sent_total, from Prometheus). Every day before that comes from the stored rows (metrics.push_sends_daily), which don't tell a skipped one from a sent one: parcel news there reads about 20 % too high, and link alerts four to ten times too low, as an alert's rows go when its parcel's journey ends. The notices that a parcel was added from an email or by an assistant, and friends' notices, are not counted.",
       "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "${datasource}"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
       "gridPos": {
         "x": 0,
@@ -6086,14 +6086,94 @@
       "targets": [
         {
           "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum(increase(account_push_sent_total{outcome=\"sent\",app=\"web\"}[1d] offset -1d))",
+          "legendFormat": "Web · parcel news",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(account_push_sent_total{outcome=\"sent\",app=\"ios\"}[1d] offset -1d))",
+          "legendFormat": "iPhone, iPad and Mac · parcel news",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "sum(increase(account_push_sent_total{outcome=\"sent\",app=\"android\"}[1d] offset -1d))",
+          "legendFormat": "Android · parcel news",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "D",
+          "expr": "sum(increase(parcel_alert_sent_total{outcome=\"sent\",app=\"web\"}[1d] offset -1d))",
+          "legendFormat": "Web · link alerts",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "E",
+          "expr": "sum(increase(parcel_alert_sent_total{outcome=\"sent\",app=\"ios\"}[1d] offset -1d))",
+          "legendFormat": "iPhone, iPad and Mac · link alerts",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "F",
+          "expr": "sum(increase(parcel_alert_sent_total{outcome=\"sent\",app=\"android\"}[1d] offset -1d))",
+          "legendFormat": "Android · link alerts",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "G",
+          "expr": "sum(increase(account_push_sent_total{outcome=\"skipped\"}[1d] offset -1d))",
+          "legendFormat": "Skipped · parcel news",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "H",
+          "expr": "sum(increase(parcel_alert_sent_total{outcome=\"skipped\"}[1d] offset -1d))",
+          "legendFormat": "Skipped · link alerts",
+          "range": true
+        },
+        {
+          "datasource": {
             "type": "grafana-postgresql-datasource",
             "uid": "${datasource}"
           },
-          "refId": "A",
+          "refId": "Z",
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  case platform when 'web' then 'Web' when 'apple' then 'iPhone, iPad and Mac' else 'Android' end || case kind when 'delivery' then ' · parcel news' else ' · link alerts' end as metric,\n  sum(sent) as value\nfrom metrics.push_sends_daily\nwhere $__timeFilter(day)\ngroup by 1, 2\norder by 1, 2"
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  case platform when 'web' then 'Web' when 'apple' then 'iPhone, iPad and Mac' else 'Android' end || case kind when 'delivery' then ' · parcel news, older days' else ' · link alerts, older days' end as metric,\n  sum(sent) as value\nfrom metrics.push_sends_daily\nwhere $__timeFilter(day) and day < (now() at time zone 'UTC')::date - 13\ngroup by 1, 2\norder by 1, 2"
         }
       ],
       "fieldConfig": {
@@ -6118,7 +6198,39 @@
             "mode": "palette-classic"
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^Skipped/"
+            },
+            "properties": [
+              {
+                "id": "custom.drawStyle",
+                "value": "line"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 2
+              },
+              {
+                "id": "custom.stacking",
+                "value": {
+                  "mode": "none",
+                  "group": "A"
+                }
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -6137,7 +6249,7 @@
       "type": "table",
       "id": 62,
       "title": "Notifications opened of sent, per week",
-      "description": "Each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: the notifications sent (parcel news and link alerts, from metrics.push_sends_daily), how many of those were opened (Umami's notification-open with that kind), and the share. Opened, any kind also counts the notices of a parcel added from an email or by an assistant, the reminders of a last day to collect, friends' notices, and the apps' taps that name no kind. The web counts a tap with its kind since this panel was added. The apps send the kind from their next release, so until then their share reads 0 and their taps show under any kind only, and they miss a tap that starts the app. Umami counts nothing from a browser that asks not to be tracked, so the share is a floor.",
+      "description": "Each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app: the notifications sent (parcel news and link alerts, from metrics.push_sends_daily, which counts skipped parcel news too, about 20 %, and misses most link alerts: \"Notifications sent per day\" has the right numbers for the last 14 days), how many of those were opened (Umami's notification-open with that kind), and the share. Opened, any kind also counts the notices of a parcel added from an email or by an assistant, the reminders of a last day to collect, friends' notices, and the apps' taps that name no kind. The web counts a tap with its kind since this panel was added. The apps send the kind from their next release, so until then their share reads 0 and their taps show under any kind only, and they miss a tap that starts the app. Umami counts nothing from a browser that asks not to be tracked, so the share is a floor.",
       "datasource": {
         "type": "datasource",
         "uid": "-- Mixed --"

@@ -253,9 +253,13 @@ function smallStart(words: string[]): boolean {
  * A name the wording holds on both sides ("Ihre X Sendung"): all its words, which start and end with capitalised ones
  * and may hold small ones between them ("Die schöne Werkstatt"), or nothing. A first word in small letters before
  * capitalised ones is left out: a shop that writes its name that way ("examplia Store Deutschland") is still known by
- * the rest, and a word such as "neue" or "upcoming" is no name ("Ihre neue Example Sendung").
+ * the rest, and a word such as "neue" or "upcoming" is no name ("Ihre neue Example Sendung"). A web address before a
+ * dash is the shop, whatever follows it ("Votre colis EXAMPLE.COM - TEST est en transit").
  */
 function nameBetween(between: string): string {
+  const [first, more] = between.trim().split(/\s+[-–—]\s+/, 2);
+  const site = more && WEB_ADDRESS.exec(first!)?.[1];
+  if (site) return site;
   const all = untilLegalForm(between.trim().split(/\s+/));
   const small = all.length > 1 && /^\p{Ll}/u.test(all[0]!);
   const words = small ? all.slice(1) : all;
@@ -276,7 +280,7 @@ function untilLegalForm(words: string[]): string[] {
   return form > 0 ? words.slice(0, form) : words;
 }
 
-/** Words written in capitals as a name is said: "EXAMPLE SHOP" is "Example Shop", while "IKEA" and "H&M" stay. */
+/** Words written in capitals as a name is said: "EXAMPLE SHOP" is "Example Shop", "EXAMPLE.COM" "Example.com", while "IKEA" and "H&M" stay. */
 function saidAloud(name: string): string {
   const letters = name.replace(/[^\p{L}]/gu, '');
   if (letters.length <= 4 || letters !== letters.toUpperCase() || letters === letters.toLowerCase()) return name;
@@ -285,6 +289,7 @@ function saidAloud(name: string): string {
     if (index > 0 && CONNECTORS.has(lower)) return lower;
     // A short word in capitals that is no connector is most likely initials: "ABC Store".
     if (word.length <= 3 && !CONNECTORS.has(lower)) return word;
+    if (WEB_ADDRESS.test(word)) return lower[0]!.toUpperCase() + lower.slice(1);
     return word.replace(/\p{L}+/gu, (part) => part[0]! + part.slice(1).toLowerCase());
   }).join(' ');
 }

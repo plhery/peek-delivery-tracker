@@ -142,6 +142,9 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Votre colis arrive !', 'Bonjour,\nVotre colis Example est en chemin.\nIl sera livré demain.', post)).toBe('Example');
     expect(shopNamedIn('Info', "Votre colis Example Shop n'a pas pu être livré.", post)).toBe('Example Shop');
     expect(shopNamedIn('Info', 'Your parcel Example Shop is on its way.')).toBe('Example Shop');
+    expect(shopNamedIn('Votre colis arrive !', 'Votre colis EXAMPLE-SHOP.COM - TEST ATELIER est en transit.', post)).toBe('Example-shop.com');
+    expect(shopNamedIn('Votre colis arrive !', 'Votre colis COLISSIMO.FR - TEST ATELIER est en transit.', post)).toBe('');
+    expect(shopNamedIn('Votre colis arrive !', 'Votre colis TEST - ATELIER est en transit.', post)).toBe('');
     expect(shopNamedIn('Votre colis arrive !', 'Votre colis Colissimo est en chemin.', post)).toBe('');
     expect(shopNamedIn('Info', 'Votre colis est en chemin et sera livré demain.', post)).toBe('');
     expect(shopNamedIn('Info', 'Votre colis numéro 09912345678901 est en chemin.', post)).toBe('');

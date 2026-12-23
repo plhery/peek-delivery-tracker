@@ -19,6 +19,18 @@ struct ParcelPhoneInput {
     }
 }
 
+/// What was typed of the delivery address a carrier's link takes (`CarrierAddressForm`): kept for the carrier it is for,
+/// and apart beside a pasted link that may bring an address, which nothing typed before it, perhaps for another parcel, may
+/// replace.
+struct ParcelAddressInput {
+    private var typed: [String: TypedAddress] = [:]
+
+    subscript(carrier: CarrierID, link: String?) -> TypedAddress {
+        get { typed["\(carrier.rawValue) \(link ?? "")"] ?? TypedAddress() }
+        set { typed["\(carrier.rawValue) \(link ?? "")"] = newValue }
+    }
+}
+
 struct AddParcelView: View {
     let onOpenParcel: (UUID) -> Void
     let onAdded: (UUID) -> Void
@@ -55,6 +67,8 @@ struct AddParcelView: View {
         get { phoneInput[normalizedNumber, inputCarrier] }
         nonmutating set { phoneInput[normalizedNumber, inputCarrier] = newValue }
     }
+    /// The postcode and house number of the delivery address, for a carrier whose link takes them.
+    @State private var addressInput = ParcelAddressInput()
     @State private var showingScanner = false
     @State private var showingCarrierPicker = false
     @State private var didFocusTracking = false
@@ -95,11 +109,12 @@ struct AddParcelView: View {
     @ObservedObject private var shopImport = ShopImportStore.shared
     @ObservedObject private var ways = AddWays.shared
 
-    private enum Field: Hashable {
+    fileprivate enum Field: Hashable {
         case label
         case tracking
         case trackingURL
         case deliveryPostcode
+        case houseNumber
         case phoneDigits
     }
 
@@ -1002,7 +1017,7 @@ struct AddParcelView: View {
         VStack(alignment: .leading, spacing: 20) {
             if let requirement = trackingURLRequirement,
                parsed.trackingURL == nil {
-                requirementField(
+                RequirementField(
                     title: localizer.text("add.requirement.trackingUrl"),
                     help: localizer.text("add.requirement.trackingUrlHelp"),
                     optional: requirement.isOptional
@@ -1028,10 +1043,12 @@ struct AddParcelView: View {
             if let requirement = postcodeRequirement {
                 let carrierName = catalog.info(for: inputCarrier, language: localizer.language).displayName
                 VStack(alignment: .leading, spacing: 10) {
-                    requirementField(
+                    RequirementField(
                         title: localizer.text("add.requirement.dpdPostcode"),
-                        // A suggested carrier's field says who may have the parcel, as its page does once it is added.
-                        help: suggestion != nil
+                        // A suggested carrier's field says who may have the parcel, as its page does once it is added. The
+                        // line under a house number asked for with the postcode speaks for both.
+                        help: address?.together == true ? nil
+                            : suggestion != nil
                             ? localizer.text("detail.inputSuggested", ["carrier": carrierName])
                             : requirement.isOptional
                             ? localizer.text(catalog.optionalPostcodeHelpKey(inputCarrier), ["carrier": carrierName])
@@ -1067,11 +1084,10 @@ struct AddParcelView: View {
                         }
                     }
                     // An optional postcode is offered, never filled in for the user.
-                    if let base = carrierPostcodeRequirement,
-                       let given = postcodes.offering(inputCarrier, requirement: base, among: store.givenPostcodes,
-                                                       settings: store.settingsPostcode, catalog: catalog) {
+                    if let given = offeredPostcode {
                         Button(localizer.text("add.usePostcode", ["postcode": given.postcode])) {
-                            postcodes.use(given.postcode, for: inputCarrier, country: given.country)
+                            if address != nil { deliveryPostcode = given.postcode }
+                            else { postcodes.use(given.postcode, for: inputCarrier, country: given.country) }
                         }
                         .font(.subheadline)
                     }
@@ -1086,9 +1102,18 @@ struct AddParcelView: View {
                 }
             }
 
+            if let requirement = houseNumberRequirement {
+                HouseNumberField(
+                    carrier: catalog.info(for: inputCarrier, language: localizer.language).displayName,
+                    requirement: requirement, together: address?.together == true,
+                    houseNumber: Binding(get: { houseNumber }, set: { houseNumber = $0 }), focus: $focusedField,
+                    submit: { focusedField = .label }
+                )
+            }
+
             if let requirement = phoneDigitsRequirement {
                 VStack(alignment: .leading, spacing: 10) {
-                    requirementField(
+                    RequirementField(
                         title: localizer.text("add.requirement.phoneDigits"),
                         help: localizer.text("add.requirement.phoneDigitsHelp", [
                             "carrier": catalog.info(for: inputCarrier, language: localizer.language).displayName,
@@ -1121,32 +1146,6 @@ struct AddParcelView: View {
                     }
                 }
             }
-        }
-    }
-
-    private func requirementField<FieldContent: View>(
-        title: String,
-        help: String,
-        optional: Bool = false,
-        @ViewBuilder field: () -> FieldContent
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(title)
-                    .font(.subheadline.weight(.semibold))
-                if optional {
-                    Text(localizer.text("add.optional"))
-                        .font(.caption)
-                        .foregroundStyle(Brand.secondaryText)
-                }
-            }
-            field()
-                .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 0.7))
-            Text(help)
-                .font(.caption)
-                .foregroundStyle(Brand.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -1562,10 +1561,23 @@ struct AddParcelView: View {
     /// The carrier the fields are for: the suggested one, otherwise the parcel's.
     private var inputCarrier: CarrierID { suggestion?.carrier ?? resolvedCarrier }
 
+    /// The link pasted for the carrier the fields are for, which may bring the delivery address.
+    private var addressLink: String? { parsed.carrier == inputCarrier ? parsed.trackingURL : nil }
+
+    /// The postcode and house number a carrier needs together, which go with the parcel in the carrier's own link; a
+    /// pasted link that carries them asks for nothing.
+    private var address: CarrierAddressForm? {
+        guard suggestion == nil else { return nil }
+        return catalog.addressForm(for: resolvedCarrier, trackingNumber: parsed.trackingNumber, link: addressLink,
+                                   typed: addressInput[resolvedCarrier, addressLink])
+    }
+
     /// The fields to show, before a country shapes the postcode's: the suggested carrier's one field, otherwise the
     /// carrier's own.
     private var carrierRequirements: [CarrierRequirement] {
-        suggestion.map { [$0.requirement] } ?? catalog.requirements(for: resolvedCarrier, trackingNumber: parsed.trackingNumber)
+        if let suggestion { return [suggestion.requirement] }
+        if let address { return address.given ? [] : address.requirements }
+        return catalog.requirements(for: resolvedCarrier, trackingNumber: parsed.trackingNumber)
     }
 
     /// The carrier's fields, the postcode's shaped for the country beside it.
@@ -1604,9 +1616,31 @@ struct AddParcelView: View {
         requirements.first(where: { $0.field == .phoneDigits })
     }
 
+    private var houseNumberRequirement: CarrierRequirement? {
+        requirements.first(where: { $0.field == .houseNumber })
+    }
+
+    /// The house number in the field: the one typed, otherwise the pasted link's.
+    private var houseNumber: String {
+        get { address?.houseNumber ?? addressInput[inputCarrier, addressLink].houseNumber ?? "" }
+        nonmutating set { if newValue != houseNumber { addressInput[inputCarrier, addressLink].houseNumber = newValue } }
+    }
+
+    /// The postcode given before that the field offers while it is empty; beside a house number also once it is needed.
+    private var offeredPostcode: GivenPostcode? {
+        guard var requirement = carrierPostcodeRequirement else { return nil }
+        if let address {
+            guard address.postcode.isEmpty else { return nil }
+            requirement.optional = true
+        }
+        return postcodes.offering(inputCarrier, requirement: requirement, among: store.givenPostcodes,
+                                  settings: store.settingsPostcode, catalog: catalog)
+    }
+
     private var needsRequiredDetails: Bool {
         (trackingURLRequirement != nil && parsed.trackingURL == nil)
             || postcodeRequirement != nil
+            || houseNumberRequirement != nil
             || phoneDigitsRequirement != nil
     }
 
@@ -1622,20 +1656,30 @@ struct AddParcelView: View {
                 guard requirement.isSatisfied(by: deliveryPostcode) else { return false }
             case .phoneDigits:
                 guard requirement.isSatisfied(by: phoneDigits) else { return false }
+            case .houseNumber:
+                guard requirement.isSatisfied(by: houseNumber) else { return false }
             }
         }
         return true
     }
 
-    /// The postcode in the field: the current carrier's own, or the suggested one's, the one sent with the parcel.
+    /// The postcode in the field: the current carrier's own, or the suggested one's, the one sent with the parcel; beside a
+    /// house number, the one typed or the pasted link's.
     private var deliveryPostcode: String {
-        get { postcodes[inputCarrier] }
-        nonmutating set { postcodes[inputCarrier] = newValue }
+        get { address?.postcode ?? postcodes[inputCarrier] }
+        nonmutating set {
+            if let address {
+                if newValue != address.postcode { addressInput[inputCarrier, addressLink].postcode = newValue }
+            } else {
+                postcodes[inputCarrier] = newValue
+            }
+        }
     }
 
     /// A required postcode starts from the last one that fits; an optional one is
     /// only offered (see `requiredDetails`).
     private func prepareRequiredDetails(for carrier: CarrierID) {
+        guard address == nil else { return }
         postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes,
                           settings: store.settingsPostcode, catalog: catalog)
     }
@@ -1662,7 +1706,7 @@ struct AddParcelView: View {
     }
 
     /// A number shared, linked or asked for while Add is open is another parcel: nothing typed for the one
-    /// before, its name, link, postcode, phone digits or carrier, goes with it.
+    /// before, its name, link, postcode, house number, phone digits or carrier, goes with it.
     private func fill(_ draft: SharedParcelDraft) {
         withAnimation(reduceMotion ? nil : .snappy(duration: 0.34)) {
             errorMessage = nil
@@ -1676,6 +1720,7 @@ struct AddParcelView: View {
             pickedCountry = nil
             postcodes = CarrierPostcodes()
             phoneInput = ParcelPhoneInput()
+            addressInput = ParcelAddressInput()
             shopLink = ShopLinkField(arriving: draft.trackingInput)
         }
         recognition.settledNumber = Self.trackingNumber(in: draft.trackingInput)
@@ -1733,6 +1778,9 @@ struct AddParcelView: View {
         } else if let requirement = postcodeRequirement,
                   !requirement.accepts(deliveryPostcode) {
             focusedField = .deliveryPostcode
+        } else if let requirement = houseNumberRequirement,
+                  !requirement.accepts(houseNumber) {
+            focusedField = .houseNumber
         } else if let requirement = phoneDigitsRequirement,
                   !requirement.accepts(phoneDigits) {
             focusedField = .phoneDigits
@@ -1794,22 +1842,25 @@ struct AddParcelView: View {
 
         Task {
             do {
-                let postcode = postcodeRequirement?.normalizedValue(deliveryPostcode)
-                // A suggested carrier goes only with its postcode or the phone's digits; without them the parcel is added
-                // as it would be.
+                let address = address
+                let postcode = address == nil ? postcodeRequirement?.normalizedValue(deliveryPostcode) : nil
+                // A suggested carrier goes only with its postcode, the phone's digits or the house number; without them the
+                // parcel is added as it would be.
                 let added: SuggestedCarrier.Added = suggestion?.added(
-                    postcode: deliveryPostcode, country: postcodeCountry, phoneDigits: phoneDigits, otherwise: resolvedCarrier,
-                    catalog: catalog
+                    postcode: deliveryPostcode, country: postcodeCountry, phoneDigits: phoneDigits, houseNumber: houseNumber,
+                    otherwise: resolvedCarrier, catalog: catalog
                 ) ?? .init(carrier: resolvedCarrier, postcode: postcode,
                            country: catalog.sentPostcodeCountry(postcodeCountry, postcode: postcode, for: resolvedCarrier),
                            // Only while the carrier asks for them.
-                           phoneDigits: phoneDigitsRequirement.flatMap { $0.normalizedValue(phoneDigits).nonEmpty })
+                           phoneDigits: phoneDigitsRequirement.flatMap { $0.normalizedValue(phoneDigits).nonEmpty },
+                           deliveryAddress: address?.deliveryAddress)
                 let parcel = try await store.add(
                     trackingNumber: parsed.trackingNumber,
                     label: label,
                     carrier: added.carrier,
-                    trackingURL: trackingURLRequirement != nil
+                    trackingURL: address != nil ? address?.trackingURL : trackingURLRequirement != nil
                         ? (parsed.trackingURL ?? trackingURL) : nil,
+                    deliveryAddress: added.deliveryAddress,
                     dpdPostcode: added.postcode,
                     dpdPostcodeCountry: added.country,
                     phoneDigits: added.phoneDigits,
@@ -1820,6 +1871,8 @@ struct AddParcelView: View {
                     asTyped: parsed.unrecognized
                 )
                 if parsed.unrecognized { DeliveryAnalytics.shared.action("parcel-add-unrecognized") }
+                // That one went with a parcel, never the number itself.
+                if added.deliveryAddress != nil { DeliveryAnalytics.shared.action("house-number-given", spot: "add") }
                 onAdded(parcel.id)
                 dismiss()
             } catch where error.isCancellation {
@@ -1965,17 +2018,19 @@ struct CarrierPostcodes {
 /// The carrier the carrier check suggests for a number nobody knew, which cannot be asked without one field: one that
 /// serves the reader's country and takes the delivery postcode and nothing else for this number (Mondial Relay's 8-digit
 /// numbers), otherwise one that shows it only with the last 4 digits of a phone (J&T China's JT numbers): the check's, or
-/// when it names none (not asked, or failed) the one of the number's candidates that does. The add sheet shows that
+/// when it names none (not asked, or failed) the one of the number's candidates that does; otherwise the candidate that
+/// shows it only with the house number of the delivery address (trans-o-flex's barcodes). The add sheet shows that
 /// field, optional, and the parcel goes to the carrier only with a value the field takes, as if it had been picked and
 /// its field filled; otherwise the parcel is added as it would be without. Mirrors `suggested` and `lookupInput` in
 /// `src/peek/lookup/machine.ts`.
 struct SuggestedCarrier: Equatable {
-    /// The carrier, and the postcode and its country or the phone's digits sent with the parcel.
+    /// The carrier, and the postcode and its country, the phone's digits or the delivery address sent with the parcel.
     struct Added: Equatable {
         var carrier: CarrierID
         var postcode: String?
         var country: String?
         var phoneDigits: String?
+        var deliveryAddress: DeliveryAddress?
     }
 
     let carrier: CarrierID
@@ -2002,6 +2057,10 @@ struct SuggestedCarrier: Equatable {
             carrier = suggested.carrier
             requirement = suggested.requirement
             found = suggested.carrier == Self.suggestedCarrier(recognition, number: number, field: .phoneDigits)
+        } else if let suggested = catalog.houseNumberCandidate(candidates, trackingNumber: number) {
+            carrier = suggested.carrier
+            requirement = suggested.requirement
+            found = false
         } else {
             return nil
         }
@@ -2057,10 +2116,10 @@ struct SuggestedCarrier: Equatable {
     }
 
     /// What the parcel is added with: this carrier with its field's value, once the field takes what was typed (the
-    /// postcode as the field takes it from `country`, and that country as it is sent; or the phone's digits);
-    /// otherwise `otherwise` alone.
-    func added(postcode typed: String = "", country: String? = nil, phoneDigits: String = "", otherwise: CarrierID,
-               catalog: CarrierCatalog = .shared) -> Added {
+    /// postcode as the field takes it from `country`, and that country as it is sent; the phone's digits; or the house
+    /// number); otherwise `otherwise` alone.
+    func added(postcode typed: String = "", country: String? = nil, phoneDigits: String = "", houseNumber: String = "",
+               otherwise: CarrierID, catalog: CarrierCatalog = .shared) -> Added {
         switch requirement.field {
         case .dpdPostcode:
             let field = catalog.postcodeRequirement(requirement, for: carrier, country: country)
@@ -2071,6 +2130,9 @@ struct SuggestedCarrier: Equatable {
         case .phoneDigits:
             guard requirement.accepts(phoneDigits) else { return Added(carrier: otherwise) }
             return Added(carrier: carrier, phoneDigits: requirement.normalizedValue(phoneDigits))
+        case .houseNumber:
+            guard requirement.accepts(houseNumber) else { return Added(carrier: otherwise) }
+            return Added(carrier: carrier, deliveryAddress: DeliveryAddress(houseNumber: requirement.normalizedValue(houseNumber)))
         case .trackingURL:
             return Added(carrier: otherwise)
         }
@@ -2704,6 +2766,86 @@ struct AddWayChips: View {
                 .accessibilityIdentifier("add.ways.\(way.rawValue)")
             }
         }
+    }
+}
+
+/// One of a carrier's fields in Add: its name, the field and the line under it, none where another field's line speaks
+/// for both.
+private struct RequirementField<FieldContent: View>: View {
+    @EnvironmentObject private var localizer: Localizer
+    let title: String
+    let help: String?
+    /// The line says what is wrong with what was typed.
+    var warning = false
+    var optional = false
+    @ViewBuilder let field: () -> FieldContent
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                if optional {
+                    Text(localizer.text("add.optional"))
+                        .font(.caption)
+                        .foregroundStyle(Brand.secondaryText)
+                }
+            }
+            field()
+                .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 0.7))
+            if let help {
+                Text(help)
+                    .font(.caption)
+                    .foregroundStyle(warning ? ExperimentalPalette.ochre : Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// The house number of the delivery address, for a carrier that shows a parcel only with it. One no address has says what
+/// to type instead once its field was left. The ask is counted once as it shows. Its own view, so Add's fields don't nest
+/// one level deeper.
+private struct HouseNumberField: View {
+    @EnvironmentObject private var localizer: Localizer
+    let carrier: String
+    let requirement: CarrierRequirement
+    /// The postcode above is asked for with it, and the line under this one speaks for both.
+    let together: Bool
+    @Binding var houseNumber: String
+    let focus: FocusState<AddParcelView.Field?>.Binding
+    let submit: () -> Void
+    @State private var left: String?
+
+    var body: some View {
+        let wrong = left == houseNumber && !requirement.isSatisfied(by: houseNumber) && houseNumber.nonEmpty != nil
+        RequirementField(
+            title: localizer.text("add.requirement.houseNumber"),
+            help: wrong ? localizer.text("error.houseNumber")
+                : localizer.text(together ? "add.requirement.addressHelp" : "add.requirement.houseNumberHelp", ["carrier": carrier]),
+            warning: wrong,
+            optional: requirement.isOptional
+        ) {
+            TextField(placeholder: requirement.placeholder ?? "", text: $houseNumber)
+                .drawnField()
+                .font(.body.monospacedDigit())
+                .keyboardType(.numbersAndPunctuation)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .focused(focus, equals: .houseNumber)
+                .submitLabel(.next)
+                .onSubmit(submit)
+                .accessibilityLabel(localizer.text("add.requirement.houseNumber"))
+                .onChange(of: houseNumber) { _, value in
+                    if let limit = requirement.maxLength, value.count > limit { houseNumber = String(value.prefix(limit)) }
+                }
+                .padding(14)
+        }
+        .onChange(of: focus.wrappedValue) { previous, _ in
+            if previous == .houseNumber { left = houseNumber }
+        }
+        .task { DeliveryAnalytics.shared.action("house-number-shown", spot: "add") }
     }
 }
 

@@ -2431,7 +2431,7 @@ describe('addressForm', () => {
     expect(typedInputsKey('gls-de', REF, 'https://example.com')).toBe('gls-de');
   });
 
-  it('is none for every other carrier, and the apps still ask trans-o-flex for its link alone', () => {
+  it('is none for every other carrier, and the requirement of trans-o-flex stays its link alone', () => {
     const asking = SELECTABLE_CARRIERS.filter(({ id }) => [REF, BARCODE, '12345678901234567'].some((number) => addressForm(id, number, undefined, {})));
     expect(asking.map(({ id }) => id)).toEqual(['trans-o-flex']);
     expect(carrierRequirements('trans-o-flex', REF).map(({ field }) => field)).toEqual(['trackingUrl']);

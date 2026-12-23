@@ -67,6 +67,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ProviderInputNeeded
@@ -651,6 +652,41 @@ class ChangeCarrierTest {
             listOf(FakeDeliveries.CarrierChangeRequest(suggested.id, CarrierId.JAndTCn, null, null, null, null, phoneDigits = "0123")),
             source.carrierRequests,
         )
+    }
+
+    /**
+     * trans-o-flex's postcode and house number: the page asks for them while the parcel's link lacks them, and the editor
+     * sends the two as the delivery address, or the postcode it already has with the house number. The numbers are made up.
+     */
+    @Test
+    fun theHouseNumberThePageAsksForGoesWithTheParcelsPostcode() {
+        val link = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115"
+        val asked = parcel(5, "Phone case", CarrierId.TransOFlex, "9000000001").copy(trackingUrl = link, lastSyncedAt = lamp.createdAt)
+        show(parcels + asked)
+        compose.openCard(asked.label)
+        settle()
+        compose.onNode(hasText("Add the house number") and hasClickAction() and hasAnyAncestor(hasTestTag(PAGE_HOUSE_NUMBER))).performClick()
+        settle()
+        assertEquals("trans-o-flex", carrierRowValue())
+        assertEquals("10115", fieldText(CHANGE_CARRIER_POSTCODE))
+        assertEquals("", fieldText(CHANGE_CARRIER_HOUSE_NUMBER))
+        // Counted on the page and in the editor.
+        assertEquals(2, source.actions.count { it == "house-number-shown" })
+        node(CHANGE_CARRIER_SAVE).assertIsNotEnabled()
+        node(CHANGE_CARRIER_HOUSE_NUMBER).performTextInput("12a")
+        compose.waitForIdle()
+        node(CHANGE_CARRIER_SAVE).assertIsEnabled().performClick()
+        settle()
+        assertEquals(
+            listOf(
+                FakeDeliveries.CarrierChangeRequest(
+                    asked.id, CarrierId.TransOFlex, null, null, null, null,
+                    deliveryAddress = DeliveryAddress(postcode = "10115", houseNumber = "12a"),
+                ),
+            ),
+            source.carrierRequests,
+        )
+        assertEquals(1, source.actions.count { it == "house-number-given" })
     }
 
     @Test

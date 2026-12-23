@@ -19,6 +19,7 @@ import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
@@ -855,6 +856,36 @@ class DeviceParcelTests {
         device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, phoneDigits = "1234", providerPostcode = "75002")
 
         assertEquals(listOf("lookup TESTPARCEL123789 dhl", "postcode 22222222222A k dhl 75002 -", "carrier 22222222222A k dhl"), calls.all)
+    }
+
+    /** A delivery address moves the link as the two values typed, and answers no postcode's ask. */
+    @Test
+    fun aDeliveryAddressMovesTheLinkAndAnswersNoPostcodesAsk() = runTest {
+        val id = UUID.randomUUID()
+        val address = DeliveryAddress(postcode = "10115", houseNumber = "12a")
+        val asking = { linkId: String ->
+            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode))
+        }
+        val requests = mutableListOf<ParcelLinkCarrierRequest>()
+        val calls = Calls()
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = asking("22222222222A"), key = key, parcel = pkg(id, carrier = CarrierId.TransOFlex)),
+                postcode = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id, carrier = CarrierId.TransOFlex)) },
+                move = { linkId, request -> requests += request; PublicParcelResponse(link = asking(linkId), parcel = pkg(id, carrier = CarrierId.TransOFlex)) },
+            ),
+            Memory(), this,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.TransOFlex))
+        val parcel = device.list().single()
+        assertEquals("provider", parcel.linkPostcodeAnswer(CarrierId.TransOFlex, null, null, null, "10115")?.ask)
+        assertNull(parcel.linkPostcodeAnswer(CarrierId.TransOFlex, null, null, null, "10115", address))
+
+        device.changeCarrier(id = id, carrier = CarrierId.TransOFlex, trackingUrl = null, dpdPostcode = null, deliveryAddress = address)
+
+        assertEquals(address, requests.single().deliveryAddress)
+        assertNull(requests.single().trackingUrl)
+        assertNull(requests.single().dpdPostcode)
     }
 
     /**

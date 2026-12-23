@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PostcodeCountry
@@ -305,7 +306,8 @@ class CarrierChangeTests {
         val linked = CarrierLinkFixtures.linked(catalog)
         assertEquals(false, linked[CarrierId.Planzer]?.optional)
         assertEquals(true, linked[CarrierId.PostHaste]?.optional)
-        for ((carrier, link) in linked) {
+        // trans-o-flex asks for its link in two fields of its own (CarrierAddressFormTests).
+        for ((carrier, link) in linked.filterKeys { it != CarrierId.TransOFlex }) {
             val (number, optional) = link
             val change = start(parcel(CarrierId.Unknown, number = number), carrier)
             assertEquals(carrier.rawValue, optional, change.canSave)
@@ -379,6 +381,81 @@ class CarrierChangeTests {
         val other = change.choosing(CarrierId.Dpd)
         assertFalse(other.providerAsks)
         assertTrue(other.postcodeRequirement!!.isOptional)
+    }
+
+    /** trans-o-flex's postcode and house number: kept in the parcel's link, sent as an address, never as a postcode. */
+    @Test
+    fun theDeliveryAddressStartsFromTheParcelsLinkAndIsSentWhole() {
+        val number = "9000000001"
+        val lacking = start(parcel(CarrierId.TransOFlex, number))
+        assertTrue(lacking.lacksHouseNumber)
+        assertEquals(listOf(CarrierRequirement.Field.DpdPostcode, CarrierRequirement.Field.HouseNumber), lacking.requirements.map { it.field })
+        assertEquals(localizer.text("add.requirement.addressHelp", mapOf("carrier" to "trans-o-flex")), lacking.requirementsHelp(localizer))
+        assertFalse(lacking.canSave)
+        val half = lacking.copy(typedAddress = TypedAddress("10115", ""))
+        assertFalse(half.canSave)
+        val typed = lacking.copy(typedAddress = TypedAddress("10115", "12a"))
+        assertTrue(typed.canSave)
+        assertEquals(DeliveryAddress(postcode = "10115", houseNumber = "12a"), typed.sentDeliveryAddress)
+        assertNull(typed.sentPostcode)
+        assertNull(typed.sentTrackingUrl)
+        assertTrue(typed.givesHouseNumber)
+        assertEquals(listOf<String?>(null), typed.saves(guest = false))
+        // One no address has is said once its field was left.
+        val wrong = lacking.copy(typedAddress = TypedAddress("10115", "Musterweg"))
+        assertFalse(wrong.canSave)
+        assertFalse(wrong.houseNumberWrong(null))
+        assertTrue(wrong.houseNumberWrong("Musterweg"))
+        assertEquals(localizer.text("error.houseNumber"), wrong.requirementsHelp(localizer, houseNumberWrong = true))
+
+        val link = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=$number&type=ref&zip=10115&streetno=12a"
+        val given = start(parcel(CarrierId.TransOFlex, number, trackingUrl = link))
+        assertFalse(given.lacksHouseNumber)
+        assertEquals("10115", given.fieldPostcode)
+        assertEquals("12a", given.houseNumber)
+        assertFalse(given.changed)
+        assertEquals(link, given.sentTrackingUrl)
+        // The fields as the editor fills them from the link are no change; another house number is one, and no first one.
+        assertFalse(given.copy(typedAddress = TypedAddress("10115", "12a")).changed)
+        val corrected = given.copy(typedAddress = TypedAddress("10115", "14"))
+        assertTrue(corrected.canSave)
+        assertEquals(DeliveryAddress(postcode = "10115", houseNumber = "14"), corrected.sentDeliveryAddress)
+        assertFalse(corrected.givesHouseNumber)
+        // Emptied, the parcel keeps no link with it.
+        val emptied = given.copy(typedAddress = TypedAddress("", ""))
+        assertTrue(emptied.canSave)
+        assertNull(emptied.sentTrackingUrl)
+        assertNull(emptied.sentDeliveryAddress)
+
+        // Another carrier has nothing of it, and trans-o-flex starts empty for a parcel of another.
+        assertNull(typed.choosing(CarrierId.Dhl).sentDeliveryAddress)
+        assertEquals("", typed.choosing(CarrierId.Dhl).choosing(CarrierId.TransOFlex).houseNumber)
+        assertTrue(start(parcel(CarrierId.Dhl, number, trackingUrl = null)).choosing(CarrierId.TransOFlex).lacksHouseNumber)
+    }
+
+    /**
+     * A tracking service that asks for the postcode of a parcel whose carrier takes it with a house number: the postcode is
+     * required, the house number left to the reader, and the postcode goes to the service apart from the carrier's link.
+     */
+    @Test
+    fun aProvidersPostcodeRequestLeavesTheHouseNumberBesideItOptional() {
+        val asked = CarrierData(
+            routing = CarrierDataRouting(providerInputNeeded = ProviderInputNeeded("Example Provider", ProviderInputNeededField.DpdPostcode)),
+        )
+        val change = start(parcel(CarrierId.TransOFlex, "9000000001", data = asked))
+        assertFalse(change.needsProviderPostcode)
+        assertEquals(listOf(false, true), change.requirements.map { it.isOptional })
+        assertFalse(change.canSave)
+        val postcode = change.copy(typedAddress = TypedAddress("10115", ""))
+        assertTrue(postcode.canSave)
+        assertEquals("10115", postcode.normalizedProviderPostcode)
+        assertNull(postcode.sentDeliveryAddress)
+        assertEquals(listOf<String?>("10115"), postcode.saves(guest = false))
+        // With the house number too, the parcel's address is saved before the service's postcode; a link takes one of them.
+        val both = change.copy(typedAddress = TypedAddress("10115", "12a"))
+        assertEquals(DeliveryAddress(postcode = "10115", houseNumber = "12a"), both.sentDeliveryAddress)
+        assertEquals(listOf(null, "10115"), both.saves(guest = false))
+        assertEquals(listOf<String?>(null), both.saves(guest = true))
     }
 
     @Test

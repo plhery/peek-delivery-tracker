@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteNativePushDeviceRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.ErrorResponse
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseCode
@@ -610,12 +611,13 @@ class DeliveryApiClient(
         dpdPostcodeCountry: String?,
         providerPostcode: String? = null,
         phoneDigits: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ): ChangePackageCarrierResponse = request(
         "/api/packages/${id.uuidString}/carrier", ChangePackageCarrierResponse.serializer(), "PATCH",
         encode(
             ChangePackageCarrierRequest.serializer(),
             ChangePackageCarrierRequest(
-                carrier = carrier, trackingUrl = trackingUrl, dpdPostcode = dpdPostcode,
+                carrier = carrier, trackingUrl = trackingUrl, deliveryAddress = deliveryAddress, dpdPostcode = dpdPostcode,
                 dpdPostcodeCountry = dpdPostcodeCountry, phoneDigits = phoneDigits, providerPostcode = providerPostcode,
             ),
         ),

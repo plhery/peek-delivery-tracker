@@ -7,6 +7,8 @@ struct CarrierRequirement: Codable, Hashable, Sendable {
         case dpdPostcode
         /// The last 4 digits of the recipient's or sender's phone, which J&T Express Mexico and China show a parcel with.
         case phoneDigits
+        /// The house number of the delivery address, which trans-o-flex shows a parcel with beside the postcode.
+        case houseNumber
     }
 
     let field: Field
@@ -38,8 +40,11 @@ struct CarrierRequirement: Codable, Hashable, Sendable {
         } else if takesAnyPostcode {
             // As the country writes it: capitals, one space between groups.
             value = value.uppercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        } else if field == .houseNumber {
+            // "12  a" is "12 a"; its letters stay as typed.
+            value = value.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         }
-        if let maxLength {
+        if let maxLength, field != .houseNumber {
             value = String(value.prefix(maxLength))
         }
         return value
@@ -69,6 +74,8 @@ struct CarrierRequirement: Codable, Hashable, Sendable {
         var value = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
         if inputMode == "numeric" {
             value = value.filter(\.isNumber)
+        } else if field == .houseNumber {
+            value = normalizedValue(value)
         }
         guard !value.isEmpty else { return false }
         if let maxLength, value.count > maxLength { return false }
@@ -141,22 +148,104 @@ struct ProviderPostcodeRequest: Equatable {
         refusedPostcode = inCarrierField ? parcel.providerRefusedPostcode : nil
     }
 
-    /// The carrier's fields, the postcode the provider asks for required.
+    /// The carrier's fields, the postcode the provider asks for required, and a house number beside it left to the reader.
     func requiring(_ requirements: [CarrierRequirement]) -> [CarrierRequirement] {
-        requirements.map { requirement in
-            guard requirement.field == .dpdPostcode else { return requirement }
+        guard inCarrierField else { return requirements }
+        return requirements.map { requirement in
             var required = requirement
-            required.optional = false
+            switch requirement.field {
+            case .dpdPostcode: required.optional = false
+            case .houseNumber: required.optional = true
+            case .trackingURL, .phoneDigits: break
+            }
             return required
         }
     }
 
-    /// The postcode sent to the provider alone: the request's own field's, once it reads as a postcode. None while
-    /// the carrier's field answers it, whose postcode goes with the parcel.
-    func providerPostcode(_ typed: String) -> String? {
-        guard !inCarrierField else { return nil }
+    /// The postcode sent to the provider alone, once it reads as a postcode: the request's own field's, or the carrier's
+    /// when its postcode goes into a link (`besideAddress`, `CarrierAddressForm`). None while the carrier's field answers
+    /// the provider, whose postcode goes with the parcel.
+    func providerPostcode(_ typed: String, besideAddress: Bool = false) -> String? {
+        guard !inCarrierField || besideAddress else { return nil }
         let value = typed.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         return value.range(of: CarrierRequirement.anyPostcode, options: .regularExpression) != nil ? value : nil
+    }
+}
+
+/// What a form holds of a delivery address: what the reader typed, nil for a field they left alone.
+struct TypedAddress: Equatable, Sendable {
+    var postcode: String?
+    var houseNumber: String?
+}
+
+/// The delivery postcode and house number, for a carrier that shows a parcel only with both (trans-o-flex). Peek keeps no
+/// house number of its own: the service writes the two into the carrier's tracking link, as its shippers send it, which
+/// the parcel keeps for that carrier's lookup alone and never shows on a shared link. Mirrors `addressForm` in
+/// `src/lib/carriers.ts`.
+struct CarrierAddressForm: Equatable, Sendable {
+    /// Both fields, or the house number alone for a number that carries its postcode: optional, until one is filled.
+    let requirements: [CarrierRequirement]
+    /// What the fields show: what was typed, otherwise the link's.
+    let postcode: String
+    let houseNumber: String
+    /// Whether the parcel's link already carries the address, so an add need not ask for it.
+    let given: Bool
+    private let link: String?
+    private let linkHouseNumber: String?
+    private let changed: Bool
+
+    /// `fields` are the carrier's for the number (`CarrierDefinition.Tracking.addressRequirements`).
+    init?(fields: [CarrierRequirement], trackingNumber: String, link: String?, typed: TypedAddress) {
+        guard let houseField = fields.first(where: { $0.field == .houseNumber }) else { return nil }
+        let postcodeField = fields.first { $0.field == .dpdPostcode }
+        let carried = link.flatMap { Self.carried($0, trackingNumber: trackingNumber) }
+        let linkPostcode = carried?.postcode.flatMap { postcodeField?.accepts($0) == true ? $0 : nil }
+        let linkHouse = carried?.houseNumber.flatMap { houseField.accepts($0) ? $0 : nil }
+        let shownPostcode = typed.postcode ?? linkPostcode ?? ""
+        let shownHouse = typed.houseNumber ?? linkHouse ?? ""
+        let bare = { (value: String?) in (value ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+        // A field emptied again, or put back as the link has it, changes nothing.
+        let changed = (postcodeField != nil && bare(shownPostcode) != bare(linkPostcode)) || bare(shownHouse) != bare(linkHouse)
+        let started = changed && ((postcodeField != nil && !bare(shownPostcode).isEmpty) || !bare(shownHouse).isEmpty)
+        requirements = fields.map { field in
+            var field = field
+            field.optional = !started
+            return field
+        }
+        postcode = shownPostcode
+        houseNumber = shownHouse
+        given = linkHouse != nil && (linkPostcode != nil || postcodeField == nil)
+        self.link = link
+        linkHouseNumber = linkHouse
+        self.changed = changed
+    }
+
+    /// The postcode and the house number are asked for together: the carrier finds nothing with one of the two.
+    var together: Bool { requirements.count > 1 }
+
+    /// The typed address, once it is complete: what goes with the parcel in place of a link.
+    var deliveryAddress: DeliveryAddress? {
+        guard changed, requirements.allSatisfy({ $0.accepts($0.field == .houseNumber ? houseNumber : postcode) }) else { return nil }
+        let value = { (field: CarrierRequirement.Field, typed: String) in
+            requirements.first { $0.field == field }?.normalizedValue(typed)
+        }
+        return DeliveryAddress(postcode: value(.dpdPostcode, postcode), houseNumber: value(.houseNumber, houseNumber) ?? "")
+    }
+
+    /// The link that goes with the parcel: the one it has while the address stays, none once its house number was taken
+    /// out, or an address goes in its place.
+    var trackingURL: String? { deliveryAddress != nil || (changed && linkHouseNumber != nil) ? nil : link }
+
+    /// The address in a link to the carrier's tracker for this number (`zip`, `streetno`), as shippers send it.
+    private static func carried(_ link: String, trackingNumber: String) -> (postcode: String?, houseNumber: String?)? {
+        // A form writes a space as "+", which `URLComponents` leaves as it is.
+        guard let items = URLComponents(string: link.replacingOccurrences(of: "+", with: "%20"))?.queryItems else { return nil }
+        let one = { (name: String) -> String? in
+            let values = items.filter { $0.name == name }
+            return values.count == 1 ? values[0].value?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty : nil
+        }
+        guard let number = one("ref"), CarrierCatalog.normalize(number) == CarrierCatalog.normalize(trackingNumber) else { return nil }
+        return (one("zip"), one("streetno"))
     }
 }
 
@@ -165,6 +254,8 @@ struct CarrierDefinition: Codable, Sendable {
         let mode: String
         let adapter: String?
         let requirements: [CarrierRequirement]?
+        /// The delivery postcode and house number of a carrier whose link the service builds from them (`CarrierAddressForm`).
+        var addressRequirements: [CarrierRequirement]? = nil
         /// Present when the carrier can recognize a number; no two carriers share a rank.
         var recognitionRank: Int? = nil
         /// The numbers that recognition can answer; the carrier's rules only suggest it for others.
@@ -1152,6 +1243,43 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             guard let pattern = requirement.whenTrackingNumber else { return true }
             return Self.matches(normalized, pattern: pattern)
         }
+    }
+
+    /// The delivery address's fields for a carrier that shows this number only with them, nil for any other
+    /// (`CarrierAddressForm`). `link` is the parcel's, or the one pasted for this carrier.
+    func addressForm(for carrier: CarrierID, trackingNumber: String, link: String?, typed: TypedAddress = TypedAddress()) -> CarrierAddressForm? {
+        CarrierAddressForm(fields: addressRequirements(for: carrier, trackingNumber: trackingNumber),
+                           trackingNumber: trackingNumber, link: link, typed: typed)
+    }
+
+    /// The carrier's own link for a typed delivery address, as the service builds it, for the demo, which has no service;
+    /// nil when the address is not whole.
+    func addressLink(for carrier: CarrierID, trackingNumber: String, address: DeliveryAddress) -> String? {
+        guard addressForm(for: carrier, trackingNumber: trackingNumber, link: nil,
+                          typed: TypedAddress(postcode: address.postcode, houseNumber: address.houseNumber))?.deliveryAddress != nil
+        else { return nil }
+        var link = URLComponents(string: "https://www.trans-o-flex.com/sendungsverfolgung/tracking")
+        link?.queryItems = [URLQueryItem(name: "ref", value: Self.normalize(trackingNumber)), URLQueryItem(name: "type", value: "ref")]
+            + (address.postcode.map { [URLQueryItem(name: "zip", value: $0)] } ?? [])
+            + [URLQueryItem(name: "streetno", value: address.houseNumber)]
+        return link?.string
+    }
+
+    private func addressRequirements(for carrier: CarrierID, trackingNumber: String) -> [CarrierRequirement] {
+        guard let fields = info(for: carrier).tracking.addressRequirements else { return [] }
+        let number = Self.normalize(trackingNumber)
+        return fields.filter { field in field.whenTrackingNumber.map { Self.matches(number, pattern: $0) } ?? true }
+    }
+
+    /// The one carrier among a number's candidates that shows it only with the delivery address's house number, with that
+    /// field (trans-o-flex's barcodes, which carry their postcode). Mirrors `houseNumberCandidate` in `src/lib/carriers.ts`.
+    func houseNumberCandidate(_ candidates: [CarrierID], trackingNumber: String) -> (carrier: CarrierID, requirement: CarrierRequirement)? {
+        let fitting = candidates.compactMap { carrier -> (carrier: CarrierID, requirement: CarrierRequirement)? in
+            let fields = addressRequirements(for: carrier, trackingNumber: trackingNumber)
+            guard fields.count == 1, fields[0].field == .houseNumber else { return nil }
+            return (carrier, fields[0])
+        }
+        return fitting.count == 1 ? fitting[0] : nil
     }
 
     /// The one carrier among a number's candidates that shows it with the last 4 digits of a phone and asks for nothing

@@ -2353,6 +2353,36 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(suggested.added(phoneDigits: "01", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
     }
 
+    /// trans-o-flex's barcode carries its postcode: while nobody knows the number, Add offers the house number's field, and
+    /// the parcel goes under trans-o-flex only with one. The number is made up.
+    func testTheHouseNumberOfABarcodeNobodyKnowsIsOfferedAndSentOnlyOnceTyped() throws {
+        let number = "123456789012345674910115"
+        var recognition = CarrierRecognition(settledNumber: number)
+        recognition.answer = CarrierDetectionResponse(trackingNumber: number, carrier: .unknown, asked: [.dhl])
+        let catalog = CarrierCatalog(cacheURL: nil)
+        let suggested = try XCTUnwrap(SuggestedCarrier(picked: nil, shape: .unknown, candidates: [.transOFlex, .inpost],
+                                                       recognition: recognition, number: number, applies: true, catalog: catalog))
+        XCTAssertEqual(suggested.carrier, .transOFlex)
+        XCTAssertEqual(suggested.requirement.field, .houseNumber)
+
+        XCTAssertEqual(suggested.added(houseNumber: " 12a ", otherwise: .unknown),
+                       SuggestedCarrier.Added(carrier: .transOFlex, deliveryAddress: DeliveryAddress(houseNumber: "12a")))
+        XCTAssertEqual(suggested.added(postcode: "10115", houseNumber: "", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
+        XCTAssertEqual(suggested.added(houseNumber: "Musterweg", otherwise: .unknown), SuggestedCarrier.Added(carrier: .unknown))
+        XCTAssertNil(SuggestedCarrier(picked: .transOFlex, shape: .unknown, candidates: [.transOFlex, .inpost],
+                                      recognition: recognition, number: number, applies: true, catalog: catalog))
+    }
+
+    /// What was typed of an address stays with its carrier, and apart beside a pasted link that may bring its own.
+    func testATypedAddressStaysWithItsCarrierAndItsLink() {
+        var input = ParcelAddressInput()
+        input[.transOFlex, nil].postcode = "10115"
+        input[.transOFlex, nil].houseNumber = "12a"
+        XCTAssertEqual(input[.transOFlex, nil], TypedAddress(postcode: "10115", houseNumber: "12a"))
+        XCTAssertEqual(input[.transOFlex, "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001"], TypedAddress())
+        XCTAssertEqual(input[.dhl, nil], TypedAddress())
+    }
+
     /// A carrier that knew the number, several that did, one picked by hand, a postcode suggestion, or a number no single
     /// carrier shows with the phone's digits alone: no phone field is offered.
     func testNoPhoneDigitsFieldOnceACarrierKnowsTheNumberOrIsPicked() {

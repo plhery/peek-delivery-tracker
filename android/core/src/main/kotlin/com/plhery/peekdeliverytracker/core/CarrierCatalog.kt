@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.capture
 import com.plhery.peekdeliverytracker.core.CatalogExpressions.foundationMatches
@@ -514,6 +515,45 @@ class CarrierCatalog private constructor(
             matches(normalized, pattern)
         }
     }
+
+    /**
+     * The delivery address's fields for a carrier that shows this number only with them, null for any other
+     * ([CarrierAddressForm]). `link` is the parcel's, or the one pasted for this carrier.
+     */
+    fun addressForm(carrier: CarrierId, trackingNumber: String, link: String?, typed: TypedAddress = TypedAddress()): CarrierAddressForm? =
+        CarrierAddressForm.of(addressRequirements(carrier, trackingNumber), trackingNumber, link, typed)
+
+    /**
+     * The carrier's own link for a typed delivery address, as the service builds it, for the demo, which has no service;
+     * null when the address is not whole.
+     */
+    fun addressLink(carrier: CarrierId, trackingNumber: String, address: DeliveryAddress): String? {
+        if (addressForm(carrier, trackingNumber, null, TypedAddress(address.postcode, address.houseNumber))?.deliveryAddress == null) return null
+        val link = UrlComponents.parse("https://www.trans-o-flex.com/sendungsverfolgung/tracking") ?: return null
+        link.queryItems = listOfNotNull(
+            UrlComponents.QueryItem("ref", normalize(trackingNumber)),
+            UrlComponents.QueryItem("type", "ref"),
+            address.postcode?.let { UrlComponents.QueryItem("zip", it) },
+            UrlComponents.QueryItem("streetno", address.houseNumber),
+        )
+        return link.url
+    }
+
+    private fun addressRequirements(carrier: CarrierId, trackingNumber: String): List<CarrierRequirement> {
+        val number = normalize(trackingNumber)
+        return info(carrier).tracking.addressRequirements.orEmpty().filter { it.whenTrackingNumber?.let { pattern -> matches(number, pattern) } ?: true }
+    }
+
+    /**
+     * The one carrier among a number's candidates that shows it only with the delivery address's house number, with that
+     * field (trans-o-flex's barcodes, which carry their postcode); none unless exactly one does. Mirrors
+     * `houseNumberCandidate` in `src/lib/carriers.ts`.
+     */
+    fun houseNumberCandidate(candidates: List<CarrierId>, trackingNumber: String): Pair<CarrierId, CarrierRequirement>? =
+        candidates.mapNotNull { carrier ->
+            addressRequirements(carrier, trackingNumber).singleOrNull()
+                ?.takeIf { it.field == CarrierRequirement.Field.HouseNumber }?.let { carrier to it }
+        }.singleOrNull()
 
     /**
      * The one carrier among a number's candidates that shows it with the last 4 digits of a phone and asks for nothing

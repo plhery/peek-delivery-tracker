@@ -137,10 +137,10 @@ extension Parcel {
     /// may have it with, given alone for that carrier; another for its own carrier, which refused or could not check the
     /// one it has; the one a tracking service asks for, in the carrier's field or its own (`providerPostcode`). Nil for
     /// any other change, which moves the link.
-    func linkPostcodeAnswer(carrier: CarrierID, trackingURL: String?, dpdPostcode: String?, phoneDigits: String?,
-                            providerPostcode: String?) -> (postcode: String, ask: String)? {
+    func linkPostcodeAnswer(carrier: CarrierID, trackingURL: String?, deliveryAddress: DeliveryAddress? = nil, dpdPostcode: String?,
+                            phoneDigits: String?, providerPostcode: String?) -> (postcode: String, ask: String)? {
         let given = { (value: String?) in value?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
-        guard given(trackingURL) == nil, given(phoneDigits) == nil else { return nil }
+        guard given(trackingURL) == nil, deliveryAddress == nil, given(phoneDigits) == nil else { return nil }
         let provider = carrier == self.carrier && carrierData?.routing?.providerInputNeeded?.field == .dpdPostcode
         guard let postcode = given(dpdPostcode) ?? (provider ? given(providerPostcode) : nil) else { return nil }
         if let needed = inputNeeded, needed.carrier == carrier, needed.field == .dpdPostcode {

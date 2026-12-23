@@ -949,6 +949,33 @@ final class ParcelLinkTests: XCTestCase {
         } catch is DeviceLookupsSpent {}
     }
 
+    /// A delivery address goes as the two values typed: the service writes the carrier's link.
+    @MainActor func testADeliveryAddressGoesWithACarrierChange() async throws {
+        let transport = LinkTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let moved = try JSONEncoder.deliveryTracker.encode(try fixture().publicParcel)
+        nonisolated(unsafe) var requests: [URLRequest] = []
+        LinkTestURLProtocol.handler = { request in requests.append(request); return (200, [:], moved) }
+        let client = DeviceParcelClient.api(configuration: LinkTestURLProtocol.configuration, transport: transport)
+
+        _ = try await client.changeCarrier(linkID, String(repeating: "K", count: 43),
+                                           ParcelLinkCarrierRequest(carrier: .transOFlex, deliveryAddress: DeliveryAddress(postcode: "10115", houseNumber: "12a")))
+
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: LinkTestURLProtocol.body(of: try XCTUnwrap(requests.first))) as? [String: Any])
+        XCTAssertEqual(Set(body.keys), ["carrier", "deliveryAddress"])
+        XCTAssertEqual(body["deliveryAddress"] as? [String: String], ["postcode": "10115", "houseNumber": "12a"])
+    }
+
+    /// The postcode's own route answers no ask an address goes with: it moves the link, as any other change.
+    func testAnAddressIsNoAnswerToAPostcodesAsk() throws {
+        var parcel = Parcel(shared: try fixture().publicLookup.package)
+        parcel.carrierData = CarrierData(routing: CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode)))
+        XCTAssertEqual(parcel.linkPostcodeAnswer(carrier: parcel.carrier, trackingURL: nil, dpdPostcode: nil, phoneDigits: nil,
+                                                 providerPostcode: "10115")?.ask, "provider")
+        XCTAssertNil(parcel.linkPostcodeAnswer(carrier: parcel.carrier, trackingURL: nil, deliveryAddress: DeliveryAddress(postcode: "10115", houseNumber: "12a"),
+                                               dpdPostcode: nil, phoneDigits: nil, providerPostcode: "10115"))
+    }
+
     @MainActor func testAppAlertsGoWithTheKeyOnlyForTheOwnerAndStopWithTheTokenAlone() async throws {
         let transport = LinkTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }

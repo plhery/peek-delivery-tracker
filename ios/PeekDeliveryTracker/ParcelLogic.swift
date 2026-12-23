@@ -165,6 +165,14 @@ extension Parcel {
         return catalog.requirements(for: carrier, trackingNumber: trackingNumber).contains { $0.field == .phoneDigits }
     }
 
+    /// Whether the parcel's carrier shows it only with the house number of the delivery address, which its link lacks
+    /// (trans-o-flex), once the parcel has been checked and while it is on its way. As the web's `houseNumberAsked`. A
+    /// parcel followed without an account (`linked`) never shows its link: it is asked for only when the check was.
+    func asksHouseNumber(_ catalog: CarrierCatalog, linked: Bool = false) -> Bool {
+        guard isActive, lastSyncedAt != nil, !linked || syncError == "carrier:input_required" else { return false }
+        return catalog.addressForm(for: carrier, trackingNumber: trackingNumber, link: trackingURL)?.given == false
+    }
+
     /// How long a number may go without a carrier before its reader is asked to check it: nine in ten found later are by then.
     static let unfoundWeek: TimeInterval = 7 * 24 * 60 * 60
 

@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -333,6 +334,8 @@ data class CarrierChange(
     val providerPostcode: String = "",
     val catalog: CarrierCatalog = CarrierCatalog.shared,
     val region: String? = CarrierCatalog.deviceCountry(),
+    /** What was typed of the address a carrier needs in its link; until then the fields show the link's own. */
+    val typedAddress: TypedAddress = TypedAddress(),
 ) {
     /** Filed under none: no carrier, or the international post. */
     val unfiled: Boolean get() = parcel.carrier == CarrierId.Unknown || parcel.carrier == CarrierId.InternationalPost
@@ -373,17 +376,34 @@ data class CarrierChange(
         if (automatic) automaticDescription(localizer)
         else localizer.text(catalog.trackingHintKey(selectedCarrier), mapOf("carrier" to catalog.info(selectedCarrier, localizer.language).displayName))
 
+    /** The postcode and house number a carrier needs together, read from the parcel's link and kept in it. */
+    val address: CarrierAddressForm?
+        get() = catalog.addressForm(
+            selectedCarrier, parcel.trackingNumber, parcel.trackingUrl.takeIf { selectedCarrier == parcel.carrier }, typedAddress,
+        )
+
+    /** The house number is asked for while the parcel's link lacks it; after that its field is there to correct. */
+    val lacksHouseNumber: Boolean get() = address?.given == false
+
+    /** The carrier's fields, before the postcode's country or a provider's request changes any. */
+    private val carrierFields: List<CarrierRequirement>
+        get() = address?.requirements ?: catalog.requirements(selectedCarrier, parcel.trackingNumber)
+
     /**
      * The carrier's fields, the postcode's shaped for the country beside it, and required while a provider asks for it
-     * ([providerAsks]).
+     * ([providerAsks]), which leaves a house number beside it to the reader.
      */
     val requirements: List<CarrierRequirement>
         get() {
             val country = postcodeCountry
-            val asked = providerAsks
-            return catalog.requirements(selectedCarrier, parcel.trackingNumber).map {
+            val asked = providerAsks && carrierPostcodeRequirement != null
+            return carrierFields.map {
                 val requirement = catalog.postcodeRequirement(it, selectedCarrier, country)
-                if (asked && requirement.field == CarrierRequirement.Field.DpdPostcode) requirement.copy(optional = false) else requirement
+                when {
+                    asked && requirement.field == CarrierRequirement.Field.DpdPostcode -> requirement.copy(optional = false)
+                    asked && requirement.field == CarrierRequirement.Field.HouseNumber -> requirement.copy(optional = true)
+                    else -> requirement
+                }
             }
         }
 
@@ -421,7 +441,13 @@ data class CarrierChange(
 
     /** The carrier's postcode field, before the country beside it shapes it. */
     val carrierPostcodeRequirement: CarrierRequirement?
-        get() = catalog.requirements(selectedCarrier, parcel.trackingNumber).firstOrNull { it.field == CarrierRequirement.Field.DpdPostcode }
+        get() = carrierFields.firstOrNull { it.field == CarrierRequirement.Field.DpdPostcode }
+
+    /** The postcode in the field: beside a house number, the one typed or the link's, otherwise [deliveryPostcode]. */
+    val fieldPostcode: String get() = address?.postcode ?: deliveryPostcode
+
+    /** The house number in the field: the one typed, otherwise the link's. */
+    val houseNumber: String get() = address?.houseNumber.orEmpty()
 
     /** Where the postcode's country starts: the one saved with the parcel's postcode, or the field's own start. */
     val initialPostcodeCountry: String?
@@ -450,12 +476,20 @@ data class CarrierChange(
     val phoneDigitsRequirement: CarrierRequirement?
         get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.PhoneDigits }
 
+    val houseNumberRequirement: CarrierRequirement?
+        get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.HouseNumber }
+
+    /** The house number typed is one no address has, once its field was left with it ([left]). */
+    fun houseNumberWrong(left: String?): Boolean =
+        left == houseNumber && houseNumber.isNotEmpty() && houseNumberRequirement?.isSatisfied(houseNumber) == false
+
     /**
      * Under the fields (`requirementsHelp`): where the tracking link is, that the provider needs the postcode while it
-     * asks for it, else what an optional postcode gives, and why phone digits are asked and where they go, one under the
-     * other; none without any.
+     * asks for it, else what an optional postcode gives, and why a house number or phone digits are asked and where they
+     * go, one under the other; none without any. The house number's line speaks for a postcode beside it, or says what to
+     * type instead of one no address has ([houseNumberWrong]).
      */
-    fun requirementsHelp(localizer: Localizer): String? {
+    fun requirementsHelp(localizer: Localizer, houseNumberWrong: Boolean = false): String? {
         val carrier = mapOf("carrier" to catalog.info(selectedCarrier, localizer.language).displayName)
         val postcode = postcodeRequirement
         return listOfNotNull(
@@ -463,8 +497,15 @@ data class CarrierChange(
             when {
                 postcode == null -> null
                 providerAsks -> localizer.providerRequest(inputProvider.orEmpty(), refusedPostcode)
-                postcode.isOptional -> localizer.text(catalog.optionalPostcodeHelpKey(selectedCarrier), carrier)
+                address == null && postcode.isOptional -> localizer.text(catalog.optionalPostcodeHelpKey(selectedCarrier), carrier)
                 else -> null
+            },
+            address?.let {
+                when {
+                    houseNumberWrong -> localizer.text("error.houseNumber")
+                    it.together && !providerAsks -> localizer.text("add.requirement.addressHelp", carrier)
+                    else -> localizer.text("add.requirement.houseNumberHelp", carrier)
+                }
             },
             if (phoneDigitsRequirement != null) localizer.text("add.requirement.phoneDigitsHelp", carrier) else null,
         ).joinToString("\n").nonEmpty
@@ -504,24 +545,38 @@ data class CarrierChange(
     val refusedPostcode: String?
         get() = if (providerAsks && carrierPostcodeRequirement != null) parcel.providerRefusedPostcode else null
 
-    /** The provider's postcode as sent: trimmed, in capitals, and none unless it has the shape of a postcode. */
+    /**
+     * The provider's postcode as sent: trimmed, in capitals, and none unless it has the shape of a postcode. Its own
+     * field's, or the carrier's when that postcode goes into a link ([address]); none while the carrier's field answers
+     * the provider, whose postcode goes with the parcel.
+     */
     val normalizedProviderPostcode: String?
         get() {
-            if (!needsProviderPostcode) return null
-            val value = providerPostcode.trimmingWhitespacesAndNewlines().uppercase()
+            if (!needsProviderPostcode && !(providerAsks && address != null)) return null
+            val value = (if (needsProviderPostcode) providerPostcode else fieldPostcode).trimmingWhitespacesAndNewlines().uppercase()
             return if (CatalogExpressions.foundationMatches(value, PROVIDER_POSTCODE)) value else null
         }
 
-    val normalizedTrackingUrl: String get() = trackingUrlRequirement?.normalizedValue(trackingUrl) ?: ""
+    /** A parcel given its carrier's address no longer needs the provider's postcode. */
+    val providerOptional: Boolean get() = address != null && detailsChanged
 
-    val normalizedPostcode: String get() = postcodeRequirement?.normalizedValue(deliveryPostcode) ?: ""
+    val normalizedTrackingUrl: String
+        get() {
+            address?.let { return it.trackingUrl.orEmpty() }
+            return trackingUrlRequirement?.normalizedValue(trackingUrl) ?: ""
+        }
+
+    /** None beside a house number: that postcode goes into the carrier's link. */
+    val normalizedPostcode: String get() = if (address != null) "" else postcodeRequirement?.normalizedValue(deliveryPostcode) ?: ""
 
     /** The digits sent: only while the carrier asks for them. */
     val normalizedPhoneDigits: String get() = phoneDigitsRequirement?.normalizedValue(phoneDigits) ?: ""
 
     /** Something differs from the parcel: its carrier, a field, the postcode's country, or a provider's postcode given. */
-    val changed: Boolean
-        get() = normalizedProviderPostcode != null || selectedCarrier != parcel.carrier ||
+    val changed: Boolean get() = normalizedProviderPostcode != null || detailsChanged
+
+    private val detailsChanged: Boolean
+        get() = selectedCarrier != parcel.carrier || address?.deliveryAddress != null ||
             normalizedTrackingUrl != (parcel.trackingUrl ?: "") ||
             normalizedPostcode != (parcel.dpdPostcode ?: "") ||
             normalizedPhoneDigits != (parcel.phoneDigits ?: "") ||
@@ -530,12 +585,15 @@ data class CarrierChange(
     /** A change with every field it needs, the tracking link a secure web address. */
     val canSave: Boolean
         get() {
-            if (needsProviderPostcode && normalizedProviderPostcode == null) return false
+            if (needsProviderPostcode && normalizedProviderPostcode == null &&
+                !(providerOptional && providerPostcode.trimmingWhitespacesAndNewlines().isEmpty())
+            ) return false
             if (!changed) return false
             for (requirement in requirements) {
                 when (requirement.field) {
                     CarrierRequirement.Field.TrackingUrl -> if (!requirement.isSatisfiedByLink(trackingUrl)) return false
-                    CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(deliveryPostcode)) return false
+                    CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(fieldPostcode)) return false
+                    CarrierRequirement.Field.HouseNumber -> if (!requirement.isSatisfied(houseNumber)) return false
                     CarrierRequirement.Field.PhoneDigits -> if (!requirement.isSatisfied(phoneDigits)) return false
                 }
             }
@@ -547,6 +605,26 @@ data class CarrierChange(
     val sentPostcode: String? get() = normalizedPostcode.nonEmpty
     val sentPhoneDigits: String? get() = normalizedPhoneDigits.nonEmpty
 
+    /** The delivery address `save()` sends in place of a link, once it is complete ([address]). */
+    val sentDeliveryAddress: DeliveryAddress? get() = address?.deliveryAddress
+
+    /**
+     * The provider's postcodes of the saves the change takes, one after the other: one save, but for a parcel given its
+     * carrier's address, whose details are saved first. The service takes a tracking service's postcode only for a parcel
+     * saved with them; the link of a parcel followed without an account ([guest]) takes one of the two.
+     */
+    fun saves(guest: Boolean): List<String?> {
+        val provider = normalizedProviderPostcode
+        return when {
+            address == null || !detailsChanged -> listOf(provider)
+            provider == null || guest -> listOf(null)
+            else -> listOf(null, provider)
+        }
+    }
+
+    /** The save gives a parcel the house number its link lacked, which is counted. */
+    val givesHouseNumber: Boolean get() = lacksHouseNumber && detailsChanged && !typedAddress.houseNumber.isNullOrEmpty()
+
     /** The country sent with the postcode: none without one, nor for the carrier's home country. */
     val sentPostcodeCountry: String? get() = catalog.sentPostcodeCountry(postcodeCountry, normalizedPostcode, selectedCarrier)
 
@@ -555,7 +633,7 @@ data class CarrierChange(
      * country it was given from where the field reads it.
      */
     fun offeredPostcode(given: List<GivenPostcode>): GivenPostcode? {
-        val requirement = carrierPostcodeRequirement?.takeIf { it.isOptional && deliveryPostcode.isEmpty() } ?: return null
+        val requirement = carrierPostcodeRequirement?.takeIf { (it.isOptional || address != null) && fieldPostcode.isEmpty() } ?: return null
         return rememberedPostcode(requirement, given)
     }
 
@@ -567,7 +645,7 @@ data class CarrierChange(
 
     /** An empty required postcode field starting, as in Add, from the last postcode given that fits, with its country. */
     private fun prefilled(given: List<GivenPostcode>): CarrierChange {
-        val requirement = carrierPostcodeRequirement?.takeIf { !it.isOptional } ?: return this
+        val requirement = carrierPostcodeRequirement?.takeIf { !it.isOptional && address == null } ?: return this
         if (deliveryPostcode.isNotEmpty()) return this
         val start = rememberedPostcode(requirement, given) ?: return this
         return copy(deliveryPostcode = start.postcode, chosenPostcodeCountry = start.country ?: chosenPostcodeCountry)
@@ -587,6 +665,7 @@ data class CarrierChange(
             deliveryPostcode = if (own) parcel.dpdPostcode ?: "" else "",
             phoneDigits = if (own) parcel.phoneDigits ?: "" else "",
             chosenPostcodeCountry = null,
+            typedAddress = TypedAddress(),
         ).prefilled(given)
     }
 

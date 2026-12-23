@@ -1090,13 +1090,15 @@ final class ParcelStore: ObservableObject {
     /// named the carrier, for a new add only, kept to count how often Peek does. `asTyped`: an ID no carrier's rule
     /// recognises (`CarrierCatalog.readTrackingInput`) goes as typed, trimmed, its case kept, as the web sends every
     /// number: the server reads its case. `shopSite`: a package Import from shops read on that site of the reader's
-    /// account, which the server files as the shop's.
+    /// account, which the server files as the shop's. `deliveryAddress`: what a carrier's own link is built from, in
+    /// place of a link or a postcode (`CarrierAddressForm`).
     @discardableResult
     func add(
         trackingNumber: String,
         label: String,
         carrier: CarrierID,
         trackingURL: String?,
+        deliveryAddress: DeliveryAddress? = nil,
         dpdPostcode: String?,
         dpdPostcodeCountry: String? = nil,
         phoneDigits: String? = nil,
@@ -1114,6 +1116,7 @@ final class ParcelStore: ObservableObject {
             label: label.trimmingCharacters(in: .whitespacesAndNewlines),
             carrier: carrier,
             trackingURL: trackingURL?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
+            deliveryAddress: deliveryAddress,
             dpdPostcode: dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
             dpdPostcodeCountry: dpdPostcodeCountry,
             phoneDigits: phoneDigits?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty,
@@ -1676,6 +1679,7 @@ final class ParcelStore: ObservableObject {
         _ parcel: Parcel,
         carrier: CarrierID,
         trackingURL: String?,
+        deliveryAddress: DeliveryAddress? = nil,
         dpdPostcode: String?,
         dpdPostcodeCountry: String?,
         phoneDigits: String? = nil,
@@ -1695,6 +1699,7 @@ final class ParcelStore: ObservableObject {
                 id: parcel.id,
                 carrier: carrier,
                 trackingURL: cleanedURL,
+                deliveryAddress: deliveryAddress,
                 dpdPostcode: cleanedPostcode,
                 dpdPostcodeCountry: dpdPostcodeCountry,
                 phoneDigits: cleanedDigits
@@ -1702,10 +1707,12 @@ final class ParcelStore: ObservableObject {
         } else if isGuest {
             // The link moves to the parcel of its number with these details, which can be another one, under a new id.
             // The postcode the link asks for goes to it, counted by why it was asked as the website counts it.
-            let answer = parcel.linkPostcodeAnswer(carrier: carrier, trackingURL: cleanedURL, dpdPostcode: cleanedPostcode,
-                                                   phoneDigits: cleanedDigits, providerPostcode: providerPostcode)
+            let answer = parcel.linkPostcodeAnswer(carrier: carrier, trackingURL: cleanedURL, deliveryAddress: deliveryAddress,
+                                                   dpdPostcode: cleanedPostcode, phoneDigits: cleanedDigits,
+                                                   providerPostcode: providerPostcode)
             do {
                 _ = try await device.changeCarrier(id: parcel.id, carrier: carrier, trackingURL: cleanedURL,
+                                                   deliveryAddress: deliveryAddress,
                                                    dpdPostcode: cleanedPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
                                                    phoneDigits: cleanedDigits, providerPostcode: providerPostcode)
             } catch {
@@ -1723,6 +1730,7 @@ final class ParcelStore: ObservableObject {
                 id: parcel.id,
                 carrier: carrier,
                 trackingURL: cleanedURL,
+                deliveryAddress: deliveryAddress,
                 dpdPostcode: cleanedPostcode,
                 dpdPostcodeCountry: dpdPostcodeCountry,
                 phoneDigits: cleanedDigits,
@@ -3406,13 +3414,15 @@ final class DemoRepository {
     private let languageKey = "sdt.native.demo.language.v1"
     private let defaults: UserDefaults
     private let language: () -> AppLanguage
+    private let catalog: CarrierCatalog
     /// The photos and PDFs of the demo's notes, by parcel, on this device alone.
     let noteFiles: LocalNoteFiles
 
     init(defaults: UserDefaults = .standard, language: @escaping () -> AppLanguage = { AppLanguage.current },
-         noteFiles: LocalNoteFiles = .demo) {
+         noteFiles: LocalNoteFiles = .demo, catalog: CarrierCatalog = .shared) {
         self.defaults = defaults
         self.language = language
+        self.catalog = catalog
         self.noteFiles = noteFiles
     }
 
@@ -3461,7 +3471,9 @@ final class DemoRepository {
             lastSyncedAt: now,
             syncStatus: .ok,
             syncError: nil,
-            trackingURL: request.trackingURL,
+            trackingURL: request.deliveryAddress.flatMap {
+                catalog.addressLink(for: carrier, trackingNumber: request.trackingNumber, address: $0)
+            } ?? request.trackingURL,
             dpdPostcode: request.dpdPostcode,
             phoneDigits: request.phoneDigits,
             carrierData: Self.startingCarrierData(request.trackingNumber, postcode: request.dpdPostcode, country: request.dpdPostcodeCountry),
@@ -3508,6 +3520,7 @@ final class DemoRepository {
         id: UUID,
         carrier: CarrierID,
         trackingURL: String?,
+        deliveryAddress: DeliveryAddress? = nil,
         dpdPostcode: String?,
         dpdPostcodeCountry: String?,
         phoneDigits: String? = nil
@@ -3515,7 +3528,9 @@ final class DemoRepository {
         // The history stays, as the service keeps it and the sheet says, while the new carrier is checked.
         try update(id: id) { parcel in
             parcel.carrier = carrier
-            parcel.trackingURL = trackingURL
+            parcel.trackingURL = deliveryAddress.flatMap {
+                catalog.addressLink(for: carrier, trackingNumber: parcel.trackingNumber, address: $0)
+            } ?? trackingURL
             parcel.dpdPostcode = dpdPostcode
             parcel.phoneDigits = phoneDigits
             parcel.expectedDelivery = nil

@@ -666,7 +666,7 @@ final class DeviceParcels {
         // A carrier that words its scans in several languages answers the parcel in the app's.
         let response = try await client.lookup(PublicLookupRequest(
             trackingNumber: request.trackingNumber, carrier: request.carrier,
-            trackingURL: request.trackingURL, dpdPostcode: request.dpdPostcode,
+            trackingURL: request.trackingURL, deliveryAddress: request.deliveryAddress, dpdPostcode: request.dpdPostcode,
             dpdPostcodeCountry: request.dpdPostcodeCountry, phoneDigits: request.phoneDigits,
             lookupCountryHint: request.lookupCountryHint,
             language: AppLanguage.current.rawValue,
@@ -1096,7 +1096,7 @@ final class DeviceParcels {
         return answered
     }
 
-    /// Follows the same number with another carrier, link, postcode or phone digits, on the same link: it keeps its key,
+    /// Follows the same number with another carrier, link, postcode, delivery address or phone digits, on the same link: it keeps its key,
     /// name, archive, sharing and notifications. The parcel behind it can be another lookup of the number, under another
     /// id, which an open page follows (`replaced`). A link the service no longer has is looked up again: the new lookup
     /// takes the old one's place and name. The postcode the link asks for, given alone for the carrier that asks or that
@@ -1104,8 +1104,8 @@ final class DeviceParcels {
     /// that carrier first, and one it refuses changes nothing (`DevicePostcodeRefusal`). So does another postcode for the
     /// parcel's own carrier, which refused or could not check the one it has, and the one a tracking service asks for
     /// (`providerPostcode` when the carrier has no postcode field of its own).
-    func changeCarrier(id: UUID, carrier: CarrierID, trackingURL: String?, dpdPostcode: String?,
-                       dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil,
+    func changeCarrier(id: UUID, carrier: CarrierID, trackingURL: String?, deliveryAddress: DeliveryAddress? = nil,
+                       dpdPostcode: String?, dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil,
                        providerPostcode: String? = nil) async throws -> Parcel {
         guard let client else { throw DeliveryAPIError.serviceFailed(503) }
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change. A copy no
@@ -1126,8 +1126,8 @@ final class DeviceParcels {
         // under another carrier moves as any other change. The phone digits a suggested carrier shows the parcel with
         // move the link to it, as any other change does.
         if let give = client.addPostcode, let postcode = entry.parcel.linkPostcodeAnswer(
-            carrier: carrier, trackingURL: trackingURL, dpdPostcode: dpdPostcode, phoneDigits: phoneDigits,
-            providerPostcode: providerPostcode
+            carrier: carrier, trackingURL: trackingURL, deliveryAddress: deliveryAddress, dpdPostcode: dpdPostcode,
+            phoneDigits: phoneDigits, providerPostcode: providerPostcode
         )?.postcode,
            let response = try await give(entry.linkID, key, ParcelLinkPostcodeRequest(
                carrier: carrier, postcode: postcode, postcodeCountry: dpdPostcodeCountry
@@ -1138,12 +1138,13 @@ final class DeviceParcels {
             return parcel
         }
         let response = try await client.changeCarrier(entry.linkID, key, ParcelLinkCarrierRequest(
-            carrier: carrier, trackingURL: trackingURL, dpdPostcode: dpdPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
-            phoneDigits: phoneDigits, lookupCountryHint: ParcelLookupCountry.hint(), language: AppLanguage.current.rawValue
+            carrier: carrier, trackingURL: trackingURL, deliveryAddress: deliveryAddress, dpdPostcode: dpdPostcode,
+            dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits,
+            lookupCountryHint: ParcelLookupCountry.hint(), language: AppLanguage.current.rawValue
         ))
         guard let response else {
-            return try await lookUpAgain(entry, carrier: carrier, trackingURL: trackingURL, dpdPostcode: dpdPostcode,
-                                         dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits)
+            return try await lookUpAgain(entry, carrier: carrier, trackingURL: trackingURL, deliveryAddress: deliveryAddress,
+                                         dpdPostcode: dpdPostcode, dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits)
         }
         let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: given(dpdPostcode) != nil,
                                  phoneDigitsGiven: given(phoneDigits) != nil, client)
@@ -1189,13 +1190,13 @@ final class DeviceParcels {
     }
 
     /// A new lookup in place of a link the service no longer has, which takes its place and name.
-    private func lookUpAgain(_ entry: DeviceParcel, carrier: CarrierID, trackingURL: String?, dpdPostcode: String?,
-                             dpdPostcodeCountry: String?, phoneDigits: String?) async throws -> Parcel {
+    private func lookUpAgain(_ entry: DeviceParcel, carrier: CarrierID, trackingURL: String?, deliveryAddress: DeliveryAddress?,
+                             dpdPostcode: String?, dpdPostcodeCountry: String?, phoneDigits: String?) async throws -> Parcel {
         let id = entry.parcel.id
         let added = try await lookUp(CreatePackageRequest(
             trackingNumber: entry.parcel.trackingNumber, label: entry.label, carrier: carrier,
-            trackingURL: trackingURL, dpdPostcode: dpdPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
-            phoneDigits: phoneDigits, lookupCountryHint: ParcelLookupCountry.hint()
+            trackingURL: trackingURL, deliveryAddress: deliveryAddress, dpdPostcode: dpdPostcode,
+            dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits, lookupCountryHint: ParcelLookupCountry.hint()
         ), replacing: id)
         if added.id != id {
             if let index = entries.firstIndex(where: { $0.parcel.id == added.id }) { inherit(entry, into: &entries[index]) }

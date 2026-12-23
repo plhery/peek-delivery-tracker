@@ -821,6 +821,50 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(cleared.phoneDigits)
     }
 
+    /// trans-o-flex shows a parcel only with its postcode and house number: its page asks while the link lacks them.
+    func testAsksForTheHouseNumberWhileTheParcelsLinkLacksIt() {
+        let catalog = CarrierCatalog(cacheURL: nil)
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .registered, "2026-12-01T10:00:00Z")])
+        parcel.trackingNumber = "9000000001"
+        parcel.carrier = .transOFlex
+        parcel.lastSyncedAt = nil
+        // Not before the carrier was asked.
+        XCTAssertFalse(parcel.asksHouseNumber(catalog))
+        parcel.lastSyncedAt = "2026-12-02T10:00:00Z"
+        XCTAssertTrue(parcel.asksHouseNumber(catalog))
+        // One followed without an account: only once the carrier said it needs more, as its link never says what it has.
+        XCTAssertFalse(parcel.asksHouseNumber(catalog, linked: true))
+        var refused = parcel
+        refused.syncError = "carrier:input_required"
+        XCTAssertTrue(refused.asksHouseNumber(catalog, linked: true))
+
+        var given = parcel
+        given.trackingURL = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a"
+        XCTAssertFalse(given.asksHouseNumber(catalog))
+        var archived = parcel
+        archived.archivedAt = "2026-12-03T10:00:00Z"
+        XCTAssertFalse(archived.asksHouseNumber(catalog))
+        let arrived = makeParcel(id: id, events: [event(id, .delivered, "2026-12-01T10:00:00Z")])
+        XCTAssertFalse(arrived.asksHouseNumber(catalog))
+        var other = parcel
+        other.carrier = .dhl
+        XCTAssertFalse(other.asksHouseNumber(catalog))
+    }
+
+    func testTheDemoKeepsATypedAddressInTheCarriersLink() throws {
+        let suite = "demo-address-tests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let repo = DemoRepository(defaults: defaults, language: { .en }, catalog: CarrierCatalog(cacheURL: nil))
+        let added = try repo.add(CreatePackageRequest(trackingNumber: "9000000001", label: "", carrier: .transOFlex))
+        XCTAssertNil(added.trackingURL)
+        let changed = try repo.changeCarrier(id: added.id, carrier: .transOFlex, trackingURL: nil,
+                                             deliveryAddress: DeliveryAddress(postcode: "10115", houseNumber: "12a"), dpdPostcode: nil, dpdPostcodeCountry: nil)
+        XCTAssertEqual(changed.trackingURL, "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a")
+        XCTAssertNil(changed.dpdPostcode)
+    }
+
     /// "Do you know who delivers it?" stands under the card of a parcel nobody answered for, whatever else its number
     /// suggests; a postcode asked for goes first.
     func testAsksWhoDeliversAParcelOnlyWhileNobodyAnsweredForIt() throws {

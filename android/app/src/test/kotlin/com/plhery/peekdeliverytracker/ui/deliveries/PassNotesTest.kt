@@ -338,6 +338,34 @@ class PassNotesTest {
     }
 
     @Test
+    fun theReaderIsAskedForTheHouseNumberWhileTheParcelsLinkLacksIt() {
+        val kit = DemoCards.parcel("Trail weekend kit").copy(carrier = CarrierId.TransOFlex, trackingNumber = "9000000001", dpdPostcode = null)
+        pass(kit)
+        assertTrue(textExists(localizer.text("detail.houseNumberAsked", mapOf("carrier" to "trans-o-flex"))))
+        val action = localizer.text("detail.houseNumberAction")
+        compose.onNode(hasText(action) and hasClickAction() and hasAnyAncestor(hasTestTag(PAGE_HOUSE_NUMBER))).performClick()
+        compose.waitForIdle()
+        assertEquals(listOf<CarrierId?>(null), edits)
+
+        // Not on another's parcel, nor before a guest's lookup came back without it: its link never says what it has.
+        readerLink = true
+        compose.waitForIdle()
+        assertFalse(exists(PAGE_HOUSE_NUMBER))
+        readerLink = false
+        guest = true
+        compose.waitForIdle()
+        assertFalse(exists(PAGE_HOUSE_NUMBER))
+        passParcel = kit.copy(syncError = "carrier:input_required")
+        compose.waitForIdle()
+        assertTrue(exists(PAGE_HOUSE_NUMBER))
+        guest = false
+        // Nor once given.
+        passParcel = kit.copy(trackingUrl = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115&streetno=12a")
+        compose.waitForIdle()
+        assertFalse(exists(PAGE_HOUSE_NUMBER))
+    }
+
+    @Test
     fun theReaderIsToldTheCarrierShowsItsScansWithThePhoneDigitsAndAskedForThem() {
         val kit = DemoCards.parcel("Trail weekend kit").copy(
             carrier = CarrierId.JAndTMx, trackingNumber = "JMX000000000001", dpdPostcode = null, phoneDigits = null,

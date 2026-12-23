@@ -1605,6 +1605,118 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(localizer.text(refused.displayStatus.key), "Not found with your postcode")
     }
 
+    // Made-up numbers of trans-o-flex: a reference, and a barcode that ends in 49 and the postcode it is for.
+    private static let transOFlexReference = "9000000001"
+    private static let transOFlexBarcode = "123456789012345674910115"
+
+    private func transOFlexLink(_ query: String) -> String { "https://www.trans-o-flex.com/sendungsverfolgung/tracking?\(query)" }
+
+    /// As `addressForm` in src/lib/carriers.test.ts.
+    func testTheAddressFormAsksForThePostcodeAndHouseNumberTogether() throws {
+        let reference = Self.transOFlexReference
+        func form(_ postcode: String? = nil, _ houseNumber: String? = nil, number: String = "9000000001", link: String? = nil) -> CarrierAddressForm? {
+            catalog.addressForm(for: .transOFlex, trackingNumber: number, link: link, typed: TypedAddress(postcode: postcode, houseNumber: houseNumber))
+        }
+        let empty = try XCTUnwrap(form())
+        XCTAssertEqual(empty.requirements.map(\.field), [.dpdPostcode, .houseNumber])
+        XCTAssertTrue(empty.requirements.allSatisfy(\.isOptional))
+        XCTAssertTrue(empty.together)
+        XCTAssertEqual([empty.postcode, empty.houseNumber], ["", ""])
+        XCTAssertFalse(empty.given)
+        XCTAssertNil(empty.deliveryAddress)
+        XCTAssertNil(empty.trackingURL)
+        // One of the two finds nothing: each is needed as soon as the other is there.
+        for half in [form("10115"), form(nil, "12a")] {
+            XCTAssertEqual(half?.requirements.map(\.isOptional), [false, false])
+            XCTAssertNil(half?.deliveryAddress)
+        }
+        XCTAssertEqual(form(" 10115 ", " 12a ")?.deliveryAddress, DeliveryAddress(postcode: "10115", houseNumber: "12a"))
+        XCTAssertEqual(form("10115", "12  a")?.deliveryAddress, DeliveryAddress(postcode: "10115", houseNumber: "12 a"))
+        // No address has it: nothing goes with the parcel.
+        for wrong in ["Musterweg", "12a, Musterweg", "123456"] {
+            XCTAssertNil(form("10115", wrong)?.deliveryAddress, wrong)
+            XCTAssertEqual(form("10115", wrong)?.requirements.last?.isSatisfied(by: wrong), false, wrong)
+        }
+        XCTAssertNil(form("101", "12a")?.deliveryAddress)
+
+        // A number that carries its postcode asks for the house number alone, typed with dashes and spaces or without.
+        for number in [Self.transOFlexBarcode, "12345678901-2345674910115", "1234 5678 9012 3456 7491 0115"] {
+            let alone = try XCTUnwrap(form(nil, "7", number: number))
+            XCTAssertEqual(alone.requirements.map(\.field), [.houseNumber])
+            XCTAssertFalse(alone.together)
+            XCTAssertEqual(alone.deliveryAddress, DeliveryAddress(houseNumber: "7"))
+        }
+        // Any other carrier has no such form.
+        for carrier in CarrierID.allCases where carrier != .transOFlex {
+            XCTAssertNil(catalog.addressForm(for: carrier, trackingNumber: reference, link: nil), carrier.rawValue)
+        }
+    }
+
+    func testTheAddressFormShowsWhatTheParcelsLinkCarriesAndKeepsItUntilSomethingIsTyped() throws {
+        let reference = Self.transOFlexReference
+        let kept = transOFlexLink("ref=\(reference)&type=ref&zip=10115&streetno=12+a")
+        func form(_ link: String, _ postcode: String? = nil, _ houseNumber: String? = nil, number: String = "9000000001") throws -> CarrierAddressForm {
+            try XCTUnwrap(catalog.addressForm(for: .transOFlex, trackingNumber: number, link: link,
+                                              typed: TypedAddress(postcode: postcode, houseNumber: houseNumber)))
+        }
+        let given = try form(kept)
+        XCTAssertEqual([given.postcode, given.houseNumber], ["10115", "12 a"])
+        XCTAssertTrue(given.given)
+        XCTAssertTrue(given.requirements.allSatisfy(\.isOptional))
+        XCTAssertNil(given.deliveryAddress)
+        XCTAssertEqual(given.trackingURL, kept)
+        // Another house number sends the whole address, and no link beside it.
+        XCTAssertEqual(try form(kept, nil, "14").deliveryAddress, DeliveryAddress(postcode: "10115", houseNumber: "14"))
+        XCTAssertNil(try form(kept, nil, "14").trackingURL)
+        // Emptied, the parcel keeps no address; with one of the two left, the other is still wanted.
+        XCTAssertNil(try form(kept, "", "").trackingURL)
+        XCTAssertNil(try form(kept, "", "").deliveryAddress)
+        XCTAssertEqual(try form(kept, nil, "").requirements.map(\.isOptional), [false, false])
+
+        // A shipper's link with the postcode alone still lacks the house number, and stays while the address isn't whole.
+        let lacking = transOFlexLink("ref=\(reference)&type=ref&zip=10115")
+        XCTAssertFalse(try form(lacking).given)
+        XCTAssertEqual(try form(lacking).postcode, "10115")
+        for (postcode, house) in [(nil, ""), ("10115 ", nil), ("10117", nil)] as [(String?, String?)] {
+            XCTAssertEqual(try form(lacking, postcode, house).trackingURL, lacking)
+            XCTAssertNil(try form(lacking, postcode, house).deliveryAddress)
+        }
+        // A field put back as the link has it, or emptied again, changes nothing.
+        XCTAssertTrue(try form(lacking, "10115 ", "").requirements.allSatisfy(\.isOptional))
+        XCTAssertTrue(try form(transOFlexLink("ref=\(Self.transOFlexBarcode)&type=barcode&streetno=7"), number: Self.transOFlexBarcode).given)
+        // A link to another parcel's address is not this one's.
+        XCTAssertEqual(try form(transOFlexLink("ref=9000000002&type=ref&zip=10115&streetno=12a")).houseNumber, "")
+    }
+
+    func testTheDemoWritesTheAddressIntoTheCarriersOwnLink() {
+        XCTAssertEqual(catalog.addressLink(for: .transOFlex, trackingNumber: "90000 00001", address: DeliveryAddress(postcode: "10115", houseNumber: "12a")),
+                       transOFlexLink("ref=9000000001&type=ref&zip=10115&streetno=12a"))
+        XCTAssertNil(catalog.addressLink(for: .transOFlex, trackingNumber: "9000000001", address: DeliveryAddress(houseNumber: "12a")))
+        XCTAssertNil(catalog.addressLink(for: .dhl, trackingNumber: "9000000001", address: DeliveryAddress(postcode: "10115", houseNumber: "12a")))
+    }
+
+    /// The one candidate whose barcode carries its postcode, so its house number is all it takes; a reference needs both,
+    /// which no suggestion asks for.
+    func testOneCandidateMayShowItsBarcodeWithTheHouseNumberAlone() {
+        XCTAssertEqual(catalog.houseNumberCandidate([.transOFlex, .inpost], trackingNumber: Self.transOFlexBarcode)?.carrier, .transOFlex)
+        XCTAssertNil(catalog.houseNumberCandidate([.ciblex, .inpost], trackingNumber: Self.transOFlexBarcode))
+        XCTAssertNil(catalog.houseNumberCandidate([.transOFlex], trackingNumber: Self.transOFlexReference))
+    }
+
+    /// A tracking service that asks for the postcode of a parcel whose carrier takes it with a house number: the postcode is
+    /// required, the house number left to the reader, and the postcode goes to the service apart from the carrier's link.
+    func testAProvidersPostcodeRequestLeavesTheHouseNumberBesideItOptional() throws {
+        let routing = CarrierDataRouting(providerInputNeeded: ProviderInputNeeded(provider: "ParcelsApp", field: .dpdPostcode))
+        let parcel = Parcel(id: UUID(), trackingNumber: Self.transOFlexReference, label: "", carrier: .transOFlex, createdAt: "2026-10-01T08:00:00Z",
+                            syncStatus: .ok, carrierData: CarrierData(routing: routing), notificationsMuted: false)
+        let form = try XCTUnwrap(catalog.addressForm(for: .transOFlex, trackingNumber: parcel.trackingNumber, link: nil, typed: TypedAddress(postcode: "10115")))
+        let request = try XCTUnwrap(ProviderPostcodeRequest(parcel: parcel, carrier: .transOFlex, requirements: form.requirements))
+        XCTAssertTrue(request.inCarrierField)
+        XCTAssertEqual(request.requiring(form.requirements).map(\.isOptional), [false, true])
+        XCTAssertEqual(request.providerPostcode("10115", besideAddress: true), "10115")
+        XCTAssertNil(request.providerPostcode("10115"))
+    }
+
     func testTheDevicesCountryIsItsClocksThenItsRegionSetting() {
         XCTAssertEqual(CarrierCatalog.deviceCountry(timeZone: "Europe/Zurich", region: "FR"), "CH")
         XCTAssertEqual(CarrierCatalog.deviceCountry(timeZone: "America/New_York", region: "FR"), "FR", "A clock several countries keep")

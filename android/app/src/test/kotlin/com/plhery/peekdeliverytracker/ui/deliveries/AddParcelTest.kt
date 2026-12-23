@@ -87,6 +87,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -1039,6 +1040,60 @@ class AddParcelTest {
         leave()
         assertTrue(exists(ADD_PHONE_DIGITS))
         assertEquals("The first parcel's phone digits are carried over to the next", "", fieldText(ADD_PHONE_DIGITS))
+    }
+
+    /**
+     * trans-o-flex shows a parcel only with its postcode and house number: both fields, which one line explains, sent with
+     * the parcel as its delivery address. The number is made up.
+     */
+    @Test
+    fun thePostcodeAndHouseNumberGoWithTheParcelAsItsDeliveryAddress() {
+        val recreation = Recreation(compose)
+        show(recreation = recreation)
+        open()
+        type("9000000001")
+        leave()
+        assertFalse(exists(ADD_HOUSE_NUMBER))
+        pick(CarrierId.TransOFlex, "trans-o-flex")
+        assertTrue(exists(ADD_POSTCODE))
+        assertTrue(exists(ADD_HOUSE_NUMBER))
+        compose.onNode(hasText(text("add.requirement.addressHelp", mapOf("carrier" to "trans-o-flex")))).assertExists()
+        assertEquals(1, source.actions.count { it == "house-number-shown" })
+        // Optional together: Add saves without them, but not with one of the two.
+        node(ADD_SAVE).assertIsEnabled()
+        node(ADD_POSTCODE).performTextInput("10115")
+        compose.waitForIdle()
+        node(ADD_SAVE).assertIsNotEnabled()
+        node(ADD_HOUSE_NUMBER).performTextInput("Musterweg")
+        compose.waitForIdle()
+        node(ADD_SAVE).assertIsNotEnabled()
+        // One no address has is said once the field is left.
+        compose.onNode(hasText(text("error.houseNumber"))).assertDoesNotExist()
+        node(ADD_POSTCODE).performClick()
+        compose.waitForIdle()
+        compose.onNode(hasText(text("error.houseNumber"))).assertExists()
+        node(ADD_HOUSE_NUMBER).performTextReplacement("12a")
+        compose.waitForIdle()
+
+        // Through the window made again they stay.
+        recreation.recreate(parceled = true)
+        compose.mainClock.autoAdvance = true
+        settle()
+        assertEquals("10115", fieldText(ADD_POSTCODE))
+        assertEquals("12a", fieldText(ADD_HOUSE_NUMBER))
+        assertEquals(1, source.actions.count { it == "house-number-shown" })
+        node(ADD_SAVE).assertIsEnabled().performClick()
+        settle()
+        assertEquals(
+            listOf(
+                FakeDeliveries.AdditionRequest(
+                    "9000000001", "", CarrierId.TransOFlex, null, null, null,
+                    deliveryAddress = DeliveryAddress(postcode = "10115", houseNumber = "12a"),
+                ),
+            ),
+            source.additions,
+        )
+        assertEquals(1, source.actions.count { it == "house-number-given" })
     }
 
     /** A parcel followed without an account: the digits go with its lookup alone, which the lock line says. */

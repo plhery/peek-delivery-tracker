@@ -241,10 +241,10 @@ are virtual names, never real URLs.
   web and in the apps, as it shows (`parcel-link-postcode-shown`, once per page and ask) and as the postcode is given (`parcel-link-postcode`),
   both by why (`reason`): another carrier holds the parcel (`other`), its own needs one (`own`), one the number points
   to may have it (`suggested`), its own refused the postcode given (`refused`) or could not check it (`unverified`), or
-  a tracking service asks (`provider`). A carrier's ask for the delivery address's house number (trans-o-flex) counts on
-  the web as it shows (`house-number-shown`) and as one is given (`house-number-given`), both by where (`spot`): Add in
-  the deliveries (`add`), the front door (`door`), the parcel's page (`page`, shown only) or the carrier change it opens
-  (`change`). Sharing a parcel from an account counts under the
+  a tracking service asks (`provider`). A carrier's ask for the delivery address's house number (trans-o-flex) counts, on
+  the web and in the apps, as it shows (`house-number-shown`) and as one is given (`house-number-given`), both by where
+  (`spot`): Add in the deliveries (`add`), the web's front door (`door`), the parcel's page (`page`, shown only) or the
+  carrier change it opens (`change`). Sharing a parcel from an account counts under the
   same names. On the web, a browser's alerts that fail to turn on say why in one word
   (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), no push
   in this browser (`unsupported`), a service worker not ready in time (`worker`), a

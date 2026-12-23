@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheck
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheckOutcome
@@ -500,7 +501,8 @@ class ParcelAdditionTests {
         val linked = CarrierLinkFixtures.linked(catalog)
         assertEquals(false, linked[CarrierId.Planzer]?.optional)
         assertEquals(true, linked[CarrierId.PostHaste]?.optional)
-        for ((carrier, link) in linked) {
+        // trans-o-flex asks for its link in two fields of its own (CarrierAddressFormTests).
+        for ((carrier, link) in linked.filterKeys { it != CarrierId.TransOFlex }) {
             val (number, optional) = link
             val form = addition(number).copy(carrierOverride = carrier)
             assertTrue(carrier.rawValue, form.asksTrackingUrl)
@@ -848,6 +850,75 @@ class ParcelAdditionTests {
         assertNull(china.suggestedCarrier)
         assertTrue(china.phoneDigitsRequirement!!.isOptional)
         assertEquals(CarrierId.JAndTCn, china.sentCarrier)
+    }
+
+    /** trans-o-flex takes a parcel's postcode and house number together, which go with it in place of a link. */
+    @Test
+    fun theDeliveryAddressGoesWithTheParcelInPlaceOfALink() {
+        val number = "9000000001"
+        val form = addition(number).copy(carrierOverride = CarrierId.TransOFlex)
+        assertEquals(listOf(CarrierRequirement.Field.DpdPostcode, CarrierRequirement.Field.HouseNumber), form.requirements.map { it.field })
+        assertTrue(form.needsRequiredDetails)
+        assertEquals(ParcelAddition.Field.DeliveryPostcode, form.nextField)
+        // Left empty, the parcel is added without: its page asks again.
+        assertTrue(form.canSave)
+        assertNull(form.sentDeliveryAddress)
+        assertNull(form.sentTrackingUrl)
+
+        val half = form.copy(addressInput = form.typingAddressPostcode("10115"))
+        assertEquals("10115", half.fieldPostcode)
+        assertFalse(half.canSave)
+        assertEquals(ParcelAddition.Field.HouseNumber, half.nextField)
+        assertFalse(half.copy(addressInput = half.typingHouseNumber("Musterweg")).canSave)
+        val whole = half.copy(addressInput = half.typingHouseNumber("12a"))
+        assertTrue(whole.canSave)
+        assertEquals(ParcelAddition.Field.Label, whole.nextField)
+        assertEquals(DeliveryAddress(postcode = "10115", houseNumber = "12a"), whole.sentDeliveryAddress)
+        // The postcode goes with the address alone.
+        assertNull(whole.sentPostcode)
+        assertNull(whole.sentTrackingUrl)
+        assertNull(whole.copy(carrierOverride = CarrierId.Dhl).sentDeliveryAddress)
+
+        // A pasted link that carries the address asks for nothing, one without the house number still does.
+        val link = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=$number&type=ref&zip=10115"
+        val complete = addition("$link&streetno=12a")
+        assertEquals(CarrierId.TransOFlex, complete.sentCarrier)
+        assertEquals(emptyList<CarrierRequirement>(), complete.requirements)
+        assertEquals("$link&streetno=12a", complete.sentTrackingUrl)
+        assertNull(complete.sentDeliveryAddress)
+        val lacking = addition(link)
+        assertEquals("10115", lacking.fieldPostcode)
+        assertEquals(link, lacking.sentTrackingUrl)
+        val filled = lacking.copy(addressInput = lacking.typingHouseNumber("12a"))
+        assertEquals(DeliveryAddress(postcode = "10115", houseNumber = "12a"), filled.sentDeliveryAddress)
+        assertNull(filled.sentTrackingUrl)
+    }
+
+    /**
+     * trans-o-flex's barcode carries its postcode: while nobody knows the number, Add offers the house number's field, and
+     * the parcel goes under trans-o-flex only with one.
+     */
+    @Test
+    fun theHouseNumberOfABarcodeNobodyKnowsIsOfferedAndSentOnlyOnceTyped() {
+        val number = "123456789012345674910115"
+        val settled = addition(number, region = "DE").settling(number)
+        assertNull(settled.houseNumberRequirement)
+        val form = settled.copy(
+            recognition = settled.recognition.copy(answer = CarrierDetectionResponse(number, carrier = CarrierId.Unknown, asked = listOf(CarrierId.Dhl))),
+        )
+        assertEquals(CarrierId.TransOFlex, form.suggestedCarrier)
+        assertEquals(listOf(CarrierRequirement.Field.HouseNumber), form.requirements.map { it.field })
+        assertTrue(form.houseNumberRequirement!!.isOptional)
+        // Without one, on automatic with nothing else.
+        assertTrue(form.canSave)
+        assertEquals(CarrierId.Unknown, form.sentCarrier)
+        assertNull(form.sentDeliveryAddress)
+        assertFalse(form.copy(addressInput = form.typingHouseNumber("Musterweg")).canSave)
+        val filled = form.copy(addressInput = form.typingHouseNumber(" 12a "))
+        assertEquals(CarrierId.TransOFlex, filled.sentCarrier)
+        assertEquals(DeliveryAddress(houseNumber = "12a"), filled.sentDeliveryAddress)
+        assertEquals(CreatePackageRequestCarrierFrom.Format, filled.carrierFrom)
+        assertNull(filled.sentTrackingUrl)
     }
 
     /**

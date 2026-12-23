@@ -200,6 +200,16 @@ fun Parcel.showsMoreWithPhoneDigits(catalog: CarrierCatalog, knowsInputs: Boolea
     return catalog.requirements(carrier, trackingNumber).any { it.field == CarrierRequirement.Field.PhoneDigits }
 }
 
+/**
+ * Whether the parcel's carrier shows it only with the house number of the delivery address, which its link lacks
+ * (trans-o-flex), once the parcel has been checked and while it is on its way. As the web's `houseNumberAsked`. A parcel
+ * followed without an account (`linked`) never shows its link: it is asked for only when the check was.
+ */
+fun Parcel.asksHouseNumber(catalog: CarrierCatalog, linked: Boolean = false): Boolean {
+    if (!isActive || lastSyncedAt == null || (linked && syncError != "carrier:input_required")) return false
+    return catalog.addressForm(carrier, trackingNumber, trackingUrl)?.given == false
+}
+
 /** How long a carrier may go without listing a number of its own format before the reader is asked to check it, in seconds. */
 val Parcel.Companion.likelyCarrierWait: Double get() = 7 * 24 * 60 * 60.0
 

@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
@@ -62,6 +63,7 @@ import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.NumberRefusals
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.TrackingLocation
+import com.plhery.peekdeliverytracker.core.TypedAddress
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -172,7 +174,7 @@ internal fun CarrierEditorHost(state: DeliveriesState) {
 
 /**
  * What the carrier editor holds (`ChangeCarrierView`'s `@State`): the carrier chosen, null for automatic detection, the
- * link, the postcodes and the phone digits typed, the postcode's country chosen, whether the picker is pushed, the detent asked for, and
+ * link, the postcodes, the house number and the phone digits typed, the postcode's country chosen, whether the picker is pushed, the detent asked for, and
  * whether the carrier asked for something when last seen ([roomy]), which took the sheet to the large detent.
  */
 @Stable
@@ -186,6 +188,7 @@ internal class CarrierEditorForm(
     large: Boolean,
     roomy: Boolean = large,
     phoneDigits: String = "",
+    houseNumber: String = "",
 ) {
     var chosenCarrier by mutableStateOf(chosenCarrier)
     val trackingUrlField = TextFieldState(trackingUrl)
@@ -205,19 +208,26 @@ internal class CarrierEditorForm(
     var phoneDigits: String
         get() = phoneDigitsField.text.toString()
         set(value) = phoneDigitsField.setTextIfChanged(value)
+    val houseNumberField = TextFieldState(houseNumber)
+    var houseNumber: String
+        get() = houseNumberField.text.toString()
+        set(value) = houseNumberField.setTextIfChanged(value)
     var pushed by mutableStateOf(pushed)
     var large by mutableStateOf(large)
     var roomy = roomy
 
     fun change(parcel: Parcel, catalog: CarrierCatalog, region: String?) = CarrierChange(
         parcel, chosenCarrier, trackingUrl, deliveryPostcode, chosenPostcodeCountry, phoneDigits, providerPostcode, catalog, region,
+        // The fields start from the link's own address, so what they hold is what is typed.
+        TypedAddress(deliveryPostcode, houseNumber),
     )
 
     /** Takes what `change` holds, as another carrier chosen leaves it ([CarrierChange.choosing]). */
     fun take(change: CarrierChange) {
         chosenCarrier = change.chosenCarrier
         trackingUrl = change.trackingUrl
-        deliveryPostcode = change.deliveryPostcode
+        deliveryPostcode = change.fieldPostcode
+        houseNumber = change.houseNumber
         chosenPostcodeCountry = change.chosenPostcodeCountry
         providerPostcode = change.providerPostcode
         phoneDigits = change.phoneDigits
@@ -238,8 +248,8 @@ internal class CarrierEditorForm(
             if (request == null || parcel == null) return CarrierEditorForm(null, "", "", null, "", pushed = false, large = false)
             val change = CarrierChange.start(parcel, request.initialCarrier, catalog, region, given)
             return CarrierEditorForm(
-                change.chosenCarrier, change.trackingUrl, change.deliveryPostcode, change.chosenPostcodeCountry, "",
-                pushed = false, large = change.requirements.isNotEmpty(), phoneDigits = change.phoneDigits,
+                change.chosenCarrier, change.trackingUrl, change.fieldPostcode, change.chosenPostcodeCountry, "",
+                pushed = false, large = change.requirements.isNotEmpty(), phoneDigits = change.phoneDigits, houseNumber = change.houseNumber,
             )
         }
 
@@ -248,13 +258,14 @@ internal class CarrierEditorForm(
                 listOf(
                     it.chosenCarrier?.rawValue.orEmpty(), it.trackingUrl, it.deliveryPostcode, it.chosenPostcodeCountry.orEmpty(),
                     it.providerPostcode, it.pushed, it.large, it.roomy, it.phoneDigits,
+                    it.houseNumber,
                 )
             },
             restore = {
                 CarrierEditorForm(
                     (it[0] as String).ifEmpty { null }?.let(::CarrierId), it[1] as String, it[2] as String,
                     (it[3] as String).ifEmpty { null }, it[4] as String, it[5] as Boolean, it[6] as Boolean,
-                    it[7] as Boolean, it[8] as String,
+                    it[7] as Boolean, it[8] as String, if (it.size > 9) it[9] as String else "",
                 )
             },
         )
@@ -402,9 +413,17 @@ private fun ChangeCarrierForm(
                 Text(change.hint(localizer), Modifier.testTag(CHANGE_CARRIER_HINT), color = colors.secondaryText, style = type.footnote.sfLines())
             }
         }
+        // The house number is asked for while the parcel's link lacks it, counted once as it shows; one no address has is
+        // pointed out once its field was left.
+        var asked by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(change.lacksHouseNumber) {
+            if (change.lacksHouseNumber && !asked) state.source.action(HOUSE_NUMBER_SHOWN, spot = "change")
+            asked = change.lacksHouseNumber
+        }
+        var leftHouseNumber by remember { mutableStateOf<String?>(null) }
         val requirements = change.requirements
         if (requirements.isNotEmpty()) {
-            FormSection(null, footer = change.requirementsHelp(localizer)) {
+            FormSection(null, footer = change.requirementsHelp(localizer, change.houseNumberWrong(leftHouseNumber))) {
                 for (requirement in requirements) {
                     when (requirement.field) {
                         CarrierRequirement.Field.TrackingUrl -> FormRowFrame(Modifier) {
@@ -456,6 +475,21 @@ private fun ChangeCarrierForm(
                                 }
                             }
                         }
+                        CarrierRequirement.Field.HouseNumber -> FormRowFrame(Modifier) {
+                            CarrierField(
+                                form.houseNumberField, localized("add.requirement.houseNumber"), CHANGE_CARRIER_HOUSE_NUMBER,
+                                KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii),
+                                monospacedDigits = true,
+                                filter = remember(requirement) { KeptTyping(requirement::typedValue) },
+                                onFocus = { inside -> leftHouseNumber = if (inside) null else form.houseNumber },
+                            )
+                            if (requirement.isOptional) {
+                                Text(
+                                    localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
+                                    style = type.caption.sfLines(),
+                                )
+                            }
+                        }
                         // Number keys, and no autofill hint: nothing on the phone fills in these digits.
                         CarrierRequirement.Field.PhoneDigits -> FormRowFrame(Modifier) {
                             CarrierField(
@@ -486,6 +520,12 @@ private fun ChangeCarrierForm(
                         KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false),
                         postalCode = true,
                     )
+                    if (change.providerOptional) {
+                        Text(
+                            localized("add.optional"), Modifier.padding(start = 6.dp), color = colors.secondaryText,
+                            style = type.caption.sfLines(),
+                        )
+                    }
                 }
             }
         }
@@ -567,6 +607,7 @@ private fun androidx.compose.foundation.layout.RowScope.CarrierField(
     postalCode: Boolean = false,
     monospacedDigits: Boolean = false,
     filter: InputTransformation? = null,
+    onFocus: ((Boolean) -> Unit)? = null,
 ) {
     val colors = PeekTheme.colors
     val base = PeekTheme.type.body.sfLines()
@@ -577,6 +618,7 @@ private fun androidx.compose.foundation.layout.RowScope.CarrierField(
             Modifier
                 .weight(1f)
                 .testTag(tag)
+                .then(if (onFocus == null) Modifier else Modifier.onFocusChanged { onFocus(it.isFocused) })
                 .keptFocus(tag)
                 .semantics {
                     contentDescription = placeholder
@@ -776,6 +818,7 @@ internal const val CHANGE_CARRIER_HINT = "changeCarrier.hint"
 internal const val CHANGE_CARRIER_URL = "changeCarrier.trackingUrl"
 internal const val CHANGE_CARRIER_POSTCODE = "changeCarrier.postcode"
 internal const val CHANGE_CARRIER_USE_POSTCODE = "changeCarrier.usePostcode"
+internal const val CHANGE_CARRIER_HOUSE_NUMBER = "changeCarrier.houseNumber"
 internal const val CHANGE_CARRIER_PHONE_DIGITS = "changeCarrier.phoneDigits"
 internal const val CHANGE_CARRIER_COUNTRY = "changeCarrier.country"
 internal const val CHANGE_CARRIER_PROVIDER_POSTCODE = "changeCarrier.providerPostcode"

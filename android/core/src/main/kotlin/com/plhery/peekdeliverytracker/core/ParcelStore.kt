@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
@@ -971,6 +972,7 @@ class ParcelStore(
      * kept, as the web sends every number: the server reads its case.
      * `shopSite`: the shop's site Import from shops read the package on, which files the parcel under it, the account's
      * or a guest's lookup (`addedBy: shop`); a guest's parcel names its shop on this phone too.
+     * `deliveryAddress`: what a carrier's own link is built from, in place of a link or a postcode ([CarrierAddressForm]).
      */
     suspend fun add(
         trackingNumber: String,
@@ -985,6 +987,7 @@ class ParcelStore(
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
         asTyped: Boolean = false,
         shopSite: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
@@ -992,6 +995,7 @@ class ParcelStore(
             label = label.trimmingWhitespacesAndNewlines(),
             carrier = carrier,
             trackingUrl = trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty,
+            deliveryAddress = deliveryAddress,
             dpdPostcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty,
             dpdPostcodeCountry = dpdPostcodeCountry,
             phoneDigits = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty,
@@ -1522,6 +1526,7 @@ class ParcelStore(
         dpdPostcodeCountry: String?,
         providerPostcode: String? = null,
         phoneDigits: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ) {
         val generation = session.generation
         val cleanedUrl = trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty
@@ -1530,11 +1535,13 @@ class ParcelStore(
         val cleanedDigits = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty
         val updated: Parcel
         if (isDemo) {
-            updated = demo.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits)
+            updated = demo.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, deliveryAddress)
         } else if (isGuest) {
             // The parcel's link moves to the new carrier with its notifications, or a new lookup takes its place.
             // The postcode a tracking service asks for goes to the link, as another for the carrier that refused one.
-            device.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode)
+            device.changeCarrier(
+                parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode, deliveryAddress,
+            )
             session.checkGeneration(generation)
             mutationRevision += 1
             parcels = deviceList()
@@ -1544,7 +1551,9 @@ class ParcelStore(
             scope.launch { askForDeviceAlerts(language) }
             return
         } else {
-            val response = api.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, providerPostcode, cleanedDigits)
+            val response = api.changeCarrier(
+                parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, providerPostcode, cleanedDigits, deliveryAddress,
+            )
             updated = response.parcel
             session.checkGeneration(generation)
             monitorJobs(response.jobIds)

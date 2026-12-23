@@ -11,7 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.BuildConfig
+import com.plhery.peekdeliverytracker.core.CarrierAddressForm
 import com.plhery.peekdeliverytracker.core.NoteFileError
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
@@ -254,7 +256,8 @@ interface DeliveriesSource {
      * `store.changeCarrier(_:carrier:trackingURL:dpdPostcode:dpdPostcodeCountry:phoneDigits:providerPostcode:)`: moves the
      * parcel to `carrier`, with the link and the postcode it needs, the postcode's country where it isn't the carrier's
      * home, the phone digits it shows the parcel with (none removes them), and the postcode a provider asked for. The
-     * page's switch to the carrier its number names sends none of them.
+     * page's switch to the carrier its number names sends none of them. `deliveryAddress`: what the carrier's own link is
+     * built from, in place of a link or a postcode ([CarrierAddressForm]).
      */
     suspend fun changeCarrier(
         parcel: Parcel,
@@ -264,6 +267,7 @@ interface DeliveriesSource {
         dpdPostcodeCountry: String? = null,
         providerPostcode: String? = null,
         phoneDigits: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     )
 
     /** `store.isDemo`: the demo's parcels, which no server is asked about. */
@@ -283,6 +287,7 @@ interface DeliveriesSource {
      * added, once [parcels] holds it. `lookupCountry`: the country picked on Add for the number; none for the phone's.
      * `order`: the account's order the number is for, which the parcel takes the place of. `carrierFrom`: who named the
      * carrier, kept to count how often Peek does. `asTyped`: an ID no carrier's rule recognises, sent as typed.
+     * `deliveryAddress`: as for [changeCarrier].
      */
     suspend fun add(
         trackingNumber: String,
@@ -297,6 +302,7 @@ interface DeliveriesSource {
         carrierFrom: CreatePackageRequestCarrierFrom? = null,
         asTyped: Boolean = false,
         shopSite: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ): Parcel
 
     /**
@@ -780,11 +786,18 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         dpdPostcodeCountry: String?,
         providerPostcode: String?,
         phoneDigits: String?,
+        deliveryAddress: DeliveryAddress?,
     ) {
         // The postcode a guest's link asks for goes to it, counted by why it was asked as the website counts it.
-        val answer = if (isGuest) parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode) else null
+        val answer = if (isGuest) {
+            parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode, deliveryAddress)
+        } else {
+            null
+        }
         try {
-            container.parcels.changeCarrier(parcel, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits)
+            container.parcels.changeCarrier(
+                parcel, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits, deliveryAddress,
+            )
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
@@ -813,9 +826,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         carrierFrom: CreatePackageRequestCarrierFrom?,
         asTyped: Boolean,
         shopSite: String?,
+        deliveryAddress: DeliveryAddress?,
     ): Parcel = container.parcels.add(
         trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, carrierFrom, asTyped,
-        shopSite,
+        shopSite, deliveryAddress,
     )
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =

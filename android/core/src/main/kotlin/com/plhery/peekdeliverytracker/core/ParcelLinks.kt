@@ -12,6 +12,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
@@ -209,8 +210,9 @@ fun Parcel.linkPostcodeAnswer(
     dpdPostcode: String?,
     phoneDigits: String?,
     providerPostcode: String?,
+    deliveryAddress: DeliveryAddress? = null,
 ): LinkPostcodeAnswer? {
-    if (trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty != null || phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null) return null
+    if (deliveryAddress != null || trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty != null || phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null) return null
     val provider = carrier == this.carrier && carrierData?.routing?.providerInputNeeded?.field == ProviderInputNeededField.DpdPostcode
     val postcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
         ?: providerPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty?.takeIf { provider }

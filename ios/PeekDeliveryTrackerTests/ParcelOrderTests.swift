@@ -97,6 +97,12 @@ final class ParcelOrderTests: XCTestCase {
         }
         // The demo looks nothing up, and takes a placeholder as it is.
         XCTAssertNotEqual(OrderNumberEntry.reading("1234567890", demo: true), .sheet)
+        // A carrier whose link carries the delivery address: a link with all of it is saved, one without opens Add.
+        let catalog = CarrierCatalog(cacheURL: nil)
+        let link = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115"
+        XCTAssertEqual(OrderNumberEntry.reading("\(link)&streetno=12a", demo: false, catalog: catalog),
+                       .direct(trackingNumber: "9000000001", carrier: .transOFlex, trackingURL: "\(link)&streetno=12a"))
+        XCTAssertEqual(OrderNumberEntry.reading(link, demo: false, catalog: catalog), .sheet)
     }
 
     /// An order's card takes the neutral colours of a parcel no carrier is known for, a shop wait's its platform's, and

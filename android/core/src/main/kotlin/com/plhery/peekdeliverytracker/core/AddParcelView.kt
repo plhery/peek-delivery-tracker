@@ -7,6 +7,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheckOutcome
@@ -167,8 +168,8 @@ data class CarrierPostcodes(
 /**
  * What the Add sheet (`AddParcelView`) holds and works out from it: the field's text, the number chosen among several,
  * the carrier picked by hand, the number added as typed despite its check digit, the carrier check's answers, the
- * Amazon number's verification, the link, the postcode and the phone digits typed, the postcode's country chosen, and
- * the country picked for the number to be looked up for. The view's own state (focus, saving, the error) is the app's;
+ * Amazon number's verification, the link, the postcode, the house number and the phone digits typed, the postcode's
+ * country chosen, and the country picked for the number to be looked up for. The view's own state (focus, saving, the error) is the app's;
  * this is its arithmetic, with [region] the phone's country (`CarrierCatalog.deviceCountry()`) and
  * [deviceLookupCountry] the one its lookups are sent for.
  */
@@ -202,9 +203,11 @@ data class ParcelAddition(
     val deviceLookupCountry: String? = null,
     /** The country picked for a number (the web's `pickedCountry`), for that number alone; never kept as a setting. */
     val pickedCountry: PickedCountry? = null,
+    /** The postcode and house number typed for a carrier whose link takes them ([CarrierAddressForm]). */
+    val addressInput: ParcelAddressInput = ParcelAddressInput(),
 ) {
     /** The fields `submitTracking()` moves the focus between (`Field`). */
-    enum class Field { Label, Tracking, TrackingUrl, DeliveryPostcode, PhoneDigits }
+    enum class Field { Label, Tracking, TrackingUrl, DeliveryPostcode, HouseNumber, PhoneDigits }
 
     /** A country picked for the carriers to be asked for about [number], a normalized number. */
     data class PickedCountry(val number: String, val country: String)
@@ -593,8 +596,10 @@ data class ParcelAddition(
      * nothing else for the number, such as Mondial Relay for 8 digits, so nobody could ask it; its postcode field shows,
      * optional. Or else the one that shows the number only with the last 4 digits of a phone, such as J&T China for a
      * JT number: the one the check suggests, or, where it suggests none (not asked, failed, or an older service), the
-     * one candidate that does ([CarrierCatalog.phoneDigitsCandidate]); its field shows, optional. The parcel goes to it
-     * only with its field filled in (the web's `suggested`, `phoneSuggested` and `lookupInput`).
+     * one candidate that does ([CarrierCatalog.phoneDigitsCandidate]); its field shows, optional. Or else the one
+     * candidate that shows the number only with the house number of the delivery address, such as trans-o-flex for its
+     * barcodes ([CarrierCatalog.houseNumberCandidate]). The parcel goes to it only with its field filled in (the web's
+     * `suggested`, `phoneSuggested` and `lookupInput`).
      */
     val suggestedCarrier: CarrierId? get() = suggestion?.first
 
@@ -609,16 +614,49 @@ data class ParcelAddition(
                 return carrier to listOf(field.copy(optional = true))
             }
             val carrier = suggested(CarrierDetectionInputSuggestedField.PhoneDigits)
-                ?: catalog.phoneDigitsCandidate(parsed.candidates, number) ?: return null
-            return carrier to catalog.requirements(carrier, number)
+                ?: catalog.phoneDigitsCandidate(parsed.candidates, number)
+            if (carrier != null) return carrier to catalog.requirements(carrier, number)
+            return catalog.houseNumberCandidate(parsed.candidates, number)?.let { (candidate, field) -> candidate to listOf(field.copy(optional = true)) }
         }
 
     /** The carrier the fields are for: the one suggested ([suggestedCarrier]), otherwise the one in play. */
     val inputCarrier: CarrierId get() = suggestedCarrier ?: resolvedCarrier
 
+    /** The link pasted for the carrier the fields are for, which may bring the delivery address. */
+    private val addressLink: String? get() = parsed.trackingUrl?.takeIf { parsed.carrier == inputCarrier }
+
+    /** What was typed of the delivery address for the carrier the fields are for. */
+    private val typedAddress: TypedAddress get() = addressInput[inputCarrier, addressLink]
+
+    /**
+     * The postcode and house number a carrier needs together, which go with the parcel in the carrier's own link; a pasted
+     * link that carries them asks for nothing. None beside a suggested carrier, whose one field stands alone.
+     */
+    val address: CarrierAddressForm?
+        get() = if (suggestion != null) null
+        else catalog.addressForm(resolvedCarrier, parsed.trackingNumber, addressLink, typedAddress)
+
+    /** The house number in the field: the one typed, otherwise the pasted link's. */
+    val houseNumber: String get() = address?.houseNumber ?: typedAddress.houseNumber.orEmpty()
+
+    /** The postcode in the field: beside a house number, the one typed or the pasted link's, otherwise [deliveryPostcode]. */
+    val fieldPostcode: String get() = address?.postcode ?: deliveryPostcode
+
+    /** [addressInput] with `value` typed in the house number's field. */
+    fun typingHouseNumber(value: String): ParcelAddressInput =
+        if (value == houseNumber) addressInput else addressInput.with(inputCarrier, addressLink, typedAddress.copy(houseNumber = value))
+
+    /** [addressInput] with `value` typed in the postcode's field beside a house number ([address]). */
+    fun typingAddressPostcode(value: String): ParcelAddressInput =
+        if (value == fieldPostcode) addressInput else addressInput.with(inputCarrier, addressLink, typedAddress.copy(postcode = value))
+
     /** The fields before a country shapes the postcode's: the suggested carrier's, otherwise the carrier's own. */
     private val carrierRequirements: List<CarrierRequirement>
-        get() = suggestion?.second ?: catalog.requirements(resolvedCarrier, parsed.trackingNumber)
+        get() {
+            suggestion?.let { return it.second }
+            address?.let { return if (it.given) emptyList() else it.requirements }
+            return catalog.requirements(resolvedCarrier, parsed.trackingNumber)
+        }
 
     /** The carrier's fields, the postcode's shaped for the country beside it. */
     val requirements: List<CarrierRequirement>
@@ -662,10 +700,15 @@ data class ParcelAddition(
     val phoneDigitsRequirement: CarrierRequirement?
         get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.PhoneDigits }
 
+    /** The house number's field: the carrier shows the parcel only with the delivery address ([address]). */
+    val houseNumberRequirement: CarrierRequirement?
+        get() = requirements.firstOrNull { it.field == CarrierRequirement.Field.HouseNumber }
+
     /** The link's field shows: the carrier asks for one, and the text had none. */
     val asksTrackingUrl: Boolean get() = trackingUrlRequirement != null && parsed.trackingUrl == null
 
-    val needsRequiredDetails: Boolean get() = asksTrackingUrl || postcodeRequirement != null || phoneDigitsRequirement != null
+    val needsRequiredDetails: Boolean
+        get() = asksTrackingUrl || postcodeRequirement != null || houseNumberRequirement != null || phoneDigitsRequirement != null
 
     /** The postcode field's example: the country's beside it where the field names one, else the reader's. */
     fun postcodeExample(requirement: CarrierRequirement): String? =
@@ -690,7 +733,8 @@ data class ParcelAddition(
                 when (requirement.field) {
                     // An optional link or postcode, a suggested carrier's too, holds Add only while what is typed isn't one.
                     CarrierRequirement.Field.TrackingUrl -> if (!requirement.isSatisfiedByLink(parsed.trackingUrl ?: trackingUrl)) return false
-                    CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(deliveryPostcode)) return false
+                    CarrierRequirement.Field.DpdPostcode -> if (!requirement.isSatisfied(fieldPostcode)) return false
+                    CarrierRequirement.Field.HouseNumber -> if (!requirement.isSatisfied(houseNumber)) return false
                     CarrierRequirement.Field.PhoneDigits -> if (!requirement.isSatisfied(phoneDigits)) return false
                 }
             }
@@ -698,28 +742,49 @@ data class ParcelAddition(
         }
 
     /**
-     * Where Next in the tracking field goes: the link, then the postcode, then the phone digits, while any still wants
-     * something, else the name.
+     * Where Next in the tracking field goes: the link, then the postcode, then the house number, then the phone digits,
+     * while any still wants something, else the name.
      */
     val nextField: Field
         get() {
             val urlRequirement = trackingUrlRequirement
             val postcode = postcodeRequirement
+            val house = houseNumberRequirement
             val digits = phoneDigitsRequirement
             return when {
                 urlRequirement != null && parsed.trackingUrl == null && !urlRequirement.accepts(trackingUrl) -> Field.TrackingUrl
-                postcode != null && !postcode.accepts(deliveryPostcode) -> Field.DeliveryPostcode
+                postcode != null && !postcode.accepts(fieldPostcode) -> Field.DeliveryPostcode
+                house != null && !house.accepts(houseNumber) -> Field.HouseNumber
                 digits != null && !digits.accepts(phoneDigits) -> Field.PhoneDigits
                 else -> Field.Label
             }
         }
 
-    /** The link `save()` sends: the text's own, else the one typed, where the carrier asks for one. */
-    val sentTrackingUrl: String? get() = if (trackingUrlRequirement != null) parsed.trackingUrl ?: trackingUrl else null
+    /**
+     * The link `save()` sends: the text's own, else the one typed, where the carrier asks for one; the pasted one a
+     * delivery address may go in place of ([address]).
+     */
+    val sentTrackingUrl: String?
+        get() {
+            address?.let { return it.trackingUrl }
+            return if (trackingUrlRequirement != null) parsed.trackingUrl ?: trackingUrl else null
+        }
 
-    /** The postcode `save()` sends, as the field takes it; a suggested carrier's only once its field takes it. */
+    /** The delivery address `save()` sends, once it is complete; a suggested carrier's once its field takes the number. */
+    val sentDeliveryAddress: DeliveryAddress?
+        get() {
+            address?.let { return it.deliveryAddress }
+            val requirement = houseNumberRequirement?.takeIf { it.accepts(houseNumber) } ?: return null
+            return DeliveryAddress(houseNumber = requirement.normalizedValue(houseNumber))
+        }
+
+    /**
+     * The postcode `save()` sends, as the field takes it; a suggested carrier's only once its field takes it, and none
+     * beside a house number: that one goes with the delivery address.
+     */
     val sentPostcode: String?
         get() {
+            if (address != null) return null
             val requirement = postcodeRequirement ?: return null
             if (suggestedCarrier != null && !requirement.accepts(deliveryPostcode)) return null
             return requirement.normalizedValue(deliveryPostcode)
@@ -729,11 +794,11 @@ data class ParcelAddition(
     val sentPostcodeCountry: String? get() = catalog.sentPostcodeCountry(postcodeCountry, sentPostcode, sentCarrier)
 
     /**
-     * The carrier `save()` sends: the one suggested once its field takes the postcode or holds the phone's digits, as if
-     * it had been picked and its field filled, otherwise the one in play (the web's `lookupInput`).
+     * The carrier `save()` sends: the one suggested once its field takes the postcode or the house number, or holds the
+     * phone's digits, as if it had been picked and its field filled, otherwise the one in play (the web's `lookupInput`).
      */
     val sentCarrier: CarrierId
-        get() = suggestedCarrier?.takeIf { sentPostcode != null || sentPhoneDigits != null } ?: resolvedCarrier
+        get() = suggestedCarrier?.takeIf { sentPostcode != null || sentPhoneDigits != null || sentDeliveryAddress != null } ?: resolvedCarrier
 
     /** The phone digits `save()` sends: only while the carrier asks for them, and none when empty. */
     val sentPhoneDigits: String? get() = phoneDigitsRequirement?.normalizedValue(phoneDigits)?.nonEmpty
@@ -766,10 +831,10 @@ data class ParcelAddition(
 
     /**
      * The postcode offered under the optional field while it is empty, filled in only at a tap, with the country it was
-     * given from where the field reads it.
+     * given from where the field reads it; beside a house number also once it is needed.
      */
     fun offeredPostcode(given: List<GivenPostcode>): GivenPostcode? {
-        val requirement = carrierPostcodeRequirement?.takeIf { it.isOptional && deliveryPostcode.isEmpty() } ?: return null
+        val requirement = carrierPostcodeRequirement?.takeIf { (it.isOptional || address != null) && fieldPostcode.isEmpty() } ?: return null
         return rememberedPostcode(requirement, given)
     }
 
@@ -810,7 +875,7 @@ data class ParcelAddition(
         val carrier = inputCarrier
         val own = fills[carrier]?.prepare()
         val prepared = if (own != null) fills + (carrier to own) else fills
-        val requirement = carrierPostcodeRequirement?.takeIf { !it.isOptional } ?: return postcodes to prepared
+        val requirement = carrierPostcodeRequirement?.takeIf { !it.isOptional && address == null } ?: return postcodes to prepared
         if (carrier in postcodes) return postcodes to prepared
         val start = rememberedPostcode(requirement, given) ?: return postcodes to prepared
         return postcodes.with(carrier, start.postcode) to prepared + (carrier to (own ?: PostcodeFill()).fill(start.postcode, start.country))

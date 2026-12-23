@@ -411,6 +411,8 @@ struct ParcelDetailView: View {
         let sweeping = check?.sweeping == true
         // A lookup without an account keeps its postcode off the parcel: the iPhone notes only whether it had one.
         let postcodeGiven = store.postcodeGiven(for: parcel)
+        // Its page asks its owner for the house number its carrier needs, in place of the error that says so.
+        let asksHouseNumber = editable && parcel.asksHouseNumber(catalog, linked: store.isGuest)
 
         // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
         let waitingAt = parcel.currentStage == .readyForPickup ? PickupPoint(parcel.carrierData?.pickupPoint) : nil
@@ -615,6 +617,11 @@ struct ParcelDetailView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
+                        }
+                    }
+                    if asksHouseNumber {
+                        HouseNumberAsk(carrier: catalog.info(for: parcel.carrier, language: localizer.language).displayName) {
+                            carrierEditor = CarrierEditorRequest()
                         }
                     }
                     // Its shop's site no longer read, and only this phone's reads follow it: why, and the way to read it again.
@@ -900,7 +907,7 @@ struct ParcelDetailView: View {
                             feedback.visited(name)
                         })
                     }
-                } else if let error = parcel.syncError {
+                } else if let error = parcel.syncError, !(asksHouseNumber && error == "carrier:input_required") {
                     // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
                     let claiming = error == "carrier:refused_number"
                         ? catalog.claimingCarrier(for: parcel.trackingNumber, besides: parcel.carrier) : nil
@@ -1790,6 +1797,25 @@ extension Localizer {
     }
 }
 
+/// A parcel's carrier shows it only with the house number of the delivery address, which its owner can add. Counted once
+/// as it shows.
+private struct HouseNumberAsk: View {
+    @EnvironmentObject private var localizer: Localizer
+    let carrier: String
+    let add: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(localizer.text("detail.houseNumberAsked", ["carrier": carrier]))
+                .font(.caption).foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(localizer.text("detail.houseNumberAction"), action: add)
+                .font(.caption.weight(.semibold))
+        }
+        .task { DeliveryAnalytics.shared.action("house-number-shown", spot: "page") }
+    }
+}
+
 struct ChangeCarrierView: View {
     let parcel: Parcel
 
@@ -1805,6 +1831,11 @@ struct ChangeCarrierView: View {
     @State private var postcodes: CarrierPostcodes
     /// The parcel's own digits while its carrier stays; none for another. Cleared, none are sent, which removes them.
     @State private var phoneDigits: String
+    /// What was typed of the address a carrier needs in its link; until then the fields show the link's own.
+    @State private var typedAddress = TypedAddress()
+    /// The house number the field was left with, and whether the reader is in it: nothing is said while it is typed.
+    @State private var leftHouseNumber: String?
+    @FocusState private var inHouseNumber: Bool
     @State private var providerPostcode = ""
     @State private var saving = false
     @State private var errorMessage: String?
@@ -1896,8 +1927,15 @@ struct ChangeCarrierView: View {
 
                 if let request = providerRequest, !request.inCarrierField {
                     Section {
-                        TextField(placeholder: localizer.text("add.requirement.dpdPostcode"), text: $providerPostcode)
-                            .textContentType(.postalCode).textInputAutocapitalization(.characters).autocorrectionDisabled()
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            TextField(placeholder: localizer.text("add.requirement.dpdPostcode"), text: $providerPostcode)
+                                .textContentType(.postalCode).textInputAutocapitalization(.characters).autocorrectionDisabled()
+                            if providerOptional {
+                                Text(localizer.text("add.optional"))
+                                    .font(.caption)
+                                    .foregroundStyle(Brand.secondaryText)
+                            }
+                        }
                     } footer: {
                         Text(localizer.text("detail.providerInputNeeded", ["provider": request.provider]))
                             .foregroundStyle(Brand.secondaryText)
@@ -1944,8 +1982,10 @@ struct ChangeCarrierView: View {
         .onChange(of: selectedCarrier, initial: true) { _, carrier in
             trackingURL = carrier == parcel.carrier ? parcel.trackingURL ?? "" : ""
             phoneDigits = carrier == parcel.carrier ? parcel.phoneDigits ?? "" : ""
+            typedAddress = TypedAddress()
             postcodes = CarrierPostcodes(parcel: parcel)
             errorMessage = nil
+            guard address == nil else { return }
             postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes,
                               settings: store.settingsPostcode, catalog: catalog)
         }
@@ -1954,6 +1994,12 @@ struct ChangeCarrierView: View {
             let refuses = await NumberRefusals.refuses(question)
             guard !Task.isCancelled else { return }
             refusedQuestion = refuses ? question : nil
+        }
+        .task(id: lacksHouseNumber) {
+            if lacksHouseNumber { DeliveryAnalytics.shared.action("house-number-shown", spot: "change") }
+        }
+        .onChange(of: inHouseNumber) { _, inside in
+            if !inside { leftHouseNumber = address?.houseNumber }
         }
     }
 
@@ -1985,10 +2031,23 @@ struct ChangeCarrierView: View {
         return localizer.text("picker.auto.detected", ["carrier": catalog.info(for: carrier, language: localizer.language).displayName])
     }
 
+    /// The postcode and house number a carrier needs together, read from the parcel's link and kept in it.
+    private var address: CarrierAddressForm? {
+        catalog.addressForm(for: selectedCarrier, trackingNumber: parcel.trackingNumber,
+                            link: selectedCarrier == parcel.carrier ? parcel.trackingURL : nil, typed: typedAddress)
+    }
+
+    private var carrierFields: [CarrierRequirement] {
+        address?.requirements ?? catalog.requirements(for: selectedCarrier, trackingNumber: parcel.trackingNumber)
+    }
+
+    /// The house number is asked for while the parcel's link lacks it; after that its field is there to correct.
+    private var lacksHouseNumber: Bool { address?.given == false }
+
     /// The carrier's fields, the postcode's shaped for the country beside it and required while a provider asks for it.
     private var requirements: [CarrierRequirement] {
         let country = postcodeCountry
-        let fields = catalog.requirements(for: selectedCarrier, trackingNumber: parcel.trackingNumber).map {
+        let fields = carrierFields.map {
             catalog.postcodeRequirement($0, for: selectedCarrier, country: country)
         }
         return providerRequest?.requiring(fields) ?? fields
@@ -1996,8 +2055,7 @@ struct ChangeCarrierView: View {
 
     /// A tracking provider asking for the delivery postcode while the parcel keeps its carrier.
     private var providerRequest: ProviderPostcodeRequest? {
-        ProviderPostcodeRequest(parcel: parcel, carrier: selectedCarrier,
-                                requirements: catalog.requirements(for: selectedCarrier, trackingNumber: parcel.trackingNumber))
+        ProviderPostcodeRequest(parcel: parcel, carrier: selectedCarrier, requirements: carrierFields)
     }
 
     private var refusalQuestion: NumberRefusalRequest? {
@@ -2033,7 +2091,7 @@ struct ChangeCarrierView: View {
 
     /// The carrier's postcode field, before the country beside it shapes it.
     private var carrierPostcodeRequirement: CarrierRequirement? {
-        catalog.requirements(for: selectedCarrier, trackingNumber: parcel.trackingNumber).first(where: { $0.field == .dpdPostcode })
+        carrierFields.first(where: { $0.field == .dpdPostcode })
     }
 
     /// Where the postcode's country starts: the one saved with the parcel's postcode, or the field's own start.
@@ -2046,10 +2104,34 @@ struct ChangeCarrierView: View {
         carrierPostcodeRequirement.flatMap { postcodes.country(selectedCarrier, requirement: $0, parcel: parcel, catalog: catalog) }
     }
 
-    /// The postcode in the field, the one sent.
+    /// The postcode in the field, the one sent; beside a house number, the one typed or the link's.
     private var deliveryPostcode: String {
-        get { postcodes[selectedCarrier] }
-        nonmutating set { postcodes[selectedCarrier] = newValue }
+        get { address?.postcode ?? postcodes[selectedCarrier] }
+        nonmutating set {
+            if let address {
+                if newValue != address.postcode { typedAddress.postcode = newValue }
+            } else {
+                postcodes[selectedCarrier] = newValue
+            }
+        }
+    }
+
+    /// The house number in the field: the one typed, otherwise the link's.
+    private var houseNumber: String {
+        get { address?.houseNumber ?? "" }
+        nonmutating set { if newValue != houseNumber { typedAddress.houseNumber = newValue } }
+    }
+
+    /// The postcode given before that the field offers while it is empty: never filled in for the reader when it is
+    /// optional, nor beside a house number.
+    private var offeredPostcode: GivenPostcode? {
+        guard var requirement = carrierPostcodeRequirement else { return nil }
+        if let address {
+            guard address.postcode.isEmpty else { return nil }
+            requirement.optional = true
+        }
+        return postcodes.offering(selectedCarrier, requirement: requirement, among: store.givenPostcodes,
+                                  settings: store.settingsPostcode, catalog: catalog)
     }
 
     /// The postcode's country, offered beside the field when it takes more than one.
@@ -2067,13 +2149,20 @@ struct ChangeCarrierView: View {
         requirements.first(where: { $0.field == .phoneDigits })
     }
 
+    /// The house number typed is one no address has, once its field was left with it.
+    private var houseNumberWrong: Bool {
+        guard let requirement = requirements.first(where: { $0.field == .houseNumber }) else { return false }
+        return leftHouseNumber == houseNumber && houseNumber.nonEmpty != nil && !requirement.isSatisfied(by: houseNumber)
+    }
+
     /// Under the fields: where the tracking link is, the provider asking for the postcode or what an optional one gives,
-    /// and why phone digits are asked and where they go.
+    /// and why a house number or phone digits are asked and where they go. The house number's line speaks for a postcode
+    /// beside it.
     private var requirementsHelp: String? {
         let carrier = ["carrier": catalog.info(for: selectedCarrier, language: localizer.language).displayName]
         let postcodeHelp: String? = if let request = providerRequest, request.inCarrierField {
             localizer.providerRequest(request.provider, refused: request.refusedPostcode)
-        } else if postcodeRequirement?.isOptional == true {
+        } else if address == nil, postcodeRequirement?.isOptional == true {
             localizer.text(catalog.optionalPostcodeHelpKey(selectedCarrier), carrier)
         } else {
             nil
@@ -2081,15 +2170,27 @@ struct ChangeCarrierView: View {
         return [
             trackingURLRequirement != nil ? localizer.text("add.requirement.trackingUrlHelp") : nil,
             postcodeHelp,
+            address.map { address in
+                houseNumberWrong ? localizer.text("error.houseNumber")
+                    : localizer.text(address.together && providerRequest?.inCarrierField != true
+                        ? "add.requirement.addressHelp" : "add.requirement.houseNumberHelp", carrier)
+            },
             phoneDigitsRequirement != nil ? localizer.text("add.requirement.phoneDigitsHelp", carrier) : nil,
         ].compactMap { $0 }.joined(separator: "\n").nonEmpty
     }
 
     /// The provider's request has a field of its own: the carrier takes no postcode.
     private var needsProviderPostcode: Bool { providerRequest?.inCarrierField == false }
-    private var normalizedProviderPostcode: String? { providerRequest?.providerPostcode(providerPostcode) }
+    private var normalizedProviderPostcode: String? {
+        guard let providerRequest else { return nil }
+        return providerRequest.providerPostcode(providerRequest.inCarrierField ? deliveryPostcode : providerPostcode,
+                                                besideAddress: address != nil)
+    }
+    /// A parcel given its carrier's address no longer needs the provider's postcode.
+    private var providerOptional: Bool { address != nil && detailsChanged }
     private var canSave: Bool {
-        if needsProviderPostcode && normalizedProviderPostcode == nil { return false }
+        if needsProviderPostcode && normalizedProviderPostcode == nil
+            && !(providerOptional && providerPostcode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { return false }
         guard changed else { return false }
         for requirement in requirements {
             switch requirement.field {
@@ -2099,13 +2200,17 @@ struct ChangeCarrierView: View {
                 guard requirement.isSatisfied(by: deliveryPostcode) else { return false }
             case .phoneDigits:
                 guard requirement.isSatisfied(by: phoneDigits) else { return false }
+            case .houseNumber:
+                guard requirement.isSatisfied(by: houseNumber) else { return false }
             }
         }
         return true
     }
 
-    private var changed: Bool {
-        normalizedProviderPostcode != nil || selectedCarrier != parcel.carrier
+    private var changed: Bool { normalizedProviderPostcode != nil || detailsChanged }
+
+    private var detailsChanged: Bool {
+        selectedCarrier != parcel.carrier || address?.deliveryAddress != nil
             || normalizedTrackingURL != (parcel.trackingURL ?? "")
             || normalizedPostcode != (parcel.dpdPostcode ?? "")
             || normalizedPhoneDigits != (parcel.phoneDigits ?? "")
@@ -2113,12 +2218,14 @@ struct ChangeCarrierView: View {
     }
 
     private var normalizedTrackingURL: String {
+        if let address { return address.trackingURL ?? "" }
         guard let trackingURLRequirement else { return "" }
         return trackingURLRequirement.normalizedValue(trackingURL)
     }
 
+    /// None beside a house number: that postcode goes into the carrier's link.
     private var normalizedPostcode: String {
-        guard let postcodeRequirement else { return "" }
+        guard address == nil, let postcodeRequirement else { return "" }
         return postcodeRequirement.normalizedValue(deliveryPostcode)
     }
 
@@ -2176,13 +2283,30 @@ struct ChangeCarrierView: View {
                 }
             }
             // An optional postcode is offered, never filled in for the reader.
-            if let base = carrierPostcodeRequirement,
-               let suggestion = postcodes.offering(selectedCarrier, requirement: base, among: store.givenPostcodes,
-                                                   settings: store.settingsPostcode, catalog: catalog) {
+            if let suggestion = offeredPostcode {
                 Button(localizer.text("add.usePostcode", ["postcode": suggestion.postcode])) {
-                    postcodes.use(suggestion.postcode, for: selectedCarrier, country: suggestion.country)
+                    if address != nil { deliveryPostcode = suggestion.postcode }
+                    else { postcodes.use(suggestion.postcode, for: selectedCarrier, country: suggestion.country) }
                 }
                 .font(.subheadline)
+            }
+        case .houseNumber:
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                TextField(placeholder: localizer.text("add.requirement.houseNumber"),
+                          text: Binding(get: { houseNumber }, set: { houseNumber = $0 }))
+                    .drawnField()
+                    .keyboardType(.numbersAndPunctuation)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .focused($inHouseNumber)
+                    .onChange(of: houseNumber) { _, value in
+                        if let limit = requirement.maxLength, value.count > limit { houseNumber = String(value.prefix(limit)) }
+                    }
+                if requirement.isOptional {
+                    Text(localizer.text("add.optional"))
+                        .font(.caption)
+                        .foregroundStyle(Brand.secondaryText)
+                }
             }
         case .phoneDigits:
             HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -2208,17 +2332,31 @@ struct ChangeCarrierView: View {
         guard canSave, !saving else { return }
         saving = true
         errorMessage = nil
+        // As it is now: the first of two saves brings the parcel back with its new link.
+        let change = { [address, selectedCarrier, normalizedTrackingURL, normalizedPostcode, postcodeCountry, normalizedPhoneDigits] provider in
+            try await store.changeCarrier(
+                parcel,
+                carrier: selectedCarrier,
+                trackingURL: normalizedTrackingURL.nonEmpty,
+                deliveryAddress: address?.deliveryAddress,
+                dpdPostcode: normalizedPostcode.nonEmpty,
+                dpdPostcodeCountry: catalog.sentPostcodeCountry(postcodeCountry, postcode: normalizedPostcode, for: selectedCarrier),
+                phoneDigits: normalizedPhoneDigits.nonEmpty,
+                providerPostcode: provider
+            )
+        }
+        let provider = normalizedProviderPostcode
+        let addressChanged = address != nil && detailsChanged
+        let givesHouseNumber = lacksHouseNumber && typedAddress.houseNumber?.nonEmpty != nil
         Task {
             do {
-                try await store.changeCarrier(
-                    parcel,
-                    carrier: selectedCarrier,
-                    trackingURL: normalizedTrackingURL.nonEmpty,
-                    dpdPostcode: normalizedPostcode.nonEmpty,
-                    dpdPostcodeCountry: catalog.sentPostcodeCountry(postcodeCountry, postcode: normalizedPostcode, for: selectedCarrier),
-                    phoneDigits: normalizedPhoneDigits.nonEmpty,
-                    providerPostcode: normalizedProviderPostcode
-                )
+                // The service takes a tracking service's postcode only for a parcel saved with the address its carrier
+                // needs; the link of a parcel followed without an account takes one of the two.
+                if addressChanged {
+                    try await change(nil)
+                    if givesHouseNumber { DeliveryAnalytics.shared.action("house-number-given", spot: "change") }
+                }
+                if !addressChanged || (provider != nil && !store.isGuest) { try await change(provider) }
                 dismiss()
             } catch {
                 errorMessage = localizer.errorMessage(error)

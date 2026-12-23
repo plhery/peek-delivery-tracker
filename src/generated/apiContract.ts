@@ -9421,6 +9421,38 @@ export const CARRIER_CAPABILITIES = {
           "placeholder": "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=…",
           "help": "A shipper's link to the trans-o-flex tracker that carries the postcode and house number opens the shipment without typing them."
         }
+      ],
+      "addressRequirements": [
+        {
+          "field": "dpdPostcode",
+          "validator": "swissOrFrancePostcode",
+          "whenTrackingNumber": "^(?:\\d{10}|\\d{17}|(?!\\d{17}49)\\d{24})$",
+          "optional": true,
+          "showsMore": true,
+          "label": "Delivery postcode",
+          "type": "text",
+          "placeholder": "10115",
+          "help": "trans-o-flex shows a shipment only with the delivery postcode and house number. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4,5}$",
+          "maxLength": 5,
+          "inputMode": "numeric",
+          "autoComplete": "postal-code"
+        },
+        {
+          "field": "houseNumber",
+          "validator": "houseNumber",
+          "whenTrackingNumber": "^(?:\\d{10}|\\d{17}|\\d{24})$",
+          "optional": true,
+          "showsMore": true,
+          "label": "House number",
+          "type": "text",
+          "placeholder": "12a",
+          "help": "trans-o-flex shows a shipment only with the house number of the delivery address. Without it, other sources are asked.",
+          "pattern": "^[0-9]{1,5}(?: ?[A-Za-z]{1,2})?(?: ?[-/] ?[0-9]{1,5}(?: ?[A-Za-z]{1,2})?)?$",
+          "maxLength": 10,
+          "inputMode": "text",
+          "autoComplete": "off"
+        }
       ]
     },
     "linkRules": [

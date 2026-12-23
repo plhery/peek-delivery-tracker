@@ -672,7 +672,8 @@ struct DeviceOrders {
 /// What an order's page does with the text in its number field. A number Add would save as it stands, with nothing to
 /// choose or give, is added to the order at once; anything more opens Add on the order with the text in it: several
 /// numbers, a shop's order number, a number of Amazon's, a pickup code or a placeholder, a number whose check digit
-/// is off, a carrier that asks for a postcode, a phone's digits or its own link, a shop link, or no number at all.
+/// is off, a carrier that asks for a postcode, a house number, a phone's digits or its own link, a shop link, or no number
+/// at all.
 enum OrderNumberEntry: Equatable {
     case direct(trackingNumber: String, carrier: CarrierID, trackingURL: String?)
     case sheet
@@ -689,6 +690,11 @@ enum OrderNumberEntry: Equatable {
               demo || !CarrierCatalog.isPlaceholderNumber(number),
               catalog.checkDigitTrouble(number) == nil else { return .sheet }
         var trackingURL: String?
+        if let address = catalog.addressForm(for: parsed.carrier, trackingNumber: parsed.trackingNumber, link: parsed.trackingURL) {
+            // The delivery address its carrier needs comes with a pasted link, or is given in Add.
+            guard address.given else { return .sheet }
+            trackingURL = address.trackingURL
+        }
         for requirement in catalog.requirements(for: parsed.carrier, trackingNumber: parsed.trackingNumber) {
             switch requirement.field {
             case .trackingURL:
@@ -697,7 +703,7 @@ enum OrderNumberEntry: Equatable {
                 guard requirement.accepts(value), let url = URL(string: value), url.scheme == "https", url.host != nil
                 else { return .sheet }
                 trackingURL = parsed.trackingURL
-            case .dpdPostcode, .phoneDigits:
+            case .dpdPostcode, .houseNumber, .phoneDigits:
                 return .sheet
             }
         }

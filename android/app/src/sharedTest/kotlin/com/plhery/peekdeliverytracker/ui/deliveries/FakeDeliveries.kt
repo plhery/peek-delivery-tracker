@@ -48,6 +48,7 @@ import com.plhery.peekdeliverytracker.core.NoteFileProblem
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.ParcelNotes
 import com.plhery.peekdeliverytracker.core.withoutFile
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackMemory
@@ -539,12 +540,15 @@ class FakeDeliveries(
         dpdPostcodeCountry: String?,
         providerPostcode: String?,
         phoneDigits: String?,
+        deliveryAddress: DeliveryAddress?,
     ) {
         changing?.await()
         failure?.let { throw it }
         if (trackingUrl != null) linkFailure?.let { throw it }
         carrierChanges += parcel.id to carrier
-        carrierRequests += CarrierChangeRequest(parcel.id, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits)
+        carrierRequests += CarrierChangeRequest(
+            parcel.id, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits, deliveryAddress,
+        )
         parcels.value = parcels.value.map {
             if (it.id != parcel.id) {
                 it
@@ -616,12 +620,15 @@ class FakeDeliveries(
         carrierFrom: CreatePackageRequestCarrierFrom?,
         asTyped: Boolean,
         shopSite: String?,
+        deliveryAddress: DeliveryAddress?,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
         if (trackingUrl != null) linkFailure?.let { throw it }
-        additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped)
+        additions += AdditionRequest(
+            trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped, deliveryAddress,
+        )
         carriersFrom += carrierFrom
         shopSites += shopSite
         if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
@@ -1061,7 +1068,7 @@ class FakeDeliveries(
 
     /**
      * What a carrier change sent: the parcel's id, the carrier, the link, the postcode and its country, a provider's
-     * postcode and the phone digits.
+     * postcode, the phone digits and the delivery address.
      */
     data class CarrierChangeRequest(
         val parcelId: UUID,
@@ -1071,11 +1078,12 @@ class FakeDeliveries(
         val dpdPostcodeCountry: String?,
         val providerPostcode: String?,
         val phoneDigits: String? = null,
+        val deliveryAddress: DeliveryAddress? = null,
     )
 
     /**
-     * What an addition sent: the number, the name, the carrier, the link, the postcode, its country, the phone digits
-     * and the country picked to look the number up for.
+     * What an addition sent: the number, the name, the carrier, the link, the postcode, its country, the phone digits,
+     * the country picked to look the number up for and the delivery address.
      */
     data class AdditionRequest(
         val trackingNumber: String,
@@ -1088,6 +1096,7 @@ class FakeDeliveries(
         val lookupCountry: String? = null,
         val order: UUID? = null,
         val asTyped: Boolean = false,
+        val deliveryAddress: DeliveryAddress? = null,
     )
 
     private companion object {

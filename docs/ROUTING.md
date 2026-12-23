@@ -1188,17 +1188,18 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   with lookups that gave the same digits, and only the key holder keeps them when the parcel
   goes to an account.
   trans-o-flex shows a parcel only with the postcode and the house number of its delivery address.
-  The website's Add, front door and carrier change ask for both, or for the house number alone when
-  a barcode carries its postcode (`addressForm` in [`carriers.ts`](../src/lib/carriers.ts)), also for
+  The website's Add, front door and carrier change, and the apps' Add and carrier change, ask for
+  both, or for the house number alone when a barcode carries its postcode (`addressForm` in
+  [`carriers.ts`](../src/lib/carriers.ts), `CarrierAddressForm` in the apps), also for
   a number nobody knew that only that carrier's shape explains this way. Both are optional until one
   is filled, and a pasted link that has them asks for nothing. The form sends the two values
   (`deliveryAddress`), and the server checks them and writes them into the carrier's own tracking link
   (`newPackageValues` in [`validation.ts`](../src/server/validation.ts)), which the parcel keeps as any
   pasted link (`tracking_url`): they reach that carrier's lookup alone, never a universal provider, a
-  shared link, a log line or an error report, and go with the parcel. The apps and assistants ask for
-  the link instead. Without either, the
+  shared link, a log line or an error report, and go with the parcel. Assistants, and
+  versions of the apps from before the house number, ask for the link instead. Without either, the
   carrier's check ends as `carrier:input_required`, and the parcel's page offers a guest to add the
-  house number at the front door, on the same link. An account's page offers it in the carrier change
+  house number, on the same link: at the front door on the web, in the carrier change in the apps. An account's page offers it in the carrier change
   for as long as the parcel's link lacks it. Where a tracking service asks for the postcode too, it is
   sent that one alone, never the house number.
   When the number points to one carrier, `routing.likely_carrier` names it once that carrier

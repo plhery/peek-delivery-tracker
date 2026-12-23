@@ -1174,7 +1174,7 @@ internal class DeliveriesState(
 
     /**
      * Add's `save()` for `request`: `form`'s number, named `label`, with its carrier (the one suggested once its field is
-     * filled in, [ParcelAddition.sentCarrier]), the link and the postcode it needs,
+     * filled in, [ParcelAddition.sentCarrier]), the link, the postcode or the delivery address it needs,
      * the postcode's country, the phone digits its carrier asks for and the country picked to look it up for, goes to
      * the store, in the app's scope while Add waits, which a window made again still hears of ([PageWork.add], by the
      * request's id). Where a link to a number on the site gave Add its text, as it opened or since, the save is counted
@@ -1187,7 +1187,10 @@ internal class DeliveriesState(
             val parcel = source.add(
                 form.parsed.trackingNumber, label, form.sentCarrier, form.sentTrackingUrl, form.sentPostcode, form.sentPostcodeCountry,
                 form.sentPhoneDigits, form.pickedLookupCountry, request.order, form.carrierFrom, asTyped = form.parsed.unrecognized,
+                deliveryAddress = form.sentDeliveryAddress,
             )
+            // That one went with a parcel, never the number itself.
+            if (form.sentDeliveryAddress != null) source.action(HOUSE_NUMBER_GIVEN, spot = "add")
             if (form.parsed.unrecognized) source.action("parcel-add-unrecognized")
             if (trackLink) source.action("track-link-add", spot = TRACK_LINK_SPOT)
             // The order became this parcel: its card goes, and the orders are read again.
@@ -2194,18 +2197,21 @@ internal class DeliveriesState(
 
     /**
      * The editor's Save (`save()`), for `change`: the carrier, the link, the postcode and the phone digits it needs, the
-     * postcode's country and a provider's postcode go to the store, in the app's scope while the editor waits, which a window made
-     * again still hears of ([PageWork], by the request's id). Saved, the editor closes ([leavePage]); failed, it says
+     * postcode's country and a provider's postcode go to the store, in the app's scope while the editor waits, in one save
+     * or two ([CarrierChange.saves]), which a window made again still hears of ([PageWork], by the request's id). Saved, the editor closes ([leavePage]); failed, it says
      * why in its own words, as `localizer.errorMessage(error)` does, for another try.
      */
     fun saveCarrier(request: CarrierEditorRequest, change: CarrierChange) {
         if (!change.canSave || carrierEditor?.id != request.id) return
         val parcel = change.parcel
         source.pageWork.run(request.id, source.scope, source::errorMessage, cards = emptyList()) {
-            source.changeCarrier(
-                parcel, change.selectedCarrier, change.sentTrackingUrl, change.sentPostcode, change.sentPostcodeCountry,
-                change.normalizedProviderPostcode, change.sentPhoneDigits,
-            )
+            change.saves(guest = source.isGuest).forEachIndexed { index, provider ->
+                source.changeCarrier(
+                    parcel, change.selectedCarrier, change.sentTrackingUrl, change.sentPostcode, change.sentPostcodeCountry,
+                    provider, change.sentPhoneDigits, change.sentDeliveryAddress,
+                )
+                if (index == 0 && change.givesHouseNumber) source.action(HOUSE_NUMBER_GIVEN, spot = "change")
+            }
         }
     }
 

@@ -111,9 +111,9 @@ export function appInputField(field: ScraperInputField): CarrierInputField {
 }
 
 /**
- * A carrier's requirements for a number as the apps ask them: all of them, unless one is a field the apps don't
- * ask yet (trans-o-flex's house number). Then only a link is asked, since part of an address finds nothing and a
- * shipper's link can carry the rest.
+ * A carrier's requirements for a number as the apps ask them one by one: all of them, unless one is a field a parcel is
+ * never sent with alone (trans-o-flex's house number, which goes with the postcode as an address: `addressForm`). Then
+ * only a link is asked, since part of an address finds nothing and a shipper's link can carry the rest.
  */
 export function askableRequirements<T extends { field: string }>(requirements: readonly T[]): T[] {
   return requirements.some(({ field }) => !APP_INPUT_FIELDS.has(field))
@@ -176,8 +176,8 @@ export interface AddressForm {
 /**
  * The delivery postcode and house number, for a carrier that shows a parcel only with both (trans-o-flex). Peek has no
  * house number of its own: the server writes the two into the carrier's tracking link, as its shippers send it, which
- * the parcel keeps for that carrier's lookup alone and never shows on a shared link. So the server and the phones' apps
- * still ask for the link (`askableRequirements`). Null for any other carrier or number.
+ * the parcel keeps for that carrier's lookup alone and never shows on a shared link. The phones' apps mirror it
+ * (`CarrierAddressForm`); the server and assistants ask for the link (`askableRequirements`). Null for any other carrier or number.
  */
 export function addressForm(carrierId: CarrierId, typedNumber: string, link: string | undefined, typed: TypedAddress): AddressForm | null {
   if (!takesAddress(carrierId, typedNumber)) return null;

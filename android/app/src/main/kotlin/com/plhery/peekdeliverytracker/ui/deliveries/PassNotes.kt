@@ -44,6 +44,7 @@ import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.amazonShippingHistoryExpired
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.awaitedCarrier
 import com.plhery.peekdeliverytracker.core.servedElsewhere
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
@@ -326,6 +327,9 @@ internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modif
  *   `working`), and the carrier's change for a refused number or one its carrier has not known for two days. For that
  *   one, Delete too where the page offers it (`onDelete`), waiting while a change is saved.
  *
+ * Nothing for a check that lacked the house number the page asks for above ([asksHouseNumber], [guest] a parcel followed
+ * without an account).
+ *
  * The carrier's changes open the editor (`onEditCarrier`), the switch moves the parcel or opens it, and Delete asks
  * first, as the ••• menu's does, TalkBack coming back to the button that did.
  */
@@ -340,6 +344,7 @@ internal fun TrackingNotes(
     onDelete: ((AccessibilityFocus) -> Unit)? = null,
     onCarrierPage: (String) -> Unit = {},
     amazonGuideUrl: String? = null,
+    guest: Boolean = false,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -395,6 +400,7 @@ internal fun TrackingNotes(
         return
     }
     val error = parcel.syncError ?: return
+    if (error == "carrier:input_required" && editable && parcel.asksHouseNumber(catalog, linked = guest)) return
     // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
     val claiming = if (error == "carrier:refused_number") catalog.claimingCarrier(parcel.trackingNumber, besides = parcel.carrier) else null
     // A carrier that could not be reached yet for a parcel with no scans: Peek keeps trying.
@@ -492,10 +498,18 @@ private val BUTTON_SPACING = 8.dp
 private val LABEL_SPACING = 6.dp
 private const val COPIED_DURATION = 2_000L
 
+/**
+ * The house number a carrier shows a parcel only with, asked for and given: counted by where (`add`, the parcel's `page`,
+ * the carrier's `change`), never with the number itself.
+ */
+internal const val HOUSE_NUMBER_SHOWN = "house-number-shown"
+internal const val HOUSE_NUMBER_GIVEN = "house-number-given"
+
 /** The test tags of the page's notes, its pickup card and its buttons. */
 const val PAGE_POSTCODE = "parcelPage.postcode"
 const val PAGE_POSTCODE_MORE = "parcelPage.postcodeMore"
 const val PAGE_PHONE_DIGITS_MORE = "parcelPage.phoneDigitsMore"
+const val PAGE_HOUSE_NUMBER = "parcelPage.houseNumber"
 const val PAGE_PICKUP = "parcelPage.pickup"
 const val PAGE_PICKUP_POINT = "parcelPage.pickupPoint"
 const val PAGE_PICKUP_DIRECTIONS = "parcelPage.pickupDirections"

@@ -101,6 +101,7 @@ import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.shopSays
+import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -163,8 +164,8 @@ internal class PassBell(
  *   TalkBack's way in.
  * - The carrier the app swapped from, one parcel under two numbers ([SameParcelNotice]) where `sameParcel` asks, and what
  *   the parcel's carrier needs (B-S73, B-S74) where it is the reader's to change. The name, which a tap renames (B-G01), beside the stamp; the sender and who delivers; the postcode the
- *   carrier refused or couldn't check (B-ST09), and that the carrier shows more with one, or else with the last 4
- *   digits of a phone; the status, the shop's word on where it stands apart from the carrier's ([shopSays]), and its date;
+ *   carrier refused or couldn't check (B-ST09), that the carrier shows more with one, or else with the last 4
+ *   digits of a phone, and that it shows the parcel only with the house number of the delivery address; the status, the shop's word on where it stands apart from the carrier's ([shopSays]), and its date;
  *   that the sender still has it; what the carrier waits on; that the scans are made up (B-ST11); the journey's steps.
  *
  * `atlas` is null until it is read, `sample` is the made-up parcel nothing on can change or share, `readerLink`
@@ -180,7 +181,7 @@ internal class PassBell(
  * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows,
  * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it,
  * `onShopShown` the pill naming the parcel's shop by its carrier, by shop ([reason]), and `onShopStageShown` the line with
- * the shop's word, by shop ([shopPageReason]).
+ * the shop's word, by shop ([shopPageReason]), and `onHouseNumberShown` the house number asked for.
  *
  * `peekAiDoubt`, Peek AI's doubt on the carrier's date as TalkBack hears it ("Peek AI: maybe later",
  * `parcelPeekAiDoubt`): its "?" after the date the pass gives, while the reader shows Peek AI.
@@ -214,6 +215,7 @@ internal fun LivePassCard(
     check: ParcelCheck = ParcelCheck.None,
     onShopShown: ((reason: String) -> Unit)? = null,
     onShopStageShown: ((reason: String) -> Unit)? = null,
+    onHouseNumberShown: (() -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -474,6 +476,15 @@ internal fun LivePassCard(
                     localizer.text("detail.phoneDigitsShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.phoneDigitsAction"),
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
+                ) { onEditCarrier(null, it) }
+            }
+            // Its carrier shows it only with the house number of the delivery address, which its owner can add.
+            if (editable && parcel.asksHouseNumber(identities.catalog, linked = guest)) {
+                LaunchedEffect(parcel.id) { onHouseNumberShown?.invoke() }
+                PostcodeNote(
+                    localizer.text("detail.houseNumberAsked", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
+                    localizer.text("detail.houseNumberAction"),
+                    Modifier.testTag(PAGE_HOUSE_NUMBER),
                 ) { onEditCarrier(null, it) }
             }
             // A carrier that wrote its route ahead: its plan past the scans, its stage and day, as no scan, or, with no such

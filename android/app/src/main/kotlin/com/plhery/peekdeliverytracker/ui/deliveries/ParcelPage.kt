@@ -512,6 +512,7 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         onTrackSuggested = { state.trackSuggested(it, parcel.label) }, sameParcel = sameParcel,
         onPromptShown = { state.source.action(it) },
         onPostcodeAskShown = { state.source.action("parcel-link-postcode-shown", reason = it) },
+        onHouseNumberShown = { state.source.action(HOUSE_NUMBER_SHOWN, spot = "page") },
         check = state.source.parcelCheck(parcel),
         // The pill naming its shop, once for each parcel while the app runs.
         onShopShown = { if (ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, parcel.id)) state.source.action(ShopShown.BADGE_PAGE_SHOWN, reason = it) },
@@ -627,6 +628,7 @@ private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID
             state.source.feedbacks.of(pageId)?.visited(name)
         },
         amazonGuideUrl = if (guidePages()) CarrierCatalog.amazonGuideUrl(state.source.linkBaseUrl, LocalLanguage.current) else null,
+        guest = state.source.isGuest,
     )
 }
 

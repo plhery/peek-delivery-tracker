@@ -417,6 +417,7 @@ final class DeliveryAPIClient {
         id: UUID,
         carrier: CarrierID,
         trackingURL: String?,
+        deliveryAddress: DeliveryAddress? = nil,
         dpdPostcode: String?,
         dpdPostcodeCountry: String?,
         phoneDigits: String? = nil,
@@ -428,6 +429,7 @@ final class DeliveryAPIClient {
             body: ChangePackageCarrierRequest(
                 carrier: carrier,
                 trackingURL: trackingURL,
+                deliveryAddress: deliveryAddress,
                 dpdPostcode: dpdPostcode,
                 dpdPostcodeCountry: dpdPostcodeCountry,
                 phoneDigits: phoneDigits,

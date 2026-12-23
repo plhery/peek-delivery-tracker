@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
@@ -890,7 +891,7 @@ class DeviceParcels(
         val response = client.lookup(
             PublicLookupRequest(
                 trackingNumber = request.trackingNumber, carrier = request.carrier,
-                trackingUrl = request.trackingUrl, dpdPostcode = request.dpdPostcode,
+                trackingUrl = request.trackingUrl, deliveryAddress = request.deliveryAddress, dpdPostcode = request.dpdPostcode,
                 dpdPostcodeCountry = request.dpdPostcodeCountry, phoneDigits = request.phoneDigits,
                 lookupCountryHint = request.lookupCountryHint, language = language().rawValue,
                 // Who named the carrier, from Add only: a lookup again or a carrier change sends none.
@@ -1286,7 +1287,7 @@ class DeviceParcels(
     }
 
     /**
-     * Follows the same number with another carrier, link, postcode or phone digits. The parcel's own link moves to it
+     * Follows the same number with another carrier, link, postcode, delivery address or phone digits. The parcel's own link moves to it
      * (`PATCH …/carrier`), keeping its address, sharing and notifications, as on the website; where the service no
      * longer has that link for its key, a new lookup takes the old one's place and name. The postcode the link asks
      * for or suggests, given alone for the carrier that asks, goes to the link instead (`POST …/postcode`), as on the
@@ -1304,6 +1305,7 @@ class DeviceParcels(
         dpdPostcodeCountry: String? = null,
         phoneDigits: String? = null,
         providerPostcode: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ): Parcel {
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change.
         val entry = entries.firstOrNull { it.parcel.id == id }
@@ -1311,7 +1313,7 @@ class DeviceParcels(
         val key = keys.keyOf(entry.linkId)
         val move = client?.changeCarrier
         val postcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
-        val answer = entry.parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode)
+        val answer = entry.parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode, deliveryAddress)
         val give = client?.addPostcode?.takeIf { answer != null }
         if (key != null && (move != null || give != null)) {
             entries.firstOrNull {
@@ -1330,8 +1332,9 @@ class DeviceParcels(
         }
         if (key != null && move != null) {
             val change = ParcelLinkCarrierRequest(
-                carrier = carrier, trackingUrl = trackingUrl, dpdPostcode = dpdPostcode, dpdPostcodeCountry = dpdPostcodeCountry,
-                phoneDigits = phoneDigits, lookupCountryHint = ParcelLookupCountry.hint(region()), language = language().rawValue,
+                carrier = carrier, trackingUrl = trackingUrl, deliveryAddress = deliveryAddress, dpdPostcode = dpdPostcode,
+                dpdPostcodeCountry = dpdPostcodeCountry, phoneDigits = phoneDigits, lookupCountryHint = ParcelLookupCountry.hint(region()),
+                language = language().rawValue,
             )
             val response = move(entry.linkId, key, change)
             if (response != null) {
@@ -1346,8 +1349,8 @@ class DeviceParcels(
         val added = lookUp(
             CreatePackageRequest(
                 trackingNumber = entry.parcel.trackingNumber, label = entry.label, carrier = carrier,
-                trackingUrl = trackingUrl, dpdPostcode = dpdPostcode, dpdPostcodeCountry = dpdPostcodeCountry,
-                phoneDigits = phoneDigits, lookupCountryHint = ParcelLookupCountry.hint(region()),
+                trackingUrl = trackingUrl, deliveryAddress = deliveryAddress, dpdPostcode = dpdPostcode,
+                dpdPostcodeCountry = dpdPostcodeCountry, phoneDigits = phoneDigits, lookupCountryHint = ParcelLookupCountry.hint(region()),
             ),
             replacing = id,
         )

@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.EventPlace
 import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
@@ -97,7 +98,7 @@ class DemoRepository(
             lastSyncedAt = now,
             syncStatus = SyncStatus.Ok,
             syncError = null,
-            trackingUrl = request.trackingUrl,
+            trackingUrl = request.deliveryAddress?.let { CarrierCatalog.shared.addressLink(carrier, request.trackingNumber, it) } ?: request.trackingUrl,
             dpdPostcode = request.dpdPostcode,
             phoneDigits = request.phoneDigits,
             carrierData = startingCarrierData(request.trackingNumber, postcode = request.dpdPostcode, country = request.dpdPostcodeCountry),
@@ -162,11 +163,12 @@ class DemoRepository(
         dpdPostcode: String?,
         dpdPostcodeCountry: String?,
         phoneDigits: String? = null,
+        deliveryAddress: DeliveryAddress? = null,
     ): Parcel =
         update(id) { parcel ->
             parcel.copy(
                 carrier = carrier,
-                trackingUrl = trackingUrl,
+                trackingUrl = deliveryAddress?.let { CarrierCatalog.shared.addressLink(carrier, parcel.trackingNumber, it) } ?: trackingUrl,
                 dpdPostcode = dpdPostcode,
                 phoneDigits = phoneDigits,
                 expectedDelivery = null,

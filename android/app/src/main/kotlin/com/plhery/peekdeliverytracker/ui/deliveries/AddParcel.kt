@@ -160,6 +160,7 @@ import com.plhery.peekdeliverytracker.core.NumberInText
 import com.plhery.peekdeliverytracker.core.NumberRefusals
 import com.plhery.peekdeliverytracker.core.OrderShop
 import com.plhery.peekdeliverytracker.core.ParcelAddition
+import com.plhery.peekdeliverytracker.core.ParcelAddressInput
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.PostcodeFill
 import com.plhery.peekdeliverytracker.core.ShopLinkNotice
@@ -309,6 +310,7 @@ internal class AddForm(
     shopImportShown: String? = null,
     waysShown: Boolean = false,
     existingShown: String? = null,
+    addressInput: ParcelAddressInput = ParcelAddressInput(),
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
@@ -331,6 +333,9 @@ internal class AddForm(
 
     /** The last 4 digits of a phone, for a carrier that shows a parcel only with them; sent only while its field shows. */
     var phoneDigits by mutableStateOf(phoneDigits)
+
+    /** The postcode and house number typed for a carrier whose link takes them, each kept for its carrier. */
+    var addressInput by mutableStateOf(addressInput)
 
     /** The number the phone digits go with: another one starts them empty (`ParcelPhoneInput`). */
     var digitsNumber = digitsNumber
@@ -377,7 +382,7 @@ internal class AddForm(
     fun addition(demo: Boolean, catalog: CarrierCatalog, region: String?, lookupCountry: String?) = ParcelAddition(
         trackingInput, pick, carrierOverride, asTyped, recognition, refusedQuestion, verifiedCarrier, trackingUrl,
         phoneDigits = phoneDigits, demo = demo, catalog = catalog, region = region, deviceLookupCountry = lookupCountry,
-        pickedCountry = pickedCountry,
+        pickedCountry = pickedCountry, addressInput = addressInput,
     ).withPostcode(postcodes, postcodeFills)
 
     /** Takes the text, the number chosen, the carrier chosen and recognition from `addition`. */
@@ -417,6 +422,7 @@ internal class AddForm(
                     it.shopImportShown ?: NONE,
                     it.waysShown,
                     it.existingShown ?: NONE,
+                    it.addressInput.kept,
                 )
             },
             restore = {
@@ -444,6 +450,7 @@ internal class AddForm(
                     if (it.size > 30) kept(30) else null,
                     it.size > 31 && it[31] as Boolean,
                     if (it.size > 32) kept(32) else null,
+                    if (it.size > 33) ParcelAddressInput.from(texts(33)) else ParcelAddressInput(),
                 )
             },
         )
@@ -940,6 +947,11 @@ private class AddActions(
      */
     fun endEditing() {
         focusManager.clearFocus()
+    }
+
+    /** The house number's Next: the name. */
+    fun submitHouseNumber() {
+        focus.request(ParcelAddition.Field.Label)
     }
 
     /** The name's Done: Add, or the wait for the shop it offers, where it can, else back to the number. */
@@ -1876,6 +1888,8 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                 RequirementField(
                     localized("add.requirement.dpdPostcode"),
                     when {
+                        // The line under a house number asked for with the postcode speaks for both.
+                        addition.address?.together == true -> null
                         // The carrier the check suggests may have the parcel: its postcode is what it takes to ask it.
                         addition.suggestedCarrier != null -> localizer.text("detail.inputSuggested", mapOf("carrier" to carrierName))
                         requirement.isOptional -> localizer.text(catalog.optionalPostcodeHelpKey(carrier), mapOf("carrier" to carrierName))
@@ -1902,8 +1916,15 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                         )
                     }
                     AddTextField(
-                        value = addition.deliveryPostcode,
-                        onValueChange = { form.postcodes = form.postcodes.with(carrier, requirement.typedValue(it)) },
+                        value = addition.fieldPostcode,
+                        onValueChange = {
+                            val typed = requirement.typedValue(it)
+                            if (addition.address != null) {
+                                form.addressInput = addition.typingAddressPostcode(typed)
+                            } else {
+                                form.postcodes = form.postcodes.with(carrier, typed)
+                            }
+                        },
                         kept = remember(requirement) { KeptTyping(requirement::typedValue) },
                         placeholder = addition.postcodeExample(requirement).orEmpty(),
                         label = localized("add.requirement.dpdPostcode"),
@@ -1929,6 +1950,10 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                 if (suggestion != null) {
                     // It brings the country it was given from, chosen beside it as the reader took it.
                     UsePostcodeButton(suggestion.postcode, ADD_USE_POSTCODE) {
+                        if (addition.address != null) {
+                            form.addressInput = addition.typingAddressPostcode(suggestion.postcode)
+                            return@UsePostcodeButton
+                        }
                         form.postcodeFills += carrier to fill.fill(suggestion.postcode, suggestion.country)
                         val postcodes = form.postcodes.with(carrier, suggestion.postcode)
                         form.postcodes = suggestion.country?.let { postcodes.withCountry(carrier, it) } ?: postcodes
@@ -1937,7 +1962,7 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                 // Without an account every suggestion is this phone's own, so it can forget one this field was filled
                 // with. Every field holding it, typed or filled, this one too, empties and starts afresh when its
                 // carrier's details come up again; until then nothing fills this one or is offered in it.
-                if (state.source.isGuest && fill.holds(addition.deliveryPostcode)) {
+                if (state.source.isGuest && addition.address == null && fill.holds(addition.deliveryPostcode)) {
                     TintedButton(
                         AnnotatedString(localized("add.forgetPostcode")),
                         {
@@ -1953,6 +1978,8 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
                 }
             }
         }
+        val house = addition.houseNumberRequirement
+        if (house != null) HouseNumberField(state, addition, form, house, focus, actions)
         val digits = addition.phoneDigitsRequirement
         if (digits != null) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1994,6 +2021,60 @@ private fun RequiredDetails(state: DeliveriesState, addition: ParcelAddition, fo
     }
 }
 
+/**
+ * The house number of the delivery address, for a carrier that shows a parcel only with it. One no address has says what
+ * to type instead once its field was left. The ask is counted once as it shows.
+ */
+@Composable
+private fun HouseNumberField(
+    state: DeliveriesState,
+    addition: ParcelAddition,
+    form: AddForm,
+    requirement: CarrierRequirement,
+    focus: AddFocus,
+    actions: AddActions,
+) {
+    val localizer = LocalLocalizer.current
+    val carrier = addition.catalog.info(addition.inputCarrier, LocalLanguage.current).displayName
+    val inside = focus.focused == ParcelAddition.Field.HouseNumber
+    var left by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(inside) { if (!inside) left = addition.houseNumber }
+    var counted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!counted) state.source.action(HOUSE_NUMBER_SHOWN, spot = "add")
+        counted = true
+    }
+    val wrong = !inside && left == addition.houseNumber && !requirement.isSatisfied(addition.houseNumber) && addition.houseNumber.isNotEmpty()
+    RequirementField(
+        localized("add.requirement.houseNumber"),
+        when {
+            wrong -> localized("error.houseNumber")
+            addition.address?.together == true -> localizer.text("add.requirement.addressHelp", mapOf("carrier" to carrier))
+            else -> localizer.text("add.requirement.houseNumberHelp", mapOf("carrier" to carrier))
+        },
+        optional = requirement.isOptional,
+        warning = wrong,
+    ) {
+        AddTextField(
+            value = addition.houseNumber,
+            onValueChange = { form.addressInput = addition.typingHouseNumber(requirement.typedValue(it)) },
+            kept = remember(requirement) { KeptTyping(requirement::typedValue) },
+            placeholder = requirement.placeholder.orEmpty(),
+            label = localized("add.requirement.houseNumber"),
+            tag = ADD_HOUSE_NUMBER,
+            field = ParcelAddition.Field.HouseNumber,
+            focus = focus,
+            actions = actions,
+            keyboard = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Next),
+            onSubmit = actions::submitHouseNumber,
+            framed = false,
+            suggestions = false,
+            monospacedDigits = true,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
 /** The lock and `door.phoneDigits.private` in caption, in the secondary grey, read as one line. */
 @Composable
 private fun PhoneDigitsPrivate() {
@@ -2013,10 +2094,17 @@ private fun PhoneDigitsPrivate() {
 
 /**
  * `requirementField`: its title in subheadline semibold, "Optional" beside it where it is, the field raised with
- * 12-point corners and a hairline, and what it is for under it.
+ * 12-point corners and a hairline, and what it is for under it, none where another field's line speaks for both;
+ * [warning], the line in ochre says what is wrong with what was typed.
  */
 @Composable
-private fun RequirementField(title: String, help: String, optional: Boolean = false, field: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+private fun RequirementField(
+    title: String,
+    help: String?,
+    optional: Boolean = false,
+    warning: Boolean = false,
+    field: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val shape = ContinuousRoundedShape(12.dp)
@@ -2034,7 +2122,9 @@ private fun RequirementField(title: String, help: String, optional: Boolean = fa
             verticalAlignment = Alignment.CenterVertically,
             content = field,
         )
-        Text(help, color = colors.secondaryText, style = type.caption.sfLines())
+        if (help != null) {
+            Text(help, color = if (warning) colors.resolve(ExperimentalPalette.ochre) else colors.secondaryText, style = type.caption.sfLines())
+        }
     }
 }
 
@@ -2541,6 +2631,7 @@ internal const val ADD_COUNTRY = "addParcel.country"
 internal const val ADD_COUNTRY_DIVIDER = "addParcel.country.divider"
 internal const val ADD_USE_POSTCODE = "addParcel.usePostcode"
 internal const val ADD_FORGET_POSTCODE = "addParcel.forgetPostcode"
+internal const val ADD_HOUSE_NUMBER = "addParcel.houseNumber"
 internal const val ADD_PHONE_DIGITS = "addParcel.phoneDigits"
 internal const val ADD_PHONE_DIGITS_PRIVATE = "addParcel.phoneDigitsPrivate"
 internal const val ADD_ERROR = "addParcel.error"

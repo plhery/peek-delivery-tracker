@@ -31,7 +31,10 @@ data class CarrierRequirement(
         @SerialName("dpdPostcode") DpdPostcode("dpdPostcode"),
 
         /** The last 4 digits of the recipient's or sender's phone, which J&T Express Mexico and China show a parcel with. */
-        @SerialName("phoneDigits") PhoneDigits("phoneDigits");
+        @SerialName("phoneDigits") PhoneDigits("phoneDigits"),
+
+        /** The house number of the delivery address, which trans-o-flex shows a parcel with beside the postcode. */
+        @SerialName("houseNumber") HouseNumber("houseNumber");
 
         companion object {
             fun fromRawValue(rawValue: String): Field? = entries.firstOrNull { it.rawValue == rawValue }
@@ -47,8 +50,11 @@ data class CarrierRequirement(
         } else if (takesAnyPostcode) {
             // As the country writes it: capitals, one space between groups.
             value = value.uppercase().splitOnWhitespace().joinToString(" ")
+        } else if (field == Field.HouseNumber) {
+            // "12  a" is "12 a"; its letters stay as typed.
+            value = value.splitOnWhitespace().joinToString(" ")
         }
-        if (maxLength != null) {
+        if (maxLength != null && field != Field.HouseNumber) {
             value = value.characterPrefix(maxLength)
         }
         return value
@@ -59,9 +65,10 @@ data class CarrierRequirement(
 
     /**
      * The value a field keeps while it is typed: `normalizedValue`, with the space a postcode in two groups
-     * ("SW1A 1AA") needs before its second group.
+     * ("SW1A 1AA") needs before its second group. A house number stays as typed ("12 a"), as long as its field holds.
      */
     fun typedValue(rawValue: String): String {
+        if (field == Field.HouseNumber) return if (maxLength != null) rawValue.characterPrefix(maxLength) else rawValue
         val value = normalizedValue(rawValue)
         if (!takesAnyPostcode || rawValue.lastCharacter()?.isWhitespaceCharacter != true ||
             value.isEmpty() || value.characterCount >= (maxLength ?: Int.MAX_VALUE)
@@ -80,6 +87,8 @@ data class CarrierRequirement(
         var value = rawValue.trimmingWhitespacesAndNewlines()
         if (inputMode == "numeric") {
             value = value.filteringNumbers()
+        } else if (field == Field.HouseNumber) {
+            value = normalizedValue(value)
         }
         if (value.isEmpty()) return false
         if (maxLength != null && value.characterCount > maxLength) return false
@@ -192,6 +201,8 @@ data class CarrierDefinition(
         val mode: String,
         val adapter: String? = null,
         val requirements: List<CarrierRequirement>? = null,
+        /** The delivery postcode and house number of a carrier whose link the service builds from them ([CarrierAddressForm]). */
+        val addressRequirements: List<CarrierRequirement>? = null,
         /** Present when the carrier can recognize a number; no two carriers share a rank. */
         val recognitionRank: Int? = null,
         /** The numbers that recognition can answer; the carrier's rules only suggest it for others. */

@@ -141,7 +141,6 @@ import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.returnInProgress
 import com.plhery.peekdeliverytracker.core.returnShop
-import com.plhery.peekdeliverytracker.core.returnStart
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
@@ -685,9 +684,11 @@ private fun LinkShared(
                     val words = response.link.giftWords
                     GiftNote(route?.note ?: words?.note, route?.from ?: words?.from, route?.name ?: words?.name)
                 }
-                // On a return, the words that started it say why.
+                // After a missed delivery or a problem, or on a return, the carrier's words say why. A wrapped gift tells none.
                 if (!wrapped) {
-                    parcel.returnStart?.quotedWords?.let { CarrierSaysNote(it, parcel.returnShop ?: checkedCarrier, Modifier.testTag(LINK_CARRIER_SAYS)) }
+                    carrierSays(parcel)?.quotedWords?.let { words ->
+                        CarrierSaysNote(words, parcel.returnShop?.takeIf { parcel.returnInProgress } ?: checkedCarrier, Modifier.testTag(LINK_CARRIER_SAYS))
+                    }
                 }
                 // A gift cannot be kept before it is delivered: that would show its number.
                 Keeping(source, state, response, keeping, keepable = response.link.canKeep && !wrapped, followable = !wrapped)

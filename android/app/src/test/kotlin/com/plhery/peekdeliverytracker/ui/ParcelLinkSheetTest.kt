@@ -810,6 +810,38 @@ class ParcelLinkSheetTest {
         assertEquals(1, links.actions.count { it == "carrier-refusal-shown" })
     }
 
+    // As src/peek/ParcelPage.test.tsx: after a missed delivery or a problem, the carrier's words; none on the way, none of a wrapped gift.
+    @Test
+    fun aMissedDeliveryOrAProblemQuotesTheCarrierOnALinkThatIsNoSurprise() {
+        val viewer = LinkFixtures.viewer()
+        val gift = LinkFixtures.wrappedGift()
+        val scan = viewer.parcel.trackingEvents.first()
+        fun PublicParcelResponse.last(stage: TrackingStage, words: String) =
+            copy(parcel = parcel.copy(trackingEvents = listOf(scan.copy(packageId = parcel.id, stage = stage, description = words))))
+        var answer = viewer
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) gift.last(TrackingStage.FailedAttempt, "Nobody was home") else answer } })
+        val dpd = mapOf("carrier" to CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName)
+        fun close() {
+            compose.onNodeWithTag(LINK_CLOSE).performClick()
+            settle()
+        }
+        open()
+        assertFalse(exists(LINK_CARRIER_SAYS))
+        for ((stage, words) in listOf(TrackingStage.FailedAttempt to "Nobody was home", TrackingStage.Exception to "The address is incomplete")) {
+            close()
+            answer = viewer.last(stage, words)
+            open()
+            assertTrue("$stage", exists(LINK_CARRIER_SAYS))
+            assertTrue(shows(text("link.carrierSays", dpd)))
+            assertTrue(shows("“$words”"))
+        }
+        close()
+        open(giftId)
+        assertTrue(exists(LINK_GIFT_CARD))
+        assertFalse(exists(LINK_CARRIER_SAYS))
+        assertFalse(shows("Nobody was home"))
+    }
+
     // As src/peek/ParcelPage.test.tsx: a return's card sends its reader to the sender, and the words that started it say why.
     @Test
     fun aLinkOnItsWayBackSaysWhyAndWhoToAskAndOnceBackOnlyWhoToAsk() {

@@ -85,7 +85,7 @@ Strona XDP nie podaje numeru telefonu. Aplikacja wspomina o płatnych połączen
 
 ## Śledzenie przesyłek XDP w Peek
 
-[Peek](/) rozpoznaje numer `ZDB` (z początkowym `0` lub bez) od razu jako XDP. Linki z `xdp.co.uk` (`/track/` z numerem lub `track.php?c=`) także działają, ale kod pocztowy z linku nie jest pobierany.
+[Peek](/) rozpoznaje numer `ZDB` (z początkowym `0` lub bez) od razu jako XDP. Linki z `xdp.co.uk` (`/track/` z numerem lub `track.php?c=`) także działają; dodaj kod pocztowy, jeśli Peek o niego poprosi.
 
 Peek pokazuje dla XDP opcjonalne pole „Kod pocztowy odbiorcy”. Bez kodu pocztowego w ogóle nie pyta XDP i śledzi paczkę wyłącznie przez [uniwersalne usługi śledzenia](guide:universal-tracker). Z kodem pocztowym Peek czyta stronę XDP bezpośrednio, przekazując kod do XDP i w razie potrzeby do usług śledzenia. XDP odpowiada na błędny kod pocztowy tak samo jak na nieznany numer: sprawdź oba.
 

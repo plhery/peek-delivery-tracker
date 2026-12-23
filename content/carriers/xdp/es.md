@@ -85,7 +85,7 @@ La web de XDP no publica teléfono. Su app menciona llamadas de tarificación es
 
 ## Seguir paquetes de XDP con Peek
 
-[Peek](/) reconoce al instante un número `ZDB` (con o sin `0` inicial) como de XDP. Los enlaces de `xdp.co.uk` (`/track/` seguido del número o `track.php?c=`) también funcionan, aunque no se extrae el código postal del enlace.
+[Peek](/) reconoce al instante un número `ZDB` (con o sin `0` inicial) como de XDP. Los enlaces de `xdp.co.uk` (`/track/` seguido del número o `track.php?c=`) también funcionan; añade el código postal si Peek te lo pide.
 
 Peek muestra un campo opcional «Código postal de entrega» para XDP. Sin código postal no consulta a XDP en absoluto y el paquete se sigue solo mediante [servicios universales de seguimiento](guide:universal-tracker). Con él, Peek lee directamente la página de seguimiento de XDP y envía el código postal a XDP y, si hace falta, a servicios de seguimiento. XDP responde a un código postal incorrecto igual que a un número desconocido: comprueba ambos.
 

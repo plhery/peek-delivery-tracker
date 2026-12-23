@@ -85,7 +85,7 @@ O site da XDP não informa telefone. O aplicativo menciona ligações com tarifa
 
 ## Acompanhe encomendas da XDP com o Peek
 
-O [Peek](/) reconhece na hora códigos iniciados por `ZDB` como da XDP. Links de xdp.co.uk (`/track/` seguido do código, ou `track.php?c=`) também funcionam, embora qualquer código postal incluído no link não seja aproveitado.
+O [Peek](/) reconhece na hora códigos iniciados por `ZDB` como da XDP. Links de xdp.co.uk (`/track/` seguido do código, ou `track.php?c=`) também funcionam; informe o código postal se o Peek pedir.
 
 O Peek exibe um campo opcional "Código postal de entrega ou coleta" para a XDP. Sem código postal, a XDP não é consultada e o pacote é acompanhado apenas por [serviços universais de rastreamento](guide:universal-tracker). Com o código postal preenchido, o Peek lê a página de rastreamento da XDP e envia o código postal à XDP e, quando necessário, aos serviços de rastreamento. A XDP responde a um código postal errado da mesma forma que a um número desconhecido, então confira os dois.
 

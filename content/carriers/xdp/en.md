@@ -85,7 +85,7 @@ XDP's website gives no phone number. Its app mentions calls charged at a premium
 
 ## Tracking XDP parcels with Peek
 
-[Peek](/) recognises a `ZDB` number (`ZDB` plus three letters and six digits, with or without a leading `0`) straight away as XDP's and shows "Detected carrier". Links from xdp.co.uk (`/track/` followed by the number, or `track.php?c=`) work too, though a postcode inside the link isn't taken.
+[Peek](/) recognises a `ZDB` number (`ZDB` plus three letters and six digits, with or without a leading `0`) straight away as XDP's and shows "Detected carrier". Links from xdp.co.uk (`/track/` followed by the number, or `track.php?c=`) work too; add the postcode if Peek asks for it.
 
 Peek shows an optional "Delivery or collection postcode" field for XDP. Without a postcode, XDP isn't asked at all and the parcel is followed only through [universal tracking services](guide:universal-tracker). With it, Peek reads XDP's tracking page; the postcode is sent to XDP and, when needed, to tracking services. XDP answers a wrong postcode as it does an unknown number, so check both.
 

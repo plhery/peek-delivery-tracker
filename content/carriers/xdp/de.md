@@ -85,7 +85,7 @@ Auf XDPs Website steht keine Telefonnummer. Die App erwähnt kostenpflichtige An
 
 ## XDP-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt eine `ZDB`-Nummer (mit oder ohne führende `0`) sofort als XDP. Links von `xdp.co.uk` (`/track/` gefolgt von der Nummer oder `track.php?c=`) funktionieren ebenfalls, eine im Link enthaltene Postleitzahl wird jedoch nicht übernommen.
+[Peek](/) erkennt eine `ZDB`-Nummer (mit oder ohne führende `0`) sofort als XDP. Links von `xdp.co.uk` (`/track/` gefolgt von der Nummer oder `track.php?c=`) funktionieren ebenfalls; ergänze die Postleitzahl, wenn Peek danach fragt.
 
 Peek zeigt für XDP ein optionales Feld „Postleitzahl der Lieferadresse“ an. Ohne Postleitzahl wird XDP gar nicht gefragt und das Paket nur über [universelle Tracking-Dienste](guide:universal-tracker) verfolgt. Mit Postleitzahl liest Peek XDPs Tracking-Seite direkt aus; die Postleitzahl geht an XDP und bei Bedarf an Tracking-Dienste. XDP antwortet auf eine falsche Postleitzahl wie auf eine unbekannte Nummer: Prüfe beides.
 

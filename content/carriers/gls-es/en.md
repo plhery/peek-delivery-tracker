@@ -3,7 +3,7 @@ title: GLS Spain tracking: statuses, Parcel Shops and contact
 description: Track a GLS Spain parcel with your tracking number and postcode: status meanings, GLS's 24h mainland standard, 7–9 day Parcel Shops and lockers, phone support.
 slug: gls-spain-tracking
 published: 2026-10-11
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 GLS Spain is the Spanish parcel network of the GLS Group (which acquired ASM Transporte Urgente in 2016), and says it has more than 10,500 GLS Points across Spain. To track a parcel on GLS Spain's site, in the My GLS app or in Peek, you need both the tracking number (from the shop or your nota de paso) and the delivery postcode.
@@ -82,7 +82,7 @@ While GLS's own tracker answers, Peek checks up to every 10 minutes while the pa
 
 When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GLS Spain yet." instead of a quiet-parcel note. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …"; past "Label created", it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from GLS Spain" link to GLS Spain's FAQ page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications can follow "Every scan", "Important steps" or "Delivery only".
 
-The number alone doesn't name GLS Spain, and GLS answers nothing without the postcode. For a 10-digit number starting with `1`, Peek first asks other carriers that use such numbers, such as [Packeta](carrier:packeta), then tracking services, and only then, depending on your country, [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), DHL Freight or [Cargus](carrier:cargus); an 18-digit barcode also fits bpost and EcoScooting. If nobody answers and your country is Spain, Portugal or Andorra, Peek suggests GLS Spain and asks for the delivery postcode; otherwise press "Change", pick "GLS Spain" and add the postcode (GLS accepts shipment numbers, parcel barcodes and sender references of letters and digits). A tracking link from mygls.gls-spain.es, mygls.gls-portugal.pt, or gls-group.com / gls-group.eu for Spain or Portugal holding the number names GLS Spain at once, though the postcode is still asked. A parcel another carrier hands to GLS Spain isn't followed there automatically.
+The number alone doesn't name GLS Spain, and GLS answers nothing without the postcode. For a 10-digit number starting with `1`, Peek first asks other carriers that use such numbers, such as [Packeta](carrier:packeta), then tracking services, and only then, depending on your country, [DHL eCommerce Iberia](carrier:dhl-ecommerce-es), DHL Freight or [Cargus](carrier:cargus); an 18-digit barcode also fits bpost and EcoScooting. If nobody answers and your country is Spain, Portugal or Andorra, Peek suggests GLS Spain and asks for the delivery postcode; otherwise press "Change", pick "GLS Spain" and add the postcode (GLS accepts shipment numbers, parcel barcodes and sender references of letters and digits). A tracking link from mygls.gls-spain.es, mygls.gls-portugal.pt, or gls-group.com / gls-group.eu for Spain or Portugal holding the number names GLS Spain at once; add the postcode if Peek asks for it. A parcel another carrier hands to GLS Spain isn't followed there automatically.
 
 ## Questions about GLS tracking in Spain
 

@@ -265,6 +265,15 @@ export function returnInProgress(parcel: ParcelWithEvents): boolean {
   return stage !== null && !isFinal(stage);
 }
 
+/**
+ * Whether an answer names a last day to collect the parcel or a return its page did not show, which can come with no new
+ * scan. Neither ending is news: the day has passed, or the parcel is back, which its scan says.
+ */
+export function namesDayOrReturn(parcel: Pick<Parcel, 'pickupDeadline' | 'returnScan'>, before: Pick<Parcel, 'pickupDeadline' | 'returnScan'>): boolean {
+  return (!!parcel.pickupDeadline && parcel.pickupDeadline !== before.pickupDeadline)
+    || (!!parcel.returnScan && parcel.returnScan !== before.returnScan);
+}
+
 /** The scan that started the return the parcel is on, where its history holds it. */
 export function returnStart(parcel: ParcelWithEvents): TrackingEvent | null {
   return returnInProgress(parcel) ? parcel.events.find((event) => event.id === parcel.returnScan) ?? null : null;

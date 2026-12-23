@@ -353,6 +353,19 @@ describe('refreshDeviceParcelsNow', () => {
     expect(mocks.read.mock.calls.map(([id]) => id)).toEqual([LINK_ID]);
   });
 
+  it('takes a last day to collect or a return as news, though they come with no new scan', async () => {
+    const waits = testView({ stages: ['registered', 'ready_for_pickup'] });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: waits, now: Date.now() });
+    mocks.read.mockResolvedValue({ ...waits, parcel: { ...waits.parcel, pickupDeadline: '2026-12-28' } });
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(true);
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(false);
+    mocks.read.mockResolvedValue({ ...waits, parcel: { ...waits.parcel, returnScan: waits.parcel.events[0]!.id } });
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(true);
+    // Neither ending is news.
+    mocks.read.mockResolvedValue(waits);
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(false);
+  });
+
   it('reads a parcel whose check is on its way again until it lands, then gives up after a minute', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ stages: ['registered', 'in_transit'] }), now: Date.now() });
     mocks.read.mockResolvedValueOnce({ ...testView({ stages: ['registered', 'in_transit'] }), checkQueued: true })

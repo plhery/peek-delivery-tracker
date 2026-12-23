@@ -184,8 +184,20 @@ describe('App', () => {
     await waitFor(() => expect(button).toBeEnabled());
     await user.click(button);
     const [first, ...rest] = parcels;
-    await act(async () => finish([{ ...first, lastStatusText: 'Sorted at the depot' }, ...rest]));
+    const sorted = { ...first, lastStatusText: 'Sorted at the depot' };
+    await act(async () => finish([sorted, ...rest]));
     expect(toast()).toHaveTextContent('Tracking updated');
+
+    // A last day to collect or a return is news, though it comes with no new scan; its end is none.
+    const waits = { ...sorted, pickupDeadline: '2026-12-28' };
+    for (const [answer, words] of [[waits, 'Tracking updated'], [waits, 'No new updates'], [sorted, 'No new updates'],
+      [{ ...sorted, returnScan: sorted.events[0].id }, 'Tracking updated'], [sorted, 'No new updates']] as const) {
+      await waitFor(() => expect(button).toBeEnabled());
+      await user.click(button);
+      expect(toast()).toHaveTextContent('Checking for updates…');
+      await act(async () => finish([answer, ...rest]));
+      expect(toast()).toHaveTextContent(words);
+    }
   });
 
   it('says how keeping a parcel from its link ended, even when that was settled before the list appeared', async () => {

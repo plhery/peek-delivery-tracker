@@ -5689,7 +5689,7 @@ extension SessionIsolationTests {
         XCTAssertNil(store.errorMessage)
     }
 
-    func testRefreshReportsNewTrackingOnlyWhenTheTimelineStatusOrDeliveryDateChanged() {
+    func testRefreshReportsNewTrackingOnlyWhenTheTimelineStatusOrADateChanged() {
         let checked = parcel()
         var rechecked = checked
         rechecked.lastSyncedAt = "2026-09-25T10:05:00Z"
@@ -5708,6 +5708,19 @@ extension SessionIsolationTests {
             description: "Sorted at the depot", occurredAt: "2026-09-25T10:00:00Z"
         ))
         XCTAssertTrue(Parcel.trackingChanged(from: [checked], to: [scanned]))
+
+        // A last day to collect or a return can come with no new scan; neither ending is news.
+        var collect = checked
+        collect.pickupDeadline = "2026-09-29"
+        XCTAssertTrue(Parcel.trackingChanged(from: [checked], to: [collect]))
+        var later = checked
+        later.pickupDeadline = "2026-09-30"
+        XCTAssertTrue(Parcel.trackingChanged(from: [collect], to: [later]))
+        XCTAssertFalse(Parcel.trackingChanged(from: [collect], to: [checked]))
+        var returning = checked
+        returning.returnScan = UUID()
+        XCTAssertTrue(Parcel.trackingChanged(from: [checked], to: [returning]))
+        XCTAssertFalse(Parcel.trackingChanged(from: [returning], to: [checked]))
 
         // A delivery partner's parcel continues the one it replaced.
         var handoff = checked

@@ -1,6 +1,6 @@
 import { readMaintenance, type MaintenanceNotice } from '../../lib/maintenance';
 import { isActiveParcel, nextPriorityParcel } from '../../lib/parcelPriority';
-import { currentEvent, isFinal } from '../../lib/stages';
+import { currentEvent, isFinal, namesDayOrReturn } from '../../lib/stages';
 import { turnOffAlert } from '../alerts';
 import { RefreshTimeoutError } from '../../types';
 import { forgetParcelLink, ParcelLinkError, readParcelLink, type ParcelLinkView } from '../links';
@@ -146,8 +146,9 @@ const wait = (milliseconds: number, signal: AbortSignal) => new Promise<void>((r
  * aside, is read at once, one after the other. With its owner key the read asks for a check before it is due
  * (`refresh=true`), which the server allows every 2 minutes per parcel, 10 times a minute per client and as often as
  * the carrier lets it, and otherwise reads as it is; someone the link was shared with reads it as it is. A parcel whose
- * check is on its way is read again until it lands. Resolves whether a parcel got a new scan; rejects on the first
- * trouble, as a round does, and with RefreshTimeoutError when a check had not landed after a minute.
+ * check is on its way is read again until it lands. Resolves whether a parcel got a new scan, a last day to collect or
+ * a return; rejects on the first trouble, as a round does, and with RefreshTimeoutError when a check had not landed
+ * after a minute.
  */
 export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], signal: AbortSignal = new AbortController().signal): Promise<boolean> {
   let news = false;
@@ -171,7 +172,8 @@ export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], 
       freezeRecent(recent.id);
       return false;
     }
-    news ||= latestScan(answer) !== null && latestScan(answer) !== latestScan(current.snapshot);
+    news ||= (latestScan(answer) !== null && latestScan(answer) !== latestScan(current.snapshot))
+      || namesDayOrReturn(answer.parcel, current.snapshot.parcel);
     rememberParcel({ id: recent.id, view: answer, now: Date.parse(current.lastSeenAt) || Date.now() });
     return answer.checkQueued === true;
   };

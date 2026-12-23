@@ -298,8 +298,9 @@ val Parcel.stampDeliveryDate: String?
     }
 
 /**
- * Whether refreshed parcels bring new tracking: a changed timeline, status line or delivery date. A parcel that
- * replaced another is compared with it.
+ * Whether refreshed parcels bring new tracking: a changed timeline, status line or delivery date, or a last day to
+ * collect or a return, which can come with no new scan (neither ending is news). A parcel that replaced another is
+ * compared with it.
  */
 fun Parcel.Companion.trackingChanged(from: List<Parcel>, to: List<Parcel>): Boolean {
     val earlier = from.firstById { it.id }
@@ -307,7 +308,9 @@ fun Parcel.Companion.trackingChanged(from: List<Parcel>, to: List<Parcel>): Bool
         val previous = earlier[parcel.id] ?: parcel.carrierData?.originalPackageId?.let { earlier[it] } ?: return@any true
         parcel.trackingEvents != previous.trackingEvents ||
             parcel.lastStatusText != previous.lastStatusText ||
-            parcel.expectedDelivery != previous.expectedDelivery
+            parcel.expectedDelivery != previous.expectedDelivery ||
+            (parcel.pickupDeadline != null && parcel.pickupDeadline != previous.pickupDeadline) ||
+            (parcel.returnScan != null && parcel.returnScan != previous.returnScan)
     }
 }
 

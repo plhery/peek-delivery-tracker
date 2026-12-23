@@ -18,12 +18,13 @@ import {
 } from '../types';
 import { ApiAuthenticationError } from '../lib/apiClient';
 import { withoutFile } from '../lib/parcelNote';
+import { namesDayOrReturn } from '../lib/stages';
 import { quietRetryDelay, readMaintenance, ServerDownError, type MaintenanceNotice } from '../lib/maintenance';
 import { useI18n } from '../i18n';
 
-/** What a refresh can change for the reader: the timeline, the status line and the delivery date. */
-function trackingState(parcel: ParcelWithEvents | undefined): string | undefined {
-  return parcel && JSON.stringify([
+/** What a refresh can change for the reader, beside a last day to collect or a return (`namesDayOrReturn`): the timeline, the status line and the delivery date. */
+function trackingState(parcel: ParcelWithEvents): string {
+  return JSON.stringify([
     parcel.lastStatusText,
     parcel.expectedDelivery,
     parcel.events.map((event) => [event.id, event.stage, event.description, event.location, event.occurredAt, event.day]),
@@ -33,8 +34,10 @@ function trackingState(parcel: ParcelWithEvents | undefined): string | undefined
 /** Whether refreshed parcels bring new tracking; a parcel that replaced another is compared with it. */
 function trackingChanged(before: ParcelWithEvents[], after: ParcelWithEvents[]): boolean {
   const earlier = new Map(before.map((parcel) => [parcel.id, parcel]));
-  return after.some((parcel) => trackingState(parcel)
-    !== trackingState(earlier.get(parcel.id) ?? earlier.get(parcel.originalParcelId ?? '')));
+  return after.some((parcel) => {
+    const previous = earlier.get(parcel.id) ?? earlier.get(parcel.originalParcelId ?? '');
+    return !previous || trackingState(parcel) !== trackingState(previous) || namesDayOrReturn(parcel, previous);
+  });
 }
 
 interface ParcelsState {

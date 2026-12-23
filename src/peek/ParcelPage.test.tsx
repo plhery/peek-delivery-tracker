@@ -357,6 +357,16 @@ describe('ParcelPage', () => {
     expect(screen.queryByText('New update')).toBeNull();
   });
 
+  it.each([['the last day to collect', { pickupDeadline: '2026-12-28' }], ['a return', { returnScan: 'scan' }], ['another delivery date', { expectedDelivery: '2026-12-29' }]])('says “Tracking updated” when a check brings %s with no new scan', async (_, brought) => {
+    const before = view(journey, { expectedDelivery: '2026-12-28' });
+    mocks.read.mockResolvedValueOnce(before).mockResolvedValue({ ...before, parcel: { ...before.parcel, ...brought } });
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole('button', { name: /Check now/ }));
+    expect(await screen.findByText('Tracking updated')).toHaveAttribute('role', 'status');
+    expect(screen.queryByText('No new updates')).toBeNull();
+  });
+
   it('says why a check failed, not “No new updates”', async () => {
     mocks.read.mockResolvedValueOnce(view(journey)).mockRejectedValue(new ParcelLinkError('server'));
     const user = userEvent.setup();

@@ -2791,7 +2791,7 @@ class ParcelLogicTests {
     }
 
     @Test
-    fun refreshReportsNewTrackingOnlyWhenTheTimelineStatusOrDeliveryDateChanged() {
+    fun refreshReportsNewTrackingOnlyWhenTheTimelineStatusOrADateChanged() {
         val checked = sessionParcel()
         val rechecked = checked.copy(lastSyncedAt = "2026-09-25T10:05:00Z", syncStatus = SyncStatus.Ok)
         assertFalse(Parcel.trackingChanged(from = listOf(checked), to = listOf(rechecked)))
@@ -2807,6 +2807,15 @@ class ParcelLogicTests {
             ),
         )
         assertTrue(Parcel.trackingChanged(from = listOf(checked), to = listOf(scanned)))
+
+        // A last day to collect or a return can come with no new scan; neither ending is news.
+        val collect = checked.copy(pickupDeadline = "2026-09-29")
+        assertTrue(Parcel.trackingChanged(from = listOf(checked), to = listOf(collect)))
+        assertTrue(Parcel.trackingChanged(from = listOf(collect), to = listOf(checked.copy(pickupDeadline = "2026-09-30"))))
+        assertFalse(Parcel.trackingChanged(from = listOf(collect), to = listOf(checked)))
+        val returning = checked.copy(returnScan = UUID.randomUUID())
+        assertTrue(Parcel.trackingChanged(from = listOf(checked), to = listOf(returning)))
+        assertFalse(Parcel.trackingChanged(from = listOf(returning), to = listOf(checked)))
 
         // A delivery partner's parcel continues the one it replaced.
         val handoff = checked.copy(id = UUID.randomUUID(), carrierData = CarrierData(originalPackageId = checked.id))

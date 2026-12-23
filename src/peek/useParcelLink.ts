@@ -6,7 +6,7 @@ import { quietRetryDelay } from '../lib/maintenance';
 import { useSeenWhileOpen } from '../lib/newUpdate';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
 import { fromShop } from '../lib/shops';
-import { currentEvent, currentStage } from '../lib/stages';
+import { currentEvent, currentStage, namesDayOrReturn } from '../lib/stages';
 import type { FromShop, TrackingEvent } from '../types';
 import { isWrappedGift, ParcelLinkError, readParcelLink, type ParcelLinkView } from './links';
 import { forgetRecent, freezeRecent, markRecentSeen, ownerKeyFor, recentFor, rememberParcel, useRecents } from './recents';
@@ -102,8 +102,8 @@ export interface ParcelLinkState {
   /** The delivery estimate before the carrier changed it, as far as this device saw. */
   previousEstimate: string | null;
   /**
-   * Checks now, and says whether that brought a new scan, or why it failed. In the device demo this also moves the
-   * parcel's story one step on.
+   * Checks now, and says whether that brought news (a scan, another delivery date, the last day to collect, a return),
+   * or why it failed. In the device demo this also moves the parcel's story one step on.
    */
   refresh(): Promise<boolean | ParcelLinkError>;
   /** The news has been told. */
@@ -233,6 +233,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         const scan = newScan(shown, result);
         const earlier = shown?.parcel.expectedDelivery;
         const moved = !!earlier && !!result.parcel.expectedDelivery && earlier !== result.parcel.expectedDelivery;
+        const found = !!scan || moved || (!!shown && namesDayOrReturn(result.parcel, shown.parcel));
         shown = result;
         // A gift on its way keeps its name and shop to itself: the device does not learn them before the delivery.
         const carried = isWrappedGift(result) ? null : result.link.giftWords ?? linkWordsFromHash(window.location.hash);
@@ -248,7 +249,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
           }));
         }
         schedule(cadence());
-        return !!scan;
+        return found;
       } catch (error) {
         if (disposed || current.signal.aborted) return false;
         if (error instanceof ParcelLinkError && error.kind === 'stopped') {

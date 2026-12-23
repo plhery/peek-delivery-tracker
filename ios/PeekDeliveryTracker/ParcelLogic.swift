@@ -252,7 +252,9 @@ extension Parcel {
     }
 
     /// Whether refreshed parcels bring new tracking: a changed timeline, status
-    /// line or delivery date. A parcel that replaced another is compared with it.
+    /// line or delivery date, or a last day to collect or a return, which can come
+    /// with no new scan (neither ending is news). A parcel that replaced another
+    /// is compared with it.
     static func trackingChanged(from before: [Parcel], to after: [Parcel]) -> Bool {
         let earlier = Dictionary(before.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         return after.contains { parcel in
@@ -261,6 +263,8 @@ extension Parcel {
             return parcel.trackingEvents != previous.trackingEvents
                 || parcel.lastStatusText != previous.lastStatusText
                 || parcel.expectedDelivery != previous.expectedDelivery
+                || (parcel.pickupDeadline != nil && parcel.pickupDeadline != previous.pickupDeadline)
+                || (parcel.returnScan != nil && parcel.returnScan != previous.returnScan)
         }
     }
 

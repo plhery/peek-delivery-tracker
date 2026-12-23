@@ -9,6 +9,7 @@ import { scanTemplate, trackingLocationCountries, trackingPlace } from 'universa
 import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans, toldLater } from './providerCopies';
+import { outdatedTimetable } from './forwarderTimetable';
 import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages, scanLanguage } from './scanLanguage';
 import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
@@ -298,7 +299,8 @@ function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
 
 /**
  * The scans of a stored package row its timeline shows: without a provider's copies of its carrier's scans, a
- * sighting a scan already tells (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
+ * forwarder's timetable once another carrier has the parcel (`outdatedTimetable`), a sighting a scan already tells
+ * (`restatedSightings`, `withSightedStage`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
  * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
  * newest scan in the parcel's stored stage when it has none (`withStoredStage`). A placeholder number's scans are other
  * people's shipments merged under it: only Peek's own rows are shown.
@@ -307,8 +309,8 @@ export function shownEvents(row: JsonObject): JsonObject[] {
   const copied = providerCopies(row);
   const placeholder = placeholderNumber(row);
   const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(withoutStageAhead) : [];
-  const restated = restatedSightings(events);
-  const kept = withSightedStage(events.filter((event) => !copied.has(String(event.id)) && !restated.has(String(event.id))));
+  const left = new Set([...copied, ...restatedSightings(events), ...outdatedTimetable({ ...row, tracking_events: events })]);
+  const kept = withSightedStage(events.filter((event) => !left.has(String(event.id))));
   const twins = wordingTwins(kept);
   return withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event)))));
 }

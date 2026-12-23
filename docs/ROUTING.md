@@ -1652,6 +1652,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
   the older scan until the new carrier scans again (PostNord's acceptance after JS Express's scans
   on the way, La Poste's after ParcelsApp's). A provider's copies of the carrier's own scans are
   left out before it, as above. Not after customs ([`eventPlaces.ts`](../src/server/eventPlaces.ts)).
+  A step the forwarder writes by its timetable, not from a scan (the scraper's `timetabled`: TopYou's customs
+  release a fixed number of hours after the row before), is left out, and announced to nobody, when it is dated after
+  another carrier had the parcel: that carrier's first scan past an announcement when it is on the last mile or placed in the
+  destination country, or else its second, as the first may only say the parcel is on its way to it (DHL's). Its customs
+  scans don't count. The steps before that stay ([`forwarderTimetable.ts`](../src/server/forwarderTimetable.ts)).
   The rows stay as stored.
   A parcel's card
   reads the other row as its status, whichever is newer. Of a pair, the row

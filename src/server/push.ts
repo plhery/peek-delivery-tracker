@@ -29,6 +29,7 @@ import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from 
 import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
 import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
 import { errorType, logOperationalEvent } from './observability';
+import { outdatedTimetable } from './forwarderTimetable';
 import { providerCopyScans } from './providerCopies';
 import { checkVapidKeys, pushSettings } from './pushSettings';
 import { copyTellsProblem, deliveriesToldByDay, lateScans, providerTwins, relayCopies, relayRepeats } from './relayCopies';
@@ -1093,7 +1094,8 @@ function copiedScans(rows: readonly JsonObject[]): [scan: string, copy: string][
  * scan two carriers tell but the first stored, in a handed-over parcel or one
  * that holds the rows of the carrier it was filed under before a correction,
  * a handed-over parcel's late scans (relayCopies.ts), the universal
- * copies its timeline leaves out (providerCopies.ts) or shows under another
+ * copies its timeline leaves out (providerCopies.ts), a forwarder's timetable
+ * once another carrier has the parcel (forwarderTimetable.ts), the copies shown under another
  * provider's row of the scan stored before (`twinRepeats`), the carrier's row of
  * a scan such a copy told before in its stage (`copiedScans`), a delivery another
  * source told before by its day alone (`deliveriesToldByDay`), a carrier's repeats
@@ -1249,7 +1251,9 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     orNone(() => client.providerCopyScans(batchParcels(batches)), []),
     batches.length ? orNone(() => client.recentScans(batchParcels(batches)), NO_SCANS) : NO_SCANS,
   ]);
-  const copies = new Map(copied.flatMap((row) => [...providerCopyScans(row)]));
+  const outdated = new Set(relayed.flatMap((row) => [...outdatedTimetable(row)]));
+  const copies = new Map([...copied.flatMap((row) => [...providerCopyScans(row)]),
+    ...[...outdated].map((id): [string, Set<string>] => [id, new Set()])]);
   const repeated = noticesIn(recent);
   const scansOf = pageScans(recent, relayed, copies, repeated);
   const notices = new Map([...repeated, ...earlyNotices(recent, scansOf)]);
@@ -1266,19 +1270,19 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
-  return { known, recent, notices, stepsOf: pageSteps(scansOf, now), returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
+  return { known, recent, aside: new Set([...notices.keys(), ...outdated]), stepsOf: pageSteps(scansOf, now), returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
 }
 
 /**
- * Each parcel's newest scan, notices aside (`noticesIn`, `earlyNotices`): the news of the scan before one is
- * not older than the notice. Read from the parcel's recent scans when it has such a notice, as
- * `latestScanTimes` reads the stored ones otherwise.
+ * Each parcel's newest scan, notices (`noticesIn`, `earlyNotices`) and a forwarder's outdated timetable
+ * (`outdatedTimetable`) aside: the news of the scan before such a row is not older than it. Read from the parcel's
+ * recent scans when it has one, as `latestScanTimes` reads the stored ones otherwise.
  */
-function newestNews(latest: ReadonlyMap<string, string>, recent: RecentScans, notices: ReadonlyMap<string, string>, now: number): Map<string, string> {
+function newestNews(latest: ReadonlyMap<string, string>, recent: RecentScans, aside: ReadonlySet<string>, now: number): Map<string, string> {
   const newest = new Map(latest);
   for (const [packageId, scans] of recent) {
-    if (!scans.some((scan) => notices.has(scan.id))) continue;
-    const news = scans.filter((scan) => scan.stage !== 'pending' && scan.source !== 'app' && !notices.has(scan.id)
+    if (!scans.some((scan) => aside.has(scan.id))) continue;
+    const news = scans.filter((scan) => scan.stage !== 'pending' && scan.source !== 'app' && !aside.has(scan.id)
       && Date.parse(scan.occurredAt) <= now).sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt))[0];
     if (news) newest.set(packageId, news.occurredAt);
   }
@@ -1298,14 +1302,14 @@ async function parcelTimes(
   const ids = batchParcels(all);
   const archivable = archivedAmong ? batchParcels(archivedAmong) : ids;
   const ready = batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === 'ready_for_pickup')));
-  const [latest, joined, { known, recent, notices, stepsOf, returnStep, wayBackOf }, collectBy, archived] = await Promise.all([
+  const [latest, joined, { known, recent, aside, stepsOf, returnStep, wayBackOf }, collectBy, archived] = await Promise.all([
     orNone(() => client.latestScanTimes(ids), new Map<string, string>()),
     orNone(() => client.packageJoinTimes(ids), new Map<string, string>()),
     scanNews(client, all, now),
     ready.length ? orNone(() => client.lastDaysToCollect(ready), new Map<string, string>()) : new Map<string, string>(),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, stepsOf, returnStep, wayBackOf, collectBy, archived };
+  return { latest: newestNews(latest, recent, aside, now), joined, known, recent, stepsOf, returnStep, wayBackOf, collectBy, archived };
 }
 
 /**

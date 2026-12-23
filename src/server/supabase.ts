@@ -1160,10 +1160,11 @@ export class SupabaseClient {
     const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
       ['id', `in.(${page.join(',')})`],
       ['select', 'id,carrier,original_carrier:carrier_data->>original_carrier,active_tracking_carrier:carrier_data->>active_tracking_carrier,'
+        + 'destination_country:carrier_data->>destination_country,'
         + 'tracking_events(id,stage,description,location,occurred_at,created_at,provider_event_id,time:raw_data->>time,local_time:raw_data->>local_time)'],
     ])}`))));
-    return found.flat().map(({ original_carrier, active_tracking_carrier, ...row }) => ({
-      ...row, carrier_data: { original_carrier, active_tracking_carrier },
+    return found.flat().map(({ original_carrier, active_tracking_carrier, destination_country, ...row }) => ({
+      ...row, carrier_data: { original_carrier, active_tracking_carrier, ...(destination_country == null ? {} : { destination_country }) },
     }));
   }
 

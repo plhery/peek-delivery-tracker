@@ -1577,11 +1577,11 @@ describe('notification reads', () => {
     const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', created_at: '2026-09-09T15:30:01Z', provider_event_id: 'dhl:a' };
     const copy = { ...scan, id: 'copy', provider_event_id: 'brt:a' };
     const request = vi.spyOn(client, 'request').mockResolvedValue([
-      { id: 'package-1', carrier: 'dhl', original_carrier: 'dhl', active_tracking_carrier: 'swiss-post', tracking_events: [scan] },
-      { id: 'package-2', carrier: 'dpd-nl', original_carrier: null, active_tracking_carrier: 'dpd-nl', tracking_events: [copy] },
+      { id: 'package-1', carrier: 'dhl', original_carrier: 'dhl', active_tracking_carrier: 'swiss-post', destination_country: 'CH', tracking_events: [scan] },
+      { id: 'package-2', carrier: 'dpd-nl', original_carrier: null, active_tracking_carrier: 'dpd-nl', destination_country: null, tracking_events: [copy] },
     ]);
     await expect(client.relayScans(['package-1', 'package-2', 'package-1'])).resolves.toEqual([{
-      id: 'package-1', carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post' }, tracking_events: [scan],
+      id: 'package-1', carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post', destination_country: 'CH' }, tracking_events: [scan],
     }, {
       id: 'package-2', carrier: 'dpd-nl', carrier_data: { original_carrier: null, active_tracking_carrier: 'dpd-nl' }, tracking_events: [copy],
     }]);

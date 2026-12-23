@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { carriersOfAddress } from './carrierSender';
 import { headerFromAddress, htmlLinks, htmlText, readInboundMail } from './mail';
-import { shopNamedIn } from './shopName';
+import { shopNamedIn, shopNameOf } from './shopName';
 
 // Synthetic mails only: example.com senders, UPS's published sample number and made-up numbers in valid shapes.
 const UPS = '1Z999AA10123456784';
@@ -73,6 +73,16 @@ describe('reading a forwarded shipping email', () => {
     expect(direct.sender).toBe('example-shop.com');
     const named = await readInboundMail(mime({ From: '"Example Shop (orders@example-shop.com)" <orders@example-shop.com>', Subject: 'Shipped' }, UPS));
     expect(named.sender).toBe('Example Shop (orders@example-shop.com)');
+  });
+
+  it('names a sender whose display name is only a role by its domain, forwarded or not', async () => {
+    const block = '---------- Forwarded message ---------\nFrom: Customer Support <support@mail.example-shop.com>\nDate: Fri, 27 Nov 2026';
+    const forwarded = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: 'Fwd: Your order has shipped' }, `${block}\n\nTracking: ${UPS}`));
+    expect([forwarded.sender, shopNameOf(forwarded.sender, forwarded.origin, forwarded.text)]).toEqual(['example-shop.com', 'example-shop.com']);
+    const thanked = await readInboundMail(mime({ From: 'Shipping Notifications <no-reply@example-shop.com>', Subject: 'Shipped' }, `Thank you for shopping at Example Shop.\nTracking: ${UPS}`));
+    expect(shopNameOf(thanked.sender, thanked.origin, thanked.text)).toBe('Example Shop');
+    const own = await readInboundMail(mime({ From: 'Example Support <support@example.com>', Subject: 'Shipped' }, UPS));
+    expect(own.sender).toBe('Example Support');
   });
 
   it.each([

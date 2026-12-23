@@ -9,6 +9,7 @@ import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
+import { isRoleName } from './shopName';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
 export interface InboundMail {
@@ -269,12 +270,14 @@ function cleanLabel(name: string): string {
 
 /**
  * The name an address's display name gives, else its domain's. A mail app shows an address in place of a missing name
- * ("no-reply@example.com <no-reply@example.com>"): that is no name either, and its domain stands for the shop.
+ * ("no-reply@example.com <no-reply@example.com>"), and some shops only their mailbox's part ("Customer Support"): that
+ * is no name either, and its domain stands for the shop.
  */
 function senderName(name: string, address: string): string {
   const label = cleanLabel(name);
   const shown = /^(?:mailto:)?([^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/i.exec(label)?.[1];
-  return shown ? domainName(shown) : label || domainName(address);
+  if (shown) return domainName(shown);
+  return (isRoleName(label) && domainName(address)) || label || domainName(address);
 }
 
 /**

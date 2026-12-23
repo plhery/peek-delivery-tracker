@@ -66,6 +66,11 @@ const SENDER_AND_NUMBER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LA
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
  */
 const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
+ * A service that prints postage for shops, which a post's notice names as the shipper when the label gives no other:
+ * "Package Shipped from: Stamps.com", "Auctane ShipStation". The parcel comes from one of its customers.
+ */
+const POSTAGE_SERVICE = /^(?:stamps\.com|endicia|auctane|ship\s?station|ship\s?works|ship\s?engine|shipping\s?easy|pirate\s?ship|(?:go\s?)?shippo|easy\s?post|easyship|pitney\s?bowes)(?![\p{L}\p{N}])/iu;
 /** The lines that head the sender's and the recipient's address, each on its own, as FedEx's notices write them. */
 const SENDER_LINE = /^(?:from|de|von|da|van|från|fra|od)$/iu;
 const RECIPIENT_LINE = /^(?:to|à|a|an|aan|naar|para|till|til|do)$/iu;
@@ -317,8 +322,8 @@ function withoutWarehouse(name: string): string {
  * it was. `origin` is the address that wrote the email.
  */
 export function shopNameOf(sender: string, origin = '', text = ''): string {
-  // An address of a mail service's without a name is a person's, who is no shop.
-  if (domainOnly(sender, origin) && MAIL_SERVICE_DOMAIN.test(sender.trim())) return '';
+  // An address of a mail service's without a name is a person's, who is no shop; a role left without an address is nobody's.
+  if (isRoleName(sender) || domainOnly(sender, origin) && MAIL_SERVICE_DOMAIN.test(sender.trim())) return '';
   // An address without a name gives only its domain: the shop's thanks in its text say how it calls itself, or else,
   // for a domain the shop didn't write itself ("Example.de" is its own), the domain's name as the text writes it.
   if (text && domainOnly(sender, origin)) {
@@ -389,6 +394,15 @@ const TEAM_NAMES = [
   /^(.+?)(?:\s+|-)(?:service|support)$/iu,
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${NOTICE_NAMES})$`, 'iu'),
 ];
+
+/** A sender's name that is only its mailbox's part: "Customer Support", "Kundenservice", "Order Updates", "no-reply". */
+const ROLE_NAME = new RegExp(String.raw`^(?:(?:the|our|your|unser|dein|ihr|notre|votre)\s+)?`
+  + String.raw`(?:${CUSTOMER_SERVICE}|${NOTICE_NAMES}|service|support|help\s?desk|info|sales|(?:do[\s-]?not|no)[\s-]?reply)(?:[\s-]+team)?$`, 'iu');
+
+/** Whether a sender's name says only what its mailbox is for, not who writes: its domain then names the shop. */
+export function isRoleName(sender: string): boolean {
+  return ROLE_NAME.test(sender.trim());
+}
 
 function withoutTeam(sender: string, origin: string): string {
   const compact = (text: string) => text.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
@@ -471,7 +485,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
   ];
   for (const candidate of candidates) {
     const name = candidate();
-    if (name && !own.some((carrier) => isCarriersName(name.toLowerCase(), carrier))) return name;
+    if (name && !POSTAGE_SERVICE.test(name) && !own.some((carrier) => isCarriersName(name.toLowerCase(), carrier))) return name;
   }
   return '';
 }

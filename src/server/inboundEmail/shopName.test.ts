@@ -191,6 +191,10 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example B2B'))).toBe('Example B2B');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: FBX TX1'))).toBe('FBX TX1');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from:'))).toBe('');
+    // The service that printed the label is no shop.
+    for (const service of ['Stamps.com', 'AUCTANE SHIPSTATION', 'Pirate Ship', 'ShipStation', 'EasyPost'])
+      expect(shopNamedIn('Expected delivery', notice(`Package Shipped from: ${service}`))).toBe('');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Stamps'))).toBe('Example Stamps');
     expect(shopNamedIn('In transit', notice('Your package shipped from Exampleton, CA on Monday.'))).toBe('');
     expect(shopNamedIn('Info', 'Absender: *Example Shop GmbH*')).toBe('Example Shop');
   });
@@ -355,6 +359,12 @@ describe('a shop known only by its address', () => {
     expect(shopNameOf('gmail.com', 'orders@example-shop.com')).toBe('gmail.com');
     expect(shopNameOf('example-mail.com', 'orders@example-mail.com')).toBe('example-mail.com');
     expect(shopNameOf('laposte.fr', 'noreply@laposte.fr')).toBe('laposte.fr');
+  });
+
+  it('gives no name to a role without an address', () => {
+    for (const role of ['Customer Support', 'Kundenservice', 'Service client', 'Shipping Notifications', 'Support Team', 'no-reply', 'Do not reply', 'Info'])
+      expect(shopNameOf(role, '')).toBe('');
+    for (const shop of ['Service Example', 'Support Act', 'Info Example']) expect(shopNameOf(shop, '')).toBe(shop);
   });
 
   it('writes the domain\'s name as its text does', () => {

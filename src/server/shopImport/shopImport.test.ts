@@ -224,6 +224,30 @@ describe('a reading', () => {
       raw_data: { source: 'shop', site: 'amazon.fr', time: '2026-12-11T18:00:30+01:00' } });
   });
 
+  describe('of a parcel in a locker or at a pickup point', () => {
+    const stages = (code: string, ...updates: Array<Record<string, unknown>>) => {
+      const reading = readShopReading({ site: 'amazon.de', rulesVersion: amazon.version, status: { code }, updates }, amazon, 'amazon.de', now);
+      return [reading.stage, ...reading.updates.map((entry) => entry.stage)];
+    };
+
+    it('has it wait there while its page says so, in any language, though the shop words the step as a delivery', () => {
+      expect(stages('AVAILABLE_FOR_PICKUP', update('2026-12-11T10:17:00+01:00', 'In Zustellung', { stage: 'out_for_delivery' }),
+        update('2026-12-11T11:28:00+01:00', 'Zugestellt', { stage: 'delivered' }))).toEqual(['ready_for_pickup', 'out_for_delivery', 'ready_for_pickup']);
+      expect(stages('AVAILABLE_FOR_PICKUP', update('2026-12-11T09:00:00+01:00', 'Angekommen'), update('2026-12-11T11:28:00+01:00', 'Zur Abholung bereit')))
+        .toEqual(['ready_for_pickup', 'in_transit', 'ready_for_pickup']);
+    });
+
+    it('keeps that step a wait once the parcel was collected, by the pickup network it names', () => {
+      expect(stages('PICKED_UP', update('2026-12-11T11:28:00+01:00', 'Delivered to Amazon Locker', { stage: 'delivered' }),
+        update('2026-12-12T09:00:00+01:00', 'Collected from Amazon Locker', { stage: 'delivered' }))).toEqual(['delivered', 'ready_for_pickup', 'delivered']);
+    });
+
+    it.each(['Delivered near the front door or porch', 'Livré dans la boite aux lettres', 'Return started: drop it off at an Amazon Locker',
+      'Retiré par le client au locker'])('leaves "%s" as it was read', (words) => {
+      expect(stages('DELIVERED', update('2026-12-11T11:28:00+01:00', words, { stage: 'delivered' }))).toEqual(['delivered', 'delivered']);
+    });
+  });
+
   it('is refused when it is not the parcel\'s site, has no rules version, is old or malformed', () => {
     const base = { site: 'amazon.fr', rulesVersion: amazon.version };
     expect(status(() => readShopReading({ ...base, site: 'amazon.de' }, amazon, 'amazon.fr', now))).toBe(400);
@@ -398,5 +422,16 @@ describe('a parcel from a shop, as served', () => {
     // A parcel the phone follows has its updates among its stored rows already.
     expect(withShopReading({ id, carrier: 'amazon-logistics', tracking_number: 'TBA730194826553', tracking_events: [timed], shop_site: 'amazon.fr',
       shop_updates: [update] }).tracking_events).toEqual([timed]);
+  });
+
+  it('waits at its pickup point though the phone read its arrival there as a delivery, until the phone or a check says it was collected', () => {
+    const phone = (at: string, text: string) => ({ id: `shop:amazon:${text}`, at, occurred_at: at, stage: 'delivered', text, place: 'Example Town', seen_at: at });
+    const waiting = { id: '5c000000-0000-4000-a000-0000000000b5', stage: 'ready_for_pickup', description: 'Ready for pickup', location: null,
+      occurred_at: '2026-12-11T10:36:00.000Z', observed: true };
+    const steps = (...updates: unknown[]) => (withShopReading({ ...shared, tracking_events: [waiting], shop_site: 'amazon.fr', shop_updates: updates })
+      .tracking_events as Array<Record<string, unknown>>).map((event) => [event.stage, event.description]);
+    const arrival = phone('2026-12-11T10:28:00.000Z', 'Geliefert');
+    expect(steps(arrival)).toEqual([['ready_for_pickup', 'Geliefert']]);
+    expect(steps(arrival, phone('2026-12-12T09:00:00.000Z', 'Abgeholt'))).toEqual([['ready_for_pickup', 'Geliefert'], ['delivered', 'Abgeholt']]);
   });
 });

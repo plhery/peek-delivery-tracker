@@ -1157,7 +1157,10 @@ Key server modules:
     (`packages.shop_updates`, never in `tracking_events`, so they notify nothing) and served
     among them, each in place of a row a check saw in the same step without a time of its
     own ([served.ts](../src/server/shopImport/served.ts)). The server's own fields stay
-    the server's: a reading never changes them.
+    the server's: a reading never changes them. Shops word a parcel's arrival in a locker or
+    at a pickup point as a delivery ("Delivered to Amazon Locker"): it reads as ready for
+    pickup where the page says the parcel waits, where the words name a pickup network, and
+    where a check had it waiting afterwards.
   - A parcel's return is kept apart from its scans too (`packages.shop_return`: when each step
     was first read, in the shop's words), whoever follows the parcel, so it notifies nothing.
     It is served as `shop.returned` and as rows after the others: the parcel says "Return in

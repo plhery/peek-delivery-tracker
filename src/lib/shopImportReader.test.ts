@@ -373,6 +373,17 @@ describe('the shop reader on Amazon', () => {
     });
   });
 
+  it('reads a parcel in a locker or at a pickup point as waiting there, and as delivered once collected', () => {
+    const state = (html: string) => html.replace('"shortStatus":"AVAILABLE_FOR_PICKUP"', '$&,"progressTracker":{"lastReachedMilestone":"DELIVERED"}');
+    const waiting = read(state(updatesPage('pt-PT', 'Europe/Madrid', [['11 de dezembro', [['11:28', 'Disponível para recolha'], ['10:17', 'Entrega em curso']]]],
+      'AVAILABLE_FOR_PICKUP')), track).parcel;
+    expect(waiting).toMatchObject({ code: 'AVAILABLE_FOR_PICKUP', stage: 'ready_for_pickup',
+      updates: [{ stage: 'ready_for_pickup' }, { stage: 'out_for_delivery' }] });
+    const collected = read(updatesPage('pt-PT', 'Europe/Madrid', [['12 de dezembro', [['10:20', 'Recolhido pelo cliente']]],
+      ['11 de dezembro', [['11:28', 'Disponível para recolha']]]], 'PICKED_UP'), track).parcel;
+    expect(collected).toMatchObject({ code: 'PICKED_UP', stage: 'delivered', updates: [{ stage: 'delivered' }, { stage: 'ready_for_pickup' }] });
+  });
+
   it('reads an order not shipped yet as a package without a number', () => {
     expect(read(fixture('track-not-shipped.html'), track).parcel).toMatchObject({
       order: '402-0000000-0000002', code: 'SHIPPING_SOON', stage: 'registered', text: 'Expédition prévue demain',

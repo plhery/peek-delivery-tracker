@@ -3,6 +3,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import type { ApiShopReturn, ApiStage } from '../../generated/apiContract';
 import { HttpError } from '../api';
+import { namesPickupNetwork } from '../inboundEmail/delivered';
 import { isRecord, type JsonObject } from '../types';
 import type { ShopRules } from './rules';
 
@@ -153,6 +154,26 @@ export function nextShopReturn(stored: unknown, reading: ShopReturnReading): { n
   return kept?.started_at ? null : { next: { started_at: reading.readAt, text: reading.text }, change: 'started' };
 }
 
+/**
+ * What else a shop's delivered step may say of a locker or a point: the recipient took the parcel from it, in the
+ * languages of the shops' sites ("Collected from Amazon Locker"), or sends it back there ("Return started").
+ */
+const COLLECTED = /(?<!\p{L})(?:returns?|refund|collected|picked\s+up|retir[ée]e?|récupérée?|abgeholt|recogid[oa]|retirad[oa]|ritirat[oa]|recolhid[oa]|levantad[oa]|opgehaald|afgehaald|odebran[aeoy]|uthämtat|hämtat)(?!\p{L})/iu;
+
+/**
+ * The updates, oldest first, with a parcel left at a locker or a pickup point waiting there, not delivered. Shops word
+ * that step as a delivery ("Delivered to Amazon Locker"): it is one of a page that says the parcel waits (`waiting`), in
+ * any language, and one that names a pickup network, no collection and no return. The newest update of such a page is that step too
+ * where neither the page nor its words gave it a stage (`unstaged`).
+ */
+function atPickupPoint(updates: ShopUpdate[], waiting: boolean, unstaged: ReadonlySet<string>): ShopUpdate[] {
+  const newest = updates.at(-1);
+  return updates.map((update) => {
+    const left = update.stage === 'delivered' && (waiting || (namesPickupNetwork(update.text) && !COLLECTED.test(update.text)));
+    return left || (waiting && update === newest && unstaged.has(update.id)) ? { ...update, stage: 'ready_for_pickup' } : update;
+  });
+}
+
 /** Reads a reading's body for a parcel of `site`; anything malformed is a 400. */
 export function readShopReading(body: JsonObject, rules: ShopRules, site: string, now = new Date()): ShopReading {
   const { rulesVersion, readAt } = readFrom(body, site, now);
@@ -171,6 +192,7 @@ export function readShopReading(body: JsonObject, rules: ShopRules, site: string
   if (!Array.isArray(sent)) throw new HttpError(400, 'updates must be a list');
   if (sent.length > MOST_SHOP_UPDATES) throw new HttpError(400, `Send at most ${MOST_SHOP_UPDATES} updates`);
   const byId = new Map<string, ShopUpdate>();
+  const unstaged = new Set<string>();
   for (const entry of sent) {
     if (!isRecord(entry)) throw new HttpError(400, 'Each update must be an object');
     if (typeof entry.at !== 'string' || !DATE_TIME.test(entry.at) || !Number.isFinite(Date.parse(entry.at))) {
@@ -180,19 +202,24 @@ export function readShopReading(body: JsonObject, rules: ShopRules, site: string
     if (!words) throw new HttpError(400, 'Each update needs its text');
     const occurredAt = new Date(Date.parse(entry.at)).toISOString();
     const id = updateId(rules.shop, site, occurredAt, words);
+    const stage = stageOf(rules, entry.stage, entry.code);
+    if (stage) unstaged.delete(id);
+    else unstaged.add(id);
     byId.set(id, {
       id, at: entry.at, occurred_at: occurredAt, text: words,
-      stage: stageOf(rules, entry.stage, entry.code) ?? 'in_transit',
+      stage: stage ?? 'in_transit',
       place: text(entry.place, 'An update\'s place', 120),
     });
   }
-  const updates = [...byId.values()].sort((a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at));
+  const said = stageOf(rules, status.stage, status.code);
+  const updates = atPickupPoint([...byId.values()].sort((a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at)),
+    said === 'ready_for_pickup', unstaged);
   const newest = updates.at(-1);
   const written = text(body.number, 'number', 60)?.toUpperCase().replace(/[\s-]/g, '') ?? null;
   if (written !== null && !NUMBER.test(written)) throw new HttpError(400, 'number must be the carrier\'s number, 4 to 40 letters and digits');
   return {
     site, rulesVersion, readAt, updates, expectedDelivery, number: written,
-    stage: stageOf(rules, status.stage, status.code) ?? newest?.stage ?? null,
+    stage: said ?? newest?.stage ?? null,
     statusText: text(status.text, 'status.text', 200) ?? newest?.text ?? null,
   };
 }

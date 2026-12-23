@@ -132,6 +132,10 @@ const CHINESE = {
 /** A word of the list, not part of a longer one. */
 const words = (list: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${list})(?![\p{L}\p{N}])`, 'iu');
 const PICKUP_NAMED = words(PICKUP_NAMES);
+
+/** Whether a text in any language names a pickup network or its lockers (`PICKUP_NAMES`): "Zugestellt an Amazon Locker". */
+export const namesPickupNetwork = (text: string): boolean => PICKUP_NAMED.test(text);
+
 const READ = Object.values(WORDINGS).map((wording) => ({
   done: new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${wording.done})(?![\p{L}\p{N}])`, 'giu'),
   before: words(wording.before),

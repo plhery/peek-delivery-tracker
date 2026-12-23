@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-23.1",
+  "version": "2026-12-23.2",
   "enabled": true,
   "samples": true,
   "paths": {
@@ -19,6 +19,7 @@
     "SHIPPED": "in_transit",
     "IN_TRANSIT": "in_transit",
     "OUT_FOR_DELIVERY": "out_for_delivery",
+    "AVAILABLE_FOR_PICKUP": "ready_for_pickup",
     "DELIVERED": "delivered",
     "PICKED_UP": "delivered",
     "RETURNING": "exception",
@@ -337,11 +338,13 @@
       "updateStages": {
         "delivered": [
           "delivered", "livré", "livrée", "zugestellt", "entregado", "consegnato", "bezorgd", "return started",
-          "return requested", "return complete", "your return is", "your refund will be processed when we receive"
+          "return requested", "return complete", "your return is", "your refund will be processed when we receive",
+          "recolhido pelo cliente"
         ],
+        "ready_for_pickup": ["available for pickup", "ready for pickup", "disponível para recolha"],
         "out_for_delivery": [
           "out for delivery", "en cours de livraison", "in zustellung", "wird heute zugestellt", "en reparto",
-          "in consegna", "wordt vandaag bezorgd"
+          "in consegna", "wordt vandaag bezorgd", "entrega em curso"
         ]
       }
     }

@@ -65,7 +65,8 @@ function withShopPage(row: JsonObject): JsonObject {
 /**
  * A stored package row as it is served once its shop's reading is merged: `shop` says the site it came from, when the
  * phone last read it and whether reading is paused; a parcel the server follows from a link shows the phone's updates
- * among its rows, in place of a row of the server's in the same stage seen within 12 hours without a time of its own.
+ * among its rows, in place of a row of the server's in the same stage seen within 12 hours without a time of its own. A
+ * delivery the phone read from before the server had the parcel waiting at a pickup point is its arrival there.
  * One that goes back to the shop says how far (`shop.returned`) and shows its steps among its rows, whoever follows it
  * (`returnRows`), unless the carrier's own rows tell of the return under way. Rows without a shop's site are served as they are, without the columns.
  */
@@ -82,11 +83,13 @@ function withShopSite(row: JsonObject): JsonObject {
   const updates = shopFollow(rest) === 'server' && Array.isArray(stored) ? stored.filter(isRecord) : [];
   if (!(updates.length || returned) || !Array.isArray(rest.tracking_events)) return { ...rest, shop };
   const packageId = String(rest.id ?? '');
+  const waited = Math.max(...scans(rest).filter((event) => event.stage === 'ready_for_pickup').map((event) => Date.parse(String(event.occurred_at)) || 0), 0);
   const phone = updates.flatMap((update): JsonObject[] => {
     const occurred = typeof update.occurred_at === 'string' ? Date.parse(update.occurred_at) : NaN;
     if (typeof update.id !== 'string' || !Number.isFinite(occurred) || typeof update.text !== 'string' || typeof update.stage !== 'string') return [];
     return [{
-      id: updateUuid(update.id), package_id: packageId, stage: update.stage, description: update.text,
+      id: updateUuid(update.id), package_id: packageId, description: update.text,
+      stage: update.stage === 'delivered' && occurred <= waited ? 'ready_for_pickup' : update.stage,
       location: typeof update.place === 'string' ? update.place : null, occurred_at: new Date(occurred).toISOString(),
       stored_at: typeof update.seen_at === 'string' ? update.seen_at : shop.read_at ?? new Date(occurred).toISOString(),
       provider_event_id: update.id,

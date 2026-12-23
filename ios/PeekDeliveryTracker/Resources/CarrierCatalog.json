@@ -2524,7 +2524,10 @@
         "it": "Corriere sconosciuto",
         "es": "Transportista desconocido",
         "pt": "Transportadora desconhecida",
-        "pl": "Nieznany przewoźnik"
+        "pl": "Nieznany przewoźnik",
+        "ru": "Неизвестная служба доставки",
+        "uk": "Невідома служба доставки",
+        "zh": "未知快递公司"
       },
       "color": "#8e8e93",
       "selectable": false,
@@ -24071,18 +24074,39 @@
       "timezone": "Europe/Stockholm",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "budbee",
+        "requirements": [
+          {
+            "field": "trackingUrl",
+            "validator": "budbeeCapabilityUrl",
+            "optional": true,
+            "label": "Budbee tracking link",
+            "type": "url",
+            "placeholder": "https://track.budbee.com/…",
+            "help": "The address of the page the link in Budbee's message opens. It adds the parcel's full history."
+          }
+        ]
       },
       "linkRules": [
         {
           "domains": [
-            "track.budbee.com"
+            "track.budbee.com",
+            "tracking.budbee.com"
           ],
-          "path": "^/(?:[a-z]{2}/)?((?=[A-Za-z]*[0-9])[A-Za-z0-9]{8,20})(?:/verify)?/?$"
+          "path": "^/(?:[a-z]{2}(?:-[A-Z]{2})?/)?((?=[A-Za-z]*[0-9])[A-Za-z0-9]{8,20})/verify/?$"
         },
         {
           "domains": [
-            "track.budbee.com"
+            "track.budbee.com",
+            "tracking.budbee.com"
+          ],
+          "path": "^/(?:[a-z]{2}(?:-[A-Z]{2})?/)?((?=[A-Za-z]*[0-9])[A-Za-z0-9]{8,20})(?:/locker-to-locker-(?:recipient|sender))?/?$",
+          "keepsCapabilityUrl": true
+        },
+        {
+          "domains": [
+            "track.budbee.com",
+            "tracking.budbee.com"
           ],
           "pathPattern": "^/?$",
           "params": [

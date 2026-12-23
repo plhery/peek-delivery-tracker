@@ -1450,6 +1450,18 @@ class DeliveriesInbox(
     private val notifiedShopFoundState = MutableStateFlow<String?>(null)
     private val linkAddedState = MutableStateFlow<LinkAdded?>(null)
     private val listState = MutableStateFlow(false)
+    private val askedState = MutableStateFlow(false)
+
+    /**
+     * Whether a parcel, the list or Add was just asked for ([parcel], [list], [add]), until the window's root has put
+     * away a parcel's link open over the tabs.
+     */
+    val asked: StateFlow<Boolean> = askedState.asStateFlow()
+
+    /** The window's root has made way for what was asked for. */
+    fun consumeAsked() {
+        askedState.value = false
+    }
 
     /** The parcel waiting to be shown. */
     val parcel: StateFlow<UUID?> = parcelState.asStateFlow()
@@ -1457,6 +1469,13 @@ class DeliveriesInbox(
     /** A link asked for the parcel. */
     fun open(parcelId: UUID) {
         parcelState.value = parcelId
+        askedState.value = true
+    }
+
+    /** A link, or the shortcut on the app's icon, asked for Add. */
+    private fun open(add: AddLink) {
+        addState.value = add
+        askedState.value = true
     }
 
     /** The list has shown the parcel. */
@@ -1569,13 +1588,16 @@ class DeliveriesInbox(
         val repeat = repeated(url)
         when (val route = NativeRoute(url)) {
             is NativeRoute.Parcel -> open(route.id)
-            NativeRoute.Parcels -> listState.value = true
-            is NativeRoute.Add -> addState.value = AddLink(route.trackingInput, shortcut = shortcut == LauncherShortcuts.ADD)
+            NativeRoute.Parcels -> {
+                listState.value = true
+                askedState.value = true
+            }
+            is NativeRoute.Add -> open(AddLink(route.trackingInput, shortcut = shortcut == LauncherShortcuts.ADD))
             else -> if (!repeat && !parcelLink(url)) {
                 val number = trackLink(url)
                 when {
                     route is NativeRoute.Friend -> friendState.value = route.id
-                    number != null -> addState.value = AddLink(number, trackLink = number.isNotEmpty())
+                    number != null -> open(AddLink(number, trackLink = number.isNotEmpty()))
                     else -> invitationLink(url)
                 }
             }

@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,6 +10,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.platform.AppNotifications
@@ -16,6 +18,7 @@ import com.plhery.peekdeliverytracker.platform.notificationTap
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -35,13 +38,14 @@ class NotifiedWindow : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        inbox = DeliveriesInbox.of(this, notificationOpened = { opened += it })
+        inbox = DeliveriesInbox.of(this, sharedDraftWaiting = { sharedDraftWaits }, notificationOpened = { opened += it })
         setContent { RootHost(state = state, onView = { views += it }, inbox = inbox, links = links) }
     }
 
     companion object {
         var state: AuthenticationState = AuthenticationState.Demo
         var links: FakeParcelLinks? = null
+        var sharedDraftWaits = false
     }
 }
 
@@ -69,6 +73,7 @@ class NotificationTapTest {
     fun start() {
         NotifiedWindow.state = AuthenticationState.Demo
         NotifiedWindow.links = null
+        NotifiedWindow.sharedDraftWaits = false
     }
 
     /**
@@ -260,6 +265,50 @@ class NotificationTapTest {
         settle()
         assertEquals(ParcelLinkRoute(id = link), links.links.route)
         assertNull(window.get().inbox.notifiedLink.value)
+    }
+
+    /** A shared parcel's sheet left open, then a parcel, the list, Add or another app's text asked for: the sheet goes, so what was asked for shows. */
+    @Test
+    fun whatIsAskedForWhileALinksSheetIsOpenShowsWithoutIt() {
+        val links = links(AuthenticationState.Demo)
+        val window = window()
+        fun app(url: String) = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        val asks = listOf(
+            tapped(parcelPush()), app("peekdeliverytracker://parcel/$parcel"), app("peekdeliverytracker://parcels"),
+            app("peekdeliverytracker://add?trackingNumber=TEST0001"),
+        )
+        for (ask in asks) {
+            compose.runOnIdle { links.links.open(ParcelLinkRoute(id = link)) }
+            settle()
+            window.newIntent(ask)
+            settle()
+            assertNull("${ask.data ?: "A parcel's notification"}", links.links.route)
+        }
+        compose.runOnIdle { links.links.open(ParcelLinkRoute(id = link)) }
+        settle()
+        window.pause()
+        NotifiedWindow.sharedDraftWaits = true
+        window.resume()
+        settle()
+        assertNull("Another app's text", links.links.route)
+    }
+
+    /** The sheet adding its parcel can't be closed: it goes on its own, once the parcel is in. */
+    @Test
+    fun aLinksSheetAddingItsParcelStays() {
+        val links = links(AuthenticationState.Demo)
+        val window = window()
+        val added = CompletableDeferred<ParcelLinkClaim>()
+        links.keeping = { added.await() }
+        compose.runOnIdle { links.links.open(ParcelLinkRoute(id = link)) }
+        settle()
+        compose.runOnIdle { links.sheet.add(links) }
+        settle()
+        window.newIntent(tapped(parcelPush()))
+        settle()
+        assertEquals(ParcelLinkRoute(id = link), links.links.route)
+        added.complete(ParcelLinkClaim.Unavailable)
+        settle()
     }
 
     /**

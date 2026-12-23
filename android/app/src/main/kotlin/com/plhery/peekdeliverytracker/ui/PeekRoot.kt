@@ -189,6 +189,9 @@ internal fun PeekRoot(
         inbox ?: return@LaunchedEffect
         merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { tab = PeekTab.Deliveries.ordinal }
     }
+    // `uncover()`: what a notification, the widget, a link or another app asks for shows on a tab, so a parcel's link
+    // open over the tabs goes, but while it adds its parcel, when nothing closes it.
+    val uncover = remember(links) { { if (links?.sheet?.adding == false) links.links.close() } }
     // `.onChange(of: session.user?.id, initial: true)`: a link opened before signing in comes back once someone is.
     LaunchedEffect(links) {
         val source = links ?: return@LaunchedEffect
@@ -222,10 +225,21 @@ internal fun PeekRoot(
             if (add != null && screen == RootScreen.Tabs) tab = PeekTab.Deliveries.ordinal
         }
     }
+    LaunchedEffect(inbox, uncover) {
+        val inbox = inbox ?: return@LaunchedEffect
+        combine(inbox.asked, snapshotFlow { addScreen }) { asked, screen -> asked to screen }.collect { (asked, screen) ->
+            if (!asked || screen == RootScreen.Launch) return@collect
+            inbox.consumeAsked()
+            if (screen == RootScreen.Tabs) uncover()
+        }
+    }
     // The invitation's link out in the share sheet, which the friends tab and the window's notices are kept through.
     val share = remember(source) { InvitationShare() }
     if (source != null) {
-        FriendsActivityEffects(source, state, share, inbox) { tab = PeekTab.Friends.ordinal }
+        FriendsActivityEffects(source, state, share, inbox) {
+            uncover()
+            tab = PeekTab.Friends.ordinal
+        }
         FriendLinkEffects(source, inbox)
         FriendsDemoEffects(source, state)
     }
@@ -266,7 +280,10 @@ internal fun PeekRoot(
                                     // tab for what another app shared, and take it, Add open over their list.
                                     if (inbox != null) {
                                         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-                                            if (inbox.sharedDraftWaits()) tab = PeekTab.Deliveries.ordinal
+                                            if (inbox.sharedDraftWaits()) {
+                                                uncover()
+                                                tab = PeekTab.Deliveries.ordinal
+                                            }
                                         }
                                     }
                                     val labels = remember(language) { PeekTab.entries.map { localizer.text(it.copyKey) } }

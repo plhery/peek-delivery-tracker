@@ -181,9 +181,10 @@ fun HttpTransport.identifying(userAgent: String): HttpTransport = HttpTransport 
 /**
  * The inputs beyond the delivery postcode this app can ask a reader for, named in `X-Peek-Inputs` on each request for
  * parcels, links and detections, with an account or without: the service suggests an input that may find a parcel
- * (`inputSuggested`) only to the apps that name it (src/server/suggestedInputs.ts).
+ * (`inputSuggested`), and asks who delivers one no carrier was found for (`carrierQuestion`), only to the apps that name
+ * it (src/server/suggestedInputs.ts).
  */
-const val CLIENT_INPUTS = "phoneDigits"
+const val CLIENT_INPUTS = "phoneDigits, carrierQuestion"
 
 /** How long a note's file may take to go up, in seconds. */
 private const val UPLOAD_TIMEOUT = 120.0

@@ -14,6 +14,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
+import com.plhery.peekdeliverytracker.core.CarrierPicks
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
@@ -311,6 +312,11 @@ class AppContainer(
 
     /** `ReviewPrompt.forced`: a debug build's `sdt.debug.reviewDue`, read at each use as the iPhone reads it. */
     private fun reviewForced(): Boolean = debug && defaults.bool(DEBUG_REVIEW_DUE)
+
+    /** The carriers this phone's reader said deliver a parcel; how often the one tapped has it is counted (`CarrierPicks`). */
+    val carrierPicks = CarrierPicks(defaults) { outcome, spot, reason ->
+        analytics.action("parcel-carrier-ask-answered", outcome, spot = spot.rawValue, reason = reason.rawValue)
+    }
 
     /** The guest's invitation to an account under their parcels, for every window the process makes. */
     val accountInvitation = AccountInvitationVisit(AccountInvitationMemory(defaults, configuration.remindsOfAccount, configuration.storageSuffix))

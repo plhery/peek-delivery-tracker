@@ -323,6 +323,8 @@ fun DeliveriesTab(
         NoteFileMenuHost(state)
         // The carrier editor, a page's or a card's, over the whole window where the tab shell draws it.
         CarrierEditorHost(state)
+        // The carriers behind "Do you know who delivers it?" on a page, over the whole window where the tab shell draws it.
+        CarrierAskPickerHost(state)
         // A parcel's alerts, over the whole window where the tab shell draws them.
         ParcelAlertsHost(state)
         // A parcel's share sheet, a page's or a card's, over the whole window where the tab shell draws it.

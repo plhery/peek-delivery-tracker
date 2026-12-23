@@ -26,7 +26,7 @@ object CarrierPickerSearch {
      * alphabetical order, and each name, other name and country name folded once, as `match` folds them again for
      * each query on the iPhone, so a letter typed folds only the query. Built again for another catalog or language.
      */
-    class Index(catalog: CarrierCatalog, internal val language: AppLanguage) {
+    class Index(internal val catalog: CarrierCatalog, internal val language: AppLanguage) {
         private val carriers = catalog.selectableCarriers
         private val definitions = carriers.map { catalog.info(it, language) }
 
@@ -62,12 +62,13 @@ object CarrierPickerSearch {
                     (definition.countries ?: emptyList()).flatMap { code ->
                         countries.getOrPut(code) { names(code).map { Characters(fold(it)) } }
                     },
+                    listOfNotNull(definition.trackingUrlTemplate, definition.trackingSearchUrl, definition.helpUrl).map(::host).distinct(),
                 )
             }
         }
     }
 
-    /** A carrier's names folded for `match`; [rank] is its place in the reader's alphabetical order. */
+    /** A carrier's names folded for `match`, and the hosts of its own pages; [rank] is its place in the reader's alphabetical order. */
     internal class Entry(
         val carrier: CarrierId,
         val rank: Int,
@@ -77,6 +78,7 @@ object CarrierPickerSearch {
         val foldedAliases: List<Characters>,
         val compactAliases: List<Characters>,
         val countryNames: List<Characters>,
+        val hosts: List<String>,
     )
 
     /**
@@ -176,9 +178,37 @@ object CarrierPickerSearch {
         return if (inCountry) plain(5.0) else null
     }
 
+    /** What is typed or pasted as a web address, with or without its scheme: "st. " is still a name. */
+    private val address = Regex("""^(https?://)?([\p{L}\p{N}-]+\.)+\p{L}{2,}(:\d+)?([/?#]\S*)?$""", RegexOption.IGNORE_CASE)
+
+    /** The host of a web address, with or without its scheme and without its "www.". */
+    private fun host(address: String): String =
+        address.substringAfter("://").takeWhile { it !in "/?#:" }.lowercase().removePrefix("www.")
+
+    /**
+     * The carriers whose site a pasted address is on: the one a tracking page's address names, then the ones with a page
+     * (to track on, to type a number in or for help) on that very host, then on another of the same site ("dpd.de" for
+     * tracking.dpd.de).
+     */
+    private fun atAddress(query: String, index: Index): List<Pair<Result, Int>> {
+        if (!address.matches(query)) return emptyList()
+        val host = host(query)
+        val linked = index.catalog.parse(query).carrier
+        return index.entries.mapNotNull { entry ->
+            val score = when {
+                entry.carrier == linked -> -2.0
+                host in entry.hosts -> -1.0
+                entry.hosts.any { it.endsWith(".$host") || host.endsWith(".$it") } -> -0.5
+                else -> return@mapNotNull null
+            }
+            Result(entry.carrier, score, highlight = null, alias = null) to entry.rank
+        }
+    }
+
     /**
      * Carriers matching a query, best first: the name's start, a word in it, an other name ("Colissimo",
-     * "Hugger"), anywhere in the name, then a country. The carriers that fit the number rank a little higher.
+     * "Hugger"), anywhere in the name, then a country. The carriers that fit the number rank a little higher. The address
+     * of a tracking page, or of a carrier's site, finds the carriers it belongs to.
      */
     fun search(
         query: String,
@@ -189,11 +219,12 @@ object CarrierPickerSearch {
 
     /** [search] over an [Index] kept from one query to the next. */
     fun search(query: String, index: Index, preferred: Set<CarrierId> = emptySet()): List<Result> {
-        val folded = Characters(fold(query.trimmingWhitespacesAndNewlines()))
+        val trimmed = query.trimmingWhitespacesAndNewlines()
+        val folded = Characters(fold(trimmed))
         if (folded.count == 0) return emptyList()
         val squeezed = Characters(compact(query))
-        val found = mutableListOf<Pair<Result, Int>>()
-        for (entry in index.entries) {
+        val found = atAddress(trimmed, index).toMutableList()
+        if (found.isEmpty()) for (entry in index.entries) {
             val result = match(entry, folded, squeezed, if (entry.carrier in preferred) 0.3 else 0.0) ?: continue
             found += result to entry.rank
         }

@@ -225,10 +225,10 @@ class CardSemanticsTest {
     }
 
     @Test
-    fun aProbableCarrierIsNamedAsProbable() {
-        val parcel = DemoCards.probable()
+    fun aParcelNoCarrierWasFoundForNamesNone() {
+        val parcel = DemoCards.unfound()
         compose.setContent { CardHost { ParcelPassCard(parcel, notice = null, onOpen = {}) } }
-        assertEquals("Probably GLS, Desk lamp 💡, Waiting for the carrier", button().label())
+        assertEquals("Unknown carrier, Desk lamp 💡, Waiting for the carrier", button().label())
     }
 
     @Test

@@ -1,13 +1,10 @@
 package com.plhery.peekdeliverytracker.ui
 
-import android.text.InputType
-import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -17,7 +14,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -37,22 +33,17 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ADD_NOTE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BACK_NO
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BACK_YES
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BUBBLE
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CARRIER_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CHIP
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_FAILURE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOTE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOTE_LEFT
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_YET
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_PIP
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_PROMISE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_SEND
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WHERE
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WHO
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORD
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORDS_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
@@ -76,18 +67,16 @@ import org.junit.runner.RunWith
 
 /**
  * The question under a parcel's page on this device's own window (B-S58-B-S65, B-ST33, B-ST34, and B-ST38's note):
- * Pip's question, its reasons and its thanks; the row asked where no carrier was found, early and named; the carrier
- * sheet, who then their page on the address keys, Send on the keyboard sending it, its promise, and the sheet open
- * fully while writing; the words sheet's chips, its note and the counter from 200 left; nothing closing it while it
- * sends; the failure line offline, with what TalkBack hears (the polite live region the deliveries announce through);
- * the question asked on the way back from the carrier's site, each answer and how long its word stays; and the largest
- * text, the words taking Pip's room and the pills wrapping. Each moment saved as stateswalk/<row>-<moment>.png, with
- * -dark, and -largest at the largest text, in the test package's external files, which adb pulls.
- * Signed in on fake deliveries ([FakeDeliveries], [ParcelWalk]) whose stores answer every read in memory: nothing goes
- * to the network, and the carrier's site is kept from opening. Each test keeps Zurich's time and the captures' moment as
- * the JVM's do, under Reduce Motion; the largest text is the composition's own Density at font scale 2, Android's
- * largest step, which the app reads as iOS's accessibility2, not the phone's setting. The zone is put back after each
- * test, and the preferences files the fakes write go once its window has.
+ * Pip's question, its reasons and its thanks; the words sheet's chips, its note and the counter from 200 left;
+ * nothing closing it while it sends; the failure line offline, with what TalkBack hears (the polite live region the
+ * deliveries announce through); the question asked on the way back from the carrier's site, each answer and how long
+ * its word stays; and the largest text, the words taking Pip's room and the pills wrapping. Each moment saved as
+ * stateswalk/<row>-<moment>.png, with -dark, and -largest at the largest text, in the test package's external files,
+ * which adb pulls. Signed in on fake deliveries ([FakeDeliveries], [ParcelWalk]) whose stores answer every read in
+ * memory: nothing goes to the network, and the carrier's site is kept from opening. Each test keeps Zurich's time and
+ * the captures' moment as the JVM's do, under Reduce Motion; the largest text is the composition's own Density at
+ * font scale 2, Android's largest step, which the app reads as iOS's accessibility2, not the phone's setting. The
+ * zone is put back after each test, and the preferences files the fakes write go once its window has.
  */
 @RunWith(AndroidJUnit4::class)
 class ParcelFeedbackDeviceShots {
@@ -100,23 +89,20 @@ class ParcelFeedbackDeviceShots {
     /** A parcel its carrier answers for, with its history: Pip asks about it. */
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
 
-    /** A parcel no carrier was found for: the row asks about it. */
-    private val lamp: Parcel get() = DemoCards.probable()
+    private fun show(prepare: FakeDeliveries.() -> Unit = {}) = walk.show(listOf(gift), prepare = prepare)
 
-    private fun show(prepare: FakeDeliveries.() -> Unit = {}) = walk.show(listOf(gift, lamp), prepare = prepare)
-
-    /** The page of `parcel` from its card, scrolled to its question. */
-    private fun openQuestion(parcel: Parcel = gift) {
-        walk.open(parcel)
-        walk.node(if (walk.exists(FEEDBACK_QUESTION)) FEEDBACK_QUESTION else FEEDBACK_ROW).performScrollTo()
+    /** The gift's page from its card, scrolled to its question. */
+    private fun openQuestion() {
+        walk.open(gift)
+        walk.node(FEEDBACK_QUESTION).performScrollTo()
         walk.settle()
     }
 
-    private fun work(parcel: Parcel): ParcelFeedbackWork = checkNotNull(walk.source.feedbacks.of(parcel.id)) { "No question on ${parcel.label}" }
+    private fun work(): ParcelFeedbackWork = checkNotNull(walk.source.feedbacks.of(gift.id)) { "No question on ${gift.label}" }
 
-    private fun moment(parcel: Parcel = gift): ParcelFeedbackModel.Moment = walk.onUi { work(parcel).moment }
+    private fun moment(): ParcelFeedbackModel.Moment = walk.onUi { work().moment }
 
-    private fun word(parcel: Parcel = gift): ParcelFeedbackModel.Word? = walk.onUi { work(parcel).word }
+    private fun word(): ParcelFeedbackModel.Word? = walk.onUi { work().word }
 
     private fun requests(): List<Pair<UUID, ParcelFeedbackRequest>> = walk.onUi { walk.source.feedbackRequests.toList() }
 
@@ -149,20 +135,6 @@ class ParcelFeedbackDeviceShots {
         walk.awayAndBack()
     }
 
-    /**
-     * `info` as a field that asks for no corrections hands it to the keyboard: the text keys of `variation`, `capitals`
-     * the only capitals, no corrections and no suggestions, and `action` on its action key.
-     */
-    private fun assertKeys(info: EditorInfo, action: Int, variation: Int, capitals: Int) {
-        val type = info.inputType
-        assertEquals(InputType.TYPE_CLASS_TEXT, type and InputType.TYPE_MASK_CLASS)
-        assertEquals(variation, type and InputType.TYPE_MASK_VARIATION)
-        assertEquals(capitals, type and CAPITALS)
-        assertEquals(0, type and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT)
-        assertEquals(InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS, type and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
-        assertEquals(action, info.imeOptions and EditorInfo.IME_MASK_ACTION)
-    }
-
     /** B-S58, B-ST33: Pip asks, Not quite offers the six reasons, and one given is sent and thanked in place. */
     @Test
     fun pipAsksNotQuiteOffersTheReasonsAndOneGivenIsThanked() {
@@ -172,7 +144,6 @@ class ParcelFeedbackDeviceShots {
         assertTrue(walk.shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
         assertTrue(walk.shows(FEEDBACK_YES, "Yes"))
         assertTrue(walk.shows(FEEDBACK_NOT_QUITE, "Not quite"))
-        assertFalse(walk.exists(FEEDBACK_ROW))
         walk.shot("B-S58-ask")
 
         walk.tap(FEEDBACK_NOT_QUITE)
@@ -211,80 +182,6 @@ class ParcelFeedbackDeviceShots {
         assertEquals(ParcelFeedbackRequestAsked.Page, request.asked)
         assertTrue(walk.heard("Good to know, thanks!"))
         walk.shot("B-ST33-right")
-    }
-
-    /** B-S59: where no carrier was found the row asks whether the carrier's site shows it; Not yet says it's early. */
-    @Test
-    fun theRowAsksWhetherTheCarriersSiteShowsItAndNotYetSaysItIsEarly() {
-        show()
-        openQuestion(lamp)
-        assertTrue(walk.exists(FEEDBACK_ROW))
-        assertFalse(walk.exists(FEEDBACK_PIP))
-        assertTrue(walk.shows(FEEDBACK_ROW, "Does the carrier’s own site show it?"))
-        assertTrue(walk.shows(FEEDBACK_YES, "Yes"))
-        assertTrue(walk.shows(FEEDBACK_NOT_YET, "Not yet"))
-        walk.shot("B-S59-question")
-
-        walk.tap(FEEDBACK_NOT_YET)
-        walk.settle()
-        assertTrue(walk.shows(FEEDBACK_ROW, "Then it’s early days. Peek keeps asking."))
-        assertFalse(walk.exists(FEEDBACK_YES))
-        assertEquals(ParcelFeedbackModel.Moment.Early, moment(lamp))
-        assertTrue(walk.heard("Then it’s early days. Peek keeps asking."))
-        assertTrue(requests().isEmpty())
-        walk.shot("B-S59-early")
-    }
-
-    /**
-     * B-S59, B-S62, B-S63: Yes on the row asks who carries it, the sheet opening fully once its field is written in, on
-     * the text keys with Next; then their page on the address keys, whose Send sends both; the row thanks the reader.
-     */
-    @Test
-    fun yesOnTheRowAsksWhoCarriesItThenTheirPageAndTheKeyboardsSendSendsIt() {
-        show()
-        openQuestion(lamp)
-        walk.tap(FEEDBACK_YES)
-        walk.settle()
-        compose.waitUntil(LONG_MILLIS) { walk.exists(FEEDBACK_CARRIER_SHEET) }
-        walk.awaitStill()
-        assertTrue(walk.shows(FEEDBACK_CARRIER_SHEET, "Who’s carrying it?"))
-        assertTrue(walk.shows(FEEDBACK_PROMISE, "Sent with this parcel’s number. Nothing about you."))
-        assertTrue(walk.onUi { walk.deliveries.modal })
-        walk.node(FEEDBACK_SEND).assertIsNotEnabled()
-        assertFalse(walk.onUi { work(lamp).large })
-        walk.shot("B-S62-who")
-
-        walk.node(FEEDBACK_WHO).performClick()
-        compose.waitForIdle()
-        walk.node(FEEDBACK_WHO).assertIsFocused()
-        assertTrue(walk.onUi { work(lamp).large })
-        assertKeys(walk.editorInfo(), EditorInfo.IME_ACTION_NEXT, InputType.TYPE_TEXT_VARIATION_NORMAL, InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-        walk.awaitKeyboard()
-        walk.node(FEEDBACK_WHO).performTextReplacement("Example Freight")
-        walk.settle()
-        walk.shot("B-S63-writing")
-
-        walk.node(FEEDBACK_WHO).performImeAction()
-        compose.waitForIdle()
-        walk.node(FEEDBACK_WHERE).assertIsFocused()
-        assertKeys(walk.editorInfo(), EditorInfo.IME_ACTION_SEND, InputType.TYPE_TEXT_VARIATION_URI, 0)
-        walk.node(FEEDBACK_WHERE).performTextReplacement("example.com/track")
-        walk.node(FEEDBACK_SEND).assertIsEnabled()
-        walk.settle()
-        walk.shot("B-S62-page")
-
-        walk.node(FEEDBACK_WHERE).performImeAction()
-        walk.settle()
-        compose.waitUntil(LONG_MILLIS) { !walk.exists(FEEDBACK_CARRIER_SHEET) }
-        val (id, request) = requests().single()
-        assertEquals(lamp.id, id)
-        assertEquals(ParcelFeedbackAnswer.FoundElsewhere, request.answer)
-        assertEquals("Example Freight", request.carrierName)
-        assertEquals("example.com/track", request.trackingPage)
-        assertTrue(walk.shows(FEEDBACK_ROW, "Thanks, that helps Peek learn this carrier."))
-        assertFalse(walk.onUi { walk.deliveries.modal })
-        walk.awaitStill()
-        walk.shot("B-S59-named")
     }
 
     /** B-S61, B-ST38: the words sheet's chips, the reason given chosen; its note's counter from 200 left, and its limit. */
@@ -509,7 +406,5 @@ class ParcelFeedbackDeviceShots {
     private companion object {
         /** The reasons' words, in [ParcelFeedbackReason]'s order. */
         val REASONS = listOf("It has arrived", "Wrong status", "Missing steps", "Wrong time or place", "Wrong carrier", "Something else")
-
-        const val CAPITALS = InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS or InputType.TYPE_TEXT_FLAG_CAP_WORDS or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
     }
 }

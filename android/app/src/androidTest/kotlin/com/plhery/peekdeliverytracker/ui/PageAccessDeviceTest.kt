@@ -589,7 +589,7 @@ class PageAccessDeviceTest {
      */
     @Test
     fun theQuestionsAnswersAreFingerSizedItsThanksAreSaidAndItsChipsHeardSelected() {
-        walk.show(listOf(gift, DemoCards.probable()))
+        walk.show(listOf(gift, DemoCards.unfound()))
         walk.open(gift)
         compose.reveal(FEEDBACK_QUESTION)
         walk.settle()

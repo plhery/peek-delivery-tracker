@@ -90,7 +90,6 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REPORT
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORD
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORDS_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
@@ -1015,10 +1014,10 @@ class ParcelLinkSheetTest {
         show(FakeParcelLinks().apply { read = { id, _ -> if (id == opened) LinkFixtures.openedGift() else LinkFixtures.wrappedGift() } })
         open(giftId)
         check(exists(LINK_GIFT_CARD))
-        assertFalse(exists(FEEDBACK_QUESTION) || exists(FEEDBACK_ROW))
+        assertFalse(exists(FEEDBACK_QUESTION))
         open(opened)
         check(exists(LINK_GIFT_NOTE))
-        assertFalse(exists(FEEDBACK_QUESTION) || exists(FEEDBACK_ROW))
+        assertFalse(exists(FEEDBACK_QUESTION))
     }
 
     @Test
@@ -1027,7 +1026,7 @@ class ParcelLinkSheetTest {
         show(links)
         open()
         check(exists(LINK_CARD))
-        assertFalse(exists(FEEDBACK_QUESTION) || exists(FEEDBACK_ROW))
+        assertFalse(exists(FEEDBACK_QUESTION))
     }
 
     @Test
@@ -1035,7 +1034,7 @@ class ParcelLinkSheetTest {
         show(FakeParcelLinks(tracksWithoutAccount = false))
         open()
         check(exists(LINK_CARD))
-        assertFalse(exists(FEEDBACK_QUESTION) || exists(FEEDBACK_ROW))
+        assertFalse(exists(FEEDBACK_QUESTION))
     }
 
     /**

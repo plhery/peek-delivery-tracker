@@ -128,17 +128,18 @@ fun Parcel(shared: PublicPackage): Parcel {
  * for (`link.inputNeeded`, never a viewer's): another carrier holds the parcel, or its own can't find it without one.
  * Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or shows
  * it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries the
- * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), and a tracking
- * service's ask for one (`link.providerInputNeeded`). The parcel's page asks for them as an account's does, and
- * [DeviceParcels.changeCarrier] gives them.
+ * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), a tracking
+ * service's ask for one (`link.providerInputNeeded`), and the carriers its owner may say deliver a parcel none was found
+ * for (`link.carrierQuestion`). The parcel's page asks for them as an account's does, and [DeviceParcels.changeCarrier]
+ * gives them.
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
     var parcel = Parcel(shared = shared).copy(checkingSince = null, checkingReason = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
     var data = parcel.carrierData ?: CarrierData()
-    var routing = data.routing ?: CarrierDataRouting()
-    var asks = false
+    var routing = (data.routing ?: CarrierDataRouting()).copy(carrierQuestion = link.carrierQuestion)
+    var asks = link.carrierQuestion != null
     val given = link.postcode?.takeIf { it.postcode.isNotBlank() }
     if (given != null) {
         val postcode = given.postcode.trim()
@@ -187,7 +188,8 @@ fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
 val Parcel.postcodeAsk: String?
     get() {
         inputNeededPrompt?.let { return if (it.carrier == carrier) "own" else "other" }
-        inputSuggestedPrompt?.let { return if (it.field == CarrierInputSuggestedField.DpdPostcode) "suggested" else null }
+        // Under "Do you know who delivers it?", the postcode is asked for once that carrier is tapped.
+        inputSuggestedPrompt?.let { return if (carrierAsk == null && it.field == CarrierInputSuggestedField.DpdPostcode) "suggested" else null }
         if (isArchived) return null
         if (carrierData?.routing?.providerInputNeeded?.field == ProviderInputNeededField.DpdPostcode) return "provider"
         if (refusedPostcode != null) return "refused"

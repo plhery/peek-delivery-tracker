@@ -11,6 +11,7 @@ import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierPicks
 import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
@@ -263,6 +264,11 @@ class FakeDeliveries(
     )
 
     override var reviewPrompt = ReviewPrompt(reviewDefaults, version = "1.0", timeZone = { ZoneOffset.UTC })
+
+    /** The carriers the reader named for a parcel, in memory, empty for each new source; how each turned out is counted among the [actions]. */
+    override val carrierPicks = CarrierPicks(MemoryDefaults(), { now }) { outcome, spot, reason ->
+        action("parcel-carrier-ask-answered", outcome, reason.rawValue, spot.rawValue)
+    }
 
     /** The parcels the list last showed on their way ([onTheWayDefaults]); its clock is the list's, which the tests set. */
     override val onTheWay = OnTheWayRecord(onTheWayDefaults)

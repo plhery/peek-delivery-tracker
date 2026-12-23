@@ -747,19 +747,14 @@ class Localizer(
     private fun dayAndTime(day: String, time: String): String = if (language == AppLanguage.Zh) "$day $time" else "$day, $time"
 
     /**
-     * The status line, which names the carrier a parcel waits for, or probably travels with while it waits for that
-     * carrier's first scan, and the day of a delivery round that is over with no scan since ([roundOverDay]): "Out for
-     * delivery yesterday", "Out for delivery on Fri 4 Dec".
+     * The status line, which names the carrier a parcel waits for, and the day of a delivery round that is over with no
+     * scan since ([roundOverDay]): "Out for delivery yesterday", "Out for delivery on Fri 4 Dec".
      */
     fun parcelStatus(parcel: Parcel, now: Instant = AppClock.now()): String {
         val key = parcel.displayStatus.key
         val roundDay = if (key == TrackingStage.OutForDelivery.localizationKey) parcel.roundOverDay(now) else null
         if (roundDay != null) return text("status.outForDeliveryOn", mapOf("when" to datePhrase(deliveryDate(roundDay, now))))
-        val named = when (key) {
-            "status.waitingFor" -> parcel.awaitedCarrier
-            "status.likelyCarrier" -> parcel.likelyCarrier
-            else -> null
-        } ?: return text(key)
+        val named = parcel.awaitedCarrier.takeIf { key == "status.waitingFor" } ?: return text(key)
         return text(key, mapOf("carrier" to CarrierCatalog.shared.info(named, language).displayName))
     }
 

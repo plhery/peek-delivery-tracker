@@ -13,6 +13,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.CarrierServedElsewhere
 import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
@@ -30,6 +33,8 @@ import com.plhery.peekdeliverytracker.core.api.PackageListResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeeded
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeededField
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
 import com.plhery.peekdeliverytracker.core.api.RecipientAction
@@ -711,51 +716,68 @@ class ParcelLogicTests {
         assertNull(cleared.phoneDigits)
     }
 
+    /**
+     * "Do you know who delivers it?" stands under the card of a parcel nobody answered for, whatever else its number
+     * suggests; a postcode asked for goes first.
+     */
     @Test
-    fun namesTheLikelyCarrierWhileNobodyAnsweredAndAsksToChooseAfterAWeek() {
+    fun asksWhoDeliversAParcelOnlyWhileNobodyAnsweredForIt() {
         val packageId = UUID.randomUUID()
         val json = """
             {
               "packages": [{
                 "id": "${packageId.uuidString}",
-                "tracking_number": "EOB10293847561029384",
+                "tracking_number": "12345678",
                 "label": "Test parcel",
                 "carrier": "unknown",
                 "created_at": "2026-08-01T10:00:00Z",
                 "sync_status": "waiting",
-                "carrier_data": { "routing": { "likely_carrier": { "carrier": "brt", "since": "2026-08-01T10:00:00Z" } } },
+                "carrier_data": { "routing": {
+                  "input_suggested": { "carrier": "mondial-relay", "field": "dpdPostcode" },
+                  "carrier_question": { "kind": "several", "choices": [
+                    { "name": "DPD", "carriers": ["dpd-fr", "dpd-de"] }, { "carriers": ["mondial-relay"] }
+                  ] }
+                } },
                 "notifications_muted": false,
                 "tracking_events": []
               }]
             }
         """.trimIndent()
         val parcel = ApiJson.decodeFromString(PackageListResponse.serializer(), json).packages.first()
-        val since = DateParser.date("2026-08-01T10:00:00Z")!!
-        val early = parcel.likelyCarrierPrompt(since.plusSeconds(24 * 60 * 60))
-        assertNotNull(early)
-        assertEquals(CarrierId.Brt, early!!.carrier)
-        assertFalse(early.waited)
-        assertEquals(true, parcel.likelyCarrierPrompt(since.plusSeconds(Parcel.likelyCarrierWait.toLong()))?.waited)
-
-        // Filed under a carrier, archived, with a scan, or once a postcode is asked for: no likely carrier.
-        val filed = parcel.copy(carrier = CarrierId.Brt)
-        assertNull(filed.likelyCarrierPrompt(since))
-        val archived = parcel.copy(archivedAt = "2026-08-10T10:00:00Z")
-        assertNull(archived.likelyCarrierPrompt(since))
-        val scanned = parcel.copy(trackingEvents = parcel.trackingEvents + event(packageId, TrackingStage.InTransit, "2026-08-10T10:00:00Z"))
-        assertNull(scanned.likelyCarrierPrompt(since))
-        val suggested = parcel.copy(
-            carrierData = parcel.carrierData?.copy(
-                routing = parcel.carrierData.routing?.copy(
-                    inputSuggested = CarrierInputSuggested(CarrierId.MondialRelay, CarrierInputSuggestedField.DpdPostcode),
-                ),
-            ),
+        fun routed(change: (CarrierDataRouting) -> CarrierDataRouting): Parcel =
+            parcel.copy(carrierData = parcel.carrierData?.copy(routing = parcel.carrierData.routing?.let(change)))
+        assertEquals(
+            CarrierQuestion(CarrierQuestionKind.Several, listOf(
+                CarrierQuestionChoicesItem("DPD", listOf(CarrierId.DpdFr, CarrierId.DpdDe)), CarrierQuestionChoicesItem(carriers = listOf(CarrierId.MondialRelay)),
+            )),
+            parcel.carrierAsk,
         )
-        assertNull(suggested.likelyCarrierPrompt(since))
+        // The postcode is asked for once that carrier is tapped; without the question, on the card.
+        assertNull(parcel.postcodeAsk)
+        val suggested = routed { it.copy(carrierQuestion = null) }
+        assertNull(suggested.carrierAsk)
+        assertEquals("suggested", suggested.postcodeAsk)
+
+        // Filed under a carrier, archived, with a scan, or once a postcode is asked for: nobody is asked who delivers it.
+        val filed = parcel.copy(carrier = CarrierId.MondialRelay)
+        assertNull(filed.carrierAsk)
+        assertNull(parcel.copy(archivedAt = "2026-08-10T10:00:00Z").carrierAsk)
+        val scanned = parcel.copy(trackingEvents = parcel.trackingEvents + event(packageId, TrackingStage.InTransit, "2026-08-10T10:00:00Z"))
+        assertNull(scanned.carrierAsk)
+        assertNull(routed { it.copy(inputNeeded = CarrierInputNeeded(CarrierId.GlsCh, CarrierInputNeededField.DpdPostcode)) }.carrierAsk)
+        assertNull(routed { it.copy(providerInputNeeded = ProviderInputNeeded("ParcelsApp", ProviderInputNeededField.DpdPostcode)) }.carrierAsk)
+
+        // A week after it was added, its reader is asked to check the number.
+        val week = DateParser.date(parcel.createdAt)!!.plusSeconds(Parcel.unfoundWeek.toLong())
+        assertFalse(parcel.unfoundForAWeek(week.minusSeconds(1)))
+        assertTrue(parcel.unfoundForAWeek(week))
+        assertFalse(filed.unfoundForAWeek(week))
+        assertFalse(scanned.unfoundForAWeek(week))
     }
 
+    /** The carrier its number points to is a guess: neither the status nor the name says it. */
     @Test
-    fun namesTheProbableCarrierWhereTheCarrierIsNamedUntilACarrierAnswers() {
+    fun namesNoCarrierUntilOneAnswers() {
         val packageId = UUID.randomUUID()
         // A synthetic number in DPD Switzerland's depot range, which no carrier has answered for yet.
         val json = """
@@ -774,32 +796,17 @@ class ParcelLogicTests {
             }
         """.trimIndent()
         val parcel = ApiJson.decodeFromString(PackageListResponse.serializer(), json).packages.first()
+        assertEquals(CarrierId.Dpd, parcel.carrierData?.routing?.likelyCarrier?.carrier)
+        assertEquals("status.noHistory", parcel.displayStatus.key)
         val localizer = Localizer(AppLanguage.En)
-        assertEquals(CarrierId.Dpd, parcel.likelyCarrier)
-        assertEquals("status.likelyCarrier", parcel.displayStatus.key)
-        assertEquals("Waiting for DPD Switzerland’s first scan", localizer.parcelStatus(parcel))
-        val identity = CarrierVisualIdentity.shown(parcel, localizer = localizer)
-        assertEquals("Probably DPD Switzerland", identity.name)
-        assertEquals(CarrierVisualIdentity.of(CarrierId.Unknown, language = AppLanguage.En).decal, identity.decal)
-        // Every language names the carrier in both lines.
         for (language in AppLanguage.entries) {
             localizer.language = language
-            assertTrue("$language", localizer.parcelStatus(parcel).contains("DPD Switzerland"))
-            assertTrue("$language", CarrierVisualIdentity.shown(parcel, localizer = localizer).name.contains("DPD Switzerland"))
+            assertFalse("$language", localizer.parcelStatus(parcel).contains("DPD"))
+            assertEquals("$language", CarrierVisualIdentity.of(CarrierId.Unknown, language = language), CarrierVisualIdentity.shown(parcel, localizer = localizer))
         }
         localizer.language = AppLanguage.En
-
-        // A shape nobody leads keeps the words of a number no carrier knows yet.
-        val shared = parcel.copy(carrierData = null)
-        assertNull(shared.likelyCarrier)
-        assertEquals("status.noHistory", shared.displayStatus.key)
-        assertEquals(
-            CarrierVisualIdentity.of(CarrierId.Unknown, language = AppLanguage.En).name,
-            CarrierVisualIdentity.shown(shared, localizer = localizer).name,
-        )
-        // Once another carrier answers for the number, the parcel is filed under it and the guess goes.
+        // Once a carrier answers for the number, the parcel is filed under it and named after it.
         val filed = parcel.copy(carrier = CarrierId.Seur)
-        assertNull(filed.likelyCarrier)
         assertEquals("status.waitingFor", filed.displayStatus.key)
         assertEquals("Waiting for SEUR", localizer.parcelStatus(filed))
         assertEquals("SEUR", CarrierVisualIdentity.shown(filed, localizer = localizer).name)
@@ -948,6 +955,11 @@ class ParcelLogicTests {
             carrierData = CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.Brt, "2026-08-01T10:00:00Z"))),
         )
         assertNull(likely.nonTrackingShape)
+        // Nor beside "Do you know who delivers it?".
+        val asked = parcel.copy(
+            carrierData = CarrierData(routing = CarrierDataRouting(carrierQuestion = CarrierQuestion(CarrierQuestionKind.None, choices = emptyList()))),
+        )
+        assertNull(asked.nonTrackingShape)
     }
 
     @Test
@@ -1521,11 +1533,11 @@ class ParcelLogicTests {
     }
 
     /**
-     * Android's own: the widget's line for a parcel with no estimate is its status as the list says it, which names the
-     * probable carrier rather than leave its placeholder unfilled.
+     * Android's own: the widget's line for a parcel with no estimate is its status as the list says it, which names no
+     * carrier before one has answered.
      */
     @Test
-    fun widgetNamesTheProbableCarrierOfAParcelWithoutAnEstimate() {
+    fun widgetSaysTheStatusOfAParcelNoCarrierWasFoundFor() {
         val packageId = UUID.randomUUID()
         // A synthetic number in DPD Switzerland's depot range, which no carrier has answered for yet.
         val json = """
@@ -1549,7 +1561,7 @@ class ParcelLogicTests {
         assertNull(localizer.parcelDeliveryEstimate(parcels.first(), now))
 
         val next = ParcelStore.nextDeliveries(parcels, localizer, now).single()
-        assertEquals("Waiting for DPD Switzerland’s first scan", next.detail)
+        assertEquals("No tracking history yet", next.detail)
         // The widget's fields besides: on its way, the app list's Next up, its carrier still unknown, no steps yet.
         // Two days after it was added it needs attention, which the widget follows from the midnight after.
         val attention = DeliveryWidgetWording(DeliveryWidgetDays.midnights(after = now)[2], next.detail, ParcelSectionKind.Attention.rawValue,

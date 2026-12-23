@@ -12,6 +12,8 @@ import androidx.compose.runtime.setValue
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.BuildConfig
 import com.plhery.peekdeliverytracker.core.CarrierAddressForm
+import com.plhery.peekdeliverytracker.core.CarrierAsking
+import com.plhery.peekdeliverytracker.core.CarrierPicks
 import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.api.DeliveryAddress
 import com.plhery.peekdeliverytracker.core.api.PackageFile
@@ -484,6 +486,9 @@ interface DeliveriesSource {
     /** When the list asks for a rating (ReviewPrompt): the days used, the bad days and the asks, kept on this phone. */
     val reviewPrompt: ReviewPrompt
 
+    /** The carriers this phone's reader said deliver a parcel, until a carrier's scans arrive (`CarrierPicks()`). */
+    val carrierPicks: CarrierPicks
+
     /** Nothing in the app stands in the way of asking for a rating (`ReviewPrompt.settled`). */
     val reviewSettled: StateFlow<Boolean>
 
@@ -943,6 +948,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
 
     override val reviewPrompt get() = container.reviewPrompt
 
+    override val carrierPicks get() = container.carrierPicks
+
     override val reviewSettled get() = container.reviewSettled
 
     override val onTheWay = OnTheWayRecord(container.defaults)
@@ -1182,6 +1189,7 @@ class ListMessages {
 class PageWork {
     /** The change each page waits for, each its own: one its page forgot comes to nothing once done. */
     private val runs = mutableStateMapOf<UUID, Any>()
+    private val askings = mutableStateMapOf<UUID, CarrierAsking>()
     private val failures = mutableStateMapOf<UUID, String>()
     private val leaves = mutableStateMapOf<UUID, List<UUID>>()
     private val offers = mutableStateMapOf<UUID, EmailOfferPhase>()
@@ -1195,6 +1203,9 @@ class PageWork {
 
     /** Whether the page with `pageId` waits for a change it asked for. */
     fun working(pageId: UUID): Boolean = pageId in runs
+
+    /** The carrier the page with `pageId` asks since its reader said that one delivers the parcel, while it does. */
+    fun asking(pageId: UUID): CarrierAsking? = askings[pageId]
 
     /** Why the last change the page with `pageId` asked for failed, until its alert closes ([dismiss]). */
     fun failure(pageId: UUID): String? = failures[pageId]
@@ -1242,6 +1253,13 @@ class PageWork {
                 leaves[pageId] = cards
             }
         }
+    }
+
+    /** [run] for the carrier the page's reader said delivers the parcel, which the page names meanwhile ([asking]). */
+    fun ask(pageId: UUID, asking: CarrierAsking, scope: CoroutineScope, message: (Throwable) -> String, work: suspend () -> Unit) {
+        if (pageId in runs) return
+        askings[pageId] = asking
+        run(pageId, scope, message, work = work)
     }
 
     /**
@@ -1373,6 +1391,7 @@ class PageWork {
     /** The page with `pageId` has gone: it waits for nothing more, and hears nothing of what it asked for. */
     fun forget(pageId: UUID) {
         runs -= pageId
+        askings -= pageId
         failures -= pageId
         leaves -= pageId
         offers -= pageId
@@ -1391,6 +1410,7 @@ class PageWork {
     private fun end(pageId: UUID, run: Any): Boolean {
         if (runs[pageId] !== run) return false
         runs -= pageId
+        askings -= pageId
         return true
     }
 }

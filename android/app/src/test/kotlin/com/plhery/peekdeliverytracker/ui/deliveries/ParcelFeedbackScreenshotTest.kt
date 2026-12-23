@@ -46,9 +46,8 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The question under a parcel's page, with the iPhone's bars: Pip asking, offering the reasons, thanking for a "Yes",
  * for a reason with the way to a note, and for a note; the next step for a parcel that hasn't come, with the carrier's
- * claim page on a delivered one; kept quiet on a later visit after a "Yes"; the row asked where
- * no carrier was found, as it asks, after "Not yet" and once a carrier was named; after a wrong status, Pip's reply
- * naming the carrier to contact, with and without a note, and the line to it on a later visit; the words and carrier sheets with
+ * claim page on a delivered one; kept quiet on a later visit after a "Yes"; after a wrong status, Pip's reply
+ * naming the carrier to contact, with and without a note, and the line to it on a later visit; the words sheet with
  * what was written; the question asked at the page's foot on the way back from the carrier's site, and an answer that
  * couldn't go. Light and dark, and at the largest Android text size, under Reduce Motion so each stands at rest; Pip
  * asking, the reasons and the thanks for a "Yes" also with motion, once their springs, rows and tick have settled where
@@ -70,8 +69,8 @@ class ParcelFeedbackScreenshotTest {
     /** A parcel its carrier answers for: Pip asks about it. */
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
 
-    /** A parcel no carrier was found for: the row asks about it. */
-    private val lamp: Parcel get() = DemoCards.probable()
+    /** A parcel no carrier was found for, in the list beside the one asked about. */
+    private val lamp: Parcel get() = DemoCards.unfound()
 
     /** The page of `parcel` with the window's bars, scrolled to its end, where the question is, unless `top`. */
     private fun show(
@@ -414,40 +413,7 @@ class ParcelFeedbackScreenshotTest {
         }
     }
 
-    // The row asked where no carrier was found.
-
-    @Test
-    fun theRowAsks() {
-        show(lamp)
-        compose.screenshot("parcel_feedback_unknown_ask_light")
-    }
-
-    @Test
-    fun theRowAsksInDark() {
-        show(lamp, dark = true)
-        compose.screenshot("parcel_feedback_unknown_ask_dark")
-    }
-
-    @Test
-    fun theRowAfterNotYet() {
-        show(lamp)
-        tap(FEEDBACK_NOT_YET)
-        compose.screenshot("parcel_feedback_unknown_early_light")
-    }
-
-    @Test
-    fun theRowOnceACarrierIsNamed() {
-        show(lamp)
-        tap(FEEDBACK_YES)
-        doing(lamp) {
-            whoField.setTextAndPlaceCursorAtEnd("Parcel Line")
-            addressField.setTextAndPlaceCursorAtEnd("https://example.com/track")
-            sendCarrier()
-        }
-        compose.screenshot("parcel_feedback_unknown_named_light")
-    }
-
-    // The sheets.
+    // The words sheet.
 
     /** The words sheet opened from the thanks for a reason, with another chosen and a note written, the keyboard gone. */
     private fun wordsSheet() {
@@ -479,36 +445,6 @@ class ParcelFeedbackScreenshotTest {
         show(fontScale = 2f)
         wordsSheet()
         compose.screenshot("parcel_feedback_words_sheet_ax")
-    }
-
-    /** The carrier sheet opened from the row's "Yes", with a carrier and its site written, the keyboard gone. */
-    private fun carrierSheet() {
-        tap(FEEDBACK_YES)
-        doing(lamp) {
-            whoField.setTextAndPlaceCursorAtEnd("Parcel Line")
-            addressField.setTextAndPlaceCursorAtEnd("https://example.com/track")
-        }
-    }
-
-    @Test
-    fun theCarrierSheet() {
-        show(lamp)
-        carrierSheet()
-        compose.screenshot("parcel_feedback_carrier_sheet_light")
-    }
-
-    @Test
-    fun theCarrierSheetInDark() {
-        show(lamp, dark = true)
-        carrierSheet()
-        compose.screenshot("parcel_feedback_carrier_sheet_dark")
-    }
-
-    @Test
-    fun theCarrierSheetAtTheLargestTextSize() {
-        show(lamp, fontScale = 2f)
-        carrierSheet()
-        compose.screenshot("parcel_feedback_carrier_sheet_ax")
     }
 
     // At the page's foot.

@@ -77,7 +77,6 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.FromShop
-import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
@@ -121,7 +120,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The pass at the top of a parcel's page (B-S02): its bell (B-S03, B-W01, B-H01), its buttons and what a tap on them,
- * on the name, the marks or the route does (B-G01–B-G03), what it asks of the parcel's carrier (B-S73, B-S74), its top
+ * on the name, the marks or the route does (B-G01–B-G03), what it asks of the parcel's carrier (B-S74), its top
  * row at the largest text, the quiet note under it (B-S75), Reduce Motion, and the map it opens (B-S19, A-S84).
  */
 @RunWith(AndroidJUnit4::class)
@@ -536,22 +535,8 @@ class LivePassTest {
     // What the pass asks of the carrier.
 
     @Test
-    fun theLikelyCarrierIsSaidAndAfterAWeekTheReaderMayChooseAnother() {
-        var parcel by mutableStateOf(DemoCards.probable())
-        card({ parcel })
-        assertTrue(textExists("isn’t listed yet"))
-        assertFalse(textExists("Choose another carrier"))
-
-        val since = DateParser.isoString(CAPTURED.minus(Duration.ofDays(8)))
-        parcel = parcel.copy(carrierData = CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.GlsDe, since))))
-        compose.waitForIdle()
-        assertTrue(textExists("still doesn’t list it after a week"))
-        compose.onNode(hasText("Choose another carrier") and hasClickAction()).assertExists()
-    }
-
-    @Test
     fun aNumberShapedLikeAnOrderOrTooShortSaysWhereTheTrackingNumberIs() {
-        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "111-0000000-0000001", carrierData = null))
+        var parcel by mutableStateOf(DemoCards.unfound().copy(trackingNumber = "111-0000000-0000001", carrierData = null))
         card({ parcel })
         assertTrue(textExists("order number from Amazon"))
         compose.onNode(hasText("Choose the carrier") and hasClickAction()).assertExists()
@@ -565,7 +550,7 @@ class LivePassTest {
     @Test
     fun aSheinPackageNumbersNoteIsCountedOnceAsItShows() {
         // Synthetic numbers: a Shein package number's shape, then a number that isn't one.
-        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "C25120374019286", carrierData = null))
+        var parcel by mutableStateOf(DemoCards.unfound().copy(trackingNumber = "C25120374019286", carrierData = null))
         val counted = mutableListOf<String>()
         card({ parcel }, onPromptShown = { counted += it })
         assertTrue(textExists("Shein package number"))
@@ -589,7 +574,7 @@ class LivePassTest {
     @Test
     fun anOrderReferenceFrom92SaysWhereTheTrackingNumberIsCountedOnce() {
         // Synthetic: 20 digits from 92 whose last digit is no GS1 check digit, then one whose last digit is, as USPS's are.
-        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "92830571946203817468", carrierData = null))
+        var parcel by mutableStateOf(DemoCards.unfound().copy(trackingNumber = "92830571946203817468", carrierData = null))
         val counted = mutableListOf<String>()
         card({ parcel }, onPromptShown = { counted += it })
         assertTrue(textExists("This looks like a shop’s order number, not a tracking number."))
@@ -607,7 +592,7 @@ class LivePassTest {
     @Test
     fun aDigitTypedTwiceIsNamedWithAWayToTrackTheNumberWithoutIt() {
         // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
-        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "JTDE5800577482005", carrierData = null))
+        var parcel by mutableStateOf(DemoCards.unfound().copy(trackingNumber = "JTDE5800577482005", carrierData = null))
         val tracked = mutableListOf<String>()
         card({ parcel }, onTrackSuggested = { tracked += it })
         assertTrue(textExists("One character too many for J&T Express Germany: did you mean JTDE580057748205?"))

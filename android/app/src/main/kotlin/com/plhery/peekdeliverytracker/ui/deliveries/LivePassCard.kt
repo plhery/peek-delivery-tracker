@@ -76,6 +76,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.badgeShop
+import com.plhery.peekdeliverytracker.core.carrierAsk
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
@@ -87,7 +88,6 @@ import com.plhery.peekdeliverytracker.core.inputNeededPrompt
 import com.plhery.peekdeliverytracker.core.inputSuggestedPrompt
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
-import com.plhery.peekdeliverytracker.core.likelyCarrierPrompt
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
 import com.plhery.peekdeliverytracker.core.openingLine
 import com.plhery.peekdeliverytracker.core.postcodeAsk
@@ -132,7 +132,6 @@ import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
-import java.time.Instant
 import kotlin.math.max
 
 /**
@@ -151,7 +150,7 @@ internal class PassBell(
 /**
  * The card of `liveParcelPass` (B-S02), in the carrier's colours with 18-point corners and 18 in, its parts 16 apart:
  *
- * - The carrier the card shows, a probable one named as such (B-S72), and under it the carrier that delivers where
+ * - The carrier the card shows (B-S72), and under it the carrier that delivers where
  *   another does, which a tap offers to change (B-G03) on a parcel that is the reader's to change; the pill naming the
  *   shop the parcel came from ([ShopBadge]) beside the first mark where the room before the buttons allows it, else
  *   under them. At the trailing end,
@@ -413,7 +412,7 @@ internal fun LivePassCard(
                 }
             }
             if (editable) {
-                carrierPrompt(parcel, now, localizer, identities, language)?.let { prompt ->
+                carrierPrompt(parcel, localizer, identities, language)?.let { prompt ->
                     // Counted once for each parcel it shows on, as ParcelDetailView's onAppear.
                     val shown = prompt.shown
                     if (shown != null && onPromptShown != null) LaunchedEffect(parcel.id, shown) { onPromptShown(shown) }
@@ -839,13 +838,12 @@ internal class CarrierPromptCopy(
 /**
  * The first of what the page asks of the parcel's carrier: the delivery postcode its carrier, or the one its number
  * points to, needs (`inputNeededPrompt`), or the postcode or the last 4 digits of a phone the one its number points to
- * would like (`inputSuggestedPrompt`), the button opening the editor on that carrier with its field; then the carrier
- * the number probably travels with (B-S73), with a way to choose another once it has waited a week; then that the
- * number looks like a shop's order number, may be mistyped or is too short (B-S74). Null when it asks nothing.
+ * would like (`inputSuggestedPrompt`), the button opening the editor on that carrier with its field, unless the page
+ * asks who delivers it ([com.plhery.peekdeliverytracker.core.carrierAsk]); then that the number looks like a shop's order
+ * number, may be mistyped or is too short (B-S74). Null when it asks nothing.
  */
 internal fun carrierPrompt(
     parcel: Parcel,
-    now: Instant,
     localizer: Localizer,
     identities: CarrierIdentities,
     language: AppLanguage,
@@ -857,15 +855,11 @@ internal fun carrierPrompt(
         val key = if (it.carrier == parcel.carrier) "detail.carrierInputNeeded" else "detail.inputNeeded"
         return CarrierPromptCopy(named(key, it.carrier), action, it.carrier)
     }
-    parcel.inputSuggestedPrompt?.let {
+    parcel.inputSuggestedPrompt?.takeIf { parcel.carrierAsk == null }?.let {
         if (it.field == CarrierInputSuggestedField.PhoneDigits) {
             return CarrierPromptCopy(named("detail.phoneDigitsSuggested", it.carrier), localizer.text("detail.phoneDigitsAction"), it.carrier)
         }
         return CarrierPromptCopy(named("detail.inputSuggested", it.carrier), action, it.carrier)
-    }
-    parcel.likelyCarrierPrompt(now)?.let {
-        val text = named(if (it.waited) "link.likely.week" else "link.likely.body", it.carrier)
-        return CarrierPromptCopy(text, if (it.waited) localizer.text("link.likely.choose") else null)
     }
     val shape = parcel.nonTrackingShape ?: return null
     val suggestion = (shape as? NonTrackingShape.Mistyped)?.suggestion

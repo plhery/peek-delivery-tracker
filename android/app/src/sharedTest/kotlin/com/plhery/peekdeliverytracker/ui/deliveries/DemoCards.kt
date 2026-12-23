@@ -12,7 +12,9 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
-import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PeekAi
 import com.plhery.peekdeliverytracker.core.api.PeekAiSays
@@ -76,16 +78,37 @@ object DemoCards {
         rolls.copy(peekAi = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Label, sure = 0.62, carrierDay = rolls.expectedDelivery?.take(10)))
     }
 
-    /** A parcel nobody has answered for yet, whose number points to GLS, which does not list it yet (A-S103). */
-    fun probable(language: AppLanguage = AppLanguage.En): Parcel {
+    /**
+     * A parcel no carrier was found for (A-S103): its page asks who delivers it, with what `question` offers, here three
+     * carriers its number fits.
+     */
+    fun unfound(language: AppLanguage = AppLanguage.En, question: CarrierQuestion? = threeCarriers): Parcel {
         val created = DateParser.isoString(CAPTURED.minus(Duration.ofHours(20)))
         return Parcel(
-            id = UUID.fromString("00000000-0000-4000-8000-000000000103"), trackingNumber = "DEMOLIKELY0001",
+            id = UUID.fromString("00000000-0000-4000-8000-000000000103"), trackingNumber = "DEMOUNFOUND0001",
             label = if (language == AppLanguage.De) "Schreibtischlampe 💡" else "Desk lamp 💡", carrier = CarrierId.Unknown,
             createdAt = created, syncStatus = SyncStatus.Ok, notificationsMuted = false,
-            carrierData = CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.GlsDe, created))),
+            carrierData = CarrierData(routing = CarrierDataRouting(carrierQuestion = question)),
         )
     }
+
+    /** "Do you know who delivers it?" with three carriers to tap. */
+    val threeCarriers = CarrierQuestion(
+        CarrierQuestionKind.Several,
+        listOf(CarrierId.Dpd, CarrierId.GlsDe, CarrierId.MondialRelay).map { CarrierQuestionChoicesItem(carriers = listOf(it)) },
+    )
+
+    /** The same with one clear guess, then a name several companies share. */
+    val oneGuess = CarrierQuestion(
+        CarrierQuestionKind.Guess,
+        listOf(
+            CarrierQuestionChoicesItem(carriers = listOf(CarrierId.SwissPost)),
+            CarrierQuestionChoicesItem(name = "GLS", carriers = listOf(CarrierId.GlsFr, CarrierId.GlsDe)),
+        ),
+    )
+
+    /** The same where no carrier's numbers look like it. */
+    val noCarrier = CarrierQuestion(CarrierQuestionKind.None, emptyList())
 }
 
 /** Each test of the cards in Zurich's time, as the captures were taken, and the zone it found put back after. */

@@ -34,29 +34,14 @@ import kotlinx.serialization.builtins.serializer
 // which the app supplies (`ParcelFeedbackModel.app`): the iPhone's say `ios`.
 
 /**
- * What a parcel's page asks its reader. For a parcel a carrier answers for, Pip asks where the history ends whether he
- * got it right, and the page asks once more on the way back from the carrier's own site. For a parcel no carrier was
- * found for, a row asks whether the carrier's site shows it.
+ * Whether the parcel's page asks its reader whether it is right: Pip asks where the history ends, and the page asks once
+ * more on the way back from the carrier's own site. Not of an archived parcel, of one still waiting for its first answer
+ * or no carrier was found for ("Do you know who delivers it?" stands under its card, [carrierAsk]), nor of one with a
+ * carrier whose history the page does not show.
  */
-enum class ParcelFeedbackQuestion {
-    Found, Unknown;
-
-    companion object {
-        /**
-         * Swift's failable `init?(parcel:showsHistory:)`. Nil asks nothing: the parcel is archived, still waits for its
-         * first answer, or has a carrier whose history the page does not show.
-         */
-        operator fun invoke(parcel: Parcel, showsHistory: Boolean): ParcelFeedbackQuestion? {
-            if (parcel.isArchived) return null
-            if (!parcel.hasCarrierUpdate) {
-                // Asked about for the first time: there is nothing to judge yet.
-                if (parcel.syncStatus == SyncStatus.Pending || parcel.syncStatus == SyncStatus.Syncing) return null
-                if (parcel.carrier == CarrierId.Unknown) return Unknown
-            }
-            if (!showsHistory) return null
-            return Found
-        }
-    }
+fun Parcel.asksFeedback(showsHistory: Boolean): Boolean {
+    if (!showsHistory || isArchived) return false
+    return hasCarrierUpdate || (carrier != CarrierId.Unknown && syncStatus != SyncStatus.Pending && syncStatus != SyncStatus.Syncing)
 }
 
 /**
@@ -266,8 +251,6 @@ val ParcelFeedbackRequest.Companion.noteLimit: Int get() = 4_000
 
 /** A note this close to its limit shows how many characters are left, so nothing is cut off unseen. */
 val ParcelFeedbackRequest.Companion.noteWarning: Int get() = 200
-val ParcelFeedbackRequest.Companion.carrierNameLimit: Int get() = 120
-val ParcelFeedbackRequest.Companion.trackingPageLimit: Int get() = 500
 
 /** What is shown is right. It comes alone. */
 fun ParcelFeedbackRequest.Companion.right(
@@ -304,19 +287,6 @@ fun ParcelFeedbackRequest.Companion.notReceived(
 ): ParcelFeedbackRequest = ParcelFeedbackRequest(
     id = id, answer = ParcelFeedbackAnswer.NotReceived, note = words(note, limit = noteLimit), pageSaid = pageSaid,
     asked = ParcelFeedbackRequestAsked.Page, app = app, locale = locale(language),
-)
-
-/** Who carries a parcel no carrier was found for: a name, its tracking page as typed, or both. */
-fun ParcelFeedbackRequest.Companion.foundElsewhere(
-    id: UUID = UUID.randomUUID(),
-    carrierName: String,
-    trackingPage: String,
-    language: AppLanguage,
-    app: ParcelFeedbackRequestApp,
-): ParcelFeedbackRequest = ParcelFeedbackRequest(
-    id = id, answer = ParcelFeedbackAnswer.FoundElsewhere, carrierName = words(carrierName, limit = carrierNameLimit),
-    trackingPage = words(trackingPage, limit = trackingPageLimit), asked = ParcelFeedbackRequestAsked.Page, app = app,
-    locale = locale(language),
 )
 
 /** Typed words as an answer carries them: without the space around them, within their limit, nil when nothing is left. */
@@ -400,18 +370,11 @@ class ParcelFeedbackModel(
 
         /** The note about a parcel that hasn't come was sent. */
         MissingNoted,
-
-        /** "Not yet": the carrier's own site does not show the parcel either. */
-        Early,
-
-        /** The reader named the carrier. */
-        Named,
     }
 
     /** What a page shows of its parcel, as far as the question goes. Its words compare as Swift's Strings do. */
     data class Page(
         val subject: ParcelFeedbackSubject,
-        val question: ParcelFeedbackQuestion,
         /** What the page shows of the parcel (`Parcel.feedbackUpdate`): an answer holds the question back until it changes. */
         val update: String,
         /** The carrier's name, for the line that says what an answer carries. */
@@ -443,12 +406,12 @@ class ParcelFeedbackModel(
             get() = offeredFeedbackReasons.filter { scanned || it != ParcelFeedbackReason.TimePlace }
 
         override fun equals(other: Any?): Boolean =
-            other is Page && subject == other.subject && question == other.question && update.equalsCanonically(other.update) &&
+            other is Page && subject == other.subject && update.equalsCanonically(other.update) &&
                 carrier.equalsCanonically(other.carrier) && language == other.language && untroubled == other.untroubled &&
                 scanned == other.scanned && missing == other.missing && helpShown == other.helpShown
 
         override fun hashCode(): Int =
-            listOf(subject, question, update.canonicalHashCode(), carrier.canonicalHashCode(), language, untroubled, scanned, missing, helpShown).hashCode()
+            listOf(subject, update.canonicalHashCode(), carrier.canonicalHashCode(), language, untroubled, scanned, missing, helpShown).hashCode()
 
         companion object {
             /**
@@ -466,12 +429,11 @@ class ParcelFeedbackModel(
                 language: AppLanguage,
                 now: Instant = AppClock.now(),
             ): Page? {
-                if (madeUp) return null
-                val question = ParcelFeedbackQuestion(parcel, showsHistory) ?: return null
+                if (madeUp || !parcel.asksFeedback(showsHistory)) return null
                 return Page(
-                    subject, question, parcel.feedbackUpdate, carrier, language,
+                    subject, parcel.feedbackUpdate, carrier, language,
                     untroubled = parcel.untroubled(), scanned = parcel.carrierEvent?.let { it.stage != TrackingStage.Pending } ?: false,
-                    missing = if (question == ParcelFeedbackQuestion.Found) ParcelFeedbackMissingStep.of(parcel, carrier, language) else null,
+                    missing = ParcelFeedbackMissingStep.of(parcel, carrier, language),
                     helpShown = parcel.displayedCarrier != CarrierId.Unknown && parcel.attention(now) == ParcelAttention.Stalled &&
                         !parcel.awaitingHandover(now),
                 )
@@ -513,7 +475,6 @@ class ParcelFeedbackModel(
     private val pageState = MutableStateFlow<Page?>(null)
     private val momentState = MutableStateFlow(Moment.Ask)
     private val wordsState = MutableStateFlow<Words?>(null)
-    private val namingCarrierState = MutableStateFlow(false)
     private val wordState = MutableStateFlow<Word?>(null)
     private val sendingState = MutableStateFlow(false)
     private val reviewDueState = MutableStateFlow(false)
@@ -523,7 +484,6 @@ class ParcelFeedbackModel(
     val pageFlow: StateFlow<Page?> = pageState.asStateFlow()
     val momentFlow: StateFlow<Moment> = momentState.asStateFlow()
     val wordsFlow: StateFlow<Words?> = wordsState.asStateFlow()
-    val namingCarrierFlow: StateFlow<Boolean> = namingCarrierState.asStateFlow()
     val wordFlow: StateFlow<Word?> = wordState.asStateFlow()
     val sendingFlow: StateFlow<Boolean> = sendingState.asStateFlow()
     val reviewDueFlow: StateFlow<Boolean> = reviewDueState.asStateFlow()
@@ -549,13 +509,6 @@ class ParcelFeedbackModel(
         get() = wordsState.value
         set(value) {
             wordsState.value = value
-        }
-
-    /** The sheet that asks who carries the parcel is open. */
-    var namingCarrier: Boolean
-        get() = namingCarrierState.value
-        set(value) {
-            namingCarrierState.value = value
         }
 
     var word: Word?
@@ -618,15 +571,14 @@ class ParcelFeedbackModel(
         get() = page?.takeIf { moment == Moment.Held && issue && !it.helpShown }?.missing?.help
 
     /**
-     * The question standing on the page, or nil while there is none to ask. It stands on every visit, for what its
-     * reader tells only later; Pip asks it until they answer, whatever the answer, then it waits for the parcel's next
-     * update ([Moment.Held]).
+     * Whether the question stands on the page. It stands on every visit, for what its reader tells only later; Pip asks
+     * it until they answer, whatever the answer, then it waits for the parcel's next update ([Moment.Held]).
      */
-    val standing: ParcelFeedbackQuestion? get() = page?.question
+    val standing: Boolean get() = page != null
 
     /**
-     * Takes what the page shows now. Another parcel, or a carrier found while the page was open, starts over; a new
-     * update brings back a question held back. A page that opens on it held back counts so, once for each update.
+     * Takes what the page shows now. Another parcel starts over; a new update brings back a question held back. A page
+     * that opens on it held back counts so, once for each update.
      */
     fun show(page: Page?, through: ParcelFeedbackClient?) {
         client = through
@@ -635,14 +587,11 @@ class ParcelFeedbackModel(
         this.page = page
         if (before?.subject != page?.subject) {
             words = null
-            namingCarrier = false
             word = null
             visit = null
             reviewDue = false
             heldCounted = null
             lineCounted = null
-        }
-        if (before?.subject != page?.subject || before?.question != page?.question) {
             moment = start(page)
             given = null
             reply = false
@@ -664,7 +613,7 @@ class ParcelFeedbackModel(
 
     /** Where the question starts: held back by an answer about what the page shows. */
     private fun start(page: Page?): Moment {
-        if (page == null || page.question != ParcelFeedbackQuestion.Found || !memory.heldBack(page.subject, update = page.update)) return Moment.Ask
+        if (page == null || !memory.heldBack(page.subject, update = page.update)) return Moment.Ask
         return Moment.Held
     }
 
@@ -672,7 +621,7 @@ class ParcelFeedbackModel(
 
     /** The reader opens a carrier's own page, named as its link names it. */
     fun visited(site: String) {
-        if (page?.question != ParcelFeedbackQuestion.Found) return
+        if (page == null) return
         visit = Visit(site, null)
     }
 
@@ -692,7 +641,7 @@ class ParcelFeedbackModel(
         val left = visit.left ?: return
         this.visit = null
         val page = page ?: return
-        if (page.question != ParcelFeedbackQuestion.Found || busy || words != null || namingCarrier ||
+        if (busy || words != null ||
             !(moment == Moment.Ask || moment == Moment.Held || moment == Moment.Reasons) ||
             now().timeIntervalSince(left) < away ||
             !memory.asksOnReturn(page.subject, update = page.update)
@@ -714,7 +663,6 @@ class ParcelFeedbackModel(
     /** What is shown is right: said in place, or on the way back. */
     suspend fun right(asked: ParcelFeedbackRequestAsked = ParcelFeedbackRequestAsked.Page) {
         val page = page ?: return
-        if (page.question != ParcelFeedbackQuestion.Found) return
         answering {
             val before = moment
             moment = Moment.Right
@@ -804,12 +752,6 @@ class ParcelFeedbackModel(
         words = Words(id = UUID.randomUUID(), reasons = emptySet(), asked = ParcelFeedbackRequestAsked.Back)
     }
 
-    /** The carrier's own site shows the parcel: the reader says whose it is. */
-    fun elsewhere() {
-        review.noteBadMoment(at = now())
-        namingCarrier = true
-    }
-
     /**
      * The carrier's help page is opened from Pip's reply or the line in his place, whichever stands: counted as followed.
      */
@@ -818,12 +760,6 @@ class ParcelFeedbackModel(
             contactLine != null -> report("parcel-feedback-contact-line", null)
             contactReply != null -> report("parcel-feedback-contact-reply", null)
         }
-    }
-
-    /** Nothing to send: tomorrow the carrier's site may show it, and the row asks again. */
-    fun notYet() {
-        if (page?.question != ParcelFeedbackQuestion.Unknown) return
-        moment = Moment.Early
     }
 
     /** Sends what the open sheet holds. False keeps the sheet open with what was typed. */
@@ -845,29 +781,8 @@ class ParcelFeedbackModel(
                 val sent = deliver(feedback, page, counted = words.asked == ParcelFeedbackRequestAsked.Back)
                 if (sent && this.page?.subject == page.subject) {
                     this.words = null
-                    if (this.page?.question == ParcelFeedbackQuestion.Found) moment = if (missing != null) Moment.MissingNoted else Moment.Noted
+                    moment = if (missing != null) Moment.MissingNoted else Moment.Noted
                     if (words.asked == ParcelFeedbackRequestAsked.Back) word = Word.BackSent
-                }
-                sent
-            } finally {
-                sending = false
-            }
-        }
-    }
-
-    /** Sends who carries the parcel. False keeps the sheet open with what was typed. */
-    suspend fun sendCarrier(name: String, page: String): Boolean {
-        val address = page
-        val shown = this.page ?: return false
-        if (sending) return false
-        return answering {
-            sending = true
-            try {
-                val feedback = ParcelFeedbackRequest.foundElsewhere(carrierName = name, trackingPage = address, language = shown.language, app = app)
-                val sent = deliver(feedback, shown)
-                if (sent && this.page?.subject == shown.subject) {
-                    namingCarrier = false
-                    if (this.page?.question == ParcelFeedbackQuestion.Unknown) moment = Moment.Named
                 }
                 sent
             } finally {
@@ -926,8 +841,7 @@ class ParcelFeedbackModel(
      * Puts the question in the state `ParcelFeedbackPreview` names, whatever was answered before (the iPhone's
      * `-sdt.debug.parcelFeedback`): `held` (or `quiet`), `contact` (held with the line to the carrier), `reasons`,
      * `right`, `sent`, `noted`, `contactSent`, `contactNoted` (Pip's reply naming the carrier), `missing`,
-     * `missingNoted`, `early`, `named`, `back`, `backSent`, `failed`, `words`, `missingWords` or `carrier`; anything
-     * else asks. Debug builds only.
+     * `missingNoted`, `back`, `backSent`, `failed`, `words` or `missingWords`; anything else asks. Debug builds only.
      */
     fun preview(variant: String) {
         val page = page ?: return
@@ -948,8 +862,6 @@ class ParcelFeedbackModel(
                 moment = if (variant == "missingNoted") Moment.MissingNoted else Moment.Missing
                 if (variant == "missingWords") words = answer
             }
-            "early" -> moment = Moment.Early
-            "named" -> moment = Moment.Named
             "back" -> word = Word.Back(site = page.carrier)
             "backSent" -> {
                 moment = Moment.Noted
@@ -957,7 +869,6 @@ class ParcelFeedbackModel(
             }
             "failed" -> word = Word.Failed
             "words" -> words = given
-            "carrier" -> namingCarrier = true
             else -> moment = Moment.Ask
         }
     }

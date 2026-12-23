@@ -21,17 +21,19 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.KEYBOARD_MILLIS
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_PARCEL
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_TRACKING
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CARRIER_SHEET
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ADD_NOTE
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOTE
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WHO
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORDS_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_SHARE
 import com.plhery.peekdeliverytracker.ui.deliveries.PARCEL_SHARE
 import com.plhery.peekdeliverytracker.ui.deliveries.PARCEL_SHARE_GIFT
@@ -53,7 +55,7 @@ import org.junit.runner.RunWith
 /**
  * A finger dragging down what scrolls takes the keyboard down with it (B-G08), as the iPhone's
  * `.scrollDismissesKeyboard(.interactively)` does, in Add (AddParcelView.swift:110), the share sheet
- * (ParcelShareSheet.swift:56) and the feedback's sheets (ParcelFeedbackViews.swift:656), on this device's own window, its
+ * (ParcelShareSheet.swift:56) and the feedback's sheet (ParcelFeedbackViews.swift), on this device's own window, its
  * bars, density and keyboard the device's. With the keyboard up on a field, a finger just above the field dragged down
  * 0.8 of the keyboard's height takes the keyboard down, which goes on down once the finger lifts, and the field gives up
  * the focus with it, no caret left, as the field dismissed interactively resigns its first responder. In Add, a shorter
@@ -75,9 +77,6 @@ class KeyboardDismissDeviceTest {
     val rules: RuleChain = RuleChain.outerRule(MadePreferences()).around(ZurichTime()).around(compose).around(walk)
 
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
-
-    /** A parcel no carrier was found for: its page asks whether the carrier's own site shows it. */
-    private val lamp: Parcel get() = DemoCards.probable()
 
     /**
      * B-G08: in Add, over the whole window or a form beside a parcel, with the keyboard up on the number's field, a drag
@@ -143,29 +142,33 @@ class KeyboardDismissDeviceTest {
     }
 
     /**
-     * B-G08: in the feedback's sheet asking who carries the parcel, with the keyboard up on its first field, a drag of
-     * 0.8 of the keyboard's height takes it down, the field giving up the focus, the sheet staying at large, where
-     * writing took it (`onChange(of: writing)`).
+     * B-G08: in the feedback's words sheet, with the keyboard up on its note, a drag of 0.8 of the keyboard's height
+     * takes it down, the note giving up the focus, the sheet staying at large, where writing took it
+     * (`onChange(of: writing)`).
      */
     @Test
     fun aDragDownInTheFeedbackSheetTakesTheKeyboardDownAndTheSheetStaysLarge() {
-        walk.show(listOf(gift, lamp))
-        walk.open(lamp)
-        walk.node(if (walk.exists(FEEDBACK_QUESTION)) FEEDBACK_QUESTION else FEEDBACK_ROW).performScrollTo()
+        walk.show(listOf(gift))
+        walk.open(gift)
+        walk.node(FEEDBACK_QUESTION).performScrollTo()
         walk.settle()
-        walk.tap(FEEDBACK_YES)
+        walk.tap(FEEDBACK_NOT_QUITE)
         walk.settle()
-        compose.waitUntil(LONG_MILLIS) { walk.exists(FEEDBACK_CARRIER_SHEET) }
+        walk.tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
+        walk.settle()
+        walk.tap(FEEDBACK_ADD_NOTE)
+        walk.settle()
+        compose.waitUntil(LONG_MILLIS) { walk.exists(FEEDBACK_WORDS_SHEET) }
         walk.awaitStill()
-        walk.tap(FEEDBACK_WHO)
+        walk.tap(FEEDBACK_NOTE)
         compose.waitUntil(LONG_MILLIS) { feedbackLarge() }
-        typingIn(FEEDBACK_WHO)
+        typingIn(FEEDBACK_NOTE)
         val compact = !room().regular
         if (compact) assertAtLarge("The feedback's sheet while writing")
         assumeTrue("A keyboard on the screen", keyboardShown())
 
-        dragsTheKeyboardDown("The feedback's sheet", FEEDBACK_WHO, FIELD_GAP)
-        assertTrue("The feedback's sheet stays", walk.exists(FEEDBACK_CARRIER_SHEET))
+        dragsTheKeyboardDown("The feedback's sheet", FEEDBACK_NOTE, FIELD_GAP)
+        assertTrue("The feedback's sheet stays", walk.exists(FEEDBACK_WORDS_SHEET))
         assertTrue("Still at large", feedbackLarge())
         if (compact) assertAtLarge("The feedback's sheet with the keyboard down")
         walk.shot("B-G08-feedback-keyboard-down", alsoDark = false)
@@ -242,8 +245,8 @@ class KeyboardDismissDeviceTest {
     /** Whether the open share sheet stands at its large detent, as its work holds it. */
     private fun shareLarge(): Boolean = walk.onUi { walk.deliveries.sharing?.let { walk.source.shares.sheet(it.id) }?.large == true }
 
-    /** Whether the lamp's feedback's sheet stands at its large detent, as its work holds it. */
-    private fun feedbackLarge(): Boolean = walk.onUi { walk.source.feedbacks.of(lamp.id)?.large == true }
+    /** Whether the gift's feedback's sheet stands at its large detent, as its work holds it. */
+    private fun feedbackLarge(): Boolean = walk.onUi { walk.source.feedbacks.of(gift.id)?.large == true }
 
     /** The sheet at its large detent in a compact window: attached under the status bar, across the whole window. */
     private fun assertAtLarge(what: String) {

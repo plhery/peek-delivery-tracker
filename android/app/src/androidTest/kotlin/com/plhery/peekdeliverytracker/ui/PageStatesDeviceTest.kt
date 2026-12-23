@@ -30,7 +30,6 @@ import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_BACK
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_BELL
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_SAYS
@@ -188,7 +187,6 @@ class PageStatesDeviceTest {
         assertFalse(takesATap(PAGE_MARKS))
         assertEquals(false, asks(sampleId))
         assertFalse(walk.exists(FEEDBACK_QUESTION))
-        assertFalse(walk.exists(FEEDBACK_ROW))
         assertEquals(false, walk.onUi { walk.source.feedbacks.of(sampleId)?.reviewDue })
         assertTrue(walk.onUi { walk.source.reviewCalls.isEmpty() })
         walk.shot("B-ST02-sample", alsoDark = false)
@@ -313,7 +311,6 @@ class PageStatesDeviceTest {
         compose.waitUntil(LONG_MILLIS) { asks(gift.id) != null }
         assertEquals(false, asks(gift.id))
         assertFalse(walk.exists(FEEDBACK_QUESTION))
-        assertFalse(walk.exists(FEEDBACK_ROW))
         assertTrue(walk.exists(PAGE_BELL))
 
         walk.tap(PAGE_SHARE)
@@ -388,7 +385,6 @@ class PageStatesDeviceTest {
         assertFalse(walk.exists(PAGE_CARRIER_SAYS))
         assertEquals(false, asks(stove.id))
         assertFalse(walk.exists(FEEDBACK_QUESTION))
-        assertFalse(walk.exists(FEEDBACK_ROW))
         walk.shot("B-ST05-archived", alsoDark = false)
 
         openMenu()

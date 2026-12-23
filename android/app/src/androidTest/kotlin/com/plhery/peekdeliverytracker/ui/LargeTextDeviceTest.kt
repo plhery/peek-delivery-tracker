@@ -227,7 +227,7 @@ class LargeTextDeviceTest {
     @Test
     fun atTheAccessibilitySizesAnAskingToastsAnswersGoUnderItsWords() {
         val gift = DemoCards.parcel("Birthday gift")
-        walk.show(listOf(gift, DemoCards.probable()))
+        walk.show(listOf(gift, DemoCards.unfound()))
         walk.open(gift)
         walk.tap(PAGE_CARRIER_LINK)
         compose.waitUntil(LONG_MILLIS) { walk.asked().isNotEmpty() }

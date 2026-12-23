@@ -98,11 +98,8 @@ class ParcelFeedbackTests {
         )
     }
 
-    private fun page(
-        subject: ParcelFeedbackSubject,
-        question: ParcelFeedbackQuestion = ParcelFeedbackQuestion.Found,
-        update: String? = null,
-    ): ParcelFeedbackModel.Page = ParcelFeedbackModel.Page(subject, question, update ?: this.update, carrier = "DHL", language = AppLanguage.Fr)
+    private fun page(subject: ParcelFeedbackSubject, update: String? = null): ParcelFeedbackModel.Page =
+        ParcelFeedbackModel.Page(subject, update ?: this.update, carrier = "DHL", language = AppLanguage.Fr)
 
     /**
      * A page as one visit holds it: another visit is another model over the same memory. Its answers run in the scope
@@ -131,34 +128,31 @@ class ParcelFeedbackTests {
 
     @Test
     fun aParcelACarrierAnswersForIsAskedWhetherItIsRight() {
-        assertEquals(ParcelFeedbackQuestion.Found, ParcelFeedbackQuestion(parcel(), showsHistory = true))
+        assertTrue(parcel().asksFeedback(showsHistory = true))
         // Still being asked about, with what an earlier answer said on the page.
-        assertEquals(ParcelFeedbackQuestion.Found, ParcelFeedbackQuestion(parcel(sync = SyncStatus.Syncing), showsHistory = true))
+        assertTrue(parcel(sync = SyncStatus.Syncing).asksFeedback(showsHistory = true))
         // A carrier answered for a parcel nobody named one for.
-        assertEquals(ParcelFeedbackQuestion.Found, ParcelFeedbackQuestion(parcel(carrier = CarrierId.Unknown), showsHistory = true))
+        assertTrue(parcel(carrier = CarrierId.Unknown).asksFeedback(showsHistory = true))
         // Announced, not scanned yet: the page shows that much.
-        assertEquals(ParcelFeedbackQuestion.Found, ParcelFeedbackQuestion(parcel(stage = TrackingStage.Pending), showsHistory = true))
+        assertTrue(parcel(stage = TrackingStage.Pending).asksFeedback(showsHistory = true))
     }
 
     @Test
-    fun aParcelNoCarrierKnowsIsAskedWhoseItIs() {
-        assertEquals(ParcelFeedbackQuestion.Unknown, ParcelFeedbackQuestion(parcel(carrier = CarrierId.Unknown, stage = null), showsHistory = false))
-        assertEquals(
-            ParcelFeedbackQuestion.Unknown,
-            ParcelFeedbackQuestion(parcel(carrier = CarrierId.Unknown, stage = TrackingStage.Pending, sync = SyncStatus.Waiting), showsHistory = true),
-        )
+    fun aParcelNoCarrierKnowsIsNotAskedWhetherItIsRight() {
+        assertFalse(parcel(carrier = CarrierId.Unknown, stage = null).asksFeedback(showsHistory = false))
+        assertFalse(parcel(carrier = CarrierId.Unknown, stage = TrackingStage.Pending, sync = SyncStatus.Waiting).asksFeedback(showsHistory = true))
     }
 
     @Test
     fun nothingIsAskedOfAnArchivedParcelOrBeforeItsFirstAnswer() {
-        assertNull(ParcelFeedbackQuestion(parcel(archived = true), showsHistory = true))
-        assertNull(ParcelFeedbackQuestion(parcel(carrier = CarrierId.Unknown, stage = null, archived = true), showsHistory = false))
+        assertFalse(parcel(archived = true).asksFeedback(showsHistory = true))
+        assertFalse(parcel(carrier = CarrierId.Unknown, stage = null, archived = true).asksFeedback(showsHistory = false))
         for (waiting in listOf(SyncStatus.Pending, SyncStatus.Syncing)) {
-            assertNull(ParcelFeedbackQuestion(parcel(stage = null, sync = waiting), showsHistory = true))
-            assertNull(ParcelFeedbackQuestion(parcel(carrier = CarrierId.Unknown, stage = TrackingStage.Pending, sync = waiting), showsHistory = true))
+            assertFalse(parcel(stage = null, sync = waiting).asksFeedback(showsHistory = true))
+            assertFalse(parcel(carrier = CarrierId.Unknown, stage = TrackingStage.Pending, sync = waiting).asksFeedback(showsHistory = true))
         }
         // A carrier the page shows no history for.
-        assertNull(ParcelFeedbackQuestion(parcel(stage = null, sync = SyncStatus.Unsupported), showsHistory = false))
+        assertFalse(parcel(stage = null, sync = SyncStatus.Unsupported).asksFeedback(showsHistory = false))
     }
 
     @Test
@@ -415,10 +409,6 @@ class ParcelFeedbackTests {
         assertFalse(ParcelFeedbackWordsSheet.empty(emptySet(), note = " Lyon "))
         // A zero-width space is space to Foundation; a no-break space too.
         assertTrue(ParcelFeedbackWordsSheet.empty(emptySet(), note = "\u200B\u00A0"))
-
-        assertTrue(ParcelFeedbackCarrierSheet.empty(who = "", page = " \n "))
-        assertFalse(ParcelFeedbackCarrierSheet.empty(who = " Example Parcels", page = ""))
-        assertFalse(ParcelFeedbackCarrierSheet.empty(who = "", page = "example.com/track"))
     }
 
     @Test
@@ -452,36 +442,6 @@ class ParcelFeedbackTests {
         // Space stays until the answer is sent.
         assertEquals("  Lyon \n", ParcelFeedbackWordsSheet.note("  Lyon \n"))
         assertEquals("a\uFFFDb", ParcelFeedbackWordsSheet.note("a\uD800b"))
-
-        assertEquals("n".repeat(ParcelFeedbackRequest.carrierNameLimit), ParcelFeedbackCarrierSheet.who("n".repeat(ParcelFeedbackRequest.carrierNameLimit + 1)))
-        val thumbs = "\uD83D\uDC4D".repeat(ParcelFeedbackRequest.carrierNameLimit)
-        assertEquals("Twice as many UTF-16 units, as many scalars", thumbs, ParcelFeedbackCarrierSheet.who(thumbs))
-        assertEquals("p".repeat(ParcelFeedbackRequest.trackingPageLimit), ParcelFeedbackCarrierSheet.page("p".repeat(ParcelFeedbackRequest.trackingPageLimit + 9)))
-        assertEquals(" example.com ", ParcelFeedbackCarrierSheet.page(" example.com "))
-    }
-
-    @Test
-    fun foundElsewhereCarriesANameOrItsPageAsTyped() {
-        val request = ParcelFeedbackRequest.foundElsewhere(
-            carrierName = " Example Parcels ", trackingPage = " example.com/track?id=TEST ", language = AppLanguage.Pl, app = ios,
-        )
-
-        assertEquals(ParcelFeedbackAnswer.FoundElsewhere, request.answer)
-        assertEquals("Example Parcels", request.carrierName)
-        assertEquals("example.com/track?id=TEST", request.trackingPage)
-        assertEquals(ParcelFeedbackRequestAsked.Page, request.asked)
-        assertEquals(NativePushLocale.Pl, request.locale)
-        val json = Json.parseToJsonElement(body(request)).jsonObject
-        assertEquals("found_elsewhere", json.getValue("answer").jsonPrimitive.content)
-        assertEquals(setOf("id", "answer", "carrierName", "trackingPage", "asked", "app", "locale"), json.keys)
-
-        val named = ParcelFeedbackRequest.foundElsewhere(carrierName = "n".repeat(200), trackingPage = "", language = AppLanguage.En, app = ios)
-        assertEquals(ParcelFeedbackRequest.carrierNameLimit, named.carrierName?.characterCount)
-        assertNull(named.trackingPage)
-        assertEquals(
-            ParcelFeedbackRequest.trackingPageLimit,
-            ParcelFeedbackRequest.foundElsewhere(carrierName = "", trackingPage = "p".repeat(600), language = AppLanguage.En, app = ios).trackingPage?.characterCount,
-        )
     }
 
     // Pip asks
@@ -493,7 +453,7 @@ class ParcelFeedbackTests {
         val sent = Sent()
         val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
         val model = visit(page(subject), sent, store, clock)
-        assertEquals(ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue(model.standing)
         assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
 
         model.right()
@@ -505,14 +465,14 @@ class ParcelFeedbackTests {
         assertEquals(NativePushLocale.Fr, sent.requests.first().locale)
         assertEquals(listOf("parcel-feedback-right success"), sent.counted)
         assertEquals(ParcelFeedbackModel.Moment.Right, model.moment)
-        assertEquals("On this visit the thanks stay to be read", ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue("On this visit the thanks stay to be read", model.standing)
         assertNull(model.word)
 
         // The next visit to the same update holds the question back, and counts so once.
         clock.now += 2 * 3_600.0
         val counted = Sent()
         val later = visit(page(subject), counted, store, clock)
-        assertEquals(ParcelFeedbackQuestion.Found, later.standing)
+        assertTrue(later.standing)
         assertEquals(ParcelFeedbackModel.Moment.Held, later.moment)
         assertNull(later.moment.thanksKey)
         assertEquals(listOf("parcel-feedback-held"), counted.counted)
@@ -621,14 +581,6 @@ class ParcelFeedbackTests {
         }
         held(back)
 
-        // The carrier named, while no carrier was found for it.
-        val named = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
-        visit(page(named, ParcelFeedbackQuestion.Unknown, update = update), Sent(), store, clock).run {
-            elsewhere()
-            assertTrue(sendCarrier(name = "Example Parcels", page = ""))
-        }
-        held(named)
-
         // An answer the service refused remembers nothing.
         val refused = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
         val failing = Sent().apply { fails = true }
@@ -638,18 +590,6 @@ class ParcelFeedbackTests {
         }
         assertEquals(1, failing.requests.size)
         assertEquals(ParcelFeedbackModel.Moment.Ask, visit(page(refused), Sent(), store, clock).moment)
-    }
-
-    @Test
-    fun theRowWhereNoCarrierWasFoundIsNeverHeldBack() = runTest {
-        val store = MemoryDefaults()
-        val clock = Clock()
-        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
-        ParcelFeedbackMemory(store) { clock.now }.rememberAnswer(subject, update = "")
-
-        val model = visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), Sent(), store, clock)
-
-        assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
     }
 
     @Test
@@ -667,7 +607,7 @@ class ParcelFeedbackTests {
         assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
         assertEquals(ParcelFeedbackModel.Word.Failed, model.word)
         assertEquals(listOf("parcel-feedback-right error"), sent.counted)
-        assertEquals("Nothing was answered", ParcelFeedbackQuestion.Found, visit(page(subject), Sent(), store, clock).standing)
+        assertTrue("Nothing was answered", visit(page(subject), Sent(), store, clock).standing)
 
         model.notQuite()
         model.pick(ParcelFeedbackReason.Status)
@@ -690,7 +630,7 @@ class ParcelFeedbackTests {
         model.notQuite()
         assertEquals(ParcelFeedbackModel.Moment.Reasons, model.moment)
         assertTrue("Nothing is sent before a reason is given", sent.requests.isEmpty())
-        assertEquals("Nor is anything answered", ParcelFeedbackQuestion.Found, visit(page(subject), Sent(), store, clock).standing)
+        assertTrue("Nor is anything answered", visit(page(subject), Sent(), store, clock).standing)
 
         model.pick(ParcelFeedbackReason.Steps)
 
@@ -700,7 +640,7 @@ class ParcelFeedbackTests {
         assertEquals(listOf(ParcelFeedbackReason.Steps), sent.requests.first().reasons)
         assertNull(sent.requests.first().note)
         assertEquals(listOf("parcel-feedback-wrong success"), sent.counted)
-        assertEquals(ParcelFeedbackQuestion.Found, visit(page(subject), Sent(), store, clock).standing)
+        assertTrue(visit(page(subject), Sent(), store, clock).standing)
 
         // A note follows under the same id, with the reason given still on.
         model.addNote()
@@ -862,7 +802,7 @@ class ParcelFeedbackTests {
         comeBack(model, clock)
         assertNull(model.word)
         assertNull("Nor on a later visit", comeBackOnALaterVisit(subject, store, clock))
-        assertEquals("Pip still asks", ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue("Pip still asks", model.standing)
 
         // A new scan is asked about once more.
         model.show(page(subject, update = "4:2026-10-03T09:30:00Z|in_transit|"), through = sent.client)
@@ -898,8 +838,9 @@ class ParcelFeedbackTests {
         comeBack(busy, clock)
         assertNotNull(busy.word)
 
-        // A parcel no carrier knows has no site to compare with.
-        val unknown = visit(page(ParcelFeedbackSubject.Parcel(UUID.randomUUID()), ParcelFeedbackQuestion.Unknown, update = ""), Sent(), store, clock)
+        // A parcel no carrier was found for asks nothing, so nothing on the way back from a carrier's site either.
+        val unknown = visit(page(ParcelFeedbackSubject.Parcel(UUID.randomUUID())), Sent(), store, clock)
+        unknown.show(null, through = null)
         comeBack(unknown, clock)
         assertNull(unknown.word)
 
@@ -938,7 +879,7 @@ class ParcelFeedbackTests {
         assertEquals(listOf("parcel-feedback-right success"), sent.counted)
         assertNull("Not asked again on the way back", comeBackOnALaterVisit(ParcelFeedbackSubject.Link(linkId), store, clock))
         val later = visit(page(ParcelFeedbackSubject.Link(linkId)), Sent(), store, clock)
-        assertEquals(ParcelFeedbackQuestion.Found, later.standing)
+        assertTrue(later.standing)
         assertEquals("Pip waits for the next update", ParcelFeedbackModel.Moment.Held, later.moment)
     }
 
@@ -961,7 +902,7 @@ class ParcelFeedbackTests {
         // Closed without a word: Pip's question stands as it stood.
         model.words = null
         assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
-        assertEquals(ParcelFeedbackQuestion.Found, visit(page(subject), Sent(), store, clock).standing)
+        assertTrue(visit(page(subject), Sent(), store, clock).standing)
 
         model.wrongOnReturn()
         val id = model.words?.id
@@ -979,71 +920,6 @@ class ParcelFeedbackTests {
         assertEquals(listOf("parcel-feedback-wrong success"), sent.counted)
     }
 
-    // A parcel no carrier knows
-
-    @Test
-    fun notYetIsAnAnswerThatSendsNothing() = runTest {
-        val store = MemoryDefaults()
-        val clock = Clock()
-        val sent = Sent()
-        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
-        val model = visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), sent, store, clock)
-        assertEquals(ParcelFeedbackQuestion.Unknown, model.standing)
-
-        model.notYet()
-
-        assertEquals(ParcelFeedbackModel.Moment.Early, model.moment)
-        assertTrue(sent.requests.isEmpty())
-        assertTrue(sent.counted.isEmpty())
-        // Tomorrow the carrier's site may show it: the row asks again on the next visit.
-        val later = visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), Sent(), store, clock)
-        assertEquals(ParcelFeedbackQuestion.Unknown, later.standing)
-        assertEquals(ParcelFeedbackModel.Moment.Ask, later.moment)
-    }
-
-    @Test
-    fun namingTheCarrierSendsItAndThanks() = runTest {
-        val store = MemoryDefaults()
-        val clock = Clock()
-        val sent = Sent()
-        val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
-        val model = visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), sent, store, clock)
-
-        model.elsewhere()
-        assertTrue(model.namingCarrier)
-        // Closed without sending: back to the question.
-        model.namingCarrier = false
-        assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
-        assertEquals(ParcelFeedbackQuestion.Unknown, model.standing)
-        assertTrue(sent.requests.isEmpty())
-
-        model.elsewhere()
-        sent.fails = true
-        val refused = model.sendCarrier(name = "Example Parcels", page = "")
-        assertFalse(refused)
-        assertTrue("What was typed stays to be sent again", model.namingCarrier)
-        assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
-        assertNull(model.word)
-
-        sent.fails = false
-        val closed = model.sendCarrier(name = " Example Parcels ", page = "example.com/track")
-
-        assertTrue(closed)
-        assertFalse(model.namingCarrier)
-        assertEquals(ParcelFeedbackModel.Moment.Named, model.moment)
-        assertEquals(ParcelFeedbackAnswer.FoundElsewhere, sent.requests.last().answer)
-        assertEquals("Example Parcels", sent.requests.last().carrierName)
-        assertEquals("example.com/track", sent.requests.last().trackingPage)
-        assertEquals(listOf("parcel-feedback-carrier error", "parcel-feedback-carrier success"), sent.counted)
-        // More may be said later: the row stands on the next visit too.
-        assertEquals(ParcelFeedbackQuestion.Unknown, visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), Sent(), store, clock).standing)
-        assertEquals(
-            "Once it is found, Pip asks about what he shows",
-            ParcelFeedbackQuestion.Found,
-            visit(page(subject, ParcelFeedbackQuestion.Found), Sent(), store, clock).standing,
-        )
-    }
-
     // The page
 
     @Test
@@ -1052,20 +928,20 @@ class ParcelFeedbackTests {
         val clock = Clock()
         val sent = Sent()
         val subject = ParcelFeedbackSubject.Parcel(UUID.randomUUID())
-        val model = visit(page(subject, ParcelFeedbackQuestion.Unknown, update = ""), sent, store, clock)
-        model.notYet()
-        assertEquals(ParcelFeedbackQuestion.Unknown, model.standing)
+        // No carrier was found for it yet: Pip asks nothing.
+        val model = visit(null, sent, store, clock)
+        assertFalse(model.standing)
 
-        // A carrier answers while the page is open: the row's word goes, and Pip asks.
-        model.show(page(subject, ParcelFeedbackQuestion.Found), through = sent.client)
+        // A carrier answers while the page is open, and Pip asks.
+        model.show(page(subject), through = sent.client)
         assertEquals(ParcelFeedbackModel.Moment.Ask, model.moment)
-        assertEquals(ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue(model.standing)
 
         // A new scan leaves an answer given on this visit in place.
         model.right()
-        model.show(page(subject, ParcelFeedbackQuestion.Found, update = "5:2026-10-04T07:15:00Z|delivered|"), through = sent.client)
+        model.show(page(subject, update = "5:2026-10-04T07:15:00Z|delivered|"), through = sent.client)
         assertEquals(ParcelFeedbackModel.Moment.Right, model.moment)
-        assertEquals(ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue(model.standing)
 
         // Another parcel has its own question, and none of the first one's sheets.
         model.words = ParcelFeedbackModel.Words(id = UUID.randomUUID(), reasons = emptySet(), asked = ParcelFeedbackRequestAsked.Back)
@@ -1074,7 +950,7 @@ class ParcelFeedbackTests {
         assertNull(model.words)
 
         model.show(null, through = null)
-        assertNull(model.standing)
+        assertFalse(model.standing)
         model.right()
         assertEquals("A page that shows no parcel sends nothing", 1, sent.requests.size)
     }
@@ -1347,26 +1223,24 @@ class ParcelFeedbackTests {
 
         assertEquals(
             ParcelFeedbackModel.Page(
-                ParcelFeedbackSubject.Parcel(parcel.id), ParcelFeedbackQuestion.Found, update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL",
+                ParcelFeedbackSubject.Parcel(parcel.id), update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL",
                 language = AppLanguage.De, missing = ParcelFeedbackMissingStep.of(parcel, carrier = "DHL", language = AppLanguage.De),
             ),
             page(parcel, madeUp = false),
         )
         // Gone quiet for weeks, its page links the carrier's help in its note already.
         assertEquals(true, page(parcel, madeUp = false, now = Instant.parse("2026-12-13T09:00:00Z"))?.helpShown)
-        assertEquals(ParcelFeedbackQuestion.Unknown, page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = false, showsHistory = false)?.question)
-        assertEquals("||", page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = false, showsHistory = false)?.update)
+        assertNull(page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = false, showsHistory = false))
         assertNull(page(this@ParcelFeedbackTests.parcel(archived = true), madeUp = false))
 
         // The demo's stories: whatever they show, nothing stands on their pages.
         assertNull(page(parcel, madeUp = true))
-        assertNull(page(this@ParcelFeedbackTests.parcel(carrier = CarrierId.Unknown, stage = null), madeUp = true, showsHistory = false))
         val sent = Sent()
         val clock = Clock()
         val model = visit(this@ParcelFeedbackTests.page(ParcelFeedbackSubject.Parcel(parcel.id)), sent, store, clock)
-        assertEquals(ParcelFeedbackQuestion.Found, model.standing)
+        assertTrue(model.standing)
         model.show(page(parcel, madeUp = true), through = sent.client)
-        assertNull(model.standing)
+        assertFalse(model.standing)
         comeBack(model, clock)
         assertNull(model.word)
     }
@@ -1405,7 +1279,7 @@ class ParcelFeedbackTests {
     fun theViewsWordsAreInEveryLanguage() {
         val keys = offeredFeedbackReasons.map { it.labelKey } + ParcelFeedbackModel.Moment.entries.mapNotNull { it.thanksKey } +
             "feedback.report" + "feedback.reason.notReceived"
-        assertEquals(6 + 6 + 2, keys.size)
+        assertEquals(6 + 4 + 2, keys.size)
         for (language in AppLanguage.entries) {
             val localizer = Localizer(language)
             for (key in keys) assertNotEquals("$key in ${language.rawValue}", key, localizer.text(key))

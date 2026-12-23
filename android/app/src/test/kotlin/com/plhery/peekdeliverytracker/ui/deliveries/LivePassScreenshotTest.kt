@@ -20,11 +20,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DateParser
-import com.plhery.peekdeliverytracker.core.api.CarrierData
-import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
-import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.FromShop
-import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -44,9 +40,9 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The pass at the top of a parcel's page on the iPhone the captures were taken on, in the demo at the captures' moment:
- * on its paper, its bell on and off, at twice the text size, and with a probable carrier, new and a week on; and on the
- * page, a parcel gone quiet with its note, and the map its globe opens, light and dark. The page at rest, dark and on a
- * tablet is ParcelPageScreenshotTest's.
+ * on its paper, its bell on and off, and at twice the text size; and on the page, a parcel gone quiet with its note, and
+ * the map its globe opens, light and dark. The page at rest, dark and on a tablet is ParcelPageScreenshotTest's, and a
+ * parcel no carrier was found for CarrierAskScreenshotTest's.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -145,17 +141,6 @@ class LivePassScreenshotTest {
     /** At twice the text size, an accessibility size: the buttons under the marks, and the map that much lower. */
     @Test
     fun largeText() = pass("pass_light_text2", fontScale = 2f) { DemoCards.parcel("Birthday gift") }
-
-    /** Nobody has answered for the number yet: the carrier it points to, named as probable, and what it means. */
-    @Test
-    fun aProbableCarrier() = pass("pass_probable_light") { DemoCards.probable() }
-
-    /** A week on, the reader is asked to check the number or choose another carrier. */
-    @Test
-    fun aProbableCarrierAWeekOn() = pass("pass_probable_week_light") {
-        val since = DateParser.isoString(CAPTURED.minus(Duration.ofDays(8)))
-        DemoCards.probable().copy(carrierData = CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.GlsDe, since))))
-    }
 
     /** Cat tree, as its scans stopped a week before the captures: the page's note on why parcels go quiet. */
     @Test

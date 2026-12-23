@@ -8,6 +8,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierRequest
 import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
@@ -595,7 +598,7 @@ class DeviceParcelTests {
         assertEquals(key, request.headers["X-Parcel-Key"])
         assertEquals("1", request.headers["X-Native-Verification"])
         // The inputs the app can ask for, so that the link's answer may suggest phone digits.
-        assertEquals("phoneDigits", request.headers["X-Peek-Inputs"])
+        assertEquals("phoneDigits, carrierQuestion", request.headers["X-Peek-Inputs"])
         val body = Json.parseToJsonElement(request.body!!.decodeToString()).jsonObject
         assertEquals(setOf("carrier", "lookupCountryHint"), body.keys)
 
@@ -685,6 +688,25 @@ class DeviceParcelTests {
         assertNull(parcel.inputSuggestedPrompt)
         val viewer = reader("22222222222B").copy(inputSuggested = ParcelLinkInputSuggested(CarrierId.MondialRelay, ParcelLinkInputSuggestedField.DpdPostcode))
         assertNull(Parcel(shared = pkg(id, number = number, carrier = CarrierId.Unknown, stage = null), link = viewer).inputSuggestedPrompt)
+    }
+
+    /** The carriers its owner may say deliver a parcel none was found for come with their link, alone or beside a suggested input. */
+    @Test
+    fun aLinkAsksItsOwnerWhoDeliversAParcelNoCarrierWasFoundFor() {
+        val unknown = pkg(UUID.randomUUID(), number = "99999990", carrier = CarrierId.Unknown, stage = null)
+        val question = CarrierQuestion(CarrierQuestionKind.Guess, listOf(CarrierQuestionChoicesItem(carriers = listOf(CarrierId.MondialRelay))))
+        assertNull(Parcel(shared = unknown, link = link("22222222222A")).carrierAsk)
+        assertEquals(question, Parcel(shared = unknown, link = link("22222222222A").copy(carrierQuestion = question)).carrierAsk)
+        assertNull(Parcel(shared = unknown, link = reader("22222222222B").copy(carrierQuestion = question)).carrierAsk)
+        val both = Parcel(
+            shared = unknown,
+            link = link("22222222222A").copy(
+                carrierQuestion = question,
+                inputSuggested = ParcelLinkInputSuggested(CarrierId.MondialRelay, ParcelLinkInputSuggestedField.DpdPostcode),
+            ),
+        )
+        assertEquals(question, both.carrierAsk)
+        assertEquals(CarrierId.MondialRelay, both.inputSuggestedPrompt?.carrier)
     }
 
     /**
@@ -1189,7 +1211,7 @@ class DeviceParcelTests {
             transport.requests.map { it.body?.decodeToString() },
         )
         assertEquals(listOf("/api/public/detect", "/api/public/detect"), transport.requests.map { it.path })
-        assertEquals(listOf("phoneDigits", "phoneDigits"), transport.requests.map { it.headers["X-Peek-Inputs"] })
+        assertEquals(listOf("phoneDigits, carrierQuestion", "phoneDigits, carrierQuestion"), transport.requests.map { it.headers["X-Peek-Inputs"] })
     }
 
     @Test
@@ -2540,7 +2562,7 @@ class DeviceParcelTests {
         val lookup = transport.requests.first { it.method == "POST" && it.path == "/api/public/parcels" }
         assertEquals(30.0, lookup.timeout, 0.0)
         assertFalse(lookup.handlesCookies)
-        assertEquals("phoneDigits", lookup.header("X-Peek-Inputs"))
+        assertEquals("phoneDigits, carrierQuestion", lookup.header("X-Peek-Inputs"))
     }
 
     @Test

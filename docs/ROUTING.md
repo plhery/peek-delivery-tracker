@@ -1217,8 +1217,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   alone, or a shared shape no carrier leads, names none. Each check works it out again, so a
   carrier or provider that answers, a scan, a filed carrier or the carrier saying it knows the
   number ends it. Links show it as `likely_carrier`. Peek keeps asking that carrier, and names it
-  to nobody as probable: the website and the iPhone app ask the reader who delivers the parcel instead. App versions
-  that don't ask that question say "Probably <carrier>" and "Waiting for <carrier>'s first scan".
+  to nobody as probable: the website and the apps ask the reader who delivers the parcel instead.
+  App versions that don't ask that question say "Probably <carrier>" and "Waiting for <carrier>'s
+  first scan".
   "Do you know who delivers it?" is asked of the owner of a parcel filed under no carrier, once a
   check has run and nobody answered ([`carrierQuestion.ts`](../src/server/carrierQuestion.ts)):
   up to three names to tap, likeliest first (a carrier that said it knows the number, without a scan

@@ -854,6 +854,14 @@ class CarrierCatalogTests {
         assertNotEquals(CarrierId.GlsCh, search("gls").firstOrNull()?.carrier)
         assertEquals(CarrierId.GlsCh, search("gls", preferred = setOf(CarrierId.GlsCh)).firstOrNull()?.carrier)
         assertEquals(emptyList<CarrierPickerSearch.Result>(), search("zzqx"))
+        // The address of a tracking page or of a site finds the carriers it belongs to.
+        assertEquals(true, search("https://www.inpost.pl/sledzenie-przesylek?number=000000000000000000000001").firstOrNull()?.carrier?.rawValue?.startsWith("inpost"))
+        assertTrue(CarrierId.Seur in found("seur.com"))
+        assertTrue(CarrierId.Seur in found("HTTPS://WWW.SEUR.COM/"))
+        assertTrue(CarrierId.DpdDe in found("dpd.de"))
+        assertFalse(CarrierId.Dhl in found("dpd.de"))
+        assertEquals(emptyList<CarrierPickerSearch.Result>(), search("shop.example.test/orders/1"))
+        assertFalse("A name with a dot is still a name", search("st. ").isEmpty())
     }
 
     @Test

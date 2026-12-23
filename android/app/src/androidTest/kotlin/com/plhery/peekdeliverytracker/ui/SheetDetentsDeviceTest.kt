@@ -14,13 +14,15 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.CHANGE_CARRIER_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_CARRIER_SHEET
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ADD_NOTE
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
+import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORDS_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.FILTERS_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.FILTERS_DONE
 import com.plhery.peekdeliverytracker.ui.deliveries.FILTERS_POPOVER
@@ -50,7 +52,7 @@ import org.junit.runner.RunWith
 /**
  * The drag indicator and the detents of the sheets that show one on the iPhone (B-G13), on this device's own window:
  * the share sheet (ParcelShareSheet.swift:60, `fittedSheet` with `.presentationDragIndicator(.visible)`), the feedback's
- * sheet (ParcelFeedbackViews.swift:660), the alerts (ParcelAlerts.swift:41), Change carrier (ParcelDetailView.swift:1364,
+ * sheet (ParcelFeedbackViews.swift), the alerts (ParcelAlerts.swift:41), Change carrier (ParcelDetailView.swift:1364,
  * `.formOnPad(phoneDetents: [.medium, .large])`) and the filters (AddParcelView.swift:1600,
  * `.presentationDetents([.medium, .large])`). In a compact window each is a sheet from the window's bottom: it opens at
  * its first detent with its indicator, medium (0.4714 of the window) or fitted to what it holds, floating 8 in from the
@@ -86,7 +88,7 @@ class SheetDetentsDeviceTest {
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
 
     /** A parcel filed under no carrier: Change carrier opens on automatic detection, which asks for nothing more. */
-    private val lamp: Parcel get() = DemoCards.probable()
+    private val lamp: Parcel get() = DemoCards.unfound()
 
     /**
      * B-G13: the share sheet, from the gift's page, opens fitted to what it holds with its indicator, and the drags on
@@ -105,18 +107,22 @@ class SheetDetentsDeviceTest {
     }
 
     /**
-     * B-G13: the feedback's sheet asking who carries the lamp, from Yes on its page's row, opens fitted with its
-     * indicator, and the drags walk it to large, back, and away where it is a sheet; a form in a regular window.
+     * B-G13: the feedback's words sheet, from Add a note on the gift's page, opens fitted with its indicator, and the
+     * drags walk it to large, back, and away where it is a sheet; a form in a regular window.
      */
     @Test
     fun theFeedbackSheetOpensFittedGoesLargeAndBackAndADragDownSendsItAway() {
         walk.show(listOf(gift, lamp))
-        walk.open(lamp)
-        walk.node(if (walk.exists(FEEDBACK_QUESTION)) FEEDBACK_QUESTION else FEEDBACK_ROW).performScrollTo()
+        walk.open(gift)
+        walk.node(FEEDBACK_QUESTION).performScrollTo()
         walk.settle()
-        walk.tap(FEEDBACK_YES)
+        walk.tap(FEEDBACK_NOT_QUITE)
         walk.settle()
-        walksTheDetents("feedback", FEEDBACK_CARRIER_SHEET, Detent.Fitted) { walk.source.feedbacks.of(lamp.id)?.large == true }
+        walk.tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
+        walk.settle()
+        walk.tap(FEEDBACK_ADD_NOTE)
+        walk.settle()
+        walksTheDetents("feedback", FEEDBACK_WORDS_SHEET, Detent.Fitted) { walk.source.feedbacks.of(gift.id)?.large == true }
         compose.waitUntil(LONG_MILLIS) { !walk.onUi { walk.deliveries.modal } }
     }
 

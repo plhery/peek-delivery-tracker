@@ -430,7 +430,7 @@ class PassNotesTest {
      */
     @Test
     fun theCarrierANumberPointsToThatShowsItWithThePhoneDigitsIsSuggestedWithThem() {
-        val suggested = DemoCards.probable().copy(
+        val suggested = DemoCards.unfound().copy(
             trackingNumber = "JT0805136742918",
             carrierData = CarrierData(routing = CarrierDataRouting(inputSuggested = CarrierInputSuggested(CarrierId.JAndTCn, CarrierInputSuggestedField.PhoneDigits))),
         )

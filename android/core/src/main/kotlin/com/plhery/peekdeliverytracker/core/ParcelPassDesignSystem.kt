@@ -373,17 +373,9 @@ class CarrierVisualIdentity private constructor(
             return cache.getOrPut(key) { CarrierVisualIdentity(carrier.rawValue, definition) }
         }
 
-        /**
-         * The carrier a card or the parcel's header shows: the parcel's own, or while none is known, the one its number
-         * points to, named as probable in the livery of no carrier.
-         */
-        fun shown(parcel: Parcel, catalog: CarrierCatalog = CarrierCatalog.shared, localizer: Localizer): CarrierVisualIdentity {
-            val identity = of(parcel.displayedCarrier, catalog, localizer.language)
-            val likely = parcel.likelyCarrier
-            if (parcel.displayedCarrier != CarrierId.Unknown || likely == null) return identity
-            val probable = localizer.text("link.likely.carrier", mapOf("carrier" to catalog.info(likely, localizer.language).displayName))
-            return identity.copy(name = probable, fullName = probable)
-        }
+        /** The carrier a card or the parcel's header shows. */
+        fun shown(parcel: Parcel, catalog: CarrierCatalog = CarrierCatalog.shared, localizer: Localizer): CarrierVisualIdentity =
+            of(parcel.displayedCarrier, catalog, localizer.language)
 
         /**
          * `color` mixed `amount` of the way toward `base`, as "#rrggbb". A colour that is not seven characters long, or

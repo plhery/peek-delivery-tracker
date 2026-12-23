@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
 import com.plhery.peekdeliverytracker.core.api.RecipientAction
@@ -210,33 +211,25 @@ fun Parcel.asksHouseNumber(catalog: CarrierCatalog, linked: Boolean = false): Bo
     return catalog.addressForm(carrier, trackingNumber, trackingUrl)?.given == false
 }
 
-/** How long a carrier may go without listing a number of its own format before the reader is asked to check it, in seconds. */
-val Parcel.Companion.likelyCarrierWait: Double get() = 7 * 24 * 60 * 60.0
+/** How long a number may go without a carrier before its reader is asked to check it, in seconds: nine in ten found later are by then. */
+val Parcel.Companion.unfoundWeek: Double get() = 7 * 24 * 60 * 60.0
 
 /**
- * Nobody has answered for the number yet, and it points to a carrier that does not list it yet: the carrier the parcel
- * probably travels with, which its card and header name as probable.
+ * No carrier was found for the number yet: the carriers its owner may say deliver it, asked under its card as the web's
+ * `question` on the parcel's page. A postcode asked for goes first.
  */
-val Parcel.likelyCarrier: CarrierId?
+val Parcel.carrierAsk: CarrierQuestion?
     get() {
-        val likely = carrierData?.routing?.likelyCarrier ?: return null
-        if (carrier != CarrierId.Unknown || hasCarrierUpdate) return null
-        return likely.carrier
+        if (inputNeededPrompt != null || carrierData?.routing?.providerInputNeeded != null) return null
+        if (carrier != CarrierId.Unknown || isArchived || hasCarrierUpdate) return null
+        return carrierData?.routing?.carrierQuestion
     }
 
-/** Swift's `(carrier:, waited:)` from `likelyCarrierPrompt`. */
-data class LikelyCarrierPrompt(val carrier: CarrierId, val waited: Boolean)
-
-/**
- * The likely carrier, said under the header. `waited` once it has not listed the number for a week, when its owner is
- * asked to check the number or choose another carrier.
- */
-fun Parcel.likelyCarrierPrompt(now: Instant = AppClock.now()): LikelyCarrierPrompt? {
-    if (inputNeededPrompt != null || inputSuggestedPrompt != null) return null
-    val likely = carrierData?.routing?.likelyCarrier ?: return null
-    if (likelyCarrier == null || isArchived) return null
-    val since = DateParser.date(likely.since)
-    return LikelyCarrierPrompt(likely.carrier, since?.let { now.timeIntervalSince(it) >= Parcel.likelyCarrierWait } ?: false)
+/** Whether no carrier has been found for the parcel a week after it was added: its reader is asked to check the number. */
+fun Parcel.unfoundForAWeek(now: Instant = AppClock.now()): Boolean {
+    if (carrier != CarrierId.Unknown || hasCarrierUpdate) return false
+    val created = DateParser.date(createdAt) ?: return false
+    return now.timeIntervalSince(created) >= Parcel.unfoundWeek
 }
 
 /**
@@ -247,7 +240,9 @@ fun Parcel.likelyCarrierPrompt(now: Instant = AppClock.now()): LikelyCarrierProm
  */
 val Parcel.nonTrackingShape: NonTrackingShape?
     get() {
-        if (inputNeededPrompt != null || inputSuggestedPrompt != null || carrierData?.routing?.likelyCarrier != null) return null
+        if (inputNeededPrompt != null || inputSuggestedPrompt != null || carrierData?.routing?.likelyCarrier != null ||
+            carrierData?.routing?.carrierQuestion != null
+        ) return null
         if (carrier != CarrierId.Unknown || isArchived || hasCarrierUpdate || syncError == "carrier:placeholder_number") return null
         return CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
     }
@@ -560,7 +555,6 @@ val Parcel.displayStatus: ParcelDisplayStatus
                 providerRefusedPostcode != null -> "status.postcodeRefused"
                 carrierData?.routing?.providerInputNeeded != null -> "status.inputNeeded"
                 carrier != CarrierId.Unknown -> "status.unannounced"
-                likelyCarrier != null -> "status.likelyCarrier"
                 else -> "status.noHistory"
             }
             return ParcelDisplayStatus(key, ParcelTone.Normal, syncing = false)

@@ -157,7 +157,7 @@ class ParcelCheckTest {
 
     @Test
     fun theQuestionWaitsForTheCheckToEnd() {
-        show(listOf(gift, DemoCards.probable()), reader, mapOf(gift.id to ParcelCheck.Checking))
+        show(listOf(gift, DemoCards.unfound()), reader, mapOf(gift.id to ParcelCheck.Checking))
         openTheGift()
         assertFalse(exists(FEEDBACK_QUESTION))
         check(gift, ParcelCheck.Slow)

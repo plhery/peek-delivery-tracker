@@ -31,11 +31,9 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_NOT_QUITE
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_PIP
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_REASON
-import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_WORD
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
-import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CONTENT
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import kotlin.math.abs
 import org.junit.Assert.assertEquals
@@ -48,8 +46,7 @@ import org.junit.runner.RunWith
 /**
  * How the question under a parcel's page moves on this device's own window (B-AN22-B-AN30), on the test's clock, stopped
  * and moved on a frame at a time, where the parts stand after each frame: Pip popping up as the question first shows and
- * his bubble growing out of its tail after him; the row where no carrier was found coming in from below; Pip's hop at an
- * answer; what an answer brings rising into place as the bubble grows or shrinks to it on the moment's spring; the
+ * his bubble growing out of its tail after him; Pip's hop at an answer; what an answer brings rising into place as the bubble grows or shrinks to it on the moment's spring; the
  * reasons coming in one after another; the thanks' tick drawn in; the word at the page's foot rising from under it, and
  * its thanks fading in its place. Each again under Remove animations, where nothing moves but the bubble's size, eased.
  * Signed in on fake deliveries ([FakeDeliveries], [ParcelWalk]); nothing goes to the network, and the carrier's site is
@@ -66,8 +63,8 @@ class ParcelFeedbackMotionDeviceTest {
     /** A parcel its carrier answers for, with its history: Pip asks about it. */
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
 
-    /** A parcel no carrier was found for: the row asks about it. */
-    private val lamp: Parcel get() = DemoCards.probable()
+    /** Another parcel in the list, whose page isn't asked about. */
+    private val lamp: Parcel get() = DemoCards.unfound()
 
     /** B-AN24: Pip pops up as the question first shows, from 10 lower and at 90 %, past his place; his bubble grows out of its tail 0.15 s after, from 84 %, past its size. */
     @Test
@@ -102,22 +99,6 @@ class ParcelFeedbackMotionDeviceTest {
             assertEquals("The bubble at $at", 1f, rest.bubbleScale(it), 0.003f)
             assertEquals("Pip's foot at $at", 0f, rest.drop(it), 0.3f)
         }
-    }
-
-    /** B-AN25: the row where no carrier was found comes in from 10 lower as it first shows, and settles in its place. */
-    @Test
-    fun theRowComesInFromBelowAsItShows() {
-        walk.reduceMotion = false
-        val seen = openStopped(lamp, FEEDBACK_ROW) { Rowing(place(FEEDBACK_ROW), place(PAGE_CONTENT)) }
-        val rest = seen.last().second
-        val drawn = seen.filter { it.second.drawn }
-        val curve = drawn.joinToString { (at, it) -> "$at: ${rest.drop(it)}" }
-        val came = drawn.indexOfFirst { rest.drop(it.second) < 9.8f }
-        assertTrue("The row came in as it showed: $curve", came >= 1)
-        assertEquals("The row waits 10 lower: $curve", 10f, rest.drop(drawn[came - 1].second), 0.6f)
-        val settled = drawn.first { it.first >= drawn[came].first + 500 }.second
-        assertTrue("The row has nearly settled half a second on: $curve", rest.drop(settled) < 1f)
-        assertTrue("The row hardly goes past its place: $curve", drawn.minOf { rest.drop(it.second) } > -0.3f)
     }
 
     /**
@@ -404,14 +385,6 @@ class ParcelFeedbackMotionDeviceTest {
 
         /** How much lower Pip's feet stand than at rest, against the bubble's foot, which its growth doesn't move. */
         fun drop(other: Asking) = ((other.pip!!.bottom - other.bubble!!.bottom) - (pip!!.bottom - bubble!!.bottom)) / page(other)
-    }
-
-    /** The row where no carrier was found, and the page's content it stands at the foot of. */
-    private class Rowing(val row: Place?, val content: Place?) {
-        val drawn get() = row != null && content != null
-
-        /** How much lower the row stands than at rest, against the content's foot, which scrolls with it. */
-        fun drop(other: Rowing) = ((other.row!!.top - other.content!!.bottom) - (row!!.top - content!!.bottom)) / (other.row.width / row.width)
     }
 
     /** Pip, his bubble, the thanks' words, and how much of their tick is drawn. */

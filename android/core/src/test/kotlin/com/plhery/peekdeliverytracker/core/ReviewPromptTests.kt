@@ -236,13 +236,6 @@ class ReviewPromptTests {
         later.right()
         assertFalse(later.reviewDue)
 
-        clock.now = day(4)
-        val elsewhere = visit(page(ParcelFeedbackQuestion.Unknown), store, clock)
-        elsewhere.elsewhere()
-        val next = visit(page(), store, clock)
-        next.right()
-        assertFalse(next.reviewDue)
-
         clock.now = day(5)
         val fine = visit(page(), store, clock)
         fine.right()
@@ -426,9 +419,9 @@ class ReviewPromptTests {
         of, subject = ParcelFeedbackSubject.Parcel(of.id), showsHistory = true, madeUp = false, carrier = "DHL", language = AppLanguage.En,
     )
 
-    private fun page(question: ParcelFeedbackQuestion = ParcelFeedbackQuestion.Found, untroubled: Boolean = true): ParcelFeedbackModel.Page =
+    private fun page(untroubled: Boolean = true): ParcelFeedbackModel.Page =
         ParcelFeedbackModel.Page(
-            ParcelFeedbackSubject.Parcel(UUID.randomUUID()), question, update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL", language = AppLanguage.En,
+            ParcelFeedbackSubject.Parcel(UUID.randomUUID()), update = "1:2026-10-02T08:00:00Z|in_transit|", carrier = "DHL", language = AppLanguage.En,
             untroubled = untroubled,
         )
 

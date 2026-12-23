@@ -62,8 +62,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -106,9 +104,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -126,12 +122,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
-import com.plhery.peekdeliverytracker.core.ParcelFeedbackCarrierSheet
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Moment
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Word
-import com.plhery.peekdeliverytracker.core.ParcelFeedbackQuestion
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackWordsSheet
 import com.plhery.peekdeliverytracker.core.ParcelTrackingLink
@@ -146,7 +140,6 @@ import com.plhery.peekdeliverytracker.core.thanksKey
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.KeptTyping
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
-import com.plhery.peekdeliverytracker.ui.NoSuggestions
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
@@ -184,9 +177,9 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
-// ParcelFeedbackViews.swift: the question under a parcel's page, Pip's or the row asked where no carrier was found,
-// and what it lays over the page: the question asked on the way back from the carrier's site, the sheets that take the
-// words, and the words that follow them. What it says and its fields' rules are :core's (ParcelFeedbackViews.kt).
+// ParcelFeedbackViews.swift: the question under a parcel's page, and what it lays over the page: the question asked on
+// the way back from the carrier's site, the sheet that takes the words, and the words that follow them. What it says and
+// its field's rules are :core's (ParcelFeedbackViews.kt).
 
 /**
  * The questions of this process's pages, by page, each its [ParcelFeedbackModel] and what its views keep beside it
@@ -204,9 +197,8 @@ class ParcelFeedbacks {
     private var sheets by mutableStateOf(emptySet<UUID>())
 
     /**
-     * A page's question has a sheet open (`feedback.words != nil || feedback.namingCarrier`): nothing else over the page
-     * takes a tap or TalkBack meanwhile. The window that shows it keeps it covered while it goes down
-     * ([DeliveriesState.feedbackSheetShown]).
+     * A page's question has its sheet open (`feedback.words != nil`): nothing else over the page takes a tap or TalkBack
+     * meanwhile. The window that shows it keeps it covered while it goes down ([DeliveriesState.feedbackSheetShown]).
      */
     val covering: Boolean get() = sheets.isNotEmpty()
 
@@ -266,21 +258,15 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
     var sending: Boolean by mutableStateOf(false)
         private set
 
-    /** The words sheet's answer while it is open (`model.words`), and the carrier sheet open (`model.namingCarrier`). */
+    /** The words sheet's answer while it is open (`model.words`). */
     var words: ParcelFeedbackModel.Words? by mutableStateOf(null)
-        private set
-    var namingCarrier: Boolean by mutableStateOf(false)
         private set
 
     var reasons: Set<ParcelFeedbackReason> by mutableStateOf(emptySet())
         private set
-    /** What is typed, each kept within its limit as it is typed ([NoteKept], [WhoKept], [AddressKept]). */
+    /** What is typed, kept within its limit as it is typed ([NoteKept]). */
     val noteField = TextFieldState()
     val note: String get() = noteField.text.toString()
-    val whoField = TextFieldState()
-    val who: String get() = whoField.text.toString()
-    val addressField = TextFieldState()
-    val address: String get() = addressField.text.toString()
     var failed: Boolean by mutableStateOf(false)
         private set
 
@@ -324,17 +310,17 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     private val jobs = mutableListOf<Job>()
 
-    val standing: ParcelFeedbackQuestion? get() = page?.question
+    /** The page asks its reader whether it is right ([com.plhery.peekdeliverytracker.core.asksFeedback]). */
+    val standing: Boolean get() = page != null
 
     /** Pip's question waits for the parcel's next update after its reader's answer ([Moment.Held]). */
-    val held: Boolean get() = standing == ParcelFeedbackQuestion.Found && moment == Moment.Held
+    val held: Boolean get() = standing && moment == Moment.Held
 
-    /** A sheet is open, the words' or the carrier's (`feedback.words != nil || feedback.namingCarrier`). */
-    val open: Boolean get() = words != null || namingCarrier
+    /** The words' sheet is open (`feedback.words != nil`). */
+    val open: Boolean get() = words != null
 
-    /** Nothing in the words sheet to send, nor in the carrier sheet. */
+    /** Nothing in the words sheet to send. */
     val wordsEmpty: Boolean get() = ParcelFeedbackWordsSheet.empty(reasons, note)
-    val carrierEmpty: Boolean get() = ParcelFeedbackCarrierSheet.empty(who, address)
 
     init {
         pull()
@@ -344,8 +330,8 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         val model = model
         jobs += scope.launch {
             merge(
-                model.pageFlow, model.momentFlow, model.wordsFlow, model.namingCarrierFlow, model.wordFlow, model.sendingFlow, model.reviewDueFlow,
-                model.replyFlow, model.issueFlow,
+                model.pageFlow, model.momentFlow, model.wordsFlow, model.wordFlow, model.sendingFlow, model.reviewDueFlow, model.replyFlow,
+                model.issueFlow,
             ).collect { pull() }
         }
         jobs += scope.launch {
@@ -371,14 +357,6 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
             large = false
         }
         this.words = words
-        val naming = model.namingCarrier
-        if (naming && !namingCarrier) {
-            whoField.clearText()
-            addressField.clearText()
-            failed = false
-            large = false
-        }
-        namingCarrier = naming
         page = model.page
         contactReply = model.contactReply
         contactLine = model.contactLine
@@ -481,18 +459,12 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     fun wrongOnReturn() = answer { model.wrongOnReturn() }
 
-    fun elsewhere() = answer { model.elsewhere() }
-
-    fun notYet() = answer { model.notYet() }
-
     fun toggle(reason: ParcelFeedbackReason) {
         reasons = if (reason in reasons) reasons - reason else reasons + reason
     }
 
     /** The sheet's `send()`: what it holds, and the failure said where it couldn't go. */
     fun sendWords() = send { model.sendWords(reasons, note) }
-
-    fun sendCarrier() = send { model.sendCarrier(name = who, page = address) }
 
     private fun send(sent: suspend () -> Boolean) = answer {
         failed = false
@@ -510,20 +482,14 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         model.words = null
         pull()
     }
-
-    fun dismissCarrier() {
-        model.namingCarrier = false
-        pull()
-    }
 }
 
 /**
- * ParcelFeedbackQuestionView (B-S58, B-S59): the question standing under the page while it has one, Pip's for a parcel
- * a carrier answers for, the row for one none was found for. It comes in once 20 % of it shows in the page's scroll,
- * whose `viewport` is where it is seen (`onScrollVisibilityChange(threshold: 0.2)`), whatever the page's zoom as it
- * opens; at once under Reduce Motion; and keeps having come through the window made again. Each change of moment
- * settles with `spring(response: 0.42, dampingFraction: 0.86)`, or eases in and out over 0.2 s under Reduce Motion;
- * and each answer taken makes Pip hop, except under Reduce Motion. Once its reader has answered, whatever the answer,
+ * ParcelFeedbackQuestionView (B-S58, B-S59): Pip's question standing under the page while it has one. It comes in once
+ * 20 % of it shows in the page's scroll, whose `viewport` is where it is seen (`onScrollVisibilityChange(threshold:
+ * 0.2)`), whatever the page's zoom as it opens; at once under Reduce Motion; and keeps having come through the window
+ * made again. Each change of moment settles with `spring(response: 0.42, dampingFraction: 0.86)`, or eases in and out
+ * over 0.2 s under Reduce Motion; and each answer taken makes Pip hop, except under Reduce Motion. Once its reader has answered, whatever the answer,
  * Pip's waits for the parcel's next update ([Moment.Held]): a page whose ••• menu opens it again ([menu]) shows nothing
  * in its place, and one without shows only a way to report a problem ([ReportProblem]), with nothing to come in. After
  * an answer a delivery issue may lie behind, the carrier to contact comes first, quietly ([ContactLine]), on either.
@@ -543,7 +509,7 @@ internal fun ParcelFeedbackQuestion(
     /** That claim page's link comes up in the next step, counted once as it appears (`parcel-carrier-claim-shown`). */
     onClaimShown: () -> Unit = {},
 ) {
-    val standing = work.standing ?: return
+    if (!work.standing) return
     val held = work.held
     if (held && menu && work.contactLine == null) return
     // Counted here rather than in the bubble, which is made again for each moment: the note added beside the link
@@ -577,19 +543,16 @@ internal fun ParcelFeedbackQuestion(
             work.reopening = false
         }
     }
-    when (standing) {
-        ParcelFeedbackQuestion.Found -> if (held) {
-            Column(modifier.fillMaxWidth().testTag(FEEDBACK_QUESTION)) {
-                work.contactLine?.let { ContactLine(it, work::contacted) }
-                if (!menu) ReportProblem(work)
-            }
-        } else {
-            PipQuestion(
-                work, shown, hops, onHelp, onClaim,
-                modifier.fillMaxWidth().then(arrival).bringIntoViewRequester(inView).accessibilityFocus(focus),
-            )
+    if (held) {
+        Column(modifier.fillMaxWidth().testTag(FEEDBACK_QUESTION)) {
+            work.contactLine?.let { ContactLine(it, work::contacted) }
+            if (!menu) ReportProblem(work)
         }
-        ParcelFeedbackQuestion.Unknown -> UnknownCarrierRow(work, shown, modifier.fillMaxWidth().then(arrival))
+    } else {
+        PipQuestion(
+            work, shown, hops, onHelp, onClaim,
+            modifier.fillMaxWidth().then(arrival).bringIntoViewRequester(inView).accessibilityFocus(focus),
+        )
     }
 }
 
@@ -708,7 +671,7 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                     }
                 }
                 Moment.Missing, Moment.MissingNoted -> NextStep(work, moment, onHelp, onClaim)
-                Moment.Ask, Moment.Held, Moment.Early, Moment.Named -> Beside({ Question(localizer.text("feedback.pip.question")) }) {
+                Moment.Ask, Moment.Held -> Beside({ Question(localizer.text("feedback.pip.question")) }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         FeedbackPill(localizer.text("feedback.yes"), FEEDBACK_YES) { work.right() }
                         FeedbackPill(localizer.text("feedback.notQuite"), FEEDBACK_NOT_QUITE) { work.notQuite() }
@@ -827,50 +790,8 @@ private fun ContactLine(link: ParcelTrackingLink, onOpen: () -> Unit) {
 }
 
 /**
- * `row`: no Pip here, he found nothing to show. It asks whether the carrier's own site shows the parcel, "Yes" and
- * "Not yet" on paper with a hairline, or says its thanks; 16 in at its leading side and 8 elsewhere, 52 tall at least,
- * on the ink at 7 % with 16-point continuous corners. It comes in from 10 lower (`spring(response: 0.46,
- * dampingFraction: 0.86)`).
- */
-@Composable
-private fun UnknownCarrierRow(work: ParcelFeedbackWork, shown: Boolean, modifier: Modifier) {
-    val colors = PeekTheme.colors
-    val localizer = LocalLocalizer.current
-    val density = LocalDensity.current
-    val arrival by animateFloatAsState(if (shown) 1f else 0f, Motion.springWithResponse(0.46, 0.86), label = "row arrival")
-    val shape = ContinuousRoundedShape(16.dp)
-    Box(
-        modifier
-            .graphicsLayer {
-                alpha = arrival.coerceIn(0f, 1f)
-                translationY = with(density) { ARRIVAL_DROP.toPx() } * (1f - arrival)
-            }
-            .testTag(FEEDBACK_ROW)
-            .background(colors.ink.copy(alpha = colors.ink.alpha * 0.07f), shape)
-            .clip(shape)
-            .heightIn(min = 52.dp)
-            .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Turning(work.moment) { moment ->
-            when (moment) {
-                Moment.Early -> Said(localizer.text("feedback.unknown.early"))
-                Moment.Named -> Said(localizer.text("feedback.unknown.sent"))
-                Moment.Ask, Moment.Held, Moment.Reasons, Moment.Right, Moment.Sent, Moment.Noted, Moment.Missing, Moment.MissingNoted ->
-                    Beside({ Question(localizer.text("feedback.unknown.question")) }) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            FeedbackPill(localizer.text("feedback.yes"), FEEDBACK_YES, onControl = true) { work.elsewhere() }
-                            FeedbackPill(localizer.text("feedback.unknown.notYet"), FEEDBACK_NOT_YET, onControl = true) { work.notYet() }
-                        }
-                    }
-            }
-        }
-    }
-}
-
-/**
  * `turning`: what an answer brings comes in after it, 0.06 s late, from 6 lower and unseen (`spring(response: 0.34,
- * dampingFraction: 0.8)`), as what it replaces folds away ([foldAway]): the bubble or the row grows or shrinks to it
+ * dampingFraction: 0.8)`), as what it replaces folds away ([foldAway]): the bubble grows or shrinks to it
  * from where it stood, with the moment's settle. Under Reduce Motion one fades into the other.
  */
 @Composable
@@ -1100,15 +1021,12 @@ private fun FeedbackLink(label: String, tag: String, action: () -> Unit) {
 
 /**
  * `FeedbackPill`: a small answer in footnote medium, 14 and 6 in, 36 tall in a touch 44 tall, with 12-point continuous
- * corners, giving under the finger at 0.96. On paper it is the ink at 7 %; on the row's fill it is paper with a
- * hairline of the separator at 60 % (raised, with the sheet's line, in a sheet). One wider than its line wraps its words.
+ * corners, on the ink at 7 %, giving under the finger at 0.96. One wider than its line wraps its words.
  */
 @Composable
-private fun FeedbackPill(title: String, tag: String, modifier: Modifier = Modifier, onControl: Boolean = false, action: () -> Unit) {
+private fun FeedbackPill(title: String, tag: String, modifier: Modifier = Modifier, action: () -> Unit) {
     val colors = PeekTheme.colors
     val shape = ContinuousRoundedShape(12.dp)
-    val inSheet = LocalInSheet.current
-    val line = if (inSheet) colors.sheetLine(0.6f) else colors.separator.copy(alpha = colors.separator.alpha * 0.6f)
     Box(
         modifier
             .overhang(vertical = 4.dp)
@@ -1116,8 +1034,7 @@ private fun FeedbackPill(title: String, tag: String, modifier: Modifier = Modifi
             .button(interactionSource = null, indication = PressStyle.tactile(0.96f), role = Role.Button, onClick = action)
             .padding(vertical = 4.dp)
             .heightIn(min = 36.dp)
-            .background(if (onControl) (if (inSheet) colors.raised else colors.paper) else colors.ink.copy(alpha = colors.ink.alpha * 0.07f), shape)
-            .then(if (onControl) Modifier.border(1.dp, line, shape) else Modifier)
+            .background(colors.ink.copy(alpha = colors.ink.alpha * 0.07f), shape)
             .padding(horizontal = 14.dp, vertical = 6.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -1126,12 +1043,12 @@ private fun FeedbackPill(title: String, tag: String, modifier: Modifier = Modifi
 }
 
 /**
- * `FeedbackFlow`: pills laid out like words, 6 apart either way unless told otherwise, each line's pills centred on it. The height it tells
- * a fitted sheet is the height it lays out, its lines broken the same way: Compose's FlowRow can tell a line fewer
+ * `PillFlow`: pills laid out like words, 6 apart either way unless told otherwise, each line's pills centred on it. The
+ * height it tells a fitted sheet is the height it lays out, its lines broken the same way: Compose's FlowRow can tell a line fewer
  * where a pill only just doesn't fit, and the sheet would cut off what is under it.
  */
 @Composable
-private fun FeedbackFlow(across: Dp = FLOW_SPACING, between: Dp = FLOW_SPACING, content: @Composable () -> Unit) {
+internal fun FeedbackFlow(across: Dp = FLOW_SPACING, between: Dp = FLOW_SPACING, content: @Composable () -> Unit) {
     Layout(content, measurePolicy = remember(across, between) { FeedbackFlowPolicy(across, between) })
 }
 
@@ -1267,9 +1184,8 @@ private fun Modifier.overhang(start: Dp = 0.dp, bottom: Dp = 0.dp, vertical: Dp 
  * 560 wide at most, the word it says: the question asked on the way back from the carrier's site, Pip asking it beside
  * "Yes" and "No"; its thanks; or that an answer couldn't go. It moves up from under its place and fades in
  * (`spring(response: 0.4, dampingFraction: 0.86)`), and back as it goes, one word fading into the next in place, or
- * fades over 0.2 s under Reduce Motion ([FeedbackWord]). Then the sheets that take what is off and who carries the
- * parcel. TalkBack hears each word as it comes, the thanks said in place where no word says it, and each failure in a
- * sheet.
+ * fades over 0.2 s under Reduce Motion ([FeedbackWord]). Then the sheet that takes what is off. TalkBack hears each word
+ * as it comes, the thanks said in place where no word says it, and each failure in the sheet.
  *
  * The window leaving the screen and coming back (`didEnterBackground`, `didBecomeActive`) is the way to and back from
  * the carrier's site: back while something else is said or asked over the page (`busy`), the question waits.
@@ -1282,7 +1198,7 @@ internal fun ParcelFeedbackOverlays(state: DeliveriesState, work: ParcelFeedback
 
 /**
  * The same over any page: `busy` while something else is said or asked over it, TalkBack's news through `announce`,
- * and `cover` told while one of the question's sheets covers the page, until it has gone down.
+ * and `cover` told while the question's sheet covers the page, until it has gone down.
  */
 @Composable
 internal fun ParcelFeedbackOverlays(
@@ -1331,19 +1247,6 @@ internal fun ParcelFeedbackOverlays(
         lit = true,
     ) {
         WordsSheet(work, writing)
-    }
-    Sheet(
-        visible = work.namingCarrier,
-        onDismiss = work::dismissCarrier,
-        paneTitle = localizer.text("feedback.unknown.title"), id = "feedbackCarrier",
-        detents = listOf(SheetDetent.Fitted, SheetDetent.Large),
-        onClosed = gone,
-        detent = if (work.large) SheetDetent.Large else SheetDetent.Fitted,
-        onDetentChange = { work.large = it == SheetDetent.Large },
-        dismissible = !work.sending,
-        lit = true,
-    ) {
-        CarrierSheet(work, writing)
     }
 }
 
@@ -1480,10 +1383,8 @@ private fun WordToast(work: ParcelFeedbackWork, word: Word, backdrop: MaterialBa
     }
 }
 
-/** The sheets' fields, each kept within its limit as it is typed (the sheets' `onChange`). */
+/** The sheet's note, kept within its limit as it is typed (the sheet's `onChange`). */
 private val NoteKept = KeptTyping(ParcelFeedbackWordsSheet::note)
-private val WhoKept = KeptTyping(ParcelFeedbackCarrierSheet::who)
-private val AddressKept = KeptTyping(ParcelFeedbackCarrierSheet::page)
 
 /**
  * ParcelFeedbackWordsSheet (B-S61): the reasons as chips, several at once, each toggled with the selection tap and
@@ -1533,58 +1434,6 @@ private fun WordsSheet(work: ParcelFeedbackWork, writing: () -> Unit) {
         if (work.failed) FeedbackFailure()
         SendButton(busy = work.sending, disabled = work.wordsEmpty, work::sendWords)
         Promise(localizer.text("feedback.promise", mapOf("carrier" to (work.page?.carrier ?: ""))))
-    }
-}
-
-/**
- * ParcelFeedbackCarrierSheet (B-S62): who carries the parcel, without autocorrection or suggestions ([NoSuggestions]),
- * whose Next goes to its page; its page as its reader has it, on the address keyboard without capitals, autocorrection
- * or suggestions, whose Send sends where there is something to; why the last send failed; Send; and what an answer
- * carries.
- */
-@Composable
-private fun CarrierSheet(work: ParcelFeedbackWork, writing: () -> Unit) {
-    val localizer = LocalLocalizer.current
-    val next = remember { FocusRequester() }
-    FeedbackSheet(localizer.text("feedback.unknown.title"), FEEDBACK_CARRIER_SHEET, work.sending, work::dismissCarrier) {
-        val whoLabel = localizer.text("feedback.unknown.who")
-        FeedbackField(whoLabel) { focused ->
-            NoSuggestions {
-                BasicTextField(
-                    work.whoField,
-                    Modifier.feedbackField(FEEDBACK_WHO, whoLabel, focused, writing),
-                    inputTransformation = WhoKept,
-                    textStyle = fieldStyle(),
-                    lineLimits = TextFieldLineLimits.SingleLine,
-                    cursorBrush = SolidColor(PeekTheme.colors.ink),
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false, imeAction = ImeAction.Next),
-                    onKeyboardAction = { next.requestFocus() },
-                    decorator = { FieldFrame(focused.value, it) },
-                )
-            }
-        }
-        val whereLabel = localizer.text("feedback.unknown.where")
-        FeedbackField(whereLabel) { focused ->
-            // An address as its reader has it, with or without its scheme: a person reads it, nothing opens it.
-            NoSuggestions {
-                BasicTextField(
-                    work.addressField,
-                    Modifier.feedbackField(FEEDBACK_WHERE, whereLabel, focused, writing).focusRequester(next),
-                    inputTransformation = AddressKept,
-                    textStyle = fieldStyle(),
-                    lineLimits = TextFieldLineLimits.SingleLine,
-                    cursorBrush = SolidColor(PeekTheme.colors.ink),
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Send,
-                    ),
-                    onKeyboardAction = { if (!work.carrierEmpty) work.sendCarrier() },
-                    decorator = { FieldFrame(focused.value, it) },
-                )
-            }
-        }
-        if (work.failed) FeedbackFailure()
-        SendButton(busy = work.sending, disabled = work.carrierEmpty, work::sendCarrier)
-        Promise(localizer.text("feedback.unknown.promise"))
     }
 }
 
@@ -1817,14 +1666,12 @@ private val SHEET_TOP = 26.dp
 private val SHEET_BOTTOM = 18.dp
 private val BUBBLE_SHADOW = swiftUiShadow(Color.Black.copy(alpha = 0.04f), radius = 1.dp, y = 1.dp)
 
-/** The test tags of the question, its word and its sheets. */
+/** The test tags of the question, its word and its sheet. */
 const val FEEDBACK_QUESTION = "parcelFeedback.question"
 const val FEEDBACK_PIP = "parcelFeedback.pip"
 const val FEEDBACK_BUBBLE = "parcelFeedback.bubble"
-const val FEEDBACK_ROW = "parcelFeedback.row"
 const val FEEDBACK_YES = "parcelFeedback.yes"
 const val FEEDBACK_NOT_QUITE = "parcelFeedback.notQuite"
-const val FEEDBACK_NOT_YET = "parcelFeedback.notYet"
 const val FEEDBACK_REPORT = "parcelFeedback.report"
 const val FEEDBACK_REASON = "parcelFeedback.reason."
 const val FEEDBACK_NOT_RECEIVED = "parcelFeedback.notReceived"
@@ -1841,13 +1688,10 @@ const val FEEDBACK_WORD = "parcelFeedback.word"
 const val FEEDBACK_BACK_YES = "parcelFeedback.back.yes"
 const val FEEDBACK_BACK_NO = "parcelFeedback.back.no"
 const val FEEDBACK_WORDS_SHEET = "parcelFeedback.wordsSheet"
-const val FEEDBACK_CARRIER_SHEET = "parcelFeedback.carrierSheet"
 const val FEEDBACK_CLOSE = "parcelFeedback.close"
 const val FEEDBACK_CHIP = "parcelFeedback.chip."
 const val FEEDBACK_NOTE = "parcelFeedback.note"
 const val FEEDBACK_NOTE_LEFT = "parcelFeedback.noteLeft"
-const val FEEDBACK_WHO = "parcelFeedback.who"
-const val FEEDBACK_WHERE = "parcelFeedback.where"
 const val FEEDBACK_SEND = "parcelFeedback.send"
 const val FEEDBACK_FAILURE = "parcelFeedback.failure"
 const val FEEDBACK_PROMISE = "parcelFeedback.promise"

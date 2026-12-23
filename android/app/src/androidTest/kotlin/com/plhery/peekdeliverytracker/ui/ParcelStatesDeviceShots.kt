@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.CarrierAskSpot
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.NonTrackingShape
@@ -33,7 +34,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
-import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
@@ -46,6 +47,10 @@ import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
+import com.plhery.peekdeliverytracker.ui.deliveries.CARRIER_ASK_PICKER
+import com.plhery.peekdeliverytracker.ui.deliveries.CARRIER_ASK_PICKER_CANCEL
+import com.plhery.peekdeliverytracker.ui.deliveries.CARRIER_QUESTION
+import com.plhery.peekdeliverytracker.ui.deliveries.CARRIER_QUESTION_ANSWER
 import com.plhery.peekdeliverytracker.ui.deliveries.CHANGE_CARRIER_CANCEL
 import com.plhery.peekdeliverytracker.ui.deliveries.CHANGE_CARRIER_ERROR
 import com.plhery.peekdeliverytracker.ui.deliveries.CHANGE_CARRIER_POSTCODE
@@ -91,20 +96,20 @@ import org.junit.runner.RunWith
 /**
  * The parcel states the demo doesn't reach, on this device's own window (B-S04, B-S17, B-S72-B-S75, B-ST06-B-ST11,
  * B-ST27, B-ST38): what the carrier says of a failed attempt and an exception, read as one element; an automatic
- * carrier swap read again each minute until its 12 hours are up; the likely carrier on its first day and after a week;
- * a shop's order number for each shop and a short number; a stalled parcel, with and without the carrier's hidden
- * journey abroad, and its help link; a carrier without automatic updates and Amazon's two; each failed check, a refused
- * number with the carrier that claims it, in the editor too; the carrier's and the provider's prompts opening the editor
- * on their carrier; the postcode not verified and refused, its edit's error line offline and no edit once archived; made
- * up scans; and the long texts: a name cut to 80, a gift note to 280, a long pickup address and the link's address on
- * one line, three at the largest text. Each moment saved as stateswalk/<row>-<moment>.png, with -dark, and -largest
- * at the largest text, in the test package's external files, which adb pulls. Signed in on fake deliveries
- * ([com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries], [ParcelWalk]) whose stores answer every read in
- * memory: nothing goes to the network, and no carrier's page opens. Each test keeps Zurich's time and the captures'
- * moment as the JVM's do, under Reduce Motion; the largest text is the composition's own Density at font scale 2,
- * Android's largest step, which the app reads as iOS's accessibility2, not the phone's setting. The zone is put back
- * after each test, the bundled catalog where a test installed another, and the preferences files the fakes write go
- * once its window has.
+ * carrier swap read again each minute until its 12 hours are up; who delivers a parcel no carrier was found for,
+ * asked on its first day and after a week; a shop's order number for each shop and a short number; a stalled parcel,
+ * with and without the carrier's hidden journey abroad, and its help link; a carrier without automatic updates and
+ * Amazon's two; each failed check, a refused number with the carrier that claims it, in the editor too; the carrier's
+ * and the provider's prompts opening the editor on their carrier; the postcode not verified and refused, its edit's
+ * error line offline and no edit once archived; made up scans; and the long texts: a name cut to 80, a gift note to
+ * 280, a long pickup address and the link's address on one line, three at the largest text. Each moment saved as
+ * stateswalk/<row>-<moment>.png, with -dark, and -largest at the largest text, in the test package's external files,
+ * which adb pulls. Signed in on fake deliveries ([com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries],
+ * [ParcelWalk]) whose stores answer every read in memory: nothing goes to the network, and no carrier's page opens.
+ * Each test keeps Zurich's time and the captures' moment as the JVM's do, under Reduce Motion; the largest text is
+ * the composition's own Density at font scale 2, Android's largest step, which the app reads as iOS's accessibility2,
+ * not the phone's setting. The zone is put back after each test, the bundled catalog where a test installed another,
+ * and the preferences files the fakes write go once its window has.
  */
 @RunWith(AndroidJUnit4::class)
 class ParcelStatesDeviceShots {
@@ -129,8 +134,8 @@ class ParcelStatesDeviceShots {
 
     private fun List<Parcel>.named(name: String): Parcel = first { it.label.startsWith(name) }
 
-    /** An unfiled parcel like the demo's probable one, numbered `n`, its carrier data `data`. */
-    private fun unfiled(n: Int, number: String, label: String, data: CarrierData? = null): Parcel = DemoCards.probable().copy(
+    /** An unfiled parcel like the demo's unfound one, numbered `n`, its carrier data `data`. */
+    private fun unfiled(n: Int, number: String, label: String, data: CarrierData? = null): Parcel = DemoCards.unfound().copy(
         id = UUID.fromString("00000000-0000-4000-8000-0000000009%02d".format(n)), trackingNumber = number, label = label, carrierData = data,
     )
 
@@ -145,7 +150,7 @@ class ParcelStatesDeviceShots {
     private fun Parcel.failing(code: String): Parcel = copy(syncStatus = SyncStatus.Error, syncError = code)
 
     /** What the page asks of `parcel`'s carrier, as the pass words it. */
-    private fun prompt(parcel: Parcel) = checkNotNull(carrierPrompt(parcel, CAPTURED, walk.localizer, walk.identities, en)) { "No prompt for ${parcel.label}" }
+    private fun prompt(parcel: Parcel) = checkNotNull(carrierPrompt(parcel, walk.localizer, walk.identities, en)) { "No prompt for ${parcel.label}" }
 
     /** A button of the part tagged `tag` that says `text`. */
     private fun buttonIn(tag: String, text: String): SemanticsMatcher = hasText(text) and hasClickAction() and hasAnyAncestor(hasTestTag(tag))
@@ -257,42 +262,57 @@ class ParcelStatesDeviceShots {
     // What the page asks of the carrier.
 
     /**
-     * B-S72, B-S73: the likely carrier said on its first day, the marks reading it as probable; after a week the reader
-     * may choose another, with a button 44 tall that opens the editor.
+     * B-S72, B-S73: "Do you know who delivers it?" on a parcel no carrier was found for: three carriers and Another
+     * carrier, each 44 tall, the marks naming none; after a week the page asks to check the number too; and where no
+     * carrier's numbers look like it, one button opens the list.
      */
     @Test
-    fun theLikelyCarrierOnItsFirstDayAndAfterAWeek() {
-        val since = DateParser.isoString(CAPTURED.minus(Duration.ofDays(8)))
-        val day1 = DemoCards.probable()
-        val day8 = DemoCards.probable().copy(
-            id = UUID.fromString("00000000-0000-4000-8000-000000000908"), trackingNumber = "DEMOLIKELY0008", label = "Reading lamp 💡", createdAt = since,
-            carrierData = CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.GlsDe, since))),
-        )
-        walk.show(DemoCards.parcels() + listOf(day1, day8))
-        openAt(day1, PAGE_PROMPT)
-        assertTrue(walk.shows(PAGE_PROMPT, prompt(day1).text))
-        assertTrue(walk.shows(PAGE_PROMPT, "isn’t listed yet"))
-        assertEquals(0, walk.pageButtons(walk.text("link.likely.choose")))
+    fun thePageAsksWhoDeliversAParcelNoCarrierWasFoundFor() {
+        val day1 = DemoCards.unfound()
+        val day8 = unfiled(8, "DEMOUNFOUND0008", "Reading lamp 💡", asking(DemoCards.threeCarriers)).copy(createdAt = weekAgo)
+        val none = unfiled(9, "DEMOUNFOUND0009", "Poster frame 🖼️", asking(DemoCards.noCarrier))
+        walk.show(DemoCards.parcels() + listOf(day1, day8, none))
+        openAt(day1, CARRIER_QUESTION)
+        assertTrue(walk.shows(CARRIER_QUESTION, walk.text("link.ask.question")))
+        listOf(CarrierAskSpot.First to CarrierId.Dpd, CarrierAskSpot.Second to CarrierId.GlsDe, CarrierAskSpot.Third to CarrierId.MondialRelay)
+            .forEach { (spot, carrier) -> assertTrue(walk.shows(CARRIER_QUESTION_ANSWER + spot.rawValue, name(carrier))) }
+        assertTrue(walk.shows(CARRIER_QUESTION_ANSWER + CarrierAskSpot.Other.rawValue, walk.text("link.ask.other")))
+        assertAnswersAreTall()
         val marks = compose.onNode(hasTestTag(PAGE_MARKS) and hasAnyAncestor(hasTestTag(PARCEL_PAGE))).fetchSemanticsNode()
             .config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().joinToString()
-        val probably = walk.text("link.likely.carrier", "carrier" to name(CarrierId.GlsDe))
-        assertTrue(marks, probably in marks)
+        assertFalse(marks, name(CarrierId.Dpd) in marks)
+        assertFalse(walk.exists(PAGE_PROMPT))
         walk.shot("B-S72-day-one")
 
-        openAt(day8, PAGE_PROMPT)
-        assertTrue(walk.shows(PAGE_PROMPT, prompt(day8).text))
-        assertTrue(walk.shows(PAGE_PROMPT, "still doesn’t list it after a week"))
-        val choose = buttonIn(PAGE_PROMPT, walk.text("link.likely.choose"))
-        val bounds = compose.onNode(choose).getUnclippedBoundsInRoot()
-        assertTrue("$bounds is 44 tall at least", (bounds.bottom - bounds.top).value >= 43.5f)
+        openAt(day8, CARRIER_QUESTION)
+        assertTrue(walk.shows(CARRIER_QUESTION, walk.text("link.unknown.week")))
         walk.shot("B-S73-day-eight")
 
-        walk.tap(choose)
+        openAt(none, CARRIER_QUESTION)
+        assertTrue(walk.shows(CARRIER_QUESTION, walk.text("link.unknown.noFit")))
+        assertTrue(walk.shows(CARRIER_QUESTION_ANSWER + CarrierAskSpot.Other.rawValue, walk.text("link.chooseCarrier")))
+        assertAnswersAreTall()
+        walk.shot("B-S73-no-carrier")
+
+        walk.tap(CARRIER_QUESTION_ANSWER + CarrierAskSpot.Other.rawValue)
         walk.settle()
-        awaitEditor()
-        assertEquals(day8.id, editor()?.first)
+        compose.waitUntil(LONG_MILLIS) { walk.exists(CARRIER_ASK_PICKER) }
+        walk.awaitStill()
         walk.shot("B-S73-choose", alsoDark = false)
-        cancelEditor()
+        walk.tap(CARRIER_ASK_PICKER_CANCEL)
+        walk.settle()
+        compose.waitUntil(LONG_MILLIS) { !walk.exists(CARRIER_ASK_PICKER) }
+    }
+
+    /** What the server says of a parcel whose reader it would ask `question`. */
+    private fun asking(question: CarrierQuestion) = CarrierData(routing = CarrierDataRouting(carrierQuestion = question))
+
+    private val weekAgo = DateParser.isoString(CAPTURED.minus(Duration.ofDays(8)))
+
+    /** Each answer shown is 44 tall to the touch at least. */
+    private fun assertAnswersAreTall() = CarrierAskSpot.entries.map { CARRIER_QUESTION_ANSWER + it.rawValue }.filter(walk::exists).forEach {
+        val bounds = walk.node(it).getUnclippedBoundsInRoot()
+        assertTrue("$it, $bounds, is 44 tall at least", (bounds.bottom - bounds.top).value >= 43.5f)
     }
 
     /** B-S74: an order number of each shop, and a short number, say where the tracking number is. */
@@ -736,11 +756,7 @@ class ParcelStatesDeviceShots {
     @Test
     fun theStatesThatSayTheMostAtTheLargestText() {
         walk.fontScale = 2f
-        val since = DateParser.isoString(CAPTURED.minus(Duration.ofDays(8)))
-        val day8 = unfiled(
-            8, "DEMOLIKELY0008", "Reading lamp 💡",
-            CarrierData(routing = CarrierDataRouting(likelyCarrier = LikelyCarrier(CarrierId.GlsDe, since))),
-        ).copy(createdAt = since)
+        val day8 = unfiled(8, "DEMOUNFOUND0008", "Reading lamp 💡", asking(DemoCards.threeCarriers)).copy(createdAt = weekAgo)
         val order = unfiled(1, "111-0000000-0000001", "Order from amazon")
         val cutoff = CAPTURED.minus(Duration.ofHours(170))
         val parcels = demo(
@@ -753,9 +769,8 @@ class ParcelStatesDeviceShots {
         walk.show(parcels)
         openAt(parcels.named("Birthday gift"), PAGE_SYNC_ERROR)
         walk.shot("B-ST07-refused-number")
-        openAt(day8, PAGE_PROMPT)
-        val choose = compose.onNode(buttonIn(PAGE_PROMPT, walk.text("link.likely.choose"))).getUnclippedBoundsInRoot()
-        assertTrue("$choose is 44 tall at least", (choose.bottom - choose.top).value >= 43.5f)
+        openAt(day8, CARRIER_QUESTION)
+        assertAnswersAreTall()
         walk.shot("B-S73-day-eight")
         openAt(order, PAGE_PROMPT)
         walk.shot("B-S74-amazon")

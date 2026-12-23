@@ -27,8 +27,6 @@ val ParcelFeedbackModel.Moment.thanksKey: String?
         ParcelFeedbackModel.Moment.Right -> "feedback.pip.right"
         ParcelFeedbackModel.Moment.Sent, ParcelFeedbackModel.Moment.Noted -> "feedback.pip.sent"
         ParcelFeedbackModel.Moment.MissingNoted -> "feedback.missing.noted"
-        ParcelFeedbackModel.Moment.Early -> "feedback.unknown.early"
-        ParcelFeedbackModel.Moment.Named -> "feedback.unknown.sent"
         // The next step is said by its own words ([text] of the step).
         ParcelFeedbackModel.Moment.Ask, ParcelFeedbackModel.Moment.Held, ParcelFeedbackModel.Moment.Reasons,
         ParcelFeedbackModel.Moment.Missing -> null
@@ -73,20 +71,6 @@ object ParcelFeedbackWordsSheet {
 
     /** The note as its field keeps it once `typed`. */
     fun note(typed: String): String = kept(typed, ParcelFeedbackRequest.noteLimit)
-}
-
-/** Who carries a parcel no carrier was found for, and where its own site shows it. */
-object ParcelFeedbackCarrierSheet {
-    /** Nothing to send: neither field has more than space. */
-    fun empty(who: String, page: String): Boolean =
-        ParcelFeedbackRequest.words(who, limit = ParcelFeedbackRequest.carrierNameLimit) == null &&
-            ParcelFeedbackRequest.words(page, limit = ParcelFeedbackRequest.trackingPageLimit) == null
-
-    /** The carrier's name as its field keeps it once `typed`. */
-    fun who(typed: String): String = kept(typed, ParcelFeedbackRequest.carrierNameLimit)
-
-    /** The carrier's page as its field keeps it once `typed`. */
-    fun page(typed: String): String = kept(typed, ParcelFeedbackRequest.trackingPageLimit)
 }
 
 /** Whole Characters while their Unicode scalars fit (`ParcelFeedbackRequest.limited`). */

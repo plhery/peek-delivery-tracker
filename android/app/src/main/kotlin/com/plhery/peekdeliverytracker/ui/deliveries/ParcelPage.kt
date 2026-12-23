@@ -435,7 +435,8 @@ private fun showsHistory(parcel: Parcel): Boolean =
     CarrierCatalog.shared.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate
 
 /**
- * `liveParcelPass`: the pass and the offer of the delivery email ([EmailOfferSlot]), then Peek AI ([PeekAiPageCard]),
+ * `liveParcelPass`: the pass and the offer of the delivery email ([EmailOfferSlot]), then who delivers it, asked while no
+ * carrier was found for it ([ParcelCarrierQuestion]), then Peek AI ([PeekAiPageCard]),
  * then what the parcel waits for and what its carrier says, then its numbers, links and details, then what the page says
  * where no carrier is asked or why the last check failed, 12 apart, a line under them where the history stands under the
  * pass (`divided`). TalkBack goes through its parts before it leaves them (`.accessibilityElement(children: .contain)`).
@@ -448,6 +449,8 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             PassHeader(state, parcel, pageId)
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
+        // No carrier was found for it yet: its owner may say who delivers it, and that carrier is asked at once.
+        ParcelCarrierQuestion(state, parcel, pageId)
         RoundOverCounted(state, parcel)
         CollectByCounted(state, parcel)
         ReturningCounted(parcel, state.source::action)

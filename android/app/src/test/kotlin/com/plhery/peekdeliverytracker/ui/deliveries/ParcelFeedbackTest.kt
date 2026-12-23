@@ -3,8 +3,6 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.text.InputType
-import android.view.inputmethod.EditorInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -15,7 +13,6 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -38,7 +35,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
@@ -93,8 +89,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The question under a parcel's page (B-S58–B-S65, B-ST33, B-ST34, B-AN22–B-AN30, B-H08): where it asks nothing; Pip's
- * question with each moment's words and controls, and the row asked where no carrier was found; the pills; the words
- * and carrier sheets with their limits, sends, failures and busy state; the question asked on the way back from the
+ * question with each moment's words and controls; the pills; the words
+ * sheet with its limits, sends, failures and busy state; the question asked on the way back from the
  * carrier's site with its answers and timings; how it comes in, turns and hops, under Reduce Motion and not; the window
  * made again; and what TalkBack hears.
  */
@@ -119,8 +115,8 @@ class ParcelFeedbackTest {
     /** A parcel its carrier answers for, with its history: Pip asks about it. */
     private val gift: Parcel get() = DemoCards.parcel("Birthday gift")
 
-    /** A parcel no carrier was found for: the row asks about it. */
-    private val lamp: Parcel get() = DemoCards.probable()
+    /** A parcel no carrier was found for: its page asks who delivers it, not this. */
+    private val lamp: Parcel get() = DemoCards.unfound()
 
     private fun show(
         parcels: List<Parcel> = listOf(gift, lamp),
@@ -166,7 +162,7 @@ class ParcelFeedbackTest {
     /** The page of `parcel`, scrolled to its question while one stands. */
     private fun openQuestion(parcel: Parcel = gift) {
         open(parcel)
-        listOf(FEEDBACK_QUESTION, FEEDBACK_ROW).firstOrNull(::exists)?.let { node(it).performScrollTo() }
+        if (exists(FEEDBACK_QUESTION)) node(FEEDBACK_QUESTION).performScrollTo()
         settle()
     }
 
@@ -245,18 +241,17 @@ class ParcelFeedbackTest {
     // Where it asks nothing.
 
     @Test
-    fun nothingIsAskedOfAnArchivedParcelOneWaitingForItsFirstAnswerOrOneWhoseHistoryThePageDoesNotShow() {
+    fun nothingIsAskedOfAnArchivedParcelOneNoCarrierAnsweredForOrOneWhoseHistoryThePageDoesNotShow() {
         val manual = CarrierCatalog.shared.definitions.keys.first { it != CarrierId.Unknown && !CarrierCatalog.shared.tracksAutomatically(it) }
         val archived = gift.copy(id = UUID(1, 1), archivedAt = "2026-10-28T10:00:00Z")
         val pending = lamp.copy(id = UUID(1, 2), syncStatus = SyncStatus.Pending)
         val syncing = lamp.copy(id = UUID(1, 3), syncStatus = SyncStatus.Syncing)
         val unsupported = lamp.copy(id = UUID(1, 4), carrier = manual, carrierData = null)
-        show(listOf(archived, pending, syncing, unsupported, gift))
-        for (parcel in listOf(archived, pending, syncing, unsupported)) {
+        show(listOf(archived, pending, syncing, unsupported, lamp, gift))
+        for (parcel in listOf(archived, pending, syncing, unsupported, lamp)) {
             open(parcel)
             assertTrue(exists(PAGE_CONTENT))
             assertFalse("${parcel.id} asks nothing", exists(FEEDBACK_QUESTION))
-            assertFalse("${parcel.id} asks nothing", exists(FEEDBACK_ROW))
             back()
         }
         // The same page with its carrier's history asks.
@@ -312,7 +307,6 @@ class ParcelFeedbackTest {
         open(gift)
         assertTrue(exists(PAGE_CONTENT))
         assertFalse(exists(FEEDBACK_QUESTION))
-        assertFalse(exists(FEEDBACK_ROW))
     }
 
     @Test
@@ -322,7 +316,6 @@ class ParcelFeedbackTest {
         settle()
         assertTrue(exists(PAGE_CONTENT))
         assertFalse(exists(FEEDBACK_QUESTION))
-        assertFalse(exists(FEEDBACK_ROW))
     }
 
     // Pip's question.
@@ -335,7 +328,6 @@ class ParcelFeedbackTest {
         assertTrue(shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
         assertTrue(shows(FEEDBACK_YES, "Yes"))
         assertTrue(shows(FEEDBACK_NOT_QUITE, "Not quite"))
-        assertFalse(exists(FEEDBACK_ROW))
         // Too wide together for a phone's bubble, the pills go under the question, 6 apart, each 44 tall to the touch.
         val bubble = node(FEEDBACK_BUBBLE).getUnclippedBoundsInRoot()
         val yes = node(FEEDBACK_YES).getUnclippedBoundsInRoot()
@@ -422,98 +414,6 @@ class ParcelFeedbackTest {
         compose.mainClock.advanceTimeBy(1_000)
         assertFalse(exists(FEEDBACK_WORD))
         assertTrue(shows(FEEDBACK_BUBBLE, "Did I get this one right?"))
-    }
-
-    // The row where no carrier was found.
-
-    @Test
-    fun theRowAsksWhetherTheCarriersSiteShowsItAndNotYetSaysPeekKeepsAsking() {
-        show()
-        openQuestion(lamp)
-        assertTrue(exists(FEEDBACK_ROW))
-        assertFalse(exists(FEEDBACK_PIP))
-        assertTrue(shows(FEEDBACK_ROW, "Does the carrier’s own site show it?"))
-        assertTrue(shows(FEEDBACK_YES, "Yes"))
-        assertTrue(shows(FEEDBACK_NOT_YET, "Not yet"))
-        tap(FEEDBACK_NOT_YET)
-        settle()
-        assertTrue(shows(FEEDBACK_ROW, "Then it’s early days. Peek keeps asking."))
-        assertFalse(exists(FEEDBACK_YES))
-        assertEquals("Then it’s early days. Peek keeps asking.", announced())
-        assertTrue(source.feedbackRequests.isEmpty())
-    }
-
-    @Test
-    fun yesOnTheRowAsksWhoCarriesItWithinItsLimitsAndTheirPagesSendSendsIt() {
-        show()
-        openQuestion(lamp)
-        tap(FEEDBACK_YES)
-        settle()
-        assertTrue(exists(FEEDBACK_CARRIER_SHEET))
-        assertTrue(shows(FEEDBACK_CARRIER_SHEET, "Who’s carrying it?"))
-        assertTrue(shows(FEEDBACK_PROMISE, "Sent with this parcel’s number. Nothing about you."))
-        assertTrue(deliveries.modal)
-        node(FEEDBACK_SEND).assertIsNotEnabled()
-        // Nothing but space is nothing to send, and Send on the page's keyboard sends nothing either.
-        node(FEEDBACK_WHO).performTextReplacement("   ")
-        node(FEEDBACK_SEND).assertIsNotEnabled()
-        node(FEEDBACK_WHERE).performImeAction()
-        compose.waitForIdle()
-        assertTrue(source.feedbackRequests.isEmpty())
-        node(FEEDBACK_WHO).performTextReplacement("Q".repeat(130))
-        assertEquals(120, editable(FEEDBACK_WHO)?.length)
-        node(FEEDBACK_WHERE).performTextReplacement("https://example.com/" + "t".repeat(600))
-        assertEquals(500, editable(FEEDBACK_WHERE)?.length)
-        node(FEEDBACK_WHO).performTextReplacement("Example Freight")
-        node(FEEDBACK_WHERE).performTextReplacement("example.com/track")
-        node(FEEDBACK_SEND).assertIsEnabled()
-        node(FEEDBACK_WHERE).performImeAction()
-        settle()
-        assertFalse(exists(FEEDBACK_CARRIER_SHEET))
-        val (id, request) = source.feedbackRequests.single()
-        assertEquals(lamp.id, id)
-        assertEquals(ParcelFeedbackAnswer.FoundElsewhere, request.answer)
-        assertEquals("Example Freight", request.carrierName)
-        assertEquals("example.com/track", request.trackingPage)
-        assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-feedback-carrier"))
-        assertTrue(shows(FEEDBACK_ROW, "Thanks, that helps Peek learn this carrier."))
-        assertFalse(deliveries.modal)
-    }
-
-    @Test
-    fun theCarrierSheetsNextGoesToItsPageAndWritingOpensItFully() {
-        show()
-        openQuestion(lamp)
-        tap(FEEDBACK_YES)
-        settle()
-        assertFalse(work(lamp).large)
-        node(FEEDBACK_WHO).performClick()
-        compose.waitForIdle()
-        node(FEEDBACK_WHO).assertIsFocused()
-        assertTrue(work(lamp).large)
-        node(FEEDBACK_WHO).performImeAction()
-        compose.waitForIdle()
-        node(FEEDBACK_WHERE).assertIsFocused()
-        node(FEEDBACK_WHO).assertContentDescriptionEquals("Carrier or shop")
-        node(FEEDBACK_WHERE).assertContentDescriptionEquals("Its tracking page, if you have the link")
-    }
-
-    /**
-     * `.autocorrectionDisabled()` on both, `.textInputAutocapitalization(.never)` on the page's: who carries it on the
-     * text keys with its sentences' capitals, whose action is Next, and its page on the address keys, whose action is
-     * Send, neither with corrections or suggestions.
-     */
-    @Test
-    fun theCarrierSheetsFieldsAskTheKeyboardForNoCorrectionsOrSuggestions() {
-        show()
-        openQuestion(lamp)
-        tap(FEEDBACK_YES)
-        settle()
-        node(FEEDBACK_WHO).performClick()
-        assertTextWithoutSuggestions(compose.editorInfo(), EditorInfo.IME_ACTION_NEXT, capitals = InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-        node(FEEDBACK_WHO).performImeAction()
-        node(FEEDBACK_WHERE).assertIsFocused()
-        assertTextWithoutSuggestions(compose.editorInfo(), EditorInfo.IME_ACTION_SEND, variation = InputType.TYPE_TEXT_VARIATION_URI)
     }
 
     // The words sheet.
@@ -1196,21 +1096,6 @@ class ParcelFeedbackTest {
         assertEquals(ParcelFeedbackModel.Word.BackRight, work().word)
     }
 
-    @Test
-    fun theRowsYesTappedAsItsQuestionGoesOpensNothing() {
-        show()
-        openQuestion(lamp)
-        val yes = centre(FEEDBACK_YES)
-        compose.mainClock.autoAdvance = false
-        node(FEEDBACK_NOT_YET).performClick()
-        compose.mainClock.advanceTimeBy(32)
-        touch(yes)
-        compose.mainClock.advanceTimeBy(1_000)
-        assertFalse(work(lamp).namingCarrier)
-        assertFalse(exists(FEEDBACK_CARRIER_SHEET))
-        assertEquals(ParcelFeedbackModel.Moment.Early, work(lamp).moment)
-    }
-
     // The window made again.
 
     @Test
@@ -1288,21 +1173,25 @@ class ParcelFeedbackTest {
     fun aSendUnderWayLastsThroughTheWindowMadeAgain() {
         val recreation = Recreation(compose)
         show(recreation = recreation)
-        openQuestion(lamp)
-        tap(FEEDBACK_YES)
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
         settle()
-        node(FEEDBACK_WHO).performTextReplacement("Example Freight")
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
+        settle()
+        tap(FEEDBACK_ADD_NOTE)
+        settle()
+        node(FEEDBACK_NOTE).performTextReplacement("A scan from Tuesday")
         source.feedbackSending = CompletableDeferred()
         tap(FEEDBACK_SEND)
         recreation.recreate()
         settle()
-        assertTrue(exists(FEEDBACK_CARRIER_SHEET))
+        assertTrue(exists(FEEDBACK_WORDS_SHEET))
         assertTrue(spins(FEEDBACK_SEND))
         source.feedbackSending?.complete(Unit)
         settle()
-        assertFalse(exists(FEEDBACK_CARRIER_SHEET))
-        assertTrue(shows(FEEDBACK_ROW, "Thanks, that helps Peek learn this carrier."))
-        assertEquals("Example Freight", source.feedbackRequests.single().second.carrierName)
+        assertFalse(exists(FEEDBACK_WORDS_SHEET))
+        assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+        assertEquals("A scan from Tuesday", source.feedbackRequests.last().second.note)
     }
 
     @Test

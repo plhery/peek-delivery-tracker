@@ -34,7 +34,7 @@ class CarrierIdentities internal constructor(val catalog: CarrierCatalog) {
     fun of(carrier: CarrierId, language: AppLanguage): CarrierVisualIdentity =
         CarrierVisualIdentity.of(carrier, catalog, language)
 
-    /** `CarrierVisualIdentity.shown(for:)`: the carrier a parcel's card shows, a probable one named as such. */
+    /** `CarrierVisualIdentity.shown(for:)`: the carrier a parcel's card shows. */
     fun shown(parcel: Parcel, localizer: Localizer): CarrierVisualIdentity =
         CarrierVisualIdentity.shown(parcel, catalog, localizer)
 

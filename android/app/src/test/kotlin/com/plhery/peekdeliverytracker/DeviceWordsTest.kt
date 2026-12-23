@@ -26,7 +26,7 @@ class DeviceWordsTest {
         "auth.server", "friends.signIn", "friends.demoSignIn",
         "friends.invitationURL", "notifications.prompt", "notifications.prompt.error", "notifications.prompt.enable",
         "notifications.prompt.dismiss", "detail.emailOffer", "detail.emailOffer.on", "detail.emailOffer.error",
-        "detail.emailOffer.turnOn", "detail.emailOffer.notNow",
+        "detail.emailOffer.turnOn", "detail.emailOffer.notNow", "parcel.carrierQuestion",
     )
 
     // SF Symbols' names that start as a key does: pictures, not copy.

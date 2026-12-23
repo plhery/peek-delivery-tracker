@@ -30,6 +30,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CarrierAskPicking
+import com.plhery.peekdeliverytracker.core.CarrierAskSpot
+import com.plhery.peekdeliverytracker.core.CarrierAsking
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierChange
 import com.plhery.peekdeliverytracker.core.DeliveredConfetti
@@ -61,6 +64,8 @@ import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionChoicesItem
+import com.plhery.peekdeliverytracker.core.api.CarrierQuestionKind
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -68,6 +73,7 @@ import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.archived
 import com.plhery.peekdeliverytracker.core.badgeShop
+import com.plhery.peekdeliverytracker.core.carrierAsk
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.listed
@@ -329,14 +335,16 @@ internal fun rememberListViewStates(launch: UUID): ListViewStates = ListViewStat
  * the iPhone's `@State` is through a rotation: the delete it asks about, the parcel being named, the carrier editor
  * open, a parcel's alerts open, its share sheet open and Add open ([DeleteRequest.saved], [RenameRequest.saved],
  * [CarrierEditorRequest.saved], [AlertsRequest.saved], [ShareRequest.saved], [AddRequest.saved]), its note sheet open
- * ([NoteRequest.saved]), and the name typed so far. Add open is [adding], which the first open over the tabs reads too ([FirstOpen.adding]).
- * The note sheet whose person has gone to the camera or a chooser ([noteAway]) is kept past the process too.
+ * ([NoteRequest.saved]), the list of who may deliver it open ([CarrierPickRequest.saved]), and the name typed so far.
+ * Add open is [adding], which the first open over the tabs reads too ([FirstOpen.adding]). The note sheet whose
+ * person has gone to the camera or a chooser ([noteAway]) is kept past the process too.
  */
 internal class PromptStates(
     val deleting: MutableState<String?>,
     val renaming: MutableState<String?>,
     val name: TextFieldState,
     val changingCarrier: MutableState<String?>,
+    val pickingCarrier: MutableState<String?>,
     val alerts: MutableState<String?>,
     val sharing: MutableState<String?>,
     val adding: MutableState<String?>,
@@ -350,6 +358,7 @@ internal fun rememberPromptStates(launch: UUID, adding: MutableState<String?>): 
     renaming = rememberForLaunch<String?>(launch, null),
     name = rememberTextFieldStateForLaunch(launch),
     changingCarrier = rememberForLaunch<String?>(launch, null),
+    pickingCarrier = rememberForLaunch<String?>(launch, null),
     alerts = rememberForLaunch<String?>(launch, null),
     sharing = rememberForLaunch<String?>(launch, null),
     adding = adding,
@@ -1766,7 +1775,8 @@ internal class DeliveriesState(
     /** What [modal] counts but a card's menu. */
     private val coveredBesidesMenu: Boolean
         get() = pageMenu != null || noteFileMenu != null || deleting != null || renaming != null || actionError != null || pageError != null ||
-            mapCover != null || carrierEditor != null || carrierEditorClosing || deleteGoing || alerts != null || alertsClosing ||
+            mapCover != null || carrierEditor != null || carrierEditorClosing || pickingCarrier != null || carrierPickerClosing ||
+            deleteGoing || alerts != null || alertsClosing ||
             sharing != null || sharingClosing || noting != null || notingClosing || source.feedbacks.covering || feedbackSheetShown || peekAiShown || addition != null || additionClosing ||
             showingAccount
 
@@ -2246,6 +2256,82 @@ internal class DeliveriesState(
             return
         }
         workOnPage(pageId) { source.changeCarrier(parcel, carrier) }
+    }
+
+    /**
+     * The list opened from "Do you know who delivers it?" (`pickingCarrier`), kept with the window, on the page that
+     * asked ([CarrierAskPickerHost]).
+     */
+    var pickingCarrier: CarrierPickRequest?
+        get() = prompts.pickingCarrier.value?.let { CarrierPickRequest.from(it) }
+        private set(value) {
+            prompts.pickingCarrier.value = value?.saved
+        }
+
+    /** The list has closed and its sheet is still on its way down: TalkBack goes back once it has gone. */
+    var carrierPickerClosing: Boolean by mutableStateOf(false)
+        private set
+
+    /** The carrier chosen in the list, asked once the list has gone: its fields may open next (`chosen`). */
+    private var pickedCarrier: Pair<CarrierPickRequest, CarrierId>? = null
+
+    /**
+     * An answer tapped under "Do you know who delivers it?" on the page with `pageId` (`tap(_:_:_:)`): the one carrier
+     * offered there is asked at once; a name several companies share, "Another carrier" and "Choose the carrier" open the
+     * list, the companies that share the name first. Each tap is counted, by its place and by what the question had to
+     * offer. TalkBack goes back to `focus`, the answer tapped, once what it opened has closed.
+     */
+    fun tapCarrierAnswer(
+        pageId: UUID, parcel: Parcel, reason: CarrierQuestionKind, spot: CarrierAskSpot, choice: CarrierQuestionChoicesItem?, focus: AccessibilityFocus,
+    ) {
+        if (modal || pageWorking(pageId)) return
+        source.action("parcel-carrier-ask-pick", reason = reason.rawValue, spot = spot.rawValue)
+        val carriers = choice?.carriers.orEmpty()
+        returnFocus = focus
+        carriers.singleOrNull()?.let { return askCarrier(pageId, parcel, it, spot, reason) }
+        carrierPickerClosing = false
+        pickedCarrier = null
+        pickingCarrier = CarrierPickRequest(pageId, reason, CarrierAskPicking(spot, choice?.name, carriers))
+    }
+
+    /** A carrier chosen in the list, which closes with it. */
+    fun chooseCarrierAnswer(carrier: CarrierId) {
+        pickedCarrier = (pickingCarrier ?: return) to carrier
+    }
+
+    /** Cancel, a tap outside, the back, a carrier chosen, or its question gone: the list closes. */
+    fun closeCarrierPicker() {
+        if (pickingCarrier == null) return
+        pickingCarrier = null
+        carrierPickerClosing = true
+    }
+
+    /** The list's sheet has gone: the carrier chosen in it is asked, while the page still asks who delivers the parcel. */
+    fun carrierPickerClosed() {
+        if (pickingCarrier != null) return
+        carrierPickerClosing = false
+        val (request, carrier) = pickedCarrier ?: return
+        pickedCarrier = null
+        val parcel = pageParcel(request.pageId, parcels)?.takeIf { it.carrierAsk != null } ?: return
+        askCarrier(request.pageId, parcel, carrier, request.picking.spot, request.reason)
+    }
+
+    /**
+     * The carrier the reader says delivers the parcel files it, and is asked at once (`askCarrier(_:spot:reason:of:)`);
+     * one that needs a postcode, phone digits or a link, or finds the number only with them, has its fields opened
+     * instead. This phone notes it, to count whether that carrier turns out to have the parcel ([CarrierPicks]).
+     */
+    private fun askCarrier(pageId: UUID, parcel: Parcel, carrier: CarrierId, spot: CarrierAskSpot, reason: CarrierQuestionKind) {
+        source.carrierPicks.note(parcel.trackingNumber, carrier, spot, reason)
+        val needs = CarrierCatalog.shared.requirements(carrier, parcel.trackingNumber).any { !it.isOptional }
+        if (needs || parcel.carrierData?.routing?.inputSuggested?.carrier == carrier) {
+            editCarrier(pageId, carrier)
+            return
+        }
+        if (navigator.navigation.shown != pageId) return
+        source.pageWork.ask(pageId, CarrierAsking(carrier, spot), source.scope, { pageFailure(it, "detail.changeCarrierFailed") }) {
+            source.changeCarrier(parcel, carrier)
+        }
     }
 
     /** Where TalkBack goes back to once the filters have closed: their button. */
@@ -3077,6 +3163,29 @@ internal data class CarrierEditorRequest(val id: UUID, val parcelId: UUID, val p
             return CarrierEditorRequest(
                 UUID.fromString(id), UUID.fromString(parcelId), pageId.takeIf { it != "-" }?.let(UUID::fromString),
                 carrier.takeIf { it != "-" }?.let(::CarrierId),
+            )
+        }
+    }
+}
+
+/**
+ * The list opened from "Do you know who delivers it?" on the page with `pageId`, a question with what `reason` says to
+ * offer, for the answer tapped ([picking]).
+ */
+@Immutable
+internal data class CarrierPickRequest(val pageId: UUID, val reason: CarrierQuestionKind, val picking: CarrierAskPicking) {
+    /** As a window keeps it, a line each: the page, the reason, the answer's place, its name if it has one, then its carriers. */
+    val saved: String
+        get() = (listOf(pageId, reason.rawValue, picking.spot.rawValue, picking.name.orEmpty()) + picking.carriers.map { it.rawValue }).joinToString("\n")
+
+    companion object {
+        fun from(saved: String): CarrierPickRequest? {
+            val lines = saved.split("\n")
+            return CarrierPickRequest(
+                UUID.fromString(lines[0]), CarrierQuestionKind.fromRawValue(lines[1]) ?: return null,
+                CarrierAskPicking(
+                    CarrierAskSpot.entries.firstOrNull { it.rawValue == lines[2] } ?: return null, lines[3].ifEmpty { null }, lines.drop(4).map(::CarrierId),
+                ),
             )
         }
     }

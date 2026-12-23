@@ -135,6 +135,7 @@ import com.plhery.peekdeliverytracker.core.gift
 import com.plhery.peekdeliverytracker.core.giftDetail
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
+import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.reason
@@ -145,7 +146,8 @@ import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.sharedReturnLines
-import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
+import com.plhery.peekdeliverytracker.core.troubleNote
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -1217,22 +1219,24 @@ private fun SharedParcelCard(
                             Text(line, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                         }
                     }
-                    // The carrier's own site is down for every parcel; its page for the number, when the link shows it.
-                    val outage = parcel.shownCarrierOutage?.takeIf { !gift }
-                    if (outage != null) {
-                        val outageName = identities.displayName(outage.carrier, language)
+                    // The carrier's own site is down for every parcel, or refuses every check; its page for the number, when
+                    // the link shows it.
+                    val trouble = parcel.shownCarrierTrouble?.takeIf { !gift }
+                    if (trouble != null) {
+                        val troubleName = identities.displayName(trouble.carrier, language)
+                        RefusalCounted(parcel, trouble.refused, source::action)
                         Text(
-                            localizer.text("parcel.carrierOutage", mapOf("carrier" to outageName)),
+                            localizer.troubleNote(trouble, troubleName),
                             Modifier.testTag(LINK_OUTAGE), color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
                         )
-                        val url = outage.trackingUrl?.takeIf(::isWebAddress)
+                        val url = trouble.trackingUrl?.takeIf(::isWebAddress)
                         if (url != null) {
                             Text(
-                                localizer.text("parcel.carrierOutageLink", mapOf("carrier" to outageName)),
+                                localizer.text("parcel.carrierOutageLink", mapOf("carrier" to troubleName)),
                                 Modifier
                                     .testTag(LINK_OUTAGE_PAGE)
                                     .button(interactionSource = null, indication = PlainPress, role = Role.Button) {
-                                        source.action("parcel-carrier-link")
+                                        source.action("parcel-carrier-link", reason = trouble.linkReason)
                                         try {
                                             uriHandler.openUri(url)
                                         } catch (_: IllegalArgumentException) {
@@ -1701,7 +1705,7 @@ private fun SharedParcelNumber(
     val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf<String?>(null) }
     ShipmentNumbers(
-        parcel, identities.catalog.trackingLinks(parcel, language), tint, copied,
+        parcel, parcel.linksBesideTrouble(identities.catalog.trackingLinks(parcel, language)), tint, copied,
         onCopy = { entry: ParcelTrackingNumber ->
             source.action("parcel-copy-tracking")
             val text = TrackingNumberCopy.text(entry.number, entry.carrier)

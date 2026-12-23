@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
 import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
@@ -140,9 +141,11 @@ class ParcelLinkTests {
         assertEquals(TrackingStage.InTransit, parcel.currentStage)
         assertEquals("stage.in_transit", parcel.displayStatus.key)
         assertNull(parcel.carrierOutage)
-        // The carrier's site down goes along, with its page for the number.
+        // The carrier's site down goes along, with its page for the number, and so does a carrier that refuses every check.
         val outage = CarrierOutage(carrier = CarrierId.Dpd, since = "2026-10-02T09:00:00Z", trackingUrl = "https://example.com/track")
-        assertEquals(outage, Parcel(shared = shared.copy(carrierOutage = outage)).shownCarrierOutage)
+        assertEquals(outage, Parcel(shared = shared.copy(carrierOutage = outage)).carrierOutage)
+        val refusal = CarrierRefusal(carrier = CarrierId.Dpd, since = "2026-10-02T09:00:00Z", trackingUrl = "https://example.com/track")
+        assertEquals(refusal, Parcel(shared = shared.copy(carrierRefusal = refusal)).carrierRefusal)
         // When the carrier last answered goes along and dates the parcel over its last check; without it, the check does.
         val answered = Parcel(shared = shared.copy(checkedAt = "2026-10-02T07:40:00+00:00"))
         assertEquals("2026-10-02T07:40:00+00:00", answered.checkedAt)

@@ -49,7 +49,7 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.returnInProgress
-import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.troubleFlag
 import com.plhery.peekdeliverytracker.core.updateFailed
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -151,10 +151,8 @@ fun ParcelPassCard(
     // or while customs asks the reader for something, the carrier waits on the reader, but not while it takes the parcel back.
     val actionNeeded = !parcel.returnInProgress && parcel.currentEvent?.waitsOnReader() == true
     val carrierIssue = parcel.returnInProgress || (!actionNeeded && (stage == TrackingStage.Customs || stage == TrackingStage.ReadyForPickup))
-    // The carrier's site down tells why no update comes, unless the carrier waits on the reader.
-    val outage = parcel.shownCarrierOutage?.takeIf { !actionNeeded }?.let {
-        localizer.text("attention.carrier_outage", mapOf("carrier" to identities.displayName(it.carrier, language)))
-    }
+    // The carrier's site down, or its refusing every check, tells why no update comes, unless the carrier waits on the reader.
+    val outage = parcel.cardTrouble?.let { localizer.troubleFlag(it, identities.displayName(it.carrier, language)) }
     val flag = when {
         stale -> null
         notice != null && !carrierIssue && outage == null -> notice

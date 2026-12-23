@@ -95,6 +95,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
@@ -122,6 +123,7 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.shopStopped
 import com.plhery.peekdeliverytracker.core.roundOver
+import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.core.wasSentBack
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -1105,6 +1107,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     RoundOverCounted(state, parcel)
     CollectByCounted(state, parcel)
     ReturningCounted(parcel, state.source::action)
+    RefusalCounted(parcel, parcel.shownCarrierTrouble?.refused == true, state.source::action)
     PeekAiCounted(state, shown, peekAi)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
@@ -1138,6 +1141,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     RoundOverCounted(state, parcel)
     CollectByCounted(state, parcel)
     ReturningCounted(parcel, state.source::action)
+    RefusalCounted(parcel, parcel.cardTrouble?.refused == true && !state.source.isFrozen(parcel), state.source::action)
     // One just delivered keeps the flag it showed as it was until it lets it go, a moment later, so that the card's new
     // height moves the cards under it rather than jumping them (`unflagged`); under Reduce Motion it goes at once.
     var unflagged by remember(parcel.id) { mutableStateOf(arrived) }
@@ -1149,7 +1153,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
         remember(flagging, localizer, language) { flagging.notice(now())?.label(flagging, localizer, now()) }
     }
     // Counted when the flag names how far the carrier's pre-written route goes, or says it posts a pre-written timeline,
-    // not while the carrier's site down takes its place.
+    // not while a carrier that can't be checked takes its place.
     WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { item.attention && !state.source.isFrozen(parcel) }) {
         state.source.action(it)
     }
@@ -1202,6 +1206,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
         }
         item.next -> {
             PeekAiCounted(state, parcel, peekAi)
+            RefusalCounted(parcel, parcel.shownCarrierTrouble?.refused == true, state.source::action)
             ArrivalCelebration(state, parcel.id, stubInset = ParcelArrival.SECTION_NEXT_STUB_INSET) {
                 SwipeableCard(state, parcel, Radii.nextUp, shadow = true) { moved, open, tap, menu, archive ->
                     NextDeliveryPass(
@@ -1218,6 +1223,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)
             WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { flagged }) { state.source.action(it) }
             PeekAiCounted(state, parcel, peekAi, frozen = state.source.isFrozen(parcel))
+            RefusalCounted(parcel, parcel.cardTrouble?.refused == true && !state.source.isFrozen(parcel), state.source::action)
             // An archived parcel found here isn't archived again by a swipe; its menu restores it.
             ArrivalCelebration(state, parcel.id) {
                 SwipeableCard(state, parcel, Radii.card, shadow = false, swipes = !parcel.isArchived) { moved, open, tap, menu, archive ->
@@ -1445,6 +1451,19 @@ internal fun ReturningCounted(parcel: Parcel, action: (String) -> Unit) {
     val shown = if (parcel.wasSentBack) SentBackShown else if (parcel.returnInProgress) ReturningShown else null
     LaunchedEffect(parcel.id, shown) {
         if (shown != null && shown.take(parcel.id, now())) action(shown.action)
+    }
+}
+
+/**
+ * Counts a card or a parcel's page saying that its carrier refuses every check (`shown`,
+ * [com.plhery.peekdeliverytracker.core.shownCarrierTrouble]): once a day for each parcel ([CarrierRefusalShown]), as the
+ * web and the iPhone count theirs.
+ */
+@Composable
+internal fun RefusalCounted(parcel: Parcel, shown: Boolean, action: (String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && CarrierRefusalShown.take(parcel.id, now())) action(CarrierRefusalShown.action)
     }
 }
 

@@ -2330,22 +2330,54 @@ class ParcelLogicTests {
         """
         var parcel = ApiJson.decodeFromString(Parcel.serializer(), row)
         assertEquals(
-            CarrierOutage(
-                carrier = CarrierId.ColisPrive, since = "2026-11-19T12:20:41Z",
-                trackingUrl = "https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr",
+            CarrierTrouble(
+                CarrierId.ColisPrive, trackingUrl = "https://colisprive.com/moncolis/pages/DetailColis.aspx?numColis=TESTCP00001&lang=fr",
+                refused = false,
             ),
-            parcel.shownCarrierOutage,
+            parcel.shownCarrierTrouble,
         )
         parcel = parcel.copy(trackingEvents = listOf(event(id, TrackingStage.InTransit, "2026-11-18T08:00:00Z")))
-        assertNotNull(parcel.shownCarrierOutage)
+        assertNotNull(parcel.shownCarrierTrouble)
         for (stage in listOf(TrackingStage.Delivered, TrackingStage.Returned)) {
             val ended = parcel.copy(trackingEvents = parcel.trackingEvents + event(id, stage, "2026-11-19T10:00:00Z"))
-            assertNull(stage.rawValue, ended.shownCarrierOutage)
+            assertNull(stage.rawValue, ended.shownCarrierTrouble)
         }
         // None served: none shown, the failed update stays.
         parcel = parcel.copy(carrierOutage = null)
-        assertNull(parcel.shownCarrierOutage)
+        assertNull(parcel.shownCarrierTrouble)
         assertTrue(parcel.updateFailed)
+    }
+
+    // As src/components/CarrierOutage.test.tsx: a carrier that refuses every check is named where its outage would be.
+    @Test
+    fun aCarrierThatRefusesEveryCheckIsNamedWhereItsOutageWouldBe() {
+        val id = UUID.randomUUID()
+        val page = "https://www.speedy.bg/en/track-shipment?shipmentNumber=00000000001"
+        val row = """
+        {"id":"$id","tracking_number":"00000000001","label":"","carrier":"speedy","created_at":"2026-11-17T12:00:00Z","notifications_muted":false,
+         "sync_status":"error","sync_error":"carrier:challenge","carrier_refusal":{"carrier":"speedy","since":"2026-11-19T12:20:41Z",
+         "tracking_url":"$page"}}
+        """
+        val parcel = ApiJson.decodeFromString(Parcel.serializer(), row)
+        val trouble = parcel.shownCarrierTrouble!!
+        assertEquals(CarrierTrouble(CarrierId.Speedy, trackingUrl = page, refused = true), trouble)
+        assertEquals("refusal", trouble.linkReason)
+        val localizer = Localizer(AppLanguage.En)
+        assertEquals("Can’t check Speedy right now", localizer.troubleFlag(trouble, "Speedy"))
+        assertEquals("Speedy isn’t answering Peek right now.", localizer.troubleNote(trouble, "Speedy"))
+        assertEquals("carrier-refusal-shown", CarrierRefusalShown.action)
+        assertTrue(CarrierRefusalShown.action in AnalyticsCatalog.bundled!!.actions)
+        // Its page is linked there, and not under the number too.
+        val links = CarrierCatalog.shared.trackingLinks(parcel, AppLanguage.En)
+        assertEquals(listOf(CarrierId.Speedy), links.map { it.carrier })
+        assertEquals(emptyList<ParcelTrackingLink>(), parcel.linksBesideTrouble(links))
+        assertEquals(links, parcel.copy(carrierRefusal = parcel.carrierRefusal?.copy(trackingUrl = null)).linksBesideTrouble(links))
+        // A site that is down is said first, and keeps its page under the number.
+        val down = parcel.copy(carrierOutage = CarrierOutage(CarrierId.Speedy, since = "2026-11-19T12:20:41Z", trackingUrl = "https://www.speedy.bg"))
+        assertEquals(false, down.shownCarrierTrouble?.refused)
+        assertNull(down.shownCarrierTrouble?.linkReason)
+        assertEquals(links, down.linksBesideTrouble(links))
+        assertNull(parcel.copy(trackingEvents = listOf(event(id, TrackingStage.Delivered, "2026-11-19T10:00:00Z"))).shownCarrierTrouble)
     }
 
     @Test

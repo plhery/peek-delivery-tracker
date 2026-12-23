@@ -40,6 +40,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAddressShown
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -56,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
+import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
 import com.plhery.peekdeliverytracker.core.api.CarrierServedElsewhere
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -961,6 +963,31 @@ class PassNotesTest {
         compose.waitForIdle()
         assertEquals("https://example.com/track?n=1", opened()?.dataString)
         assertTrue("parcel-carrier-link" in source.actions)
+    }
+
+    // As the web and the iPhone say it: Peek can't check this carrier, whose own page for the number is linked once.
+    @Test
+    fun aCarrierThatRefusesEveryCheckIsSaidOnTheCardAndThePageWithOneLinkToItsPage() {
+        CarrierRefusalShown.reset()
+        val vinyl = id("Kind of Blue")
+        val refusal = CarrierRefusal(carrier = CarrierId.Ups, since = "2026-11-19T12:20:41Z", trackingUrl = "https://example.com/track?n=1")
+        show(demo("Kind of Blue") { it.failing("carrier:challenge").copy(carrier = CarrierId.Ups, carrierData = null, carrierRefusal = refusal) })
+        assertTrue(textExists("Can’t check UPS right now"))
+        assertFalse(textExists("Couldn’t get the latest update"))
+
+        open(vinyl)
+        compose.onNodeWithTag(PAGE_CARRIER_OUTAGE).performScrollTo()
+        assertTrue(textExists("UPS isn’t answering Peek right now."))
+        assertFalse(textExists("UPS’s tracking is having problems"))
+        assertFalse(exists(PAGE_SYNC_ERROR))
+        // The number has no second link to the same page.
+        assertFalse(exists(PAGE_CARRIER_LINK))
+        compose.onNodeWithTag(PAGE_CARRIER_OUTAGE_LINK).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals("https://example.com/track?n=1", opened()?.dataString)
+        assertEquals("refusal", source.reasons[source.actions.indexOf("parcel-carrier-link")])
+        // Once a day for the parcel, its card and its page together.
+        assertEquals(1, source.actions.count { it == "carrier-refusal-shown" })
     }
 
     @Test

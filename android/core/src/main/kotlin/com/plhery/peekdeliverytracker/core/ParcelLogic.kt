@@ -5,7 +5,6 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
-import com.plhery.peekdeliverytracker.core.api.CarrierOutage
 import com.plhery.peekdeliverytracker.core.api.CarrierQuestion
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PlannedTrackingEvent
@@ -679,6 +678,13 @@ object ReturningShown : ShownOnceADay("parcel-returning-shown")
 object SentBackShown : ShownOnceADay("parcel-sent-back-shown")
 
 /**
+ * Counts `carrier-refusal-shown` as a card or a parcel's page says its carrier can't be checked, which refuses every
+ * check ([shownCarrierTrouble]): at most once a day for each parcel while the app runs, as the web counts it on a page
+ * load.
+ */
+object CarrierRefusalShown : ShownOnceADay("carrier-refusal-shown")
+
+/**
  * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
  * not real scans ([writtenAheadOnly]): at most once a day for each parcel while the app runs, as the web counts it on a
  * page load (`useWrittenAheadShown`).
@@ -863,10 +869,11 @@ val Parcel.writtenAheadLine: WrittenAheadLine?
 
 /**
  * The line a card's flag `flag` says of a carrier that writes its route ahead ([writtenAheadLine]): flagged stalled or not
- * announced, while the carrier's site is up, whose outage chip takes its place; null when the flag keeps its words.
+ * announced, while its carrier can be checked, whose trouble's chip takes its place ([shownCarrierTrouble]); null when
+ * the flag keeps its words.
  */
 fun Parcel.writtenAheadFlag(flag: ParcelAttention?): WrittenAheadLine? =
-    writtenAheadLine.takeIf { (flag == ParcelAttention.Stalled || flag == ParcelAttention.NotAnnounced) && shownCarrierOutage == null }
+    writtenAheadLine.takeIf { (flag == ParcelAttention.Stalled || flag == ParcelAttention.NotAnnounced) && shownCarrierTrouble == null }
 
 /** A parcel this long without a scan may be lost: its quiet note says to ask the seller. */
 private const val LONG_QUIET_SECONDS = 21 * 86_400
@@ -916,12 +923,43 @@ fun Parcel.unconfirmedDelivery(at: Instant = AppClock.now()): Boolean {
 }
 
 /**
- * The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
- * views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
- * delivered or returned.
+ * What keeps a parcel's carrier from telling Peek anything: its own site down, or its refusing every check (`refused`).
+ * `trackingUrl` is the carrier's own page for the number.
  */
-val Parcel.shownCarrierOutage: CarrierOutage?
-    get() = if (currentStage == TrackingStage.Delivered || currentStage == TrackingStage.Returned) null else carrierOutage
+data class CarrierTrouble(val carrier: CarrierId, val trackingUrl: String?, val refused: Boolean) {
+    /** The reason `parcel-carrier-link` counts its link to the carrier's page with: none for a site that is down. */
+    val linkReason: String? get() = if (refused) "refusal" else null
+}
+
+/** The words of a card for a carrier's trouble, naming the carrier `name`. */
+fun Localizer.troubleFlag(trouble: CarrierTrouble, name: String): String =
+    text(if (trouble.refused) "attention.carrier_refusal" else "attention.carrier_outage", mapOf("carrier" to name))
+
+/** The words of a parcel's page for a carrier's trouble, naming the carrier `name`. */
+fun Localizer.troubleNote(trouble: CarrierTrouble, name: String): String =
+    text(if (trouble.refused) "parcel.carrierRefusal" else "parcel.carrierOutage", mapOf("carrier" to name))
+
+/**
+ * The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`), or it refuses every check of
+ * Peek's (`carrierRefusal`), each served while it lasts: the parcel's views say so calmly, in place of a failed update,
+ * with the carrier's page for the number. None once the parcel is delivered or returned.
+ */
+val Parcel.shownCarrierTrouble: CarrierTrouble?
+    get() = if (currentStage == TrackingStage.Delivered || currentStage == TrackingStage.Returned) {
+        null
+    } else {
+        carrierOutage?.let { CarrierTrouble(it.carrier, it.trackingUrl, refused = false) }
+            ?: carrierRefusal?.let { CarrierTrouble(it.carrier, it.trackingUrl, refused = true) }
+    }
+
+/**
+ * The carriers' pages the parcel's page lists under its number, without the one its words for a carrier that refuses
+ * every check link already ([shownCarrierTrouble]). One whose site is down keeps both.
+ */
+fun Parcel.linksBesideTrouble(links: List<ParcelTrackingLink>): List<ParcelTrackingLink> {
+    val trouble = shownCarrierTrouble?.takeIf { it.refused && it.trackingUrl != null } ?: return links
+    return links.filter { it.role != ParcelTrackingLink.Role.Active || it.carrier != trouble.carrier }
+}
 
 /**
  * Whether the parcel has nothing more to tell: delivered, or returned with no scans to come. A held return is still on

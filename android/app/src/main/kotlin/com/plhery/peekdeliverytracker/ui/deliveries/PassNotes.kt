@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.CarrierTrouble
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.PickupPoint
 import com.plhery.peekdeliverytracker.core.ShipmentFact
@@ -48,7 +49,8 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.asksHouseNumber
 import com.plhery.peekdeliverytracker.core.awaitedCarrier
 import com.plhery.peekdeliverytracker.core.servedElsewhere
-import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
+import com.plhery.peekdeliverytracker.core.troubleNote
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -318,9 +320,10 @@ internal fun ShipmentFacts(facts: List<ShipmentFact>, modifier: Modifier = Modif
  *   tracks instead (`amazonGuideUrl`), 44 tall at least, in `ink` with its arrow.
  * - Where the carrier picked by hand refuses the number and another one's news fills it (`servedElsewhere`): that only
  *   that one has news about it, in secondary, before anything else.
- * - While the site of its carrier is down for every parcel (`shownCarrierOutage`): that, in secondary, and 44 tall at
- *   least, the carrier's page for the number in `ink` with its arrow, which `onCarrierPage` hears of, by the carrier's
- *   name. Nothing of the failed check then: it is no fault of the parcel's.
+ * - While the site of its carrier is down for every parcel, or the carrier refuses every check of Peek's
+ *   (`shownCarrierTrouble`): that, in secondary, and 44 tall at least, the carrier's page for the number in `ink` with
+ *   its arrow, which `onCarrierPage` hears of, by the carrier's name. Nothing of the failed check then: it is no fault of
+ *   the parcel's. A refusal is counted as shown ([RefusalCounted], `action`).
  * - Otherwise why the last check failed (B-ST07), in the warning colour: that the number looks like one of the carrier
  *   it names, where the parcel's carrier refused it and one other claims it, that Peek keeps trying the carrier a
  *   parcel with no scans waits for (`awaitedCarrier`), or else `trackingFailureMessage`. Then, each a part of the
@@ -344,7 +347,8 @@ internal fun TrackingNotes(
     onEditCarrier: (AccessibilityFocus) -> Unit,
     onSwitch: (CarrierId, AccessibilityFocus) -> Unit,
     onDelete: ((AccessibilityFocus) -> Unit)? = null,
-    onCarrierPage: (String) -> Unit = {},
+    onCarrierPage: (CarrierTrouble, String) -> Unit = { _, _ -> },
+    action: (String) -> Unit = {},
     amazonGuideUrl: String? = null,
     guest: Boolean = false,
 ) {
@@ -387,17 +391,19 @@ internal fun TrackingNotes(
             style = type.footnote.sfLines(),
         )
     }
-    parcel.shownCarrierOutage?.let { outage ->
-        // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so.
-        val name = identities.displayName(outage.carrier, language)
+    parcel.shownCarrierTrouble?.let { trouble ->
+        // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so. One that
+        // refuses Peek's checks answers the reader there.
+        val name = identities.displayName(trouble.carrier, language)
+        RefusalCounted(parcel, trouble.refused, action)
         Text(
-            localizer.text("parcel.carrierOutage", mapOf("carrier" to name)),
+            localizer.troubleNote(trouble, name),
             Modifier.testTag(PAGE_CARRIER_OUTAGE),
             color = colors.secondaryText,
             style = type.footnote.sfLines(),
         )
-        outage.trackingUrl?.takeIf(::isWebAddress)?.let { url ->
-            OutageLink(localizer.text("parcel.carrierOutageLink", mapOf("carrier" to name)), url, ink) { onCarrierPage(name) }
+        trouble.trackingUrl?.takeIf(::isWebAddress)?.let { url ->
+            OutageLink(localizer.text("parcel.carrierOutageLink", mapOf("carrier" to name)), url, ink) { onCarrierPage(trouble, name) }
         }
         return
     }
@@ -477,7 +483,7 @@ private fun OutageLink(text: String, url: String, tint: Color, tag: String = PAG
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text, color = tint, style = type.footnote.sfLines())
-        PeekSymbol("arrow.up.right", font = type.fixed(10f), tint = tint)
+        OutwardArrow(tint)
     }
 }
 

@@ -50,6 +50,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierRefusalShown
 import com.plhery.peekdeliverytracker.core.CollectByShown
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -65,6 +66,7 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.CarrierRefusal
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackAnswer
@@ -790,6 +792,22 @@ class ParcelLinkSheetTest {
         assertTrue(shows(text("parcel.carrierOutage", mapOf("carrier" to name))))
         compose.onNodeWithTag(LINK_OUTAGE_PAGE).performScrollTo().performClick()
         assertEquals(listOf("parcel-carrier-link"), links.actions.filter { it == "parcel-carrier-link" })
+    }
+
+    @Test
+    fun aCarrierThatRefusesEveryCheckIsSaidOnTheLinksCardWithOneLinkToItsPage() {
+        CarrierRefusalShown.reset()
+        val shown = LinkFixtures.keepable()
+        val refusal = CarrierRefusal(carrier = CarrierId.Dpd, since = "2026-11-19T12:20:41Z", trackingUrl = "https://example.com/track")
+        show(FakeParcelLinks().apply { read = { _, _ -> shown.copy(parcel = shown.parcel.copy(carrierRefusal = refusal)) } })
+        open()
+        val dpd = mapOf("carrier" to CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName)
+        assertTrue(shows(text("parcel.carrierRefusal", dpd)))
+        assertFalse(shows(text("parcel.carrierOutage", dpd)))
+        assertFalse(exists(PAGE_CARRIER_LINK))
+        compose.onNodeWithTag(LINK_OUTAGE_PAGE).performScrollTo().performClick()
+        assertEquals("refusal", links.reasons[links.actions.indexOf("parcel-carrier-link")])
+        assertEquals(1, links.actions.count { it == "carrier-refusal-shown" })
     }
 
     // As src/peek/ParcelPage.test.tsx: a return's card sends its reader to the sender, and the words that started it say why.

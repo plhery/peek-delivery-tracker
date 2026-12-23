@@ -50,7 +50,8 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.returnInProgress
-import com.plhery.peekdeliverytracker.core.shownCarrierOutage
+import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
+import com.plhery.peekdeliverytracker.core.troubleFlag
 import com.plhery.peekdeliverytracker.core.updateFailed
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -177,10 +178,8 @@ fun NextDeliveryPass(
     // As the parcel arrives on its card, the line it showed fades out, then the delivered one fades in: its status, its
     // tick and Peek AI's words, but not the dot of a new update before them.
     val line = deliveredLine(arrived, NextStatusLine(status, arrived, peekAiWords, doubt != null))
-    // The carrier's site down for every parcel says so calmly, in place of the failed update.
-    val outage = parcel.shownCarrierOutage?.let {
-        localizer.text("attention.carrier_outage", mapOf("carrier" to identities.displayName(it.carrier, language)))
-    }
+    // The carrier's site down for every parcel, or its refusing every check, says so calmly, in place of the failed update.
+    val outage = parcel.shownCarrierTrouble?.let { localizer.troubleFlag(it, identities.displayName(it.carrier, language)) }
     val flag = outage ?: if (parcel.updateFailed) localizer.text("attention.sync_error") else null
     val ink = colors.resolve(identity.ink)
     val atlas = rememberWorldAtlas(wanted = placed)

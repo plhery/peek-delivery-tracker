@@ -87,6 +87,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.CarrierTrouble
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.SENT_BACK_KEY
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
@@ -96,11 +97,14 @@ import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.automaticallyChangedFrom
 import com.plhery.peekdeliverytracker.core.core
+import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.localizationKey
 import com.plhery.peekdeliverytracker.core.metadata
 import com.plhery.peekdeliverytracker.core.quietNoteKey
 import com.plhery.peekdeliverytracker.core.quietOnRound
+import com.plhery.peekdeliverytracker.core.returnInProgress
+import com.plhery.peekdeliverytracker.core.shownCarrierTrouble
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
@@ -584,8 +588,15 @@ private fun QuietHelpLink(label: String, url: String, tint: Color, onHelp: () ->
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, color = tint, style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines(), modifier = Modifier.weight(1f, fill = false))
-        PeekSymbol("arrow.up.right", font = type.fixed(10f), tint = tint)
+        OutwardArrow(tint)
     }
+}
+
+/** The small arrow after the words of a link that leaves Peek, growing with them. */
+@Composable
+internal fun OutwardArrow(tint: Color, modifier: Modifier = Modifier, size: Float = 10f) {
+    val type = PeekTheme.type
+    PeekSymbol("arrow.up.right", modifier, font = type.fixed(type.scaled(size, IosTextStyle.Footnote)), tint = tint)
 }
 
 /**
@@ -594,6 +605,10 @@ private fun QuietHelpLink(label: String, url: String, tint: Color, onHelp: () ->
  */
 internal fun TrackingEvent.waitsOnReader(): Boolean =
     recipientAction != null || stage == TrackingStage.FailedAttempt || stage == TrackingStage.Exception
+
+/** What keeps the parcel's carrier from telling anything, as its card says it: nothing while the carrier waits on the reader. */
+internal val Parcel.cardTrouble: CarrierTrouble?
+    get() = shownCarrierTrouble?.takeIf { returnInProgress || currentEvent?.waitsOnReader() != true }
 
 /**
  * `.coordinateSpace(name: DeliveryListSpace.name)` as a lazy list can have it: the list puts this on each of its items,

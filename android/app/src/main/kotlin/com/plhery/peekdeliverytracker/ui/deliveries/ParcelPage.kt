@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.linksBesideTrouble
 import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.quotedWords
@@ -595,7 +596,11 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
     val language = LocalLanguage.current
     val identities = LocalCarrierIdentities.current ?: return
     val identity = shownCarrierIdentity(parcel, LocalLocalizer.current, language) ?: return
-    val links = if (state.sample(pageId) == null && parcel.trackingNumber.isNotEmpty()) identities.catalog.trackingLinks(parcel, language) else emptyList()
+    val links = if (state.sample(pageId) == null && parcel.trackingNumber.isNotEmpty()) {
+        parcel.linksBesideTrouble(identities.catalog.trackingLinks(parcel, language))
+    } else {
+        emptyList()
+    }
     ShipmentNumbers(
         parcel, links, PeekTheme.colors.resolve(identity.ink),
         copied = state.copiedNumber?.takeIf { it.pageId == pageId }?.number,
@@ -614,8 +619,8 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
  * its switch moves the parcel to the carrier its number names, where the parcel is the reader's to change rather than
  * the sample, followed through someone else's link or a copy the service forgot. Its Delete asks as the ••• menu's
  * does, wherever the page has one: not on the sample's. The carrier's page it opens while the carrier's site is down
- * is counted, and the page's question hears of the visit, as for the pages under the number. Amazon's guide is linked
- * only where the server serves its guides ([guidePages]).
+ * or refuses every check is counted, and the page's question hears of the visit, as for the pages under the number.
+ * Amazon's guide is linked only where the server serves its guides ([guidePages]).
  */
 @Composable
 private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
@@ -629,10 +634,11 @@ private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID
         ink = PeekTheme.colors.resolve(identity.ink), onEditCarrier = { state.editCarrier(pageId, focus = it) },
         onSwitch = { carrier, focus -> state.switchCarrierOnPage(pageId, parcel, carrier, focus) },
         onDelete = if (sample) null else { focus -> state.deleteOnPage(pageId, focus) },
-        onCarrierPage = { name ->
-            state.source.action("parcel-carrier-link")
+        onCarrierPage = { trouble, name ->
+            state.source.action("parcel-carrier-link", reason = trouble.linkReason)
             state.source.feedbacks.of(pageId)?.visited(name)
         },
+        action = state.source::action,
         amazonGuideUrl = if (guidePages()) CarrierCatalog.amazonGuideUrl(state.source.linkBaseUrl, LocalLanguage.current) else null,
         guest = state.source.isGuest,
     )

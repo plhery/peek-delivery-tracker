@@ -742,7 +742,7 @@ private fun ContactLine(link: ParcelTrackingLink, onOpen: () -> Unit) {
     val arrow = mapOf(
         CONTACT_ARROW to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                PeekSymbol("arrow.up.right", font = PeekTheme.type.fixed(11f), tint = colors.inkSoft)
+                OutwardArrow(colors.inkSoft, size = 11f)
             }
         },
     )
@@ -957,7 +957,7 @@ private fun HelpLink(text: String, url: String, onHelp: () -> Unit, tag: String 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         UnderlinedText(text, colors.ink, PeekTheme.type.style(IosTextStyle.Caption, FontWeight.SemiBold).sfLines())
-        PeekSymbol("arrow.up.right", font = PeekTheme.type.fixed(10f), tint = colors.ink)
+        OutwardArrow(colors.ink)
     }
 }
 

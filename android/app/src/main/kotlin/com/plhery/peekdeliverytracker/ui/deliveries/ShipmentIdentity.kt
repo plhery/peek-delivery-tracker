@@ -207,7 +207,7 @@ internal fun CarrierLinks(
                         color = tint,
                         style = type.caption.sfLines(),
                     )
-                    PeekSymbol("arrow.up.right", Modifier.testTag(PAGE_CARRIER_ARROW), font = type.fixed(10f), tint = tint)
+                    OutwardArrow(tint, Modifier.testTag(PAGE_CARRIER_ARROW))
                 }
                 if (role != null) {
                     // 6 either side of the spacer, at least 4 long.

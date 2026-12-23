@@ -726,6 +726,22 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(relaunched.route)
     }
 
+    /// A notification's parcel, or a friend's page, shows in front of a link left open. One whose parcel is being kept
+    /// stays until it is.
+    @MainActor func testALinkLeftOpenMakesWayUnlessItsParcelIsBeingKept() {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let link = ParcelLinkRoute(id: linkID)
+        let store = ParcelLinkStore(defaults: defaults, read: { _, _ in nil })
+        store.open(link)
+        store.adding = true
+        store.makeWay()
+        XCTAssertEqual(store.route, link)
+        store.adding = false
+        store.makeWay()
+        XCTAssertNil(store.route)
+    }
+
     @MainActor func testARememberedLinkExpiresAndIsDroppedOnceSettled() {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }

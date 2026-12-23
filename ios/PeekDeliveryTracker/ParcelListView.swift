@@ -949,6 +949,7 @@ private struct DeliveryListView: View {
     /// The deliveries in front, with nothing over them.
     private func closeSheets() {
         bringForward()
+        links.makeWay()
         showingAdd = false
         showingAccount = false
         showingFilters = false

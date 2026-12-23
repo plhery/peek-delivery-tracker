@@ -12,7 +12,6 @@ struct ParcelLinkSheet: View {
     @EnvironmentObject private var parcels: ParcelStore
     @EnvironmentObject private var localizer: Localizer
 
-    @State private var adding = false
     /// The link handed over with its owner key that was taken along, so it is taken once.
     @State private var handedOver: UUID?
     @State private var refreshing = false
@@ -39,18 +38,18 @@ struct ParcelLinkSheet: View {
                 }
             }
             .environment(\.inSheet, true)
-            .parcelFeedback(feedback, busy: adding)
+            .parcelFeedback(feedback, busy: links.adding)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(localizer.text("common.close")) { links.close() }.disabled(adding)
+                    Button(localizer.text("common.close")) { links.close() }.disabled(links.adding)
                 }
             }
         }
         .tint(Brand.ink)
         .environment(\.locale, localizer.language.locale)
-        .interactiveDismissDisabled(adding)
+        .interactiveDismissDisabled(links.adding)
         .unlockSheet($unlock)
         .sheet(item: $peekAiSheet) { request in
             // The parcel as the link shows it now: the sheet goes once its estimate does.
@@ -219,7 +218,7 @@ struct ParcelLinkSheet: View {
                     VStack(spacing: 8) {
                         if links.claim == .full { note(localizer.text("linkapp.full")) }
                         if let errorMessage { note(errorMessage) }
-                        primaryButton(localizer.text("link.add"), symbol: "plus", busy: adding, action: add)
+                        primaryButton(localizer.text("link.add"), symbol: "plus", busy: links.adding, action: add)
                         hint(localizer.text("link.addHint"))
                     }
                 }
@@ -229,14 +228,14 @@ struct ParcelLinkSheet: View {
         } else if followable, followsHere {
             VStack(spacing: 8) {
                 if let errorMessage { note(errorMessage) }
-                primaryButton(localizer.text("native.follow.action"), symbol: "bell", busy: adding) { follow(response) }
+                primaryButton(localizer.text("native.follow.action"), symbol: "bell", busy: links.adding) { follow(response) }
                 hint(localizer.text("native.follow.hint"))
                 if keepable, canSignIn {
                     Button(localizer.text("link.signInToAdd"), action: signIn)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Brand.ink)
                         .frame(maxWidth: .infinity, minHeight: 44)
-                        .disabled(adding)
+                        .disabled(links.adding)
                 }
             }
         } else if keepable, canSignIn {
@@ -418,8 +417,8 @@ struct ParcelLinkSheet: View {
     }
 
     private func add() {
-        guard !adding, let link = links.route else { return }
-        adding = true
+        guard !links.adding, let link = links.route else { return }
+        links.adding = true
         errorMessage = nil
         Task {
             do {
@@ -430,15 +429,15 @@ struct ParcelLinkSheet: View {
             } catch {
                 errorMessage = localizer.errorMessage(error)
             }
-            adding = false
+            links.adding = false
         }
     }
 
     /// Follows the parcel on this iPhone. One that was here already opens.
     private func follow(_ response: PublicParcelResponse) {
-        guard !adding, let link = links.route else { return }
+        guard !links.adding, let link = links.route else { return }
         DeliveryAnalytics.shared.action("parcel-link-alerts")
-        adding = true
+        links.adding = true
         errorMessage = nil
         Task {
             do {
@@ -451,7 +450,7 @@ struct ParcelLinkSheet: View {
             } catch {
                 errorMessage = localizer.errorMessage(error)
             }
-            adding = false
+            links.adding = false
         }
     }
 

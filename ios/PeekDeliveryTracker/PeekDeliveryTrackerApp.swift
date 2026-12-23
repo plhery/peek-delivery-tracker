@@ -245,7 +245,7 @@ struct RootView: View {
         .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { if let url = $0.webpageURL { open(url) } }
         .onChange(of: invitation.completed) { _, _ in selectedTab = 2 }
         .onChange(of: friendsActivity.presentationID) { _, _ in
-            if friendsActivity.focusID != nil { selectedTab = 2 }
+            if friendsActivity.focusID != nil { selectedTab = 2; links.makeWay() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .didOpenFriendNotification)) { notification in
             guard session.user != nil, let friendID = notification.object as? UUID else { return }

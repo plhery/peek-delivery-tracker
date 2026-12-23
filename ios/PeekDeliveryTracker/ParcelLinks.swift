@@ -318,6 +318,8 @@ final class ParcelLinkStore: ObservableObject {
     /// An answer the sheet shows instead of closing: already followed, or no room.
     @Published private(set) var claim: ParcelLinkClaim?
     @Published private(set) var arrival: Arrival?
+    /// The parcel is being kept, in the account or on this iPhone: the sheet stays until it is.
+    @Published var adding = false
     /// An answer says a check is queued or under way, as opening a link nobody read for a while queues one, and the
     /// sheet still reads quickly for it (`followCheck`): the parcel it shows may be about to change, so the sheet asks
     /// nothing about it until the check lands or those reads end.
@@ -519,6 +521,12 @@ final class ParcelLinkStore: ObservableObject {
         forget()
         generation += 1
         route = nil
+    }
+
+    /// What was asked for from outside, such as a notification's parcel, shows in front: the sheet closes, unless its
+    /// parcel is being kept.
+    func makeWay() {
+        if route != nil, !adding { close() }
     }
 
     /// The sheet has left the screen, so the list may take over.

@@ -8868,6 +8868,33 @@ extension ParcelLogicTests {
         }
     }
 
+    /// A parcel asked for while a shared parcel's sheet is open puts the sheet away, rather than open under it.
+    @MainActor func testAParcelAskedForPutsAwayASharedParcelLeftOpen() async throws {
+        let suite = "asked-over-link-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: Localizer(),
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        await store.load()
+        let parcel = try XCTUnwrap(store.parcels.first)
+        let links = ParcelLinkStore(defaults: defaults, configuration: demo)
+        defer { _ = AppDelegate.consumePendingParcelID() }
+        let choice = TabChoice(0)
+        let (_, window) = try chosenTab(choice, session: session, store: store, localizer: Localizer(), links: links, defaults: defaults)
+        defer { window.isHidden = true; window.rootViewController = nil }
+        for _ in 0..<500 where !choice.shown { try await Task.sleep(for: .milliseconds(20)) }
+        links.open(ParcelLinkRoute(id: "k7Qm2xHd9RtW"))
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertNotNil(links.route)
+        AppDelegate.openParcel(parcel.id)
+        for _ in 0..<100 where links.route != nil { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertNil(links.route, "The parcel opened under the shared one")
+    }
+
     /// Settings left open over the deliveries close as a friend's notification brings Friends forward, as Friends' own do
     /// for the deliveries.
     @MainActor func testSettingsOverTheDeliveriesCloseAsAnotherTabComesForward() async throws {

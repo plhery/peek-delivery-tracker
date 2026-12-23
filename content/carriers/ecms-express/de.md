@@ -78,7 +78,7 @@ Für die letzte Meile (*Final Mile Delivery*) arbeitet ECMS laut seiner Seite *P
 Laut *Contact Us* auf `www.ecmsglobal.com` (ohne Zeitzonenangabe für die Sprechzeiten; für Deutschland, Österreich und die Schweiz führt ECMS keine eigene Landesnummer):
 
 - **Kontaktformular**: auf `www.ecmsglobal.com/en-us/contact-us.html` unter *Inquiry Type* die Option `Shipment Support` wählen und optional die Sendungsnummer unter *Tracking Number (Optional)* eintragen.
-- **Europa (Großbritannien)**: `(+44) 01753528888`, `cs.uk@ecmsglobal.com`, Montag bis Freitag `08:30` bis `17:00`.
+- **Europa (Großbritannien)**: `(+44) 1753528888`, `cs.uk@ecmsglobal.com`, Montag bis Freitag `08:30` bis `17:00`.
 - **Festlandchina**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, Montag bis Freitag `08:30` bis `17:30`.
 - **Vereinigte Staaten**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, Montag bis Freitag `09:00` bis `18:00`.
 

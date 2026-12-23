@@ -82,7 +82,7 @@ La [página internacional Contact Us de JD Logistics](https://www.jingdonglogist
 - **Francia:** `org.cs.eu1@jd.com`, de lunes a viernes de 09:00 a 17:00.
 - **Polonia:** `org.cs.intl1@jd.com`, de lunes a viernes de 09:00 a 17:00.
 - **Estados Unidos:** `org.cs.us1@jd.com`, de lunes a viernes de 08:00 a 17:00.
-- **Australia:** `+61 (02)87239755` y `org.cs.intl1@jd.com`, de lunes a viernes de 09:00 a 18:00 (cerrado domingos y festivos).
+- **Australia:** `+61 2 87239755` y `org.cs.intl1@jd.com`, de lunes a viernes de 09:00 a 18:00 (cerrado domingos y festivos).
 
 JD no publica un buzón específico para España, México ni Canadá en esa lista. En **China**, el teléfono central de JD Logistics es el `950616` (`0086 950616` desde fuera de China en su página International Express), y la [página Contact Us de jdl.com](https://www.jdl.com/en/contactUs) incluye un botón «Online Consultation». Sobre tu compra o un reembolso, acude siempre primero a la tienda.
 

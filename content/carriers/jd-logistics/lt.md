@@ -75,7 +75,7 @@ Tarptautinis JD [puslapis Contact Us](https://www.jingdonglogistics.com/contact)
 
 - **Jungtinės Valstijos**: org.cs.us1@jd.com, pirmadieniais–penktadieniais, 8:00–17:00.
 - **Jungtinė Karalystė**: org.cs.eu1@jd.com, pirmadieniais–penktadieniais, 9:00–18:00, tas pats klientų aptarnavimas kaip Vokietijai, Nyderlandams ir Prancūzijai.
-- **Australija**: +61 (02) 87239755 ir org.cs.intl1@jd.com, pirmadieniais–penktadieniais, 9:00–18:00.
+- **Australija**: +61 2 87239755 ir org.cs.intl1@jd.com, pirmadieniais–penktadieniais, 9:00–18:00.
 
 JD nenurodo šių valandų laiko juostos, nedirba per valstybines šventes ir nenurodo kontaktų Kanadai ar Airijai. Kinijoje JD karštoji linija yra 950616, JD angliškame puslapyje International Express užrašyta 0086 950616; [jdl.com puslapyje Contact Us](https://www.jdl.com/en/contactUs) taip pat yra mygtukas „Online Consultation“. Dėl paties užsakymo klauskite parduotuvės: JD užsakė pardavėjas, ne jūs.
 

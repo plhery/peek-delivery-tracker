@@ -56,7 +56,7 @@ Peek 识别的京东物流常见单号及易混格式如下（数字均为虚构
 
 - **美国**：`org.cs.us1@jd.com`，周一至周五 `08:00–17:00`。
 - **英国及欧洲（德、荷、法）**：`org.cs.eu1@jd.com`，周一至周五 `09:00–18:00`。
-- **澳大利亚**：电话 `+61 (02) 87239755`、邮箱 `org.cs.intl1@jd.com`，周一至周五 `09:00–18:00`。
+- **澳大利亚**：电话 `+61 2 87239755`、邮箱 `org.cs.intl1@jd.com`，周一至周五 `09:00–18:00`。
 - **中国大陆**：全国热线 `950616`（京东国际快递英文页写作 `0086 950616`），其网站另设「Online Consultation」在线客服。
 
 ## 用 Peek 跟踪京东物流包裹
@@ -89,7 +89,7 @@ Peek 识别的京东物流常见单号及易混格式如下（数字均为虚构
 
 ### 怎么联系京东物流客服？
 
-海外件可通过 [京东物流国际联系页面](https://www.jingdonglogistics.com/contact) 按国家发邮件（美 `org.cs.us1@jd.com`、英欧 `org.cs.eu1@jd.com`、澳 `+61 (02) 87239755`）；中国大陆可拨打 `950616` 或使用 `jdl.com` 在线客服。订单问题建议先问网店。
+海外件可通过 [京东物流国际联系页面](https://www.jingdonglogistics.com/contact) 按国家发邮件（美 `org.cs.us1@jd.com`、英欧 `org.cs.eu1@jd.com`、澳 `+61 2 87239755`）；中国大陆可拨打 `950616` 或使用 `jdl.com` 在线客服。订单问题建议先问网店。
 
 :::sources
 - [JD Logistics：国际运单追踪](https://www.jingdonglogistics.com/Tracking) – 英文国际查件页、单次 100 单查询

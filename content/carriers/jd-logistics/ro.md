@@ -75,7 +75,7 @@ Pagina internațională [Contact Us a JD](https://www.jingdonglogistics.com/cont
 
 - **Statele Unite**: org.cs.us1@jd.com, de luni până vineri, între 8:00 și 17:00.
 - **Regatul Unit**: org.cs.eu1@jd.com, de luni până vineri, între 9:00 și 18:00, același serviciu clienți ca pentru Germania, Țările de Jos și Franța.
-- **Australia**: +61 (02) 87239755 și org.cs.intl1@jd.com, de luni până vineri, între 9:00 și 18:00.
+- **Australia**: +61 2 87239755 și org.cs.intl1@jd.com, de luni până vineri, între 9:00 și 18:00.
 
 JD nu numește niciun fus orar pentru acest program, este închis de sărbătorile legale și nu listează contact pentru Canada sau Irlanda. În China, linia telefonică JD este 950616, scrisă 0086 950616 pe pagina în engleză International Express a JD; [pagina Contact Us de pe jdl.com](https://www.jdl.com/en/contactUs) are și un buton „Online Consultation”. Despre comanda în sine, întreabă magazinul: vânzătorul a rezervat JD, nu tu.
 

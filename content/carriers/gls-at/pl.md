@@ -74,7 +74,7 @@ O zwrot pieniędzy lub ponowną wysyłkę zwróć się do sklepu.
 Peek nie skontaktuje się z GLS ani ze sklepem za ciebie:
 
 - **Formularz dla odbiorców:** [formularz GLS Austria dla odbiorców](https://gls-group.com/AT/en/contact-form/recipient-request/), obsługa klienta od poniedziałku do piątku 8:00–18:00 (czasu austriackiego). Wymaga numeru paczki lub Track ID, kodu pocztowego, telefonu i e-maila.
-- **Telefon:** +43 5 9876 3000 w danych firmowych GLS Austria. +43 059876 1000 to infolinia GLS-ONE dla nadawców. GLS nie podaje infolinii dla odbiorców.
+- **Telefon:** +43 5 9876 3000 w danych firmowych GLS Austria. +43 59876 1000 to infolinia GLS-ONE dla nadawców. GLS nie podaje infolinii dla odbiorców.
 - **Poczta:** General Logistics Systems Austria GmbH, Traunuferstraße 105a, 4052 Ansfelden.
 
 > GLS nigdy nie prosi odbiorców e-mailem o zapłatę za towar online, kartą ani przelewem: pobrania opłaca się gotówką u kuriera i nie należy płacić za niespodziewaną przesyłkę. Prawdziwe są gls-group.com i strony z niego linkowane. Fałszywe e-maile prześlij jako załącznik na security@gls-group.com (dla SMS-a: zrzut ekranu i numer nadawcy), a jeśli zapłaciłeś, zgłoś sprawę policji. Zobacz [fałszywe SMS-y o przesyłkach](guide:delivery-scam-texts).

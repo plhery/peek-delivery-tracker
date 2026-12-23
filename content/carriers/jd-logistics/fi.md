@@ -75,7 +75,7 @@ JD:n kansainvälinen [Contact Us -sivu](https://www.jingdonglogistics.com/contac
 
 - **Yhdysvallat**: org.cs.us1@jd.com, maanantaista perjantaihin klo 8:00–17:00.
 - **Iso-Britannia**: org.cs.eu1@jd.com, maanantaista perjantaihin klo 9:00–18:00, sama asiakaspalvelu kuin Saksalle, Alankomaille ja Ranskalle.
-- **Australia**: +61 (02) 87239755 ja org.cs.intl1@jd.com, maanantaista perjantaihin klo 9:00–18:00.
+- **Australia**: +61 2 87239755 ja org.cs.intl1@jd.com, maanantaista perjantaihin klo 9:00–18:00.
 
 JD ei nimeä aikavyöhykettä näille ajoille, on kiinni pyhäpäivinä eikä listaa yhteystietoja Kanadalle tai Irlannille. Kiinassa JD:n palvelunumero on 950616, kirjoitettuna 0086 950616 JD:n englanninkielisellä International Express -sivulla; [jdl.comin Contact Us -sivulla](https://www.jdl.com/en/contactUs) on myös "Online Consultation" -painike. Itse tilauksesta kysy kaupalta: myyjä tilasi JD:n, et sinä.
 

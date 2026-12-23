@@ -78,7 +78,7 @@ Per l'ultimo miglio (*Final Mile Delivery*), ECMS dichiara nella pagina *Parcel 
 Secondo la pagina *Contact Us* di `www.ecmsglobal.com` (senza fuso orario indicato per gli orari; Italia e Svizzera non hanno un numero telefonico dedicato in elenco):
 
 - **Modulo online**: su `www.ecmsglobal.com/en-us/contact-us.html`, scegli `Shipment Support` sotto *Inquiry Type* e inserisci il codice in *Tracking Number (Optional)*.
-- **Europa (Regno Unito)**: `(+44) 01753528888`, `cs.uk@ecmsglobal.com`, dal lunedì al venerdì `08:30`–`17:00`.
+- **Europa (Regno Unito)**: `(+44) 1753528888`, `cs.uk@ecmsglobal.com`, dal lunedì al venerdì `08:30`–`17:00`.
 - **Cina continentale**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, dal lunedì al venerdì `08:30`–`17:30`.
 - **Stati Uniti**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, dal lunedì al venerdì `09:00`–`18:00`.
 

@@ -75,7 +75,7 @@ Medzinárodná [stránka Contact Us spoločnosti JD](https://www.jingdonglogisti
 
 - **Spojené štáty**: org.cs.us1@jd.com, pondelok až piatok, 8:00 až 17:00.
 - **Spojené kráľovstvo**: org.cs.eu1@jd.com, pondelok až piatok, 9:00 až 18:00, ten istý zákaznícky servis ako pre Nemecko, Holandsko a Francúzsko.
-- **Austrália**: +61 (02) 87239755 a org.cs.intl1@jd.com, pondelok až piatok, 9:00 až 18:00.
+- **Austrália**: +61 2 87239755 a org.cs.intl1@jd.com, pondelok až piatok, 9:00 až 18:00.
 
 JD pri týchto hodinách neuvádza časové pásmo, cez štátne sviatky má zatvorené a neuvádza žiadny kontakt pre Kanadu ani Írsko. V Číne je horúca linka JD 950616, na anglickej stránke International Express zapísaná ako 0086 950616; [stránka Contact Us na jdl.com](https://www.jdl.com/en/contactUs) má aj tlačidlo „Online Consultation“. Ohľadom samotnej objednávky sa opýtajte obchodu: JD objednal predajca, nie vy.
 

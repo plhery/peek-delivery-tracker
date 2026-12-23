@@ -83,7 +83,7 @@ Auf seiner internationalen [Contact-Us-Seite](https://www.jingdonglogistics.com/
 - **Frankreich:** `org.cs.eu1@jd.com`, Montag bis Freitag, 09:00 bis 17:00 Uhr.
 - **Polen:** `org.cs.intl1@jd.com`, Montag bis Freitag, 09:00 bis 17:00 Uhr.
 - **USA:** `org.cs.us1@jd.com`, Montag bis Freitag, 08:00 bis 17:00 Uhr.
-- **Australien:** `+61 (02)87239755` und `org.cs.intl1@jd.com`, Montag bis Freitag, 09:00 bis 18:00 Uhr (sonntags und an Feiertagen geschlossen).
+- **Australien:** `+61 2 87239755` und `org.cs.intl1@jd.com`, Montag bis Freitag, 09:00 bis 18:00 Uhr (sonntags und an Feiertagen geschlossen).
 
 Für Österreich, die Schweiz oder Kanada führt JD dort keinen eigenen Kontakt auf. In **China** lautet die zentrale Hotline `950616` (auf JDs englischer International-Express-Seite `0086 950616`); die [Kontaktseite auf jdl.com](https://www.jdl.com/en/contactUs) bietet zusätzlich die Schaltfläche „Online Consultation“. Bei Fragen zur Bestellung selbst wende dich an den Verkäufer.
 

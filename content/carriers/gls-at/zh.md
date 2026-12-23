@@ -74,7 +74,7 @@ GLS 奥地利查询页面可以查询包裹号和 Track ID，用空格、逗号�
 Peek 无法代你联系 GLS 或卖家。GLS Austria 网站公布的联系渠道如下：
 
 - **收件人表单：** [GLS Austria 收件人咨询表单](https://gls-group.com/AT/en/contact-form/recipient-request/)，客服处理时间为奥地利时间周一至周五 08:00–18:00；需填写包裹号或 Track ID、邮编、电话与邮箱。
-- **电话：** 公司信息页列明 `+43 5 9876 3000`；`+43 059876 1000` 为寄件服务 GLS-ONE 的呼叫中心。GLS 未单独公布收件人客服电话。
+- **电话：** 公司信息页列明 `+43 5 9876 3000`；`+43 59876 1000` 为寄件服务 GLS-ONE 的呼叫中心。GLS 未单独公布收件人客服电话。
 - **邮寄地址：** General Logistics Systems Austria GmbH, Traunuferstraße 105a, 4052 Ansfelden。
 
 > GLS 绝不会通过邮件要求收件人点击在线付款链接、刷卡或银行转账支付货款：货到付款包裹一律在派送时向快递员支付现金，切勿为未知包裹付款。gls-group.com 及其站内链接才是官方渠道。如遇可疑邮件，请将其作为附件转发至 `security@gls-group.com`（诈骗短信请附截图及发件号码）；若已付款请报警。另见[快递诈骗短信识别](guide:delivery-scam-texts)（英文）。

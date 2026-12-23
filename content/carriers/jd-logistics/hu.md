@@ -75,7 +75,7 @@ A JD nemzetközi [Contact Us oldala](https://www.jingdonglogistics.com/contact) 
 
 - **Egyesült Államok**: org.cs.us1@jd.com, hétfőtől péntekig, 8:00 és 17:00 között.
 - **Egyesült Királyság**: org.cs.eu1@jd.com, hétfőtől péntekig, 9:00 és 18:00 között, ugyanaz az ügyfélszolgálat, mint Németország, Hollandia és Franciaország esetében.
-- **Ausztrália**: +61 (02) 87239755 és org.cs.intl1@jd.com, hétfőtől péntekig, 9:00 és 18:00 között.
+- **Ausztrália**: +61 2 87239755 és org.cs.intl1@jd.com, hétfőtől péntekig, 9:00 és 18:00 között.
 
 A JD nem ad meg időzónát ezekhez az órákhoz, munkaszüneti napokon zárva tart, és nem sorol fel elérhetőséget Kanadához vagy Írországhoz. Kínában a JD forródrótja a 950616, amely a JD angol nyelvű International Express oldalán 0086 950616 formában szerepel; a [jdl.com Contact Us oldalán](https://www.jdl.com/en/contactUs) van egy „Online Consultation” gomb is. Magával a rendeléssel kapcsolatban a boltot kérdezd: az eladó rendelte meg a JD-t, nem te.
 

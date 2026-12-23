@@ -75,7 +75,7 @@ JD's internationale [Contact Us-side](https://www.jingdonglogistics.com/contact)
 
 - **USA**: org.cs.us1@jd.com, mandag til fredag, 8:00 til 17:00.
 - **Storbritannien**: org.cs.eu1@jd.com, mandag til fredag, 9:00 til 18:00, samme kundeservice som for Tyskland, Nederlandene og Frankrig.
-- **Australien**: +61 (02) 87239755 og org.cs.intl1@jd.com, mandag til fredag, 9:00 til 18:00.
+- **Australien**: +61 2 87239755 og org.cs.intl1@jd.com, mandag til fredag, 9:00 til 18:00.
 
 JD nævner ingen tidszone for disse tider, har lukket på helligdage og anfører ingen kontakt for Canada eller Irland. I Kina er JD's hotline 950616, skrevet 0086 950616 på JD's engelske side for International Express; [Contact Us-siden på jdl.com](https://www.jdl.com/en/contactUs) har også knappen "Online Consultation". Om selve ordren, spørg butikken: sælgeren bookede JD, ikke dig.
 

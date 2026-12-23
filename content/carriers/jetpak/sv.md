@@ -45,7 +45,7 @@ Lämna reklamation med AWB-nummer, fakturanummer, vikt, foto och skadebelopp på
 
 Enligt uppgifter lästa 28 november 2026 på Jetpaks sidor för [kontakt](https://jetpak.com/se/kontakt/) och [Kontakta Jetpak](https://jetpak.com/se/kontakt/kontakta-jetpak/) har kundservice öppet **dygnet runt, året runt**:
 
-- **Sverige (Jetpak Sverige):** Bokning och kundservice `077-570 00 00` (`+46 077 570 00 00`), växel `08-555 85 220`, e-post `kundservice@jetpak.se`.
+- **Sverige (Jetpak Sverige):** Bokning och kundservice `077-570 00 00` (`+46 77 570 00 00`), växel `08-555 85 220`, e-post `kundservice@jetpak.se`.
 - **Norge (Jetpak Norge):** `+47 915 09 899`, `kundeservice@jetpak.no`.
 - **Danmark (Jetpak Danmark):** `+45 36 32 11 00`, `kundeservice@jetpak.dk`.
 - **Finland (Jetpak Finland):** Inrikes `0800 55 2200` / utrikes `+358 9 727 7180`, `asiakaspalvelu@jetpak.fi`.

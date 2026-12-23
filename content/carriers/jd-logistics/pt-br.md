@@ -75,7 +75,7 @@ A [página Contact Us internacional da JD](https://www.jingdonglogistics.com/con
 
 - **Estados Unidos:** org.cs.us1@jd.com, de segunda a sexta-feira, das 8h às 17h.
 - **Reino Unido:** org.cs.eu1@jd.com, de segunda a sexta-feira, das 9h às 18h — mesmo canal usado para Alemanha, Holanda e França.
-- **Austrália:** +61 (02) 87239755 e org.cs.intl1@jd.com, de segunda a sexta-feira, das 9h às 18h.
+- **Austrália:** +61 2 87239755 e org.cs.intl1@jd.com, de segunda a sexta-feira, das 9h às 18h.
 
 A JD não especifica o fuso horário desses atendimentos, fecha em feriados públicos e não lista contato para Canadá ou Irlanda. Na China, o telefone é 950616 (grafado 0086 950616 na página International Express em inglês); a [página Contact Us em jdl.com](https://www.jdl.com/en/contactUs) também oferece o botão "Online Consultation". Sobre o pedido em si, fale com a loja: quem contratou a JD foi o vendedor, não você.
 

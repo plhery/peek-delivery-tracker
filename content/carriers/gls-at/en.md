@@ -74,7 +74,7 @@ For a refund or a new parcel, the shop is your contact.
 Peek can't contact GLS or the shop for you. On GLS Austria's pages:
 
 - **Recipient form:** [GLS Austria's form for recipients](https://gls-group.com/AT/en/contact-form/recipient-request/), customer service Monday to Friday, 8 am to 6 pm Austrian time. It needs the parcel number or Track ID, your postcode, phone and email.
-- **Phone:** +43 5 9876 3000, in GLS Austria's company details. +43 059876 1000 is the call centre for GLS-ONE, GLS's service for senders. GLS lists no phone line for recipients.
+- **Phone:** +43 5 9876 3000, in GLS Austria's company details. +43 59876 1000 is the call centre for GLS-ONE, GLS's service for senders. GLS lists no phone line for recipients.
 - **Post:** General Logistics Systems Austria GmbH, Traunuferstraße 105a, 4052 Ansfelden.
 
 > GLS never asks recipients by email to pay for goods by online payment, card or bank transfer: cash-on-delivery parcels are paid in cash to the driver, and you shouldn't pay for one you didn't expect. gls-group.com and the sites it links to are genuine. Send fake emails as an attachment to security@gls-group.com (for a text, a screenshot and the sender's number), and go to the police if you've paid. See [delivery scam texts](guide:delivery-scam-texts).

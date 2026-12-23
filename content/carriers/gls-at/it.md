@@ -74,7 +74,7 @@ Per rimborso o sostituzione rivolgiti al negozio.
 Peek non può contattare GLS o il negozio per te:
 
 - **Modulo destinatari:** [modulo GLS Austria per destinatari](https://gls-group.com/AT/en/contact-form/recipient-request/), assistenza clienti dal lunedì al venerdì dalle 8:00 alle 18:00 (ora austriaca). Richiede numero pacco o Track ID, codice postale, telefono ed e-mail.
-- **Telefono:** +43 5 9876 3000 nei dati societari di GLS Austria. +43 059876 1000 è il call center GLS-ONE per i mittenti. GLS non elenca un numero telefonico dedicato ai destinatari.
+- **Telefono:** +43 5 9876 3000 nei dati societari di GLS Austria. +43 59876 1000 è il call center GLS-ONE per i mittenti. GLS non elenca un numero telefonico dedicato ai destinatari.
 - **Posta:** General Logistics Systems Austria GmbH, Traunuferstraße 105a, 4052 Ansfelden.
 
 > GLS non chiede mai ai destinatari via e-mail di pagare merci online, con carta o bonifico: il contrassegno si paga in contanti all'autista e non va pagato nulla per un pacco inatteso. Sono autentici gls-group.com e i siti a cui rimanda. Inoltra le e-mail false come allegato a security@gls-group.com (per un SMS, screenshot e numero mittente) e rivolgiti alla polizia se hai pagato. Vedi [SMS truffa sulle consegne](guide:delivery-scam-texts).

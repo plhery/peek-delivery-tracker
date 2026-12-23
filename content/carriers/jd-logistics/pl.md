@@ -82,7 +82,7 @@ Międzynarodowa [strona Contact Us JD Logistics](https://www.jingdonglogistics.c
 - **Niemcy, Holandia i Wielka Brytania:** `org.cs.eu1@jd.com`, od poniedziałku do piątku w godz. 09:00–18:00.
 - **Francja:** `org.cs.eu1@jd.com`, od poniedziałku do piątku w godz. 09:00–17:00.
 - **Stany Zjednoczone:** `org.cs.us1@jd.com`, od poniedziałku do piątku w godz. 08:00–17:00.
-- **Australia:** `+61 (02)87239755` oraz `org.cs.intl1@jd.com`, od poniedziałku do piątku w godz. 09:00–18:00 (w niedziele i święta nieczynne).
+- **Australia:** `+61 2 87239755` oraz `org.cs.intl1@jd.com`, od poniedziałku do piątku w godz. 09:00–18:00 (w niedziele i święta nieczynne).
 
 W **Chinach** główna infolinia JD Logistics ma numer `950616` (`0086 950616` na angielskiej podstronie International Express), a [strona Contact Us na jdl.com](https://www.jdl.com/en/contactUs) udostępnia przycisk „Online Consultation”. W sprawie samego zamówienia lub zwrotu pieniędzy skontaktuj się ze sklepem.
 

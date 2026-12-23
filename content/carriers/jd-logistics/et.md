@@ -75,7 +75,7 @@ JD rahvusvaheline [Contact Us leht](https://www.jingdonglogistics.com/contact) a
 
 - **Ameerika Ühendriigid**: org.cs.us1@jd.com, esmaspäevast reedeni, 8:00 kuni 17:00.
 - **Ühendkuningriik**: org.cs.eu1@jd.com, esmaspäevast reedeni, 9:00 kuni 18:00, sama klienditeenindus mis Saksamaa, Hollandi ja Prantsusmaa jaoks.
-- **Austraalia**: +61 (02) 87239755 ja org.cs.intl1@jd.com, esmaspäevast reedeni, 9:00 kuni 18:00.
+- **Austraalia**: +61 2 87239755 ja org.cs.intl1@jd.com, esmaspäevast reedeni, 9:00 kuni 18:00.
 
 JD ei nimeta nende tundide ajavööndit, on riigipühadel suletud ega loetle kontakti Kanada ega Iirimaa jaoks. Hiinas on JD infotelefon 950616, JD ingliskeelsel International Expressi lehel kirjutatud 0086 950616; [jdl.com Contact Us lehel](https://www.jdl.com/en/contactUs) on ka nupp „Online Consultation“. Tellimuse enda kohta küsi poelt: JD tellis müüja, mitte sina.
 

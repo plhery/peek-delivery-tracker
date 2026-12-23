@@ -67,7 +67,7 @@ According to Naqel Express's [About Us](https://www.naqelexpress.com/en/sa/About
 As read on 28 November 2026, Naqel Express's [Reach Us](https://www.naqelexpress.com/en/sa/Complaints/reach-us/), [Contact Us](https://www.naqelexpress.com/en/sa/contactus/) and [FAQ](https://www.naqelexpress.com/en/FAQ/) pages list:
 
 - **Saudi Arabia:** Toll-free `8002464444`; unified / international `(+966) 920020505`.
-- **Other country lines:** UAE `(+971) 43131800`; Bahrain `800 20800`; Jordan `(+962) 62229119` / `80064444`; Egypt `(+20) 0225878197`; Iraq `(+964) 662103127`.
+- **Other country lines:** UAE `(+971) 43131800`; Bahrain `800 20800`; Jordan `(+962) 62229119` / `80064444`; Egypt `(+20) 225878197`; Iraq `(+964) 662103127`.
 - **WhatsApp Business & email:** WhatsApp `+966118296500`; email `care@naqel.com.sa`.
 - **Social media:** X (`@NAQELCARE`, `@NAQELHelp`, `@NAQELExpr`), Instagram DM (`@NAQELexpr`), Facebook Messenger (`@NAQELExpr`).
 - **Support hours:** Call centre 08:00–18:00 (Saturday–Thursday); social media 08:00–21:00 (daily).

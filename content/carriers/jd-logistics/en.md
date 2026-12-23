@@ -75,7 +75,7 @@ As read on 13 December 2026, JD's international [Contact Us page](https://www.ji
 
 - **United States**: org.cs.us1@jd.com, Monday to Friday, 8:00 to 17:00.
 - **United Kingdom**: org.cs.eu1@jd.com, Monday to Friday, 9:00 to 18:00 (the same mailbox also serves Germany, the Netherlands and France).
-- **Australia**: +61 (02) 87239755 and org.cs.intl1@jd.com, Monday to Friday, 9:00 to 18:00.
+- **Australia**: +61 2 87239755 and org.cs.intl1@jd.com, Monday to Friday, 9:00 to 18:00.
 
 JD names no time zone for these hours, is closed on public holidays and lists no contact for Canada or Ireland. In China, JD's hotline is 950616, written 0086 950616 on JD's English International Express page; the [Contact Us page on jdl.com](https://www.jdl.com/en/contactUs) also has an "Online Consultation" button. For the order itself, ask the shop: the seller booked JD, not you.
 

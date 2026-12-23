@@ -46,7 +46,7 @@ Submit written claims with your AWB number, invoice, weight and photos at [jetpa
 
 As read on 28 November 2026, Jetpak's [Contact Jetpak](https://jetpak.com/contact-us/contact-jetpak/) and [Swedish Contact](https://jetpak.com/se/kontakt/) pages list 24/7 regional desks:
 
-- **Sweden (Jetpak Sverige):** `077-570 00 00` (`+46 077 570 00 00`; switchboard `08-555 85 220`), `kundservice@jetpak.se`.
+- **Sweden (Jetpak Sverige):** `077-570 00 00` (`+46 77 570 00 00`; switchboard `08-555 85 220`), `kundservice@jetpak.se`.
 - **Norway (Jetpak Norge):** `+47 915 09 899`, `kundeservice@jetpak.no`.
 - **Denmark (Jetpak Danmark):** `+45 36 32 11 00`, `kundeservice@jetpak.dk`.
 - **Finland (Jetpak Finland):** Domestic `0800 55 2200` / international `+358 9 727 7180`, `asiakaspalvelu@jetpak.fi`.
@@ -85,7 +85,7 @@ Written claims must be submitted at [jetpak.com/help/claim/](https://jetpak.com/
 
 ### How do I contact Jetpak customer service?
 
-Jetpak customer service is open 24/7: Sweden `+46 077 570 00 00` (`kundservice@jetpak.se`), Norway `+47 915 09 899`, Denmark `+45 36 32 11 00`, Finland `0800 55 2200` / `+358 9 727 7180`, and Europe/Brussels `+32 2 300 24 24` (`cs.eu@jetpak.com`).
+Jetpak customer service is open 24/7: Sweden `+46 77 570 00 00` (`kundservice@jetpak.se`), Norway `+47 915 09 899`, Denmark `+45 36 32 11 00`, Finland `0800 55 2200` / `+358 9 727 7180`, and Europe/Brussels `+32 2 300 24 24` (`cs.eu@jetpak.com`).
 
 :::sources
 - [Jetpak: Home (EN / SV)](https://jetpak.com/) – Jetpak Air & Road, 24/7/365 express courier, sample Nordic/European flight-door transit times

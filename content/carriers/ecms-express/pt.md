@@ -78,7 +78,7 @@ Para o troço final (*Final Mile Delivery*), a ECMS afirma na página *Parcel De
 Segundo a página *Contact Us* de `www.ecmsglobal.com` (sem fuso horário indicado para os horários; Portugal não tem número telefónico próprio na lista):
 
 - **Formulário online**: em `www.ecmsglobal.com/en-us/contact-us.html`, seleciona `Shipment Support` em *Inquiry Type* e indica o código em *Tracking Number (Optional)*.
-- **Europa (Reino Unido)**: `(+44) 01753528888`, `cs.uk@ecmsglobal.com`, de segunda a sexta-feira das `08:30` às `17:00`.
+- **Europa (Reino Unido)**: `(+44) 1753528888`, `cs.uk@ecmsglobal.com`, de segunda a sexta-feira das `08:30` às `17:00`.
 - **China continental**: `(+86) 400 086 1756`, `service@ecmsglobal.com`, de segunda a sexta-feira das `08:30` às `17:30`.
 - **Estados Unidos**: `(+1) 626 956 5388`, `customerserviceus@ecmsglobal.com`, de segunda a sexta-feira das `09:00` às `18:00`.
 

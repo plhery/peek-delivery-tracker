@@ -74,7 +74,7 @@ Für Erstattung oder Neuversand ist der Shop dein Ansprechpartner.
 Peek kann GLS oder den Shop nicht für dich kontaktieren:
 
 - **Empfängerformular:** [GLS-Austria-Formular für Empfänger](https://gls-group.com/AT/en/contact-form/recipient-request/), Kundenservice Montag bis Freitag von 8:00 bis 18:00 Uhr (österreichische Zeit). Erforderlich sind Paketnummer oder Track ID, Postleitzahl, Telefonnummer und E-Mail.
-- **Telefon:** +43 5 9876 3000 im Impressum von GLS Austria. +43 059876 1000 ist das Callcenter für GLS-ONE (für Absender). Eine eigene Empfänger-Hotline nennt GLS nicht.
+- **Telefon:** +43 5 9876 3000 im Impressum von GLS Austria. +43 59876 1000 ist das Callcenter für GLS-ONE (für Absender). Eine eigene Empfänger-Hotline nennt GLS nicht.
 - **Post:** General Logistics Systems Austria GmbH, Traunuferstraße 105a, 4052 Ansfelden.
 
 > GLS fordert Empfänger niemals per E-Mail zu Online-Zahlungen, Kartenzahlungen oder Überweisungen für Waren auf: Nachnahme wird bar beim Fahrer bezahlt, und für unerwartete Pakete solltest du nichts zahlen. Echtes GLS sind gls-group.com und von dort verlinkte Seiten. Leite gefälschte E-Mails als Anhang an security@gls-group.com weiter (bei SMS Screenshot und Absendernummer) und geh zur Polizei, falls du gezahlt hast. Siehe [Betrugs-SMS zu Paketen](guide:delivery-scam-texts).

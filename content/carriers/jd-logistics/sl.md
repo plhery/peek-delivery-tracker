@@ -75,7 +75,7 @@ Mednarodna [stran Contact Us podjetja JD](https://www.jingdonglogistics.com/cont
 
 - **Združene države**: org.cs.us1@jd.com, od ponedeljka do petka, od 8:00 do 17:00.
 - **Združeno kraljestvo**: org.cs.eu1@jd.com, od ponedeljka do petka, od 9:00 do 18:00, enaka podpora strankam kot za Nemčijo, Nizozemsko in Francijo.
-- **Avstralija**: +61 (02) 87239755 in org.cs.intl1@jd.com, od ponedeljka do petka, od 9:00 do 18:00.
+- **Avstralija**: +61 2 87239755 in org.cs.intl1@jd.com, od ponedeljka do petka, od 9:00 do 18:00.
 
 JD za te ure ne navaja časovnega pasu, ob državnih praznikih je zaprt in ne navaja stika za Kanado ali Irsko. Na Kitajskem je JD-jeva telefonska linija 950616, zapisana kot 0086 950616 na angleški strani International Express podjetja JD; [stran Contact Us na jdl.com](https://www.jdl.com/en/contactUs) ima tudi gumb »Online Consultation«. Za samo naročilo vprašajte trgovino: JD je naročil prodajalec, ne vi.
 

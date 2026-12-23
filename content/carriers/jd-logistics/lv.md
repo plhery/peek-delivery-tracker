@@ -75,7 +75,7 @@ JD starptautiskā [lapa Contact Us](https://www.jingdonglogistics.com/contact) s
 
 - **Amerikas Savienotās Valstis**: org.cs.us1@jd.com, no pirmdienas līdz piektdienai, 8:00 līdz 17:00.
 - **Apvienotā Karaliste**: org.cs.eu1@jd.com, no pirmdienas līdz piektdienai, 9:00 līdz 18:00, tā pati klientu apkalpošana kā Vācijai, Nīderlandei un Francijai.
-- **Austrālija**: +61 (02) 87239755 un org.cs.intl1@jd.com, no pirmdienas līdz piektdienai, 9:00 līdz 18:00.
+- **Austrālija**: +61 2 87239755 un org.cs.intl1@jd.com, no pirmdienas līdz piektdienai, 9:00 līdz 18:00.
 
 JD nenorāda laika joslu šīm stundām, svētku dienās ir slēgts un nenorāda kontaktus Kanādai vai Īrijai. Ķīnā JD tālrunis ir 950616, JD angļu valodas lapā International Express rakstīts 0086 950616; [jdl.com lapā Contact Us](https://www.jdl.com/en/contactUs) ir arī poga „Online Consultation“. Par pašu pasūtījumu jautājiet veikalam: JD rezervēja pārdevējs, nevis jūs.
 

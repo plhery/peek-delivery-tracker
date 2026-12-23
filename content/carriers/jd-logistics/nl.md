@@ -75,7 +75,7 @@ De internationale [Contact Us-pagina](https://www.jingdonglogistics.com/contact)
 
 - **Verenigde Staten**: `org.cs.us1@jd.com`, maandag tot en met vrijdag, 8:00 tot 17:00.
 - **Verenigd Koninkrijk**: `org.cs.eu1@jd.com`, maandag tot en met vrijdag, 9:00 tot 18:00 — dezelfde klantenservice als voor Duitsland, Nederland en Frankrijk.
-- **Australië**: `+61 (02) 87239755` en `org.cs.intl1@jd.com`, maandag tot en met vrijdag, 9:00 tot 18:00.
+- **Australië**: `+61 2 87239755` en `org.cs.intl1@jd.com`, maandag tot en met vrijdag, 9:00 tot 18:00.
 
 JD noemt geen tijdzone bij deze uren, is gesloten op feestdagen en vermeldt geen contact voor Canada of Ierland. In China is JD's hotline `950616`, op JD's Engelse International Express-pagina geschreven als `0086 950616`; de [Contact Us-pagina op jdl.com](https://www.jdl.com/en/contactUs) heeft ook een knop "Online Consultation". Vraag over de bestelling zelf eerst de winkel: de verkoper boekte JD, niet jij.
 

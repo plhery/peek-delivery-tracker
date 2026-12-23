@@ -33,8 +33,8 @@ DobroPost 结合内部状态码与俄文节点描述发布轨迹——前段来�
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | 海关拒绝放行；轨迹会附带拒放原因（例如不符个人自用标准），请查看 DobroPost 账号。 | “需要留意” |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`、`SEND_TO_TRANSIT_OFFICE`、`SEND_TO_RECIPIENT_OFFICE`、`ACCEPTED_FOR_DELIVERY`、`SENT_TO_DESTINATION_CITY`、`Прием`、`Обработка` | CDEK、Boxberry 或俄罗斯邮政回传的国内转运扫描，正在运往收件城市。 | “运输中” |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND`（CDEK）、`RECEIVED_AT_THE_POINT_OF_ISSUE`（Boxberry） | 已到达选定的自提网点或代收点，可前往领取。 | “待取件” |
-| `GETTING_READY_TO_RETURN`、`SENT_TO_COLLECTION_POINT`、`RETURNED_TO_COLLECTION_POINT`、`RETURNED`、`Возврат` | 自提点逾期未取或末端退回，正在返回 DobroPost，可联系客服重新安排发运。 | “已退回寄件人” |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID`（`Возврат в Китай разрешен`） | 海关拒绝放行并已批准包裹退回中国。 | “已退回寄件人” |
+| `GETTING_READY_TO_RETURN`、`SENT_TO_COLLECTION_POINT`、`RETURNED_TO_COLLECTION_POINT`、`RETURNED`、`Возврат` | 自提点逾期未取或末端退回，正在返回 DobroPost，或已返回（`RETURNED`）；可联系客服重新安排发运。 | 正在退回寄件人；`RETURNED`：“已退回寄件人” |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID`（`Возврат в Китай разрешен`） | 海关拒绝放行并已批准包裹退回中国。 | 正在退回寄件人 |
 | `PARCEL_DELIVERED_TO_RECIPIENT`、`DELIVERED`、`Вручение` | 已在自提点领取或已妥投签收。 | “已签收” |
 
 ## 时效资费与 DobroPost 自营自提点（PVZ）

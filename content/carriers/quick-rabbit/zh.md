@@ -43,7 +43,7 @@ Quick Rabbit 查询页默认以西班牙语打开（也有英语和中文版）�
 | `Potencialmente perdido` | `Under investigation`：需要留意 | Quick Rabbit 正在核查包裹位置，可能仍在途中。 |
 | `Paquete perdido`、`No localizado` | `Lost Package`、`Not located`：需要留意 | 丢失，或不在应有位置。 |
 | `Incidencia logística` | `Logistics incident`：需要留意 | 派送异常。Quick Rabbit 备注写明“Puede solicitar el reembolso”（你可以申请退款），同时其团队会复核该件。 |
-| `Preparado para Devolución`、`Devolución tras intentos estándar`、`Devuelto al Remitente` | `Prepared for Return`、`Return after standard attempts`、`Returned to Sender`：已退回寄件人 | 例如经过标准派送尝试后退回商家，直至退达商家。 |
+| `Preparado para Devolución`、`Devolución tras intentos estándar`、`Devuelto al Remitente` | `Prepared for Return`、`Return after standard attempts`：正在退回寄件人；`Returned to Sender`：已退回寄件人 | 例如经过标准派送尝试后退回商家，直至退达商家。 |
 
 部分记录仅作备注：`Cliente Solicitó Cambio de Dirección`（你申请了改址）、`No Se Pudo Contactar al Cliente`（Quick Rabbit 联系不上你）、`Almacén - Esperando Gestión de Cliente`（留在仓库等待客服处理异常）。`Primer Intento de Entrega desde Almacén` 仅表示排定了尝试，不代表结果。Peek 会列出这些记录，但不会改变包裹状态。
 

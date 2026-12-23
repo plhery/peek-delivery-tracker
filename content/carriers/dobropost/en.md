@@ -33,8 +33,8 @@ DobroPost publishes checkpoints in Russian together with internal status codes �
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | Customs refused the release; the tracker gives the reason, such as goods not for personal use. Check your DobroPost account. | "Needs attention" |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Relayed domestic transit scans from CDEK, Boxberry or Russian Post moving toward your city. | "In transit" |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Arrived at your chosen pickup office or parcel shop and ready for collection. | "Ready for pickup" |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Not collected from the pickup point, or returned on the last leg, and going back to DobroPost, which can send it again. | "Returned to sender" |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Customs refused the release and allowed the parcel back to China. | "Returned to sender" |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Not collected from the pickup point, or returned on the last leg: going back to DobroPost, or already back there (`RETURNED`). DobroPost can send it again. | On its way back to the sender; `RETURNED`: "Returned to sender" |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Customs refused the release and allowed the parcel back to China. | On its way back to the sender |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Collected from the pickup point or delivered to the recipient. | "Delivered" |
 
 ## Delivery times, tariffs and DobroPost PVZ pickup points

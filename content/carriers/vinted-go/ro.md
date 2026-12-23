@@ -88,7 +88,7 @@ Vinted avertizează că phishingul sosește și prin SMS; ajutorul său în fran
 
 ## Urmărește un colet Vinted Go cu Peek
 
-[Peek](/) citește urmărirea proprie Vinted Go, fără cont sau cod poștal: fiecare scanare cu ora ei, orașul fiecărui centru de sortare și un titlu propriu („Ready for pickup”, „Delivered”). Indică numele lockerului sau parcel shopului unde așteaptă coletul, apoi când și de unde l-ai ridicat, dar nu și punctele de cartier. Adresa, programul și termenul-limită de ridicare rămân pe pagina Vinted Go și nu există o zi estimată de livrare. Un colet care se întoarce la vânzător arată „Returned to sender”.
+[Peek](/) citește urmărirea proprie Vinted Go, fără cont sau cod poștal: fiecare scanare cu ora ei, orașul fiecărui centru de sortare și un titlu propriu („Ready for pickup”, „Delivered”). Indică numele lockerului sau parcel shopului unde așteaptă coletul, apoi când și de unde l-ai ridicat, dar nu și punctele de cartier. Adresa, programul și termenul-limită de ridicare rămân pe pagina Vinted Go și nu există o zi estimată de livrare. Scanările arată și când un colet se întoarce la vânzător.
 
 Peek recunoaște imediat Vinted Go pentru un număr care începe cu `VGS`. Tastează doar numărul de 16 cifre și Peek întreabă Vinted Go și DHL eCommerce (pentru unele numere și alți curieri) dacă îl cunosc, indicând Vinted Go când acesta îl cunoaște, și întreabă TNT abia când niciunul dintre ei nu îl cunoaște; despre un cod `UW` întreabă Vinted Go. Altfel apasă „Change” și alege „Vinted Go”, sau lipește linkul de urmărire de pe vintedgo.com, care indică Vinted Go imediat.
 

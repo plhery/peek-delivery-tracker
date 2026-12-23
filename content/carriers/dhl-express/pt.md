@@ -43,7 +43,7 @@ Estas são as leituras que o Peek recebe da DHL Express, no inglês da DHL, mais
 | `Delivered` | Entregue | Foi entregue. |
 | `Shipment is on hold` | Precisa de atenção | A DHL parou o envio por agora. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Precisa de atenção | Foi parar ao centro errado e segue para o certo, com atraso. |
-| `Returned to shipper` | Devolvida ao remetente | Volta para o remetente. |
+| `Returned to shipper` | A caminho de volta ao remetente | Volta para o remetente. |
 
 ## Entrega DHL Express falhada
 

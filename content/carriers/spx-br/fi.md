@@ -41,7 +41,7 @@ SPX kirjoittaa seurantansa portugaliksi; osa riveistä päättyy paikkakuntaan k
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Jakelussa osoitteeseesi lähituntien aikana. | "Out for delivery" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Toimitusta ei saatu tehtyä sinä päivänä; SPX kertoo yrittävänsä osoitteeseesi uudelleen heti kun voi. Katso yritykset alla. | "Delivery attempted" |
 | `Pedido entregue` | Toimitettu. | "Delivered" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Palautumassa myyjälle; pidempi rivi lisää vain "ole hyvä ja odota". | "Returned to sender" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Palautumassa myyjälle; pidempi rivi lisää vain "ole hyvä ja odota". | Matkalla takaisin lähettäjälle |
 | `Pedido devolvido` | Palautettu myyjälle. | "Returned to sender" |
 | `Pedido descartado` | Epäonnistuneen toimituksen jälkeen paketti hävitettiin: sitä ei toimitettu eikä palautettu myyjälle. Kysy asiasta Shopeelta. | "Needs attention" |
 

@@ -44,7 +44,7 @@ Chronodiali escribe su seguimiento en francés. En el orden en que suelen aparec
 | `Le colis est retenu au hub.` | Requiere atención | El paquete está retenido en un centro. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Requiere atención | El paquete está dañado y no se puede entregar. |
 | `Le colis a été annulé.` | Requiere atención | El envío fue cancelado. |
-| `Le colis va être renvoyé à l'expéditeur.` | Devuelto al remitente | Va de vuelta a la tienda. |
+| `Le colis va être renvoyé à l'expéditeur.` | En camino de vuelta al remitente | Va de vuelta a la tienda. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Devuelto al remitente | Ya está de vuelta en la dirección de la tienda. |
 
 **No sale en chronodiali.ma.** La página oficial omite algunas de estas líneas: `Delivery Scheduled`, `Out For Delivery`, entregas fallidas, entregas canceladas o reprogramadas y `Le colis a été confié à un partenaire tiers.` Peek sí las muestra, por lo que su historial puede ser más completo.

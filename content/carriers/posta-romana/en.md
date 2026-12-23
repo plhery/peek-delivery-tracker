@@ -61,7 +61,7 @@ Poșta Română's tracker follows an item until it leaves Romania, and shows not
 
 **Delivered but not received.** Complain as above: the international form lists an undelivered item and missing contents among its reasons. See [delivered but not received](guide:delivered-not-received).
 
-**Returned.** `Returnat catre expeditor` means the item is going back to its sender. Peek shows it as "Returned to sender": see [returned to sender](guide:returned-to-sender).
+**Returned.** `Returnat catre expeditor` means the item is going back to its sender: see [returned to sender](guide:returned-to-sender).
 
 ## Poșta Română customer service and contact
 

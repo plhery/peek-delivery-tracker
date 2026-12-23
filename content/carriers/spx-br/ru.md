@@ -41,7 +41,7 @@ SPX пишет статусы на португальском языке; нек
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Передана курьеру для доставки по вашему адресу в ближайшие часы. | «Передана курьеру» |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Доставку не удалось завершить в этот день; SPX обещает повторить попытку по вашему адресу как можно скорее. См. попытки ниже. | «Попытка вручения» |
 | `Pedido entregue` | Доставлена. | «Доставлена» |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Возвращается продавцу; более длинная строка просто добавляет «пожалуйста, подождите». | «Возвращена отправителю» |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Возвращается продавцу; более длинная строка просто добавляет «пожалуйста, подождите». | Возвращается отправителю |
 | `Pedido devolvido` | Возвращена продавцу. | «Возвращена отправителю» |
 | `Pedido descartado` | После неудачной доставки посылку утилизировали: она не доставлена и не возвращена продавцу. Обратитесь в Shopee. | «Требует внимания» |
 

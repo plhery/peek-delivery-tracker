@@ -40,7 +40,7 @@ PTT's tracking service returns movement rows in Turkish with the PTT branch/prov
 | `PTT İŞYERİNDE` | Held at the named PTT office for collection (Peek surfaces that office as your pickup point). | "Ready for pickup" |
 | `KARGOMATA BIRAKILDI` | Placed in a PTT Kargomat 24/7 parcel locker for PIN pickup. | "Ready for pickup" |
 | `PTT İŞYERİNDE (MEVKUF) Elde Kalmış Gönderi` | Uncollected item held in office storage (*mevkuf*), often on return to the accepting branch. | "Needs attention" |
-| `İADE` | Being returned to the sender (typically followed by the reason, such as `Tanınmıyor`). | "Returned to sender" |
+| `İADE` | Being returned to the sender (typically followed by the reason, such as `Tanınmıyor`). | On its way back to the sender |
 | `TESLİM EDİLDİ` / `Gonderi teslim edildi (Gelen)` | Delivered and signed for. | "Delivered" |
 
 **Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it (omitting sender name, postage and the accepting and delivering offices).

@@ -33,7 +33,7 @@ A Chukou1 associa um estado global (`InProcess`, `InTransit`, `Delivered`) a eta
 | `Shipment is out for delivery` / `Out for Delivery` | Carregada para distribuição final pela transportadora de destino. | «Em distribuição» |
 | `Shipment is available for pickup` | Pronta para levantamento num posto dos correios ou ponto de recolha local. | «Pronta para levantamento» |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Tentativa de entrega falhada por morada errada, recusa ou impossibilidade de entrega. | «Tentativa de entrega» |
-| `Return To Sender`, `Delivered To Sender` | Em devolução ou devolvida ao remetente. | «Devolvida ao remetente» |
+| `Return To Sender`, `Delivered To Sender` | Em devolução ou devolvida ao remetente. | A caminho de volta ao remetente; `Delivered To Sender`: «Devolvida ao remetente» |
 | `Lost` | Incidente assinalado como extraviada em trânsito; contacta de imediato o teu vendedor. | «Precisa de atenção» |
 | `Shipment delivered to customer` / `Delivered` | Entregue pela parceira de destino (com nome de quem assinou quando registado). | «Entregue» |
 

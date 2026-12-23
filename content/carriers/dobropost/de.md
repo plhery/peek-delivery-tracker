@@ -33,8 +33,8 @@ DobroPost veröffentlicht Statusmeldungen auf Russisch zusammen mit internen Sta
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | Der Zoll hat die Freigabe verweigert; der Tracker nennt den Grund (z. B. Ware nicht für den Eigenbedarf). Prüfe dein DobroPost-Konto. | „Handlungsbedarf“ |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Weitergeleitete Inlandsscans von CDEK, Boxberry oder Russian Post auf dem Weg in deine Stadt. | „Unterwegs“ |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Im gewählten Abholpunkt oder Paketshop eingetroffen und abholbereit. | „Abholbereit“ |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Nicht am Abholpunkt abgeholt oder auf der letzten Etappe zurückgeschickt, auf dem Rückweg zu DobroPost (erneuter Versand möglich). | „Zurück an Absender“ |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Der Zoll hat die Freigabe abgelehnt und die Rücksendung nach China genehmigt. | „Zurück an Absender“ |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Nicht am Abholpunkt abgeholt oder auf der letzten Etappe zurückgeschickt: auf dem Rückweg zu DobroPost oder schon wieder dort (`RETURNED`); erneuter Versand möglich. | Auf dem Rückweg zum Absender; `RETURNED`: „Zurück an Absender“ |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Der Zoll hat die Freigabe abgelehnt und die Rücksendung nach China genehmigt. | Auf dem Rückweg zum Absender |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Am Abholpunkt abgeholt oder dem Empfänger zugestellt. | „Zugestellt“ |
 
 ## Laufzeiten, Tarife und DobroPost-PVZ-Abholpunkte

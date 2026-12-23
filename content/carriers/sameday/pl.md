@@ -35,7 +35,7 @@ Strony śledzenia Sameday otwierają się po rumuńsku, węgiersku lub bułgarsk
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Zlecono przekierowanie do punktu odbioru. |
 | `The parcel has been successfully delivered.` | Doręczona, także po wyjęciu z easybox. |
 
-`The courier will deliver the parcel soon` pojawia się również wtedy, gdy kurier wiezie paczkę do automatu easybox, a nie pod drzwi. PIN ani kod QR nigdy nie widnieją na stronie śledzenia — przychodzą tylko w aplikacji, e-mailu lub SMS-ie. Wpis o przekierowaniu może pojawić się, zanim Sameday fizycznie odbierze paczkę, a po wpisie o zwrocie `successfully delivered` oznacza doręczenie z powrotem do nadawcy. Nieudane doręczenie i zwrot do nadawcy też mają własne wpisy, które Peek oznacza jako „Próba doręczenia” i „Zwrócona nadawcy”.
+`The courier will deliver the parcel soon` pojawia się również wtedy, gdy kurier wiezie paczkę do automatu easybox, a nie pod drzwi. PIN ani kod QR nigdy nie widnieją na stronie śledzenia — przychodzą tylko w aplikacji, e-mailu lub SMS-ie. Wpis o przekierowaniu może pojawić się, zanim Sameday fizycznie odbierze paczkę, a po wpisie o zwrocie `successfully delivered` oznacza doręczenie z powrotem do nadawcy. Nieudane doręczenie (w Peek „Próba doręczenia”) i zwrot do nadawcy też mają własne wpisy.
 
 ## Easybox, SAMEDAY point i nieudane doręczenia
 

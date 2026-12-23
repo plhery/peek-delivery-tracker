@@ -33,7 +33,7 @@ Chukou1 associe un statut global (`InProcess`, `InTransit`, `Delivered`) à des 
 | `Shipment is out for delivery` / `Out for Delivery` | Chargé pour livraison finale par le transporteur de destination. | « En livraison » |
 | `Shipment is available for pickup` | Prêt à être retiré au bureau de poste local ou en point relais. | « Prêt à être retiré » |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Échec de tentative de livraison pour problème d’adresse, refus ou impossibilité de livrer. | « Tentative de livraison » |
-| `Return To Sender`, `Delivered To Sender` | Renvoyé ou restitué à l’expéditeur. | « Retourné à l’expéditeur » |
+| `Return To Sender`, `Delivered To Sender` | Renvoyé ou restitué à l’expéditeur. | En retour vers l’expéditeur ; `Delivered To Sender` : « Retourné à l’expéditeur » |
 | `Lost` | Incident signalé comme perdu en transit ; contacte immédiatement ton vendeur. | « À vérifier » |
 | `Shipment delivered to customer` / `Delivered` | Livré par le partenaire de destination (avec nom du signataire si enregistré). | « Livré » |
 

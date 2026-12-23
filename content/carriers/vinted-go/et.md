@@ -88,7 +88,7 @@ Vinted hoiatab, et andmepüük saabub ka SMS-iga; prantsuskeelne abi palub andme
 
 ## Vinted Go paki jälgimine Peekiga
 
-[Peek](/) loeb Vinted Go enda jälgimist ilma konto või sihtnumbrita: iga skaneeringu koos kellaajaga, iga sorteerimiskeskuse linna ja oma pealkirja („Ready for pickup“, „Delivered“). See nimetab pakiautomaadi või pakipunkti, kus pakk ootab, ning seejärel millal ja kust sa selle välja võtsid, kuid mitte naabruskonna punkte. Aadress, lahtiolekuajad ja järeletulemise tähtaeg jäävad Vinted Go lehele ning oodatavat tarnepäeva ei ole. Müüjale tagasi liikuv pakk näitab „Returned to sender“.
+[Peek](/) loeb Vinted Go enda jälgimist ilma konto või sihtnumbrita: iga skaneeringu koos kellaajaga, iga sorteerimiskeskuse linna ja oma pealkirja („Ready for pickup“, „Delivered“). See nimetab pakiautomaadi või pakipunkti, kus pakk ootab, ning seejärel millal ja kust sa selle välja võtsid, kuid mitte naabruskonna punkte. Aadress, lahtiolekuajad ja järeletulemise tähtaeg jäävad Vinted Go lehele ning oodatavat tarnepäeva ei ole. Skaneeringutest on näha ka see, kui pakk liigub müüjale tagasi.
 
 Peek nimetab Vinted Go kohe numbri puhul, mis algab tähtedega `VGS`. Sisesta üksnes 16-kohaline number ja Peek küsib Vinted Go-lt ja DHL eCommerce'ilt (mõne numbri puhul ka teistelt vedajatelt), kas nad seda tunnevad, nimetades Vinted Go, kui too tunneb, ning küsib TNT-lt alles siis, kui ükski neist ei tunne; `UW`-koodi kohta küsib ta Vinted Go-lt. Muidu vajuta „Change“ ja vali „Vinted Go“, või kleebi vintedgo.com jälgimislink, mis nimetab Vinted Go kohe.
 

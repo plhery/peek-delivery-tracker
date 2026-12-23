@@ -32,7 +32,7 @@ Liccardi 的追踪系统会同时发布数字结果码（*codici esito*）和意
 | `CONSEGNATA AL PUDO`（`6`）、`CHECK-IN AL PUDO`（`80`）、`SPEDIZIONE DEPOSITATA NEL LOCKER`（`11`）、`FERMO DEPOSITO`（`32`） | 已到达 PUDO 自提点、快递自提柜或当地 Liccardi 网点（*fermo deposito*），可供领取。 | “待取件” |
 | `ASSENTE`（`28`）、`INDIRIZZO ERRATO`（`40`）、`CONSEGNA NON ESEGUITA`（`43`）、`MANCA CONTRASSEGNO`（`44`）、`INDIRIZZO NON TROVATO`（`45`）、`CHIUSO`（`46`）、`GIRO DI CONSEGNA NON ULTIMATO`（`67`） | 未能完成派送（收件人不在、地址错误、未备妥货到付款金额、商家关门或派送路线未完成）。 | “派送未成功” |
 | `IN GIACENZA`（`35`）、`COLLO DANNEGGIATO`（`30`）、`MERCE RESPINTA`（`42`）、`SPEDIZIONE SMARRITA`（`54`）、`COLLO DISGUIDATO`（`68`）、`ORDINE SOSPESO: IN ATTESA DI ISTRUZIONI MITTENTE`（`76`）、`DISCONOSCIMENTO FIRMA`（`103`）、`CONTATTARE ASSISTENZA`（`107`） | 包裹处于滞留暂存状态等待寄件人放行指令（*giacenza*），或出现破损、拒收、错分、遗失或需联系客服处理。 | “需要留意” |
-| `RIENTRO AL MITTENTE`（`31`）、`IN CONSEGNA AL MITTENTE`（`53`）、`RESO A MITTENTE`（`8`） | 正在退回或已退回寄件人。 | “已退回寄件人” |
+| `RIENTRO AL MITTENTE`（`31`）、`IN CONSEGNA AL MITTENTE`（`53`）、`RESO A MITTENTE`（`8`） | 正在退回或已退回寄件人。 | 正在退回寄件人；`RESO A MITTENTE`：“已退回寄件人” |
 | `SPEDIZIONE CONSEGNATA`（`1`）、`SPEDIZIONE CONSEGNATA A COMMITTENTE`（`5`）、`SPEDIZIONE RITIRATA DA LOCKER DAL DESTINATARIO`（`12`） | 已由收件人签收或从快递自提柜取出。 | “已签收” |
 
 请注意，Liccardi 自身的进度条会将投入自提柜（`11`）视为已送达，而 Peek 会将 PUDO、自提柜和网点自提（*fermo deposito*）统一归为 **“待取件”**，直至收件人实际取走包裹（`12`）。

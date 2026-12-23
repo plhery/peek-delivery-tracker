@@ -33,8 +33,8 @@ DobroPost publie des jalons en russe accompagnés de codes internes — d’abor
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | La douane a refusé la mainlevée ; le suivi indique le motif, par exemple marchandise non destinée à un usage personnel. Vérifie ton compte DobroPost. | « À vérifier » |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Scans nationaux relayés de CDEK, Boxberry ou Russian Post en route vers ta ville. | « En transit » |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Arrivé au point relais ou agence choisie et prêt à être retiré. | « Prêt à être retiré » |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Non retiré au point relais ou renvoyé sur le dernier trajet, en retour vers DobroPost qui peut le réexpédier. | « Retourné à l’expéditeur » |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | La douane a refusé la mainlevée et autorisé le retour du colis en Chine. | « Retourné à l’expéditeur » |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Non retiré au point relais ou renvoyé sur le dernier trajet : en retour vers DobroPost ou déjà revenu là-bas (`RETURNED`) ; DobroPost peut le réexpédier. | En retour vers l’expéditeur ; `RETURNED` : « Retourné à l’expéditeur » |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | La douane a refusé la mainlevée et autorisé le retour du colis en Chine. | En retour vers l’expéditeur |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Retiré au point relais ou livré au destinataire. | « Livré » |
 
 ## Délais, tarifs et points de retrait DobroPost PVZ

@@ -61,7 +61,7 @@ Poșta Română 追踪系统仅跟进至邮件离开罗马尼亚，不会显示�
 
 **显示已签收但未收到。** 请按上述流程提交投诉：国际投诉表单将未送达与内件短少均列为受理原因。另见[显示已签收但未收到包裹](guide:delivered-not-received)（英文）。
 
-**退回发件人。** `Returnat catre expeditor` 表示邮件正退回发件人，Peek 会将其显示为“已退回寄件人”。详见[包裹退回发件人](guide:returned-to-sender)（英文）。
+**退回发件人。** `Returnat catre expeditor` 表示邮件正退回发件人。详见[包裹退回发件人](guide:returned-to-sender)（英文）。
 
 ## Poșta Română 客服与联系方式
 

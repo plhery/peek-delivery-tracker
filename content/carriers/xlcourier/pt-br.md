@@ -30,7 +30,7 @@ O rastreador da XLCourier atribui a cada leitura um código numérico (`100` a `
 | `600` (`Received`), `700` (`Pending Transit`), `800` (`In Transit`), `900` (`Scheduled`) | Chegou ao depósito local ou hub nacional da XLCourier, aguarda transferência, partiu do hub ou foi escalada para rota de entrega. | "Em trânsito" |
 | `1000` (`Out for Delivery`) | Carregada em um veículo da XLCourier para entrega hoje. | "Saiu para entrega" |
 | `1100` (`Delivery Failed`) | Tentativa de entrega não concluída (com motivo anexado quando informado). | "Tentativa de entrega" |
-| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Devolução agendada ou em retorno ao remetente. | "Devolvida ao remetente" |
+| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Devolução agendada, em retorno ao remetente ou já entregue a ele (`1500`). | A caminho de volta ao remetente; `1500`: "Devolvida ao remetente" |
 | `1570` (`Destroyed`) | Encomenda marcada como destruída no sistema; fale imediatamente com o vendedor. | "Precisa de atenção" |
 | `1600` (`Delivered`) | Entregue ao destinatário com assinatura eletrônica de POD. | "Entregue" |
 

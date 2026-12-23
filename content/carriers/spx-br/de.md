@@ -42,7 +42,7 @@ SPX gibt seine Statusmeldungen auf Portugiesisch aus (einzelne Zeilen auf Englis
 | `Pedido deve ser retirado na agência: …` | Das Paket liegt in der genannten Agentur zur Abholung bereit. | „Abholbereit“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …`, `Insucesso na entrega por endereço incorreto…` | Die Zustellung konnte an diesem Tag nicht abgeschlossen werden; SPX plant einen weiteren Versuch ein. | „Zustellversuch“ |
 | `Pedido entregue` | Zugestellt. | „Zugestellt“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Das Paket geht an den Verkäufer zurück; der Zusatz bittet lediglich um Geduld. | „Zurück an Absender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Das Paket geht an den Verkäufer zurück; der Zusatz bittet lediglich um Geduld. | Auf dem Rückweg zum Absender |
 | `Pedido devolvido` | Beim Verkäufer eingetroffen. | „Zurück an Absender“ |
 | `Pedido extraviado. Estorno será processado automaticamente.` | Sendung als verloren gemeldet; laut SPX erfolgt die Rückerstattung automatisch. | „Handlungsbedarf“ |
 | `Pedido descartado` | Nach gescheiterter Zustellung wurde das Paket entsorgt – weder zugestellt noch an den Händler zurückgesandt. Wende dich an Shopee. | „Handlungsbedarf“ |

@@ -30,7 +30,7 @@ XLCourier's tracker gives each scan a numeric event code (`100` to `1600`), a sh
 | `600` (`Received`), `700` (`Pending Transit`), `800` (`In Transit`), `900` (`Scheduled`) | Arrived at XLCourier's local depot or national hub, pending transfer, departed the hub or scheduled onto a delivery route. | "In transit" |
 | `1000` (`Out for Delivery`) | Loaded on an XLCourier vehicle for delivery today. | "Out for delivery" |
 | `1100` (`Delivery Failed`) | Delivery attempt could not be completed (with a reason appended where provided). | "Delivery attempted" |
-| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Scheduled for return or travelling back to the sender. | "Returned to sender" |
+| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Scheduled for return, travelling back to the sender, or back with them (`1500`). | On its way back to the sender; `1500`: "Returned to sender" |
 | `1570` (`Destroyed`) | Parcel marked destroyed in the carrier's system; contact the seller immediately. | "Needs attention" |
 | `1600` (`Delivered`) | Delivered to the recipient with electronic POD signature. | "Delivered" |
 

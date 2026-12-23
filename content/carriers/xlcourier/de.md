@@ -30,7 +30,7 @@ Der XLCourier-Tracker versieht jeden Scan mit einem numerischen Ereigniscode (`1
 | `600` (`Received`), `700` (`Pending Transit`), `800` (`In Transit`), `900` (`Scheduled`) | Im örtlichen Depot oder zentralen UK-Hub eingegangen, bereit zum Weitertransport, vom Hub abgefahren oder für eine Zustelltour eingeplant. | „Unterwegs“ |
 | `1000` (`Out for Delivery`) | Heute auf einem XLCourier-Fahrzeug zur Zustellung geladen. | „In Zustellung“ |
 | `1100` (`Delivery Failed`) | Zustellversuch gescheitert (mit Grund, sofern angegeben). | „Zustellversuch“ |
-| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Zur Rücksendung eingeplant oder auf dem Rückweg zum Absender. | „Zurück an Absender“ |
+| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Zur Rücksendung eingeplant, auf dem Rückweg zum Absender oder wieder bei ihm (`1500`). | Auf dem Rückweg zum Absender; `1500`: „Zurück an Absender“ |
 | `1570` (`Destroyed`) | Im System als vernichtet markiert; kontaktiere umgehend den Verkäufer. | „Handlungsbedarf“ |
 | `1600` (`Delivered`) | Mit elektronischer POD-Unterschrift beim Empfänger zugestellt. | „Zugestellt“ |
 

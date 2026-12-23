@@ -39,7 +39,7 @@ Celeritas publishes scan descriptions in Spanish. Peek keeps Celeritas's origina
 | `Pospuesta en punto` | Drop-off at the selected pickup point was postponed. | "Delivery attempted" |
 | `Disponible para recoger en agencia de transporte` | Held at the local transport agency for collection (kept for 7 days after a failed delivery attempt). | "Ready for pickup" |
 | `Envío entregado` | Delivered to you or collected at the pickup point. | "Delivered" |
-| `Devolución preparada en plataforma local` / `Devolución entregada en almacén de destino` | Return shipment prepared at the local hub or delivered back to the destination warehouse (also shown under the heading `ENVIO DEVUELTO`). | "Returned to sender" |
+| `Devolución preparada en plataforma local` / `Devolución entregada en almacén de destino` | Return shipment prepared at the local hub or delivered back to the destination warehouse (also shown under the heading `ENVIO DEVUELTO`). | On its way back to the sender; `Devolución entregada en almacén de destino`: "Returned to sender" |
 
 **Times.** Celeritas timestamps use local Spain time (`Europe/Madrid`) without a UTC offset.
 

@@ -45,7 +45,7 @@ Voici les libellés de scan que Peek lit chez DHL Express, dans l'anglais de DHL
 | `Delivered` | Livré | Il est livré. |
 | `Shipment is on hold` | À vérifier | DHL a arrêté l'envoi pour l'instant. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | À vérifier | Il a été trié vers le mauvais site et repart vers le bon, avec du retard. |
-| `Returned to shipper` | Retourné à l’expéditeur | Il repart chez l'expéditeur. |
+| `Returned to shipper` | En retour vers l’expéditeur | Il repart chez l'expéditeur. |
 
 ## Livraison DHL Express manquée
 

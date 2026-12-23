@@ -42,7 +42,7 @@ SPX rédige son suivi en portugais (avec quelques intitulés en anglais) ; certa
 | `Pedido deve ser retirado na agência: …` | Le colis attend d'être retiré par le destinataire dans l'agence indiquée. | « Prêt à être retiré » |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …`, `Insucesso na entrega por endereço incorreto…` | La livraison n'a pas pu aboutir ce jour-là ; SPX prévoit une nouvelle tentative à l'adresse indiquée. | « Tentative de livraison » |
 | `Pedido entregue` | Livré. | « Livré » |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Le colis repart vers le vendeur ; la seconde variante invite simplement à patienter. | « Retourné à l’expéditeur » |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Le colis repart vers le vendeur ; la seconde variante invite simplement à patienter. | En retour vers l’expéditeur |
 | `Pedido devolvido` | Rendu au vendeur. | « Retourné à l’expéditeur » |
 | `Pedido extraviado. Estorno será processado automaticamente.` | Colis déclaré égaré ; SPX indique que le remboursement sera traité automatiquement. | « À vérifier » |
 | `Pedido descartado` | Après un échec de livraison, le colis a été mis au rebut : ni livré ni retourné au vendeur. Contacte Shopee. | « À vérifier » |

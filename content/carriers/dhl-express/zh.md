@@ -43,7 +43,7 @@ DHL 会循环复用旧运单号：部分单号可能附带先前旧货件的扫�
 | `Delivered` | 已签收 | 包裹已送达。 |
 | `Shipment is on hold` | 需要留意 | DHL 暂时中止了该货件的流转。 |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | 需要留意 | 包裹被误分拣至错误站点，将转往正确目的地，因此会晚到。 |
-| `Returned to shipper` | 已退回寄件人 | 包裹正在退回发件人。 |
+| `Returned to shipper` | 正在退回寄件人 | 包裹正在退回发件人。 |
 
 ## DHL Express 派送未成功处理
 

@@ -35,7 +35,7 @@ Les suivis Sameday s’ouvrent en roumain, hongrois ou bulgare avec un sélecteu
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Une redirection vers un point de retrait a été demandée. |
 | `The parcel has been successfully delivered.` | Livré, y compris après retrait en easybox. |
 
-`The courier will deliver the parcel soon` apparaît aussi lorsque le livreur se rend à une consigne easybox, pas uniquement pour une livraison à domicile. Le code PIN ou QR de retrait n’est jamais affiché sur la page de suivi : il arrive uniquement dans l’application, par e-mail ou par SMS. Une ligne de redirection peut apparaître avant que Sameday n’ait le colis. Enfin, après une ligne de retour, `successfully delivered` signifie que le colis est revenu chez l’expéditeur. Un échec de livraison et un retour à l’expéditeur ont aussi leurs propres lignes, que Peek range sous « Tentative de livraison » et « Retourné à l’expéditeur ».
+`The courier will deliver the parcel soon` apparaît aussi lorsque le livreur se rend à une consigne easybox, pas uniquement pour une livraison à domicile. Le code PIN ou QR de retrait n’est jamais affiché sur la page de suivi : il arrive uniquement dans l’application, par e-mail ou par SMS. Une ligne de redirection peut apparaître avant que Sameday n’ait le colis. Enfin, après une ligne de retour, `successfully delivered` signifie que le colis est revenu chez l’expéditeur. Un échec de livraison (« Tentative de livraison » dans Peek) et un retour à l’expéditeur ont aussi leurs propres lignes.
 
 ## Consignes easybox, SAMEDAY points et livraisons manquées
 

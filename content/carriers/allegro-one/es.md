@@ -45,7 +45,7 @@ El seguimiento de Allegro publica cada escaneo en polaco o en inglés. En españ
 | `Parcel is awaiting pick-up` | Esperándote en la One Box o el One Punkt. | «Listo para recoger» |
 | `Parcel is awaiting pick-up — pick-up deadline is about to expire` | El plazo de recogida está por vencer (`Time for pick-up has been extended` si se amplió). | «Listo para recoger» |
 | `Time for parcel pick-up has expired` | Plazo agotado; vuelve al vendedor. | «Requiere atención» |
-| `Parcel has been returned to the sender` | De vuelta al vendedor («Requiere atención» si siguen pasos del retorno, «Devuelto al remitente» al cerrarse). | «Requiere atención» / «Devuelto al remitente» |
+| `Parcel has been returned to the sender` | Vuelve al vendedor; pese al texto, todavía no lo tiene. | En camino de vuelta al remitente |
 | `Parcel has been delivered` | Entregado en mano o retirado por ti en One Box o One Punkt. | «Entregado» |
 
 No existe un estado aparte tras retirar el paquete de la taquilla: también aparece `Parcel has been delivered`. `Parcel may be delivered with delay` y `Parcel delivery time has been arranged with the recipient` son avisos informativos («En tránsito»), `Parcel has been redirected to a different point` confirma tu cambio de punto, e incluso tras `No parcel` o `Parcel has been lost` pueden llegar escaneos posteriores si aparece.

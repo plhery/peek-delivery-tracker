@@ -88,7 +88,7 @@ Vinted brīdina, ka pikšķerēšana pienāk arī SMS veidā; tā palīdzība fr
 
 ## Vinted Go sūtījuma izsekošana ar Peek
 
-[Peek](/) lasa paša Vinted Go izsekošanu bez konta vai pasta indeksa: katru skenējumu ar tā laiku, katra šķirošanas centra pilsētu un savu virsrakstu („Ready for pickup“, „Delivered“). Tas nosauc pakomātu vai paku punktu, kurā sūtījums gaida, un pēc tam kad un kur to izņēmāt, bet ne apkaimes punktus. Adrese, darba laiks un saņemšanas termiņš paliek Vinted Go lapā, un paredzamās piegādes dienas nav. Sūtījums ceļā atpakaļ pie pārdevēja rāda „Returned to sender“.
+[Peek](/) lasa paša Vinted Go izsekošanu bez konta vai pasta indeksa: katru skenējumu ar tā laiku, katra šķirošanas centra pilsētu un savu virsrakstu („Ready for pickup“, „Delivered“). Tas nosauc pakomātu vai paku punktu, kurā sūtījums gaida, un pēc tam kad un kur to izņēmāt, bet ne apkaimes punktus. Adrese, darba laiks un saņemšanas termiņš paliek Vinted Go lapā, un paredzamās piegādes dienas nav. Ja sūtījums dodas atpakaļ pie pārdevēja, arī tas ir redzams skenējumos.
 
 Peek uzreiz nosauc Vinted Go numuram, kas sākas ar `VGS`. Ievadiet tikai 16 ciparu numuru, un Peek pajautā Vinted Go un DHL eCommerce (dažiem numuriem arī citiem pārvadātājiem), vai tie to pazīst, nosaucot Vinted Go, kad tas to pazīst, un jautā TNT tikai tad, ja neviens no tiem to nepazīst; par `UW` kodu tas jautā Vinted Go. Citādi nospiediet „Change“ un izvēlieties „Vinted Go“, vai ielīmējiet izsekošanas saiti no vintedgo.com, kas uzreiz nosauc Vinted Go.
 

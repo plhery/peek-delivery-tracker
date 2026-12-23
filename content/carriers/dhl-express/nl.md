@@ -43,7 +43,7 @@ Dit zijn de Engelse scanteksten die Peek van DHL Express uitleest, grofweg in de
 | `Delivered` | Delivered | Bezorgd. |
 | `Shipment is on hold` | Needs attention | DHL heeft de zending voorlopig tegengehouden. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Needs attention | Verkeerd gesorteerd; gaat met vertraging door naar de juiste bestemming. |
-| `Returned to shipper` | Returned to sender | Onderweg terug naar de afzender. |
+| `Returned to shipper` | Onderweg terug naar de afzender | Het pakket gaat terug naar de afzender. |
 
 ## Gemiste bezorging van DHL Express
 

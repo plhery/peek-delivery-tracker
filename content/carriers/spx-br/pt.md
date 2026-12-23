@@ -42,7 +42,7 @@ A SPX apresenta as leituras no português usado no Brasil (com algumas designaç
 | `Pedido deve ser retirado na agência: …` | O volume aguarda levantamento pelo destinatário na agência indicada. | «Pronta para levantamento» |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …`, `Insucesso na entrega por endereço incorreto…` | A entrega não pôde ser concluída nesse dia; a SPX reorganiza a volta para nova tentativa na morada. | «Tentativa de entrega» |
 | `Pedido entregue` | Entregue. | «Entregue» |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Segue de volta para o vendedor; a segunda variante apenas pede que aguardes. | «Devolvida ao remetente» |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Segue de volta para o vendedor; a segunda variante apenas pede que aguardes. | A caminho de volta ao remetente |
 | `Pedido devolvido` | Devolvida ao vendedor. | «Devolvida ao remetente» |
 | `Pedido extraviado. Estorno será processado automaticamente.` | Encomenda dada como extraviada; a SPX indica que o reembolso será processado automaticamente. | «Precisa de atenção» |
 | `Pedido descartado` | Após falha na entrega, o volume foi descartado: não foi entregue nem devolvido ao vendedor. Contacta a Shopee. | «Precisa de atenção» |

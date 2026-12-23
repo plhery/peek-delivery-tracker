@@ -33,8 +33,8 @@ DobroPost pubblica tappe in russo abbinate a codici interni — prima dal propri
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | La dogana ha rifiutato lo svincolo; il tracker indica il motivo, ad esempio merce non a uso personale. Controlla il tuo account DobroPost. | «Da controllare» |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Scansioni nazionali inoltrate di CDEK, Boxberry o Russian Post verso la tua città. | «In transito» |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Arrivato al punto di ritiro o ufficio scelto e pronto per il ritiro. | «Pronto per il ritiro» |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Non ritirato o rimandato indietro sull’ultima tratta, in rientro presso DobroPost che può rispedirlo. | «Restituito al mittente» |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | La dogana ha negato lo svincolo e autorizzato il reso del pacco in Cina. | «Restituito al mittente» |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Non ritirato o rimandato indietro sull’ultima tratta: in rientro presso DobroPost o già rientrato (`RETURNED`); DobroPost può rispedirlo. | In viaggio di ritorno al mittente; `RETURNED`: «Restituito al mittente» |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | La dogana ha negato lo svincolo e autorizzato il reso del pacco in Cina. | In viaggio di ritorno al mittente |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Ritirato al punto di consegna o consegnato al destinatario. | «Consegnato» |
 
 ## Tempi di consegna, tariffe e punti di ritiro DobroPost PVZ

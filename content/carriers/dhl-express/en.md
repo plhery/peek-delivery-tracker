@@ -43,7 +43,7 @@ These are scan wordings Peek reads from DHL Express, in DHL's English, roughly i
 | `Delivered` | Delivered | It's been delivered. |
 | `Shipment is on hold` | Needs attention | DHL has stopped the shipment for now. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Needs attention | It was sorted to the wrong facility and goes on to the right one, late. |
-| `Returned to shipper` | Returned to sender | It's going back to the sender. |
+| `Returned to shipper` | On its way back to the sender | It's going back to the sender. |
 
 ## Missed DHL Express delivery
 

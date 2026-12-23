@@ -41,7 +41,7 @@ SPX píše svoje sledovanie po portugalsky; niektoré riadky končia miestom za 
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | V rozvoze na vašu adresu počas najbližších hodín. | „Out for delivery“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Doručenie sa ten deň nepodarilo dokončiť; SPX uvádza, že sa na vašej adrese pokúsi znova čo najskôr. Pozri pokusy nižšie. | „Delivery attempted“ |
 | `Pedido entregue` | Doručené. | „Delivered“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Vracia sa späť predajcovi; dlhší riadok iba pridáva „prosím počkajte“. | „Returned to sender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Vracia sa späť predajcovi; dlhší riadok iba pridáva „prosím počkajte“. | Na ceste späť k odosielateľovi |
 | `Pedido devolvido` | Vrátené predajcovi. | „Returned to sender“ |
 | `Pedido descartado` | Po neúspešnom doručení bola zásielka zlikvidovaná: nebola doručená ani vrátená predajcovi. Opýtajte sa na ňu Shopee. | „Needs attention“ |
 

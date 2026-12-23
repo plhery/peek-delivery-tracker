@@ -50,9 +50,9 @@ BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich a
 | `ABSENT AFTER ATTEMPT.DELIVERY` | Der zustellende Paketdienst im Ausland hat dich nicht angetroffen; es folgt eine weitere Tour oder die Rücksendung. | „Zustellversuch“ |
 | `To collect at the parcel shop` | Der zustellende Paketdienst im Ausland hat es in seinem Paketshop hinterlegt. | „Abholbereit“ |
 | `DELIVERED` | Zugestellt. | „Zugestellt“ |
-| `RETURNED TO SENDER` | Es geht an den Absender zurück. | „Zurück an Absender“ |
+| `RETURNED TO SENDER` | Es geht an den Absender zurück. | Auf dem Rückweg zum Absender |
 
-`COLLECTED` ist BRTs Abholung beim Absender, nicht deine. Kam das Paket mit Chronopost oder DPD aus dem Ausland zu BRT, ist `COLLECTED` die Übergabe an BRT; Peek zeigt dann „Unterwegs“. Der consignee in `UNKNOWN/INCOMPLETE CONSIGNEE` bist du, der Empfänger; ein unbekannter Empfänger oder eine unvollständige Adresse ist einer der Gründe, aus denen BRT ein Paket einlagert (siehe unten). Folgt `DELIVERED` auf `RETURNED TO SENDER`, ist das Paket wieder beim Absender, nicht bei dir: Die Zeile lautet dann „Zugestellt“, Peek zeigt aber weiter „Zurück an Absender“.
+`COLLECTED` ist BRTs Abholung beim Absender, nicht deine. Kam das Paket mit Chronopost oder DPD aus dem Ausland zu BRT, ist `COLLECTED` die Übergabe an BRT; Peek zeigt dann „Unterwegs“. Der consignee in `UNKNOWN/INCOMPLETE CONSIGNEE` bist du, der Empfänger; ein unbekannter Empfänger oder eine unvollständige Adresse ist einer der Gründe, aus denen BRT ein Paket einlagert (siehe unten). Folgt `DELIVERED` auf `RETURNED TO SENDER`, ist das Paket wieder beim Absender, nicht bei dir: Peek zeigt dann „Zurück an Absender“.
 
 ## BRT-Paket nach Deutschland, Österreich oder in die Schweiz
 

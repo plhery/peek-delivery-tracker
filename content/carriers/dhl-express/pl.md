@@ -43,7 +43,7 @@ To skany, które Peek odczytuje z DHL Express, w angielskim brzmieniu DHL, mniej
 | `Delivered` | Dostarczona | Paczka została doręczona. |
 | `Shipment is on hold` | Wymaga uwagi | DHL na razie wstrzymał przesyłkę. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Wymaga uwagi | Paczka trafiła do złej placówki i z opóźnieniem jedzie do właściwej. |
-| `Returned to shipper` | Zwrócona nadawcy | Paczka wraca do nadawcy. |
+| `Returned to shipper` | W drodze powrotnej do nadawcy | Paczka wraca do nadawcy. |
 
 ## Doręczenie DHL Express: nieudana próba i zmiana dostawy
 

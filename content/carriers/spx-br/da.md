@@ -41,7 +41,7 @@ SPX skriver sin sporing på portugisisk; nogle linjer slutter med stedet efter e
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Ude til levering til din adresse i løbet af de næste par timer. | "Out for delivery" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Leveringen kunne ikke gennemføres den dag; SPX siger, at de vil forsøge igen på din adresse så snart de kan. Se leveringsforsøgene nedenfor. | "Delivery attempted" |
 | `Pedido entregue` | Leveret. | "Delivered" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Den er på vej tilbage til sælgeren; den længere linje tilføjer blot "vent venligst". | "Returned to sender" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Den er på vej tilbage til sælgeren; den længere linje tilføjer blot "vent venligst". | På vej tilbage til afsenderen |
 | `Pedido devolvido` | Returneret til sælgeren. | "Returned to sender" |
 | `Pedido descartado` | Efter en mislykket levering blev pakken bortskaffet: den blev hverken leveret eller returneret til sælgeren. Spørg Shopee om det. | "Needs attention" |
 

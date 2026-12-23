@@ -33,7 +33,7 @@ Chukou1 łączy ogólny status przesyłki (`InProcess`, `InTransit`, `Delivered`
 | `Shipment is out for delivery` / `Out for Delivery` | Wydana do końcowego doręczenia przez przewoźnika docelowego. | „W doręczeniu” |
 | `Shipment is available for pickup` | Gotowa do odbioru w lokalnym urzędzie pocztowym lub punkcie odbioru. | „Do odbioru” |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Próba doręczenia nie powiodła się z powodu błędnego adresu, odmowy albo niemożności doręczenia. | „Próba doręczenia” |
-| `Return To Sender`, `Delivered To Sender` | Zwracana do nadawcy lub dostarczona z powrotem nadawcy. | „Zwrócona nadawcy” |
+| `Return To Sender`, `Delivered To Sender` | Zwracana do nadawcy lub dostarczona z powrotem nadawcy. | W drodze powrotnej do nadawcy; `Delivered To Sender`: „Zwrócona nadawcy” |
 | `Lost` | Wyjątek oznaczony jako zagubiona w transporcie; natychmiast skontaktuj się ze sprzedawcą. | „Wymaga uwagi” |
 | `Shipment delivered to customer` / `Delivered` | Doręczona przez partnera w kraju docelowym (z nazwiskiem osoby odbierającej, jeśli je zapisano). | „Dostarczona” |
 

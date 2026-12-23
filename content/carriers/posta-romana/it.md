@@ -61,7 +61,7 @@ Il tracker di Poșta Română segue una spedizione fino all'uscita dalla Romania
 
 **Consegnato ma non ricevuto.** Presenta reclamo come sopra: il modulo internazionale elenca tra i motivi la mancata consegna e il contenuto mancante. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 
-**Restituito.** `Returnat catre expeditor` indica che l'invio torna al mittente. Peek lo mostra come «Restituito al mittente»: vedi [restituito al mittente](guide:returned-to-sender).
+**Restituito.** `Returnat catre expeditor` indica che l'invio torna al mittente: vedi [restituito al mittente](guide:returned-to-sender).
 
 ## Assistenza clienti e contatti Poșta Română
 

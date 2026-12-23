@@ -61,7 +61,7 @@ Le suivi de Poșta Română suit l'envoi jusqu'à sa sortie de Roumanie et n'aff
 
 **Indiqué livré mais non reçu.** Dépose une réclamation comme ci-dessus : le formulaire international inclut l'envoi non livré et le contenu manquant parmi ses motifs. Voir [livré mais non reçu](guide:delivered-not-received).
 
-**Retourné.** `Returnat catre expeditor` signifie que l'envoi retourne à son expéditeur. Peek l'affiche comme « Retourné à l’expéditeur » : voir [retourné à l'expéditeur](guide:returned-to-sender).
+**Retourné.** `Returnat catre expeditor` signifie que l'envoi retourne à son expéditeur : voir [retourné à l'expéditeur](guide:returned-to-sender).
 
 ## Service client et contact Poșta Română
 

@@ -35,7 +35,7 @@ I portali Sameday si aprono in rumeno, ungherese o bulgaro con selettore per l�
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Richiesto il reindirizzamento a un punto di ritiro. |
 | `The parcel has been successfully delivered.` | Consegnato, incluso il ritiro da un easybox. |
 
-`The courier will deliver the parcel soon` compare anche quando il corriere sta portando il pacco a un easybox, non solo a domicilio. PIN e codice QR non compaiono mai sulla pagina di tracciamento, solo in app, e-mail o SMS. Una riga di reindirizzamento può apparire prima che Sameday abbia il pacco, e dopo una riga di reso `successfully delivered` significa riconsegnato al mittente. Anche una consegna non riuscita e un reso al mittente hanno righe proprie, che Peek indica come «Tentativo di consegna» e «Restituito al mittente».
+`The courier will deliver the parcel soon` compare anche quando il corriere sta portando il pacco a un easybox, non solo a domicilio. PIN e codice QR non compaiono mai sulla pagina di tracciamento, solo in app, e-mail o SMS. Una riga di reindirizzamento può apparire prima che Sameday abbia il pacco, e dopo una riga di reso `successfully delivered` significa riconsegnato al mittente. Anche una consegna non riuscita («Tentativo di consegna» in Peek) e un reso al mittente hanno righe proprie.
 
 ## Easybox, SAMEDAY point e consegne mancate
 

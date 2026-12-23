@@ -41,7 +41,7 @@ SPX пише проследяването си на португалски; ня
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | На разнос към адреса ви в следващите няколко часа. | „Out for delivery“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Доставката не можа да бъде завършена този ден; SPX казва, че ще опита отново на адреса ви възможно най-скоро. Вижте опитите по-долу. | „Delivery attempted“ |
 | `Pedido entregue` | Доставена. | „Delivered“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Връща се към продавача; по-дългият ред само добавя „моля, изчакайте“. | „Returned to sender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Връща се към продавача; по-дългият ред само добавя „моля, изчакайте“. | Връща се към подателя |
 | `Pedido devolvido` | Върната на продавача. | „Returned to sender“ |
 | `Pedido descartado` | След неуспешна доставка пратката е била бракувана: нито е доставена, нито е върната на продавача. Попитайте Shopee за нея. | „Needs attention“ |
 

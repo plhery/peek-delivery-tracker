@@ -88,7 +88,7 @@ Vinted upozorava da fišing stiže i SMS-om; njegova francuska pomoć vas moli d
 
 ## Praćenje Vinted Go pošiljke pomoću Peeka
 
-[Peek](/) čita sopstveno praćenje Vinted Go-a, bez naloga ili poštanskog broja: svako skeniranje sa vremenom, grad svakog sortirnog centra i sopstveni naslov („Ready for pickup”, „Delivered”). Navodi paketomat ili paket-šop u kojem pošiljka čeka, a zatim kada i gde ste je preuzeli, ali ne i komšijske tačke. Adresa, radno vreme i rok za preuzimanje ostaju na stranici Vinted Go-a i nema očekivanog dana isporuke. Pošiljka koja se vraća prodavcu pokazuje „Returned to sender”.
+[Peek](/) čita sopstveno praćenje Vinted Go-a, bez naloga ili poštanskog broja: svako skeniranje sa vremenom, grad svakog sortirnog centra i sopstveni naslov („Ready for pickup”, „Delivered”). Navodi paketomat ili paket-šop u kojem pošiljka čeka, a zatim kada i gde ste je preuzeli, ali ne i komšijske tačke. Adresa, radno vreme i rok za preuzimanje ostaju na stranici Vinted Go-a i nema očekivanog dana isporuke. Skeniranja pokazuju i kada se pošiljka vraća prodavcu.
 
 Peek odmah imenuje Vinted Go za broj koji počinje sa `VGS`. Ukucajte sam 16-cifreni broj i Peek pita Vinted Go i DHL eCommerce (za neke brojeve i druge kurire) da li ga poznaju, navodeći Vinted Go kada ga poznaje, a TNT pita tek kada ga nijedan od njih ne poznaje; za `UW` kod pita Vinted Go. Inače pritisnite „Change” i izaberite „Vinted Go”, ili nalepite link za praćenje sa vintedgo.com, koji odmah imenuje Vinted Go.
 

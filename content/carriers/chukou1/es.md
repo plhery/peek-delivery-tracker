@@ -33,7 +33,7 @@ Chukou1 combina un estado global (`InProcess`, `InTransit`, `Delivered`) con hit
 | `Shipment is out for delivery` / `Out for Delivery` | Cargado para el reparto final por el transportista de destino. | «En reparto» |
 | `Shipment is available for pickup` | Listo para recoger en una oficina postal o punto de recogida local. | «Listo para recoger» |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Intento de entrega fallido por dirección errónea, rechazo o imposibilidad de entrega. | «Intento de entrega» |
-| `Return To Sender`, `Delivered To Sender` | De vuelta hacia el remitente o ya entregado al remitente. | «Devuelto al remitente» |
+| `Return To Sender`, `Delivered To Sender` | De vuelta hacia el remitente o ya entregado al remitente. | En camino de vuelta al remitente; `Delivered To Sender`: «Devuelto al remitente» |
 | `Lost` | Incidencia marcada como extraviado en tránsito; contacta enseguida con tu vendedor. | «Requiere atención» |
 | `Shipment delivered to customer` / `Delivered` | Entregado por el socio de destino (con nombre de quien firmó cuando se registra). | «Entregado» |
 

@@ -41,7 +41,7 @@ SPX skriver sin spårning på portugisiska; vissa rader slutar med platsen efter
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Ute för leverans till din adress inom de närmaste timmarna. | "Out for delivery" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Leveransen kunde inte slutföras den dagen; SPX säger att de försöker igen på din adress så snart de kan. Se leveransförsöken nedan. | "Delivery attempted" |
 | `Pedido entregue` | Levererat. | "Delivered" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Det är på väg tillbaka till säljaren; den längre raden lägger bara till "vänligen vänta". | "Returned to sender" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Det är på väg tillbaka till säljaren; den längre raden lägger bara till "vänligen vänta". | På väg tillbaka till avsändaren |
 | `Pedido devolvido` | Returnerat till säljaren. | "Returned to sender" |
 | `Pedido descartado` | Efter en misslyckad leverans kasserades paketet: det varken levererades eller returnerades till säljaren. Fråga Shopee om det. | "Needs attention" |
 

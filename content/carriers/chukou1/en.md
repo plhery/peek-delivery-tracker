@@ -33,7 +33,7 @@ Chukou1 pairs an overall shipment status (`InProcess`, `InTransit`, `Delivered`)
 | `Shipment is out for delivery` / `Out for Delivery` | Loaded for final delivery by the destination carrier. | "Out for delivery" |
 | `Shipment is available for pickup` | Ready to collect at a local post office or pickup point. | "Ready for pickup" |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Delivery attempt failed due to address issue, refusal or inability to deliver. | "Delivery attempted" |
-| `Return To Sender`, `Delivered To Sender` | Returned back toward or delivered back to the shipper. | "Returned to sender" |
+| `Return To Sender`, `Delivered To Sender` | Returned back toward or delivered back to the shipper. | On its way back to the sender; `Delivered To Sender`: "Returned to sender" |
 | `Lost` | Exception flagged as lost in transit; contact your seller immediately. | "Needs attention" |
 | `Shipment delivered to customer` / `Delivered` | Delivered by the destination partner (with signatory name where recorded). | "Delivered" |
 

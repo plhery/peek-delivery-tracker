@@ -88,7 +88,7 @@ Vinted varuje, že phishing prichádza aj cez SMS; jeho francúzsky pomocník v�
 
 ## Sledovanie balíka Vinted Go cez Peek
 
-[Peek](/) číta vlastné sledovanie Vinted Go bez účtu aj bez PSČ: každý sken s jeho časom, mesto každého triediaceho centra a vlastný nadpis („Ready for pickup“, „Delivered“). Uvádza názov boxu alebo výdajného miesta, kde balík čaká, a potom kedy a kde ste ho vyzdvihli, nie však susedské body. Adresa, otváracie hodiny a lehota na vyzdvihnutie zostávajú na stránke Vinted Go a neexistuje predpokladaný deň doručenia. Balík na ceste späť k predajcovi ukazuje „Returned to sender“.
+[Peek](/) číta vlastné sledovanie Vinted Go bez účtu aj bez PSČ: každý sken s jeho časom, mesto každého triediaceho centra a vlastný nadpis („Ready for pickup“, „Delivered“). Uvádza názov boxu alebo výdajného miesta, kde balík čaká, a potom kedy a kde ste ho vyzdvihli, nie však susedské body. Adresa, otváracie hodiny a lehota na vyzdvihnutie zostávajú na stránke Vinted Go a neexistuje predpokladaný deň doručenia. Skeny ukazujú aj to, keď sa balík vracia k predajcovi.
 
 Peek pomenuje Vinted Go okamžite pri čísle začínajúcom na `VGS`. Ak zadáte samotné 16-ciferné číslo, opýta sa Peek Vinted Go a DHL eCommerce (pri niektorých číslach aj ďalších dopravcov), či ho poznajú, uvedie Vinted Go, keď ho pozná, a na TNT sa opýta až vtedy, keď ho nepozná žiaden z nich; pri kóde `UW` sa pýta Vinted Go. Inak stlačte „Change“ a vyberte „Vinted Go“, alebo vložte sledovací odkaz z vintedgo.com, ktorý Vinted Go označí hneď.
 

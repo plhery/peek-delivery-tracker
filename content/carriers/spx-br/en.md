@@ -41,7 +41,7 @@ SPX writes its tracking in Portuguese; some lines end with the place after a col
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Out for delivery to your address, in the next few hours. | "Out for delivery" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | The delivery couldn't be completed that day; SPX says it will try again at your address as soon as it can. See the attempts below. | "Delivery attempted" |
 | `Pedido entregue` | Delivered. | "Delivered" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | It's going back to the seller; the longer line only adds "please wait". | "Returned to sender" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | It's going back to the seller; the longer line only adds "please wait". | On its way back to the sender |
 | `Pedido devolvido` | Returned to the seller. | "Returned to sender" |
 | `Pedido descartado` | After a failed delivery, the parcel was disposed of: it was neither delivered nor returned to the seller. Ask Shopee about it. | "Needs attention" |
 

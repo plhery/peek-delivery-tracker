@@ -44,7 +44,7 @@ Chronodiali 的追踪记录以法语书写，按包裹常见流程排列如下�
 | `Le colis est retenu au hub.` | 需要留意 | 包裹暂留在分拨中心。 |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | 需要留意 | 包裹破损，无法继续派送。 |
 | `Le colis a été annulé.` | 需要留意 | 该运单已被取消。 |
-| `Le colis va être renvoyé à l'expéditeur.` | 已退回寄件人 | 包裹即将退回商家。 |
+| `Le colis va être renvoyé à l'expéditeur.` | 正在退回寄件人 | 包裹即将退回商家。 |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | 已退回寄件人 | 包裹已退回商家地址。 |
 
 **chronodiali.ma 上不会显示的记录。** Chronodiali 自己的追踪页会隐藏部分节点，包括 `Delivery Scheduled`、`Out For Delivery`、派送失败、取消或改期记录，以及 `Le colis a été confié à un partenaire tiers.`。Peek 会把这些记录全部显示出来，因此 Peek 中的轨迹可能比 Chronodiali 的更长。

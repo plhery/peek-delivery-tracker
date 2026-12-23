@@ -35,7 +35,7 @@ Die Trackingseiten von Sameday öffnen auf Rumänisch, Ungarisch oder Bulgarisch
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Umleitung an eine Abholstelle beauftragt. |
 | `The parcel has been successfully delivered.` | Zugestellt – auch nach Entnahme aus einer easybox. |
 
-`The courier will deliver the parcel soon` erscheint auch dann, wenn der Fahrer eine easybox anfährt, nicht nur bei Haustürzustellung. PIN oder QR-Code stehen nie auf der Trackingseite, sondern nur in der App, E-Mail oder SMS. Eine Umleitungszeile kann schon auftauchen, bevor Sameday das Paket übernommen hat. Und nach einer Rücksendezeile bedeutet `successfully delivered`, dass das Paket wieder beim Absender angekommen ist. Auch ein gescheiterter Zustellversuch und eine Rücksendung haben eigene Zeilen; Peek ordnet sie als „Zustellversuch“ und „Zurück an Absender“ ein.
+`The courier will deliver the parcel soon` erscheint auch dann, wenn der Fahrer eine easybox anfährt, nicht nur bei Haustürzustellung. PIN oder QR-Code stehen nie auf der Trackingseite, sondern nur in der App, E-Mail oder SMS. Eine Umleitungszeile kann schon auftauchen, bevor Sameday das Paket übernommen hat. Und nach einer Rücksendezeile bedeutet `successfully delivered`, dass das Paket wieder beim Absender angekommen ist. Auch ein gescheiterter Zustellversuch (in Peek „Zustellversuch“) und eine Rücksendung haben eigene Zeilen.
 
 ## Easybox, SAMEDAY points und verpasste Zustellungen
 

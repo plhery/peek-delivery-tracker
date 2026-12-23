@@ -44,7 +44,7 @@ A Chronodiali escreve os registros de rastreio em francês. Na ordem habitual de
 | `Le colis est retenu au hub.` | Precisa de atenção | O pacote está retido em um centro de distribuição. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Precisa de atenção | A encomenda está danificada e não pode ser entregue. |
 | `Le colis a été annulé.` | Precisa de atenção | O envio foi cancelado. |
-| `Le colis va être renvoyé à l'expéditeur.` | Devolvida ao remetente | O pacote vai voltar para a loja. |
+| `Le colis va être renvoyé à l'expéditeur.` | A caminho de volta ao remetente | O pacote vai voltar para a loja. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Devolvida ao remetente | Voltou ao endereço da loja. |
 
 **O que não aparece em chronodiali.ma.** A página de rastreio da própria Chronodiali omite algumas dessas linhas: `Delivery Scheduled`, `Out For Delivery`, falhas de entrega, cancelamentos ou reagendamentos e `Le colis a été confié à un partenaire tiers.` O Peek exibe esses eventos, portanto seu histórico pode ser mais longo que o da Chronodiali.

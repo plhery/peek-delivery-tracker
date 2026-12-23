@@ -33,7 +33,7 @@ Chukou1 将整体状态（`InProcess`、`InTransit`、`Delivered`）与首程英
 | `Shipment is out for delivery` / `Out for Delivery` | 当地末端承运商已装车开始派送。 | “派送中” |
 | `Shipment is available for pickup` | 包裹已到达当地邮局或自提点等待领取。 | “待取件” |
 | `Wrong Address`、`Refused`、`Cannot be delivered` | 因地址有误、拒收或无法投递导致派送失败。 | “派送未成功” |
-| `Return To Sender`、`Delivered To Sender` | 正在退回寄件人或已退回并由寄件人签收。 | “已退回寄件人” |
+| `Return To Sender`、`Delivered To Sender` | 正在退回寄件人或已退回并由寄件人签收。 | 正在退回寄件人；`Delivered To Sender`：“已退回寄件人” |
 | `Lost` | 轨迹标记为在途丢失异常，请立即联系卖家。 | “需要留意” |
 | `Shipment delivered to customer` / `Delivered` | 已由目的国合作快递投递签收（如有记录会附签收人）。 | “已签收” |
 

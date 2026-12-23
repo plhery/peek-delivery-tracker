@@ -33,8 +33,8 @@ DobroPost publikuje etapy po rosyjsku wraz z wewnętrznymi kodami statusów — 
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | Urząd celny odmówił zwolnienia; śledzenie podaje przyczynę, np. towar nie do użytku osobistego. Sprawdź konto DobroPost. | „Wymaga uwagi” |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Przekazywane skany krajowe z CDEK, Boxberry lub Russian Post w drodze do Twojego miasta. | „W transporcie” |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Dotarła do wybranego punktu odbioru lub oddziału i czeka na odbiór. | „Do odbioru” |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Nieodebrana z punktu lub zwrócona na ostatnim odcinku, wraca do DobroPost, który może wysłać ją ponownie. | „Zwrócona nadawcy” |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Urząd celny odmówił zwolnienia i zezwolił na zwrot paczki do Chin. | „Zwrócona nadawcy” |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Nieodebrana z punktu lub zwrócona na ostatnim odcinku: wraca do DobroPost albo już tam wróciła (`RETURNED`); DobroPost może wysłać ją ponownie. | W drodze powrotnej do nadawcy; `RETURNED`: „Zwrócona nadawcy” |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | Urząd celny odmówił zwolnienia i zezwolił na zwrot paczki do Chin. | W drodze powrotnej do nadawcy |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Odebrana w punkcie odbioru lub doręczona odbiorcy. | „Dostarczona” |
 
 ## Czasy dostawy, taryfy i punkty odbioru DobroPost PVZ

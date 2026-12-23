@@ -44,7 +44,7 @@ Chronodiali scrive gli stati in francese. Nell’ordine in cui compaiono di soli
 | `Le colis est retenu au hub.` | Da controllare | Il pacco è trattenuto in un hub. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Da controllare | Il pacco è danneggiato e non può essere consegnato. |
 | `Le colis a été annulé.` | Da controllare | La spedizione è stata annullata. |
-| `Le colis va être renvoyé à l'expéditeur.` | Restituito al mittente | Sta tornando al negozio. |
+| `Le colis va être renvoyé à l'expéditeur.` | In viaggio di ritorno al mittente | Sta tornando al negozio. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Restituito al mittente | È rientrato all’indirizzo del negozio. |
 
 **Assente su chronodiali.ma.** La pagina ufficiale salta alcune di queste voci: `Delivery Scheduled`, `Out For Delivery`, i tentativi falliti, le consegne annullate o riprogrammate e `Le colis a été confié à un partenaire tiers.` Peek le mostra, quindi la cronologia può essere più lunga di quella di Chronodiali.

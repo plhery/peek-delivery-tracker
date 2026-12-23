@@ -42,7 +42,7 @@ SPX scrive gli aggiornamenti in portoghese (con qualche dicitura in inglese); al
 | `Pedido deve ser retirado na agência: …` | Il pacco attende il ritiro da parte del destinatario nell'agenzia indicata. | «Pronto per il ritiro» |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …`, `Insucesso na entrega por endereço incorreto…` | La consegna non è andata a buon fine in giornata; SPX riprogramma un nuovo tentativo all'indirizzo. | «Tentativo di consegna» |
 | `Pedido entregue` | Consegnato. | «Consegnato» |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Il pacco sta tornando al venditore; la variante più lunga invita solo ad attendere. | «Restituito al mittente» |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Il pacco sta tornando al venditore; la variante più lunga invita solo ad attendere. | In viaggio di ritorno al mittente |
 | `Pedido devolvido` | Rientrato al venditore. | «Restituito al mittente» |
 | `Pedido extraviado. Estorno será processado automaticamente.` | Pacco dichiarato smarrito; SPX segnala che il rimborso viene elaborato in automatico. | «Da controllare» |
 | `Pedido descartado` | Dopo una mancata consegna il pacco è stato smaltito: né consegnato né restituito al venditore. Contatta Shopee. | «Da controllare» |

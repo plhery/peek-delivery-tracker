@@ -30,7 +30,7 @@ Tracker XLCourier nadaje każdemu skanowi kod liczbowy (`100`–`1600`), krótki
 | `600` (`Received`), `700` (`Pending Transit`), `800` (`In Transit`), `900` (`Scheduled`) | Dotarła do lokalnego oddziału lub centralnego hubu XLCourier, czeka na przewóz, opuściła hub lub została zaplanowana na trasę doręczeń. | „W transporcie” |
 | `1000` (`Out for Delivery`) | Załadowana do pojazdu XLCourier do doręczenia dziś. | „W doręczeniu” |
 | `1100` (`Delivery Failed`) | Próba doręczenia nieudana (z dopisanym powodem, gdy jest dostępny). | „Próba doręczenia” |
-| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Zaplanowany zwrot lub powrót do nadawcy. | „Zwrócona nadawcy” |
+| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Zwrot zaplanowany, w drodze do nadawcy albo już u niego (`1500`). | W drodze powrotnej do nadawcy; `1500`: „Zwrócona nadawcy” |
 | `1570` (`Destroyed`) | Paczka oznaczona w systemie przewoźnika jako zniszczona; natychmiast skontaktuj się ze sprzedawcą. | „Wymaga uwagi” |
 | `1600` (`Delivered`) | Doręczona odbiorcy z elektronicznym podpisem POD. | „Dostarczona” |
 

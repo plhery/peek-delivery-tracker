@@ -50,9 +50,9 @@ Il tracciamento su vas.brt.it si apre in italiano e si può passare a English, F
 | – | `COLLECTED AT BRT LOCKER` | Ritirato dal locker. | «Consegnato» |
 | – | `To collect at the parcel shop` | All'estero: il corriere che lo consegna l'ha lasciato in un suo punto di ritiro. | «Pronto per il ritiro» |
 | – | `ABSENT AFTER ATTEMPT.DELIVERY` | All'estero: il corriere che lo consegna non ha trovato nessuno; seguirà un nuovo passaggio o il reso al mittente. | «Tentativo di consegna» |
-| `RESO MITTENTE` | `RETURNED TO SENDER` | Sta tornando al mittente. | «Restituito al mittente» |
+| `RESO MITTENTE` | `RETURNED TO SENDER` | Sta tornando al mittente. | In viaggio di ritorno al mittente |
 
-`RITIRATA` da sola è il ritiro dal mittente, non il tuo; se il pacco è arrivato dall'estero con Chronopost o DPD, è il passaggio a BRT e Peek mostra «In transito». Destinatario sconosciuto e indirizzo incompleto (in inglese `UNKNOWN/INCOMPLETE CONSIGNEE`: il «consignee» sei tu) sono tra i motivi per cui BRT mette un pacco in giacenza, e per correggere l'indirizzo serve il via libera del mittente. Un `CONSEGNATA` dopo `RESO MITTENTE` è il pacco tornato al mittente, anche se Peek mostra «Consegnato». Se la spedizione va all'estero sulla rete DPD, un riquadro DPD nel dettaglio dà accesso a Track e Tracing.
+`RITIRATA` da sola è il ritiro dal mittente, non il tuo; se il pacco è arrivato dall'estero con Chronopost o DPD, è il passaggio a BRT e Peek mostra «In transito». Destinatario sconosciuto e indirizzo incompleto (in inglese `UNKNOWN/INCOMPLETE CONSIGNEE`: il «consignee» sei tu) sono tra i motivi per cui BRT mette un pacco in giacenza, e per correggere l'indirizzo serve il via libera del mittente. Un `CONSEGNATA` dopo `RESO MITTENTE` è il pacco tornato al mittente: Peek mostra «Restituito al mittente». Se la spedizione va all'estero sulla rete DPD, un riquadro DPD nel dettaglio dà accesso a Track e Tracing.
 
 ## Pacco BRT non consegnato: giacenza, fermopoint e locker
 

@@ -30,7 +30,7 @@ XLCourier 追踪系统为每条扫描分配一个数字事件代码（`100` 至 
 | `600`（`Received`）、`700`（`Pending Transit`）、`800`（`In Transit`）、`900`（`Scheduled`） | 已抵达 XLCourier 当地站点或全国枢纽、待转运、离开枢纽或已排入派送路线。 | “运输中” |
 | `1000`（`Out for Delivery`） | 已装上 XLCourier 派送车，预计今日送达。 | “派送中” |
 | `1100`（`Delivery Failed`） | 派送尝试未成功（有提供时会附具体原因）。 | “派送未成功” |
-| `1200`（`Return Scheduled`）、`1300`（`Returning`）、`1400`（`Return Failed`）、`1500`（`Returned`） | 已安排退回或正在退回发件人。 | “已退回寄件人” |
+| `1200`（`Return Scheduled`）、`1300`（`Returning`）、`1400`（`Return Failed`）、`1500`（`Returned`） | 已安排退回、正在退回发件人，或已退回发件人（`1500`）。 | 正在退回寄件人；`1500`：“已退回寄件人” |
 | `1570`（`Destroyed`） | 包裹在承运商系统中被标记为销毁，请立即联系卖家。 | “需要留意” |
 | `1600`（`Delivered`） | 已交付收件人并采集电子 POD 签名。 | “已签收” |
 

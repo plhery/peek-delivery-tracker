@@ -44,7 +44,7 @@ Chronodiali publie son suivi en français. Voici les mentions habituelles dans l
 | `Le colis est retenu au hub.` | À vérifier | Le colis est retenu dans un hub. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | À vérifier | Le colis est endommagé et ne sera pas livré. |
 | `Le colis a été annulé.` | À vérifier | L’envoi a été annulé. |
-| `Le colis va être renvoyé à l'expéditeur.` | Retourné à l’expéditeur | Le colis repart vers la boutique. |
+| `Le colis va être renvoyé à l'expéditeur.` | En retour vers l’expéditeur | Le colis repart vers la boutique. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Retourné à l’expéditeur | Il est revenu à l’adresse de la boutique. |
 
 **Absent de chronodiali.ma.** La page de suivi officielle omet certaines de ces étapes : `Delivery Scheduled`, `Out For Delivery`, les échecs de livraison, les annulations ou reprogrammations et `Le colis a été confié à un partenaire tiers.` Peek les affiche, de sorte que son historique peut être plus complet que celui de Chronodiali.

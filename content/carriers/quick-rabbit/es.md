@@ -43,7 +43,7 @@ La página de seguimiento de Quick Rabbit se abre en español (también está en
 | `Potencialmente perdido` | `Under investigation`: Requiere atención | Quick Rabbit está comprobando dónde está el paquete. Puede que siga en camino. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located`: Requiere atención | Se da por perdido, o no está donde debería estar. |
 | `Incidencia logística` | `Logistics incident`: Requiere atención | Un problema en la entrega. La descripción de Quick Rabbit dice: «Puede solicitar el reembolso; nuestro equipo está revisando su caso.» |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`, `Returned to Sender`: Devuelto al remitente | Se prepara la devolución a la tienda, por ejemplo tras agotar los intentos de entrega previstos, y luego vuelve allí. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`: En camino de vuelta al remitente; `Returned to Sender`: Devuelto al remitente | Se prepara la devolución a la tienda, por ejemplo tras agotar los intentos de entrega previstos, y luego vuelve allí. |
 
 Algunas líneas solo dejan constancia de algo, y Peek las muestra sin cambiar el estado del paquete: `Cliente Solicitó Cambio de Dirección`, `No Se Pudo Contactar al Cliente`, `Almacén - Esperando Gestión de Cliente` (espera en el almacén a que atención al cliente resuelva una incidencia) o `Primer Intento de Entrega desde Almacén`, que dice que se ha programado un intento, pero no cómo ha ido.
 

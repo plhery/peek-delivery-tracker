@@ -43,7 +43,7 @@ La page de suivi Quick Rabbit s’ouvre en espagnol (l’anglais et le chinois s
 | `Potencialmente perdido` | `Under investigation` : À vérifier | Quick Rabbit vérifie où se trouve le colis. Il peut toujours être en cours d’acheminement. |
 | `Paquete perdido`, `No localizado` | `Lost Package`, `Not located` : À vérifier | Perdu, ou introuvable à l’endroit prévu. |
 | `Incidencia logística` | `Logistics incident` : À vérifier | Un incident de livraison. La note de Quick Rabbit indique « Puede solicitar el reembolso » (vous pouvez demander un remboursement) pendant que son équipe examine le dossier. |
-| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts`, `Returned to Sender` : Retourné à l’expéditeur | En retour vers la boutique, par exemple après les tentatives prévues, puis revenu chez l’expéditeur. |
+| `Preparado para Devolución`, `Devolución tras intentos estándar`, `Devuelto al Remitente` | `Prepared for Return`, `Return after standard attempts` : En retour vers l’expéditeur ; `Returned to Sender` : Retourné à l’expéditeur | En retour vers la boutique, par exemple après les tentatives prévues, puis revenu chez l’expéditeur. |
 
 Certaines lignes se contentent de consigner un événement : `Cliente Solicitó Cambio de Dirección` (vous avez demandé un changement d’adresse), `No Se Pudo Contactar al Cliente` (Quick Rabbit n’a pas réussi à vous joindre), `Almacén - Esperando Gestión de Cliente` (retenu à l’entrepôt en attendant que le service client règle un incident). `Primer Intento de Entrega desde Almacén` indique qu’une tentative a été programmée, pas son résultat. Peek affiche ces lignes sans modifier le statut du colis.
 

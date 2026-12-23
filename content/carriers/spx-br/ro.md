@@ -41,7 +41,7 @@ SPX își scrie urmărirea în portugheză; unele rânduri se termină cu locali
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Ieșit la livrare către adresa ta în următoarele ore. | „Out for delivery” |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Livrarea nu a putut fi finalizată în ziua respectivă; SPX spune că va încerca din nou la adresa ta cât mai curând posibil. Vezi încercările mai jos. | „Delivery attempted” |
 | `Pedido entregue` | Livrat. | „Delivered” |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Se întoarce la vânzător; rândul mai lung adaugă doar „te rugăm să aștepți”. | „Returned to sender” |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Se întoarce la vânzător; rândul mai lung adaugă doar „te rugăm să aștepți”. | Se întoarce la expeditor |
 | `Pedido devolvido` | Returnat vânzătorului. | „Returned to sender” |
 | `Pedido descartado` | După o livrare eșuată, coletul a fost eliminat: nu a fost nici livrat, nici returnat vânzătorului. Întreabă Shopee despre el. | „Needs attention” |
 

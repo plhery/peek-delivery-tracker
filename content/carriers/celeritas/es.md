@@ -39,7 +39,7 @@ Celeritas muestra sus estados en español. Peek conserva el texto original de ca
 | `Pospuesta en punto` | El depósito en el punto de recogida elegido se ha pospuesto. | «Intento de entrega» |
 | `Disponible para recoger en agencia de transporte` | Esperando recogida en la agencia de transporte local (se guarda 7 días tras un intento fallido). | «Listo para recoger» |
 | `Envío entregado` | Entregado en tu dirección o recogido en el punto elegido. | «Entregado» |
-| `Devolución preparada en plataforma local` / `Devolución entregada en almacén de destino` | Devolución tramitada en plataforma o entregada de vuelta al almacén de destino (también bajo el encabezado `ENVIO DEVUELTO`). | «Devuelto al remitente» |
+| `Devolución preparada en plataforma local` / `Devolución entregada en almacén de destino` | Devolución tramitada en plataforma o entregada de vuelta al almacén de destino (también bajo el encabezado `ENVIO DEVUELTO`). | En camino de vuelta al remitente; `Devolución entregada en almacén de destino`: «Devuelto al remitente» |
 
 **Horas.** Celeritas publica las horas en horario local de España (`Europe/Madrid`) sin desfase UTC explícito.
 

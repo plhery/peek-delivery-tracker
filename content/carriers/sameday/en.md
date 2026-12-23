@@ -35,7 +35,7 @@ Sameday's trackers open in Romanian, Hungarian or Bulgarian, with a switch to En
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Someone asked to send it to a pickup point instead. |
 | `The parcel has been successfully delivered.` | Delivered, including when you took it out of an easybox. |
 
-"The courier will deliver the parcel soon" also appears when the courier is heading to an easybox, not your door. The pickup PIN or QR code is never on the tracking page, only in the app, email or SMS. A missed delivery and a return to the sender have lines of their own, which Peek files under "Delivery attempted" and "Returned to sender". A redirection line can appear before Sameday has the parcel. And after a return line, "successfully delivered" means the parcel reached the sender.
+"The courier will deliver the parcel soon" also appears when the courier is heading to an easybox, not your door. The pickup PIN or QR code is never on the tracking page, only in the app, email or SMS. A missed delivery ("Delivery attempted" in Peek) and a return to the sender have lines of their own. A redirection line can appear before Sameday has the parcel. And after a return line, "successfully delivered" means the parcel reached the sender.
 
 ## Easybox, SAMEDAY points and missed deliveries
 

@@ -44,7 +44,7 @@ Le site de suivi de Vinted Go existe en sept langues, dont le français ; en Bel
 | `Le colis a été retiré par le destinataire` | Le colis a été retiré au point. | « Livré » |
 | `Colis retiré par le destinataire` | La dernière étape : c'est le « livré » de Vinted Go. | « Livré » |
 | `Colis introuvable dans la consigne` | Le colis n'est pas dans son casier. Signale-le sur Vinted. | « À vérifier » |
-| `Colis en cours de retour vers l'expéditeur` | Il repart chez le vendeur, par exemple parce que personne ne l'a retiré en 7 jours. | « Retourné à l’expéditeur » |
+| `Colis en cours de retour vers l'expéditeur` | Il repart chez le vendeur, par exemple parce que personne ne l'a retiré en 7 jours. | En retour vers l’expéditeur |
 
 `Colis expédié` ne veut pas dire que le colis est près de chez toi : le vendeur l'a seulement remis à Vinted Go. Et chez Vinted Go, un colis n'est « livré » qu'une fois retiré, pas quand il arrive dans la consigne. Si ton code ne marche pas, la FAQ de Vinted Go conseille de vérifier si le suivi indique déjà `Le colis est prêt à être retiré en consigne`.
 
@@ -94,7 +94,7 @@ Vinted prévient que l'hameçonnage passe aussi par SMS. Transfère les e-mails 
 
 ## Suivre un colis Vinted Go avec Peek
 
-[Peek](/) lit directement le suivi de Vinted Go, sans compte ni code postal. Il affiche chaque scan avec son heure et la ville de chaque centre de tri, sous un titre à lui (« Prêt à être retiré », « Livré »). Tant que le colis t'attend, Peek nomme la consigne ou le point relais ; une fois le colis retiré, il indique où et à quelle heure. Les voisins relais ne sont pas nommés, et l'adresse du point, ses horaires et la date limite de retrait restent sur la page de Vinted Go. Pas de date de livraison prévue non plus. Dès que le colis repart vers le vendeur, le titre passe à « Retourné à l’expéditeur ».
+[Peek](/) lit directement le suivi de Vinted Go, sans compte ni code postal. Il affiche chaque scan avec son heure et la ville de chaque centre de tri, sous un titre à lui (« Prêt à être retiré », « Livré »). Tant que le colis t'attend, Peek nomme la consigne ou le point relais ; une fois le colis retiré, il indique où et à quelle heure. Les voisins relais ne sont pas nommés, et l'adresse du point, ses horaires et la date limite de retrait restent sur la page de Vinted Go. Pas de date de livraison prévue non plus. Les scans indiquent aussi quand le colis repart vers le vendeur.
 
 Un numéro qui commence par `VGS`, Peek le reconnaît tout de suite comme Vinted Go. Si tu saisis seulement le numéro à 16 chiffres, Peek demande à Vinted Go et à DHL eCommerce (pour certains numéros, à d'autres transporteurs aussi) s'ils le connaissent, et retient Vinted Go si c'est lui qui le connaît ; si aucun ne le connaît, il demande en dernier à TNT. Pour un code `UW`, il interroge Vinted Go. Sinon, appuie sur « Changer » et choisis « Vinted Go », ou colle le lien de suivi vintedgo.com, avec ou sans la langue dedans : Vinted Go est reconnu tout de suite.
 

@@ -61,7 +61,7 @@ Poșta Română pobiera opłatę za przedstawienie do odprawy od takich przesył
 
 **Doręczona, ale nie dotarła.** Złóż reklamację jak wyżej: formularz międzynarodowy wymienia niedoręczoną przesyłkę i brak zawartości wśród powodów. Zobacz [doręczona, ale nie otrzymana](guide:delivered-not-received).
 
-**Zwrócona.** `Returnat catre expeditor` oznacza, że przesyłka wraca do nadawcy. Peek pokazuje ją jako „Zwrócona nadawcy”: zobacz [zwrot do nadawcy](guide:returned-to-sender).
+**Zwrócona.** `Returnat catre expeditor` oznacza, że przesyłka wraca do nadawcy: zobacz [zwrot do nadawcy](guide:returned-to-sender).
 
 ## Obsługa klienta i kontakt z Poșta Română
 

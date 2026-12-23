@@ -33,7 +33,7 @@ Chukou1 verbindet einen Gesamtstatus (`InProcess`, `InTransit`, `Delivered`) mit
 | `Shipment is out for delivery` / `Out for Delivery` | Vom Zustellpartner für die Auslieferung geladen. | „In Zustellung“ |
 | `Shipment is available for pickup` | Zur Abholung in einer örtlichen Postfiliale oder Abholstelle bereit. | „Abholbereit“ |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Zustellversuch wegen Adressfehler, Annahmeverweigerung oder Unzustellbarkeit fehlgeschlagen. | „Zustellversuch“ |
-| `Return To Sender`, `Delivered To Sender` | Auf dem Rückweg zum oder bereits zurück beim Absender. | „Zurück an Absender“ |
+| `Return To Sender`, `Delivered To Sender` | Auf dem Rückweg zum oder bereits zurück beim Absender. | Auf dem Rückweg zum Absender; `Delivered To Sender`: „Zurück an Absender“ |
 | `Lost` | Ausnahme als unterwegs verloren gemeldet; kontaktiere sofort deinen Verkäufer. | „Handlungsbedarf“ |
 | `Shipment delivered to customer` / `Delivered` | Vom Zustellpartner im Zielland zugestellt (ggf. mit Namen des Unterzeichners). | „Zugestellt“ |
 

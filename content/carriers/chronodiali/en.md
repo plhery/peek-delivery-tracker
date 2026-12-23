@@ -44,7 +44,7 @@ Chronodiali writes its tracking in French. In the order a parcel usually meets t
 | `Le colis est retenu au hub.` | Needs attention | The parcel is held at a hub. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Needs attention | The parcel is damaged and won't be delivered. |
 | `Le colis a été annulé.` | Needs attention | The shipment was cancelled. |
-| `Le colis va être renvoyé à l'expéditeur.` | Returned to sender | It's going back to the shop. |
+| `Le colis va être renvoyé à l'expéditeur.` | On its way back to the sender | It's going back to the shop. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Returned to sender | It's back at the shop's address. |
 
 **Not on chronodiali.ma.** Chronodiali's own tracking page skips some of these lines: `Delivery Scheduled`, `Out For Delivery`, the failed deliveries, the cancelled or rescheduled deliveries and `Le colis a été confié à un partenaire tiers.` Peek shows them, so its history can be longer than Chronodiali's.

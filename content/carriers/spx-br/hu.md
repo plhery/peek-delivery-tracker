@@ -41,7 +41,7 @@ Az SPX portugálul írja a nyomkövetését; néhány sor kettőspont után a he
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Kézbesítés alatt a címedre a következő néhány órában. | „Out for delivery” |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | A kézbesítést aznap nem sikerült befejezni; az SPX közli, hogy amint tud, újra megpróbálja a címeden. Lásd a kísérleteket alább. | „Delivery attempted” |
 | `Pedido entregue` | Kézbesítve. | „Delivered” |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Visszamegy az eladóhoz; a hosszabb sor csak annyit tesz hozzá, hogy „kérjük, várj”. | „Returned to sender” |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Visszamegy az eladóhoz; a hosszabb sor csak annyit tesz hozzá, hogy „kérjük, várj”. | Úton vissza a feladóhoz |
 | `Pedido devolvido` | Visszaküldve az eladónak. | „Returned to sender” |
 | `Pedido descartado` | Sikertelen kézbesítés után a csomagot megsemmisítették: sem nem kézbesítették, sem nem küldték vissza az eladónak. Kérdezz rá a Shopee-nál. | „Needs attention” |
 

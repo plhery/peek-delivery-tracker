@@ -41,7 +41,7 @@ updated: 2026-12-04
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Σε διανομή προς τη διεύθυνσή σας, μέσα στις επόμενες ώρες. | «Out for delivery» |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Η παράδοση δεν μπόρεσε να ολοκληρωθεί εκείνη την ημέρα· η SPX λέει ότι θα προσπαθήσει ξανά στη διεύθυνσή σας το συντομότερο δυνατό. Δείτε τις προσπάθειες παρακάτω. | «Delivery attempted» |
 | `Pedido entregue` | Παραδόθηκε. | «Delivered» |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Επιστρέφει στον πωλητή· η μεγαλύτερη γραμμή προσθέτει απλώς «παρακαλώ περιμένετε». | «Returned to sender» |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Επιστρέφει στον πωλητή· η μεγαλύτερη γραμμή προσθέτει απλώς «παρακαλώ περιμένετε». | Επιστρέφει στον αποστολέα |
 | `Pedido devolvido` | Επεστράφη στον πωλητή. | «Returned to sender» |
 | `Pedido descartado` | Μετά από αποτυχημένη παράδοση, το δέμα απορρίφθηκε: ούτε παραδόθηκε ούτε επιστράφηκε στον πωλητή. Ρωτήστε τη Shopee σχετικά. | «Needs attention» |
 

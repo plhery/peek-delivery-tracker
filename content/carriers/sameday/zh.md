@@ -35,7 +35,7 @@ Sameday 查询页默认以罗马尼亚语、匈牙利语或保加利亚语打开
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | 有人申请改投至自提点而非原地址。 |
 | `The parcel has been successfully delivered.` | 已签收，包括你从 easybox 取出包裹的情况。 |
 
-即使派送员正把包裹送往 easybox 而非你家门，也会显示“The courier will deliver the parcel soon”。取件 PIN 或二维码绝不会出现在轨迹查询页上，只会通过应用、邮件或短信发送。派送失败和退回寄件人各有独立记录，Peek 会将其归类为“派送未成功”和“已退回寄件人”。改投记录可能在 Sameday 尚未揽收包裹前就已出现。若退件记录之后再出现“successfully delivered”，表示包裹已退回给寄件人。
+即使派送员正把包裹送往 easybox 而非你家门，也会显示“The courier will deliver the parcel soon”。取件 PIN 或二维码绝不会出现在轨迹查询页上，只会通过应用、邮件或短信发送。派送失败（Peek 显示为“派送未成功”）和退回寄件人各有独立记录。改投记录可能在 Sameday 尚未揽收包裹前就已出现。若退件记录之后再出现“successfully delivered”，表示包裹已退回给寄件人。
 
 ## Easybox、SAMEDAY points 与未妥投处理
 

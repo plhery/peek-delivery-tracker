@@ -61,7 +61,7 @@ El rastreador de Poșta Română sigue el envío hasta que sale de Rumanía y no
 
 **Entregado pero no recibido.** Reclama como se indica arriba: el formulario internacional recoge el envío no entregado y la falta de contenido entre sus motivos. Ver [entregado pero no recibido](guide:delivered-not-received).
 
-**Devuelto.** `Returnat catre expeditor` significa que el envío vuelve al remitente. Peek lo muestra como «Devuelto al remitente»: ver [devuelto al remitente](guide:returned-to-sender).
+**Devuelto.** `Returnat catre expeditor` significa que el envío vuelve al remitente: ver [devuelto al remitente](guide:returned-to-sender).
 
 ## Atención al cliente y contacto de Poșta Română
 

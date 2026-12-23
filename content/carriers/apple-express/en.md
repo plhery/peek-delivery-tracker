@@ -37,7 +37,7 @@ Apple Express's tracking API returns English scan descriptions (and older Sprint
 | `Out for Delivery` / `Out for Delivery, second attempt` | On a driver's route for delivery today (including a re-attempt after a missed delivery). | "Out for delivery" |
 | `Exception - No Buzz Code` | The driver could not enter the building without a buzzer code; the parcel goes out for another attempt. | "Delivery attempted" |
 | `Delivered` / `Delivered - Left at door` | Delivery is complete. | "Delivered" |
-| `Return to Shipper` | The parcel is being returned to the sender (also triggered when the order state is `ReturntoOrigin`). | "Returned to sender" |
+| `Return to Shipper` | The parcel is being returned to the sender (also triggered when the order state is `ReturntoOrigin`). | On its way back to the sender |
 | `Cancelled` / `PackageLost` (order state) | Apple Express reports the order as cancelled or lost. | "Needs attention" |
 
 **Notification rows don't move the stage.** Apple Express logs administrative messages such as `Pending Delivery Notification Sent`, `Delivery Instructions Added`, `Delivery Notification Sent` and `Delivery Exception Notification Sent` alongside physical scans. Peek preserves the preceding scan's stage for these notice rows so they never overwrite your parcel's real status.

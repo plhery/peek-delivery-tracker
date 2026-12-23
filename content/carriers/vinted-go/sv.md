@@ -88,7 +88,7 @@ Vinted varnar för att nätfiske även kommer via SMS; dess franska hjälpsida b
 
 ## Spåra ett Vinted Go-paket med Peek
 
-[Peek](/) läser Vinted Go:s egen spårning, utan konto eller postnummer: varje skanning med sin tid, orten för varje sorteringscentral och en egen rubrik ("Ready for pickup", "Delivered"). Den anger vilket paketskåp eller ombud paketet väntar i och sedan när och var du hämtade det, men inte kvartersställen. Adress, öppettider och sista hämtningsdag finns kvar på Vinted Go:s sida, och det finns ingen förväntad leveransdag. Ett paket på väg tillbaka till säljaren visar "Returned to sender".
+[Peek](/) läser Vinted Go:s egen spårning, utan konto eller postnummer: varje skanning med sin tid, orten för varje sorteringscentral och en egen rubrik ("Ready for pickup", "Delivered"). Den anger vilket paketskåp eller ombud paketet väntar i och sedan när och var du hämtade det, men inte kvartersställen. Adress, öppettider och sista hämtningsdag finns kvar på Vinted Go:s sida, och det finns ingen förväntad leveransdag. Skanningarna visar också när ett paket är på väg tillbaka till säljaren.
 
 Peek anger Vinted Go direkt för ett nummer som börjar med `VGS`. Skriver du in det 16-siffriga numret ensamt frågar Peek Vinted Go och DHL eCommerce (för vissa nummer även andra transportörer) om de känner till det, anger Vinted Go när det gör det och frågar TNT först när ingen av dem gör det; en `UW`-kod frågar den Vinted Go om. Annars trycker du på "Change" och väljer "Vinted Go", eller klistrar in spårningslänken från vintedgo.com, som anger Vinted Go direkt.
 

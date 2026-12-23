@@ -33,7 +33,7 @@ Chukou1 abbina uno stato complessivo (`InProcess`, `InTransit`, `Delivered`) a t
 | `Shipment is out for delivery` / `Out for Delivery` | Caricato per la consegna finale dal corriere di destinazione. | «In consegna» |
 | `Shipment is available for pickup` | Pronto per il ritiro presso un ufficio postale o punto di ritiro locale. | «Pronto per il ritiro» |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Tentativo di consegna fallito per indirizzo errato, rifiuto o impossibilità di consegna. | «Tentativo di consegna» |
-| `Return To Sender`, `Delivered To Sender` | In rientro o riconsegnato al mittente. | «Restituito al mittente» |
+| `Return To Sender`, `Delivered To Sender` | In rientro o riconsegnato al mittente. | In viaggio di ritorno al mittente; `Delivered To Sender`: «Restituito al mittente» |
 | `Lost` | Eccezione segnalata come smarrito in transito; contatta subito il venditore. | «Da controllare» |
 | `Shipment delivered to customer` / `Delivered` | Consegnato dal partner di destinazione (con nome del firmatario se registrato). | «Consegnato» |
 

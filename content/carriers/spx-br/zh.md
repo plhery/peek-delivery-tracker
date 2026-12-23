@@ -41,7 +41,7 @@ SPX 巴西轨迹以葡萄牙语输出，部分节点在冒号后标注分拨中�
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | 派送员正前往你的地址派送，预计数小时内送达。 | “派送中” |
 | `Houve um imprevisto durante a entrega do seu pedido …`、`Um imprevisto ocorreu …` | 当日投递遇到突发情况未能完成，SPX 会尽快重新安排派送。 | “派送未成功” |
 | `Pedido entregue` | 包裹已送达签收。 | “已签收” |
-| `Pedido será devolvido ao vendedor`、`Pedido será devolvido ao vendedor. Por favor, aguarde.` | 包裹正在退回卖家。 | “已退回寄件人” |
+| `Pedido será devolvido ao vendedor`、`Pedido será devolvido ao vendedor. Por favor, aguarde.` | 包裹正在退回卖家。 | 正在退回寄件人 |
 | `Pedido devolvido` | 已退回给卖家。 | “已退回寄件人” |
 | `Pedido descartado` | 派送失败后包裹已被作废处理，既未送达也未退回卖家，请联系 Shopee。 | “需要留意” |
 

@@ -88,7 +88,7 @@ Vinted advarer om at phishing også kommer på SMS; den franske hjelpesiden ber 
 
 ## Spor en Vinted Go-pakke med Peek
 
-[Peek](/) leser Vinted Gos egen sporing, uten konto eller postnummer: hver skanning med tidspunktet, byen til hvert sorteringssenter og en egen overskrift («Ready for pickup», «Delivered»). Den navngir pakkeboksen eller pakkebutikken pakken venter i, og deretter når og hvor du hentet den, men ikke lokale hentepunkter. Adressen, åpningstidene og hentefristen blir liggende på Vinted Gos side, og det finnes ingen forventet leveringsdag. En pakke på vei tilbake til selgeren viser «Returned to sender».
+[Peek](/) leser Vinted Gos egen sporing, uten konto eller postnummer: hver skanning med tidspunktet, byen til hvert sorteringssenter og en egen overskrift («Ready for pickup», «Delivered»). Den navngir pakkeboksen eller pakkebutikken pakken venter i, og deretter når og hvor du hentet den, men ikke lokale hentepunkter. Adressen, åpningstidene og hentefristen blir liggende på Vinted Gos side, og det finnes ingen forventet leveringsdag. Skanningene viser også når en pakke er på vei tilbake til selgeren.
 
 Peek navngir Vinted Go med én gang for et nummer som starter med `VGS`. Skriv inn det 16-sifrede nummeret alene, så spør Peek Vinted Go og DHL eCommerce (for noen numre også andre transportører) om de kjenner det, navngir Vinted Go når den gjør det, og spør TNT først når ingen av dem gjør det; en `UW`-kode spør den Vinted Go om. Ellers trykker du på «Change» og velger «Vinted Go», eller limer inn sporingslenken fra vintedgo.com, som navngir Vinted Go med én gang.
 

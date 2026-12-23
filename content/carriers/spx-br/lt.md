@@ -41,7 +41,7 @@ SPX savo sekimo pranešimus rašo portugališkai; kai kurios eilutės baigiasi v
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Pristatoma Jūsų adresu per artimiausias kelias valandas. | „Out for delivery“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Pristatymo tą dieną užbaigti nepavyko; SPX nurodo, kad kuo greičiau bandys dar kartą Jūsų adresu. Žr. bandymus žemiau. | „Delivery attempted“ |
 | `Pedido entregue` | Pristatyta. | „Delivered“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Grąžinama pardavėjui; ilgesnė eilutė tik prideda „prašome palaukti“. | „Returned to sender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Grąžinama pardavėjui; ilgesnė eilutė tik prideda „prašome palaukti“. | Pakeliui atgal pas siuntėją |
 | `Pedido devolvido` | Grąžinta pardavėjui. | „Returned to sender“ |
 | `Pedido descartado` | Po nepavykusio pristatymo siunta buvo utilizuota: ji nei pristatyta, nei grąžinta pardavėjui. Pasiteiraukite Shopee. | „Needs attention“ |
 

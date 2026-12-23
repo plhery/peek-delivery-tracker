@@ -41,7 +41,7 @@ SPX savu izsekošanu raksta portugāļu valodā; dažas rindas beidzas ar vietu 
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Piegādes maršrutā uz Jūsu adresi tuvākajās stundās. | „Out for delivery“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Piegādi tajā dienā nevarēja pabeigt; SPX saka, ka mēģinās vēlreiz Jūsu adresē, cik drīz vien varēs. Skatīt mēģinājumus zemāk. | „Delivery attempted“ |
 | `Pedido entregue` | Piegādāts. | „Delivered“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Dodas atpakaļ pie pārdevēja; garākā rinda pievieno tikai „lūdzu, uzgaidiet“. | „Returned to sender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Dodas atpakaļ pie pārdevēja; garākā rinda pievieno tikai „lūdzu, uzgaidiet“. | Ceļā atpakaļ pie sūtītāja |
 | `Pedido devolvido` | Atgriezts pārdevējam. | „Returned to sender“ |
 | `Pedido descartado` | Pēc neveiksmīgas piegādes paka tika likvidēta: tā netika ne piegādāta, ne atgriezta pārdevējam. Jautājiet par to Shopee. | „Needs attention“ |
 

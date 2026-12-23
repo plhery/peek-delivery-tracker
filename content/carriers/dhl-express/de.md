@@ -43,7 +43,7 @@ Das sind Scan-Texte, die Peek von DHL Express liest, in DHLs Englisch, ungefähr
 | `Delivered` | Zugestellt | Es ist zugestellt. |
 | `Shipment is on hold` | Handlungsbedarf | DHL hat die Sendung vorerst angehalten. |
 | `Shipment arrived at incorrect facility. It will be sent to the correct destination` | Handlungsbedarf | Es wurde falsch sortiert und geht mit Verspätung zum richtigen Standort weiter. |
-| `Returned to shipper` | Zurück an Absender | Es geht zurück an den Versender. |
+| `Returned to shipper` | Auf dem Rückweg zum Absender | Es geht zurück an den Versender. |
 
 ## DHL Express Zustellung verpasst oder ändern
 

@@ -42,7 +42,7 @@ SPX publikuje komunikaty po portugalsku (z pojedynczymi wpisami po angielsku); c
 | `Pedido deve ser retirado na agência: …` | Przesyłka czeka na odbiór przez adresata we wskazanym punkcie *Agência Shopee*. | „Do odbioru” |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …`, `Insucesso na entrega por endereço incorreto…` | Tego dnia nie udało się doręczyć paczki; SPX zapowiada ponowną próbę pod wskazanym adresem. | „Próba doręczenia” |
 | `Pedido entregue` | Doręczono. | „Dostarczona” |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Paczka wraca do sprzedawcy; dłuższa wersja prosi jedynie o cierpliwość. | „Zwrócona nadawcy” |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Paczka wraca do sprzedawcy; dłuższa wersja prosi jedynie o cierpliwość. | W drodze powrotnej do nadawcy |
 | `Pedido devolvido` | Zwrócona sprzedawcy. | „Zwrócona nadawcy” |
 | `Pedido extraviado. Estorno será processado automaticamente.` | Przesyłka uznana za zagubioną; SPX informuje o automatycznym zwrocie pieniędzy. | „Wymaga uwagi” |
 | `Pedido descartado` | Po nieudanym doręczeniu paczka została zutylizowana — ani nie trafiła do odbiorcy, ani nie wróciła do sprzedawcy. Skontaktuj się z Shopee. | „Wymaga uwagi” |

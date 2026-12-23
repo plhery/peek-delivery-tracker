@@ -61,7 +61,7 @@ Das Tracking von Poșta Română folgt einer Sendung bis zum Verlassen Rumänien
 
 **Zugestellt, aber nicht erhalten.** Reklamiere wie oben beschrieben: Das internationale Formular nennt nicht zugestellte Sendungen und fehlenden Inhalt ausdrücklich als Gründe. Siehe [zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
-**Zurückgesendet.** `Returnat catre expeditor` heißt, die Sendung geht an den Absender zurück. Peek zeigt sie als „Zurück an Absender“: siehe [zurück an den Absender](guide:returned-to-sender).
+**Zurückgesendet.** `Returnat catre expeditor` heißt, die Sendung geht an den Absender zurück: siehe [zurück an den Absender](guide:returned-to-sender).
 
 ## Poșta Română Kundenservice und Kontakt
 

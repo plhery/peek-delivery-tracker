@@ -59,7 +59,7 @@ OCA 的 e-Pak 追踪服务以西班牙语播报状态，通常在短横线后附
 
 Peek 通过开源的 [universal-parcel-scraper OCA 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/oca)直接读取 OCA e-Pak 的 `Tracking_Pieza` 接口。每条扫描的阿根廷时间均按 `America/Argentina/Buenos_Aires`（`-03:00`）精准记录，网点名称会单独提取到地点栏，且行政性的 `Acuse digitalizado` 记录绝不会覆盖或干扰已完成的送达状态。OCA 的 e-Pak 数据不提供预计送达日期或包裹重量。
 
-Peek 将 OCA 状态映射为清晰阶段：**已生成面单**（`En proceso de Retiro`）、**已揽收**（`Retirado`）、**运输中**（分拣中心及网点转运）、**派送中**（`Programado para visita a domicilio` 与 `Visita a Domicilio en Curso`）、**派送未成功**（`No entregado` 与 `Reprogramado para nueva visita`）、**待取件**（`En Espera de Retiro por Sucursal`）、**已签收**（`Entregado`）以及**已退回寄件人**（`Devolución en Proceso` / `Devuelto al Remitente`）。
+Peek 将 OCA 状态映射为清晰阶段：**已生成面单**（`En proceso de Retiro`）、**已揽收**（`Retirado`）、**运输中**（分拣中心及网点转运）、**派送中**（`Programado para visita a domicilio` 与 `Visita a Domicilio en Curso`）、**派送未成功**（`No entregado` 与 `Reprogramado para nueva visita`）、**待取件**（`En Espera de Retiro por Sucursal`）、**已签收**（`Entregado`）以及**已退回寄件人**（`Devuelto al Remitente`）。`Devolución en Proceso` 表示包裹正在退回寄件人。
 
 当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 OCA 显示 `Programado para visita a domicilio` 或 `Visita a Domicilio en Curso` 当天，只要 OCA 的追踪系统有响应，Peek 会从阿根廷时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当OCA 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 

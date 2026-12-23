@@ -35,7 +35,7 @@ Os sites de seguimento da Sameday abrem em romeno, húngaro ou búlgaro, com op�
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Foi pedido reencaminhamento para um ponto de recolha. |
 | `The parcel has been successfully delivered.` | Entregue, incluindo após levantamento na easybox. |
 
-`The courier will deliver the parcel soon` surge também quando o estafeta segue para uma easybox, não apenas para entregas ao domicílio. O PIN ou código QR nunca consta na página de seguimento — chega apenas na app, por e-mail ou por SMS. Uma linha de redirecionamento pode surgir antes de a Sameday ter a encomenda e, após uma linha de devolução, `successfully delivered` significa entregue de volta ao remetente. Uma entrega falhada e uma devolução ao remetente também têm linhas próprias, que o Peek mostra como «Tentativa de entrega» e «Devolvida ao remetente».
+`The courier will deliver the parcel soon` surge também quando o estafeta segue para uma easybox, não apenas para entregas ao domicílio. O PIN ou código QR nunca consta na página de seguimento — chega apenas na app, por e-mail ou por SMS. Uma linha de redirecionamento pode surgir antes de a Sameday ter a encomenda e, após uma linha de devolução, `successfully delivered` significa entregue de volta ao remetente. Uma entrega falhada («Tentativa de entrega» no Peek) e uma devolução ao remetente também têm linhas próprias.
 
 ## Easybox, SAMEDAY points e entregas falhadas
 

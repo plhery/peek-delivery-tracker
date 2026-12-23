@@ -47,7 +47,7 @@ MailAmericas tags each scan with a leg-and-number code (such as `WH-1`, `AD-2` o
 | `LM-4` | Held at the local delivery office waiting for collection. | "Ready for pickup" |
 | `LM-3`, `LM-7`, `LM-9` | Delivery attempted without success — recipient absent or address problem. | "Delivery attempted" |
 | `PF-1` | Delivered to the recipient or delivery point. | "Delivered" |
-| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Returned after failed deliveries, received back at the return warehouse or marked there for disposal instead of a return (`RT-3`, which MailAmericas still sums up as returned). | "Returned to sender" |
+| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Returned after failed deliveries, received back at the return warehouse or marked there for disposal instead of a return (`RT-3`, which MailAmericas still sums up as returned). | `LM-5`, `RT-1`: on its way back to the sender; `PF-2`: "Returned to sender"; `RT-3`: "Needs attention" |
 | `Claim`, `Cancelled`, origin retention or customs intervention | Opened as a lost/damaged claim, cancelled, retained at origin or flagged for customs intervention. | "Needs attention" |
 
 Notice codes that record background checks — tax ID and buyer-details checks (`SM-1`, `SM-2`, `SM-4`, `SM-9`), prepaid import duty recorded (`AD-4`), informational notices (`AV-1`) and delivery moved to a later round (`LM-11`) — appear in the timeline without changing your parcel's current stage. When a branch takes a parcel back from a round under `DV-1` before another delivery attempt, Peek keeps the failed attempt rather than marking the parcel returned.

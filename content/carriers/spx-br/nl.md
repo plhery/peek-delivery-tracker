@@ -41,7 +41,7 @@ SPX schrijft zijn tracking in het Portugees; sommige regels eindigen met de plaa
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Onderweg voor bezorging naar jouw adres, binnen de komende uren. | "Out for delivery" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | De bezorging kon die dag niet worden voltooid; SPX zegt zo snel mogelijk opnieuw op jouw adres te proberen. Zie de pogingen hieronder. | "Delivery attempted" |
 | `Pedido entregue` | Bezorgd. | "Delivered" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Gaat terug naar de verkoper; de langere regel voegt alleen "even geduld" toe. | "Returned to sender" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Gaat terug naar de verkoper; de langere regel voegt alleen "even geduld" toe. | Onderweg terug naar de afzender |
 | `Pedido devolvido` | Teruggestuurd naar de verkoper. | "Returned to sender" |
 | `Pedido descartado` | Na een mislukte bezorging is het pakket afgevoerd: het werd noch bezorgd noch teruggestuurd naar de verkoper. Vraag Shopee ernaar. | "Needs attention" |
 

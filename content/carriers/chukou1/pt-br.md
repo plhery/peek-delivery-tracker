@@ -33,7 +33,7 @@ A Chukou1 combina um status geral (`InProcess`, `InTransit`, `Delivered`) com ma
 | `Shipment is out for delivery` / `Out for Delivery` | Saiu para entrega final com a transportadora de destino. | "Saiu para entrega" |
 | `Shipment is available for pickup` | Pronto para retirada em agência postal ou ponto de retirada local. | "Pronta para retirada" |
 | `Wrong Address`, `Refused`, `Cannot be delivered` | Entrega não realizada por erro de endereço, recusa ou impossibilidade de entrega. | "Tentativa de entrega" |
-| `Return To Sender`, `Delivered To Sender` | Em retorno ou devolvido ao remetente. | "Devolvida ao remetente" |
+| `Return To Sender`, `Delivered To Sender` | Em retorno ou devolvido ao remetente. | A caminho de volta ao remetente; `Delivered To Sender`: "Devolvida ao remetente" |
 | `Lost` | Exceção marcada como extraviada em trânsito; fale imediatamente com o vendedor. | "Precisa de atenção" |
 | `Shipment delivered to customer` / `Delivered` | Entregue pela parceira de destino (com nome de quem assinou quando registrado). | "Entregue" |
 

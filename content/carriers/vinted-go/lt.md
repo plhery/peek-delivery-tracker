@@ -88,7 +88,7 @@ Vinted įspėja, kad sukčiavimas (phishing) ateina ir SMS žinutėmis; prancūz
 
 ## Vinted Go siuntos sekimas su Peek
 
-[Peek](/) skaito paties Vinted Go sekimą be paskyros ar pašto kodo: kiekvieną skenavimą su jo laiku, kiekvieno rūšiavimo centro miestą ir savo antraštę („Ready for pickup“, „Delivered“). Jis nurodo paštomatą arba siuntų punktą, kuriame siunta laukia, tada kada ir kur ją atsiėmėte, bet ne kaimynystės taškus. Adresas, darbo laikas ir atsiėmimo terminas lieka Vinted Go puslapyje, o numatomos pristatymo dienos nėra. Pardavėjui grįžtanti siunta rodo „Returned to sender“.
+[Peek](/) skaito paties Vinted Go sekimą be paskyros ar pašto kodo: kiekvieną skenavimą su jo laiku, kiekvieno rūšiavimo centro miestą ir savo antraštę („Ready for pickup“, „Delivered“). Jis nurodo paštomatą arba siuntų punktą, kuriame siunta laukia, tada kada ir kur ją atsiėmėte, bet ne kaimynystės taškus. Adresas, darbo laikas ir atsiėmimo terminas lieka Vinted Go puslapyje, o numatomos pristatymo dienos nėra. Jei siunta grįžta pardavėjui, tai irgi matyti iš skenavimų.
 
 Peek iškart įvardija Vinted Go numeriui, prasidedančiam `VGS`. Įveskite tik 16 skaitmenų numerį ir Peek paklausia Vinted Go bei DHL eCommerce (kai kuriems numeriams ir kitų vežėjų), ar jie jį žino, įvardija Vinted Go, kai šis jį žino, ir paklausia TNT tik tada, kai nė vienas jų jo nežino; dėl `UW` kodo paklausia Vinted Go. Kitu atveju paspauskite „Change“ ir pasirinkite „Vinted Go“, arba įklijuokite sekimo nuorodą iš vintedgo.com, kuri iškart nurodo Vinted Go.
 

@@ -50,9 +50,9 @@ O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou a
 | `ABSENT AFTER ATTEMPT.DELIVERY` | O parceiro estrangeiro não encontrou ninguém; segue-se nova volta ou devolução. | «Tentativa de entrega» |
 | `To collect at the parcel shop` | Deixada na loja de recolha do parceiro estrangeiro. | «Pronta para levantamento» |
 | `DELIVERED` | Entregue. | «Entregue» |
-| `RETURNED TO SENDER` | A regressar ao remetente. | «Devolvida ao remetente» |
+| `RETURNED TO SENDER` | A regressar ao remetente. | A caminho de volta ao remetente |
 
-Três notas: `COLLECTED` é a recolha no vendedor, e se a encomenda entrou em Itália pela [Chronopost](carrier:chronopost) ou DPD assinala a passagem à BRT («Em trânsito»). Um `FOR DELIVERY` num armazém DPD estrangeiro representa a entrega a essa rede («Em trânsito»). E se `DELIVERED` surgir após `RETURNED TO SENDER`, o volume regressou ao remetente: a linha indica «Entregue», mas a etapa no Peek mantém-se «Devolvida ao remetente».
+Três notas: `COLLECTED` é a recolha no vendedor, e se a encomenda entrou em Itália pela [Chronopost](carrier:chronopost) ou DPD assinala a passagem à BRT («Em trânsito»). Um `FOR DELIVERY` num armazém DPD estrangeiro representa a entrega a essa rede («Em trânsito»). E se `DELIVERED` surgir após `RETURNED TO SENDER`, a encomenda já voltou ao remetente: o Peek mostra «Devolvida ao remetente».
 
 ## Encomenda da BRT de Itália para Portugal (e fora da UE)
 

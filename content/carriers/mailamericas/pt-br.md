@@ -47,7 +47,7 @@ A MailAmericas marca cada movimentação com um código de etapa e número (como
 | `LM-4` | Disponível na unidade local aguardando retirada. | "Pronta para retirada" |
 | `LM-3`, `LM-7`, `LM-9` | Tentativa de entrega sem sucesso — destinatário ausente ou problema no endereço. | "Tentativa de entrega" |
 | `PF-1` | Entregue ao destinatário ou no ponto de entrega. | "Entregue" |
-| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Devolvida após tentativas sem sucesso, recebida de volta no armazém de devolução ou marcada ali para descarte em vez de devolução (`RT-3`, que a MailAmericas continua resumindo como devolvida). | "Devolvida ao remetente" |
+| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Devolvida após tentativas sem sucesso, recebida de volta no armazém de devolução ou marcada ali para descarte em vez de devolução (`RT-3`, que a MailAmericas continua resumindo como devolvida). | `LM-5`, `RT-1`: a caminho de volta ao remetente; `PF-2`: "Devolvida ao remetente"; `RT-3`: "Precisa de atenção" |
 | `Claim`, `Cancelled`, retenção na origem ou intervenção aduaneira | Sinistro aberto por perda ou dano, cancelada, retida na origem ou em intervenção aduaneira. | "Precisa de atenção" |
 
 Códigos administrativos e informativos — verificações do CPF/documento fiscal e dos dados do comprador (`SM-1`, `SM-2`, `SM-4`, `SM-9`), registro de imposto pré-pago (`AD-4`), avisos (`AV-1`) e entrega movida para outra rota (`LM-11`) — aparecem no histórico sem alterar a etapa atual da encomenda.

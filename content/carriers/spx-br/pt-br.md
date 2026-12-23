@@ -41,7 +41,7 @@ O rastreio da SPX vem em português; alguns status terminam com o local depois d
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Saiu para entrega e deve chegar nas próximas horas. | "Saiu para entrega" |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | A entrega não pôde ser concluída naquele dia; a SPX diz que vai tentar de novo no seu endereço o quanto antes. Veja as tentativas abaixo. | "Tentativa de entrega" |
 | `Pedido entregue` | A SPX registrou a entrega. | "Entregue" |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | O pacote vai voltar para o vendedor; a segunda linha só pede para aguardar. | "Devolvida ao remetente" |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | O pacote vai voltar para o vendedor; a segunda linha só pede para aguardar. | A caminho de volta ao remetente |
 | `Pedido devolvido` | O pacote voltou para o vendedor. | "Devolvida ao remetente" |
 | `Pedido descartado` | Depois de uma entrega sem sucesso, o pacote foi descartado: não foi entregue nem devolvido ao vendedor. Fale com a Shopee. | "Precisa de atenção" |
 

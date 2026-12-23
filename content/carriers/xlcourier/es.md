@@ -30,7 +30,7 @@ El rastreador de XLCourier asigna a cada escaneo un código numérico (`100` a `
 | `600` (`Received`), `700` (`Pending Transit`), `800` (`In Transit`), `900` (`Scheduled`) | Llegado al depósito local o centro nacional de XLCourier, pendiente de transferencia, salido del hub o programado en una ruta de reparto. | «En tránsito» |
 | `1000` (`Out for Delivery`) | Cargado en un vehículo de XLCourier para reparto hoy. | «En reparto» |
 | `1100` (`Delivery Failed`) | No se pudo completar el intento de entrega (con el motivo si consta). | «Intento de entrega» |
-| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Devolución programada o en camino de vuelta al remitente. | «Devuelto al remitente» |
+| `1200` (`Return Scheduled`), `1300` (`Returning`), `1400` (`Return Failed`), `1500` (`Returned`) | Devolución programada, en camino de vuelta al remitente o ya en su poder (`1500`). | En camino de vuelta al remitente; `1500`: «Devuelto al remitente» |
 | `1570` (`Destroyed`) | Paquete marcado como destruido en el sistema del transportista; contacta de inmediato con el vendedor. | «Requiere atención» |
 | `1600` (`Delivered`) | Entregado al destinatario con firma electrónica POD. | «Entregado» |
 

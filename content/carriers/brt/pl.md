@@ -50,9 +50,9 @@ Jeśli BRT nic nie znajduje, sprawdź, czy nie ma literówki, lub poczekaj, aż 
 | `ABSENT AFTER ATTEMPT.DELIVERY` | Zagraniczny partner nikogo nie zastał podczas doręczenia; nastąpi kolejna próba albo zwrot. | „Próba doręczenia” |
 | `To collect at the parcel shop` | Zagraniczny partner przekazał paczkę do swojego punktu odbioru. | „Do odbioru” |
 | `DELIVERED` | Doręczona. | „Dostarczona” |
-| `RETURNED TO SENDER` | Przesyłka wraca do nadawcy. | „Zwrócona nadawcy” |
+| `RETURNED TO SENDER` | Przesyłka wraca do nadawcy. | W drodze powrotnej do nadawcy |
 
-Warto pamiętać o trzech szczegółach: `COLLECTED` to odbiór od sprzedawcy, a nie przez ciebie; jeśli paczkę przywiózł do Włoch z zagranicy [Chronopost](carrier:chronopost) lub DPD, `COLLECTED` oznacza przekazanie jej do BRT i w Peek wyświetla się jako „W transporcie”. Podobnie `FOR DELIVERY` w zagranicznym oddziale DPD oznacza przekazanie paczki tej sieci („W transporcie”). Z kolei gdy `DELIVERED` pojawia się po `RETURNED TO SENDER`, paczka wróciła do nadawcy: wiersz zdarzenia ma opis „Dostarczona”, ale ogólny etap w Peek pozostaje „Zwrócona nadawcy”.
+Warto pamiętać o trzech szczegółach: `COLLECTED` to odbiór od sprzedawcy, a nie przez ciebie; jeśli paczkę przywiózł do Włoch z zagranicy [Chronopost](carrier:chronopost) lub DPD, `COLLECTED` oznacza przekazanie jej do BRT i w Peek wyświetla się jako „W transporcie”. Podobnie `FOR DELIVERY` w zagranicznym oddziale DPD oznacza przekazanie paczki tej sieci („W transporcie”). Z kolei gdy `DELIVERED` pojawia się po `RETURNED TO SENDER`, paczka wróciła do nadawcy: Peek pokazuje „Zwrócona nadawcy”.
 
 ## Paczka BRT z Włoch do Polski
 

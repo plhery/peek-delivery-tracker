@@ -33,8 +33,8 @@ A DobroPost publica movimentações em russo acompanhadas de códigos internos d
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | A alfândega recusou a liberação; o rastreador informa o motivo, como mercadoria não destinada a uso pessoal. Verifique sua conta DobroPost. | "Precisa de atenção" |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Leituras domésticas de trânsito repassadas pela CDEK, Boxberry ou Russian Post rumo à sua cidade. | "Em trânsito" |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (CDEK), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Chegou à agência ou ponto de retirada escolhido e está pronta para coleta. | "Pronta para retirada" |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Não retirada no ponto de coleta ou devolvida no trecho final, retornando à DobroPost, que pode reenviá-la. | "Devolvida ao remetente" |
-| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | A alfândega recusou a liberação e autorizou o retorno da encomenda à China. | "Devolvida ao remetente" |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Não retirada no ponto de coleta ou devolvida no trecho final: retornando à DobroPost ou já de volta lá (`RETURNED`); a DobroPost pode reenviá-la. | A caminho de volta ao remetente; `RETURNED`: "Devolvida ao remetente" |
+| `RELEASE_OF_GOODS_CUSTOMS_PAYMENTS_PAID` (`Возврат в Китай разрешен`) | A alfândega recusou a liberação e autorizou o retorno da encomenda à China. | A caminho de volta ao remetente |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Retirada no ponto de coleta ou entregue ao destinatário. | "Entregue" |
 
 ## Prazos de entrega, tarifas e pontos de retirada PVZ da DobroPost

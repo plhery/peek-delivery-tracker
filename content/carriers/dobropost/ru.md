@@ -33,7 +33,7 @@ DobroPost публикует события на русском языке вм�
 | `REFUSAL_TO_RELEASE_GOODS_WITH_INDICATION_OF_THE_CODE_OF_THE_REASON_FOR_REFUSAL` | Таможня отказала в выпуске; трекер указывает причину, например товары не для личного пользования. Проверьте личный кабинет DobroPost. | «Требует внимания» |
 | `RECEIVED_AT_SHIPMENT_WAREHOUSE`, `SEND_TO_TRANSIT_OFFICE`, `SEND_TO_RECIPIENT_OFFICE`, `ACCEPTED_FOR_DELIVERY`, `SENT_TO_DESTINATION_CITY`, `Прием`, `Обработка` | Транзитные события от СДЭК, Boxberry или Почты России по пути в ваш город. | «В пути» |
 | `ACCEPTED_AT_WAREHOUSE_ON_DEMAND` (СДЭК), `RECEIVED_AT_THE_POINT_OF_ISSUE` (Boxberry) | Отправление прибыло в выбранный пункт выдачи и готово к получению. | «Готова к выдаче» |
-| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Невостребованная или отклонённая посылка возвращается в DobroPost (где можно оформить повторную отправку). | «Возвращена отправителю» |
+| `GETTING_READY_TO_RETURN`, `SENT_TO_COLLECTION_POINT`, `RETURNED_TO_COLLECTION_POINT`, `RETURNED`, `Возврат` | Невостребованная или отклонённая посылка возвращается в DobroPost или уже вернулась туда (`RETURNED`); там можно оформить повторную отправку. | Возвращается отправителю; `RETURNED`: «Возвращена отправителю» |
 | `PARCEL_DELIVERED_TO_RECIPIENT`, `DELIVERED`, `Вручение` | Посылка выдана в ПВЗ или вручена получателю курьером. | «Доставлена» |
 
 ## Сроки доставки, тарифы и собственные ПВЗ DobroPost

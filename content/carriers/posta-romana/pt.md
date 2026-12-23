@@ -61,7 +61,7 @@ O sistema da Poșta Română acompanha um envio até sair da Roménia e não mos
 
 **Entregue mas não recebida.** Reclama como acima: o formulário internacional inclui envio não entregue e conteúdo em falta entre os motivos. Vê [entregue mas não recebida](guide:delivered-not-received).
 
-**Devolvida.** `Returnat catre expeditor` significa que o envio regressa ao remetente. O Peek mostra-o como «Devolvida ao remetente»: vê [devolvida ao remetente](guide:returned-to-sender).
+**Devolvida.** `Returnat catre expeditor` significa que o envio regressa ao remetente: vê [devolvida ao remetente](guide:returned-to-sender).
 
 ## Apoio ao cliente e contactos da Poșta Română
 

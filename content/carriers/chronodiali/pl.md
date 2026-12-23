@@ -44,7 +44,7 @@ Chronodiali zapisuje komunikaty po francusku. W kolejności, w jakiej paczka zwy
 | `Le colis est retenu au hub.` | Wymaga uwagi | Przesyłka jest wstrzymana w hubie. |
 | `La livraison a été annulée : le colis est endommagé et ne peut pas être livré.` | Wymaga uwagi | Paczka jest uszkodzona i nie zostanie doręczona. |
 | `Le colis a été annulé.` | Wymaga uwagi | Przesyłka została anulowana. |
-| `Le colis va être renvoyé à l'expéditeur.` | Zwrócona nadawcy | Wraca do sklepu. |
+| `Le colis va être renvoyé à l'expéditeur.` | W drodze powrotnej do nadawcy | Wraca do sklepu. |
 | `Le colis a été retourné à l'adresse de l'expéditeur.` | Zwrócona nadawcy | Wróciła pod adres sklepu. |
 
 **Brak na chronodiali.ma.** Oficjalna strona śledzenia pomija część powyższych wpisów: `Delivery Scheduled`, `Out For Delivery`, nieudane próby, anulowane lub przełożone dostawy oraz `Le colis a été confié à un partenaire tiers.` Peek je wyświetla, więc jego historia bywa pełniejsza niż na chronodiali.ma.

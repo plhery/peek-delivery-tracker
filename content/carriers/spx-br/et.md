@@ -41,7 +41,7 @@ SPX kirjutab oma jälgimise portugali keeles; mõned read lõpevad asukohaga koo
 | `Pedido em rota de entrega para seu endereço, aguarde pelas próximas horas.` | Kohaletoimetamisel sinu aadressile lähimate tundide jooksul. | „Out for delivery“ |
 | `Houve um imprevisto durante a entrega do seu pedido …`, `Um imprevisto ocorreu …` | Tarnet ei õnnestunud sel päeval lõpule viia; SPX ütleb, et proovib sinu aadressil uuesti esimesel võimalusel. Vaata katseid allpool. | „Delivery attempted“ |
 | `Pedido entregue` | Kohale toimetatud. | „Delivered“ |
-| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Läheb müüjale tagasi; pikem rida lisab vaid „palun oota“. | „Returned to sender“ |
+| `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Läheb müüjale tagasi; pikem rida lisab vaid „palun oota“. | Teel tagasi saatja juurde |
 | `Pedido devolvido` | Müüjale tagastatud. | „Returned to sender“ |
 | `Pedido descartado` | Pärast ebaõnnestunud tarnet pakk kõrvaldati: seda ei toimetatud kohale ega tagastatud müüjale. Küsi selle kohta Shopeelt. | „Needs attention“ |
 

@@ -630,12 +630,14 @@ a Correios lookup is refused, whoever asked for the check, scheduled runs leave 
   then one a run until an hour passes without another such refusal. The one is the Correios parcel
   the run would check first, an account's or a lookup's: the longest due, an account's as if it had
   come due 30 minutes earlier, and a recheck of an unanswered number only when no other is due.
-  Out for delivery or expected today goes first, but only among the parcels the run takes: a lookup
-  past the run's share of lookups passes the one on, or the run would check no Correios parcel.
+  Out for delivery or expected today goes first, but only among the parcels the run takes: a parcel
+  past its account's places or the run's share of lookups passes the one on, or the run would check
+  no Correios parcel.
 
 The parcels left stay due and keep their place; no provider is asked for them, and they take no
-place in the run's share of lookups. A check someone asked for and a release's re-check read the
-carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
+place in the run's share of lookups or among their account's five. A parcel Correios itself failed
+for, whose wait isn't over, is not left: its check asks the providers alone. A check someone asked
+for and a release's re-check read the carrier all the same. A server starts with no rest (`src/server/carrierLimits.ts`).
 
 ## Refresh cadence
 

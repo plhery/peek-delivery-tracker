@@ -5457,6 +5457,80 @@ describe('TrackingSyncService', () => {
     expect(spell.summary).toMatchObject({ limit_left: 1, lookups_left: true });
   });
 
+  it.each([
+    ['checks a parcel beside the one a run when its own lookup of the resting carrier waits, as only a provider is asked', '2025-03-07'],
+    ['gives an account\'s places to its other parcels when the resting carrier\'s are left', '2025-03-08'],
+  ])('%s', async (_, day) => {
+    // A day of its own: the rest and the spell are the server's, kept across runs.
+    const waits = day === '2025-03-07';
+    const now = new Date(`${day}T10:00:00Z`);
+    const parcel = (id: string, number: string, last: string, carrier = 'correios-br', extra: JsonObject = {}): JsonObject => ({
+      id, user_id: 'a', carrier, current_stage: 'in_transit', tracking_number: number,
+      last_synced_at: `${day}T${last}Z`, sync_status: 'ok', ...extra });
+    const refused = (retry: string, configured = 'correios-br'): JsonObject => ({ carrier_data: { tracking_provider: 'Ship24', routing: {
+      version: 1, configured_carrier: configured, preferred_provider: 'Ship24', direct_retry_at: `${day}T${retry}Z`,
+      failures: { 'correios-br': { kind: 'challenge', count: 2, retry_at: `${day}T${retry}Z` } } } } });
+    const client = fakeClient([parcel('refused', 'QB473182659BR', '01:00:00')]);
+    let refuse = true;
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 60_000);
+      return { status: 'in_transit' };
+    });
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    const run = async (time: string) => {
+      now.setTime(Date.parse(`${day}T${time}Z`));
+      client.startSyncAttempt.mockClear();
+      const summary = await service.sync();
+      return { summary, checked: client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)).sort() };
+    };
+    expect((await run('10:00:00')).checked).toEqual(['refused']);
+    refuse = false;
+    client.listActivePackages.mockResolvedValue(waits ? [
+      parcel('first', 'QB582039171BR', '02:00:00'),
+      parcel('second', 'QB719460382BR', '03:00:00'),
+      parcel('waits', 'QB604718293BR', '04:00:00', 'correios-br', refused('15:00:00')),
+      // Its wait is over, or the reader picked Correios since: Correios is asked.
+      parcel('waited', 'QB395827164BR', '04:00:00', 'correios-br', refused('09:00:00')),
+      parcel('picked', 'QB861530472BR', '04:00:00', 'correios-br', refused('15:00:00', 'china-post')),
+    ] : [
+      ...['QB582039171BR', 'QB719460382BR', 'QB604718293BR', 'QB395827164BR', 'QB861530472BR', 'QB247093618BR']
+        .map((number, index) => parcel(`correios-${index + 1}`, number, `0${index + 1}:00:00`)),
+      ...Array.from({ length: 5 }, (_, index) => parcel(`swiss-${index + 1}`, `TEST${9173 - index * 7}`, `09:0${index}:00`, 'swiss-post')),
+    ]);
+    const spell = await run('10:05:00');
+    // Five places an account: the one of Correios, due longest, and four of its others.
+    expect(spell.checked).toEqual(waits ? ['first', 'waits'] : ['correios-1', 'swiss-1', 'swiss-2', 'swiss-3', 'swiss-4']);
+    expect(spell.summary).toMatchObject({ limit_left: waits ? 3 : 5 });
+  });
+
+  it('passes the one a run of a resting carrier on from a parcel past its account\'s places', async () => {
+    // A day of its own: the rest and the spell are the server's, kept across runs.
+    const day = '2025-03-09';
+    const now = new Date(`${day}T10:00:00Z`);
+    const parcel = (id: string, number: string, last: string, user: string, carrier = 'correios-br'): JsonObject => ({ id, user_id: user,
+      carrier, current_stage: 'in_transit', tracking_number: number, last_synced_at: `${day}T${last}Z`, sync_status: 'ok' });
+    const client = fakeClient([parcel('refused', 'QB473182659BR', '01:00:00', 'a')]);
+    let refuse = true;
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 60_000);
+      return { status: 'in_transit' };
+    });
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    await service.sync();
+    refuse = false;
+    client.listActivePackages.mockResolvedValue([
+      ...Array.from({ length: 5 }, (_, index) => parcel(`swiss-${index + 1}`, `TEST${9173 - index * 7}`, `01:0${index}:00`, 'a', 'swiss-post')),
+      // Due longest of Correios's, but sixth in its account.
+      parcel('sixth', 'QB582039171BR', '02:00:00', 'a'),
+      parcel('other account', 'QB719460382BR', '05:00:00', 'b'),
+    ]);
+    now.setTime(Date.parse(`${day}T10:05:00Z`));
+    client.startSyncAttempt.mockClear();
+    await service.sync();
+    expect(client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)).sort())
+      .toEqual(['other account', 'swiss-1', 'swiss-2', 'swiss-3', 'swiss-4', 'swiss-5']);
+  });
+
   it('checks the longest due first, an account\'s parcel as if it had come due thirty minutes earlier', async () => {
     const parcel = (id: string, number: string, last: string, user: string | null): JsonObject => ({ id, user_id: user,
       one_off: user === null, carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: number,

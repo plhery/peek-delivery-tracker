@@ -751,6 +751,19 @@ function pacedBy(parcel: JsonObject): string | undefined {
 }
 
 /**
+ * The carrier whose limits a scheduled check of the parcel keeps (carrierLimits.ts): the one that paces it, unless that
+ * carrier failed for the parcel and its wait isn't over, as the check then asks the providers alone.
+ */
+function limitedBy(parcel: JsonObject, now: Date): string | undefined {
+  const carrier = pacedBy(parcel);
+  if (carrier === undefined) return undefined;
+  // As the router starts the check: a carrier picked by hand since is asked at once.
+  const configured = isRecord(parcel.carrier_data) && isRecord(parcel.carrier_data.routing) ? parcel.carrier_data.routing.configured_carrier : undefined;
+  if (configured !== undefined && configured !== parcel.carrier) return carrier;
+  return Date.parse(String(routingState(parcel).failures[carrier]?.retry_at ?? '')) > now.getTime() ? undefined : carrier;
+}
+
+/**
  * The carrier now tracking the parcel: the one a handoff moved it to, else the one it is filed under,
  * not an earlier leg that gave the last direct answer (`active_tracking_carrier` names that one too).
  */
@@ -2704,31 +2717,33 @@ export class TrackingSyncService {
       // the parcels left stay due and take no lookup's place in the run. The one goes to the carrier's parcel the run
       // would check first (urgentFirst), accounts' and lookups' alike, in the run's order: the longest due first, an
       // account's as if it had come due thirty minutes earlier, and a recheck only when nothing else of the carrier is
-      // due. A lookup waits behind no stream of the accounts' parcels. A lookup past the run's share of lookups, or a
-      // recheck past its few, passes the one on to the next: the run does not check it.
-      const accounts = fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
-        ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC);
-      let shares = accounts;
+      // due. A lookup waits behind no stream of the accounts' parcels. A parcel past its account's share, a lookup past
+      // the run's share of lookups, or a recheck past its few, passes the one on to the next: the run does not check it.
+      // The parcels left take no place in their account's share either.
+      const listed = [...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late), ...latestFirst(rechecks, late)];
+      let shares: JsonObject[] = [];
       let limitLeft = 0;
       let admitted = false;
       // Called once the lookups due are known, for both lists at once, with how many lookups the run takes.
       const admit = (lookups: JsonObject[], limit: number) => {
         admitted = true;
-        const order = urgentFirst([...latestFirst([...accounts.filter((parcel) => !rechecks.has(parcel)), ...lookups], late),
-          ...accounts.filter((parcel) => rechecks.has(parcel))], now);
+        const order = urgentFirst([...latestFirst([...listed.filter((parcel) => !rechecks.has(parcel)), ...lookups], late),
+          ...listed.filter((parcel) => rechecks.has(parcel))], now);
         const passed = new Set<JsonObject>();
         for (;;) {
           const admits = carrierLimits.forRun(now.getTime());
-          const kept = new Set(order.filter((parcel) => !passed.has(parcel) && admits(pacedBy(parcel))));
+          const kept = new Set(order.filter((parcel) => !passed.has(parcel) && admits(limitedBy(parcel, now))));
           const keptLookups = lookups.filter((parcel) => kept.has(parcel));
-          const past = [...keptLookups.slice(limit), ...accounts.filter((parcel) => rechecks.has(parcel) && kept.has(parcel))
-            .slice(MAX_UNSEEN_RECHECKS_PER_SYNC)].filter((parcel) => carrierLimits.oneARun(pacedBy(parcel), now.getTime()));
+          shares = fairSyncPackages(listed.filter((parcel) => kept.has(parcel)), MAX_PACKAGES_PER_OWNER_PER_SYNC);
+          const inShare = new Set(shares);
+          const past = [...keptLookups.slice(limit), ...listed.filter((parcel) => kept.has(parcel) && !inShare.has(parcel)),
+            ...shares.filter((parcel) => rechecks.has(parcel)).slice(MAX_UNSEEN_RECHECKS_PER_SYNC)]
+            .filter((parcel) => carrierLimits.oneARun(limitedBy(parcel, now), now.getTime()));
           if (past.length) {
             for (const parcel of past) passed.add(parcel);
             continue;
           }
           limitLeft = order.length - kept.size;
-          shares = accounts.filter((parcel) => kept.has(parcel));
           return keptLookups;
         }
       };

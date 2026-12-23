@@ -112,9 +112,10 @@ are virtual names, never real URLs.
   A parcel at a pickup point whose card or page names its last day to collect ("Collect by Mon 28 Dec") counts
   `parcel-collect-by-shown` the same way. The dashboard's "Last day to collect" row counts, per platform, the
   sessions that then opened the way there or copied the address.
-  A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way. The
-  dashboard's "Return in progress" table counts the sessions and parcels it showed for, and the sessions that then opened
-  the carrier's link or help page.
+  A parcel on its way back to its sender ("Return in progress") counts `parcel-returning-shown` the same way, and one its
+  carrier sent back without ever saying when it gets there ("Sent back") `parcel-sent-back-shown`. The dashboard's "Return
+  in progress and Sent back" table counts, for each, the sessions and parcels it showed for, and the sessions that then
+  opened the carrier's link or help page.
   A parcel whose carrier refuses every check ("Can't check Speedy right now") counts `carrier-refusal-shown` the same
   way, and the link to the carrier's page counts `parcel-carrier-link` with `refusal` as `reason`. The dashboard's "Can't
   check the carrier right now" table counts the sessions and parcels it showed for, and the sessions that followed it.

@@ -7,9 +7,9 @@ import type { Stage } from '../types';
  * parcel's current position, and dashed on to the stage a carrier's route
  * written in advance reaches (`written`, `writtenAheadStep`): no real scan.
  * A parcel on its way back to its sender (`returning`) stops where it was,
- * in a return's colour.
+ * in a return's colour; `sentBack` words it (`wasSentBack`).
  */
-export function ProgressTrack({ stage, written, returning = false }: { stage: Stage | null; written?: Stage | null; returning?: boolean }) {
+export function ProgressTrack({ stage, written, returning = false, sentBack = false }: { stage: Stage | null; written?: Stage | null; returning?: boolean; sentBack?: boolean }) {
   const { t } = useI18n();
   const meta = stage ? stageMeta(stage) : null;
   const position = meta?.progress ?? -1;
@@ -18,7 +18,7 @@ export function ProgressTrack({ stage, written, returning = false }: { stage: St
     ? t('progress.step', {
       step: position + 1,
       total: CORE_STAGES.length,
-      stage: returning ? t('stage.returning') : stageLabel(t, stage!),
+      stage: sentBack ? t('stage.sent_back') : returning ? t('stage.returning') : stageLabel(t, stage!),
     })
     : t('progress.empty');
 

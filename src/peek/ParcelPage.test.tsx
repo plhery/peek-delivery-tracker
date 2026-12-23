@@ -845,6 +845,19 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).queryByText(/still scanning it on its way back/)).toBeNull();
   });
 
+  it('says a parcel was sent back where its carrier never says when the sender has it, in its news too', async () => {
+    const refused = scan('exception', 30, 'Refused by the recipient');
+    await shown(view([...journey.slice(0, 2), refused], { returnScan: refused.id, sentBack: true }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Sent back' })).toBeVisible();
+    expect(within(card()).getByText(/^On its way back since /)).toBeVisible();
+    cleanup();
+
+    await shown(view([...journey, scan('returned', 0, '')], { sentBack: true }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Sent back' })).toBeVisible();
+    expect(screen.queryByText('Returned to sender')).toBeNull();
+    expect(screen.getByRole('note')).toHaveTextContent('DHL sent it back to the sender. Contact the sender about a refund or a new delivery.');
+  });
+
   it('says a return is in progress from its start, since when, in the carrier\'s words and with what to do', async () => {
     const refused = scan('exception', 30, 'Refused by the recipient');
     await shown(view([...journey.slice(0, 2), refused, scan('in_transit', 2, 'Arrived at the terminal')], { returnScan: refused.id }));

@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import type { ParcelWithEvents } from '../types';
 import { trackAction } from './analytics';
+import { returnInProgress, wasSentBack } from './stages';
 
 const counted = new Set<string>();
 
@@ -15,9 +17,14 @@ function useShown(name: string, parcelId: string, shown: boolean): void {
   }, [name, parcelId, shown]);
 }
 
-/** Counts `parcel-returning-shown` when a card or a parcel's page says its return is in progress (`returnInProgress`). */
-export function useReturningShown(parcelId: string, shown: boolean): void {
-  useShown('parcel-returning-shown', parcelId, shown);
+/**
+ * Counts `parcel-sent-back-shown` when a card or a parcel's page says it was sent back (`wasSentBack`), and
+ * `parcel-returning-shown` when it says its return is in progress (`returnInProgress`).
+ */
+export function useReturningShown(parcel: ParcelWithEvents): void {
+  const sentBack = wasSentBack(parcel);
+  useShown('parcel-sent-back-shown', parcel.id, sentBack);
+  useShown('parcel-returning-shown', parcel.id, !sentBack && returnInProgress(parcel));
 }
 
 /** Counts `carrier-refusal-shown` when a card or a parcel's page says its carrier can't be checked (`carrierTrouble`). */

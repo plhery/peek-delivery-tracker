@@ -14,7 +14,7 @@ import { postgrestTables } from '../test/postgrest';
 import { AdapterRegistry, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import type { StepRecorder } from 'universal-parcel-scraper/node';
 import type { UniversalTracker } from 'universal-parcel-scraper/node';
-import { eventTimestamp } from 'universal-parcel-scraper/app';
+import { eventTimestamp, neverTellsArrival } from 'universal-parcel-scraper/app';
 import {
   CarrierTrackingAdapter,
   buildEvents,
@@ -13555,6 +13555,27 @@ describe('scans a carrier and a universal provider both report', () => {
     // USPS is down: the copy repeats its label, hours off by the scraper's choice rather than the provider's misreading.
     expect(await sync()).not.toContain('provider_clock_offset');
     expect(store.rows.size).toBe(rows);
+  });
+
+  it('flags a carrier listed as never telling when the sender has a parcel once it does, at the check that brings the scan', async () => {
+    vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+    const silent = Object.keys(CARRIER_DEFINITIONS).find(neverTellsArrival)!;
+    const store = eventStore();
+    const sent = { time: '2026-01-03T08:00:00Z', location: 'Example City', description: 'Return to sender', stage: 'returned' };
+    const home = { time: '2026-01-04T08:00:00Z', location: 'Example City', description: 'Delivered to the sender', stage: 'returned' };
+    const answer = (events: JsonObject[]) => ({ status: 'exception', current_stage: 'returned',
+      last_status_text: String(events[0].description), last_update: String(events[0].time), events }) as CarrierResult;
+    const adapter = { fetch: vi.fn().mockResolvedValueOnce(answer([sent])).mockResolvedValue(answer([home, sent])) };
+    const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, now);
+    const sync = async (stage: string) => {
+      await service.syncPackage({ id: 'sent-back', user_id: 'owner', carrier: silent, tracking_number: 'SENTBACK0001',
+        current_stage: stage, [STORED_EVENT_IDENTITIES]: store.identities() });
+      return (store.client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject).anomaly_codes;
+    };
+
+    expect(await sync('in_transit')).not.toContain('return_arrival_told');
+    expect(await sync('returned')).toContain('return_arrival_told');
+    expect(await sync('returned')).not.toContain('return_arrival_told');
   });
 
   it('starts the day of a scan a provider gives by its day alone on the clock of the carrier it names', async () => {

@@ -19,6 +19,7 @@ import { passedEstimateDay } from './passedEstimate';
 import { deliveryToday } from './trackingSync';
 import { deliveryRound } from './deliveryRound';
 import { returnScan } from './returnInProgress';
+import { servedSentBack } from './sentBack';
 import { RETURN_STATE } from './returnState';
 import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { storedAhead as storedAheadOf } from './futureScans';
@@ -662,7 +663,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * (`delivery_round_ends_at`, `delivery_round_over_at`, deliveryRound.ts), one waiting at a pickup point names the last
  * day to collect it where its carrier states one (`pickup_deadline`, collectBy.ts), one on its way back to its sender the scan that started
  * the return (`return_scan`, returnInProgress.ts), which leaves it without an expected day, steps ahead, a pickup point or
- * a town it is addressed to,
+ * a town it is addressed to, one sent back by a carrier that is not known to say when its sender has it says so
+ * (`sent_back`, sentBack.ts),
  * and one Peek has a strong hint for says when Peek thinks it will
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
  * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
@@ -690,6 +692,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const outage = servedCarrierOutage(row, shown, { storedLink });
   const refusal = outage ? null : servedCarrierRefusal(row, shown, { storedLink });
   const back = marked ? null : returnScan(served, shown);
+  const sentBack = !marked && servedSentBack(served, shown, back !== null);
   // A parcel its owner has in hand is expected no more, nor is one on its way back, whose steps to its reader and pickup
   // point no longer hold.
   const planned = back ? [] : placedSteps(row, servedPlannedSteps(answered, shown));
@@ -700,13 +703,14 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
   const ai = marked || back || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
   const town = withDestination && !back ? destinationPlace(row, served) : null;
-  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !back && !ai && !town) return served;
+  if (!planned.length && !ahead && !outage && !refusal && !passed && !round && !lastDay && !back && !sentBack && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...refusal ? { carrier_refusal: refusal } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {},
-    ...lastDay ? { pickup_deadline: lastDay } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
+    ...lastDay ? { pickup_deadline: lastDay } : {}, ...back ? { return_scan: back, expected_delivery: null, ...withoutPickupPoint(served) } : {}, ...sentBack ? { sent_back: true } : {},
+    ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }
 
 /** The served row's carrier data without the pickup point the parcel went to before its return. */

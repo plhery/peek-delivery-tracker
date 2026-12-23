@@ -20,7 +20,7 @@ import { expectedDeliveryDay, isActiveParcel, parcelAttention, parcelOnDeliveryR
 import { orderMatchesSearch, orderNumberKey, shopWaitMatchesSearch } from '../../lib/orderView';
 import { parcelComparator, parcelMatchesSearch, parcelMatchesStatus } from '../../lib/parcelView';
 import { storedPostcodeCountry } from '../../lib/postcodeCountry';
-import { currentEvent, currentStage, sortEventsDesc, withRelays } from '../../lib/stages';
+import { currentEvent, currentStage, sortEventsDesc, wasSentBack, withRelays } from '../../lib/stages';
 import { cleanParcelName } from '../../peek/parcelName';
 import { toParcel } from '../../store/apiRepo';
 import type { CarrierId, ParcelWithEvents } from '../../types';
@@ -105,6 +105,7 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     // delivery carrier's after a handoff, while the earlier carrier may have scanned the parcel since.
     statusText: latest?.description ?? parcel.lastStatusText ?? null,
     needsAttention: tokenAttention(parcel, now, ask),
+    ...(wasSentBack(parcel) ? { sentBack: true } : {}),
     ...(ask ? { postcodeAsk: ask } : {}),
     ...(parcel.servedElsewhere ? { carrierWarning: ENGLISH['detail.pickedCarrierSilent']!
       .replace('{{picked}}', carrierInfo(parcel.carrier).name).replace('{{carrier}}', carrierInfo(parcel.servedElsewhere).name) } : {}),
@@ -289,14 +290,16 @@ function stageWords(stage: string): string {
 
 /**
  * A parcel as a tool reads it: its scans and status line as a link's viewer reads them (`redactedScans`). A delivery
- * reads "Delivered", a scan that names the recipient, who signed, a code or a door reads its stage's name, and a status
+ * reads "Delivered", a scan that names the recipient, who signed, a code or a door reads its stage's name ("Sent back"
+ * for a return with a carrier that is not known to end it, `sent_back`), and a status
  * line or place that does is left out: an assistant gets none of them (PRIVACY.md), while the parcel's status and what
  * it needs still follow every scan.
  */
 function asParcel(row: Parameters<typeof withEventPlaces>[0]): ParcelWithEvents {
   const placed = withEventPlaces(row) as unknown as ApiPackageRow;
   const recipient = privateValues(placed.carrier_data);
-  const parcel = toParcel({ ...placed, tracking_events: redactedScans(placed.tracking_events ?? [], stageWords, recipient) });
+  const parcel = toParcel({ ...placed, tracking_events: redactedScans(placed.tracking_events ?? [],
+    (stage) => stageWords(placed.sent_back && stage === 'returned' ? 'sent_back' : stage), recipient) });
   const statusText = viewerStatusText(parcel.lastStatusText ?? null, currentStage(parcel.events, parcel.returnHeld), recipient);
   return { ...parcel, trackingNumber: displayReference(parcel), lastStatusText: statusText ?? undefined };
 }
@@ -1847,7 +1850,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'hasNote says the user keeps a private note on the parcel, and hasEmailNote that Peek kept what an email the user '
       + 'forwarded to Peek lists for it, such as its items; get_parcel gives both. needsAttention says why a '
       + 'parcel needs the user; postcode_needed and postcode_refused come with postcodeAsk, which says who needs the '
-      + 'delivery postcode and how to give it. '
+      + 'delivery postcode and how to give it. sentBack marks a parcel its carrier sent back and is not known to say when '
+      + 'the sender has it: say "sent back", not "returned". '
       + 'Choose the status, sort and search that answer the question, '
       + 'and a small limit when one parcel will do; total says how many match. For example: the latest delivered parcel '
       + 'is status "delivered" with limit 1; what arrives this week is status "week"; the parcel from IKEA is search "IKEA". '

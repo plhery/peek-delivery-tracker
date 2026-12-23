@@ -17,7 +17,7 @@ import { shopReason, useShopShown } from '../lib/shopShown';
 import { shopStopped, useShopStoppedShown } from '../lib/shopStopped';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
-import { currentEvent, isDelivered, returnInProgress } from '../lib/stages';
+import { currentEvent, isDelivered } from '../lib/stages';
 import type { ParcelWithEvents } from '../types';
 import { CarrierMark } from './CarrierMark';
 import { ShopStoppedLine } from './ShopStoppedNotice';
@@ -79,7 +79,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   // The last day to collect one that waits at a pickup point: where a date stands on its card, under the status on Next up.
   const collectBy = parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
-  useReturningShown(parcel.id, returnInProgress(parcel));
+  useReturningShown(parcel);
   const lastDay = collectBy ? estimateDay(parcel.pickupDeadline!) : null;
   const shownDateTitle = expectedDelivery ? estimateTitle : lastDay ? dateTitle({ date: lastDay }) : dateTitle(parcelCompletionScan(parcel));
   // Peek AI's own estimate, named as Peek's: under the carrier's date, or in its place; beside the status on Next up.

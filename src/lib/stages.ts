@@ -266,6 +266,14 @@ export function returnInProgress(parcel: ParcelWithEvents): boolean {
 }
 
 /**
+ * Whether the parcel goes back to its sender with a carrier that is not known to say when it gets there (`sentBack`): the
+ * apps say "Sent back" in place of "Return in progress" or "Returned to sender", which that carrier's word can't tell apart.
+ */
+export function wasSentBack(parcel: ParcelWithEvents): boolean {
+  return parcel.sentBack === true && (parcelStage(parcel) === 'returned' || returnInProgress(parcel));
+}
+
+/**
  * Whether an answer names a last day to collect the parcel or a return its page did not show, which can come with no new
  * scan. Neither ending is news: the day has passed, or the parcel is back, which its scan says.
  */

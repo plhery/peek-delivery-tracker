@@ -1789,8 +1789,15 @@ number, which no carrier tracks.
   delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without
   an expected day, Peek AI, steps ahead, a pickup point or the town it was addressed to. The web and the apps say "Return in
   progress" in place of the stage, keep the parcel among the active ones and quote that scan on its card and its owner's
-  page; notifications and the assistants say it too, but a gift still wrapped does not. A carrier that never tells when the parcel is back is `returned` from the start
+  page; notifications and the assistants say it too, but a gift still wrapped does not
   ([`returnInProgress.ts`](../src/server/returnInProgress.ts)).
+- **A parcel sent back**: some carriers are not known to say when the sender has the parcel: the scraper lists them
+  (`neverTellsArrival`), and their return is `returned` as soon as it starts. Of a parcel only they take back, the web, the
+  apps, the notifications and the assistants say "Sent back" (`sent_back`) in place of "Return in progress" and "Returned to
+  sender". It is read from the stored scans when the parcel is served, and changes neither its stage, when it leaves the
+  active list nor how often it is checked. A second scan that only says it again sends no notification. A scan of theirs
+  that does say the sender has it reads "Returned to sender": such a carrier then comes off the scraper's list
+  ([`sentBack.ts`](../src/server/sentBack.ts)).
 - **A parcel's note**: its owner's private text (1,000 characters) and up to five photos or
   PDFs, in `package_notes`, `package_files` and `package_file_contents`, which only the
   service role reads. The owner reads and writes them under their own token

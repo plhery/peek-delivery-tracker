@@ -6,7 +6,7 @@ import { attentionLabel, parcelDeliveryEstimate, localizedParcelCompletionDate, 
 import { parcelAttention } from './parcelPriority';
 import { translateMessage } from './messages';
 
-function parcel(syncStatus: SyncStatus, stage: 'pending' | 'in_transit' = 'pending'): ParcelWithEvents {
+function parcel(syncStatus: SyncStatus, stage: 'pending' | 'in_transit' | 'returned' = 'pending'): ParcelWithEvents {
   return {
     id: 'package-1',
     trackingNumber: '993412345699999980',
@@ -339,5 +339,14 @@ describe('a return in progress', () => {
     const now = Date.parse('2026-07-18T10:00:00Z');
     expect(parcelDeliveryEstimate(back(), now)).toBeNull();
     expect(parcelDeliveryEstimate({ ...back(), returnScan: undefined }, now)).toBe('2026-07-20');
+  });
+
+  it('reads "Sent back" where its carrier never says when the sender has it, then and at the end', () => {
+    for (const sent of [{ ...back(), sentBack: true }, { ...parcel('ok', 'returned'), sentBack: true }]) {
+      expect(parcelDisplayStatus(sent)).toEqual({ label: 'Sent back', tone: 'warn', syncing: false });
+      expect(parcelStatusLabel(sent, t)).toBe('Sent back');
+    }
+    expect(attentionLabel('returning', { ...back(), sentBack: true }, t, 'en-GB')).toBe('Sent back');
+    expect(parcelStatusLabel({ ...parcel('ok', 'in_transit'), sentBack: true }, t)).toBe('In transit');
   });
 });

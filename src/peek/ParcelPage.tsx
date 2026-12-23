@@ -38,7 +38,7 @@ import { sentCodeSheet } from '../lib/codeFirst';
 import { focusClickedButton } from '../lib/modal';
 import { parcelCollectBy, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, unfoundForAWeek, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, returnInProgress, sortEventsDesc } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, returnInProgress, sortEventsDesc, wasSentBack } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
@@ -288,7 +288,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   useRoundOverShown(parcel.id, roundOver);
   // Until when it can be collected is the line under the headline while it waits at a pickup point (`parcelDetail`).
   useCollectByShown(parcel.id, !present && parcelCollectBy(parcel, t, languageTag, now) !== null);
-  useReturningShown(parcel.id, returnInProgress(parcel));
+  useReturningShown(parcel);
   const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
     ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
@@ -776,7 +776,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
             written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly || !!writtenStep} syncing={checking} fold
-            checkingWith={sweeping ? displayed.name : undefined} />
+            sentBack={wasSentBack(parcel)} checkingWith={sweeping ? displayed.name : undefined} />
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}
         <FeedbackQuestion feedback={feedback} />
@@ -795,7 +795,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       onRestore={archivable && state.archived && afterwards ? restore : undefined} />
 
     {news && <Toast place="top" tone mark={<Icon name="truck" />}>
-      <strong>{t('link.updateToast')}</strong> · {localizedScanWording(news, t, locale) || stageLabel(t, news.stage)}
+      <strong>{t('link.updateToast')}</strong> · {localizedScanWording(news, t, locale) || (news.stage === 'returned' && wasSentBack(parcel) ? t('stage.sent_back') : stageLabel(t, news.stage))}
     </Toast>}
     {word?.kind === 'own-link' && <Toast tone mark={<Glyph name="link" />} action={<button type="button" onClick={() => void copyLink()}>{t('detail.copy')}</button>}>
       {t('link.own')}<small>{address.replace(/^https?:\/\//, '')}</small>

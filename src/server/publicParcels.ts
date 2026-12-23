@@ -716,6 +716,8 @@ export function publicParcelResponse(
       ...(!wrapped && typeof row.pickup_deadline === 'string' ? { pickup_deadline: row.pickup_deadline } : {}),
       // Nor that it is on its way back.
       ...(!wrapped && typeof row.return_scan === 'string' ? { return_scan: row.return_scan } : {}),
+      // Which says "Sent back" where it does say it is returned.
+      ...(row.sent_back === true && (!wrapped || typeof row.return_scan !== 'string') ? { sent_back: true } : {}),
       // Nor when Peek thinks it will come.
       ...(!wrapped && isRecord(row.peek_ai) ? { peek_ai: row.peek_ai as unknown as ApiPeekAi } : {}),
       // The carrier's status line can name the place the newest scan was made.

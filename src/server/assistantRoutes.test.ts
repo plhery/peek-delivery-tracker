@@ -1,5 +1,6 @@
 import { CLIENT_CAPABILITIES_META_KEY, LATEST_PROTOCOL_VERSION, PROTOCOL_VERSION_META_KEY } from '@modelcontextprotocol/server';
 import { NextRequest } from 'next/server';
+import { neverTellsArrival } from 'universal-parcel-scraper/app';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { stubPeekEnv } from '../test/peekEnv';
 import { GET as authorizationServer } from '../../app/.well-known/oauth-authorization-server/route';
@@ -18,6 +19,7 @@ import { GET as homeAssistant } from '../../app/oauth/clients/home-assistant.jso
 import { POST as register } from '../../app/oauth/register/route';
 import { POST as revoke } from '../../app/oauth/revoke/route';
 import { POST as token } from '../../app/oauth/token/route';
+import { CARRIER_CAPABILITIES } from '../generated/apiContract';
 import { guideHref } from '../guides/guideLookup';
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import { amazonAccountMessage } from './amazonGuide';
@@ -548,6 +550,19 @@ describe('the MCP endpoint', () => {
     expect(JSON.stringify(attention)).not.toContain('return_state');
     const active = await call(secret, 'list_parcels', { status: 'active' });
     expect(active.result!.structuredContent).toMatchObject({ total: 2 });
+  });
+
+  it('says a parcel was sent back where its carrier never says when the sender has it', async () => {
+    const silent = Object.keys(CARRIER_CAPABILITIES).find(neverTellsArrival)!;
+    const told = stored(1, 'returned');
+    const sent = { ...told, carrier: silent, tracking_events: told.tracking_events.map((event, at) => ({ ...event, provider_event_id: `${silent}:${at}` })) };
+    const home = stored(2, 'returned');
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([sent, home]);
+    const answer = await call(connect(['parcels:read']), 'list_parcels', { status: 'all' });
+    const parcels = (answer.result!.structuredContent as { parcels: Record<string, unknown>[] }).parcels;
+    expect(parcels.find((parcel) => parcel.id === sent.id)).toMatchObject({ status: 'returned', sentBack: true });
+    expect(parcels.find((parcel) => parcel.id === home.id)).toMatchObject({ status: 'returned' });
+    expect(parcels.find((parcel) => parcel.id === home.id)).not.toHaveProperty('sentBack');
   });
 
   it('says when a tracking service or the carrier needs the delivery postcode, as the app asks for it, and never the postcode', async () => {

@@ -137,6 +137,7 @@ describe('the page\'s assistant functions', () => {
       status: 'in_transit',
       statusText: 'Scan 2',
       needsAttention: null,
+      sentBack: false,
       expectedDelivery: '2026-12-12',
       deliveredAt: null,
       lastUpdateAt: '2026-12-10T08:00:00.000Z',

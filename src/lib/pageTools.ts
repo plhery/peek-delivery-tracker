@@ -8,7 +8,7 @@ import { modelContext, type ModelContextTool } from './modelContext';
 import { parcelAttention } from './parcelPriority';
 import { viewParcels, type ParcelStatusFilter } from './parcelView';
 import { pickupPoint } from './pickupPoint';
-import { currentEvent, sortEventsDesc } from './stages';
+import { currentEvent, sortEventsDesc, wasSentBack } from './stages';
 import type { ParcelWithEvents } from '../types';
 
 /**
@@ -47,6 +47,7 @@ export interface PageParcel {
   status: string;
   statusText: string | null;
   needsAttention: string | null;
+  sentBack: boolean;
   expectedDelivery: string | null;
   deliveredAt: string | null;
   lastUpdateAt: string | null;
@@ -112,6 +113,7 @@ export function pageParcel(parcel: ParcelWithEvents, locale?: Locale, now = Date
     status: latest?.stage ?? 'pending',
     statusText: latest?.description || parcel.lastStatusText || null,
     needsAttention: parcelAttention(parcel, now),
+    sentBack: wasSentBack(parcel),
     expectedDelivery: parcel.expectedDelivery || null,
     deliveredAt: latest?.stage === 'delivered' ? at : null,
     lastUpdateAt: at,
@@ -225,7 +227,8 @@ export function pageTools(source: () => PageToolSource, { t, locale }: PageToolW
         + '(pending, registered, accepted, in_transit, out_for_delivery, delivered, customs, failed_attempt, '
         + 'ready_for_pickup, returned or exception), statusText (its latest scan as the carrier words it), needsAttention '
         + '(why it needs the user, if it does: returning, on its way back to its sender, sync_error, failed_attempt, customs_tax_id, customs_duties, '
-        + 'customs_documents, ready_for_pickup, customs, exception, generated, stalled or not_announced), '
+        + 'customs_documents, ready_for_pickup, customs, exception, generated, stalled or not_announced), sentBack (true when '
+        + 'its carrier sent it back and is not known to say when its sender has it: say "sent back", not "returned"), '
         + 'expectedDelivery, deliveredAt, lastUpdateAt, lastUpdateLocation, pickupPoint (where it waits, while it waits '
         + 'at one) and archived; total counts every parcel that matches, listed or not. Dates are ISO 8601; '
         + 'expectedDelivery and deliveredAt may be a day alone. Names, carriers and scans are the carrier\'s or the '

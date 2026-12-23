@@ -169385,6 +169385,11 @@
             "format": "uuid",
             "description": "The id of the scan that started the parcel's return, while it is on its way back to its sender and its carrier hasn't said it is back, whatever the stage of its newest scan; absent otherwise, and once the return is called off or the parcel goes out again. The apps say \"Return in progress\" in place of the stage's name, unless the parcel is at `returned` already: some carriers never announce the arrival at the sender, so that stage then dates the return's start."
           },
+          "sent_back": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the parcel goes back to its sender with a carrier that is not known to say when it gets there: at `returned`, or with a `return_scan`. The apps say \"Sent back\" in place of the stage's name or \"Return in progress\". Absent once a scan says that the sender has it."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -172180,6 +172185,11 @@
             "format": "uuid",
             "description": "The id of the scan that started the parcel's return, while it is on its way back to its sender and its carrier hasn't said it is back, whatever the stage of its newest scan; absent otherwise, and once the return is called off or the parcel goes out again. The apps say \"Return in progress\" in place of the stage's name, unless the parcel is at `returned` already: some carriers never announce the arrival at the sender, so that stage then dates the return's start. Not on a wrapped gift."
           },
+          "sent_back": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present, as true, while the parcel goes back to its sender with a carrier that is not known to say when it gets there: at `returned`, or with a `return_scan`. The apps say \"Sent back\" in place of the stage's name or \"Return in progress\". Absent once a scan says that the sender has it. On a wrapped gift, only at `returned`."
+          },
           "delivery_round_ends_at": {
             "type": "string",
             "format": "date-time",
@@ -173626,6 +173636,11 @@
               "null"
             ],
             "description": "Why the parcel needs the user, such as failed_attempt or ready_for_pickup, or postcode_needed and postcode_refused when its lookup asks for the delivery postcode (see postcodeAsk); returning while it is on its way back to its sender, whatever its status; null when it doesn't."
+          },
+          "sentBack": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only when the carrier sent the parcel back and is not known to say when its sender has it, whether its status is returned already or not: say that it was sent back, not that the sender has it."
           },
           "postcodeAsk": {
             "description": "Only when a tracking service or the carrier needs the delivery postcode to look the parcel up, as the app asks for it (see TokenPostcodeAsk).",

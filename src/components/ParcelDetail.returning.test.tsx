@@ -15,7 +15,7 @@ const parcel: ParcelWithEvents = {
   syncStatus: 'ok', returnScan: 'refused',
   events: [scan('sent', 'in_transit', 'Departed', 90), scan('refused', 'exception', 'Refused by the recipient', 60), scan('back', 'in_transit', 'Arrived at the terminal', 30)],
 };
-const shown = () => tracked.mock.calls.filter(([name]) => name === 'parcel-returning-shown').length;
+const shown = (action = 'parcel-returning-shown') => tracked.mock.calls.filter(([name]) => name === action).length;
 
 const page = (values: Partial<ParcelWithEvents> = {}) => (
   <ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
@@ -70,6 +70,26 @@ describe('a parcel on its way back to its sender', () => {
     expect(container).not.toHaveTextContent('Return in progress');
     rerender(<ParcelCard parcel={{ ...parcel, returnScan: undefined, events: parcel.events.slice(0, 2) }} onOpen={vi.fn()} />);
     expect(container).toHaveTextContent('Needs attention');
+  });
+
+  it('was sent back where its carrier never says when the sender has it: on its way, and once it counts as returned', () => {
+    const { container, rerender } = render(<ParcelCard parcel={{ ...parcel, sentBack: true }} onOpen={vi.fn()} />);
+    expect(screen.getAllByText('Sent back')).toHaveLength(1);
+    const returned = { ...parcel, sentBack: true, returnScan: undefined, events: [...parcel.events, scan('end', 'returned', '', 1)] };
+    rerender(<ParcelCard parcel={returned} onOpen={vi.fn()} />);
+    expect(screen.getAllByText('Sent back')).toHaveLength(1);
+    expect(container).not.toHaveTextContent('Returned to sender');
+    // Called off, or delivered after all, the parcel says what it said before.
+    rerender(<ParcelCard parcel={{ ...parcel, sentBack: true, returnScan: undefined }} onOpen={vi.fn()} />);
+    expect(container).not.toHaveTextContent('Sent back');
+    expect([shown('parcel-sent-back-shown'), shown()]).toEqual([1, 0]);
+  });
+
+  it('says so all over its page, a scan of its return without words included', () => {
+    render(page({ sentBack: true, returnScan: undefined, events: [...parcel.events, scan('end', 'returned', '', 1)] }));
+    expect(screen.queryByText('Returned to sender')).toBeNull();
+    expect(document.querySelector('.tracking-journal')).toHaveTextContent('Sent back');
+    expect(document.querySelector('.progress-track')).toHaveAccessibleName(/Sent back$/);
   });
 
   it('is counted shown once a day for each parcel, however often it is drawn, and not without a return', () => {

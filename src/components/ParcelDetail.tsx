@@ -70,7 +70,7 @@ import {
   writtenAheadStep,
 } from '../lib/parcelStatus';
 import { returnShop } from '../lib/shopReturn';
-import { awaitingHandover, currentEvent, heldReturn, lookStage, returnInProgress, returnStart } from '../lib/stages';
+import { awaitingHandover, currentEvent, heldReturn, lookStage, returnInProgress, returnStart, wasSentBack } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
@@ -306,7 +306,7 @@ export function ParcelDetail({
   const estimate = parcelDeliveryEstimate(parcel);
   const collectBy = parcelCollectBy(parcel, t, languageTag);
   useCollectByShown(parcel.id, collectBy !== null);
-  useReturningShown(parcel.id, returning);
+  useReturningShown(parcel);
   useRefusalShown(parcel.id, outage?.refused === true);
   const backSince = returning ? returningSince(parcel, { t, languageTag }) : null;
   // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
@@ -949,7 +949,7 @@ export function ParcelDetail({
         )}
         {collectBy && <p className={`detail__arrival${sweep}`} title={dateTitle({ date: estimateDay(parcel.pickupDeadline!)! })}>{capitalized(collectBy, languageTag)}</p>}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
-        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} /></div>
+        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} returning={returning} sentBack={wasSentBack(parcel)} /></div>
       </section>
       {question && <div className="detail__quiet"><CarrierQuestion question={question} parcelId={parcel.id} trackingNumber={parcel.trackingNumber}
         note={question.kind === 'none' ? t('link.unknown.noFit') : unfoundForAWeek(parcel) ? t('link.unknown.week') : undefined}
@@ -1084,7 +1084,7 @@ export function ParcelDetail({
         <section className="detail__timeline">
           <TrackingJournal events={parcel.events} planned={parcel.plannedEvents} written={parcel.writtenAheadEvents}
             writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} planOpen={writtenOnly || !!writtenStep} syncing={status.syncing}
-            returnHeld={parcel.returnHeld} checkingWith={sweeping ? displayedCarrier.name : undefined} />
+            returnHeld={parcel.returnHeld} sentBack={wasSentBack(parcel)} checkingWith={sweeping ? displayedCarrier.name : undefined} />
         </section>
       )}
 

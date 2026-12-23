@@ -119,6 +119,11 @@ export interface Parcel {
    */
   returnScan?: string;
   /**
+   * The parcel goes back to its sender with a carrier that is not known to say when it gets there (`sent_back`,
+   * sentBack.ts): the apps say "Sent back" (`wasSentBack`, stages.ts).
+   */
+  sentBack?: boolean;
+  /**
    * While the newest scan is out for delivery: when that round is over, the end of the scan's day on the parcel's clock,
    * days later for a carrier whose rounds last days (`delivery_round_ends_at`, deliveryRound.ts). Past it, the parcel has
    * had no tracking update since (`parcelAttention`).

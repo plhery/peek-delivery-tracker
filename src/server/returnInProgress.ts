@@ -22,7 +22,7 @@ export type ReturnScan = Pick<TrackingEvent, 'id' | 'stage' | 'occurredAt' | 'ti
  * their source listed them, then the one that calls the return off, the one that tells of it, and the rest: by its stage
  * alone, the missed delivery it follows would sort after it.
  */
-function newestFirst(scans: readonly ReturnScan[]): ReturnScan[] {
+export function newestFirst<T extends ReturnScan>(scans: readonly T[]): T[] {
   const at = (scan: ReturnScan) => Date.parse(scan.occurredAt) || 0;
   const telling = new Set(scans.filter((scan) => scan.returnState).map(at));
   const said = (scan: ReturnScan) => scan.returnState === 'called_off' ? 2 : scan.returnState ? 1 : 0;
@@ -31,23 +31,39 @@ function newestFirst(scans: readonly ReturnScan[]): ReturnScan[] {
 }
 
 /**
+ * Whether the scan at `index` of these, newest first, that tells of no return itself leaves the return before it going:
+ * one that carries the parcel back (`GOES_BACK`), or an announcement or an acceptance after the parcel moved, a notice
+ * there as for its stage (`currentScan`), where after anything else it is a new shipment.
+ */
+export function leavesReturn(scans: readonly ReturnScan[], index: number): boolean {
+  const early = (scan: ReturnScan) => EARLY_STAGES.includes(scan.stage);
+  const scan = scans[index]!;
+  if (!early(scan)) return GOES_BACK.has(scan.stage);
+  const before = scans.slice(index + 1).find((older) => older.returnState || !early(older));
+  return before !== undefined && (MOVING_STAGES.has(before.stage) || early(before));
+}
+
+/**
  * The scan that started the return a parcel is on at the first of these scans, newest first: the oldest one that says a
- * return is under way, while every scan since only carries the parcel back. An announcement or an acceptance after the
- * parcel moved is a notice there, as for its stage (`currentScan`). Null once the return was called off, the parcel went out again or its
- * carrier has it back with the sender.
+ * return is under way, while every scan since leaves it going (`leavesReturn`). Null once the return was called off, the
+ * parcel went out again or its carrier has it back with the sender.
  */
 function startOf(scans: readonly ReturnScan[]): string | null {
-  const early = (scan: ReturnScan) => EARLY_STAGES.includes(scan.stage);
   let start: string | null = null;
   for (const [index, scan] of scans.entries()) {
     if (scan.returnState === 'called_off') break;
     if (scan.returnState === 'under_way') start = scan.id;
-    else if (early(scan)) {
-      const before = scans.slice(index + 1).find((older) => older.returnState || !early(older));
-      if (!before || !(MOVING_STAGES.has(before.stage) || early(before))) break;
-    } else if (!GOES_BACK.has(scan.stage)) break;
+    else if (!leavesReturn(scans, index)) break;
   }
   return start;
+}
+
+/**
+ * The scans the apps list, each with what it says of a return there: on the scan itself or a row shown under it
+ * (`relays`).
+ */
+export function withRelayStates<T extends ReturnScan>(listed: readonly T[], relays: ReadonlyMap<string, readonly ReturnScan[]>): T[] {
+  return listed.map((scan) => ({ ...scan, returnState: scan.returnState ?? relays.get(scan.id)?.find((row) => row.returnState)?.returnState }));
 }
 
 /** The scan that started the return a parcel is on, among its scans (`startOf`). */
@@ -58,7 +74,8 @@ export function returnStart(scans: readonly ReturnScan[]): string | null {
 /**
  * The id of the scan that started the return a parcel is on (`return_scan`), read over the scans the apps list
  * (`served`, the row as withEventPlaces serves it), with what their stored rows say of it (`shown`). None for a parcel
- * the apps show returned or delivered: a carrier that never tells when the parcel is back is returned from the start.
+ * the apps show returned or delivered: a carrier that never tells when the parcel is back is returned from the start
+ * (sentBack.ts).
  */
 export function returnScan(served: JsonObject, shown: readonly JsonObject[]): string | null {
   const said = new Map(shown.flatMap((scan) => {
@@ -66,13 +83,14 @@ export function returnScan(served: JsonObject, shown: readonly JsonObject[]): st
     return state ? [[String(scan.id), state] as const] : [];
   }));
   if (!said.size || !Array.isArray(served.tracking_events)) return null;
-  const events = served.tracking_events.filter(isRecord).map((scan) => toEvent(scan as unknown as ApiTrackingEventRow));
+  const events = served.tracking_events.filter(isRecord).map((scan): ReturnScan & TrackingEvent => {
+    const event = toEvent(scan as unknown as ApiTrackingEventRow);
+    return { ...event, returnState: said.get(event.id) };
+  });
   const current = currentEvent(events, isRecord(served.carrier_data) && served.carrier_data.return_held === true);
   if (!current || isFinal(current.stage)) return null;
   const { listed, relays } = withRelays(events);
-  return returnStart(listed.map((scan) => ({
-    ...scan, returnState: said.get(scan.id) ?? (relays.get(scan.id) ?? []).map((row) => said.get(row.id)).find((state) => state !== undefined),
-  })));
+  return returnStart(withRelayStates(listed, relays));
 }
 
 /**

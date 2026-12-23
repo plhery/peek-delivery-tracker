@@ -32,8 +32,8 @@ import { copyTellsProblem, deliveriesToldByDay, lateScans, providerTwins, relayC
 import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
-import { QUIET_STAGES, returnStart, returnStep } from './returnInProgress';
-import type { ReturnState } from './returnState';
+import { QUIET_STAGES, returnStart, returnStep, withRelayStates } from './returnInProgress';
+import { isSentBack, returnWord, wayBack } from './sentBack';
 import { siteName } from './siteSettings';
 import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
 import { EXPIRED_PUSH_ENDPOINT, type AppDeviceBuild, type NativePushRetry, type RecentScan, type SupabaseServiceClient } from './supabase';
@@ -844,11 +844,13 @@ const ETA_NOTIFICATION_STAGES = new Set([
 
 /**
  * The step a notification words: the scan's stage, but for a parcel collected from its pickup point (`collected`), one
- * on its way back to its sender (`returning`) and one that came back to them (`back`), all told by `toldScan`.
+ * on its way back to its sender (`returning`, or `sent_back` with a carrier that is not known to say when it is there)
+ * and one that came back to them (`back`), all told by `toldScan`.
  */
 function toldStep(row: JsonObject): string {
   const stage = stringField(row, 'stage');
   if (stage === 'delivered' && row.collected === true) return 'collected';
+  if (row.sent_back === true) return 'sent_back';
   if (row.returning === true) return 'returning';
   return stage === 'returned' && row.back === true ? 'back' : stage;
 }
@@ -883,7 +885,11 @@ function notificationDetail(row: JsonObject, locale: Locale, now: number, use24H
     ? expectedDelivery(row.expected_delivery, row.expected_delivery_from, stage, locale,
       stringField(row, 'timezone') || 'Europe/Zurich', now, row.timezone_chosen === false, use24HourTime)
     : null;
-  if (!expected) return copy[`body_${toldStep(row)}`] ?? copy.body_update!;
+  if (!expected) {
+    const step = toldStep(row);
+    // Sent back, the parcel is on its way to its sender as in any return.
+    return copy[`body_${step === 'sent_back' ? 'returning' : step}`] ?? copy.body_update!;
+  }
   const changed = row.expected_delivery_changed === true ? 'eta_changed' : 'eta';
   // Functions, so that a day written with a dollar sign is kept as it is.
   return copy[`${changed}_${expected.form}`]!
@@ -992,6 +998,8 @@ interface ParcelTimes {
   recent: RecentScans;
   /** What a scan is to its parcel's return. */
   returnStep: ReturnType<typeof scanReturns>;
+  /** Whether its carrier is known to say when the sender has it. */
+  wayBackOf: ReturnType<typeof wayBackWords>;
   /** The last day to collect each parcel that waits at its pickup point, where its carrier says (`toldScan`). */
   collectBy: ReadonlyMap<string, string>;
   archived: ReadonlySet<string>;
@@ -1097,17 +1105,21 @@ export function storedLate(scans: readonly RecentScan[], notices: ReadonlyMap<st
     .map(({ scan }) => scan.id);
 }
 
+/** A parcel's recent scans as its page lists them, the rows it shows under each, and the scan a row is shown as. */
+interface ListedScans { listed: RecentScan[]; relays: Map<string, RecentScan[]>; shownAs: (id: string) => string }
+
 /**
- * What a scan is to its parcel's return (`returnStep`), read over the parcel's recent scans as its page lists them:
- * without the provider copies it leaves out (`hidden`), each row of a scan told twice (`relayCopies`, `twinRows`) or
- * notice standing for the one it is shown under (`id`), with what either says of a return. `current` tells whether the
- * parcel is still on that return.
+ * Each parcel's `ListedScans`, by its id: without the provider copies its page leaves out (`hidden`), each row of a scan
+ * told twice (`relayCopies`, `twinRows`) or notice under the scan it is shown under.
  */
-function scanReturns(recent: RecentScans, relayed: readonly JsonObject[], hidden: ReadonlyMap<string, unknown>,
-  notices: ReadonlyMap<string, string>) {
-  const read = new Map([...recent].filter(([, scans]) => scans.some((scan) => scan.returnState)).map(([packageId, scans]) => {
-    const relays = new Map(relayed.filter((row) => row.id === packageId).flatMap((row) => [...relayCopies(row)]));
-    const pairs = new Map([...twinRows(scans, new Set([...relays.keys(), ...relays.values()])), ...notices, ...relays]);
+function pageScans(recent: RecentScans, relayed: readonly JsonObject[], hidden: ReadonlyMap<string, unknown>, notices: ReadonlyMap<string, string>) {
+  const read = new Map<string, ListedScans>();
+  return (packageId: string): ListedScans => {
+    const known = read.get(packageId);
+    if (known) return known;
+    const scans = recent.get(packageId) ?? [];
+    const copies = new Map(relayed.filter((row) => row.id === packageId).flatMap((row) => [...relayCopies(row)]));
+    const pairs = new Map([...twinRows(scans, new Set([...copies.keys(), ...copies.values()])), ...notices, ...copies]);
     const ids = new Set(scans.map((scan) => scan.id));
     const shownAs = (id: string) => {
       const seen = new Set([id]);
@@ -1115,10 +1127,29 @@ function scanReturns(recent: RecentScans, relayed: readonly JsonObject[], hidden
       for (let next = pairs.get(at); next && ids.has(next) && !seen.has(next); next = pairs.get(at)) seen.add(at = next);
       return at;
     };
-    const said = new Map<string, ReturnState>();
-    for (const scan of scans) if (scan.returnState && !hidden.has(scan.id)) said.set(shownAs(scan.id), scan.returnState);
-    const listed = scans.filter((scan) => !hidden.has(scan.id) && shownAs(scan.id) === scan.id)
-      .map((scan) => ({ ...scan, returnState: said.get(scan.id) }));
+    const relays = new Map<string, RecentScan[]>();
+    const listed: RecentScan[] = [];
+    for (const scan of scans) {
+      if (hidden.has(scan.id)) continue;
+      const lead = shownAs(scan.id);
+      if (lead === scan.id) listed.push(scan);
+      else relays.set(lead, [...relays.get(lead) ?? [], scan]);
+    }
+    const shown = { listed, relays, shownAs };
+    read.set(packageId, shown);
+    return shown;
+  };
+}
+
+/**
+ * What a scan is to its parcel's return (`returnStep`), read over the parcel's recent scans as its page lists them
+ * (`pageScans`), a row shown under another standing for it (`id`), with what either says of a return. `current` tells
+ * whether the parcel is still on that return.
+ */
+function scanReturns(recent: RecentScans, scansOf: ReturnType<typeof pageScans>) {
+  const read = new Map([...recent].filter(([, scans]) => scans.some((scan) => scan.returnState)).map(([packageId]) => {
+    const { listed: own, relays, shownAs } = scansOf(packageId);
+    const listed = withRelayStates(own, relays);
     const current = currentScan(sortEventsDesc(listed.filter((scan) => scan.stage !== 'pending')));
     return [packageId, { listed, shownAs, start: current && !isFinal(current.stage) ? returnStart(listed) : null }] as const;
   }));
@@ -1128,6 +1159,29 @@ function scanReturns(recent: RecentScans, relayed: readonly JsonObject[], hidden
     const id = parcel.shownAs(stringField(scan, 'event_id'));
     const step = returnStep(id, parcel.listed);
     return step && { ...step, id, current: step.start === parcel.start };
+  };
+}
+
+/**
+ * How a notification reads the return it tells, over its parcel's recent scans up to it as the page lists them
+ * (`pageScans`): the ones that tell of it (`wayBack`), whether its carrier is not known to say when the sender has the
+ * parcel (`isSentBack`), and whether the scan itself says that they do (`returnWord`).
+ */
+function wayBackWords(recent: RecentScans, scansOf: ReturnType<typeof pageScans>) {
+  return (told: JsonObject): { tells: RecentScan[]; sentBack: boolean; withSender: boolean } => {
+    const packageId = stringField(told, 'package_id');
+    const id = stringField(told, 'event_id');
+    const all = recent.get(packageId) ?? [];
+    const carrier = all[0]?.parcelCarrier ?? '';
+    const { listed, relays, shownAs } = scansOf(packageId);
+    const own = all.find((scan) => scan.id === id);
+    const lead = shownAs(id);
+    const at = Date.parse(listed.find((scan) => scan.id === lead)?.occurredAt ?? stringField(told, 'occurred_at'));
+    const tells = wayBack(listed.filter((scan) => scan.source !== 'app' && Date.parse(scan.occurredAt) <= at), relays);
+    return {
+      tells, sentBack: isSentBack(tells, carrier, stringField(told, 'stage') === 'returned'),
+      withSender: own !== undefined && returnWord(own, carrier) === 'with_sender',
+    };
   };
 }
 
@@ -1153,7 +1207,8 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
     return new Set([...always, ...told, ...twinRepeats(scans, waiting), ...storedLate(scans, notices),
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
-  return { known, recent, notices, returnStep: scanReturns(recent, relayed, copies, notices) };
+  const scansOf = pageScans(recent, relayed, copies, notices);
+  return { known, recent, notices, returnStep: scanReturns(recent, scansOf), wayBackOf: wayBackWords(recent, scansOf) };
 }
 
 /**
@@ -1185,14 +1240,14 @@ async function parcelTimes(
   const ids = batchParcels(all);
   const archivable = archivedAmong ? batchParcels(archivedAmong) : ids;
   const ready = batchParcels(all.filter((events) => events.some((event) => stringField(event, 'stage') === 'ready_for_pickup')));
-  const [latest, joined, { known, recent, notices, returnStep }, collectBy, archived] = await Promise.all([
+  const [latest, joined, { known, recent, notices, returnStep, wayBackOf }, collectBy, archived] = await Promise.all([
     orNone(() => client.latestScanTimes(ids), new Map<string, string>()),
     orNone(() => client.packageJoinTimes(ids), new Map<string, string>()),
     scanNews(client, all),
     ready.length ? orNone(() => client.lastDaysToCollect(ready), new Map<string, string>()) : new Map<string, string>(),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, returnStep, collectBy, archived };
+  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, returnStep, wayBackOf, collectBy, archived };
 }
 
 /**
@@ -1207,10 +1262,11 @@ async function parcelTimes(
  * of the return its parcel is on (`returnStep`) announces it, as `returning`,
  * whatever else it holds, but to a viewer of a gift still wrapped; a later
  * scan that only says it again is no news, but in a stage many readers aren't
- * told of (`QUIET_STAGES`), nor is one whose return is over.
+ * told of (`QUIET_STAGES`), nor is one whose return is over. Nor is a scan that says a second time that the parcel was
+ * sent back, by a carrier that is not known to say when it is there (`wayBackWords`).
  */
 function announcedScan(
-  events: readonly JsonObject[], { known, recent, returnStep: stepOf }: Pick<ParcelTimes, 'known' | 'recent' | 'returnStep'>,
+  events: readonly JsonObject[], { known, recent, returnStep: stepOf, wayBackOf }: Pick<ParcelTimes, 'known' | 'recent' | 'returnStep' | 'wayBackOf'>,
   batch: readonly JsonObject[] = events,
 ): JsonObject | undefined {
   const told = known(batch);
@@ -1223,7 +1279,13 @@ function announcedScan(
   if (unheard.some(first) && !wrappedGift(unheard[0]!)) {
     return { ...unheard.find((event) => stepOf(event)?.current)!, returning: true };
   }
-  const news = unheard.filter((event) => QUIET_STAGES.has(event.stage) || !stepOf(event)?.says || first(event));
+  // Its own repeats included: nobody was told those either.
+  const waiting = new Set(batch.map((event) => stringField(event, 'event_id')));
+  const saidBefore = (event: JsonObject) => {
+    const { tells, sentBack } = event.stage === 'returned' ? wayBackOf(event) : { tells: [], sentBack: false };
+    return sentBack && tells.some((scan) => !waiting.has(scan.id) && !QUIET_STAGES.has(scan.stage));
+  };
+  const news = unheard.filter((event) => (QUIET_STAGES.has(event.stage) || !stepOf(event)?.says || first(event)) && !saidBefore(event));
   const newest = news[0];
   if (!newest || !CLOSING_STAGES.has(newest.stage)) return newest;
   const scans = recent.get(stringField(newest, 'package_id')) ?? [];
@@ -1251,11 +1313,22 @@ function wrappedGift(row: JsonObject): boolean {
  * brought to the door. A parcel ready for pickup is told with its last day to collect (`collect_by`). A scan that starts
  * a return or goes on with it, as its carrier says, is told as `returning` too, and the return that ends it as `back`
  * (`returnStep`). A problem on the way back that says nothing of the return is told as one. A gift still wrapped is not
- * told of a return before its page is.
+ * told of a return before its page is. A return whose carrier is not known to say when the sender has the parcel is told
+ * as `sent_back`, from its start, and as `back` if a scan does say it (`wayBackWords`).
  */
-function toldScan(
-  newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy, returnStep: stepOf }: Pick<ParcelTimes, 'known' | 'recent' | 'collectBy' | 'returnStep'>,
-  batch: readonly JsonObject[] = events,
+function toldScan(newest: JsonObject, events: readonly JsonObject[], times: ToldTimes, batch: readonly JsonObject[] = events): JsonObject {
+  const told = stepTold(newest, events, times, batch);
+  if (told.returning !== true && told.stage !== 'returned') return told;
+  const { sentBack, withSender } = times.wayBackOf(told);
+  if (sentBack) return { ...told, sent_back: true };
+  return withSender && told.returning !== true ? { ...told, back: true } : told;
+}
+
+type ToldTimes = Pick<ParcelTimes, 'known' | 'recent' | 'collectBy' | 'returnStep' | 'wayBackOf'>;
+
+/** The scan `toldScan` tells of, before what its carrier's word on a return is worth. */
+function stepTold(
+  newest: JsonObject, events: readonly JsonObject[], { known, recent, collectBy, returnStep: stepOf }: Omit<ToldTimes, 'wayBackOf'>, batch: readonly JsonObject[],
 ): JsonObject {
   if (newest.returning === true) return newest;
   const told = known(batch);

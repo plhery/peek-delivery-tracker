@@ -68,6 +68,7 @@ export type SyncAnomalyCode =
   | 'observed_without_timestamp'
   | 'progress_disappeared'
   | 'provider_clock_offset'
+  | 'return_arrival_told'
   | 'scans_withdrawn'
   | 'stages_reread'
   | 'terminal_stage_regression';

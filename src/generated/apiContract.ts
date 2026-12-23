@@ -163497,6 +163497,7 @@ export interface ApiPackageRow {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "return_scan"?: string;
+  "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -164084,6 +164085,7 @@ export interface ApiPublicPackage {
   "expected_delivery_passed"?: string;
   "pickup_deadline"?: string;
   "return_scan"?: string;
+  "sent_back"?: boolean;
   "delivery_round_ends_at"?: string;
   "delivery_round_over_at"?: string;
   "peek_ai"?: ApiPeekAi;
@@ -164404,6 +164406,7 @@ export interface ApiTokenParcel {
   "status": ApiStage;
   "statusText": string | null;
   "needsAttention": string | null;
+  "sentBack"?: boolean;
   "postcodeAsk"?: ApiTokenPostcodeAsk;
   "carrierWarning"?: string;
   "expectedDelivery": string | null;

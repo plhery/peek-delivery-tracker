@@ -94,6 +94,7 @@ describe('what the card says under the headline', () => {
     expect(parcelDetail(back, wording)).toBe('On its way back since yesterday');
     expect(parcelFlag(back, NOW)).toBeNull();
     expect(parcelTabTitle({ parcel: back }, wording)).toBe('Return in progress · Peek');
+    expect(parcelTabTitle({ parcel: { ...back, sentBack: true } }, wording)).toBe('Sent back · Peek');
     expect(parcelPreviewText(back, 'DHL', wording)).toMatchObject({ title: 'Return in progress · DHL', detail: 'On its way back since yesterday' });
   });
 

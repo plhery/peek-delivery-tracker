@@ -1992,6 +1992,7 @@
     "stage.registered": "Label created",
     "stage.returned": "Returned to sender",
     "stage.returning": "Return in progress",
+    "stage.sent_back": "Sent back",
     "status.checkNumber": "Check the tracking number",
     "status.failed": "Update unavailable",
     "status.inputNeeded": "Delivery postcode needed",
@@ -2102,7 +2103,8 @@
     "widget.stage.ready_for_pickup": "To pick up",
     "widget.stage.registered": "Label made",
     "widget.stage.returned": "Returned",
-    "widget.stage.returning": "Returning"
+    "widget.stage.returning": "Returning",
+    "widget.stage.sent_back": "Sent back"
   },
   "de": {
     "account.actionFailed": "Die Aktion konnte nicht abgeschlossen werden. Versuche es erneut.",
@@ -4097,6 +4099,7 @@
     "stage.registered": "Etikett erstellt",
     "stage.returned": "Zurück an Absender",
     "stage.returning": "Rücksendung läuft",
+    "stage.sent_back": "Zurückgeschickt",
     "status.checkNumber": "Sendungsnummer prüfen",
     "status.failed": "Aktualisierung nicht verfügbar",
     "status.inputNeeded": "Postleitzahl der Lieferadresse erforderlich",
@@ -4207,7 +4210,8 @@
     "widget.stage.ready_for_pickup": "Abholbereit",
     "widget.stage.registered": "Angekündigt",
     "widget.stage.returned": "Retoure",
-    "widget.stage.returning": "Geht zurück"
+    "widget.stage.returning": "Geht zurück",
+    "widget.stage.sent_back": "Ging zurück"
   },
   "fr": {
     "account.actionFailed": "Impossible de terminer cette action. Réessaie.",
@@ -6202,6 +6206,7 @@
     "stage.registered": "Étiquette créée",
     "stage.returned": "Retourné à l’expéditeur",
     "stage.returning": "Retour en cours",
+    "stage.sent_back": "Renvoyé à l’expéditeur",
     "status.checkNumber": "Numéro de suivi à vérifier",
     "status.failed": "Mise à jour indisponible",
     "status.inputNeeded": "Code postal de livraison requis",
@@ -6312,7 +6317,8 @@
     "widget.stage.ready_for_pickup": "À retirer",
     "widget.stage.registered": "Étiqueté",
     "widget.stage.returned": "Retourné",
-    "widget.stage.returning": "En retour"
+    "widget.stage.returning": "En retour",
+    "widget.stage.sent_back": "Renvoyé"
   },
   "it": {
     "account.actionFailed": "Impossibile completare questa operazione. Riprova.",
@@ -8307,6 +8313,7 @@
     "stage.registered": "Etichetta creata",
     "stage.returned": "Restituito al mittente",
     "stage.returning": "Restituzione in corso",
+    "stage.sent_back": "Rispedito al mittente",
     "status.checkNumber": "Controlla il numero di tracciamento",
     "status.failed": "Aggiornamento non disponibile",
     "status.inputNeeded": "Codice postale di consegna richiesto",
@@ -8417,7 +8424,8 @@
     "widget.stage.ready_for_pickup": "Da ritirare",
     "widget.stage.registered": "Etichettato",
     "widget.stage.returned": "Restituito",
-    "widget.stage.returning": "In rientro"
+    "widget.stage.returning": "In rientro",
+    "widget.stage.sent_back": "Rispedito"
   },
   "es": {
     "account.actionFailed": "No se ha podido completar la acción. Inténtalo de nuevo.",
@@ -9574,7 +9582,7 @@
     "link.remove.done": "Paquete quitado de este dispositivo",
     "link.remove.failed": "No se ha podido quitar este paquete. Inténtalo de nuevo.",
     "link.remove.now": "Quitar de este dispositivo",
-    "link.returned": "{{carrier}} lo ha devuelto al remitente. Contacta con el remitente para un reembolso o un nuevo envío.",
+    "link.returned": "{{carrier}} lo ha enviado de vuelta al remitente. Contacta con el remitente para un reembolso o un nuevo envío.",
     "link.returning": "{{carrier}} lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.",
     "link.returningSince": "Devolución iniciada: {{date}}",
     "link.share": "Compartir",
@@ -10412,6 +10420,7 @@
     "stage.registered": "Etiqueta creada",
     "stage.returned": "Devuelto al remitente",
     "stage.returning": "Devolución en curso",
+    "stage.sent_back": "Enviado de vuelta",
     "status.checkNumber": "Revisa el número de seguimiento",
     "status.failed": "Actualización no disponible",
     "status.inputNeeded": "Se necesita el código postal de entrega",
@@ -10522,7 +10531,8 @@
     "widget.stage.ready_for_pickup": "Por recoger",
     "widget.stage.registered": "Etiquetado",
     "widget.stage.returned": "Devuelto",
-    "widget.stage.returning": "En devolución"
+    "widget.stage.returning": "Volviendo",
+    "widget.stage.sent_back": "De vuelta"
   },
   "pt": {
     "account.actionFailed": "Não foi possível concluir a ação. Tenta novamente.",
@@ -11679,7 +11689,7 @@
     "link.remove.done": "Encomenda removida deste dispositivo",
     "link.remove.failed": "Não foi possível remover esta encomenda. Tenta novamente.",
     "link.remove.now": "Remover deste dispositivo",
-    "link.returned": "{{carrier}} devolveu-a ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
+    "link.returned": "{{carrier}} enviou-a de volta ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
     "link.returning": "{{carrier}} está a devolvê-la ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
     "link.returningSince": "De regresso desde {{date}}",
     "link.share": "Partilhar",
@@ -12517,6 +12527,7 @@
     "stage.registered": "Etiqueta criada",
     "stage.returned": "Devolvida ao remetente",
     "stage.returning": "Devolução em curso",
+    "stage.sent_back": "Enviada de volta",
     "status.checkNumber": "Verifica o número de seguimento",
     "status.failed": "Atualização indisponível",
     "status.inputNeeded": "Código postal de entrega necessário",
@@ -12627,7 +12638,8 @@
     "widget.stage.ready_for_pickup": "Por levantar",
     "widget.stage.registered": "Etiquetada",
     "widget.stage.returned": "Devolvida",
-    "widget.stage.returning": "Em devolução"
+    "widget.stage.returning": "A voltar",
+    "widget.stage.sent_back": "De volta"
   },
   "pt-br": {
     "account.actionFailed": "Não foi possível concluir esta ação. Tente novamente.",
@@ -13784,7 +13796,7 @@
     "link.remove.done": "Encomenda removida deste dispositivo",
     "link.remove.failed": "Não foi possível remover esta encomenda. Tente novamente.",
     "link.remove.now": "Remover deste dispositivo",
-    "link.returned": "{{carrier}} devolveu a encomenda ao remetente. Fale com o remetente sobre um reembolso ou uma nova entrega.",
+    "link.returned": "{{carrier}} enviou a encomenda de volta ao remetente. Fale com o remetente sobre um reembolso ou uma nova entrega.",
     "link.returning": "{{carrier}} está devolvendo a encomenda ao remetente. Fale com o remetente sobre um reembolso ou uma nova entrega.",
     "link.returningSince": "Em devolução desde {{date}}",
     "link.share": "Compartilhar",
@@ -14622,6 +14634,7 @@
     "stage.registered": "Etiqueta criada",
     "stage.returned": "Devolvida ao remetente",
     "stage.returning": "Devolução em andamento",
+    "stage.sent_back": "Enviada de volta",
     "status.checkNumber": "Confira o código de rastreamento",
     "status.failed": "Atualização indisponível",
     "status.inputNeeded": "Falta o código postal de entrega",
@@ -14732,7 +14745,8 @@
     "widget.stage.ready_for_pickup": "Para retirar",
     "widget.stage.registered": "Etiquetada",
     "widget.stage.returned": "Devolvida",
-    "widget.stage.returning": "Em devolução"
+    "widget.stage.returning": "Voltando",
+    "widget.stage.sent_back": "De volta"
   },
   "pl": {
     "account.actionFailed": "Nie udało się wykonać tej czynności. Spróbuj ponownie.",
@@ -16727,6 +16741,7 @@
     "stage.registered": "Zarejestrowana",
     "stage.returned": "Zwrócona nadawcy",
     "stage.returning": "Zwrot w toku",
+    "stage.sent_back": "Odesłana do nadawcy",
     "status.checkNumber": "Sprawdź numer śledzenia",
     "status.failed": "Aktualizacja niedostępna",
     "status.inputNeeded": "Wymagany kod pocztowy odbiorcy",
@@ -16837,7 +16852,8 @@
     "widget.stage.ready_for_pickup": "Do odbioru",
     "widget.stage.registered": "Utworzona",
     "widget.stage.returned": "Zwrócona",
-    "widget.stage.returning": "Wraca"
+    "widget.stage.returning": "Wraca",
+    "widget.stage.sent_back": "Odesłana"
   },
   "ru": {
     "account.actionFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
@@ -17996,7 +18012,7 @@
     "link.remove.now": "Убрать с этого устройства",
     "link.returned": "В {{carrier}} её отправили обратно отправителю. Свяжитесь с отправителем насчёт возврата денег или повторной отправки.",
     "link.returning": "{{carrier}} возвращает её отправителю. Свяжитесь с отправителем насчёт возврата денег или повторной отправки.",
-    "link.returningSince": "Отправлена обратно {{date}}",
+    "link.returningSince": "Возврат начат {{date}}",
     "link.share": "Поделиться",
     "link.shareAria": "Поделиться этой посылкой",
     "link.shared": "С вами поделились",
@@ -18832,6 +18848,7 @@
     "stage.registered": "Этикетка создана",
     "stage.returned": "Возвращена отправителю",
     "stage.returning": "Идёт возврат",
+    "stage.sent_back": "Отправлена обратно",
     "status.checkNumber": "Проверьте трек-номер",
     "status.failed": "Обновление недоступно",
     "status.inputNeeded": "Нужен индекс получателя",
@@ -18942,7 +18959,8 @@
     "widget.stage.ready_for_pickup": "К выдаче",
     "widget.stage.registered": "Оформлена",
     "widget.stage.returned": "Вернулась",
-    "widget.stage.returning": "Едет назад"
+    "widget.stage.returning": "Едет назад",
+    "widget.stage.sent_back": "Ушла назад"
   },
   "zh": {
     "account.actionFailed": "无法完成此操作，请重试。",
@@ -20099,7 +20117,7 @@
     "link.remove.done": "包裹已从这台设备移除",
     "link.remove.failed": "无法移除这个包裹，请重试。",
     "link.remove.now": "从这台设备移除",
-    "link.returned": "{{carrier}} 已把它退回给寄件人。请联系寄件人，商量退款或重新寄送。",
+    "link.returned": "{{carrier}} 已把它寄回给寄件人。请联系寄件人，商量退款或重新寄送。",
     "link.returning": "{{carrier}} 正在把它退回给寄件人。请联系寄件人，商量退款或重新寄送。",
     "link.returningSince": "自{{date}}起正在退回",
     "link.share": "分享",
@@ -20937,6 +20955,7 @@
     "stage.registered": "已生成面单",
     "stage.returned": "已退回寄件人",
     "stage.returning": "退回中",
+    "stage.sent_back": "已寄回",
     "status.checkNumber": "请检查运单号",
     "status.failed": "无法获取动态",
     "status.inputNeeded": "需要收件邮编",
@@ -21047,7 +21066,8 @@
     "widget.stage.ready_for_pickup": "待取件",
     "widget.stage.registered": "已生成面单",
     "widget.stage.returned": "已退回",
-    "widget.stage.returning": "退回中"
+    "widget.stage.returning": "退回中",
+    "widget.stage.sent_back": "已寄回"
   },
   "uk": {
     "account.actionFailed": "Не вдалося виконати дію. Спробуйте ще раз.",
@@ -23042,6 +23062,7 @@
     "stage.registered": "Етикетку створено",
     "stage.returned": "Повернута відправникові",
     "stage.returning": "Триває повернення",
+    "stage.sent_back": "Відправлена назад",
     "status.checkNumber": "Перевірте трек-номер",
     "status.failed": "Оновлення недоступне",
     "status.inputNeeded": "Потрібен індекс отримувача",
@@ -23152,6 +23173,7 @@
     "widget.stage.ready_for_pickup": "До видачі",
     "widget.stage.registered": "Оформлена",
     "widget.stage.returned": "Повернена",
-    "widget.stage.returning": "Їде назад"
+    "widget.stage.returning": "Вертається",
+    "widget.stage.sent_back": "Їде назад"
   }
 }

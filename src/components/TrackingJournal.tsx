@@ -27,10 +27,12 @@ const LISTED_DAYS = 3;
  * status how far the carrier's pre-written route goes (`writtenAheadStep`), or
  * that it posts a pre-written timeline (`writtenAheadOnly`).
  */
-export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false, checkingWith }: {
+export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false, sentBack = false, checkingWith }: {
   events: TrackingEvent[]; planned?: PlannedEvent[]; written?: PlannedEvent[]; writtenAheadBy?: string; planOpen?: boolean; syncing?: boolean; fold?: boolean;
   /** The server holds the parcel's return (`currentEvent`). */
   returnHeld?: boolean;
+  /** The parcel reads "Sent back" (`wasSentBack`), and so does a scan of its return without words. */
+  sentBack?: boolean;
   /** The carrier being asked right now (`useParcelCheck`): a placeholder row tops today's scans until it answers. */
   checkingWith?: string;
 }) {
@@ -39,7 +41,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
   const [oldestShown, setOldestShown] = useState(false);
   const { listed: events, relays } = withRelays(allEvents);
   const current = currentEvent(events, returnHeld);
-  const wording = (event: TrackingEvent) => localizedScanWording(event, t, locale) || stageLabel(t, event.stage);
+  const wording = (event: TrackingEvent) => localizedScanWording(event, t, locale) || (sentBack && event.stage === 'returned' ? t('stage.sent_back') : stageLabel(t, event.stage));
   const groups = new Map<string, { date: Date | null; events: TrackingEvent[] }>();
   for (const event of sortEventsDesc(events)) {
     const date = scanDate(event)?.date ?? null;

@@ -1,7 +1,7 @@
 import { isoDay, localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
-import { currentEvent, returnInProgress, stageMeta } from './stages';
+import { currentEvent, returnInProgress, stageMeta, wasSentBack } from './stages';
 import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
 import type { ParcelAttention } from './parcelPriority';
 
@@ -216,6 +216,7 @@ export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, 
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;
   // A round that is over names its day in the status line: the flag says only what is missing.
   if (current?.stage === 'out_for_delivery') return t('attention.noDeliveryYet');
+  if (flag === 'returning' && wasSentBack(parcel)) return t('stage.sent_back');
   const latest = current ? scanDate(current) : null;
   if (!latest) return t(ATTENTION_LABELS[flag]);
   return t('attention.stalledSince', { date: localizedCalendarDate(latest.date, languageTag, now) });
@@ -276,6 +277,7 @@ export function parcelDisplayStatus(parcel: ParcelWithEvents): ParcelDisplayStat
     };
   }
 
+  if (wasSentBack(parcel)) return { label: 'Sent back', tone: 'warn', syncing: false };
   if (returnInProgress(parcel)) return { label: 'Return in progress', tone: 'warn', syncing: false };
   const meta = current ? stageMeta(current.stage) : null;
   return {
@@ -307,6 +309,7 @@ export function parcelDisplayStatusKey(parcel: ParcelWithEvents): MessageKey {
     if (parcel.providerInputNeeded) return parcel.providerInputNeeded.refusedPostcode ? 'status.postcodeRefused' : 'status.inputNeeded';
     return parcel.carrier !== 'unknown' ? 'status.unannounced' : 'status.noHistory';
   }
+  if (wasSentBack(parcel)) return 'stage.sent_back';
   if (returnInProgress(parcel)) return 'stage.returning';
   return current ? (`stage.${current.stage}` as MessageKey) : 'status.unannounced';
 }

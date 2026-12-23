@@ -86,6 +86,7 @@ import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_F
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
 import { RETURN_STATE, returnState } from './returnState';
+import { tellsArrival } from './sentBack';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
@@ -4669,6 +4670,13 @@ export class TrackingSyncService {
         anomalyAnswers.provider_clock_offset = { ...replayedAnswer(sourceCarrierId, result),
           ...(fetched.earlierResult && fetched.earlierCarrierId
             ? { earlier: replayedAnswer(fetched.earlierCarrierId, fetched.earlierResult) } : {}) };
+      }
+      // The carrier then comes off the scraper's list of those that never say so, and its returns read by their stage.
+      const arrivalScan = persistedEvents.find((event) => !storedIds.has(String(event.provider_event_id))
+        && tellsArrival(event, String(values.carrier ?? carrierId)));
+      if (arrivalScan) {
+        anomalies = [...anomalies, 'return_arrival_told'];
+        anomalyScans.return_arrival_told = String(arrivalScan.provider_event_id);
       }
       await this.recordStatusObservations(eventsToPersist, sourceCarrierId, context, parcel, audit.attemptId, stored, new Map([...matches.reused, ...matches.skipped]), [
         ...(fetched.earlierResult && fetched.earlierCarrierId

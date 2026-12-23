@@ -346,6 +346,8 @@ export function ParcelDetail({
   const { icon: refreshIcon, busy: refreshAnimating, run: animateRefresh } = useRefreshAnimation();
   const [checkError, setCheckError] = useState<string | null>(null);
   const [checkNotice, setCheckNotice] = useState<string | null>(null);
+  /** The check before the one a refresh stopped waiting for, or '' for none: its notice stands until that one ends. */
+  const [stillAfter, setStillAfter] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
   const [archiving, setArchiving] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -486,12 +488,14 @@ export function ParcelDetail({
     if (checking) return;
     setChecking(true);
     setCheckError(null);
+    setStillAfter(null);
     setCheckNotice(t('app.refreshing'));
     try {
       setCheckNotice(t(await onRefresh(parcel) ? 'app.refreshComplete' : 'app.refreshUnchanged'));
     } catch (error) {
       const stillChecking = error instanceof RefreshTimeoutError;
       setCheckNotice(stillChecking ? t('app.refreshTimeout') : null);
+      if (stillChecking) setStillAfter(parcel.lastSyncedAt ?? '');
       if (!stillChecking) setCheckError(userErrorMessage(error, t, 'detail.checkFailed'));
     } finally {
       setChecking(false);
@@ -1068,7 +1072,7 @@ export function ParcelDetail({
         )}
 
         {checkError && <p className="detail__check-error" role="alert">{checkError}</p>}
-        {checkNotice && <p className="detail__check-notice" role="status">{checkNotice}</p>}
+        {checkNotice && (stillAfter === null || stillAfter === (parcel.lastSyncedAt ?? '')) && <p className="detail__check-notice" role="status">{checkNotice}</p>}
         {notificationError && (
           <p className="detail__check-error" role="alert">{notificationError}</p>
         )}

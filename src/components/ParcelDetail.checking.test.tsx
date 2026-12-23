@@ -1,9 +1,9 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_SHOW_AFTER_MS, CHECK_SLOW_AFTER_MS, resetParcelChecks } from '../lib/parcelCheck';
 import { testParcel } from '../test/parcelLinks';
 import { renderOnPeek } from '../test/site';
-import type { ParcelWithEvents } from '../types';
+import { RefreshTimeoutError, type ParcelWithEvents } from '../types';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
 
@@ -26,9 +26,9 @@ const parcel: ParcelWithEvents = testParcel({
 const counted = () => tracked.mock.calls.map(([name]) => name).filter((name) => String(name).startsWith('parcel-checking-'));
 const pass = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
 
-function pageOf(values: Partial<ParcelWithEvents> = {}) {
+function pageOf(values: Partial<ParcelWithEvents> = {}, onRefresh: () => Promise<boolean> = vi.fn()) {
   return <ParcelDetail parcel={{ ...parcel, ...values }} apiAuth={auth} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
-    onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />;
+    onSetNotificationsMuted={vi.fn()} onRefresh={onRefresh} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />;
 }
 const cardOf = (values: Partial<ParcelWithEvents> = {}) => <ParcelCard parcel={{ ...parcel, ...values }} onOpen={vi.fn()} />;
 /** The answer: the check ended, the carrier answered, with a new scan when `news`. */
@@ -99,6 +99,17 @@ describe('a parcel checked with its carrier as the app opens', () => {
     expect(document.querySelector('.check-sweep, .tracking-journal__checking')).toBeNull();
     expect(document.querySelector('.peekfb-bubble')).not.toBeNull();
     expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-news']);
+  });
+
+  it('says the refresh is still checking until its check ends', async () => {
+    const refresh = async () => { throw new RefreshTimeoutError(); };
+    const { rerender } = renderOnPeek(pageOf({ checkingSince: undefined }, refresh));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Check now' })); });
+    expect(screen.getByText('Still checking. Updates will appear here.')).toBeVisible();
+    rerender(pageOf({}, refresh));
+    expect(screen.getByText('Still checking. Updates will appear here.')).toBeVisible();
+    rerender(pageOf(answered(false), refresh));
+    expect(screen.queryByText('Still checking. Updates will appear here.')).toBeNull();
   });
 
   it('counts an answer with nothing new apart from one with news', () => {

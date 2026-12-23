@@ -4,7 +4,7 @@ description: Śledzenie przesyłki Allegro (Allegro Delivery, One Box, DPD, InPo
 slug: sledzenie-przesylki-allegro
 picture: Paczka w otwartej skrytce One Box, telefon z zamówieniem i Pip, który biegnie ją odebrać.
 published: 2026-10-17
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Śledzenie przesyłki Allegro – w tym Allegro Delivery, Allegro One Box, DPD, InPost, DHL, ORLEN Paczki i Poczty Polskiej – znajdziesz w zakładce „Moje przesyłki” oraz w szczegółach zakupu w „Moich zakupach”, razem z numerem i nazwą przewoźnika. W programie Allegro Delivery (obejmującym m.in. One Box, One Punkt, DPD, DHL i ORLEN Paczkę) za proces dostawy odpowiada Allegro. Gdy paczka nie dociera, piszesz do sprzedającego, zgłaszasz problem z zakupem, a jeśli to nie pomoże, Allegro może oddać ci pieniądze w ramach Allegro Ochrony Kupujących.
@@ -98,7 +98,7 @@ Przy płatności przy odbiorze dopłacasz 4,99 zł za pobranie. W Magazynie Alle
 
 Kiedy paczka przyjdzie, mówi przewidywany czas dostawy. Allegro pokazuje go na przykład jako „dostawa jutro” albo „dostawa pojutrze”. Przy ofertach z wysyłką dłuższą niż 3 dni widzisz przedział dat, konkretną datę albo liczbę dni.
 
-W Allegro Delivery Allegro One Punkt i One Box oferują dostawę jutro, a u wybranych sprzedających jest też Allegro One Box z dostawą dzisiaj: taką paczkę odbierasz z One Boxa tego samego dnia między 16:00 a 22:00. Przy większości metod z dostawą jutro zamówienie z Magazynu Allegro złożone i opłacone w dzień roboczy do 20:00 trafia do kuriera jeszcze tego samego dnia. W dni robocze od 9 listopada do 23 grudnia 2026 przy Allegro One Kurier wystarczy opłacić zamówienie z Magazynu Allegro do 23:59, żeby wyjechało jeszcze tej nocy; gdy zamówień jest bardzo dużo, Allegro może na jakiś czas skrócić ten termin do 20:00.
+W Allegro Delivery Allegro One Punkt i One Box oferują dostawę jutro, a u wybranych sprzedających jest też Allegro One Box z dostawą dzisiaj: taką paczkę odbierasz z One Boxa tego samego dnia między 16:00 a 22:00. Przy większości metod z dostawą jutro zamówienie z Magazynu Allegro złożone i opłacone w dzień roboczy do 20:00 trafia do kuriera jeszcze tego samego dnia.
 
 ## Paczka z Allegro nie dotarła albo jest „doręczona”, a jej nie ma: co robić?
 
@@ -157,7 +157,7 @@ Peek pokazuje to, co publikuje przewoźnik. Zgłoszenie problemu z zakupem, rekl
 - [Allegro: Przewidywany czas dostawy – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/przewidywany-czas-dostawy-7G6ElR4v4cM) – czas wysyłki i przewozu, prognoza, a nie gwarancja, sposób wyświetlania terminu
 - [Allegro: Anulowanie zakupu – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/anulowanie-zakupu-informacje-dla-sprzedajacych-2YbEZmDjmUX) – konto zwykłe, sprzedający z kontem firmowym, statusy, numer przesyłki, 3 dni
 - [Allegro: Czym są zamówienia łączone w One Fulfillment by Allegro – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/czym-sa-zamowienia-laczone-w-one-fulfillment-by-allegro-d2WoLAr5mHR) – jedna przesyłka od kilku sprzedających, próg Smart!
-- [Allegro: Jak realizujemy zamówienia w One Fulfillment by Allegro – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/jak-realizujemy-zamowienia-w-one-fulfillment-by-allegro-aMloERrGWfO) – pakowanie w Magazynie Allegro, zamówienia opłacone do 20:00 przekazane kurierowi tego samego dnia, od 9 listopada do 23 grudnia 2026 do 23:59 przy Allegro One Kurier
+- [Allegro: Jak realizujemy zamówienia w One Fulfillment by Allegro – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/jak-realizujemy-zamowienia-w-one-fulfillment-by-allegro-aMloERrGWfO) – pakowanie w Magazynie Allegro, zamówienia opłacone do 20:00 przekazane kurierowi tego samego dnia
 - [Allegro: Jak rozwiązywać problemy z zakupem w zakładce Wiadomości w Sales Center lub w Centrum Wiadomości](https://help.allegro.com/pl/sell/a/jak-rozwiazywac-problemy-z-zakupem-w-zakladce-wiadomosci-w-sales-center-lub-w-centrum-wiadomosci-x5ZVrvzXPuP) – od 28 października 2026 problem z zakupem zamiast Dyskusji, Dyskusje nadal na Allegro Lokalnie i u sprzedających z Magazynu Allegro, Dyskusje sprzed tej daty jak dotąd, produkt, liczba sztuk i powód, od godziny po opłaceniu zamówienia do 2 lat od zakupu, 24 godziny na pierwszą wiadomość bez sobót, niedziel i dni wolnych od pracy, Allegro na prośbę kupującego (przycisk Pomoc Allegro), 7 dni przy problemie z przesyłką i 14 dni przy innych, wniosek w ramach Allegro Ochrony Kupujących, automatyczne zamknięcie, ponowne otwarcie do 2 lat
 - [Allegro: Czym jest Allegro Ochrona Kupujących – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/czym-jest-allegro-ochrona-kupujacych-i-co-zrobic-gdy-moj-klient-ubiega-sie-o-rekompensate-rj9eVqwM8iz) – Allegro i Allegro Lokalnie
 - [Allegro: Allegro Kurier DPD z wysyłką z Polski za granicę – informacje dla sprzedających](https://help.allegro.com/pl/sell/a/allegro-kurier-dpd-z-wysylka-z-polski-za-granice-informacje-dla-sprzedajacych-D7aPvEKWGcD) – 23 kraje UE (bez Francji, Cypru i Malty), wyłączone wyspy i wysokie góry, bez Smart!, zwrot na koszt kupującego

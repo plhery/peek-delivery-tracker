@@ -1771,8 +1771,8 @@ number, which no carrier tracks.
   Mon 28 Dec", "Collect by tomorrow", then "Last day to collect". The "Ready for pickup"
   notification and email say it too; a gift still wrapped does not
   ([`collectBy.ts`](../src/server/collectBy.ts)). Its reader is reminded the day before (Notifications).
-- **A return in progress**: the scraper marks on a scan that its carrier takes the parcel back to its sender, or no longer
-  does (`return_state`), whatever the scan's stage. From the first such scan until the parcel is back (`returned`), is
+- **A return in progress**: the scraper marks on a scan, or on an answer that lists none, that the carrier takes the
+  parcel back to its sender, or no longer does (`return_state`), whatever the stage. From the first such scan until the parcel is back (`returned`), is
   delivered, goes out again or the return is called off, the parcel is served with that scan's id (`return_scan`), without
   an expected day, Peek AI, steps ahead, a pickup point or the town it was addressed to. The web and the apps say "Return in
   progress" in place of the stage, keep the parcel among the active ones and quote that scan on its card and its owner's

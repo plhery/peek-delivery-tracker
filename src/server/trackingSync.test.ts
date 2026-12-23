@@ -9439,6 +9439,21 @@ describe('TrackingSyncService', () => {
     expect(rows.filter((row) => row.stage === 'delivered').map((row) => row.occurred_at)).toEqual(closes ? ['2026-09-10T09:13:00Z'] : []);
   });
 
+  it.each([
+    ['dates', '2026-09-10T11:13:00+02:00', '2026-09-10T09:13:00Z'],
+    ['does not date', null, '2026-09-10T12:00:00.000Z'],
+  ])('keeps the return a carrier tells with a status alone it %s', async (_, last_update, occurred_at) => {
+    const client = fakeClient();
+    const now = new Date('2026-09-10T12:00:00Z');
+    const adapter = { fetch: vi.fn(async (): Promise<CarrierResult> => ({ status: 'exception', current_stage: 'exception',
+      last_status_text: 'On its way back to the sender', last_update, timezone: 'Europe/Budapest', summary_only: true, events: [],
+      ...{ return_state: 'under_way' } })) };
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now)
+      .syncPackage({ id: 'going-back', carrier: 'gls-hu', tracking_number: '12345678901', current_stage: 'in_transit' });
+    const rows = client.insertEvents.mock.calls.flatMap((call) => call[0] as JsonObject[]);
+    expect(rows).toMatchObject([{ stage: 'exception', occurred_at, raw_data: { return_state: 'under_way' } }]);
+  });
+
   it('counts a probe made while the origin post cannot answer toward the gap before the next', async () => {
     const client = fakeClient();
     let now = new Date('2026-09-10T10:00:00Z');

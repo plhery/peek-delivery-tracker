@@ -85,6 +85,7 @@ import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, ha
 import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
+import { RETURN_STATE, returnState } from './returnState';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
@@ -1911,6 +1912,9 @@ export function buildEvents(
   const explicitDelivery = deliveryTime && (!observedAt || !datedAfterCheck(deliveryTime, 'UTC', observedAt)) ? deliveryTime : null;
   // A summary behind the stored scans writes no row: dated at the instant of the scan it trails, it would win the tie.
   const summaryBehind = summaryBehindStored(parcel, result, carrierId);
+  // Without a scan to say it, the answer itself says that a return starts or was called off.
+  const said = scans.length ? null : returnState(result as unknown as JsonObject);
+  const saidReturn = said ? { [RETURN_STATE]: said } : {};
   if (rows.length === 0 && current && result.last_status_text && !summaryBehind) {
     const description = String(result.last_status_text);
     const occurredAt = explicitDelivery ?? eventTimestamp(result.last_update, timezone);
@@ -1925,7 +1929,7 @@ export function buildEvents(
         raw_data: {
           time: explicitDelivery ? result.delivered_at : result.last_update,
           stage_source: stageSource(String(result.current_stage ?? ''), description, result.current_stage_source),
-          ...provider,
+          ...saidReturn, ...provider,
         },
       });
     }
@@ -1986,7 +1990,7 @@ export function buildEvents(
           description,
           result.current_stage_source ?? matchingEvent?.stage_source,
         ),
-        ...provider,
+        ...saidReturn, ...provider,
       },
     });
   }

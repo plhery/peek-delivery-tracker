@@ -791,6 +791,31 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertGreaterThan(under.height, alone.height + 4 + 17, "Less than a good part: under")
     }
 
+    /// The first card's carrier keeps its name whole beside NEXT UP, which draws smaller on a narrow iPhone at a large text
+    /// size and stands over the parcel's name at the largest ones.
+    func testNextUpLeavesTheCarriersNameItsRoom() {
+        english.language = .uk
+        func line(_ carrier: String, words: Bool) -> CGFloat {
+            let line = CarrierShopLine {
+                CarrierFleetMark(identity: .of(CarrierID(rawValue: carrier), language: .uk))
+                if words { NextUpWords().carrierShopPart(.aside) }
+            }
+            .environmentObject(english).environment(\.dynamicTypeSize, .xxxLarge)
+            return UIHostingController(rootView: line).sizeThatFits(in: CGSize(width: 307, height: 1_000)).height
+        }
+        for carrier in ["dhl", "chronopost", "fedex"] {
+            XCTAssertEqual(line(carrier, words: true), line(carrier, words: false), accuracy: 0.5, "\(carrier) breaks")
+        }
+        func card(_ carrier: String) -> CGFloat {
+            let parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Lamp", carrier: CarrierID(rawValue: carrier),
+                                createdAt: "2026-12-20T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            let card = ParcelListCardPicture(parcel: parcel, kind: .nextUp)
+                .environmentObject(english).environment(\.dynamicTypeSize, .accessibility5)
+            return UIHostingController(rootView: card).sizeThatFits(in: CGSize(width: 408, height: 4_000)).height
+        }
+        XCTAssertEqual(card("chronopost"), card("dhl"), accuracy: 0.5, "A name of one word on one line")
+    }
+
     /// A parcel's page and a link's card: the pill beside the first mark in the room before the buttons, where the card
     /// takes no room for it; under the marks where that room is too little, where the card takes `ShopBadge.pageRoom`.
     /// Either way the map is told where it stands.

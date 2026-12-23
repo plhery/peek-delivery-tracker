@@ -2360,6 +2360,23 @@ private struct DeliveryListView: View {
     #endif
 }
 
+/// "NEXT UP" on the first card. Beside a carrier's name that needs the room, `CarrierShopLine` draws it smaller, down to
+/// `least` of its size.
+struct NextUpWords: View {
+    static let least: CGFloat = 0.7
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        Text(localizer.text("app.nextUp"))
+            .font(.caption2)
+            .textCase(.uppercase)
+            .tracking(1.2)
+            .lineLimit(1)
+            .minimumScaleFactor(Self.least)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+}
+
 private struct ExperimentalNextDeliveryPass: View {
     let parcel: Parcel
     let transition: Namespace.ID
@@ -2378,6 +2395,7 @@ private struct ExperimentalNextDeliveryPass: View {
     @EnvironmentObject private var localizer: Localizer
     /// What swiping the card left does, as Settings has it on this device.
     @AppStorage(SwipeAction.storageKey) private var swipeAction = SwipeAction.defaultValue
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.listSearch) private var listSearch
     @Environment(\.marksNewUpdates) private var marksNewUpdates
@@ -2432,6 +2450,17 @@ private struct ExperimentalNextDeliveryPass: View {
         onOpen()
     }
 
+    private var largeText: Bool { typeSize.isAccessibilitySize }
+
+    /// A parcel that has arrived is nobody's next: the words keep their room and go.
+    private func nextUp(_ ink: Color) -> some View {
+        NextUpWords()
+            .foregroundStyle(ink)
+            .opacity(arrived ? 0 : 1)
+            .animation(arrived ? .easeIn(duration: 0.1) : nil, value: arrived)
+            .accessibilityHidden(arrived)
+    }
+
     /// Drawn again when what Peek AI says of the parcel can change.
     private var card: some View {
         PeekAiClock(parcel: parcel, shown: showsPeekAi) { card(at: $0) }
@@ -2445,22 +2474,12 @@ private struct ExperimentalNextDeliveryPass: View {
                 if let shop {
                     ShopBadge(name: shop.name, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink).carrierShopPart(.pill)
                 }
-                // A parcel that has arrived is nobody's next: the words keep their room and go.
                 // It keeps to the top of the card, clear of the route drawn below it, in the card's ink: anything fainter
                 // reads under 4.5:1 on some carriers' cards. Over the map, the ink that reads on its countries (`ContrastTests`).
-                Text(localizer.text("app.nextUp"))
-                    .font(.caption2)
-                    .textCase(.uppercase)
-                    .tracking(1.2)
-                    .foregroundStyle(placed ? identity.mapInk : identity.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    .opacity(arrived ? 0 : 1)
-                    .animation(arrived ? .easeIn(duration: 0.1) : nil, value: arrived)
-                    .accessibilityHidden(arrived)
-                    .carrierShopPart(.aside)
+                if !largeText { nextUp(placed ? identity.mapInk : identity.ink).carrierShopPart(.aside) }
             }
+            // At the largest text sizes the carrier's name takes that line whole, and the words stand over the parcel's.
+            if largeText { nextUp(identity.ink).padding(.top, placed ? 96 : 14) }
             HStack(alignment: .center, spacing: 16) {
                 let name = parcel.label.nonEmpty ?? localizer.text("common.parcel")
                 let snippet = parcel.noteMatch(listSearch)
@@ -2477,7 +2496,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 DeliveryPostageStamp(parcel: parcel, identity: identity, appeared: appeared || decorative)
             }
             // Room for the route engraved behind the top of the card.
-            .padding(.top, placed ? 101 : 19)
+            .padding(.top, largeText ? 5 : placed ? 101 : 19)
             .padding(.bottom, 15)
 
             if parcel.shopStopped != nil { ShopStoppedLine() }
@@ -3125,7 +3144,7 @@ struct CarrierShopLayout: Layout {
         let whole = subviews.map { $0.sizeThatFits(.unspecified) }
         func wide(_ index: Int?) -> CGFloat { index.map { whole[$0].width } ?? 0 }
         let mark = wide(markIndex), pill = wide(pillIndex), aside = wide(asideIndex)
-        let column = max(wide(dateIndex), aside)
+        var column = max(wide(dateIndex), aside)
         let columnGap = column > 0 ? CarrierShopFit.columnGap : 0
         let besideAll = mark + (pillIndex == nil ? 0 : CarrierShopFit.gap + pill)
         let width = switch proposed {
@@ -3133,6 +3152,9 @@ struct CarrierShopLayout: Layout {
         case let width? where width == .infinity: max(besideAll + columnGap + column, wide(secondIndex))
         case let width?: max(0, width)
         }
+
+        // An aside alone on the right gives way, as far as it may shrink, to a mark that needs its room.
+        if dateIndex == nil { column = max(aside * NextUpWords.least, min(aside, width - mark - columnGap)) }
 
         // The date's least width on two lines, measured only when its one line leaves the pill too little room.
         var narrowest = column

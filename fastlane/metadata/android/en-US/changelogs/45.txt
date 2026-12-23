@@ -1,0 +1,6 @@
+Paste or share a text with several tracking numbers: Peek lists them all, and one tap adds them.
+Returns are clearer: “Return in progress”, or “Sent back” when the carrier doesn’t say if it arrived.
+When Peek can’t check a carrier, the parcel says so, with a link to the carrier’s page.
+A parcel at a pickup point shows the last day to collect it, if the carrier gives one.
+The home screen widget no longer stops updating.
+At the largest text sizes, names and labels are no longer cut off.

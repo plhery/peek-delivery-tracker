@@ -674,6 +674,33 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(device.list().map(\.id), [moved])
     }
 
+    /// The same with a postcode given for the carrier the parcel has: the read sent before would ask for it again.
+    func testAReadOnItsWayAsAPostcodeIsGivenLeavesItGiven() async throws {
+        let id = UUID()
+        var asking = link("22222222222A")
+        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode)
+        let before = PublicParcelResponse(link: asking, package: package(id, carrier: .dhl))
+        let filed = PublicParcelResponse(link: link("22222222222A"), package: package(id, carrier: .dhl))
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [DeviceParcel(linkID: "22222222222A", label: "Moon lamp", archivedAt: nil,
+                                        parcel: Parcel(shared: before.package, link: before.link), checkedAt: .distantPast)]
+        let gate = AlertGate()
+        var gated = client(Calls(), postcode: { _, _ in filed })
+        gated.read = { _, _, _ in
+            await gate.pass("read")
+            return before
+        }
+        let device = DeviceParcels(client: gated, storage: storage)
+        let reading = Task { try await device.refresh() }
+        await gate.arrived("read")
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil, providerPostcode: "75002")
+        XCTAssertNil(device.list().first?.carrierData?.routing?.providerInputNeeded)
+        await gate.release("read")
+        _ = try await reading.value
+        XCTAssertNil(device.list().first?.carrierData?.routing?.providerInputNeeded)
+    }
+
     func testChangingToTheNumberAndCarrierOfAnotherParcelIsRefused() async throws {
         let changing = UUID(), other = UUID()
         let storage = Memory()

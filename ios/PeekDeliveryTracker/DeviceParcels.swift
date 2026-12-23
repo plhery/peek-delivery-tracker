@@ -558,6 +558,8 @@ final class DeviceParcels {
     /// either: the copy marks no check.
     private var checkingSince: [String: String] = [:]
     private var checkingReason: [String: CheckingReason] = [:]
+    /// How often each link was filed again here, by its id (`refiled`): a read sent before is older than its answer.
+    private var refilings: [String: Int] = [:]
     private var savedForgetting: [String: String]
     private var unqueuedForgetIDs: Set<String>
     /// The tokens and languages rounds of notification requests are under way for.
@@ -782,7 +784,10 @@ final class DeviceParcels {
                 let response = try await client.read(entry.linkID, key, read)
                 contacted = true
                 if let response { heard(response.notice) }
-                // Its carrier was changed while the read was on its way: the change's answer is the newer one.
+                let filed = refilings[entry.linkID]
+                // Its carrier was changed, or its postcode given, while the read was on its way: the change's answer is
+                // the newer one.
+                guard refilings[entry.linkID] == filed else { continue }
                 if let asked, let shown = entries.first(where: { $0.linkID == entry.linkID })?.parcel,
                    shown.id != asked.id || shown.carrier != asked.carrier { continue }
                 noteCheck(entry.linkID, response)
@@ -1168,6 +1173,7 @@ final class DeviceParcels {
         let parcel = Parcel(shared: response.package, link: response.link)
         if parcel.id == id {
             entries[index].take(parcel)
+        refilings[entry.linkID, default: 0] += 1
         } else {
             // Another lookup of the number: what it tells so far is no news, as with a new lookup.
             entries[index].parcel = parcel

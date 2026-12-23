@@ -875,7 +875,7 @@ function checkedInBrowser(parcel: JsonObject): boolean {
  * or the start of a slot ("2026-10-08 13:00–15:00"). A slot's times are the clock of the carrier
  * that answered: the zone its answer declares, else that carrier's zone in the catalog, else, when
  * that is UTC, which stands for none (USPS spans several), the carrier's clock its newest scan
- * gives, the delivering office's. Null without a window with both ends, or when no clock is known.
+ * gives, the delivering office's. Null without a window with both ends, or when no clock is known: the carrier's home may keep several.
  */
 function deliveryWindowOpens(parcel: JsonObject): number | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
@@ -884,9 +884,9 @@ function deliveryWindowOpens(parcel: JsonObject): number | null {
   if (start !== null && end !== null) return start < end ? start : null;
   const slot = /^(\d{4}-\d{2}-\d{2})[ T]+(\d{2}:\d{2})[–-]\d{2}:\d{2}$/.exec(expected);
   if (!slot) return null;
-  const zone = deliveryClock(parcel);
-  const opens = DateTime.fromISO(`${slot[1]}T${slot[2]}`, { zone });
-  return zone !== 'UTC' && opens.isValid ? opens.toMillis() : null;
+  const zone = knownDeliveryClock(parcel);
+  const opens = zone === null ? null : DateTime.fromISO(`${slot[1]}T${slot[2]}`, { zone });
+  return opens?.isValid ? opens.toMillis() : null;
 }
 
 /** A timestamp that states its offset or a "Z" ("2026-10-08T13:00:00+01:00"), as epoch milliseconds; else null. */
@@ -903,11 +903,16 @@ function instant(value: unknown): number | null {
  * last), else the carrier's clock (`carrierClock`). The newest scan's offset alone may be the origin's.
  */
 export function deliveryClock(parcel: JsonObject): DateTime['zone'] | string {
+  return knownDeliveryClock(parcel) ?? homeClock(parcel);
+}
+
+/** `deliveryClock` where the answer, the catalog or a scan names it; else null. */
+function knownDeliveryClock(parcel: JsonObject): DateTime['zone'] | string | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const carrier = deliveringCarrier(parcel);
   const earlier = typeof data.active_tracking_carrier === 'string' && data.active_tracking_carrier !== carrier;
   const declared = resultTimezone(carrier, (earlier ? {} : data) as CarrierResult);
-  return declared !== 'UTC' ? declared : carrierClock(parcel);
+  return declared !== 'UTC' ? declared : knownCarrierClock(parcel);
 }
 
 /**
@@ -944,23 +949,37 @@ function pageClock(carrier: string): boolean {
 /**
  * The carrier's clock: the offset its newest scan states ("…T07:00:00+10:00", or "+00:00" from
  * a Canary Islands office in winter), else the zone of the carrier now tracking the parcel
- * (`deliveringCarrier`) in the catalog, not an earlier leg's that answered last. A "Z" is a UTC
- * instant, and "-00:00" an unknown offset, not the scan's own clock. A carrier that states its
+ * (`deliveringCarrier`) in the catalog, not an earlier leg's that answered last, else its home country's
+ * (`homeClock`). A "Z" is a UTC instant, and "-00:00" an unknown offset, not the scan's own clock. A carrier that states its
  * page's clock (`pageClock`) is read on the clock of the place its newest stored scan names. After an earlier leg
  * answered (`active_tracking_carrier` names another carrier), the newest scan may be that leg's, on its clock: the
  * carrier's own newest stored scan gives its clock then, by the offset it states or else the place it names.
  */
 function carrierClock(parcel: JsonObject): DateTime['zone'] | string {
+  return knownCarrierClock(parcel) ?? homeClock(parcel);
+}
+
+/** `carrierClock` where a scan, the answer or the catalog names it; else null: UTC there stands for no known zone. */
+function knownCarrierClock(parcel: JsonObject): DateTime['zone'] | string | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const carrier = deliveringCarrier(parcel);
+  const named = (result: CarrierResult) => {
+    const zone = resultTimezone(carrier, result);
+    return zone === 'UTC' ? null : zone;
+  };
   const placed = pageClock(carrier) ? newestPlaceZone(parcel, carrier) : null;
   if (placed) return placed;
   if (typeof data.active_tracking_carrier === 'string' && data.active_tracking_carrier !== carrier) {
-    return newestOffsetZone(parcel, carrier) ?? newestPlaceZone(parcel, carrier) ?? resultTimezone(carrier, {} as CarrierResult);
+    return newestOffsetZone(parcel, carrier) ?? newestPlaceZone(parcel, carrier) ?? named({} as CarrierResult);
   }
   const stated = /T[\d:.]+(?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2})$/.test(String(data.last_update ?? ''))
     ? DateTime.fromISO(String(data.last_update), { setZone: true }) : null;
-  return stated?.isValid ? stated.zone : resultTimezone(carrier, data as CarrierResult);
+  return stated?.isValid ? stated.zone : named(data as CarrierResult);
+}
+
+/** The clock of the country the carrier tracking the parcel is at home in, its first one's (`carrierHomeZone`); UTC for a carrier of none. */
+function homeClock(parcel: JsonObject): string {
+  return carrierHomeZone(deliveringCarrier(parcel)) ?? 'UTC';
 }
 
 /** The offset the newest stored scan of `carrier` that states one states, as a zone; null when none does. */

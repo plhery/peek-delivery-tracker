@@ -7121,6 +7121,27 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked: 1 });
   });
 
+  it('starts the last mile at 06:00 in the carrier\'s own country where neither its scans nor the catalog state a clock', async () => {
+    // Scans in UTC, as Japan Post's: 06:00 in Tokyo is 21:00 UTC the day before.
+    const checked = async (last: string, now: string, data: JsonObject = {}) => {
+      const scan = '2026-09-09T20:10:00Z';
+      const parcel = { id: 'morning', carrier: 'japan-post', current_stage: 'out_for_delivery', tracking_number: 'TEST1234',
+        last_synced_at: last, sync_status: 'ok',
+        carrier_data: { last_update: scan, routing: { version: 1, configured_carrier: 'japan-post', last_event_at: scan }, ...data } };
+      const service = new TrackingSyncService(fakeClient([parcel]) as unknown as SupabaseServiceClient,
+        { fetch: vi.fn().mockResolvedValue({ status: 'out_for_delivery' }) }, null, () => new Date(now));
+      return (await service.sync()).checked;
+    };
+    expect(await checked('2026-09-09T20:50:15Z', '2026-09-09T20:52:00Z')).toBe(0);
+    expect(await checked('2026-09-09T21:00:15Z', '2026-09-09T21:02:00Z')).toBe(1);
+    expect(await checked('2026-09-10T01:00:15Z', '2026-09-10T01:02:00Z')).toBe(1);
+    // An answer that writes its times in UTC says nothing of where the carrier works.
+    expect(await checked('2026-09-10T01:00:15Z', '2026-09-10T01:02:00Z', { timezone: 'UTC' })).toBe(1);
+    // The round is over once midnight has passed in Tokyo.
+    expect(await checked('2026-09-10T14:50:15Z', '2026-09-10T14:52:00Z')).toBe(1);
+    expect(await checked('2026-09-10T15:10:15Z', '2026-09-10T15:20:00Z')).toBe(0);
+  });
+
   it('slows the last mile once Peek has stored nothing new of the round for 4 hours, leaves it after 8, and keeps it through a window', async () => {
     // Swiss Post scanned the parcel out for delivery at 07:10 in Zurich; Peek stored the scan at `stored`.
     const checked = async (stored: string, last: string, time: string, fields: JsonObject = {}) => {

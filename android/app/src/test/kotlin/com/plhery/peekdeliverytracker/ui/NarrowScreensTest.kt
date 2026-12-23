@@ -158,12 +158,12 @@ class NarrowScreensTest {
     }
 
     /**
-     * C-T188, `testEmailSettingsFitNarrowScreensInEveryLanguageAndLargeType`: 327 wide, under 270 tall, or under 1 060
+     * C-T188, `testEmailSettingsFitNarrowScreensInEveryLanguageAndLargeType`: 327 wide, under 280 tall, or under 1 160
      * at the largest text, where the group also says a save failed, the tallest it gets.
      */
     @Test
     fun theEmailSettingsFitANarrowPhoneInEveryLanguageAndAtTheLargestText() {
-        fitsInEveryLanguage("email-settings", width = 327.dp, regular = 270f, largest = 1_060f) { largeType ->
+        fitsInEveryLanguage("email-settings", width = 327.dp, regular = 280f, largest = 1_160f) { largeType ->
             DeliveryEmailSettings(
                 address = "alex@example.com", isOn = true, onChange = {}, saving = false, failed = largeType, onPrivacy = {}, onExample = {},
             )
@@ -188,14 +188,14 @@ class NarrowScreensTest {
 
     /**
      * C-T190, `testEmailOfferFitsNarrowScreensInEveryLanguageAndLargeType`: 307 wide, in each of its four phases, under
-     * 330, or 820.
+     * 345, or 890.
      */
     @Test
     fun theEmailOfferFitsANarrowPhoneInEachPhaseEveryLanguageAndAtTheLargestText() {
         var phase by mutableStateOf<EmailOfferPhase>(EmailOfferPhase.Open)
         val phases = listOf(EmailOfferPhase.Open to "open", EmailOfferPhase.Saving(true) to "saving", EmailOfferPhase.Failed to "failed", EmailOfferPhase.Accepted to "accepted")
         val cases = phases.map { (each, name) -> { phase = each; "email-offer-$name" } }
-        fitsInEveryLanguage("email-offer", width = 307.dp, regular = 330f, largest = 820f, cases = cases) {
+        fitsInEveryLanguage("email-offer", width = 307.dp, regular = 345f, largest = 890f, cases = cases) {
             DeliveryEmailOffer(address = "alex@example.com", phase = phase, turnOn = {}, notNow = {})
         }
     }

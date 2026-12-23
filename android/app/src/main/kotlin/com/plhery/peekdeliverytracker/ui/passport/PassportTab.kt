@@ -67,6 +67,7 @@ import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedbackEffect
 import com.plhery.peekdeliverytracker.ui.theme.materialBackdrop
 import com.plhery.peekdeliverytracker.ui.theme.rememberMaterialBackdrop
+import java.util.UUID
 import kotlin.math.max
 import kotlin.math.min
 
@@ -80,6 +81,7 @@ import kotlin.math.min
 @Stable
 internal class PassportState(
     override val source: DeliveriesSource,
+    private val openParcel: (UUID) -> Unit,
     private val showing: MutableState<Boolean>,
     private val forms: MutableState<Boolean>,
     private val expandedCard: MutableState<String?>,
@@ -134,6 +136,12 @@ internal class PassportState(
         showing.value = false
     }
 
+    /** Settings closes, and the deliveries come forward with the page, as a link to the parcel brings them. */
+    override fun openShopParcel(id: UUID) {
+        closeAccount()
+        openParcel(id)
+    }
+
     /** `toggle(_:)`: the item's explanation opens, or closes if it was open, with the light impact. */
     fun toggle(id: String) {
         touchCount++
@@ -167,7 +175,7 @@ internal object PassportSelection {
 
 /** The passport's `@State`, kept with the window (a rotation, a fold) and while another tab shows, not past the launch. */
 @Composable
-internal fun rememberPassportState(source: DeliveriesSource): PassportState {
+internal fun rememberPassportState(source: DeliveriesSource, openParcel: (UUID) -> Unit): PassportState {
     val launch = source.launch
     val showing = rememberForLaunch(launch, false)
     val forms = rememberForLaunch(launch, false)
@@ -175,7 +183,7 @@ internal fun rememberPassportState(source: DeliveriesSource): PassportState {
     val showAll = rememberForLaunch(launch, false)
     val page = rememberForLaunch(launch, PassportPage.COUNTRIES)
     val opened = rememberForLaunch(launch, -1)
-    return remember(source) { PassportState(source, showing, forms, expanded, showAll, page, opened) }
+    return remember(source) { PassportState(source, openParcel, showing, forms, expanded, showAll, page, opened) }
 }
 
 /** How the passport shares the window. */
@@ -228,8 +236,8 @@ internal fun newsPage(unseen: List<PassportNews.Item>): Int? = when {
  * Numbers page's as that page is chosen.
  */
 @Composable
-internal fun PassportTab(source: DeliveriesSource, visit: Int = 0) {
-    val state = rememberPassportState(source)
+internal fun PassportTab(source: DeliveriesSource, visit: Int = 0, openParcel: (UUID) -> Unit = {}) {
+    val state = rememberPassportState(source, openParcel)
     val session by source.session.collectAsState()
     val parcels by source.parcels.collectAsState()
     // The tabs' passport, and what in it is new; on its own where no tabs share it.

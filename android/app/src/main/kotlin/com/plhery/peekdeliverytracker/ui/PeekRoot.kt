@@ -92,6 +92,7 @@ import com.plhery.peekdeliverytracker.ui.tabs.WindowLayers
 import com.plhery.peekdeliverytracker.ui.theme.KeepMotion
 import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
@@ -182,6 +183,8 @@ internal fun PeekRoot(
         if (next == PeekTab.Passport.ordinal && tab != next) passportVisit++
         tab = next
     }
+    // A parcel asked for on another tab, from a shop's screen in its Settings, opens as a link's does.
+    val openParcel = remember(inbox) { { id: UUID -> inbox?.open(id) ?: Unit } }
     LaunchedEffect(inbox) {
         inbox ?: return@LaunchedEffect
         merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { tab = PeekTab.Deliveries.ordinal }
@@ -288,8 +291,8 @@ internal fun PeekRoot(
                                         ) { shown ->
                                             when (shown) {
                                                 PeekTab.Deliveries -> deliveries()
-                                                PeekTab.Passport -> if (source != null) PassportTab(source, passportVisit) else TabPlaceholder(shown)
-                                                PeekTab.Friends -> if (source != null) FriendsTab(source, share) else TabPlaceholder(shown)
+                                                PeekTab.Passport -> if (source != null) PassportTab(source, passportVisit, openParcel) else TabPlaceholder(shown)
+                                                PeekTab.Friends -> if (source != null) FriendsTab(source, share, openParcel) else TabPlaceholder(shown)
                                             }
                                         }
                                     }

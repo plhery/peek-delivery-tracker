@@ -2,11 +2,14 @@ package com.plhery.peekdeliverytracker.ui.settings
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -33,6 +36,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
@@ -40,9 +44,12 @@ import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
+import com.plhery.peekdeliverytracker.ui.friends.FRIENDS_ACCOUNT_BUTTON
+import com.plhery.peekdeliverytracker.ui.passport.PASSPORT_ACCOUNT_BUTTON
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.aliExpress
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
+import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
 import java.io.IOException
 import java.util.UUID
 import org.junit.Assert.assertEquals
@@ -75,13 +82,14 @@ class ShopImportSettingsTest {
     private fun show(
         session: AuthenticationState = reader,
         defaults: UserDefaults = MemoryDefaults(),
+        inbox: DeliveriesInbox? = null,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         source = FakeDeliveries(DemoCards.parcels(), session, shopImportDefaults = defaults).apply(prepare)
         compose.waitsForMaps()
         compose.setContent {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
-                RootHost(state = session, dark = false, source = source)
+                RootHost(state = session, dark = false, source = source, inbox = inbox)
             }
         }
         settle()
@@ -372,6 +380,36 @@ class ShopImportSettingsTest {
         assertEquals(listOf<String?>("amazon"), counted("shop-import-shop-parcel-open"))
         assertFalse(deliveries.showingAccount)
         assertEquals(listOf(sooner.id), deliveries.navigator.navigation.path)
+    }
+
+    /** Settings opened from the passport or the friends has no list under it: the deliveries come forward with the page. */
+    @Test
+    fun aRowInPeekOpensItsParcelFromThePassportsSettings() = opensFrom(PeekTab.Passport, PASSPORT_ACCOUNT_BUTTON)
+
+    @Test
+    fun aRowInPeekOpensItsParcelFromTheFriendsSettings() = opensFrom(PeekTab.Friends, FRIENDS_ACCOUNT_BUTTON)
+
+    private fun opensFrom(tab: PeekTab, accountButton: String) {
+        val defaults = MemoryDefaults()
+        ShopConnections(defaults).connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
+        ShopConnections(defaults).ended(UUID(0, 7), "amazon.fr", ShopReadResultRequestOutcome.Read)
+        val parcel = DemoCards.parcels().first { it.archivedAt == null && !it.isDelivered }
+            .copy(shop = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z"))
+        show(defaults = defaults, inbox = DeliveriesInbox()) {
+            parcels.value = listOf(parcel)
+            shopImportFake.offer = offer()
+        }
+        close()
+        compose.onNode(hasContentDescription(text(tab.copyKey)) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
+        settle()
+        assertTrue(exists(tab.screen))
+        press(accountButton)
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        tap(shopImportHeldTag(parcel.id))
+        assertFalse(exists(SHOP_IMPORT_IN_PEEK))
+        assertFalse(exists(tab.screen))
+        assertEquals(listOf(parcel.id), deliveries.navigator.navigation.path)
     }
 
     @Test

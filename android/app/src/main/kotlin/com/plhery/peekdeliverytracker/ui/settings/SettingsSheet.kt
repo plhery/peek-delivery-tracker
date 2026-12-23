@@ -156,7 +156,7 @@ internal interface AccountHost {
     fun tookPageAsk() {}
 
     /** A row of a shop's screen asks for its parcel's or order's page ([id]): Settings closes, and the page opens. */
-    fun openShopParcel(id: UUID) {}
+    fun openShopParcel(id: UUID)
 }
 
 /**

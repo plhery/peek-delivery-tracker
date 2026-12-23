@@ -192,6 +192,7 @@ internal class InvitationShare {
 internal class FriendsState(
     override val source: DeliveriesSource,
     private val share: InvitationShare,
+    private val openParcel: (UUID) -> Unit,
     private val showing: MutableState<Boolean>,
     private val forms: MutableState<Boolean>,
     private val shownPanel: MutableState<FriendsPanel?>,
@@ -266,6 +267,12 @@ internal class FriendsState(
         showing.value = false
     }
 
+    /** Settings closes, and the deliveries come forward with the page, as a link to the parcel brings them. */
+    override fun openShopParcel(id: UUID) {
+        closeAccount()
+        openParcel(id)
+    }
+
     /** `panel = value`: the panel afresh, a form [asForm] and the page sheet or the phone's sheet otherwise. */
     fun open(value: FriendsPanel, asForm: Boolean) {
         if (shownPanel.value != null) return
@@ -306,7 +313,7 @@ internal class FriendsState(
 }
 
 @Composable
-internal fun rememberFriendsState(source: DeliveriesSource, share: InvitationShare): FriendsState {
+internal fun rememberFriendsState(source: DeliveriesSource, share: InvitationShare, openParcel: (UUID) -> Unit): FriendsState {
     val launch = source.launch
     val showing = rememberForLaunch(launch, false)
     val forms = rememberForLaunch(launch, false)
@@ -319,7 +326,9 @@ internal fun rememberFriendsState(source: DeliveriesSource, share: InvitationSha
     val presented = rememberForLaunch<UUID?>(launch, null)
     val openings = rememberForLaunch(launch, 0)
     return remember(source, share) {
-        FriendsState(source, share, showing, forms, panel, panelForm, friend, invitation, arriving, landed, presented, openings)
+        FriendsState(
+            source, share, openParcel, showing, forms, panel, panelForm, friend, invitation, arriving, landed, presented, openings,
+        )
     }
 }
 
@@ -368,8 +377,8 @@ internal class CardPlaces {
  * title and the account button stands in the tab bar's row ([TabRowAccount]), as the passport's.
  */
 @Composable
-internal fun FriendsTab(source: DeliveriesSource, share: InvitationShare) {
-    val state = rememberFriendsState(source, share)
+internal fun FriendsTab(source: DeliveriesSource, share: InvitationShare, openParcel: (UUID) -> Unit = {}) {
+    val state = rememberFriendsState(source, share, openParcel)
     val session by source.session.collectAsState()
     val guest = session == AuthenticationState.Welcome
     // The demo's bar, and the cream behind the bar that goes with it, unless left out for the store's screenshots.

@@ -158,8 +158,35 @@ describe('Add given several numbers', () => {
     await user.click(screen.getByRole('button', { name: 'Add 3 parcels' }));
     await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(4));
     expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, PLAIN, UPS]);
-    expect((await screen.findByRole('alert')).textContent).toMatch(new RegExp(`^${printed}: .`));
+    expect((await screen.findByRole('alert')).textContent).toMatch(new RegExp(`^Added 2 of 3\\. ${printed}: .`));
     expect(screen.getByRole('button', { name: 'Add parcel' })).toBeEnabled();
+  });
+
+  it('says how many were added once the day’s limit stops the rest, and which', async () => {
+    const spent = { current: true };
+    const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+      if (trackingNumber !== UPS && spent.current) throw Object.assign(new Error('Today’s tracking allowance is used up'), { status: 429, scope: 'daily' });
+      return { id: trackingNumber };
+    });
+    const props = { onAdd, onClose: vi.fn(), initialTrackingInput: [UPS, POST, PLAIN].join('\n') };
+    const { rerender } = render(<AddParcelSheet {...props} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Add 3 parcels' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toMatch(/^Added 1 of 3\. ./);
+    expect(alert.textContent).not.toContain('DEMO');
+    // The list holds the one just added by now, which is no parcel followed before.
+    rerender(<AddParcelSheet {...props} heldNumbers={new Map([[UPS, UPS]])} />);
+    expect(screen.getByRole('checkbox', { name: /Added$/ })).toBeDisabled();
+    expect(screen.queryByText('You’re already tracking this parcel.')).not.toBeInTheDocument();
+    // Tried again and stopped at once, it still counts the one added before.
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/^Added 1 of 3\. ./));
+    spent.current = false;
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(props.onClose).toHaveBeenCalledOnce());
+    expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, POST, POST, PLAIN]);
   });
 
   it('names no number for what would refuse them all', async () => {

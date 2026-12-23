@@ -4,13 +4,16 @@ import type { NumberInText } from '../peek/lookup/reading';
 import { CarrierTruck } from './CarrierMark';
 import { Icon } from './Icon';
 
+/** Why a number can't be picked: the reader follows it already, or this Add added it before a later one failed. */
+export type SeveralStanding = 'held' | 'added';
+
 /**
  * The numbers of a text that names several parcels, all to be added unless the reader leaves one out, as an email adds
- * them all. One the reader follows already says so and can't be picked.
+ * them all. One the reader follows already, or just added, says so and can't be picked.
  */
-export function SeveralNumbers({ numbers, held, leftOut, disabled, onChange }: {
+export function SeveralNumbers({ numbers, standing, leftOut, disabled, onChange }: {
   numbers: readonly NumberInText[];
-  held: (number: string) => boolean;
+  standing: (number: string) => SeveralStanding | undefined;
   leftOut: ReadonlySet<string>;
   disabled: boolean;
   onChange: (number: string, checked: boolean) => void;
@@ -21,14 +24,14 @@ export function SeveralNumbers({ numbers, held, leftOut, disabled, onChange }: {
     {numbers.map(({ normalized, match }) => {
       const known = match.carrier !== 'unknown' && match.confidence !== 'low';
       const info = carrierInfo(match.carrier, locale);
-      const followed = held(normalized);
+      const settled = standing(normalized);
       return <label key={normalized} className="add-several__row">
-        <input type="checkbox" checked={!followed && !leftOut.has(normalized)} disabled={followed}
+        <input type="checkbox" checked={!settled && !leftOut.has(normalized)} disabled={Boolean(settled)}
           onChange={(event) => onChange(normalized, event.target.checked)} />
         {known ? <CarrierTruck carrier={info} /> : <span className="add-parcel-carrier__detect"><Icon name="detect" /></span>}
         <span className="add-several__text">
           <strong>{formatTrackingNumber(match.trackingNumber, match.carrier)}</strong>
-          <small>{followed ? t('add.alreadyExists') : known ? info.name : t('add.detect')}</small>
+          <small>{settled ? t(settled === 'added' ? 'add.several.added' : 'add.alreadyExists') : known ? info.name : t('add.detect')}</small>
         </span>
       </label>;
     })}

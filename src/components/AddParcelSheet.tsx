@@ -54,7 +54,7 @@ import type { ApiCarrierDetectionResponse, ApiParcelOrder, ApiShopWaitsResponse 
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
 import { ShopImportOffer } from './ShopImportOffer';
 import { AddWays } from './AddWays';
-import { SeveralNumbers } from './SeveralNumbers';
+import { SeveralNumbers, type SeveralStanding } from './SeveralNumbers';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
 /** Scroll only the sheet's field list, never the page under the fixed sheet. */
@@ -222,16 +222,17 @@ export function AddParcelSheet({
   const settledSeveral = useMemo(() => severalNumbers(settledTrackingInput, dialling).length > 0, [settledTrackingInput, dialling]);
   const several = useMemo(() => settledSeveral ? severalNumbers(trackingInputValue, dialling) : [], [settledSeveral, trackingInputValue, dialling]);
   const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
-  /** Those a try that then failed has added already. */
-  const [addedNow, setAddedNow] = useState<ReadonlySet<string>>(new Set());
+  /** Those a try has added already, or found followed. */
+  const [tried, setTried] = useState<ReadonlyMap<string, SeveralStanding>>(new Map());
   /** Those refused, which a new try leaves for last. */
   const [refusedNumbers, setRefusedNumbers] = useState<ReadonlySet<string>>(new Set());
   /** The text whose picked numbers were all followed already. */
   const [heldText, setHeldText] = useState<string | null>(null);
   /** The order became one of them: what is added after it is a parcel of its own. */
   const orderTaken = useRef(false);
-  const held = (number: string) => Boolean(heldNumbers?.has(number)) || addedNow.has(number);
-  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !held(normalized))
+  // One added a moment ago is in the reader's parcels too by now.
+  const standing = (number: string) => tried.get(number) ?? (heldNumbers?.has(number) ? 'held' : undefined);
+  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !standing(normalized))
     .sort((a, b) => Number(refusedNumbers.has(a.normalized)) - Number(refusedNumbers.has(b.normalized)));
   const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
   const together = several.length > 0 && !alone;
@@ -514,7 +515,8 @@ export function AddParcelSheet({
 
   /**
    * Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. It stops
-   * at one that is refused, names it, and leaves it for last in a new try.
+   * at one that fails, as at the day's limit, and says how many were added; one that was refused is named, and left for
+   * last in a new try.
    */
   async function addTogether() {
     if (saving || !pickedNumbers.length) return;
@@ -522,12 +524,15 @@ export function AddParcelSheet({
     setError(null);
     setHeldText(null);
     const reason = pickedNumbers.length === several.length ? 'all' : 'some';
+    const before = several.filter(({ normalized }) => tried.get(normalized) === 'added').length;
+    const total = before + pickedNumbers.length;
     let first: string | null = null;
     let added = 0;
     let trying: (typeof pickedNumbers)[number] | undefined;
     try {
       for (const number of pickedNumbers) {
         trying = number;
+        let outcome: SeveralStanding = 'added';
         try {
           const parcel = await onAdd({
             ...oneOfSeveral(number, postcodes, region),
@@ -540,8 +545,9 @@ export function AddParcelSheet({
           added += 1;
         } catch (err) {
           if (!(err instanceof ParcelAlreadyExistsError)) throw err;
+          outcome = 'held';
         }
-        if (mounted.current) setAddedNow((current) => new Set(current).add(number.normalized));
+        if (mounted.current) setTried((current) => new Map(current).set(number.normalized, outcome));
       }
       trackAction('add-several-add', 'success', undefined, reason);
       if (!mounted.current) return;
@@ -555,12 +561,14 @@ export function AddParcelSheet({
     } catch (err) {
       trackAction('add-several-add', 'error', undefined, reason);
       if (!mounted.current) return;
-      const message = userErrorMessage(err, t, 'add.failed');
-      const number = trying && refusesNumber(err) ? trying : undefined;
-      if (number) setRefusedNumbers((current) => new Set(current).add(number.normalized));
-      setError(number
-        ? t('add.several.refused', { number: formatTrackingNumber(number.match.trackingNumber, number.match.carrier), message })
-        : message);
+      let message = userErrorMessage(err, t, 'add.failed');
+      if (trying && refusesNumber(err)) {
+        const { normalized, match } = trying;
+        setRefusedNumbers((current) => new Set(current).add(normalized));
+        message = t('add.several.refused', { number: formatTrackingNumber(match.trackingNumber, match.carrier), message });
+      }
+      const count = before + added;
+      setError(count ? t('add.several.stopped', { count, total, message }) : message);
       setSaving(false);
     }
   }
@@ -733,7 +741,7 @@ export function AddParcelSheet({
                   <p role="status">{t('add.notFound')}</p>
                 </div>
               )}
-              {several.length > 0 && <SeveralNumbers numbers={several} held={held} leftOut={leftOut} disabled={saving}
+              {several.length > 0 && <SeveralNumbers numbers={several} standing={standing} leftOut={leftOut} disabled={saving}
                 onChange={(number, checked) => setLeftOut((current) => {
                   const next = new Set(current);
                   if (checked) next.delete(number); else next.add(number);

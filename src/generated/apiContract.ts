@@ -14343,7 +14343,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Loggi",
     "aliases": [
       "Loggi Tecnologia",
-      "Loggi Express"
+      "Loggi Express",
+      "Loggi Express BR"
     ],
     "countries": [
       "BR"

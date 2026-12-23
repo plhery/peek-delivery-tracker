@@ -6,10 +6,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.lifecycle.Lifecycle
@@ -18,11 +20,13 @@ import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -64,10 +68,14 @@ class SharedDraftTest {
     private val defaults = MemoryDefaults()
     private val inbox = DeliveriesInbox(sharedDrafts = { ShareInbox.consume(defaults) }, sharedDraftWaiting = { ShareInbox.isPending(defaults) })
     private val localizer = Localizer(AppLanguage.En, variant = "android")
+    private val shoes = ParcelOrderFixtures.shoes
+    private val ups = "1Z999AA10123456784"
+    private val second = "1Z999AA10123456793"
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 11), email = "reader@example.com"))
 
-    private fun show(recreation: Recreation? = null, withParcels: Boolean = false) {
+    private fun show(recreation: Recreation? = null, withParcels: Boolean = false, orders: List<ParcelOrder> = emptyList()) {
         source = FakeDeliveries(if (withParcels) DemoCards.parcels() else emptyList(), reader)
+        source.parcelOrdersClient.orders = orders
         val content: @Composable () -> Unit = {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
                 RootHost(state = reader, source = source, inbox = inbox)
@@ -96,8 +104,9 @@ class SharedDraftTest {
 
     private fun exists(tag: String): Boolean = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun fieldText(tag: String): String? =
-        compose.onNodeWithTag(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
+    /** The text a field holds, [under] the question too, where TalkBack doesn't reach it. */
+    private fun fieldText(tag: String, under: Boolean = false): String? =
+        compose.onNodeWithTag(tag, useUnmergedTree = under).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
 
     private fun carrier(): String? =
         compose.onNodeWithTag(ADD_CARRIER).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
@@ -286,16 +295,128 @@ class SharedDraftTest {
         assertEquals("Running shoes", fieldText(ADD_NAME))
     }
 
-    /** Add up for an order's number: the text shared is that number, and the order keeps its name. */
-    @Test
-    fun aDraftSharedWhileAnOrderIsGivenItsNumberLeavesTheOrdersName() {
-        show()
-        compose.runOnIdle { deliveries.addNumber(ParcelOrderFixtures.shoes) }
+    /** Add up for an order's number, as another app shares `text`. */
+    private fun shareWhileAnOrderWaits(text: String, label: String = "", recreation: Recreation? = null) {
+        show(recreation, orders = listOf(shoes))
+        compose.runOnIdle { deliveries.addNumber(shoes) }
         settle()
-        share("1Z999AA10123456784")
+        share(text, label = label)
         comeBack()
-        assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
-        assertEquals(ParcelOrderFixtures.shoes.label, fieldText(ADD_NAME))
+    }
+
+    private fun tap(tag: String) {
+        compose.onNodeWithTag(tag).performClick()
+        settle()
+    }
+
+    /** The answers counted, by their reason. */
+    private fun answers(): List<String?> = source.actions.indices.filter { source.actions[it] == "add-order-ask-answer" }.map(source.reasons::get)
+
+    /** Add up for an order's number: Add asks whether the text shared is that number, and the order keeps its name. */
+    @Test
+    fun aDraftSharedWhileAnOrderWaitsForItsNumberIsTheOrdersWhereTheReaderSaysSo() {
+        shareWhileAnOrderWaits("Your parcel $ups is on its way")
+        assertEquals("Nothing taken before the answer", "", fieldText(ADD_TRACKING, under = true))
+        compose.onNodeWithText(localizer.text("add.arriving.title")).assertExists()
+        compose.onNodeWithText(CarrierCatalog.format(ups, CarrierId.Ups)).assertExists()
+        compose.onNodeWithTag(ADD_ARRIVING_ORDER).assertTextEquals(shoes.label)
+        compose.onNodeWithTag(ADD_ARRIVING_OTHER).assertTextEquals(localizer.text("add.arriving.other"))
+        tap(ADD_ARRIVING_ORDER)
+        assertFalse(exists(ADD_ARRIVING))
+        assertEquals("Your parcel $ups is on its way", fieldText(ADD_TRACKING))
+        assertEquals(shoes.label, fieldText(ADD_NAME))
+        assertEquals(shoes.id, deliveries.addition?.order)
+        tap(ADD_SAVE)
+        assertEquals(listOf(ups to shoes.id), source.additions.map { it.trackingNumber to it.order })
+        assertEquals(1, source.actions.count { it == "add-order-ask-shown" })
+        assertEquals(listOf("order"), answers())
+    }
+
+    @Test
+    fun aDraftSharedWhileAnOrderWaitsForItsNumberIsAnotherParcelWhereTheReaderSaysSo() {
+        shareWhileAnOrderWaits(ups, label = "Desk lamp")
+        compose.onNodeWithTag(ADD_TITLE, useUnmergedTree = true).assertTextEquals(localizer.text("order.addNumber"))
+        tap(ADD_ARRIVING_OTHER)
+        compose.onNodeWithTag(ADD_TITLE).assertTextEquals(localizer.text("add.title"))
+        assertEquals(ups, fieldText(ADD_TRACKING))
+        assertEquals("Desk lamp", fieldText(ADD_NAME))
+        assertEquals("UPS, ${localizer.text("add.detectedCarrier")}, ${localizer.text("add.line.change")}", carrier())
+        tap(ADD_SAVE)
+        assertEquals(listOf(Triple(ups, null, "Desk lamp")), source.additions.map { Triple(it.trackingNumber, it.order, it.label) })
+        assertNotNull("The order still waits", deliveries.shownOrder(shoes.id))
+        assertEquals(listOf("parcel"), answers())
+    }
+
+    /** Only an answer closes the question, which a window made again asks still, counted once. */
+    @Test
+    fun theQuestionStaysUntilAnswered() {
+        val recreation = Recreation(compose)
+        shareWhileAnOrderWaits(ups, recreation = recreation)
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+        assertTrue(exists(ADD_ARRIVING))
+        recreation.recreate()
+        settle()
+        assertTrue(exists(ADD_ARRIVING))
+        assertEquals(1, source.actions.count { it == "add-order-ask-shown" })
+        // A newer one takes its place, and is asked about too.
+        share(second)
+        comeBack()
+        compose.onNodeWithText(CarrierCatalog.format(second, CarrierId.Ups)).assertExists()
+        tap(ADD_ARRIVING_ORDER)
+        assertEquals(second, fieldText(ADD_TRACKING))
+        assertEquals(2, source.actions.count { it == "add-order-ask-shown" })
+    }
+
+    /** Several numbers or none are asked about without one to show; both answers take the whole text. */
+    @Test
+    fun aTextWithSeveralNumbersIsAskedAboutWithoutOne() {
+        shareWhileAnOrderWaits("UPS $ups\nUPS $second")
+        compose.onNodeWithText(CarrierCatalog.format(ups, CarrierId.Ups)).assertDoesNotExist()
+        tap(ADD_ARRIVING_ORDER)
+        assertTrue(exists(numberRowTag(ups)))
+        assertTrue(exists(numberRowTag(second)))
+    }
+
+    /** What stood over Add gives way to the question. */
+    @Test
+    fun theCarrierPickerGivesWayToTheQuestion() {
+        show(orders = listOf(shoes))
+        compose.runOnIdle { deliveries.addNumber(shoes) }
+        settle()
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement(second)
+        settle()
+        tap(ADD_CARRIER)
+        assertTrue(exists(ADD_PICKER))
+        share(ups)
+        comeBack()
+        assertFalse(exists(ADD_PICKER))
+        assertTrue(exists(ADD_ARRIVING))
+        assertEquals("What was typed stays until the answer", second, fieldText(ADD_TRACKING, under = true))
+    }
+
+    /** The order's number saving as another arrives: nothing left to ask, and Add opens again with that one. */
+    @Test
+    fun aDraftSharedWhileTheOrdersNumberSavesOpensAnAddOfItsOwn() {
+        show(orders = listOf(shoes))
+        val held = CompletableDeferred<Unit>()
+        source.adding = held
+        compose.runOnIdle { deliveries.addNumber(shoes) }
+        settle()
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement(ups)
+        settle()
+        tap(ADD_SAVE)
+        share(second, label = "Desk lamp")
+        comeBack()
+        assertFalse("Not while it saves", exists(ADD_ARRIVING))
+        held.complete(Unit)
+        settle()
+        assertEquals(listOf(ups to shoes.id), source.additions.map { it.trackingNumber to it.order })
+        assertFalse(exists(ADD_ARRIVING))
+        assertEquals(second, fieldText(ADD_TRACKING))
+        assertEquals("Desk lamp", fieldText(ADD_NAME))
+        assertNull(deliveries.addition?.order)
+        assertEquals(0, source.actions.count { it == "add-order-ask-shown" })
     }
 
     @Test

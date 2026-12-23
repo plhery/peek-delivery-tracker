@@ -587,6 +587,9 @@ class FakeDeliveries(
     /** What an addition or a change of carrier by a link fails with, while set. */
     var linkFailure: Exception? = null
 
+    /** What the addition of each of these numbers fails with, while set. */
+    var additionFailures: Map<String, Exception> = emptyMap()
+
     /** What each addition sent. */
     val additions = mutableListOf<AdditionRequest>()
 
@@ -630,7 +633,7 @@ class FakeDeliveries(
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
-        failure?.let { throw it }
+        (additionFailures[trackingNumber] ?: failure)?.let { throw it }
         if (trackingUrl != null) linkFailure?.let { throw it }
         additions += AdditionRequest(
             trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped, deliveryAddress,

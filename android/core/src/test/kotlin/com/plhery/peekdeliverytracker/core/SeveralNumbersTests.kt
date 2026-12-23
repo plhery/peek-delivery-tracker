@@ -1,0 +1,76 @@
+package com.plhery.peekdeliverytracker.core
+
+import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** Which of several numbers Add adds, and what each is sent with (SeveralNumbersTests.swift), on fictional numbers. */
+class SeveralNumbersTests {
+    private val catalog = CarrierCatalog(cacheFile = null)
+    private val message = "Two parcels are on their way: $UPS and $POST."
+
+    @Test
+    fun eachNumberIsPickedUntilLeftOutHeldOrAdded() {
+        val numbers = catalog.severalNumbers(message, null)
+        assertEquals(listOf(UPS, POST), numbers.map { it.normalized })
+        var choice = SeveralChoice()
+        assertEquals(numbers, choice.picked(numbers))
+        choice = choice.toggling(UPS)
+        assertEquals(SeveralChoice.Standing.LeftOut, choice.standing(UPS))
+        assertEquals(listOf(POST), choice.picked(numbers).map { it.normalized })
+        choice = choice.toggling(UPS)
+        assertEquals(numbers, choice.picked(numbers))
+        choice = choice.holding(listOf(UPS))
+        assertEquals(SeveralChoice.Standing.Held, choice.standing(UPS))
+        choice = choice.adding(POST)
+        assertEquals(SeveralChoice.Standing.Added, choice.standing(POST))
+        assertEquals(emptyList<NumberInText>(), choice.picked(numbers))
+        // Those of a text read before don't count for this one.
+        assertEquals(1, choice.adding(PLAIN).addedCount(numbers))
+    }
+
+    @Test
+    fun theOnesPeekFollowsAlreadyAreFoundByEveryNumberTheirParcelsHave() {
+        val numbers = catalog.severalNumbers(message, null)
+        val parcel = ParcelLogicTestFixtures.makeParcel(trackingNumber = POST)
+        assertEquals(setOf(POST), SeveralChoice.followed(numbers, listOf(parcel)))
+        assertEquals(emptySet<String>(), SeveralChoice.followed(numbers, emptyList()))
+        assertEquals(emptySet<String>(), SeveralChoice.followed(emptyList(), listOf(parcel)))
+    }
+
+    /** `oneOfSeveral` in src/lib/severalNumbers.ts. */
+    @Test
+    fun aNumberNamesItsCarrierOnlyWhereItNeedsNothingMore() {
+        fun number(trackingNumber: String, carrier: CarrierId, confidence: CarrierMatch.Confidence = CarrierMatch.Confidence.High) =
+            NumberInText(trackingNumber, TrackingInputMatch(trackingNumber, carrier, confidence, emptyList(), null, TrackingInputMatch.Source.Text))
+        // Each goes with the postcode its own link holds, ahead of one given before.
+        val links = catalog.severalNumbers("https://parcel.trunkrs.nl/400000001/1234AB\nhttps://parcel.trunkrs.nl/400000002/5678CD", "NL")
+        val given = listOf(GivenPostcode(CarrierId.Trunkrs, "1011 EF"))
+        assertEquals(
+            listOf(
+                OneOfSeveral("400000001", CarrierId.Trunkrs, postcode = "1234AB", carrierFrom = CreatePackageRequestCarrierFrom.Format),
+                OneOfSeveral("400000002", CarrierId.Trunkrs, postcode = "5678CD", carrierFrom = CreatePackageRequestCarrierFrom.Format),
+            ),
+            links.map { catalog.oneOfSeveral(it, given, "NL") },
+        )
+        assertEquals(
+            OneOfSeveral(UPS, CarrierId.Ups, carrierFrom = CreatePackageRequestCarrierFrom.Format),
+            catalog.oneOfSeveral(number(UPS, CarrierId.Ups), emptyList(), "CH"),
+        )
+        val gls = number("01234567890", CarrierId.GlsDe)
+        for (unnamed in listOf(number(UPS, CarrierId.Ups, CarrierMatch.Confidence.Low), number(PLAIN, CarrierId.Unknown), gls)) {
+            assertEquals(OneOfSeveral(unnamed.normalized), catalog.oneOfSeveral(unnamed, emptyList(), "DE"))
+        }
+        assertEquals(
+            OneOfSeveral("01234567890", CarrierId.GlsDe, postcode = "10115", carrierFrom = CreatePackageRequestCarrierFrom.Format),
+            catalog.oneOfSeveral(gls, listOf(GivenPostcode(CarrierId.GlsDe, "10115", country = "DE")), "DE"),
+        )
+    }
+
+    private companion object {
+        const val UPS = "1ZDEMO202600000001"
+        const val POST = "LF123436785DE"
+        const val PLAIN = "00000000000001"
+    }
+}

@@ -73,6 +73,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -124,13 +125,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -143,6 +145,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -153,6 +156,7 @@ import androidx.core.view.ViewCompat
 import com.plhery.peekdeliverytracker.core.AddParcelView as AddParcelLogic
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierMatch
 import com.plhery.peekdeliverytracker.core.CarrierPostcodes
 import com.plhery.peekdeliverytracker.core.CarrierRecognition
 import com.plhery.peekdeliverytracker.core.CarrierRequirement
@@ -165,6 +169,7 @@ import com.plhery.peekdeliverytracker.core.ParcelAddition
 import com.plhery.peekdeliverytracker.core.ParcelAddressInput
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.PostcodeFill
+import com.plhery.peekdeliverytracker.core.SeveralChoice
 import com.plhery.peekdeliverytracker.core.ShopLinkNotice
 import com.plhery.peekdeliverytracker.core.ShopLinkReading
 import com.plhery.peekdeliverytracker.core.ShopTrackingLinks
@@ -227,10 +232,12 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Add (`showingAdd`, ParcelListView's `addShown(asForm:)`): wherever the list isn't side by side, a full-screen cover
@@ -248,16 +255,19 @@ internal fun AddParcelHost(state: DeliveriesState) {
     if (request != null) shown = request
     val adding = shown
     val catalog = LocalCarrierIdentities.current?.catalog ?: CarrierCatalog.shared
-    val form = rememberSaveable(adding?.id, saver = AddForm.Saver) { AddForm.start(adding?.draft, catalog, adding?.label.orEmpty()) }
+    val form = rememberSaveable(adding?.id, saver = AddForm.Saver) {
+        AddForm.start(adding?.draft, catalog, adding?.label.orEmpty(), ParcelLookupCountry.hint(Device.region()))
+    }
     val work = state.source.pageWork
     val saving = adding != null && work.saving(adding.id)
-    val title = localized(if (adding?.order != null) "order.addNumber" else "add.title")
+    val title = localized(if (adding?.let(state::order) != null) "order.addNumber" else "add.title")
     val cover = !state.sheetsAsForms
     val content: @Composable () -> Unit = {
         if (adding != null) {
             // Under the picker or the scanner, TalkBack reaches only them.
             val hidden = if (form.showingPicker || form.showingScanner) Modifier.clearAndSetSemantics {} else Modifier
-            AddParcelView(state, adding, form, cover, hidden.testTag(ADD_PARCEL))
+            // Another parcel's number starts Add afresh, in the same sheet ([DeliveriesState.answerArriving]).
+            key(adding.id) { AddParcelView(state, adding, form, cover, hidden.testTag(ADD_PARCEL)) }
         }
     }
     if (cover) {
@@ -276,7 +286,7 @@ internal fun AddParcelHost(state: DeliveriesState) {
 }
 
 /**
- * What Add holds (`AddParcelView`'s `@State`): the name and the text typed, the number chosen among several, the
+ * What Add holds (`AddParcelView`'s `@State`): the name and the text typed, those of several numbers left out, the
  * carrier chosen, the number to add as typed, recognition and the answers of the checks, the link and the phone digits
  * typed, each carrier's postcode and the country chosen beside it, the postcode filled in from those given before,
  * Amazon's check asked again, the country picked to look the number up for,
@@ -288,7 +298,7 @@ internal fun AddParcelHost(state: DeliveriesState) {
 internal class AddForm(
     label: String,
     trackingInput: String,
-    pick: String?,
+    leftOut: Set<String>,
     carrierOverride: CarrierId?,
     asTyped: String?,
     recognition: CarrierRecognition,
@@ -313,10 +323,13 @@ internal class AddForm(
     waysShown: Boolean = false,
     existingShown: String? = null,
     addressInput: ParcelAddressInput = ParcelAddressInput(),
+    severalShown: Boolean = false,
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
-    var pick by mutableStateOf(pick)
+
+    /** Those of several numbers the reader left out, normalized ([SeveralChoice.leftOut]). */
+    var leftOut by mutableStateOf(leftOut)
     var carrierOverride by mutableStateOf(carrierOverride)
     var asTyped by mutableStateOf(asTyped)
     var recognition by mutableStateOf(recognition)
@@ -368,6 +381,9 @@ internal class AddForm(
     /** The number whose parcel in Peek already was last counted as Add showed it (`add-existing-shown`). */
     var existingShown = existingShown
 
+    /** Whether the list of several numbers was counted as it showed in this opening (`add-several-shown`). */
+    var severalShown = severalShown
+
     /**
      * The field's text as a paste, a scan, a share or a fill put it there, whose shop links are read at once; typed,
      * they are read once typing pauses.
@@ -380,26 +396,31 @@ internal class AddForm(
      */
     var preparedFor = preparedFor
 
-    /** `lookupCountry`: the country the carriers are asked for unless one is picked, the phone's (`ParcelLookupCountry.hint`). */
-    fun addition(demo: Boolean, catalog: CarrierCatalog, region: String?, lookupCountry: String?) = ParcelAddition(
-        trackingInput, pick, carrierOverride, asTyped, recognition, refusedQuestion, verifiedCarrier, trackingUrl,
+    /**
+     * `lookupCountry`: the country the carriers are asked for unless one is picked, the phone's (`ParcelLookupCountry.hint`).
+     * [choice]: which of several numbers are added or followed already, and [addingTogether], whether Add adds them now.
+     */
+    fun addition(
+        demo: Boolean, catalog: CarrierCatalog, region: String?, lookupCountry: String?,
+        choice: SeveralChoice = SeveralChoice(), addingTogether: Boolean = false,
+    ) = ParcelAddition(
+        trackingInput, choice.copy(leftOut = leftOut), carrierOverride, asTyped, recognition, refusedQuestion, verifiedCarrier, trackingUrl,
         phoneDigits = phoneDigits, demo = demo, catalog = catalog, region = region, deviceLookupCountry = lookupCountry,
-        pickedCountry = pickedCountry, addressInput = addressInput,
+        pickedCountry = pickedCountry, addressInput = addressInput, addingTogether = addingTogether,
     ).withPostcode(postcodes, postcodeFills)
 
-    /** Takes the text, the number chosen, the carrier chosen and recognition from `addition`. */
+    /** Takes the text, the carrier chosen and recognition from `addition`. */
     fun take(addition: ParcelAddition) {
         trackingInput = addition.trackingInput
-        pick = addition.pick
         carrierOverride = addition.carrierOverride
         recognition = addition.recognition
     }
 
     companion object {
         /** Add as it opens, with `draft` in its field, settled at once, and the name shared with it (`init(draft:)`). */
-        fun start(draft: String?, catalog: CarrierCatalog, label: String = "") = AddForm(
-            label = label, trackingInput = draft.orEmpty(), pick = null, carrierOverride = null, asTyped = null,
-            recognition = CarrierRecognition(draft?.let { ParcelAddition.trackingNumber(it, catalog) }), refusedQuestion = null,
+        fun start(draft: String?, catalog: CarrierCatalog, label: String = "", country: String? = null) = AddForm(
+            label = label, trackingInput = draft.orEmpty(), leftOut = emptySet(), carrierOverride = null, asTyped = null,
+            recognition = CarrierRecognition(draft?.let { ParcelAddition.trackingNumber(it, catalog, country) }), refusedQuestion = null,
             verifiedCarrier = null, lookedUp = null, trackingUrl = "", postcodes = CarrierPostcodes(),
             postcodeFills = emptyMap(), lookupAttempt = 0, showingPicker = false,
             didFocus = false, pasteFailed = false, preparedFor = null, showingScanner = false, phoneDigits = "",
@@ -410,7 +431,7 @@ internal class AddForm(
             save = {
                 val recognition = it.recognition
                 listOf(
-                    it.label, it.trackingInput, it.pick.orEmpty(), it.carrierOverride?.rawValue.orEmpty(), it.asTyped.orEmpty(),
+                    it.label, it.trackingInput, it.leftOut.toList(), it.carrierOverride?.rawValue.orEmpty(), it.asTyped.orEmpty(),
                     recognition.settledNumber ?: NONE, it.trackingUrl, it.postcodes.kept, it.postcodes.keptCountries,
                     PostcodeFill.kept(it.postcodeFills), it.lookupAttempt, it.showingPicker, it.didFocus,
                     it.pasteFailed, it.preparedFor?.rawValue ?: NONE, recognition.failedNumber ?: NONE,
@@ -425,14 +446,15 @@ internal class AddForm(
                     it.waysShown,
                     it.existingShown ?: NONE,
                     it.addressInput.kept,
+                    it.severalShown,
                 )
             },
             restore = {
                 fun text(index: Int) = (it[index] as String).ifEmpty { null }
                 fun kept(index: Int) = (it[index] as String).takeIf { value -> value != NONE }
-                fun texts(index: Int) = (it[index] as List<*>).map { value -> value as String }
+                fun texts(index: Int) = (it[index] as? List<*>).orEmpty().map { value -> value as String }
                 AddForm(
-                    it[0] as String, it[1] as String, text(2), text(3)?.let(::CarrierId), text(4),
+                    it[0] as String, it[1] as String, texts(2).toSet(), text(3)?.let(::CarrierId), text(4),
                     CarrierRecognition(
                         kept(5), kept(16)?.let(ParcelAddition::answer), kept(15), if (it.size > 24) kept(24) else null,
                         if (it.size > 25) kept(25) else null,
@@ -453,6 +475,7 @@ internal class AddForm(
                     it.size > 31 && it[31] as Boolean,
                     if (it.size > 32) kept(32) else null,
                     if (it.size > 33) ParcelAddressInput.from(texts(33)) else ParcelAddressInput(),
+                    it.size > 34 && it[34] as Boolean,
                 )
             },
         )
@@ -498,9 +521,15 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val region = remember { CarrierCatalog.deviceCountry() }
     val lookupCountry = remember { ParcelLookupCountry.hint(Device.region()) }
     val demo = source.isDemo
-    val addition = form.addition(demo, catalog, region, lookupCountry)
-    val current by rememberUpdatedState { form.addition(demo, catalog, region, lookupCountry) }
     val work = source.pageWork
+    // Those of several numbers a parcel in Peek holds as the text names them, which one just added doesn't join.
+    val named = catalog.severalNumbers(form.trackingInput, lookupCountry)
+    val followed = remember(named) { SeveralChoice.followed(named, source.parcels.value) }
+    val read = { form.addition(demo, catalog, region, lookupCountry, work.several(request.id).holding(followed), work.addingTogether(request.id)) }
+    val addition = read()
+    val current by rememberUpdatedState(read)
+    // The order Add gives its number to: none once it took the first of several numbers and a later one failed.
+    val order = state.order(request)
     // Read here rather than handed down through the overlay that hosts Add, a frame late: the save's end and its failure
     // come in the same update, as `saving = false` and `errorMessage` do.
     val saving = work.saving(request.id)
@@ -516,6 +545,20 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         if (added == null) return@LaunchedEffect
         state.added(request, added)
         state.closeAdd()
+    }
+    // Of several numbers, a later one failed: Add stays, and once it closes the list shows the first of those added.
+    val began = work.beganWith(request.id)
+    LaunchedEffect(began) { if (began != null) state.added(request, began) }
+    // The one left alone of several is settled at once, as if it had been pasted; more of them settle nothing.
+    val several = addition.several
+    val alone = addition.alone?.normalized
+    LaunchedEffect(several.isNotEmpty(), alone) {
+        if (several.isNotEmpty()) form.recognition = form.recognition.copy(settledNumber = alone.orEmpty())
+    }
+    LaunchedEffect(several.isNotEmpty()) {
+        if (several.isEmpty() || form.severalShown) return@LaunchedEffect
+        form.severalShown = true
+        source.action("add-several-shown")
     }
     // Once Add has come up, the camera for a scan where the device has one, else the keyboard on the field; neither once
     // Add is going down, as the iPhone presents nothing from a view on its way out. It counts as opened once it opens: a
@@ -632,7 +675,8 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         }
     }
 
-    val actions = remember(form, focus, motion) { AddActions(state, request, form, focus, motion, focusManager) }
+    val actions = remember(form, focus, motion) { AddActions(state, form, focus, motion, focusManager) }
+    actions.request = request
     actions.current = { current() }
     actions.reduceMotion = reduceMotion
     actions.saving = saving
@@ -667,7 +711,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     // the shop sends one (the web's `keepingOrder`); not where Add gives an order its number.
     // Both fields are then optional, and Add is off only while both are empty.
     val ordersHere by source.parcelOrders.deviceFlow.collectAsState()
-    val optionalNumber = !demo && request.order == null &&
+    val optionalNumber = !demo && order == null &&
         source.parcelOrders.keepsOrders(session.ordersOwner, parcels = listed.size, orders = ordersHere.size)
     val keepingOrder = optionalNumber && form.trackingInput.isBlank()
     actions.keepingOrder = keepingOrder
@@ -696,7 +740,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     actions.shopWait = shopLinkQuery?.takeIf { waitWords != null }
     // Add's other ways, under its button in a plain Add: not where it gives an order its number or waits for a shop.
     // Counted once an opening as they show, through a window made again.
-    val ways = addWays(source, session).takeIf { request.order == null && waitWords == null }.orEmpty()
+    val ways = addWays(source, session).takeIf { order == null && waitWords == null }.orEmpty()
     val waysShowing = ways.isNotEmpty()
     LaunchedEffect(waysShowing) {
         if (!waysShowing || form.waysShown) return@LaunchedEffect
@@ -716,6 +760,15 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val headingScrolls = large || low
     val heading = Modifier.onSizeChanged { headingHeight = it.height }
 
+    // Under a long list, what stopped it is out of view.
+    val scroll = rememberScrollState()
+    LaunchedEffect(error) {
+        if (error == null || several.isEmpty()) return@LaunchedEffect
+        withTimeoutOrNull((STATE_MOTION * 2_000).toLong()) {
+            snapshotFlow { scroll.maxValue }.collectLatest { if (reduceMotion) scroll.scrollTo(it) else scroll.animateScrollTo(it) }
+        }
+    }
+
     Column(
         modifier
             .fillMaxSize()
@@ -724,11 +777,11 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
             .then(if (cover) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)) else Modifier)
             .onSizeChanged { viewHeight = it.height },
     ) {
-        val title = localized(if (request.order != null) "order.addNumber" else "add.title")
+        val title = localized(if (order != null) "order.addNumber" else "add.title")
         if (!headingScrolls) AddHeading(title, saving, state::closeAdd, titleFocus, heading)
         KeyboardScrollColumn(
             Modifier.weight(1f).fillMaxWidth(),
-            rememberScrollState(),
+            scroll,
             dismissesKeyboard = true,
             contentModifier = Modifier.fillMaxWidth(),
         ) {
@@ -746,6 +799,11 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         TrackingSection(state, addition, form, focus, actions, scannerAvailable, shopNotice, optional = optionalNumber)
+                        val shownSeveral = remember { Kept(addition) }
+                        if (several.isNotEmpty()) shownSeveral.value = addition
+                        AddRows(several.isNotEmpty(), motion.duration ?: FEEDBACK_MOTION, reduceMotion) {
+                            NumberChoice(state, shownSeveral.value, actions)
+                        }
                         val found = addition.parsed.trackingNumber.isNotEmpty()
                         val shownFeedback = remember { Kept(addition) }
                         if (found) shownFeedback.value = addition
@@ -783,11 +841,12 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                 else -> actions::save
             },
             Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords, open = keepingOrder && form.label.isNotBlank(),
-            title = if (request.order != null) localizer.text("order.addNumber") else null,
+            title = if (order != null) localizer.text("order.addNumber") else null,
             ways = ways, openWay = state::openWay,
         )
     }
     AddPicker(state, addition, form, actions, escape)
+    ArrivingNumberHost(state, form, order, saving)
     // The scanner goes down with Add, closed under it (a notification, a link), as the iPhone's goes with its presenter.
     val open = state.addition?.id == request.id
     TrackingScannerCover(form.showingScanner && open, onScan = actions::scanned, onCancel = { form.showingScanner = false }, onClosed = actions.scanFocus::request)
@@ -809,17 +868,17 @@ private class AddMotion {
 }
 
 /**
- * What Add does, as its buttons and fields ask: Add's own (`paste`, `fill`, `selectCarrier`, `choose`, `use`,
- * `submitTracking`, `save`, and the scanner's), on the latest of what it holds ([current]).
+ * What Add does, as its buttons and fields ask: Add's own (`paste`, `fill`, `selectCarrier`, `toggle`, `use`,
+ * `submitTracking`, `save`, `addTogether`, and the scanner's), on the latest of what it holds ([current]).
  */
 private class AddActions(
     private val state: DeliveriesState,
-    private val request: AddRequest,
     private val form: AddForm,
     private val focus: AddFocus,
     private val motion: AddMotion,
     private val focusManager: androidx.compose.ui.focus.FocusManager,
 ) {
+    lateinit var request: AddRequest
     var current: () -> ParcelAddition = { error("Unset") }
     var reduceMotion = false
     var saving = false
@@ -883,8 +942,9 @@ private class AddActions(
     fun fill(label: String, text: String) {
         motion.duration = if (reduceMotion) null else FILL_MOTION
         clearErrors()
-        if (request.order == null || label.isNotEmpty()) form.label = label
-        form.pick = null
+        if (state.order(request) == null || label.isNotEmpty()) form.label = label
+        form.leftOut = emptySet()
+        state.source.pageWork.startSeveral(request.id)
         form.asTyped = null
         form.pickedCountry = null
         form.trackingUrl = ""
@@ -927,14 +987,14 @@ private class AddActions(
         clearErrors()
     }
 
-    /** `choose(_:)`: one of several numbers, asked about at once, the keyboard leaving the list and the button in view. */
-    fun choose(number: NumberInText) {
+    /** `toggle(_:)`: one of several numbers left out, or taken back, the keyboard leaving the list and the button in view. */
+    fun toggle(number: NumberInText) {
         motion.duration = if (reduceMotion) null else CHOOSE_MOTION
-        form.pick = number.normalized
+        form.leftOut = SeveralChoice(form.leftOut).toggling(number.normalized).leftOut
         focusManager.clearFocus()
         form.carrierOverride = null
         clearErrors()
-        form.recognition = form.recognition.copy(settledNumber = number.normalized)
+        form.recognition = form.recognition.copy(settledNumber = current().normalizedNumber)
     }
 
     /** `use(_:)`: the number the check digit suggests in the field, as a paste would put it. */
@@ -988,7 +1048,10 @@ private class AddActions(
         save()
     }
 
-    /** `save()`: saving from before the field gives up the focus, as `saving = true` goes with `focusedField = nil`. */
+    /**
+     * `save()`, or `addTogether()` where several numbers are picked: saving from before the field gives up the focus, as
+     * `saving = true` goes with `focusedField = nil`.
+     */
     fun save() {
         val addition = current()
         if (!addition.canSave || saving) return
@@ -996,7 +1059,7 @@ private class AddActions(
         saving = true
         focusManager.clearFocus()
         clearErrors()
-        state.saveAddition(request, addition, form.label)
+        if (addition.picked.size > 1) state.addTogether(request, addition, form.label) else state.saveAddition(request, addition, form.label)
     }
 
     /**
@@ -1325,6 +1388,7 @@ private const val OPENING_ANNOUNCEMENT_DELAY = 300L
  */
 internal fun spokenNotice(addition: ParcelAddition, localizer: Localizer, shopLink: ShopLinkNotice? = null): String? {
     if (shopLink != null) return shopLink.spoken
+    if (addition.several.isNotEmpty()) return spokenReading(addition, localizer)
     if (!addition.settled) return null
     return listOfNotNull(spokenReading(addition, localizer), settledNote(addition, localizer)).joinToString("\n").ifEmpty { null }
 }
@@ -1364,7 +1428,7 @@ private fun settledNote(addition: ParcelAddition, localizer: Localizer): String?
  * number like this one.
  */
 internal fun spokenCarrierLine(addition: ParcelAddition, localizer: Localizer): String? {
-    if (addition.several.isNotEmpty() || addition.normalizedNumber.isEmpty() || !addition.settled || addition.checking) return null
+    if (addition.normalizedNumber.isEmpty() || !addition.settled || addition.checking) return null
     if (addition.carrierOverride != null && !addition.refused) return null
     val detail = addition.lineDetail(localizer) ?: return null
     return "${addition.lineName(localizer)}, $detail"
@@ -1493,7 +1557,7 @@ private fun TintedButton(text: AnnotatedString, onClick: () -> Unit, tag: String
 }
 
 /**
- * `carrierFeedback`: the carrier line, and the number found in a link or a text, or the choice between several numbers;
+ * `carrierFeedback`: the carrier line, and the number found in a link or a text, which the list of several shows;
  * how the carrier tracks, or what Amazon said; a carrier that knows the number better than the one picked by hand, or
  * that may have it with the postcode when the one picked refuses it; Amazon's check to ask again; and, where only an
  * account follows the parcel, Amazon's share, Import from Amazon where it is offered and Amazon's orders, or, where the
@@ -1513,26 +1577,22 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
             .then(if (reduceMotion) Modifier else Modifier.animateContentSize(Motion.snappy(STATE_MOTION))),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (addition.several.isEmpty()) {
-            CarrierLine(addition, actions::openPicker, actions::pickCountry, actions.lineFocus)
-            val parsed = addition.parsed
-            if (parsed.source == TrackingInputMatch.Source.Link || parsed.source == TrackingInputMatch.Source.Text) {
-                val number = CarrierCatalog.format(parsed.trackingNumber, addition.resolvedCarrier)
-                val read = localizer.text(if (parsed.source == TrackingInputMatch.Source.Link) "add.foundLink" else "add.foundText", mapOf("number" to number))
-                Row(
-                    Modifier.testTag(ADD_FOUND).clearAndSetSemantics { contentDescription = read },
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    PeekSymbol("barcode", font = type.caption, tint = colors.ink)
-                    // `.textSelection(.enabled)`: a long press selects the number, to copy it.
-                    SelectionContainer {
-                        Text(number, color = colors.ink, style = type.style(IosTextStyle.Caption, design = FontDesign.Monospaced).sfLines())
-                    }
+        CarrierLine(addition, actions::openPicker, actions::pickCountry, actions.lineFocus)
+        val parsed = addition.parsed
+        if (addition.several.isEmpty() && (parsed.source == TrackingInputMatch.Source.Link || parsed.source == TrackingInputMatch.Source.Text)) {
+            val number = CarrierCatalog.format(parsed.trackingNumber, addition.resolvedCarrier)
+            val read = localizer.text(if (parsed.source == TrackingInputMatch.Source.Link) "add.foundLink" else "add.foundText", mapOf("number" to number))
+            Row(
+                Modifier.testTag(ADD_FOUND).clearAndSetSemantics { contentDescription = read },
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PeekSymbol("barcode", font = type.caption, tint = colors.ink)
+                // `.textSelection(.enabled)`: a long press selects the number, to copy it.
+                SelectionContainer {
+                    Text(number, color = colors.ink, style = type.style(IosTextStyle.Caption, design = FontDesign.Monospaced).sfLines())
                 }
             }
-        } else {
-            NumberChoice(state, addition, actions)
         }
         // A number only Amazon's account follows that is a parcel in Peek already: that parcel, opened as a number in the
         // box already is, in place of the account's note and ways.
@@ -1755,9 +1815,9 @@ private class LookupCountryMenu(val returnFocus: AccessibilityFocus) {
 }
 
 /**
- * `numberChoice`: several numbers in one text, in the order written, the first added unless another is chosen; for a
- * guest, the question of following them all, and signing in to keep them together, which opens the unlock sheet over
- * Add ([UnlockReason.Several]): Add and its text stay under it, for after the sign-in or "Not now".
+ * `SeveralNumbersList`: several numbers in one text, in the order written, all added but those left out; for a guest,
+ * the question of following them all, and signing in to keep them together, which opens the unlock sheet over Add
+ * ([UnlockReason.Several]): Add and its text stay under it, for after the sign-in or "Not now".
  */
 @Composable
 private fun NumberChoice(state: DeliveriesState, addition: ParcelAddition, actions: AddActions) {
@@ -1765,7 +1825,6 @@ private fun NumberChoice(state: DeliveriesState, addition: ParcelAddition, actio
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val several = addition.several
-    val picked = addition.picked?.normalized
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             localizer.text("door.several.title.many", mapOf("count" to several.size)),
@@ -1773,7 +1832,7 @@ private fun NumberChoice(state: DeliveriesState, addition: ParcelAddition, actio
             color = colors.ink,
             style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
         )
-        for (number in several) NumberRow(addition, number, chosen = number.normalized == picked) { actions.choose(number) }
+        for (number in several) NumberRow(addition.catalog, number, addition.choice.standing(number.normalized)) { actions.toggle(number) }
         // Someone signed in keeps them together already.
         if (state.source.isGuest) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
@@ -1798,18 +1857,26 @@ private fun NumberChoice(state: DeliveriesState, addition: ParcelAddition, actio
 }
 
 /**
- * `numberRow`: the carrier's truck, its name over the number as printed, and a ring, filled in ochre on the ochre
- * surface for the number chosen; read by its carrier and the number, and selected where chosen (`.isSelected`), as the
- * picker's rows are: a state description would keep TalkBack from saying "selected". The others say nothing of it.
+ * `SeveralNumberRow`: the carrier's truck, its name over the number as printed, and a tick, filled in ochre on the
+ * ochre surface for a number to add; the wand and "Detect automatically" where the format names no carrier for certain.
+ * TalkBack reads its carrier and the number, a checkbox. One followed already, or that Add has just added, says so and
+ * can't be ticked.
  */
 @Composable
-private fun NumberRow(addition: ParcelAddition, number: NumberInText, chosen: Boolean, choose: () -> Unit) {
+private fun NumberRow(catalog: CarrierCatalog, number: NumberInText, standing: SeveralChoice.Standing, toggle: () -> Unit) {
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val carrier = number.match.carrier
-    val name = addition.catalog.info(carrier, language).displayName
-    val printed = CarrierCatalog.format(number.match.trackingNumber, carrier)
+    val carrier = number.match.carrier.takeIf { it != CarrierId.Unknown && number.match.confidence != CarrierMatch.Confidence.Low }
+    val name = if (carrier != null) catalog.info(carrier, language).displayName else localized("add.detect")
+    val printed = CarrierCatalog.format(number.match.trackingNumber, number.match.carrier)
+    // Why the number can't be ticked.
+    val settled = when (standing) {
+        SeveralChoice.Standing.Picked, SeveralChoice.Standing.LeftOut -> null
+        SeveralChoice.Standing.Held -> localized("add.alreadyExists")
+        SeveralChoice.Standing.Added -> localized("add.several.added")
+    }
+    val picked = standing == SeveralChoice.Standing.Picked
     val ochre = colors.resolve(ExperimentalPalette.ochre)
     val shape = ContinuousRoundedShape(14.dp)
     val enabled = LocalFormEnabled.current
@@ -1818,33 +1885,49 @@ private fun NumberRow(addition: ParcelAddition, number: NumberInText, chosen: Bo
             .fillMaxWidth()
             .heightIn(min = 56.dp)
             .testTag(numberRowTag(number.normalized))
-            .button(interactionSource = null, indication = PressStyle.tactile(0.98f), enabled = enabled, role = Role.Button, shape = shape, onClick = choose)
+            .then(
+                if (settled != null) Modifier else Modifier.button(
+                    interactionSource = null, indication = PressStyle.tactile(0.98f), enabled = enabled, role = Role.Checkbox, shape = shape, onClick = toggle,
+                ),
+            )
             .clearAndSetSemantics {
                 contentDescription = "$name, $printed"
-                if (chosen) selected = true
-                role = Role.Button
-                if (enabled) {
-                    onClick {
-                        choose()
-                        true
+                if (settled != null) {
+                    stateDescription = settled
+                } else {
+                    toggleableState = ToggleableState(picked)
+                    role = Role.Checkbox
+                    if (enabled) {
+                        onClick {
+                            toggle()
+                            true
+                        }
+                    } else {
+                        disabled()
                     }
                 }
             }
-            .background(if (chosen) colors.resolve(ExperimentalPalette.ochreSurface) else colors.raised, shape)
-            .border(if (chosen) 1.5.dp else 1.dp, if (chosen) ochre else colors.sheetLine(0.3f), shape)
+            .background(if (picked) colors.resolve(ExperimentalPalette.ochreSurface) else colors.raised, shape)
+            .border(if (picked) 1.5.dp else 1.dp, if (picked) ochre else colors.sheetLine(0.3f), shape)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val identity = carrierIdentity(carrier, language)
-        if (identity != null) CarrierTruck(identity) else Spacer(Modifier.width(MARK_WIDTH))
+        val identity = carrier?.let { carrierIdentity(it, language) }
+        Box(Modifier.width(MARK_WIDTH), contentAlignment = Alignment.Center) {
+            when {
+                identity != null -> CarrierTruck(identity)
+                carrier == null -> PeekSymbol("wand.and.sparkles", font = type.caption, tint = ochre)
+            }
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(name, color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
             Text(printed, color = colors.inkSoft, style = type.style(IosTextStyle.Caption, FontWeight.Medium, FontDesign.Monospaced).sfLines())
+            if (settled != null) Text(settled, color = colors.secondaryText, style = type.caption.sfLines())
         }
         PeekSymbol(
-            if (chosen) "checkmark.circle.fill" else "circle", Modifier.padding(start = 8.dp),
-            font = type.style(IosTextStyle.Title3), tint = if (chosen) ochre else colors.separator,
+            if (standing == SeveralChoice.Standing.LeftOut) "circle" else "checkmark.circle.fill", Modifier.padding(start = 8.dp),
+            font = type.style(IosTextStyle.Title3), tint = if (picked) ochre else if (settled == null) colors.separator else colors.secondaryText,
         )
     }
 }
@@ -2377,7 +2460,7 @@ private fun ErrorBanner(message: String, existing: java.util.UUID?, open: (java.
 /**
  * `primaryAction`: Add across the foot, above the keyboard (`safeAreaInset(edge: .bottom)`), on the app's background: on
  * a cover above the keyboard and the navigation bar, in the form sheet above the part of the keyboard over its foot,
- * as the sheet stays where it is, and above the navigation bar where the sheet reaches the window's bottom. "Add parcel", or "Track this one" among several, in headline on the accent, 50 tall
+ * as the sheet stays where it is, and above the navigation bar where the sheet reaches the window's bottom. "Add parcel", or "Add 3 parcels" for several picked, in headline on the accent, 50 tall
  * at least with 14-point corners, at 45 % while it can't add (easing out over 0.2 s); while it saves, a spinner 10
  * before "Adding…". The words swap at once on the tap, as `saving = true` rides no animation (`.animation` is on
  * `canSave` alone); they cross over the form's snappy 0.3 s only where [error] appears or clears in the same update (a
@@ -2407,7 +2490,8 @@ private fun AddButton(
     // Offering to wait for a shop, or to keep an order with no number ([open]), it is off only while that saves.
     val canSave = wait != null || open || addition.canSave
     val opacity by animateFloatAsState(if (canSave || saving) 1f else DISABLED_OPACITY, if (reduceMotion) snap() else Motion.easeOut(BUTTON_MOTION), label = "add button")
-    val words = wait ?: if (addition.several.isEmpty()) title ?: localized("app.addParcel") else localized("door.several.track")
+    val picked = addition.picked.size
+    val words = wait ?: if (picked > 1) LocalLocalizer.current.text("link.bring.add.many", mapOf("count" to picked)) else title ?: localized("app.addParcel")
     val adding = wait ?: localized("add.adding")
     val density = LocalDensity.current
     // What the last frame showed, and the words crossing from it where the error changed with them.

@@ -707,6 +707,9 @@ class ParcelLogicListTests {
         // So does a message's one number whose shape proves no carrier: Add asks the carriers.
         val uncertain = "Your order has shipped!\nTrack it with DHL: 1234567899"
         assertEquals(FirstParcelRequest.Paste(uncertain), FirstParcelRequest.drop(listOf(uncertain), catalog = catalog))
+        // So does a message with several, which Add lists.
+        val several = "Two parcels are on their way: 1ZDEMO202600000001 and LF123436785DE."
+        assertEquals(FirstParcelRequest.Paste(several), FirstParcelRequest.drop(listOf(several), catalog = catalog))
         // A shop's tracking-page link alone opens Add too, which reads it.
         val shop = "https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd"
         assertEquals(FirstParcelRequest.Paste(shop), FirstParcelRequest.drop(listOf(shop), catalog = catalog))

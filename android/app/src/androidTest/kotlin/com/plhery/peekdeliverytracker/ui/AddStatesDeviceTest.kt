@@ -7,6 +7,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
@@ -167,8 +169,6 @@ class AddStatesDeviceTest {
 
     /** The numbers Amazon's check (or the carriers') was asked about, in their order. */
     private fun asked(): List<String> = walk.onUi { walk.source.detected.toList() }
-
-    private fun selected(tag: String): Boolean = walk.node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected) == true
 
     /** The carrier's name as the carrier line and its hint give it. */
     private fun carrierName(carrier: CarrierId): String = CarrierCatalog.shared.info(carrier, walk.language).displayName
@@ -362,26 +362,27 @@ class AddStatesDeviceTest {
     // B-ST21: several numbers.
 
     /**
-     * B-ST21: signed in, two numbers in a text are listed under "door.several.title.many", the first chosen, with no
-     * sign-in offered; Add reads "door.several.track", and the one chosen instead is the one added (`numberChoice`,
-     * `choose(_:)`).
+     * B-ST21: signed in, two numbers in a text are listed under "door.several.title.many", both ticked, with no sign-in
+     * offered; Add reads "link.bring.add.many", and one left out is not added (`SeveralNumbersList`, `toggle(_:)`).
      */
     @Test
-    fun signedInSeveralNumbersAreChoicesAndTheOneChosenIsTracked() {
+    fun signedInSeveralNumbersAreAddedTogetherButTheOneLeftOut() {
         openAdd()
         type(SEVERAL)
         compose.waitUntil(LONG_MILLIS) { walk.exists(ADD_SEVERAL) }
         assertEquals(listOf(walk.text("door.several.title.many", "count" to 2)), walk.texts(ADD_SEVERAL))
-        assertTrue("The first chosen", selected(numberRowTag(UPS)))
-        assertEquals(listOf(walk.text("door.several.track")), description(ADD_SAVE))
+        walk.node(numberRowTag(UPS)).assertIsOn()
+        walk.node(numberRowTag(SECOND)).assertIsOn()
+        assertEquals(listOf(walk.text("link.bring.add.many", "count" to 2)), description(ADD_SAVE))
         assertFalse("Signed in, they are kept together already", walk.exists(ADD_SIGN_IN))
         walk.node(ADD_SAVE).assertIsEnabled()
         walk.shot("B-ST21-account", alsoDark = false)
 
-        walk.tap(numberRowTag(SECOND))
+        walk.tap(numberRowTag(UPS))
         walk.settle()
-        assertTrue(selected(numberRowTag(SECOND)))
-        assertFalse(selected(numberRowTag(UPS)))
+        walk.node(numberRowTag(UPS)).assertIsOff()
+        walk.node(numberRowTag(SECOND)).assertIsOn()
+        assertEquals(listOf(walk.text("app.addParcel")), description(ADD_SAVE))
         val added = save().single()
         assertEquals(SECOND, added.trackingNumber)
         assertEquals(CarrierId.Ups, added.carrier)
@@ -535,7 +536,7 @@ class AddStatesDeviceTest {
 
     /**
      * B-ST25: at the largest text the title scrolls with the form, the carrier line stands its name over what it says,
-     * and Add's words, "door.several.track" among several numbers, keep to two lines in a button 50 tall at least that
+     * and Add's words, "link.bring.add.many" for several numbers, keep to two lines in a button 50 tall at least that
      * holds them (AddParcelView's `body`, `carrierLine`, `addButton`'s `.lineLimit(2)`; the button's sizes are
      * [AddButtonLargeTextDeviceTest]'s).
      */
@@ -556,7 +557,7 @@ class AddStatesDeviceTest {
         walk.shot("B-ST25-carrier-line", alsoDark = false)
 
         type(SEVERAL)
-        val words = walk.text("door.several.track")
+        val words = walk.text("link.bring.add.many", "count" to 2)
         compose.waitUntil(LONG_MILLIS) { description(ADD_SAVE) == listOf(words) }
         val drawn = compose.onAllNodes(hasText(words) and hasAnyAncestor(hasTestTag(ADD_SAVE)), useUnmergedTree = true)
             .fetchSemanticsNodes().filter { it.layoutInfo.isPlaced }

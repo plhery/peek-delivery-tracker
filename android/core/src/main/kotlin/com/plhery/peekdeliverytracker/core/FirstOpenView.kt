@@ -34,16 +34,18 @@ sealed class FirstParcelRequest {
         /**
          * Text or a link dragged onto the deliveries from another app is taken as a paste: each piece once, one to a
          * line, as the share extension joins them. Null when nothing in it reads as a tracking number, as a shop's order
-         * number, which Add explains, or as a shop's tracking-page link, which Add reads.
+         * number, which Add explains, or as a shop's tracking-page link, which Add reads. [country] is the phone's, as
+         * lookups send it.
          */
-        fun drop(items: List<String>, catalog: CarrierCatalog = CarrierCatalog.shared): FirstParcelRequest? {
+        fun drop(items: List<String>, catalog: CarrierCatalog = CarrierCatalog.shared, country: String? = null): FirstParcelRequest? {
             val pieces = mutableListOf<String>()
             for (item in items) {
                 val piece = item.trimmingWhitespacesAndNewlines().nonEmpty ?: continue
                 if (piece !in pieces) pieces.add(piece)
             }
             val text = pieces.joinToString("\n").characterPrefix(pasteLimit)
-            val named = catalog.read(text).trackingNumber.isNotEmpty() || catalog.order(text) != null || ShopTrackingLinks.links(text).isNotEmpty()
+            val named = catalog.read(text).trackingNumber.isNotEmpty() || catalog.severalNumbers(text, country).isNotEmpty() ||
+                catalog.order(text) != null || ShopTrackingLinks.links(text).isNotEmpty()
             return if (named) Paste(text) else null
         }
     }

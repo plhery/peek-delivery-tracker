@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
@@ -24,6 +25,7 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -205,6 +207,70 @@ class AddParcelScreenshotTest {
         compose.onNodeWithTag(ADD_TRACKING).performTextReplacement("Your order ships in two parcels:\nUPS 1Z999AA10123456784\nUPS 1Z999AA10123456793")
         settle()
         compose.screenshot("add_parcel_several_guest_light")
+    }
+
+    /** One left out, one Peek follows already, one no carrier's format claims: the day's limit stopped after the first. */
+    @Test
+    fun severalNumbersStoppedByTheDaysLimit() {
+        severalStopped(dark = false)
+        compose.screenshot("add_parcel_several_stopped_light")
+    }
+
+    @Test
+    fun severalNumbersStoppedByTheDaysLimitInDark() {
+        severalStopped(dark = true)
+        compose.screenshot("add_parcel_several_stopped_dark")
+    }
+
+    private fun severalStopped(dark: Boolean) {
+        show(dark = dark) {
+            parcels.value = parcels.value + parcels.value.first().copy(id = UUID(0, 21), trackingNumber = "LF123436785DE", label = "Mug")
+            additionFailures = mapOf("00000000000001" to DeliveryApiError.AllowanceUsed())
+        }
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement("1Z999AA10123456784\n1Z999AA10123456793\nLF123436785DE\n00000000000001")
+        settle()
+        click(numberRowTag("1Z999AA10123456793"))
+        click(ADD_SAVE)
+        settle()
+    }
+
+    @Test
+    fun severalNumbersAtTheLargestTextSizeInGerman() {
+        show(fontScale = 2f, language = AppLanguage.De)
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement("1Z999AA10123456784\n00000000000001")
+        settle()
+        compose.onNodeWithTag(numberRowTag("00000000000001")).performScrollTo()
+        settle()
+        compose.screenshot("add_parcel_several_accessibility_light")
+    }
+
+    /** A number shared while Add is open for an order: whose is it? */
+    @Test
+    fun aNumberForTheOrderOrAnotherParcel() {
+        askWhichParcel()
+        compose.screenshot("add_parcel_arriving_light")
+    }
+
+    @Test
+    fun aNumberForTheOrderOrAnotherParcelInDark() {
+        askWhichParcel(dark = true)
+        compose.screenshot("add_parcel_arriving_dark")
+    }
+
+    @Test
+    fun aNumberForTheOrderOrAnotherParcelAtTheLargestTextSizeInGerman() {
+        askWhichParcel(fontScale = 2f, language = AppLanguage.De)
+        compose.screenshot("add_parcel_arriving_accessibility_light")
+    }
+
+    private fun askWhichParcel(dark: Boolean = false, fontScale: Float = 1f, language: AppLanguage = AppLanguage.En) {
+        show(dark = dark, fontScale = fontScale, language = language) { parcelOrdersClient.orders = listOf(ParcelOrderFixtures.shoes) }
+        click(ADD_CLOSE)
+        settle()
+        compose.runOnIdle { deliveries.addNumber(ParcelOrderFixtures.shoes) }
+        settle()
+        compose.runOnIdle { deliveries.addSharedDraft(SharedParcelDraft(trackingInput = "1Z999AA10123456784")) }
+        settle()
     }
 
     @Test

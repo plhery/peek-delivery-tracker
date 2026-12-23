@@ -199,9 +199,9 @@ object ShopTrackingLinks {
     }
 }
 
-/** The links Add reads in what its field holds: none where the field holds a number of its own (the web's `applies`). */
+/** The links Add reads in what its field holds: none where the field holds a number of its own, or several (the web's `applies`). */
 val ParcelAddition.shopLinkQuery: String?
-    get() = if (parsed.trackingNumber.isEmpty()) ShopTrackingLinks.query(trackingInput) else null
+    get() = if (parsed.trackingNumber.isEmpty() && several.isEmpty()) ShopTrackingLinks.query(trackingInput) else null
 
 /** Where Add's reading of a shop's link stands (the web's `ShopLinkReading`), and what its answer says. */
 sealed interface ShopLinkReading {

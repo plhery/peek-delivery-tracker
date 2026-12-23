@@ -150,6 +150,7 @@ class CarrierCatalog private constructor(
         val readings = Memo<TrackingInputMatch>()
         val orders = Memo<OrderShop?>()
         val numbersRead = Memo<List<NumberInText>>()
+        val severalRead = Memo<List<NumberInText>>()
         @Volatile var carriersByName: Map<String, Set<CarrierId>>? = null
     }
 
@@ -797,8 +798,8 @@ class CarrierCatalog private constructor(
     private class Candidate(val start: Int, val end: Int, val number: String)
 
     /**
-     * Every number a text names with certainty, in the order written, when it names two or more: Add lists
-     * them to choose from, as the front door does (`numbersInText` in src/peek/lookup/reading.ts). Links count
+     * Every number a message names with certainty, in the order written, when it names two or more, as the front
+     * door reads them (`numbersInText` in src/peek/lookup/reading.ts); [severalNumbers] is what Add offers. Links count
      * through their own number; each line is read on its own, so numbers on neighbouring lines never run
      * together. A percent escape is no part of a number, in a link read as text or in the rest of one wrapped onto
      * the next line. A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's
@@ -841,8 +842,89 @@ class CarrierCatalog private constructor(
                 keep(makeMatch(candidate.number, TrackingInputMatch.Source.Text))
             }
         }
+        found.removeAll { nonTrackingShape(it.normalized, this) is NonTrackingShape.Order || matches(it.match.trackingNumber, pageNamePattern) }
         if (found.size < 2) raw.split("\n").flatMap(::listedNumbers).forEach(::keep)
         if (found.size > 1) found else emptyList()
+    }
+
+    /**
+     * The parcels' numbers a text pasted in Add names, when there are several (`severalNumbers` in
+     * src/lib/severalNumbers.ts): a list of numbers, or those a message names ([numbers]). One that Add adds only with
+     * more, or never, is left out: Amazon's own, a pickup code, a placeholder or a phone's as it is dialled in [country].
+     */
+    fun severalNumbers(raw: String, country: String?): List<NumberInText> = memos.severalRead.getOrPut("${country.orEmpty()}\n$raw") {
+        val each = (listOfNumbers(raw) ?: linkedNumbersOnce(numbers(raw))).filter { number ->
+            !isAmazonTrackingNumber(number.normalized) && !requiresAmazonAccount(number.match.carrier) &&
+                !isPickupCode(number.normalized) && !isPlaceholderNumber(number.normalized) && !isPhoneNumber(number.normalized, country)
+        }.distinctBy { it.normalized }
+        if (each.size > 1) each.take(MOST_NUMBERS) else emptyList()
+    }
+
+    /** The numbers of a list with nothing else in it, one per line or parted by commas, whatever carrier their shapes fit. */
+    private fun listOfNumbers(raw: String): List<NumberInText>? {
+        val parts = raw.split('\r', '\n', ',', ';', '\t').map(::trimmed).filter { it.isNotEmpty() }
+        val words = parts.singleOrNull()?.let(::words).orEmpty()
+        val list = if (words.size > 1 && words.all { it.length >= SHORTEST_BETWEEN_SPACES }) words else parts
+        val numbers = list.mapNotNull(::numberAlone)
+        return numbers.takeIf { it.size > 1 && it.size == list.size && !brokenOverLines(raw, it) }
+    }
+
+    /** One number an email or a narrow label broke over its lines: whole, it names its carrier, and no line of it does. */
+    private fun brokenOverLines(raw: String, lines: List<NumberInText>): Boolean =
+        !matches(raw, "[,;\\t]") && lines.none { it.match.confidence == CarrierMatch.Confidence.High } &&
+            numberAlone(words(raw).joinToString(" "))?.match?.confidence == CarrierMatch.Confidence.High
+
+    /**
+     * The number a text is, when it is one tracking number and nothing else, whatever carrier its shape fits or none
+     * (`numberAlone` in src/peek/lookup/reading.ts): one word, or groups that each hold a digit, so no sentence; no link,
+     * no date, no shop's order number, no shipping container's and none a character off a carrier's.
+     */
+    private fun numberAlone(raw: String): NumberInText? {
+        val whole = trimmed(raw)
+        if (whole.isEmpty() || "://" in whole || words(whole).any { !matches(it, "[0-9]") }) return null
+        if (matches(whole, PRINTED_DATE) || orderShop(whole) != null || !valid(whole)) return null
+        val normalized = normalize(whole)
+        if (normalized.isEmpty() || nonTrackingShape(normalized, this) != null) return null
+        return NumberInText(normalized, makeMatch(whole, TrackingInputMatch.Source.Number))
+    }
+
+    /**
+     * A text's numbers with a link's read once when it names a parcel the text prints, by part of the printed number or
+     * by a value that holds it (`linkedNumbersOnce` in src/peek/lookup/reading.ts): a DPD link adds the check digit. The
+     * printed number stays, with the link's carrier when the text named none.
+     */
+    private fun linkedNumbersOnce(numbers: List<NumberInText>): List<NumberInText> {
+        val (links, printed) = numbers.partition { it.match.source == TrackingInputMatch.Source.Link }
+        val surer = mutableMapOf<NumberInText, TrackingInputMatch>()
+        val once = links.filter { link ->
+            val number = printed.firstOrNull { number ->
+                val (shorter, longer) = listOf(number.normalized, link.normalized).sortedBy { it.length }
+                shorter.length >= SHORTEST_LINKED_PART && shorter.length < longer.length && shorter in longer
+            }
+            if (number != null && number.match.carrier == CarrierId.Unknown && link.match.confidence == CarrierMatch.Confidence.High) {
+                surer[number] = link.match
+            }
+            number != null
+        }.toSet()
+        return (numbers - once).map { number ->
+            surer[number]?.let { number.copy(match = it.copy(trackingNumber = number.match.trackingNumber)) } ?: number
+        }
+    }
+
+    /**
+     * Whether the number is a mobile number of [country], the reader's, as it is dialled at home, and none that a carrier
+     * serving the country, or one without a country, could have issued (`isPhoneNumber` in the scraper).
+     */
+    private fun isPhoneNumber(number: String, country: String?): Boolean {
+        // Paraguay: the trunk 0, then 9, an operator's range and six digits.
+        if (country != "PY" || !matches(number, "^09(?:6[13]|7[1-6]|8[1-6]|9[1-5])[0-9]{6}$")) return false
+        return definitions.values.none { definition ->
+            val countries = definition.countries.orEmpty()
+            (countries.isEmpty() || "PY" in countries) && definition.detectionRules.any { rule ->
+                matches(number, rule.pattern) && (rule.rawPattern?.let { matches(number, it) } ?: true) &&
+                    (rule.checksum?.let { checksumPasses(it, number) == true } ?: true)
+            }
+        }
     }
 
     /**
@@ -2041,6 +2123,28 @@ class CarrierCatalog private constructor(
 
         /** The most numbers one label gives: "Tracking number(s): A, B, C". */
         private const val MOST_NUMBERS_PER_LABEL = 20
+
+        /** The most numbers Add offers at once, as many as an email adds. */
+        private const val MOST_NUMBERS = 10
+
+        /** The shortest number read out of a list its writer parted with spaces alone: a number's own groups are shorter. */
+        private const val SHORTEST_BETWEEN_SPACES = 10
+
+        /** The shortest part of a text's number that a link may name its parcel by. */
+        private const val SHORTEST_LINKED_PART = 8
+
+        /** A date as a carrier prints one: "14.11.2026", "2026-11-14". */
+        private const val PRINTED_DATE = "^(?:[0-9]{1,2}([./-])[0-9]{1,2}\\1[0-9]{2,4}|[0-9]{4}([./-])[0-9]{1,2}\\2[0-9]{1,2})$"
+
+        /** White space as JavaScript has it. */
+        private fun isSpace(scalar: Int): Boolean = isWhitespaceOrNewline(scalar) || scalar == 0xFEFF
+
+        /** A text without the white space around it. */
+        private fun trimmed(text: String): String = text.trimmingScalars(::isSpace)
+
+        /** The words of a text, parted by any white space. */
+        private fun words(text: String): List<String> =
+            text.split(*text.filter { isSpace(it.code) }.toSet().toCharArray()).filter { it.isNotEmpty() }
 
         /** What parts the numbers of a list: a comma, a semicolon, a stroke, an ampersand or a word for "and". */
         private const val LIST_SEPARATOR =

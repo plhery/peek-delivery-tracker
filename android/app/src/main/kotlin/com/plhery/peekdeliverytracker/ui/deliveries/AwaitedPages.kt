@@ -135,9 +135,9 @@ internal object OrderNumber {
      */
     fun direct(text: String, catalog: CarrierCatalog, demo: Boolean, region: String?, lookupCountry: String?): ParcelAddition? {
         if (text.isBlank()) return null
-        val addition = AddForm.start(text, catalog).addition(demo, catalog, region, lookupCountry)
+        val addition = AddForm.start(text, catalog, country = lookupCountry).addition(demo, catalog, region, lookupCountry)
         return addition.takeIf {
-            it.canSave && it.several.size <= 1 && it.typo == null && it.shopLinkQuery == null && it.requirements.isEmpty() &&
+            it.canSave && it.several.isEmpty() && it.typo == null && it.shopLinkQuery == null && it.requirements.isEmpty() &&
                 it.numberCarrier != null && !it.amazonNumber && it.order == null
         }
     }

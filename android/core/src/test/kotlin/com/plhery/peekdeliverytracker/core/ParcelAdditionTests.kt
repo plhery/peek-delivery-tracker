@@ -347,20 +347,35 @@ class ParcelAdditionTests {
     }
 
     @Test
-    fun severalNumbersInOneTextListTheFirstUnlessAnotherIsChosen() {
-        val text = "UPS 1ZDEMO202600000001\nUPS 1ZDEMO202600000029"
+    fun severalNumbersInOneTextAreAddedTogetherButThoseLeftOut() {
+        val first = "1ZDEMO202600000001"
+        val second = "1ZDEMO202600000029"
+        val text = "UPS $first\nUPS $second"
         val form = addition(text)
-        assertEquals(listOf("1ZDEMO202600000001", "1ZDEMO202600000029"), form.several.map { it.normalized })
-        assertEquals("1ZDEMO202600000001", form.normalizedNumber)
+        assertEquals(listOf(first, second), form.several.map { it.normalized })
+        assertEquals(form.several, form.picked)
+        // More than one of them settles nothing and asks no carrier: each goes with what its own format says.
+        assertEquals("", form.normalizedNumber)
+        assertNull(form.alone)
         assertNull(form.order)
-        val chosen = form.copy(pick = "1ZDEMO202600000029")
-        assertEquals("1ZDEMO202600000029", chosen.normalizedNumber)
-        // A number chosen stays chosen while the text still names it.
-        assertEquals("1ZDEMO202600000029", chosen.typing("$text\nthanks").pick)
-        assertNull(chosen.typing("UPS 1ZDEMO202600000001").pick)
-        assertEquals("1ZDEMO202600000001", ParcelAddition.trackingNumber(text, catalog))
-        // A number chosen among several is certain of its carrier: no check-digit question.
         assertNull(form.typo)
+        assertTrue(form.canSave)
+        assertEquals("", ParcelAddition.trackingNumber(text, catalog))
+
+        // The one left alone is read as if it had been pasted alone, and stays so while the text still names both.
+        val alone = form.copy(choice = SeveralChoice(leftOut = setOf(first)))
+        assertEquals(second, alone.alone?.normalized)
+        assertEquals(second, alone.normalizedNumber)
+        assertEquals(CarrierId.Ups, alone.resolvedCarrier)
+        assertTrue(alone.canSave)
+        assertEquals(second, alone.typing("$text\nthanks").normalizedNumber)
+        assertEquals(first, alone.typing("UPS $first").normalizedNumber)
+
+        // None left: Add waits, without saying that nothing was found.
+        val none = form.copy(choice = SeveralChoice(leftOut = setOf(first, second)))
+        assertEquals(emptyList<NumberInText>(), none.picked)
+        assertFalse(none.canSave)
+        assertFalse(none.notFound)
     }
 
     @Test

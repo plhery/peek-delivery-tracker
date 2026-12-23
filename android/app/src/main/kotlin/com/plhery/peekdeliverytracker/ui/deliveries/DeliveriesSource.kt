@@ -45,6 +45,7 @@ import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.PushKind
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
+import com.plhery.peekdeliverytracker.core.NumberInText
 import com.plhery.peekdeliverytracker.core.OnTheWayRecord
 import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
@@ -59,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.ParcelSharePreview
 import com.plhery.peekdeliverytracker.core.ParcelStore
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
+import com.plhery.peekdeliverytracker.core.SeveralChoice
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.WidgetCounting
@@ -1197,6 +1199,9 @@ class PageWork {
     private val additions = mutableStateMapOf<UUID, UUID>()
     private val duplicates = mutableStateMapOf<UUID, UUID>()
     private val spent = mutableStateMapOf<UUID, Unit>()
+    private val choices = mutableStateMapOf<UUID, SeveralChoice>()
+    private val together = mutableStateMapOf<UUID, Unit>()
+    private val beginnings = mutableStateMapOf<UUID, UUID>()
     private val exports = mutableStateMapOf<UUID, File>()
     private val emailChoices = mutableStateMapOf<UUID, EmailChoice>()
     private val emailFailures = mutableStateMapOf<UUID, Unit>()
@@ -1308,6 +1313,70 @@ class PageWork {
         }
     }
 
+    /**
+     * What came of the several numbers the Add sheet with `id` was given: those it added, and those a parcel in Peek
+     * turned out to hold already.
+     */
+    fun several(id: UUID): SeveralChoice = choices[id] ?: SeveralChoice()
+
+    /** Whether the Add sheet with `id` adds several numbers, one after the other. */
+    fun addingTogether(id: UUID): Boolean = id in together
+
+    /** The first parcel of several the Add sheet with `id` added before a later one failed. */
+    fun beganWith(id: UUID): UUID? = beginnings[id]
+
+    /** Another text fills the Add sheet with `id`: nothing came of its numbers yet. */
+    fun startSeveral(id: UUID) {
+        choices -= id
+    }
+
+    /**
+     * Add's `addTogether()` for the sheet with `id`: [add] adds each of [numbers] in `scope` while the sheet waits, and
+     * hears whether none was added yet. One followed already is passed over; where one fails, those added say so and the
+     * others stay picked ([several]). Once [done], the sheet leaves for the first of those added ([added]), or stays
+     * where all of them were followed already.
+     */
+    fun addTogether(
+        id: UUID,
+        numbers: List<NumberInText>,
+        scope: CoroutineScope,
+        message: (Throwable) -> String,
+        done: () -> Unit,
+        add: suspend (NumberInText, first: Boolean) -> UUID,
+    ) {
+        if (working(id)) return
+        duplicates -= id
+        spent -= id
+        together[id] = Unit
+        run(
+            id, scope,
+            message = { error ->
+                if (error is DeviceLookupsSpent && working(id)) spent[id] = Unit
+                message(error)
+            },
+        ) {
+            var first: UUID? = null
+            try {
+                for (number in numbers) {
+                    try {
+                        val parcelId = add(number, first == null)
+                        first = first ?: parcelId
+                        if (working(id)) choices[id] = several(id).adding(number.normalized)
+                    } catch (_: DeliveryApiError.DuplicateTracking) {
+                        if (working(id)) choices[id] = several(id).holding(setOf(number.normalized))
+                    }
+                }
+            } catch (error: Exception) {
+                if (first != null && working(id)) beginnings[id] = first
+                throw error
+            } finally {
+                together -= id
+            }
+            done()
+            if (first != null && working(id)) additions[id] = first
+        }
+    }
+
     /** Where the answer to the delivery email's offer on the page with `pageId` stands (its `emailOffer`). */
     fun emailOffer(pageId: UUID): EmailOfferPhase = offers[pageId] ?: EmailOfferPhase.Open
 
@@ -1398,6 +1467,8 @@ class PageWork {
         offerNews -= pageId
         additions -= pageId
         duplicates -= pageId
+        choices -= pageId
+        beginnings -= pageId
         exports -= pageId
         emailChoices -= pageId
         emailFailures -= pageId

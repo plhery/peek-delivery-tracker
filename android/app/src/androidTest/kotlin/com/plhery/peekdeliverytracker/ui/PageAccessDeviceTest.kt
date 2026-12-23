@@ -331,11 +331,11 @@ class PageAccessDeviceTest {
     }
 
     /**
-     * B-AX08: several numbers are listed under a heading, each a button read by its carrier and its number as printed;
-     * the chosen one alone is heard selected, the others with nothing of a choice; another chosen takes it.
+     * B-AX08: several numbers are listed under a heading, each a checkbox read by its carrier and its number as printed,
+     * ticked until it is left out.
      */
     @Test
-    fun severalNumbersAreButtonsAndOnlyTheChosenOneIsHeardSelected() {
+    fun severalNumbersAreCheckboxesTickedUntilLeftOut() {
         walk.show(DemoCards.parcels())
         openAdd()
         type("UPS $NUMBER\nUPS $SECOND")
@@ -348,14 +348,14 @@ class PageAccessDeviceTest {
         compose.reveal(numberRowTag(SECOND))
         val second = tree.awaitId(numberRowTag(SECOND))
         assertEquals("UPS, ${CarrierCatalog.format(NUMBER, CarrierId.Ups)}", first.spoken)
-        assertTrue(first.isButton && second.isButton)
+        assertTrue(first.isCheckable && second.isCheckable)
         assertEquals(0, first.childCount)
-        assertTrue(first.chosen)
-        assertFalse("A number not chosen is read as a choice", second.isCheckable)
+        assertTrue(first.ticked)
+        assertTrue(second.ticked)
         assertTrue(second.click())
-        awaitReading(numberRowTag(SECOND), "chosen") { it.chosen }
+        awaitReading(numberRowTag(SECOND), "left out") { !it.ticked }
         compose.reveal(numberRowTag(NUMBER))
-        assertFalse(tree.awaitId(numberRowTag(NUMBER)).isCheckable)
+        assertTrue(tree.awaitId(numberRowTag(NUMBER)).ticked)
     }
 
     // B-AX10, B-AX12, B-AX13, B-AX19: the carrier picker.

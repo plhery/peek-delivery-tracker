@@ -2982,24 +2982,27 @@ class CarrierCatalogTests {
     @Serializable
     private data class ListedNumber(val number: String, val carrier: String)
 
+    /** [add]: what Add offers, where it isn't the same. */
     @Serializable
-    private data class SeveralExample(val text: String, val numbers: List<ListedNumber>)
+    private data class SeveralExample(val text: String, val country: String? = null, val numbers: List<ListedNumber>, val add: List<ListedNumber>? = null)
 
     @Serializable
     private data class SeveralExamples(val several: List<SeveralExample>)
 
     /**
-     * The front door's lists of several numbers in one text (shared/reading.json): Add lists the same, in the same
-     * order, and the first is the one it adds unless another is chosen.
+     * The numbers one text names, in the order written, and those of them Add offers together (shared/reading.json): the
+     * front door and the website's Add read the same.
      */
     @Test
-    fun severalNumbersAreListedAsTheFrontDoorListsThem() {
+    fun severalNumbersAreReadAsTheWebsiteReadsThem() {
         val file = ApiJson.decodeFromString(SeveralExamples.serializer(), SharedResources.text("Reading.json"))
-        assertTrue(file.several.size > 5)
+        assertTrue(file.several.count { it.add != null } > 5)
         for (example in file.several) {
             val listed = catalog.numbers(example.text)
             val shown = Json.encodeToString(String.serializer(), example.text)
-            assertEquals(shown, example.numbers, listed.map { ListedNumber(number = it.normalized, carrier = it.match.carrier.rawValue) })
+            val named = { numbers: List<NumberInText> -> numbers.map { ListedNumber(number = it.normalized, carrier = it.match.carrier.rawValue) } }
+            assertEquals(shown, example.numbers, named(listed))
+            assertEquals(shown, example.add ?: example.numbers, named(catalog.severalNumbers(example.text, example.country)))
             // Only one label's own list vouches for a number whose shape proves no carrier.
             assertTrue(shown, listed.all { it.match.confidence == CarrierMatch.Confidence.High || it.match.carrier == CarrierId.Unknown })
         }

@@ -37,7 +37,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotFocused
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
@@ -79,6 +80,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.DeviceLookupsSpent
 import com.plhery.peekdeliverytracker.core.FirstParcelRequest
@@ -1181,29 +1183,165 @@ class AddParcelTest {
         assertClosed()
     }
 
-    @Test
-    fun severalNumbersAreListedTheFirstChosenAndAnotherCanBe() {
-        show()
-        open()
-        type("UPS 1Z999AA10123456784\nUPS 1Z999AA10123456793")
-        node(ADD_SEVERAL).assertTextEquals(text("door.several.title.many", mapOf("count" to 2)))
-        // Read by carrier and number; "selected" on the chosen alone, which no state description hides (B-AX08).
-        val chosen = node(numberRowTag("1Z999AA10123456784")).assertIsSelected().fetchSemanticsNode().config
-        assertEquals("UPS, ${CarrierCatalog.format("1Z999AA10123456784", CarrierId.Ups)}", description(numberRowTag("1Z999AA10123456784")))
-        assertNull(chosen.getOrNull(SemanticsProperties.StateDescription))
-        val other = node(numberRowTag("1Z999AA10123456793")).fetchSemanticsNode().config
-        assertNull(other.getOrNull(SemanticsProperties.Selected))
-        assertNull(other.getOrNull(SemanticsProperties.StateDescription))
-        assertEquals(text("door.several.track"), description(ADD_SAVE))
-        // Signed in, they are kept together already.
-        assertFalse(exists(ADD_SIGN_IN))
-        node(numberRowTag("1Z999AA10123456793")).performClick()
+    private val ups = "1Z999AA10123456784"
+    private val second = "1Z999AA10123456793"
+    private val plain = "00000000000001"
+
+    /** Taps `number`'s row in the list of several. */
+    private fun tick(number: String) {
+        node(numberRowTag(number)).performScrollTo().performClick()
         settle()
-        node(numberRowTag("1Z999AA10123456793")).assertIsSelected()
-        assertNull(node(numberRowTag("1Z999AA10123456784")).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected))
+    }
+
+    private fun save() {
         node(ADD_SAVE).performClick()
         settle()
-        assertEquals("1Z999AA10123456793", source.additions.single().trackingNumber)
+    }
+
+    /** The reasons and outcomes several numbers were added with, as counted. */
+    private fun countedTogether(): List<Pair<String?, DeliveryAnalytics.Outcome?>> =
+        source.actions.indices.filter { source.actions[it] == "add-several-add" }.map { source.reasons[it] to source.outcomes[it] }
+
+    @Test
+    fun severalNumbersAreListedAndOneTapAddsThemAllUnderTheNameGiven() {
+        show { addedId = null }
+        open()
+        type("UPS $ups\nUPS $second")
+        node(ADD_NAME).performTextReplacement("Shoes")
+        settle()
+        node(ADD_SEVERAL).assertTextEquals(text("door.several.title.many", mapOf("count" to 2)))
+        // Each a checkbox read by its carrier and number, ticked.
+        for (number in listOf(ups, second)) {
+            val row = node(numberRowTag(number)).assertIsOn().fetchSemanticsNode().config
+            assertEquals(Role.Checkbox, row.getOrNull(SemanticsProperties.Role))
+            assertEquals("UPS, ${CarrierCatalog.format(number, CarrierId.Ups)}", description(numberRowTag(number)))
+            assertNull(row.getOrNull(SemanticsProperties.StateDescription))
+        }
+        assertFalse("No one carrier to speak of", exists(ADD_CARRIER))
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
+        // Signed in, they are kept together already.
+        assertFalse(exists(ADD_SIGN_IN))
+        save()
+        assertClosed()
+        assertEquals(listOf(ups, second), source.additions.map { it.trackingNumber })
+        assertEquals(listOf("Shoes", "Shoes"), source.additions.map { it.label })
+        assertEquals(listOf(CarrierId.Ups, CarrierId.Ups), source.additions.map { it.carrier })
+        assertEquals(1, source.actions.count { it == "add-several-shown" })
+        assertEquals(listOf("all" to DeliveryAnalytics.Outcome.Success), countedTogether())
+    }
+
+    @Test
+    fun aNumberLeftOutIsNotAddedAndTheOneLeftGoesAsIfTypedAlone() {
+        show()
+        open()
+        type("UPS $ups\nUPS $second")
+        tick(ups)
+        node(numberRowTag(ups)).assertIsOff()
+        node(numberRowTag(second)).assertIsOn()
+        assertEquals("UPS, ${text("add.detectedCarrier")}, ${text("add.line.change")}", description(ADD_CARRIER))
+        assertFalse("The list shows the number", exists(ADD_FOUND))
+        assertEquals(text("app.addParcel"), description(ADD_SAVE))
+
+        // With none left Add waits, and takes them again.
+        tick(second)
+        node(ADD_SAVE).assertIsNotEnabled()
+        assertFalse(exists(ADD_CARRIER))
+        assertFalse(exists(ADD_NOT_FOUND))
+        tick(second)
+        node(ADD_SAVE).assertIsEnabled()
+        save()
+        assertClosed()
+        assertEquals(second, source.additions.single().trackingNumber)
+        assertEquals(listOf("one" to DeliveryAnalytics.Outcome.Success), countedTogether())
+    }
+
+    @Test
+    fun aNumberFollowedAlreadySaysSoAndIsPassedOver() {
+        show(list = listOf(lamp.copy(trackingNumber = second)))
+        open()
+        type("UPS $ups\nUPS $second")
+        val row = node(numberRowTag(second)).fetchSemanticsNode().config
+        assertEquals(text("add.alreadyExists"), row.getOrNull(SemanticsProperties.StateDescription))
+        assertNull(row.getOrNull(SemanticsProperties.ToggleableState))
+        assertNull(row.getOrNull(SemanticsActions.OnClick))
+        assertEquals(text("app.addParcel"), description(ADD_SAVE))
+        save()
+        assertClosed()
+        assertEquals(ups, source.additions.single().trackingNumber)
+    }
+
+    /** One the server alone knows of: the others are added, and Add closes. */
+    @Test
+    fun aNumberTheServerHoldsAlreadyDoesNotStopTheOthers() {
+        show { additionFailures = mapOf(ups to DeliveryApiError.DuplicateTracking(lamp.id)) }
+        open()
+        type("UPS $ups\nUPS $second")
+        save()
+        assertClosed()
+        assertEquals(second, source.additions.single().trackingNumber)
+    }
+
+    @Test
+    fun theDaysLimitSaysHowManyWereAddedAndWhichAndKeepsTheRest() {
+        show {
+            addedId = null
+            additionFailures = mapOf(second to DeliveryApiError.AllowanceUsed())
+        }
+        open()
+        type("$ups\n$second\n$plain")
+        assertEquals(text("add.detect"), description(numberRowTag(plain))?.substringBefore(","))
+        save()
+        val limit = localizer.errorMessage(DeliveryApiError.AllowanceUsed())
+        val told = text("add.several.stopped", mapOf("count" to 1, "total" to 3, "message" to limit))
+        assertTrue(told, compose.onAllNodes(hasText(told, substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertEquals("Nothing is asked for past the limit", listOf(ups), source.additions.map { it.trackingNumber })
+        assertEquals(text("add.several.added"), value(numberRowTag(ups)))
+        node(numberRowTag(second)).assertIsOn()
+        node(numberRowTag(plain)).assertIsOn()
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
+
+        // Tried again, no parcel is added twice.
+        source.additionFailures = emptyMap()
+        save()
+        assertClosed()
+        assertEquals(listOf(ups, second, plain), source.additions.map { it.trackingNumber })
+        assertEquals(listOf("all" to DeliveryAnalytics.Outcome.Error, "some" to DeliveryAnalytics.Outcome.Success), countedTogether())
+    }
+
+    /** The order becomes the first parcel; the others stand beside it under its name, tried again as parcels of their own. */
+    @Test
+    fun anOrderTakesTheFirstOfSeveralNumbers() {
+        val order = ParcelOrderFixtures.shoes
+        show {
+            addedId = null
+            parcelOrdersClient.orders = listOf(order)
+            additionFailures = mapOf(second to DeliveryApiError.InvalidResponse())
+        }
+        compose.runOnIdle { deliveries.addNumber(order) }
+        settle()
+        type("UPS $ups\nUPS $second")
+        node(ADD_TITLE).assertTextEquals(text("order.addNumber"))
+        save()
+        node(ADD_TITLE).assertTextEquals(text("add.title"))
+        source.additionFailures = emptyMap()
+        save()
+        assertClosed()
+        assertEquals(listOf(ups to order.id, second to null), source.additions.map { it.trackingNumber to it.order })
+        assertEquals(listOf(order.label, order.label), source.additions.map { it.label })
+    }
+
+    @Test
+    fun theNumbersLeftOutStaySoThroughAWindowMadeAgain() {
+        val recreation = Recreation(compose)
+        show(recreation = recreation)
+        open()
+        type("UPS $ups\nUPS $second")
+        tick(ups)
+        recreation.recreate()
+        settle()
+        node(numberRowTag(ups)).assertIsOff()
+        node(numberRowTag(second)).assertIsOn()
+        assertEquals(1, source.actions.count { it == "add-several-shown" })
     }
 
     /** The unlock sheet comes over Add, which keeps the numbers for after; "Not now" goes back to them. */
@@ -2409,7 +2547,7 @@ class AddParcelTest {
         show(fontScale = 2f)
         open()
         type("UPS 1Z999AA10123456784\nUPS 1Z999AA10123456793")
-        assertEquals(text("door.several.track"), description(ADD_SAVE))
+        assertEquals(text("link.bring.add.many", mapOf("count" to 2)), description(ADD_SAVE))
         val button = node(ADD_SAVE).getUnclippedBoundsInRoot()
         assertTrue("${button.height}", button.height > 33.dp * 2)
     }

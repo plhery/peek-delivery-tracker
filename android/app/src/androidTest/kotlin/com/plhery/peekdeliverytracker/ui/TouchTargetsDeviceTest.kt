@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
@@ -205,6 +206,9 @@ class TouchTargetsDeviceTest {
     private fun chosen(): Set<ParcelFeedbackReason> = walk.onUi { work().reasons }
 
     private fun selected(tag: String): Boolean? = walk.node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected)
+
+    private fun ticked(tag: String): Boolean =
+        walk.node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState) == ToggleableState.On
 
     /** The gift's page, with motion, scrolled to Pip's question, which asks. */
     private fun openQuestion() {
@@ -557,12 +561,12 @@ class TouchTargetsDeviceTest {
     )
 
     /**
-     * B-G17: two numbers in Add's field are listed as rows 56 tall at least, the first chosen. Held on the second, it
-     * gives at 0.98 and is not chosen until the finger lifts, which chooses it once; a long press on the first then
-     * chooses it once, as a tap does.
+     * B-G17: two numbers in Add's field are listed as rows 56 tall at least, both ticked. Held on the second, it gives
+     * at 0.98 and stays ticked until the finger lifts, which leaves it out once; a long press then takes it back once,
+     * as a tap does.
      */
     @Test
-    fun aNumberRowIsAtLeast56TallGivesTo098AndIsChosenOnceOnLift() {
+    fun aNumberRowIsAtLeast56TallGivesTo098AndIsLeftOutOnceOnLift() {
         walk.reduceMotion = false
         walk.show(listOf(lamp))
         walk.tap(ADD_BUTTON)
@@ -577,28 +581,25 @@ class TouchTargetsDeviceTest {
         walk.settle()
         assertAtLeast("The first number's row", onScreen(first), 56.dp)
         assertAtLeast("The second number's row", onScreen(second), 56.dp)
-        assertEquals("The first chosen", true, selected(first))
-        assertNull(selected(second))
+        assertTrue("Both ticked", ticked(first) && ticked(second))
 
         revealClear(second)
         val row = onScreen(second)
         val rest = walk.shot("B-G17-number", alsoDark = false)
         val pressed = held(row.center, "B-G17-number-held") {
-            assertNull("Not chosen while held", selected(second))
-            assertEquals(true, selected(first))
+            assertTrue("Still ticked while held", ticked(second))
         }
         assertScale(0.98f, rest, pressed, row)
         walk.settle()
-        // A number chosen ends the editing: the keyboard, where one was up, goes down before the first is measured.
+        // A tick ends the editing: the keyboard, where one was up, goes down before the row is pressed again.
         awaitNoKeyboard()
-        assertEquals("Chosen once lifted", true, selected(second))
-        assertNull(selected(first))
+        assertFalse("Left out once lifted", ticked(second))
+        assertTrue(ticked(first))
 
-        revealClear(first)
-        touches.longPress(onScreen(first).center)
+        revealClear(second)
+        touches.longPress(onScreen(second).center)
         walk.settle()
-        assertEquals("A long press chooses it once, as a tap does", true, selected(first))
-        assertNull(selected(second))
+        assertTrue("A long press takes it back once, as a tap does", ticked(second))
     }
 
     /**

@@ -166,8 +166,8 @@ data class CarrierPostcodes(
 }
 
 /**
- * What the Add sheet (`AddParcelView`) holds and works out from it: the field's text, the number chosen among several,
- * the carrier picked by hand, the number added as typed despite its check digit, the carrier check's answers, the
+ * What the Add sheet (`AddParcelView`) holds and works out from it: the field's text, what becomes of each of several
+ * numbers in it, the carrier picked by hand, the number added as typed despite its check digit, the carrier check's answers, the
  * Amazon number's verification, the link, the postcode, the house number and the phone digits typed, the postcode's
  * country chosen, and the country picked for the number to be looked up for. The view's own state (focus, saving, the error) is the app's;
  * this is its arithmetic, with [region] the phone's country (`CarrierCatalog.deviceCountry()`) and
@@ -175,8 +175,8 @@ data class CarrierPostcodes(
  */
 data class ParcelAddition(
     val trackingInput: String = "",
-    /** The number chosen among several in one text (`pick`). */
-    val pick: String? = null,
+    /** What becomes of each of several numbers in one text. */
+    val choice: SeveralChoice = SeveralChoice(),
     val carrierOverride: CarrierId? = null,
     /** The number whose check digit was questioned and then added as typed. */
     val asTyped: String? = null,
@@ -205,6 +205,8 @@ data class ParcelAddition(
     val pickedCountry: PickedCountry? = null,
     /** The postcode and house number typed for a carrier whose link takes them ([CarrierAddressForm]). */
     val addressInput: ParcelAddressInput = ParcelAddressInput(),
+    /** Several numbers are being added, one after the other: the last of them is not one left [alone]. */
+    val addingTogether: Boolean = false,
 ) {
     /** The fields `submitTracking()` moves the focus between (`Field`). */
     enum class Field { Label, Tracking, TrackingUrl, DeliveryPostcode, HouseNumber, PhoneDigits }
@@ -220,29 +222,36 @@ data class ParcelAddition(
 
     val cleanedInput: String get() = trackingInput.trimmingWhitespacesAndNewlines()
 
-    /** Every number the field names with certainty, when it names two or more: one is to be chosen. */
-    val several: List<NumberInText> get() = catalog.numbers(trackingInput)
+    /** The parcels' numbers the field names, when it names two or more: all are added, but those left out. */
+    val several: List<NumberInText> get() = catalog.severalNumbers(trackingInput, deviceLookupCountry)
 
-    /** The number chosen among several: the first, unless another was chosen. */
-    val picked: NumberInText? get() = several.let { numbers -> numbers.firstOrNull { it.normalized == pick } ?: numbers.firstOrNull() }
+    /** The numbers of several to add. */
+    val picked: List<NumberInText> get() = choice.picked(several)
+
+    /** The one left of several, added as if it were typed alone. */
+    val alone: NumberInText? get() = if (addingTogether) null else picked.singleOrNull()
 
     /**
      * The shop whose order number the field holds. No carrier tracks one, so nothing asks about it and it is not saved.
      * A text that names several numbers is about them.
      */
-    val order: OrderShop? get() = if (picked == null) catalog.order(trackingInput) else null
+    val order: OrderShop? get() = if (several.isEmpty()) catalog.order(trackingInput) else null
 
     /**
-     * The number in play: the one chosen among several, or none for an order number; an ID of letters alone that no
-     * carrier's rule claims is taken as typed ([CarrierCatalog.readTrackingInput]).
+     * The number in play: the one left alone of several, or none for more of them or an order number; an ID of letters
+     * alone that no carrier's rule claims is taken as typed ([CarrierCatalog.readTrackingInput]).
      */
     val parsed: TrackingInputMatch
-        get() = picked?.match ?: if (order == null) catalog.readTrackingInput(trackingInput) else CarrierCatalog.emptyMatch
+        get() = when {
+            several.isNotEmpty() -> alone?.match ?: CarrierCatalog.emptyMatch
+            order == null -> catalog.readTrackingInput(trackingInput)
+            else -> CarrierCatalog.emptyMatch
+        }
 
     val normalizedNumber: String get() = CarrierCatalog.normalize(parsed.trackingNumber)
 
     /** The field holds something, but no number to add (`add.notFound`). */
-    val notFound: Boolean get() = parsed.trackingNumber.isEmpty() && cleanedInput.isNotEmpty() && order == null
+    val notFound: Boolean get() = parsed.trackingNumber.isEmpty() && several.isEmpty() && cleanedInput.isNotEmpty() && order == null
 
     /** The number as it stands once settled: what leaving the field settles. */
     val settled: Boolean get() = recognition.settledNumber == normalizedNumber
@@ -256,13 +265,13 @@ data class ParcelAddition(
     val amazonNumber: Boolean get() = catalog.isAmazonTrackingNumber(parsed.trackingNumber)
 
     /**
-     * A postal number whose check digit doesn't add up, until it is added as typed. A number chosen among several is
-     * certain of its carrier.
+     * A postal number whose check digit doesn't add up, until it is added as typed. Several numbers are never asked
+     * about.
      */
     val typo: CheckDigitTrouble?
         get() {
             val number = normalizedNumber
-            return if (number.isEmpty() || picked != null || asTyped == number) null else catalog.checkDigitTrouble(number)
+            return if (number.isEmpty() || several.isNotEmpty() || asTyped == number) null else catalog.checkDigitTrouble(number)
         }
 
     /** Six digits are a pickup code unless a carrier picked by hand takes them as its number. */
@@ -726,6 +735,7 @@ data class ParcelAddition(
 
     val canSave: Boolean
         get() {
+            if (picked.size > 1) return true
             if (accountRequired || pickupCode || placeholderNumber || parsed.trackingNumber.isEmpty()) return false
             val lookup = lookupTrackingNumber
             if (lookup != null && verifiedCarrier?.trackingNumber != lookup) return false
@@ -904,22 +914,17 @@ data class ParcelAddition(
         return postcodes.with(carrier, start.postcode) to prepared + (carrier to (own ?: PostcodeFill()).fill(start.postcode, start.country))
     }
 
-    /**
-     * The field's text changed (`onChange(of: trackingInput)`): no carrier picked by hand any more, and a number chosen
-     * among several stays chosen while the text still names it.
-     */
-    fun typing(text: String): ParcelAddition {
-        val next = copy(trackingInput = text, carrierOverride = null)
-        return if (next.several.any { it.normalized == pick }) next else next.copy(pick = null)
-    }
+    /** The field's text changed (`onChange(of: trackingInput)`): no carrier picked by hand any more. */
+    fun typing(text: String): ParcelAddition = copy(trackingInput = text, carrierOverride = null)
 
-    /** The number settled as it stands in `text`: a paste, a scan, a draft, a suggestion. */
-    fun settling(text: String): ParcelAddition = copy(recognition = recognition.copy(settledNumber = trackingNumber(text, catalog)))
+    /** The number settled as it stands in `text`, the field's: a paste, a scan, a draft, a suggestion. */
+    fun settling(text: String): ParcelAddition =
+        copy(recognition = recognition.copy(settledNumber = alone?.normalized ?: trackingNumber(text, catalog, deviceLookupCountry)))
 
     companion object {
-        /** The number a text settles on: the first of several, else the one it names, none for an order number. */
-        fun trackingNumber(input: String, catalog: CarrierCatalog = CarrierCatalog.shared): String {
-            catalog.numbers(input).firstOrNull()?.let { return it.normalized }
+        /** The number a text settles on, normalized: none for an order number, or for several numbers ([country], the phone's). */
+        fun trackingNumber(input: String, catalog: CarrierCatalog = CarrierCatalog.shared, country: String? = null): String {
+            if (catalog.severalNumbers(input, country).isNotEmpty()) return ""
             return if (catalog.order(input) == null) CarrierCatalog.normalize(catalog.readTrackingInput(input).trackingNumber) else ""
         }
 

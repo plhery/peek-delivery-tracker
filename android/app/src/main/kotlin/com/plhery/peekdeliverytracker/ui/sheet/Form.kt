@@ -70,12 +70,15 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.readFirst
@@ -386,14 +389,14 @@ internal val LocalSheetInsets = staticCompositionLocalOf { SheetInsets.sheet(440
 
 /**
  * `Section(header)` in an inset grouped form: its header, then its rows on one rounded surface, a hairline between
- * each, inset 20 on both sides, then its [footer], footnote in the secondary grey, which TalkBack reads out as it comes up
- * where [footerLive]. The surface is white (dark grey in
+ * each, inset 20 on both sides, then its [footer], footnote in the secondary grey, whose [footerWarning], the line that
+ * says what is wrong with what was typed, is in ochre and read out as it comes up. The surface is white (dark grey in
  * dark) on the sheet's opaque ground, and a veil on its glass, where the hairlines are a shade of the rows
  * ([LocalSheetAttachment]). Without a header, the section keeps the room one would take.
  */
 @Composable
 fun FormSection(
-    header: String?, modifier: Modifier = Modifier, footer: String? = null, footerLive: Boolean = false, content: @Composable () -> Unit,
+    header: String?, modifier: Modifier = Modifier, footer: String? = null, footerWarning: String? = null, content: @Composable () -> Unit,
 ) {
     val colors = PeekTheme.colors
     val attachment = LocalSheetAttachment.current
@@ -431,10 +434,15 @@ fun FormSection(
             }
         }
         if (footer != null) {
+            val ochre = colors.resolve(ExperimentalPalette.ochre)
             Text(
-                footer,
+                buildAnnotatedString {
+                    append(footer)
+                    val start = footerWarning?.let { footer.indexOf(it) } ?: -1
+                    if (start >= 0) addStyle(SpanStyle(color = ochre), start, start + footerWarning.orEmpty().length)
+                },
                 Modifier.padding(horizontal = side).padding(top = FOOTER_TOP)
-                    .then(if (footerLive) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
+                    .then(if (footerWarning != null) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
                 color = colors.secondaryText,
                 style = PeekTheme.type.footnote.sfLines(),
             )

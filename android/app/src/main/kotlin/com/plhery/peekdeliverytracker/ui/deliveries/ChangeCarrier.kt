@@ -424,7 +424,10 @@ private fun ChangeCarrierForm(
         val requirements = change.requirements
         if (requirements.isNotEmpty()) {
             val wrong = change.houseNumberWrong(leftHouseNumber)
-            FormSection(null, footer = change.requirementsHelp(localizer, wrong), footerLive = wrong) {
+            FormSection(
+                null, footer = change.requirementsHelp(localizer, wrong),
+                footerWarning = if (wrong) localizer.text("error.houseNumber") else null,
+            ) {
                 for (requirement in requirements) {
                     when (requirement.field) {
                         CarrierRequirement.Field.TrackingUrl -> FormRowFrame(Modifier) {

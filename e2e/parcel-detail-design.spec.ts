@@ -43,6 +43,24 @@ test('keeps tracking actions available when history is folded and preserves titl
   await expect(detail.locator('.detail__state')).toHaveCSS('font-weight', '400');
 });
 
+test('a long carrier name goes to a second line, clear of the buttons beside it', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  const name = page.locator('.detail--postcard .detail__carrier .carrier-mark__name').first();
+  await expect(name).toBeVisible();
+  const oneLine = await name.evaluate((element) => element.getBoundingClientRect().height);
+  const right = () => name.evaluate((element) => {
+    const words = document.createRange();
+    words.selectNodeContents(element);
+    return words.getBoundingClientRect().right;
+  });
+  const buttons = () => page.locator('.detail__hero-actions').evaluate((element) => element.getBoundingClientRect().left);
+  for (const long of ['Parcelforce Worldwide', 'DHL eCommerce Netherlands']) {
+    await name.evaluate((element, text) => { element.textContent = text; }, long);
+    expect(await right()).toBeLessThanOrEqual(await buttons());
+  }
+  expect(await name.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThan(oneLine);
+});
+
 test('closes from the backdrop, but keeps inside clicks and nested dialogs open', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const detail = page.locator('.detail--postcard');

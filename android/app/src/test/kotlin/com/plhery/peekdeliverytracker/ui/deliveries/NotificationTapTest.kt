@@ -17,10 +17,12 @@ import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.notificationTap
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -39,12 +41,13 @@ class NotifiedWindow : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         inbox = DeliveriesInbox.of(this, sharedDraftWaiting = { sharedDraftWaits }, notificationOpened = { opened += it })
-        setContent { RootHost(state = state, onView = { views += it }, inbox = inbox, links = links) }
+        setContent { RootHost(state = state, onView = { views += it }, source = source, inbox = inbox, links = links) }
     }
 
     companion object {
         var state: AuthenticationState = AuthenticationState.Demo
         var links: FakeParcelLinks? = null
+        var source: FakeDeliveries? = null
         var sharedDraftWaits = false
     }
 }
@@ -73,6 +76,7 @@ class NotificationTapTest {
     fun start() {
         NotifiedWindow.state = AuthenticationState.Demo
         NotifiedWindow.links = null
+        NotifiedWindow.source = null
         NotifiedWindow.sharedDraftWaits = false
     }
 
@@ -291,6 +295,40 @@ class NotificationTapTest {
         window.resume()
         settle()
         assertNull("Another app's text", links.links.route)
+    }
+
+    /** The sheet that asks a guest to sign in, left open: a parcel's notification puts it away, but while it signs in. */
+    @Test
+    fun aParcelsNotificationPutsTheUnlockSheetAway() {
+        val source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo).also { NotifiedWindow.source = it }
+        val window = window()
+        compose.runOnIdle { source.unlock.ask(UnlockReason.Several) }
+        settle()
+        window.newIntent(tapped(parcelPush()))
+        settle()
+        assertNull(source.unlock.reason)
+        assertEquals(listOf("parcel"), window.get().views)
+        compose.runOnIdle {
+            source.unlock.ask(UnlockReason.Several)
+            source.unlock.working = true
+        }
+        settle()
+        window.newIntent(tapped(parcelPush()))
+        settle()
+        assertEquals(UnlockReason.Several, source.unlock.reason)
+    }
+
+    /** A friend's invitation opened over a shared parcel's sheet left open: the sheet goes, so the invitation shows. */
+    @Test
+    fun aFriendsInvitationShowsWithoutTheLinksSheetLeftOpen() {
+        val source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo).also { NotifiedWindow.source = it }
+        val links = links(AuthenticationState.Demo)
+        window()
+        compose.runOnIdle { links.links.open(ParcelLinkRoute(id = link)) }
+        settle()
+        compose.runOnIdle { assertTrue(source.invitation.open("$INVITATION_BASE/invite#Qa3vT8nL5wZ1pR7k")) }
+        settle()
+        assertNull(links.links.route)
     }
 
     /** The sheet adding its parcel can't be closed: it goes on its own, once the parcel is in. */

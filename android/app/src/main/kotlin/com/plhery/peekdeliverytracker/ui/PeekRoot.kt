@@ -190,8 +190,14 @@ internal fun PeekRoot(
         merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { tab = PeekTab.Deliveries.ordinal }
     }
     // `uncover()`: what a notification, the widget, a link or another app asks for shows on a tab, so a parcel's link
-    // open over the tabs goes, but while it adds its parcel, when nothing closes it.
-    val uncover = remember(links) { { if (links?.sheet?.adding == false) links.links.close() } }
+    // open over the tabs goes, but while it adds its parcel, when nothing closes it, and so does the unlock sheet, but
+    // while it signs in.
+    val uncover = remember(links, source) {
+        {
+            if (links?.sheet?.adding == false) links.links.close()
+            source?.unlock?.close()
+        }
+    }
     // `.onChange(of: session.user?.id, initial: true)`: a link opened before signing in comes back once someone is.
     LaunchedEffect(links) {
         val source = links ?: return@LaunchedEffect
@@ -214,6 +220,9 @@ internal fun PeekRoot(
     val presentation = invitation?.presentationIdFlow?.collectAsState()?.value
     LaunchedEffect(invitation) {
         invitation?.completedFlow?.drop(1)?.collect { tab = PeekTab.Friends.ordinal }
+    }
+    LaunchedEffect(invitation, uncover) {
+        invitation?.presentationIdFlow?.drop(1)?.collect { uncover() }
     }
     // Add with a link's text (A-L14) opens on the deliveries, which come forward for it. While the window shows no list,
     // the session being read, nobody signed in or an invitation over everything, the link waits, as the iPhone's

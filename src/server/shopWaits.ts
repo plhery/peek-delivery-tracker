@@ -12,7 +12,9 @@ import { addedByColumns, waitAddedBy, type AddedBy } from './addedBy';
 import { recordParcelOrder, recordShopLink } from './metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import { addNumbersToAccount, type ParcelAddition } from './parcelsFromText';
-import { MOST_SHOP_LINKS, parcelNumbers, resolveSafely, type ResolvedShopLink, type Resolver, type UnresolvedShopLink } from './shopLinks';
+import {
+  MOST_SHOP_LINKS, parcelNumbers, resolveSafely, unattended, withoutShortNumbers, type ResolvedShopLink, type Resolver, type UnresolvedShopLink,
+} from './shopLinks';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 
 /**
@@ -468,7 +470,11 @@ export async function checkShopWaits(
     if (signal?.aborted || (pausedUntil.get(wait.platform) ?? 0) > now || typeof wait.link !== 'string') continue;
     checked += 1;
     const link = { platform: wait.platform as ShopTrackingPlatform, url: wait.link, ...(wait.shop ? { shop: wait.shop } : {}) };
-    const resolution = await resolveSafely(link, resolve, undefined, wait.session ?? undefined);
+    const answer = await resolveSafely(link, resolve, undefined, wait.session ?? undefined);
+    // An email's link adds no short number of no courier's, as the email itself (`unattended`); a followed one still
+    // gives its parcels their stage.
+    const email = wait.added_by === 'email';
+    const resolution = email && !wait.followed_at ? unattended(answer, Boolean(wait.order_id)) : answer;
     recordShopLink(resolution.platform ?? link.platform, wait.followed_at ? 'follow' : 'wait', resolution.status === 'resolved' ? 'resolved' : resolution.reason);
     // The cookies the platform set this time, for the next check to ask as the same browser.
     const session = resolution.session && resolution.session !== wait.session && resolution.session.length <= MOST_SESSION
@@ -482,7 +488,7 @@ export async function checkShopWaits(
       const parcels = resolution.status === 'resolved' ? resolution.parcels : [];
       const known = new Set(wait.numbers ?? []);
       // The parcels the shop shipped since: those the link named before were added then, or left out by the reader.
-      const later = parcelNumbers(parcels).filter(({ normalized }) => !known.has(normalized));
+      const later = parcelNumbers(email ? withoutShortNumbers(parcels) : parcels).filter(({ normalized }) => !known.has(normalized));
       const additions = later.length
         ? await addNumbersToAccount(service, wait.user_id, later, wait.label, { skipDeleted: true, ...addedBy ? { addedBy } : {} })
         : [];

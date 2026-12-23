@@ -62,6 +62,32 @@ export type Resolver = (link: ShopTrackingLink, options: { signal?: AbortSignal;
  */
 export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingLink(link, { ...options, fetcher: publicFetch });
 
+/** The longest number of no courier's that an email's shop link leaves out: a shop's own shipment or order number is that short. */
+const MOST_SHORT_NUMBER = 8;
+
+/** A platform's parcels without the numbers as short as a shop's own that it names no known courier for. */
+export function withoutShortNumbers(parcels: readonly ShopLinkParcel[]): ShopLinkParcel[] {
+  return parcels.filter(({ trackingNumber, carrier }) => carrier !== 'unknown'
+    || (normalizeTrackingNumber(trackingNumber) ?? '').length > MOST_SHORT_NUMBER);
+}
+
+/**
+ * What a shop link names for an account nobody asks, as an email's or its wait's: no courier is likely to know a short
+ * number the shop files under "Other", as with one a shop's email labels without a courier (parcelsFromText.ts). A
+ * link left with none waits for a better number with its order (`ordered`), and without one is left: the shop has
+ * shipped, so nothing says it is still to.
+ */
+export function unattended(resolution: ShopLinkResolution, ordered = false): ShopLinkResolution {
+  if (resolution.status !== 'resolved') return resolution;
+  const { parcels: all, ...page } = resolution;
+  const parcels = withoutShortNumbers(all);
+  if (parcels.length || !all.length) return { ...resolution, parcels };
+  return { ...page, status: 'unresolved', reason: ordered || page.order ? 'no_tracking_yet' : 'unsupported' };
+}
+
+/** `resolvePublicly` for an email's links (`unattended`). */
+export const resolveForEmail: Resolver = async (link, options) => unattended(await resolvePublicly(link, options));
+
 /**
  * The parcels a text's shop tracking-page links name (parcelLab's `delivery-status.com`, as H&M's "Follow package", or
  * a Shopify shop's order page), each with the carrier the shop's platform names, read with a few requests to that

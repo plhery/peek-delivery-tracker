@@ -217,6 +217,26 @@ describe('the scheduled check of waits', () => {
     expect(added.calls[0][4]).toEqual({ addedBy: { by: 'assistant', assistant: 'claude' } });
   });
 
+  it('adds no short number of no known courier from an email\'s link: its order waits on, and a link without one ends', async () => {
+    const shipped = { platform: 'shopify' as const, shop: 'example-shop', status: 'resolved' as const,
+      parcels: [{ trackingNumber: '4829173', carrier: 'unknown' as const, confidence: 'low' as const }] };
+    const order = { id: 'o1', label: 'Lamp', stage: 'ordered', shop_order: null, archived_at: null };
+    const waiting = run({ ...shipped, order: { number: '#1001', stage: 'shipped' } }, [due({ added_by: 'email', order_id: 'o1', expires_at: null })], { orders: [order] });
+    await expect(waiting.result).resolves.toMatchObject({ resolved: 0 });
+    expect(waiting.calls.find(({ method, path }) => method === 'PATCH' && path.startsWith('/rest/v1/parcel_orders'))?.body).toMatchObject({ stage: 'shipped' });
+    expect(waitUpdate(waiting.calls)).toEqual({ checks: 3, last_reason: 'no_tracking_yet', next_check_at: '2026-11-26T05:00:00.000Z' });
+    const ended = run(shipped, [due({ added_by: 'email' })]);
+    await ended.result;
+    expect(waitUpdate(ended.calls)).toMatchObject({ link: null, expired_at: '2026-11-26T01:00:00.000Z' });
+    // A followed link's parcels keep the shop's stage, and none is added for the short one.
+    const followed = run(shipped, [due({ added_by: 'email', followed_at: '2026-11-25T20:00:00Z', expires_at: null, numbers: ['00340000000000000001'] })]);
+    await followed.result;
+    expect(added.calls).toHaveLength(0);
+    // The reader who gave the link themselves gets the number the shop gives.
+    await run(shipped, [due({ added_by: 'hand' })]).result;
+    expect(added.calls).toHaveLength(1);
+  });
+
   it('asks again in a few hours while the shop hasn\'t shipped, and within the hour when the account could not add', async () => {
     const waiting = run({ platform: 'parcellab', shop: 'hm', status: 'unresolved', reason: 'no_tracking_yet' });
     await waiting.result;

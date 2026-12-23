@@ -662,7 +662,10 @@ Key server modules:
     A link to a shop's own tracking or order page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package"; a Shopify shop's order page, as its order confirmation's "View your order"; Narvar's, AfterShip's,
     Sendcloud's, ParcelPanel's and Manhattan Active Omni's) adds the parcels the shop's platform names, with the
-    carrier it names, after the text's own numbers; a number the text names itself keeps its place. Amazon's short link
+    carrier it names, after the text's own numbers; a number the text names itself keeps its place. An email's link adds
+    no number of eight characters or fewer that the platform files under no carrier it knows (Shopify's "Other"), as the
+    email's own text adds none: the link waits for a better one with its order, or is left when the page gives none.
+    Amazon's short link
     (`a.co/d/…`, `amzn.eu/d/…`, as its app's Share tracking button hands out) is one of them: one request, its body
     unread, gives the redirect, and only a Share tracking link is taken from it, with the link (`tracking_url`), which
     Add fills in in the number's place; a product's or a list's names none, and none is waited for. At most three

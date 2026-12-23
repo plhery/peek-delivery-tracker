@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readInboundMail } from './inboundEmail/mail';
-import { nextLinkOutcome, shopLinkNumbers, withShopLinkNumbers } from './shopLinks';
-import { trackingNumbersInText } from './parcelsFromText';
+import { nextLinkOutcome, shopLinkNumbers, unattended, withShopLinkNumbers } from './shopLinks';
+import { parcelNumbersInText, trackingNumbersInText } from './parcelsFromText';
 
 // Made-up numbers and order keys; UPS's is its published sample.
 const UPS = '1Z999AA10123456784';
@@ -173,6 +173,40 @@ describe('an email\'s wrapped links, a parcel each', () => {
     }]);
     // The account's token is asked with the cookie Shopify set for it.
     expect(cookies.at(-2)).toBe('_shopify_essential=account');
+  });
+
+  it('leaves out a short number the shop files under no known courier, but in a text someone sends', async () => {
+    const token = 'f0'.repeat(16);
+    const link = `https://www.example-shop.it/12345678901/orders/${token}/authenticate?key=shcct_synthetic`;
+    const account = 'https://shopify.com/12345678901/account';
+    const tracking = { number: '4829173', company: 'Other', url: null };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (url.startsWith('https://www.example-shop.it/')) return new Response(null, { status: 302, headers: { Location: `${account}/orders/${token}` } });
+      if (url.startsWith(`${account}/orders/${token}`)) return new Response('<html></html>', { status: 200 });
+      if (url.startsWith(`${account}/oauth/token`)) return Response.json({ access_token: 'shceat_synthetic' });
+      return Response.json({ data: { order: { fulfillments: { edges: [{ node: { status: 'SUCCESS', latestShipmentStatus: null, trackingInformation: [tracking] } }] } } } });
+    });
+    const text = `Your order is on its way\nOther tracking number: ${tracking.number}\n${link}`;
+    const read = async (trust?: 'sent') => (await parcelNumbersInText('user', text, [], { trust })).numbers.map(({ normalized }) => normalized);
+    await expect(read()).resolves.toEqual([]);
+    await expect(read('sent')).resolves.toEqual([tracking.number]);
+    // A longer one no courier is known for is still added, for the universal providers to find.
+    tracking.number = '482917305';
+    await expect(read()).resolves.toEqual([tracking.number]);
+  });
+
+  it('waits for a better number only where the shop gives the order', () => {
+    const short = { trackingNumber: '4829173', carrier: 'unknown' as const, confidence: 'low' as const };
+    const page = { platform: 'shopify' as const, shop: 'example-shop', status: 'resolved' as const, session: 'cookies' };
+    expect(unattended({ ...page, parcels: [short], order: { number: '#1001', stage: 'shipped' } }))
+      .toEqual({ ...page, status: 'unresolved', reason: 'no_tracking_yet', order: { number: '#1001', stage: 'shipped' } });
+    expect(unattended({ ...page, parcels: [short] })).toMatchObject({ status: 'unresolved', reason: 'unsupported' });
+    expect(unattended({ ...page, parcels: [short] }, true)).toMatchObject({ status: 'unresolved', reason: 'no_tracking_yet' });
+    // A courier the shop names, whose numbers are that short, and a longer number stay.
+    const named = { ...short, trackingNumber: '48291730', carrier: 'mondial-relay' as const, confidence: 'high' as const };
+    const longer = { ...short, trackingNumber: '482917305' };
+    expect(unattended({ ...page, parcels: [short, named, longer] })).toEqual({ ...page, parcels: [named, longer] });
   });
 
   it('says whether an email added a parcel only a later link named', () => {

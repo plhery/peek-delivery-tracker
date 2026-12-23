@@ -20,7 +20,7 @@ import { accountLookupCountry, rememberLookupCountry } from './lookupCountry';
 import { captureOperationalError } from './observability';
 import { reviewDemoCarrier, reviewDemoNumbersInText } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
-import { shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
+import { resolveForEmail, shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
 import { followShopLinksSafely, keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import { markToVerify, type ToVerify } from './toVerify';
@@ -834,7 +834,7 @@ export async function parcelNumbersInText(
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects, addedBy?.by);
+  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), trust ? undefined : resolveForEmail, redirects, addedBy?.by);
   const followed = { outcome: orderConfirmation ? 'followed_order_confirmation' as const : 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
   let hinted = false;

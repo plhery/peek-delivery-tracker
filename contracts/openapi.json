@@ -1442,6 +1442,9 @@
             "numero",
             "trackingNumber",
             "exp"
+          ],
+          "postcodeParams": [
+            "codePostal"
           ]
         }
       ],
@@ -8397,7 +8400,8 @@
             "mygls.gls-spain.es",
             "mygls.gls-portugal.pt"
           ],
-          "path": "^/e/([A-Za-z0-9]{5,40})/[^/?#]+(?:/[a-z]{2})?/?$"
+          "path": "^/e/([A-Za-z0-9]{5,40})/[^/?#]+(?:/[a-z]{2})?/?$",
+          "postcodePath": "^/e/[A-Za-z0-9]{5,40}/([^/?#]+)(?:/[a-z]{2})?/?$"
         },
         {
           "domains": [
@@ -9623,6 +9627,9 @@
           "pathPattern": "^/track\\.php$",
           "params": [
             "c"
+          ],
+          "postcodeParams": [
+            "code"
           ]
         }
       ],
@@ -11714,6 +11721,9 @@
           "pathPattern": "^/tracking/?$",
           "params": [
             "upi"
+          ],
+          "postcodeParams": [
+            "postcode"
           ]
         },
         {
@@ -11723,6 +11733,9 @@
           "pathPattern": "^/tracking/?$",
           "params": [
             "upi"
+          ],
+          "postcodeParams": [
+            "postcode"
           ]
         },
         {
@@ -13767,6 +13780,9 @@
           "pathPattern": "^/de/sendungsverfolgung/?$",
           "params": [
             "trackingNumber"
+          ],
+          "postcodeParams": [
+            "zipCode"
           ]
         }
       ],
@@ -25576,7 +25592,10 @@
           "domains": [
             "track.relaytech.co"
           ],
-          "path": "^/orders/([^/?#]+)(?:/enter-pcv)?/?$"
+          "path": "^/orders/([^/?#]+)(?:/enter-pcv)?/?$",
+          "postcodeParams": [
+            "pcv"
+          ]
         }
       ],
       "detectionRules": [
@@ -27991,6 +28010,9 @@
           "pathPattern": "^/(?:fr/?)?(?:track-your-shipment/?)?$",
           "params": [
             "bniTrackingID"
+          ],
+          "postcodeParams": [
+            "bniPostalCode"
           ]
         }
       ],
@@ -29905,6 +29927,9 @@
           "pathPattern": "^/(?:track-trace|tracktrace)/?$",
           "params": [
             "zendingnr"
+          ],
+          "postcodeParams": [
+            "postcode"
           ]
         }
       ],
@@ -29948,7 +29973,8 @@
           "domains": [
             "api.trans-mission.nl"
           ],
-          "path": "^/tt/([^/?#]+)/[^/?#]+/?$"
+          "path": "^/tt/([^/?#]+)/[^/?#]+/?$",
+          "postcodePath": "^/tt/[^/?#]+/([^/?#]+)/?$"
         }
       ],
       "detectionRules": [
@@ -34504,7 +34530,7 @@
           "confidence": "high"
         },
         {
-          "pattern": "^JXO[A-Z]{2}\\d{10}YQ$",
+          "pattern": "^JX[OU][A-Z]{2}\\d{10}YQ$",
           "confidence": "high"
         }
       ],
@@ -34746,7 +34772,8 @@
           "domains": [
             "parcel.trunkrs.nl"
           ],
-          "path": "^/(?!barcode/)([A-Za-z0-9]{5,40})/[^/?#]+/?$"
+          "path": "^/(?!barcode/)([A-Za-z0-9]{5,40})/[^/?#]+/?$",
+          "postcodePath": "^/(?!barcode/)[A-Za-z0-9]{5,40}/([^/?#]+)/?$"
         },
         {
           "domains": [
@@ -60788,6 +60815,9 @@
             "parcelNo",
             "NDOC",
             "trackid"
+          ],
+          "postcodeParams": [
+            "zipCode"
           ]
         }
       ],

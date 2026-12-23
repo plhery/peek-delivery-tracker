@@ -1437,6 +1437,9 @@ export const CARRIER_CAPABILITIES = {
           "numero",
           "trackingNumber",
           "exp"
+        ],
+        "postcodeParams": [
+          "codePostal"
         ]
       }
     ],
@@ -8392,7 +8395,8 @@ export const CARRIER_CAPABILITIES = {
           "mygls.gls-spain.es",
           "mygls.gls-portugal.pt"
         ],
-        "path": "^/e/([A-Za-z0-9]{5,40})/[^/?#]+(?:/[a-z]{2})?/?$"
+        "path": "^/e/([A-Za-z0-9]{5,40})/[^/?#]+(?:/[a-z]{2})?/?$",
+        "postcodePath": "^/e/[A-Za-z0-9]{5,40}/([^/?#]+)(?:/[a-z]{2})?/?$"
       },
       {
         "domains": [
@@ -9618,6 +9622,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/track\\.php$",
         "params": [
           "c"
+        ],
+        "postcodeParams": [
+          "code"
         ]
       }
     ],
@@ -11709,6 +11716,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/tracking/?$",
         "params": [
           "upi"
+        ],
+        "postcodeParams": [
+          "postcode"
         ]
       },
       {
@@ -11718,6 +11728,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/tracking/?$",
         "params": [
           "upi"
+        ],
+        "postcodeParams": [
+          "postcode"
         ]
       },
       {
@@ -13762,6 +13775,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/de/sendungsverfolgung/?$",
         "params": [
           "trackingNumber"
+        ],
+        "postcodeParams": [
+          "zipCode"
         ]
       }
     ],
@@ -25571,7 +25587,10 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "track.relaytech.co"
         ],
-        "path": "^/orders/([^/?#]+)(?:/enter-pcv)?/?$"
+        "path": "^/orders/([^/?#]+)(?:/enter-pcv)?/?$",
+        "postcodeParams": [
+          "pcv"
+        ]
       }
     ],
     "detectionRules": [
@@ -27986,6 +28005,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/(?:fr/?)?(?:track-your-shipment/?)?$",
         "params": [
           "bniTrackingID"
+        ],
+        "postcodeParams": [
+          "bniPostalCode"
         ]
       }
     ],
@@ -29900,6 +29922,9 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/(?:track-trace|tracktrace)/?$",
         "params": [
           "zendingnr"
+        ],
+        "postcodeParams": [
+          "postcode"
         ]
       }
     ],
@@ -29943,7 +29968,8 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "api.trans-mission.nl"
         ],
-        "path": "^/tt/([^/?#]+)/[^/?#]+/?$"
+        "path": "^/tt/([^/?#]+)/[^/?#]+/?$",
+        "postcodePath": "^/tt/[^/?#]+/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [
@@ -34499,7 +34525,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^JXO[A-Z]{2}\\d{10}YQ$",
+        "pattern": "^JX[OU][A-Z]{2}\\d{10}YQ$",
         "confidence": "high"
       }
     ],
@@ -34741,7 +34767,8 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "parcel.trunkrs.nl"
         ],
-        "path": "^/(?!barcode/)([A-Za-z0-9]{5,40})/[^/?#]+/?$"
+        "path": "^/(?!barcode/)([A-Za-z0-9]{5,40})/[^/?#]+/?$",
+        "postcodePath": "^/(?!barcode/)[A-Za-z0-9]{5,40}/([^/?#]+)/?$"
       },
       {
         "domains": [
@@ -60783,6 +60810,9 @@ export const CARRIER_CAPABILITIES = {
           "parcelNo",
           "NDOC",
           "trackid"
+        ],
+        "postcodeParams": [
+          "zipCode"
         ]
       }
     ],

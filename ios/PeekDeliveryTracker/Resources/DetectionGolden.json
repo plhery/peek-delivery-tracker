@@ -125655,6 +125655,14 @@
     ]
   },
   {
+    "input": "JXUSB9999999902YQ",
+    "carrier": "juxi-express",
+    "confidence": "high",
+    "candidates": [
+      "juxi-express"
+    ]
+  },
+  {
     "input": "JY00CA00A999999970",
     "carrier": "unknown",
     "confidence": "low",

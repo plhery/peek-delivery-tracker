@@ -42,8 +42,8 @@ struct AddParcelView: View {
     private let scanning: Bool
     /// The order without a number this sheet was opened for.
     private let openedFor: ParcelOrder?
-    /// A number shared or linked while the sheet is open for that order, and what the reader says of it: the order's, or
-    /// another parcel's.
+    /// A number shared or linked while the sheet is open, and whether it is that order's, as the reader says, or another
+    /// parcel's.
     private let arriving: ArrivingNumber?
     private let onArriving: (_ forOrder: Bool) -> Void
     /// Opens Import from shops on a shop's page, for a number only the reader's account with that shop tracks; none

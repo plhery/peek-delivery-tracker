@@ -359,8 +359,8 @@ struct ArrivingNumber: Equatable {
 }
 
 /// Over Add open for an order, asks whether a number that arrived is the order's or another parcel's. Counted as it asks
-/// (`add-order-ask-shown`) and with the answer (`add-order-ask-answer`). Where Add's order no longer waits for its number,
-/// it is another parcel's.
+/// (`add-order-ask-shown`) and with the answer (`add-order-ask-answer`). Where Add is open for no order, or for one that no
+/// longer waits for its number, it is another parcel's.
 struct ArrivingNumberQuestion: ViewModifier {
     let arriving: ArrivingNumber?
     let order: ParcelOrder?

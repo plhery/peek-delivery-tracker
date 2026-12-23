@@ -5416,9 +5416,13 @@ final class DeviceParcelTests: XCTestCase {
         nonisolated(unsafe) var moved: [String] = []
         nonisolated(unsafe) var ids: [String: UUID] = [:]
         nonisolated(unsafe) var answers: [String: Int] = ["Rain jacket": 201, "Desk lamp": 409, "Tent": 201]
+        nonisolated(unsafe) var numbered: [String] = []
         PostcodeTestURLProtocol.handler = { request in
             switch (request.httpMethod, request.url?.path) {
             case ("POST", "/auth/v1/verify"): return (200, signedIn)
+            case ("POST", let path?) where path.hasSuffix("/number"):
+                numbered.append(path)
+                return (500, Data())
             case ("POST", "/api/orders"):
                 let body = (try? JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: request))) as? [String: Any] ?? [:]
                 let label = body["label"] as? String ?? "-"
@@ -5466,7 +5470,12 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device Temu \(recent) shipped"])
         XCTAssertEqual(orders.load(), [kept[1]], "The one the account had no room for stays")
         // The line follows its order to the id the account gave it: its number still turns it into a parcel.
-        XCTAssertEqual(ShopImports(defaults: defaults).of(user.id, site: "temu.com")["tent"]?.order, try XCTUnwrap(ids["Tent"]))
+        let tent = try XCTUnwrap(ids["Tent"])
+        XCTAssertEqual(ShopImports(defaults: defaults).of(user.id, site: "temu.com")["tent"]?.order, tent)
+        // So does its number, from Add open for the order since before the guest signed in.
+        _ = try? await store.add(trackingNumber: "TESTPARCEL123789", label: "Tent", carrier: .dhl, trackingURL: nil, dpdPostcode: nil,
+                                 orderID: kept[2].id)
+        XCTAssertEqual(numbered, ["/api/orders/\(tent.uuidString.lowercased())/number"])
 
         // Any other failure stops until the next start.
         answers = [:]

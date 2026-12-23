@@ -714,11 +714,15 @@ export function createApiRepo(
         carrierFrom: input.carrier ? input.carrierFrom : carrier === 'unknown' ? 'none' : 'format',
       };
       // An order's number turns the order into this parcel (parcelOrdersApi.ts).
-      const path = input.orderId ? `/api/orders/${encodeURIComponent(input.orderId)}/number` : '/api/packages';
-      const payload = await request<ApiCreatePackageResponse>(path, auth, {
-        method: 'POST',
-        body: JSON.stringify(body),
-      });
+      const post = (path: string) => request<ApiCreatePackageResponse>(path, auth, { method: 'POST', body: JSON.stringify(body) });
+      const payload = await (input.orderId
+        ? post(`/api/orders/${encodeURIComponent(input.orderId)}/number`).catch((error: unknown) => {
+            if (!(error instanceof ApiResponseError && error.status === 404)) throw error;
+            // The order is gone: it took this number, but the answer was lost, or it was removed on another device.
+            announceOrders();
+            return post('/api/packages');
+          })
+        : post('/api/packages'));
       const parcel = rememberParcel(toParcel(payload.package));
       monitorJobs(payload.jobIds);
       if (input.orderId) announceOrders();

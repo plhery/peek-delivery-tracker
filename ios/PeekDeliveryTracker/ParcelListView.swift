@@ -406,7 +406,8 @@ private struct DeliveryListView: View {
     @State private var trackLinkAdd = TrackLinkAdd()
     /// The order Add gives its number to, when it was opened from the order's card.
     @State private var numberFor: ParcelOrder?
-    /// A number shared or linked while Add was open for an order, until the reader says which parcel it is for.
+    /// A number shared or linked while Add was open, until Add, done saving, takes it, or the reader says which parcel it
+    /// is for where Add is open for an order.
     @State private var arriving: ArrivingNumber?
     /// Add's offer of Import from shops, or one of its other ways, was tapped: Settings opens on its page once Add has
     /// gone.
@@ -969,6 +970,7 @@ private struct DeliveryListView: View {
     /// Closes what the deliveries have open over the list or over a parcel's page.
     private func putAway() {
         showingAdd = false
+        arriving = nil
         showingAccount = false
         showingFilters = false
         sitePage = nil
@@ -1110,16 +1112,15 @@ private struct DeliveryListView: View {
     }
 
     /// Opens Add with a number shared or linked, over the list it reveals the new parcel on, in front from any tab. Add
-    /// open for an order stays, and asks which parcel the number is for, unless the order took one of several already.
+    /// already open takes it once it is not saving (`ArrivingNumberQuestion`): in place of what it holds, or, open for an
+    /// order, asking first which parcel the number is for, unless the order took one of several already.
     private func receive(_ arrived: ArrivingNumber) {
-        let forOrder = showingAdd && store.orders.contains { $0.id == numberFor?.id }
-        guard !forOrder else {
-            arriving = arrived
-            return
+        let open = showingAdd
+        if !open || !store.orders.contains(where: { $0.id == numberFor?.id }) {
+            showList()
+            showingAdd = true
         }
-        showList()
-        fill(arrived)
-        showingAdd = true
+        if open { arriving = arrived } else { fill(arrived) }
     }
 
     /// The orders and waits for a shop Add just kept show in the list, as a parcel just added does.
@@ -1154,13 +1155,11 @@ private struct DeliveryListView: View {
     private func addClosed() {
         scanning = false
         numberFor = nil
-        // The order was being given its number as another arrived: Add opens again with that one.
+        // Add was saving as another number arrived: it opens again with that one.
         if let arrived = arriving {
             arriving = nil
-            if addedParcelID != nil {
-                fill(arrived)
-                showingAdd = true
-            }
+            fill(arrived)
+            showingAdd = true
         }
         if settingsAfterAdd {
             settingsAfterAdd = false
@@ -2342,7 +2341,7 @@ private struct DeliveryListView: View {
             show(parcelID)
         case .add(let request)?:
             bringForward()
-            if showingAdd, numberFor != nil, let draft = request.draft {
+            if showingAdd, let draft = request.draft {
                 receive(ArrivingNumber(draft: draft))
             } else {
                 add(request)
@@ -2359,6 +2358,7 @@ private struct DeliveryListView: View {
         links.consumeArrival()
         let elsewhere = !listShown || showingAdd || showingAccount || showingFilters || sitePage != nil || prompts.covers
         showingAdd = false
+        arriving = nil
         showingAccount = false
         showingFilters = false
         sitePage = nil

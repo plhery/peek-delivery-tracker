@@ -159,6 +159,20 @@ import XCTest
         XCTAssertEqual(add.sent.last?.label, "Desk lamp")
     }
 
+    /// The order took the first number, but the answer was lost on the way. Tried again, the order is gone: that number is
+    /// followed already, and the other is added all the same.
+    func testAnOrderThatTookItsNumberUnheardHoldsNoneOfTheOthersBack() async throws {
+        let order = ParcelOrder(id: UUID(), label: "Desk lamp", note: nil, createdAt: "2026-12-01T09:00:00.000Z")
+        let add = try await open(Self.message, order: order)
+        add.orderGone = true
+        add.refusals[Self.ups] = (409, #"{"error":"Already tracked","packageId":"\#(UUID().uuidString)"}"#)
+        try await press("Add 2 parcels")
+        try await wait("Add stayed open") { add.closed }
+        XCTAssertEqual(add.sent.filter { $0.path == "/api/packages" }.map(\.number), [Self.ups, Self.post])
+        XCTAssertEqual(add.sent.last?.label, "Desk lamp")
+        XCTAssertEqual(add.added, [add.ids[Self.post]])
+    }
+
     // MARK: - A number for the order, or for another parcel
 
     func testTheQuestionShowsTheNumberThatArrived() {
@@ -229,6 +243,47 @@ import XCTest
         }
     }
 
+    /// Over the deliveries, Add keeps what it is adding as another number is shared, then opens again with that one.
+    func testANumberSharedWhileAddSavesOpensAddAgain() async throws {
+        let inbox = try XCTUnwrap(ShareInbox.defaults)
+        let key = "sdt.sharedParcelDraft"
+        let waiting = inbox.data(forKey: key)
+        defer { if let waiting { inbox.set(waiting, forKey: key) } else { inbox.removeObject(forKey: key) } }
+        inbox.removeObject(forKey: key)
+        // The app's own window under the tests hears a share too, and first: the text arrives once it has heard.
+        let sharing = SharingText()
+        let heard = NotificationCenter.default.addObserver(forName: .didSaveSharedParcelDraft, object: nil, queue: nil) { _ in
+            MainActor.assumeIsolated { sharing.arrive() }
+        }
+        defer { NotificationCenter.default.removeObserver(heard) }
+        func share(_ text: String) {
+            sharing.draft = SharedParcelDraft(trackingInput: text)
+            NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
+        }
+        let opened = account()
+        try serve(opened)
+        try await opened.session.verifyCode(email: "test@example.test", code: "123456")
+        window.rootViewController = UIHostingController(rootView: ParcelListView(selection: .constant(0))
+            .environmentObject(opened.session).environmentObject(opened.store).environmentObject(localizer)
+            .environmentObject(FriendInvitationStore(defaults: defaults)).environmentObject(FriendsActivityStore())
+            .environmentObject(ParcelLinkStore(defaults: defaults, configuration: ParcelOrderTestURLProtocol.configuration)))
+        try await Task.sleep(for: .milliseconds(400))
+
+        share("\(Self.post)\n\(Self.plain)")
+        try await wait("Add didn't open") { self.element(ending: Self.post) != nil }
+        let held = DispatchSemaphore(value: 0)
+        opened.held = held
+        try await press("Add 2 parcels")
+        try await wait("Nothing is being added") { opened.sent.count == 1 }
+        share("Your parcel \(Self.ups) is on its way")
+        try await Task.sleep(for: .milliseconds(400))
+        XCTAssertNotNil(element(ending: Self.post), "Add lost what it was adding")
+        for _ in 0..<3 { held.signal() }
+        try await press("Add parcel")
+        try await wait("The number shared wasn't added") { opened.sent.count == 3 }
+        XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.plain, Self.ups])
+    }
+
     // MARK: - Add over a stubbed service
 
     /// What Add sent and reported.
@@ -246,6 +301,8 @@ import XCTest
         nonisolated(unsafe) var held: DispatchSemaphore?
         nonisolated(unsafe) var sent: [Sent] = []
         nonisolated(unsafe) var refusals: [String: (Int, String)] = [:]
+        /// The account holds no order.
+        nonisolated(unsafe) var orderGone = false
         nonisolated(unsafe) var ids: [String: UUID] = [:]
 
         init(session: SessionStore, store: ParcelStore) {
@@ -267,27 +324,7 @@ import XCTest
     /// Add as it opens filled with `text`, over an account: a new one, or the one of `before`.
     private func open(_ text: String, order: ParcelOrder? = nil, over before: Opened? = nil) async throws -> Opened {
         let opened = before.map { Opened(session: $0.session, store: $0.store) } ?? account()
-        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
-            accessToken: "access", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
-            refreshToken: "refresh", user: AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
-        ))
-        ParcelOrderTestURLProtocol.handler = { request in
-            let path = request.url?.path ?? ""
-            if path == "/auth/v1/verify" { return (200, signedIn) }
-            guard request.httpMethod == "POST", path == "/api/packages" || path.hasSuffix("/number"),
-                  let body = ParcelOrderTestURLProtocol.body(of: request).flatMap({ try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }),
-                  let number = body["trackingNumber"] as? String else { return (404, Data(#"{"error":"Not found"}"#.utf8)) }
-            let carrier = body["carrier"] as? String ?? "unknown"
-            opened.sent.append(.init(path: path, number: number, label: body["label"] as? String ?? "", carrier: carrier))
-            opened.held?.wait()
-            if let (status, answer) = opened.refusals[number] { return (status, Data(answer.utf8)) }
-            let id = UUID()
-            opened.ids[number] = id
-            let parcel = Parcel(id: id, trackingNumber: number, label: "Shoes", carrier: CarrierID(rawValue: carrier) ?? .unknown,
-                                createdAt: "2026-12-05T10:00:00Z", syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
-            let answer = try? JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: parcel, jobIDs: []))
-            return (201, answer ?? Data())
-        }
+        try serve(opened)
         if before == nil { try await opened.session.verifyCode(email: "test@example.test", code: "123456") }
         let draft = SharedParcelDraft(label: order == nil ? "Shoes" : "", trackingInput: text)
         let add = { arriving in
@@ -301,6 +338,32 @@ import XCTest
             .environmentObject(opened.session).environmentObject(opened.store).environmentObject(localizer))
         try await wait("Add didn't open") { self.element(ending: Self.ups) != nil }
         return opened
+    }
+
+    /// The service answers for `opened`.
+    private func serve(_ opened: Opened) throws {
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600, expiresAt: Int(Date().timeIntervalSince1970) + 3600,
+            refreshToken: "refresh", user: AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        ))
+        ParcelOrderTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            guard request.httpMethod == "POST", path == "/api/packages" || path.hasSuffix("/number"),
+                  let body = ParcelOrderTestURLProtocol.body(of: request).flatMap({ try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }),
+                  let number = body["trackingNumber"] as? String else { return (404, Data(#"{"error":"Not found"}"#.utf8)) }
+            let carrier = body["carrier"] as? String ?? "unknown"
+            opened.sent.append(.init(path: path, number: number, label: body["label"] as? String ?? "", carrier: carrier))
+            opened.held?.wait()
+            if opened.orderGone, path.hasSuffix("/number") { return (404, Data(#"{"error":"Order not found"}"#.utf8)) }
+            if let (status, answer) = opened.refusals[number] { return (status, Data(answer.utf8)) }
+            let id = UUID()
+            opened.ids[number] = id
+            let parcel = Parcel(id: id, trackingNumber: number, label: "Shoes", carrier: CarrierID(rawValue: carrier) ?? .unknown,
+                                createdAt: "2026-12-05T10:00:00Z", syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
+            let answer = try? JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: parcel, jobIDs: []))
+            return (201, answer ?? Data())
+        }
     }
 
     private func account() -> Opened {

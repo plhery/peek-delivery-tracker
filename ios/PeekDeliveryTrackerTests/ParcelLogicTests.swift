@@ -9421,7 +9421,7 @@ private struct PassportTab: View {
 }
 
 /// Text that the share extension saves once the app's own window has heard of a share.
-@MainActor private final class SharingText {
+@MainActor final class SharingText {
     var draft: SharedParcelDraft?
     func arrive() {
         guard let draft else { return }

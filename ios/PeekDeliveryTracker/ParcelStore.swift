@@ -53,6 +53,9 @@ final class ParcelStore: ObservableObject {
     private var orderChanges = 0
     /// The account's orders were read since it opened.
     private var ordersRead = false
+    /// The ids an account gave the orders it took from this iPhone, by their ids here: Add open for one as the guest signs
+    /// in gives it its number all the same.
+    private var movedOrders: [UUID: UUID] = [:]
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
     @Published private(set) var refreshOutcome: RefreshOutcome?
@@ -1153,7 +1156,8 @@ final class ParcelStore: ObservableObject {
             Task { await askForDeviceAlerts(language: language) }
         } else {
             // An order's number turns the order into this parcel, which takes its name and note.
-            let response = if let orderID { try await api.addNumber(toOrder: orderID, request) } else { try await api.add(request) }
+            let orderID = orderID.map { movedOrders[$0] ?? $0 }
+            let response = if let orderID { try await addNumber(toOrder: orderID, request) } else { try await api.add(request) }
             parcel = response.package
             try session.checkGeneration(generation)
             monitorJobs(response.jobIDs)
@@ -1165,6 +1169,19 @@ final class ParcelStore: ObservableObject {
         try session.checkGeneration(generation)
         upsert(parcel)
         return parcel
+    }
+
+    /// Gives an account's order its number. Where the order waits for none any more, as when it took this very number and
+    /// the answer was lost on the way, the number is added as any other: one the account follows already says so.
+    private func addNumber(toOrder id: UUID, _ request: CreatePackageRequest) async throws -> CreatePackageResponse {
+        let generation = session.generation
+        do {
+            return try await api.addNumber(toOrder: id, request)
+        } catch DeliveryAPIError.service("Order not found") {
+            try session.checkGeneration(generation)
+            orders.removeAll { $0.id == id }
+            return try await api.add(request)
+        }
     }
 
     /// The parcel a guest's order's number led to takes the order's name, its shop, and its note when it has none, as an
@@ -3156,7 +3173,10 @@ final class ParcelStore: ObservableObject {
             // Kept, it leaves the device even if the account changed meanwhile: it is in the account it went to.
             if moved.kept { deviceOrders.save(deviceOrders.load().filter { $0.id != order.id }) }
             // A line of a shop's pick list it was kept from follows it, and its number still turns it into a parcel.
-            if let id = moved.id { shopImports.renumber(account, order: order.id, to: id) }
+            if let id = moved.id {
+                shopImports.renumber(account, order: order.id, to: id)
+                movedOrders[order.id] = id
+            }
             guard generation == session.generation else { return }
         }
     }

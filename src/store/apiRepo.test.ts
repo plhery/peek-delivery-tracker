@@ -554,6 +554,23 @@ describe('createApiRepo', () => {
     expect(error).toMatchObject({ parcelId: packageRow.id });
   });
 
+  it('adds the number of an order that is gone as any other', async () => {
+    const already = { error: 'This tracking number is already in your delivery box', packageId: packageRow.id };
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(response({ error: 'Order not found' }, false, 404))
+      .mockResolvedValueOnce(response(already, false, 409));
+    vi.stubGlobal('fetch', fetch);
+
+    // The order had taken the number, but the answer was lost on the way.
+    const error = await createApiRepo().add({
+      trackingNumber: packageRow.tracking_number, label: 'Desk lamp', orderId: 'order-1',
+    }).catch((reason: unknown) => reason);
+
+    expect(error).toMatchObject({ parcelId: packageRow.id });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual(['/api/orders/order-1/number', '/api/packages']);
+    expect(fetch.mock.calls[1]?.[1]?.body).toBe(fetch.mock.calls[0]?.[1]?.body);
+  });
+
   it('permanently deletes a parcel through its guarded endpoint', async () => {
     const fetch = vi.fn().mockResolvedValue(response({ ok: true }));
     vi.stubGlobal('fetch', fetch);

@@ -80,7 +80,7 @@ internal fun ParcelCarrierQuestion(state: DeliveriesState, parcel: Parcel, pageI
         if (answered != null) source.carrierPicks.settle(parcel.trackingNumber, answered)
     }
     val question = parcel.carrierAsk?.takeIf { !sample && source.viewerLink(parcel) == null && !source.isFrozen(parcel) } ?: return
-    LaunchedEffect(parcel.id, question.kind) { source.action("parcel-carrier-ask-shown", reason = question.kind.rawValue) }
+    ShownOnce(parcel.id, question.kind.rawValue) { source.action("parcel-carrier-ask-shown", reason = it) }
     val note = when {
         question.kind == CarrierQuestionKind.None -> "link.unknown.noFit"
         parcel.unfoundForAWeek(LocalNow.current()) -> "link.unknown.week"

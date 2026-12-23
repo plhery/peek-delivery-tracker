@@ -176,17 +176,22 @@ class LivePassTest {
         onMap: () -> Unit = {},
         onTrackSuggested: (String) -> Unit = {},
         onPromptShown: (String) -> Unit = {},
+        onPostcodeAskShown: (String) -> Unit = {},
+        onHouseNumberShown: () -> Unit = {},
+        guest: Boolean = false,
+        recreation: Recreation? = null,
     ) {
         compose.waitsForMaps()
-        compose.setContent {
+        val content: @Composable () -> Unit = {
             CardHost(reduceMotion = false) {
                 LivePassCard(
                     parcel(), atlas(), sample = false, readerLink = readerLink, bell = null, working = false, onMap = { onMap() },
                     onEditCarrier = { _, _ -> }, onRename = {}, onShare = {}, onTrackSuggested = onTrackSuggested,
-                    onPromptShown = onPromptShown,
+                    onPromptShown = onPromptShown, onPostcodeAskShown = onPostcodeAskShown, onHouseNumberShown = onHouseNumberShown, guest = guest,
                 )
             }
         }
+        if (recreation != null) recreation.setContent(content) else compose.setContent(content)
         compose.waitForIdle()
     }
 
@@ -587,6 +592,36 @@ class LivePassTest {
         compose.waitForIdle()
         assertFalse(textExists("This looks like a shop’s order number, not a tracking number."))
         assertEquals(listOf("parcel-order-reference-hint"), counted)
+    }
+
+    /** A note counted as it shows isn't counted again by a window made again. The numbers are synthetic. */
+    @Test
+    fun whatTheCardAsksIsCountedOnceThroughAWindowMadeAgain() {
+        var parcel by mutableStateOf(DemoCards.unfound().copy(trackingNumber = "92830571946203817468", carrierData = null))
+        val counted = mutableListOf<String>()
+        val recreation = Recreation(compose)
+        fun again() {
+            recreation.recreate(parceled = true)
+            compose.mainClock.autoAdvance = true
+            settle()
+        }
+        card(
+            { parcel }, onPromptShown = { counted += it }, onPostcodeAskShown = { counted += it }, onHouseNumberShown = { counted += "house number" },
+            guest = true, recreation = recreation,
+        )
+        again()
+        assertEquals(listOf("parcel-order-reference-hint"), counted)
+
+        counted.clear()
+        parcel = parcel.copy(
+            carrier = CarrierId.TransOFlex, trackingNumber = "9000000001",
+            trackingUrl = "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=9000000001&type=ref&zip=10115",
+            lastSyncedAt = parcel.createdAt, syncError = "carrier:input_required",
+        )
+        settle()
+        assertEquals(listOf("house number"), counted)
+        again()
+        assertEquals(listOf("house number"), counted)
     }
 
     @Test

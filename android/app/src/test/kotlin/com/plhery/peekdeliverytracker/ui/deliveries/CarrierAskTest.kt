@@ -399,6 +399,18 @@ class CarrierAskTest {
     }
 
     @Test
+    fun theQuestionIsCountedOnceThroughAWindowMadeAgain() {
+        val recreation = Recreation(compose)
+        show(recreation = recreation)
+        assertEquals(listOf("several"), counted("parcel-carrier-ask-shown"))
+        recreation.recreate(parceled = true)
+        compose.mainClock.autoAdvance = true
+        settle()
+        assertTrue(exists(CARRIER_QUESTION))
+        assertEquals(listOf("several"), counted("parcel-carrier-ask-shown"))
+    }
+
+    @Test
     fun aWindowMadeAgainWhileACarrierIsAskedStillNamesIt() {
         val recreation = Recreation(compose)
         show(recreation = recreation) { changing = CompletableDeferred() }

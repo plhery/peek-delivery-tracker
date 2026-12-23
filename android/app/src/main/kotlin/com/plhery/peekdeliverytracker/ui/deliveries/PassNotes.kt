@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,6 +61,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
+import java.util.UUID
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
@@ -504,6 +506,21 @@ private const val COPIED_DURATION = 2_000L
  */
 internal const val HOUSE_NUMBER_SHOWN = "house-number-shown"
 internal const val HOUSE_NUMBER_GIVEN = "house-number-given"
+
+/**
+ * Runs [count] as [what] shows for the parcel with [parcelId]: once for each, the window made again included, and for
+ * another it shows after it.
+ */
+@Composable
+internal fun ShownOnce(parcelId: UUID, what: String?, count: (String) -> Unit) {
+    var counted by rememberSaveable(parcelId) { mutableStateOf<String?>(null) }
+    LaunchedEffect(parcelId, what) {
+        if (what != null && counted != what) {
+            counted = what
+            count(what)
+        }
+    }
+}
 
 /** The test tags of the page's notes, its pickup card and its buttons. */
 const val PAGE_POSTCODE = "parcelPage.postcode"

@@ -390,7 +390,7 @@ internal fun LivePassCard(
             AutomaticCarrierNotice(parcel)
             // Counted once for each reason it asks on each parcel, as the website's PostcodeAsked.
             val ask = if (editable && guest) parcel.postcodeAsk else null
-            if (ask != null && onPostcodeAskShown != null) LaunchedEffect(parcel.id, ask) { onPostcodeAskShown(ask) }
+            ShownOnce(parcel.id, ask) { onPostcodeAskShown?.invoke(it) }
             if (editable && sameParcel != null) SameParcelNotice(parcel, sameParcel.suggested, ink, working, sameParcel.answer)
             val needed = parcel.carrierData?.routing?.providerInputNeeded
             if (editable && needed != null && !parcel.isArchived) {
@@ -414,8 +414,7 @@ internal fun LivePassCard(
             if (editable) {
                 carrierPrompt(parcel, localizer, identities, language)?.let { prompt ->
                     // Counted once for each parcel it shows on, as ParcelDetailView's onAppear.
-                    val shown = prompt.shown
-                    if (shown != null && onPromptShown != null) LaunchedEffect(parcel.id, shown) { onPromptShown(shown) }
+                    ShownOnce(parcel.id, prompt.shown) { onPromptShown?.invoke(it) }
                     CarrierPrompt(prompt, ink, onTrackSuggested) { onEditCarrier(prompt.carrier, it) }
                 }
             }
@@ -480,7 +479,7 @@ internal fun LivePassCard(
             }
             // Its carrier shows it only with the house number of the delivery address, which its owner can add.
             if (editable && parcel.asksHouseNumber(identities.catalog, linked = guest)) {
-                LaunchedEffect(parcel.id) { onHouseNumberShown?.invoke() }
+                ShownOnce(parcel.id, HOUSE_NUMBER_SHOWN) { onHouseNumberShown?.invoke() }
                 PostcodeNote(
                     localizer.text("detail.houseNumberAsked", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.houseNumberAction"),

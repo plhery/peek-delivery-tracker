@@ -19,6 +19,29 @@ Le forme che Peek riconosce come numeri Amazon sono queste (cifre inventate):
 
 Attenzione: Amazon Logistics, che consegna gli ordini fatti su Amazon, usa esattamente le stesse forme. Solo il tracker di Amazon Shipping le distingue, perché i pacchi di Amazon Logistics non li trova. Se il tracker non trova nulla e hai comprato su Amazon.it, leggi [il tracking di Amazon Logistics](carrier:amazon-logistics). Un numero come `000-0000000-0000000` è un numero d'ordine Amazon, non di tracciamento. Niente numero? Ce l'ha il negozio: vedi [dove trovare il codice tracking](guide:find-tracking-number).
 
+## Cosa significano gli stati del tracking Amazon Shipping
+
+Queste sono le scansioni che Peek mostra per un pacco Amazon Shipping, nell'ordine abituale. Alcune restano in inglese:
+
+| Scansione | Cosa significa per te |
+| --- | --- |
+| `Dati della spedizione ricevuti` | Il negozio ha creato l'etichetta. Amazon non ha ancora il pacco. |
+| `Spedizione presa in carico` | Amazon lo ha ritirato dal negozio. |
+| `Arrived at sorting center`, `Departed facility` | È arrivato in un centro di smistamento o ne è ripartito. |
+| `Arrived at delivery center` | È nel deposito che consegna nella tua zona. |
+| `In consegna` | È in viaggio verso di te. Un `Departed facility` subito dopo è il furgone che lascia il deposito. |
+| `Consegnato` | È arrivato. A volte c'è il posto: `Delivered to the letterbox`, per esempio, è nella cassetta delle lettere. |
+
+Quando qualcosa va storto:
+
+| Scansione | Cosa significa per te |
+| --- | --- |
+| `Consegna in ritardo` | È in ritardo. |
+| `Problema di consegna` | Amazon ha provato a consegnare e non ci è riuscito. Dice che riproverà. |
+| `Problema con la spedizione` | C'è un problema con l'indirizzo, oppure il pacco è stato danneggiato, rifiutato, annullato o smarrito. Chiedi al negozio come procedere. |
+| `Undeliverable` | Amazon rinuncia a questa consegna. Chiedi al negozio un nuovo invio o il rimborso. |
+| `In restituzione al mittente` | Torna al negozio o è già lì, di solito dopo `Undeliverable`. |
+
 ## Pacco Amazon Shipping non consegnato, in ritardo o smarrito
 
 Il tuo interlocutore è il negozio da cui hai comprato: il cliente di Amazon Shipping è lui. Nell'UE, secondo Your Europe, il commerciante è responsabile della consegna e di eventuali danni alla merce, dal momento della spedizione fino a quello della consegna.
@@ -53,7 +76,7 @@ Il negozio da cui hai comprato: nell'UE, secondo Your Europe, il commerciante è
 
 ### In quanto tempo consegna Amazon Shipping?
 
-Se il tracker di Amazon dà un giorno di consegna previsto, Peek lo mostra, tranne per i numeri `TBA`, `TBC` e `TBM`. Se con il negozio non hai concordato un'altra data, nell'UE l'ordine va consegnato entro 30 giorni, secondo Your Europe.
+Se il tracker di Amazon dà un giorno di consegna previsto, Peek lo mostra, tranne per i numeri `TBR`. Se con il negozio non hai concordato un'altra data, nell'UE l'ordine va consegnato entro 30 giorni, secondo Your Europe.
 
 :::sources
 - [Amazon Shipping: Traccia un pacco](https://track.amazon.it/) – acquisto su Amazon.it o qualsiasi altro sito web, il venditore affida la spedizione ad Amazon Shipping

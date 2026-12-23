@@ -3,7 +3,7 @@ title: Amazon Logistics Tracking: Paket verfolgen und Hilfe
 description: Amazon Logistics Sendungsverfolgung (DE, AT, CH): DE-/TBA-Nummern unter „Meine Bestellungen“, Live-Karte, Amazon Locker (3 Tage) und Kundenservice-Rückruf.
 slug: amazon-logistics-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics ist Amazons eigener Lieferdienst für die letzte Meile in Deutschland und Österreich (in der Schweiz liefert die [Schweizerische Post](carrier:swiss-post)); neben eigenen Lieferpartnern versendet Amazon auch mit [DHL](carrier:dhl), [DPD](carrier:dpd-de) oder [Hermes](carrier:hermes-de). Sendungen mit `DE`- oder `TBA`-Nummer verfolgst du direkt im Amazon-Konto unter „Meine Bestellungen“ › „Lieferung verfolgen“, mit der Live-Karte, sobald sie bereitsteht, und bei manchen Lieferungen einem Zustellfoto.
@@ -28,6 +28,22 @@ Diese Formen erkennt Peek als Amazon Logistics (Ziffern erfunden):
 Auch klein geschrieben, mit Leerzeichen oder mit Bindestrichen wird die Nummer erkannt.
 
 Zwei Verwechslungen: Eine Bestellnummer wie `000-0000000-0000000` ist keine Trackingnummer. Und zwei andere Buchstaben mit 10 Ziffern, etwa `US0000000000`, sind für Peek keine Amazon-Logistics-Form. Gar keine Nummer gefunden? Hilfe gibt [Sendungsnummer finden](guide:find-tracking-number).
+
+## Was die Statusmeldungen von Amazon Logistics bedeuten
+
+Amazons Status ist meist ein Tag. Diese Worte stehen auf der Seite hinter einem Link, den du aus der Amazon-App teilst, und das macht Peek daraus, wenn du den Link hinzufügst:
+
+| Amazon schreibt | Was das für dich heißt | Peek zeigt |
+| --- | --- | --- |
+| `Ankunft morgen`, `Ankunft Montag` | Das Paket ist unterwegs oder geht bald raus. Der Tag ist geschätzt und kann sich ändern. | „Unterwegs“, vor dem Versand „Etikett erstellt“ |
+| `Ankunft heute` | Es soll heute kommen. Erst wenn Peek „In Zustellung“ zeigt, hat Amazon gemeldet, dass es beim Fahrer ist. | „Unterwegs“, dann „In Zustellung“ |
+| `Heute zugestellt` | Für Amazon ist das Paket zugestellt. Nichts da? Siehe [zugestellt, aber nicht erhalten](guide:delivered-not-received). | „Zugestellt“ |
+| `Zugestellt`, bei einem Paket an einen Locker oder eine Abholstation | Es ist dort angekommen und wartet auf dich. Hol es ab, bevor die Frist endet. | „Abholbereit“ |
+| `Wahrscheinlich … zugestellt` | Amazon kann das Paket nicht mehr verfolgen und nimmt nur an, dass es angekommen ist. Hast du es nicht, wende dich an Amazon. | Die letzte bekannte Stufe |
+| `Lieferdatum derzeit nicht verfügbar` | Das Paket hat Verspätung und Amazon nennt keinen neuen Tag. Frag bei Amazon nach, statt zu warten. | „Handlungsbedarf“ |
+| Storniert (auf Englisch `Cancelled`) | Das Paket geht zurück an Amazon, etwa weil es an der Tür abgelehnt wurde. | „Handlungsbedarf“ |
+
+Meist schreibt Amazon in der Sprache seiner Website: Auf amazon.co.uk steht `Arriving today` statt `Ankunft heute`. Ein geteilter Link zeigt keine Scans und keine Orte, höchstens ein Zeitfenster, und funktioniert einige Wochen nach der Zustellung nicht mehr.
 
 ## Amazon Logistics Zustellung: Liefertag, Ablageort, Abholstation
 
@@ -59,7 +75,7 @@ Für Fragen zu deiner Lieferung ist der Amazon-Kundenservice da. Für Chat und R
 
 ## Amazon Logistics mit Peek verfolgen
 
-[Peek](/) kann ein Amazon-Logistics-Paket nicht über seine Nummer verfolgen: Status, Verlauf und Zustellungsfoto zeigt Amazon nur in deinem Konto oder über einen Link, den du aus der Amazon-App teilst. Fügst du eine der Nummern oben oder einen track.amazon-Link ein, prüft Peek zuerst Amazons öffentliche Sendungsverfolgung von Amazon Shipping. Antwortet Amazon dort, ist es ein Paket von [Amazon Shipping](carrier:amazon-shipping) oder eine Bestellung aus einem anderen Onlineshop, die Amazon für den Händler verschickt, und Peek verfolgt es: „Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.“ Stellt Amazon den Verlauf nicht mehr bereit, kannst du das Paket als Referenz behalten.
+[Peek](/) kann ein Amazon-Logistics-Paket nicht über seine Nummer verfolgen: Verlauf und Zustellungsfoto zeigt Amazon nur in deinem Konto, und ein aus der Amazon-App geteilter Link nennt nur den Status und den voraussichtlichen Liefertag. Fügst du eine der Nummern oben oder einen track.amazon-Link ein, prüft Peek zuerst Amazons öffentliche Sendungsverfolgung von Amazon Shipping. Antwortet Amazon dort, ist es ein Paket von [Amazon Shipping](carrier:amazon-shipping) oder eine Bestellung aus einem anderen Onlineshop, die Amazon für den Händler verschickt, und Peek verfolgt es: „Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.“ Stellt Amazon den Verlauf nicht mehr bereit, kannst du das Paket als Referenz behalten.
 
 Sonst schreibt Peek „Peek kann diese Nummer nicht verfolgen: Amazon zeigt die Sendungsverfolgung nur in deinem Amazon-Konto.“ und „Öffne in der Amazon-App die Sendungsverfolgung, teile sie und wähle Peek, oder füge den Link in Peek ein.“ und bietet „Meine Amazon-Bestellungen öffnen“ an. Der Knopf öffnet die Bestellübersicht der Amazon-Seite, auf die das Kürzel zeigt: amazon.de für `DE`, `AT` und `CH`, amazon.com für `TBA`, amazon.ca für `TBC`, amazon.com.mx für `TBM`, amazon.com.au für `TBAU` und amazon.com.br für `TBR`. Klappt die Prüfung gerade nicht, tippst du auf „Erneut prüfen“. Eine Bestellnummer erkennt Peek: „Das sieht nach einer Amazon-Bestellnummer aus“.
 

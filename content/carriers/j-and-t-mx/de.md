@@ -3,7 +3,7 @@ title: J&T Express Mexico Sendungsverfolgung: JMX-Codes & Hilfe
 description: Verfolge ein J&T-Express-Mexico-Paket: 15-stellige JMX-Codes, letzte 4 Telefonziffern, Ocurre-Abholung, 30-Tage-Reklamation und Kundenservice.
 slug: jt-express-mexico-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 J&T Express Mexico (rechtlich betrieben von *Conejo Corriendo, S. de R.L. de C.V.* in Mexiko-Stadt) ist der mexikanische Zweig des 2015 gegründeten globalen Paketnetzwerks J&T Express. Landesweit befördert das Unternehmen E-Commerce-Bestellungen und Inlandspakete bis 30 kg über ganzjährig laufende Hubs und Sortierzentren sowie über 150 Verkaufsstellen (*Puntos de Venta*) — mit Haustürzustellung oder Filialabholung (*Ocurre*), wo verfügbar. Du kannst eine Sendung auf der [Tracking-Seite von J&T Express Mexico](https://www.jtexpress.mx/trajectoryQuery) abfragen oder die Nummer oben in das Suchfeld einfügen.
@@ -18,11 +18,19 @@ Suche die Frachtbriefnummer (*número de guía*) in der Versandmail des Online-S
 
 **Warum J&T Express Mexico 4 Ziffern der Telefonnummer verlangt.** Auf [jtexpress.mx/trajectoryQuery](https://www.jtexpress.mx/trajectoryQuery) zeigt der `JMX`-Code allein keinen Scan-Verlauf an — der Tracker verlangt die **letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender**, die auf dem Frachtbrief hinterlegt ist. Halte beim Tracken die bei der Bestellung angegebene Rufnummer bereit. Trägt dein mexikanisches Paket stattdessen eine Filial-*guía* (wie `MEX48WW2917364`, erfunden) oder einen 11- bis 13-stelligen Code ohne `JMX`, handelt es sich eher um Paquetexpress; andere Muster stehen unter [Sendungsnummern-Formate](guide:tracking-number-formats).
 
-## So funktionieren J&T Express Mexico Tracking-Updates
+## Was die Status von J&T Express Mexico bedeuten
 
-Der Tracker von J&T Express Mexico liefert Scan-Zeilen je nach gewählter Sprache auf Spanisch, Englisch oder Chinesisch und kombiniert ein kurzes Status-Label mit einem Text, der mit dem Filial- oder Hub-Namen (in Klammern) beginnt, sowie einem Zeitstempel in Ortszeit Mexiko-Stadt (`UTC-6`).
+J&T Express Mexico gibt jedem Scan ein kurzes Label, auf Spanisch, Englisch oder Chinesisch, dazu einen Satz mit der Filiale oder dem Hub und eine Uhrzeit, die Peek in der Zeit von Mexiko-Stadt (`UTC-6`) abfragt:
 
-Peek ruft sie in deiner Sprache ab, wenn das Spanisch, Englisch oder Chinesisch ist, sonst auf Spanisch, und liest die Labels von J&T: `Recolectado` (`Pick-up` auf Englisch), die Abholung beim Absender durch den Fahrer, erscheint als „Beim Paketdienst eingegangen“; `En tránsito` (`Shipped`), jeder Transport zwischen Standorten von J&T, als „Unterwegs“; `En ruta de entrega` (`Delivery`), die Zustelltour der zustellenden Filiale, als „In Zustellung“; und `Entregado`, die Zustellung, als „Zugestellt“. In einer englischen Antwort ist `Delivery` also die Zustelltour, nicht die Zustellung. Jedem anderen Label ordnet Peek eine Phase nach seinem Wortlaut zu.
+| J&T schreibt | Auf Englisch | Was das für dich heißt | Peek zeigt |
+| --- | --- | --- | --- |
+| `Recolectado` | `Pick-up` | J&T hat das Paket beim Absender abgeholt. | „Beim Paketdienst eingegangen“ |
+| `En tránsito` | `Shipped` | Es ist zwischen Standorten von J&T unterwegs. Dasselbe Label kommt bei jedem Halt wieder. | „Unterwegs“ |
+| `En ruta de entrega` | `Delivery` | Ein Kurier bringt es. Auf Englisch heißt das Label `Delivery`, zugestellt ist das Paket aber noch nicht. | „In Zustellung“ |
+| `Entregado` | `Delivered` | Es ist zugestellt. | „Zugestellt“ |
+| `Paquete con problema` | `Unusual package` | J&T hält das Paket fest, bis ein Problem geklärt ist, und nennt den Grund nicht. Ruf den Kundenservice mit der Sendungsnummer an. | „Handlungsbedarf“ |
+
+Fahrten zwischen Hubs stehen als Satz da: `Tu envío ha llegado a …` heißt, das Paket ist im genannten Hub angekommen, `Tu envío ha salido de … con destino a …`, dass es von einem Hub zum nächsten gefahren ist.
 
 ## Zustellung, Maßgrenzen und Ocurre-Abholung
 
@@ -64,7 +72,7 @@ Kontaktdaten aus den [AGB](https://www.jtexpress.mx/information/termsAndAgreemen
 
 Peek bietet ein optionales Feld „Letzte 4 Ziffern der Telefonnummer“ mit dem Hinweis „J&T Express Mexico zeigt die Scans nur mit den letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender an. Sie werden mit diesem Paket gespeichert und nur an J&T Express Mexico gesendet.“ Ziffern, die nicht zum Paket passen, lehnt J&T ab. Ohne sie folgt Peek dem Paket über Tracking-Dienste, und auf der Paketseite steht „J&T Express Mexico zeigt die Scans mit den letzten 4 Ziffern der Telefonnummer von Empfänger oder Absender an.“
 
-Wenn J&T Express Mexico antwortet, ruft Peek die Scans auf Englisch oder Chinesisch ab, wenn deine App so eingestellt ist, sonst auf Spanisch. Angezeigt werden die aus dem Label erkannte Phase, das Label selbst, der geklammerte Hub oder Ort am Anfang der Notiz, die Zustellzeit und jede Scan-Zeit mit dem festen `-06:00`-Versatz von Mexiko-Stadt (umgerechnet in deine Gerätezeitzone). Den Rest des Scan-Satzes (darunter mögliche Fahrernamen), Herkunfts-/Ziellabels und weitere Details blendet Peek aus; ein voraussichtliches Lieferdatum oder Gewicht liefert J&T nicht.
+Wenn J&T Express Mexico antwortet, ruft Peek die Scans auf Englisch oder Chinesisch ab, wenn deine App so eingestellt ist, sonst auf Spanisch. Peek zeigt das Label von J&T und dahinter den Satz, der den Kurier, dessen Telefonnummer oder den Empfänger nennen kann, dazu den Hub oder Ort jedes Scans und die Uhrzeit in der Zeitzone deines Geräts. Auch der Zielort und wer unterschrieben hat, werden übernommen. Ein voraussichtliches Lieferdatum oder Gewicht liefert J&T nicht.
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiv sind, prüft Peek bis zu alle 10 Minuten; an dem Tag, an dem J&T Express Mexico das Paket in Zustellung meldet, alle 2 Minuten ab 6 Uhr Ortszeit Mexiko-Stadt, solange der eigene Tracker von J&T Express Mexico antwortet. Sonst prüft Peek stündlich. Nach 12 Stunden nur bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder zwei Tagen ohne Neuigkeiten prüft Peek unabhängig von der Nutzung stündlich, und alle 6 Stunden nach sieben Tagen bei „Etikett erstellt“. Antwortet der Tracker von J&T Express Mexico nicht und Peek nutzt allein Tracking-Dienste, prüft es stündlich, nach einem stillen Tag alle 3 Stunden und an dem Tag, an dem das Paket in Zustellung ist, bis zu alle 15 Minuten, solange du es geöffnet hast oder Benachrichtigungen an sind. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 
@@ -100,5 +108,5 @@ Rufe `55 7100 1047` an oder schreibe an `serviciocliente@jtexpress.mx`. Schriftl
 - [J&T Express Mexico: AGB Inland](https://www.jtexpress.mx/information/termsAndAgreement) – Conejo Corriendo S. de R.L. de C.V., Grenzen 30 kg / 1,0 m / 1,6 m / 30.000 MXN, 30-Tage-Regel für unzustellbare Pakete, 15 UMA, 30-Tage-Reklamationsfrist, `55 7100 1047` und `serviciocliente@jtexpress.mx`
 - [J&T Express Mexico: Datenschutz](https://www.jtexpress.mx/information/avisodeprivacidad) – Datenschutzkontakt `protecciondedatos@jtexpress.mx`
 - [PROFECO](https://www.gob.mx/profeco) – Mexikanische Verbraucherschutzbehörde
-- [Universal Parcel Scraper: j-and-t-mx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-mx) – 15-stellige `JMX`-Erkennung, `trajectoryQuery?waybillNo=`-Linkregel, optionale 4 Telefonziffern, `GMT-0600`-Uhrzeit und ausgeblendete Felder
+- [Universal Parcel Scraper: j-and-t-mx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-mx) – 15-stellige `JMX`-Erkennung, `trajectoryQuery?waybillNo=`-Linkregel, optionale 4 Telefonziffern, `GMT-0600`-Uhrzeit, Scan-Sätze und Unterschrift
 :::

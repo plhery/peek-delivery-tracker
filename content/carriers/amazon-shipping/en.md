@@ -21,6 +21,29 @@ Peek recognises these shapes as Amazon tracking numbers:
 
 The catch: Amazon Logistics, which delivers Amazon's own orders, uses exactly the same shapes. Only Amazon's tracker tells them apart: it answers "not found" for Amazon's own orders. If it finds nothing and you ordered on Amazon itself, see [Amazon Logistics tracking](carrier:amazon-logistics). An order number such as `000-0000000-0000000` isn't a tracking number at all. No tracking number? The shop has it: [how to find your tracking number](guide:find-tracking-number).
 
+## What Amazon Shipping tracking statuses mean
+
+These are the scans Peek shows for an Amazon Shipping parcel, in the order they usually come:
+
+| Scan | What it means for you |
+| --- | --- |
+| `Shipment information received` | The shop has made the label. Amazon doesn't have the parcel yet. |
+| `Shipment collected` | Amazon has collected it from the shop. |
+| `Arrived at sorting center`, `Departed facility` | It's moving through Amazon's network. |
+| `Arrived at delivery center` | It has reached the station that delivers in your area. |
+| `Out for delivery` | It's on its way to you. A `Departed facility` just after it is the van leaving the station. |
+| `Delivered` | It has arrived, sometimes with the place: `Delivered to the letterbox`, for example. |
+
+When something goes wrong:
+
+| Scan | What it means for you |
+| --- | --- |
+| `Delivery delayed` | It's running late. |
+| `Delivery issue` | Amazon tried to deliver and couldn't. It says it will try again. |
+| `Shipment exception` | A problem with the address, or the parcel was damaged, refused, cancelled or lost. Ask the shop what happens next. |
+| `Undeliverable` | Amazon has given up on this delivery. Ask the shop for a new parcel or a refund. |
+| `Returning to sender` | It's going back to the shop or is already there, usually after `Undeliverable`. |
+
 ## Amazon Shipping parcel not delivered, missing or lost
 
 In England, Citizens Advice says that if you bought something online, you should try to contact the seller before you complain to the delivery company or ask it for compensation: you'll usually get a better result.
@@ -39,7 +62,7 @@ If your parcel hasn't arrived or arrived damaged, your contact is the shop that 
 
 Paste the number or a tracking link from track.amazon.co.uk, track.amazon.fr, track.amazon.it, track.amazon.es or track.amazon.com into [Peek](/). Peek asks Amazon's public tracker whether it knows the number. If Amazon answers, you see "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." If not, it counts as an Amazon Logistics delivery, usually tracked in Your Orders on Amazon. If the check can't run, try again. Amazon Shipping isn't in the "Change" list: this check is the only way in. No postcode needed.
 
-Peek shows the status, the history with the town, region and country of each scan, the expected delivery day (except for `TBA`, `TBC`, `TBM`, `TBAU` and `TBR` numbers) and the delivery time, draws each scan on a map and can notify you of changes. "Open the Amazon Shipping website" opens the parcel's tracking page on the matching track.amazon site (track.amazon.co.uk for `UK`, track.amazon.it for `IT`, track.amazon.es for `ES`, track.amazon.com for `TB` numbers and track.amazon.fr for other European prefixes).
+Peek shows the status, the history with the town, region and country of each scan, the expected delivery day (except for `TBR` numbers) and the delivery time, draws each scan on a map and can notify you of changes. "Open the Amazon Shipping website" opens the parcel's tracking page on the matching track.amazon site (track.amazon.co.uk for `UK`, track.amazon.it for `IT`, track.amazon.es for `ES`, track.amazon.com for `TB` numbers and track.amazon.fr for other European prefixes).
 
 While Amazon's public tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Amazon scans the parcel out for delivery, from 6 a.m. in the time zone of the country its number starts with (UTC for `TB` numbers), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
@@ -61,7 +84,7 @@ Contact the shop or seller that sent the order first. In England, Citizens Advic
 
 ### How long does Amazon Shipping take to deliver?
 
-When Amazon's public tracker publishes an expected delivery day for your parcel, Peek shows it (except for `TBA`, `TBC`, `TBM`, `TBAU` and `TBR` numbers).
+When Amazon's public tracker publishes an expected delivery day for your parcel, Peek shows it (except for `TBR` numbers).
 
 :::sources
 - [Amazon Shipping: Track a Package](https://track.amazon.co.uk/) – order placed on Amazon.co.uk or any other website, the seller creates the shipment, delivery services for businesses

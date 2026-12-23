@@ -20,6 +20,29 @@ Estas son las formas que Peek reconoce (todos los números son inventados):
 
 Aquí está la trampa: Amazon Logistics, que reparte los pedidos de la propia Amazon, usa exactamente las mismas formas. Solo el seguimiento de Amazon Shipping las distingue: con un pedido de la propia Amazon dice que no encuentra el número. Si no aparece y compraste en Amazon.es, mira el [seguimiento de Amazon Logistics](carrier:amazon-logistics). Un número como `000-0000000-0000000` es un número de pedido, no de seguimiento. ¿No tienes el número? Lo tiene la tienda: mira [cómo localizar un paquete sin número de seguimiento](guide:find-tracking-number).
 
+## Qué significan los estados de seguimiento de Amazon Shipping
+
+Estos son los escaneos que Peek muestra en un paquete de Amazon Shipping, en el orden habitual. Algunos se quedan en inglés:
+
+| Escaneo | Qué significa para ti |
+| --- | --- |
+| `Información del envío recibida` | La tienda ha creado la etiqueta. Amazon aún no tiene el paquete. |
+| `Envío admitido` | Amazon lo ha recogido en la tienda. |
+| `Arrived at sorting center`, `Departed facility` | Ha llegado a un centro de clasificación o ha salido de él. |
+| `Arrived at delivery center` | Está en la estación que reparte en tu zona. |
+| `En reparto` | Va de camino a tu casa. Si justo después aparece `Departed facility`, es la furgoneta que sale de la estación. |
+| `Entregado` | Ha llegado. A veces indica dónde: `Delivered to the letterbox`, por ejemplo, es en el buzón. |
+
+Cuando algo va mal:
+
+| Escaneo | Qué significa para ti |
+| --- | --- |
+| `Entrega retrasada` | Va con retraso. |
+| `Problema de entrega` | Amazon intentó entregarlo y no pudo. Dice que volverá a intentarlo. |
+| `Incidencia en el envío` | Hay un problema con la dirección, o el paquete se dañó, se rechazó, se canceló o se perdió. Pregunta a la tienda qué pasa ahora. |
+| `Undeliverable` | Amazon renuncia a esta entrega. Pide a la tienda otro envío o el reembolso. |
+| `De vuelta al remitente` | Vuelve a la tienda o ya está allí, normalmente después de `Undeliverable`. |
+
 ## Paquete de Amazon Shipping no entregado o perdido: reclamación
 
 Tu interlocutor es la tienda donde compraste. En la UE, según Your Europe, el vendedor es responsable de la entrega y de los posibles daños causados a los productos desde su expedición hasta que los recibas.
@@ -54,7 +77,7 @@ Habla con la tienda: en la UE, según Your Europe, el vendedor es responsable de
 
 ### ¿Cuánto tarda Amazon Shipping?
 
-Si el seguimiento de Amazon da un día de entrega previsto, Peek lo muestra, salvo en los números `TBA`, `TBC` y `TBM`. Si no acordaste otra fecha con la tienda, en la UE el pedido debe llegar como máximo en 30 días, según Your Europe.
+Si el seguimiento de Amazon da un día de entrega previsto, Peek lo muestra, salvo en los números `TBR`. Si no acordaste otra fecha con la tienda, en la UE el pedido debe llegar como máximo en 30 días, según Your Europe.
 
 :::sources
 - [Amazon Shipping: Seguimiento de un paquete](https://track.amazon.es/) – pedido en Amazon.es o en cualquier otra web, el vendedor comunica el envío, servicios de entrega para empresas

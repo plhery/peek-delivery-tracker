@@ -3,7 +3,7 @@ title: Amazon Logistics suivi : où suivre ton colis et que faire
 description: Suivi colis Amazon Logistics (numéro FR, BE ou TBA) : où suivre dans Vos commandes, différence avec Amazon Shipping, Amazon Locker (3 j) et service client.
 slug: amazon-logistics-suivi
 published: 2026-10-11
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 Un numéro Amazon Logistics en `FR` ne se suit en général que dans le compte Amazon qui a passé la commande : ouvre Vos commandes, ou, si quelqu'un d'autre a commandé, demande-lui de partager le suivi depuis l'app Amazon. Peek peut suivre ce lien.
@@ -30,6 +30,22 @@ Voici les formes que Peek reconnaît comme Amazon Logistics, avec des chiffres i
 Majuscules, minuscules, espaces et tirets sont acceptés.
 
 Deux pièges. Un numéro de commande comme `000-0000000-0000000` n'est pas un numéro de suivi. Et deux autres lettres suivies de 10 chiffres, comme `US0000000000`, ne sont pas une forme Amazon Logistics pour Peek. Pas de numéro du tout ? Lis [où trouver son numéro de suivi](guide:find-tracking-number).
+
+## Que signifient les statuts Amazon Logistics ?
+
+Le statut d'Amazon, c'est le plus souvent un jour. Voici les mots de la page qu'ouvre un lien partagé depuis l'app Amazon, et ce que Peek affiche quand tu ajoutes ce lien :
+
+| Amazon écrit | Ce que ça veut dire pour toi | Peek affiche |
+| --- | --- | --- |
+| `Livraison prévue demain`, `Arrive le jeudi` | Le colis est en route ou va bientôt partir. Le jour est une estimation et peut changer. | « En transit », ou « Étiquette créée » avant le départ |
+| `Livraison prévue aujourd'hui` | Il est attendu aujourd'hui. C'est seulement quand Peek affiche « En livraison » qu'Amazon l'a signalé chez le livreur. | « En transit », puis « En livraison » |
+| `Livré aujourd'hui` | Pour Amazon, le colis est livré. Tu n'as rien ? Lis [colis livré mais non reçu](guide:delivered-not-received). | « Livré » |
+| `Livré`, pour un colis envoyé dans un Locker ou un point de retrait | Il y est arrivé et t'attend. Va le chercher avant la date limite. | « Prêt à être retiré » |
+| Probablement livré (en anglais, `Likely delivered`) | Amazon ne peut plus suivre le colis et suppose seulement qu'il est arrivé. Si tu ne l'as pas, contacte Amazon. | La dernière étape connue |
+| `Date de livraison actuellement indisponible` | Le colis est en retard et Amazon n'a pas de nouvelle date. Contacte Amazon plutôt que d'attendre. | « À vérifier » |
+| Annulé (en anglais, `Cancelled`) | Le colis repart chez Amazon, par exemple parce qu'il a été refusé à la porte. | « À vérifier » |
+
+Amazon écrit en général dans la langue de son site : sur amazon.de, `Ankunft heute` veut dire « Livraison prévue aujourd'hui ». Un lien partagé ne montre ni scans ni lieux, au mieux un créneau horaire, et cesse de marcher quelques semaines après la livraison.
 
 ## Livraison Amazon Logistics : jour de livraison et points de retrait
 
@@ -62,7 +78,7 @@ Pour une question de livraison, Amazon renvoie vers son service client. Voici ce
 
 ## Suivre un colis Amazon Logistics avec Peek
 
-[Peek](/) ne peut pas suivre un colis Amazon Logistics à partir de son numéro : Amazon n'affiche son statut, son historique et sa photo que dans ton compte, ou via un lien partagé depuis l'app Amazon. Colle l'un de ces numéros, ou un lien track.amazon, et Peek vérifie d'abord le suivi public d'Amazon Shipping (track.amazon.fr pour un numéro FR ou BE). Si Amazon répond, Peek suit le colis comme un colis [Amazon Shipping](carrier:amazon-shipping) et affiche « Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison. » Si Amazon ne donne plus son historique, Peek le dit et tu peux garder le colis comme référence.
+[Peek](/) ne peut pas suivre un colis Amazon Logistics à partir de son numéro : Amazon n'affiche son historique et sa photo que dans ton compte, et un lien partagé depuis l'app Amazon ne donne que le statut et le jour prévu. Colle l'un de ces numéros, ou un lien track.amazon, et Peek vérifie d'abord le suivi public d'Amazon Shipping (track.amazon.fr pour un numéro FR ou BE). Si Amazon répond, Peek suit le colis comme un colis [Amazon Shipping](carrier:amazon-shipping) et affiche « Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison. » Si Amazon ne donne plus son historique, Peek le dit et tu peux garder le colis comme référence.
 
 Sinon, Peek affiche « Peek ne peut pas suivre ce numéro : Amazon n’affiche son suivi que dans ton compte Amazon. » et « Dans l’app Amazon, ouvre le suivi du colis, partage-le et choisis Peek, ou colle le lien dans Peek. », avec le bouton « Voir mes commandes Amazon », qui ouvre l'historique de commandes du site que désigne le numéro : amazon.fr pour FR, amazon.com.be pour BE, amazon.de pour CH, amazon.com pour TBA, amazon.ca pour TBC, amazon.com.mx pour TBM, amazon.com.au pour TBAU et amazon.com.br pour TBR. Si la vérification échoue, touche « Réessayer ». Un numéro de commande donne « On dirait un numéro de commande Amazon ».
 

@@ -3,7 +3,7 @@ title: Amazon Logistics tracking: where to look and what to do
 description: Track an Amazon Logistics order in Your Orders: TBA and UK/DE/FR numbers, Amazon Map Tracking, Amazon Lockers (3 days) and Counters, A-to-z Guarantee and contact.
 slug: amazon-logistics-tracking
 published: 2026-10-11
-updated: 2026-12-17
+updated: 2026-12-23
 ---
 
 Amazon Logistics is Amazon's own last-mile delivery network, using Delivery Service Partners and Amazon Flex drivers to bring Amazon orders to your door. Track your Amazon order in Your Orders (via Returns & Orders on the website or the person icon in the Amazon app) and choose Track Package—where Amazon Map Tracking also activates once the driver is 10 stops away.
@@ -26,6 +26,22 @@ These are the shapes Peek recognises as Amazon Logistics:
 | `UK4829173640` | A European country code and 10 digits (`UK`, `IE`, `FR`, `DE` and others). |
 
 Two lookalikes. An order number such as `482-9173640-5829173` is not a tracking number. And two other letters followed by 10 digits, such as `US4829173640`, aren't an Amazon Logistics shape. No number at all? See [how to find your tracking number](guide:find-tracking-number).
+
+## What Amazon Logistics tracking statuses mean
+
+Amazon's status is mostly a day. These are the words on the page behind a link shared from Amazon's app, and what Peek makes of them when you add that link:
+
+| Amazon says | What it means for you | Peek shows |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | The parcel is on its way or about to leave. The day is an estimate and can change. | "In transit", or "Label created" before it leaves |
+| `Arriving today` | Expected today. Only when Peek says "Out for delivery" has Amazon reported that the driver has it. | "In transit", then "Out for delivery" |
+| `Delivered today` | Amazon counts it as delivered. Nothing there? See [delivered but not received](guide:delivered-not-received). | "Delivered" |
+| `Delivered`, for a parcel sent to a Locker or pickup point | It got there and is waiting for you. Collect it before the deadline. | "Ready for pickup" |
+| `Likely delivered` and a day | Amazon can no longer follow the parcel and only assumes it arrived. If you don't have it, contact Amazon. | The last stage it knew |
+| `Delivery date currently unavailable` | The parcel is late and Amazon has no new day for it. Contact Amazon rather than wait. | "Needs attention" |
+| `Cancelled` | The parcel is going back to Amazon, for example because it was refused at the door. | "Needs attention" |
+
+Amazon usually writes these in the language of its site: on amazon.de, `Ankunft heute` is "Arriving today". A shared link shows no scans or places, at most a delivery slot, and stops working some weeks after delivery.
 
 ## Amazon Logistics delivery to Lockers and Counters
 
@@ -55,7 +71,7 @@ As read on aboutamazon.co.uk on 17 December 2026, Amazon Customer Service handle
 
 ## Amazon Logistics tracking in Peek
 
-[Peek](/) can't track an Amazon Logistics parcel by its number: Amazon shows its status, history and photo only in your account, or through a link you share from Amazon's app. Paste one of these numbers, or a track.amazon link, and Peek first checks Amazon's public Amazon Shipping tracker. If Amazon answers, it's an [Amazon Shipping](carrier:amazon-shipping) parcel, or a sale made away from Amazon that Amazon ships for the seller, and Peek tracks it: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." If Amazon no longer gives its history, it can stay as a reference.
+[Peek](/) can't track an Amazon Logistics parcel by its number: Amazon shows its history and photo only in your account, and a link you share from Amazon's app gives just the status and the expected day. Paste one of these numbers, or a track.amazon link, and Peek first checks Amazon's public Amazon Shipping tracker. If Amazon answers, it's an [Amazon Shipping](carrier:amazon-shipping) parcel, or a sale made away from Amazon that Amazon ships for the seller, and Peek tracks it: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." If Amazon no longer gives its history, it can stay as a reference.
 
 Otherwise Peek says "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." and "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.", and offers "Open my Amazon orders", which opens the order history on the site the number points to: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA`, amazon.ca for `TBC`, amazon.com.mx for `TBM`, amazon.com.au for `TBAU` and amazon.com.br for `TBR`. If the check can't run, tap "Check again". An order number gets "That looks like an Amazon order number".
 

@@ -3,7 +3,7 @@ title: Amazon Logistics -seuranta: mistä katsoa ja mitä tehdä
 description: Seuraa Amazon Logistics -tilaustasi Your Orders -sivulla: TBA- ja UK/DE/FR-numerot, Amazon Map Tracking, Amazon Lockerit (3 päivää) ja Counterit, A-to-z ja tuki.
 slug: amazon-logistics-paketin-seuranta
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics on Amazonin oma viimeisen mailin jakeluverkosto, joka tuo Amazon-tilaukset kotiovellesi Delivery Service Partners -kumppanien ja Amazon Flex -kuljettajien avulla. Seuraa Amazon-tilaustasi Your Orders -osiossa (verkkosivuston Returns & Orders -kohdasta tai Amazon-sovelluksen henkilökuvakkeesta) ja valitse Track Package — jossa myös Amazon Map Tracking aktivoituu, kun kuljettaja on 10 pysähdyksen päässä.
@@ -26,6 +26,22 @@ Nämä ovat muodot, jotka Peek tunnistaa Amazon Logisticsiksi:
 | `UK0000000000` | Eurooppalainen maatunnus ja 10 numeroa (`UK`, `IE`, `FR`, `DE` ja muita). |
 
 Kaksi samankaltaista muotoa. Tilausnumero, kuten `000-0000000-0000000`, ei ole seurantakoodi. Eivätkä kaksi muuta kirjainta ja 10 numeroa, kuten `US0000000000`, ole Amazon Logistics -muotoa. Eikö numeroa löydy lainkaan? Katso [miten löydät seurantakoodisi](guide:find-tracking-number).
+
+## Mitä Amazon Logisticsin seurantatilat tarkoittavat
+
+Amazonin ilmoittama tila on useimmiten pelkkä päivä. Nämä ovat sanat sivulla, jonka Amazonin sovelluksesta jaettu linkki avaa, ja se, mitä Peek näyttää, kun lisäät linkin:
+
+| Amazon kirjoittaa | Mitä se tarkoittaa sinulle | Peek näyttää |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Paketti on matkalla tai lähdössä pian. Päivä on arvio ja voi muuttua. | "In transit" tai ennen lähtöä "Label created" |
+| `Arriving today` | Sen pitäisi saapua tänään. Vasta kun Peek näyttää "Out for delivery", Amazon on ilmoittanut paketin olevan kuljettajalla. | "In transit", sitten "Out for delivery" |
+| `Delivered today` | Amazonin mukaan paketti on toimitettu. Eikö sitä näy? Katso [toimitettu mutta ei saatu](guide:delivered-not-received). | "Delivered" |
+| `Delivered`, kun paketti lähetettiin Lockeriin tai noutopisteeseen | Se on perillä ja odottaa sinua. Nouda se ennen määräajan loppua. | "Ready for pickup" |
+| `Likely delivered` ja päivä | Amazon ei pysty enää seuraamaan pakettia ja vain olettaa sen saapuneen. Jos sinulla ei ole sitä, ota yhteyttä Amazoniin. | Viimeisin tiedossa oleva vaihe |
+| `Delivery date currently unavailable` | Paketti on myöhässä, eikä Amazon ilmoita uutta toimituspäivää. Ota yhteyttä Amazoniin äläkä jää odottamaan. | "Needs attention" |
+| `Cancelled` | Paketti palaa Amazonille esimerkiksi siksi, että siitä kieltäydyttiin ovella. | "Needs attention" |
+
+Amazon kirjoittaa yleensä sivustonsa kielellä: amazon.de-sivustolla `Ankunft heute` tarkoittaa "Arriving today". Jaettu linkki ei näytä skannauksia eikä paikkoja, enintään aikavälin, ja lakkaa toimimasta joitakin viikkoja toimituksen jälkeen.
 
 ## Amazon Logistics -toimitus Lockereihin ja Countereihin
 
@@ -55,7 +71,7 @@ Amazonin asiakaspalvelu käsittelee tilauksiasi koskevat kysymykset. Sivustolla 
 
 ## Amazon Logistics -seuranta Peekissä
 
-[Peek](/) ei voi seurata Amazon Logistics -pakettia pelkällä numerolla: Amazon näyttää sen tilan, historian ja kuvan vain tililläsi tai linkin kautta, jonka jaat Amazonin sovelluksesta. Liitä jokin näistä numeroista tai track.amazon-linkki, niin Peek tarkistaa ensin Amazonin julkisen Amazon Shipping -seurannan. Jos Amazon vastaa, kyseessä on [Amazon Shipping](carrier:amazon-shipping) -paketti tai Amazonin ulkopuolella tehty ostos, jonka Amazon kuljettaa myyjän puolesta, ja Peek seuraa sitä: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Jos Amazon ei enää anna sen historiaa, se voi jäädä viitteeksi.
+[Peek](/) ei voi seurata Amazon Logistics -pakettia pelkällä numerolla: Amazon näyttää sen historian ja kuvan vain tililläsi, ja Amazonin sovelluksesta jaettu linkki kertoo vain tilan ja odotetun päivän. Liitä jokin näistä numeroista tai track.amazon-linkki, niin Peek tarkistaa ensin Amazonin julkisen Amazon Shipping -seurannan. Jos Amazon vastaa, kyseessä on [Amazon Shipping](carrier:amazon-shipping) -paketti tai Amazonin ulkopuolella tehty ostos, jonka Amazon kuljettaa myyjän puolesta, ja Peek seuraa sitä: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Jos Amazon ei enää anna sen historiaa, se voi jäädä viitteeksi.
 
 Muuten Peek sanoo "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." ja "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek." sekä tarjoaa painikkeen "Open my Amazon orders", joka avaa tilaushistorian numeron osoittamalla sivustolla: amazon.co.uk koodille `UK`, amazon.ie koodille `IE`, amazon.com koodille `TBA`, amazon.ca koodille `TBC`, amazon.com.mx koodille `TBM`, amazon.com.au koodille `TBAU` ja amazon.com.br koodille `TBR`. Jos tarkistusta ei voi ajaa, napauta "Check again". Tilausnumero saa vastauksen "That looks like an Amazon order number".
 

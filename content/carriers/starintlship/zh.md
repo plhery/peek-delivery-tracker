@@ -3,7 +3,7 @@ title: StarinTlship 单号查询：DHHL单号格式、跨境专线与联系
 description: 查询 StarinTlship 从中国发往欧美澳等 200 多个国家和地区的跨境小包：DHHL…CN 单号规则、专线参考时效、限重清关与客服联系。
 slug: starintlship-wuliu-chaxun
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 把以 `DHHL` 开头、`CN` 结尾的运单号或 `starintlship.top` 查询链接粘贴到上方查询框，即可跟踪 **StarinTlship** 中国跨境电商包裹。StarinTlship（`starintlship.top`）面向跨境电商提供专线小包、国际邮政小包和国际快递渠道，覆盖全球 200 多个国家和地区（主力方向包括美国、英国、德国、法国、加拿大和澳大利亚），清关后由目的国邮政或本土快递完成派送。你可以在 [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/) 查件，也可以交给 Peek 自动更新状态。
@@ -14,13 +14,32 @@ Peek 识别的 StarinTlship 标准运单号以 `DHHL` 开头，中间为 8 位�
 
 | 输入内容（虚构） | 格式说明 |
 | --- | --- |
-| `DHHL48291736CN` | `DHHL` + 8 位数字 + `CN`（共 14 位）：StarinTlship 标准单号格式。粘贴到 Peek 后点击“更换”，在“符合这个单号”下选择 StarinTlship。 |
+| `DHHL48291736CN` | `DHHL` + 8 位数字 + `CN`（共 14 位）：StarinTlship 标准单号格式。粘贴后 Peek 会直接识别出 StarinTlship。 |
 | `DHHL4829173CN` | `DHHL` 与 `CN` 之间只有 7 位数字：少了一位，请核对发货邮件中的完整单号。 |
 | `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN` | 完整 StarinTlship 查询链接：Peek 会直接选定 StarinTlship 并自动提取单号。 |
 
 粘贴单号时，空格、连字符和字母大小写都不影响识别。
 
 **在哪里找单号。** 卖家或国内跨境仓发货后会在订单详情或邮件中提供 `DHHL…CN` 单号或查询链接；StarinTlship 常见问题页说明，轨迹信息通常在发货后 **24–48 小时** 内上网更新。如果暂时找不到单号，请参阅 [如何找到你的快递单号](guide:find-tracking-number) 和 [快递单号格式指南](guide:tracking-number-formats)。
+
+## StarinTlship 物流状态是什么意思
+
+StarinTlship 的扫描记录为英文。下面是你可能看到的一些，大致按先后顺序排列：
+
+| 扫描记录 | 对你意味着什么 |
+| --- | --- |
+| `Order information received`、`order created` | 卖家已向 StarinTlship 下单，StarinTlship 还没有收到包裹。 |
+| `Shipment accepted by carrier`、`Shipment arrived at sorting center` | StarinTlship 已收到包裹，正在分拣。 |
+| `Shipment departed from origin facility` | 包裹已离开第一个分拣中心。 |
+| `Handed over to the airline, waiting for takeoff`、`Waiting for takeoff`、`Air traffic control` | 包裹在机场等待航班。 |
+| `Departure from Hong Kong international airport` | 包裹已随航班起飞。 |
+| `Arrived at the transit airport, transferring goods` | 包裹正在中转换机，还没有到你所在的国家。 |
+| `Arrive at the destination international airport` | 包裹已在目的国落地。 |
+| `Import customs clearance in progress`、`Customs inspection`、`Customs is preparing to release` | 包裹在海关，当地派送公司还没有收到。 |
+| `Customs clearance completed` | 海关已放行。 |
+| `Arrived at logistics carrier facility`、`Arrived at regional destination facility`、`Processed at local distribution center`、`Delivery in progress` | 当地派送公司已收到包裹，正往你处转运。`Delivery in progress` 可能在送达前几天就出现。 |
+| `Out for Delivery` | 预计当天送达。 |
+| `Delivered to mailbox` | 包裹已放入你的信箱。 |
 
 ## 跨境专线、参考时效、限重与清关说明
 
@@ -39,7 +58,7 @@ Peek 识别的 StarinTlship 标准运单号以 `DHHL` 开头，中间为 8 位�
 
 ## StarinTlship 联系与查件入口
 
-截至 2026 年 11 月 28 日查阅，StarinTlship [联系页面](https://starintlship.top/contact/) 与 [运单查询页面](https://starintlship.top/waybill-tracking/) 列出：
+2026 年 12 月 23 日，StarinTlship 网站无法打开。如果仍打不开，请发邮件至 `support@starintlship.top`，或联系发货的店铺。2026 年 11 月 28 日查阅时，其 [联系页面](https://starintlship.top/contact/) 与 [运单查询页面](https://starintlship.top/waybill-tracking/) 列有：
 
 - **在线联系表单：** [starintlship.top/contact/](https://starintlship.top/contact/)（页面标注服务时间为周一至周六 08:00–17:00，周日休息）。
 - **查件页面：** [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/)。
@@ -50,9 +69,9 @@ Peek 识别的 StarinTlship 标准运单号以 `DHHL` 开头，中间为 8 位�
 ## 用 Peek 跟踪 StarinTlship 包裹
 
 - **StarinTlship 查询链接：** 把 `starintlship.top/waybill-tracking/?action=track&tracknumbers=…` 链接（如虚构链接 `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN`）粘贴到 [Peek](/)，Peek 会直接选定 StarinTlship 并提取单号。
-- **单独的 `DHHL…CN` 单号：** 粘贴 14 位单号（如虚构单号 `DHHL48291736CN`）后，Peek 会显示“正在查询物流服务…”；点击“更换”并在“符合这个单号”下选择 StarinTlship（或在详情页点击“更换快递公司”）。
+- **单独的 `DHHL…CN` 单号：** 粘贴 14 位单号（如虚构单号 `DHHL48291736CN`）后，Peek 会直接识别出 StarinTlship（显示“识别出的快递公司”），并通过通用物流跟踪服务查询。
 
-Peek 通过通用物流跟踪服务查询 StarinTlship，将节点归纳到标准阶段（“已生成面单”“已揽收”“运输中”“清关中”“派送中”“待取件”“派送未成功”“已签收”“需要留意”“已退回寄件人”）。点击“打开 StarinTlship 官网”可直达 `starintlship.top/waybill-tracking/` 查看，在 ••• 菜单中点击“联系 StarinTlship 客服”可打开联系页面。
+Peek 通过通用物流跟踪服务查询 StarinTlship，将节点归纳到标准阶段（“已生成面单”“已揽收”“运输中”“清关中”“派送中”“待取件”“派送未成功”“已签收”“需要留意”“已退回寄件人”）。“打开 StarinTlship 官网”指向 `starintlship.top/waybill-tracking/`，该网站在 2026 年 12 月 23 日无法打开。
 
 当暂无扫描记录时，Peek 显示“等待 StarinTlship 更新”并持续查询。由于 StarinTlship 通过通用跟踪服务查询，Peek 每小时检查一次（最新扫描超过一天后每 3 小时一次，当天进入派送中且你打开包裹页面或开启通知时最快每 15 分钟一次；不登录账户、一小时未打开且未开通知时，最新扫描超过 14 天后每天一次；停在“已生成面单”七天无新动态后每 6 小时一次）。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”；超过三周无新动态时则提示“已超过三周没有新动态。如果还没收到，请联系卖家。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 StarinTlship。”
 
@@ -78,12 +97,12 @@ StarinTlship 常见问题页说明，轨迹信息通常在发货后 **24–48 �
 
 ### 怎么联系 StarinTlship 客服？
 
-可通过 [starintlship.top/contact/](https://starintlship.top/contact/) 提交联系表单（页面标注服务时间为周一至周六 08:00–17:00，周日休息）。网购订单请优先联系卖家处理查件或售后。
+可发邮件至 `support@starintlship.top`。其网站还设有[联系表单](https://starintlship.top/contact/)（页面标注服务时间为周一至周六 08:00–17:00，周日休息），但该网站在 2026 年 12 月 23 日无法打开。网购订单请优先联系卖家处理查件或售后。
 
 :::sources
 - [StarinTlship: Home & About](https://starintlship.top/about/) – 覆盖 200+ 国家和地区、2 kg 小包常规限重（部分线路至 3 kg）、发货后 24–48 小时上网、周一至周六 08:00–17:00 服务时间
 - [StarinTlship: Special Line Small Packet & Channel Introduction](https://starintlship.top/service/special-line-small-packet/) – 美/英/德/法/加/澳专线及尾程（USPS、Royal Mail、DHL、Australia Post）、DDP 与加拿大 20 加元关税规则、禁运说明
 - [StarinTlship: Postal Parcel & International Express](https://starintlship.top/service/postal-parcel/) – 中国邮政、国际 EMS（5–10 天）、国际小包参考时效、DHL/UPS/FedEx/TNT（材积除 5000）
 - [StarinTlship: Waybill Tracking & Contact](https://starintlship.top/contact/) – 查件页面 `starintlship.top/waybill-tracking/`、联系表单与迈阿密标注地址
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 通用跟踪模式（`adapter: "universal"`）、`^DHHL\d{8}CN$` 识别规则、`starintlship.top/waybill-tracking/?action=track&tracknumbers=` 链接规则、查件与帮助链接
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 通用跟踪模式（`adapter: "universal"`）、`^DHHL\d{8}CN$` 识别规则、`starintlship.top/waybill-tracking/?action=track&tracknumbers=` 链接规则、查件链接
 :::

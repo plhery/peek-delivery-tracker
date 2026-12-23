@@ -21,6 +21,29 @@ Peek rozpoznaje te formaty (wszystkie przykłady są wymyślone):
 
 Haczyk polega na tym, że [Amazon Logistics](carrier:amazon-logistics), który rozwozi własne zamówienia sklepu Amazon, korzysta z identycznych formatów numerów. Odróżnia je wyłącznie publiczny tracker Amazon Shipping: zna on tylko przesyłki nadane w usłudze Amazon Shipping, a dla zwykłych zamówień własnych Amazona zwraca brak wyników. Jeśli numer nie pojawia się w publicznym trackerze, a zakup pochodzi z `Amazon.pl`, zobacz [śledzenie Amazon Logistics](carrier:amazon-logistics). Numer zamówienia w układzie trzech, siedmiu i siedmiu cyfr z myślnikami nie jest numerem przesyłki, a dwóch innych liter z 10 cyframi (jak `US` i 10 cyfr) Peek nie uznaje za numer Amazona. Brakuje ci numeru? Poproś o niego sklep: [gdzie znaleźć numer przesyłki](guide:find-tracking-number).
 
+## Co oznaczają statusy śledzenia Amazon Shipping
+
+Te skany Peek pokazuje przy przesyłce Amazon Shipping, w zwykłej kolejności. Część zostaje po angielsku:
+
+| Skan | Co to znaczy dla ciebie |
+| --- | --- |
+| `Otrzymano dane przesyłki` | Sklep utworzył etykietę. Amazon nie ma jeszcze paczki. |
+| `Przesyłka przyjęta przez przewoźnika` | Amazon odebrał ją od sklepu. |
+| `Arrived at sorting center`, `Departed facility` | Dotarła do sortowni albo z niej wyjechała. |
+| `Arrived at delivery center` | Jest w oddziale, który doręcza w twojej okolicy. |
+| `W doręczeniu` | Jedzie do ciebie. `Departed facility` tuż po tym skanie to furgonetka wyjeżdżająca z oddziału. |
+| `Dostarczona` | Jest na miejscu. Czasem widać gdzie: `Delivered to the letterbox` to na przykład skrzynka na listy. |
+
+Gdy coś idzie nie tak:
+
+| Skan | Co to znaczy dla ciebie |
+| --- | --- |
+| `Opóźnienie doręczenia` | Paczka się spóźnia. |
+| `Problem z doręczeniem` | Amazon próbował doręczyć paczkę, ale się nie udało. Zapowiada kolejną próbę. |
+| `Problem z przesyłką` | Kłopot z adresem albo paczka została uszkodzona, odrzucona, anulowana lub zagubiona. Zapytaj sklep, co dalej. |
+| `Undeliverable` | Amazon rezygnuje z tego doręczenia. Poproś sklep o nową paczkę albo zwrot pieniędzy. |
+| `W drodze do nadawcy` | Wraca do sklepu albo już tam jest, zwykle po `Undeliverable`. |
+
 ## Przesyłka Amazon Shipping nie dotarła, zaginęła lub jest uszkodzona
 
 Twoim punktem kontaktu jest sklep internetowy, w którym złożono zamówienie. W Unii Europejskiej zgodnie z serwisem [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_pl.htm) sprzedawca odpowiada za dostawę oraz za wszelkie uszkodzenia towaru od chwili wysyłki aż do fizycznego odbioru przez ciebie.
@@ -41,7 +64,7 @@ W sprawach opóźnionej, niedoręczonej lub uszkodzonej przesyłki skontaktuj si
 
 Wklej numer albo link z `track.amazon` zawierający `/tracking/` i numer w [Peek](/). Peek sprawdza w publicznym trackerze Amazona, czy numer jest tam dostępny. Gdy Amazon potwierdzi przesyłkę, zobaczysz komunikat: „Publiczne śledzenie jest dostępne w Amazon Shipping. Peek będzie aktualizować informacje o tej dostawie.” Jeśli tracker nie zna numeru, Peek traktuje go jako prywatną dostawę [Amazon Logistics](carrier:amazon-logistics) widoczną po zalogowaniu w zamówieniach. Gdy zapytanie chwilowo się nie powiedzie, użyj przycisku „Sprawdź ponownie”. Na liście pod „Zmień przewoźnika” nie ma osobnej pozycji Amazon Shipping — jedyną drogą jest ten automatyczny test, bez podawania kodu pocztowego.
 
-Peek pokazuje aktualny status, oś czasu z miejscowością, regionem i krajem każdego skanu na mapie, przewidywany dzień dostawy (z wyjątkiem numerów `TBA`, `TBC` i `TBM`) oraz godzinę doręczenia w strefie twojego urządzenia („Godziny w twojej strefie czasowej: …”). Zamiast długich komunikatów Amazona wyświetla zwięzłe polskie etapy — takie jak „W doręczeniu” czy „Dostarczona”. Ponieważ publiczny tracker Amazona przechowuje historię przez 45 dni i jest jedynym źródłem danych, po wygaśnięciu udostępniania Peek informuje o tym i kończy odpytywanie (nie przełącza też paczki na innego kuriera).
+Peek pokazuje aktualny status, oś czasu z miejscowością, regionem i krajem każdego skanu na mapie, przewidywany dzień dostawy (z wyjątkiem numerów `TBR`) oraz godzinę doręczenia w strefie twojego urządzenia („Godziny w twojej strefie czasowej: …”). Zamiast długich komunikatów Amazona wyświetla zwięzłe polskie etapy — takie jak „W doręczeniu” czy „Dostarczona”. Ponieważ publiczny tracker Amazona przechowuje historię przez 45 dni i jest jedynym źródłem danych, po wygaśnięciu udostępniania Peek informuje o tym i kończy odpytywanie (nie przełącza też paczki na innego kuriera).
 
 Peek sprawdza aktualizacje nawet co 10 minut, gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, a w pozostałych przypadkach — oraz po dwóch dniach bez zmian lub po 12 godzinach na etapie „Zarejestrowana” bądź „Przyjęta przez przewoźnika” — co godzinę, a po siedmiu dniach bez nowości na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Gdy masz przesyłkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, na etapie „W doręczeniu” od 6:00 czasu lokalnego sprawdza nawet co 2 minuty. Może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
@@ -57,7 +80,7 @@ Nie ma osobnej polskiej witryny `track.amazon`: europejski tracker działa dla W
 
 ### Ile trwa dostawa Amazon Shipping?
 
-Jeśli tracker Amazona podaje przewidywany dzień doręczenia, Peek wyświetla go na karcie paczki (poza seriami `TBA`, `TBC` i `TBM`). Przy zakupach w UE, o ile nie umówiono się ze sklepem inaczej, towar powinien zostać dostarczony w ciągu maksymalnie 30 dni.
+Jeśli tracker Amazona podaje przewidywany dzień doręczenia, Peek wyświetla go na karcie paczki (poza serią `TBR`). Przy zakupach w UE, o ile nie umówiono się ze sklepem inaczej, towar powinien zostać dostarczony w ciągu maksymalnie 30 dni.
 
 :::sources
 - [About Amazon España: Carta anual a los accionistas 2023](https://www.aboutamazon.es/noticias/noticias-de-la-compania/carta-anual-a-los-accionistas-2023-de-nuestro-ceo-andy-jassy) – definicja Amazon Shipping jako sieci dostaw ostatniej mili Amazona dla przesyłek innych firm

@@ -20,6 +20,29 @@ O Peek reconhece estes formatos como códigos de rastreamento da Amazon:
 
 O detalhe: a Amazon Logistics, que entrega os pedidos da própria Amazon, usa exatamente os mesmos formatos. Apenas o rastreador público da Amazon consegue diferenciá-los, respondendo "não encontrado" para pedidos da própria Amazon. Se não encontrar nada e você comprou na própria Amazon, é uma entrega da [Amazon Logistics](carrier:amazon-logistics), normalmente acompanhada em Seus Pedidos. Um número de pedido como `408-2917364-8291057` não é um código de rastreamento. Sem código? A loja tem o número: veja [como encontrar o código de rastreamento](guide:find-tracking-number).
 
+## O que significam os status de rastreamento da Amazon Shipping
+
+Estes são os eventos que o Peek mostra em uma encomenda da Amazon Shipping, na ordem habitual. Alguns ficam em inglês:
+
+| Evento | O que significa para você |
+| --- | --- |
+| `Informações de envio recebidas` | A loja criou a etiqueta. A Amazon ainda não está com a encomenda. |
+| `Encomenda coletada` | A Amazon retirou a encomenda na loja. |
+| `Arrived at sorting center`, `Departed facility` | Chegou a um centro de triagem ou saiu dele. |
+| `Arrived at delivery center` | Está na base que entrega na sua região. |
+| `Saiu para entrega` | Está a caminho. Um `Departed facility` logo depois é a van saindo da base. |
+| `Entregue` | Chegou. Às vezes aparece o lugar: `Delivered to the letterbox`, por exemplo, é na caixa de correio. |
+
+Quando algo dá errado:
+
+| Evento | O que significa para você |
+| --- | --- |
+| `Entrega atrasada` | Está atrasada. |
+| `Problema na entrega` | A Amazon tentou entregar e não conseguiu. Ela diz que vai tentar de novo. |
+| `Problema com a encomenda` | Há um problema com o endereço, ou a encomenda foi danificada, recusada, cancelada ou perdida. Pergunte à loja o que acontece agora. |
+| `Undeliverable` | A Amazon desistiu desta entrega. Peça à loja um novo envio ou o reembolso. |
+| `Em devolução ao remetente` | Está voltando para a loja ou já chegou lá, em geral depois de `Undeliverable`. |
+
 ## Pacote Amazon Shipping não entregue, desaparecido ou extraviado
 
 Na Inglaterra, a Citizens Advice recomenda que, em compras online, você tente falar com o vendedor antes de reclamar com a transportadora ou pedir indenização a ela, pois costuma gerar um resultado melhor.
@@ -52,7 +75,7 @@ Sim. É o serviço de entregas da Amazon para outras empresas. Um SMS sobre um p
 
 ### Quanto tempo a Amazon Shipping leva para entregar?
 
-Quando o rastreador da Amazon informa uma data prevista de entrega, o Peek exibe essa data, exceto em códigos `TBA`, `TBC` e `TBM`.
+Quando o rastreador da Amazon informa uma data prevista de entrega, o Peek exibe essa data, exceto em códigos `TBR`.
 
 :::sources
 - [Amazon Shipping: Track a Package](https://track.amazon.co.uk/) – pedido feito na Amazon.co.uk ou em qualquer outro site, criação do envio pelo vendedor e serviços para empresas

@@ -3,7 +3,7 @@ title: Amazon Logistics 物流查询：TBA 单号、自提柜与客服
 description: 在亚马逊“我的订单”追踪 Amazon Logistics 包裹：TBA 单号是什么、地图追踪、自提柜与代收点、卖家，以及如何联系亚马逊。
 slug: amazon-logistics-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics 是亚马逊自有的派送网络，由配送服务合作伙伴（Delivery Service Partners）及 Amazon Flex 司机负责将亚马逊订单送到你家门口。你可以在下单的亚马逊网站进入“我的订单（Your Orders）”，点击“追踪包裹（Track Package）”查看物流。
@@ -26,6 +26,22 @@ Amazon Logistics 是亚马逊自有的派送网络，由配送服务合作伙伴
 | `UK4829173605` | 欧洲国家代码加 10 位数字（如 `UK`、`IE`、`FR`、`DE` 等）。 |
 
 需要注意两种易混淆的编号：像 `482-9173605-1482917` 这样的订单号不是追踪单号；其他两位字母加 10 位数字（例如 `US4829173605`）也不属于 Amazon Logistics 格式。完全找不到单号？请参阅 [如何查找追踪单号](guide:find-tracking-number)（英文）。
+
+## Amazon Logistics 物流状态是什么意思
+
+亚马逊的状态大多只是一个日期。下面是从 Amazon App 分享的链接页面上的文字，以及你添加该链接后 Peek 显示的状态：
+
+| 亚马逊显示 | 对你意味着什么 | Peek 显示 |
+| --- | --- | --- |
+| `Arriving tomorrow`、`Arriving Monday` | 包裹在路上，或即将发出。日期是预计的，可能会变。 | “运输中”；发出前为“已生成面单” |
+| `Arriving today` | 预计今天送达。只有当 Peek 显示“派送中”时，才说明亚马逊已通报包裹在派送员手上。 | “运输中”，随后“派送中” |
+| `Delivered today` | 亚马逊认为包裹已送达。没收到？请看[显示已送达却未收到](guide:delivered-not-received)。 | “已签收” |
+| `Delivered`（寄往 Locker 自提柜或代收点的包裹） | 包裹已到自提点，等你领取。请在期限前取走。 | “待取件” |
+| `Likely delivered` 加日期 | 亚马逊已无法继续追踪包裹，只是推测它已送达。如果你没收到，请联系亚马逊。 | 最后一个已知阶段 |
+| `Delivery date currently unavailable` | 包裹延误，亚马逊也没有新的日期。别再等，请联系亚马逊。 | “需要留意” |
+| `Cancelled` | 包裹正退回亚马逊，例如在门口被拒收。 | “需要留意” |
+
+亚马逊通常使用其站点的语言：在 amazon.de 上，`Ankunft heute` 就是 `Arriving today`。分享的链接不显示扫描记录和地点，最多给出一个送达时段，并会在送达几周后失效。
 
 ## Amazon Logistics 自提柜与代收点派送
 
@@ -55,7 +71,7 @@ Amazon Logistics 是亚马逊自有的派送网络，由配送服务合作伙伴
 
 ## 在 Peek 中查询 Amazon Logistics
 
-[Peek](/) 无法仅凭单号追踪 Amazon Logistics 包裹：亚马逊只在你的账户内，或通过你从 Amazon App 分享的链接展示包裹状态、轨迹和送达照片。粘贴上述单号或 track.amazon 链接后，Peek 会先查询亚马逊公开的 Amazon Shipping 追踪系统：若亚马逊返回记录，说明属于 [Amazon Shipping](carrier:amazon-shipping) 包裹或亚马逊替站外卖家承运的订单，Peek 会跟踪它：“Amazon Shipping 提供公开的物流信息。Peek 会及时更新这个包裹的动态。”若亚马逊不再提供历史记录，该条目也可保留作参考。
+[Peek](/) 无法仅凭单号追踪 Amazon Logistics 包裹：亚马逊只在你的账户内展示包裹轨迹和送达照片，从 Amazon App 分享的链接只给出状态和预计送达日期。粘贴上述单号或 track.amazon 链接后，Peek 会先查询亚马逊公开的 Amazon Shipping 追踪系统：若亚马逊返回记录，说明属于 [Amazon Shipping](carrier:amazon-shipping) 包裹或亚马逊替站外卖家承运的订单，Peek 会跟踪它：“Amazon Shipping 提供公开的物流信息。Peek 会及时更新这个包裹的动态。”若亚马逊不再提供历史记录，该条目也可保留作参考。
 
 否则 Peek 会提示“Peek 无法跟踪这个运单号：Amazon 只在你的 Amazon 账号里显示它的物流信息。”和“在 Amazon App 里打开包裹的物流跟踪，分享并选择 Peek，或把链接粘贴到 Peek。”，并提供“打开我的 Amazon 订单”，按单号前缀打开对应站点上的订单记录（`UK` 为 amazon.co.uk，`IE` 为 amazon.ie，`TBA` 为 amazon.com，`TBC` 为 amazon.ca，`TBM` 为 amazon.com.mx，`TBAU` 为 amazon.com.au，`TBR` 为 amazon.com.br）。若无法查询，可点“重新查询”。输入订单号时会显示“这看起来像 Amazon 订单号”。
 

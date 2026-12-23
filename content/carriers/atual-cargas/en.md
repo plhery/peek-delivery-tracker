@@ -3,7 +3,7 @@ title: Atual Cargas tracking: Brazil freight, redelivery & help
 description: Track an Atual Cargas road freight shipment across Brazil: how tracking works, weekday redelivery, pickup authorisation, 138 branches and WhatsApp support.
 slug: atual-cargas-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Track an Atual Cargas road-freight shipment across Brazil by pasting your tracking or AWB number into the box above and selecting Atual Cargas. Founded in 1998 in Palmas (Tocantins), Atual Cargas operates a national network across all Brazilian states — with more than 1,000 employees, 1,500 own-fleet vehicles, 1 million annual deliveries and over a hundred branches — transporting dry, LTL (*fracionada*) and dedicated loads for apparel, food and beverage, healthcare and industrial shippers. You can check a shipment on Atual Cargas's client tracking portal at [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento), via its 24-hour WhatsApp line `(11) 3908-0600`, or in Peek.
@@ -13,7 +13,7 @@ Track an Atual Cargas road-freight shipment across Brazil by pasting your tracki
 Atual Cargas identifies shipments by its fiscal/waybill document (AWB) or consignment number issued when the load is dispatched, and also sends automatic tracking emails upon AWB issuance. Because Atual Cargas's numeric codes do not use a single unique prefix:
 
 - **In Peek:** Paste the tracking/AWB number from the store's invoice or shipping confirmation into [Peek](/), tap "Change" (or "Change carrier" on the parcel screen) and choose **Atual Cargas**.
-- **On Atual Cargas's portal:** Open [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento) or check status 24 hours a day via WhatsApp `(11) 3908-0600` or your local branch listed at [atualcargas.com.br/unidades/](https://www.atualcargas.com.br/unidades/).
+- **On Atual Cargas's portal:** Open [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento) and enter the invoice (*nota fiscal*) number with the CPF or CNPJ of the sender, the recipient or whoever pays the freight: the portal has no field for a tracking number. You can also check status 24 hours a day via WhatsApp `(11) 3908-0600` or your local branch listed at [atualcargas.com.br/unidades/](https://www.atualcargas.com.br/unidades/).
 
 Spaces and dashes don't matter when you paste the number into Peek. If you don't have your number yet, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 

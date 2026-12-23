@@ -3,7 +3,7 @@ title: Amazon Logistics sporing: hvor du finner pakken og hjelp
 description: Spor en Amazon Logistics-ordre i Your Orders: TBA- og UK/DE/FR-numre, Amazon Map Tracking, Amazon Lockers (3 dager) og Counters, A-to-z Guarantee og kontakt.
 slug: amazon-logistics-sporing
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics er Amazons eget leveringsnettverk for siste mil, som bruker Delivery Service Partners og Amazon Flex-sjåfører til å levere Amazon-ordrer til døren din. Spor Amazon-ordren i Your Orders (via Returns & Orders på nettsiden eller personikonet i Amazon-appen) og velg Track Package — der aktiveres også Amazon Map Tracking når sjåføren er 10 stopp unna.
@@ -26,6 +26,22 @@ Dette er formatene Peek kjenner igjen som Amazon Logistics:
 | `UK4829173654` | En europeisk landkode og 10 sifre (`UK`, `IE`, `FR`, `DE` og flere). |
 
 To numre som kan forveksles: Et ordrenummer som `482-9173654-8291736` er ikke et sporingsnummer. Og to andre bokstaver fulgt av 10 sifre, som `US4829173654`, er ikke et Amazon Logistics-format. Har du ikke noe nummer? Se [hvordan du finner sporingsnummeret](guide:find-tracking-number) (engelsk).
+
+## Hva statusene hos Amazon Logistics betyr
+
+Statusen til Amazon er som regel bare en dag. Dette er ordene på siden bak en lenke du deler fra Amazon-appen, og det Peek viser når du legger til lenken:
+
+| Amazon skriver | Hva det betyr for deg | Peek viser |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Pakken er på vei eller sendes snart. Dagen er et anslag og kan endre seg. | "In transit", eller "Label created" før den sendes |
+| `Arriving today` | Den ventes i dag. Først når Peek viser "Out for delivery", har Amazon meldt at budet har den. | "In transit", deretter "Out for delivery" |
+| `Delivered today` | For Amazon er pakken levert. Er den ikke der? Se [levert men ikke mottatt](guide:delivered-not-received). | "Delivered" |
+| `Delivered` for en pakke til en Locker eller et hentested | Den er kommet frem dit og venter på deg. Hent den før fristen går ut. | "Ready for pickup" |
+| `Likely delivered` og en dag | Amazon kan ikke lenger følge pakken og antar bare at den har kommet frem. Har du den ikke, kontakt Amazon. | Det siste kjente trinnet |
+| `Delivery date currently unavailable` | Pakken er forsinket, og Amazon har ingen ny dato. Kontakt Amazon i stedet for å vente. | "Needs attention" |
+| `Cancelled` | Pakken går tilbake til Amazon, for eksempel fordi den ble avvist ved døren. | "Needs attention" |
+
+Amazon skriver som regel på språket til nettstedet sitt: på amazon.de betyr `Ankunft heute` "Arriving today". En delt lenke viser verken skanninger eller steder, høyst et tidsrom, og slutter å virke noen uker etter leveringen.
 
 ## Levering med Amazon Logistics til Lockers og Counters
 
@@ -55,7 +71,7 @@ Amazon Customer Service håndterer spørsmål om ordrene dine. På Amazon.co.uk:
 
 ## Amazon Logistics-sporing i Peek
 
-[Peek](/) kan ikke spore en Amazon Logistics-pakke ut fra nummeret: Amazon viser status, historikk og leveringsbilde bare inne på kontoen din, eller via en lenke du deler fra Amazon-appen. Limer du inn et slikt nummer eller en track.amazon-lenke, sjekker Peek først Amazons offentlige Amazon Shipping-sporing. Hvis Amazon svarer, gjelder det en [Amazon Shipping](carrier:amazon-shipping)-pakke, eller et kjøp utenfor Amazon som Amazon sender for selgeren, og Peek sporer den: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Hvis Amazon ikke lenger gir historikk, kan den lagres som referanse.
+[Peek](/) kan ikke spore en Amazon Logistics-pakke ut fra nummeret: Amazon viser historikk og leveringsbilde bare inne på kontoen din, og en lenke du deler fra Amazon-appen, gir bare status og forventet dag. Limer du inn et slikt nummer eller en track.amazon-lenke, sjekker Peek først Amazons offentlige Amazon Shipping-sporing. Hvis Amazon svarer, gjelder det en [Amazon Shipping](carrier:amazon-shipping)-pakke, eller et kjøp utenfor Amazon som Amazon sender for selgeren, og Peek sporer den: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Hvis Amazon ikke lenger gir historikk, kan den lagres som referanse.
 
 Ellers viser Peek meldingen "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." og "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.", og knappen "Open my Amazon orders", som åpner ordrehistorikken på nettstedet nummeret peker til: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA`, amazon.ca for `TBC`, amazon.com.mx for `TBM`, amazon.com.au for `TBAU` og amazon.com.br for `TBR`. Hvis sjekken ikke kan kjøres, trykker du "Check again". Et ordrenummer gir meldingen "That looks like an Amazon order number".
 

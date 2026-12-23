@@ -3,7 +3,7 @@ title: Amazon Logistics követés: hol nézd meg és mit tegyél
 description: Kövess Amazon Logistics rendelést a Your Orders alatt: TBA és UK/DE/FR számok, Amazon Map Tracking, Amazon Locker (3 nap) és Counter, A-to-z és kapcsolat.
 slug: amazon-logistics-csomagkovetes
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Az Amazon Logistics az Amazon saját utolsó mérföldes kézbesítési hálózata, amely Delivery Service Partners partnerekkel és Amazon Flex sofőrökkel viszi el az Amazon-rendeléseket az ajtódig. Kövesd Amazon-rendelésedet a Your Orders oldalon (a weboldalon a Returns & Orders menüponton vagy az Amazon alkalmazás személy ikonján keresztül), és válaszd a Track Package opciót — ahol az Amazon Map Tracking is elindul, amint a sofőr 10 megállóra van.
@@ -26,6 +26,22 @@ Ezeket a formátumokat ismeri fel a Peek Amazon Logisticsként:
 | `UK0000000000` | Európai országkód és 10 számjegy (`UK`, `IE`, `FR`, `DE` és mások). |
 
 Két hasonló forma. Egy olyan rendelésszám, mint `000-0000000-0000000`, nem nyomkövetési szám. És két más betű, amelyet 10 számjegy követ — például `US0000000000` — sem Amazon Logistics-formátum. Egyáltalán nincs számod? Nézd meg, [hogyan találhatod meg a nyomkövetési számodat](guide:find-tracking-number).
+
+## Mit jelentenek az Amazon Logistics állapotai
+
+Az Amazonnál az állapot többnyire csak egy nap. Ezek a szavak állnak azon az oldalon, amelyet az Amazon alkalmazásból megosztott link nyit meg, és ezt mutatja a Peek, ha hozzáadod a linket:
+
+| Az Amazon ezt írja | Mit jelent neked | A Peek ezt mutatja |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | A csomag úton van, vagy hamarosan elindul. A nap becslés, és változhat. | „In transit”, indulás előtt „Label created” |
+| `Arriving today` | Mára várható. Csak akkor jelezte az Amazon, hogy a futárnál van, ha a Peek azt írja: „Out for delivery”. | „In transit”, majd „Out for delivery” |
+| `Delivered today` | Az Amazon szerint a csomagot kézbesítették. Nincs ott? Lásd: [kézbesítve, de nem érkezett meg](guide:delivered-not-received). | „Delivered” |
+| `Delivered`, ha a csomag Lockerbe vagy átvevőpontra ment | Odaért, és rád vár. Vedd át, mielőtt lejár a határidő. | „Ready for pickup” |
+| `Likely delivered` és egy nap | Az Amazon már nem tudja követni a csomagot, és csak feltételezi, hogy megérkezett. Ha nincs nálad, fordulj az Amazonhoz. | Az utolsó ismert állapot |
+| `Delivery date currently unavailable` | A csomag késik, és az Amazon nem ad meg új napot. Várakozás helyett fordulj az Amazonhoz. | „Needs attention” |
+| `Cancelled` | A csomag visszamegy az Amazonhoz, például mert az ajtóban nem vették át. | „Needs attention” |
+
+Az Amazon általában a webhelye nyelvén ír: az amazon.de oldalon az `Ankunft heute` azt jelenti, hogy `Arriving today`. A megosztott link nem mutat szkenneléseket és helyeket, legfeljebb egy idősávot, és néhány héttel a kézbesítés után megszűnik működni.
 
 ## Amazon Logistics kézbesítés Locker és Counter pontokra
 
@@ -55,7 +71,7 @@ A rendeléseiddel kapcsolatos kérdéseket az Amazon ügyfélszolgálata kezeli.
 
 ## Amazon Logistics követése a Peekben
 
-A [Peek](/) nem tud Amazon Logistics csomagot követni a száma alapján: az Amazon csak a fiókodban, vagy az Amazon alkalmazásból megosztott linken keresztül mutatja annak állapotát, előzményeit és fotóját. Illeszd be ezen számok egyikét vagy egy track.amazon linket, és a Peek először az Amazon nyilvános Amazon Shipping követőjét ellenőrzi. Ha az Amazon válaszol, az egy [Amazon Shipping](carrier:amazon-shipping) csomag, vagy egy Amazonon kívüli eladás, amelyet az Amazon szállít az eladó helyett, és a Peek követi: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ha az Amazon már nem adja ki az előzményeit, hivatkozásként megmaradhat.
+A [Peek](/) nem tud Amazon Logistics csomagot követni a száma alapján: az Amazon csak a fiókodban mutatja a csomag előzményeit és fotóját, az Amazon alkalmazásból megosztott link pedig csak az állapotot és a várható napot adja meg. Illeszd be ezen számok egyikét vagy egy track.amazon linket, és a Peek először az Amazon nyilvános Amazon Shipping követőjét ellenőrzi. Ha az Amazon válaszol, az egy [Amazon Shipping](carrier:amazon-shipping) csomag, vagy egy Amazonon kívüli eladás, amelyet az Amazon szállít az eladó helyett, és a Peek követi: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ha az Amazon már nem adja ki az előzményeit, hivatkozásként megmaradhat.
 
 Ellenkező esetben a Peek azt írja: „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.” és „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.”, és felkínálja az „Open my Amazon orders” gombot, amely megnyitja a rendelési előzményeket a szám által jelzett oldalon: amazon.co.uk a `UK`, amazon.ie az `IE`, amazon.com a `TBA`, amazon.ca a `TBC`, amazon.com.mx a `TBM`, amazon.com.au a `TBAU` és amazon.com.br a `TBR` számokhoz. Ha az ellenőrzés nem fut le, koppints a „Check again” gombra. Rendelésszámra a „That looks like an Amazon order number” üzenet jelenik meg.
 

@@ -3,7 +3,7 @@ title: Amazon Logistics tracking: gdzie śledzić paczkę Amazon
 description: Paczka Amazon Logistics: gdzie ją śledzić na Amazon.pl, jakie numery rozpoznaje Peek, co zrobić, gdy nie dotarła, i jak bezpiecznie skontaktować się z Amazonem.
 slug: amazon-logistics-sledzenie-przesylki
 published: 2026-10-11
-updated: 2026-11-14
+updated: 2026-12-23
 ---
 
 Amazon Logistics (AMZL) to własna sieć dostaw Amazona: w stacjach dostawczych paczki są sortowane według tras, a ostatni etap dostawy przejmują partnerzy Amazona. Publicznej strony śledzenia nie ma. Paczkę z Amazon.pl śledzisz na swoim koncie, na stronie zamówień: w serwisie Amazon.pl albo w aplikacji Amazon.
@@ -21,6 +21,22 @@ Takie kształty numerów Peek rozpoznaje jako Amazon Logistics:
 | `TBR482917364` | `TBR` i 9 cyfr: numer Amazona z Brazylii. |
 
 Uwaga na podobne numery: numer zamówienia w rodzaju `000-0000000-0000000` nie jest numerem śledzenia, a inne dwie litery z 10 cyframi, np. `US0000000000`, to nie kształt Amazon Logistics. Nie masz numeru? Zobacz, [gdzie znaleźć numer przesyłki](guide:find-tracking-number).
+
+## Co oznaczają statusy Amazon Logistics
+
+Status w Amazonie to najczęściej po prostu dzień. Oto słowa ze strony, którą otwiera link udostępniony z aplikacji Amazon, i to, co pokazuje Peek, gdy dodasz taki link (podajemy angielskie wersje; amazon.pl pokazuje je po polsku):
+
+| Amazon pisze | Co to znaczy dla ciebie | Peek pokazuje |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Paczka jest w drodze albo zaraz wyruszy. Dzień jest szacowany i może się zmienić. | „W transporcie”, a przed wysłaniem „Zarejestrowana” |
+| `Arriving today` | Powinna przyjść dzisiaj. Dopiero gdy Peek pokazuje „W doręczeniu”, Amazon zgłosił, że ma ją kurier. | „W transporcie”, potem „W doręczeniu” |
+| `Delivered today` | Według Amazona paczka jest doręczona. Nie ma jej? Zobacz [paczka doręczona, a jej nie ma](guide:delivered-not-received). | „Dostarczona” |
+| `Delivered` przy paczce do Paczkomatu, Lockera lub punktu odbioru | Dotarła tam i czeka na ciebie. Odbierz ją przed upływem terminu. | „Do odbioru” |
+| `Likely delivered` i dzień | Amazon nie może już śledzić paczki i tylko zakłada, że dotarła. Jeśli jej nie masz, napisz do Amazona. | Ostatni znany etap |
+| `Delivery date currently unavailable` | Paczka się spóźnia, a Amazon nie ma nowego terminu. Napisz do Amazona, zamiast czekać. | „Wymaga uwagi” |
+| `Cancelled` | Paczka wraca do Amazona, na przykład dlatego, że nie przyjęto jej przy drzwiach. | „Wymaga uwagi” |
+
+Amazon zwykle pisze w języku swojej strony: na amazon.de `Ankunft heute` to „Arriving today”. Udostępniony link nie pokazuje skanów ani miejsc, najwyżej przedział godzin, i przestaje działać kilka tygodni po doręczeniu.
 
 ## Dostawa z Amazon.pl: pod drzwi, do Paczkomatu lub punktu odbioru
 
@@ -48,7 +64,7 @@ W sprawie paczki kontaktujesz się z obsługą klienta Amazona, a przy zakupie o
 
 ## Amazon Logistics tracking w Peek
 
-[Peek](/) nie śledzi paczki Amazon Logistics po samym numerze: Amazon pokazuje jej status, historię i zdjęcie tylko na twoim koncie albo przez link udostępniony z aplikacji Amazon. Gdy wkleisz taki numer albo link z track.amazon, Peek najpierw sprawdza publiczne śledzenie Amazon Shipping. Jeśli Amazon odpowie, to przesyłka Amazon Shipping albo przesyłka ze sprzedaży poza Amazonem, którą Amazon wysyła w imieniu sprzedawcy, i Peek ją śledzi: „Publiczne śledzenie jest dostępne w Amazon Shipping. Peek będzie aktualizować informacje o tej dostawie.” Jeśli Amazon nie udostępnia już historii, możesz zachować przesyłkę jako informację.
+[Peek](/) nie śledzi paczki Amazon Logistics po samym numerze: Amazon pokazuje jej historię i zdjęcie tylko na twoim koncie, a link udostępniony z aplikacji Amazon podaje jedynie status i przewidywany dzień. Gdy wkleisz taki numer albo link z track.amazon, Peek najpierw sprawdza publiczne śledzenie Amazon Shipping. Jeśli Amazon odpowie, to przesyłka Amazon Shipping albo przesyłka ze sprzedaży poza Amazonem, którą Amazon wysyła w imieniu sprzedawcy, i Peek ją śledzi: „Publiczne śledzenie jest dostępne w Amazon Shipping. Peek będzie aktualizować informacje o tej dostawie.” Jeśli Amazon nie udostępnia już historii, możesz zachować przesyłkę jako informację.
 
 W przeciwnym razie Peek wyświetla „Peek nie może śledzić tego numeru: Amazon pokazuje śledzenie tylko na twoim koncie Amazon.” oraz „W aplikacji Amazon otwórz śledzenie paczki, udostępnij je i wybierz Peek albo wklej link w Peek.” i pokazuje przycisk „Otwórz moje zamówienia Amazon”. Otwiera on historię zamówień na stronie, na którą wskazuje numer: amazon.pl dla `PL`, amazon.de dla `DE` i `AT`, amazon.co.uk dla `UK`, amazon.com dla `TBA`, amazon.ca dla `TBC`, amazon.com.mx dla `TBM`, amazon.com.au dla `TBAU` oraz amazon.com.br dla `TBR`. Gdy sprawdzenie się nie uda, kliknij „Sprawdź ponownie”. Numer zamówienia dostaje komunikat „To wygląda na numer zamówienia Amazon”.
 

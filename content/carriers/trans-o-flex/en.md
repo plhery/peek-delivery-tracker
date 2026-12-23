@@ -3,23 +3,37 @@ title: trans-o-flex tracking: status, insight app and contact
 description: Track a trans-o-flex shipment in Germany and Austria: barcode links, delivery hours (Mon–Sat), insight app, drop-off rules and hotline +49 6201 988 222.
 slug: trans-o-flex-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Track a trans-o-flex parcel or pallet across Germany and Austria by pasting your trans-o-flex barcode number or tracking link into the box above. Part of the international [GEODIS](carrier:geodis) Group, trans-o-flex Express GmbH & Co. KGaA (headquartered in Weinheim, Germany) specialises in B2B combined parcel and pallet express (`Kombifracht`) for pharmaceuticals, healthcare, cosmetics and consumer electronics, including EU GDP-compliant active temperature control (`15–25 °C` and `2–8 °C`), and delivers across 38 European countries via [EURODIS](carrier:eurodis). You can check a shipment on [trans-o-flex.com/sendungsverfolgung/tracking](https://www.trans-o-flex.com/sendungsverfolgung/tracking), via the **trans-o-flex insight** recipient app (with postcode and house number), or in Peek.
 
 ## trans-o-flex tracking number: what it looks like
 
-trans-o-flex shipments carry a barcode / consignment number — commonly an 11-digit and 13-digit barcode pair (24 digits total, written with or without a hyphen). With invented digits:
+A trans-o-flex barcode has 24 digits, often written as 11 digits, a hyphen and 13 digits. With invented digits:
 
 | Input | What it is |
 | --- | --- |
-| `48291736051-4829173605142` | 24-digit trans-o-flex barcode (11 digits and 13 digits, with or without the hyphen). Because bare long numeric codes match other carriers, paste the full tracking link or tap "Change" and choose trans-o-flex manually. |
-| `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=48291736051-4829173605142&type=barcode` | Full trans-o-flex tracking link containing `ref=`: Peek selects trans-o-flex straight away and extracts the barcode number automatically. |
+| `48291736051-4829174910115` | The 24-digit barcode. In many of them the last seven digits are `49` and the delivery postcode, here 10115. |
+| `48291736051482917` | The same barcode without the postcode part: 17 digits. |
+| `4829173605` | The shipment's ten-digit reference, which some senders give instead. |
+| `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=48291736051-4829174910115&type=barcode` | A trans-o-flex tracking link. It can also carry your postcode (`zip`) and house number (`streetno`). |
 
 Spaces and hyphens don't matter when you paste the barcode into Peek.
 
 **Where to find it.** The sender (supplier, pharmacy wholesaler or B2B shop) emails your shipment number or trans-o-flex tracking link upon dispatch. On trans-o-flex's own guest tracker (`trans-o-flex insight`), checking an individual shipment without an account requires your **tracking number, postcode and house number**. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+
+## What trans-o-flex tracking statuses mean
+
+trans-o-flex's tracker shows a shipment's progress in five steps, in German:
+
+| trans-o-flex says | What it means for you | Peek shows |
+| --- | --- | --- |
+| `Sendung an trans-o-flex übergeben` | The sender has handed the shipment over. | "Received by carrier" |
+| `Sendung ist unterwegs zum Zustellzentrum` | It's on its way to the delivery centre. | "In transit" |
+| `Sendung wird im Zustellzentrum bearbeitet` | It's at the delivery centre and hasn't left for your address yet. | "In transit" |
+| `Sendung in Zustellung` | It's in the van. The tracker can show you where the van is. | "Out for delivery" |
+| `Sendung zugestellt` | It has been delivered. | "Delivered" |
 
 ## Delivery hours, attempts, drop-off rules and trans-o-flex insight
 
@@ -52,12 +66,16 @@ As read on 28 November 2026, trans-o-flex's [Contact](https://www.trans-o-flex.c
 
 ## Track a trans-o-flex shipment with Peek
 
-- **A trans-o-flex tracking link:** Paste a `trans-o-flex.com/sendungsverfolgung/tracking?ref=…` link (with an 11-and-13-digit barcode, for example `48291736051-4829173605142`, invented) into [Peek](/). Peek selects trans-o-flex straight away and extracts the barcode.
-- **A bare barcode number:** Paste the number into Peek; because long numeric barcodes are shared with other carriers, Peek shows "Checking tracking services…". Tap "Change" (or "Change carrier" on the parcel screen) and select trans-o-flex.
+- **A trans-o-flex tracking link:** Paste a `trans-o-flex.com/sendungsverfolgung/tracking?ref=…` link into [Peek](/). With the 24-digit barcode in it, or a ten-digit reference and your postcode, Peek picks trans-o-flex straight away. If the link also carries your house number, you have nothing else to type.
+- **A number alone:** Paste it into Peek. For a barcode with `49` and the postcode at the end, Peek suggests trans-o-flex first. For any other number, tap "Change" (or "Change carrier" on the parcel screen) and choose trans-o-flex.
 
-Peek tracks trans-o-flex through universal tracking providers (without querying trans-o-flex's recipient insight portal directly) and maps returned scans to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Temperature curves, Ident-Service QR codes and drop-off agreements stay inside `trans-o-flex insight`. Tap "Open the trans-o-flex website" to open your barcode directly on `trans-o-flex.com`, or "Get help from trans-o-flex" to open trans-o-flex's FAQ and help page.
+trans-o-flex shows a shipment only with the delivery postcode and the house number, so Peek's website asks for both, or for the house number alone when the barcode already holds the postcode. Both are optional. With them, Peek reads trans-o-flex's own tracker: the status, the scans and their places, the expected day, and the recipient's name and address. Without them, Peek asks tracking services, which may know less. If you left the house number out, the parcel's page offers "Add the house number". In Peek's iPhone, Mac and Android apps, paste a trans-o-flex link that carries both instead.
 
-While no scans have been published yet, Peek shows "Waiting for trans-o-flex" and keeps checking. Because trans-o-flex runs through universal tracking providers, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today while you have the parcel open or notifications are on; without an account, unopened for an hour and without alerts, daily once the newest scan is over 14 days old; every 6 hours after seven days without news at "Label created"). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to trans-o-flex yet."
+Peek uses the house number only to ask trans-o-flex. It's never sent to tracking services and doesn't appear in a link you share. Temperature curves, Ident-Service QR codes and drop-off agreements stay in `trans-o-flex insight`. "Open the trans-o-flex website" opens its tracker with your number filled in, and "Get help from trans-o-flex" opens its FAQ.
+
+While there are no scans yet, Peek shows "Waiting for trans-o-flex" and keeps checking. While trans-o-flex's own tracker answers, Peek checks up to every 10 minutes when you have the parcel open or on its delivery day with notifications on (every 2 minutes from 6 a.m. on the day it's out for delivery), and hourly otherwise. When only tracking services answer, it checks hourly, every 3 hours once a day passes without a new scan, and every 15 minutes on the day it's out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date, such as "No tracking update since Mon 12 Oct". After more than three weeks, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." While the shipment is still on "Label created", Peek says "The sender hasn’t handed it to trans-o-flex yet." instead.
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot arrange drop-off permissions, branch pickups or address changes.
 
@@ -88,5 +106,5 @@ Call consignee customer service in Germany on `+49 6201 988 222` (Mon–Fri 07:0
 - [trans-o-flex: Questions and Answers (EN / DE)](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – delivery hours (Mon–Fri 8am–5pm, Sat 7am–2pm), non-binding ETA, no pre-call, branch pickup (excl. 2–8 °C), drop-off authorisation via insight app, sender-only address changes/claims/3rd ThermoMed attempt
 - [trans-o-flex: trans-o-flex insight (DE)](https://www.trans-o-flex.com/e-services/empfaenger-app-trans-o-flex-insight/) – guest tracking (number + postcode + house number), postal `insightTAN` (5 days), 14-day history, temperature curves, Ident-Service QR, delivery attempts (1 Express DE / 2 ThermoMed DE & AT), no neighbour/Packstation, sender-only returns
 - [trans-o-flex: Contact & Imprint (EN / DE)](https://www.trans-o-flex.com/en/contact/) – consignee phone `+49 6201 988 222`, sales `+49 6201 988 444`, Austria `+43 2245 205 0` (`CS.Austria@thermomed.tof.at`), 48-hour working-day complaint response, B2B § 14 BGB notice, Weinheim & Großebersdorf addresses
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – universal tracking mode (`adapter: "universal"`), empty `detectionRules`, `sendungsverfolgung/tracking?ref=` link rule (`\d{11}-?\d{13}`), tracking and help URLs
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the shapes of trans-o-flex numbers and links, the tracker's five steps, what Peek reads with the postcode and house number
 :::

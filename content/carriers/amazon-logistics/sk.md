@@ -3,7 +3,7 @@ title: Amazon Logistics sledovanie zásielok: kde hľadať a pomoc
 description: Sledujte zásielku Amazon Logistics v Your Orders: čísla TBA a UK/DE/FR, Amazon Map Tracking, Amazon Locker (3 dni) a Counter, záruka A-to-z a kontakt.
 slug: amazon-logistics-sledovanie-zasielok
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics je vlastná doručovacia sieť Amazonu na poslednú míľu, ktorá prostredníctvom Delivery Service Partners a vodičov Amazon Flex doručuje objednávky Amazonu priamo k vašim dverám. Svoju objednávku sledujte v sekcii Your Orders (cez Returns & Orders na webe alebo ikonu postavy v aplikácii Amazon) a zvoľte Track Package — práve tam sa aktivuje aj Amazon Map Tracking, keď je vodič 10 zastávok od vás.
@@ -27,6 +27,22 @@ Toto sú formáty, ktoré Peek rozpoznáva ako Amazon Logistics:
 
 Dva podobné kódy, ktoré sa mýlia: Číslo objednávky ako `482-9173654-8291736` nie je sledovacie číslo. Ani dve iné písmená s 10 číslicami, napríklad `US4829173654`, nie sú formátom Amazon Logistics. Nemáte vôbec žiadne číslo? Pozrite si [ako nájsť sledovacie číslo](guide:find-tracking-number) (anglicky).
 
+## Čo znamenajú stavy Amazon Logistics
+
+Stav v Amazone je väčšinou jednoducho deň. Toto sú slová zo stránky, ktorú otvorí odkaz zdieľaný z aplikácie Amazon, a to, čo Peek ukáže, keď ten odkaz pridáte:
+
+| Amazon píše | Čo to znamená pre vás | Peek ukazuje |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Balík je na ceste alebo sa čoskoro odošle. Deň je odhad a môže sa zmeniť. | „In transit“, pred odoslaním „Label created“ |
+| `Arriving today` | Má doraziť dnes. Až keď Peek ukáže „Out for delivery“, Amazon ohlásil, že ho má vodič. | „In transit“, potom „Out for delivery“ |
+| `Delivered today` | Podľa Amazonu je balík doručený. Nie je tu? Pozrite [doručené, ale nedostané](guide:delivered-not-received). | „Delivered“ |
+| `Delivered` pri balíku do boxu Locker alebo na výdajné miesto | Dorazil tam a čaká na vás. Vyzdvihnite ho, kým neuplynie lehota. | „Ready for pickup“ |
+| `Likely delivered` a deň | Amazon už balík nevie sledovať a len predpokladá, že dorazil. Ak ho nemáte, obráťte sa na Amazon. | Posledný známy stav |
+| `Delivery date currently unavailable` | Balík mešká a Amazon neuvádza nový termín. Nečakajte a obráťte sa na Amazon. | „Needs attention“ |
+| `Cancelled` | Balík sa vracia Amazonu, napríklad preto, že ho pri dverách odmietli. | „Needs attention“ |
+
+Amazon zvyčajne píše v jazyku svojho webu: na amazon.de znamená `Ankunft heute` to isté čo `Arriving today`. Zdieľaný odkaz neukazuje skeny ani miesta, nanajvýš časové okno, a pár týždňov po doručení prestane fungovať.
+
 ## Doručenie Amazon Logistics do boxov Locker a výdajní Counter
 
 V Spojenom kráľovstve si môžete nechať objednávku z Amazonu doručiť namiesto domov do boxu Amazon Locker alebo na pult Amazon Counter.
@@ -37,7 +53,7 @@ V Spojenom kráľovstve si môžete nechať objednávku z Amazonu doručiť nami
 
 ## Balík Amazon Logistics nedoručený alebo oneskorený
 
-**Oneskorenie alebo strata.** Po odoslaní objednávky ju už nemôžete zrušiť, ale môžete balík pri doručení odmietnuť alebo ho po prevzatí vrátiť. Čo robiť ďalej: [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating), [zmeškané doručenia](guide:missed-delivery), [doručené, ale neprevzaté](guide:delivered-not-received) a [vrátené odosielateľovi](guide:returned-to-sender) (všetko v angličtine).
+**Oneskorenie alebo strata.** Po odoslaní objednávky ju už nemôžete zrušiť, ale môžete balík pri doručení odmietnuť alebo ho po prevzatí vrátiť. Čo robiť ďalej: [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating), [zmeškané doručenia](guide:missed-delivery), [doručené, ale nedostané](guide:delivered-not-received) a [vrátené odosielateľovi](guide:returned-to-sender) (všetko v angličtine).
 
 **Predajcovia na Marketplace.** Predajca, ktorý objednávku odosiela sám, rieši vlastný zákaznícky servis; ak bola ponuka oprávnená pre Prime, Amazon odporúča kontaktovať priamo Amazon Customer Service. Predajcu kontaktujete cez View Your Item pri objednávke v Your Orders a následne Contact Seller. Predajcovia majú odpovedať do dvoch pracovných dní a ich správy nájdete v Message Centre. Ak žiadate vrátenie peňazí a predajca neodpovedal do 48 hodín, väčšinu objednávok z Marketplace kryje záruka A-to-z Guarantee, ktorá pokrýva včasné doručenie aj stav tovaru: nárok uplatňujete priamo u Amazonu. Kto odosiela jednotlivé typy objednávok: [sledovanie objednávky Amazon](guide:amazon-orders) (anglicky).
 
@@ -55,7 +71,7 @@ Otázky k objednávkam vybavuje Amazon Customer Service. Na Amazon.co.uk:
 
 ## Sledovanie Amazon Logistics v Peeku
 
-[Peek](/) nedokáže sledovať balík Amazon Logistics podľa jeho čísla: Amazon zobrazuje jeho stav, históriu aj fotografiu iba vo vašom účte alebo cez odkaz zdieľaný z aplikácie Amazon. Keď vložíte jedno z týchto čísel alebo odkaz track.amazon, Peek najprv skontroluje verejný sledovač Amazon Shipping. Ak Amazon odpovie, ide o zásielku [Amazon Shipping](carrier:amazon-shipping) alebo nákup mimo Amazonu, ktorý Amazon prepravuje pre predajcu, a Peek ju sleduje: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ak Amazon históriu už neposkytuje, zásielka môže zostať uložená ako referencia.
+[Peek](/) nedokáže sledovať balík Amazon Logistics podľa jeho čísla: Amazon zobrazuje jeho históriu aj fotografiu iba vo vašom účte a odkaz zdieľaný z aplikácie Amazon uvádza len stav a očakávaný deň. Keď vložíte jedno z týchto čísel alebo odkaz track.amazon, Peek najprv skontroluje verejný sledovač Amazon Shipping. Ak Amazon odpovie, ide o zásielku [Amazon Shipping](carrier:amazon-shipping) alebo nákup mimo Amazonu, ktorý Amazon prepravuje pre predajcu, a Peek ju sleduje: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ak Amazon históriu už neposkytuje, zásielka môže zostať uložená ako referencia.
 
 Inak Peek zobrazí „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ a „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ a tlačidlo „Open my Amazon orders“, ktoré otvorí históriu objednávok na webe podľa čísla: amazon.co.uk pre `UK`, amazon.ie pre `IE`, amazon.com pre `TBA`, amazon.ca pre `TBC`, amazon.com.mx pre `TBM`, amazon.com.au pre `TBAU` a amazon.com.br pre `TBR`. Ak kontrolu nemožno spustiť, ťuknite na „Check again“. Pri čísle objednávky sa zobrazí „That looks like an Amazon order number“.
 

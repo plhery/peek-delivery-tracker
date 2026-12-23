@@ -3,7 +3,7 @@ title: Rastreio Atual Cargas: encomendas, nova entrega e contato
 description: Rastreio Atual Cargas em todo o Brasil: como acompanhar sua carga rodoviária, reagendar entrega, autorização de retirada, unidades e WhatsApp (11) 3908-0600.
 slug: rastreio-atual-cargas
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Faça o rastreio da sua carga ou encomenda da **Atual Cargas** em todo o Brasil colando o número da remessa ou documento fiscal (AWB) no campo acima e selecionando Atual Cargas. Fundada em 1998 em Palmas (Tocantins), a Atual Cargas atua em todos os estados brasileiros no transporte rodoviário de cargas secas, fracionadas e dedicadas — com mais de 1.000 colaboradores, frota própria de 1,5 mil veículos, 1 milhão de entregas por ano e mais de cem unidades. Você pode consultar sua remessa no portal [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento), pelo WhatsApp 24 horas `(11) 3908-0600` ou acompanhar automaticamente no Peek.
@@ -13,7 +13,7 @@ Faça o rastreio da sua carga ou encomenda da **Atual Cargas** em todo o Brasil 
 A Atual Cargas acompanha as remessas pelo número da remessa / documento fiscal (AWB) emitido no despacho e envia também atualizações automáticas por e-mail a partir da emissão do AWB. Como esses códigos não seguem um prefixo único exclusivo:
 
 - **No Peek:** Cole o número da remessa ou AWB enviado pela loja no [Peek](/), toque em "Trocar" (ou "Trocar transportadora" na tela da encomenda) e selecione **Atual Cargas**.
-- **No site da Atual Cargas:** Acesse [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento), consulte 24 horas pelo WhatsApp `(11) 3908-0600` ou fale com a filial da sua região em [atualcargas.com.br/unidades/](https://www.atualcargas.com.br/unidades/).
+- **No site da Atual Cargas:** Acesse [cliente.atualcargas.com.br/rastreamento](https://cliente.atualcargas.com.br/rastreamento) e informe o número da nota fiscal com o CPF ou CNPJ do remetente, do destinatário ou do pagador do frete: o portal não tem campo para número de rastreio. Você também pode consultar 24 horas pelo WhatsApp `(11) 3908-0600` ou fale com a filial da sua região em [atualcargas.com.br/unidades/](https://www.atualcargas.com.br/unidades/).
 
 Espaços e hífens não atrapalham ao colar o código no Peek. Se ainda não tiver o número, veja [como encontrar o número de rastreio](guide:find-tracking-number) e [formatos de número de rastreio](guide:tracking-number-formats) (em português de Portugal).
 

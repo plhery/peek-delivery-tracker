@@ -21,6 +21,29 @@ Diese Formen erkennt Peek (alle Ziffern erfunden):
 
 Der Haken: Amazon Logistics, das Amazons eigene Bestellungen ausliefert, nutzt genau dieselben Formen. Nur Amazons Tracker trennt die beiden, denn er kennt nur Amazon-Shipping-Pakete und meldet für alle anderen „nicht gefunden“. Findet er nichts und hast du bei Amazon bestellt, lies [Amazon Logistics Tracking](carrier:amazon-logistics). Eine Bestellnummer wie `000-0000000-0000000` ist keine Trackingnummer, und zwei andere Buchstaben mit 10 Ziffern, etwa `US0000000000`, hält Peek nicht für eine Amazon-Nummer. Keine Nummer? Die hat der Shop: [Sendungsnummer finden](guide:find-tracking-number).
 
+## Was der Amazon-Shipping-Sendungsstatus bedeutet
+
+Diese Scans zeigt Peek bei einem Paket von Amazon Shipping, in der üblichen Reihenfolge. Einige bleiben auf Englisch:
+
+| Scan | Was das für dich heißt |
+| --- | --- |
+| `Sendungsdaten erhalten` | Der Shop hat das Etikett erstellt. Amazon hat das Paket noch nicht. |
+| `Sendung übernommen` | Amazon hat es beim Shop abgeholt. |
+| `Arrived at sorting center`, `Departed facility` | Es ist in einem Sortierzentrum angekommen oder hat es wieder verlassen. |
+| `Arrived at delivery center` | Es ist in der Station, die bei dir zustellt. |
+| `In Zustellung` | Es ist auf dem Weg zu dir. Ein `Departed facility` direkt danach ist der Lieferwagen, der die Station verlässt. |
+| `Zugestellt` | Es ist da. Manchmal steht der Ort dabei, etwa `Delivered to the letterbox` für den Briefkasten. |
+
+Wenn etwas nicht klappt:
+
+| Scan | Was das für dich heißt |
+| --- | --- |
+| `Lieferung verzögert` | Es verspätet sich. |
+| `Zustellproblem` | Amazon wollte zustellen und konnte nicht. Laut Amazon folgt ein weiterer Versuch. |
+| `Problem mit der Sendung` | Es gibt ein Problem mit der Adresse, oder das Paket wurde beschädigt, abgelehnt, storniert oder ist verloren. Frag den Shop, wie es weitergeht. |
+| `Undeliverable` | Amazon stellt dieses Paket nicht mehr zu. Bitte den Shop um Ersatz oder eine Erstattung. |
+| `Auf dem Rückweg zum Absender` | Es geht zurück an den Shop oder ist schon dort, meist nach `Undeliverable`. |
+
 ## Amazon Shipping Paket nicht angekommen oder verloren
 
 Dein Ansprechpartner ist der Shop, bei dem du bestellt hast. In der EU gilt laut Your Europe: Der Händler ist für die Lieferung verantwortlich und haftet für Schäden an der Ware ab dem Versand, bis du sie erhältst.
@@ -55,7 +78,7 @@ Einen deutschen Tracker von Amazon Shipping gibt es nicht. Amazons europäischer
 
 ### Wie lange dauert Amazon Shipping?
 
-Gibt Amazons Tracker einen erwarteten Liefertag an, zeigt Peek ihn, außer bei Nummern mit `TBA`, `TBC` oder `TBM`. Ist mit dem Shop nichts anderes vereinbart, sollte eine Bestellung in der EU laut Your Europe innerhalb von 30 Tagen geliefert werden.
+Gibt Amazons Tracker einen erwarteten Liefertag an, zeigt Peek ihn, außer bei Nummern mit `TBR`. Ist mit dem Shop nichts anderes vereinbart, sollte eine Bestellung in der EU laut Your Europe innerhalb von 30 Tagen geliefert werden.
 
 :::sources
 - [Amazon Shipping: Suivre un colis](https://track.amazon.fr/) – der französische Tracker, den Peek für Nummern mit DE, AT oder CH fragt: Bestellung auf Amazon.fr oder einer anderen Website, der Verkäufer erstellt die Sendung, Lieferdienst für Unternehmen

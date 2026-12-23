@@ -3,23 +3,37 @@ title: trans-o-flex Sendungsverfolgung: App, Zustellung & Kontakt
 description: trans-o-flex Sendungsverfolgung in Deutschland und Österreich: Link & Barcode, Lieferzeiten, insight App, Abstellgenehmigung, Hotline +49 6201 988 222.
 slug: trans-o-flex-sendungsverfolgung
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Verfolge dein Paket oder deine Palette von **trans-o-flex** in Deutschland und Österreich, indem du deine Barcode-Sendungsnummer oder den Tracking-Link oben einfügst. Die trans-o-flex Express GmbH & Co. KGaA mit Zentrale in Weinheim gehört zur internationalen [GEODIS](carrier:geodis)-Gruppe und ist auf B2B-Kombifracht (Pakete und Paletten zusammen) für Pharma, Healthcare, Kosmetik und Elektronik spezialisiert – inklusive aktiv temperierter Transporte nach EU-GDP-Richtlinie (`15–25 °C` und `2–8 °C`) sowie europäischem Versand in 38 Länder über [EURODIS](carrier:eurodis). Du kannst Sendungen auf [trans-o-flex.com/sendungsverfolgung/tracking](https://www.trans-o-flex.com/sendungsverfolgung/tracking), in der kostenlosen Empfänger-App **trans-o-flex insight** (mit Postleitzahl und Hausnummer) oder in Peek verfolgen.
 
 ## trans-o-flex Sendungsnummer: Aufbau und Fundort
 
-trans-o-flex verwendet Barcode-Sendungsnummern – häufig bestehend aus 11 Ziffern und 13 Ziffern (insgesamt 24 Ziffern, mit oder ohne Bindestrich). Beispiel mit erfundenen Ziffern:
+Ein trans-o-flex-Barcode hat 24 Ziffern, oft als 11 Ziffern, Bindestrich und 13 Ziffern geschrieben. Mit erfundenen Ziffern:
 
 | Eingabe (erfunden) | Was es ist |
 | --- | --- |
-| `48291736051-4829173605142` | 24-stelliger trans-o-flex-Barcode (11 und 13 Ziffern, mit oder ohne Bindestrich). Da reine 24-stellige Nummern auch zu anderen Paketdiensten passen, wähle in Peek über „Ändern“ trans-o-flex oder füge den vollständigen Tracking-Link ein. |
-| `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=48291736051-4829173605142&type=barcode` | Vollständiger trans-o-flex-Tracking-Link mit `ref=`: Peek erkennt trans-o-flex sofort und liest die Nummer automatisch aus. |
+| `48291736051-4829174910115` | Der 24-stellige Barcode. Oft sind die letzten sieben Ziffern `49` und die Postleitzahl der Lieferadresse, hier 10115. |
+| `48291736051482917` | Derselbe Barcode ohne den Teil mit der Postleitzahl: 17 Ziffern. |
+| `4829173605` | Die zehnstellige Referenz der Sendung, die manche Versender stattdessen angeben. |
+| `https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=48291736051-4829174910115&type=barcode` | Ein Tracking-Link von trans-o-flex. Er kann auch deine Postleitzahl (`zip`) und Hausnummer (`streetno`) enthalten. |
 
 Leerzeichen und Bindestriche spielen beim Einfügen in Peek keine Rolle.
 
 **Wo du die Nummer findest.** Der Versender (Händler, Pharmagroßhandel oder Geschäftspartner) teilt dir Sendungsnummer oder Tracking-Link per E-Mail mit. Für die Gast-Sendungsverfolgung direkt in **trans-o-flex insight** brauchst du **Sendungsnummer, Postleitzahl und Hausnummer**. Siehe auch [Sendungsnummer finden](guide:find-tracking-number) und [Sendungsnummern-Formate](guide:tracking-number-formats).
+
+## trans-o-flex Sendungsstatus: Was die Meldungen bedeuten
+
+Die Sendungsverfolgung von trans-o-flex zeigt den Fortschritt in fünf Schritten:
+
+| trans-o-flex schreibt | Was das für dich heißt | Peek zeigt |
+| --- | --- | --- |
+| `Sendung an trans-o-flex übergeben` | Der Versender hat die Sendung übergeben. | „Beim Paketdienst eingegangen“ |
+| `Sendung ist unterwegs zum Zustellzentrum` | Sie ist auf dem Weg zum Zustellzentrum. | „Unterwegs“ |
+| `Sendung wird im Zustellzentrum bearbeitet` | Sie liegt im Zustellzentrum und ist noch nicht zu dir unterwegs. | „Unterwegs“ |
+| `Sendung in Zustellung` | Sie ist im Fahrzeug. Die Sendungsverfolgung kann dir zeigen, wo es gerade ist. | „In Zustellung“ |
+| `Sendung zugestellt` | Sie ist zugestellt. | „Zugestellt“ |
 
 ## Zustellzeiten, Zustellversuche, Abstellgenehmigung und trans-o-flex insight
 
@@ -52,12 +66,16 @@ So stand es am 28. November 2026 auf den Seiten [Ansprechpartner kontaktieren](h
 
 ## trans-o-flex Sendung mit Peek verfolgen
 
-- **Mit trans-o-flex Tracking-Link:** Füge einen Link wie `trans-o-flex.com/sendungsverfolgung/tracking?ref=…` (mit 11- und 13-stelligem Barcode, z. B. erfunden `48291736051-4829173605142`) in [Peek](/) ein. Peek wählt trans-o-flex sofort aus und übernimmt die Nummer automatisch.
-- **Mit nackter Sendungsnummer:** Füge die Nummer ein; da 24-stellige Barcodes auch zu anderen Paketdiensten passen, zeigt Peek „Tracking-Dienste werden geprüft…“. Tippe auf „Ändern“ (oder später auf „Paketdienst ändern“) und wähle trans-o-flex.
+- **Mit Tracking-Link:** Füge einen Link wie `trans-o-flex.com/sendungsverfolgung/tracking?ref=…` in [Peek](/) ein. Steht darin der 24-stellige Barcode oder eine zehnstellige Referenz mit deiner Postleitzahl, wählt Peek trans-o-flex sofort aus. Enthält der Link auch deine Hausnummer, musst du nichts weiter eingeben.
+- **Nur mit der Nummer:** Füge sie in Peek ein. Endet der Barcode auf `49` und die Postleitzahl, schlägt Peek trans-o-flex als Erstes vor. Bei jeder anderen Nummer tippst du auf „Ändern“ (oder später auf „Paketdienst ändern“) und wählst trans-o-flex.
 
-Peek verfolgt trans-o-flex über übergreifende Tracking-Dienste (ohne direkten Zugriff auf das Empfängerportal `trans-o-flex insight`) und ordnet die gemeldeten Scans den gewohnten Phasen zu („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „Beim Zoll“, „In Zustellung“, „Abholbereit“, „Zustellversuch“, „Zugestellt“, „Handlungsbedarf“, „Zurück an Absender“). Temperaturkurven, Ident-Service-QR-Codes und Abstellgenehmigungen bleiben in der `trans-o-flex insight` App. Tippe auf „Website von trans-o-flex öffnen“, um den Barcode direkt auf `trans-o-flex.com` zu öffnen, oder auf „Hol dir Hilfe bei trans-o-flex“ für die FAQ-Seite.
+trans-o-flex zeigt eine Sendung nur mit Postleitzahl und Hausnummer der Lieferadresse. Auf der Website fragt Peek deshalb nach beidem, oder nur nach der Hausnummer, wenn die Postleitzahl schon im Barcode steckt. Beide Angaben sind freiwillig. Mit ihnen liest Peek die Sendungsverfolgung von trans-o-flex selbst: den Status, die Scans mit ihren Orten, den voraussichtlichen Liefertag sowie Name und Adresse des Empfängers. Ohne sie fragt Peek Tracking-Dienste, die womöglich weniger wissen. Hast du die Hausnummer weggelassen, bietet die Seite des Pakets „Hausnummer eingeben“ an. In den Peek-Apps für iPhone, Mac und Android fügst du stattdessen einen trans-o-flex-Link ein, der beides enthält.
 
-Solange noch keine Scans vorliegen, zeigt Peek „Warten auf trans-o-flex“ und fragt weiter nach. Da trans-o-flex über übergreifende Tracking-Dienste läuft, prüft Peek stündlich (alle 3 Stunden, sobald der neueste Scan einen Tag alt ist, und bis zu alle 15 Minuten, wenn es heute in Zustellung ist und du das Paket geöffnet hast oder Benachrichtigungen aktiviert sind; ohne Konto, seit einer Stunde ungeöffnet und ohne Benachrichtigungen einmal täglich, sobald der neueste Scan über 14 Tage alt ist; bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden). Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek das letzte Datum – etwa „Keine Aktualisierung seit Mo., 12. Okt.“ – sowie „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ Nach über drei Wochen ohne Neuigkeiten erscheint „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“ Eine Sendung, die noch auf „Etikett erstellt“ steht, bekommt keinen der beiden Hinweise: Peek schreibt „Der Absender hat es noch nicht an trans-o-flex übergeben.“
+Die Hausnummer nutzt Peek nur für die Abfrage bei trans-o-flex. Sie geht nie an Tracking-Dienste und steht in keinem Link, den du teilst. Temperaturkurven, Ident-Service-QR-Codes und Abstellgenehmigungen bleiben in der App `trans-o-flex insight`. „Website von trans-o-flex öffnen“ öffnet die Sendungsverfolgung mit deiner Nummer im Formular, „Hol dir Hilfe bei trans-o-flex“ die Fragen und Antworten von trans-o-flex.
+
+Solange es noch keine Scans gibt, zeigt Peek „Warten auf trans-o-flex“ und fragt weiter nach. Antwortet die Sendungsverfolgung von trans-o-flex, prüft Peek bis zu alle 10 Minuten, wenn du das Paket geöffnet hast oder am Liefertag mit eingeschalteten Benachrichtigungen (ab 6 Uhr alle 2 Minuten an dem Tag, an dem es in Zustellung ist), sonst stündlich. Antworten nur Tracking-Dienste, prüft Peek stündlich, nach einem Tag ohne neuen Scan alle 3 Stunden und am Tag der Zustellung alle 15 Minuten. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
+
+Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek das letzte Datum, etwa „Keine Aktualisierung seit Mo., 12. Okt.“. Nach über drei Wochen steht dort „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“ Steht die Sendung noch auf „Etikett erstellt“, schreibt Peek stattdessen „Der Absender hat es noch nicht an trans-o-flex übergeben.“
 
 Für Benachrichtigungen wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Peek zeigt ausschließlich den Sendungsstatus und kann weder Abstellgenehmigungen hinterlegen noch Adressen ändern.
 
@@ -88,5 +106,5 @@ Für Empfänger in Deutschland unter `+49 6201 988 222` (Mo.–Fr. 7:00–19:00 
 - [trans-o-flex: Fragen und Antworten (DE / EN)](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/) – Zustellzeiten (Mo.–Fr. 8–17 Uhr, Sa. 7–14 Uhr), unverbindliche Zeitangabe, kein Vorabanruf, Selbstabholung (außer 2–8 °C), Abstellgenehmigung in insight App, Adressänderung/Schaden/Verlust/3. ThermoMed-Versuch nur über Versender
 - [trans-o-flex: trans-o-flex insight](https://www.trans-o-flex.com/e-services/empfaenger-app-trans-o-flex-insight/) – Gast-Tracking (Nummer + PLZ + Hausnummer), postalische `insightTAN` (5 Tage), 14 Tage Historie, Temperaturkurven, Ident-Service-QR, Zustellversuche (1 Express DE / 2 ThermoMed DE & AT), kein Nachbar/Packstation, Retouren nur über Versender
 - [trans-o-flex: Ansprechpartner kontaktieren & Impressum (DE / EN)](https://www.trans-o-flex.com/ansprechpartner-kontaktieren/) – Empfänger-Hotline `+49 6201 988 222`, Vertrieb `+49 6201 988 444`, Österreich `+43 2245 205 0` (`CS.Austria@thermomed.tof.at`), 48-Stunden-Antwortgarantie werktags, B2B-Hinweis § 14 BGB, Weinheim & Großebersdorf
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – übergreifende Tracking-Dienste (`adapter: "universal"`), keine eigenen `detectionRules`, Link-Regel `sendungsverfolgung/tracking?ref=` (`\d{11}-?\d{13}`), Tracking- und Hilfelinks
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Formen der trans-o-flex-Nummern und -Links, die fünf Schritte der Sendungsverfolgung, was Peek mit Postleitzahl und Hausnummer liest
 :::

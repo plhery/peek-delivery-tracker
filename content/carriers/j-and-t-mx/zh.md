@@ -3,7 +3,7 @@ title: 墨西哥极兔速递 J&T Express Mexico 查询：JMX 单号与客服
 description: 查询墨西哥极兔速递 J&T Express Mexico 包裹：15 位 JMX 单号、手机号后 4 位验证、Ocurre 网点自提、30 天理赔及客服方式。
 slug: jt-express-mexico-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 墨西哥极兔速递（J&T Express Mexico，注册法律实体为位于墨西哥城的 *Conejo Corriendo, S. de R.L. de C.V.*）是创立于 2015 年的全球极兔快递网络在墨西哥的分支机构。在墨西哥境内，公司承接电商件与 30 公斤以内的零散国内件，分拨中心与转运枢纽全年 365 天运转，并设有 150 多个营业网点（*Puntos de Venta*），在覆盖区域提供送货上门及 *Ocurre* 网点自提服务。你可以在[墨西哥极兔网站查件页](https://www.jtexpress.mx/trajectoryQuery)查件，或直接把运单号粘贴到上方输入框。
@@ -18,11 +18,19 @@ updated: 2026-11-24
 
 **为什么查询需要输入手机号后 4 位？** 在 [jtexpress.mx/trajectoryQuery](https://www.jtexpress.mx/trajectoryQuery) 上，仅输入 `JMX` 单号不会展示扫描轨迹——极兔查件系统要求同时验证运单上登记的**收件人或寄件人手机号后 4 位**。查询前请准备好下单时填写的手机号码。如果你的墨西哥包裹单号是网点字母代码格式（如虚构示例 `MEX48WW2917364`）或不含 `JMX` 的 11 至 13 位编号，请核对是否属于 [Paquetexpress](carrier:paquetexpress)；其他快递单号规则见[运单号格式说明](guide:tracking-number-formats)（英文）。
 
-## 墨西哥极兔物流轨迹如何显示？
+## 墨西哥极兔物流状态是什么意思
 
-墨西哥极兔网站查件接口可根据请求语言返回西班牙语、英语或中文扫描记录，每条记录包含简短状态标签、以方括号标出网点或分拨中心名称的说明文字，以及墨西哥城时间（`UTC-6`）时间戳。
+墨西哥极兔给每条扫描一个简短标签（西班牙语、英语或中文），附一句写明网点或分拨中心的说明，时间由 Peek 按墨西哥城时间（`UTC-6`）请求。下表是西班牙语和英语标签：
 
-如果你使用的语言是西班牙语、英语或中文，Peek 会用该语言请求这些记录，否则请求西班牙语版本；它会读取极兔的状态标签：`Recolectado`（英文为 `Pick-up`），即快递员从寄件人处揽收，显示为“已揽收”；`En tránsito`（`Shipped`），即在极兔各场站之间的每一次转运，显示为“运输中”；`En ruta de entrega`（`Delivery`），即派件网点的派送行程，显示为“派送中”；`Entregado`，即送达，显示为“已签收”。因此在英文回复中，`Delivery` 指派送行程，而不是送达。其他标签则由 Peek 根据其措辞判断物流阶段。
+| 极兔显示 | 英文标签 | 对你意味着什么 | Peek 显示 |
+| --- | --- | --- | --- |
+| `Recolectado` | `Pick-up` | 极兔已从寄件人处取件。 | “已揽收” |
+| `En tránsito` | `Shipped` | 包裹在极兔各场站之间运输，每到一站都会重复出现同一标签。 | “运输中” |
+| `En ruta de entrega` | `Delivery` | 快递员正在派送。英文标签写作 `Delivery`，但包裹还没有送达。 | “派送中” |
+| `Entregado` | `Delivered` | 包裹已送达。 | “已签收” |
+| `Paquete con problema` | `Unusual package` | 极兔在问题解决前扣住包裹，且不说明原因。请备好运单号致电客服。 | “需要留意” |
+
+分拨中心之间的转运以句子显示，西班牙语写作：`Tu envío ha llegado a …` 写明包裹到达的分拨中心，`Tu envío ha salido de … con destino a …` 写明离开的和下一个分拨中心。
 
 ## 派送规则、重量尺寸限制与 Ocurre 网点自提
 
@@ -64,7 +72,7 @@ updated: 2026-11-24
 
 针对 J&T Express Mexico，Peek 提供可选的“手机号后 4 位”输入框，并注明：“J&T Express Mexico 需要收件人或寄件人手机号后 4 位，才能显示扫描记录。这 4 位数字随此包裹保存，只会发送给 J&T Express Mexico。”极兔会拒绝与运单不符的后四位数字。如果不填写，Peek 会通过物流查询服务跟进；首次查询后，包裹页会显示“填写收件人或寄件人手机号后 4 位后，J&T Express Mexico 会显示扫描记录。”以及“填写号码后 4 位”按钮。
 
-当 J&T Express Mexico 官方接口响应时，如果你的 Peek 应用语言为英文或中文，Peek 会直接请求对应语言版本的扫描轨迹，其余语言则请求西班牙语版本。Peek 会显示根据极兔标签推断的阶段、状态标签原文、轨迹说明开头方括号里的网点或城市名称、签收时间，以及按墨西哥城固定 `-06:00` 时差换算到你设备时钟的每条扫描时间。Peek 会略去扫描句子的其余部分（可能含派件员姓名）、发件地与目的地标签及其他事件明细；极兔网站本身不提供预计送达日期和重量。
+当 J&T Express Mexico 官方接口响应时，如果你的 Peek 应用语言为英文或中文，Peek 会直接请求对应语言版本的扫描轨迹，其余语言则请求西班牙语版本。Peek 会显示极兔的标签和随后的说明句子（其中可能有快递员姓名、电话或签收人），以及每条扫描所在的网点或城市和按你设备时钟换算的时间，并保留目的城市和签收人。极兔网站本身不提供预计送达日期和重量。
 
 当你在 Peek 中打开包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟检查一次；在极兔扫描包裹进入派送的当天，只要墨西哥极兔自己的查询系统正常响应，自墨西哥城时间早上 6 点起每 2 分钟检查一次；其余情况每小时检查一次。若在“已生成面单”或“已揽收”状态下满 12 小时，或连续两天无新动态，每小时检查一次；“已生成面单”满七天无动态则每 6 小时一次。当墨西哥极兔的查询系统无响应、Peek 只能通过物流查询服务跟踪时，Peek 每小时检查一次，满一天无新动态后每 3 小时一次，派送当天在打开包裹页面或开启通知时最高每 15 分钟检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
@@ -100,5 +108,5 @@ updated: 2026-11-24
 - [J&T Express Mexico: Domestic Terms & Conditions](https://www.jtexpress.mx/information/termsAndAgreement) – 法律实体、30 kg / 1.0 m / 1.6 m / MXN $30,000 限制、30 天无法派送销毁、15 UMA 赔付、30 天书面索赔及客服电话邮箱
 - [J&T Express Mexico: Privacy Notice](https://www.jtexpress.mx/information/avisodeprivacidad) – 数据保护邮箱 `protecciondedatos@jtexpress.mx`
 - [PROFECO](https://www.gob.mx/profeco) – 墨西哥联邦消费者保护署
-- [Universal Parcel Scraper: j-and-t-mx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-mx) – `JMX` 15 位单号识别、`trajectoryQuery?waybillNo=` 链接规则、可选的手机号后 4 位验证、`GMT-0600` 时钟与略去的字段
+- [Universal Parcel Scraper: j-and-t-mx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-mx) – `JMX` 15 位单号识别、`trajectoryQuery?waybillNo=` 链接规则、可选的手机号后 4 位验证、`GMT-0600` 时钟、扫描说明句子与签收人
 :::

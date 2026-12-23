@@ -3,7 +3,7 @@ title: Παρακολούθηση Amazon Logistics: πού να δείτε κα�
 description: Εντοπίστε παραγγελία Amazon Logistics στο Your Orders: αριθμοί TBA και UK/DE/FR, Amazon Map Tracking, Lockers (3 ημέρες) και Counters, A-to-z και υποστήριξη.
 slug: amazon-logistics-parakolouthisi
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Η Amazon Logistics είναι το ιδιόκτητο δίκτυο παράδοσης τελευταίου μιλίου της Amazon, που χρησιμοποιεί Delivery Service Partners και οδηγούς Amazon Flex για να φέρνει τις παραγγελίες Amazon στην πόρτα σας. Παρακολουθήστε την παραγγελία σας στο Your Orders (μέσω Returns & Orders στον ιστότοπο ή από το εικονίδιο προσώπου στην εφαρμογή Amazon) και επιλέξτε Track Package — όπου ενεργοποιείται και το Amazon Map Tracking μόλις ο οδηγός απέχει 10 στάσεις.
@@ -26,6 +26,22 @@ updated: 2026-11-27
 | `UK0000000000` | Ευρωπαϊκός κωδικός χώρας και 10 ψηφία (`UK`, `IE`, `FR`, `DE` και άλλοι). |
 
 Δύο παρόμοιες μορφές. Ένας αριθμός παραγγελίας όπως `000-0000000-0000000` δεν είναι αριθμός παρακολούθησης. Και δύο άλλα γράμματα ακολουθούμενα από 10 ψηφία, όπως `US0000000000`, δεν αποτελούν μορφή Amazon Logistics. Δεν έχετε καθόλου αριθμό; Δείτε [πώς να βρείτε τον αριθμό παρακολούθησής σας](guide:find-tracking-number).
+
+## Τι σημαίνουν οι καταστάσεις της Amazon Logistics
+
+Η κατάσταση στην Amazon είναι συνήθως απλώς μια μέρα. Αυτές είναι οι φράσεις στη σελίδα που ανοίγει ένας σύνδεσμος από την εφαρμογή της Amazon, και τι δείχνει το Peek όταν προσθέτετε τον σύνδεσμο:
+
+| Η Amazon γράφει | Τι σημαίνει για εσάς | Το Peek δείχνει |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Το δέμα είναι στον δρόμο ή φεύγει σύντομα. Η μέρα είναι εκτίμηση και μπορεί να αλλάξει. | «In transit», ή «Label created» πριν φύγει |
+| `Arriving today` | Αναμένεται σήμερα. Μόνο όταν το Peek δείχνει «Out for delivery» έχει δηλώσει η Amazon ότι το έχει ο διανομέας. | «In transit», μετά «Out for delivery» |
+| `Delivered today` | Για την Amazon το δέμα παραδόθηκε. Δεν το έχετε; Δείτε [παραδόθηκε αλλά δεν παραλήφθηκε](guide:delivered-not-received). | «Delivered» |
+| `Delivered`, για δέμα προς Locker ή σημείο παραλαβής | Έφτασε εκεί και σας περιμένει. Παραλάβετέ το πριν λήξει η προθεσμία. | «Ready for pickup» |
+| `Likely delivered` και μια μέρα | Η Amazon δεν μπορεί πια να παρακολουθήσει το δέμα και απλώς υποθέτει ότι έφτασε. Αν δεν το έχετε, επικοινωνήστε με την Amazon. | Το τελευταίο γνωστό στάδιο |
+| `Delivery date currently unavailable` | Το δέμα έχει καθυστερήσει και η Amazon δεν δίνει νέα ημερομηνία. Επικοινωνήστε με την Amazon αντί να περιμένετε. | «Needs attention» |
+| `Cancelled` | Το δέμα επιστρέφει στην Amazon, για παράδειγμα επειδή δεν έγινε δεκτό στην πόρτα. | «Needs attention» |
+
+Η Amazon γράφει συνήθως στη γλώσσα του ιστοτόπου της: στο amazon.de, `Ankunft heute` σημαίνει `Arriving today`. Ένας κοινόχρηστος σύνδεσμος δεν δείχνει σαρώσεις ούτε μέρη, το πολύ ένα χρονικό παράθυρο, και παύει να λειτουργεί λίγες εβδομάδες μετά την παράδοση.
 
 ## Παράδοση Amazon Logistics σε Lockers και Counters
 
@@ -55,7 +71,7 @@ updated: 2026-11-27
 
 ## Παρακολούθηση Amazon Logistics στο Peek
 
-Το [Peek](/) δεν μπορεί να παρακολουθήσει ένα δέμα Amazon Logistics από τον αριθμό του: η Amazon εμφανίζει την κατάσταση, το ιστορικό και τη φωτογραφία του μόνο στον λογαριασμό σας ή μέσω συνδέσμου που μοιράζεστε από την εφαρμογή της Amazon. Επικολλήστε έναν από αυτούς τους αριθμούς ή έναν σύνδεσμο track.amazon και το Peek ελέγχει πρώτα το δημόσιο σύστημα παρακολούθησης Amazon Shipping της Amazon. Αν η Amazon απαντήσει, πρόκειται για δέμα [Amazon Shipping](carrier:amazon-shipping), ή πώληση εκτός Amazon που μεταφέρει η Amazon για τον πωλητή, και το Peek το παρακολουθεί: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Αν η Amazon δεν δίνει πλέον το ιστορικό του, μπορεί να μείνει ως αναφορά.
+Το [Peek](/) δεν μπορεί να παρακολουθήσει ένα δέμα Amazon Logistics από τον αριθμό του: η Amazon εμφανίζει το ιστορικό και τη φωτογραφία του μόνο στον λογαριασμό σας, και ένας σύνδεσμος από την εφαρμογή της Amazon δίνει μόνο την κατάσταση και την αναμενόμενη μέρα. Επικολλήστε έναν από αυτούς τους αριθμούς ή έναν σύνδεσμο track.amazon και το Peek ελέγχει πρώτα το δημόσιο σύστημα παρακολούθησης Amazon Shipping της Amazon. Αν η Amazon απαντήσει, πρόκειται για δέμα [Amazon Shipping](carrier:amazon-shipping), ή πώληση εκτός Amazon που μεταφέρει η Amazon για τον πωλητή, και το Peek το παρακολουθεί: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Αν η Amazon δεν δίνει πλέον το ιστορικό του, μπορεί να μείνει ως αναφορά.
 
 Διαφορετικά το Peek εμφανίζει «Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.» και «In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.», και προσφέρει «Open my Amazon orders», που ανοίγει το ιστορικό παραγγελιών στον ιστότοπο που υποδεικνύει ο αριθμός: amazon.co.uk για `UK`, amazon.ie για `IE`, amazon.com για `TBA`, amazon.ca για `TBC`, amazon.com.mx για `TBM`, amazon.com.au για `TBAU` και amazon.com.br για `TBR`. Αν ο έλεγχος δεν μπορεί να εκτελεστεί, πατήστε «Check again». Ένας αριθμός παραγγελίας εμφανίζει «That looks like an Amazon order number».
 

@@ -20,6 +20,29 @@ Il n'existe pas de site de suivi Amazon Shipping belge ou suisse : pour les num�
 
 Le piège : Amazon Logistics, qui livre les commandes passées sur Amazon, utilise exactement les mêmes formes. Seul le site de suivi d'Amazon Shipping fait la différence : il connaît les colis Amazon Shipping et ne trouve pas les autres. S'il ne trouve rien et que tu as commandé sur Amazon, lis plutôt la page [suivi Amazon Logistics](carrier:amazon-logistics). Un numéro de commande comme `000-0000000-0000000` n'est pas un numéro de suivi. Pas de numéro ? C'est la boutique qui l'a : voir [où trouver son numéro de suivi](guide:find-tracking-number).
 
+## Que signifient les statuts de suivi Amazon Shipping ?
+
+Voici les scans que Peek affiche pour un colis Amazon Shipping, dans l'ordre habituel. Certains restent en anglais :
+
+| Scan | Ce que ça veut dire pour toi |
+| --- | --- |
+| `Informations d’expédition reçues` | La boutique a créé l'étiquette. Amazon n'a pas encore le colis. |
+| `Colis pris en charge` | Amazon l'a récupéré auprès de la boutique. |
+| `Arrived at sorting center`, `Departed facility` | Il est arrivé dans un centre de tri ou en est reparti. |
+| `Arrived at delivery center` | Il est à l'agence qui livre chez toi. |
+| `En livraison` | Il est en route vers chez toi. Un `Departed facility` juste après, c'est la camionnette qui quitte l'agence. |
+| `Livré` | Il est arrivé, parfois avec l'endroit : `Delivered to the letterbox`, par exemple, c'est dans la boîte aux lettres. |
+
+Quand quelque chose coince :
+
+| Scan | Ce que ça veut dire pour toi |
+| --- | --- |
+| `Livraison retardée` | Il a du retard. |
+| `Problème de livraison` | Amazon a voulu livrer et n'a pas pu. Il dit qu'il réessaiera. |
+| `Problème avec le colis` | L'adresse pose problème, ou le colis a été abîmé, refusé, annulé ou perdu. Demande la suite à la boutique. |
+| `Undeliverable` | Amazon abandonne cette livraison. Demande à la boutique un nouvel envoi ou un remboursement. |
+| `Retour vers l’expéditeur en cours` | Il repart vers la boutique ou y est déjà, le plus souvent après `Undeliverable`. |
+
 ## Colis Amazon Shipping non reçu, perdu ou abîmé
 
 Ton interlocuteur, c'est la boutique où tu as commandé. Dans l'UE, selon Your Europe, le vendeur est responsable de la livraison et de tout dommage causé à tes marchandises, de l'expédition à la réception.
@@ -50,7 +73,7 @@ Le service de livraison d'Amazon pour les entreprises, sur le réseau d'Amazon. 
 
 ### Quel est le délai de livraison d'Amazon Shipping ?
 
-Quand le site de suivi d'Amazon donne un jour de livraison prévu, Peek l'affiche, sauf pour les numéros `TBA`, `TBC` et `TBM`. Sans date convenue avec la boutique, une commande doit être livrée dans les 30 jours dans l'UE, selon Your Europe.
+Quand le site de suivi d'Amazon donne un jour de livraison prévu, Peek l'affiche, sauf pour les numéros `TBR`. Sans date convenue avec la boutique, une commande doit être livrée dans les 30 jours dans l'UE, selon Your Europe.
 
 ### Qui contacter si mon colis Amazon Shipping n'arrive pas ?
 

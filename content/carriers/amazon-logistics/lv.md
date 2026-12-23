@@ -3,7 +3,7 @@ title: Amazon Logistics izsekošana: kur skatīties un ko darīt
 description: Izsekojiet Amazon Logistics pasūtījumu sadaļā Your Orders: TBA un UK/DE/FR numuri, Amazon Map Tracking, Amazon Lockers (3 dienas) un Counters, A-to-z un kontakti.
 slug: amazon-logistics-sutijuma-izsekosana
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics ir paša Amazon pēdējās jūdzes piegādes tīkls, kas izmanto Delivery Service Partners un Amazon Flex šoferus, lai piegādātu Amazon pasūtījumus līdz jūsu durvīm. Izsekojiet savu Amazon pasūtījumu sadaļā Your Orders (caur Returns & Orders vietnē vai personas ikonu Amazon lietotnē) un izvēlieties Track Package — kur ieslēdzas arī Amazon Map Tracking, tiklīdz šoferis ir 10 pieturu attālumā.
@@ -26,6 +26,22 @@ Tiklīdz jūsu paka ir 10 pieturu attālumā, Amazon nosūta push paziņojumu, j
 | `UK0000000000` | Eiropas valsts kods un 10 cipari (`UK`, `IE`, `FR`, `DE` un citi). |
 
 Divas līdzīgas formas. Pasūtījuma numurs, piemēram, `000-0000000-0000000`, nav izsekošanas numurs. Un divi citi burti, kam seko 10 cipari, piemēram, `US0000000000`, nav Amazon Logistics forma. Nav nekāda numura? Skatiet, [kā atrast savu izsekošanas numuru](guide:find-tracking-number).
+
+## Ko nozīmē Amazon Logistics statusi
+
+Amazon statuss lielākoties ir vienkārši diena. Šie ir vārdi lapā, ko atver no Amazon lietotnes kopīgota saite, un tas, ko rāda Peek, kad pievienojat šo saiti:
+
+| Amazon raksta | Ko tas nozīmē jums | Peek rāda |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Paka ir ceļā vai drīz tiks nosūtīta. Diena ir aptuvena un var mainīties. | „In transit“, pirms nosūtīšanas „Label created“ |
+| `Arriving today` | Tai jāpienāk šodien. Tikai tad, kad Peek rāda „Out for delivery“, Amazon ir paziņojis, ka paka ir pie kurjera. | „In transit“, pēc tam „Out for delivery“ |
+| `Delivered today` | Amazon uzskata, ka paka ir piegādāta. Tās nav? Skatiet [piegādāta, bet nav saņemta](guide:delivered-not-received). | „Delivered“ |
+| `Delivered` pakai, kas sūtīta uz Locker vai saņemšanas punktu | Tā ir tur un gaida jūs. Izņemiet to, pirms beidzas termiņš. | „Ready for pickup“ |
+| `Likely delivered` un diena | Amazon vairs nevar izsekot paku un tikai pieņem, ka tā ir pienākusi. Ja jums tās nav, sazinieties ar Amazon. | Pēdējais zināmais posms |
+| `Delivery date currently unavailable` | Paka kavējas, un Amazon nenorāda jaunu datumu. Negaidiet un sazinieties ar Amazon. | „Needs attention“ |
+| `Cancelled` | Paka dodas atpakaļ uz Amazon, piemēram, tāpēc, ka no tās atteicās pie durvīm. | „Needs attention“ |
+
+Parasti Amazon raksta savas vietnes valodā: vietnē amazon.de `Ankunft heute` nozīmē `Arriving today`. Kopīgota saite nerāda ne skenējumus, ne vietas, augstākais laika intervālu, un dažas nedēļas pēc piegādes pārstāj darboties.
 
 ## Amazon Logistics piegāde uz Lockers un Counters
 
@@ -55,7 +71,7 @@ Amazon klientu apkalpošana risina jautājumus par jūsu pasūtījumiem. Vietnē
 
 ## Amazon Logistics izsekošana lietotnē Peek
 
-[Peek](/) nevar izsekot Amazon Logistics paku pēc tās numura: Amazon parāda tās statusu, vēsturi un fotoattēlu tikai jūsu kontā vai ar saiti, ko kopīgojat no Amazon lietotnes. Ielīmējiet kādu no šiem numuriem vai track.amazon saiti, un Peek vispirms pārbauda Amazon publisko Amazon Shipping izsekotāju. Ja Amazon atbild, tā ir [Amazon Shipping](carrier:amazon-shipping) paka vai ārpus Amazon veikts pirkums, ko Amazon pārvadā pārdevējam, un Peek to izseko: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ja Amazon vairs nedod tās vēsturi, tā var palikt kā atsauce.
+[Peek](/) nevar izsekot Amazon Logistics paku pēc tās numura: Amazon parāda tās vēsturi un fotoattēlu tikai jūsu kontā, un no Amazon lietotnes kopīgota saite sniedz tikai statusu un paredzamo dienu. Ielīmējiet kādu no šiem numuriem vai track.amazon saiti, un Peek vispirms pārbauda Amazon publisko Amazon Shipping izsekotāju. Ja Amazon atbild, tā ir [Amazon Shipping](carrier:amazon-shipping) paka vai ārpus Amazon veikts pirkums, ko Amazon pārvadā pārdevējam, un Peek to izseko: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ja Amazon vairs nedod tās vēsturi, tā var palikt kā atsauce.
 
 Pretējā gadījumā Peek saka „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ un „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ un piedāvā „Open my Amazon orders“, kas atver pasūtījumu vēsturi vietnē, uz kuru norāda numurs: amazon.co.uk kodam `UK`, amazon.ie kodam `IE`, amazon.com kodam `TBA`, amazon.ca kodam `TBC`, amazon.com.mx kodam `TBM`, amazon.com.au kodam `TBAU` un amazon.com.br kodam `TBR`. Ja pārbaudi nevar palaist, pieskarieties „Check again“. Pasūtījuma numurs saņem „That looks like an Amazon order number“.
 

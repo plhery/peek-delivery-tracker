@@ -21,6 +21,29 @@ Formatos reconhecidos pelo Peek (algarismos inventados):
 
 A armadilha: a [Amazon Logistics](carrier:amazon-logistics), que entrega as compras da própria Amazon, usa exatamente os mesmos formatos. Só o rastreador público da Amazon Shipping os separa, pois apenas conhece pacotes Amazon Shipping e dá «não encontrado» para os restantes. Se nada surgir e compraste na Amazon, vê [Amazon Logistics](carrier:amazon-logistics). Números de pedido com hífenes (três, sete e sete dígitos) não são códigos de rastreio, e códigos `BR` ou `US` com 10 dígitos não são aceites pelo Peek como Amazon. Sem código? Pede-o à loja: [onde encontrar o número de seguimento](guide:find-tracking-number).
 
+## O que significam os estados de seguimento da Amazon Shipping
+
+Estas são as leituras que o Peek mostra numa encomenda da Amazon Shipping, pela ordem habitual. Algumas ficam em inglês:
+
+| Leitura | O que significa para ti |
+| --- | --- |
+| `Dados da encomenda recebidos` | A loja criou a etiqueta. A Amazon ainda não tem a encomenda. |
+| `Encomenda recolhida` | A Amazon foi buscá-la à loja. |
+| `Arrived at sorting center`, `Departed facility` | Chegou a um centro de triagem ou saiu de lá. |
+| `Arrived at delivery center` | Está no centro que entrega na tua zona. |
+| `Em distribuição` | Vai a caminho. Um `Departed facility` logo a seguir é a carrinha a sair do centro. |
+| `Entregue` | Chegou. Às vezes indica o sítio: `Delivered to the letterbox`, por exemplo, é na caixa do correio. |
+
+Quando algo corre mal:
+
+| Leitura | O que significa para ti |
+| --- | --- |
+| `Entrega atrasada` | Está atrasada. |
+| `Problema de entrega` | A Amazon tentou entregar e não conseguiu. Diz que volta a tentar. |
+| `Problema com a encomenda` | Há um problema com a morada, ou a encomenda foi danificada, recusada, cancelada ou perdida. Pergunta à loja o que acontece a seguir. |
+| `Undeliverable` | A Amazon desistiu desta entrega. Pede à loja um novo envio ou o reembolso. |
+| `Em devolução ao remetente` | Está a voltar para a loja ou já lá chegou, normalmente depois de `Undeliverable`. |
+
 ## Encomenda atrasada, extraviada ou danificada
 
 Fala sempre com a loja onde compraste. Na UE, segundo o [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_pt.htm), o vendedor responde pela entrega e pelos danos desde a expedição até receberes o bem.
@@ -41,7 +64,7 @@ Para atrasos, extravios ou danos, contacta diretamente o vendedor.
 
 Cola o número ou um link de `track.amazon` (`/tracking/` e o código) no [Peek](/). Se o rastreador público da Amazon responder, vês «A Amazon Shipping disponibiliza seguimento público para esta encomenda. O Peek mantém esta entrega atualizada.» Se não conhecer o número, é tratado como entrega privada da [Amazon Logistics](carrier:amazon-logistics). Se a consulta falhar, toca em «Tentar novamente». A Amazon Shipping não consta de «Alterar transportadora» e não pede código postal.
 
-O Peek mostra estado, histórico com cidade, região e país num mapa, dia previsto (exceto `TBA`, `TBC` e `TBM`) e hora de entrega («Horas no teu fuso horário: …»). Usa etapas curtas em português («Em distribuição», «Entregue»). Quando o rastreador da Amazon deixa de dar o histórico (após 45 dias), o Peek avisa e pára de consultar.
+O Peek mostra estado, histórico com cidade, região e país num mapa, dia previsto (exceto `TBR`) e hora de entrega («Horas no teu fuso horário: …»). Usa etapas curtas em português («Em distribuição», «Entregue»). Quando o rastreador da Amazon deixa de dar o histórico (após 45 dias), o Peek avisa e pára de consultar.
 
 O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas, e a cada hora nos outros casos (também após dois dias sem novidades ou 12 horas em «Etiqueta criada» ou «Aceite pela transportadora», e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada»). Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. Com a encomenda aberta ou no dia da entrega com notificações ativas, em «Em distribuição» desde as 6:00 locais verifica até a cada 2 minutos. Pode enviar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega».
 
@@ -61,7 +84,7 @@ Os códigos da Amazon Shipping têm duas letras de país europeu (`PT`, `ES`, `F
 
 ### Quanto tempo demora a Amazon Shipping a entregar?
 
-Quando o rastreador público indica dia previsto, o Peek mostra-o (exceto em códigos `TBA`, `TBC` e `TBM`); o rastreador da Amazon deixa de dar o histórico após 45 dias, e então o Peek avisa e pára de consultar. Na UE, sem data combinada, o prazo legal máximo de entrega é de 30 dias.
+Quando o rastreador público indica dia previsto, o Peek mostra-o (exceto em códigos `TBR`); o rastreador da Amazon deixa de dar o histórico após 45 dias, e então o Peek avisa e pára de consultar. Na UE, sem data combinada, o prazo legal máximo de entrega é de 30 dias.
 
 ### A quem reclamar se uma encomenda Amazon Shipping atrasar ou não chegar?
 

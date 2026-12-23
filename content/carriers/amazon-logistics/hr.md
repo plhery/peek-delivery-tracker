@@ -3,7 +3,7 @@ title: Amazon Logistics praćenje: gdje provjeriti i što učiniti
 description: Pratite narudžbu Amazon Logistics u Your Orders: TBA i UK/DE/FR brojevi, Amazon Map Tracking, Amazon Lockers (3 dana) i Counters, A-to-z i kontakt.
 slug: amazon-logistics-pracenje-posiljke
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics vlastita je Amazonova dostavna mreža za zadnju milju koja putem Delivery Service Partners i vozača Amazon Flexa donosi Amazon narudžbe do vaših vrata. Svoju Amazon narudžbu pratite u Your Orders (preko Returns & Orders na web-stranici ili ikone osobe u aplikaciji Amazon) i odaberite Track Package — gdje se također uključuje Amazon Map Tracking čim je vozač 10 stanica udaljen.
@@ -26,6 +26,22 @@ Ovo su oblici koje Peek prepoznaje kao Amazon Logistics:
 | `UK0000000000` | Europski kod države i 10 znamenki (`UK`, `IE`, `FR`, `DE` i drugi). |
 
 Dva slična formata. Broj narudžbe poput `000-0000000-0000000` nije broj za praćenje. A dva druga slova iza kojih slijedi 10 znamenki, poput `US0000000000`, nisu oblik Amazon Logisticsa. Nemate uopće broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
+
+## Što znače statusi Amazon Logisticsa
+
+Status kod Amazona najčešće je samo dan. Ovo su riječi na stranici koju otvara poveznica podijeljena iz Amazonove aplikacije i ono što Peek prikazuje kad je dodate:
+
+| Amazon piše | Što to znači za vas | Peek prikazuje |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Paket je na putu ili uskoro kreće. Dan je procjena i može se promijeniti. | „In transit“, a prije slanja „Label created“ |
+| `Arriving today` | Očekuje se danas. Tek kad Peek prikaže „Out for delivery“, Amazon je javio da je kod dostavljača. | „In transit“, zatim „Out for delivery“ |
+| `Delivered today` | Za Amazon je paket dostavljen. Nema ga? Pogledajte [dostavljeno, ali nije primljeno](guide:delivered-not-received). | „Delivered“ |
+| `Delivered` za paket poslan u Locker ili na mjesto preuzimanja | Stigao je onamo i čeka vas. Preuzmite ga prije isteka roka. | „Ready for pickup“ |
+| `Likely delivered` i dan | Amazon više ne može pratiti paket i samo pretpostavlja da je stigao. Ako ga nemate, obratite se Amazonu. | Posljednja poznata faza |
+| `Delivery date currently unavailable` | Paket kasni, a Amazon ne navodi novi datum. Nemojte čekati, obratite se Amazonu. | „Needs attention“ |
+| `Cancelled` | Paket se vraća Amazonu, primjerice zato što je odbijen na vratima. | „Needs attention“ |
+
+Amazon obično piše na jeziku svoje stranice: na amazon.de `Ankunft heute` znači `Arriving today`. Podijeljena poveznica ne prikazuje skeniranja ni mjesta, najviše vremenski raspon, i prestaje raditi nekoliko tjedana nakon dostave.
 
 ## Dostava Amazon Logisticsa u Lockere i Countere
 
@@ -55,7 +71,7 @@ Amazonova korisnička služba rješava pitanja o vašim narudžbama. Na Amazon.c
 
 ## Praćenje Amazon Logisticsa u Peeku
 
-[Peek](/) ne može pratiti paket Amazon Logisticsa po njegovu broju: Amazon prikazuje njegov status, povijest i fotografiju samo na vašem računu ili putem poveznice koju podijelite iz Amazonove aplikacije. Zalijepite jedan od ovih brojeva ili poveznicu track.amazon i Peek prvo provjerava Amazonovo javno praćenje Amazon Shippinga. Ako Amazon odgovori, riječ je o paketu [Amazon Shippinga](carrier:amazon-shipping), ili prodaji izvan Amazona koju Amazon prevozi za prodavača, i Peek ga prati: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ako Amazon više ne daje njegovu povijest, može ostati kao referenca.
+[Peek](/) ne može pratiti paket Amazon Logisticsa po njegovu broju: Amazon prikazuje njegovu povijest i fotografiju samo na vašem računu, a poveznica podijeljena iz Amazonove aplikacije daje samo status i očekivani dan. Zalijepite jedan od ovih brojeva ili poveznicu track.amazon i Peek prvo provjerava Amazonovo javno praćenje Amazon Shippinga. Ako Amazon odgovori, riječ je o paketu [Amazon Shippinga](carrier:amazon-shipping), ili prodaji izvan Amazona koju Amazon prevozi za prodavača, i Peek ga prati: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ako Amazon više ne daje njegovu povijest, može ostati kao referenca.
 
 Inače Peek kaže „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ i „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ te nudi „Open my Amazon orders“, što otvara povijest narudžbi na stranici na koju broj upućuje: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.ca za `TBC`, amazon.com.mx za `TBM`, amazon.com.au za `TBAU` i amazon.com.br za `TBR`. Ako se provjera ne može pokrenuti, dodirnite „Check again“. Broj narudžbe dobiva „That looks like an Amazon order number“.
 

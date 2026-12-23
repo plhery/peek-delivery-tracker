@@ -3,7 +3,7 @@ title: Amazon Logistics sekimas: TBA kodai, Locker ir pagalba
 description: Sek Amazon Logistics užsakymą skiltyje Your Orders: TBA ir UK/DE/FR kodai, Amazon Map Tracking, 3 dienų saugojimas Amazon Locker, A-to-z garantija ir pagalba.
 slug: amazon-logistics-siuntos-sekimas
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics yra pačios Amazon paskutinės mylios pristatymo tinklas, pasitelkiantis Delivery Service Partners ir Amazon Flex vairuotojus Amazon užsakymams pristatyti iki tavo durų. Sek savo Amazon užsakymą paskyroje skiltyje Your Orders (svetainėje per Returns & Orders arba Amazon programėlėje paspaudus profilio piktogramą) ir pasirink Track Package — ten taip pat įsijungia gyvas žemėlapis Amazon Map Tracking, kai vairuotojui lieka 10 sustojimų.
@@ -26,6 +26,22 @@ Kai siuntai lieka 10 sustojimų, Amazon atsiunčia pranešimą, jei esi įjungę
 | `UK4829105736` | Europos šalies kodas ir 10 skaitmenų (`UK`, `IE`, `FR`, `DE` ir kiti). |
 
 Du klaidinantys formatai. Užsakymo numeris, pavyzdžiui `408-4829105-7364918`, nėra sekimo numeris. O dvi kitos raidės su 10 skaitmenų, pavyzdžiui `US4829105736`, neatitinka Amazon Logistics formato. Visai neturi numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number) (anglų kalba).
+
+## Ką reiškia Amazon Logistics būsenos
+
+Amazon būsena dažniausiai yra tiesiog diena. Štai žodžiai iš puslapio, kurį atveria iš Amazon programėlės pasidalinta nuoroda, ir tai, ką rodo Peek, kai pridedi tą nuorodą:
+
+| Amazon rašo | Ką tai reiškia tau | Peek rodo |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Siunta kelyje arba netrukus išvyks. Diena yra numatoma ir gali pasikeisti. | „In transit“, o prieš išsiunčiant „Label created“ |
+| `Arriving today` | Ji turėtų atvykti šiandien. Tik kai Peek rodo „Out for delivery“, Amazon yra pranešusi, kad ją turi kurjeris. | „In transit“, paskui „Out for delivery“ |
+| `Delivered today` | Amazon duomenimis, siunta pristatyta. Jos nėra? Žiūrėk [pažymėta kaip pristatyta, bet negauta](guide:delivered-not-received). | „Delivered“ |
+| `Delivered`, kai siunta keliavo į Locker ar atsiėmimo punktą | Ji jau ten ir laukia tavęs. Atsiimk iki termino pabaigos. | „Ready for pickup“ |
+| `Likely delivered` ir diena | Amazon nebegali sekti siuntos ir tik spėja, kad ji atvyko. Jei jos neturi, kreipkis į Amazon. | Paskutinis žinomas etapas |
+| `Delivery date currently unavailable` | Siunta vėluoja, o naujos datos Amazon nenurodo. Nelauk ir kreipkis į Amazon. | „Needs attention“ |
+| `Cancelled` | Siunta grįžta į Amazon, pavyzdžiui, todėl, kad jos atsisakyta prie durų. | „Needs attention“ |
+
+Paprastai Amazon rašo savo svetainės kalba: amazon.de svetainėje `Ankunft heute` reiškia `Arriving today`. Pasidalinta nuoroda nerodo nei skenavimų, nei vietų, nebent pristatymo laiko intervalą, ir praėjus kelioms savaitėms po pristatymo nustoja veikti.
 
 ## Amazon Logistics pristatymas į Locker ir Counter punktus
 
@@ -55,7 +71,7 @@ Klausimus dėl užsakymų tvarko Amazon Customer Service. Svetainėje Amazon.co.
 
 ## Amazon Logistics sekimas su Peek
 
-[Peek](/) negali sekti Amazon Logistics siuntos pagal numerį: Amazon rodo būseną, istoriją ir pristatymo nuotrauką tik tavo paskyroje arba per nuorodą, kuria pasidaliji iš Amazon programėlės. Įklijavus tokį numerį arba track.amazon nuorodą, Peek pirmiausia patikrina viešą Amazon Shipping sistemą. Jei Amazon atsako, tai yra [Amazon Shipping](carrier:amazon-shipping) siunta (pirkinys ne iš Amazon, kurį Amazon pristato pardavėjui), ir Peek ją seka: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Jei Amazon istorijos nebegrąžina, įrašas gali likti kaip nuoroda.
+[Peek](/) negali sekti Amazon Logistics siuntos pagal numerį: Amazon rodo istoriją ir pristatymo nuotrauką tik tavo paskyroje, o iš Amazon programėlės pasidalinta nuoroda pateikia tik būseną ir numatomą dieną. Įklijavus tokį numerį arba track.amazon nuorodą, Peek pirmiausia patikrina viešą Amazon Shipping sistemą. Jei Amazon atsako, tai yra [Amazon Shipping](carrier:amazon-shipping) siunta (pirkinys ne iš Amazon, kurį Amazon pristato pardavėjui), ir Peek ją seka: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Jei Amazon istorijos nebegrąžina, įrašas gali likti kaip nuoroda.
 
 Priešingu atveju Peek rodo „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ ir „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ bei siūlo mygtuką „Open my Amazon orders“, atidarantį užsakymų istoriją numerį atitinkančioje svetainėje: amazon.co.uk (`UK`), amazon.ie (`IE`), amazon.com (`TBA`), amazon.ca (`TBC`), amazon.com.mx (`TBM`), amazon.com.au (`TBAU`) ir amazon.com.br (`TBR`). Jei patikra negali įvykti, spausk „Check again“. Įvedus užsakymo numerį rodoma „That looks like an Amazon order number“.
 

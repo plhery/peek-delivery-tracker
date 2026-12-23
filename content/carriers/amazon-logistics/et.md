@@ -3,7 +3,7 @@ title: Amazon Logistics paki jälgimine: kust vaadata ja mida teha
 description: Jälgi Amazon Logisticsi tellimust jaotises Your Orders: TBA ja UK/DE/FR numbrid, Amazon Map Tracking, Amazon Lockers (3 päeva) ja Counters, A-to-z ja tugi.
 slug: amazon-logistics-paki-jalgimine
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics on Amazoni enda viimase miili tarnevõrk, mis kasutab Delivery Service Partnersi ja Amazon Flexi juhte Amazoni tellimuste sinu ukseni toomiseks. Jälgi oma Amazoni tellimust jaotises Your Orders (veebilehel Returns & Orders või Amazoni rakenduses inimese ikooni kaudu) ja vali Track Package — kus aktiveerub ka Amazon Map Tracking, kui juht on 10 peatuse kaugusel.
@@ -26,6 +26,22 @@ Need on kujud, mille Peek tunneb ära Amazon Logisticsina:
 | `UK0000000000` | Euroopa riigikood ja 10 numbrit (`UK`, `IE`, `FR`, `DE` jt). |
 
 Kaks sarnast kuju. Tellimuse number nagu `000-0000000-0000000` ei ole jälgimisnumber. Ja kaks muud tähte, millele järgneb 10 numbrit, näiteks `US0000000000`, ei ole Amazon Logisticsi kuju. Kas numbrit pole üldse? Vaata, [kuidas oma jälgimisnumbrit leida](guide:find-tracking-number).
+
+## Mida Amazon Logisticsi olekud tähendavad
+
+Amazoni olek on enamasti lihtsalt päev. Need on sõnad lehel, mille avab Amazoni äpist jagatud link, ja see, mida Peek näitab, kui lingi lisad:
+
+| Amazon kirjutab | Mida see sinu jaoks tähendab | Peek näitab |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Pakk on teel või läheb kohe teele. Päev on hinnanguline ja võib muutuda. | „In transit“, enne teeleminekut „Label created“ |
+| `Arriving today` | See peaks täna kohale jõudma. Alles siis, kui Peek näitab „Out for delivery“, on Amazon teatanud, et pakk on kulleri käes. | „In transit“, seejärel „Out for delivery“ |
+| `Delivered today` | Amazoni jaoks on pakk kohale toimetatud. Kas seda pole? Vaata [kohale toimetatud, aga kätte saamata](guide:delivered-not-received). | „Delivered“ |
+| `Delivered`, kui pakk läks Lockerisse või väljastuspunkti | See on kohal ja ootab sind. Too see ära enne tähtaja lõppu. | „Ready for pickup“ |
+| `Likely delivered` ja päev | Amazon ei saa pakki enam jälgida ja ainult oletab, et see jõudis kohale. Kui sul seda pole, võta Amazoniga ühendust. | Viimane teadaolev etapp |
+| `Delivery date currently unavailable` | Pakk hilineb ja Amazon ei anna uut kuupäeva. Ära jää ootama, võta Amazoniga ühendust. | „Needs attention“ |
+| `Cancelled` | Pakk läheb Amazonile tagasi, näiteks sellepärast, et sellest ukse peal keelduti. | „Needs attention“ |
+
+Tavaliselt kirjutab Amazon oma veebisaidi keeles: saidil amazon.de tähendab `Ankunft heute` sama mis `Arriving today`. Jagatud link ei näita skannimisi ega kohti, vaid kõige rohkem ajavahemikku, ja lakkab mõni nädal pärast kohaletoimetamist töötamast.
 
 ## Amazon Logisticsi tarne Lockeritesse ja Counteritesse
 
@@ -55,7 +71,7 @@ Amazoni klienditeenindus tegeleb küsimustega sinu tellimuste kohta. Saidil Amaz
 
 ## Amazon Logisticsi jälgimine Peekis
 
-[Peek](/) ei saa Amazon Logisticsi pakki selle numbri järgi jälgida: Amazon näitab selle staatust, ajalugu ja fotot ainult sinu kontol või lingi kaudu, mida jagad Amazoni äpist. Kleebi mõni neist numbritest või track.amazoni link ja Peek kontrollib esmalt Amazoni avalikku Amazon Shippingu jälgijat. Kui Amazon vastab, on tegu [Amazon Shippingu](carrier:amazon-shipping) pakiga või väljaspool Amazoni tehtud ostuga, mida Amazon müüja eest veab, ja Peek jälgib seda: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Kui Amazon enam selle ajalugu ei anna, võib see jääda viiteks.
+[Peek](/) ei saa Amazon Logisticsi pakki selle numbri järgi jälgida: Amazon näitab selle ajalugu ja fotot ainult sinu kontol ning Amazoni äpist jagatud link annab vaid oleku ja eeldatava päeva. Kleebi mõni neist numbritest või track.amazoni link ja Peek kontrollib esmalt Amazoni avalikku Amazon Shippingu jälgijat. Kui Amazon vastab, on tegu [Amazon Shippingu](carrier:amazon-shipping) pakiga või väljaspool Amazoni tehtud ostuga, mida Amazon müüja eest veab, ja Peek jälgib seda: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Kui Amazon enam selle ajalugu ei anna, võib see jääda viiteks.
 
 Muul juhul ütleb Peek „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ ja „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ ning pakub „Open my Amazon orders“, mis avab tellimuste ajaloo saidil, millele number viitab: amazon.co.uk koodile `UK`, amazon.ie koodile `IE`, amazon.com koodile `TBA`, amazon.ca koodile `TBC`, amazon.com.mx koodile `TBM`, amazon.com.au koodile `TBAU` ja amazon.com.br koodile `TBR`. Kui kontroll ei saa käivituda, puuduta „Check again“. Tellimuse number saab vastuse „That looks like an Amazon order number“.
 

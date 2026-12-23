@@ -3,7 +3,7 @@ title: Amazon Logistics pakket volgen: TBA-code, Locker & hulp
 description: Volg je Amazon Logistics-bestelling in Your Orders: TBA- en UK/DE/FR-nummers, Amazon Map Tracking, 3 dagen bij Amazon Locker, A-to-z Garantie en contact.
 slug: amazon-logistics-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics is Amazons eigen bezorgnetwerk voor de laatste kilometer, met Delivery Service Partners en Amazon Flex-bezorgers die Amazon-bestellingen tot aan je deur brengen. Volg je bestelling in Your Orders (via Returns & Orders op de website of het persoonsicoon in de Amazon-app) en kies Track Package — waar ook Amazon Map Tracking live aangaat zodra de bezorger nog 10 stops verwijderd is.
@@ -26,6 +26,22 @@ Dit zijn de vormen die Peek herkent als Amazon Logistics (verzonnen cijfers):
 | `UK4829105736` | Een Europese landcode en 10 cijfers (`UK`, `IE`, `FR`, `DE` en andere). |
 
 Twee verwarrende nummers. Een bestelnummer zoals `408-4829105-7364918` is geen trackingnummer. En twee andere letters gevolgd door 10 cijfers, zoals `US4829105736`, vormen geen Amazon Logistics-code. Helemaal geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number) (in het Engels).
+
+## Wat de statussen van Amazon Logistics betekenen
+
+De status van Amazon is meestal gewoon een dag. Dit zijn de woorden op de pagina achter een link die je vanuit de Amazon-app deelt, en wat Peek ervan maakt als je die link toevoegt:
+
+| Amazon schrijft | Wat het voor jou betekent | Peek toont |
+| --- | --- | --- |
+| `Wordt morgen bezorgd`, `Komt aan op donderdag` | Het pakket is onderweg of vertrekt bijna. De dag is een schatting en kan veranderen. | "In transit", of "Label created" voor vertrek |
+| `Wordt vandaag bezorgd` | Het wordt vandaag verwacht. Pas als Peek "Out for delivery" toont, heeft Amazon gemeld dat de bezorger het heeft. | "In transit", daarna "Out for delivery" |
+| `Vandaag bezorgd` | Voor Amazon is het pakket bezorgd. Ligt er niets? Zie [bezorgd maar niet ontvangen](guide:delivered-not-received). | "Delivered" |
+| Bezorgd (`Delivered`), bij een pakket naar een Locker of afhaalpunt | Het ligt daar en wacht op je. Haal het op voor de termijn afloopt. | "Ready for pickup" |
+| Waarschijnlijk bezorgd (in het Engels `Likely delivered`) | Amazon kan het pakket niet meer volgen en neemt alleen aan dat het is aangekomen. Heb je het niet, neem dan contact op met Amazon. | De laatst bekende stap |
+| Bezorgdatum niet beschikbaar (in het Engels `Delivery date currently unavailable`) | Het pakket is te laat en Amazon heeft geen nieuwe datum. Neem contact op met Amazon in plaats van te wachten. | "Needs attention" |
+| Geannuleerd (in het Engels `Cancelled`) | Het pakket gaat terug naar Amazon, bijvoorbeeld omdat het aan de deur is geweigerd. | "Needs attention" |
+
+Amazon schrijft meestal in de taal van zijn site: op amazon.de betekent `Ankunft heute` "Wordt vandaag bezorgd". Een gedeelde link toont geen scans of plaatsen, hooguit een tijdvak, en werkt een paar weken na de bezorging niet meer.
 
 ## Bezorging via Amazon Locker en Amazon Counter
 
@@ -55,7 +71,7 @@ Amazon Customer Service behandelt vragen over je bestellingen. Op Amazon.co.uk:
 
 ## Amazon Logistics volgen in Peek
 
-[Peek](/) kan een Amazon Logistics-pakket niet op nummer volgen: Amazon toont de status, geschiedenis en bezorgfoto alleen binnen je account, of via een link die je vanuit de Amazon-app deelt. Plak je een van deze nummers of een track.amazon-link, dan controleert Peek eerst Amazons openbare Amazon Shipping-tracker. Antwoordt Amazon daar, dan gaat het om een [Amazon Shipping](carrier:amazon-shipping)-pakket (een aankoop buiten Amazon die Amazon voor de verkoper bezorgt), en volgt Peek het wel: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Geeft Amazon de geschiedenis niet langer vrij, dan kan het pakket als referentie blijven staan.
+[Peek](/) kan een Amazon Logistics-pakket niet op nummer volgen: Amazon toont de geschiedenis en bezorgfoto alleen binnen je account, en een link die je vanuit de Amazon-app deelt, geeft alleen de status en de verwachte dag. Plak je een van deze nummers of een track.amazon-link, dan controleert Peek eerst Amazons openbare Amazon Shipping-tracker. Antwoordt Amazon daar, dan gaat het om een [Amazon Shipping](carrier:amazon-shipping)-pakket (een aankoop buiten Amazon die Amazon voor de verkoper bezorgt), en volgt Peek het wel: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Geeft Amazon de geschiedenis niet langer vrij, dan kan het pakket als referentie blijven staan.
 
 Anders toont Peek "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." en "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.", met de knop "Open my Amazon orders", die de bestelgeschiedenis opent op de bijpassende Amazon-site: amazon.co.uk voor `UK`, amazon.ie voor `IE`, amazon.com voor `TBA`, amazon.ca voor `TBC`, amazon.com.mx voor `TBM`, amazon.com.au voor `TBAU` en amazon.com.br voor `TBR`. Kan de controle niet worden uitgevoerd, tik dan op "Check again". Bij een bestelnummer toont Peek "That looks like an Amazon order number".
 

@@ -3,7 +3,7 @@ title: Rastreio Amazon Logistics: códigos TBA, Lockers e ajuda
 description: Acompanhe entregas Amazon Logistics em Seus Pedidos: o que é o código TBA, mapa em tempo real, Amazon Locker e Counter, vendedores e suporte.
 slug: amazon-logistics-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A Amazon Logistics é a rede de entregas própria da Amazon, formada por empresas parceiras de entrega (*Delivery Service Partners*) e motoristas Amazon Flex que levam os pedidos até sua porta. Você acompanha a encomenda em Seus Pedidos (*Your Orders*) no site da Amazon em que comprou, na opção Rastrear Pacote (*Track Package*).
@@ -26,6 +26,22 @@ Estes são os formatos que o Peek reconhece como Amazon Logistics (dígitos inve
 | `UK4829173605` | Código de país europeu seguido de 10 dígitos (`UK`, `IE`, `FR`, `DE` e outros). |
 
 Dois formatos parecidos que não são Amazon Logistics: um número de pedido como `482-9173605-1482917` não é código de rastreio, e outras duas letras seguidas de 10 dígitos como `US4829173605` também não correspondem à Amazon Logistics. Não tem nenhum código? Veja [como encontrar seu código de rastreio](guide:find-tracking-number).
+
+## O que significam os status da Amazon Logistics
+
+O status da Amazon quase sempre é um dia. Estas são as palavras da página aberta por um link compartilhado do app da Amazon, e o que o Peek mostra quando você adiciona esse link:
+
+| A Amazon escreve | O que significa para você | O Peek mostra |
+| --- | --- | --- |
+| `Chega amanhã`, `Chega em domingo` | A encomenda está a caminho ou prestes a sair. O dia é uma estimativa e pode mudar. | "Em trânsito", ou "Etiqueta criada" antes da saída |
+| `Chega hoje` | É esperada hoje. Só quando o Peek mostra "Saiu para entrega" a Amazon informou que está com o entregador. | "Em trânsito", depois "Saiu para entrega" |
+| Entregue hoje (em inglês, `Delivered today`) | Para a Amazon, a encomenda foi entregue. Não está com você? Veja [entregue mas não recebida](guide:delivered-not-received). | "Entregue" |
+| Entregue (`Delivered`), numa encomenda enviada a um Locker ou ponto de retirada | Ela chegou lá e espera por você. Retire antes do fim do prazo. | "Pronta para retirada" |
+| Provavelmente entregue (em inglês, `Likely delivered`) | A Amazon não consegue mais acompanhar a encomenda e só supõe que ela chegou. Se você não a recebeu, fale com a Amazon. | A última etapa conhecida |
+| Data de entrega indisponível (em inglês, `Delivery date currently unavailable`) | A encomenda está atrasada e a Amazon não tem uma nova data. Fale com a Amazon em vez de esperar. | "Precisa de atenção" |
+| Cancelada (em inglês, `Cancelled`) | A encomenda volta para a Amazon, por exemplo porque foi recusada na porta. | "Precisa de atenção" |
+
+A Amazon costuma escrever no idioma do site: na amazon.com, `Arriving today` é "Chega hoje". Um link compartilhado não mostra eventos nem lugares, no máximo uma faixa de horário, e deixa de funcionar algumas semanas depois da entrega.
 
 ## Entregas Amazon Logistics em Lockers e Counters
 
@@ -55,7 +71,7 @@ O Atendimento ao Cliente Amazon cuida de dúvidas sobre seus pedidos. Na Amazon.
 
 ## Rastreamento Amazon Logistics no Peek
 
-O [Peek](/) não consegue rastrear uma entrega Amazon Logistics pelo número: a Amazon exibe status, histórico e foto apenas na sua conta, ou por meio de um link compartilhado do app da Amazon. Ao colar um desses códigos ou um link `track.amazon`, o Peek consulta primeiro o rastreador público da Amazon Shipping: se a Amazon responder, trata-se de um envio [Amazon Shipping](carrier:amazon-shipping) (ou compra feita fora da Amazon enviada pela Amazon ao vendedor) e o Peek a acompanha: "A Amazon Shipping oferece rastreamento público. O Peek vai manter esta entrega atualizada." Se a Amazon não disponibilizar mais o histórico, ele pode ficar salvo apenas como referência.
+O [Peek](/) não consegue rastrear uma entrega Amazon Logistics pelo número: a Amazon exibe o histórico e a foto apenas na sua conta, e um link compartilhado do app da Amazon traz só o status e o dia previsto. Ao colar um desses códigos ou um link `track.amazon`, o Peek consulta primeiro o rastreador público da Amazon Shipping: se a Amazon responder, trata-se de um envio [Amazon Shipping](carrier:amazon-shipping) (ou compra feita fora da Amazon enviada pela Amazon ao vendedor) e o Peek a acompanha: "A Amazon Shipping oferece rastreamento público. O Peek vai manter esta entrega atualizada." Se a Amazon não disponibilizar mais o histórico, ele pode ficar salvo apenas como referência.
 
 Caso contrário, o Peek diz "O Peek não consegue acompanhar este código: a Amazon só mostra o rastreamento na sua conta da Amazon." e "No app da Amazon, abra o rastreamento da encomenda, compartilhe e escolha o Peek, ou cole o link no Peek.", e oferece "Abrir meus pedidos da Amazon", que abre o histórico de pedidos no site indicado pelo código: amazon.co.uk para `UK`, amazon.ie para `IE`, amazon.com para `TBA`, amazon.ca para `TBC`, amazon.com.mx para `TBM`, amazon.com.au para `TBAU` e amazon.com.br para `TBR`. Se a verificação não puder ser feita, toque em "Verificar de novo". Um número de pedido recebe "Parece um número de pedido da Amazon".
 

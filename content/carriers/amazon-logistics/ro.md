@@ -3,7 +3,7 @@ title: Urmărire Amazon Logistics: cod TBA, Locker și contact
 description: Urmărește comanda Amazon Logistics în Your Orders: coduri TBA și UK/DE/FR, Amazon Map Tracking, termen 3 zile la Amazon Locker, garanția A-to-z și contact.
 slug: amazon-logistics-urmarire-colet
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 Amazon Logistics este propria rețea de livrare pe ultimul kilometru a Amazon, operată prin Delivery Service Partners și șoferi Amazon Flex pentru a aduce comenzile Amazon până la ușa ta. Îți poți urmări comanda din cont, în secțiunea Your Orders (prin Returns & Orders pe site sau pictograma de profil din aplicația Amazon), selectând Track Package — unde se activează și harta live Amazon Map Tracking odată ce șoferul ajunge la 10 opriri distanță.
@@ -26,6 +26,22 @@ Acestea sunt formatele pe care Peek le recunoaște ca Amazon Logistics (cifre in
 | `UK4829105736` | Un cod de țară europeană și 10 cifre (`UK`, `IE`, `FR`, `DE` și altele). |
 
 Două numere care pot crea confuzie. Un număr de comandă precum `408-4829105-7364918` nu este un număr de urmărire. Iar alte două litere urmate de 10 cifre, precum `US4829105736`, nu corespund formatului Amazon Logistics. Nu găsești niciun număr? Vezi ghidul [cum găsești numărul de urmărire](guide:find-tracking-number) (în engleză).
+
+## Ce înseamnă statusurile Amazon Logistics
+
+Statusul de la Amazon este de cele mai multe ori doar o zi. Acestea sunt cuvintele de pe pagina deschisă de un link distribuit din aplicația Amazon și ce arată Peek când adaugi linkul:
+
+| Amazon scrie | Ce înseamnă pentru tine | Peek arată |
+| --- | --- | --- |
+| `Arriving tomorrow`, `Arriving Monday` | Coletul este pe drum sau pleacă în curând. Ziua este o estimare și se poate schimba. | „In transit”, iar înainte de plecare „Label created” |
+| `Arriving today` | Este așteptat azi. Abia când Peek arată „Out for delivery”, Amazon a anunțat că este la curier. | „In transit”, apoi „Out for delivery” |
+| `Delivered today` | Pentru Amazon, coletul este livrat. Nu îl ai? Vezi [marcat livrat, dar neprimit](guide:delivered-not-received). | „Delivered” |
+| `Delivered`, la un colet trimis la un Locker sau punct de ridicare | A ajuns acolo și te așteaptă. Ridică-l înainte să expire termenul. | „Ready for pickup” |
+| `Likely delivered` și o zi | Amazon nu mai poate urmări coletul și doar presupune că a ajuns. Dacă nu îl ai, contactează Amazon. | Ultima etapă cunoscută |
+| `Delivery date currently unavailable` | Coletul întârzie, iar Amazon nu are o nouă dată. Contactează Amazon în loc să aștepți. | „Needs attention” |
+| `Cancelled` | Coletul se întoarce la Amazon, de exemplu pentru că a fost refuzat la ușă. | „Needs attention” |
+
+De obicei, Amazon scrie în limba site-ului său: pe amazon.de, `Ankunft heute` înseamnă `Arriving today`. Un link distribuit nu arată scanări sau locuri, cel mult un interval orar, și nu mai funcționează la câteva săptămâni după livrare.
 
 ## Livrare Amazon Logistics la Amazon Locker și Amazon Counter
 
@@ -55,7 +71,7 @@ Amazon Customer Service gestionează întrebările despre comenzile tale. Pe Ama
 
 ## Urmărirea Amazon Logistics în Peek
 
-[Peek](/) nu poate urmări un colet Amazon Logistics după număr: Amazon afișează statusul, istoricul și fotografia de livrare doar în contul tău sau printr-un link distribuit din aplicația Amazon. Dacă lipești unul dintre aceste coduri sau un link track.amazon, Peek verifică mai întâi sistemul public de urmărire Amazon Shipping. Dacă Amazon răspunde, înseamnă că este un colet [Amazon Shipping](carrier:amazon-shipping) (o achiziție făcută în afara Amazon pe care Amazon o livrează pentru vânzător), iar Peek îl urmărește: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Dacă Amazon nu mai oferă istoricul, poate rămâne salvat ca referință.
+[Peek](/) nu poate urmări un colet Amazon Logistics după număr: Amazon afișează istoricul și fotografia de livrare doar în contul tău, iar un link distribuit din aplicația Amazon dă numai statusul și ziua estimată. Dacă lipești unul dintre aceste coduri sau un link track.amazon, Peek verifică mai întâi sistemul public de urmărire Amazon Shipping. Dacă Amazon răspunde, înseamnă că este un colet [Amazon Shipping](carrier:amazon-shipping) (o achiziție făcută în afara Amazon pe care Amazon o livrează pentru vânzător), iar Peek îl urmărește: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Dacă Amazon nu mai oferă istoricul, poate rămâne salvat ca referință.
 
 În caz contrar, Peek afișează „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.” și „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.” și îți oferă butonul „Open my Amazon orders”, care deschide istoricul comenzilor pe site-ul indicat de cod: amazon.co.uk pentru `UK`, amazon.ie pentru `IE`, amazon.com pentru `TBA`, amazon.ca pentru `TBC`, amazon.com.mx pentru `TBM`, amazon.com.au pentru `TBAU` și amazon.com.br pentru `TBR`. Dacă verificarea nu poate rula, apasă „Check again”. Un număr de comandă primește mesajul „That looks like an Amazon order number”.
 

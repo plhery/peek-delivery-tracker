@@ -3,7 +3,7 @@ title: Amazon Logistics tracking: dove seguire il pacco e contatti
 description: Amazon Logistics tracking in Italia: dove segui il pacco, che numero è, chi lo consegna, Locker e Counter, cosa fare se non arriva e come contattare Amazon.
 slug: amazon-logistics-tracking
 published: 2026-10-11
-updated: 2026-11-14
+updated: 2026-12-23
 ---
 
 Amazon Logistics (sigla AMZL) è la rete con cui Amazon porta i suoi ordini nell'ultimo miglio, dal deposito di smistamento fino a casa tua. In Italia Amazon collabora con decine di fornitori di servizi di consegna: sono loro ad assumere i corrieri che ti consegnano il pacco. Amazon Logistics non ha una pagina di tracking pubblica: il pacco si segue nello storico ordini del tuo account Amazon, in «I miei ordini» su Amazon.it o nell'app.
@@ -24,6 +24,22 @@ Queste sono le forme che Peek riconosce come Amazon Logistics (cifre inventate):
 Vanno bene anche minuscole, spazi e trattini.
 
 Attenzione ai numeri simili. Un numero d'ordine come `000-0000000-0000000` non è un numero di tracciamento. E altre due lettere seguite da 10 cifre, come `US0000000000`, non sono una forma Amazon Logistics. Non trovi nessun numero? Leggi [dove si trova il codice tracking](guide:find-tracking-number).
+
+## Cosa significano gli stati di Amazon Logistics
+
+Lo stato di Amazon è quasi sempre un giorno. Queste sono le parole della pagina che si apre da un link condiviso dall'app Amazon, e quello che mostra Peek quando aggiungi quel link:
+
+| Amazon scrive | Cosa significa per te | Peek mostra |
+| --- | --- | --- |
+| `In arrivo domani`, `In arrivo lunedì` | Il pacco è in viaggio o sta per partire. Il giorno è una stima e può cambiare. | «In transito», o «Etichetta creata» prima della partenza |
+| `In arrivo oggi` | È atteso oggi. Solo quando Peek mostra «In consegna» Amazon ha segnalato che ce l'ha il corriere. | «In transito», poi «In consegna» |
+| `Consegnato oggi` | Per Amazon il pacco è consegnato. Non c'è? Leggi [pacco consegnato ma non ricevuto](guide:delivered-not-received). | «Consegnato» |
+| `Consegnato`, per un pacco spedito a un Locker o punto di ritiro | È arrivato lì e ti aspetta. Ritiralo prima della scadenza. | «Pronto per il ritiro» |
+| Probabilmente consegnato (in inglese `Likely delivered`) | Amazon non riesce più a seguire il pacco e presume soltanto che sia arrivato. Se non ce l'hai, contatta Amazon. | L'ultima fase nota |
+| Data di consegna non disponibile (in inglese `Delivery date currently unavailable`) | Il pacco è in ritardo e Amazon non ha una nuova data. Contatta Amazon invece di aspettare. | «Da controllare» |
+| Annullato (in inglese `Cancelled`) | Il pacco torna ad Amazon, per esempio perché è stato rifiutato alla porta. | «Da controllare» |
+
+Di solito Amazon scrive nella lingua del suo sito: su amazon.de `Ankunft heute` vuol dire «In arrivo oggi». Un link condiviso non mostra scansioni né luoghi, al massimo una fascia oraria, e smette di funzionare qualche settimana dopo la consegna.
 
 ## Amazon Logistics consegna: Locker e punti di ritiro
 
@@ -52,7 +68,7 @@ Per assistenza su un ordine, e quindi anche su un pacco Amazon Logistics, Amazon
 
 ## Amazon Logistics tracking su Peek
 
-[Peek](/) non può seguire un pacco Amazon Logistics dal suo numero: stato, cronologia e foto Amazon li mostra solo nel tuo account, oppure tramite un link condiviso dall'app Amazon. Se incolli uno di questi numeri, o un link track.amazon, Peek controlla prima il tracker pubblico di Amazon Shipping. Se Amazon risponde, è un pacco [Amazon Shipping](carrier:amazon-shipping) o un ordine fatto fuori da Amazon che Amazon spedisce per conto del venditore, e Peek lo segue: «Il tracciamento pubblico è disponibile con Amazon Shipping. Peek terrà aggiornata questa consegna.» Se Amazon non fornisce più la cronologia, puoi tenerlo come riferimento.
+[Peek](/) non può seguire un pacco Amazon Logistics dal suo numero: la cronologia e la foto Amazon le mostra solo nel tuo account, e un link condiviso dall'app Amazon dà soltanto lo stato e il giorno previsto. Se incolli uno di questi numeri, o un link track.amazon, Peek controlla prima il tracker pubblico di Amazon Shipping. Se Amazon risponde, è un pacco [Amazon Shipping](carrier:amazon-shipping) o un ordine fatto fuori da Amazon che Amazon spedisce per conto del venditore, e Peek lo segue: «Il tracciamento pubblico è disponibile con Amazon Shipping. Peek terrà aggiornata questa consegna.» Se Amazon non fornisce più la cronologia, puoi tenerlo come riferimento.
 
 Altrimenti Peek mostra «Peek non può seguire questo numero: Amazon ne mostra il tracciamento solo nel tuo account Amazon.» e «Nell’app Amazon apri il tracciamento del pacco, condividilo e scegli Peek, oppure incolla il link in Peek.», con il pulsante «Apri i miei ordini Amazon», che apre lo storico ordini del sito indicato dal numero: amazon.it per `IT`, amazon.com per `TBA`, amazon.ca per `TBC`, amazon.com.mx per `TBM`, amazon.com.au per `TBAU` e amazon.com.br per `TBR`. Se il controllo non riesce, tocca «Riprova». Con un numero d'ordine compare invece «Sembra un numero d’ordine Amazon».
 

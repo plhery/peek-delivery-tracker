@@ -16,7 +16,7 @@ import { shippingSubject } from './shippingSubject';
  * (`namedOnlyRules`: Airmee's six letters and digits) is one the dictionary knows.
  *
  * - `0`: a veto refuses it, whatever else is true.
- * - `1`: a link to the carrier's own site carries it.
+ * - `1`: a link to a carrier's own site carries it.
  * - `2`: a carrier the dictionary knows, whose shape it fits, is named on its label's line or in the subject, or sent
  *   the email.
  * - `3`: a tracking label stands before it, in a shipping email that names nothing else.
@@ -25,18 +25,19 @@ import { shippingSubject } from './shippingSubject';
  * - `5`: nothing anchors it.
  */
 export type ShortCodeRow = '0' | '1' | '2' | '3' | '4' | '5';
-/**
- * Whether the code is added, would be once its row is switched on, would be once its carrier knows it and the parcel
- * is the reader's, or is refused.
- */
-export type ShortCodeOutcome = 'added' | 'would_add' | 'would_check' | 'refused';
+/** Whether the code is added, would be once its carrier knows it and the parcel is the reader's, or is refused. */
+export type ShortCodeOutcome = 'added' | 'would_check' | 'refused';
 export interface ShortCodeVerdict {
   row: ShortCodeRow;
   outcome: ShortCodeOutcome;
   /** The veto that refused it, or what decided its row. */
   reason: string;
-  /** The code an `added` verdict gives the account, under the carrier that anchors it (`shortCodeNumber`). */
-  add?: { normalized: string; carrier: CarrierId };
+  /**
+   * The code an `added` verdict gives the account (`shortCodeNumber`), under the carrier that anchors it, or under none
+   * (`unknown`) when a label alone does. `verify` marks its parcel to verify (toVerify.ts): all but a code the
+   * carrier's own link carries in a shape the dictionary knows as its own.
+   */
+  add?: { normalized: string; carrier: CarrierId; verify: boolean };
 }
 
 /** A code of eight digits or fewer: shops' order and shipment numbers, lockers' and counters' codes. */
@@ -62,8 +63,8 @@ function shortCodeCarrier(code: string, carriers: readonly CarrierId[]): Carrier
  * The first row that fits decides. A veto comes first: a sender whose short codes are never a parcel's (senders.ts),
  * an email that is no shipping notice, another number the email gave, several such codes, a locker's code, a code
  * that also stands after an order's, a customer's or a phone's label, or eight digits or fewer that nothing anchors.
- * Rows 1 and 2 add the code under the carrier the dictionary knows that anchors it, by its link, its name or its own
- * email (`add`); a link to another carrier's site only counts. Rows 3 and 4 only count.
+ * Row 1 adds the code under the carrier whose link carries it, row 2 under the one the dictionary knows that its name
+ * or its own email anchors, and row 3 under none, which the universal providers look for (`add`). Row 4 only counts.
  */
 export function shortCodeVerdict(
   mail: Pick<InboundMail, 'from' | 'origin' | 'subject' | 'text' | 'trackingLinks'>,
@@ -85,11 +86,12 @@ export function shortCodeVerdict(
   const { normalized } = code;
   if (code.pickup || isPickupCode(normalized)) return refused('pickup_code');
   if (codeFollowsOtherLabel(mail.text, normalized)) return refused('other_label');
-  const added = (row: ShortCodeRow, reason: string, carrier: CarrierId): ShortCodeVerdict => ({ row, outcome: 'added', reason, add: { normalized, carrier } });
-  const linked = mail.trackingLinks.filter((link) => carriesCode(link, normalized)).flatMap(carriersOfLink);
+  const added = (row: ShortCodeRow, reason: string, carrier: CarrierId, verify = true): ShortCodeVerdict => (
+    { row, outcome: 'added', reason, add: { normalized, carrier, verify } });
+  const linked = [...new Set(mail.trackingLinks.filter((link) => carriesCode(link, normalized)).flatMap(carriersOfLink))];
   if (linked.length) {
     const carrier = shortCodeCarrier(normalized, linked);
-    return carrier ? added('1', 'carrier_link', carrier) : { row: '1', outcome: 'would_add', reason: 'carrier_link' };
+    return carrier ? added('1', 'carrier_link', carrier, false) : added('1', 'carrier_link', linked.length === 1 ? linked[0]! : 'unknown');
   }
   const anchors: [readonly CarrierId[], string][] = [
     [code.carrier ? [code.carrier] : [], 'label_line'],
@@ -109,10 +111,14 @@ export function shortCodeVerdict(
     return refused('shipment_label', '5');
   }
   if (!shippingSubject(mail.subject)) return refused('subject', '5');
-  return { row: '3', outcome: 'would_add', reason: 'tracking_label' };
+  return added('3', 'tracking_label', 'unknown');
 }
 
-/** The number an `added` verdict gives the account: its code, which its carrier claims, as a label naming it reads. */
+/** The number an `added` verdict gives the account: its code, as its carrier's when one anchors it, else of no carrier's. */
 export function shortCodeNumber({ normalized, carrier }: NonNullable<ShortCodeVerdict['add']>): NumberInText {
-  return { normalized, match: { trackingNumber: normalized, source: 'text', carrier, confidence: 'high', candidates: [carrier], preferred: [] } };
+  const named = carrier !== 'unknown';
+  return {
+    normalized,
+    match: { trackingNumber: normalized, source: 'text', carrier, confidence: named ? 'high' : 'none', candidates: named ? [carrier] : [], preferred: [] },
+  };
 }

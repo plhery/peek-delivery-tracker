@@ -318,8 +318,8 @@ function shortCodeOf(mail: InboundMail, reading: MailReading, additions: readonl
 
 /**
  * Adds the code the doubt ladder takes (`ShortCodeVerdict.add`) as any of the email's numbers, under the carrier that
- * anchors it. One a carrier's name anchors (row 2) is marked to verify against what the email says (toVerify.ts):
- * when it came (`emailAt`), its delivery postcode and its shop.
+ * anchors it, if one does. One in doubt (`verify`) is marked to verify against what the email says (toVerify.ts): when
+ * it came (`emailAt`), its delivery postcode and its shop.
  */
 function addShortCode(
   service: SupabaseServiceClient,
@@ -333,7 +333,7 @@ function addShortCode(
   const postcode = emailPostcode(mail, reading);
   return addNumbersToAccount(service, userId, [shortCodeNumber(verdict.add)], name, {
     retryEligibility: true, addedBy: { by: 'email' }, emailPostcode: postcode, skipDeleted: true, shop: reading.shop ?? null,
-    ...verdict.row === '2' ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
+    ...verdict.add.verify ? { verify: { emailAt, postcode, shop: reading.label || null } } : {},
   });
 }
 

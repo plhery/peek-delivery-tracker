@@ -400,7 +400,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     inboundEmailShortCodeTotal: new Counter({
       name: 'inbound_email_short_code_total',
-      help: 'Emails read whose one tracking or parcel label stands before a code today\'s reading leaves unread, by the doubt ladder\'s row (0 a veto, 1 the carrier\'s own link carries it, 3 a tracking label in a shipping email, 5 nothing anchors it), outcome (added, would_add, refused) and reason (the veto, or what decided the row).',
+      help: 'Emails read whose one tracking or parcel label stands before a code today\'s reading leaves unread, by the doubt ladder\'s row (0 a veto, 1 a carrier\'s own link carries it, 2 a carrier that gives such codes only beside its name anchors it, 3 a tracking label in a shipping email, 4 a shipment\'s label and one such carrier in the text, 5 nothing anchors it), outcome (added, would_check, refused) and reason (the veto, or what decided the row).',
       labelNames: ['row', 'outcome', 'reason'] as const,
       registers: [registry],
     }),

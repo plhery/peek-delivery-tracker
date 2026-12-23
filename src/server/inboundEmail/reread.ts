@@ -39,7 +39,7 @@ export interface RereadNumber {
   outcome: string;
   /** For a carrier that finds a parcel only with its postcode: the email gives it, or its owner is asked for it. */
   postcode?: 'email' | 'asked';
-  /** A dry run's: the doubt ladder's code a carrier's name anchors, which adding marks to verify (shortCodes.ts). */
+  /** A dry run's: the doubt ladder's code, which adding marks to verify when it is in doubt (shortCodes.ts). */
   toVerify?: true;
 }
 
@@ -120,7 +120,7 @@ export async function rereadKeptMail(
         confidence: match.confidence,
         outcome: known ? 'followed' : reading.delivered ? 'not added' : deleted.has(normalized) ? 'deleted' : 'new',
         ...!known && !reading.delivered && !deleted.has(normalized) && needsPostcodeOnly(match.carrier, normalized) ? { postcode } : {},
-        ...!known && ladder?.row === '2' && ladder.add?.normalized === normalized ? { toVerify: true as const } : {},
+        ...!known && ladder?.add?.verify && ladder.add.normalized === normalized ? { toVerify: true as const } : {},
       };
     }),
   });

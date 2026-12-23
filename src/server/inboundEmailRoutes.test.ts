@@ -1169,12 +1169,15 @@ describe('an email to a forwarding address', () => {
     expect(counted).toHaveBeenCalledWith('added', undefined);
   });
 
-  it('counts a short code a tracking label names by the doubt ladder, and adds nothing for it', async () => {
+  it('adds a short code a tracking label names under no carrier, marked to verify, and counts it by the doubt ladder', async () => {
     const db = account();
+    const mark = vi.spyOn(SupabaseServiceClient.prototype, 'markToVerify').mockResolvedValue(undefined);
     const counted = vi.spyOn(metrics, 'recordInboundEmailShortCode');
     expect((await posted(mail('"Example Shop" <orders@example-shop.com>', 'Your order has shipped', 'Tracking number: K7Q2MZ'))).status).toBe(202);
-    expect(db.create).not.toHaveBeenCalled();
-    expect(counted).toHaveBeenCalledExactlyOnceWith({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, 'K7Q2MZ', 'Example Shop', 'unknown', null, null);
+    expect(mark).toHaveBeenCalledOnce();
+    expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Example Shop');
+    expect(counted).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ row: '3', outcome: 'added', reason: 'tracking_label' }));
     counted.mockClear();
     await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS}`));
     expect(counted).not.toHaveBeenCalled();

@@ -542,11 +542,11 @@ describe('prometheus carrier metrics', () => {
   });
 
   it('counts emails\' doubtful codes by the ladder\'s row, outcome and reason', async () => {
-    metrics.recordInboundEmailShortCode({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    metrics.recordInboundEmailShortCode({ row: '3', outcome: 'added', reason: 'tracking_label' });
     metrics.recordInboundEmailShortCode({ row: '0', outcome: 'refused', reason: 'several' });
-    metrics.recordInboundEmailShortCode({ row: '3', outcome: 'would_add', reason: 'tracking_label' });
+    metrics.recordInboundEmailShortCode({ row: '3', outcome: 'added', reason: 'tracking_label' });
     const text = await scraped();
-    expect(text).toContain('inbound_email_short_code_total{row="3",outcome="would_add",reason="tracking_label"} 2');
+    expect(text).toContain('inbound_email_short_code_total{row="3",outcome="added",reason="tracking_label"} 2');
     expect(text).toContain('inbound_email_short_code_total{row="0",outcome="refused",reason="several"} 1');
   });
 

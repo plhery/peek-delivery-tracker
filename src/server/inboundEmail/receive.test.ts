@@ -28,14 +28,14 @@ function database(followed = new Map<string, string>()) {
   return { service, create, mark };
 }
 
-describe('an email whose one code a carrier’s name anchors (the doubt ladder’s row 2)', () => {
+describe('an email whose one code the doubt ladder takes', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', async () => { throw new Error('An email is read here without the network'); });
     vi.useFakeTimers({ now: new Date('2026-12-01T09:00:00Z'), toFake: ['Date'] });
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
-  it('adds the code under that carrier, marked to verify against when the email came and its shop', async () => {
+  it('adds a code a carrier’s name anchors (row 2) under that carrier, marked to verify against when the email came and its shop', async () => {
     const mail = await golden('shop-carrier-slot.eml');
     const { service, create, mark } = database();
     const { additions, result, shortCode } = await addFromMail(service, 'user', mail, mailReading(mail), '2026-12-01T08:30:00Z');
@@ -53,6 +53,29 @@ describe('an email whose one code a carrier’s name anchors (the doubt ladder�
     const { additions, result } = await addFromMail(service, 'user', mail, mailReading(mail));
     expect(result).toBe('known');
     expect(additions).toMatchObject([{ trackingNumber: 'X7K2P9', outcome: 'known', packageId: 'followed' }]);
+    expect(create).not.toHaveBeenCalled();
+    expect(mark).not.toHaveBeenCalled();
+  });
+
+  it('adds a code only a tracking label anchors (row 3) under no carrier, marked to verify', async () => {
+    const mail = await golden('shop-carrier-line.eml');
+    const { service, create, mark } = database();
+    const { additions, result, shortCode } = await addFromMail(service, 'user', mail, mailReading(mail), '2026-12-01T08:30:00Z');
+    expect(shortCode).toMatchObject({ row: '3', outcome: 'added', reason: 'tracking_label' });
+    expect(result).toBe('added');
+    expect(additions).toMatchObject([{ trackingNumber: 'K7Q2MZ4P', carrier: 'unknown', outcome: 'added', packageId: 'new-K7Q2MZ4P' }]);
+    expect(create).toHaveBeenCalledExactlyOnceWith('user', 'K7Q2MZ4P', 'Example Outdoor', 'unknown', null, null);
+    expect(mark).toHaveBeenCalledExactlyOnceWith('user', 'new-K7Q2MZ4P', '2026-12-08T09:00:00.000Z',
+      { email_at: '2026-12-01T08:30:00.000Z', shop: 'Example Outdoor' });
+  });
+
+  it('adds no code whose parcel the reader deleted for good', async () => {
+    const mail = await golden('shop-carrier-line.eml');
+    const { service, create, mark } = database();
+    vi.mocked(service.accountDeletedNumbers).mockResolvedValue(new Set(['K7Q2MZ4P']));
+    const { additions, result } = await addFromMail(service, 'user', mail, mailReading(mail));
+    expect(result).toBe('deleted');
+    expect(additions).toMatchObject([{ trackingNumber: 'K7Q2MZ4P', outcome: 'deleted' }]);
     expect(create).not.toHaveBeenCalled();
     expect(mark).not.toHaveBeenCalled();
   });

@@ -48,7 +48,10 @@ const marked = { id: 'from-email', carrier: 'poste-italiane', tracking_number: '
 
 async function check(parcel: JsonObject, result: CarrierResult, { deleted = true } = {}) {
   const client = store(deleted);
-  const adapter = { fetch: vi.fn().mockResolvedValue(result), fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+  // A parcel filed under no carrier is the universal providers' to find.
+  const adapter = parcel.carrier === 'unknown'
+    ? { fetch: vi.fn().mockRejectedValue(new Error('not asked')), fetchUniversal: vi.fn().mockResolvedValue(result) }
+    : { fetch: vi.fn().mockResolvedValue(result), fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
   const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-02T12:00:00Z'));
   const summary = await service.syncPackage(parcel);
   const written = client.applyTrackingSync.mock.calls.filter(([, , events]) => Array.isArray(events) && events.length > 0);
@@ -74,6 +77,20 @@ describe('the first answer of a parcel to verify', () => {
     expect(written).toHaveLength(1);
     expect(written[0]![1]).toMatchObject({ verify_until: null, current_stage: 'in_transit' });
     expect(summary).toMatchObject({ updated: 1 });
+    expect(counted).toHaveBeenCalledExactlyOnceWith('confirmed');
+  });
+
+  it('checks a parcel filed under no carrier against the provider that finds it', async () => {
+    const counted = vi.spyOn(metrics, 'recordEmailDoubtfulParcel');
+    const unfiled = { ...marked, carrier: 'unknown', tracking_number: 'K7Q2MZ4P' };
+    const other = await check(unfiled, answer('2026-09-14T10:00:00+02:00'));
+    expect(other.client.deleteContradictedParcel).toHaveBeenCalledExactlyOnceWith('from-email', 'generation-1');
+    expect(other.written).toEqual([]);
+    expect(counted).toHaveBeenCalledExactlyOnceWith('contradicted');
+    counted.mockClear();
+    const its = await check(unfiled, answer('2026-12-02T08:00:00+01:00'));
+    expect(its.client.deleteContradictedParcel).not.toHaveBeenCalled();
+    expect(its.written[0]![1]).toMatchObject({ verify_until: null, current_stage: 'in_transit' });
     expect(counted).toHaveBeenCalledExactlyOnceWith('confirmed');
   });
 

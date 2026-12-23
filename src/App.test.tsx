@@ -1741,6 +1741,8 @@ describe('App', () => {
     window.history.replaceState({}, '', '/?parcel=deleted-elsewhere');
     renderApp(repo);
     const card = await screen.findByText('Still here');
+    // The pull is allowed by an effect after the list is drawn, which a slow runner may not have run yet.
+    await act(async () => {});
     fireEvent.touchStart(card, { touches: [{ clientX: 120, clientY: 100, identifier: 1 }] });
     fireEvent.touchMove(card, { touches: [{ clientX: 120, clientY: 165, identifier: 1 }] });
     fireEvent.touchMove(card, { touches: [{ clientX: 120, clientY: 290, identifier: 1 }] });

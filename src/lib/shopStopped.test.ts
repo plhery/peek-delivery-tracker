@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ParcelWithEvents } from '../types';
-import { shopStopped, shopStoppedName } from './shopStopped';
+import { parcelShopName } from './shops';
+import { shopStopped } from './shopStopped';
 
 // Synthetic parcels only: one Amazon delivers itself, which only the phone's reads of the shop follow.
 const phoneFollowed: ParcelWithEvents = {
@@ -36,8 +37,8 @@ describe('a shop parcel whose updates stopped', () => {
   });
 
   it('names the shop its line names, else its site’s', () => {
-    expect(shopStoppedName({ ...phoneFollowed, fromShop: { id: 'amazon', name: 'Amazon' } })).toBe('Amazon');
-    expect(shopStoppedName(phoneFollowed)).toBe('Amazon');
-    expect(shopStoppedName({ shop: { site: 'shop.example', readAt: null, paused: 'check' } })).toBe('shop.example');
+    expect(parcelShopName({ ...phoneFollowed, fromShop: { id: 'amazon', name: 'Amazon' } })).toBe('Amazon');
+    expect(parcelShopName(phoneFollowed)).toBe('Amazon');
+    expect(parcelShopName({ shop: { site: 'shop.example', readAt: null, paused: 'check' } })).toBe('shop.example');
   });
 });

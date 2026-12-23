@@ -1,4 +1,5 @@
 import type { ApiFromShop, ApiShopId } from '../generated/apiContract';
+import type { ParcelWithEvents } from '../types';
 
 /**
  * The shop a parcel or an order was bought from (`from_shop`), as an app's import from the shop, an assistant or a
@@ -47,6 +48,11 @@ export function shopName(value: unknown): string | null {
   if (known) return SHOPS[known];
   const name = value.replace(/\s+/gu, ' ').trim();
   return name ? Array.from(name).slice(0, MOST_SHOP_NAME_LENGTH).join('').trim() : null;
+}
+
+/** The shop an app reads a parcel from: the one its shop line names, else its site's ("amazon.fr" is Amazon). */
+export function parcelShopName(parcel: Pick<ParcelWithEvents, 'shop' | 'fromShop'>): string {
+  return parcel.fromShop?.name ?? shopName(parcel.shop?.site) ?? parcel.shop?.site ?? '';
 }
 
 /** The shop as parcels and orders serve a stored name, or null for none. */

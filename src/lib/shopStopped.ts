@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import type { ParcelWithEvents, ShopPause } from '../types';
 import { requiresAmazonAccount } from './amazon';
 import { trackAction } from './analytics';
-import { shopName } from './shops';
 import { isDelivered } from './stages';
 
 /**
@@ -15,11 +14,6 @@ export function shopStopped(parcel: Pick<ParcelWithEvents, 'shop' | 'carrier' | 
   if (!paused || parcel.archivedAt || isDelivered(parcel.events)) return null;
   if (parcel.carrier === 'amazon-order' || !requiresAmazonAccount(parcel.carrier, parcel.trackingNumber)) return null;
   return paused;
-}
-
-/** The shop a stopped parcel's notice names: the one its shop line names, else its site's ("amazon.fr" is Amazon). */
-export function shopStoppedName(parcel: Pick<ParcelWithEvents, 'shop' | 'fromShop'>): string {
-  return parcel.fromShop?.name ?? shopName(parcel.shop?.site) ?? parcel.shop?.site ?? '';
 }
 
 /** The line under the notice's title that says why, by the pause, with the site. */

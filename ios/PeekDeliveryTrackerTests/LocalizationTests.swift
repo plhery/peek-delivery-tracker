@@ -466,7 +466,7 @@ final class LocalizationTests: XCTestCase {
             (.fr, "sam 12 sept"), (.it, "sab 12 set"),
             (.es, "sáb 12 sept"), (.pt, "sábado 12 set"),
             (.ptBR, "sáb 12 set"), (.pl, "sob 12 wrz"),
-            (.zh, "9月12日周六"),
+            (.zh, "9月12日周六"), (.ru, "сб 12 сент"), (.uk, "сб 12 вер"),
         ]
         for (language, expected) in cases {
             localizer.language = language

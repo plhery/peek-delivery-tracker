@@ -1176,7 +1176,7 @@ final class Localizer: ObservableObject {
 
     /// A weekday's short name without its period, as `shortDate` writes it: "Thu", "jeu", "Do".
     func shortWeekday(_ date: Date) -> String {
-        formatter("EEE", gregorian: true).string(from: date).replacingOccurrences(of: ".", with: "")
+        weekdayWord(formatter("EEE", gregorian: true).string(from: date), in: language.locale)
     }
 
     /// The period the language's own day-and-month pattern puts after the day, as German "12. Sept" does.

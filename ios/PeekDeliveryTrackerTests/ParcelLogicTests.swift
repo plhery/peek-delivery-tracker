@@ -1703,7 +1703,7 @@ final class ParcelLogicTests: XCTestCase {
 
         XCTAssertEqual(time(DeliveryWidgetStep(at: thursdayMorning, text: "Sorted", clock: "08:05"), thursdayEvening, "en"), "08:05")
         let evening = DeliveryWidgetStep(at: thursdayEvening, text: "Sorted", clock: "21:40")
-        XCTAssertEqual(["en", "fr", "de"].map { time(evening, friday, $0) }, ["Thu 21:40", "jeu 21:40", "Do 21:40"])
+        XCTAssertEqual(["en", "fr", "de", "ru"].map { time(evening, friday, $0) }, ["Thu 21:40", "jeu 21:40", "Do 21:40", "чт 21:40"])
         // A step dated by its day alone names the day; one without the app's clock reads the time in the language.
         XCTAssertEqual(time(DeliveryWidgetStep(at: thursdayMorning, text: "Sorted", clock: ""), friday, "en"), "Thu")
         XCTAssertEqual(time(DeliveryWidgetStep(at: thursdayEvening, text: "Sorted"), thursdayEvening, "fr"), "21:40")

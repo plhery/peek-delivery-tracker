@@ -107,9 +107,16 @@ struct DeliveryWidgetStep: Codable, Equatable, Hashable, Sendable {
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
         formatter.dateFormat = "EEE"
-        let weekday = formatter.string(from: at).replacingOccurrences(of: ".", with: "")
+        let weekday = weekdayWord(formatter.string(from: at), in: locale)
         return clock.isEmpty ? weekday : "\(weekday) \(clock)"
     }
+}
+
+/// A weekday's short name from the system, without its period. Russian writes it small, as the web does, where the
+/// system gives "Вт".
+func weekdayWord(_ name: String, in locale: Locale) -> String {
+    let name = name.replacingOccurrences(of: ".", with: "")
+    return locale.language.languageCode?.identifier == "ru" ? name.lowercased(with: locale) : name
 }
 
 /// The days the widgets' words follow while the app stays closed: "today", "tomorrow" and "yesterday" change at

@@ -1590,6 +1590,10 @@
           "confidence": "low"
         },
         {
+          "pattern": "^11[57]\\d(?:59|68)\\d{8}$",
+          "confidence": "low"
+        },
+        {
           "pattern": "^(?!(?:EL|PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}FR$",
           "confidence": "high",
           "checksum": "s10"

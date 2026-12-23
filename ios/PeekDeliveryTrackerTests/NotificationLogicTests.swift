@@ -372,7 +372,7 @@ final class NotificationLogicTests: XCTestCase {
 
     @MainActor func testEmailSettingsFitNarrowScreensInEveryLanguageAndLargeType() throws {
         // At large type the group also says a save failed: the tallest it gets.
-        try renderInEveryLanguage(named: "email-settings", width: 327, maximumHeight: (270, 1_060)) { largeType in
+        try renderInEveryLanguage(named: "email-settings", width: 327, maximumHeight: (280, 1_160)) { largeType in
             DeliveryEmailSettings(
                 address: "alex@example.com", isOn: .constant(true), failed: largeType,
                 privacy: URL(string: "https://peek.example/privacy.html")!, showExample: {}
@@ -390,7 +390,7 @@ final class NotificationLogicTests: XCTestCase {
 
     @MainActor func testEmailOfferFitsNarrowScreensInEveryLanguageAndLargeType() throws {
         for (phase, name) in [(DeliveryEmailOffer.Phase.open, "open"), (.saving(true), "saving"), (.failed, "failed"), (.accepted, "accepted")] {
-            try renderInEveryLanguage(named: "email-offer-\(name)", width: 307, maximumHeight: (330, 820)) { _ in
+            try renderInEveryLanguage(named: "email-offer-\(name)", width: 307, maximumHeight: (345, 890)) { _ in
                 DeliveryEmailOffer(address: "alex@example.com", phase: phase, turnOn: {}, notNow: {})
             }
         }

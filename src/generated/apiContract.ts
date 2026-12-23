@@ -2941,7 +2941,8 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.bpost.be/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace",
     "aliases": [
       "Belgium Post - Bpost",
-      "Bpost International"
+      "Bpost International",
+      "Bpack"
     ]
   },
   "austrian-post": {
@@ -25936,7 +25937,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Ljubljana",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "intereuropa"
     },
     "trackingUrlTemplate": "https://www.intereuropa.si/si/tracking?pg=tracking&code={trackingNumber}",
     "linkRules": [
@@ -25949,11 +25950,20 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "code"
         ]
+      },
+      {
+        "domains": [
+          "orders.intereuropa.si"
+        ],
+        "pathPattern": "^/ietracking/GetPaketInfo\\.aspx$",
+        "params": [
+          "Input"
+        ]
       }
     ],
     "detectionRules": [
       {
-        "pattern": "^NRSI\\d{9}$",
+        "pattern": "^NR(?:SI|HR)\\d{9}$",
         "confidence": "high"
       }
     ],
@@ -37284,7 +37294,8 @@ export const CARRIER_CAPABILITIES = {
       "PFLogistics",
       "PFL Logistics",
       "Parcel Freight Logistics (PFL)",
-      "Parcel Freight Logistics Pty Ltd"
+      "Parcel Freight Logistics Pty Ltd",
+      "Parcel Freight Logistics Pty Ltc"
     ],
     "countries": [
       "AU"
@@ -70126,7 +70137,16 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ocean-network-express"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ONEY(?=(?:[0-9]*[A-Z]){4})[A-Z0-9]{7}\\d{5}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^ONEU\\d{7}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking",
     "helpUrl": "https://www.one-line.com/en/contact-us"
   },

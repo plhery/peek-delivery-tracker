@@ -861,6 +861,32 @@
       "zh": "已分配派送员",
       "uk": "Призначено кур’єра"
     },
+    "preparing_delivery": {
+      "en": "Being prepared for delivery",
+      "de": "Wird für die Zustellung vorbereitet",
+      "fr": "En préparation pour la livraison",
+      "it": "In preparazione per la consegna",
+      "es": "En preparación para el reparto",
+      "pt": "Em preparação para a distribuição",
+      "pt-br": "Em preparação para a entrega",
+      "pl": "Przygotowywana do doręczenia",
+      "ru": "Готовится к доставке",
+      "zh": "正在准备派送",
+      "uk": "Готується до доставки"
+    },
+    "to_pickup_point": {
+      "en": "On its way to the pickup point",
+      "de": "Unterwegs zum Abholort",
+      "fr": "En route vers le point de retrait",
+      "it": "In viaggio verso il punto di ritiro",
+      "es": "En camino al punto de recogida",
+      "pt": "A caminho do ponto de recolha",
+      "pt-br": "A caminho do ponto de retirada",
+      "pl": "W drodze do punktu odbioru",
+      "ru": "В пути в пункт выдачи",
+      "zh": "正在运往取件点",
+      "uk": "Прямує до пункту видачі"
+    },
     "out_for_delivery": {
       "en": "Out for delivery",
       "de": "In Zustellung",
@@ -899,6 +925,32 @@
       "ru": "Неудачная попытка доставки",
       "zh": "派送未成功",
       "uk": "Невдала спроба доставки"
+    },
+    "delivery_failed_retry": {
+      "en": "Not delivered, another attempt will be made",
+      "de": "Nicht zugestellt, neuer Zustellversuch folgt",
+      "fr": "Non livré, une nouvelle tentative aura lieu",
+      "it": "Non consegnato, seguirà un nuovo tentativo",
+      "es": "No entregado, habrá un nuevo intento",
+      "pt": "Não entregue, haverá nova tentativa",
+      "pt-br": "Não entregue, haverá uma nova tentativa",
+      "pl": "Niedoręczona, nastąpi kolejna próba",
+      "ru": "Не доставлена, будет новая попытка",
+      "zh": "派送未成功，将再次派送",
+      "uk": "Не доставлена, буде нова спроба"
+    },
+    "failed_to_pickup_point": {
+      "en": "Not delivered, going to a pickup point",
+      "de": "Nicht zugestellt, wird zu einem Abholort gebracht",
+      "fr": "Non livré, envoyé vers un point de retrait",
+      "it": "Non consegnato, diretto a un punto di ritiro",
+      "es": "No entregado, se llevará a un punto de recogida",
+      "pt": "Não entregue, segue para um ponto de recolha",
+      "pt-br": "Não entregue, segue para um ponto de retirada",
+      "pl": "Niedoręczona, trafi do punktu odbioru",
+      "ru": "Не доставлена, направлена в пункт выдачи",
+      "zh": "派送未成功，将转至取件点",
+      "uk": "Не доставлена, прямує до пункту видачі"
     },
     "recipient_absent": {
       "en": "Delivery attempted, recipient absent",
@@ -965,6 +1017,19 @@
       "zh": "已到快递柜，待取件",
       "uk": "Готова до видачі в поштоматі"
     },
+    "pickup_reminder": {
+      "en": "Reminder: still waiting to be picked up",
+      "de": "Erinnerung: liegt noch zur Abholung bereit",
+      "fr": "Rappel : toujours en attente de retrait",
+      "it": "Promemoria: ancora in attesa di ritiro",
+      "es": "Recordatorio: sigue pendiente de recogida",
+      "pt": "Lembrete: ainda aguarda levantamento",
+      "pt-br": "Lembrete: ainda aguarda retirada",
+      "pl": "Przypomnienie: nadal czeka na odbiór",
+      "ru": "Напоминание: всё ещё ожидает получения",
+      "zh": "提醒：仍待取件",
+      "uk": "Нагадування: досі очікує на отримання"
+    },
     "delivered": {
       "en": "Delivered",
       "de": "Zugestellt",
@@ -977,6 +1042,19 @@
       "ru": "Доставлена",
       "zh": "已签收",
       "uk": "Доставлена"
+    },
+    "delivered_to_recipient": {
+      "en": "Delivered to the recipient",
+      "de": "An den Empfänger übergeben",
+      "fr": "Remis au destinataire",
+      "it": "Consegnato al destinatario",
+      "es": "Entregado al destinatario",
+      "pt": "Entregue ao destinatário",
+      "pt-br": "Entregue ao destinatário",
+      "pl": "Doręczona adresatowi",
+      "ru": "Вручена получателю",
+      "zh": "收件人已签收",
+      "uk": "Вручена отримувачу"
     },
     "received_for_recipient": {
       "en": "Received on the recipient’s behalf",
@@ -1042,6 +1120,32 @@
       "ru": "Доставлена, оставлена у двери",
       "zh": "已投递，放在门口",
       "uk": "Доставлена, залишена біля дверей"
+    },
+    "delivered_safe_place": {
+      "en": "Delivered, left in a safe place",
+      "de": "Zugestellt, an einem sicheren Ort abgelegt",
+      "fr": "Livré, déposé en lieu sûr",
+      "it": "Consegnato, lasciato in un luogo sicuro",
+      "es": "Entregado, dejado en un lugar seguro",
+      "pt": "Entregue, deixada num local seguro",
+      "pt-br": "Entregue, deixada em um local seguro",
+      "pl": "Dostarczona, pozostawiona w bezpiecznym miejscu",
+      "ru": "Доставлена, оставлена в безопасном месте",
+      "zh": "已投递，放在安全地点",
+      "uk": "Доставлена, залишена в безпечному місці"
+    },
+    "recipient_notified": {
+      "en": "The recipient has been notified",
+      "de": "Der Empfänger wurde benachrichtigt",
+      "fr": "Le destinataire a été informé",
+      "it": "Il destinatario è stato avvisato",
+      "es": "Se ha avisado al destinatario",
+      "pt": "O destinatário foi avisado",
+      "pt-br": "O destinatário foi avisado",
+      "pl": "Powiadomiono adresata",
+      "ru": "Получателю отправлено уведомление",
+      "zh": "已通知收件人",
+      "uk": "Отримувачу надіслано сповіщення"
     },
     "returning_to_sender": {
       "en": "On its way back to the sender",

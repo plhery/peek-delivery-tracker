@@ -1720,7 +1720,8 @@ number, which no carrier tracks.
   likely as this one to come before the carrier's day (`hourly.sooner`), never less than for
   every parcel it is said of. The days it counts are those the carrier
   delivers on, without the holidays of the country the parcel goes to as the carrier keeps
-  them (`closedDays`). Each kind of call was right at least 7 times
+  them (`closedDays`); where nothing names that country, the one its newest scan is in, its
+  carrier's own or the one it was looked up from stands for it (`holidayCountry`). Each kind of call was right at least 7 times
   in 10 on the parcels Peek has followed, measured apart, with no carrier date, for parcels that
   stay in one country, cross a border or show no origin: the training makes each from the lowest
   chance that held as often as it aims for, so a lower aim says more, and names nearer days and

@@ -555,7 +555,7 @@ interface Holidays { days(y: Year): number[]; moves?: { to: 'nearest' | 'next'; 
 
 // The national holidays of the countries Peek's parcels go to the most, without the regional ones. A day only some of
 // a country's carriers close on is theirs (CARRIER_HOLIDAYS); a day Peek isn't sure about stays a delivery day.
-const HOLIDAYS: Record<string, Holidays> = {
+const NATIONAL_HOLIDAYS: Record<string, Holidays> = {
   // The six USPS, UPS and FedEx all close on.
   US: { days: (y) => [y.nth(5, 0, -1), y.nth(9, 0, 1), y.nth(11, 3, 4)],
     moves: { to: 'nearest', days: (y) => [y.date(1, 1), y.date(7, 4), y.date(12, 25)] } },
@@ -589,6 +589,17 @@ const HOLIDAYS: Record<string, Holidays> = {
   // Saint Brigid's Day is 1 February when it is a Friday, else the first Monday of February.
   IE: { days: (y) => [y.date(1, 1), mod(y.date(2, 1) + 3, 7) === 4 ? y.date(2, 1) : y.nth(2, 0, 1), y.date(3, 17), y.easter(1), y.nth(5, 0, 1), y.nth(6, 0, 1), y.nth(8, 0, 1), y.nth(10, 0, -1), y.date(12, 25), y.date(12, 26)] },
   BR: { days: (y) => [y.date(1, 1), y.easter(-2), y.date(4, 21), y.date(5, 1), y.date(9, 7), y.date(10, 12), y.date(11, 2), y.date(11, 15), y.date(11, 20), y.date(12, 25)] },
+};
+
+// Fewer of Peek's parcels go to these: only the days that close every carrier there, around Christmas and New Year's Day.
+const CHRISTMAS: Holidays = { days: (y) => [y.date(1, 1), y.date(12, 25)] };
+const CHRISTMAS_AND_BOXING_DAY: Holidays = { days: (y) => [y.date(1, 1), y.date(12, 25), y.date(12, 26)] };
+const HOLIDAYS: Record<string, Holidays> = {
+  ...Object.fromEntries(['AR', 'CL', 'CO', 'EC', 'MT', 'PE', 'UY'].map((country) => [country, CHRISTMAS])),
+  ...Object.fromEntries(['BG', 'CY', 'CZ', 'DK', 'EE', 'FI', 'HR', 'HU', 'LT', 'LU', 'LV', 'NO', 'RO', 'SI', 'SK', 'ZA']
+    .map((country) => [country, CHRISTMAS_AND_BOXING_DAY])),
+  NZ: { days: () => [], moves: { to: 'next', days: (y) => [y.date(1, 1), y.date(1, 2), y.date(12, 25), y.date(12, 26)] } },
+  ...NATIONAL_HOLIDAYS,
 };
 
 // England's other bank holidays, which Royal Mail, Parcelforce and DPD close on too, with the weekday after a
@@ -639,6 +650,20 @@ export function closedDays(country: string | null, years: readonly number[], car
     }
   }
   return closed;
+}
+
+/**
+ * The country whose holidays a parcel's carrier keeps: the one it goes to, as its carrier or its reader's postcode says.
+ * With neither, the one its newest placed scan is in, or the only one its carrier delivers in, whichever has holidays
+ * Peek knows (a parcel still in China goes to its delivery carrier's country); with no such country at all, as for a
+ * carrier of several whose scans name no place, the one it was looked up from.
+ */
+function holidayCountry(row: JsonObject, scans: readonly PlacedScan[], homes: readonly string[]): string | null {
+  const data = isRecord(row.carrier_data) ? row.carrier_data : {};
+  const destination = text(data.destination_country) ?? postcodeCountry(data);
+  if (destination) return destination;
+  const near = [[...scans].reverse().find((scan) => scan.country)?.country, homes.length === 1 ? homes[0] : null].filter((country) => country != null);
+  return near.find((country) => HOLIDAYS[country]) ?? near[0] ?? text(data.lookup_country_hint);
 }
 
 /** The shortest run of delivery days holding at least `tau` of the chance, the likeliest of them: [a, b]. */
@@ -954,10 +979,7 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   const zone = local.zone;
   const today = ordinal(local);
   const days = blob.deliveryDays[c]?.length ? blob.deliveryDays[c]! : DEFAULT_DELIVERY_DAYS;
-  // The holidays of the country the parcel goes to, else of the one its newest placed scan is in, as its carrier keeps them.
-  const country = text(isRecord(row.carrier_data) ? row.carrier_data.destination_country : null)
-    ?? [...past].reverse().find((scan) => scan.country)?.country ?? null;
-  const closed = closedDays(country, [local.year, local.year + 1], c);
+  const closed = closedDays(holidayCountry(row, past, blob.homeCountries[c] ?? []), [local.year, local.year + 1], c);
   const delivers: Delivers = (day) => days.includes(mod(day + 3, 7)) && !closed.has(day);
   const estimate = /^\d{4}-\d{2}-\d{2}/.exec(typeof row.expected_delivery === 'string' ? row.expected_delivery.trim() : '')?.[0];
   const carrierDay = estimate ? dayOf(estimate) : null;

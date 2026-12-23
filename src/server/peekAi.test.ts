@@ -319,6 +319,23 @@ describe('the model', () => {
     expect(de('amazon-logistics', '2026-04-05T12:30:00Z')).toMatchObject({ says: 'today_or_tomorrow', day: '2026-04-06' });
   });
 
+  it('reads the holidays of the country the parcel is most likely going to when nothing names it', () => {
+    // On Christmas Eve, a Thursday, with no country the parcel goes to: "tomorrow" is a day off in Germany and France.
+    const eve = (carrier: string, data: JsonObject, location: string | null = null) => ai(row({ carrier, last_synced_at: '2026-12-24T13:30:00Z',
+      carrier_data: { timezone: 'Europe/Berlin', ...data } },
+    [scan('accepted', '2026-12-22T13:30:00Z', { location }), scan('in_transit', '2026-12-24T05:00:00Z', { location })]), '2026-12-24T13:30:00Z')?.day;
+    const [open, afterwards] = ['2026-12-25', '2026-12-28'];
+    // DPD is at home in Germany alone here, and Mondial Relay's countries aren't known.
+    expect(eve('dpd', {})).toBe(afterwards);
+    expect(eve('dpd', {}, 'Shenzhen, China')).toBe(afterwards);
+    expect(eve('mondial-relay', {})).toBe(open);
+    expect(eve('mondial-relay', { lookup_country_hint: 'FR' })).toBe('2026-12-26');
+    expect(eve('mondial-relay', { lookup_country_hint: 'JP', postcode_country: 'FR' })).toBe('2026-12-26');
+    // A scan's place comes before the country it was looked up from: a parcel in China, seen from France, may stay there.
+    expect(eve('mondial-relay', { lookup_country_hint: 'FR' }, 'Shenzhen, China')).toBe(open);
+    expect(eve('dpd', { destination_country: 'JP' })).toBe(open);
+  });
+
   it('works out each country\'s holidays for the year, Easter\'s with it, and a carrier\'s own', () => {
     const days = (country: string, years: number[], carrier?: string) =>
       [...closedDays(country, years, carrier)].map((day) => new Date(day * 86_400_000).toISOString().slice(0, 10)).sort();
@@ -343,6 +360,12 @@ describe('the model', () => {
       '2026-01-01', '2026-04-03', '2026-04-06', '2026-05-04', '2026-05-25', '2026-08-31', '2026-12-25', '2026-12-26', '2026-12-28',
       '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-03', '2027-05-31', '2027-08-30', '2027-12-25', '2027-12-26', '2027-12-27', '2027-12-28',
     ]);
+    // New Zealand moves a holiday on a weekend to the weekday after it, its second of January too; of the countries
+    // fewer parcels go to, Peek knows the days that close them all.
+    expect(days('NZ', [2026, 2027])).toEqual(['2026-01-01', '2026-01-02', '2026-12-25', '2026-12-26', '2026-12-28',
+      '2027-01-01', '2027-01-02', '2027-01-04', '2027-12-25', '2027-12-26', '2027-12-27', '2027-12-28']);
+    expect(days('CZ', [2026])).toEqual(['2026-01-01', '2026-12-25', '2026-12-26']);
+    expect(days('CO', [2026])).toEqual(['2026-01-01', '2026-12-25']);
     // A carrier's own days hold only in its country.
     expect(days('DE', [2026], 'royal-mail')).toEqual(days('DE', [2026]));
     // USPS also closes on the other federal holidays, Juneteenth 2027 on the Friday before.

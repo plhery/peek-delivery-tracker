@@ -151,6 +151,10 @@ describe('the rules', () => {
     expect(bay?.sites.length).toBeGreaterThan(10);
     expect(bay?.sites.every((site) => site.enabled && site.reason === undefined)).toBe(true);
     expect(siteShop('ebay.fr')?.shop).toBe('ebay');
+    // After the password, eBay may ask for a code or offer a passkey on this host: the apps open no page off a site's hosts.
+    for (const { site, hosts } of bay?.sites ?? []) {
+      expect(hosts, site).toEqual([`www.${site}`, `order.${site}`, `signin.${site}`, `accounts.${site}`]);
+    }
   });
 
   it('serve Shein on each of its sites, a country\'s site on its own address', () => {

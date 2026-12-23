@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-16.1",
+  "version": "2026-12-23.1",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -11,7 +11,8 @@
     ],
     "checks": [
       "/splashui/captcha",
-      "/splashui/challenge"
+      "/splashui/challenge",
+      "/acctxs/stepup"
     ],
     "orders": "/mye/myebay/purchase",
     "track": "/ord/show",
@@ -26,7 +27,8 @@
       "hosts": [
         "www.ebay.com",
         "order.ebay.com",
-        "signin.ebay.com"
+        "signin.ebay.com",
+        "accounts.ebay.com"
       ],
       "locales": [
         "en-US"
@@ -39,7 +41,8 @@
       "hosts": [
         "www.ebay.co.uk",
         "order.ebay.co.uk",
-        "signin.ebay.co.uk"
+        "signin.ebay.co.uk",
+        "accounts.ebay.co.uk"
       ],
       "locales": [
         "en-GB"
@@ -52,7 +55,8 @@
       "hosts": [
         "www.ebay.de",
         "order.ebay.de",
-        "signin.ebay.de"
+        "signin.ebay.de",
+        "accounts.ebay.de"
       ],
       "locales": [
         "de-DE"
@@ -65,7 +69,8 @@
       "hosts": [
         "www.ebay.fr",
         "order.ebay.fr",
-        "signin.ebay.fr"
+        "signin.ebay.fr",
+        "accounts.ebay.fr"
       ],
       "locales": [
         "fr-FR"
@@ -78,7 +83,8 @@
       "hosts": [
         "www.ebay.it",
         "order.ebay.it",
-        "signin.ebay.it"
+        "signin.ebay.it",
+        "accounts.ebay.it"
       ],
       "locales": [
         "it-IT"
@@ -91,7 +97,8 @@
       "hosts": [
         "www.ebay.es",
         "order.ebay.es",
-        "signin.ebay.es"
+        "signin.ebay.es",
+        "accounts.ebay.es"
       ],
       "locales": [
         "es-ES"
@@ -104,7 +111,8 @@
       "hosts": [
         "www.ebay.at",
         "order.ebay.at",
-        "signin.ebay.at"
+        "signin.ebay.at",
+        "accounts.ebay.at"
       ],
       "locales": [
         "de-AT"
@@ -117,7 +125,8 @@
       "hosts": [
         "www.ebay.ch",
         "order.ebay.ch",
-        "signin.ebay.ch"
+        "signin.ebay.ch",
+        "accounts.ebay.ch"
       ],
       "locales": [
         "de-CH",
@@ -132,7 +141,8 @@
       "hosts": [
         "www.ebay.nl",
         "order.ebay.nl",
-        "signin.ebay.nl"
+        "signin.ebay.nl",
+        "accounts.ebay.nl"
       ],
       "locales": [
         "nl-NL"
@@ -145,7 +155,8 @@
       "hosts": [
         "www.ebay.pl",
         "order.ebay.pl",
-        "signin.ebay.pl"
+        "signin.ebay.pl",
+        "accounts.ebay.pl"
       ],
       "locales": [
         "pl-PL"
@@ -158,7 +169,8 @@
       "hosts": [
         "www.ebay.ie",
         "order.ebay.ie",
-        "signin.ebay.ie"
+        "signin.ebay.ie",
+        "accounts.ebay.ie"
       ],
       "locales": [
         "en-IE"
@@ -171,7 +183,8 @@
       "hosts": [
         "www.ebay.ca",
         "order.ebay.ca",
-        "signin.ebay.ca"
+        "signin.ebay.ca",
+        "accounts.ebay.ca"
       ],
       "locales": [
         "en-CA",
@@ -185,7 +198,8 @@
       "hosts": [
         "www.ebay.com.au",
         "order.ebay.com.au",
-        "signin.ebay.com.au"
+        "signin.ebay.com.au",
+        "accounts.ebay.com.au"
       ],
       "locales": [
         "en-AU"

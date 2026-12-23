@@ -15,9 +15,11 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
 - `shared/shop-import/<shop>.json`, its **rules**: data, never code. `paths` say which page
   is the sign-in, a check, the orders, a Track page and the page a parcel is shared from
   (`share`; the Track page's path where the shop has none), each of which the apps need to
-  list the shop; `sites` list each country's site and
-  hosts; `read` says where an order's number, day, items, stage and packages are, and on a
-  Track page the tracking number, carrier and updates. A page built from JSON one of its
+  list the shop; `sites` list each country's site and its hosts, with every one its sign-in
+  goes through (eBay asks for a code or offers a passkey on `accounts.ebay.fr` after the
+  password), as the apps open no page off them; `read` says where an order's number, day,
+  items, stage and packages are, and on a Track page the tracking number, carrier and
+  updates. A page built from JSON one of its
   scripts assigns is read from that JSON (`read.orders.state`, `read.track.state`), by JSON
   paths where `*` is each item of a list and `-1` its last. Where the orders page's JSON
   gives a package's number, carrier and stage, take them from there: the apps then open no

@@ -442,17 +442,28 @@ interface HandoffKeep {
 /** Further than any clock read a zone away (UTC−12 to UTC+14) can put one scan from another. */
 const EARLIER_LEAD_MS = 26 * 60 * 60 * 1_000;
 
+/** Enough between two scans whose instants are both known (`knownInstant`): one scan, told by two carriers, is minutes apart. */
+const KNOWN_LEAD_MS = 60 * 60 * 1_000;
+
+/** Whether a scan's instant is no guess: its clock is read in the zone of the place it names, or at the offset its carrier stated. */
+function knownInstant(event: JsonObject): boolean {
+  return ['place', 'stated'].includes(String((isRecord(event.raw_data) ? event.raw_data.time_zone_basis : undefined) ?? event.time_zone_basis));
+}
+
 /**
  * The earlier carrier's scan that tells a handed-over parcel's summary when it is asked again: its newest dated scan
- * in a stage, when that is newer than everything the partner's answer shows by more than any zone can explain. The
- * partner adopted is then not where the parcel is: Chunghwa Post, asked from Taiwan while Ukrposhta was down, retold
- * Ukrposhta's export and nothing more, while Ukrposhta's later scans followed the parcel to Dutch customs. A partner's
- * delivery or return stands, and so does a partner whose answer shows no time. The earlier carrier's delivery or return
- * leads as soon as it is newer, once the partner has moved the parcel: it relays the end the partner's lookup does not
- * show yet (JS Express and DHL eCommerce relay USPS's round and delivery hours before USPS's own lookup does).
+ * in a stage, when that is newer than everything the partner's answer shows by more than any zone can explain, or by
+ * more than an hour when the instants of both are known (`partnerKnown`, `knownInstant`: Armenia's post tells of US
+ * customs holding a parcel a day after USPS's last scan). The partner adopted is then not where the parcel is:
+ * Chunghwa Post, asked from Taiwan while Ukrposhta was down, retold Ukrposhta's export and nothing more, while
+ * Ukrposhta's later scans followed the parcel to Dutch customs. A partner's delivery or return stands, and so does a
+ * partner whose answer shows no time. The earlier carrier's delivery or return leads as soon as it is newer, once the
+ * partner has moved the parcel: it relays the end the partner's lookup does not show yet (JS Express and DHL eCommerce
+ * relay USPS's round and delivery hours before USPS's own lookup does).
  */
 export function earlierLead(
   earlier: readonly JsonObject[], partnerAt: number, partnerStage: string | null, now: Date, storedAhead: ReadonlySet<string>,
+  partnerKnown = false,
 ): JsonObject | null {
   if (!Number.isFinite(partnerAt) || ['delivered', 'returned'].includes(partnerStage ?? '')) return null;
   const at = (event: JsonObject) => Date.parse(String(event.occurred_at ?? ''));
@@ -463,7 +474,8 @@ export function earlierLead(
   const [newest] = [...scans].sort((left, right) => at(right) - at(left) || laterAtOneInstant(instantScan(left), instantScan(right)));
   if (!newest) return null;
   const end = ['delivered', 'returned'].includes(String(newest.stage)) && !EARLY_STAGES.includes(partnerStage ?? 'pending');
-  return at(newest) - partnerAt > (end ? 0 : EARLIER_LEAD_MS) ? newest : null;
+  const margin = end ? 0 : partnerKnown && knownInstant(newest) ? KNOWN_LEAD_MS : EARLIER_LEAD_MS;
+  return at(newest) - partnerAt > margin ? newest : null;
 }
 
 /** Who wrote a scan: the universal provider it names, else its carrier; null for Peek's own rows and unnamed copies. */
@@ -3942,8 +3954,11 @@ export class TrackingSyncService {
         const earlierId = earlierCarrier(parcel);
         const storedEarlier = fetched.earlierFollowUp || !earlierId ? [] : storedEventIdentities(parcel)
           .filter((row) => String(row.provider_event_id ?? '').startsWith(`${earlierId}:`) && Date.parse(String(row.occurred_at ?? '')) > watermark)
-          .map((row) => ({ ...row, raw_data: { time: row.time, observed_without_provider_timestamp: row.observed_without_provider_timestamp } }));
-        const lead = earlierLead(fetched.earlierFollowUp ? earlierEvents : storedEarlier, partnerAt, normalizedSelectedStage, now, storedAhead);
+          .map((row) => ({ ...row, raw_data: { time: row.time, time_zone_basis: row.time_zone_basis,
+            observed_without_provider_timestamp: row.observed_without_provider_timestamp } }));
+        const partnerNewest = newestEvents[0];
+        const partnerKnown = !!partnerNewest && knownInstant(partnerNewest) && Date.parse(String(partnerNewest.occurred_at ?? '')) === partnerAt;
+        const lead = earlierLead(fetched.earlierFollowUp ? earlierEvents : storedEarlier, partnerAt, normalizedSelectedStage, now, storedAhead, partnerKnown);
         // A return holds while the scans after it only carry the parcel back, as the apps read it
         // (`currentScan`): a summary in transit, at customs or of a problem then brings no delivery.
         const current = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) || MOVING_STAGES.has(String(normalizedSelectedStage))

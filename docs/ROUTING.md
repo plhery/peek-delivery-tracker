@@ -1509,8 +1509,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   provider answering in the partner's place takes the origin's scans as the partner would. Its scans join the history; its failures and its clock do not touch
   the parcel's summary or freshness watermark, and a stage it reports without a time adds no
   row stamped at observation time. One exception: when its newest dated scan in a stage is more
-  than 26 h newer than everything the partner's answer shows, further than any zone can put it,
-  the partner is not where the parcel is (Chunghwa Post, asked from Taiwan while Ukrposhta was
+  than 26 h newer than everything the partner's answer shows, further than any zone can put it, or
+  more than an hour newer when both scans' clocks are known (read in the zone of the place they name,
+  or stated), the partner is not where the parcel is (Chunghwa Post, asked from Taiwan while Ukrposhta was
   down, retold Ukrposhta's export, while Ukrposhta's later scans followed the parcel to Dutch
   customs). That scan then sets the stage, the status line and the watermark, so the partner's
   next answer without it is older and leaves them. Its delivery or return does so as soon as it is

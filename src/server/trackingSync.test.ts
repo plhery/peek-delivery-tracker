@@ -8341,6 +8341,27 @@ describe('TrackingSyncService', () => {
     expect(parcel).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
   });
 
+  it('takes the summary from the earlier carrier less than a day past the partner when both clocks are read at their places', async () => {
+    const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+    let now = new Date('2026-01-12T19:30:00Z');
+    const inNewYork = (local: string, description: string, stage: string) => ({ time: `${local}:00-05:00`, local_time: `${local}:00`,
+      time_zone: 'America/New_York', time_zone_basis: 'place', location: 'NEW YORK, NY', description, stage });
+    let origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti',
+      last_update: '2026-01-11T10:00:00Z', events: [{ time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] };
+    const delivery: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'Processed',
+      last_update: '2026-01-12T13:19:00-05:00', events: [inNewYork('2026-01-12T13:19', 'Processed', 'in_transit')] };
+    const adapter = { fetch: vi.fn(async (carrier: string) => carrier === 'posti' ? delivery : origin), fetchUniversal: vi.fn() };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'origin-at-customs', carrier: 'la-poste', tracking_number: 'CW123456785FR' };
+    await service.syncPackage(parcel);
+    parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+    expect(parcel).toMatchObject({ current_stage: 'in_transit', last_status_text: 'Processed' });
+    origin = { ...origin, last_update: '2026-01-13T13:18:00-05:00', events: [...origin.events!, inNewYork('2026-01-13T13:18', 'Retained by customs', 'customs')] };
+    now = new Date('2026-01-13T20:30:00Z');
+    await service.syncPackage(parcel);
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ current_stage: 'customs', last_status_text: 'Retained by customs' });
+  });
+
   it('keeps the partner’s summary over an earlier carrier asked again that is no further than a zone could put it', () => {
     const scan = (time: string, stage = 'in_transit'): JsonObject => ({ occurred_at: time, stage, description: stage, raw_data: { time } });
     const partnerAt = Date.parse('2026-01-12T10:00:00Z');
@@ -8359,6 +8380,20 @@ describe('TrackingSyncService', () => {
     expect(earlierLead([scan('2026-01-12T15:00:00Z', 'returned')], partnerAt, 'customs', now, new Set())).toMatchObject({ stage: 'returned' });
     expect(earlierLead([scan('2026-01-12T09:00:00Z', 'delivered')], partnerAt, 'in_transit', now, new Set())).toBeNull();
     expect(earlierLead([scan('2026-01-12T15:00:00Z', 'delivered')], partnerAt, 'accepted', now, new Set())).toBeNull();
+  });
+
+  it('takes the earlier carrier’s newer scan an hour past the partner’s when the instants of both are known', () => {
+    const scan = (time: string, basis?: string): JsonObject => ({ occurred_at: time, stage: 'customs', description: 'Retained by customs',
+      raw_data: { time, ...(basis ? { time_zone_basis: basis } : {}) } });
+    const partnerAt = Date.parse('2026-01-12T18:19:00Z');
+    const lead = (event: JsonObject, known: boolean) => earlierLead([event], partnerAt, 'in_transit', new Date('2026-01-14T12:00:00Z'), new Set(), known);
+    expect(lead(scan('2026-01-13T18:18:00Z', 'place'), true)).toMatchObject({ stage: 'customs' });
+    expect(lead(scan('2026-01-13T18:18:00Z', 'stated'), true)).toMatchObject({ stage: 'customs' });
+    expect(lead(scan('2026-01-12T19:19:00Z', 'place'), true)).toBeNull();
+    // A zone taken from the carrier's home or a scan beside it is a guess, on either side.
+    expect(lead(scan('2026-01-13T18:18:00Z', 'carrier'), true)).toBeNull();
+    expect(lead(scan('2026-01-13T18:18:00Z'), true)).toBeNull();
+    expect(lead(scan('2026-01-13T18:18:00Z', 'place'), false)).toBeNull();
   });
 
   it('dates no row from the earlier carrier’s stage it reports without a time', async () => {

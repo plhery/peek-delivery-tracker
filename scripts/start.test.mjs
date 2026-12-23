@@ -109,4 +109,10 @@ describe('the image start', () => {
     assert.match(dockerfile, /\nCMD \["\/bin\/sh", "\/app\/start\.sh"\]\n/);
     assert.doesNotMatch(readFileSync(path.join(root, '.github/workflows/deploy.yml'), 'utf8'), /MIGRATE_ON_START/);
   });
+
+  it('keeps an idle connection open longer than the proxy in front, which would send a request over one just closed', () => {
+    const dockerfile = readFileSync(path.join(root, 'Dockerfile'), 'utf8');
+    // Traefik closes its own after 90 seconds.
+    assert.ok(Number(/ KEEP_ALIVE_TIMEOUT=(\d+) /.exec(dockerfile)?.[1]) > 90_000);
+  });
 });

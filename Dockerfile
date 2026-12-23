@@ -34,11 +34,14 @@ RUN node scripts/migrate/bundle.mjs /app/migrate.mjs \
 
 FROM node:26-trixie-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec AS runtime
 WORKDIR /app
+# KEEP_ALIVE_TIMEOUT, in milliseconds, keeps an idle connection open longer than the proxy in front does (90 s in Traefik).
+# At Node's own 5 s, the server closes one as the proxy sends a request over it, which then answers 502.
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     NODE_OPTIONS=--enable-source-maps \
     HOSTNAME=0.0.0.0 \
     PORT=3000 \
+    KEEP_ALIVE_TIMEOUT=95000 \
     TRACKING_CHROMIUM_PATH=/usr/bin/chromium
 # Coolify probes Dockerfile applications with curl from inside the container.
 RUN apt-get update && apt-get install -y --no-install-recommends curl chromium ca-certificates tini \

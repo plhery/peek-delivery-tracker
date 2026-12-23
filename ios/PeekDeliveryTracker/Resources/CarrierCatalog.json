@@ -910,6 +910,10 @@
           "confidence": "low"
         },
         {
+          "pattern": "^FC\\d{10}[A-Z]{6}$",
+          "confidence": "low"
+        },
+        {
           "pattern": "^[A-Z]{5}\\d{26}$",
           "confidence": "low"
         },
@@ -1147,7 +1151,8 @@
           ],
           "params": [
             "trknbr",
-            "tracknumbers"
+            "tracknumbers",
+            "trackingnumber"
           ]
         }
       ],
@@ -18131,7 +18136,8 @@
         "IE",
         "AL",
         "ME",
-        "RS"
+        "RS",
+        "AO"
       ],
       "color": "#ff8300",
       "selectable": true,
@@ -18164,7 +18170,7 @@
           "confidence": "high"
         },
         {
-          "pattern": "^(?:AE|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{9}[ER]$",
+          "pattern": "^(?:AE|AO|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{9}[ER]$",
           "confidence": "high"
         }
       ],
@@ -27562,7 +27568,7 @@
             "fedex.com"
           ],
           "pathPattern": "^/(?:(?:apps/)?fedextrack|wtrk/track)(?:/|$)",
-          "query": "(?:^|&)(?:trknbr|tracknumbers)=(\\d{13})(?=[&,|]|$)"
+          "query": "(?:^|&)(?:trknbr|tracknumbers|trackingnumber)=(\\d{13})(?=[&,|]|$)"
         },
         {
           "domains": [
@@ -36577,6 +36583,10 @@
       "detectionRules": [
         {
           "pattern": "^(?=[A-Z0-9]{17}$)[A-Z]{6}\\d[A-Z]{2}\\d{2,3}[A-Z]{5,6}$",
+          "confidence": "low"
+        },
+        {
+          "pattern": "^JM\\d{16}$",
           "confidence": "low"
         }
       ],
@@ -104075,7 +104085,8 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "dingxin-yuntong"
+        "adapter": "dingxin-yuntong",
+        "recognitionRank": 116
       },
       "trackingUrlTemplate": "http://193.112.129.164:8082/trackIndex.htm?documentCode={trackingNumber}",
       "linkRules": [
@@ -104089,7 +104100,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^FF\\d{8}A\\d{4}$",
+          "confidence": "low"
+        }
+      ],
       "trackingSearchUrl": "http://193.112.129.164:8082/trackIndex.htm"
     },
     "ditongda": {
@@ -157650,6 +157666,44 @@
       ],
       "trackingSearchUrl": "https://www.jtexpress.pe/tracking",
       "helpUrl": "https://www.jtexpress.pe/contact"
+    },
+    "junhe": {
+      "displayName": "Junhe",
+      "aliases": [
+        "骏和国际",
+        "Junhe Guoji",
+        "Junhe International"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#249cc0",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "junhe",
+        "recognitionRank": 105
+      },
+      "trackingUrlTemplate": "http://www.gghjtd.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gghjtd.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [
+        {
+          "pattern": "^JHE\\d{10}CN$",
+          "confidence": "low"
+        }
+      ],
+      "trackingSearchUrl": "http://www.gghjtd.com:8082/trackIndex.htm"
     }
   }
 }

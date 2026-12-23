@@ -104624,6 +104624,14 @@
     ]
   },
   {
+    "input": "AO999999980R",
+    "carrier": "speedaf",
+    "confidence": "high",
+    "candidates": [
+      "speedaf"
+    ]
+  },
+  {
     "input": "AO999999995KZ",
     "carrier": "kazpost",
     "confidence": "high",
@@ -117618,6 +117626,17 @@
     ]
   },
   {
+    "input": "FC9999999980TESTAB",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-ecommerce"
+    ],
+    "asked": [
+      "dhl-ecommerce"
+    ]
+  },
+  {
     "input": "FCD0062203617",
     "carrier": "unknown",
     "confidence": "none",
@@ -117891,6 +117910,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "FF99999999A9999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dingxin-yuntong"
+    ],
+    "asked": [
+      "dingxin-yuntong"
+    ]
   },
   {
     "input": "FFAU7750036",
@@ -123880,6 +123910,17 @@
     ]
   },
   {
+    "input": "JHE9999999990CN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "junhe"
+    ],
+    "asked": [
+      "junhe"
+    ]
+  },
+  {
     "input": "JIP1CS6845438",
     "carrier": "unknown",
     "confidence": "none",
@@ -124428,6 +124469,17 @@
     "confidence": "high",
     "candidates": [
       "india-post"
+    ]
+  },
+  {
+    "input": "JM9999999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "joom-logistics"
+    ],
+    "asked": [
+      "joom-logistics"
     ]
   },
   {

@@ -911,6 +911,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^FC\\d{10}[A-Z]{6}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^[A-Z]{5}\\d{26}$",
         "confidence": "low"
       },
@@ -1148,7 +1152,8 @@ export const CARRIER_CAPABILITIES = {
         ],
         "params": [
           "trknbr",
-          "tracknumbers"
+          "tracknumbers",
+          "trackingnumber"
         ]
       }
     ],
@@ -18132,7 +18137,8 @@ export const CARRIER_CAPABILITIES = {
       "IE",
       "AL",
       "ME",
-      "RS"
+      "RS",
+      "AO"
     ],
     "color": "#ff8300",
     "selectable": true,
@@ -18165,7 +18171,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^(?:AE|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{9}[ER]$",
+        "pattern": "^(?:AE|AO|EG|GH|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{9}[ER]$",
         "confidence": "high"
       }
     ],
@@ -27563,7 +27569,7 @@ export const CARRIER_CAPABILITIES = {
           "fedex.com"
         ],
         "pathPattern": "^/(?:(?:apps/)?fedextrack|wtrk/track)(?:/|$)",
-        "query": "(?:^|&)(?:trknbr|tracknumbers)=(\\d{13})(?=[&,|]|$)"
+        "query": "(?:^|&)(?:trknbr|tracknumbers|trackingnumber)=(\\d{13})(?=[&,|]|$)"
       },
       {
         "domains": [
@@ -36578,6 +36584,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^(?=[A-Z0-9]{17}$)[A-Z]{6}\\d[A-Z]{2}\\d{2,3}[A-Z]{5,6}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^JM\\d{16}$",
         "confidence": "low"
       }
     ],
@@ -104076,7 +104086,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "dingxin-yuntong"
+      "adapter": "dingxin-yuntong",
+      "recognitionRank": 116
     },
     "trackingUrlTemplate": "http://193.112.129.164:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -104090,7 +104101,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^FF\\d{8}A\\d{4}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://193.112.129.164:8082/trackIndex.htm"
   },
   "ditongda": {
@@ -157651,6 +157667,44 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.jtexpress.pe/tracking",
     "helpUrl": "https://www.jtexpress.pe/contact"
+  },
+  "junhe": {
+    "displayName": "Junhe",
+    "aliases": [
+      "骏和国际",
+      "Junhe Guoji",
+      "Junhe International"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#249cc0",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "junhe",
+      "recognitionRank": 105
+    },
+    "trackingUrlTemplate": "http://www.gghjtd.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "gghjtd.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^JHE\\d{10}CN$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "http://www.gghjtd.com:8082/trackIndex.htm"
   }
 } as const;
 
@@ -163252,7 +163306,8 @@ export const CARRIER_IDS = [
   "melhor-envio",
   "temu-order",
   "kimigo",
-  "j-and-t-pe"
+  "j-and-t-pe",
+  "junhe"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

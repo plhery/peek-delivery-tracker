@@ -1262,6 +1262,45 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k", "read 22222222222A k by hand"])
     }
 
+    /// The first parcel added has iOS ask about notifications over the app, which is then not in front: its first answer is
+    /// read all the same, soon after the add. With the app gone from the screen nothing is read, and soon again once back.
+    func testAGuestsFirstAnswerIsReadWhileIOSAsksSomethingOverTheApp() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let id = UUID()
+        let calls = Calls()
+        let waiting = PublicParcelResponse(link: link("22222222222A"), package: package(id, stage: nil, sync: .pending))
+        let answered = PublicParcelResponse(link: link("22222222222A"), package: package(id))
+        let reads = { calls.all.filter { $0.hasPrefix("read") }.count }
+        let device = DeviceParcels(
+            client: client(calls, lookup: PublicLookupResponse(link: link("22222222222A"), key: key, package: waiting.package),
+                           read: { _ in calls.all.filter { $0.hasPrefix("read") }.count < 2 ? waiting : answered }),
+            storage: Memory()
+        )
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: quietNotifications())
+
+        _ = try await store.add(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
+        XCTAssertTrue(device.isWaiting)
+        store.setActive(false, onScreen: true)
+        await eventually("read with iOS's question over the app") { reads() == 1 }
+
+        store.setActive(false, onScreen: false)
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertEqual(reads(), 1)
+
+        // Coming back, on screen a moment before it is in front.
+        store.setActive(false, onScreen: true)
+        await eventually("read once back") { reads() == 2 && !device.isWaiting }
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.currentStage, .inTransit)
+        XCTAssertFalse(calls.all.contains { $0.hasSuffix(" hidden") })
+    }
+
     /// A guest's refresh of one parcel whose check is still to land is not done: its page says the check takes longer,
     /// rather than "no new update". Another parcel's check doesn't count.
     func testAGuestsRefreshOfAParcelSaysItsCheckIsStillToLand() async throws {
@@ -1674,7 +1713,7 @@ final class DeviceParcelTests: XCTestCase {
         let device = DeviceParcels(client: client(calls, read: { _ in answered }), storage: storage, now: { now })
         XCTAssertTrue(device.isWaiting)
 
-        now += 2
+        now += 1
         try await device.refresh()
 
         XCTAssertEqual(calls.all, ["read 22222222222A k"])

@@ -1953,7 +1953,7 @@ class DeviceParcels(
          */
         const val fresh: Double = 5.0 * 60
         const val settledFresh: Double = 12.0 * 60 * 60
-        const val waitingFresh: Double = 1.5
+        const val waitingFresh: Double = 0.8
 
         /** How long a check said to be on its way is waited for, in seconds, as the website does. */
         const val checkReadFor: Double = 60.0

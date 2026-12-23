@@ -5504,8 +5504,8 @@ class DeviceParcelTests {
 
     /**
      * C-D14, `beginDevicePolling`: while a parcel on this phone waits for its carrier's first answer, its link is read
-     * again soon, 2·1.5^n s apart for six rounds, then after the list's 30 s, and the soon rounds start again; behind
-     * the app the rounds pass without a read.
+     * again soon, 1.5^n s apart up to 10 s for eight rounds, then after the list's 30 s, and the soon rounds start
+     * again; with the app away the rounds pass without a read, and back on screen they start over.
      */
     @Test
     fun aParcelWaitingForItsCarrierIsReadAgainSoonThenAfterThirtySeconds() = runTest {
@@ -5531,13 +5531,17 @@ class DeviceParcelTests {
         store.start()
         runCurrent()
         assertEquals(emptyList<Long>(), reads)
-        advanceTimeBy(73_563)
+        advanceTimeBy(71_782)
         runCurrent()
-        assertEquals(listOf(2_000L, 5_000L, 9_500L, 16_250L, 26_375L, 41_563L, 71_563L, 73_563L), reads)
+        assertEquals(listOf(1_000L, 2_500L, 4_750L, 8_125L, 13_188L, 20_782L, 30_782L, 40_782L, 70_782L, 71_782L), reads)
         store.setActive(false)
         advanceTimeBy(60_000)
         runCurrent()
-        assertEquals(8, reads.size)
+        assertEquals(10, reads.size)
+        store.setActive(true)
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertEquals(listOf(131_782L, 132_782L), reads.drop(10))
     }
 
     /** A DeviceParcelFile in memory. */

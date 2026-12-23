@@ -210,6 +210,8 @@ final class ParcelStore: ObservableObject {
     private var widgetTrucksDrawn = Set<CarrierID>()
     private var pendingJobIDs = Set<UUID>()
     private var isActive = true
+    /// Whether the app is on screen, even when it is not in front, as while iOS asks something over it.
+    private var onScreen = true
     /// Set once the app left this store's server (`leaveServer`): nothing starts on it again.
     private var retired = false
     private var identityObservation: AnyCancellable?
@@ -709,9 +711,15 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    func setActive(_ active: Bool) {
+    /// `onScreen`: the app shows, though it may not be in front (`self.onScreen`). Without it, as `active`.
+    func setActive(_ active: Bool, onScreen: Bool? = nil) {
         let returning = active && !isActive
         isActive = active
+        let shown = onScreen ?? active
+        let back = shown && !self.onScreen
+        self.onScreen = shown
+        // A parcel whose first answer may have come meanwhile is asked about soon again, not at the list's pace.
+        if back, isGuest, device.isWaiting { beginDevicePolling() }
         // A request left without an answer as the app went away is asked again on its return, as a new one.
         if returning, serverDown == nil { unansweredSince = nil }
         #if DEBUG
@@ -2061,11 +2069,11 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Reads the device's parcels again while the service says a check of one is queued or under way: after 2 s, then
-    /// ever more slowly up to 10 s, for a minute at most, as an opened link is read. Returns whether every check landed;
-    /// the first trouble is thrown. With `id`, only that parcel's check counts.
+    /// ever more slowly up to 10 s, for a minute at most. Returns whether every check landed; the first trouble is thrown.
+    /// With `id`, only that parcel's check counts.
     private func followDeviceChecks(of id: UUID? = nil, generation: UUID) async throws -> Bool {
         let checking = { [device] in id.map { device.isChecking($0) } ?? device.isChecking }
-        var wait = ParcelLinkStore.checkReadFirst
+        var wait = Duration.seconds(2)
         var waited = Duration.zero
         while checking(), waited < ParcelLinkStore.checkReadFor {
             try await Task.sleep(for: wait)
@@ -3120,8 +3128,9 @@ final class ParcelStore: ObservableObject {
         if serverDown != nil { serverDown = nil }
     }
 
-    /// Asks again while the list is on screen: soon and a few times while a parcel waits for its
-    /// carrier's first answer, then at the pace of the signed-in list.
+    /// Asks again while the list is on screen: soon and a few times while a parcel waits for its carrier's first answer,
+    /// after 1 s as an opened link is read, then at the pace of the signed-in list. The soon ones go on while iOS asks
+    /// something over the app, as it does about notifications right after the first parcel is added.
     private func beginDevicePolling() {
         guard !retired else { return }
         pollingTask?.cancel()
@@ -3129,11 +3138,11 @@ final class ParcelStore: ObservableObject {
             var round = 0
             while !Task.isCancelled {
                 guard let waiting = self?.device.isWaiting else { return }
-                let soon = waiting && round < 6
-                if soon { try? await Task.sleep(for: .seconds(2 * pow(1.5, Double(round)))) } else { try? await ListPolling.next() }
+                let soon = waiting && round < 8
+                if soon { try? await Task.sleep(for: .seconds(min(10, pow(1.5, Double(round))))) } else { try? await ListPolling.next() }
                 guard !Task.isCancelled, let self, self.isGuest else { return }
                 round = soon ? round + 1 : 0
-                if self.isActive { await self.loadDeviceParcels() }
+                if self.isActive || (soon && self.onScreen) { await self.loadDeviceParcels() }
             }
         }
     }

@@ -47,6 +47,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -420,6 +421,7 @@ class ParcelLinkStore(
     private val arrivalState = MutableStateFlow<Arrival?>(null)
     private val catchingUpState = MutableStateFlow(false)
     private val checkState = MutableStateFlow(ParcelCheck.None)
+    private val onScreen = MutableStateFlow(true)
 
     val routeFlow: StateFlow<ParcelLinkRoute?> = routeState.asStateFlow()
     val presentationIdFlow: StateFlow<UUID> = presentationIdState.asStateFlow()
@@ -566,10 +568,10 @@ class ParcelLinkStore(
 
     /**
      * Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
-     * is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 2 s, then
+     * is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 1 s, then
      * ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
-     * rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it, and with
-     * it [catchingUp].
+     * rather than at the next pull. With the app away from the screen ([setOnScreen]) nothing is read until it is back,
+     * then at once. A link opened again or gone, or the service asking for a pause, ends it, and with it [catchingUp].
      */
     suspend fun followCheck(sleep: suspend (Duration) -> Unit = { delay(it) }) {
         val presentation = presentationId
@@ -582,6 +584,7 @@ class ParcelLinkStore(
                 val response = (phase as? Phase.Shown)?.response ?: return
                 if (!awaitsCheck(response)) return
                 sleep(wait)
+                onScreen.first { it }
                 if (!currentCoroutineContext().isActive || presentationId != presentation) return
                 waited += wait
                 wait = minOf(wait * 1.5, checkReadMax)
@@ -593,6 +596,11 @@ class ParcelLinkStore(
                 catchingUp = false
             }
         }
+    }
+
+    /** Whether the app is on screen, as [ParcelStore.setActive] is told. */
+    fun setOnScreen(shown: Boolean) {
+        onScreen.value = shown
     }
 
     /** Sets the parcel's mark from [checks], and waits for its next moment ([ParcelChecks.tick]). */
@@ -725,7 +733,7 @@ class ParcelLinkStore(
     companion object {
         private const val storageKey = "sdt.pendingParcelLink.v1"
 
-        val checkReadFirst = 2.seconds
+        val checkReadFirst = 1.seconds
         val checkReadMax = 10.seconds
         val checkReadFor = 60.seconds
 

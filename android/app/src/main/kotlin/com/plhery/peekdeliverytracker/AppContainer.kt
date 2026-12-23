@@ -865,6 +865,7 @@ class AppContainer(
         if (active == this.active) return
         this.active = active
         parcels.setActive(active)
+        links.setOnScreen(active)
         // RootView's `onChange(of: scenePhase)`: who sent an invitation is asked afresh on the way back.
         if (!active) invitation.clearPreview()
         if (!active) return

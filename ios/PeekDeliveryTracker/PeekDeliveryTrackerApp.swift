@@ -226,7 +226,8 @@ struct RootView: View {
             await parcels.start()
         }
         .onChange(of: scenePhase) { _, phase in
-            parcels.setActive(phase == .active)
+            parcels.setActive(phase == .active, onScreen: phase != .background)
+            links.setOnScreen(phase != .background)
             if phase != .active { invitation.clearPreview() }
             guard phase == .active else { return }
             Task {

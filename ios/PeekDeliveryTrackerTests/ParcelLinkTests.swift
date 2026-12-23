@@ -387,7 +387,7 @@ final class ParcelLinkTests: XCTestCase {
         var first = checked
         first.package.syncStatus = .pending
 
-        // A check queued on opening: read again at 2 s, then 3 s, until an answer no longer waits for it.
+        // A check queued on opening: read again after 1 s, then 1.5 s, until an answer no longer waits for it.
         var answers = [queued, queued, checked]
         var reads = 0
         let store = ParcelLinkStore(defaults: defaults, read: { _, _ in reads += 1; return answers.isEmpty ? checked : answers.removeFirst() })
@@ -395,7 +395,7 @@ final class ParcelLinkTests: XCTestCase {
         await store.load()
         var waits: [Duration] = []
         await store.followCheck(sleep: { waits.append($0) })
-        XCTAssertEqual(waits, [.seconds(2), .seconds(3)])
+        XCTAssertEqual(waits, [.seconds(1), .seconds(1.5)])
         XCTAssertEqual(reads, 3)
         XCTAssertEqual(store.phase, .shown(checked))
 
@@ -410,7 +410,7 @@ final class ParcelLinkTests: XCTestCase {
         store.open(ParcelLinkRoute(id: linkID))
         await store.load()
         await store.followCheck(sleep: { waits.append($0) })
-        XCTAssertEqual(waits.count, 9)
+        XCTAssertEqual(waits.count, 10)
         XCTAssertEqual(waits.last, .seconds(10))
         XCTAssertLessThan(waits.dropLast().reduce(Duration.zero, +), .seconds(60))
         XCTAssertGreaterThanOrEqual(waits.reduce(Duration.zero, +), .seconds(60))
@@ -432,9 +432,50 @@ final class ParcelLinkTests: XCTestCase {
         await limited.load()
         waits = []
         await limited.followCheck(sleep: { waits.append($0) })
-        XCTAssertEqual(waits, [.seconds(2)])
+        XCTAssertEqual(waits, [.seconds(1)])
         XCTAssertEqual(limited.refreshFailure, .rateLimited)
         XCTAssertEqual(limited.phase, .shown(queued))
+    }
+
+    /// The app gone from the screen reads nothing more, however long the check takes; back on it, the sheet reads at once
+    /// and goes on as before.
+    @MainActor func testTheSheetReadsNothingWhileTheAppIsAway() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var checked = try fixture().publicParcel
+        checked.package.syncStatus = .ok
+        checked.checkQueued = nil
+        var queued = checked
+        queued.checkQueued = true
+        var reads = 0
+        let store = ParcelLinkStore(defaults: defaults, read: { _, _ in reads += 1; return reads < 3 ? queued : checked })
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+
+        var waits: [Duration] = []
+        let following = Task { await store.followCheck(sleep: { waits.append($0); if waits.count == 1 { store.setOnScreen(false) } }) }
+        while waits.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(waits, [.seconds(1)])
+        XCTAssertEqual(reads, 1)
+        XCTAssertTrue(store.catchingUp)
+
+        store.setOnScreen(true)
+        await following.value
+        XCTAssertEqual(waits, [.seconds(1), .seconds(1.5)])
+        XCTAssertEqual(reads, 3)
+        XCTAssertFalse(store.catchingUp)
+
+        // The sheet closed while the app is away: its reads end there.
+        reads = 0
+        waits = []
+        store.open(ParcelLinkRoute(id: linkID))
+        await store.load()
+        let closed = Task { await store.followCheck(sleep: { waits.append($0); store.setOnScreen(false) }) }
+        try await Task.sleep(for: .milliseconds(50))
+        closed.cancel()
+        await closed.value
+        XCTAssertEqual(reads, 1)
     }
 
     @MainActor func testALinksParcelCheckedWithItsCarrierAsItOpensShimmersSaysSoAndCountsTheCheck() async throws {

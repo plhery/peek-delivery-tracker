@@ -521,7 +521,7 @@ final class DeviceParcels {
     /// on its way: the server still follows it.
     static let fresh: TimeInterval = 5 * 60
     static let settledFresh: TimeInterval = 12 * 60 * 60
-    static let waitingFresh: TimeInterval = 1.5
+    static let waitingFresh: TimeInterval = 0.8
     /// How many parcels one round asks notifications for; the rest wait for the next round, which starts as the list
     /// next refreshes.
     static let alertsPerRound = 25

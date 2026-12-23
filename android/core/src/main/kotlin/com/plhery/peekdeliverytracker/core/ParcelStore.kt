@@ -854,6 +854,8 @@ class ParcelStore(
         appActive = active
         // A request left without an answer as the app went away is asked again on its return, as a new one.
         if (returning && serverDown == null) recheck = Recheck.Idle
+        // A parcel whose first answer may have come meanwhile is asked about soon again, not at the list's pace.
+        if (returning && isGuest && device.isWaiting) beginDevicePolling()
         if (active && session.isAuthenticated) {
             scope.launch {
                 refreshNotificationState()
@@ -2800,15 +2802,15 @@ class ParcelStore(
 
     /**
      * Asks again while the list is on screen: soon and a few times while a parcel waits for its carrier's first
-     * answer, then at the pace of the signed-in list.
+     * answer, after 1 s as an opened link is read, then at the pace of the signed-in list.
      */
     private fun beginDevicePolling() {
         pollingTask?.cancel()
         pollingTask = scope.launch {
             var round = 0
             while (true) {
-                val soon = device.isWaiting && round < 6
-                delay((if (soon) 2 * 1.5.pow(round) else 30.0).seconds)
+                val soon = device.isWaiting && round < 8
+                delay((if (soon) minOf(10.0, 1.5.pow(round)) else 30.0).seconds)
                 if (!isGuest) return@launch
                 round = if (soon) round + 1 else 0
                 if (appActive) loadDeviceParcels()

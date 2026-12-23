@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 extension Parcel {
@@ -339,6 +340,7 @@ final class ParcelLinkStore: ObservableObject {
     private var generation = 0
     /// The quick reads for a check on its way are over for this presentation.
     private var followed = false
+    private let onScreen = CurrentValueSubject<Bool, Never>(true)
     private var checks: ParcelChecks
     private let checkClock: ParcelCheckClock
     private var checkTickTask: Task<Void, Never>?
@@ -414,10 +416,10 @@ final class ParcelLinkStore: ObservableObject {
     }
 
     /// Reads the link again while its parcel waits for a check: until the first one lands, and while an answer says one
-    /// is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 2 s, then
+    /// is queued or under way (`checkQueued`, as opening the link queues one when the parcel is due). After 1 s, then
     /// ever more slowly up to 10 s, for about a minute, as the web page does: the check's result shows as it lands
-    /// rather than at the next pull. A link opened again or gone, or the service asking for a pause, ends it, and with
-    /// it `catchingUp`.
+    /// rather than at the next pull. With the app away from the screen (`setOnScreen`) nothing is read until it is back,
+    /// then at once. A link opened again or gone, or the service asking for a pause, ends it, and with it `catchingUp`.
     func followCheck(sleep: @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) async {
         let presentation = presentationID
         defer {
@@ -431,11 +433,22 @@ final class ParcelLinkStore: ObservableObject {
         while waited < Self.checkReadFor, presentationID == presentation, route != nil, refreshFailure != .rateLimited,
               case .shown(let response) = phase, Self.awaitsCheck(response) {
             do { try await sleep(wait) } catch { return }
+            await untilOnScreen()
             guard !Task.isCancelled, presentationID == presentation else { return }
             waited += wait
             wait = min(wait * 1.5, Self.checkReadMax)
             await load()
         }
+    }
+
+    /// Whether the app is on screen, even when it is not in front, as while iOS asks something over it.
+    func setOnScreen(_ shown: Bool) {
+        if onScreen.value != shown { onScreen.send(shown) }
+    }
+
+    /// Returns once the app is on screen, or its task was cancelled.
+    private func untilOnScreen() async {
+        for await shown in onScreen.values where shown { return }
     }
 
     /// Sets the parcel's mark from `checks`, and waits for its next moment (`ParcelChecks.tick`).
@@ -461,7 +474,7 @@ final class ParcelLinkStore: ObservableObject {
         if check != nil { check = nil }
     }
 
-    static let checkReadFirst = Duration.seconds(2)
+    static let checkReadFirst = Duration.seconds(1)
     static let checkReadMax = Duration.seconds(10)
     static let checkReadFor = Duration.seconds(60)
 

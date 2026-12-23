@@ -38,8 +38,11 @@ import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
@@ -528,7 +531,7 @@ class ParcelLinkTests {
         val queued = checked.copy(checkQueued = true)
         val first = checked.copy(parcel = checked.parcel.copy(syncStatus = SyncStatus.Pending))
 
-        // A check queued on opening: read again at 2 s, then 3 s, until an answer no longer waits for it.
+        // A check queued on opening: read again after 1 s, then 1.5 s, until an answer no longer waits for it.
         var answers = mutableListOf(queued, queued, checked)
         var reads = 0
         val store = ParcelLinkStore(defaults = MemoryDefaults(), read = { _, _ ->
@@ -539,7 +542,7 @@ class ParcelLinkTests {
         store.load()
         val waits = mutableListOf<Duration>()
         store.followCheck { waits.add(it) }
-        assertEquals(listOf(2.seconds, 3.seconds), waits)
+        assertEquals(listOf(1.seconds, 1.5.seconds), waits)
         assertEquals(3, reads)
         assertEquals(ParcelLinkStore.Phase.Shown(checked), store.phase)
 
@@ -554,7 +557,7 @@ class ParcelLinkTests {
         store.open(ParcelLinkRoute(linkId))
         store.load()
         store.followCheck { waits.add(it) }
-        assertEquals(9, waits.size)
+        assertEquals(10, waits.size)
         assertEquals(10.seconds, waits.last())
         assertTrue(waits.dropLast(1).fold(Duration.ZERO, Duration::plus) < 60.seconds)
         assertTrue(waits.fold(Duration.ZERO, Duration::plus) >= 60.seconds)
@@ -576,9 +579,46 @@ class ParcelLinkTests {
         limited.load()
         waits.clear()
         limited.followCheck { waits.add(it) }
-        assertEquals(listOf(2.seconds), waits)
+        assertEquals(listOf(1.seconds), waits)
         assertEquals(ParcelLinkFailure.RateLimited, limited.refreshFailure)
         assertEquals(ParcelLinkStore.Phase.Shown(queued), limited.phase)
+    }
+
+    /**
+     * The app gone from the screen reads nothing more, however long the check takes; back on it, the sheet reads at once
+     * and goes on as before.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun theSheetReadsNothingWhileTheAppIsAway() = runTest {
+        val checked = fixture().publicParcel.let { it.copy(parcel = it.parcel.copy(syncStatus = SyncStatus.Ok), checkQueued = null) }
+        val queued = checked.copy(checkQueued = true)
+        var reads = 0
+        val store = ParcelLinkStore(defaults = MemoryDefaults(), read = { _, _ ->
+            reads += 1
+            if (reads < 3) queued else checked
+        })
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+
+        val waits = mutableListOf<Duration>()
+        val following = launch {
+            store.followCheck {
+                waits.add(it)
+                if (waits.size == 1) store.setOnScreen(false)
+            }
+        }
+        advanceTimeBy(60_000)
+        runCurrent()
+        assertEquals(listOf(1.seconds), waits)
+        assertEquals(1, reads)
+        assertTrue(store.catchingUp)
+
+        store.setOnScreen(true)
+        following.join()
+        assertEquals(listOf(1.seconds, 1.5.seconds), waits)
+        assertEquals(3, reads)
+        assertFalse(store.catchingUp)
     }
 
     /** The sheet asks nothing while the check opening the link queued is on its way, as the web page does. */

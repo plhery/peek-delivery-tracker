@@ -1130,6 +1130,13 @@ describe('a scan a release reads on another clock', () => {
     expect(rezonedScans([town], [beijing], 'huaya-express', new Map([['huaya-express:other', 'huaya-express:beijing']])).size).toBe(0);
   });
 
+  it('takes over the carrier\'s row stored before the parcel had its carrier, and leaves a provider\'s copy', () => {
+    const unnamed = { ...beijing, provider_event_id: 'unknown:beijing' };
+    expect([...rezonedScans([town], [unnamed], 'huaya-express')]).toEqual([['huaya-express:town', 'unknown:beijing']]);
+    expect(rezonedScans([town], [{ ...unnamed, universal_provider: 'ParcelsApp' }], 'huaya-express').size).toBe(0);
+    expect(rezonedScans([town], [{ ...unnamed, description: 'Departed facility' }], 'huaya-express').size).toBe(0);
+  });
+
   it('takes over the row of a release that also gave or dropped the place, or misread the offset it turned the clock with', () => {
     // China Post's scan read on the place's zone with the place, then on the carrier's without it.
     expect([...rezonedScans([{ ...beijing, location: null }], [{ ...town, provider_event_id: 'huaya-express:town-placed' }], 'huaya-express')])

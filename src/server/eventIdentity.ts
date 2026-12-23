@@ -1369,8 +1369,9 @@ export function supersededSnapshots(
  * (`sameWallClock`), and no scan of the answer carries it. Whatever the source's policy: a scan
  * whose only change is its offset is the one stored, and a row of its own would announce it again.
  * A release that also gave or dropped the scan's place, or read its wall clock as well, is matched
- * too (`rereadClock`). Scans and rows another rule matched, observations and universal or app rows
- * are left out, and the match is one to one. With `held`, a scan dated past when the row was first
+ * too (`rereadClock`). So is a row filed under no carrier that names no provider (`heldByCarrier`): the carrier's own
+ * scan, stored before the parcel had its carrier. Scans and rows another rule matched, observations and a provider's
+ * or the app's rows are left out, and the match is one to one. With `held`, a scan dated past when the row was first
  * stored keeps the row's time (`withHeldClocks`).
  */
 export function rezonedScans(
@@ -1383,10 +1384,11 @@ export function rezonedScans(
   const rezoned = new Map<string, string>();
   if (source === '' || source === UNIVERSAL || source === 'app') return rezoned;
   const own = (row: JsonObject) => sourceOf(identity(row)) === source && !observedOnly(row) && stageOf(row) !== '';
+  const unnamed = (row: JsonObject) => sourceOf(identity(row)) === UNIVERSAL && heldByCarrier(row) && !observedOnly(row) && stageOf(row) !== '';
   const storedIds = new Set(stored.map(identity));
   const listed = new Set([...events.map(identity), ...matched.values()]);
   const scans = events.filter((scan) => own(scan) && !storedIds.has(identity(scan)) && !matched.has(identity(scan)));
-  const rows = stored.filter((row) => own(row) && !listed.has(identity(row)));
+  const rows = stored.filter((row) => (own(row) || unnamed(row)) && !listed.has(identity(row)));
   matchLeft(rezoned, new Map([[0, scans]]), new Map([[0, rows]]),
     (scan, row) => stageOf(scan) === stageOf(row) && (sameWallClock(scan, row) || rereadClock(scan, row)), held);
   return rezoned;
@@ -1412,12 +1414,12 @@ function rereadClock(scan: JsonObject, row: JsonObject): boolean {
 
 /**
  * A carrier's scans that two of its answers tell with and without the place, where the one names it and the other gives
- * the bare step: FedEx's delivery, its place and other seconds only in a later answer, Chronopost's to the second and
- * then to the minute, Correos Express's second feed, on Madrid's clock for a scan its page places in Portugal. The same
- * source, stage and provider code, the same minute on the wall clock each shows, under one offset or two, in any
- * wording. A new scan with the place takes over the bare row (`reused`); a new bare scan adds nothing to the row with
- * the place, which keeps its time and words (`skipped`). Scans and rows another rule matched, rows the answer lists,
- * observations and universal or app rows are left out, and the match is one to one.
+ * the bare step: FedEx's delivery, its place and other seconds only in a later answer, Correos Express's second feed,
+ * on Madrid's clock for a scan its page places in Portugal. Two scans of one answer stay two, as Chronopost's delivery,
+ * told to the second and to the minute. The same source, stage and provider code, the same minute on the wall clock each
+ * shows, under one offset or two, in any wording. A new scan with the place takes over the bare row (`reused`); a new
+ * bare scan adds nothing to the row with the place, which keeps its time and words (`skipped`). Scans and rows another
+ * rule matched, rows the answer lists, observations and universal or app rows are left out, and the match is one to one.
  */
 export function placelessScans(
   events: readonly JsonObject[],

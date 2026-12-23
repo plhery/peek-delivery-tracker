@@ -1,8 +1,7 @@
 import 'server-only';
-import { AsyncLocalStorage } from 'node:async_hooks';
 import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
 import { latestResultTime } from 'universal-parcel-scraper/app';
-import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
+import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { universalAdapterEnvironment } from './adapterRegistry';
 import { answeredWithoutHistory, askingCarrier, foreignHistory, plausibleInputRequest, servedInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
@@ -12,6 +11,7 @@ import { reportRoutingEvent } from './observability';
 import { recordProviderBudgetSpent, recordProviderLimited, withLookupPurpose } from './metrics';
 import { providerMisses } from './providerMisses';
 import { providerAllowed, providerRefused } from './providerPolicy';
+import { stoppable, stoppableEnvironment, withinSignal } from './stoppedLookup';
 
 export type PreflightOutcome = { provider: UniversalSource; outcome: 'history' | 'no_history' | 'input_required' | 'unavailable' | 'deferred' };
 const BUDGET_MS = 8_000;
@@ -39,19 +39,6 @@ const key = Symbol.for('peek.trackingPreflight');
 const scope = globalThis as typeof globalThis & { [key]?: State };
 const state: State = scope[key] ??= { histories: new Map(), answers: new Map(), pending: new Map() };
 let tracker: UniversalTracker | undefined;
-/** The signal that ends the provider call running in this context, when the preflight no longer waits for it. */
-const stopped = new AsyncLocalStorage<AbortSignal>();
-/** A call the preflight cancelled did not fail: its steps stay out of metrics, logs and Sentry. */
-function unlessStopped(recorder: StepRecorder | undefined): StepRecorder {
-  return {
-    step(record) { if (!stopped.getStore()?.aborted) recorder?.step(record); },
-    lookup(record) { if (!stopped.getStore()?.aborted) recorder?.lookup(record); },
-  };
-}
-function preflightEnvironment(): Partial<AdapterEnvironment> {
-  const environment = universalAdapterEnvironment();
-  return { ...environment, recorder: unlessStopped(environment.recorder) };
-}
 /** History with a scan at a known instant: enough to answer without the other provider. */
 function datedHistory(result: CarrierResult): boolean {
   return latestResultTime({ events: result.events ?? [] }, 'unknown') > 0;
@@ -59,16 +46,6 @@ function datedHistory(result: CarrierResult): boolean {
 function remember<T>(map: Map<string, T>, key: string, value: T) {
   map.delete(key); map.set(key, value);
   if (map.size > MAX_ENTRIES) map.delete(map.keys().next().value!);
-}
-
-function withinSignal<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const abort = () => { signal.removeEventListener('abort', abort); reject(signal.reason); };
-    signal.addEventListener('abort', abort, { once: true });
-    promise.then((value) => { signal.removeEventListener('abort', abort); resolve(value); },
-      (error: unknown) => { signal.removeEventListener('abort', abort); reject(error); });
-    if (signal.aborted) abort();
-  });
 }
 
 async function lookup(number: string, health: ProviderHealth, signal: AbortSignal): Promise<KeptAnswer> {
@@ -108,11 +85,11 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
     let kind: Parameters<ProviderHealth['finishTrackingProvider']>[2] = null;
     try {
       bounded.throwIfAborted();
-      const universal = tracker ??= new UniversalTracker({ providers: ['Ship24', 'ParcelsApp'], environment: preflightEnvironment() });
+      const universal = tracker ??= new UniversalTracker({ providers: ['Ship24', 'ParcelsApp'], environment: stoppableEnvironment(universalAdapterEnvironment()) });
       // No carrier is filed yet, and the answer may name one: a guess sent with the lookup could only come back as proof.
       // Nor is a sure one sent: a number whose shape names a carrier confidently is filed under it without a preflight
       // (carrierDetection.ts), so any carrier here would be a guess.
-      const fetching = stopped.run(stop, () => universal.fetchSource(provider, number, Math.max(1, Math.floor(deadline - performance.now())), null, null, bounded, null, null));
+      const fetching = stoppable(stop, () => universal.fetchSource(provider, number, Math.max(1, Math.floor(deadline - performance.now())), null, null, bounded, null, null));
       const result = normalizeCarrierResult(await withinSignal(fetching, bounded));
       bounded.throwIfAborted();
       if (!result.events?.length && (!result.status || ['unknown', 'pending'].includes(result.status))) {

@@ -16,11 +16,12 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordFirstRefusal, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
+import { recordChecksumRejection, recordFirstRefusal, recordProviderBeside, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, InputRequiredError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
 import { providerAllowed, providerRefused } from './providerPolicy';
+import { StoppedLookup } from './stoppedLookup';
 import { personalIdNumber } from './cpfNumbers';
 import { captureDirectLocalHistory, directHistoryNumber, directLocalHistory, hasUnresolvedDirectCurrent, hasUnresolvedDirectHistory } from './directLocalHistory';
 import { withoutDisputedDelivery } from './disputedDelivery';
@@ -478,6 +479,13 @@ const NAMING_SPACING_MS = 3 * DAY;
  * lookups a week, 15% of all, for under 1% that brought news.
  */
 const LABEL_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
+/**
+ * A parcel's first check, which someone waits for, asks the second of these providers beside the first once that one
+ * has not answered for this long, the wait for its lease included, when the second comes later in the order anyway and
+ * its history for the carrier is as full. The first answer with progress serves the check and ends the other's call.
+ */
+const BESIDE: Readonly<Partial<Record<UniversalSource, UniversalSource>>> = { ParcelsApp: '17TRACK' };
+const BESIDE_AFTER_MS = 5_000;
 const millis =(value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const iso = (value: number): string => new Date(value).toISOString();
 /**
@@ -1116,7 +1124,8 @@ export class TrackingRouter {
     // else the one it is filed under (a delivery leg's own for its number),
     // null when unknown: 17TRACK asks about it when its own detection misses.
     // A hint, never proof of the carrier.
-    universal: (source: UniversalSource, number: string, timeoutMs: number, postcode: string | null, timezone: string | null, carrier: string | null) => Promise<CarrierResult>;
+    // `stop` ends the call, which then rejects with a `StoppedLookup`: another provider answered first.
+    universal: (source: UniversalSource, number: string, timeoutMs: number, postcode: string | null, timezone: string | null, carrier: string | null, stop?: AbortSignal) => Promise<CarrierResult>;
     health: ProviderHealth;
     preflightInputNeeded?: (number: string, country: string | null) => { provider: string; field: 'dpdPostcode' } | undefined;
     takePrefetchedUniversal?: (source: UniversalSource, number: string, postcode: string | null) => CarrierResult | undefined;
@@ -2672,8 +2681,11 @@ export class TrackingRouter {
     // the check asks the next providers meanwhile and comes back for the answer.
     const reading = new Map<UniversalSource, number>();
     // `patient`: asked for as long as the provider's patience, because others are left to ask and it reads on after
-    // the call. `again`: the second ask of a provider left reading.
-    const universal = async (source: UniversalSource, visit?: 'patient' | 'again'): Promise<RoutedResult | null> => {
+    // the call. `again`: the second ask of a provider left reading. `racer`: one of two asked side by side
+    // (`askBeside`); once stopped it leaves nothing behind, and the `second`, asked ahead of its turn, leaves the
+    // reserve of the provider's allowance and keeps its turn when no lease comes.
+    type Racer = { stop: AbortSignal; second: boolean; asked: boolean };
+    const universal = async (source: UniversalSource, visit?: 'patient' | 'again', racer?: Racer): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (late) return null;
       // Node's AbortSignal.timeout requires integer milliseconds.
@@ -2704,7 +2716,7 @@ export class TrackingRouter {
         report('provider_budget_held', source); return null;
       }
       const acquire = async () => {
-        try { return await this.options.health.acquireTrackingProvider(source, scheduled); }
+        try { return await this.options.health.acquireTrackingProvider(source, scheduled || racer?.second === true); }
         catch {
           report('health_store_unavailable', source, 'transport');
           state.failures[source] = { count: 0, kind: 'transport', retry_at: iso(now().getTime() + 15 * 60_000) };
@@ -2713,7 +2725,11 @@ export class TrackingRouter {
       };
       let token: string | null = null;
       if (!reused) {
-        const pause = this.options.wait ?? ((ms, abort) => sleep(ms, undefined, { signal: abort }));
+        const wait = this.options.wait ?? ((ms, abort) => sleep(ms, undefined, { signal: abort }));
+        const pause = async (ms: number) => {
+          try { await wait(ms, racer ? AbortSignal.any([racer.stop, ...(signal ? [signal] : [])]) : signal); }
+          catch (error) { if (signal?.aborted || !racer?.stop.aborted) throw error; }
+        };
         const since = performance.now();
         let waited = 0;
         // A wait is taken only when the call still keeps its full lookup budget after it: for a second ask, the
@@ -2724,7 +2740,7 @@ export class TrackingRouter {
         const keepsBudget = (ms: number) =>
           universalDeadline - Math.max(performance.now(), since + waited) - Math.max(0, ms) - 5_000 >= needed;
         let lease = await acquire();
-        for (let round = 0; lease && !lease.token && !lease.limited && millis(lease.retry_at); ) {
+        for (let round = 0; lease && !lease.token && !lease.limited && !racer?.stop.aborted && millis(lease.retry_at); ) {
           const wait = millis(lease.retry_at) - now().getTime();
           if (lease.held) {
             // Another check calls the provider, or spaces it after its call: this one waits its turn, asking again
@@ -2732,20 +2748,26 @@ export class TrackingRouter {
             const step = wait > PACING_WAIT_MS ? HELD_POLL_MS : Math.max(250, wait);
             if (!keepsBudget(step)) break;
             if (waited === 0) report('provider_paced', source);
-            await pause(step, signal);
+            await pause(step);
             waited += step;
           } else {
             // Spacing after another check frees the provider within seconds: wait
             // when the call keeps its full lookup budget. A cooldown is not waited for.
             if (round >= PACING_ROUNDS || wait > PACING_WAIT_MS || !keepsBudget(wait)) break;
             report('provider_paced', source);
-            await pause(Math.max(250, wait), signal);
+            await pause(Math.max(250, wait));
             waited += Math.max(250, wait);
             round++;
           }
+          if (racer?.stop.aborted) break;
           lease = await acquire();
         }
         if (!lease) return null; // Fail closed: do not flood upstreams when coordination is down.
+        if (racer?.stop.aborted) {
+          if (lease.token) await this.options.health.finishTrackingProvider(source, lease.token, 'unanswered', 0, 0).catch(() => undefined);
+          return null;
+        }
+        if (!lease.token && racer?.second) { attemptedUniversal.delete(source); return null; }
         if (!lease.token && (lease.held || lease.limited)) {
           // Still another check's when the wait would cut into its budget, or sent its lookups for the hour
           // (providerPolicy.ts): the check moves on to the next provider, and this one keeps no rest.
@@ -2760,6 +2782,7 @@ export class TrackingRouter {
         token = lease.token;
       }
       attempts++;
+      if (racer) racer.asked = true;
       if (nameless && !reused) state.naming_asked_at = iso(now().getTime());
       const before = performance.now();
       let kind: RoutingFailureKind | null = null;
@@ -2767,7 +2790,7 @@ export class TrackingRouter {
       let answered = false;
       // The number is behind a block the provider is still found in: this parcel waits, the provider does not rest.
       let behindBlock = false;
-      // Left while it reads the carriers for the number: neither an answer nor a failure.
+      // Left while it reads the carriers for the number, or once another provider answered: neither an answer nor a failure.
       let left = false;
       // Still fetching the carrier's history for the number when the call ended (17TRACK's code 100, Track718's
       // unfinished Juxi read): the parcel waits as after a failure, the provider does not rest. Counted as its failure,
@@ -2776,7 +2799,8 @@ export class TrackingRouter {
       try {
         const answer = await (reused ?? this.options.universal(source, universalNumber,
           Math.max(1, Math.min(visit === 'patient' ? universalSourcePatience(source) : universalSourceBudget(source),
-            Math.floor(universalDeadline - performance.now()) - 5_000)), providerPostcode, zone, askedCarrier));
+            Math.floor(universalDeadline - performance.now()) - 5_000)), providerPostcode, zone, askedCarrier,
+          ...(racer ? [racer.stop] as const : [])));
         answered = true;
         const result = dueOnly(normalizeCarrierResult(answer), source);
         if (!result) throw new NoHistoryError(source, `${source} relays only rows the carrier holds back or not due yet`);
@@ -2797,6 +2821,8 @@ export class TrackingRouter {
         delete state.failures[source];
         return { result: { ...result, tracking_provider: source }, sourceCarrierId: 'unknown', swissPostReady: null, handoffFallbackErrorType: null };
       } catch (caught) {
+        // The other provider answered first, in this check or in another copy's that shares the call.
+        if (racer?.stop.aborted || caught instanceof StoppedLookup) { left = true; return null; }
         // A provider that refuses this server is asked less for a while (providerPolicy.ts).
         if (token !== null) providerRefused(source, caught);
         pending = carrierErrorReason(caught) === 'lookup_pending';
@@ -2875,36 +2901,74 @@ export class TrackingRouter {
     let selected: { value: RoutedResult; source: UniversalSource } | undefined;
     // The most scans a provider held beside the carrier's partial answer or label.
     let fullest = 0;
-    // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
-    // over, asks the providers after it, and comes back for its answer when none of them had progress.
-    const visits: Array<{ source: UniversalSource; again?: true }> = ordered.map((source) => ({ source }));
-    for (const [index, { source, again }] of visits.entries()) {
-      const visit = again ? 'again' : !scheduled && index < visits.length - 1 ? 'patient' : undefined;
-      const value = await universal(source, visit).catch((error: unknown) => {
-        // A later cooldown cannot erase an answer already available to preserve.
-        if (thinAnswer && error instanceof RoutingDeferred) return null;
-        throw error;
-      });
-      if (!value) {
-        if (visit === 'patient' && reading.has(source)) visits.push({ source, again: true });
-        continue;
-      }
+    // What a provider's answer gives the check, or undefined when it asks on.
+    const serves = (source: UniversalSource, value: RoutedResult | null): typeof selected => {
       // A newly preferred fallback must not hide progress already held by another source.
-      if (source === 'Track123' && latest(value) < millis(state.last_event_at)) continue;
+      if (!value || (source === 'Track123' && latest(value) < millis(state.last_event_at))) return undefined;
       // The carrier's partial answer stands unless this history is fuller and not behind it.
       if (partialDirect) {
         const filled = fillPartialAnswer(declared, number, partialDirect.value.result, value.result);
-        if (!filled) continue;
+        if (!filled) return undefined;
         value.result = filled;
         fullest = Math.max(fullest, scanCount(filled));
       }
       // Beside the carrier's label, only progress serves the parcel.
       if ((needsProgress || partialDirect?.label) && !hasRoutingProgress(value.result)) {
         if (!partialDirect) thinAnswer ??= { value, source };
-        continue;
+        return undefined;
       }
-      selected = { value, source };
-      break;
+      return { value, source };
+    };
+    const ask = async (source: UniversalSource, visit?: 'patient' | 'again', racer?: Racer) => {
+      const value = await universal(source, visit, racer).catch((error: unknown) => {
+        // A later cooldown cannot erase an answer already available to preserve.
+        if (thinAnswer && error instanceof RoutingDeferred) return null;
+        throw error;
+      });
+      return serves(source, value);
+    };
+    // Two providers side by side, the second once the first is slow (BESIDE): the check takes the first answer with
+    // progress. One without waits for the other's, and serves the check when that has none either.
+    const askBeside = async (source: UniversalSource, second: UniversalSource, visit?: 'patient'): Promise<typeof selected> => {
+      const stop = new AbortController();
+      const beside: Racer = { stop: stop.signal, second: true, asked: false };
+      const first = ask(source, visit, { stop: stop.signal, second: false, asked: false });
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const slow = await Promise.race([first.then(() => false, () => false),
+        new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(true), BESIDE_AFTER_MS); })]);
+      clearTimeout(timer);
+      if (!slow) return await first;
+      const both = [first, ask(second, undefined, beside)];
+      let served: typeof selected;
+      try {
+        served = await new Promise((resolve, reject) => {
+          let waiting = both.length;
+          let label: typeof selected;
+          for (const asked of both) asked.then((answer) => {
+            label ??= answer;
+            if (answer && hasRoutingProgress(answer.value.result)) resolve(answer);
+            else if (--waiting === 0) resolve(label);
+          }, reject);
+        });
+        return served;
+      } finally {
+        stop.abort(new StoppedLookup());
+        await Promise.allSettled(both);
+        const outcome = !beside.asked ? 'unasked' : !served ? 'neither' : served.source === second ? 'won' : 'lost';
+        recordProviderBeside(second, outcome);
+        report('provider_beside', second, outcome);
+      }
+    };
+    // A check someone waits for leaves a provider that reads on after its call (Ordertracker) once its patience is
+    // over, asks the providers after it, and comes back for its answer when none of them had progress.
+    const visits: Array<{ source: UniversalSource; again?: true }> = ordered.map((source) => ({ source }));
+    for (const [index, { source, again }] of visits.entries()) {
+      const visit = !scheduled && index < visits.length - 1 ? 'patient' : undefined;
+      const second = addition && !scheduled && !again ? BESIDE[source] : undefined;
+      selected = second && plan.rank(second) <= plan.rank(source) && visits.slice(index + 1).some((later) => later.source === second)
+        ? await askBeside(source, second, visit) : await ask(source, again ? 'again' : visit);
+      if (selected) break;
+      if (!again && visit === 'patient' && reading.has(source)) visits.push({ source, again: true });
     }
     const withoutProgress = !selected && Boolean(thinAnswer);
     selected ??= thinAnswer;

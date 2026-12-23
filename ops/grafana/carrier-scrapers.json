@@ -1312,7 +1312,7 @@
       "title": "New parcels their carrier refused at the first check, per day",
       "description": "Each UTC day, the parcels whose own carrier met their first check with a 429 while nothing else had them, by carrier and outcome (first_check_refusals_total). due: the parcel is asked again as the carrier's wait ends, 15 minutes or what the carrier named. The others say what that check gave: scans, no_scans, refused (another 429, and the parcel keeps its usual cadence), or sooner when someone asked for a check first. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 0, "y": 73, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 73, "w": 12, "h": 8},
       "interval": "1d",
       "targets": [
         {
@@ -1320,6 +1320,39 @@
           "refId": "A",
           "expr": "sum by (carrier, outcome) (increase(first_check_refusals_total[1d]))",
           "legendFormat": "{{carrier}} ({{outcome}})",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "noValue": "None",
+          "custom": {"drawStyle": "bars", "lineWidth": 1, "fillOpacity": 80, "showPoints": "never", "axisSoftMin": 0, "barAlignment": -1, "stacking": {"mode": "normal", "group": "A"}},
+          "color": {"mode": "palette-classic"}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 123,
+      "title": "17TRACK asked beside a slow ParcelsApp, per day",
+      "description": "Each UTC day, the first checks in which ParcelsApp had not answered for 5 s, so 17TRACK was asked beside it (tracking_provider_beside_total). won: 17TRACK's answer served the check. lost: ParcelsApp's did, and 17TRACK's lookup was spent for nothing. neither: both had nothing. unasked: 17TRACK had no lookup to give beyond its reserve. Won, lost and neither together are the lookups 17TRACK was sent this way. The counters restart with each deploy.",
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "gridPos": {"x": 12, "y": 73, "w": 12, "h": 8},
+      "interval": "1d",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "refId": "A",
+          "expr": "sum by (outcome) (increase(tracking_provider_beside_total[1d]))",
+          "legendFormat": "{{outcome}}",
           "range": true
         }
       ],

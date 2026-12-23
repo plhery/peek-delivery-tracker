@@ -2651,6 +2651,172 @@ describe('persistent tracking routing', () => {
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
     });
   });
+  describe('a first check whose first provider is slow', () => {
+    type Script = Partial<Record<UniversalSource, { after: number; result?: CarrierResult; error?: Error }>>;
+    // Providers answering on the fake clock, whose calls end when the check stops them, as the sync's do.
+    const scripted = (script: Script, options: Parameters<typeof setup>[1] = {}) => {
+      vi.useFakeTimers({ now: time });
+      const beside = vi.spyOn(metrics, 'recordProviderBeside').mockImplementation(() => undefined);
+      const run = setup(time, options);
+      const stopped: UniversalSource[] = [];
+      run.universal.mockImplementation((source: UniversalSource, _number, _budget, _postcode, _zone, _carrier, stop?: AbortSignal) =>
+        new Promise((resolve, reject) => {
+          const answer = script[source] ?? { after: 0, error: new NotFoundError(source) };
+          const end = () => { clearTimeout(timer); stopped.push(source); reject(stop!.reason); };
+          const timer = setTimeout(() => {
+            stop?.removeEventListener('abort', end);
+            if (answer.error) reject(answer.error); else resolve(answer.result);
+          }, answer.after);
+          stop?.addEventListener('abort', end, { once: true });
+        }));
+      return { ...run, stopped, beside, asked: () => run.universal.mock.calls.map(([source]) => source),
+        ends: () => run.health.finishTrackingProvider.mock.calls.map(([source, , kind]) => [source, kind]) };
+    };
+    const first = (run: ReturnType<typeof scripted>, input = parcel()) => run.router.fetch(input, false, undefined, true);
+    const routing = (value: { result: CarrierResult }) => value.result.routing as JsonObject;
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('asks 17TRACK beside ParcelsApp after 5 s, and takes its answer without waiting for the other', async () => {
+      fixedPlan('ParcelsApp', '17TRACK', 'Ship24');
+      const run = scripted({ ParcelsApp: { after: 20_000, result: history() }, '17TRACK': { after: 1_500, result: history() } });
+      const check = first(run);
+      await vi.advanceTimersByTimeAsync(4_999);
+      expect(run.asked()).toEqual(['ParcelsApp']);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(run.asked()).toEqual(['ParcelsApp', '17TRACK']);
+      await vi.advanceTimersByTimeAsync(1_500);
+      const result = await check;
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK', routing: { preferred_provider: '17TRACK' } });
+      // Asked ahead of its turn, 17TRACK leaves the reserve of its allowance to the checks whose turn it is.
+      expect(run.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', true]]);
+      // The other call ends, as neither its answer nor its failure.
+      expect(run.stopped).toEqual(['ParcelsApp']);
+      expect(run.ends()).toEqual([['17TRACK', null], ['ParcelsApp', 'unanswered']]);
+      expect(routing(result).failures).not.toHaveProperty('ParcelsApp');
+      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_failed', expect.objectContaining({ provider: 'ParcelsApp' }));
+      expect(run.beside.mock.calls).toEqual([['17TRACK', 'won']]);
+    });
+
+    it('asks ParcelsApp alone when it answers in time, with or without the parcel', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const quick = scripted({ ParcelsApp: { after: 4_900, result: history() } });
+      const answered = first(quick);
+      await vi.advanceTimersByTimeAsync(4_900);
+      expect((await answered).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
+      expect(quick.asked()).toEqual(['ParcelsApp']);
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(quick.asked()).toEqual(['ParcelsApp']);
+      // One that has nothing leaves 17TRACK its ordinary turn.
+      const empty = scripted({ ParcelsApp: { after: 3_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': { after: 1_000, result: history() } });
+      const next = first(empty);
+      await vi.advanceTimersByTimeAsync(4_000);
+      expect((await next).result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(empty.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', false]]);
+      expect(empty.beside).not.toHaveBeenCalled();
+    });
+
+    it('ends 17TRACK when ParcelsApp answers first after all', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const run = scripted({ ParcelsApp: { after: 5_500, result: history() }, '17TRACK': { after: 9_000, result: history() } });
+      const check = first(run);
+      await vi.advanceTimersByTimeAsync(5_500);
+      const result = await check;
+      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', routing: { preferred_provider: 'ParcelsApp' } });
+      expect(run.ends()).toEqual([['ParcelsApp', null], ['17TRACK', 'unanswered']]);
+      expect(routing(result).failures).not.toHaveProperty('17TRACK');
+      expect(run.beside.mock.calls).toEqual([['17TRACK', 'lost']]);
+    });
+
+    it('waits for the other when the first to answer has nothing, and asks on when neither has', async () => {
+      fixedPlan('ParcelsApp', '17TRACK', 'Ship24');
+      const run = scripted({ ParcelsApp: { after: 12_000, result: history() }, '17TRACK': { after: 1_000, error: new NoHistoryError('17TRACK') } });
+      const check = first(run);
+      await vi.advanceTimersByTimeAsync(12_000);
+      const result = await check;
+      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp' });
+      expect(run.asked()).toEqual(['ParcelsApp', '17TRACK']);
+      // 17TRACK did answer: it has nothing for the number, and waits as after any such answer.
+      expect(run.ends()).toEqual([['17TRACK', 'not_found'], ['ParcelsApp', null]]);
+      expect(routing(result).failures).toMatchObject({ '17TRACK': { kind: 'no_history' } });
+
+      // Ship24 has a turn in a first check only for a parcel filed under a carrier.
+      const neither = scripted({ ParcelsApp: { after: 12_000, error: new TransportError('ParcelsApp', 'down') },
+        '17TRACK': { after: 1_000, error: new NoHistoryError('17TRACK') }, Ship24: { after: 1_000, result: history() } });
+      const other = first(neither, parcel({ carrier: 'synthetic-carrier' }));
+      await vi.advanceTimersByTimeAsync(13_000);
+      expect((await other).result).toMatchObject({ tracking_provider: 'Ship24' });
+      expect(neither.asked()).toEqual(['ParcelsApp', '17TRACK', 'Ship24']);
+      expect(neither.beside.mock.calls).toContainEqual(['17TRACK', 'neither']);
+    });
+
+    it('waits for the other when the first to answer has only the label, and keeps that when the other has nothing', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const label = { after: 1_000, result: thinHistory() };
+      const scans = scripted({ ParcelsApp: { after: 8_000, result: history() }, '17TRACK': label });
+      const check = first(scans);
+      await vi.advanceTimersByTimeAsync(8_000);
+      expect((await check).result).toMatchObject({ tracking_provider: 'ParcelsApp', current_stage: 'in_transit' });
+      const nothing = scripted({ ParcelsApp: { after: 8_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': label });
+      const other = first(nothing);
+      await vi.advanceTimersByTimeAsync(8_000);
+      expect((await other).result).toMatchObject({ tracking_provider: '17TRACK', current_stage: 'pending' });
+    });
+
+    it('leaves 17TRACK its ordinary turn when its allowance has nothing left beyond the reserve', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      const run = scripted({ ParcelsApp: { after: 9_000, error: new NoHistoryError('ParcelsApp') }, '17TRACK': { after: 1_000, result: history() } });
+      run.health.acquireTrackingProvider.mockImplementation(async (source: string, background: boolean) => source === '17TRACK' && background
+        ? { token: null, retry_at: '2026-09-10T12:20:00Z', limited: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
+      const check = first(run);
+      await vi.advanceTimersByTimeAsync(8_999);
+      expect(run.asked()).toEqual(['ParcelsApp']);
+      await vi.advanceTimersByTimeAsync(1_001);
+      expect((await check).result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(run.health.acquireTrackingProvider.mock.calls).toEqual([['ParcelsApp', false], ['17TRACK', true], ['17TRACK', false]]);
+      expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_limited', expect.anything());
+      expect(run.beside.mock.calls).toEqual([['17TRACK', 'unasked']]);
+    });
+
+    it('stops waiting for ParcelsApp\'s lease once 17TRACK has the parcel, asking it nothing', async () => {
+      fixedPlan('ParcelsApp', '17TRACK');
+      // Another check holds ParcelsApp throughout; the wait between two asks for its lease runs on the clock.
+      const wait = vi.fn((ms: number, abort?: AbortSignal) => new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, ms);
+        abort?.addEventListener('abort', () => { clearTimeout(timer); reject(abort.reason); }, { once: true });
+      }));
+      const run = scripted({ '17TRACK': { after: 900, result: history() } }, { wait });
+      run.health.acquireTrackingProvider.mockImplementation(async (source: string) => source === 'ParcelsApp'
+        ? { token: null, retry_at: '2026-09-10T12:10:00Z', held: true } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
+      const check = first(run);
+      await vi.advanceTimersByTimeAsync(5_900);
+      const result = await check;
+      expect(result.result).toMatchObject({ tracking_provider: '17TRACK' });
+      expect(run.asked()).toEqual(['17TRACK']);
+      expect(routing(result).failures).not.toHaveProperty('ParcelsApp');
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(run.health.acquireTrackingProvider.mock.calls.filter(([source]) => source === 'ParcelsApp')).toHaveLength(3);
+    });
+
+    it('asks one after the other in any later check, and when 17TRACK had less of the carrier', async () => {
+      const script: Script = { ParcelsApp: { after: 9_000, result: history() }, '17TRACK': { after: 1_000, result: history() } };
+      fixedPlan('ParcelsApp', '17TRACK');
+      const opened = scripted(script);
+      const later = opened.router.fetch(parcel(), false);
+      await vi.advanceTimersByTimeAsync(9_000);
+      expect((await later).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
+      expect(opened.asked()).toEqual(['ParcelsApp']);
+      // Nor is it sent a signal: nothing ends its call.
+      expect(opened.universal.mock.calls[0]).toHaveLength(6);
+
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp', '17TRACK'], carrier: null, tier: () => 'unknown',
+        rank: (source) => source === 'ParcelsApp' ? 0 : 1 });
+      const fuller = scripted(script);
+      const added = first(fuller);
+      await vi.advanceTimersByTimeAsync(9_000);
+      expect((await added).result).toMatchObject({ tracking_provider: 'ParcelsApp' });
+      expect(fuller.asked()).toEqual(['ParcelsApp']);
+    });
+  });
   it("leaves a provider still fetching the carrier's history unrested, and the parcel waiting as after a failure", async () => {
     fixedPlan('17TRACK', 'ParcelsApp');
     const { router, health, universal } = setup();

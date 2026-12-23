@@ -260,6 +260,14 @@ adapter's budget. Australia Post's has the minute an adapter takes at most: the 
 the transport, and its two browser reads, the second through a residential proxy after a bot check,
 share the other 45 s ([`trackingSync.ts`](../src/server/trackingSync.ts)).
 
+A parcel's first check, which someone waits for, does not wait for a slow ParcelsApp alone: once it
+has not answered for 5 s, the wait for its lease included, 17TRACK is asked beside it, when it comes
+later in the order with a history for the carrier as full. The first answer with movement serves
+the check and stays with the parcel; the other's call is ended, which counts as neither its answer
+nor its failure ([`stoppedLookup.ts`](../src/server/stoppedLookup.ts)). When the first to answer has
+nothing, or only the label, the check waits for the other. Asked ahead of its turn, 17TRACK leaves the reserve of its
+allowance, and one that can't be asked then keeps its ordinary turn.
+
 A failed source waits before it is retried for that parcel:
 
 | Failure | First wait | Backs off to |
@@ -1943,6 +1951,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `provider_budget_spent` | A provider spent its budget of answers without history (Shared provider protection), at most once in 30 minutes: the budget at work, counted in `tracking_provider_budget_spent_total`, no Sentry event |
 | `provider_budget_held` | A check nobody asked for skipped a provider whose budget is spent, for a number it has not tracked |
 | `provider_limited` | A provider had been sent its lookups for the hour (Shared provider protection), and the check asked the next one |
+| `provider_beside` | 17TRACK was asked beside a slow ParcelsApp in a parcel's first check: `category` `won`, `lost`, `neither` or `unasked`, as `tracking_provider_beside_total` counts them |
 | `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers and came back, or the next check does |
 | `paced_deferred` | Our own pacing refused the parcel's carrier (`self_paced`) and the check waits for its next search |
 | `paced_fallback` | Our own pacing refused the carrier of a parcel nothing has answered for an hour, or, without an account, whose checks it has deferred for an hour, and the check asks the providers meanwhile |

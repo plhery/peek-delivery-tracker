@@ -108,6 +108,7 @@ interface PrometheusRuntime {
   routingSignalTotal: Counter<'signal' | 'carrier' | 'subject'>;
   providerBudgetSpentTotal: Counter<'provider'>;
   providerLimitedTotal: Counter<'provider'>;
+  providerBesideTotal: Counter<'provider' | 'outcome'>;
   providerRefusedTotal: Counter<'provider' | 'reason'>;
   syncAnomalyTotal: Counter<'carrier' | 'anomaly'>;
   healthIncidentTotal: Counter<'kind' | 'subject' | 'state'>;
@@ -498,6 +499,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'tracking_provider_limited_total',
       help: 'Lookups a universal provider\'s hourly allowance turned away (provider_limited), by provider: the check or the Add asked the next provider.',
       labelNames: ['provider'] as const,
+      registers: [registry],
+    }),
+    providerBesideTotal: new Counter({
+      name: 'tracking_provider_beside_total',
+      help: 'First checks whose first provider was slow, by the provider asked beside it and the outcome: won (its answer served the check), lost (the slow one\'s did), neither, or unasked (it had no lease to give).',
+      labelNames: ['provider', 'outcome'] as const,
       registers: [registry],
     }),
     providerRefusedTotal: new Counter({
@@ -1209,6 +1216,11 @@ export function recordProviderBudgetSpent(provider: string): void {
 /** A lookup a universal provider's hourly allowance turned away (`provider_limited`). */
 export function recordProviderLimited(provider: string): void {
   count(runtime.providerLimitedTotal, 'tracking_provider_limited_total', { provider });
+}
+
+/** A provider asked beside a slow one in a parcel's first check (trackingRouting.ts `askBeside`), and whose answer served it. */
+export function recordProviderBeside(provider: string, outcome: 'won' | 'lost' | 'neither' | 'unasked'): void {
+  count(runtime.providerBesideTotal, 'tracking_provider_beside_total', { provider, outcome });
 }
 
 /** A universal provider's answer that refused the server (providerPolicy.ts `providerRefused`), or a block found (`blocked`). */

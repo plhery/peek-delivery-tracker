@@ -27,6 +27,7 @@ import { trackCarrier } from 'universal-parcel-scraper/node';
 import { airportTimeZone, carrierHomeZone, dateLocalClocks, locatePlace, placeTimeZone } from 'universal-parcel-scraper/places';
 import type { StepRecord, StepRecorder } from 'universal-parcel-scraper/node';
 import { createAdapterRegistry, universalAdapterEnvironment } from './adapterRegistry';
+import { stoppable, stoppableEnvironment, withinSignal } from './stoppedLookup';
 import { amazonAccountMessage } from './amazonGuide';
 import { normalizedLookupCountry } from './lookupCountry';
 import { preflightInputNeeded, takePreflightHistory } from './trackingPreflight';
@@ -1668,7 +1669,8 @@ export function isOpenedParcelSyncDue(parcel: JsonObject, now: Date): boolean {
 }
 
 export interface TrackingAdapter {
-  fetchUniversal?(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null): Promise<CarrierResult>;
+  /** `stop` ends the call, once another provider answered first. */
+  fetchUniversal?(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null, stop?: AbortSignal): Promise<CarrierResult>;
   /** A carrier's cheap check of whether it knows a number (carrier.json `tracking.recognition`). */
   recognize?(carrierId: string, trackingNumber: string, context?: TrackingContext): Promise<Recognition>;
   recognizeBrowser?(carrierId: string, trackingNumber: string, context?: TrackingContext, previousError?: unknown): Promise<Recognition>;
@@ -1700,14 +1702,15 @@ export const CARRIER_LOOKUP_BUDGET_MS: Readonly<Partial<Record<string, number>>>
 
 export class CarrierTrackingAdapter implements TrackingAdapter {
   constructor(
-    readonly universal = new UniversalTracker({ environment: universalAdapterEnvironment(), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
+    readonly universal = new UniversalTracker({ environment: stoppableEnvironment(universalAdapterEnvironment()), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
     readonly registry: AdapterRegistry = createAdapterRegistry(),
     readonly recorder: StepRecorder = hostStepRecorder(),
   ) {}
 
-  async fetchUniversal(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null): Promise<CarrierResult> {
-    // No signal or country hint: the timeout bounds the call, and providers are sent no country.
-    return this.universal.fetchSource(source, trackingNumber, timeoutMs, dpdPostcode ?? null, timezone ?? null, undefined, null, carrier ?? null);
+  async fetchUniversal(source: UniversalSource, trackingNumber: string, timeoutMs: number, dpdPostcode?: string | null, timezone?: string | null, carrier?: string | null, stop?: AbortSignal): Promise<CarrierResult> {
+    // No country hint: providers are sent no country. The timeout bounds the call, and `stop` ends it.
+    const call = () => this.universal.fetchSource(source, trackingNumber, timeoutMs, dpdPostcode ?? null, timezone ?? null, stop, null, carrier ?? null);
+    return stop ? withinSignal(stoppable(stop, call), stop) : call();
   }
 
   async recognize(carrierId: string, trackingNumber: string, context?: TrackingContext): Promise<Recognition> {
@@ -3760,8 +3763,8 @@ export class TrackingSyncService {
             handoff: (candidate, carrier, origin) => this.fetchResult(withSavedProbe(candidate), carrier, checks, askedFor(context),
               lookupCountry, keep, origin),
             failedAtPartner: (error) => partnerErrors.has(error),
-            universal: (source, number, timeout, postcode, timezone, carrier) => once(universalLookupKey(source, number, postcode, timezone, carrier),
-              () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier)),
+            universal: (source, number, timeout, postcode, timezone, carrier, ...stop) => once(universalLookupKey(source, number, postcode, timezone, carrier),
+              () => this.adapter.fetchUniversal!(source, number, timeout, postcode, timezone, carrier, ...stop)),
             ...(checks ? { reusedUniversal: (source: UniversalSource, number: string, postcode: string | null, timezone: string | null, carrier: string | null) =>
               checks.reuse<CarrierResult>(universalLookupKey(source, number, postcode, timezone, carrier)) } : {}),
             health: this.client, now: this.now, refusals: providerRefusals, misses: providerMisses, observed: observedCoverage,

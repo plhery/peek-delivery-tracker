@@ -28,9 +28,12 @@ export async function dedicatedOrigin() {
     let running = true;
     const exited = once(child, 'exit').then(() => { running = false; });
     const url = `http://127.0.0.1:${port}`;
+    // Asked to end, the server first finishes the answers under way, and one whose browser has gone may never finish.
     const stop = async () => {
       if (running) child.kill('SIGTERM');
+      const insist = setTimeout(() => { child.kill('SIGKILL'); }, 5_000);
       await exited;
+      clearTimeout(insist);
     };
     const deadline = Date.now() + 60_000;
     while (running && Date.now() < deadline) {

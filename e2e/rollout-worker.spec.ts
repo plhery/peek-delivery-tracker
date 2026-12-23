@@ -40,7 +40,12 @@ async function rollout(target: string) {
         answer.end(html);
       });
     });
-    outgoing.on('error', () => { answer.writeHead(502); answer.end(); });
+    outgoing.on('error', () => {
+      if (!answer.headersSent) answer.writeHead(502);
+      answer.end();
+    });
+    // A refused installation drops the files it was fetching: the server behind is not left sending them to no one.
+    answer.on('close', () => { outgoing.destroy(); });
     incoming.pipe(outgoing);
   });
   front.listen(0, '127.0.0.1');
@@ -48,7 +53,11 @@ async function rollout(target: string) {
   return {
     url: `http://127.0.0.1:${(front.address() as AddressInfo).port}`,
     state,
-    close: () => new Promise<void>((resolve) => front.close(() => resolve())),
+    // The page is still open, and may be waiting for an answer.
+    close: () => new Promise<void>((resolve) => {
+      front.close(() => resolve());
+      front.closeAllConnections();
+    }),
   };
 }
 
@@ -74,11 +83,14 @@ const watchInstallation = (page: Page) => page.addInitScript(() => {
   };
 });
 
+/** Enough for any one step on a busy runner. Each has its own end, so a failure names the step rather than the test. */
+const STEP_MS = 30_000;
+
 type InstallingWindow = Window & { installation?: Promise<'kept' | 'refused'> };
 
 /** How the installation this page asked for ended. */
 const installation = async (page: Page) => (
-  await page.waitForFunction(() => (window as InstallingWindow).installation, undefined, { timeout: 60_000 })
+  await page.waitForFunction(() => (window as InstallingWindow).installation, undefined, { timeout: STEP_MS })
 ).jsonValue();
 
 /** Whether the worker keeps the app's page, and whether that names the build before's script. */
@@ -96,24 +108,27 @@ const keptPage = (page: Page) => page.evaluate(async (script) => {
 
 test('a worker installed while the build before still answers keeps no page of that build', async ({ page }) => {
   test.skip(!process.env.CI && !process.env.PLAYWRIGHT_PRODUCTION, 'Requires the production service worker.');
-  // Starting a second server comes on top of the journey.
-  test.setTimeout(90_000);
+  // Starting a second server comes on top of the journey, whose steps each have their own end.
+  test.setTimeout(150_000);
   const origin = await dedicatedOrigin();
   const front = await rollout(origin.url);
   try {
     await watchInstallation(page);
-    await page.goto(front.url);
+    await page.goto(front.url, { timeout: STEP_MS });
     // Handed the page of the build before, the installation fails rather than keep it.
     expect(await installation(page)).toBe('refused');
     expect(await keptPage(page)).not.toBe('the build before');
-    // The browser tries again at its next visit, and this build's page comes.
+    // The browser tries again at each visit, and this build's page comes.
     front.state.before = false;
-    await page.reload();
-    await page.evaluate(() => navigator.serviceWorker.ready);
+    await expect(async () => {
+      await page.reload({ timeout: STEP_MS });
+      expect(await installation(page)).toBe('kept');
+    }).toPass({ timeout: 2 * STEP_MS });
     await expect.poll(() => keptPage(page)).toBe('this build');
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, { timeout: STEP_MS });
     // The app opens from that page, whichever server answers.
     front.state.before = true;
-    await page.reload();
+    await page.reload({ timeout: STEP_MS });
     expect(await page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
     expect(await page.content()).not.toContain(OTHER_BUILD);
     await expect(page.getByRole('heading', { level: 1, name: 'Where’s my parcel?' })).toBeVisible();

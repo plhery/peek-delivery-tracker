@@ -541,6 +541,14 @@ describe('one-off parcels and their links', () => {
     expect(queued[2]).not.toHaveProperty('reason');
     await client.enqueueSyncJob({ userId: 'owner-1', packageId: 'package-1', reason: 'refresh' });
     expect(request.mock.calls.at(-1)![1]!.body).toMatchObject({ priority: 10, reason: 'refresh' });
+    // A first check, whose page has nothing to show yet, goes ahead of openings and refreshes; accounts still before lookups.
+    const priority = async (options: Parameters<typeof client.enqueueSyncJob>[0]) => {
+      await client.enqueueSyncJob({ packageId: 'package-1', ...options });
+      return (request.mock.calls.at(-1)![1]!.body as { priority: number }).priority;
+    };
+    const order = [await priority({ userId: 'owner-1', reason: 'added' }), await priority({ userId: 'owner-1', reason: 'refresh' }),
+      await priority({ reason: 'added' }), await priority({ reason: 'opened' }), queued[2].priority as number];
+    expect(order).toEqual([...new Set(order)].sort((a, b) => b - a));
     await expect(client.enqueueSyncJob({ userId: 'owner-1' })).rejects.toThrow('require a package');
     await expect(client.enqueueSyncJob({ scheduled: true, packageId: 'package-1' })).rejects.toThrow('cannot target');
   });
@@ -625,11 +633,12 @@ describe('one-off parcels and their links', () => {
       // Filing a postcode, adding, claiming or refreshing the parcel takes over the check its link or a release queued,
       // at the lookup's priority, guarded by the job's state, so its check is not dropped as the link's, nor paced as
       // the release's.
+      const priority = reason === 'added' ? -4 : -5;
       await expect(client.enqueueSyncJob({ packageId: 'package-1', reason })).resolves
-        .toEqual({ row: { ...queued, priority: -5, reason }, queued: false });
+        .toEqual({ row: { ...queued, priority, reason }, queued: false });
       const [path, options] = request.mock.calls[2]!;
       expect(Object.fromEntries(params(path))).toEqual({ id: 'eq.job', state: 'eq.queued' });
-      expect(options).toMatchObject({ method: 'PATCH', body: { priority: -5, reason } });
+      expect(options).toMatchObject({ method: 'PATCH', body: { priority, reason } });
     }
     request.mockReset().mockImplementation(table(opened));
     await client.enqueueSyncJob({ packageId: 'package-1', reason: 'opened' });

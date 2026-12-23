@@ -1454,6 +1454,11 @@ export const SCHEDULED_SYNC_PRIORITY = -10;
 export const LOOKUP_SYNC_PRIORITY = -5;
 /** An account's check, such as a refresh or a new parcel: ahead of every other job. */
 export const ACCOUNT_SYNC_PRIORITY = 10;
+/**
+ * How far a parcel's first check goes ahead of the other checks of its kind, an opening's or a refresh's: its page has
+ * nothing to show yet, theirs have. An account's checks still go ahead of every lookup's.
+ */
+export const FIRST_CHECK_LEAD = 1;
 /** The checks a reader waits for, which the readers' lane takes (claim_reader_sync_job): a first check, a link opened, a refresh. */
 export const READER_SYNC_REASONS: readonly string[] = ['added', 'opened', 'refresh'];
 
@@ -3130,7 +3135,8 @@ export class SupabaseServiceClient extends SupabaseClient {
       dedupeKey = `package:${options.packageId}`;
       // A one-off parcel has no owner. Its check waits behind every account's own check and goes
       // ahead of the scheduled run, accounts' parcels' scheduled checks included.
-      priority = options.background ? BACKGROUND_SYNC_PRIORITY : options.userId ? ACCOUNT_SYNC_PRIORITY : LOOKUP_SYNC_PRIORITY;
+      priority = options.background ? BACKGROUND_SYNC_PRIORITY
+        : (options.userId ? ACCOUNT_SYNC_PRIORITY : LOOKUP_SYNC_PRIORITY) + (options.reason === 'added' ? FIRST_CHECK_LEAD : 0);
       reason = options.background ? 'release' : options.reason ?? null;
     }
 

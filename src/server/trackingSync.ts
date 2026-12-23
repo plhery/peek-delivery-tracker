@@ -52,7 +52,7 @@ import {
 } from './observability';
 import type { DeliveryEmailService } from './email/deliveryEmails';
 import { PushDispatchError, type CompositePushNotificationService, type PushChannel, type PushSummary } from './push';
-import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
+import { ACCOUNT_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
@@ -2864,7 +2864,7 @@ export class TrackingSyncService {
           // queued again behind it (background.ts), with this run's lookups.
           const ahead = summary.checked > 0 ? await this.jobQueuedAhead() : null;
           if (ahead !== null && !waiting.some((parcel) => lastMile.has(parcel))) {
-            const to = ahead <= LOOKUP_SYNC_PRIORITY ? 'lookup' : 'account';
+            const to = ahead < ACCOUNT_SYNC_PRIORITY ? 'lookup' : 'account';
             logOperationalEvent('scheduled_sync_gave_way', { checked: summary.checked, left: waiting.length, to });
             recordScheduledRunGaveWay(to);
             summary.gave_way = true;

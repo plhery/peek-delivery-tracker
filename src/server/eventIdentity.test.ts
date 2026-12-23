@@ -488,6 +488,29 @@ describe('a scan whose source\'s feeds put different offsets on its wall clock',
     }
   });
 
+  it('lets a scan its source words anew as its clock moves take over the row in the earlier wording', () => {
+    // USPS's newest step on the clock of the facility the item left, then on the next one's, once a later scan names it.
+    const row = { provider_event_id: 'usps:newest', occurred_at: '2026-10-20T09:41:00+00:00', time: '2026-10-20T02:41:00-07:00',
+      stage: 'in_transit', description: 'In Transit, Arriving On Time', location: null, created_at: '2026-10-20T10:15:00+00:00' };
+    const step = { package_id: 'package-1', provider_event_id: 'usps:step', occurred_at: '2026-10-20T07:41:00.000Z', stage: 'in_transit',
+      description: 'In Transit to Next Facility', location: null, raw_data: { time: '2026-10-20T02:41:00-05:00' } };
+    const held = new Map<string, string>();
+    expect([...sameInstantIdentities([step], [row], 'usps', held)]).toEqual([['usps:step', 'usps:newest']]);
+    expect(held.size).toBe(0);
+    for (const different of [
+      { ...row, occurred_at: '2026-10-20T09:42:00+00:00', time: '2026-10-20T02:42:00-07:00' },
+      { ...row, location: 'EXAMPLE CITY CA DISTRIBUTION CENTER' },
+      { ...row, description: 'Departed USPS Regional Facility' },
+      { ...row, provider_event_id: 'unknown:newest' },
+    ]) expect(sameInstantIdentities([step], [different], 'usps').size).toBe(0);
+    // Two steps, or two rows, at that wall clock stay as they are.
+    expect(sameInstantIdentities([step], [row, { ...row, provider_event_id: 'usps:twin' }], 'usps').size).toBe(0);
+    expect(sameInstantIdentities([step, { ...step, provider_event_id: 'usps:twin' }], [row], 'usps').size).toBe(0);
+    // A policy that matches no other wording takes none over.
+    const as = (source: string, scan: JsonObject) => ({ ...scan, provider_event_id: String(scan.provider_event_id).replace('usps', source) });
+    expect(sameInstantIdentities([as('dhl-express', step)], [as('dhl-express', row)], 'dhl-express').size).toBe(0);
+  });
+
   it('leaves the same-instant match first', () => {
     const own = { ...mobileRow, provider_event_id: 'dhl-express:own' };
     expect([...sameInstantIdentities([mobile], [portal, own], 'dhl-express')]).toEqual([['dhl-express:mobile', 'dhl-express:own']]);

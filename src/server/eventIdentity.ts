@@ -179,8 +179,9 @@ function byInstant(rows: readonly JsonObject[]): Map<number, JsonObject[]> {
  * one new scan and one candidate there. Ambiguous scans are inserted as before.
  *
  * A policy's `relabelledFrom` zone adds a pass for the scans and rows left,
- * matched by `relabelled`, its `matchWallClock` another, matched by
- * `sameWallClock`, and its `matchWithinMinute` another, for rows less than a
+ * matched by `relabelled`, its `matchWallClock` two others, matched by
+ * `sameWallClock`, then by `movedWallClock` for a scan its `matches` accepts in
+ * other words, and its `matchWithinMinute` another, for rows less than a
  * minute away that its `matches` accepts. A last pass, for every policy,
  * matches the scans and rows left by `restatedSecond`. The relabelled and
  * same-wall-clock passes put in `held` each scan whose instant is past when
@@ -223,8 +224,14 @@ export function sameInstantIdentities(
   }
   const zone = relabelledFrom(policy);
   if (zone) matchLeft(reused, unmatched, candidates, (scan, row) => relabelled(zone, scan, row), held);
-  if (matchesWallClock(policy)) matchLeft(reused, unmatched, candidates, sameWallClock, held);
   const { matches } = policy;
+  if (matchesWallClock(policy)) {
+    matchLeft(reused, unmatched, candidates, sameWallClock, held);
+    if (matches) {
+      matchLeft(reused, unmatched, candidates,
+        (scan, row) => movedWallClock(scan, row) && matches(scanEvidence(scan), scanEvidence(row)), held);
+    }
+  }
   if (matchesWithinMinute(policy) && matches) {
     matchLeft(reused, unmatched, candidates, (scan, row) => withinMinute(scan, row) && matches(scanEvidence(scan), scanEvidence(row)));
   }
@@ -522,20 +529,27 @@ function labelledTime(row: JsonObject): DateTime | null {
 /**
  * One scan whose source's feeds label its wall clock with different offsets
  * (DHL Express's mobile API reads it on the facility's zone, its global portal
- * gives the offset of the system that wrote the record): the same date and
- * time, to the second, under another offset, the same location, the same
- * wording apart from case and spacing, and the same provider code when both
- * carry one.
+ * gives the offset of the system that wrote the record): `movedWallClock`, with
+ * the same wording apart from case and spacing.
  */
 function sameWallClock(scan: JsonObject, row: JsonObject): boolean {
+  return wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row) && movedWallClock(scan, row);
+}
+
+/**
+ * The same date and time, to the second, under another offset, at the same location, and the same provider code when
+ * both carry one. Alone it proves no more than that. With a policy that knows the two wordings as one scan's, the row is
+ * the scan's: USPS's newest step says "In Transit, Arriving On Time" and is read on the clock of the facility the item
+ * left; once a later scan names the next one, it says "In Transit to Next Facility" and is read on that one's.
+ */
+function movedWallClock(scan: JsonObject, row: JsonObject): boolean {
   const shown = labelledTime(scan);
   const saved = labelledTime(row);
   if (!shown || !saved || shown.offset === saved.offset || shown.toFormat(WALL_CLOCK) !== saved.toFormat(WALL_CLOCK)) return false;
   const code = providerCode(scan);
   const savedCode = providerCode(row);
   if (code && savedCode && code !== savedCode) return false;
-  return wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row)
-    && String(scan.location ?? '').trim() === String(row.location ?? '').trim();
+  return String(scan.location ?? '').trim() === String(row.location ?? '').trim();
 }
 
 function stringsOf(row: JsonObject): string {

@@ -43,7 +43,8 @@ beforeEach(() => {
     getAccessToken: vi.fn(), signInWithGoogle: vi.fn(), signInWithApple: vi.fn(), sendCode: vi.fn(), verifyCode: vi.fn(), signOut: vi.fn(),
   };
 });
-afterEach(() => { vi.doUnmock('./AccountApplication'); delete root.dataset.entry; localStorage.clear(); sessionStorage.clear(); history.replaceState(null, '', '/'); });
+// The stand-in stays: undone here, a late import could undo the next page's instead, which would then fetch the real code.
+afterEach(() => { delete root.dataset.entry; localStorage.clear(); sessionStorage.clear(); history.replaceState(null, '', '/'); });
 
 describe('the account’s code', () => {
   it('stays away from a visitor’s landing, and comes when signing in opens', async () => {

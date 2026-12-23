@@ -47,7 +47,7 @@ it('asks FedEx as soon as the first five miss a number that passes its check, an
     trackingNumber: FEDEX_NUMBER, carrier: 'fedex', asked: [...http.slice(0, MAX_RECOGNITIONS), 'fedex'],
   });
   expect(allowance).toHaveBeenCalledOnce();
-  expect(mocks.http).toHaveBeenCalledWith('brt', FEDEX_NUMBER, expect.objectContaining({ budgetMs: 3_000, signal: expect.any(AbortSignal) }));
+  expect(mocks.http).toHaveBeenCalledWith(http[0], FEDEX_NUMBER, expect.objectContaining({ budgetMs: 3_000, signal: expect.any(AbortSignal) }));
   expect(mocks.browser).toHaveBeenCalledWith('fedex', FEDEX_NUMBER, expect.objectContaining({ budgetMs: 20_000 }), undefined);
 });
 

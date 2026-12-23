@@ -466,7 +466,7 @@ it('names Poczta Polska for a barcode under its own GS1 prefix', async () => {
 });
 
 it('keeps unrelated BRT and Colis Privé answers ambiguous', async () => {
-  const number = '123456789042';
+  const number = '123456789040';
   recognize.mockImplementation(knows('brt', 'colis-prive'));
   expect(await (await request(number)).json()).toEqual({ trackingNumber: number, carrier: 'unknown',
     recognized: ['brt', 'colis-prive'], asked: recognitionAskedCarriers(number) });

@@ -3,7 +3,7 @@ title: Stone3PL tracking: numbers, statuses and contact
 description: Track a Stone3PL parcel from China: its number, status meanings, destination local carrier handover, EU customs rules and Shenzhen contact.
 slug: stone3pl-tracking
 published: 2026-11-03
-updated: 2026-12-18
+updated: 2026-12-23
 ---
 
 Stone3PL is a Shenzhen-based logistics company in the Stone Group that ships e-commerce parcels from China worldwide with local delivery partners. Track the number from your seller (Peek links `S` and 18 digits to Stone3PL) in English on [Stone3PL's tracking page](https://stone3pl.com/?route=services/track) or paste it in the box above. Below: what Stone3PL statuses such as `Order Submited.` and `Pick up by local carrier at destination port` mean, how to find the local carrier's number, and how to get help.
@@ -92,7 +92,7 @@ Stone3PL's contact page lists no phone number or opening hours. About your order
 
 For any other number, paste it all the same: Peek follows more than 5,500 carriers. When a shape fits some carriers only weakly, Peek shows "Checking tracking services…" while it asks them; on Peek's main page, a number that fits no shape is looked up once you add it. If Peek doesn't name the carrier, tap "Change" and pick Stone3PL under "All carriers", or use "Change carrier" on a parcel you've already added. Peek can track 4 to 40 letters and digits containing at least one digit at Stone3PL; for any other number it says "Stone3PL doesn’t issue numbers like this one".
 
-Peek reads the overall status, each line with its time, the countries the parcel leaves from and goes to, and the delivering company and its number when given. While Stone3PL's own tracker answers, "Open the Stone3PL website" opens the parcel on Stone3PL's tracker. Peek drops phone numbers and shows no expected delivery date, weight, scan places or proof of delivery from Stone3PL.
+Peek reads the overall status, each line with its time, the countries the parcel leaves from and goes to, and the delivering company and its number when given. While Stone3PL's own tracker answers, "Open the Stone3PL website" opens the parcel on Stone3PL's tracker. Stone3PL gives no expected delivery date, weight or proof of delivery.
 
 When Stone3PL names the delivering company and gives its number, Peek asks that company. With an international postal number (two letters, nine digits ending in a valid check digit, two letters) and no company named, Peek asks the post of the destination country, such as [USPS](carrier:usps) in the US, [Royal Mail](carrier:royal-mail) in the UK, [An Post](carrier:an-post) in Ireland, [Canada Post](carrier:canada-post) or [Australia Post](carrier:australia-post). With another number, it asks the one carrier that number's shape belongs to, if there is one. Once that carrier shows a scan at least as recent as Stone3PL's newest, Peek follows the parcel there and keeps Stone3PL's history. A company Stone3PL names shows on the parcel even before that ("Delivery with USPS", for example). While that company has only the announcement of the parcel, with no scan of its own, the parcel shows "Announced to …, not received yet" instead. Without such a carrier, Peek stays on Stone3PL's tracking.
 

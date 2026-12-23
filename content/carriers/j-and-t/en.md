@@ -3,7 +3,7 @@ title: J&T Express tracking: Southeast Asia numbers, statuses, help
 description: Track a J&T Express parcel in Indonesia, the Philippines and Southeast Asia: JX/JY/JD numbers, status meanings, claim rules and 021-8066-1888 / (02) 8911-1888.
 slug: j-and-t-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-23
 ---
 
 Track a **J&T Express** parcel in Indonesia, the Philippines, Malaysia, Thailand or Vietnam by pasting its `JX`, `JY`, `JD`, `JO`, `JP`, `JT` or 12-digit waybill number (or `jtexpress.ph` tracking link) into the box above. Founded in Indonesia in 2015 as **PT. Global Jet Express** and expanded across Southeast Asia (including Malaysia and Vietnam in 2018 and the Philippines, Thailand, Singapore and Cambodia in 2019), J&T Express operates **365 days a year** including weekends and public holidays. You can look up a shipment on [jtexpress.ph/track-and-trace](https://www.jtexpress.ph/track-and-trace) or [jet.co.id/track](https://jet.co.id/track), or follow it in Peek with automatic updates. (For shipments handled by J&T's separate national networks, see [J&T Express China](carrier:j-and-t-cn), [J&T Express UK](carrier:j-and-t-uk), [J&T Express Germany](carrier:j-and-t-de), [J&T Express Australia](carrier:j-and-t-au), [J&T Express Brazil](carrier:j-and-t-br), [J&T Express Mexico](carrier:j-and-t-mx) and [J&T Express Middle East](carrier:j-and-t-middle-east).)
@@ -26,17 +26,17 @@ Plain 12-digit numeric J&T waybills are also supported — paste the number, tap
 
 ## J&T Express tracking statuses explained
 
-Peek queries J&T Express's tracking router directly (`customerapp.jntexpress.id`) in English, mapping each numeric scan code to a standard stage while keeping the scanning town/province (for non-departure scans) and stripping courier names, phone numbers, GPS coordinates and proof-of-delivery links:
+Peek queries J&T Express's tracking router directly (`customerapp.jntexpress.id`) in English, mapping each numeric scan code to a standard stage while keeping the scanning town/province (for non-departure scans):
 
 | J&T Express shows | What it means for you | Peek shows |
 | --- | --- | --- |
 | `Pick-Up` (code `10` / `210`) | Collected by a J&T courier or dropped off at a J&T Drop Point (`Package has been processed at …`). | "Received by carrier" |
 | `On Shipping` (code `50` / `92`) | Departed a sorting centre or arrived at the next transit centre or drop point (`Package will be departed to …` / `Package has been arrived at …`). | "In transit" |
-| `On Delivery` (code `94`) | Out with a local J&T courier for delivery today (`Package will be delivered`). | "Out for delivery" |
+| `On Delivery` (code `94`) | Out with a local J&T courier for delivery today. The name after `Package will be delivered to` is the courier's, and their phone number can follow. | "Out for delivery" |
 | `On Hold` (code `110`) | Delivery delayed or held (`Shipment process is being delayed for the reason: …`), such as recipient unreachable (`Telepon tidak diangkat atau non-aktif`), rescheduled delivery (`Reschedule waktu pengiriman`), mis-sort (`TLC Salah, sehingga paket salah sortir`), awaiting delivery confirmation (`Menunggu konfirmasi Untuk Delivery`) or prohibited contents (`Barang dilarang kirim`). | "Needs attention" |
 | `Delivered` (code `100`) | Delivered and signed for (`Package has been delivered to …`). | "Delivered" |
 
-**Times and privacy.** J&T Express returns local wall-clock timestamps without a UTC offset (Indonesia spans three time zones). Peek omits courier names, phone numbers, internal remarks, coordinates, proof-of-delivery images and automatic system-network placeholder towns.
+**Times and privacy.** J&T Express returns local wall-clock timestamps without a UTC offset (Indonesia spans three time zones). Peek leaves out internal remarks, coordinates and proof-of-delivery images.
 
 ## Services, delivery times, liability and claim deadlines
 
@@ -69,7 +69,7 @@ For marketplace purchases (Shopee, Lazada, TikTok Shop), open a dispute or suppo
 - **A `JX` or `JY` waybill or `jtexpress.ph` link:** Paste your number (for example `JX4829173605` or `JY4829173605`, both invented) or `jtexpress.ph/track-and-trace?flag=1&waybillNo=…` link into [Peek](/). Peek shows "Detected carrier" for J&T Express straight away.
 - **A `JD`, `JO`, `JP`, `JT` or 12-digit number:** Paste it into Peek. For Indonesian `JD`/`JO`/`JP` codes, Peek shows "Checking tracking services…" and probes J&T Express automatically, confirming "J&T Express has this parcel." once found; for overlapping `JT` or 12-digit numbers, tap "Change" and pick J&T Express under "Fits this number" (or use "Change carrier" on the parcel screen).
 
-Peek queries J&T Express directly and displays the stage ("Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), up to 100 scan events with town/province and local wall-clock times (omitting courier names, phones, GPS coordinates and proof-of-delivery photos). J&T's router supplies no expected delivery date. Tap "Open the J&T Express website" to open your waybill on `jtexpress.ph`, or "Get help from J&T Express" to open J&T's contact page.
+Peek queries J&T Express directly and displays the stage ("Received by carrier", "In transit", "Out for delivery", "Needs attention", "Delivered"), up to 100 scan events with town/province and local wall-clock times. J&T's router supplies no expected delivery date. Tap "Open the J&T Express website" to open your waybill on `jtexpress.ph`, or "Get help from J&T Express" to open J&T's contact page.
 
 While no scans have been published yet, Peek shows "Waiting for J&T Express" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while J&T Express's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to J&T Express yet."
 

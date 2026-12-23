@@ -3,7 +3,7 @@ title: Rastreio Stone3PL: códigos, status e entrega internacional
 description: Rastreie encomendas Stone3PL vindas da China: formatos de código, significado de cada status, quem entrega no seu país, alfândega e contato.
 slug: stone3pl-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-23
 ---
 
 A Stone3PL é uma empresa logística sediada em Shenzhen, na China, integrante do Stone Group. Ela transporta mercadorias para vendedores on-line e outras empresas da China para o mundo, em parceria com outras operadoras logísticas. Se uma loja enviou seu pedido pela Stone3PL, consulte o código na [página de rastreio da Stone3PL](https://stone3pl.com/?route=services/track), em inglês, ou cole-o na caixa acima. O código vem do vendedor, junto com os dados de envio do pedido.
@@ -93,7 +93,7 @@ O [Peek](/) acompanha encomendas Stone3PL, mas não confirma a transportadora ap
 
 Para qualquer outro número, cole normalmente: o Peek acompanha mais de 5.500 transportadoras. Quando o formato coincide de forma fraca, mostra "Consultando serviços de rastreamento…"; números sem formato reconhecido são consultados após você adicionar. Se o Peek não nomear a transportadora, toque em "Trocar" e escolha Stone3PL em "Todas as transportadoras", ou use "Trocar transportadora" em um pacote já adicionado.
 
-O Peek lê o status geral, cada linha com horário, países de origem e destino e a transportadora final com o respectivo número quando informados, omitindo telefones. A Stone3PL não fornece previsão de entrega, peso, locais de leitura nem comprovante de entrega.
+O Peek lê o status geral, cada linha com horário, países de origem e destino e a transportadora final com o respectivo número quando informados. A Stone3PL não fornece previsão de entrega, peso, locais de leitura nem comprovante de entrega.
 
 Quando a Stone3PL informa a transportadora de entrega e seu número, o Peek também consulta essa empresa. Com um código postal (duas letras, nove dígitos, duas letras) sem empresa nomeada, consulta o correio do país de destino — como [USPS](carrier:usps) nos EUA, [Royal Mail](carrier:royal-mail) no Reino Unido, An Post na Irlanda, [Canada Post](carrier:canada-post) ou [Australia Post](carrier:australia-post). Com outro formato, consulta a transportadora exclusiva daquele padrão, se houver. Assim que ela apresentar leitura tão recente quanto a da Stone3PL, o Peek passa a acompanhar lá preservando o histórico da Stone3PL, exibindo antes mesmo disso o aviso de entrega pela transportadora final (como "Entrega por USPS") ou "Anunciada a …, ainda não recebida" quando houver apenas pré-aviso. Sem transportadora final identificável, o Peek permanece na Stone3PL.
 

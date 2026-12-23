@@ -3,7 +3,7 @@ title: Stone3PL Sendungsverfolgung: Nummern, Status & Kontakt
 description: Stone3PL Paket aus China verfolgen: Wie die S-Nummer aussieht, was jeder Status bedeutet, wer in deinem Land zustellt und wie du Stone3PL erreichst.
 slug: stone3pl-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Stone3PL ist ein Logistikunternehmen mit Sitz in Shenzhen, China, und Teil der Stone Group. Das Unternehmen versendet Waren für Online-Händler und Geschäftskunden aus China in alle Welt und arbeitet dafür mit anderen Logistikpartnern zusammen. Hat ein Shop deine Bestellung über Stone3PL verschickt, prüfe die Nummer auf [der englischsprachigen Tracking-Seite von Stone3PL](https://stone3pl.com/?route=services/track) oder füge sie oben ins Feld ein. Die Nummer bekommst du vom Verkäufer mit den Versanddaten deiner Bestellung.
@@ -93,7 +93,7 @@ Bei Fragen zu deiner Bestellung wende dich zuerst an den Verkäufer: Er hat Ston
 
 Jede andere Nummer kannst du ebenfalls einfügen: Peek verfolgt über 5500 Paketdienste. Passt eine Form nur schwach zu bestimmten Diensten, zeigt Peek „Tracking-Dienste werden geprüft…“, während es dort nachfragt; eine Nummer ohne bekannte Form wird nach dem Hinzufügen gesucht. Nennt Peek keinen Paketdienst, tippe auf „Ändern“ und wähle Stone3PL unter „Alle Paketdienste“, oder nutze „Paketdienst ändern“ bei einem bereits gespeicherten Paket.
 
-Peek liest Gesamtstatus, jede Zeile samt Uhrzeit, Abgangs- und Zielland, Versandart sowie den Zustelldienst und dessen Nummer, sofern angegeben. Telefonnummern entfernt Peek. Einen voraussichtlichen Liefertermin, Gewicht, Scan-Orte oder einen Zustellnachweis liefert Stone3PL nicht.
+Peek liest Gesamtstatus, jede Zeile samt Uhrzeit, Abgangs- und Zielland, Versandart sowie den Zustelldienst und dessen Nummer, sofern angegeben. Einen voraussichtlichen Liefertermin, Gewicht, Scan-Orte oder einen Zustellnachweis liefert Stone3PL nicht.
 
 Nennt Stone3PL den Zustelldienst samt Nummer, fragt Peek bei diesem nach. Bei einer internationalen Postnummer (zwei Buchstaben, neun Ziffern, zwei Buchstaben) ohne genannten Dienst fragt Peek die Post des Ziellands an — etwa [USPS](carrier:usps) in den USA, [Royal Mail](carrier:royal-mail) im Vereinigten Königreich, An Post in Irland, [Canada Post](carrier:canada-post) oder [Australia Post](carrier:australia-post). Bei einer anderen Nummer fragt Peek den einzigen Paketdienst an, zu dem diese Form eindeutig gehört, sofern es einen gibt. Sobald dieser Paketdienst einen mindestens so aktuellen Scan wie Stone3PL zeigt, folgt Peek dem Paket dort und behält Stone3PLs Verlauf bei. Ein von Stone3PL genannter Zustelldienst erscheint sogar schon vorher („Zustellung durch USPS“ zum Beispiel); liegt dort erst die Ankündigung ohne eigenen Scan vor, zeigt das Paket „Bei … angekündigt, noch nicht eingetroffen“. Ohne passenden Anschlussdienst bleibt Peek beim Tracking von Stone3PL.
 

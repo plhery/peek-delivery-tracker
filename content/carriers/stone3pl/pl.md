@@ -3,7 +3,7 @@ title: Śledzenie Stone3PL: numery, statusy i kontakt
 description: Śledź przesyłkę Stone3PL z Chin: jak wygląda numer z literą S, co oznacza każdy wpis śledzenia, kto doręcza paczkę w twoim kraju i jak się skontaktować.
 slug: sledzenie-stone3pl
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Stone3PL to firma logistyczna z siedzibą w Shenzhen w Chinach, należąca do Stone Group. Wysyła towary dla sprzedawców internetowych i firm z Chin na cały świat we współpracy z innymi operatorami logistycznymi. Jeśli sklep nadał zamówienie przez Stone3PL, sprawdź numer na [stronie śledzenia Stone3PL](https://stone3pl.com/?route=services/track) (po angielsku) albo wklej go w polu powyżej. Numer otrzymujesz od sprzedawcy w danych wysyłkowych zamówienia.
@@ -93,7 +93,7 @@ W sprawie zamówienia zapytaj najpierw sprzedawcę — to on wynajął Stone3PL,
 
 Każdy inny numer również wklej: Peek obsługuje ponad 5500 przewoźników. Gdy układ słabo pasuje do kilku firm, Peek wyświetla „Sprawdzanie usług śledzenia…” podczas zapytań; numer niepasujący do żadnego wzorca jest wyszukiwany po dodaniu. Jeśli Peek nie wskaże przewoźnika, stuknij „Zmień” i wybierz Stone3PL w sekcji „Wszyscy przewoźnicy”, albo użyj „Zmień przewoźnika” w już dodanej paczce.
 
-Peek odczytuje status ogólny, każdy wpis z godziną, kraje nadania i docelowy, usługę wysyłki oraz przewoźnika końcowego i jego numer, jeśli zostały podane. Usuwa numery telefonów. Stone3PL nie podaje przewidywanej daty dostawy, wagi, lokalizacji skanów ani potwierdzenia odbioru.
+Peek odczytuje status ogólny, każdy wpis z godziną, kraje nadania i docelowy, usługę wysyłki oraz przewoźnika końcowego i jego numer, jeśli zostały podane. Stone3PL nie podaje przewidywanej daty dostawy, wagi, lokalizacji skanów ani potwierdzenia odbioru.
 
 Gdy Stone3PL wskaże firmę doręczającą i jej numer, Peek odpytuje tego przewoźnika. Przy numerze pocztowym (dwie litery, dziewięć cyfr, dwie litery) bez podanej nazwy firmy Peek pyta pocztę kraju docelowego — m.in. [USPS](carrier:usps) w USA, [Royal Mail](carrier:royal-mail) w Wielkiej Brytanii, An Post w Irlandii, [Canada Post](carrier:canada-post) czy [Australia Post](carrier:australia-post). Przy innym numerze pyta jedynego przewoźnika, do którego pasuje taki format, jeśli istnieje. Gdy tylko ten przewoźnik pokaże skan co najmniej tak świeży jak najnowszy ze Stone3PL, Peek śledzi przesyłkę tam, zachowując historię ze Stone3PL. Nazwa wskazanego przewoźnika widnieje już wcześniej (np. „Doręcza: USPS”); dopóki ma jedynie zapowiedź bez własnego skanu, widać „Zgłoszona przewoźnikowi …, jeszcze nieprzyjęta”. Bez takiego przewoźnika Peek pozostaje przy śledzeniu Stone3PL.
 

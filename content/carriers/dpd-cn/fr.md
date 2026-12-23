@@ -3,7 +3,7 @@ title: Suivi DPD China (DPD Chine) : numéros 8415 et statuts
 description: Suis avec son numéro à 14 chiffres un colis DPD China (Lenton Group) venu de Chine : sens des statuts, qui livre en France, Predict, douane et TVA, et contact.
 slug: suivi-dpd-chine
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-23
 ---
 
 **DPD China** est la marque DPD by Geopost en Chine continentale, à Hong Kong, à Taïwan et à Singapour, représentée par **Lenton Group**. Elle achemine des colis de la Chine vers l'Europe (`ezEurope`, France et Belgique comprises), l'Afrique du Sud, l'Australie et la Nouvelle-Zélande, le Kazakhstan et le Canada, et des envois de l'étranger vers la Chine (`ezChina`). Pour suivre ton colis, colle son numéro à 14 chiffres, ou un lien `tracking.dpd.cn`, dans le champ ci-dessus, ou cherche-le sur [le traceur de DPD China](https://tracking.dpd.cn/). Peek affiche dans une seule liste les scans en Chine et ceux du réseau DPD qui livre.
@@ -100,7 +100,7 @@ DPD China travaille pour le vendeur qui expédie : pour un achat en ligne, conta
 - **Un lien DPD China :** un lien `tracking.dpd.cn/?trackNo=…` choisit DPD China aussitôt.
 - **Un autre numéro à 14 chiffres :** colle-le quand même : Peek suit plus de 5 500 transporteurs. Pour le suivre chez DPD China, appuie sur « Changer » en ajoutant le colis (ou « Changer de transporteur » sur un colis déjà ajouté) et choisis DPD China dans « Tous les transporteurs » ; taper `DPD (CN)` le trouve aussi.
 
-Peek lit directement le traceur de DPD China et affiche l'étape (« Étiquette créée », « Pris en charge », « En transit », « En livraison », « Livré », « À vérifier » ou « Retourné à l’expéditeur »), chaque ligne dans l'anglais de DPD China, les lieux avec une majuscule initiale (`SHENZHEN` devient Shenzhen) et le pays de destination. Il retire des lignes les adresses e-mail et les numéros de téléphone avec indicatif international. DPD China ne donne ni date de livraison prévue ni le nom de l'entreprise qui livre, donc Peek non plus. « Ouvrir le site DPD China » ouvre ton colis sur `tracking.dpd.cn`.
+Peek lit directement le traceur de DPD China et affiche l'étape (« Étiquette créée », « Pris en charge », « En transit », « En livraison », « Livré », « À vérifier » ou « Retourné à l’expéditeur »), chaque ligne dans l'anglais de DPD China, les lieux avec une majuscule initiale (`SHENZHEN` devient Shenzhen) et le pays de destination. DPD China ne donne ni date de livraison prévue ni le nom de l'entreprise qui livre, donc Peek non plus. « Ouvrir le site DPD China » ouvre ton colis sur `tracking.dpd.cn`.
 
 Si DPD China ne connaît pas encore un numéro `8415` et que tu l'ajoutes quand même, Peek affiche « Probablement DPD China » et « En attente du premier scan de DPD China », avec la note « Ressemble à un numéro DPD China, pas encore connu : les expéditeurs le créent souvent avant la remise. », et continue de demander. Après une semaine, la note devient « DPD China ne connaît toujours pas ce numéro après une semaine. Vérifie-le auprès de l’expéditeur, ou choisis un autre transporteur. » et le bouton « Choisir un autre transporteur » apparaît. Un colis que tu suis déjà avec DPD China comme transporteur affiche plutôt « En attente de DPD China » ; si après deux jours DPD China ne connaît toujours pas le numéro, Peek affiche « Numéro de suivi à vérifier » et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 

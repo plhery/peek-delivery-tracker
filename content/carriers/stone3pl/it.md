@@ -3,7 +3,7 @@ title: Tracciamento Stone3PL: codici, stati e contatti
 description: Traccia un pacco Stone3PL dalla Cina: com’è fatto il codice S, cosa significa ogni riga di tracciamento, chi consegna nel tuo paese e come contattare.
 slug: tracciamento-stone3pl
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Stone3PL è una società logistica con sede a Shenzhen, in Cina, parte dello Stone Group. Spedisce merci per negozi online e aziende dalla Cina in tutto il mondo insieme ad altri operatori logistici. Se un negozio ha spedito il tuo ordine con Stone3PL, controlla il codice sulla [pagina di tracciamento di Stone3PL](https://stone3pl.com/?route=services/track) (in inglese) o incollalo nella casella qui sopra. Il codice arriva dal venditore con i dettagli di spedizione dell’ordine.
@@ -93,7 +93,7 @@ Per il tuo ordine chiedi prima al venditore: è lui ad aver affidato la spedizio
 
 Per qualsiasi altro codice, incollalo lo stesso: Peek segue oltre 5.500 corrieri. Quando una forma corrisponde debolmente ad alcuni corrieri, Peek mostra «Verifica dei servizi di tracciamento…» mentre li interroga; un numero che non corrisponde a nessuna forma viene cercato dopo l’aggiunta. Se Peek non nomina il corriere, tocca «Cambia» e scegli Stone3PL sotto «Tutti i corrieri», oppure usa «Cambia corriere» su un pacco già aggiunto.
 
-Peek legge lo stato complessivo, ogni riga con il suo orario, i paesi di partenza e destinazione, il servizio di spedizione, nonché il corriere finale e il relativo codice quando forniti. Rimuove i numeri di telefono. Stone3PL non fornisce data prevista di consegna, peso, luoghi delle scansioni né prova di consegna.
+Peek legge lo stato complessivo, ogni riga con il suo orario, i paesi di partenza e destinazione, il servizio di spedizione, nonché il corriere finale e il relativo codice quando forniti. Stone3PL non fornisce data prevista di consegna, peso, luoghi delle scansioni né prova di consegna.
 
 Quando Stone3PL nomina il corriere finale e ne fornisce il codice, Peek interroga quel corriere. Con un codice postale (due lettere, nove cifre, due lettere) senza corriere nominato, Peek interroga le poste del paese di destinazione, come [USPS](carrier:usps) negli Stati Uniti, [Royal Mail](carrier:royal-mail) nel Regno Unito, An Post in Irlanda, [Canada Post](carrier:canada-post) o [Australia Post](carrier:australia-post). Con un altro codice interroga l’unico corriere a cui quella forma appartiene, se esiste. Non appena quel corriere mostra una scansione almeno recente quanto l’ultima di Stone3PL, Peek segue il pacco lì conservando la cronologia di Stone3PL. Il corriere nominato da Stone3PL appare sul pacco già prima («Consegna con USPS», per esempio); finché quel corriere ha solo l’annuncio senza scansioni proprie, il pacco mostra «Annunciato a …, non ancora ricevuto». Senza tale corriere, Peek resta sul tracciamento di Stone3PL.
 

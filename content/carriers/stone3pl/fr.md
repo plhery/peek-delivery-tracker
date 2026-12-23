@@ -3,7 +3,7 @@ title: Suivi Stone3PL : numéros, statuts et contact
 description: Suivi d’un colis Stone3PL depuis la Chine : format du numéro S, sens des statuts, transporteur local dans ton pays, droits de douane et contacts Stone3PL.
 slug: suivi-stone3pl
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 Stone3PL est une société de logistique basée à Shenzhen, en Chine, appartenant au groupe Stone. Elle expédie des commandes pour des vendeurs en ligne et d’autres entreprises depuis la Chine vers le monde entier, en partenariat avec d’autres prestataires logistiques. Si une boutique a expédié ta commande avec Stone3PL, consulte ton numéro sur [la page de suivi de Stone3PL](https://stone3pl.com/?route=services/track) (en anglais) ou colle-le dans la case ci-dessus. Le numéro est fourni par le vendeur dans les informations d’expédition de ta commande.
@@ -93,7 +93,7 @@ Pour ta commande, adresse-toi d’abord au vendeur : c’est lui qui a contract�
 
 Pour tout autre numéro, colle-le quand même : Peek suit plus de 5 500 transporteurs. Quand une forme correspond faiblement à certains transporteurs, Peek affiche « Vérification des services de suivi… » pendant qu’il les interroge ; un numéro ne correspondant à aucune forme est recherché une fois ajouté. Si Peek ne nomme pas le transporteur, appuie sur « Changer » et choisis Stone3PL sous « Tous les transporteurs », ou utilise « Changer de transporteur » sur un colis déjà ajouté.
 
-Peek lit le statut global, chaque ligne avec son heure, les pays d’origine et de destination, le service d’expédition, ainsi que le transporteur final et son numéro lorsqu’ils sont indiqués. Il supprime les numéros de téléphone. Stone3PL ne donne ni date de livraison prévue, ni poids, ni lieux de scan, ni preuve de livraison.
+Peek lit le statut global, chaque ligne avec son heure, les pays d’origine et de destination, le service d’expédition, ainsi que le transporteur final et son numéro lorsqu’ils sont indiqués. Stone3PL ne donne ni date de livraison prévue, ni poids, ni lieux de scan, ni preuve de livraison.
 
 Lorsque Stone3PL nomme le transporteur final et donne son numéro, Peek interroge ce transporteur. Avec un numéro postal (deux lettres, neuf chiffres, deux lettres) sans transporteur nommé, Peek interroge la poste du pays de destination, comme [USPS](carrier:usps) aux États-Unis, [Royal Mail](carrier:royal-mail) au Royaume-Uni, An Post en Irlande, [Canada Post](carrier:canada-post) ou [Australia Post](carrier:australia-post). Avec un autre numéro, il interroge le transporteur unique auquel ce format appartient, s’il existe. Dès que ce transporteur affiche un scan au moins aussi récent que le dernier de Stone3PL, Peek suit le colis chez lui en gardant l’historique de Stone3PL. Un transporteur nommé par Stone3PL s’affiche même avant cela (« Livraison par USPS », par exemple) ; tant que ce transporteur n’a que l’annonce sans scan propre, le colis indique « Annoncé à …, pas encore reçu ». Faute d’un tel relais, Peek reste sur le suivi de Stone3PL.
 

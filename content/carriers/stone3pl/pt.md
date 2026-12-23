@@ -3,7 +3,7 @@ title: Seguimento Stone3PL: números, estados e contacto
 description: Acompanha uma encomenda Stone3PL vinda da China: formato do número S, significado de cada linha, quem entrega no teu país e como contactar a Stone3PL.
 slug: seguimento-stone3pl
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-23
 ---
 
 A Stone3PL é uma empresa de logística sediada em Shenzhen, China, integrada no grupo Stone. Expede mercadorias para vendedores online e empresas a partir da China para todo o mundo, em parceria com outras empresas de logística. Se uma loja enviou a tua encomenda com a Stone3PL, consulta o número na [página de seguimento da Stone3PL](https://stone3pl.com/?route=services/track) (em inglês) ou cola-o na caixa acima. O número é dado pelo vendedor nos dados de expedição da encomenda.
@@ -93,7 +93,7 @@ O [Peek](/) acompanha encomendas Stone3PL, mas não consegue confirmar a Stone3P
 
 Para qualquer outro número, cola-o na mesma: o Peek acompanha mais de 5500 transportadoras. Quando um formato corresponde fracamente a algumas transportadoras, o Peek mostra «A verificar serviços de seguimento…» enquanto lhes pergunta; um número que não corresponde a nenhum formato é pesquisado após adicionares. Se o Peek não indicar a transportadora, toca em «Alterar» e escolhe Stone3PL em «Todas as transportadoras», ou usa «Alterar transportadora» numa encomenda já adicionada.
 
-O Peek lê o estado global, cada linha com a hora, os países de origem e destino, o serviço de envio e a empresa que entrega com o respetivo número quando indicados. Remove números de telefone. A Stone3PL não fornece data prevista de entrega, peso, locais de registo nem comprovativo de entrega.
+O Peek lê o estado global, cada linha com a hora, os países de origem e destino, o serviço de envio e a empresa que entrega com o respetivo número quando indicados. A Stone3PL não fornece data prevista de entrega, peso, locais de registo nem comprovativo de entrega.
 
 Quando a Stone3PL nomeia a empresa que entrega e dá o número, o Peek pergunta a essa empresa. Com um número postal (duas letras, nove dígitos, duas letras) sem empresa nomeada, o Peek pergunta aos correios do país de destino, como [USPS](carrier:usps) nos EUA, [Royal Mail](carrier:royal-mail) no Reino Unido, An Post na Irlanda, [Canada Post](carrier:canada-post) ou [Australia Post](carrier:australia-post). Com outro número, pergunta à única transportadora a que esse formato pertence, se existir. Assim que essa transportadora mostrar um registo pelo menos tão recente como o último da Stone3PL, o Peek segue a encomenda lá mantendo o histórico da Stone3PL. A empresa indicada pela Stone3PL surge mesmo antes disso («Entrega: USPS», por exemplo); enquanto tiver apenas o anúncio sem registo próprio, surge «Anunciada a …, ainda não recebida». Sem essa transportadora, o Peek continua no seguimento da Stone3PL.
 

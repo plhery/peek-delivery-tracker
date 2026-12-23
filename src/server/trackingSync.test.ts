@@ -4684,13 +4684,15 @@ describe('TrackingSyncService', () => {
         client.listFollowedOneOffPackages.mockResolvedValue(lookups);
         const run = new TrackingSyncService(client as unknown as SupabaseServiceClient,
           { ...adapter, browserOnly: (carrier: string) => browserOnly.includes(carrier) }, null, at).sync();
-        // Answers the lookups asked, but for the ones left out, until the run asks no more.
-        const drain = async (except: string[] = []) => {
-          for (let done = 0; ;) {
-            const next = asked.filter((lookup) => !except.includes(lookup))[done];
+        let ended = false;
+        const end = () => { ended = true; };
+        run.then(end, end);
+        // Answers the lookups asked, but for the ones already answered, until the run ends, however slow the machine is.
+        const drain = async (answered: string[] = []) => {
+          for (let done = 0; !ended;) {
+            const next = asked.filter((lookup) => !answered.includes(lookup))[done];
             if (!next) {
               await pause();
-              if (asked.filter((lookup) => !except.includes(lookup)).length === done) return;
               continue;
             }
             await answer(next).catch(() => undefined);

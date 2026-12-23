@@ -253,6 +253,10 @@ describe('a shop\'s own name, as its emails sign them', () => {
   it.each([
     ['EXAMPLE® SHOP CH', 'Example Shop CH'],
     ['Example Shop AG', 'Example Shop'],
+    ['EXAMPLE USA, Inc', 'Example USA'],
+    ['Example Shop, Inc.', 'Example Shop'],
+    ['Example Shop , LLC', 'Example Shop'],
+    ['Example, Shop & Co', 'Example, Shop'],
     ['Example™ Store', 'Example Store'],
     ['EXAMPLESHOP', 'Exampleshop'],
     ['ABCD', 'ABCD'],

@@ -263,7 +263,11 @@ function saidAloud(name: string): string {
  */
 function tidy(name: string): string {
   const words = name.replace(/[®™©℠]/g, ' ').replace(/\s+sp\.?\s*z\s*o\.?\s*o\.?$/i, '').split(/\s+/).filter(Boolean);
-  while (words.length > 1 && LEGAL_FORMS.has(words.at(-1)!.replace(/\./g, '').toLowerCase())) words.pop();
+  // "Example USA, Inc." ends its name with a comma before the form, which goes with it.
+  while (words.length > 1 && LEGAL_FORMS.has(words.at(-1)!.replace(/[.,]/g, '').toLowerCase())) {
+    words.pop();
+    words.push(words.pop()!.replace(/,+$/, ''));
+  }
   const spaced = words.length > 2 && words.every((word) => /^\p{L}$/u.test(word));
   return saidAloud(words.join(spaced ? '' : ' ')).replace(/[.\s]+$/, '');
 }

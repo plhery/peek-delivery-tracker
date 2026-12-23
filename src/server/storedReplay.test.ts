@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { providerEventId } from './eventIdentity';
-import { followedScans, replayHolds, replayParcel, replaySql, steppedBack, UNATTENDED_REPLAY, type ReplayedChange, type StoredParcel, type StoredScan } from './storedReplay';
+import { carrierHomeZone, followedScans, replayHolds, replayParcel, replaySql, steppedBack, UNATTENDED_REPLAY, type ReplayedChange, type StoredParcel, type StoredScan } from './storedReplay';
 import type { JsonObject } from './types';
 
 const snapshot = { id: 'parcel-1', eventRevision: 'saved-revision' };
@@ -9,6 +9,8 @@ const scan = (id: string, source: string, occurredAt: string, stage: string, des
   id, providerEventId: `${source}:${id}`, stage, occurredAt, description, location: null, raw: { stage_source: 'carrier_map', ...raw },
 });
 const parcel = (...events: StoredScan[]): StoredParcel => ({ id: 'parcel-1', destination: 'PL', open: true, events });
+/** The release before gave every carrier UTC for its home clock. */
+const onUtc = () => 'UTC';
 
 describe('stored scan replay', () => {
   it('stages a scan again where the map now reads its code and wording otherwise', () => {
@@ -176,7 +178,7 @@ describe('stored scan replay', () => {
       scan('clock', 'gofo', '2026-10-20T10:00:00Z', 'in_transit', 'Arrived at GOFO Regional Origin Hub', {
         provider_code: '202', stage: 'in_transit', local_time: '2026-10-20T10:00:00', time: '2026-10-20T10:00:00', time_zone: 'UTC', time_zone_basis: 'carrier',
       }),
-    ));
+    ), onUtc);
     const sql = replaySql(changes);
 
     expect(changes).toEqual([expect.objectContaining({ kind: 'clock', row: 'clock' }), expect.objectContaining({ kind: 'stage', row: 'clock', to: 'accepted' })]);
@@ -208,7 +210,7 @@ describe('stored scan replay', () => {
   it('dates a wall clock again on the zone the release deduces, with the identity the sync would give it', () => {
     const [change] = replayParcel(parcel(
       scan('clock', 'poczta-polska', '2026-10-20T10:00:00Z', 'in_transit', 'Posted abroad', { local_time: '2026-10-20T10:00:00', time_zone: 'UTC', time_zone_basis: 'carrier', stage: 'in_transit' }),
-    ));
+    ), onUtc);
 
     expect(change).toEqual(expect.objectContaining({
       kind: 'clock', row: 'clock', from: '2026-10-20T10:00:00.000Z', to: '2026-10-20T08:00:00.000Z', timeZone: 'Europe/Warsaw',
@@ -222,8 +224,8 @@ describe('stored scan replay', () => {
         { local_time: '2026-10-20T10:00:00', time_zone: 'UTC', time_zone_basis: 'carrier', stage: 'in_transit' }), createdAt,
     });
 
-    expect(replayParcel(parcel(clock('2026-10-20T10:30:00Z')))).toEqual([]);
-    expect(replayParcel(parcel(clock('2026-10-20T16:00:00Z'))))
+    expect(replayParcel(parcel(clock('2026-10-20T10:30:00Z')), onUtc)).toEqual([]);
+    expect(replayParcel(parcel(clock('2026-10-20T16:00:00Z')), onUtc))
       .toEqual([expect.objectContaining({ kind: 'clock', row: 'clock', to: '2026-10-20T14:00:00.000Z', timeZone: 'America/New_York' })]);
   });
 
@@ -256,6 +258,26 @@ describe('stored scan replay', () => {
       }),
       location: 'Bangkok, Thailand',
     }))).toEqual([]);
+  });
+
+  it("leaves a scan on another carrier's clock its adapter chose, whatever its place says", () => {
+    // GlobalPost lists GLS's scans on GLS's clock.
+    expect(replayParcel(parcel({
+      ...scan('gls', 'globalpost', '2026-10-20T08:00:00Z', 'in_transit', 'Arrived at the gateway', {
+        local_time: '2026-10-20T10:00:00', time: '2026-10-20T10:00:00+02:00', time_zone: 'Europe/Berlin', time_zone_basis: 'carrier', stage: 'in_transit',
+      }),
+      location: 'Los Angeles, CA, US',
+    }), carrierHomeZone)).toEqual([]);
+  });
+
+  it("dates a scan on its carrier's home clock again once a release moves that clock", () => {
+    const home = scan('home', 'zto-international', '2026-10-20T08:00:00Z', 'in_transit', 'Shipment information received', {
+      local_time: '2026-10-20T10:00:00', time: '2026-10-20T10:00:00+02:00', time_zone: 'Europe/Berlin', time_zone_basis: 'carrier', stage: 'in_transit',
+    });
+
+    expect(replayParcel(parcel(home), () => 'Europe/Berlin').filter(({ kind }) => kind === 'clock'))
+      .toEqual([expect.objectContaining({ row: 'home', to: '2026-10-20T02:00:00.000Z', timeZone: 'Asia/Shanghai', basis: 'carrier' })]);
+    expect(replayParcel(parcel(home), carrierHomeZone).filter(({ kind }) => kind === 'clock')).toEqual([]);
   });
 
   it("replays a carrier's scan that took over a universal provider's copy with its carrier's rows", () => {
@@ -328,7 +350,7 @@ describe('stored scan replay', () => {
     const label = scan('label', 'gofo', '2026-10-19T10:00:00Z', 'in_transit', 'Shipping Label Created', { provider_code: '100', stage: 'in_transit' });
     const open = { ...parcel(label), stage: 'in_transit' };
     const copies = { ...parcel(copy('second', '2026-10-28T09:14:37Z', null), copy('minute', '2026-10-28T09:14:00Z', 'Example Town')), id: 'parcel-2' };
-    const changes = [open, copies].flatMap(replayParcel);
+    const changes = [open, copies].flatMap((one) => replayParcel(one));
     expect(changes.map((change) => `${change.kind} ${change.row}`)).toEqual(['stage label', 'copy minute']);
     const stepBacks = steppedBack([open, copies], changes);
     expect(stepBacks).toEqual([{ parcel: 'parcel-1', from: 'in_transit', to: 'registered' }]);

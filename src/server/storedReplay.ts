@@ -6,8 +6,9 @@
  * release changes replay so. A wall clock the app dated on a zone it deduced
  * is dated again (`dateLocalClocks`), unless the new zone dates it over an hour after the row was stored, which a
  * sync refuses at its read and which would serve the scan as a step written ahead for good; a scan whose time came
- * with its offset keeps it, as does one on its carrier's home clock, which the stored row cannot tell from a clock its adapter states
- * itself (ZTO International dates every scan on Shanghai's). A scan's stage is read again from
+ * with its offset keeps it, as does one on its carrier's clock, which the stored row cannot tell from a clock its adapter states
+ * itself (ZTO International dates every scan on Shanghai's, GlobalPost GLS's scans on Berlin's), unless the release moved
+ * that carrier's home clock. A scan's stage is read again from
  * what its source's status map says of its code and wording (`statusMapAnswer`): a stage the map
  * now gives otherwise, a notice the map says keeps the stage it had, which takes the stage its
  * adapter gave the source's scan before it and is stored as the sync stores it (`scanStages`:
@@ -185,8 +186,20 @@ const LATE_REGISTRATIONS_READ_SINCE = Date.parse('2026-10-25T22:30:00Z');
 const MINUTE_MS = 60_000;
 const words = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase();
 const text = (value: unknown) => typeof value === 'string' ? value : null;
-const deduced = (scan: StoredScan, source: string) => text(scan.raw.local_time) !== null && DEDUCED.has(String(scan.raw.time_zone_basis))
-  && !(scan.raw.time_zone_basis === 'carrier' && scan.raw.time_zone === carrierHomeZone(source));
+/** The clock of a carrier's home, as a release's catalog has it. */
+export type HomeZone = (carrier: string) => string | null;
+export { carrierHomeZone };
+/**
+ * Whether the app dated the scan on a zone it deduced. Of the carrier's clocks it deduces the home one alone, and an adapter
+ * can state that one and any other itself (Anjun's in Brasília): such a scan is dated again only where it stands on the home
+ * clock the release before gave the carrier (`earlierHome`) and this one gives another.
+ */
+const deduced = (scan: StoredScan, source: string, earlierHome?: HomeZone) => {
+  if (text(scan.raw.local_time) === null || !DEDUCED.has(String(scan.raw.time_zone_basis))) return false;
+  if (scan.raw.time_zone_basis !== 'carrier') return true;
+  const zone = text(scan.raw.time_zone);
+  return zone !== null && zone === earlierHome?.(source) && zone !== carrierHomeZone(source);
+};
 
 /**
  * The source whose scan a row shows. A carrier's scan that takes over a universal provider's copy keeps the copy's
@@ -233,8 +246,8 @@ function scopedStage(parcel: StoredParcel, scan: StoredScan, named: ReadonlySet<
   return scopedWordingStage(scan.description, { carrier: service ? carrierIdFromName(service) ?? null : own, provider });
 }
 
-/** Every stored row of the parcel the installed release would write otherwise. */
-export function replayParcel(parcel: StoredParcel): ReplayedChange[] {
+/** Every stored row of the parcel the installed release would write otherwise; `earlierHome` as the release before had it. */
+export function replayParcel(parcel: StoredParcel, earlierHome?: HomeZone): ReplayedChange[] {
   // The rows of one answer replay together, as the sync read them: a carrier's own, or one universal provider's,
   // which share the source `unknown` with each other and with an adapter's that named no carrier.
   const groups = new Map<string, { source: string; scans: StoredScan[] }>();
@@ -252,7 +265,7 @@ export function replayParcel(parcel: StoredParcel): ReplayedChange[] {
     // listed them (`tie_order`).
     const ordered = [...scans].sort((a, b) => Date.parse(a.occurredAt) - Date.parse(b.occurredAt)
       || tieOrder(a.raw.tie_order) - tieOrder(b.raw.tie_order) || a.id.localeCompare(b.id));
-    changes.push(...replayedClocks(parcel, source, ordered), ...replayedStages(parcel, source, ordered));
+    changes.push(...replayedClocks(parcel, source, ordered, earlierHome), ...replayedStages(parcel, source, ordered));
   }
   // A row the release leaves out as a copy goes; nothing else is written to it.
   const copies = replayedCopies(parcel);
@@ -312,13 +325,13 @@ function replayedCopies(parcel: StoredParcel): CopyChange[] {
   });
 }
 
-function replayedClocks(parcel: StoredParcel, source: string, ordered: StoredScan[]): ClockChange[] {
-  if (!ordered.some((scan) => deduced(scan, source))) return [];
+function replayedClocks(parcel: StoredParcel, source: string, ordered: StoredScan[], earlierHome?: HomeZone): ClockChange[] {
+  if (!ordered.some((scan) => deduced(scan, source, earlierHome))) return [];
   // Newest first, as carriers list them.
   const listed = [...ordered].reverse();
   const result = dateLocalClocks(source, {
     events: listed.map((scan) => ({
-      ...(deduced(scan, source) ? { local_time: scan.raw.local_time } : text(scan.raw.time) ? { time: scan.raw.time } : {}),
+      ...(deduced(scan, source, earlierHome) ? { local_time: scan.raw.local_time } : text(scan.raw.time) ? { time: scan.raw.time } : {}),
       ...(scan.location ? { location: scan.location } : {}),
       ...(isRecord(scan.raw.point) ? { point: scan.raw.point } : {}),
       stage: scan.stage,
@@ -329,7 +342,7 @@ function replayedClocks(parcel: StoredParcel, source: string, ordered: StoredSca
   const dated = (result.events ?? []) as unknown as JsonObject[];
   return listed.flatMap((scan, index): ClockChange[] => {
     const time = text(dated[index]?.time);
-    if (!deduced(scan, source) || !time || Date.parse(time) === Date.parse(scan.occurredAt)
+    if (!deduced(scan, source, earlierHome) || !time || Date.parse(time) === Date.parse(scan.occurredAt)
       || (scan.createdAt && datedAfterCheck(time, 'UTC', new Date(scan.createdAt)))) return [];
     const to = new Date(Date.parse(time)).toISOString();
     const identity = providerEventId(source, time, scan.location ?? '', scan.description);

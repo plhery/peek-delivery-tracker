@@ -86,8 +86,9 @@ if (fromApp && !from) {
   console.error('--from-app needs --from <release>: the release the earlier reading imports, this one for a change of the app alone.');
   process.exit(1);
 }
-const earlier = from ? new Set(parcels.flatMap((await earlierRelease(from, fromApp)).replayParcel).map(key)) : new Set();
-const replayed = parcels.flatMap(replayParcel).filter((change) => !sources || sources.includes(change.source));
+const before = from ? await earlierRelease(from, fromApp) : null;
+const earlier = new Set(before ? parcels.flatMap((parcel) => before.replayParcel(parcel)).map(key) : []);
+const replayed = parcels.flatMap((parcel) => replayParcel(parcel, before?.carrierHomeZone)).filter((change) => !sources || sources.includes(change.source));
 const changes = replayed.filter((change) => change.kind === 'copy' || !earlier.has(key(change)));
 const stepBacks = steppedBack(parcels, changes);
 const followed = followedScans(parcels, changes, stepBacks);

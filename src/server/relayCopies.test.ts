@@ -607,6 +607,69 @@ describe('relayCopies', () => {
       at('arrived-aliexpress', 'aliexpress', 'in_transit', '2026-10-11T23:12:00Z', '2026-10-12T11:30:00Z'),
     ]))).toEqual(new Map([['arrived-royal-mail', 'arrived']]));
   });
+
+  describe('of a United States scan copied with the country alone', () => {
+    /** A scan at the time its source states, with its offset. */
+    const at = (id: string, source: string, stage: string, time: string, location?: string, created_at?: string) =>
+      ({ ...scan(id, source, stage, new Date(time).toISOString(), created_at), time, location });
+    const parcel = (tracking_events: object[], original_carrier = 'china-post', active_tracking_carrier = 'usps') =>
+      ({ carrier: original_carrier, carrier_data: { original_carrier, active_tracking_carrier }, tracking_events });
+
+    it('pairs the copy, read on New York\'s clock, with the US carrier\'s row of the same wall clock further west', () => {
+      const rows = [
+        at('arrived-copy', 'china-post', 'in_transit', '2026-12-16T05:14:00-05:00', 'United States', '2026-12-16T10:30:00Z'),
+        at('arrived', 'usps', 'in_transit', '2026-12-16T05:14:00-09:00', 'JUNEAU, AK 99801', '2026-12-16T14:30:00Z'),
+        at('delivered', 'usps', 'delivered', '2026-12-16T13:41:20-09:00', 'JUNEAU, AK 99801', '2026-12-16T22:50:00Z'),
+        at('delivered-copy', 'china-post', 'delivered', '2026-12-16T13:41:00-05:00', 'United States', '2026-12-17T00:10:00Z'),
+      ];
+      const pairs = new Map([['arrived-copy', 'arrived'], ['delivered-copy', 'delivered']]);
+      expect(relayCopies(parcel(rows))).toEqual(pairs);
+      // The row stored second announces nothing, whichever it is.
+      expect(relayRepeats(parcel(rows))).toEqual(new Set(['arrived', 'delivered-copy']));
+      // So it is where no handoff is recorded, and where the copy is the new carrier's: DHL tells USPS's export scans.
+      expect(relayCopies({ carrier: 'usps', carrier_data: {}, tracking_events: rows })).toEqual(pairs);
+      expect(relayCopies(parcel([
+        at('export-copy', 'dhl', 'in_transit', '2026-07-08T15:42:00-04:00', 'Vereinigte Staaten'),
+        at('export', 'usps', 'in_transit', '2026-07-08T15:42:00-07:00', 'LOS ANGELES CA DISTRIBUTION CENTER'),
+      ], 'usps', 'dhl'))).toEqual(new Map([['export-copy', 'export']]));
+    });
+
+    it('puts one copy under one scan and leaves the others steps of their own', () => {
+      expect(relayCopies(parcel([
+        at('copy-1', 'china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'),
+        at('copy-2', 'china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'),
+        at('customs-copy', 'china-post', 'customs', '2026-12-11T21:16:00-05:00', 'United States'),
+        at('processed', 'usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND'),
+      ]))).toEqual(new Map([['copy-1', 'processed']]));
+      // A scan another row is under already takes no second one.
+      expect(relayCopies(parcel([
+        at('near-copy', 'china-post', 'in_transit', '2026-12-11T21:16:00-08:00', 'Los Angeles'),
+        at('copy', 'china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'),
+        at('processed', 'usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND'),
+      ]))).toEqual(new Map([['near-copy', 'processed']]));
+    });
+
+    type Told = [source: string, stage: string, time: string, location?: string];
+    it.each<[string, Told, Told]>([
+      ['another stage', ['china-post', 'customs', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+      ['another minute', ['china-post', 'in_transit', '2026-12-11T21:17:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+      ['another second of that minute', ['china-post', 'in_transit', '2026-12-11T21:16:10-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:11-08:00', 'OAKLAND']],
+      ['a copy that names a town', ['royal-mail', 'delivered', '2026-12-02T14:26:00-05:00', 'Springfield, United States of America'], ['usps', 'delivered', '2026-12-02T14:26:00-06:00', 'SPRINGFIELD, IL 62701']],
+      ['a copy that names no place', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', undefined], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+      ['a copy on another clock than New York\'s', ['china-post', 'in_transit', '2026-12-11T21:16:00+08:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+      ['New York\'s winter clock in summer', ['china-post', 'in_transit', '2026-07-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-07-11T21:16:00-07:00', 'OAKLAND']],
+      ['an offset no US clock has that day', ['china-post', 'in_transit', '2026-07-11T21:16:00-04:00', 'United States'], ['usps', 'in_transit', '2026-07-11T21:16:00-09:00', 'JUNEAU, AK 99801']],
+      ['a time in UTC', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00Z', 'OAKLAND']],
+      ['a US row without a town', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', undefined]],
+      ['a US row placed in the country alone', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'UNITED STATES']],
+      ['a US carrier\'s row in Canada', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'VANCOUVER, CANADA']],
+      ['another country\'s carrier', ['china-post', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['canada-post', 'in_transit', '2026-12-11T21:16:00-08:00', 'VANCOUVER']],
+      ['two US carriers', ['uniuni', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+      ['a universal provider\'s row', ['unknown', 'in_transit', '2026-12-11T21:16:00-05:00', 'United States'], ['usps', 'in_transit', '2026-12-11T21:16:00-08:00', 'OAKLAND']],
+    ])('pairs nothing with %s', (_, copy, own) => {
+      expect(relayCopies(parcel([at('copy', ...copy), at('scan', ...own)], copy[0], own[0]))).toEqual(new Map());
+    });
+  });
 });
 
 describe('relayRepeats', () => {

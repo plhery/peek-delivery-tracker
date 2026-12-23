@@ -70,7 +70,15 @@
  * handed-over parcel that no relay pair holds (Australia Post's rows of a
  * Parcelforce parcel EMS carries on), even under a scan that has the earlier
  * carrier's copy under it already.
+ *
+ * Another country's post may also copy a United States scan with "United States"
+ * alone for its place, so its wall clock is read on New York's (China Post's,
+ * DHL's and La Poste's copies of USPS's scans): hours early for a scan further
+ * west, which the copy cannot tell. The US carrier's own row of that stage, at a
+ * town, with the same wall clock on a US clock further west, is that scan,
+ * whichever of the two carriers came first (`withCountryCopies`).
  */
+import { DateTime } from 'luxon';
 import { CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 import { trackingPlace } from 'universal-parcel-scraper/app';
 import { clockDay, clockedThatDay, placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan, scanDay } from './eventIdentity';
@@ -89,6 +97,9 @@ const WORDED_TWIN_HOURS = 14;
 const SECOND_MS = 1000;
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
+/** The clock a scan placed in the United States alone is read on, and the country's clocks further west. */
+const US_DEFAULT_ZONE = 'America/New_York';
+const US_WESTERN_ZONES = ['America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu'];
 
 /** The carrier tracking a parcel now: the one it was handed over to, or its own. */
 export function currentCarrier(row: JsonObject): string {
@@ -179,7 +190,15 @@ function sameWords(copy: Scan, scan: Scan): boolean {
 type Scan = {
   id: string; stage: unknown; source: string; at: number; text: string; country: string | null; words: string[]; placed: boolean;
   place: string; land: string | null;
+  /** The minutes from UTC its source's time states; null for a time in UTC ("Z") or without an offset. */
+  offset: number | null;
 };
+
+/** The offset a time states ("-05:00"), in minutes; null when it states none or is in UTC. */
+function statedOffset(time: unknown): number | null {
+  const [, sign, hours, minutes] = /T.*([+-])(\d{2}):?(\d{2})$/.exec(String(time ?? '')) ?? [];
+  return sign ? (sign === '-' ? -1 : 1) * (Number(hours) * 60 + Number(minutes)) : null;
+}
 
 /**
  * A handed-over parcel's universal rows that tell a carrier's row over again, each with that row's id: the same
@@ -252,9 +271,10 @@ export function relayCopies(row: JsonObject): Map<string, string> {
       placed: typeof event.location === 'string' && event.location.trim() !== '',
       place: typeof event.location === 'string' ? event.location.trim().toLowerCase() : '',
       land: typeof event.location === 'string' && event.location.trim() ? trackingPlace(event.location).country : null,
+      offset: statedOffset(event.time),
     }))
     .filter((scan) => Number.isFinite(scan.at) && scan.source !== '' && scan.source !== 'app');
-  if (!earlier) return otherCarrierCopies(rows, currentCarrier(row));
+  if (!earlier) return withCountryCopies(rows, otherCarrierCopies(rows, currentCarrier(row)));
   const same = sameRows(rows, earlier);
   const scans = rows.filter((scan) => !same.has(scan.id));
   const candidates = scans.filter((copy) => copy.source === earlier).flatMap((copy) => scans
@@ -329,6 +349,35 @@ export function relayCopies(row: JsonObject): Map<string, string> {
   const third = scans.filter((scan) => scan.source === current || (scan.source !== earlier && !paired.has(scan.id)));
   for (const [copy, scan] of otherCarrierCopies(third, current)) pairs.set(copy, scan);
   for (const [row, lead] of same) pairs.set(row, lead);
+  return withCountryCopies(scans, pairs);
+}
+
+/**
+ * The pairs, with those of the scans none of them holds: a row another country's carrier places in the United States
+ * alone, read on New York's clock, and the row of its stage a carrier delivering there gives at a town, with the same
+ * wall clock (to the minute, and to the second when both keep seconds) under the offset of a US clock further west that
+ * day. One row goes under one scan: a second copy of it, or a copy whose scan the US carrier does not give, stays a step.
+ */
+function withCountryCopies(scans: readonly Scan[], pairs: Map<string, string>): Map<string, string> {
+  const held = new Set([...pairs.keys(), ...pairs.values()]);
+  const free = scans.filter((scan) => !held.has(scan.id) && scan.source !== UNIVERSAL_SOURCE && scan.offset !== null)
+    .sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  const onClock = (scan: Scan, zone: string) => DateTime.fromMillis(scan.at, { zone }).offset === scan.offset;
+  const copies = free.filter((copy) => copy.country === 'US' && !homes(copy.source).includes('US') && onClock(copy, US_DEFAULT_ZONE));
+  if (!copies.length) return pairs;
+  const own = free.filter((scan) => homes(scan.source).includes('US') && scan.placed && !scan.country && (scan.land ?? 'US') === 'US'
+    && US_WESTERN_ZONES.some((zone) => onClock(scan, zone)));
+  const wall = (scan: Scan) => scan.at + scan.offset! * MINUTE_MS;
+  const sameWall = (copy: number, scan: number) => {
+    const unit = copy % MINUTE_MS === 0 || scan % MINUTE_MS === 0 ? MINUTE_MS : SECOND_MS;
+    return Math.floor(copy / unit) === Math.floor(scan / unit);
+  };
+  for (const copy of copies) {
+    const scan = own.find((other) => !held.has(other.id) && other.at > copy.at && other.stage === copy.stage && sameWall(wall(copy), wall(other)));
+    if (!scan) continue;
+    pairs.set(copy.id, scan.id);
+    held.add(scan.id);
+  }
   return pairs;
 }
 

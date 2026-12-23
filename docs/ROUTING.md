@@ -1545,7 +1545,13 @@ A parcel often changes carrier at the border. The origin history is always kept.
   reads GOFO's US scans on Beijing's clock). Once such a pair in the same words shows that clock,
   the earlier carrier's other rows on it, to the second, are served under the new carrier's row
   there in any stage and words, from a place that does not conflict (DHLink's "Shipment has
-  delivered" 14 hours before GOFO's "Delivered, Door/Yard."). A universal provider's row in a carrier's
+  delivered" 14 hours before GOFO's "Delivered, Door/Yard."). Another country's carrier may also place a
+  United States scan in the country alone (China Post's, DHL's and La Poste's copies of USPS's): read on New
+  York's clock, it comes hours before a scan further west, and it cannot tell the town. Whichever carrier came
+  first, and without a recorded handoff too, it is served with `relay_of` the row a carrier delivering in the
+  United States gives at a town in that stage, with the same wall clock (minute, and second when both keep
+  seconds) under the offset of a US clock further west that day. One copy goes under one scan; a second copy of
+  it stays a step. A universal provider's row in a carrier's
   row's instant, stage, words and place (the one China Post's earlier answer took over, beside China
   Post's own) goes under that row before any pairing, and that row pairs for both. The earlier carrier may tell the new
   carrier's one scan of a minute as several rows at one instant (DHL tells La Poste's platform scan as its arrival in the

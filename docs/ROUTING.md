@@ -592,7 +592,9 @@ as through USPS's outage spells and Cainiao's CAPTCHA page: an
 account's parcel that nothing has answered for an hour, as for a 429, asks the providers
 meanwhile, and a check they leave unanswered comes back when the carrier's search frees up. A parcel
 followed without an account does so an hour after the first check these pauses deferred
-(`routing.paced_since`), so a short pause costs the providers no call for it. A
+(`routing.paced_since`), so a short pause costs the providers no call for it. A check someone waits
+for (added, opened, refreshed), of a parcel nothing has answered for yet, asks them at once either way: its page has
+nothing else to show. A
 provider's answer then leaves the carrier to be asked again once its search frees up too, not 6 h
 later as after another answer. Either way the carrier counts no failure and takes no health sample. A carrier asked as a
 candidate stays unanswered. A carrier's own 429 has no reason.

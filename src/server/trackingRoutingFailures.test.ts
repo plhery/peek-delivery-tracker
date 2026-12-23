@@ -195,6 +195,28 @@ describe('a parcel our own pacing refuses once nothing has answered for an hour'
     expect(answered.result.routing).toMatchObject({ consecutive_failures: 0, last_success_at: '2026-09-10T12:00:00.000Z' });
     expect(answered.result.routing).not.toHaveProperty('paced_since');
   });
+
+  it('asks the providers at once for a first check someone waits for, without an account too', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(outage());
+    run.universal.mockResolvedValue({ status: 'in_transit', current_stage: 'in_transit' });
+    const added = { id: 'new', user_id: null, one_off: true, carrier: 'la-poste', tracking_number: 'TEST1234', current_stage: 'pending' };
+    const answered = await run.router().fetch(added, false);
+    expect(run.universal).toHaveBeenCalled();
+    expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('paced_fallback', expect.objectContaining({ provider: 'la-poste' }));
+    // The carrier is asked again once its pause ends.
+    expect(answered.result.routing).toMatchObject({ direct_retry_at: '2026-09-10T11:05:00.000Z' });
+    expect(answered.result.routing).not.toHaveProperty('paced_since');
+  });
+
+  it('leaves such a parcel to the carrier\'s turn on a scheduled check, and once something has answered', async () => {
+    const run = setup();
+    run.direct.mockRejectedValue(outage());
+    const looked = { user_id: null, one_off: true };
+    await missed(run.router(), { ...looked, id: 'new', carrier: 'la-poste', tracking_number: 'TEST1234', current_stage: 'pending' }, true);
+    await missed(run.router(), { ...parcel(), ...looked }, false);
+    expect(run.universal).not.toHaveBeenCalled();
+  });
 });
 
 describe('the carrier that answers for a parcel failing in passing', () => {

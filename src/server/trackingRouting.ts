@@ -2008,10 +2008,12 @@ export class TrackingRouter {
           // nothing has answered for the freshness window asks the providers meanwhile, as after a carrier's
           // own 429, and a check they leave unanswered comes back when the carrier's search frees up. One followed
           // without an account does once the pauses themselves have lasted that long: checked every 6 h unless
-          // someone looks at it, it would otherwise ask them at every first refusal.
+          // someone looks at it, it would otherwise ask them at every first refusal. A check someone waits for, of a
+          // parcel nothing has answered for yet, asks them at once: its page has nothing to show but "Checking for updates".
           const account = accountParcel(parcel);
+          const awaited = !scheduled && !state.last_success_at;
           if (!account) state.paced_since ??= now().toISOString();
-          if (!recent() && (account || now().getTime() - millis(state.paced_since) >= FRESHNESS_WINDOW_MS)) {
+          if (!recent() && (account || awaited || now().getTime() - millis(state.paced_since) >= FRESHNESS_WINDOW_MS)) {
             pacedUntil = pacedUntil ? Math.min(pacedUntil, free) : free;
             // The carrier is asked again once its search frees up, not after the 6 h a provider's answer sets.
             state.direct_retry_at = iso(free);

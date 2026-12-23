@@ -228,6 +228,25 @@ describe('friendly parcel notifications', () => {
     ]) expect(web.payload({ ...row, ...changes }).body).toBe('Coffee beans · almost there');
   });
 
+  it('says no hours that are over', () => {
+    // Synthetic: it is 14:30 in Zurich (12:30 UTC) on the day the carrier gave.
+    const at = (instant: string) => new WebPushNotificationService({} as never, 'public-key', 'private-key', 'https://delivery.example', () => Date.parse(instant));
+    const body = (changes: JsonObject, instant = '2026-09-07T12:30:00Z') => at(instant)
+      .payload({ ...delivered, stage: 'in_transit', expected_delivery_changed: false, ...changes }).body;
+    expect(body({ expected_delivery: '2026-09-07 10:00–14:00' })).toBe('Coffee beans · one step closer');
+    expect(body({ expected_delivery: '2026-09-07 10:00–14:00', stage: 'out_for_delivery' })).toBe('Coffee beans · almost there');
+    expect(body({ expected_delivery: '2026-09-07T14:00:00+02:00' })).toBe('Coffee beans · one step closer');
+    expect(body({ expected_delivery_from: '2026-09-07T10:00:00+02:00', expected_delivery: '2026-09-07T14:00:00+02:00' })).toBe('Coffee beans · one step closer');
+    expect(body({ expected_delivery: '2026-09-07 10:00–15:00' })).toBe('Coffee beans · arriving today, 10:00–15:00');
+    expect(body({ expected_delivery: '2026-09-07 10:00–14:00' }, '2026-09-07T11:30:00Z')).toBe('Coffee beans · arriving today, 10:00–14:00');
+    // A day, and a window's last one, last until they end.
+    expect(body({ expected_delivery: '2026-09-07' })).toBe('Coffee beans · arriving today');
+    expect(body({ expected_delivery_from: '2026-09-05', expected_delivery: '2026-09-07T14:00:00+02:00' })).toBe('Coffee beans · arriving today');
+    // Hours without a zone, of a parcel scanned in New York, are over when they are there too.
+    expect(body({ expected_delivery: '2026-09-07 10:00–14:00', event_time: '2026-09-07T08:20:00-04:00' })).toBe('Coffee beans · arriving today, 10:00–14:00');
+    expect(body({ expected_delivery: '2026-09-07 10:00–14:00', event_time: '2026-09-07T14:20:00-04:00' }, '2026-09-07T18:30:00Z')).toBe('Coffee beans · one step closer');
+  });
+
   it('says a window of days whole until it begins, then by its last day', () => {
     const row = { ...delivered, stage: 'in_transit', expected_delivery_changed: false };
     const body = (changes: JsonObject) => web.payload({ ...row, ...changes }).body;

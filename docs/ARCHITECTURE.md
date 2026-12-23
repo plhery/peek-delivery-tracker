@@ -145,8 +145,12 @@ Key server modules:
   same to the alerts of the parcel's links. Each batch of new scans
   announces its newest one in a stage, and only when it is the parcel's newest scan in a
   stage: history a carrier change backfills, or a scan reported late, is recorded as
-  handled without an alert.
-  So is what the parcel already showed when it joined the account: a scan from before
+  handled without an alert. It tells the step the parcel's page is at: a step behind that
+  one, a label made after the parcel moved on and a delivery straight after another are
+  recorded the same way, an acceptance of a parcel on its way is told as on its way, and a
+  scan that carries a returned parcel back as its trip back. Hours of arrival that are over
+  are left out.
+  What the parcel already showed when it joined the account is no news either: a scan from before
   that moment, stored by the check that runs as it is added or more than a day older than
   it. A first history that arrives later, from the hours before the add, is announced.
   A batch whose newest scan is more than a day old is stored and shown without an alert.

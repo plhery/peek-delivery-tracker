@@ -1,0 +1,111 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { WebPushNotificationService } from './push';
+import { SupabaseServiceClient } from './supabase';
+
+// A notification tells the step its parcel's page is at (`currentScan`), never one the page left behind. Synthetic scans only.
+
+beforeEach(() => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'relayScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'providerCopyScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'archivedPackageIds').mockResolvedValue(new Set());
+});
+afterEach(() => vi.restoreAllMocks());
+
+interface Scan { id: string; stage: string; at: string; stored: string; source?: string }
+const scan = (id: string, stage: string, at: string, stored: string, source?: string): Scan => ({
+  id, stage, at: `2026-11-0${at}:00Z`, stored: `2026-11-0${stored}:00Z`, ...(source ? { source } : {}),
+});
+const leg = scan('leg', 'in_transit', '4T18:00', '4T18:30');
+
+/** What an account's device is told when the scans named are pending, the parcel holding all of `scans`: account rows don't say its stage. */
+async function told(scans: readonly Scan[], ...pending: string[]) {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-11-05T13:00:00Z'));
+  const sent: string[] = [];
+  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(`${String(row.event_id)}: ${service.payload(row).title}`); });
+  const recorded = vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
+  const newestFirst = [...scans].sort((a, b) => b.at.localeCompare(a.at));
+  vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored, source }) => ({
+    id, stage: stage as 'delivered', occurredAt: at, storedAt: stored, stageSource: 'carrier_map', description: id, location: '', source: source ?? 'royal-mail',
+  }))]]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', newestFirst[0]!.at]]));
+  vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValue(scans.filter(({ id }) => pending.includes(id)).map(({ id, stage, at, stored }) => ({
+    subscription_id: 'sub', package_id: 'pkg', event_id: id, stage, occurred_at: at, event_created_at: stored, event_has_time: true, locale: 'en', label: 'Shoes',
+  })));
+  await service.dispatch();
+  expect(recorded.mock.calls.flatMap(([, ids]) => ids).sort()).toEqual([...pending].sort());
+  return sent;
+}
+
+describe('a label or an acceptance after the parcel moved', () => {
+  it('leaves the label out, and tells the scan before it when one check brings both', async () => {
+    const label = scan('label', 'registered', '5T10:00', '5T10:05', 'evri-uk');
+    expect(await told([leg, label], 'label')).toEqual([]);
+    // Hours older than the label, the leg is still the parcel's newest news.
+    expect(await told([{ ...leg, stored: label.stored }, label], 'leg', 'label')).toEqual(['leg: On its way']);
+  });
+
+  it('leaves out a label that follows an acceptance', async () => {
+    expect(await told([scan('posted', 'accepted', '4T18:00', '4T18:30'), scan('label', 'registered', '5T10:00', '5T10:05')], 'label')).toEqual([]);
+  });
+
+  it('tells the acceptance as the step the page stays at', async () => {
+    expect(await told([leg, scan('taken', 'accepted', '5T10:00', '5T10:05', 'evri-uk')], 'taken')).toEqual(['taken: On its way']);
+    expect(await told([leg, scan('round', 'out_for_delivery', '5T07:00', '5T07:10'), scan('taken', 'accepted', '5T10:00', '5T10:05')], 'taken')).toEqual([]);
+  });
+
+  it('tells a parcel that was only announced or accepted before as ever', async () => {
+    const label = scan('label', 'registered', '4T18:00', '4T18:30');
+    expect(await told([label], 'label')).toEqual(['label: Label created']);
+    expect(await told([label, scan('taken', 'accepted', '5T10:00', '5T10:05')], 'taken')).toEqual(['taken: Received by carrier']);
+  });
+});
+
+describe('a step behind the one the page is at', () => {
+  const attempt = scan('attempt', 'failed_attempt', '5T10:00', '5T10:05');
+
+  it('is no news within the hour either', async () => {
+    expect(await told([leg, attempt, scan('shelf', 'in_transit', '5T10:00', '5T10:35', 'evri-uk')], 'shelf')).toEqual([]);
+    expect(await told([leg, scan('home', 'delivered', '5T10:20', '5T10:25'), scan('missed', 'failed_attempt', '5T10:00', '5T10:40', 'evri-uk')], 'missed')).toEqual([]);
+    expect(await told([scan('next', 'in_transit', '5T10:20', '5T10:25'), scan('cleared', 'customs', '5T10:00', '5T10:40', 'evri-uk')], 'cleared')).toEqual([]);
+  });
+
+  it('stays news when it is the same step, a further one or a problem', async () => {
+    const early = scan('round', 'out_for_delivery', '5T10:20', '5T10:25');
+    expect(await told([leg, early, scan('van', 'out_for_delivery', '5T10:00', '5T10:40', 'evri-uk')], 'van')).toEqual(['van: Out for delivery']);
+    expect(await told([leg, scan('sorted', 'in_transit', '5T10:20', '5T10:25'), scan('van', 'out_for_delivery', '5T10:00', '5T10:40', 'evri-uk')], 'van'))
+      .toEqual(['van: Out for delivery']);
+    expect(await told([leg, early, scan('held', 'exception', '5T10:00', '5T10:40', 'evri-uk')], 'held')).toEqual(['held: Needs attention']);
+  });
+
+  it('is news again once the parcel moves on after it', async () => {
+    expect(await told([leg, attempt, scan('depot', 'in_transit', '5T11:30', '5T11:35')], 'depot')).toEqual(['depot: On its way']);
+  });
+});
+
+it("tells the owner of a returned parcel that its next scans carry it back", async () => {
+  const back = scan('back', 'returned', '4T20:00', '4T20:30');
+  const trip = scan('trip', 'in_transit', '5T10:00', '5T10:05');
+  expect(await told([leg, back, trip], 'trip')).toEqual(['trip: Return in progress']);
+  // Out for delivery again, it isn't on its way back.
+  expect(await told([leg, back, scan('round', 'out_for_delivery', '5T08:00', '5T08:05'), trip], 'trip')).toEqual(['trip: On its way']);
+});
+
+describe('a delivery told before', () => {
+  const home = scan('home', 'delivered', '4T19:00', '4T19:05');
+
+  it('is no news again without a scan between the two, whichever is dated first', async () => {
+    expect(await told([leg, home, scan('again', 'delivered', '5T10:00', '5T10:05')], 'again')).toEqual([]);
+    expect(await told([leg, { ...home, at: '2026-11-05T10:30:00Z' }, scan('again', 'delivered', '5T10:00', '5T10:35', 'evri-uk')], 'again')).toEqual([]);
+  });
+
+  it('is news again after the parcel went out once more, and once when one check brings two', async () => {
+    const again = scan('again', 'delivered', '5T10:00', '5T10:05');
+    expect(await told([leg, home, scan('round', 'out_for_delivery', '5T08:00', '5T08:05'), again], 'again')).toEqual(['again: It’s arrived']);
+    expect(await told([leg, { ...home, stored: again.stored }, again], 'home', 'again')).toEqual(['again: It’s arrived']);
+    // The other one of a single check may have no notice of its own, as after a correction.
+    expect(await told([leg, { ...home, stored: again.stored }, again], 'again')).toEqual(['again: It’s arrived']);
+  });
+});

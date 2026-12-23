@@ -69,6 +69,11 @@ export function tieOrder(value: unknown): number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : -1;
 }
 
+/** How far along a stage is among `EVENT_STAGE_ORDER`, customs and in transit as one step; -1 for none. */
+export function stepRank(stage: unknown): number {
+  return EVENT_STAGE_ORDER.indexOf(String(stage === 'customs' ? 'in_transit' : stage));
+}
+
 /** A scan of one instant, as `laterAtOneInstant` orders it: its stage and its place in its source's listing (`tie_order`). */
 export interface InstantScan { stage: unknown; tie: unknown }
 
@@ -80,8 +85,7 @@ export interface InstantScan { stage: unknown; tie: unknown }
  */
 export function laterAtOneInstant(left: InstantScan, right: InstantScan): number {
   const progress = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
-  const rank = (stage: unknown) => progress(stage === 'customs' ? 'in_transit' : stage);
-  return rank(right.stage) - rank(left.stage) || tieOrder(right.tie) - tieOrder(left.tie) || progress(right.stage) - progress(left.stage);
+  return stepRank(right.stage) - stepRank(left.stage) || tieOrder(right.tie) - tieOrder(left.tie) || progress(right.stage) - progress(left.stage);
 }
 
 /** What ordering a scan needs: the server's rows and the apps' events both have it. */

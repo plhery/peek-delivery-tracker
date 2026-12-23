@@ -220,6 +220,16 @@ class CarrierCatalogTests {
     }
 
     @Test
+    fun jtThailandNumbersOpenItsOwnPage() {
+        fun link(number: String): String {
+            val parcel = parcel(number, "Example", CarrierId.JAndT, "2026-09-10T12:00:00Z")
+            return catalog.trackingLinks(parcel, AppLanguage.En).first().url
+        }
+        assertEquals("https://www.jtexpress.co.th/service/track?waybillNo=JTTH000000000001", link("JTTH000000000001"))
+        assertTrue(link("JT0000000000001").startsWith("https://www.jtexpress.ph/"))
+    }
+
+    @Test
     fun courierGuyProductTrackingLinks() {
         for ((number, native) in listOf("LD000001" to "LD-000001", "DD000001" to "DD-000001")) {
             val parcel = parcel(number, "Example", CarrierId.TheCourierGuy, "2026-09-10T12:00:00Z")

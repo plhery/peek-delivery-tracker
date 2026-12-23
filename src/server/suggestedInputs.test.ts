@@ -29,6 +29,14 @@ describe('the question about who delivers it', () => {
     expect(withSuggestedInputs(checked, asking('carrierQuestion')).carrier_data).not.toHaveProperty('routing.input_suggested');
     expect(withSuggestedInputs(checked, asking())).toBe(checked);
   });
+
+  it('gives way to the digits when the number is of their carrier alone', () => {
+    // Synthetic, of JD Logistics' shape.
+    const parcel = { ...checked, tracking_number: 'JDV00000012345611' };
+    const served = withSuggestedInputs(parcel, asking('phoneDigits, carrierQuestion'));
+    expect(served.carrier_data).toEqual({ lookup_country_hint: 'FR', routing: { input_suggested: { carrier: 'jd-logistics', field: 'phoneDigits' } } });
+    expect(withSuggestedInputs(parcel, asking('carrierQuestion')).carrier_data).toHaveProperty('routing.carrier_question');
+  });
 });
 
 describe('suggestedPhoneDigits', () => {

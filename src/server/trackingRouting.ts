@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
+import { ABSTAINED_REASONS, carrierErrorReason, PHONE_REASON, refusedNumberCode, selfPacedRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
@@ -114,11 +114,12 @@ export interface RoutedResult {
  * `holder`: the carrier the failure says holds the number's record (RECORD_HOLDERS, sisterHolder). `listed`: the carrier's own
  * answer without history lists the shipment, booked or labelled without a scan, or holds only the steps it wrote
  * ahead of their time (KNOWN_REASONS), so it knows the number. `withheld`: the carrier's own answer holds the number
- * but withholds its scans (WITHHELD_REASON), and is asked again 6 h on, then daily.
+ * but withholds its scans (WITHHELD_REASON), and is asked again 6 h on, then daily. `phone_asked`: the carrier says
+ * nothing about the number without phone digits (PHONE_REASON), kept until it answers something about the number.
  */
 interface Failure {
   count: number; retry_at: string; kind: RoutingFailureKind; user_error?: string; abstained?: true; wrong_number?: true; holder?: string;
-  listed?: true; withheld?: true;
+  listed?: true; withheld?: true; phone_asked?: true;
   /** A carrier's own "not found" right after it answered for the number: a passing miss, not an answer (`fail`). */
   passing?: true;
 }
@@ -1443,10 +1444,13 @@ export class TrackingRouter {
       const holder = universalSource ? undefined
         : RECORD_HOLDERS[carrierErrorReason(error) ?? ''] ?? sisterHolder(provider, number, error);
       const listed = !universalSource && kind === 'no_history' && KNOWN_REASONS.has(carrierErrorReason(error) ?? '');
+      // A lost connection, a rate limit or a bot check since says nothing that changes it.
+      const phoneAsked = !universalSource && (carrierErrorReason(error) === PHONE_REASON
+        || (previous?.phone_asked === true && ['transport', 'rate_limited', 'verification', 'schema'].includes(kind)));
       const failure: Failure = { count, kind, ...(userError ? { user_error: userError } : {}), ...(abstained ? { abstained: true as const } : {}),
         ...(wrongNumber ? { wrong_number: true as const } : {}), ...(holder && holder !== provider ? { holder } : {}),
         ...(listed ? { listed: true as const } : {}), ...(withheld ? { withheld: true as const } : {}),
-        ...(passing ? { passing: true as const } : {}),
+        ...(phoneAsked ? { phone_asked: true as const } : {}), ...(passing ? { passing: true as const } : {}),
         retry_at: iso(unrecognizedFirstDay ? Math.max(retryAt, addedAt + FIRST_ROUND_MS)
           : unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
       if (provider === askedEarly && previous && kind !== 'input_required' && kind !== 'invalid_input') {

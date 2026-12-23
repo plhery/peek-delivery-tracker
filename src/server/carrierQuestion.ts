@@ -80,8 +80,9 @@ function choicesOf(carriers: readonly string[], country: string | null, input: u
  * "Do you know who delivers it?", for a parcel filed under no carrier that a check found nobody to answer for: up to
  * three names to tap, likeliest first, or none when no carrier's numbers look like this one. One that said it knows the
  * number, without a scan or a label that would file the parcel under it, comes first. Nothing says any of them has the
- * parcel. Not asked while a carrier that has it asks for a postcode, nor about a number that is no tracking
- * number, whose note says what to look for. It reads the stored row: the served one no longer tells Peek's own rows apart.
+ * parcel. Not asked while a carrier that has it asks for a postcode, nor when the number is of `suggested`'s alone, the
+ * carrier that shows it only with phone digits (JD Logistics): those are asked for instead. Nor about a number that is no
+ * tracking number, whose note says what to look for. It reads the stored row: the served one no longer tells Peek's own rows apart.
  */
 export function carrierQuestion(row: JsonObject, suggested?: string): ApiCarrierQuestion | undefined {
   const metadata = isRecord(row.carrier_data) ? row.carrier_data : {};
@@ -93,6 +94,7 @@ export function carrierQuestion(row: JsonObject, suggested?: string): ApiCarrier
   const known = Object.entries(isRecord(routing.candidate_probes) ? routing.candidate_probes : {})
     .filter(([, probe]) => isRecord(probe) && probe.known === true).map(([carrier]) => carrier);
   const guess = known.length === 1 ? known[0] : isRecord(routing.likely_carrier) ? routing.likely_carrier.carrier : guessedCarrier(number);
+  if (suggested && detectCarrierMatch(number).carrier === suggested) return undefined;
   if (!number || isPlaceholderNumber(number) || (!guess && !known.length && unansweredShape(normalizeTrackingNumber(number)))) return undefined;
   const country = normalizedLookupCountry(metadata.lookup_country_hint);
   const input = suggested ?? (isRecord(routing.input_suggested) ? routing.input_suggested.carrier : undefined);

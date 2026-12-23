@@ -11540,6 +11540,40 @@ describe('TrackingSyncService', () => {
     }
   });
 
+  it.each(['jd-logistics', 'unknown'])('waits without an error for the phone digits a carrier wants first, under %s', async (carrier) => {
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const asked = () => new IndeterminateError('jd-logistics', 'Shown only with the phone digits', { reason: 'phone_required' });
+    const adapter = { fetch: vi.fn().mockRejectedValue(asked()),
+      fetchUniversal: vi.fn(async (source: string) => { throw new UpstreamHttpError(source, 502); }) };
+    let now = new Date('2026-09-10T12:00:00Z');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    // Synthetic, of JD's shape alone. Its last check failed too, so another failure would show.
+    let parcel: JsonObject = { id: `digits-${carrier}`, carrier, tracking_number: 'JDV00000012345611', current_stage: 'pending',
+      created_at: '2026-09-10T08:00:00Z', carrier_data: { routing: { version: 1, configured_carrier: carrier, consecutive_failures: 2,
+        probe_cursor: 0, discovery_cursor: 0 } } };
+    const check = async (at: string) => {
+      now = new Date(at);
+      const counts = await service.syncPackage(parcel, { trigger: 'package' });
+      const saved = client.updatePackage.mock.calls.at(-1)![1] as JsonObject;
+      parcel = { ...parcel, ...saved };
+      return { counts, saved };
+    };
+    const first = await check('2026-09-10T12:00:00Z');
+    expect(first.counts).toMatchObject({ waiting: 1, errors: 0 });
+    expect(first.saved).toMatchObject({ sync_status: 'waiting', sync_error: null,
+      carrier_data: { routing: { failures: { 'jd-logistics': { kind: 'transport', phone_asked: true } } } } });
+    // A lost connection since changes nothing of it.
+    adapter.fetch.mockRejectedValue(new UpstreamHttpError('jd-logistics', 502));
+    expect((await check('2026-09-10T19:00:00Z')).saved).toMatchObject({ sync_status: 'waiting', sync_error: null });
+    // Once it has the digits, a failure is one again.
+    parcel = { ...parcel, carrier: 'jd-logistics', phone_digits: '0000',
+      carrier_data: { routing: { ...(parcel.carrier_data as { routing: JsonObject }).routing, configured_carrier: 'jd-logistics' } } };
+    expect((await check('2026-09-11T19:00:00Z')).saved).toMatchObject({ sync_status: 'error' });
+  });
+
   it('asks the owner to correct a placeholder number every source refuses, whatever the parcel showed before', async () => {
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),

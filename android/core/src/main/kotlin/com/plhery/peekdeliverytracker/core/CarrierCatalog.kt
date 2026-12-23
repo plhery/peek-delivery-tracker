@@ -3225,6 +3225,11 @@ class CarrierCatalog private constructor(
             if (carrier == CarrierId.MaerskEcommerce && foundationMatches(normalized, "^TYP[A-Z]{3}[A-Z0-9][0-9]{8}$")) {
                 return "https://www.trackyourparcel.eu/"
             }
+            // J&T's page is the Philippine one, which knows none of J&T Thailand's waybills; Thailand's own fills the
+            // number in.
+            if (carrier == CarrierId.JAndT && foundationMatches(normalized, "^JTTH[0-9]{12}$")) {
+                return "https://www.jtexpress.co.th/service/track?waybillNo=$normalized"
+            }
             // Colis Privé's page takes the postcode at the end of a 12-character number, without a space or a country's
             // second letter. A longer number carries its own.
             val code = if (carrier == CarrierId.ColisPrive) {

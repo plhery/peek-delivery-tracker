@@ -4720,7 +4720,11 @@ export class TrackingSyncService {
         const noNews = !refused && previousStage !== 'pending' && answeredWithoutNews(error.routing.failures, carrierId);
         const probe = lookupProbe ?? (isRecord(parcel.carrier_data) ? parcel.carrier_data.delivery_probe : undefined);
         const listed = noNews && isRecord(probe) && probe.listed === true;
-        const failing = (error.stale && !listed) || refused;
+        // A carrier that says nothing about the number without phone digits nobody gave has not failed: the parcel waits,
+        // and its page asks for them where the carrier takes them (suggestedInputs.ts).
+        const phoneAsked = previousStage === 'pending' && !parcelPhoneDigits(parcel, carrierId)
+          && Object.values(error.routing.failures).some((failure) => failure?.phone_asked);
+        const failing = (error.stale && !listed && !phoneAsked) || refused;
         // A carrier that did not know or show the number for two days and could not be asked this time still does not.
         const gaveUp = !refused && previousStage === 'pending' && stoppedWaiting(parcel.sync_error)
           && error.routing.unknown_since?.carrier === carrierId;

@@ -32,6 +32,12 @@ export const CARRIER_DROPS_AFTER_MS = 7 * 24 * 60 * 60 * 1_000;
 export const WITHHELD_REASON = 'tracking_withheld';
 
 /**
+ * A carrier that says nothing about a number without the last 4 digits of the recipient's or sender's phone, whether
+ * or not the number exists (JD Logistics, J&T Thailand): neither a failure nor a sign that it holds the parcel.
+ */
+export const PHONE_REASON = 'phone_required';
+
+/**
  * A carrier's tracking that places the parcel with its group's unit in another
  * country, which the lookup's next step asks: DPD Germany's guest API or app
  * answering for a parcel DPD France now holds. The source answered; the

@@ -138,6 +138,16 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertTrue(try link("1MTESTAAA0000000001").contains("maersk.com"))
     }
 
+    func testJTThailandNumbersOpenItsOwnPage() throws {
+        func link(_ number: String) throws -> String {
+            let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .jAndT,
+                createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            return try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .en).first).url.absoluteString
+        }
+        XCTAssertEqual(try link("JTTH000000000001"), "https://www.jtexpress.co.th/service/track?waybillNo=JTTH000000000001")
+        XCTAssertTrue(try link("JT0000000000001").hasPrefix("https://www.jtexpress.ph/"))
+    }
+
     func testCourierGuyProductTrackingLinks() throws {
         for (number, native) in [("LD000001", "LD-000001"), ("DD000001", "DD-000001")] {
             let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .theCourierGuy,

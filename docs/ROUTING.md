@@ -1202,6 +1202,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   (`packages_forget_phone_digits`). A lookup without an account shares its one-off parcel only
   with lookups that gave the same digits, and only the key holder keeps them when the parcel
   goes to an account.
+  JD Logistics and J&T Thailand say nothing about a number without those digits, whether or not it exists
+  (`phone_required`, `phone_asked` in the routing's failures). Until the digits are given, a parcel without scans
+  waits for them instead of showing a failure, and nothing says the carrier has it. A number of JD's shape alone,
+  filed under no carrier, gets the prompt for the digits rather than "Do you know who delivers it?".
+  J&T Thailand's digits have no field: Peek has no way to ask its tracker with them.
   trans-o-flex shows a parcel only with the postcode and the house number of its delivery address.
   The website's Add, front door and carrier change, and the apps' Add and carrier change, ask for
   both, or for the house number alone when a barcode carries its postcode (`addressForm` in

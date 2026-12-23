@@ -1921,7 +1921,7 @@ struct ChangeCarrierView: View {
                         }
                     } footer: {
                         if let help = requirementsHelp {
-                            Text(help).foregroundStyle(Brand.secondaryText)
+                            Text(marked(help)).foregroundStyle(Brand.secondaryText)
                         }
                     }
                 }
@@ -2181,6 +2181,15 @@ struct ChangeCarrierView: View {
             },
             phoneDigitsRequirement != nil ? localizer.text("add.requirement.phoneDigitsHelp", carrier) : nil,
         ].compactMap { $0 }.joined(separator: "\n").nonEmpty
+    }
+
+    /// The help with what is wrong with the house number typed in ochre, as in Add.
+    private func marked(_ help: String) -> AttributedString {
+        var text = AttributedString(help)
+        if houseNumberWrong, let line = text.range(of: localizer.text("error.houseNumber")) {
+            text[line].foregroundColor = ExperimentalPalette.ochre
+        }
+        return text
     }
 
     /// The provider's request has a field of its own: the carrier takes no postcode.

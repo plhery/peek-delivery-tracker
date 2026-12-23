@@ -252,6 +252,28 @@ describe('reading a forwarded shipping email', () => {
     ]) expect((await readInboundMail(mime({ From: from, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
   });
 
+  it('leaves out of the sender\'s name the note that nobody reads answers', async () => {
+    for (const [name, sender] of [
+      ['Example & Shop (Do Not Reply)', 'Example & Shop'],
+      ['Example Shop [no-reply]', 'Example Shop'],
+      ['Example Shop - Please do not reply', 'Example Shop'],
+      ['Example Shop NoReply', 'Example Shop'],
+      ['Do not reply - Example Shop', 'Example Shop'],
+      ['(No Reply) Example Shop', 'Example Shop'],
+      ['Example Shop (bitte nicht antworten)', 'Example Shop'],
+      ['Example Shop (ne pas répondre)', 'Example Shop'],
+      ['Example Shop – Não responder', 'Example Shop'],
+      ['Example Shop (не отвечать)', 'Example Shop'],
+      ['Customer Support (Do Not Reply)', 'example-shop.com'],
+      ['Do Not Reply', 'example-shop.com'],
+      ['(No-Reply)', 'example-shop.com'],
+      ['Please do not reply', 'example-shop.com'],
+      ['No Reply Needed Cards', 'Needed Cards'],
+      ['Casino Reply', 'Casino Reply'],
+      ['Reply Shop', 'Reply Shop'],
+    ]) expect((await readInboundMail(mime({ From: `"${name}" <no-reply@mail.example-shop.com>`, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
+  });
+
   it('reads the sender an alias service writes into its display name', async () => {
     const read = async (from: string, subject = 'Shipped', body = UPS) => {
       const mail = await readInboundMail(mime({ From: from, To: 'alex@example.net', Subject: subject }, body));

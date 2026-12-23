@@ -9,7 +9,7 @@ import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink, site } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
-import { isRoleName } from './shopName';
+import { isRoleName, withoutReplyNote } from './shopName';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
 export interface InboundMail {
@@ -273,7 +273,7 @@ function cleanLabel(name: string): string {
     .replace(/\s+[([]?via\s+.*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
-  return [...words].slice(0, LABEL_LENGTH).join('').trim();
+  return [...withoutReplyNote(words)].slice(0, LABEL_LENGTH).join('').trim();
 }
 
 /**

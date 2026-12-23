@@ -395,13 +395,27 @@ const TEAM_NAMES = [
   new RegExp(String.raw`^(.+?)(?:\s+|-)(?:${NOTICE_NAMES})$`, 'iu'),
 ];
 
-/** A sender's name that is only its mailbox's part: "Customer Support", "Kundenservice", "Order Updates", "no-reply". */
+/** A sender's name that is only its mailbox's part: "Customer Support", "Kundenservice", "Order Updates". */
 const ROLE_NAME = new RegExp(String.raw`^(?:(?:the|our|your|unser|dein|ihr|notre|votre)\s+)?`
-  + String.raw`(?:${CUSTOMER_SERVICE}|${NOTICE_NAMES}|service|support|help\s?desk|info|sales|(?:do[\s-]?not|no)[\s-]?reply)(?:[\s-]+team)?$`, 'iu');
+  + String.raw`(?:${CUSTOMER_SERVICE}|${NOTICE_NAMES}|service|support|help\s?desk|info|sales)(?:[\s-]+team)?$`, 'iu');
+
+/** That a mailbox reads no answers, in the languages Peek speaks and a few more, as some senders write into their name. */
+const NO_REPLY = String.raw`(?:please\s+)?(?:do[\s-]?not|don['’]?t|no)[\s-]?reply|(?:bitte\s+)?nicht\s+antworten|keine\s+antwort|(?:merci\s+de\s+)?ne\s+pas\s+r[ée]pondre`
+  + String.raw`|no\s+responder|non\s+rispondere|n[ãa]o\s+responder?|(?:prosimy\s+)?nie\s+odpowiada[ćc]|niet\s+beantwoorden|не\s+отвечать|не\s+відповідати|请勿回复`;
+const ONLY_NO_REPLY = new RegExp(String.raw`^[([]?\s*(?:${NO_REPLY})\s*[)\]]?$`, 'iu');
+const NO_REPLY_NOTES = [
+  new RegExp(String.raw`^(.*?\S)\s*(?:[([]\s*(?:${NO_REPLY})\s*[)\]]|(?:[-–—|:,]\s*|\s)(?:${NO_REPLY}))$`, 'iu'),
+  new RegExp(String.raw`^(?:[([]\s*(?:${NO_REPLY})\s*[)\]]|(?:${NO_REPLY})(?=[\s:|–—-]))[\s:|–—-]*(\S.*)$`, 'iu'),
+];
+
+/** The sender's name without the note that nobody reads answers: "Example Shop (Do Not Reply)" is "Example Shop". */
+export function withoutReplyNote(name: string): string {
+  return ONLY_NO_REPLY.test(name) ? name : NO_REPLY_NOTES.reduce((rest, note) => note.exec(rest)?.[1] ?? rest, name);
+}
 
 /** Whether a sender's name says only what its mailbox is for, not who writes: its domain then names the shop. */
 export function isRoleName(sender: string): boolean {
-  return ROLE_NAME.test(sender.trim());
+  return ROLE_NAME.test(sender.trim()) || ONLY_NO_REPLY.test(sender.trim());
 }
 
 function withoutTeam(sender: string, origin: string): string {

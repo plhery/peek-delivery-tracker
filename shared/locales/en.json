@@ -20,6 +20,8 @@
   "add.alreadyExists": "You’re already tracking this parcel.",
   "add.several.added": "Added",
   "add.several.stopped": "Added {{count}} of {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "You’re already tracking these parcels.",
   "add.arriving.title": "Which parcel is this number for?",
   "add.arriving.other": "Another parcel",
   "add.amazonAccount": "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.",

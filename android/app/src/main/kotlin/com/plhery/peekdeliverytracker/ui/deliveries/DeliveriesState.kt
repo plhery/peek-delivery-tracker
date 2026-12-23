@@ -47,6 +47,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryListLayout
 import com.plhery.peekdeliverytracker.core.FirstOpenJourney
 import com.plhery.peekdeliverytracker.core.FirstParcelRequest
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.NumberInText
 import com.plhery.peekdeliverytracker.core.ParcelAddition
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
@@ -342,7 +343,8 @@ internal fun rememberListViewStates(launch: UUID): ListViewStates = ListViewStat
  * ([NoteRequest.saved]), the list of who may deliver it open ([CarrierPickRequest.saved]), its page's Peek AI sheet
  * open ([DeliveriesState.peekAiOpened]), and the name typed so far.
  * Add open is [adding], which the first open over the tabs reads too ([FirstOpen.adding]); a number that came while it
- * was open for an order is [arriving], as the Add it may open ([AddRequest.saved]). The note sheet whose
+ * was open for an order is [arriving], as the Add it may open ([AddRequest.saved]), and those behind it are [waiting].
+ * The note sheet whose
  * person has gone to the camera or a chooser ([noteAway]) is kept past the process too.
  */
 internal class PromptStates(
@@ -355,6 +357,7 @@ internal class PromptStates(
     val sharing: MutableState<String?>,
     val adding: MutableState<String?>,
     val arriving: MutableState<String?>,
+    val waiting: MutableState<List<String>>,
     val noting: MutableState<String?>,
     val peekAi: MutableState<String?>,
     val noteAway: MutableState<NoteAway?>,
@@ -371,6 +374,7 @@ internal fun rememberPromptStates(launch: UUID, adding: MutableState<String?>): 
     sharing = rememberForLaunch<String?>(launch, null),
     adding = adding,
     arriving = rememberForLaunch<String?>(launch, null),
+    waiting = rememberForLaunch(launch, emptyList()),
     noting = rememberForLaunch<String?>(launch, null),
     peekAi = rememberForLaunch<String?>(launch, null),
     noteAway = rememberSaveable(saver = NoteAway.saver) { mutableStateOf<NoteAway?>(null) },
@@ -1016,21 +1020,32 @@ internal class DeliveriesState(
      * name and its whole text (all a share brings, [ParcelAddition.tracking]), as the iPhone's `init(draft:)`; Add
      * already open takes them in place of what it holds, as a paste does (`fill(_:)`, [AddRequest.fill]), once it is
      * not saving. Add open for an order that still waits for its number asks first which parcel it is for ([arriving]).
+     * Of several, the first goes in, or waits so, and Add opens again with each of the others as it closes ([waiting]).
      * Text from a link to a number on the site ([trackLink]) is counted shown in Add (`track-link-shown`), and Add's
      * save then counted too ([saveAddition]).
      */
-    fun addSharedDraft(draft: SharedParcelDraft, trackLink: Boolean = false) {
-        val arrived = AddRequest(
-            UUID.randomUUID(), ParcelAddition.tracking(draft.trackingInput), label = ParcelAddition.label(draft.label), trackLink = trackLink,
-        )
+    fun addSharedDrafts(drafts: List<SharedParcelDraft>, trackLink: Boolean = false) {
         val open = addition
+        val before = arriving ?: open?.takeIf { it.fill != null }
+        val known = (listOfNotNull(before) + waiting).map { it.draft }
+        val arrived = drafts.map {
+            AddRequest(UUID.randomUUID(), ParcelAddition.tracking(it.trackingInput), label = ParcelAddition.label(it.label), trackLink = trackLink)
+        }.filter { it.draft !in known }
+        if (arrived.isEmpty()) return
+        // One that waits for Add to be done keeps its place.
+        if (before != null) {
+            waiting = waiting + arrived
+            return
+        }
+        val first = arrived.first()
+        waiting = arrived.drop(1) + waiting
         when {
-            open == null -> open(arrived, focus = null)
+            open == null -> open(first, focus = null)
             shownOrder(order(open)) != null -> {
-                arriving = arrived
+                arriving = first
                 return
             }
-            else -> fill(open, arrived)
+            else -> fill(open, first)
         }
         if (trackLink) source.action("track-link-shown", spot = TRACK_LINK_SPOT)
     }
@@ -1041,13 +1056,30 @@ internal class DeliveriesState(
 
     /**
      * A number shared or linked while Add was open for an order, until the reader says which parcel it is for
-     * ([answerArriving]); a newer one takes its place. It waits while Add saves.
+     * ([answerArriving]). It waits while Add saves.
      */
     var arriving: AddRequest?
         get() = prompts.arriving.value?.let(AddRequest::from)
         private set(value) {
             prompts.arriving.value = value?.saved
         }
+
+    /** Those that arrived behind one that waits for Add, each for an Add of its own once Add closes ([addWaiting]). */
+    private var waiting: List<AddRequest>
+        get() = prompts.waiting.value.map(AddRequest::from)
+        set(value) {
+            prompts.waiting.value = value.map { it.saved }
+        }
+
+    /** Opens Add with the next number that arrived while it was open, once nothing else is over the list. */
+    fun addWaiting(): Boolean {
+        if (addition != null || additionClosing || showingAccount) return false
+        val next = waiting.firstOrNull() ?: return false
+        waiting = waiting.drop(1)
+        open(next, focus = null)
+        if (next.trackLink) source.action("track-link-shown", spot = TRACK_LINK_SPOT)
+        return true
+    }
 
     /** The order Add gives its number to: none once it took the first of several numbers and a later one failed. */
     fun order(request: AddRequest): UUID? = request.order.takeIf { source.pageWork.beganWith(request.id) == null }
@@ -1069,24 +1101,25 @@ internal class DeliveriesState(
     /**
      * `consumeSharedDraft()`: what another app shared opens Add over the list it reveals the new parcel on, with
      * nothing else over it, as a shared parcel link opens its parcel: what [showList] closes closes but Add, which,
-     * already up, takes the draft ([addSharedDraft]).
+     * already up, takes the draft ([addSharedDrafts]).
      */
-    fun receiveSharedDraft(draft: SharedParcelDraft) {
+    fun receiveSharedDrafts(drafts: List<SharedParcelDraft>) {
+        if (drafts.isEmpty()) return
         closeCovers(keepAdd = true)
         if (!listShown) navigator.pop(emptyList())
-        addSharedDraft(draft)
+        addSharedDrafts(drafts)
     }
 
     /**
      * `consumeTrackLink()`: a link to a number on the site, counted shown in Add, the app's own link to Add, uncounted,
-     * or the shortcut on the app's icon opens Add as what another app shared does ([receiveSharedDraft]). One that
+     * or the shortcut on the app's icon opens Add as what another app shared does ([receiveSharedDrafts]). One that
      * brings no number leaves Add already up as it is, a number typed in it included.
      */
     fun receiveAdd(add: AddLink) {
         if (add.trackingInput.isEmpty() && addition != null) return
         closeCovers(keepAdd = true)
         if (!listShown) navigator.pop(emptyList())
-        addSharedDraft(SharedParcelDraft(trackingInput = add.trackingInput), trackLink = add.trackLink)
+        addSharedDrafts(listOf(SharedParcelDraft(trackingInput = add.trackingInput)), trackLink = add.trackLink)
     }
 
     /**
@@ -1096,7 +1129,7 @@ internal class DeliveriesState(
     fun trackSuggested(number: String, label: String) {
         source.action("parcel-track-suggested")
         showList()
-        addSharedDraft(SharedParcelDraft(label = label, trackingInput = number))
+        addSharedDrafts(listOf(SharedParcelDraft(label = label, trackingInput = number)))
     }
 
     /**
@@ -1281,7 +1314,7 @@ internal class DeliveriesState(
     /**
      * Add's `addTogether()` for `request`: the numbers picked of the several in `form`, one after the other, all named
      * `label`, the first of them for the order Add was opened for ([PageWork.addTogether]). Where one fails, as at the
-     * day's limit, it says how many were added and why it stopped.
+     * day's limit, it says how many were added and why it stopped, with the number where that is what was refused.
      */
     fun addTogether(request: AddRequest, form: ParcelAddition, label: String) {
         val several = form.several
@@ -1292,9 +1325,14 @@ internal class DeliveriesState(
         val order = order(request)
         val reason = if (numbers.size == several.size) "all" else "some"
         val total = form.choice.addedCount(several) + numbers.size
-        val message = { error: Throwable ->
+        val message = { error: Throwable, number: NumberInText? ->
             source.action("add-several-add", DeliveryAnalytics.Outcome.Error, reason = reason)
-            val message = source.errorMessage(error)
+            val why = source.errorMessage(error)
+            val message = if (number == null || (error as? DeliveryApiError)?.refusesNumber != true) {
+                why
+            } else {
+                text("add.several.refused", mapOf("number" to CarrierCatalog.format(number.match.trackingNumber, number.match.carrier), "message" to why))
+            }
             val added = work.several(request.id).addedCount(several)
             if (added == 0) message else text("add.several.stopped", mapOf("count" to added, "total" to total, "message" to message))
         }
@@ -1561,8 +1599,15 @@ internal class DeliveriesState(
     /** A row of a shop's screen in Settings: Settings closes, and its parcel's or order's page opens ([show]). */
     override fun openShopParcel(id: UUID) = show(id)
 
-    /** "Open existing" (`dismiss(); onOpenParcel(id)`, the list's `show(_:)`): Add closes, and the parcel opens. */
-    fun openExisting(parcelId: UUID) = show(parcelId)
+    /**
+     * "Open existing" (`dismiss(); onOpenParcel(id)`, the list's `show(_:)`): Add closes, and the parcel opens. The
+     * numbers that wait for Add come after it.
+     */
+    fun openExisting(parcelId: UUID) {
+        val next = waiting
+        show(parcelId)
+        waiting = next
+    }
 
     /**
      * `show(_:)`: a parcel asked for from outside the list, by a notification, a link or Add's "Open existing", opens on
@@ -1601,6 +1646,7 @@ internal class DeliveriesState(
             closeAdd()
             // A tab left at once never hears that Add has gone ([addClosed]).
             arriving = null
+            waiting = emptyList()
         }
         closeAccount()
         showingFilters = false
@@ -1626,8 +1672,8 @@ internal class DeliveriesState(
 
     /**
      * `addClosed()`, once Add has gone (`request`'s): the card it added comes to the list's middle, the search and
-     * filters that would hide it cleared, while the window is in front. A draft shared while it saved opens Add again
-     * instead.
+     * filters that would hide it cleared, while the window is in front. A draft shared while it saved, or behind another,
+     * opens Add again instead.
      */
     fun addClosed(request: AddRequest?) {
         if (addition != null) return
@@ -1646,6 +1692,7 @@ internal class DeliveriesState(
             open(AddRequest(UUID.randomUUID(), request.draft, label = request.label, trackLink = request.trackLink), focus = null)
             return
         }
+        if (addWaiting()) return
         val parcelId = addedParcel ?: return
         addedParcel = null
         if (!inFront) return

@@ -8,6 +8,8 @@ struct SeveralChoice: Equatable {
     private(set) var leftOut: Set<String> = []
     private(set) var held: Set<String> = []
     private(set) var added: Set<String> = []
+    /// Those refused, which a new try leaves for last.
+    private(set) var refused: Set<String> = []
 
     func standing(of number: String) -> Standing {
         if added.contains(number) { return .added }
@@ -15,9 +17,10 @@ struct SeveralChoice: Equatable {
         return leftOut.contains(number) ? .leftOut : .picked
     }
 
-    /// The numbers the button adds, in the order written.
+    /// The numbers the button adds, in the order written, one refused before after the others.
     func picked(of numbers: [NumberInText]) -> [NumberInText] {
-        numbers.filter { standing(of: $0.normalized) == .picked }
+        let picked = numbers.filter { standing(of: $0.normalized) == .picked }
+        return picked.filter { !refused.contains($0.normalized) } + picked.filter { refused.contains($0.normalized) }
     }
 
     /// How many of `numbers` this Add added.
@@ -32,6 +35,18 @@ struct SeveralChoice: Equatable {
     mutating func hold(_ numbers: some Sequence<String>) { held.formUnion(numbers) }
 
     mutating func add(_ number: String) { added.insert(number) }
+
+    mutating func refuse(_ number: String) { refused.insert(number) }
+}
+
+extension DeliveryAPIError {
+    /// Whether a failed Add is about the number it was given, so that others may still go in, and not about the account
+    /// or the moment, which would refuse any (`refusesNumber` in src/lib/userMessages.ts).
+    var refusesNumber: Bool {
+        guard case .service(let message) = self else { return false }
+        return message.range(of: "allowance is used up|rate.?limit|too many requests|reached its parcel limit|80 characters",
+                             options: [.regularExpression, .caseInsensitive]) == nil
+    }
 }
 
 /// The numbers of a text that names several parcels, all to be added unless the reader leaves one out. One Peek follows

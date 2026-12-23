@@ -56,6 +56,8 @@ final class ParcelStore: ObservableObject {
     /// The ids an account gave the orders it took from this iPhone, by their ids here: Add open for one as the guest signs
     /// in gives it its number all the same.
     private var movedOrders: [UUID: UUID] = [:]
+    /// This iPhone's orders on their way into the account.
+    private var movingOrders: Task<Void, Never>?
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
     @Published private(set) var refreshOutcome: RefreshOutcome?
@@ -1155,6 +1157,11 @@ final class ParcelStore: ObservableObject {
             let language = localizer.language
             Task { await askForDeviceAlerts(language: language) }
         } else {
+            // Kept by a guest who signed in with Add open for it, the order joins the account before its number does.
+            if let orderID, movedOrders[orderID] == nil, deviceOrders.load().contains(where: { $0.id == orderID }) {
+                await bringDeviceOrdersAlong()
+                try session.checkGeneration(generation)
+            }
             // An order's number turns the order into this parcel, which takes its name and note.
             let orderID = orderID.map { movedOrders[$0] ?? $0 }
             let response = if let orderID { try await addNumber(toOrder: orderID, request) } else { try await api.add(request) }
@@ -1168,6 +1175,12 @@ final class ParcelStore: ObservableObject {
         }
         try session.checkGeneration(generation)
         upsert(parcel)
+        // An order that couldn't join the account hands the parcel its shop and note, and goes.
+        if let orderID, session.user != nil, let left = deviceOrders.load().first(where: { $0.id == orderID }),
+           (try? await describe(parcel, shop: left.fromShop?.name, note: left.note)) != nil {
+            deviceOrders.save(deviceOrders.load().filter { $0.id != orderID })
+            DeliveryAnalytics.shared.action("order-number", .success)
+        }
         return parcel
     }
 
@@ -3163,9 +3176,21 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The orders a guest kept on this iPhone join the account, oldest first, with their notes, shops, days and stages,
-    /// each time its list starts, as the parcels do (`claimDeviceParcels`). Each one kept leaves the device; one the account has no room for (409) stays here, for a
-    /// later start to bring; any other failure stops until then. They count as moved, never as orders kept.
+    /// each time its list starts, as the parcels do (`claimDeviceParcels`), or as one gets its number in Add. Each one kept
+    /// leaves the device; one the account has no room for (409) stays here, for a later start to bring; any other failure
+    /// stops until then. They count as moved, never as orders kept.
     func bringDeviceOrdersAlong() async {
+        // One pass at a time: two would bring an order twice.
+        while let movingOrders { await movingOrders.value }
+        let pass = Task {
+            await moveDeviceOrders()
+            movingOrders = nil
+        }
+        movingOrders = pass
+        await pass.value
+    }
+
+    private func moveDeviceOrders() async {
         guard session.user != nil, !isDemo else { return }
         let generation = session.generation
         for order in deviceOrders.load() {

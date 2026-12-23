@@ -2741,6 +2741,7 @@ class DeviceParcelTests {
         marked: Set<String> = emptySet(),
         noteFiles: DeviceNoteFiles? = null,
         adds: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
+        changes: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
         uploads: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
     ): SigningIn {
         val user = AuthUser(id = UUID.randomUUID(), email = "test@example.com", isAnonymous = false)
@@ -2755,6 +2756,7 @@ class DeviceParcelTests {
         val transport = RecordingTransport { request ->
             if (request.method == "POST" && request.path?.endsWith("/files") == true) return@RecordingTransport uploads(request)
             if (request.addsANumber) return@RecordingTransport adds(request)
+            if (request.method == "PATCH") return@RecordingTransport changes(request)
             when (request.method to request.path) {
                 "POST" to "/auth/v1/verify" -> jsonResponse(200, signedIn)
                 "POST" to "/api/packages/claim" -> {
@@ -2791,7 +2793,7 @@ class DeviceParcelTests {
     )
 
     /** An account's orders as the service keeps them, and the orders a guest's phone brings into it. */
-    private class AccountOrders : ParcelOrdersClient {
+    private class AccountOrders(private val full: Boolean = false) : ParcelOrdersClient {
         val requests = mutableListOf<String>()
         var orders = listOf<ParcelOrder>()
 
@@ -2809,6 +2811,7 @@ class DeviceParcelTests {
 
         override suspend fun move(label: String, note: String?, shop: ShopOrder?, archived: Boolean): MovedOrder? {
             requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
+            if (full) return null
             val moved = ParcelOrder(UUID.randomUUID(), label, note, "2026-11-20T10:00:00.000Z", fromShop = ShopNames.fromShop(shop?.name))
             orders = orders + moved
             return MovedOrder(moved.id)
@@ -2986,6 +2989,77 @@ class DeviceParcelTests {
             phone.transport.requests.filter { it.addsANumber }.map { it.path },
         )
         assertEquals(emptyList<ParcelOrder>(), orders.orders(owner))
+        session.forceSignOut()
+    }
+
+    /** Signed in with Add open for an order, its number given before the account's list has started: no order stays beside it. */
+    @Test
+    fun aNumberGivenRightAfterSigningInLeavesNoOrderBeside() = runTest {
+        val account = AccountOrders()
+        val answer = ApiJson.encodeToString(
+            CreatePackageResponse.serializer(), CreatePackageResponse(jobIds = emptyList(), parcel = ParcelLogicTestFixtures.makeParcel()),
+        )
+        val phone = signingIn(emptyList(), AccountRoom(0), backgroundScope, adds = { jsonResponse(201, answer) })
+        DeviceOrders(phone.defaults).save(listOf(shoesOrder))
+        val orders = ParcelOrdersStore(account, DeviceOrders(phone.defaults))
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope, orders)
+        session.verifyCode(email = "test@example.com", code = "123456")
+        orders.show(session.state.ordersOwner)
+
+        store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = shoesOrder.id)
+        assertEquals(
+            listOf("/api/orders/${account.orders.single().id}/number"), phone.transport.requests.filter { it.addsANumber }.map { it.path },
+        )
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(phone.defaults).load())
+        store.start()
+        assertEquals("Moved once", 1, account.requests.count { it.startsWith("move") })
+        session.forceSignOut()
+    }
+
+    /** An account with no room for the order takes its number as any other: the parcel gets the order's note, and the order goes. */
+    @Test
+    fun anOrderTheAccountHasNoRoomForGivesItsParcelItsNoteAndGoes() = runTest {
+        val parcel = ParcelLogicTestFixtures.makeParcel()
+        val sent = mutableListOf<String>()
+        var changing = 500
+        val phone = signingIn(
+            emptyList(), AccountRoom(0), backgroundScope,
+            adds = { request ->
+                if (request.path == "/api/packages") {
+                    jsonResponse(201, ApiJson.encodeToString(CreatePackageResponse.serializer(), CreatePackageResponse(jobIds = emptyList(), parcel = parcel)))
+                } else {
+                    jsonResponse(404, """{"error":"Order not found"}""")
+                }
+            },
+            changes = { request ->
+                synchronized(sent) { sent += request.body!!.decodeToString() }
+                if (changing == 200) jsonResponse(200, ApiJson.encodeToString(Parcel.serializer(), parcel.copy(note = "Size 42"))) else jsonResponse(changing)
+            },
+        )
+        DeviceOrders(phone.defaults).save(listOf(shoesOrder, lampOrder))
+        val orders = ParcelOrdersStore(AccountOrders(full = true), DeviceOrders(phone.defaults))
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope, orders)
+        session.verifyCode(email = "test@example.com", code = "123456")
+        orders.show(session.state.ordersOwner)
+        suspend fun add(order: ParcelOrder) =
+            store.add(trackingNumber = "TESTPARCEL123789", label = order.label, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = order.id)
+
+        // Its note not kept, the order stays with it.
+        add(shoesOrder)
+        assertEquals(listOf(shoesOrder, lampOrder), DeviceOrders(phone.defaults).load())
+        changing = 200
+        add(shoesOrder)
+        assertEquals(listOf(lampOrder), DeviceOrders(phone.defaults).load())
+        assertEquals("Size 42", store.parcels.single().note)
+        // The lamp has nothing to hand over.
+        add(lampOrder)
+        assertEquals(emptyList<ParcelOrder>(), DeviceOrders(phone.defaults).load())
+        assertEquals(2, sent.size)
+        assertTrue(sent.all { "Size 42" in it })
         session.forceSignOut()
     }
 

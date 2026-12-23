@@ -20,6 +20,8 @@
   "add.alreadyExists": "Już śledzisz tę przesyłkę.",
   "add.several.added": "Dodano",
   "add.several.stopped": "Dodano {{count}} z {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Już śledzisz te przesyłki.",
   "add.arriving.title": "Której przesyłki dotyczy ten numer?",
   "add.arriving.other": "Inna przesyłka",
   "add.amazonAccount": "Dostawy Amazon Logistics można zwykle śledzić w sekcji „Twoje zamówienia” na Amazonie.",

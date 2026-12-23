@@ -74,6 +74,7 @@ class SharedDraftTest {
     private val shoes = ParcelOrderFixtures.shoes
     private val ups = "1Z999AA10123456784"
     private val second = "1Z999AA10123456793"
+    private val third = "1Z999AA10123456800"
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 11), email = "reader@example.com"))
 
     private fun show(recreation: Recreation? = null, withParcels: Boolean = false, orders: List<ParcelOrder> = emptyList()) {
@@ -283,6 +284,44 @@ class SharedDraftTest {
         assertEquals(1, received())
     }
 
+    /** Each opens an Add of its own, one after the other, a text shared twice once. */
+    @Test
+    fun draftsSharedWhileAddSavesEachOpenAnAddOfTheirOwn() {
+        show()
+        val held = saveHeld(ups)
+        share(second, label = "Running shoes")
+        comeBack()
+        share(third)
+        share(second)
+        comeBack()
+        held.complete(Unit)
+        settle()
+        assertEquals(second, fieldText(ADD_TRACKING))
+        assertEquals("Running shoes", fieldText(ADD_NAME))
+        tap(ADD_SAVE)
+        assertEquals(listOf(ups, second), source.additions.map { it.trackingNumber })
+        assertEquals(third, fieldText(ADD_TRACKING))
+        assertEquals("", fieldText(ADD_NAME))
+        tap(ADD_CLOSE)
+        assertNull(deliveries.addition)
+        assertEquals(3, received())
+    }
+
+    @Test
+    fun draftsSharedBeforeTheAppOpensComeOneAfterTheOther() {
+        share(ups, label = "Desk lamp")
+        share(second)
+        show()
+        assertEquals(ups, fieldText(ADD_TRACKING))
+        assertEquals("Desk lamp", fieldText(ADD_NAME))
+        tap(ADD_CLOSE)
+        assertEquals(second, fieldText(ADD_TRACKING))
+        assertEquals("", fieldText(ADD_NAME))
+        tap(ADD_CLOSE)
+        assertNull(deliveries.addition)
+        assertEquals(2, received())
+    }
+
     @Test
     fun aDraftSharedWhileAddSavesFillsItWhereTheSaveFails() {
         show()
@@ -362,13 +401,17 @@ class SharedDraftTest {
         settle()
         assertTrue(exists(ADD_ARRIVING))
         assertEquals(1, source.actions.count { it == "add-order-ask-shown" })
-        // A newer one takes its place, and is asked about too.
+        // Another waits for its answer, and opens an Add of its own after this one.
         share(second)
         comeBack()
-        compose.onNodeWithText(CarrierCatalog.format(second, CarrierId.Ups)).assertExists()
+        compose.onNodeWithText(CarrierCatalog.format(ups, CarrierId.Ups)).assertExists()
         tap(ADD_ARRIVING_ORDER)
+        assertEquals(ups, fieldText(ADD_TRACKING))
+        tap(ADD_CLOSE)
+        assertFalse(exists(ADD_ARRIVING))
         assertEquals(second, fieldText(ADD_TRACKING))
-        assertEquals(2, source.actions.count { it == "add-order-ask-shown" })
+        assertNull(deliveries.addition?.order)
+        assertEquals(1, source.actions.count { it == "add-order-ask-shown" })
     }
 
     /** A friend's notification puts Add and its question away: back on the deliveries, Add opens for the order afresh. */

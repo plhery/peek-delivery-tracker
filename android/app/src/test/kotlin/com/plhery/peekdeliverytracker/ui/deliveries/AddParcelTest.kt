@@ -1308,6 +1308,44 @@ class AddParcelTest {
         assertEquals(listOf("all" to DeliveryAnalytics.Outcome.Error, "some" to DeliveryAnalytics.Outcome.Success), countedTogether())
     }
 
+    /** One number is refused: Add says which, it stays ticked, and a new try goes on with the others before it. */
+    @Test
+    fun aNumberRefusedIsNamedAndTriedLastTheNextTime() {
+        val refusal = DeliveryApiError.Service("This is a placeholder, not a real tracking number")
+        show {
+            addedId = null
+            additionFailures = mapOf(ups to refusal)
+        }
+        open()
+        type("UPS $ups\nUPS $second")
+        save()
+        val told = text(
+            "add.several.refused", mapOf("number" to CarrierCatalog.format(ups, CarrierId.Ups), "message" to localizer.errorMessage(refusal)),
+        )
+        assertTrue(told, compose.onAllNodes(hasText(told, substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(emptyList<String>(), source.additions.map { it.trackingNumber })
+        node(numberRowTag(ups)).assertIsOn()
+
+        save()
+        val stopped = text("add.several.stopped", mapOf("count" to 1, "total" to 2, "message" to told))
+        assertTrue(stopped, compose.onAllNodes(hasText(stopped, substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(listOf(second), source.additions.map { it.trackingNumber })
+        node(numberRowTag(ups)).assertIsOn()
+    }
+
+    /** The server alone knew them: Add stays, and TalkBack hears why nothing was added. */
+    @Test
+    fun talkBackHearsThatTheNumbersPickedAreAllFollowedAlready() {
+        show { additionFailures = listOf(ups, second).associateWith { DeliveryApiError.DuplicateTracking(lamp.id) } }
+        open()
+        type("UPS $ups\nUPS $second")
+        compose.assertAnnounced(text("add.several.held"), ADD_ANNOUNCEMENT) { node(ADD_SAVE).performClick() }
+        settle()
+        assertNotNull(deliveries.addition)
+        node(ADD_SAVE).assertIsNotEnabled()
+        for (number in listOf(ups, second)) assertEquals(text("add.alreadyExists"), value(numberRowTag(number)))
+    }
+
     /** The order becomes the first parcel; the others stand beside it under its name, tried again as parcels of their own. */
     @Test
     fun anOrderTakesTheFirstOfSeveralNumbers() {
@@ -1500,7 +1538,9 @@ class AddParcelTest {
         show()
         val found = text("add.foundText", mapOf("number" to CarrierCatalog.format("1Z999AA10123456784", CarrierId.Ups)))
         compose.mainClock.autoAdvance = false
-        compose.runOnUiThread { deliveries.addSharedDraft(SharedParcelDraft(trackingInput = "Your parcel 1Z999AA10123456784 is on its way")) }
+        compose.runOnUiThread {
+            deliveries.addSharedDrafts(listOf(SharedParcelDraft(trackingInput = "Your parcel 1Z999AA10123456784 is on its way")))
+        }
         // Add up, it says nothing yet.
         repeat(30) { if (!exists(ADD_ANNOUNCEMENT)) compose.mainClock.advanceTimeByFrame() }
         compose.assertNothingAnnounced(ADD_ANNOUNCEMENT)

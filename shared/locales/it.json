@@ -20,6 +20,8 @@
   "add.alreadyExists": "Stai già seguendo questo pacco.",
   "add.several.added": "Aggiunto",
   "add.several.stopped": "Aggiunti: {{count}} su {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Stai già seguendo questi pacchi.",
   "add.arriving.title": "Di quale pacco è questo numero?",
   "add.arriving.other": "Un altro pacco",
   "add.amazonAccount": "Le consegne Amazon Logistics si seguono di solito da «I miei ordini» su Amazon.",

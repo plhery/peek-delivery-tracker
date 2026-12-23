@@ -1039,6 +1039,11 @@ class ParcelStore(
             val language = localizer.language
             scope.launch { askForDeviceAlerts(language) }
         } else {
+            // Kept by a guest who signed in with Add open for it, the order joins the account before its number does.
+            if (order != null && orders?.onDevice(order) != null) {
+                session.user?.let { user -> orders.bringAlong(OrdersOwner.Account(user.id)) { session.generation == generation } }
+                session.checkGeneration(generation)
+            }
             val response = if (order != null) addOrderNumber(orders?.current(order) ?: order, request) else api.add(request)
             parcel = response.parcel
             session.checkGeneration(generation)
@@ -1046,7 +1051,20 @@ class ParcelStore(
         }
         session.checkGeneration(generation)
         upsert(parcel)
+        if (session.user != null) order?.let { orders?.onDevice(it) }?.let { takePlace(parcel, it) }
         return parcel
+    }
+
+    /** [order], which couldn't join the account, hands the [parcel] its number led to its shop and note, and goes. */
+    private suspend fun takePlace(parcel: Parcel, order: ParcelOrder) {
+        try {
+            describe(parcel, order.fromShop?.name, order.note)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            return
+        }
+        orders?.numbered(OrdersOwner.Device, order.id)
     }
 
     /**

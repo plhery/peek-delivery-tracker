@@ -112,8 +112,9 @@ questioned, never refused: Add offers the number a lookalike letter suggests, wi
 changes marked, and adding the parcel takes it as typed. A text that names several numbers lists
 them in the order written, each with a tick, and one tap adds those ticked, one after the other
 (`SeveralNumbers.swift`); where one fails, as at the day's limit, Add says how many were added and keeps the
-rest. Add open for an order that waits for its number asks which parcel a number shared then is for
-(`ArrivingNumberQuestion`). An ID of 6 to 40
+rest, and a number that was refused is named and tried last the next time. Add open for an order that waits
+for its number asks which parcel a number shared then is for (`ArrivingNumberQuestion`); others shared
+meanwhile, or while Add saves, each open Add again in their turn. An ID of 6 to 40
 letters alone that no carrier's rule claims is taken as the web's Add takes it (`unrecognized` in
 `shared/reading.json`): asked about by nobody, sent as typed under "Detect automatically" or the
 carrier picked, with a note once the number settles.

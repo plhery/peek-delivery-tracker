@@ -1847,7 +1847,7 @@ struct AddParcelView: View {
 
     /// Adds the numbers picked, one after the other, all under the name given; the first becomes the order this sheet adds
     /// the number of. One followed already is passed over; where one fails, as at the day's limit, those added say so and
-    /// the others stay picked.
+    /// the others stay picked. One that is refused is named, and a new try leaves it for last.
     private func addTogether() {
         let several = several, numbers = picked
         guard numbers.count > 1, !saving else { return }
@@ -1861,8 +1861,10 @@ struct AddParcelView: View {
         lookupsSpent = false
         Task {
             var first: UUID?
+            var trying: NumberInText?
             do {
                 for number in numbers {
+                    trying = number
                     do {
                         let id = try await add(number, to: first == nil ? orderForNumber?.id : nil)
                         first = first ?? id
@@ -1875,6 +1877,7 @@ struct AddParcelView: View {
                 guard let first else {
                     saving = false
                     addingTogether = false
+                    AccessibilityNotification.Announcement.queued(localizer.text("add.several.held")).post()
                     return
                 }
                 onAdded(first)
@@ -1889,7 +1892,12 @@ struct AddParcelView: View {
                 addingTogether = false
                 guard !error.isCancellation else { return }
                 DeliveryAnalytics.shared.action("add-several-add", .error, reason: reason)
-                let message = localizer.errorMessage(error)
+                var message = localizer.errorMessage(error)
+                if let trying, (error as? DeliveryAPIError)?.refusesNumber == true {
+                    choice.refuse(trying.normalized)
+                    let printed = CarrierCatalog.format(trying.match.trackingNumber, carrier: trying.match.carrier)
+                    message = localizer.text("add.several.refused", ["number": printed, "message": message])
+                }
                 let added = choice.addedCount(of: several)
                 errorMessage = added == 0 ? message
                     : localizer.text("add.several.stopped", ["count": added, "total": total, "message": message])

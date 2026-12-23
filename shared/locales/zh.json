@@ -20,6 +20,8 @@
   "add.alreadyExists": "你已经在跟踪这个包裹了。",
   "add.several.added": "已添加",
   "add.several.stopped": "已添加 {{count}} 个，共 {{total}} 个。{{message}}",
+  "add.several.refused": "{{number}}：{{message}}",
+  "add.several.held": "你已经在跟踪这些包裹了。",
   "add.arriving.title": "这个单号是哪个包裹的？",
   "add.arriving.other": "其他包裹",
   "add.amazonAccount": "Amazon Logistics 派送的包裹通常要在 Amazon 的“我的订单”里跟踪。",

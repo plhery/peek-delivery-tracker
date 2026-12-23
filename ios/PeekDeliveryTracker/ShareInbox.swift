@@ -15,8 +15,11 @@ struct SharedParcelDraft: Codable, Identifiable, Equatable {
     }
 }
 
+/// The texts shared into Peek, or named to its Siri action, until the app takes them.
 enum ShareInbox {
     private static let key = "sdt.sharedParcelDraft"
+    /// How many wait at most, the latest ones: Add opens once for each.
+    private static let room = 10
     /// As much text as a share, or a link to a number, brings to Add.
     static let textLimit = 10_000
 
@@ -26,15 +29,19 @@ enum ShareInbox {
         return UserDefaults(suiteName: group)
     }
 
+    /// Keeps `draft` behind those that wait; a text shared again takes the place of the one before.
     @discardableResult
     static func save(_ draft: SharedParcelDraft, defaults: UserDefaults? = defaults) -> Bool {
-        guard let defaults, let data = try? JSONEncoder().encode(draft) else { return false }
+        guard let defaults else { return false }
+        let waiting = stored(defaults.data(forKey: key)).filter { $0.trackingInput != draft.trackingInput }
+        guard let data = try? JSONEncoder().encode(Array((waiting + [draft]).suffix(room))) else { return false }
         defaults.set(data, forKey: key)
         return defaults.data(forKey: key) == data
     }
 
-    static func consume(defaults: UserDefaults? = defaults, now: Date = Date()) -> SharedParcelDraft? {
-        guard let defaults, let data = defaults.data(forKey: key) else { return nil }
+    /// Takes all that wait, in the order they were shared.
+    static func consume(defaults: UserDefaults? = defaults, now: Date = Date()) -> [SharedParcelDraft] {
+        guard let defaults, let data = defaults.data(forKey: key) else { return [] }
         // Consume malformed, legacy and expired drafts too; never replay them on another launch.
         defaults.removeObject(forKey: key)
         return usable(data, now: now)
@@ -42,14 +49,17 @@ enum ShareInbox {
 
     /// Whether a draft waits that `consume` would give, left where it is: the deliveries come forward for it.
     static func isPending(defaults: UserDefaults? = defaults, now: Date = Date()) -> Bool {
-        guard let data = defaults?.data(forKey: key) else { return false }
-        return usable(data, now: now) != nil
+        !usable(defaults?.data(forKey: key), now: now).isEmpty
     }
 
-    private static func usable(_ data: Data, now: Date) -> SharedParcelDraft? {
-        guard let draft = try? JSONDecoder().decode(SharedParcelDraft.self, from: data),
-              (0...600).contains(now.timeIntervalSince(draft.createdAt)),
-              !draft.trackingInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return draft
+    private static func stored(_ data: Data?) -> [SharedParcelDraft] {
+        data.flatMap { try? JSONDecoder().decode([SharedParcelDraft].self, from: $0) } ?? []
+    }
+
+    private static func usable(_ data: Data?, now: Date) -> [SharedParcelDraft] {
+        stored(data).filter {
+            (0...600).contains(now.timeIntervalSince($0.createdAt))
+                && !$0.trackingInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
     }
 }

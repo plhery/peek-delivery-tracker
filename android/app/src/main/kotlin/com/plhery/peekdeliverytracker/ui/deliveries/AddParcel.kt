@@ -747,7 +747,10 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         form.waysShown = true
         source.action("add-ways-shown")
     }
-    AddAnnouncements(error, form.pasteFailures, spokenNotice(addition, localizer, shopNotice), spokenCarrierLine(addition, localizer))
+    AddAnnouncements(
+        error, form.pasteFailures, spokenNotice(addition, localizer, shopNotice), spokenCarrierLine(addition, localizer),
+        held = if (work.allHeld(request.id)) localizer.text("add.several.held") else null,
+    )
 
     // What the title and Add leave the form, which the number's field needs.
     var viewHeight by remember { mutableIntStateOf(0) }
@@ -1343,16 +1346,18 @@ private fun ScanButton(scan: () -> Unit, returnFocus: AccessibilityFocus) {
  * What went wrong, each failed paste again, what Add read with the note under the field, and then the carrier line, read
  * out as they appear (`onChange(of: errorMessage)`, `onChange(of: spokenNotice)`, `onChange(of: spokenCarrierLine)`): of
  * the notice and the line, only what changed, the notice first. Those Add opens with are read once it is up, unless they
- * have changed by then and were read then; never again as the window is made again with them.
+ * have changed by then and were read then; never again as the window is made again with them. So is [held], that the
+ * numbers just picked are all followed already.
  */
 @Composable
-private fun AddAnnouncements(error: String?, pasteFailures: Int, notice: String?, line: String?) {
+private fun AddAnnouncements(error: String?, pasteFailures: Int, notice: String?, line: String?, held: String?) {
     var announcement by remember { mutableStateOf<Announcement?>(null) }
     var openingSaid by rememberSaveable { mutableStateOf(false) }
     val shownError by rememberUpdatedState(error)
     val failures by rememberUpdatedState(pasteFailures)
     val shownNotice by rememberUpdatedState(notice)
     val shownLine by rememberUpdatedState(line)
+    val shownHeld by rememberUpdatedState(held)
     LaunchedEffect(Unit) {
         fun say(words: List<String>) {
             if (words.isNotEmpty()) announcement = Announcement(words.joinToString("\n"), (announcement?.count ?: 0) + 1)
@@ -1372,7 +1377,11 @@ private fun AddAnnouncements(error: String?, pasteFailures: Int, notice: String?
             if (was == null) null else listOfNotNull(now.first.takeIf { it != was.first }, now.second.takeIf { it != was.second })
         }
         // A paste that again finds nothing says so again.
-        merge(snapshotFlow { shownError to failures }.drop(1).mapNotNull { it.first?.let(::listOf) }, read).collect(::say)
+        merge(
+            snapshotFlow { shownError to failures }.drop(1).mapNotNull { it.first?.let(::listOf) },
+            snapshotFlow { shownHeld }.drop(1).mapNotNull { it?.let(::listOf) },
+            read,
+        ).collect(::say)
     }
     Announcements(announcement, ADD_ANNOUNCEMENT) { if (announcement == it) announcement = it.copy(text = "") }
 }

@@ -8,6 +8,7 @@ import XCTest
     private static let ups = "1ZDEMO202600000001"
     private static let post = "LF123436785DE"
     private static let plain = "00000000000001"
+    private static let other = "LF123436794DE"
     private static let message = "Two parcels are on their way: \(ups) and \(post)."
 
     private var defaults: UserDefaults!
@@ -55,6 +56,19 @@ import XCTest
         choice.add(Self.post)
         XCTAssertEqual(choice.standing(of: Self.post), .added)
         XCTAssertEqual(choice.picked(of: numbers), [])
+    }
+
+    func testOneRefusedStaysPickedAndGoesLast() {
+        let numbers = CarrierCatalog.shared.severalNumbers(in: Self.message)
+        var choice = SeveralChoice()
+        choice.refuse(Self.ups)
+        XCTAssertEqual(choice.standing(of: Self.ups), .picked)
+        XCTAssertEqual(choice.picked(of: numbers).map(\.normalized), [Self.post, Self.ups])
+        XCTAssertTrue(DeliveryAPIError.service("This is a placeholder, not a real tracking number").refusesNumber)
+        for error in [DeliveryAPIError.service("This account has reached its parcel limit"), .service("Parcel name must be 80 characters or fewer"),
+                      .allowanceUsed, .rateLimited(60), .serviceFailed(502), .authenticationExpired] {
+            XCTAssertFalse(error.refusesNumber, "\(error)")
+        }
     }
 
     /// `oneOfSeveral` in src/lib/severalNumbers.test.ts.
@@ -142,6 +156,18 @@ import XCTest
         try await press("Add 2 parcels")
         try await wait("Add stayed open") { add.closed }
         XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post, Self.post, Self.plain])
+    }
+
+    func testOneRefusedIsNamedAndTheOthersGoFirstInANewTry() async throws {
+        let add = try await open([Self.ups, Self.post, Self.plain].joined(separator: "\n"))
+        add.refusals[Self.ups] = (400, #"{"error":"This is a placeholder, not a real tracking number"}"#)
+        try await press("Add 3 parcels")
+        let refusal = "\(Self.ups): \(localizer.text("tracking.failure.placeholderNumber"))"
+        try await wait("The number refused isn't named") { self.element(containing: refusal) != nil }
+        try await press("Add 3 parcels")
+        try await wait("What was added isn't told") { self.element(containing: "Added 2 of 3. \(refusal)") != nil }
+        XCTAssertEqual(add.sent.map(\.number), [Self.ups, Self.post, Self.plain, Self.ups])
+        XCTAssertFalse(add.closed)
     }
 
     func testAnOrderTakesTheFirstNumberAndTheOthersStandBesideIt() async throws {
@@ -243,8 +269,8 @@ import XCTest
         }
     }
 
-    /// Over the deliveries, Add keeps what it is adding as another number is shared, then opens again with that one.
-    func testANumberSharedWhileAddSavesOpensAddAgain() async throws {
+    /// Over the deliveries, Add keeps what it is adding as other numbers are shared, then opens again with each of them.
+    func testNumbersSharedWhileAddSavesOpenAddAgain() async throws {
         let inbox = try XCTUnwrap(ShareInbox.defaults)
         let key = "sdt.sharedParcelDraft"
         let waiting = inbox.data(forKey: key)
@@ -276,12 +302,15 @@ import XCTest
         try await press("Add 2 parcels")
         try await wait("Nothing is being added") { opened.sent.count == 1 }
         share("Your parcel \(Self.ups) is on its way")
+        share(Self.other)
         try await Task.sleep(for: .milliseconds(400))
         XCTAssertNotNil(element(ending: Self.post), "Add lost what it was adding")
-        for _ in 0..<3 { held.signal() }
+        for _ in 0..<4 { held.signal() }
         try await press("Add parcel")
-        try await wait("The number shared wasn't added") { opened.sent.count == 3 }
-        XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.plain, Self.ups])
+        try await wait("The first number shared wasn't added") { opened.sent.count == 3 }
+        try await press("Add parcel")
+        try await wait("The second number shared wasn't added") { opened.sent.count == 4 }
+        XCTAssertEqual(opened.sent.map(\.number), [Self.post, Self.plain, Self.ups, Self.other])
     }
 
     // MARK: - Add over a stubbed service

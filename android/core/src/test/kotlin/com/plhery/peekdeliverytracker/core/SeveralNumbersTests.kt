@@ -3,6 +3,8 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Which of several numbers Add adds, and what each is sent with (SeveralNumbersTests.swift), on fictional numbers. */
@@ -28,6 +30,21 @@ class SeveralNumbersTests {
         assertEquals(emptyList<NumberInText>(), choice.picked(numbers))
         // Those of a text read before don't count for this one.
         assertEquals(1, choice.adding(PLAIN).addedCount(numbers))
+    }
+
+    @Test
+    fun oneRefusedStaysPickedAndGoesLast() {
+        val numbers = catalog.severalNumbers(message, null)
+        val choice = SeveralChoice().refusing(UPS)
+        assertEquals(SeveralChoice.Standing.Picked, choice.standing(UPS))
+        assertEquals(listOf(POST, UPS), choice.picked(numbers).map { it.normalized })
+        assertTrue(DeliveryApiError.Service("This is a placeholder, not a real tracking number").refusesNumber)
+        for (error in listOf(
+            DeliveryApiError.Service("This account has reached its parcel limit"), DeliveryApiError.Service("Parcel name must be 80 characters or fewer"),
+            DeliveryApiError.AllowanceUsed(), DeliveryApiError.ServiceFailed(502), DeliveryApiError.InvalidResponse(),
+        )) {
+            assertFalse("$error", error.refusesNumber)
+        }
     }
 
     @Test

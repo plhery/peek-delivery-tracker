@@ -5,6 +5,7 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
 
 // ShareInbox.swift, and SharedContent's rules from ShareViewController.swift.
 
@@ -18,14 +19,17 @@ data class SharedParcelDraft(
 )
 
 /**
- * `ShareInbox`: the draft the share card saves and the app's window takes, under the iPhone's key. The iPhone keeps it
- * in its app group, which its extension shares; the card here is the app's own, so it is in the app's own defaults.
+ * `ShareInbox`: the drafts the share card saves and the app's window takes, under the iPhone's key. The iPhone keeps them
+ * in its app group, which its extension shares; the card here is the app's own, so they are in the app's own defaults.
  */
 object ShareInbox {
     const val key = "sdt.sharedParcelDraft"
 
     /** How long a draft waits, in seconds: "Open Peek within 10 minutes". */
     private const val lifetime = 600.0
+
+    /** How many wait at most, the latest ones: Add opens once for each. */
+    private const val room = 10
 
     /** As the iPhone's JSONEncoder writes the draft: every key, the date as seconds since 2001. */
     @Serializable
@@ -36,10 +40,16 @@ object ShareInbox {
         @Serializable(with = ReferenceDateSerializer::class) val createdAt: Instant,
     )
 
-    /** `save(_:defaults:)`: true once the draft reads back as it was written. */
+    private val storedList = ListSerializer(Stored.serializer())
+
+    /**
+     * `save(_:defaults:)`: keeps `draft` behind those that wait, a text shared again in place of the one before; true
+     * once they read back as they were written.
+     */
     fun save(draft: SharedParcelDraft, defaults: UserDefaults): Boolean {
+        val waiting = stored(defaults.data(forKey = key)).filter { it.trackingInput != draft.trackingInput }
         val data = try {
-            JsonEncoder().encode(Stored.serializer(), Stored(draft.id, draft.label, draft.trackingInput, draft.createdAt))
+            JsonEncoder().encode(storedList, (waiting + Stored(draft.id, draft.label, draft.trackingInput, draft.createdAt)).takeLast(room))
         } catch (_: Exception) {
             return false
         }
@@ -48,11 +58,12 @@ object ShareInbox {
     }
 
     /**
-     * `consume(defaults:now:)`: the draft, once, where it is 0 to 600 seconds old and has text. Any draft is taken away,
-     * malformed, from an older version or expired too, so none comes back on another launch.
+     * `consume(defaults:now:)`: the drafts that wait, once, in the order they were shared, where each is 0 to 600 seconds
+     * old and has text. Any draft is taken away, malformed, from an older version or expired too, so none comes back on
+     * another launch.
      */
-    fun consume(defaults: UserDefaults, now: Instant = AppClock.now()): SharedParcelDraft? {
-        val data = defaults.data(forKey = key) ?: return null
+    fun consume(defaults: UserDefaults, now: Instant = AppClock.now()): List<SharedParcelDraft> {
+        val data = defaults.data(forKey = key) ?: return emptyList()
         defaults.removeObject(forKey = key)
         return usable(data, now)
     }
@@ -60,29 +71,29 @@ object ShareInbox {
     /** `isPending(defaults:now:)`: whether a draft waits that [consume] would give, left where it is. */
     fun isPending(defaults: UserDefaults, now: Instant = AppClock.now()): Boolean {
         val data = defaults.data(forKey = key) ?: return false
-        return usable(data, now) != null
+        return usable(data, now).isNotEmpty()
     }
 
     /**
-     * Takes away a draft [consume] would refuse, leaving one that is still waiting. The process calls it as it starts,
+     * Takes away the drafts where [consume] would refuse them all, leaving any still waiting. The process calls it as it starts,
      * for a widget, a push or background work as much as for the window, so shared text that Add never took doesn't
      * stay on the phone until the app next opens.
      */
     fun discardStale(defaults: UserDefaults, now: Instant = AppClock.now()) {
         val data = defaults.data(forKey = key) ?: return
-        if (usable(data, now) == null) defaults.removeObject(forKey = key)
+        if (usable(data, now).isEmpty()) defaults.removeObject(forKey = key)
     }
 
-    private fun usable(data: ByteArray, now: Instant): SharedParcelDraft? {
-        val stored = try {
-            decodeJson(Stored.serializer(), data)
-        } catch (_: Exception) {
-            return null
-        }
-        val age = now.timeIntervalSinceReferenceDate - stored.createdAt.timeIntervalSinceReferenceDate
-        if (age !in 0.0..lifetime || stored.trackingInput.trimmingWhitespacesAndNewlines().isEmpty()) return null
-        return SharedParcelDraft(stored.id, stored.label, stored.trackingInput, stored.createdAt)
+    private fun stored(data: ByteArray?): List<Stored> = try {
+        if (data == null) emptyList() else decodeJson(storedList, data)
+    } catch (_: Exception) {
+        emptyList()
     }
+
+    private fun usable(data: ByteArray, now: Instant): List<SharedParcelDraft> = stored(data).filter {
+        val age = now.timeIntervalSinceReferenceDate - it.createdAt.timeIntervalSinceReferenceDate
+        age in 0.0..lifetime && it.trackingInput.trimmingWhitespacesAndNewlines().isNotEmpty()
+    }.map { SharedParcelDraft(it.id, it.label, it.trackingInput, it.createdAt) }
 }
 
 /** `SharedContent`: what was shared, the item's title for the parcel's name, and its links and text, each once, one to a line. */

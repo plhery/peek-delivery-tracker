@@ -409,6 +409,8 @@ private struct DeliveryListView: View {
     /// A number shared or linked while Add was open, until Add, done saving, takes it, or the reader says which parcel it
     /// is for where Add is open for an order.
     @State private var arriving: ArrivingNumber?
+    /// Those that arrived behind it, each for Add once it closes.
+    @State private var waiting: [ArrivingNumber] = []
     /// Add's offer of Import from shops, or one of its other ways, was tapped: Settings opens on its page once Add has
     /// gone.
     @State private var settingsAfterAdd = false
@@ -656,7 +658,7 @@ private struct DeliveryListView: View {
             add(request)
         }
         .sheet(isPresented: filtersShown(asPopover: false)) { filters }
-        .sheet(isPresented: $showingAccount) {
+        .sheet(isPresented: $showingAccount, onDismiss: addNext) {
             AccountView()
                 .environmentObject(store)
                 .environmentObject(session)
@@ -971,6 +973,7 @@ private struct DeliveryListView: View {
     private func putAway() {
         showingAdd = false
         arriving = nil
+        waiting = []
         showingAccount = false
         showingFilters = false
         sitePage = nil
@@ -1088,7 +1091,7 @@ private struct DeliveryListView: View {
     }
 
     private var addParcel: some View {
-        AddParcelView(draft: sharedDraft, order: numberFor, arriving: arriving, scanning: scanning, onOpenParcel: show, onAdded: { id in
+        AddParcelView(draft: sharedDraft, order: numberFor, arriving: arriving, scanning: scanning, onOpenParcel: showFromAdd, onAdded: { id in
             trackLinkAdd.added(from: sharedDraft)
             if showingAdd && scenePhase == .active { addedParcelID = id }
         }, onArriving: answerArriving, onKept: showKept, onImport: importFromShop, onWay: openWay)
@@ -1096,6 +1099,13 @@ private struct DeliveryListView: View {
             .environmentObject(store)
             .environmentObject(session)
             .environmentObject(localizer)
+    }
+
+    /// A parcel Add found in Peek already, in front: the numbers that wait for Add come after it.
+    private func showFromAdd(_ parcelID: UUID) {
+        let next = waiting
+        show(parcelID)
+        waiting = next
     }
 
     /// Fills Add with a number that arrived: the order's own, or another parcel's, for which Add starts afresh.
@@ -1113,14 +1123,31 @@ private struct DeliveryListView: View {
 
     /// Opens Add with a number shared or linked, over the list it reveals the new parcel on, in front from any tab. Add
     /// already open takes it once it is not saving (`ArrivingNumberQuestion`): in place of what it holds, or, open for an
-    /// order, asking first which parcel the number is for, unless the order took one of several already.
-    private func receive(_ arrived: ArrivingNumber) {
+    /// order, asking first which parcel the number is for, unless the order took one of several already. Of several, the
+    /// first goes in, and Add opens again with each of the others as it closes.
+    private func receive(_ arrived: [ArrivingNumber]) {
+        guard !arrived.isEmpty else { return }
         let open = showingAdd
+        // One that waits for Add to be done keeps its place, and a text that comes twice is one.
+        var line: [ArrivingNumber] = []
+        for number in arriving.map({ [$0] + waiting + arrived }) ?? arrived + waiting
+        where !line.contains(where: { $0.draft.trackingInput == number.draft.trackingInput }) { line.append(number) }
         if !open || !store.orders.contains(where: { $0.id == numberFor?.id }) {
             showList()
             showingAdd = true
         }
-        if open { arriving = arrived } else { fill(arrived) }
+        let first = line.removeFirst()
+        if open { arriving = first } else { fill(first) }
+        waiting = line
+    }
+
+    /// Opens Add with the next number that arrived while it was open, once nothing else is over the list.
+    private func addNext() {
+        guard !showingAdd, let next = arriving ?? waiting.first else { return }
+        if arriving == nil { waiting.removeFirst() }
+        arriving = nil
+        fill(next)
+        showingAdd = true
     }
 
     /// The orders and waits for a shop Add just kept show in the list, as a parcel just added does.
@@ -1155,15 +1182,11 @@ private struct DeliveryListView: View {
     private func addClosed() {
         scanning = false
         numberFor = nil
-        // Add was saving as another number arrived: it opens again with that one.
-        if let arrived = arriving {
-            arriving = nil
-            fill(arrived)
-            showingAdd = true
-        }
         if settingsAfterAdd {
             settingsAfterAdd = false
             showingAccount = true
+        } else {
+            addNext()
         }
         if let id = addedParcelID, scenePhase == .active {
             // The card comes into view without a word, so VoiceOver says it was added once it has read where it is back to.
@@ -2298,16 +2321,16 @@ private struct DeliveryListView: View {
 
     /// Text shared into Peek: Add, as a shared parcel link opens its parcel.
     private func consumeSharedDraft() {
-        guard let draft = ShareInbox.consume() else { return }
-        DeliveryAnalytics.shared.action("parcel-share-received")
-        receive(ArrivingNumber(draft: draft))
+        let drafts = ShareInbox.consume()
+        for _ in drafts { DeliveryAnalytics.shared.action("parcel-share-received") }
+        receive(drafts.map { ArrivingNumber(draft: $0) })
     }
 
     /// A link to a number, or the app's own link to Add: Add, filled with the number, or empty when the link names none.
     private func consumeTrackLink() {
         guard let link = TrackLinks.consume() else { return }
         if let number = link.trackingInput.nonEmpty {
-            receive(ArrivingNumber(draft: SharedParcelDraft(trackingInput: number), counted: link.counted))
+            receive([ArrivingNumber(draft: SharedParcelDraft(trackingInput: number), counted: link.counted)])
         } else {
             showList()
             sharedDraft = nil
@@ -2342,7 +2365,7 @@ private struct DeliveryListView: View {
         case .add(let request)?:
             bringForward()
             if showingAdd, let draft = request.draft {
-                receive(ArrivingNumber(draft: draft))
+                receive([ArrivingNumber(draft: draft)])
             } else {
                 add(request)
             }
@@ -2359,6 +2382,7 @@ private struct DeliveryListView: View {
         let elsewhere = !listShown || showingAdd || showingAccount || showingFilters || sitePage != nil || prompts.covers
         showingAdd = false
         arriving = nil
+        waiting = []
         showingAccount = false
         showingFilters = false
         sitePage = nil

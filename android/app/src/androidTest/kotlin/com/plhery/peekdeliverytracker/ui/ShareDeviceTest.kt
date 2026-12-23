@@ -35,7 +35,7 @@ import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -178,7 +178,7 @@ class ShareDeviceTest {
             assertEquals(copy.text("shareExtension.title"), title.toString())
             compose.onNodeWithTag(SHARE_CLOSE).performClick()
             compose.waitUntil(5_000) { !exists(SHARE_CARD) && cards().isEmpty() }
-            assertNull("Nothing saved", ShareInbox.consume(defaults))
+            assertTrue("Nothing saved", ShareInbox.consume(defaults).isEmpty())
         } finally {
             if (before != null) defaults.set(before, forKey = AppLanguage.storageKey) else defaults.removeObject(forKey = AppLanguage.storageKey)
         }

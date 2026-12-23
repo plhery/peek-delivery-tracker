@@ -262,6 +262,17 @@ sealed class DeliveryApiError(message: String) : Exception(message) {
     class AllowanceUsed : DeliveryApiError("Today’s tracking allowance is used up. Try again tomorrow.")
     class Service(val serviceMessage: String) : DeliveryApiError(serviceMessage)
     class ServiceFailed(val status: Int) : DeliveryApiError("Delivery service failed ($status).")
+
+    /**
+     * Whether a failed Add is about the number it was given, so that others may still go in, and not about the account
+     * or the moment, which would refuse any (`refusesNumber` in src/lib/userMessages.ts).
+     */
+    val refusesNumber: Boolean get() = this is Service && !anyNumber.containsMatchIn(serviceMessage)
+
+    private companion object {
+        val anyNumber =
+            Regex("allowance is used up|rate.?limit|too many requests|reached its parcel limit|80 characters", RegexOption.IGNORE_CASE)
+    }
 }
 
 /** What the edge in front of the server says about a maintenance: announced or not, and the end it gave, if any. */

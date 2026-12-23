@@ -575,19 +575,34 @@ final class ShareInboxTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: "share-inbox-tests") }
         let now = Date()
         let draft = SharedParcelDraft(trackingInput: "12345678", createdAt: now)
-        XCTAssertNil(ShareInbox.consume(defaults: defaults, now: now))
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now), [])
         XCTAssertFalse(ShareInbox.isPending(defaults: defaults, now: now))
         XCTAssertTrue(ShareInbox.save(draft, defaults: defaults))
         // Seen waiting, it stays for the deliveries to take.
         XCTAssertTrue(ShareInbox.isPending(defaults: defaults, now: now))
         XCTAssertTrue(ShareInbox.isPending(defaults: defaults, now: now))
         XCTAssertFalse(ShareInbox.isPending(defaults: defaults, now: now.addingTimeInterval(601)))
-        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now), draft)
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now), [draft])
         XCTAssertFalse(ShareInbox.isPending(defaults: defaults, now: now))
-        XCTAssertNil(ShareInbox.consume(defaults: defaults, now: now))
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now), [])
         ShareInbox.save(draft, defaults: defaults)
-        XCTAssertNil(ShareInbox.consume(defaults: defaults, now: now.addingTimeInterval(601)))
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now.addingTimeInterval(601)), [])
         XCTAssertNil(defaults.data(forKey: "sdt.sharedParcelDraft"))
+    }
+
+    func testDraftsSavedOneAfterTheOtherAllWait() {
+        let defaults = UserDefaults(suiteName: "share-inbox-several-tests")!
+        defer { defaults.removePersistentDomain(forName: "share-inbox-several-tests") }
+        let now = Date()
+        func draft(_ text: String, _ age: TimeInterval) -> SharedParcelDraft {
+            SharedParcelDraft(trackingInput: text, createdAt: now.addingTimeInterval(-age))
+        }
+        let (old, first, again, second) = (draft("11111111", 700), draft("12345678", 30), draft("12345678", 20), draft("87654321", 10))
+        for shared in [old, first, second, again] { XCTAssertTrue(ShareInbox.save(shared, defaults: defaults)) }
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now), [second, again], "The one shared twice waits once")
+        XCTAssertFalse(ShareInbox.isPending(defaults: defaults, now: now))
+        for number in 0..<14 { ShareInbox.save(draft("\(number)", 0), defaults: defaults) }
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now).map(\.trackingInput), (4..<14).map(String.init))
     }
 
     func testDiscardLegacyUnconfirmedAndMalformedDrafts() {
@@ -595,7 +610,7 @@ final class ShareInboxTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: "share-inbox-legacy-tests") }
         for data in [Data("broken".utf8), Data("{\"id\":\"00000000-0000-4000-8000-000000000001\",\"label\":\"\",\"trackingInput\":\"12345678\"}".utf8)] {
             defaults.set(data, forKey: "sdt.sharedParcelDraft")
-            XCTAssertNil(ShareInbox.consume(defaults: defaults))
+            XCTAssertEqual(ShareInbox.consume(defaults: defaults), [])
             XCTAssertNil(defaults.data(forKey: "sdt.sharedParcelDraft"))
         }
     }

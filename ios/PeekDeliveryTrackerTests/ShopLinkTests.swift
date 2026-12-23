@@ -251,8 +251,8 @@ final class ShopLinkTests: XCTestCase {
     func testASharedLinkGoesTheWayAPastedOneDoes() throws {
         // The share extension's hand-off, unchanged: the draft waits in the App Group and is gone once Add takes it.
         XCTAssertTrue(ShareInbox.save(SharedParcelDraft(label: "Coat", trackingInput: "Your H&M order\nFollow package: \(Self.link)"), defaults: defaults))
-        let draft = try XCTUnwrap(ShareInbox.consume(defaults: defaults))
-        XCTAssertNil(ShareInbox.consume(defaults: defaults))
+        let draft = try XCTUnwrap(ShareInbox.consume(defaults: defaults).first)
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults), [])
 
         // Add opens on it as on a paste: its link alone is read, at once.
         let field = ShopLinkField(arriving: draft.trackingInput)

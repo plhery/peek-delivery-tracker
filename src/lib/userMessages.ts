@@ -53,6 +53,14 @@ export function userErrorKey(error: unknown): MessageKey | null {
   return null;
 }
 
+/** What a failed Add says of the account or the moment, which would refuse any number. */
+const ANY_NUMBERS: ReadonlySet<MessageKey | null> = new Set<MessageKey>([
+  'maintenance.short', 'error.signIn', 'error.allowanceUsed', 'error.rateLimited', 'linkapp.full', 'error.nameTooLong', 'error.connection',
+]);
+
+/** Whether a failed Add is about the number it was given, so that others may still go in. */
+export const refusesNumber = (error: unknown): boolean => !ANY_NUMBERS.has(userErrorKey(error));
+
 /** What a failed restore says; a full account's then has nothing to "add". */
 const RESTORE_FAILURES: ReadonlySet<MessageKey> = new Set(['detail.restoreFailed', 'order.restoreFailed']);
 

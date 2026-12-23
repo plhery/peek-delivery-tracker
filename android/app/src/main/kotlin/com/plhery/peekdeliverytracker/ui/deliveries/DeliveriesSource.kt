@@ -1202,6 +1202,7 @@ class PageWork {
     private val choices = mutableStateMapOf<UUID, SeveralChoice>()
     private val together = mutableStateMapOf<UUID, Unit>()
     private val beginnings = mutableStateMapOf<UUID, UUID>()
+    private val heldAll = mutableStateMapOf<UUID, Unit>()
     private val exports = mutableStateMapOf<UUID, File>()
     private val emailChoices = mutableStateMapOf<UUID, EmailChoice>()
     private val emailFailures = mutableStateMapOf<UUID, Unit>()
@@ -1322,6 +1323,9 @@ class PageWork {
     /** Whether the Add sheet with `id` adds several numbers, one after the other. */
     fun addingTogether(id: UUID): Boolean = id in together
 
+    /** Whether the numbers the Add sheet with `id` tried last were all followed already. */
+    fun allHeld(id: UUID): Boolean = id in heldAll
+
     /** The first parcel of several the Add sheet with `id` added before a later one failed. */
     fun beganWith(id: UUID): UUID? = beginnings[id]
 
@@ -1333,31 +1337,35 @@ class PageWork {
     /**
      * Add's `addTogether()` for the sheet with `id`: [add] adds each of [numbers] in `scope` while the sheet waits, and
      * hears whether none was added yet. One followed already is passed over; where one fails, those added say so and the
-     * others stay picked ([several]). Once [done], the sheet leaves for the first of those added ([added]), or stays
-     * where all of them were followed already.
+     * others stay picked ([several]), the one refused for last. `message` words why, with the number that failed. Once
+     * [done], the sheet leaves for the first of those added ([added]), or stays where all of them were followed already
+     * ([allHeld]).
      */
     fun addTogether(
         id: UUID,
         numbers: List<NumberInText>,
         scope: CoroutineScope,
-        message: (Throwable) -> String,
+        message: (Throwable, NumberInText?) -> String,
         done: () -> Unit,
         add: suspend (NumberInText, first: Boolean) -> UUID,
     ) {
         if (working(id)) return
         duplicates -= id
         spent -= id
+        heldAll -= id
         together[id] = Unit
+        var trying: NumberInText? = null
         run(
             id, scope,
             message = { error ->
                 if (error is DeviceLookupsSpent && working(id)) spent[id] = Unit
-                message(error)
+                message(error, trying)
             },
         ) {
             var first: UUID? = null
             try {
                 for (number in numbers) {
+                    trying = number
                     try {
                         val parcelId = add(number, first == null)
                         first = first ?: parcelId
@@ -1368,12 +1376,15 @@ class PageWork {
                 }
             } catch (error: Exception) {
                 if (first != null && working(id)) beginnings[id] = first
+                val refused = trying?.takeIf { (error as? DeliveryApiError)?.refusesNumber == true }
+                if (refused != null && working(id)) choices[id] = several(id).refusing(refused.normalized)
                 throw error
             } finally {
                 together -= id
             }
             done()
-            if (first != null && working(id)) additions[id] = first
+            if (!working(id)) return@run
+            if (first != null) additions[id] = first else heldAll[id] = Unit
         }
     }
 
@@ -1469,6 +1480,7 @@ class PageWork {
         duplicates -= pageId
         choices -= pageId
         beginnings -= pageId
+        heldAll -= pageId
         exports -= pageId
         emailChoices -= pageId
         emailFailures -= pageId
@@ -1493,12 +1505,12 @@ class PageWork {
  * A friend a link asked for (`friend/<uuid>`) waits here too, for the window's root to take ([friend]), and Add with
  * the text a link gave (`add?tracking=<text>`, or a link to a number on the site, `/track#<number>`), for the
  * deliveries ([add]). The tabs bring the deliveries forward for what another app shared too, while it waits
- * ([sharedDraftWaits]), for them to take ([consumeSharedDraft]).
+ * ([sharedDraftWaits]), for them to take ([consumeSharedDrafts]).
  */
 class DeliveriesInbox(
     parcel: UUID? = null,
     private val parcelLink: (String) -> Boolean = { false },
-    private val sharedDrafts: () -> SharedParcelDraft? = { null },
+    private val sharedDrafts: () -> List<SharedParcelDraft> = { emptyList() },
     friend: UUID? = null,
     private val invitationLink: (String) -> Boolean = { false },
     private val opened: () -> Unit = {},
@@ -1695,9 +1707,9 @@ class DeliveriesInbox(
     }
 
     /** `ShareInbox.consume()`: what another app shared with this one through the share card, for Add, once ([sharedDrafts]). */
-    fun consumeSharedDraft(): SharedParcelDraft? = sharedDrafts()
+    fun consumeSharedDrafts(): List<SharedParcelDraft> = sharedDrafts()
 
-    /** `ShareInbox.isPending()`: whether what another app shared waits for [consumeSharedDraft], left where it is. */
+    /** `ShareInbox.isPending()`: whether what another app shared waits for [consumeSharedDrafts], left where it is. */
     fun sharedDraftWaits(): Boolean = sharedDraftWaiting()
 
     companion object {
@@ -1728,7 +1740,7 @@ class DeliveriesInbox(
          */
         fun of(
             activity: ComponentActivity,
-            sharedDrafts: () -> SharedParcelDraft? = { null },
+            sharedDrafts: () -> List<SharedParcelDraft> = { emptyList() },
             sharedDraftWaiting: () -> Boolean = { false },
             parcelLink: (String) -> Boolean = { false },
             invitationLink: (String) -> Boolean = { false },

@@ -2,7 +2,7 @@ import { amazonOrdersUrl, isAmazonTrackingNumber, requiresAmazonAccount } from '
 import type { AddWay } from '../lib/addWays';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
-import { userErrorMessage } from '../lib/userMessages';
+import { refusesNumber, userErrorMessage } from '../lib/userMessages';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -224,10 +224,15 @@ export function AddParcelSheet({
   const [leftOut, setLeftOut] = useState<ReadonlySet<string>>(new Set());
   /** Those a try that then failed has added already. */
   const [addedNow, setAddedNow] = useState<ReadonlySet<string>>(new Set());
+  /** Those refused, which a new try leaves for last. */
+  const [refusedNumbers, setRefusedNumbers] = useState<ReadonlySet<string>>(new Set());
+  /** The text whose picked numbers were all followed already. */
+  const [heldText, setHeldText] = useState<string | null>(null);
   /** The order became one of them: what is added after it is a parcel of its own. */
   const orderTaken = useRef(false);
   const held = (number: string) => Boolean(heldNumbers?.has(number)) || addedNow.has(number);
-  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !held(normalized));
+  const pickedNumbers = several.filter(({ normalized }) => !leftOut.has(normalized) && !held(normalized))
+    .sort((a, b) => Number(refusedNumbers.has(a.normalized)) - Number(refusedNumbers.has(b.normalized)));
   const alone = pickedNumbers.length === 1 ? pickedNumbers[0] : undefined;
   const together = several.length > 0 && !alone;
   const severalCounted = useRef(false);
@@ -507,16 +512,22 @@ export function AddParcelSheet({
     }
   }
 
-  /** Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. */
+  /**
+   * Adds the numbers picked, one after the other, all under the name given; one followed already is passed over. It stops
+   * at one that is refused, names it, and leaves it for last in a new try.
+   */
   async function addTogether() {
     if (saving || !pickedNumbers.length) return;
     setSaving(true);
     setError(null);
+    setHeldText(null);
     const reason = pickedNumbers.length === several.length ? 'all' : 'some';
     let first: string | null = null;
     let added = 0;
+    let trying: (typeof pickedNumbers)[number] | undefined;
     try {
       for (const number of pickedNumbers) {
+        trying = number;
         try {
           const parcel = await onAdd({
             ...oneOfSeveral(number, postcodes, region),
@@ -537,11 +548,19 @@ export function AddParcelSheet({
       if (added) {
         saved.current = first;
         onClose();
-      } else setSaving(false);
+      } else {
+        setHeldText(trackingInputValue);
+        setSaving(false);
+      }
     } catch (err) {
       trackAction('add-several-add', 'error', undefined, reason);
       if (!mounted.current) return;
-      setError(userErrorMessage(err, t, 'add.failed'));
+      const message = userErrorMessage(err, t, 'add.failed');
+      const number = trying && refusesNumber(err) ? trying : undefined;
+      if (number) setRefusedNumbers((current) => new Set(current).add(number.normalized));
+      setError(number
+        ? t('add.several.refused', { number: formatTrackingNumber(number.match.trackingNumber, number.match.carrier), message })
+        : message);
       setSaving(false);
     }
   }
@@ -720,6 +739,7 @@ export function AddParcelSheet({
                   if (checked) next.delete(number); else next.add(number);
                   return next;
                 })} />}
+              {several.length > 0 && <p className="sr-only" role="status">{heldText === trackingInputValue && !pickedNumbers.length ? t('add.several.held') : ''}</p>}
               {!trackingNumber && !together && <ShopLinkNotice reading={shopLink.reading} signedIn={Boolean(apiAuth)} />}
               {pickupNotice && (
                 <div className="add-parcel-notice">

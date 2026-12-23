@@ -20,6 +20,8 @@
   "add.alreadyExists": "Ви вже відстежуєте цю посилку.",
   "add.several.added": "Додано",
   "add.several.stopped": "Додано {{count}} з {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Ви вже відстежуєте ці посилки.",
   "add.arriving.title": "Якій посилці належить цей номер?",
   "add.arriving.other": "Інша посилка",
   "add.amazonAccount": "Доставки Amazon Logistics зазвичай відстежують у розділі «Ваші замовлення» на Amazon.",

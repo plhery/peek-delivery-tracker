@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { lookupCarrier } from '../lib/carrierDetection';
+import { formatTrackingNumber } from '../lib/carriers';
 import { severalNumbers, oneOfSeveral } from '../lib/severalNumbers';
 import { ParcelAlreadyExistsError } from '../types';
 import { AddParcelSheet } from './AddParcelSheet';
@@ -132,6 +133,40 @@ describe('Add given several numbers', () => {
     const { onAdded, user } = sheet({ onAdd });
     await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
     await waitFor(() => expect(onAdded).toHaveBeenCalledExactlyOnceWith('second'));
+  });
+
+  it('tells a screen reader that they are all followed already', async () => {
+    const onAdd = vi.fn(async () => { throw new ParcelAlreadyExistsError('held', 'held'); });
+    const { onClose, user } = sheet({ onAdd });
+    const told = () => screen.getAllByRole('status').some(({ textContent }) => textContent === 'You’re already tracking these parcels.');
+    expect(told()).toBe(false);
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(told()).toBe(true));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('names the one refused, and goes on with the others in a new try', async () => {
+    const onAdd = vi.fn(async ({ trackingNumber }: { trackingNumber: string }) => {
+      if (trackingNumber === UPS) throw Object.assign(new Error('This is a placeholder, not a real tracking number'), { status: 400 });
+      return { id: trackingNumber };
+    });
+    const { user } = sheet({ onAdd, initialTrackingInput: [UPS, POST, PLAIN].join('\n') });
+    const printed = formatTrackingNumber(UPS, 'ups');
+    await user.click(screen.getByRole('button', { name: 'Add 3 parcels' }));
+    expect((await screen.findByRole('alert')).textContent).toMatch(new RegExp(`^${printed}: .`));
+    await user.click(screen.getByRole('button', { name: 'Add 3 parcels' }));
+    await waitFor(() => expect(onAdd).toHaveBeenCalledTimes(4));
+    expect(onAdd.mock.calls.map(([{ trackingNumber }]) => trackingNumber)).toEqual([UPS, POST, PLAIN, UPS]);
+    expect((await screen.findByRole('alert')).textContent).toMatch(new RegExp(`^${printed}: .`));
+    expect(screen.getByRole('button', { name: 'Add parcel' })).toBeEnabled();
+  });
+
+  it('names no number for what would refuse them all', async () => {
+    const onAdd = vi.fn(async () => { throw Object.assign(new Error('Today’s tracking allowance is used up'), { status: 429, scope: 'daily' }); });
+    const { user } = sheet({ onAdd });
+    await user.click(screen.getByRole('button', { name: 'Add 2 parcels' }));
+    expect((await screen.findByRole('alert')).textContent).not.toContain('DEMO');
   });
 
   it('keeps what a failure left, and adds no parcel twice', async () => {

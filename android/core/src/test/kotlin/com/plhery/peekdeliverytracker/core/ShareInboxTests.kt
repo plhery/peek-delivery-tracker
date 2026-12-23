@@ -5,6 +5,7 @@ import java.util.UUID
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -26,19 +27,40 @@ class ShareInboxTests {
     fun onlySavedFreshDraftsAreConsumedOnce() {
         val defaults = MemoryDefaults()
         val draft = SharedParcelDraft(trackingInput = "12345678", createdAt = now)
-        assertNull(ShareInbox.consume(defaults, now))
+        assertEquals(emptyList<SharedParcelDraft>(), ShareInbox.consume(defaults, now))
         assertFalse(ShareInbox.isPending(defaults, now))
         assertTrue(ShareInbox.save(draft, defaults))
         // Seen waiting, it stays for the deliveries to take.
         assertTrue(ShareInbox.isPending(defaults, now))
         assertTrue(ShareInbox.isPending(defaults, now))
         assertFalse(ShareInbox.isPending(defaults, now.plusSeconds(601)))
-        assertEquals(draft, ShareInbox.consume(defaults, now))
+        assertEquals(listOf(draft), ShareInbox.consume(defaults, now))
         assertFalse(ShareInbox.isPending(defaults, now))
-        assertNull(ShareInbox.consume(defaults, now))
+        assertEquals(emptyList<SharedParcelDraft>(), ShareInbox.consume(defaults, now))
         ShareInbox.save(draft, defaults)
-        assertNull(ShareInbox.consume(defaults, now.plusSeconds(601)))
+        assertEquals(emptyList<SharedParcelDraft>(), ShareInbox.consume(defaults, now.plusSeconds(601)))
         assertNull(defaults.data(forKey = key))
+    }
+
+    /** Each waits behind the one before, a text shared again in place of itself; the latest ten at most, each its own ten minutes. */
+    @Test
+    fun draftsSavedOneAfterTheOtherAllWait() {
+        val defaults = MemoryDefaults()
+        val first = SharedParcelDraft(trackingInput = "TESTLAMP0001", createdAt = now)
+        val second = SharedParcelDraft(label = "Desk lamp", trackingInput = "TESTLAMP0002", createdAt = now.plusSeconds(300))
+        val again = SharedParcelDraft(label = "Shoes", trackingInput = "TESTLAMP0001", createdAt = now.plusSeconds(301))
+        for (draft in listOf(first, second)) assertTrue(ShareInbox.save(draft, defaults))
+        assertEquals(listOf(first, second), ShareInbox.consume(defaults, now.plusSeconds(301)))
+
+        for (draft in listOf(first, second, again)) assertTrue(ShareInbox.save(draft, defaults))
+        assertEquals(listOf(second, again), ShareInbox.consume(defaults, now.plusSeconds(301)))
+
+        for (draft in listOf(first, second)) assertTrue(ShareInbox.save(draft, defaults))
+        ShareInbox.discardStale(defaults, now.plusSeconds(601))
+        assertEquals("The first is too old", listOf(second), ShareInbox.consume(defaults, now.plusSeconds(601)))
+
+        for (number in 1..12) assertTrue(ShareInbox.save(SharedParcelDraft(trackingInput = "TESTLAMP$number", createdAt = now), defaults))
+        assertEquals((3..12).map { "TESTLAMP$it" }, ShareInbox.consume(defaults, now).map { it.trackingInput })
     }
 
     @Test
@@ -46,7 +68,7 @@ class ShareInboxTests {
         val defaults = MemoryDefaults()
         for (data in listOf("broken", "{\"id\":\"00000000-0000-4000-8000-000000000001\",\"label\":\"\",\"trackingInput\":\"12345678\"}")) {
             defaults.set(data.toByteArray(), forKey = key)
-            assertNull(ShareInbox.consume(defaults))
+            assertEquals(emptyList<SharedParcelDraft>(), ShareInbox.consume(defaults))
             assertNull(defaults.data(forKey = key))
         }
     }
@@ -58,7 +80,7 @@ class ShareInboxTests {
         val draft = SharedParcelDraft(label = "Desk lamp", trackingInput = "TESTLAMP0001", createdAt = now)
         for ((seconds, kept) in listOf(0L to true, 600L to true, 601L to false, -1L to false)) {
             assertTrue(ShareInbox.save(draft, defaults))
-            assertEquals("$seconds s", if (kept) draft else null, ShareInbox.consume(defaults, now.plusSeconds(seconds)))
+            assertEquals("$seconds s", if (kept) listOf(draft) else emptyList(), ShareInbox.consume(defaults, now.plusSeconds(seconds)))
             assertFalse(defaults.hasObject(forKey = key))
         }
     }
@@ -76,7 +98,7 @@ class ShareInboxTests {
         }
         ShareInbox.save(draft, defaults)
         ShareInbox.discardStale(defaults, now.plusSeconds(10))
-        assertEquals(draft, ShareInbox.consume(defaults, now.plusSeconds(10)))
+        assertEquals(listOf(draft), ShareInbox.consume(defaults, now.plusSeconds(10)))
         for (data in listOf("broken", "{\"id\":\"00000000-0000-4000-8000-000000000001\",\"label\":\"\",\"trackingInput\":\"12345678\"}")) {
             defaults.set(data.toByteArray(), forKey = key)
             ShareInbox.discardStale(defaults, now)
@@ -91,7 +113,7 @@ class ShareInboxTests {
     fun aDraftWithNothingButSpacesIsDropped() {
         val defaults = MemoryDefaults()
         assertTrue(ShareInbox.save(SharedParcelDraft(label = "Desk lamp", trackingInput = " \n\t", createdAt = now), defaults))
-        assertNull(ShareInbox.consume(defaults, now))
+        assertEquals(emptyList<SharedParcelDraft>(), ShareInbox.consume(defaults, now))
         assertFalse(defaults.hasObject(forKey = key))
     }
 
@@ -101,16 +123,16 @@ class ShareInboxTests {
         val defaults = MemoryDefaults()
         val id = UUID.fromString("0a1b2c3d-0000-4000-8000-000000000002")
         assertTrue(ShareInbox.save(SharedParcelDraft(id, "Desk lamp", "TESTLAMP0001", now), defaults))
-        val written = Json.parseToJsonElement(defaults.data(forKey = key)!!.decodeToString()).jsonObject
+        val written = Json.parseToJsonElement(defaults.data(forKey = key)!!.decodeToString()).jsonArray.single().jsonObject
         assertEquals(setOf("id", "label", "trackingInput", "createdAt"), written.keys)
         assertEquals("0A1B2C3D-0000-4000-8000-000000000002", written.text("id"))
         assertEquals("Desk lamp", written.text("label"))
         assertEquals("TESTLAMP0001", written.text("trackingInput"))
         assertEquals(815_216_400.123456, written.getValue("createdAt").jsonPrimitive.double, 1e-6)
 
-        val iPhone = "{\"label\":\"\",\"createdAt\":815216400,\"trackingInput\":\"TESTLAMP0001\",\"id\":\"0A1B2C3D-0000-4000-8000-000000000002\"}"
+        val iPhone = "[{\"label\":\"\",\"createdAt\":815216400,\"trackingInput\":\"TESTLAMP0001\",\"id\":\"0A1B2C3D-0000-4000-8000-000000000002\"}]"
         defaults.set(iPhone.toByteArray(), forKey = key)
-        assertEquals(SharedParcelDraft(id, "", "TESTLAMP0001", Instant.parse("2026-11-01T09:00:00Z")), ShareInbox.consume(defaults, now))
+        assertEquals(listOf(SharedParcelDraft(id, "", "TESTLAMP0001", Instant.parse("2026-11-01T09:00:00Z"))), ShareInbox.consume(defaults, now))
     }
 
     /** `save` reads the draft back: defaults that keep nothing fail it. */

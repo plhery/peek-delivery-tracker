@@ -20,6 +20,8 @@
   "add.alreadyExists": "Вы уже отслеживаете эту посылку.",
   "add.several.added": "Добавлено",
   "add.several.stopped": "Добавлено {{count}} из {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Вы уже отслеживаете эти посылки.",
   "add.arriving.title": "Какой посылке принадлежит этот номер?",
   "add.arriving.other": "Другая посылка",
   "add.amazonAccount": "Доставки Amazon Logistics обычно отслеживают в разделе заказов на Amazon.",

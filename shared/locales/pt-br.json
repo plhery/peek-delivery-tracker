@@ -20,6 +20,8 @@
   "add.alreadyExists": "Você já está rastreando esta encomenda.",
   "add.several.added": "Adicionada",
   "add.several.stopped": "Adicionadas: {{count}} de {{total}}. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Você já está rastreando estas encomendas.",
   "add.arriving.title": "De qual encomenda é este código?",
   "add.arriving.other": "Outra encomenda",
   "add.amazonAccount": "As entregas da Amazon Logistics costumam ser acompanhadas em “Seus pedidos”, na Amazon.",

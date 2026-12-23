@@ -167,9 +167,9 @@ class ShareActivityTest {
         tap(SHARE_CLOSE)
         assertTrue(window.get().isFinishing)
         assertEquals(Activity.RESULT_OK, shadowOf(window.get()).resultCode)
-        val draft = ShareInbox.consume(defaults)
-        assertEquals("Desk lamp", draft?.label)
-        assertEquals("Your parcel TESTLAMP0001 is on its way", draft?.trackingInput)
+        val draft = ShareInbox.consume(defaults).single()
+        assertEquals("Desk lamp", draft.label)
+        assertEquals("Your parcel TESTLAMP0001 is on its way", draft.trackingInput)
     }
 
     @Test
@@ -177,9 +177,9 @@ class ShareActivityTest {
         open(share("https://carrier.example/track?n=TESTLAMP0001"))
         assertEquals(english.text("shareExtension.ready"), text(SHARE_STATUS))
         tap(SHARE_SAVE)
-        val draft = ShareInbox.consume(defaults)
-        assertEquals("", draft?.label)
-        assertEquals("https://carrier.example/track?n=TESTLAMP0001", draft?.trackingInput)
+        val draft = ShareInbox.consume(defaults).single()
+        assertEquals("", draft.label)
+        assertEquals("https://carrier.example/track?n=TESTLAMP0001", draft.trackingInput)
     }
 
     @Test
@@ -232,7 +232,7 @@ class ShareActivityTest {
         close(saved)
         assertTrue(saved.get().isFinishing)
         assertEquals(Activity.RESULT_OK, shadowOf(saved.get()).resultCode)
-        assertEquals("TESTLAMP0001", ShareInbox.consume(defaults)?.trackingInput)
+        assertEquals("TESTLAMP0001", ShareInbox.consume(defaults).single().trackingInput)
     }
 
     @Test
@@ -314,7 +314,7 @@ class ShareActivityTest {
         keeps = true
         tap(SHARE_SAVE)
         assertEquals(english.text("shareExtension.saved"), text(SHARE_STATUS))
-        assertEquals("TESTLAMP0001", ShareInbox.consume(defaults)?.trackingInput)
+        assertEquals("TESTLAMP0001", ShareInbox.consume(defaults).single().trackingInput)
     }
 
     @Test

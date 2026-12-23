@@ -5405,6 +5405,66 @@ final class DeviceParcelTests: XCTestCase {
     /// Each start of an account brings the orders a guest kept on this iPhone into it, oldest first and as moved: one kept
     /// leaves the device, one the account has no room for stays for a later start, and any other failure stops until
     /// then. Moved, they are no new orders for the counts. Signing out leaves the account's on the service.
+    /// Add open for a guest's order adds its number right after the sign-in, before the order has joined the account: it
+    /// joins first, once, and its number turns it into the parcel. Where it can't join, the parcel takes its note.
+    func testANumberGivenRightAfterSigningInLeavesNoOrderBeside() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        let parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Tent", carrier: .dhl, createdAt: "2026-12-11T09:00:00Z",
+                            syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
+        let created = try JSONEncoder.deliveryTracker.encode(CreatePackageResponse(package: parcel, jobIDs: []))
+        let described = try JSONEncoder.deliveryTracker.encode(parcel)
+        for joins in [true, false] {
+            let account = UUID()
+            nonisolated(unsafe) var asked: [String] = []
+            PostcodeTestURLProtocol.handler = { request in
+                let path = request.url?.path ?? ""
+                if path == "/auth/v1/verify" { return (200, signedIn) }
+                if request.httpMethod != "GET" { asked.append("\(request.httpMethod ?? "") \(path)") }
+                switch (request.httpMethod, path) {
+                case ("POST", "/api/orders"):
+                    let json = #"{"id":"\#(account.uuidString.lowercased())","label":"Tent","note":null,"created_at":"2026-12-11T09:00:00.000Z"}"#
+                    return joins ? (201, Data(json.utf8)) : (500, Data(#"{"error":"Unavailable"}"#.utf8))
+                case ("POST", _) where path.hasSuffix("/number"):
+                    return joins ? (201, created) : (404, Data(#"{"error":"Order not found"}"#.utf8))
+                case ("POST", "/api/packages"): return (201, created)
+                case ("PATCH", _): return (200, described)
+                default: return (404, Data())
+                }
+            }
+            let (defaults, suite) = defaults()
+            defer { defaults.removePersistentDomain(forName: suite) }
+            let orders = DeviceOrders(defaults: defaults)
+            let order = ParcelOrder(id: UUID(), label: "Tent", note: "Green", createdAt: "2026-12-10T11:00:00Z")
+            orders.save([order])
+            let configuration = PostcodeTestURLProtocol.configuration
+            let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+            defer { session.forceSignOut() }
+            session.showWelcome()
+            let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                    device: DeviceParcels(client: client(Calls()), storage: Memory()), deviceOrders: orders,
+                                    deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+            await store.loadOrders()
+            try await session.verifyCode(email: "test@example.com", code: "123456")
+            if joins {
+                async let start: Void = store.bringDeviceOrdersAlong()
+                try await store.add(trackingNumber: "TESTPARCEL123789", label: "Tent", carrier: .dhl, trackingURL: nil, dpdPostcode: nil, orderID: order.id)
+                await start
+                XCTAssertEqual(asked, ["POST /api/orders", "POST /api/orders/\(account.uuidString.lowercased())/number"])
+            } else {
+                try await store.add(trackingNumber: "TESTPARCEL123789", label: "Tent", carrier: .dhl, trackingURL: nil, dpdPostcode: nil, orderID: order.id)
+                XCTAssertEqual(asked, ["POST /api/orders", "POST /api/orders/\(order.id.uuidString.lowercased())/number", "POST /api/packages",
+                                       "PATCH /api/packages/\(parcel.id.uuidString)"])
+            }
+            XCTAssertEqual(orders.load(), [])
+        }
+    }
+
     func testSigningInBringsTheOrdersKeptOnThisIPhoneIntoTheAccount() async throws {
         let transport = PostcodeTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }

@@ -20,6 +20,8 @@
   "add.alreadyExists": "Tu suis déjà ce colis.",
   "add.several.added": "Ajouté",
   "add.several.stopped": "Ajoutés : {{count}} sur {{total}}. {{message}}",
+  "add.several.refused": "{{number}} : {{message}}",
+  "add.several.held": "Tu suis déjà ces colis.",
   "add.arriving.title": "À quel colis correspond ce numéro ?",
   "add.arriving.other": "Un autre colis",
   "add.amazonAccount": "Les livraisons Amazon Logistics se suivent généralement dans Vos commandes sur Amazon.",

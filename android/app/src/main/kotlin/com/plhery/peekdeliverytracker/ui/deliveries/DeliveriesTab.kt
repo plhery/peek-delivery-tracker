@@ -624,11 +624,12 @@ private fun Consuming(state: DeliveriesState, inbox: DeliveriesInbox?) {
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        inbox.consumeSharedDraft()?.let { draft ->
-            state.source.action("parcel-share-received")
-            state.receiveSharedDraft(draft)
-        }
+        val drafts = inbox.consumeSharedDrafts()
+        repeat(drafts.size) { state.source.action("parcel-share-received") }
+        state.receiveSharedDrafts(drafts)
     }
+    // Settings opened from Add: what waits for Add opens it once they have closed.
+    LaunchedEffect(state, state.showingAccount) { state.addWaiting() }
 }
 
 /**

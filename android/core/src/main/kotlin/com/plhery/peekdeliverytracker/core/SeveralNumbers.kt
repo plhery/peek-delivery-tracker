@@ -9,12 +9,13 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 /**
  * What becomes of each number of a text that names several parcels, by its normalized number: it is added, unless the
  * reader left it out ([leftOut]), Peek follows it already ([held]), or this Add added it before a later one failed
- * ([added]).
+ * ([added]). One that was refused ([refused]) stays picked, and a new try leaves it for last.
  */
 data class SeveralChoice(
     val leftOut: Set<String> = emptySet(),
     val held: Set<String> = emptySet(),
     val added: Set<String> = emptySet(),
+    val refused: Set<String> = emptySet(),
 ) {
     enum class Standing { Picked, LeftOut, Held, Added }
 
@@ -25,8 +26,9 @@ data class SeveralChoice(
         else -> Standing.Picked
     }
 
-    /** The numbers the button adds, in the order written. */
-    fun picked(numbers: List<NumberInText>): List<NumberInText> = numbers.filter { standing(it.normalized) == Standing.Picked }
+    /** The numbers the button adds, in the order written, one refused before after the others. */
+    fun picked(numbers: List<NumberInText>): List<NumberInText> =
+        numbers.filter { standing(it.normalized) == Standing.Picked }.sortedBy { it.normalized in refused }
 
     /** How many of [numbers] this Add added. */
     fun addedCount(numbers: List<NumberInText>): Int = numbers.count { it.normalized in added }
@@ -36,6 +38,8 @@ data class SeveralChoice(
     fun holding(numbers: Collection<String>): SeveralChoice = if (numbers.isEmpty()) this else copy(held = held + numbers)
 
     fun adding(number: String): SeveralChoice = copy(added = added + number)
+
+    fun refusing(number: String): SeveralChoice = copy(refused = refused + number)
 
     companion object {
         /** Those of [numbers] a parcel in Peek holds already, by a number of its own or the one its carrier delivers it under. */

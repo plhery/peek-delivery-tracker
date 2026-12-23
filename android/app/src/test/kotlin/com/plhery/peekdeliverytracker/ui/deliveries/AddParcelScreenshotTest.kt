@@ -269,7 +269,7 @@ class AddParcelScreenshotTest {
         settle()
         compose.runOnIdle { deliveries.addNumber(ParcelOrderFixtures.shoes) }
         settle()
-        compose.runOnIdle { deliveries.addSharedDraft(SharedParcelDraft(trackingInput = "1Z999AA10123456784")) }
+        compose.runOnIdle { deliveries.addSharedDrafts(listOf(SharedParcelDraft(trackingInput = "1Z999AA10123456784"))) }
         settle()
     }
 

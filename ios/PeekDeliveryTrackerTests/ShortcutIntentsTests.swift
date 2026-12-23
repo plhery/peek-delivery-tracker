@@ -84,13 +84,13 @@ final class ShortcutIntentsTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let now = Date()
         XCTAssertTrue(AddParcelIntent.save(trackingNumber: "  TEST0000000001\n", name: " Coffee shop ", defaults: defaults, now: now))
-        let draft = ShareInbox.consume(defaults: defaults, now: now)
+        let draft = ShareInbox.consume(defaults: defaults, now: now).first
         XCTAssertEqual(draft?.trackingInput, "TEST0000000001")
         XCTAssertEqual(draft?.label, "Coffee shop")
         XCTAssertEqual(draft?.createdAt, now)
 
         XCTAssertTrue(AddParcelIntent.save(trackingNumber: "TEST0000000002", name: nil, defaults: defaults, now: now))
-        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now)?.label, "")
+        XCTAssertEqual(ShareInbox.consume(defaults: defaults, now: now).first?.label, "")
     }
 
     func testAddParcelFailsWithoutTheAppGroup() {

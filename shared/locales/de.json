@@ -20,6 +20,8 @@
   "add.alreadyExists": "Du verfolgst dieses Paket bereits.",
   "add.several.added": "Hinzugefügt",
   "add.several.stopped": "{{count}} von {{total}} hinzugefügt. {{message}}",
+  "add.several.refused": "{{number}}: {{message}}",
+  "add.several.held": "Du verfolgst diese Pakete bereits.",
   "add.arriving.title": "Zu welchem Paket gehört diese Nummer?",
   "add.arriving.other": "Ein anderes Paket",
   "add.amazonAccount": "Lieferungen von Amazon Logistics lassen sich meist unter „Meine Bestellungen“ bei Amazon verfolgen.",

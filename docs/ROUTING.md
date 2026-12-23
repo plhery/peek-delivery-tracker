@@ -1665,7 +1665,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   mark, the numbers an email named with either and a same-parcel
   merge the earlier leg held, with its Undo (when the delivery leg holds one of its own, the
   earlier leg's is undone first), and the earlier parcel's id still finds it: a change sent
-  under that id applies to the merged parcel. Adding the earlier leg's number again opens the
+  under that id applies to the merged parcel. The stage and summary are the later leg's, unless
+  the earlier leg was delivered or returned by a scan newer than all of the later leg's, once the
+  later leg is past its acceptance (`link_package_tracking`), as an answered check does (`earlierLead`).
+  Adding the earlier leg's number again opens the
   merged parcel, as adding any number the account follows does (`create_account_package`).
 - Two parcels of one account under one carrier are the same parcel when the carrier's
   answer lists exactly one box for the shipment and both name that box, or its answer for

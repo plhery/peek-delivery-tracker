@@ -62256,7 +62256,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://bbmlogistica.com.br/"
+    "trackingSearchUrl": "https://dialogologistica.com.br/rastreio/",
+    "helpUrl": "https://dialogologisticahelp.zendesk.com/hc/pt-br"
   },
   "domex-do": {
     "displayName": "Domex Expreso",

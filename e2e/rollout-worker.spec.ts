@@ -52,22 +52,34 @@ async function rollout(target: string) {
   };
 }
 
-/** How the first installation of the worker ended. */
-const installation = (page: Page) => page.evaluate(() => new Promise<'kept' | 'refused'>((resolve) => {
-  const watch = async () => {
-    const registration = await navigator.serviceWorker.getRegistration();
-    if (registration?.active || registration?.waiting) return resolve('kept');
-    const worker = registration?.installing;
-    if (!worker) return void setTimeout(watch, 100);
-    const settle = () => {
-      if (worker.state === 'redundant') resolve('refused');
-      else if (worker.state !== 'installing') resolve('kept');
-    };
-    worker.addEventListener('statechange', settle);
-    settle();
+/**
+ * Notes how the installation a page asks for ends, from before the page's own scripts: one refused before the page has
+ * loaded leaves no registration to ask afterwards.
+ */
+const watchInstallation = (page: Page) => page.addInitScript(() => {
+  const workers = navigator.serviceWorker;
+  const register = workers.register.bind(workers);
+  workers.register = async (...asked) => {
+    const registration = await register(...asked);
+    const worker = registration.installing ?? registration.waiting ?? registration.active;
+    (window as InstallingWindow).installation = new Promise((resolve) => {
+      const settle = () => {
+        if (!worker || worker.state === 'redundant') resolve('refused');
+        else if (worker.state !== 'installing') resolve('kept');
+      };
+      worker?.addEventListener('statechange', settle);
+      settle();
+    });
+    return registration;
   };
-  void watch();
-}));
+});
+
+type InstallingWindow = Window & { installation?: Promise<'kept' | 'refused'> };
+
+/** How the installation this page asked for ended. */
+const installation = async (page: Page) => (
+  await page.waitForFunction(() => (window as InstallingWindow).installation, undefined, { timeout: 60_000 })
+).jsonValue();
 
 /** Whether the worker keeps the app's page, and whether that names the build before's script. */
 const keptPage = (page: Page) => page.evaluate(async (script) => {
@@ -89,6 +101,7 @@ test('a worker installed while the build before still answers keeps no page of t
   const origin = await dedicatedOrigin();
   const front = await rollout(origin.url);
   try {
+    await watchInstallation(page);
     await page.goto(front.url);
     // Handed the page of the build before, the installation fails rather than keep it.
     expect(await installation(page)).toBe('refused');

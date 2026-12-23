@@ -1,7 +1,7 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { CARRIERS, carrierInfo } from '../lib/carriers';
-import { CarrierMark, CarrierTruck } from './CarrierMark';
+import { CarrierMark, CarrierTruck, PlatformMark } from './CarrierMark';
 import markup from './carrierMark.fixture.json';
 import { CARRIER_DECALS, LIVERY_VERSION, carrierDecal, type CarrierDecal } from '../brand';
 import { CARRIER_LIVERIES, allLiveriesFile, liveryFile } from '../server/liveries';
@@ -26,6 +26,11 @@ describe('carrier mark', () => {
   it.each(Object.keys(markup) as (keyof typeof markup)[])('draws %s exactly as recorded', (id) => {
     const { container } = render(<CarrierMark carrier={carrierInfo(id)} />);
     expect(drawn(container)).toBe(markup[id]);
+  });
+
+  it('is a picture named by its carrier, which a screen reader reads', () => {
+    render(<><CarrierMark carrier={carrierInfo('dhl')} /><PlatformMark platform="shopify" name="Tea House" /></>);
+    expect(screen.getAllByRole('img').map((mark) => mark.getAttribute('aria-label'))).toEqual(['DHL', 'Tea House']);
   });
 
   it("draws a livery from its own file, and a long list's from the file that holds them all", () => {

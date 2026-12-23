@@ -102,7 +102,7 @@ function Truck({ decal, shared }: { decal: CarrierDecal; shared?: string }) {
 
 export function CarrierMark({ carrier }: { carrier: Pick<CarrierInfo, 'id' | 'name' | 'color'> }) {
   const { family, name, decal } = carrierBrand(carrier);
-  return <span className="carrier-mark" data-family={family} title={carrier.name} aria-label={carrier.name}>
+  return <span className="carrier-mark" role="img" data-family={family} title={carrier.name} aria-label={carrier.name}>
     <Truck decal={decal} />
     <span className="carrier-mark__name" aria-hidden="true">{name}{family === 'gls' && <span className="carrier-mark__dot">.</span>}</span>
   </span>;
@@ -125,7 +125,7 @@ export function PlatformTruck({ platform }: { platform: string }) {
 
 /** A shop platform where a carrier's mark stands: its truck and its name, for a parcel its shop has yet to ship. */
 export function PlatformMark({ platform, name }: { platform: string; name: string }) {
-  return <span className="carrier-mark" title={name} aria-label={name}>
+  return <span className="carrier-mark" role="img" title={name} aria-label={name}>
     <Truck decal={shopPlatformBrand(platform).decal} />
     <span className="carrier-mark__name" aria-hidden="true">{name}</span>
   </span>;

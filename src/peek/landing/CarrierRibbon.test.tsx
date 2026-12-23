@@ -28,7 +28,7 @@ describe('CarrierRibbon', () => {
     expect(html.match(/door-ribbon__truck/g)).toHaveLength(RIBBON_CARRIERS.length);
     expect(html).not.toContain('data-rolling');
     render(<CarrierRibbon />);
-    expect(screen.getByRole('img')).toHaveAttribute('data-rolling');
+    expect(screen.getByRole('img', { name: /^Works with/ })).toHaveAttribute('data-rolling');
   });
 
   it('names only carriers the catalog knows', () => {
@@ -38,7 +38,7 @@ describe('CarrierRibbon', () => {
 
   it('rolls only while it is on screen', () => {
     render(<CarrierRibbon />);
-    const road = screen.getByRole('img');
+    const road = screen.getByRole('img', { name: /^Works with/ });
     expect(road).toHaveAttribute('data-paused');
     scroll(road, 1);
     expect(road).not.toHaveAttribute('data-paused');
